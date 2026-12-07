@@ -1,0 +1,34 @@
+// ui/answers.js: The result box after answering and the four answer tiles (options, fitTiles).
+
+const ruleOut=b=>{b.disabled=true;b.classList.add('out')};
+const noId=h=>h.replace(/ id="[^"]*"/g,'');
+const ghost=h=>`<span class="ghost" aria-hidden="true" inert>${noId(h)}</span>`;
+function fbSlot(placeholder,before,after){const st=$('#stage');let act=st.querySelector('.act');
+ if(!act){st.insertAdjacentHTML('beforeend','<div class="act"><div class="nx"></div></div>');act=st.querySelector('.act')}
+ act.querySelector('.nx').innerHTML=`<div class="nb">${before||''}</div><div class="na">${after?ghost(after):''}</div>`;
+ const h=hintsOn();
+ st.insertAdjacentHTML('beforeend',`<div class="fb"><div class="hid" aria-hidden="true">${noId(placeholder)}</div>${h.length&&kitCtx?hintHTML(kitCtx.c,h):''}<div class="cur"></div></div>`)}
+function fill(html,btns){const st=$('#stage'),f=st.querySelector('.fb');f.dataset.done=1;f.querySelector('.cur').innerHTML=html;
+ const hs=$('#hintslot');if(hs)hs.classList.add('hid');
+ const nx=st.querySelector('.act .nx');if(nx){const nb=nx.querySelector('.nb'),na2=nx.querySelector('.na');if(nb)nb.classList.add('off');if(na2)na2.innerHTML=btns||''}}
+const B=(id,t,pri)=>`<button${pri?' class="pri"':''} id="${id}">${t}</button>`;
+const res=(kind,title,body,label)=>`<div class="res ${kind}">${label?`<div class="rl">${label}</div>`:''}<div class="rh">${kind==='good'||kind==='bad'?`<span class="ri" aria-hidden="true">${kind==='good'?'✓':'✗'}</span>`:''}<span>${title}</span></div>${body?`<div class="rb">${body}</div>`:''}</div>`;
+const PAUSED={cards:'Study Hall set',bet:'Casino round',run:'run',mkt:'shift at the market',pet:'visit to your pet',wit:'case'};
+// answer tiles: four equal tiles, each its own colour and shape; long answers shrink to fit, tiles never resize
+const SHP=['<circle cx="10" cy="10" r="7"/>','<path d="M10 2.6 17.6 16.4H2.4z"/>','<path d="M10 2.2 16.8 6.1v7.8L10 17.8 3.2 13.9V6.1z"/>','<path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>'];
+const SHN=['Circle','Triangle','Hexagon','Star'];
+function fitTiles(bx){if(!bx)return;for(const b of bx.querySelectorAll('.tile')){const t=b.querySelector('.tx');if(!t)continue;
+ const cs=getComputedStyle(b),room=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);if(room<=0)continue;
+ t.classList.remove('hy','brk');const over=()=>t.scrollHeight>room+0.5||t.scrollWidth>t.clientWidth+1;
+ let f=20;t.style.fontSize=f+'px';while(over()&&f>14){f-=0.5;t.style.fontSize=f+'px'}
+ if(over()){t.classList.add('hy');f=17;t.style.fontSize=f+'px';while(over()&&f>11.5){f-=0.5;t.style.fontSize=f+'px'}}
+ if(over())t.classList.add('brk')}}
+const tileRO=new ResizeObserver(es=>{for(const e of es)fitTiles(e.target)});
+try{document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('.tiles').forEach(fitTiles))}catch(e){}
+function options(c,onDone,hide,hidden){const st=$('#stage');const A=mcA(c),opts=mc(c).filter(a=>!(hide||[]).includes(a));const L=c.dir==='p'?` lang="${LANG.code}"`:'';
+ st.insertAdjacentHTML('beforeend',`<div class="opts tiles${hidden?' slot hid':''}" role="group" aria-label="Answer options">${opts.map((a,i)=>`<button class="tile t${i}" data-a="${esc(a)}" aria-label="${SHN[i]}: ${esc(a)}"><svg class="shp" viewBox="0 0 20 20" aria-hidden="true">${SHP[i]}</svg><span class="tx"${L}>${esc(String(a).replace(/(^|\s)(\S{1,5}) (\S{1,3})$/,'$1$2 $3'))}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>`);
+ const bx=st.querySelector('.opts');fitTiles(bx);tileRO.observe(bx);
+ bx.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||bx.dataset.done||bx.closest('.hid'))return;bx.dataset.done=1;bx.classList.add('done');
+  const ok=b.dataset.a===A;b.classList.add(ok?'ok':'bad');b.setAttribute('aria-label',b.getAttribute('aria-label')+(ok?', your answer, correct':', your answer, wrong'));
+  if(!ok){const r=[...bx.children].find(x=>x.dataset.a===A);if(r){r.classList.add('ok');r.setAttribute('aria-label',r.getAttribute('aria-label')+', the right answer')}}
+  [...bx.children].forEach(x=>x.disabled=true);onDone(ok)}}

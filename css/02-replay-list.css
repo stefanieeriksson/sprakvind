@@ -1,0 +1,19 @@
+/* 02-replay-list.css: The replay list (Casino and Run). */
+/* replay list */
+.rlb{white-space:nowrap}
+.rlb.on{background:#1FA64A;border-color:#1FA64A;color:#fff}
+.rlc{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(242,92,171,.22);white-space:nowrap;vertical-align:1px}
+.rlc[hidden]{display:none}
+.rlbox{margin:16px auto 0;max-width:640px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.38);color:#f1faf8}
+.rlbox h4{margin:0 0 8px;font-size:15px}
+.rlbox ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.rlbox li{padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:700}
+.rlbox p{margin:0;font-size:13px;opacity:.82}
+.rlend{max-width:700px;margin:8px auto 0;padding:22px 24px;border-radius:18px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);color:#f1faf8}
+.rltag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 10px;border-radius:999px;background:#d63f86;color:#fff}
+.rlend h3{margin:10px 0 4px;font-size:26px;color:#fff}.rlend .rlh p{margin:0 0 14px;opacity:.85}
+.rlwl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.rlwl li{display:flex;align-items:baseline;gap:8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.08);min-width:0}
+.rlwl b{white-space:nowrap}.rlwl small{opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlwl .rlm{font-weight:900}.rlwl li.ok .rlm{color:#6fe39a}.rlwl li.no .rlm{color:#ff9a90}
+.rlwl em{margin-left:auto;font-size:12px;opacity:.7;white-space:nowrap}

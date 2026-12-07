@@ -1,0 +1,99 @@
+/* 20-pet-room.css: Pocket pet: the creature in its room, and the pet corner in the kiosk. */
+/* Pocket pet, version 2: the creature in its cosy room is the star */
+.stage[data-look=pet]{background:light-dark(#fbf4ec,#231d24);border-color:light-dark(#efdcc8,#3a2f3a)}
+.stage[data-look=pet] .ptop .pt,.stage[data-look=pet] .muted{color:light-dark(#6d5a52,#c2b2ad)}
+.stage[data-look=pet] .bar i{background:#f08a5d}
+.stage[data-look=pet] .seg{background:light-dark(#f1e2d3,#3a2f3a)}
+.stage[data-look=pet] .seg button[aria-pressed=true]{background:light-dark(#fff,#5a4752)}
+.stage[data-look=pet] .pri{background:#f08a5d;border-color:#f08a5d;color:#2b1206;box-shadow:0 3px 0 #c4643b}
+.stage[data-look=pet] .rstats div{background:light-dark(#fff,#2f2730)}
+.proom{--rw:light-dark(#fde7d6,#3b2f3d);--rf:light-dark(#e9c9a8,#4a3a3e);--rsky:light-dark(#bfe3f7,#2a3d5c);--rwin:light-dark(#fff,#6a5a66);--rsun:light-dark(#ffd66b,#f2e3a0);
+ --rbed:light-dark(#9fb7e8,#4f5f8f);--rf2:light-dark(#dcb894,#3f3236);--rpic:light-dark(#fff6ea,#4a3c48);--rpil:light-dark(#fff,#d9d4e8);--rbowl:light-dark(#e4813b,#c4643b);--rrug:light-dark(#f6b9a8,#6a4552);--rrug2:light-dark(#fff3ee,#8f6574);
+ position:relative;flex:none;width:300px;height:268px;border-radius:24px;overflow:hidden;background:var(--rw);box-shadow:0 2px 0 rgba(0,0,0,.06),inset 0 0 0 1px light-dark(rgba(120,70,40,.12),rgba(255,255,255,.06))}
+.proom.big{width:340px;height:300px}
+.pscene{position:absolute;inset:0;width:100%;height:100%}
+.proom .ppet{position:absolute;left:50%;bottom:34px;width:70%;transform:translateX(-50%)}
+.proom .pcrit{display:block;width:100%;height:auto;overflow:visible}
+.ptag{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;padding:6px 11px;border-radius:12px;background:light-dark(rgba(255,255,255,.85),rgba(30,24,32,.8));line-height:1.15}
+.ptag b{font-size:15px;font-weight:800;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptag span{font-size:12px;font-weight:700;color:light-dark(#6d5a52,#c2b2ad)}
+.proom .pmet{position:absolute;left:10px;right:10px;bottom:8px;list-style:none;margin:0;padding:5px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:12px;background:light-dark(rgba(255,255,255,.78),rgba(30,24,32,.78))}
+.proom .pmet li{display:flex;align-items:center;gap:4px;font-size:0}
+.proom .pmet svg{flex:none;width:14px;height:14px;fill:none;stroke:light-dark(#8a5a3a,#e7c9b8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proom .pmet i{flex:1;display:block;height:6px;border-radius:3px;background:light-dark(#efdccd,#4a3a42);overflow:hidden}
+.proom .pmet b{display:block;height:100%;border-radius:3px;background:#f08a5d;transition:width .6s}
+.proom .pmet li.up b{background:#5fbf6a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ppet .pbod{transform-origin:60px 100px}
+.ppet.ok .pbod,.ppet.happy .pbod{animation:pbreath 2.6s ease-in-out infinite}
+.ppet.act .pbod{animation:phop .5s ease-in-out 3}
+.ppet.conf .pbod{animation:ptilt .45s ease-in-out 3}
+.ppet .pact{animation:pfade .5s ease-out}
+@keyframes pbreath{50%{transform:scale(1.03,.97)}}
+@keyframes phop{50%{transform:translateY(-8px)}}
+@keyframes ptilt{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes pfade{from{opacity:0;transform:translateY(4px)}}
+.pset{display:flex;gap:26px;align-items:flex-start}
+.pform{flex:1;min-width:0}
+.pmsg{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:light-dark(#fff,#2f2730);font-weight:600}
+.pmsg small{font-size:13px;font-weight:700;color:light-dark(#8a5a3a,#e7c9b8)}
+.pdress,.pchg{margin:0 0 6px;border-radius:12px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04))}
+.pdress summary,.pchg summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:14px}
+.pdin{padding:2px 12px 10px;display:grid;gap:7px}
+.pdrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center}
+.pdl{font-size:13px;font-weight:700;color:light-dark(#6d5a52,#c2b2ad)}.pdl .pdn{display:block;font-size:11px;font-weight:600;line-height:1.25;opacity:.85}
+.pdseg{display:flex;flex-wrap:wrap;gap:5px}
+.pdseg button{min-height:32px;margin:0;padding:3px 10px;border-radius:999px;border:1.5px solid light-dark(#ead3bf,#4a3a42);background:light-dark(#fff,#2f2730);font-size:13.5px;font-weight:600}
+.pdseg button[aria-pressed=true]{background:#f08a5d;border-color:#f08a5d;color:#2b1206;font-weight:800}
+.pdnone{margin:2px 12px 10px;font-size:14px}
+.linkb{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.pchg .pcols{padding:2px 12px 10px}
+.pdeco{margin:0 0 6px;border-radius:12px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04))}
+.pdeco summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:14px}
+.rdin{padding:2px 12px 12px;display:grid;gap:10px}
+.rdin .rnote{margin:0;font-size:13px;color:light-dark(#6d5a52,#c2b2ad)}
+.rparts{display:flex;flex-wrap:wrap;gap:5px}
+.rparts button{min-height:30px;margin:0;padding:2px 10px;border-radius:999px;border:1.5px solid light-dark(#ead3bf,#4a3a42);background:light-dark(#fff,#2f2730);font-size:13px;font-weight:600}
+.rparts button[aria-pressed=true]{background:light-dark(#3a2b25,#f4e9df);border-color:light-dark(#3a2b25,#f4e9df);color:light-dark(#fff,#2b1206);font-weight:800}
+.rsw{display:flex;flex-wrap:wrap;gap:8px}
+.rsw button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;min-height:0;margin:0;padding:0;border:0;background:none;font-size:11.5px;font-weight:700;color:inherit}
+.rsw .rc{display:block;width:40px;height:40px;border-radius:12px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.rsw button[aria-pressed=true] .rc{box-shadow:0 0 0 2px light-dark(#fff,#2f2730),0 0 0 4.5px #f08a5d}
+.rsw button.lk .rc{filter:saturate(.75)}
+.rsw .rlk{position:absolute;top:22px;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:1px 5px;border-radius:7px;background:rgba(20,14,12,.78);color:#fff;font-size:10.5px;font-weight:800;line-height:15px}
+.rsw .rlk svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.4}
+.rsw small{font-size:11px;font-weight:700;color:light-dark(#6d5a52,#c2b2ad);white-space:nowrap}
+.rsets{display:flex;flex-wrap:wrap;gap:6px}
+.rprev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}.rprev.on{border-style:solid;border-color:#e9a23b;background:color-mix(in srgb,#e9a23b 12%,transparent);color:var(--ink)}
+.rprev button{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0;padding:4px 12px;border-radius:999px;font-weight:700}.rprev .sw{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none}.rprev .sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.rprev.on .sw{background:#e9a23b}.rprev.on .sw::after{left:14px}
+.rsets button{display:flex;align-items:center;gap:7px;min-height:34px;margin:0;padding:4px 11px 4px 6px;border-radius:11px;border:1.5px solid light-dark(#ead3bf,#4a3a42);background:light-dark(#fff,#2f2730);font-size:13px;font-weight:700}
+.rsets .rmini{display:flex;width:30px;height:20px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.rsets .rmini i{flex:1}
+.rsets em{font-style:normal;font-weight:800;color:light-dark(#a8552f,#f3a27c)}
+.ptest{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:light-dark(#fff3c4,#4a3f1e);font-size:13px;font-weight:700}
+.pcols{display:flex;flex-wrap:wrap;gap:6px}
+.pcol{width:30px;height:30px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid light-dark(#fff,#2f2730);background:var(--pc);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.pcol[aria-pressed=true]{box-shadow:0 0 0 2px light-dark(#fff,#2f2730),0 0 0 4px #f08a5d}
+.pmake{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.pkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pkind{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;margin:0;padding:8px 6px 10px;border-radius:16px;border:2px solid light-dark(#efdcc8,#3a2f3a);background:light-dark(#fff,#2f2730);text-align:center}
+.pkind svg{width:88px;height:82px}
+.pkind b{font-size:14px}.pkind small{font-size:11.5px;line-height:1.25;color:light-dark(#6d5a52,#c2b2ad)}
+.pkind[aria-pressed=true]{border-color:#f08a5d;box-shadow:0 0 0 2px #f08a5d}
+.pmake .pform h4:first-child{margin-top:0}
+.petrow{display:flex;gap:22px;align-items:stretch;height:268px;margin:2px 0 6px}
+.pend{display:flex;gap:26px;align-items:flex-start;margin:6px 0 4px}
+.pgrow{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px}
+.pgv{position:relative;width:220px;height:205px}
+.pgv .pcrit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pgv .old{animation:pout 1.6s ease-in forwards}.pgv .old.wob{animation:pwob 1.4s ease-in-out,pout .4s 1.4s ease-in forwards}
+.pgv .new{opacity:0;animation:pin .6s 1.5s ease-out forwards}
+@keyframes pwob{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
+@keyframes pout{to{opacity:0;transform:scale(.8)}}
+@keyframes pin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.pgrow h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:8px 0 4px}.pgrow p{margin:0 0 14px;max-width:52ch;color:light-dark(#6d5a52,#c2b2ad)}
+@media (prefers-reduced-motion:reduce){.pgv .old{opacity:0;animation:none}.pgv .new{opacity:1;animation:none}.ppet .pbod,.ppet .pact{animation:none!important}}
+/* the pet corner in the kiosk */
+.pcorner{margin-top:18px}
+.pcorner h4{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-size:16px}.pcorner h4 small{font-weight:600;font-size:13px;opacity:.75}
+.slist .srow.owned .sbt button{opacity:.7}
+.pico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fde7d6}
+.pico svg{width:30px;height:30px}

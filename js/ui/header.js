@@ -1,0 +1,33 @@
+// ui/header.js: The sticky header: the metrics (paint), the game tabs (tabs) and the list of games (MODES).
+
+// ---------- header ----------
+const SIC={fl:'<path d="M12 21.2c-3.9 0-6.6-2.6-6.6-6.3 0-3.4 2.4-5.1 3.5-8.2 1.6 1.2 2.6 2.8 2.8 4.4 1-.8 1.6-2.1 1.7-3.5 2.6 1.9 5.2 4.8 5.2 7.6 0 3.5-2.7 6-6.6 6z"/>',
+ so:'<path d="M12 3 5 6v5c0 4.6 3 8.3 7 10 4-1.7 7-5.4 7-10V6z"/><path d="m8.8 12.1 2.3 2.3 4.2-4.4"/>',
+ du:'<rect x="4" y="8" width="12.5" height="12.5" rx="2"/><path d="M8 4.5h9.5a2 2 0 0 1 2 2V16"/>',
+ tr:'<path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5.2a3 3 0 0 0 3 4.2M16 6h2.8a3 3 0 0 1-3 4.2M12 13.5v3.5M8.5 20.5h7M9.8 17h4.4"/>'};
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+function paint(){const sol=FAM.filter(o=>status(o.id)==='solid').length;
+ const rn=setupOf('run').n,bv=bests()[rn?String(rn):'s']||0,du=C.filter(due).length;
+ const st=(k,icon,v,lab,full)=>`<div class="stat ${k}" role="listitem" title="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
+ $('#stats').innerHTML=st('fl',`<svg viewBox="0 0 24 24">${SIC.fl}</svg>`,S.streak+' d','Streak',`Streak: ${pl(S.streak,'day')}`)+
+  chStat()+
+  st('so',`<svg viewBox="0 0 24 24">${SIC.so}</svg>`,sol+'/'+FAM.length,'Solid',`${sol} of ${FAM.length} families solid`)+
+  st('du',`<svg viewBox="0 0 24 24">${SIC.du}</svg>`,du,'Due',`${pl(du,'word')} due`)+
+  st('tr',`<svg viewBox="0 0 24 24">${SIC.tr}</svg>`,bv,'Best run',`Best ${rn?sizeName(rn).toLowerCase():'surprise-size'} run: ${bv} points`);
+ paintMini()}
+
+// ---------- the games ----------
+const COLN=()=>['Garden','Garden'];
+const MODES=()=>[['cards','Study Hall','Study'],['run','Run','Run'],['bet','The Casino','Casino'],['mkt',UIX.market,UIX.marketShort],hasPet()&&['pet','Pocket pet','Pet'],hasWit()&&['wit','The witness','Witness'],['col',...COLN()],['shop',UIX.kiosk,UIX.kioskShort]].filter(Boolean);
+const GIC={cards:'<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
+ get run(){return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`},
+ bet:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
+ mkt:'<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
+ pet:'<path d="M12 5.5c-4.4 0-7.4 3.6-7.4 7.8 0 3.9 3.1 6.2 7.4 6.2s7.4-2.3 7.4-6.2c0-4.2-3-7.8-7.4-7.8z"/><path d="M7.6 7.4 6.2 3.2l4 2.6M16.4 7.4l1.4-4.2-4 2.6"/><circle cx="9.6" cy="12.4" r="1" fill="currentColor"/><circle cx="14.4" cy="12.4" r="1" fill="currentColor"/><path d="M10.6 15.2c.9.7 1.9.7 2.8 0"/>',
+ wit:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
+ garden:'<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
+ creatures:'<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>',
+ shop:'<path d="M4 20V10h16v10"/><path d="M3 10l2-5.5h14L21 10"/><path d="M3 10c0 1.4 1.3 2.3 2.6 2.3S8.3 11.4 8.3 10c0 1.4 1.3 2.3 2.6 2.3s2.6-.9 2.6-2.3c0 1.4 1.3 2.3 2.6 2.3S19 11.4 19 10"/><path d="M10 20v-4.5h4V20"/>'};
+let mode='cards';
+function tabs(){$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
+ return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('')}

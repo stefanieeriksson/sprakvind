@@ -28,18 +28,42 @@ Nature & weather, Travel & transport, Time & calendar, Countries.
 
 ## What's in this repo
 
+Plain files, no build step. **[ARCHITECTURE.md](ARCHITECTURE.md) is the map**: one line
+per file, how the page loads, and recipes for common changes.
+
 | Path | What |
 |---|---|
-| `index.html` | The whole game, exactly as published. **The source of truth.** |
-| `languages/*.json` | Readable exports of each language, regenerated on every change |
-| `tools/export_languages.py` | Regenerates `languages/` from `index.html` |
-| `tools/check.js` | Runs the game's own language-file checker: `node tools/check.js index.html` |
+| `index.html` | The page shell: header, game box, dialogs. Loads everything else |
+| `languages/*.json` | One file per language: words, shops, pet and witness lines. **Edit these** |
+| `js/` | The game's code: `core/` (engine), `games/` (one file per game), `ui/`, `app/` |
+| `css/` | Styles, one file per area, loaded in numbered order |
+| `tools/check.js` | Validates every language file: `node tools/check.js` |
+| `tools/serve.sh` | Serves the game locally |
+| `tests/smoke.py` | Plays every game in every language in a headless browser |
 | `docs/shops-schema.md` | Format of the shop and service content in a language file |
+| `ARCHITECTURE.md` | The map of the code |
 | `WORKFLOW.md` | How we work: when to commit to `main`, when to use a PR |
 | `CLAUDE.md` | Notes for any Claude working on the project |
 
 ## Running it locally
 
-Open `index.html` in a browser. Everything works except the features that need
+```
+tools/serve.sh          # then open http://localhost:8000
+```
+
+The page loads its own files, so it needs a local web server (opening `index.html`
+straight from disk won't work). Everything works except the features that need
 Claude (Claude's voice as a fallback, and progress saved to your account);
 progress is then kept in the browser only.
+
+## Testing
+
+```
+node tools/check.js              # language files are valid (1 s)
+python3 tests/smoke.py --quick   # Spanish, every game once (~20 s)
+python3 tests/smoke.py           # every game, every language (~100 s)
+```
+
+The smoke test needs Python Playwright with Chromium (`pip install playwright`,
+`playwright install chromium`). For the load-order check it runs too:
+`npm install --no-save acorn`.

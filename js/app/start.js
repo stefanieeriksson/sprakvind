@@ -1,0 +1,9 @@
+// app/start.js: Start: load saved progress, apply the language, first paint, then the account's saved state.
+
+loadLocalPacks();
+try{const l=localStorage.getItem(LS);if(l)load(l)}catch(e){}
+applyLang();
+tabs();paint();start();voiceNote();
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
+ udb=db;uid=id;store=db.collection('data/users/'+id).doc('palabritas');const snap=await store.get();const d=snap&&(snap.data?snap.data():snap);
+ if(d&&d.state){const was=S.lang;let st=null;try{st=JSON.parse(d.state)}catch(e){}for(const k of Object.keys((st&&st.customs)||{}))S.customs[k]=st.customs[k];await fetchPacks();load(d.state);if(S.lang!==was||!PACK||PACK!==packOf(S.lang))applyLang();else langUI();tabs();paint();if(!inProg&&!parked)start()}}catch(e){}})();

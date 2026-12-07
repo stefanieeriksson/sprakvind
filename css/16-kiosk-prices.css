@@ -1,0 +1,10 @@
+/* 16-kiosk-prices.css: El kiosco price list. */
+/* ---------- El kiosco: a corner kiosk's price list ---------- */
+.stage[data-look=kiosk]{background:light-dark(#eaf3ec,#122019);border-color:light-dark(#d1e4d6,#24402f)}
+.kiosk{position:relative;margin-top:22px}
+.awning{position:absolute;left:-8px;right:-8px;top:-20px;height:36px;z-index:1;border-radius:10px 10px 0 0;background:repeating-linear-gradient(90deg,#2e7d4f 0 28px,#fff3dd 28px 56px);-webkit-mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 14.0px 23px,#000 13px,transparent 13.5px) 0 0/28px 100%;mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 14.0px 23px,#000 13px,transparent 13.5px) 0 0/28px 100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.kiosk .sheet{padding-top:34px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.1),0 14px 26px -14px rgba(0,0,0,.45)}
+.kiosk .sheet h3{font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;color:#2e7d4f}
+.kiosk .ssig{font-style:italic;color:#2e7d4f;font-weight:700}
+.stage[data-look=kiosk] .parked{background:#fff3a6;color:#2a2410;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.stage[data-look=kiosk] .parked button{background:#2a2410;color:#fff3a6;border-color:#2a2410}
