@@ -8,6 +8,7 @@ Run it before every publish:
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
+- the load-order check (tests/load_order.js) passes, if acorn is installed;
 - no page errors and no console errors (blocked web fonts are ignored);
 - every card id in tests/card_ids/<lang>.txt still exists in the same order
   (saved progress depends on them; new ids may only be appended);
@@ -223,6 +224,10 @@ def main():
     print(chk.stdout.strip())
     if chk.returncode != 0 or 'ok' not in chk.stdout or re.search(r'^\w+ \[', chk.stdout, re.M):
         fails.append('tools/check.js reported problems:\n' + chk.stdout + chk.stderr)
+    lo = subprocess.run(['node', os.path.join(ROOT, 'tests', 'load_order.js'), a.dir], capture_output=True, text=True)
+    print(lo.stdout.strip())
+    if lo.returncode != 0:
+        fails.append('tests/load_order.js reported problems:\n' + lo.stdout + lo.stderr)
 
     from playwright.sync_api import sync_playwright
     tmp, split = prepare(a.dir)
