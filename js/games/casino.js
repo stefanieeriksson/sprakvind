@@ -1,0 +1,105 @@
+// games/casino.js: The Casino: bets with chips, the hot table and double or nothing, the payout slip, slot-machine reels.
+
+// The Casino: the stage becomes a card table, families are cards dealt on it, sizes are poker chips
+SUI.bet=(cfg,D)=>{const pips=ex=>`<span class="pips" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=ex?'on':''}"></i>`).join('')}</span>`;
+ const tile=(v,cls,inner,lab)=>`<button class="tt ${cls}" data-v="${esc(v)}" aria-pressed="${v===cfg.t}"${lab?` aria-label="${lab}"`:''}>${inner}</button>`;
+ const tiles=[tile('','smart',`<span class="tn"><span aria-hidden="true">✦</span> Smart mix</span><span class="tx2"><span class="tm"><span>Weakest, most common words first</span></span><span class="tm"><em>${dueAll()} due</em></span></span>`,`Smart mix: weakest, most common words first, ${dueAll()} due`),
+  tile('*','surp',`<span class="back" aria-hidden="true"></span><span class="q" aria-hidden="true">?</span><span class="tn">Surprise me</span>`,'Surprise me: a random family')]
+  .concat(D.map(d=>tile(d.id,'st-'+d.st,`<span class="tn">${esc(d.name)}${lvB(d.lv)}</span><span class="tx2"><span class="tst"><i class="sdot ${d.st}" aria-hidden="true"></i><span><em>${STN[d.st]}</em> · ${d.due} due</span></span><span class="tex">${pips(d.ex)}<span>${COMMON[d.ex]} words</span></span></span>`,`${esc(d.name)}: ${STN[d.st]}, ${d.due} due, ${COMMON[d.ex].toLowerCase()} words`)));
+ return {html:`<div class="th"><div><h3>The Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
+ <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
+ <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v,l],i)=>`<button class="pchip" data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v||'?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
+ ${hideCtl('bet')}<div class="tfoot"><button class="deal" id="sgo"></button><p id="sinfo"></p></div>`,
+ upd:cfg=>{$('#sgo').textContent=cfg.n?`Deal ${cfg.n} questions`:'Deal a surprise round';let t;
+  if(cfg.t==='')t='Smart mix starts with your weakest words from the families you’ll use most.';else if(cfg.t==='*')t='A random family, spun on the reels when the round starts.';
+  else{const d=C.filter(c=>c.o===cfg.t&&due(c)).length;t=`${pl(tcount(cfg.t),'word')} in ${esc(oName(cfg.t))}, ${d} due.`+(repeats(cfg)?' Some come back to fill the round.':'')}
+  if(!cfg.n)t+=' The round has 7 to 20 questions; the reels decide.';$('#sinfo').innerHTML=t}}};
+
+// ---------- The Casino ----------
+// A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
+// them back doubled, a loss gets raked away. Three right in a row heats the table up and offers double or nothing.
+let bs=null;
+const BETL=['Hunch','Fairly sure','Certain'];
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.5c.4 3.3 2.7 5 4.3 7.2A8 8 0 0 1 19 13.4 7 7 0 0 1 5 13.6c0-2.9 1.4-4.9 3-6.3.1 2 1 3.3 2.3 3.9-.3-3.6 1.1-6.9 2.9-9.7z"/><path d="M12 22a3.9 3.9 0 0 1-3.9-4c0-2 1.3-3.2 2.4-4.4.3 1.3 1 2 1.9 2.4.6-1.1.6-2.4.4-3.6 1.8 1.4 3.1 3.2 3.1 5.6A3.9 3.9 0 0 1 12 22z" fill="#fff5fa"/></svg>';
+function hotLook(s){if(s&&s.hot)stageEl.dataset.hot='1';else delete stageEl.dataset.hot}
+function clink(n,delay){if(!sound)return;try{ac=ac||new AudioContext();const t0=ac.currentTime+(delay||0)/1000;
+ for(let i=0;i<Math.min(n,6);i++){const t=t0+i*.07;[2700,4100].forEach((f,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f*(1+Math.random()*.05);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(j?.02:.045,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.12)})}}catch(e){}}
+function chipsTo(stack,n,from,cls,delay){if(!stack)return;const rm=RM();delay=delay||0;
+ for(let i=0;i<n;i++){const k=stack.children.length,ch=document.createElement('i');ch.className='pch '+cls;ch.style.bottom=(k*6)+'px';ch.style.left=((k%2?2:-1)+(k%3))+'px';stack.appendChild(ch);
+  if(from&&!rm){const r=ch.getBoundingClientRect(),dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2;
+   ch.style.transform=`translate(${dx}px,${dy}px)`;ch.style.opacity='0';const d=delay+i*70;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{ch.style.transition=`transform .5s cubic-bezier(.2,.8,.25,1) ${d}ms,opacity .15s ${d}ms`;ch.style.transform='';ch.style.opacity='1'}))}}
+ clink(n,rm?0:delay+380)}
+function countTo(v){const el=$('#balv');if(!el)return;const a=+el.textContent||0;if(RM()||a===v){el.textContent=v;return}
+ const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(a+(v-a)*k);if(k<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function potWin(stake){const pot=$('#pot');if(!pot)return;const st=stageEl.getBoundingClientRect(),rm=RM();
+ chipsTo($('#pwin'),stake,rm?null:{left:st.left+st.width*.6,top:st.top-20,width:0,height:0},'house',150);
+ const go=()=>{const bal=$('#bal');if(!bal||!pot.isConnected)return;const b=bal.getBoundingClientRect();
+  pot.querySelectorAll('.pch').forEach((ch,i)=>{const r=ch.getBoundingClientRect();ch.style.transition=`transform .55s cubic-bezier(.5,0,.3,1) ${i*35}ms,opacity .25s ${400+i*35}ms`;
+   ch.style.transform=`translate(${b.left+20-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px) scale(.6)`;ch.style.opacity='0'});
+  setTimeout(()=>countTo(balVal()),450)};
+ if(rm){countTo(balVal());return}setTimeout(go,1150)}
+function potLose(){const pot=$('#pot');if(!pot)return;countTo(balVal());if(RM()){pot.querySelectorAll('.pch').forEach(x=>x.remove());return}
+ const rk=$('#rake');rk.classList.add('go');
+ pot.querySelectorAll('.pch').forEach((ch,i)=>{ch.style.transition=`transform .5s cubic-bezier(.4,0,.6,1) ${260+i*25}ms,opacity .3s ${430+i*25}ms`;ch.style.transform=`translate(${-150-i*4}px,${-50-i*3}px) rotate(-25deg)`;ch.style.opacity='0'})}
+const casHead=s=>`<div class="chd">${progHTML(s,s.replay?RPLAB:setLabel(s))}<div class="bal" id="bal">${balHTML()}</div></div>`;
+function betGo(s){bs=s;s.blog=[];s.bstart=S.chips;s.streak=0;s.hot=false;s.wn=0;s.cg=0;s.pg=0;s.cap0=cas().won;inProg='bet';betNext()}
+function betNext(){const st=$('#stage'),s=bs;if(s.i>=s.n)return betEnd();if(!s.replay&&needPick()){openPick(()=>betNext());return}const base=s.q[s.i],c=ask(base,s.dirs&&s.dirs[s.i]);look('table');hotLook(s);
+ const fc=forCharity(),lim=()=>s.replay||forCharity()?Infinity:S.chips;
+ let note=s.replay?'Practice: bet for fun, no chips move.':'';if(!s.replay&&!fc&&S.chips<1){S.chips=1;s.bstart--;note='Out of chips: the house spots you one.';paint()}
+ const flw=wordLv(c)==='solid',canDbl=s.hot&&!flw&&lim()>=2;
+ st.innerHTML=casHead(s)+head(c)+
+  (s.hot?`<div class="dbl${canDbl?'':' no'}${flw?' flw':''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw?'Already in flower: no doubling on this one. Win it and the table stays hot.':canDbl?'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.':'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl?'<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>':''}</div>`:'')+
+  `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note||'Bet before the options show.'}</span></div>
+  <div class="bchips" role="group" aria-label="Your bet">${[1,2,3].map(b=>`<button class="bchip" data-b="${b}" ${b>lim()?'disabled':''} aria-label="Bet ${pl(b,'chip')}: ${BETL[b-1]}"><span class="disc c${b-1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b-1]} · wins +${WINS[b]}</span></button>`).join('')}</div>
+  <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
+ let bet=0,mult=1;
+ options(c,ok=>{if(s.replay){s.rr.push({c:base,ok});beep(ok);scored(s,ok);ok?potWin(WINS[bet]*mult):potLose();
+   fill(res(ok?'good':'bad',ok?'Correct · practice, no chips':'Not quite · practice, nothing lost',ok?exp2(c):theAns(c),'Replay'),rlBtn(base)+B('nx','Next',1));rlBind(s,base,c.dir);$('#nx').onclick=()=>{s.i++;betNext()};return}
+  const stake=bet*mult,pay=casPay(ok,bet,mult),win=pay.win||0;s.wn+=(pay.w||0)-(ok||pay.fromPot?0:stake);s.cg+=pay.cg||0;s.pg+=pay.pend||0;s.blog.push({c,bet,mult,ok,win});record(c,ok);scored(s,ok);
+  if(ok){s.streak++;if(s.streak>=3&&!s.hot){s.hot=true;toast('Hot table! '+s.streak+' in a row')}}
+  else{if(s.hot)toast('The table cools down');s.streak=0;s.hot=false}
+  hotLook(s);ok?potWin(win):potLose();
+  const chn=charOf(cas().ch),hd=ok?(chn&&!pay.w&&!pay.pend?`Correct · +${win} for ${chn.n}`:pay.pend?`Correct · +${pay.w} for you, +${pay.pend} past today’s cap`:`Correct · the table pays +${win}`)
+   :pay.fromPot?(pay.lost?`Not quite · ${pay.lost} out of today’s pot for ${chn.n}`:`Not quite · the pot is empty, nothing lost`):`Not quite · the house takes ${stake}`;
+  fill(res(ok?'good':'bad',hd,ok?exp2(c):theAns(c),mult>1?'Double or nothing':''),rlBtn(base)+B('nx','Next',1));rlBind(s,base,c.dir);$('#nx').onclick=()=>{s.i++;betNext()};
+  paint();save();if(needPick())setTimeout(()=>{if(needPick())openPick()},ok&&!RM()?1900:300)},null,true);
+ if(s.replay)kitCtx=null;else kit(c,'bet',null,true);
+ fbSlot(res('bad','Not quite · the house takes 6',theAns(c),s.hot?'Double or nothing':''),'',RLGHOST+B('x','Next',1));
+ const chips=st.querySelector('.bchips'),dbl=$('#dbl');
+ const upd=()=>{chips.dataset.mult=mult;chips.querySelectorAll('.bchip').forEach(x=>x.disabled=!!bet||+x.dataset.b*mult>lim())};
+ if(dbl)dbl.onclick=()=>{if(bet)return;mult=mult===1?2:1;dbl.setAttribute('aria-pressed',mult===2);dbl.textContent=mult===2?'Doubled ×2':'Double it';$('#potl').textContent=mult===2?'Your bet ×2':'Your bet';upd()};
+ chips.onclick=e=>{const b=e.target.closest('.bchip');const v=b?+b.dataset.b:0;if(!v||bet||v*mult>lim())return;bet=v;chips.dataset.bet=v*mult;
+  b.classList.add('on');b.setAttribute('aria-pressed','true');upd();if(dbl)dbl.disabled=true;
+  if(s.hot&&canDbl&&mult===1){s.hot=false;s.streak=0;hotLook(s);toast('No double: the table cools down')}
+  if(!s.replay&&!forCharity())$('#balv').textContent=S.chips-v*mult;chipsTo($('#pst'),v*mult,b.querySelector('.disc').getBoundingClientRect(),'c'+(v-1));
+  st.querySelectorAll('.slot.hid').forEach(x=>x.classList.remove('hid'))}}
+function betEnd(){if(bs&&bs.replay)return rlEnd(bs);inProg=null;stageEl.style.minHeight='';look('table');const s=bs,st=$('#stage'),blog=s.blog;s.hot=false;hotLook(s);
+ const bonus=perkOn('gente')?1:0;if(bonus){S.chips+=bonus;paint();save()}
+ const net=S.chips-s.bstart,wins=blog.filter(x=>x.ok).map(x=>x.win||0),big=wins.length?Math.max(...wins):0,cc=cas(),chn=charOf(cc.ch);
+ const cgot=(s.cg||0)+(chn?(s.pg||0):0),sg=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
+ const charBlock=chn&&(cgot||blog.length)?`<div class="schar" style="--cc:${chn.c}" role="group" aria-label="${esc(chn.n)}: ${sg(cgot)} chips this round, ${cc.pot} today">${chIcon(chn)}<span class="scn">${esc(chn.n)}</span><span class="scr"><b${cgot<0?' class="neg"':''}>${sg(cgot)}</b><small>this round</small></span><span class="sct">Today: <b>${pl(cc.pot,'chip')}</b> · ${equiv(chn,cc.pot)}</span>${s.pg&&s.cap0<CAP?`<p class="scp">You hit today’s ${CAP}-chip cap this round: your own chips got the part up to the cap, the rest went to ${esc(chn.n)}.</p>`:cgot<0?`<p class="scp">Misses came out of today’s pot, not your own chips.</p>`:!cgot?`<p class="scp">Nothing changed in the pot this round.</p>`:''}</div>`:'';
+ const bad=blog.filter(x=>!x.ok&&(x.bet===3||x.mult>1)),slp=blog.filter(x=>x.ok&&x.bet===1&&x.mult===1);
+ const tally=a=>{const m=new Map();a.forEach(x=>m.set(x.c.es,(m.get(x.c.es)||0)+1));return [...m].map(([w,k])=>`<li><span lang="${LANG.code}">${esc(w)}</span>${k>1?`<b>×${k}</b>`:''}</li>`).join('')};
+ const d=new Date(),when=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ st.innerHTML=`<div class="slipw"><div class="slip" role="group" aria-label="Payout slip">
+ <div class="sh"><b>Payout slip</b><span>Back room, mesa 3 · ${when}</span></div>
+ <dl class="srw"><div><dt>Round</dt><dd>${setLabel(s)}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.n} · ${pct(s)}%</dd></div><div><dt>Chips in</dt><dd>${s.bstart}</dd></div><div><dt>Chips out</dt><dd>${S.chips}</dd></div><div><dt>Biggest win</dt><dd>${big?'+'+big:'–'}</dd></div>${bonus?'<div><dt>People bonus</dt><dd>+1</dd></div>':''}<div><dt>Today’s winnings</dt><dd>${cc.won} / ${CAP}</dd></div></dl>
+ ${charBlock}
+ <div class="snet ${net>=0?'up':'down'}"><span>${charBlock?'Your own chips':'Net'}</span><b>${net>0?'+':net<0?'−':''}${Math.abs(net)}</b></div>
+ <div class="sx"><h4>Bad beats</h4>${bad.length?`<p>Bet big and missed. Words to revisit:</p><ul>${tally(bad)}</ul>`:'<p>None. Every big bet you made, you could back up.</p>'}</div>
+ <div class="sx"><h4>Sleepers</h4>${slp.length?`<p>Bet 1 and got it right. You know more than you think:</p><ul>${tally(slp)}</ul>`:'<p>None this round. Your small bets were small for a reason.</p>'}</div>
+ <p class="sfoot">${chn?`Playing for ${esc(chn.n)} until midnight. ${NOREAL}`:'La casa le da las gracias. Chips have no cash value. Right answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to '+CAP+' chips a day.'}</p></div></div>`+rlListHTML()+endBtns(s,rlOffer());
+ bindEnd(s);rlBindGo()}
+function slotReveal(s,then){const reels=[];
+ if(s.st)reels.push({lab:'Family',items:FAM.map(o=>o.en),fin:fam(s.t).en});
+ if(s.sn)reels.push({lab:'Questions',items:Array.from({length:14},(_,i)=>String(7+i)),fin:String(s.n)});
+ if(!reels.length)return then();
+ const H=54,strips=reels.map(r=>{const a=[];for(let i=0;i<16;i++)a.push(r.items[Math.floor(Math.random()*r.items.length)]);a.push(r.fin);return a});
+ look('table');$('#stage').innerHTML=`<div class="slots"><p class="slh">Spinning for your surprise…</p><div class="reels">${reels.map((r,i)=>`<div class="reel"><span class="rlab">${r.lab}</span><div class="rwin"><div class="rstrip" id="rs${i}">${strips[i].map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></div>`).join('')}</div><p class="vh" role="status">Surprise: ${reels.map(r=>r.lab+' '+esc(r.fin)).join(', ')}</p></div>`;
+ const rm=RM();reels.forEach((r,i)=>{const el=$('#rs'+i),y=-(strips[i].length-1)*H;if(rm){el.style.transform=`translateY(${y}px)`;return}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition=`transform ${1.3+i*.5}s cubic-bezier(.12,.82,.22,1)`;el.style.transform=`translateY(${y}px)`}))});
+ if(sound&&!rm)reels.forEach((r,i)=>clink(2,1250+i*500));
+ setTimeout(then,rm?1100:2300+(reels.length-1)*500)}

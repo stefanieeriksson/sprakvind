@@ -1,0 +1,43 @@
+/* 11-kiosk.css: El kiosco: the requisition sheet. */
+.stage[data-look=kiosk]{background:light-dark(#e8efee,#10201f);border-color:light-dark(#d3dfdf,#1f363b)}
+.clipb{position:relative;margin-top:12px;padding:12px;border-radius:14px;background:light-dark(#b98a55,#8a6438);box-shadow:0 2px 0 rgba(0,0,0,.18),0 14px 26px -14px rgba(0,0,0,.55)}
+.clipb::before{content:"";position:absolute;left:50%;top:-11px;width:110px;height:26px;transform:translateX(-50%);border-radius:8px 8px 5px 5px;background:linear-gradient(#eef1f2,#a3adb2);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.12);z-index:1}
+.sheet{container-type:inline-size;border-radius:4px;background:#fffdf7;color:#1f2b2c;padding:24px 20px 16px}
+.shd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px solid #1f2b2c}
+.sheet h3{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.02em}
+.sform{margin:4px 0 0;font-size:13px;font-weight:700;color:#6a6152}
+.sheet .lede{margin:12px 0 14px;font-size:15px;color:#4d5658}
+.wallet{flex:none;display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 12px;padding:10px 14px 10px 12px;border-radius:14px}
+.wallet .mini{grid-row:1/3;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle,#F25CAB 0 44%,transparent 46%),repeating-conic-gradient(#fff 0 22deg,#F25CAB 22deg 60deg);box-shadow:0 3px 0 #7d0f4b,0 6px 0 #3A4CA6,0 9px 0 #202a63}
+.wallet b{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.wallet span{font-size:13px}
+.wallet button{grid-column:1/-1;margin-top:8px;min-height:36px;padding:4px 10px;font-size:13px;font-weight:700;border-style:dashed;background:transparent}
+.sheet .wallet{background:#f4efe2;box-shadow:inset 0 0 0 1px #e1d8c4}
+.sheet .wallet span{color:#6a6152}.sheet .wallet b{color:#1f2b2c}
+.sheet .wallet button{color:#1f2b2c;border-color:#b9ae98}
+.shead,.srow{display:grid;grid-template-columns:44px minmax(110px,.9fr) minmax(0,1.6fr) 70px 58px 118px;align-items:center;gap:6px 14px}
+.shead{padding:0 4px 6px;font-size:12.5px;font-weight:700;color:#6a6152;border-bottom:1px solid #cfd9e3}
+.shead .c-n{text-align:center;white-space:nowrap}
+.slist{list-style:none;margin:0;padding:0}
+.srow{padding:12px 4px;border-bottom:1px solid #d6e1ec}
+.srow:last-child{border-bottom:2px solid #1f2b2c}
+.sic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.snm b{display:block;font-size:15.5px;font-weight:800;line-height:1.2}.snm small{display:block;margin-top:2px;font-size:12.5px;color:#6a6152;line-height:1.3}
+.sds{font-size:14px;line-height:1.42;color:#3f4a4c}
+.shv{justify-self:center;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;font-variant-numeric:tabular-nums}
+.shv b{font-weight:800;color:#9aa1a0}
+.shv.has{border:2px solid #1d3c8f;transform:rotate(-6deg)}.shv.has b{color:#1d3c8f}
+.spr{justify-self:center;display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 7px;border-radius:4px;background:#fff3c4;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.spr i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#F25CAB 0 42%,#fff 43% 50%,transparent 51%),repeating-conic-gradient(#fff 0 22deg,#C81F7A 22deg 60deg);box-shadow:0 1.5px 0 #7d0f4b}
+.sbt{justify-self:end}
+.sbt button{min-width:108px;min-height:40px;padding:4px 12px;border-radius:10px;font-weight:800;font-size:14px;background:#1f2b2c;border-color:#1f2b2c;color:#fffdf7}
+.sbt button:hover:not(:disabled){background:#0f5e63;border-color:#0f5e63}
+.sbt button:disabled{background:transparent;border:1.5px dashed #b9ae98;color:#7a7264;font-weight:700;cursor:not-allowed}
+.sheet button:focus-visible{outline-color:#c8352b}
+.sfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-top:12px}
+.sfoot p{margin:0;font-size:13.5px;color:#6a6152}
+.ssig span{display:inline-block;min-width:150px;padding:0 4px 1px;border-bottom:1px solid #6a6152;font-style:italic;color:#1d3c8f;font-weight:700}
+.stage[data-look=kiosk] .parked{background:#fff3a6;color:#2a2410;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.stage[data-look=kiosk] .parked button{background:#2a2410;color:#fff3a6;border-color:#2a2410}
+/* narrower sheets: what it does moves under the name */
+@container (max-width:640px){.shead,.srow{grid-template-columns:44px minmax(0,1fr) 70px 56px 112px}.shead .c-ds{display:none}.srow .sds{grid-column:2/3;grid-row:2;font-size:13.5px}.srow .sic{grid-row:1/3;align-self:start}.srow .shv,.srow .spr,.srow .sbt{grid-row:1/3}}
+@container (max-width:430px){.shead{display:none}.srow{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"ic nm nm" "ds ds ds" "hv pr bt";gap:8px 12px}.srow .sic{grid-area:ic;grid-row:auto}.srow .snm{grid-area:nm}.srow .sds{grid-area:ds;grid-column:auto;grid-row:auto}.srow .shv{grid-area:hv;grid-row:auto;justify-self:start}.srow .spr{grid-area:pr;grid-row:auto;justify-self:start}.srow .sbt{grid-area:bt;grid-row:auto}}
