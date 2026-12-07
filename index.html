@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -29,9 +29,10 @@
 <link rel="stylesheet" href="css/20-pet-room.css">
 <link rel="stylesheet" href="css/21-witness-sketch.css">
 <link rel="stylesheet" href="css/22-romaji.css">
-<style>.booting{margin:24px 4px;color:var(--mute)}</style>
+<style>html.booting body{visibility:hidden}#bootmsg{visibility:visible;position:fixed;top:96px;left:0;right:0;text-align:center;margin:0;color:var(--mute);font:600 16px/1.4 Manrope,system-ui,sans-serif}</style>
 </head>
 <body>
+<p id="bootmsg" role="status">Loading words…</p>
 <header class="top" id="top">
   <div class="hrow">
     <div class="hl">

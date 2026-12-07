@@ -36,8 +36,10 @@
       "app/start.js",
       "core/keyboard.js"
   ];
-  const stage = document.getElementById('stage');
-  stage.innerHTML = '<p class="booting">Loading words…</p>';
+  // The page stays hidden (html.booting) until every script has run, so nothing
+  // jumps while the header and the game fill in; only the small note below shows.
+  const note = document.getElementById('bootmsg');
+  const ready = () => { document.documentElement.classList.remove('booting'); if (note) note.remove(); };
   const get = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ': ' + r.status); return r.json(); });
   get('languages/index.json')
     .then(codes => Promise.all(codes.map(c => get('languages/' + c + '.json'))).then(packs => {
@@ -45,15 +47,15 @@
     }))
     .then(L => {
       window.PAL_LANGS = L;
-      stage.innerHTML = '';
-      for (const f of SCRIPTS) {
+      SCRIPTS.forEach((f, i) => {
         const s = document.createElement('script');
         s.src = 'js/' + f; s.async = false;
+        if (i === SCRIPTS.length - 1) { s.onload = ready; s.onerror = ready; }
         document.body.appendChild(s);
-      }
+      });
     })
     .catch(e => {
-      stage.innerHTML = '<p class="booting">The word lists could not be loaded. Reload the page to try again.</p>';
+      if (note) note.textContent = 'The word lists could not be loaded. Reload the page to try again.';
       setTimeout(() => { throw e; });
     });
 })();
