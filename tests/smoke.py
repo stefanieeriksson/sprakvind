@@ -219,8 +219,7 @@ def main():
     fails = []
 
     # 1. the language checker
-    target = a.dir if os.path.isdir(os.path.join(a.dir, 'js')) else os.path.join(a.dir, 'index.html')
-    chk = subprocess.run(['node', os.path.join(ROOT, 'tools', 'check.js'), target], capture_output=True, text=True)
+    chk = subprocess.run(['node', os.path.join(ROOT, 'tools', 'check.js'), a.dir], capture_output=True, text=True)
     print(chk.stdout.strip())
     if chk.returncode != 0 or 'ok' not in chk.stdout or re.search(r'^\w+ \[', chk.stdout, re.M):
         fails.append('tools/check.js reported problems:\n' + chk.stdout + chk.stderr)
@@ -238,6 +237,8 @@ def main():
             ctx.add_init_script(FAKE_VOICES)
             if split:
                 ctx.add_init_script(HOOK_GLOBAL)
+            # web fonts can't load in a sandbox: fail them at once, the same way every run
+            ctx.route(re.compile(r'https://fonts\.(googleapis|gstatic)\.com/.*'), lambda route: route.abort())
             pg = ctx.new_page()
             r = Run(pg)
             def on_console(m):
