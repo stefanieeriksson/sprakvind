@@ -1,0 +1,171 @@
+# How Palabritas is built
+
+A one-page map. If you are about to change something, find it here first.
+
+Plain files, no build step, no framework. The page loads the language files, then
+31 small scripts in a fixed order. Every script's top-level names are shared, so a
+function in one file can call a function in another.
+
+## The map
+
+```
+index.html              The page shell: header, the game box (#stage), dialogs, settings drawer markup.
+                        Links the 22 style files and loads js/boot.js. No game code in here.
+languages/
+  index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja"].
+  es.json de.json ...   One language each: words, groups, shops, pet and witness lines. THE SOURCE.
+js/
+  boot.js               Loads languages/*.json into window.PAL_LANGS, then the scripts below, in order.
+  core/                 The engine: data, state, rules, saving. No game-specific screens.
+    languages.js        A language file turned into cards (buildLang): C, FAM, SHOPS, PACK, LANG, UIX; checkPack.
+    state.js            The saved state S, word boxes (Leitner), levels, record() after every answer.
+    questions.js        Asking a word one way or the other, wrong options, speaking, la pista, el diccionario.
+    boosts.js           Boosts (ITEMS, prices) and the boost row under a question.
+    sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
+    replay.js           The replay list in the Casino and Run.
+    navigation.js       Moving between games: switchTo, "Leave this set?", start().
+    japanese.js         Kana <-> romaji, romaji under Japanese text, romaji typing.
+    economy.js          Chips: Casino payouts, the daily cap (CAP), playing for charity.
+    audio.js            Speech: the browser's voice, else Claude's voice; beeps.
+    save.js             Saving: per-person database + this browser (localStorage "palabritas").
+    keyboard.js         Keyboard shortcuts and the key legend under the game.
+  games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
+    study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
+    casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
+    run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}.
+    market.js           El Mercado ("mkt"): shops with shelves, orders, tips.
+    market-services.js  El Mercado services: booking desk and ticket office (forms).
+    pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
+    pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours.
+    witness.js          The witness ("wit"): statements, the sketch, the three levels.
+    garden.js           The garden ("col"): beds per family, filters, one word up close.
+    kiosk.js            El kiosco ("shop"): boost price list and the pet corner.
+  ui/                   Shared pieces of screen.
+    flags.js            Flags as small SVGs (ticket office).
+    header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES).
+    answers.js          The result box and the four answer tiles.
+    art.js              Drawn plants, creatures, people (seeded by the word).
+    sidebar.js          The overview beside the game.
+    toast.js            The small pop-up message.
+    settings.js         The settings drawer: language picker, language files, switches.
+  app/
+    wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
+    start.js            Start: load progress, apply the language, first paint, then the account's state.
+css/                    22 files, loaded in this order (the order matters: later rules win).
+  01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
+  08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
+  15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
+  20-pet-room  21-witness-sketch  22-romaji
+docs/shops-schema.md    The format of shops and services in a language file.
+tools/
+  check.js              Validates every language file with the game's own checkPack. `node tools/check.js`
+  serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
+tests/
+  smoke.py              Plays every game in every language in a headless browser. Run before publishing.
+  card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
+  load_order.js         Checks that no script uses something from a later script while loading.
+  screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
+```
+
+Every file starts with a one-line comment saying what it holds. To find something:
+`grep -rn "function name\|const name" js`.
+
+## How loading works
+
+1. `index.html` loads `js/boot.js`.
+2. boot.js fetches `languages/index.json`, then each `<code>.json`, and puts them in
+   `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`).
+3. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
+   exactly that order.
+4. `app/start.js` runs last but one (keyboard.js is last) and starts the game.
+
+They are **classic scripts, not modules**. All top-level `const`, `let` and `function`
+names live in one shared space, as if the files were one long script. That means:
+
+- Any function can call any other function, in any file, **when the game is running**.
+- Code that runs **while a file loads** (outside a function) may only use names from
+  **earlier** files in `SCRIPTS`. `node tests/load_order.js` checks this.
+- Names must be unique across all files. The load-order check also catches duplicates.
+- No `import`/`export`, no bundler. Edit a file, reload the page.
+
+Because the page fetches its own files, opening `index.html` straight from disk does not
+work in most browsers: use `tools/serve.sh`.
+
+## How data flows
+
+```
+languages/es.json ─► buildLang() ─► cards C (id, word, translation, group)
+                                    groups FAM, shops SHOPS, PACK (pet, witness lines)
+                            │
+          set-up screen (SUI.<mode>) ─► a set of cards ─► the game asks questions
+                            │
+                     record(card, ok) ─► S (boxes, stats, chips) ─► save()
+                                                                     ├─ localStorage "palabritas"
+                                                                     └─ the person's database doc
+```
+
+- **Card ids** are `group id + word index` (a `_` is added when the group id ends in a
+  digit), e.g. `fruta3`. Saved progress is keyed by them. **Never reorder or remove
+  words**; add new ones at the end of their group.
+- `S` holds everything saved. `S.L[lang]` keeps per-language parts (boxes, stats,
+  set-up choices, high scores); chips, pet and settings are shared.
+- Each game reads its own part of the language file:
+
+| Game | Reads from the language file |
+|---|---|
+| Study Hall, Casino, Run | `groups`, `words` |
+| El Mercado | `shops` (see docs/shops-schema.md), `sizes`, `colours` |
+| Pocket pet | `pet`, `petItems` |
+| The witness | `witness.cases` |
+| Kiosk, boosts | `boosts`, `boostsEn`, `ui` |
+
+## Recipes
+
+**Add words or a word pack.** Edit `languages/<code>.json`: append words to the end of a
+group in `words`, or add a new group to `groups` plus its list in `words`. Then
+`node tools/check.js`, then `python3 tests/smoke.py --update-ids` (it refuses if any
+existing id changed), then the full smoke test.
+
+**Add a language.** Copy a language file to `languages/<code>.json` and translate it.
+Add the code to `languages/index.json`. Run `node tools/check.js`, then
+`python3 tests/smoke.py` (it plays every language in index.json and records the new
+language's card ids on its first run).
+
+**Add a shop or a service.** Add an entry to `shops` in each language file, following
+`docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
+ticket office) in games/market-services.js; their styles are in css/14-market.css.
+
+**Add a game.** Pick a short mode name, e.g. `quiz`.
+1. `js/games/quiz.js`: `SUI.quiz=(cfg,D)=>({html, ...})` for its set-up screen and a
+   `quizGo(cfg)` play loop. Copy the shape of an existing game.
+2. Add it to `SCRIPTS` in js/boot.js, after `core/sets.js` and before `app/wiring.js`.
+3. `ui/header.js`: add it to `MODES` (tab label) and give it an icon in `GIC`.
+4. `core/sets.js`: add it to `SETM` and to the start button in `setup()`;
+   `core/navigation.js`: the "Leave this…?" wording in `askLeave`.
+5. Keys, if any, in `core/keyboard.js`.
+6. Styles in a new `css/23-quiz.css`, linked at the end of the list in index.html.
+7. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
+
+**Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in
+core/economy.js. Boosts and their prices: `ITEMS` in core/boosts.js. Pet items: `PITEMS`
+and `RPP` in games/pet.js. Market tips: `tipRoll` in games/market.js.
+
+**Add a setting.** Markup in the settings drawer in index.html; what it does in
+app/wiring.js (switches) or ui/settings.js (language-related); its value goes in `S`
+so it is saved.
+
+**Change how something looks.** Find the file in css/ by its name; each starts with a
+comment saying what it styles. Later files override earlier ones, so a rule in
+20-pet-room.css beats one in 08-pet.css.
+
+## Tests
+
+| Command | What | Time |
+|---|---|---|
+| `node tools/check.js` | Every language file is valid | 1 s |
+| `node tests/load_order.js` | No script uses a later script while loading (needs `npm install --no-save acorn`) | 1 s |
+| `python3 tests/smoke.py --quick` | Spanish only, every game once | ~20 s |
+| `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above | ~100 s |
+| `python3 tests/screens.py` | Screenshots for comparing before/after a refactor | a few minutes |
+
+The smoke test needs Python Playwright with Chromium.

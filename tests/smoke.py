@@ -27,7 +27,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ['es', 'de', 'fr', 'sv', 'ja']
+LANGS = json.load(open(os.path.join(ROOT, 'languages', 'index.json')))  # every built-in language
 SHOP_IDS = None  # read from the page
 
 FAKE_VOICES = r"""

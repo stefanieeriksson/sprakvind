@@ -1,9 +1,8 @@
-# New shops in Palabritas: data schema for language writers
+# Shops and services in Palabritas: data schema for language writers
 
-Five new places sit next to the old market shops. Each language supplies them in its own file, as
-`/home/claude/palabritas/newshops/<lang>.json` (es, de, fr, sv, ja), in exactly the shape of
-`newshops/es.json` (the complete Spanish example). `newshops/merge.py` folds every such file into the
-built-in language files in `index.html`; a language without a file simply doesn't show the new shops.
+Every shop and service lives in the `shops` array of `languages/<code>.json` (one entry per place).
+`languages/es.json` is the complete example. The shapes below were written for the five newest places,
+but the old market shops use the same format. A language that leaves a place out simply doesn't show it.
 
 | id (use these ids) | kind | cat | what you do |
 |---|---|---|---|
@@ -121,7 +120,6 @@ The form's choices are fixed English chips drawn by the game, so `f` uses these 
 
 ## Checking your file
 
-Run `python3 /home/claude/palabritas/newshops/merge.py` only when coordinating the final merge (it rebuilds index.html from
-`index.pre-shops.html`). To check one file without touching index.html, load it into a copy of the built-in file and run
-the page's `checkPack` (`node newshops/validate.js index.html` runs it on every built-in file; adapt it to load your file into a copy): it validates shelf words, item words, `alt`,
-`words`, sizes, and every `f` value against the form's choices.
+Edit `languages/<code>.json`, then run `node tools/check.js`: it runs the game's own `checkPack` on every
+built-in language file and validates shelf words, item words, `alt`, `words`, sizes, and every `f` value
+against the form's choices. `python3 tests/smoke.py` then serves every shop and service with correct orders.

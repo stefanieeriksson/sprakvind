@@ -8,7 +8,7 @@ anyone can see what changed and why.
 | Place | What it is | Who changes it |
 |---|---|---|
 | **The live page** (Claude artifact) | What people actually play | Published from a Claude chat |
-| **`main` on GitHub** | An exact copy of the live page, plus readable language files and tools | Updated right after every publish |
+| **`main` on GitHub** | An exact copy of the live page's files, plus tests and tools | Updated right after every publish |
 | **Branches / pull requests** | Changes that are *not live yet* or come from someone else | Anyone |
 
 **The one rule: `main` always matches what is live.** If it's on `main`, it's
@@ -17,7 +17,8 @@ published; if it's published, it's on `main`.
 ## Day to day (Stefanie + her Claude chat)
 
 1. Ask for a change in the chat.
-2. Claude edits, tests and publishes the page.
+2. Claude edits, tests (`node tools/check.js`, `python3 tests/smoke.py`) and
+   publishes the page.
 3. Claude commits straight to `main`, with a plain-English message and the
    artifact version, e.g. `Pet items priced 45–260 (artifact 1796674735-7469)`.
 
@@ -40,12 +41,17 @@ on a branch.*
 
 ## What every change must keep true
 
-- `python3 tools/export_languages.py` has been run, so `languages/*.json`
-  matches `index.html`.
-- `node tools/check.js index.html` prints `ok` for every language.
+- `node tools/check.js` prints `ok` for every language.
+- `python3 tests/smoke.py` passes (every game, every language, card ids unchanged).
 - **Never reorder or delete existing words in a language.** Saved progress is
   keyed by each word's position in its group. Add new words at the *end* of a
-  group. (Fixing a typo or translation in place is fine.)
+  group, then run `python3 tests/smoke.py --update-ids`. (Fixing a typo or
+  translation in place is fine.)
+
+## Trying it on your own computer
+
+Run `tools/serve.sh` and open http://localhost:8000. The page loads its own
+files, so double-clicking `index.html` won't work.
 
 ## Milestones
 
@@ -55,5 +61,5 @@ For big moments (a new language, a new game), add a tag like
 ## If something breaks
 
 The artifact keeps its own version history, and every commit on `main` holds a
-full copy of `index.html`. To roll back, take `index.html` from an earlier
-commit and ask Claude to publish it.
+full copy of the game's files. To roll back, check out an earlier commit and ask
+Claude to publish its files (`index.html`, `js/`, `css/`, `languages/`).
