@@ -5,7 +5,7 @@
 const SETM=['cards','bet','run','mkt','pet','wit'];
 const SIZES=[[7,'Small'],[12,'Medium'],[20,'Large'],[0,'Surprise me']];
 // set sizes each mode allows, and its default (the pet and the witness have their own pickers)
-const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10],run:[[7,12,20,0,-1],12]},SIZEDEF=[[7,12,20,0],12];
+const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10],run:[[7,12,20,0,-1],-1]},SIZEDEF=[[7,12,20,0],12];
 const short=o=>o.en;
 const oName=id=>fam(id).en;
 const topics=()=>FAM;
