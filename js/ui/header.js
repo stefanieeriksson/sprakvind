@@ -39,7 +39,7 @@ function noteMode(){if(mode&&S.lm!==mode){S.lm=mode;save()}}
 const TABD=k=>{const ln=LANG.name||'the language';return {pet:`Look after your pet: tell it what to do, in ${ln}`,cards:'Flashcards: flip new words, type the ones you know',
  run:'Arcade run: three lives, combos and power-ups',bet:'Bet chips on how sure you are of each word',mkt:`Work a shift: serve customers who order in ${ln}`,
  wit:`Read a witness statement in ${ln}, then draw the person`,col:'See every word grow from seed to flower',shop:'Spend chips on helpers for tricky words'}[k]||''};
-function tabs(){$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
+function tabs(){document.body.dataset.m=mode||'';$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
  return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode();statsPlace();hdrFitSoon()}
 // phones: the progress trackers leave the header and sit at the top of the Pet page only
 function statsPlace(){const s=$('#stats'),home=$('#top .hl'),st=$('#stage');if(!s||!home)return;let m=$('#mstats');

@@ -64,6 +64,9 @@ def shoot(site, out):
                     pg.goto(url)
                     pg.wait_for_function('window.__ev && document.querySelector("#tabs [data-m]")', timeout=20000)
                     pg.wait_for_timeout(400)
+                    # the welcome screen opens on a first visit (storage is cleared): close it
+                    pg.evaluate("() => { const d = document.querySelector('dialog#welc[open]'); if (d) { window.__ev('S.wel=1;save()'); d.close(); } }")
+                    pg.wait_for_timeout(150)
                     for kind, arg in steps:
                         if kind == 'tab':
                             pg.click(f'#tabs [data-m="{arg}"]')

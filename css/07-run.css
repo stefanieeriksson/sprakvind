@@ -66,9 +66,9 @@
 .stage[data-look^=run-] .endb{justify-content:center;margin-top:20px}
 @media(max-width:560px){.rtrack{height:184px}.rhud{gap:4px 10px;font-size:12.5px;padding:8px 10px 0}.rhud .hv b{font-size:14.5px}.rstop{font-size:12.5px}.pxt i{width:7px;height:7px}.pxt{gap:2px}.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}.rbig b{font-size:44px}.rorn{display:none}}
 /* Run: an 8-bit side-scroller at dusk (overrides the old arcade cabinet). One art pixel = 3 screen pixels. */
-.stage[data-look=run-arc]{--rb1:#1D2B53;--rb2:#131c3d;--rtx:#FFF1E8;--ab:#34427c;--at:#1a2552;--at2:#25336b;--li:#24316a;--off:#2c3a72;--hov:#6b7bc4;--am:#bcc3e3;--ag:#29ADFF;--acc:#FFEC27;--acct:#1D2B53;--accd:#AB5236;
+.stage[data-look=run-arc]{--rb1:var(--p-rn-rb1,#1D2B53);--rb2:var(--p-rn-rb2,#131c3d);--rtx:var(--p-rn-rtx,#FFF1E8);--ab:var(--p-rn-ab,#34427c);--at:var(--p-rn-at,#1a2552);--at2:var(--p-rn-at2,#25336b);--li:var(--p-rn-li,#24316a);--off:var(--p-rn-off,#2c3a72);--hov:var(--p-rn-hov,#6b7bc4);--am:var(--p-rn-am,#bcc3e3);--ag:var(--p-rn-ag,#29ADFF);--acc:var(--p-rn-acc,#FFEC27);--acct:var(--p-rn-acct,#1D2B53);--accd:var(--p-rn-accd,#AB5236);
  background:linear-gradient(180deg,var(--rb1),var(--rb2) 70%)}
-.stage[data-look=run-arc] .su-arcade h3{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:34px;letter-spacing:0;line-height:1.15;color:#FFEC27;text-shadow:4px 4px 0 #7E2553}
+.stage[data-look=run-arc] .su-arcade h3{font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:34px;letter-spacing:0;line-height:1.15;color:var(--p-rn-title,#FFEC27);text-shadow:4px 4px 0 #7E2553}
 .stage[data-look=run-arc] .rorn{display:flex;align-items:flex-end;gap:10px;width:auto;margin:0;filter:none}
 .stage[data-look=run-arc] .rorn .rcoin{margin-bottom:58px}
 .stage[data-look=run-arc] .lv,.stage[data-look=run-arc] .step,.stage[data-look=run-arc] .brief{border-radius:4px}
@@ -77,8 +77,8 @@
 .stage[data-look=run-arc] .lv.smart .li{background:#FFEC27;color:#1D2B53}
 .stage[data-look=run-arc] .lv[aria-pressed=true],.stage[data-look=run-arc] .step[aria-pressed=true]{border-color:#FFEC27;background:var(--at2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3),0 0 0 2px #FFEC27}
 .stage[data-look=run-arc] .meter i,.stage[data-look=run-arc] .trk i{border-radius:0}
-.stage[data-look=run-arc] .launch{border-radius:4px;font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:16px;letter-spacing:0;box-shadow:0 5px 0 #AB5236}
-.stage[data-look=run-arc] .launch:active{box-shadow:0 2px 0 #AB5236}
+.stage[data-look=run-arc] .launch{border-radius:4px;font-family:"Press Start 2P",ui-monospace,monospace;font-weight:400;font-size:16px;letter-spacing:0;box-shadow:0 5px 0 var(--p-rn-accd,#AB5236)}
+.stage[data-look=run-arc] .launch:active{box-shadow:0 2px 0 var(--p-rn-accd,#AB5236)}
 .stage[data-look=run-arc] .pri{border-radius:4px;box-shadow:0 3px 0 #AB5236}
 .stage[data-look=run-arc] #pw button{border-radius:4px;border-color:#29ADFF;box-shadow:none}
 .stage[data-look=run-arc] .bar{border-radius:0}.stage[data-look=run-arc] .bar i{border-radius:0}

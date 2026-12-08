@@ -33,6 +33,7 @@
       "ui/sidebar.js",
       "core/audio.js",
       "ui/toast.js",
+      "ui/palette.js",
       "core/save.js",
       "app/wiring.js",
       "ui/settings.js",

@@ -37,8 +37,8 @@
  .prow .rad{grid-area:r}.prow .rn{grid-area:n}.prow .rd{grid-area:d}.prow .rp{grid-area:p}.prow .rs{grid-area:s;justify-content:flex-end}.prow.wide{grid-template-areas:"r n d"}
  .su-planner .go{flex:1 1 100%}.deck{display:none}.pfoot{padding-block:12px;gap:10px}.seg{flex-basis:100%;max-width:none}}
 /* Study Hall: a walnut desk under a green banker's lamp; topics are a ruled index-card catalogue, cards flip */
-:root{--wd1:#4b2f1d;--wd2:#382214;--cream:#f6ead6;--cmute:#dcc8a8;--paper:#fffdf6;--pink:#22303a;--pmute:#6a6152;--rule:#d3e2f1;--redr:#e0605a;--brass:#e3b04b;--brassd:#2a1808;--hil:#ffe76a}
-.stage[data-look=hall]{border-color:#2a180c;color:var(--cream);
+:root{--wd1:var(--p-sh-wd1,#4b2f1d);--wd2:var(--p-sh-wd2,#382214);--cream:var(--p-sh-cream,#f6ead6);--cmute:var(--p-sh-cmute,#dcc8a8);--paper:var(--p-sh-paper,#fffdf6);--pink:var(--p-sh-pink,#22303a);--pmute:var(--p-sh-pmute,#6a6152);--rule:var(--p-sh-rule,#d3e2f1);--redr:var(--p-sh-redr,#e0605a);--brass:var(--p-sh-brass,#e3b04b);--brassd:var(--p-sh-brassd,#2a1808);--hil:var(--p-sh-hil,#ffe76a)}
+.stage[data-look=hall]{border-color:var(--p-sh-edge,#2a180c);color:var(--cream);
  background:radial-gradient(ellipse 55% 38% at 86% 0,rgba(255,206,122,.34),rgba(255,206,122,.08) 55%,transparent 75%),
   repeating-linear-gradient(91deg,rgba(0,0,0,.07) 0 1px,transparent 1px 11px),repeating-linear-gradient(88.5deg,rgba(255,255,255,.035) 0 2px,transparent 2px 23px),
   linear-gradient(175deg,var(--wd1),var(--wd2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -40px 60px -30px rgba(0,0,0,.35)}
@@ -69,7 +69,7 @@
 .su-hall .seg{background:rgba(0,0,0,.28)}
 .su-hall .seg button{color:var(--cream)}.su-hall .seg button span{color:var(--cmute)}
 .su-hall .seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.3)}.su-hall .seg button[aria-pressed=true] b{color:#b13d36}.su-hall .seg button[aria-pressed=true] span{color:var(--pmute)}
-.su-hall .pfoot{background:color-mix(in srgb,#2c190c 90%,transparent);border-top:1px solid rgba(255,255,255,.1)}
+.su-hall .pfoot{background:color-mix(in srgb,var(--p-sh-bar,#2c190c) 90%,transparent);border-top:1px solid rgba(255,255,255,.1)}
 .su-hall .deck i{background:var(--paper);border:0;box-shadow:0 1px 2px rgba(0,0,0,.5);background-image:linear-gradient(transparent 7px,var(--redr) 7px 8.5px,transparent 8.5px)}
 .su-hall .deck i:nth-child(3){background-image:linear-gradient(transparent 7px,var(--redr) 7px 8.5px,transparent 8.5px);padding-top:6px}.su-hall .deck i b{color:var(--pink)}
 .su-hall .pinfo b{color:#fff6e6}.su-hall .pinfo span{color:var(--cmute)}

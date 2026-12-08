@@ -2,9 +2,9 @@
 /* Pocket pet, version 3: a cosy night room. Deep navy panel, white cards with dark text, and a warm
    lamp-yellow accent (--pa) for whatever is selected, focused or pressed. The same in light and dark mode;
    the warm colours of the room scene itself stay as they are. */
-.stage[data-look=pet]{--pa:#f6c453;--pat:#1d1503;--pad:#b8871f;--pal:#fff4d6;--pnv:#16233f;
- --pb:#fff;--pl:#d6daea;--pm:#c9d0e4;--pk:#1f2433;--pkm:#4f566e;--pgold:#946a0c;
- color:#f7f1e3;background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.5px) 0 0/22px 22px,linear-gradient(170deg,#1b2a4a,#14213d 70%);border-color:#0f1a30;color-scheme:dark}
+.stage[data-look=pet]{--pa:var(--p-pt-pa,#f6c453);--pat:var(--p-pt-pat,#1d1503);--pad:var(--p-pt-pad,#b8871f);--pal:var(--p-pt-pal,#fff4d6);--pnv:var(--p-pt-pnv,#16233f);
+ --pb:var(--p-pt-pb,#fff);--pl:var(--p-pt-pl,#d6daea);--pm:var(--p-pt-pm,#c9d0e4);--pk:var(--p-pt-pk,#1f2433);--pkm:var(--p-pt-pkm,#4f566e);--pgold:var(--p-pt-pgold,#946a0c);
+ color:var(--p-pt-text,#f7f1e3);background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.5px) 0 0/22px 22px,linear-gradient(170deg,var(--p-pt-bg1,#1b2a4a),var(--p-pt-bg2,#14213d) 70%);border-color:var(--p-pt-edge,#0f1a30);color-scheme:dark}
 /* white cards inside the night room: dark text, and the page's own colour words re-pointed at dark ones */
 .stage[data-look=pet] :is(.pkind,.pmsg,.pdress,.pchg,.pdeco,.rstats div,.pname){--pm:var(--pkm);--mute:var(--pkm);--ink:var(--pk);--line:var(--pl);color:var(--pk);color-scheme:light}
 .stage[data-look=pet] .ptop .pt,.stage[data-look=pet] .muted{color:var(--pm)}

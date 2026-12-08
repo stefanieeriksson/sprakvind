@@ -7,8 +7,8 @@ Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 
 A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese, published as a Claude artifact owned by the repo owner. Plain files,
-no build step: `index.html` (shell), `js/` (32 classic scripts loaded in order
-by `js/boot.js`), `css/` (23 files), `languages/` (one JSON file per language).
+no build step: `index.html` (shell), `js/` (37 classic scripts loaded in order
+by `js/boot.js`), `css/` (24 files), `languages/` (one JSON file per language).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
 
@@ -65,6 +65,9 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   Run and Casino keep their start button stuck to the bottom of the screen, and
   their Next button sits over the scene or table; and `html,body` never scroll
   sideways. Check every visual change at 390 px wide as well as 1366 px.
+- Colour lab (test mode, laptops; js/ui/palette.js): she tries colours there and may hand over an exported
+  palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
+  changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
 - Small visual tweaks: do them directly (no background job), run
   `python3 tests/smoke.py --quick` plus `node tools/check.js`, publish. Use the
   full suite for real features. Batch related tweaks into one publish.

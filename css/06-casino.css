@@ -1,9 +1,9 @@
 /* 06-casino.css: The Casino: table, bets, hot table, payout slip, reels. */
 /* A · the table: the stage becomes a felt table, topics are cards dealt on it, sizes are poker chips */
-:root{--felt:light-dark(#0f5e63,#0b3a3d);--rail:light-dark(#0a4a4e,#06282a);--fmute:light-dark(#bfe1dd,#a3c9c5);--tcard:light-dark(#fbfdfc,#15403f);
+:root{--felt:light-dark(var(--p-cs-felt,#0f5e63),#0b3a3d);--rail:light-dark(var(--p-cs-rail,#0a4a4e),#06282a);--fmute:light-dark(var(--p-cs-fmute,#bfe1dd),#a3c9c5);--tcard:light-dark(var(--p-cs-card,#fbfdfc),#15403f);
  /* the Casino's selection colour: magenta */
- --mag:#F25CAB;--magd:#C81F7A;--magtint:light-dark(#fde9f3,#4a1f3d)}
-.stage[data-look=table]{background:var(--felt);border-color:var(--rail);box-shadow:inset 0 0 0 5px var(--rail),inset 0 0 70px rgba(0,0,0,.3);color:#f1faf8}
+ --mag:var(--p-cs-mag,#F25CAB);--magd:var(--p-cs-magd,#C81F7A);--magtint:light-dark(var(--p-cs-magt,#fde9f3),#4a1f3d)}
+.stage[data-look=table]{background:var(--felt);border-color:var(--rail);box-shadow:inset 0 0 0 5px var(--rail),inset 0 0 70px rgba(0,0,0,.3);color:var(--p-cs-text,#f1faf8)}
 .stage[data-look=table] .dtag{background:rgba(0,0,0,.25);color:#d4ecea}
 .su-table .th{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
 .su-table h3{font-size:clamp(25px,3vw,30px);font-weight:800;color:#fff}
@@ -42,8 +42,8 @@
 .pchip[aria-pressed=true] .disc{transform:translateY(-9px);box-shadow:0 3px 0 var(--cd),0 6px 0 var(--cc),0 9px 0 var(--cd),0 12px 0 var(--cc),0 15px 0 var(--cd)}
 .pchip[aria-pressed=true] .pl{color:#fff;font-weight:800}
 .pchip .pl{line-height:1.2}
-.tfoot{margin:26px calc(5px - var(--sp)) calc(5px - var(--sp));padding:14px calc(var(--sp) - 5px);border-radius:0 0 14px 14px;border-top:1px solid rgba(255,255,255,.14);background:light-dark(rgba(10,74,78,.93),rgba(6,40,42,.93))}
-.deal{flex:none;min-height:52px;margin:0;padding:10px 26px;border:0;border-radius:12px;background:#fbfdfc;color:#0b3a3d;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.32)}
+.tfoot{margin:26px calc(5px - var(--sp)) calc(5px - var(--sp));padding:14px calc(var(--sp) - 5px);border-radius:0 0 14px 14px;border-top:1px solid rgba(255,255,255,.14);background:light-dark(var(--p-cs-rail-a93,rgba(10,74,78,.93)),rgba(6,40,42,.93))}
+.deal{flex:none;min-height:52px;margin:0;padding:10px 26px;border:0;border-radius:12px;background:var(--p-cs-deal,#fbfdfc);color:var(--p-cs-dealt,#0b3a3d);font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.32)}
 .deal:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.32)}
 .tfoot p{flex:1 1 230px;margin:0;color:var(--fmute);font-size:14px;line-height:1.45;min-height:2.9em;display:flex;align-items:center}
 .tfoot .deal{margin:0}

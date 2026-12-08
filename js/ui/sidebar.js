@@ -28,7 +28,8 @@ function inPlay(){if(mode==='col'||mode==='shop')return 'off';const out=new Set(
 const miniKey=ip=>mode+'|'+(mode==='mkt'?hideOf('mkt','more'):'')+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all')+'|'+(pickActive()?'pick:'+pickCfg.cfg.t+(pickMany(mode)?'+m':''):'');
 function syncMini(){if(miniKey(inPlay())!==miniSig)paintMini()}
 // the overview beside the game: one row per family, a bar of its stages and how many are due
-function paintMini(){const el=$('#mini');if(!el)return;
+function paintMini(){const el=$('#mini');if(!el)return;if(window.palSync)window.palSync();   // the Colour lab (ui/palette.js, loaded later)
+ 
  const pk=pickActive(),pids=pk?tIds(pickCfg.cfg.t):[];{const ip=inPlay(),on=(S.miniPlay||'all')==='play';miniSig=miniKey(ip);
   document.querySelectorAll('.mplay button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.mp==='play')===on);b.disabled=ip==='off';b.title=ip==='off'?'Shows every pack here':b.dataset.mp==='play'?'Only the packs this activity uses':'Every word pack'});
   document.querySelector('.mplay').classList.toggle('dis',ip==='off');

@@ -3,14 +3,14 @@
 A one-page map. If you are about to change something, find it here first.
 
 Plain files, no build step, no framework. The page loads the language files, then
-32 small scripts in a fixed order. Every script's top-level names are shared, so a
+37 small scripts in a fixed order. Every script's top-level names are shared, so a
 function in one file can call a function in another.
 
 ## The map
 
 ```
 index.html              The page shell: header, the game box (#stage), dialogs, settings drawer markup.
-                        Links the 23 style files and loads js/boot.js. No game code in here.
+                        Links the 24 style files and loads js/boot.js. No game code in here.
 languages/
   index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja"].
   es.json de.json ...   One language each: words, groups, shops, pet and witness lines. THE SOURCE.
@@ -58,6 +58,8 @@ js/
     sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
                         and Run it is the pack picker (One · Many).
     toast.js            The small pop-up message.
+    palette.js          The Colour lab (test mode, laptops): named colour slots (PALS), presets (PPRE), saved palettes in
+                        localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot> in light mode only.
     settings.js         The settings drawer: language picker, language files, switches,
                         and "Move your progress" (download / load a progress file, format palabritas-progress/1).
     welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
@@ -67,11 +69,11 @@ js/
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
     start.js            Start: load progress, apply the language, first paint, then the account's state.
-css/                    23 files, loaded in this order (the order matters: later rules win).
+css/                    24 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
   15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
@@ -178,6 +180,14 @@ and `RPP` in games/pet.js. Market tips: `tipRoll` in games/market.js.
 **Add a setting.** Markup in the settings drawer in index.html; what it does in
 app/wiring.js (switches) or ui/settings.js (language-related); its value goes in `S`
 so it is saved.
+
+**Change a colour, or bake in a palette from the Colour lab.** Colours that the lab can change are written
+`var(--p-<slot>,<original>)` in css/ (e.g. `light-dark(var(--p-mk-bg,#fbefe2),#2a1c15)`); the slot list, with labels and
+Original values, is `PALS` in js/ui/palette.js. To make a palette exported from the lab the new look, replace each
+slot's fallback colour in css/ with the exported value (and its Original in `PALS`), then check with tests/screens.py.
+Slots ending in a suffix like `-a045` are see-through copies the lab works out (rgba with that alpha). A new slot: add
+it to `PALS` (and Swedish labels to strings-sv.js) and use `var(--p-<id>,<colour>)` where the colour is.
+Per activity, `body[data-m=<mode>]` (set in tabs(), ui/header.js) carries the page and pack-panel colours (24-palette.css).
 
 **Change how something looks.** Find the file in css/ by its name; each starts with a
 comment saying what it styles. Later files override earlier ones, so a rule in
