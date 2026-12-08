@@ -98,3 +98,7 @@ html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rät
 .dtag{position:absolute;top:7px;right:12px;font-size:11px;font-weight:700;line-height:16px;padding:0 7px;border-radius:999px;background:rgba(128,128,128,.16);opacity:.75;pointer-events:none}
 .setup{padding-top:6px}
 .setup h3{margin:0}
+/* phones: Run and the Casino put Next over the middle of the scene / table (nxOver in ui/answers.js); the table's own texts step back */
+@media(max-width:760px){.nxhost{position:relative}
+ #stage .nxover{position:absolute;left:50%;z-index:6;margin:0;min-width:150px;min-height:48px;font-size:17px;transform:translate(-50%,-50%);box-shadow:0 10px 26px -6px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.85)}
+ .betrow.nxhost .bask,.betrow.nxhost .bchips,.betrow.nxhost .potl{opacity:.3;transition:opacity .2s}}

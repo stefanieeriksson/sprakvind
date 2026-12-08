@@ -87,7 +87,9 @@
 .pcols{gap:8px;margin-bottom:6px}
 .pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pb,#fff),0 0 0 4.5px var(--pa,#5b4bc4)}
 .pmake{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:760px){.pmake{grid-template-columns:minmax(0,1fr)}.pform .go{min-width:0;max-width:100%}}
+@media(max-width:760px){.pmake{grid-template-columns:minmax(0,1fr)}.pform .go{min-width:0;max-width:100%}
+ /* phones: the room sits above the form (side by side left the form 0 px wide), and shrinks to fit */
+ .pset{flex-direction:column;align-items:stretch;gap:16px}.pset>.proom,.pset>.proom.big{width:100%;max-width:340px;height:auto;aspect-ratio:340/300;margin:0 auto}}
 .pkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pkind{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;margin:0;padding:8px 6px 10px;border-radius:16px;border:1.5px solid var(--pl);background:var(--pb);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
 .pkind:hover{border-color:var(--pa);transform:translateY(-1px)}
@@ -156,3 +158,6 @@
 .pico{background:#1b2a4a}
 /* the room scene keeps its own cosy colours, following the page's light or dark mode */
 .stage[data-look=pet] .proom,.stage[data-look=pet] .pgv{color-scheme:light dark;color:var(--ink)}
+/* phones, during a visit: the room, then the speech bubble under it (its tail points up). Last in the file so it wins over .petrow above */
+@media(max-width:760px){.petrow{flex-direction:column;height:auto;gap:14px}.petrow>.proom{width:100%;max-width:300px;height:auto;aspect-ratio:300/268;margin:0 auto}
+ .petrow .pbub{flex:none;padding:14px 16px}.petrow .pbub::before{left:50%;top:-12px;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:light-dark(#fff,#2d2748)}}

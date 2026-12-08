@@ -67,12 +67,12 @@ function petArt(p,face,act){const kind=p.kind||'kitty',hue=(PCOLS.find(c=>c[0]==
  const feet=st==='hatch'?'':`<ellipse cx="${f1(60-rx*.45)}" cy="${f1(cy+ry-1)}" rx="${f1(6*sc)}" ry="${f1(3.6*sc)}" fill="${W.socks?PITC.socks:dark}"/><ellipse cx="${f1(60+rx*.45)}" cy="${f1(cy+ry-1)}" rx="${f1(6*sc)}" ry="${f1(3.6*sc)}" fill="${W.socks?PITC.socks:dark}"/>`+(W.socks?`<path d="M${f1(60-rx*.45-5*sc)} ${f1(cy+ry-2)}h${f1(10*sc)}M${f1(60+rx*.45-5*sc)} ${f1(cy+ry-2)}h${f1(10*sc)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`:'');
  const arms=['small','half','adult'].includes(st)?`<path d="M${f1(60-rx+2)} ${f1(cy+3)}q-${f1(7*sc)} ${f1(4*sc)}-${f1(6*sc)} ${f1(10*sc)}M${f1(60+rx-2)} ${f1(cy+3)}q${f1(7*sc)} ${f1(4*sc)} ${f1(6*sc)} ${f1(10*sc)}" stroke="${dark}" stroke-width="${f1(3.2*sc)}" fill="none" stroke-linecap="round"/>`:'';
  g+=tail+feet+ears+`<ellipse cx="60" cy="${f1(cy)}" rx="${rx}" ry="${ry}" fill="${body}" stroke="${dark}" stroke-width="1.6"/><ellipse cx="60" cy="${f1(cy+ry*.35)}" rx="${f1(rx*.58)}" ry="${f1(ry*.46)}" fill="${belly}"/>`+arms;
- if(st==='hatch')g+=`<path d="M${f1(60-rx-5)} ${f1(cy+3)}L${f1(60-rx+3)} ${f1(cy-3)}L${f1(60-rx+10)} ${f1(cy+4)}L${f1(60-4)} ${f1(cy-3)}L60 ${f1(cy+4)}L${f1(60+5)} ${f1(cy-3)}L${f1(60+rx-9)} ${f1(cy+4)}L${f1(60+rx-2)} ${f1(cy-3)}L${f1(60+rx+5)} ${f1(cy+3)}V${f1(cy+ry+1)}Q60 ${f1(cy+ry+8)} ${f1(60-rx-5)} ${f1(cy+ry+1)}Z" fill="#fbf3e4" stroke="${dark}" stroke-width="1.4"/>`;
- // face
- const ex=rx*.36,ey=cy-ry*.22,es=Math.max(2.6,rx*.13),my=cy+ry*.12;let f='';
+ const shell=st!=='hatch'?'':`<path d="M${f1(60-rx-5)} ${f1(cy+3)}L${f1(60-rx+3)} ${f1(cy-3)}L${f1(60-rx+10)} ${f1(cy+4)}L${f1(60-4)} ${f1(cy-3)}L60 ${f1(cy+4)}L${f1(60+5)} ${f1(cy-3)}L${f1(60+rx-9)} ${f1(cy+4)}L${f1(60+rx-2)} ${f1(cy-3)}L${f1(60+rx+5)} ${f1(cy+3)}V${f1(cy+ry+1)}Q60 ${f1(cy+ry+8)} ${f1(60-rx-5)} ${f1(cy+ry+1)}Z" fill="#fbf3e4" stroke="${dark}" stroke-width="1.4"/>`;
+ // face (a hatchling peeks out above the crack, so its face sits higher; the shell front is drawn after it)
+ const hk=st==='hatch',ex=rx*.36,ey=hk?cy-ry*.55:cy-ry*.22,es=Math.max(2.6,rx*.13),my=hk?cy-ry*.3:cy+ry*.12,chy=hk?cy-ry*.3:cy+1;let f='';
  const eyesO=`<circle cx="${f1(60-ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60+ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60-ex+es*.2)}" cy="${f1(ey+es*.15)}" r="${f1(es*.62)}" fill="${ink}"/><circle cx="${f1(60+ex+es*.2)}" cy="${f1(ey+es*.15)}" r="${f1(es*.62)}" fill="${ink}"/><circle cx="${f1(60-ex+es*.45)}" cy="${f1(ey-es*.2)}" r="${f1(es*.22)}" fill="#fff"/><circle cx="${f1(60+ex+es*.45)}" cy="${f1(ey-es*.2)}" r="${f1(es*.22)}" fill="#fff"/>`;
  const shut=`<path d="M${f1(60-ex-es)} ${f1(ey)}q${f1(es)} ${f1(es*.9)} ${f1(2*es)} 0M${f1(60+ex-es)} ${f1(ey)}q${f1(es)} ${f1(es*.9)} ${f1(2*es)} 0" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- const cheeks=`<circle cx="${f1(60-rx*.6)}" cy="${f1(cy+1)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/><circle cx="${f1(60+rx*.6)}" cy="${f1(cy+1)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/>`;
+ const cheeks=`<circle cx="${f1(60-rx*.6)}" cy="${f1(chy)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/><circle cx="${f1(60+rx*.6)}" cy="${f1(chy)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/>`;
  const m=w=>`<path d="${w}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  if(face==='sleep')f=shut+`<circle cx="60" cy="${f1(my+2)}" r="1.6" fill="${ink}"/>`;
  else if(face==='sulk')f=eyesO+`<path d="M${f1(60-ex-es)} ${f1(ey-es*1.5)}l${f1(2*es)} ${f1(es*.7)}M${f1(60+ex+es)} ${f1(ey-es*1.5)}l${f1(-2*es)} ${f1(es*.7)}" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>`+m(`M${f1(60-4)} ${f1(my+3)}q4-3 8 0`);
@@ -80,7 +80,7 @@ function petArt(p,face,act){const kind=p.kind||'kitty',hue=(PCOLS.find(c=>c[0]==
  else if(face==='huh')f=eyesO+`<path d="M${f1(60+ex-es)} ${f1(ey-es*1.7)}q${f1(es)} -2 ${f1(2*es)} 0" stroke="${ink}" stroke-width="1.4" fill="none"/>`+m(`M${f1(60-3)} ${f1(my+2)}h6`)+`<text x="${f1(60+rx+2)}" y="${f1(top+6)}" font-size="16" font-weight="900" fill="${dark}" font-family="Manrope,system-ui,sans-serif">?</text>`;
  else if(face==='happy')f=shut+cheeks+`<path d="M${f1(60-5)} ${f1(my)}q5 6 10 0z" fill="#7a2c22"/>`;
  else f=eyesO+cheeks+m(`M${f1(60-4)} ${f1(my)}q4 3.4 8 0`);
- g+=f;
+ g+=f+shell;
  // what it wears
  const wc=k=>PITC[k];
  {const out=st!=='hatch';

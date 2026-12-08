@@ -10,7 +10,11 @@ function fbSlot(placeholder,before,after){const st=$('#stage');let act=st.queryS
  st.insertAdjacentHTML('beforeend',`<div class="fb"><div class="hid" aria-hidden="true">${noId(placeholder)}</div>${h.length&&kitCtx?hintHTML(kitCtx.c,h):''}<div class="cur"></div></div>`)}
 function fill(html,btns){const st=$('#stage'),f=st.querySelector('.fb');f.dataset.done=1;f.querySelector('.cur').innerHTML=html;
  const hs=$('#hintslot');if(hs)hs.classList.add('hid');
- const nx=st.querySelector('.act .nx');if(nx){const nb=nx.querySelector('.nb'),na2=nx.querySelector('.na');if(nb)nb.classList.add('off');if(na2)na2.innerHTML=btns||''}}
+ const nx=st.querySelector('.act .nx');if(nx){const nb=nx.querySelector('.nb'),na2=nx.querySelector('.na');if(nb)nb.classList.add('off');if(na2)na2.innerHTML=btns||''}nxOver()}
+// phones: in Run and the Casino the Next button sits on top of the middle of the running scene / the betting table, so there's no scrolling
+function nxOver(){if(typeof PHONE==='undefined'||!PHONE.matches)return;const st=$('#stage'),b=st.querySelector('#nx'),lk=st.dataset.look;if(!b)return;
+ const host=lk==='run-arc'?st.querySelector('.rtrack'):lk==='table'?st.querySelector('.betrow'):null,ref=lk==='run-arc'?st.querySelector('#scene'):host;if(!host||!ref)return;
+ host.classList.add('nxhost');host.appendChild(b);b.classList.add('nxover');b.style.top=Math.round(ref===host?host.clientHeight/2:ref.offsetTop+ref.offsetHeight/2)+'px'}
 const B=(id,t,pri)=>`<button${pri?' class="pri"':''} id="${id}">${t}</button>`;
 const res=(kind,title,body,label)=>`<div class="res ${kind}">${label?`<div class="rl">${label}</div>`:''}<div class="rh">${kind==='good'||kind==='bad'?`<span class="ri" aria-hidden="true">${kind==='good'?'✓':'✗'}</span>`:''}<span>${title}</span></div>${body?`<div class="rb">${body}</div>`:''}</div>`;
 const PAUSED={cards:'Study Hall set',bet:'Casino round',run:'run',mkt:'shift at the market',pet:'visit to your pet',wit:'case'};

@@ -23,7 +23,8 @@ function askLeave(m,yes,no){leaveYes=yes;leaveNo=no;$('#lvh').textContent=m==='m
  if(leaveDlg.showModal){if(!leaveDlg.open)leaveDlg.showModal()}else leaveDlg.setAttribute('open','');$('#lvstay').focus()}
 function closeLeave(ok){const f=ok?leaveYes:leaveNo;leaveYes=leaveNo=null;if(leaveDlg.close)leaveDlg.close();else leaveDlg.removeAttribute('open');if(f)f()}
 let topEl=null;
-const toGame=()=>{const r=stageEl.getBoundingClientRect(),hh=topEl.offsetHeight;if(r.top>=hh&&r.top<innerHeight*.45)return;
- stageEl.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+// on phones the Pet page's trackers sit just above the game: scroll to them, not past them
+const toGame=()=>{const ms=document.getElementById('mstats'),el=ms&&!ms.hidden?ms:stageEl,r=el.getBoundingClientRect(),hh=topEl.offsetHeight;if(r.top>=hh&&r.top<innerHeight*.45)return;
+ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 function practise(oid){switchTo('cards',()=>{S.setup=S.setup||{};S.setup.cards={...setupOf('cards'),t:oid};save();start()});toGame()}
 function start(){rPrev=null;if(mode!=='shop'){RL=null;if(parked&&!inProg)parked=null}stageEl.style.minHeight='';look('');if((mode==='pet'&&!hasPet())||(mode==='wit'&&!hasWit())||phoneOff(mode)){mode='cards';tabs()}if(SETM.includes(mode))setup(mode);else if(mode==='col')colStart();else shopStart()}
