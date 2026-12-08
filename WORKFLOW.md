@@ -73,7 +73,7 @@ no extra step. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
 
 Netlify's free plan builds a private repo only from commits by its one linked
-contributor (the repo owner). Commits by any other author are blocked
-("Unrecognized Git contributor"), so commits to `main` must be authored as
-`Stefanie Eriksson <stefanie1@protonmail.com>` (set with `git config user.name`
-and `git config user.email` in the clone). A `Co-Authored-By` line is fine.
+contributor, and it does not count Claude's commits as the owner's. That is why
+the repo is public: public repos build from any contributor. If it is made
+private again, auto-deploys stop ("Unrecognized Git contributor") and the web
+copy needs another route (a GitHub Actions deploy or a manual zip upload).
