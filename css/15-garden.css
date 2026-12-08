@@ -2,7 +2,7 @@
 /* ---------- the collection ---------- */
 .stage[data-look=garden]{background:linear-gradient(light-dark(#eaf6e2,#13211a),light-dark(#f8fbf1,#18241c) 260px);border-color:light-dark(#d4e8c8,#26402f)}
 .stage[data-look=nest]{background:linear-gradient(light-dark(#fff0db,#2a1d12),light-dark(#fffaf1,#211810) 260px);border-color:light-dark(#f2dcc0,#4a3420)}
-.colh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 20px;flex-wrap:wrap}
+.colh{display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .colh h3{font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:clamp(32px,4vw,40px);color:light-dark(#2f6b1f,#a9e28c)}
 .stage[data-look=nest] .colh h3{color:light-dark(#a8481c,#ffb88a)}
 .colh p{margin:6px 0 0;max-width:60ch;color:var(--mute);font-size:15px}
