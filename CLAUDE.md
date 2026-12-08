@@ -22,7 +22,7 @@ The witness, Garden, El kiosco.
 
 ## Naming
 
-The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs, file names). It was called Palabritas: the internal storage keys (`palabritas` localStorage key and db doc, `palabritas-pack:`), the language file format id `palabritas-language/1` and the repo folder name keep the old name on purpose. Never rename those, or saved progress and custom language files stop loading.
+The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs, file names). It was called Palabritas: the internal storage keys (`palabritas` localStorage key and db doc, `palabritas-pack:`) and the language file format id `palabritas-language/1` keep the old name on purpose. (The GitHub repo itself is now `stefanieeriksson/sprakvind`.) Never rename those, or saved progress and custom language files stop loading.
 
 ## Rules
 
