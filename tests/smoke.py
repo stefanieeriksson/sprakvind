@@ -10,7 +10,7 @@ What it checks
 - the language checker (tools/check.js) passes for every language;
 - the load-order check (tests/load_order.js) passes, if acorn is installed;
 - no page errors and no console errors (blocked web fonts are ignored);
-- every card id in tests/card_ids/<lang>.txt still exists in the same order
+- every card id in tests/card_ids/<lang>.txt still exists and still holds the same word (no reordering)
   (saved progress depends on them; new ids may only be appended);
 - Study Hall, The Casino, Run, every El Mercado shop and service (correct orders
   served from the language data), Pocket pet, The witness (all three levels),
@@ -347,6 +347,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--quick', action='store_true')
     ap.add_argument('--update-ids', action='store_true')
+    ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
     a = ap.parse_args()
@@ -400,21 +401,36 @@ def main():
             ids_dir = os.path.join(ROOT, 'tests', 'card_ids')
             os.makedirs(ids_dir, exist_ok=True)
             for code in LANGS:
-                ids = r.ev(f"(setLang('{code}'),C.map(c=>c.id))")
+                pairs = r.ev(f"(setLang('{code}'),C.map(c=>[c.id,c.es]))")
+                ids = [i for i, _ in pairs]
+                word = dict(pairs)
                 path = os.path.join(ids_dir, f'{code}.txt')
                 # ids are group id + index, so words appended to ANY group add new ids without touching old ones.
-                # The snapshot is append-only: every id in it must still exist; --update-ids adds new ones at the end.
-                old = open(path).read().split() if os.path.exists(path) else []
+                # The snapshot is append-only and records "id<TAB>word": every id must still exist AND still be the
+                # same word (catches words reordered inside a group). --update-ids adds new ones at the end.
+                old = []
+                if os.path.exists(path):
+                    for line in open(path, encoding='utf-8').read().splitlines():
+                        if line.strip():
+                            i, _, w = line.partition('\t')
+                            old.append((i, w))
                 have = set(ids)
-                gone = [x for x in old if x not in have]
-                new = [x for x in ids if x not in set(old)]
+                old_ids = [i for i, _ in old]
+                gone = [i for i in old_ids if i not in have]
+                moved = [(i, w, word[i]) for i, w in old if i in have and w and word[i] != w]
+                new = [i for i in ids if i not in set(old_ids)]
                 if gone:
                     fails.append(f'{code}: card ids missing: {", ".join(gone[:5])}{" …" if len(gone) > 5 else ""} (saved progress would break)')
-                    if a.update_ids:
-                        fails.append(f'{code}: refusing to update card ids: existing ids changed')
-                elif a.update_ids or not old:
-                    open(path, 'w').write('\n'.join(old + new) + '\n')
-                    print(f'{code}: {len(old) + len(new)} card ids saved ({len(new)} new)')
+                if moved and not a.accept_word_changes:
+                    fails.append(f'{code}: {len(moved)} card(s) now hold a different word, e.g. {moved[0][0]}: "{moved[0][1]}" → "{moved[0][2]}". '
+                                 'Words must not be reordered (saved progress follows the position). If this is a deliberate typo fix, '
+                                 're-run with --update-ids --accept-word-changes.')
+                if (gone or (moved and not a.accept_word_changes)) and a.update_ids:
+                    fails.append(f'{code}: refusing to update card ids')
+                elif a.update_ids or not old or any(not w for _, w in old):
+                    rows = [(i, word[i] if i in have else w) for i, w in old] + [(i, word[i]) for i in new]
+                    open(path, 'w', encoding='utf-8').write('\n'.join(f'{i}\t{w}' for i, w in rows) + '\n')
+                    print(f'{code}: {len(rows)} card ids saved ({len(new)} new)')
                 elif new:
                     r.notes.append(f'{code}: {len(new)} new card ids (run --update-ids to record them)')
 
@@ -437,7 +453,7 @@ def main():
             # 5. this update: pack picker, pet difficulty, ticket office options
             picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
             for code in (['es', 'fr'] if a.quick else LANGS):
-                pet_levels(r, code, code in ('es', 'de'))
+                pet_levels(r, code, True)  # every language has all four pet levels
             for code in ['es', 'de', 'fr']:
                 ticket_suite(r, code, code in ('es', 'de'))
             print(f'pet levels and ticket office: done ({time.time() - t0:.0f}s)')
