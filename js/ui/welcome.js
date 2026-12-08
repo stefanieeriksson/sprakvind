@@ -48,7 +48,7 @@ function welRender(){const d=$('#welc');if(!d)return;const hw=d.querySelector('.
  $('#welin').innerHTML=welHTML();if(op)d.querySelector('.welhow').open=true;if(fk){const n=d.querySelector(fk);if(n)n.focus()}}
 function openWelcome(auto){const d=$('#welc');if(!d)return;welAuto=!!auto;closeSettings();welRender();
  if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}
- const f=d.querySelector('#welpet')||d.querySelector('.welj');if(f)f.focus()}
+ const f=d.querySelector('#welpet')||d.querySelector('.welj');if(f)f.focus({preventScroll:true});d.scrollTop=0}
 function closeWelcome(){const d=$('#welc');if(d&&d.open){if(d.close)d.close();else{d.removeAttribute('open');welSeen()}}}
 function welSeen(){welAuto=false;if(!S.wel){S.wel=1;save()}}
 const welTrack=c=>{try{if(typeof window.track==='function')window.track('welcome_choice',{choice:c})}catch(e){}};

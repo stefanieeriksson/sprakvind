@@ -64,6 +64,9 @@
 .top.h2r .tabs .gi{width:32px;height:32px}
 @media(max-width:900px) and (min-width:761px){.top.h2r .tabs button{font-size:13px;gap:7px;padding:6px 4px}.top.h2r .tabs .ll{display:none}.top.h2r .tabs .sl{display:inline}}
 @media(max-width:760px){
+ .top .stats{display:none}   /* phones: the trackers live at the top of the Pet page instead (statsPlace) */
+ .mstats{margin:0 0 12px;padding:8px;border-radius:16px;background:#121212;color:#f4ead8}
+ .mstats .stat{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.mstats .stat small{color:#bdb5ad}
  .top{padding:8px 10px 8px}
  .hl{gap:8px}
  .brand h1{font-size:21px}.brand svg{width:26px;height:26px;padding:4px;border-radius:8px}

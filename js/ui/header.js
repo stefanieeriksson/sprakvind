@@ -40,7 +40,10 @@ const TABD=k=>{const ln=LANG.name||'the language';return {pet:`Look after your p
  run:'Arcade run: three lives, combos and power-ups',bet:'Bet chips on how sure you are of each word',mkt:`Work a shift: serve customers who order in ${ln}`,
  wit:`Read a witness statement in ${ln}, then draw the person`,col:'See every word grow from seed to flower',shop:'Spend chips on helpers for tricky words'}[k]||''};
 function tabs(){$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
- return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode();hdrFitSoon()}
+ return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode();statsPlace();hdrFitSoon()}
+// phones: the progress trackers leave the header and sit at the top of the Pet page only
+function statsPlace(){const s=$('#stats'),m=$('#mstats'),home=$('#top .hl');if(!s||!m||!home)return;const on=PHONE.matches&&mode==='pet';
+ if(on&&s.parentElement!==m)m.appendChild(s);else if(!on&&s.parentElement===m)home.appendChild(s);m.hidden=!on}
 
 // ---------- one header row: labels when they fit, then icon-only tabs, then compact metrics ----------
 // Each step is tried in turn and the first that fits on one row wins (classes on .top):
