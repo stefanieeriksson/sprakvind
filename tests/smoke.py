@@ -182,6 +182,14 @@ def lang_suite(r, code, quick):
     # one shift through the real UI (set-up screen, Start, serve by Enter)
     r.tab('mkt'); r.play('mkt', steps=25)
     r.ev('mktStop();inProg=null'); r.tab('cards')
+    # an extra-small shift (4 customers) through the real UI, in a shop with shelves and in a service, to the end screen
+    for sid in ('fruta', 'reservas'):
+        if not r.ev(f"SHOPS.some(s=>s.id==='{sid}')"):
+            continue
+        r.tab('mkt'); pg.click(f'#stage .shopc[data-v="{sid}"]'); pg.click('#stage .mseg button[data-v="4"]'); pg.wait_for_timeout(80)
+        done = r.play('mkt', steps=60)
+        r.check(done and r.ev("!!document.querySelector('#stage .mkend') && sv.n===4 && setupOf('mkt').n===4"), f'{code}: a 4-customer shift at {sid} did not reach its end screen')
+        r.ev('mktStop();inProg=null'); r.tab('cards')
     # Pocket pet (created once, shared across languages)
     if r.ev('hasPet()'):
         r.tab('pet')

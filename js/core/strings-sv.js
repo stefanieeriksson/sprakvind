@@ -160,6 +160,7 @@ window.SV_STRINGS={
 "Same again":"Samma igen",
 "Replay again (*)":"Repetera igen (*)",
 "Small":"Liten",
+"Extra small":"Extra liten",
 "Medium":"Mellan",
 "Large":"Stor",
 "Surprise me":"Överraska mig",

@@ -104,4 +104,6 @@ html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rät
  .betrow.nxhost .bask,.betrow.nxhost .bchips,.betrow.nxhost .potl{opacity:.3;transition:opacity .2s}}
 
 /* phones: on the Casino and Run set-up screens the start button sticks to the bottom of the screen, like the Study Hall's bar */
-@media(max-width:760px){.su-table .tfoot{display:contents}.su-table #sgo,.su-arcade #sgo{position:sticky;bottom:12px;z-index:3;width:100%;justify-content:center;box-shadow:0 12px 28px -6px rgba(0,0,0,.65)}}
+/* the start bar of the Casino and Run: stuck to the bottom like the Study Hall's (.pfoot), each in its own colours */
+.gofoot{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:24px calc(-1*var(--sp)) calc(-1*var(--sp));padding:14px var(--sp);border-radius:0 0 19px 19px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(max-width:760px){.gofoot{padding-block:12px;gap:10px}.gofoot #sgo{flex:1 1 100%;width:100%;justify-content:center}}

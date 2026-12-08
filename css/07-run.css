@@ -138,3 +138,6 @@
 .rend-arc .rstats div{border-radius:3px;background:rgba(255,255,255,.06)}
 /* five run lengths: Small, Medium, Large, Mystery, Survival */
 .stage[data-look=run-arc] .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* Run's start bar (shape in 05-game-common.css .gofoot): the night sky behind the button */
+.rfoot{border-top:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--rb2,#0a0620) 90%,transparent)}
+.su-arcade .rfoot .anote{flex:1 1 230px;margin:0;min-height:0}.rfoot .launch{flex:none;width:auto;margin:0;padding:10px 26px;min-height:56px}

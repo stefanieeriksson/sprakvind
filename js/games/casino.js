@@ -9,7 +9,7 @@ SUI.bet=(cfg,D)=>{const pips=ex=>`<span class="pips" aria-hidden="true">${[1,2,3
  return {html:`<div class="th"><div><h3>The Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v,l],i)=>`<button class="pchip" data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v||'?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
- ${hideCtl('bet')}<div class="tfoot"><button class="deal" id="sgo"></button><p id="sinfo"></p></div>`,
+ ${hideCtl('bet')}<div class="gofoot tfoot"><p id="sinfo"></p><button class="deal" id="sgo"></button></div>`,
  upd:cfg=>{$('#sgo').textContent=cfg.n?`Deal ${cfg.n} questions`:'Deal a surprise round';let t;
   if(cfg.t==='')t='Smart mix starts with your weakest words from the families you’ll use most.';else if(cfg.t==='*')t='A random family, spun on the reels when the round starts.';
   else{const ids=tIds(cfg.t),d=C.filter(c=>ids.includes(c.o)&&due(c)).length;t=`${pl(tcount(cfg.t),'word')} in ${esc(tName(cfg.t))}, ${d} due.`+(repeats(cfg)?' Some come back to fill the round.':'')}

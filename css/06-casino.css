@@ -42,10 +42,11 @@
 .pchip[aria-pressed=true] .disc{transform:translateY(-9px);box-shadow:0 3px 0 var(--cd),0 6px 0 var(--cc),0 9px 0 var(--cd),0 12px 0 var(--cc),0 15px 0 var(--cd)}
 .pchip[aria-pressed=true] .pl{color:#fff;font-weight:800}
 .pchip .pl{line-height:1.2}
-.tfoot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.tfoot{margin:26px calc(5px - var(--sp)) calc(5px - var(--sp));padding:14px calc(var(--sp) - 5px);border-radius:0 0 14px 14px;border-top:1px solid rgba(255,255,255,.14);background:light-dark(rgba(10,74,78,.93),rgba(6,40,42,.93))}
 .deal{flex:none;min-height:52px;margin:0;padding:10px 26px;border:0;border-radius:12px;background:#fbfdfc;color:#0b3a3d;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.32)}
 .deal:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.32)}
 .tfoot p{flex:1 1 230px;margin:0;color:var(--fmute);font-size:14px;line-height:1.45;min-height:2.9em;display:flex;align-items:center}
+.tfoot .deal{margin:0}
 @media(max-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tt.smart{grid-column:1/-1;min-height:72px}.pchips{grid-template-columns:repeat(4,minmax(0,1fr))}.disc{width:56px;height:56px}.disc b{width:37px;height:37px;font-size:16px}.deal{flex:1 1 100%}}
 .su-table .h4r{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:24px 0 10px}.su-table .h4r h4{margin:0}
 .su-table .leg{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--fmute)}.su-table .leg .pips i:not(.on){background:rgba(255,255,255,.28)}

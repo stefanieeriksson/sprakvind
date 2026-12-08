@@ -5,7 +5,7 @@
 const SETM=['cards','bet','run','mkt','pet','wit'];
 const SIZES=[[7,'Small'],[12,'Medium'],[20,'Large'],[0,'Surprise me']];
 // set sizes each mode allows, and its default (the pet and the witness have their own pickers)
-const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10],run:[[7,12,20,0,-1],-1]},SIZEDEF=[[7,12,20,0],12];
+const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10],run:[[7,12,20,0,-1],-1],mkt:[[4,7,12,20,0],12]},SIZEDEF=[[7,12,20,0],12];
 const short=o=>o.en;
 const oName=id=>fam(id).en;
 const topics=()=>FAM;
@@ -17,7 +17,7 @@ const pickMany=m=>!!(S.pickMany&&S.pickMany[m]);
 // the pack choice (Smart mix, Surprise, one pack or several) is shared by the Study Hall, the Casino and Run: the last pick anywhere is preselected everywhere
 function shareT(t){S.setup=S.setup||{};for(const m of PICKM)S.setup[m]=Object.assign({},S.setup[m],{t});save()}
 // while a Study Hall / Casino / Run set-up screen is open, the side panel picks packs too (ui/sidebar.js)
-let pickCfg=null;
+let pickCfg=null,setCfg=null;
 const pickActive=()=>!!(pickCfg&&pickCfg.m===mode&&PICKM.includes(mode)&&!inProg&&stageEl&&stageEl.querySelector('.setup'));
 function pickTopic(v){const P=pickCfg;if(!P)return;const {m,cfg}=P;
  if(v===''||v==='*'||!pickMany(m))cfg.t=v;
@@ -105,12 +105,12 @@ const hideCtl=m=>m==='mkt'?`<div class="hctl" data-hm="mkt">${segH(m,'labels',[[
 // each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js),
 // SUI.cards (study-hall.js), SUI.mkt (market.js), SUI.pet (pet.js), SUI.wit (witness.js)
 const SUI={};
-function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#stage'),ui=SUI[m](cfg,tdata());pickCfg=PICKM.includes(m)?{m,cfg,ui}:null;
+function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#stage'),ui=SUI[m](cfg,tdata());pickCfg=PICKM.includes(m)?{m,cfg,ui}:null;setCfg={m,cfg};
  look(lookOf(m));st.innerHTML=`<div class="setup su-${lookOf(m)==='run-arc'?'arcade':lookOf(m)}${m==='cards'?' su-planner':''}">${ui.html}</div>`;
  st.querySelectorAll('[data-hk]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-hv]');if(!b||b.disabled)return;S.hide=S.hide||{};S.hide[m]=Object.assign({},S.hide[m],{[g.dataset.hk]:b.dataset.hv});
-  g.querySelectorAll('button[data-hv]').forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
+  g.querySelectorAll('button[data-hv]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();syncMini()});
  st.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!g.contains(b)||b.disabled)return;const k=g.dataset.k;if(k==='t'&&pickCfg)return pickTopic(b.dataset.v);cfg[k]=k==='n'?+b.dataset.v:b.dataset.v;
-  g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));ui.upd(cfg)});
+  g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));ui.upd(cfg);syncMini()});
  $('#sgo').onclick=()=>{S.setup[m]={t:cfg.t,n:cfg.n};if(PICKM.includes(m))shareT(cfg.t);save();
   if(m==='mkt'){stageEl.style.minHeight='';look('');return mktGo(cfg)}
   if(m==='pet'){stageEl.style.minHeight='';return petGo(cfg)}

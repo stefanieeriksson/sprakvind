@@ -18,7 +18,7 @@
 .shopc[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent),0 8px 18px -10px rgba(0,0,0,.5);transform:translateY(-3px)}
 .shopc[aria-pressed=true]::after{content:"✓";position:absolute;top:30px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
 .su-market .mkrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-top:6px;grid-template-columns:none;padding:0;border:0}
-.mseg{max-width:420px}
+.mseg{max-width:520px;grid-template-columns:repeat(5,minmax(0,1fr))}
 .mgo{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:1 1 300px}.mgo p{margin:0;font-size:14px;color:var(--mute);text-align:right;max-width:46ch}
 .su-market .go{min-height:52px;padding:10px 26px;font-size:16px}
 /* the counter */

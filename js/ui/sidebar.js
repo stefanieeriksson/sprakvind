@@ -5,17 +5,27 @@ let curShift=null,miniSig='';
 // the status chips above the list (this visit only): Need / Shaky / Getting there / Solid, OR-ed together
 const miniSt=new Set();
 function wordGroups(obj,out){const walk=v=>{if(typeof v==='string'){const c=wcard(v);if(c)out.add(c.o)}else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk)};walk(obj);return out}
-function shopGroups(sh,out){if(!sh)return out;if(sh.id==='mix'){SHOPS.filter(x=>x.id!=='mix').forEach(x=>shopGroups(x,out));return out}
- if(sh.f)out.add(sh.f);wordGroups({o:sh.orders,s:sh.shelf,c:sh.countries.map(c=>c.w),v:sh.venues},out);
- const js=JSON.stringify(sh.orders);if(/"c":"/.test(js)||/"col"/.test(js))out.add('col');if(sh.kind!=='items'||/"q":[2-9]/.test(js))out.add('num');
- if(sh.sz)wordGroups(SIZEW,out);return out}
+// the packs a shop scores: the same words market.js / market-services.js record() after each customer
+function shopGroups(sh,out){if(!sh)return out;if(sh.id==='mix'){SHOPS.filter(x=>x.f).forEach(x=>shopGroups(x,out));return out}
+ const add=c=>{if(c&&c.o)out.add(c.o)},num=q=>{if(+q>=2&&LANG.script!=='kana')add(C.find(c=>c.o==='num'&&c.en===String(+q)))};
+ if(sh.kind==='items'||!sh.kind){for(const o of shopOrders(sh.id)){const its=o.items||[],cs=its.map(it=>itemOf(it.w));if(!its.length||!cs.every(Boolean))continue;
+   its.forEach((it,i)=>{add(cs[i]);if((+it.q||1)>1)num(it.q);if(it.col&&COLS[it.col])add(C.find(c=>c.o==='col'&&c.es===COLS[it.col].w));if(it.size==='big'||it.size==='small')add(sizeCard(it.size))});
+   (o.words||[]).forEach(w=>add(wcard(w)))}return out}
+ const xm=tkOn(sh,'more'),os=(sh.orders||[]).filter(o=>o&&o.t&&o.f&&!formBad(sh.kind,o.f,sh)).concat(xm?(sh.more||[]).filter(o=>o&&o.t&&o.f&&!formBad(sh.kind,o.f,sh,1)):[]);
+ for(const o of os){(o.words||[]).forEach(w=>add(wcard(w)));['h','ppl','n'].forEach(k=>{if(k in o.f)num(o.f[k])});
+  if(o.f.dest!=null){const cw=((sh.countries||[]).find(c=>c.v===String(o.f.dest))||{}).w;if(cw)add(wcard(cw))}}
+ return out}
+// the choice that decides the words: the set-up screen while it is open, else the round being played (or just ended), else the last one started
+const liveCfg=m=>setCfg&&setCfg.m===m&&!inProg&&stageEl&&stageEl.querySelector('.setup')?setCfg.cfg:null;
 function inPlay(){if(mode==='col'||mode==='shop')return 'off';const out=new Set();
  if(['cards','bet','run'].includes(mode)){if(curShift&&curShift.m===mode)return curShift.g;const t=pickCfg&&pickCfg.m===mode?pickCfg.cfg.t:setupOf(mode).t;if(!t||t==='*')return null;tIds(t).forEach(x=>out.add(x));return out}
- if(mode==='mkt'){const sh=(sv&&(inProg==='mkt'||stageEl.querySelector('.mkend'))&&sv.sh)||SHOPS.find(x=>x.id===setupOf('mkt').t);return shopGroups(sh,out)}
- if(mode==='wit'){const lv=setupOf('wit').t;wordGroups(((PACK.witness||{}).cases||[]).filter(c=>wlvl(c)===lv).map(c=>c.wa),out);return out}
- if(mode==='pet'){wordGroups(PACK.pet||{},out);return out}
+ const lc=liveCfg(mode);
+ if(mode==='mkt'){const id=lc?lc.t:sv&&sv.sh?sv.sh.id:setupOf('mkt').t,sh=SHOPS.find(x=>x.id===id);return shopGroups(sh,out)}
+ if(mode==='wit'){const lv=lc?lc.t:wv&&wv.lv?wv.lv:setupOf('wit').t,cs=(PACK.witness||{}).cases||[],at=cs.filter(c=>wlvl(c)===lv);wordGroups((at.length?at:cs).map(c=>c.wa),out);return out}
+ if(mode==='pet'){const P=PACK.pet;if(!P)return out;const L=lc?+lc.t||1:pv&&pv.lv?pv.lv:petLvFit(setupOf('pet').t,petState()),ks=petPool(L);
+  ks.forEach(k=>{const v=P.verbs[k];if(v)wordGroups([v.w],out)});wordGroups(P.lines.filter(l=>ks.includes(l.n)).map(l=>l.w),out);(P.did||[]).forEach(d=>{wordGroups(d.w,out);const v=P.verbs[d.n];if(v)wordGroups([v.w],out)});return out}
  return null}
-const miniKey=ip=>mode+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all')+'|'+(pickActive()?'pick:'+pickCfg.cfg.t+(pickMany(mode)?'+m':''):'');
+const miniKey=ip=>mode+'|'+(mode==='mkt'?hideOf('mkt','more'):'')+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all')+'|'+(pickActive()?'pick:'+pickCfg.cfg.t+(pickMany(mode)?'+m':''):'');
 function syncMini(){if(miniKey(inPlay())!==miniSig)paintMini()}
 // the overview beside the game: one row per family, a bar of its stages and how many are due
 function paintMini(){const el=$('#mini');if(!el)return;
