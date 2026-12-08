@@ -2,7 +2,7 @@
 
 // ---------- saving: the page's database (per person, private), else this browser ----------
 const LS='palabritas';
-// the saved state as one JSON string: every language's progress plus what they share (chips, streak, boosts, settings)
+// the saved state as one JSON string: every language's progress plus what they share (chips, streak, settings)
 function saveData(){stash();const o=Object.assign({},S);for(const k of PERL)delete o[k];return JSON.stringify(o)}
 async function saveNow(){clearTimeout(saveT);const data=saveData();
  try{localStorage.setItem(LS,data)}catch(e){}

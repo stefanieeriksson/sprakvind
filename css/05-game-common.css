@@ -86,12 +86,11 @@ html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rät
 .res .rb .muted{font-weight:500}
 /* after the question: supplies on the left, Next on the right of the same row; the result box sits just below */
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px;min-height:46px}
-.act .kit{margin:0}
 .nx{margin-left:auto;display:grid;justify-items:end;align-items:center}
 .nx>div{grid-area:1/1;display:flex;gap:8px;pointer-events:none}.nx>div button{pointer-events:auto}
 .nx button{min-width:118px}
 .nx .off,.ghost{visibility:hidden}.ghost{display:flex;gap:8px}
-.fb{margin-top:14px}.fb .res,.fb .ans{margin:0}.fb>#hintslot{align-self:start}
+.fb{margin-top:14px}.fb .res,.fb .ans{margin:0}
 /* set-up screens: each game has its own (The Casino: card table; Run: arcade cabinet; Study Hall: lamp-lit desk) */
 .stage{--sp:clamp(16px,2.5vw,28px);padding:var(--sp);position:relative}
 .shopitem .sinfo{min-height:3.1em;margin:2px 0 4px;font-size:14px;color:var(--mute)}

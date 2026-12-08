@@ -32,7 +32,7 @@ const perkOn=fid=>{const cs=C.filter(c=>c.o===fid);return cs.length>0&&cs.every(
 function record(c,ok){const before=status(c.o),x=box(c.id),wasLv=wordLv(c);
  const b=ok?Math.min(5,x.b+1):1;S.b[c.id]={b,d:Date.now()+IV[b],t:Date.now()};
  const st=S.stats[c.o]||(S.stats[c.o]={r:0,w:0});ok?st.r++:st.w++;
- const t=today();if(S.last!==t){const y=new Date(Date.now()-DAY);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();if(!S.last||S.last===ys)S.streak=S.last?S.streak+1:1;else if(S.inv.cafe>0){S.inv.cafe--;S.streak++;toast(ITEMS.cafe.n+' kept your streak alive')}else S.streak=1;S.last=t}
+ const t=today();if(S.last!==t){const y=new Date(Date.now()-DAY);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();if(!S.last||S.last===ys)S.streak=S.last?S.streak+1:1;else S.streak=1;S.last=t}
  beep(ok);const after=status(c.o),o=fam(c.o),lv={need:0,shaky:1,getting:2,solid:3};
  if(after==='solid'&&before!=='solid')toast(o.en+' is solid!');
  else if(after==='getting'&&lv[before]<2)toast(o.en+': getting there',true);

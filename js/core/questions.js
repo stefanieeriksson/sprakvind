@@ -1,4 +1,4 @@
-// core/questions.js: Asking a word one way or the other, wrong options, speaking, "hear only", la pista and el diccionario.
+// core/questions.js: Asking a word one way or the other, wrong options, speaking and "hear only".
 
 // ---------- questions: a word asked one way or the other ----------
 // New words are asked Spanish → English (recognise). From Getting there (box 3) most are asked English → Spanish (produce).
@@ -55,16 +55,3 @@ const ansName=q=>q.dir==='r'?`${esc(q.en)} <span class="muted">·</span> ${es1(q
 const extra=q=>(q.yo?`<span class="yo">${es1(q.yo)}</span>`:'')+(q.nt?`<span class="nt">${esc(q.nt)}</span>`:'');
 const exp2=q=>`<div class="rx"><span class="exs">${q.e?`<i aria-hidden="true">${q.e}</i>`:''}${es1(q.x[0])}${spk(q.x[0],0,'A')}</span><span class="exe">${esc(q.x[1])}</span>${extra(q)}</div>`;
 const theAns=q=>`The answer: <b>${ansName(q)}</b>${exp2(q)}`;
-// la pista: the memory hook. Spanish → English hides the meaning; English → Spanish hides a sound-alike that spells the answer
-const na=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function hookText(q){let h=q.hk;
- if(q.dir==='r')return esc(h.replace(/\[[^\]]*\]/g,'…'));
- const A=forms(q).map(x=>na(core(x)).replace(/[^\p{L}]/gu,''));
- h=h.replace(/\[([^\]]*)\]/g,'$1').replace(/(?<![\p{L}])\p{Lu}[\p{Lu}'’-]+(?![\p{L}])/gu,m=>A.includes(na(m).replace(/[^\p{L}]/gu,''))?'…':m);
- return esc(h)}
-// el diccionario: the word in its example sentence (Spanish → English); English → Spanish blanks the word, or gives the English
-function dictText(q){const s=q.x[0];
- if(q.dir==='r')return `${es1(s)}${spk(s,0,'A')}`;
- const fs=uniq(forms(q).map(core).concat(q.pl?[core(q.pl)]:[],q.def?[q.def]:[],q.yo?[q.yo.replace(/^\S+\s+/,'')]:[])).filter(x=>x.length>1).sort((a,b)=>b.length-a.length);
- for(const f of fs){const re=LANG.script==='kana'?new RegExp('(^|[\\s「])('+rxq(f)+')','u'):new RegExp('(^|[^\\p{L}])('+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\p{L}])','iu');if(re.test(s))return `${es1(s.replace(re,'$1____'))} <span class="muted">(${esc(q.x[1])})</span>`}
- return `In English: ${esc(q.x[1])}`}

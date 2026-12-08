@@ -51,7 +51,7 @@ function judge(q,val){if(LANG.script==='kana')return judgeKana(q,val);const ap=x
  return {ok:false,note:`You wrote <b>${es1(val)}</b>`}}
 function cardNext(){const st=$('#stage'),s=fs;if(s.i>=s.n)return cardsEnd();const card=s.q[s.i],q=ask(card);look('hall');
  st.innerHTML=progHTML(s,setLabel(s))+icardHTML(q,q.dir==='r'?`Front · ${esc(LANG.name)} → English`:`Front · English → ${esc(LANG.name)}`)+'<p class="vh" role="status" id="icres"></p>';
- kit(q,'cards');
+ actRow();
  const yn=B('n','Not yet')+B('y','I knew it',1);
  const grade=ok=>{if(s.q[s.i]!==card)return;record(card,ok);scored(s,ok);s.res.push(ok);if(!ok&&!s.miss.includes(card))s.miss.push(card);s.i++;cardNext()};
  const selfGrade=()=>{flipCard();fill('',yn);$('#y').onclick=()=>grade(true);$('#n').onclick=()=>grade(false)};

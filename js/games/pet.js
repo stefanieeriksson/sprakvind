@@ -191,7 +191,7 @@ SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p
  const dress=own.length?PSLOTS.map(([sl,lab])=>{const its=own.filter(k=>PITEMS[k].slot===sl);if(!its.length)return '';
    if(st[1]==='egg')return '';
    return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell&&(sl==='neck'||sl==='feet')?'<small class="pdn">shows once out of the shell</small>':''}</span><span class="pdseg" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" aria-pressed="${!p.wear[sl]}">Nothing</button>${its.map(k=>`<button type="button" data-pi="${k}" aria-pressed="${p.wear[sl]===k}"><span lang="${LANG.code}">${esc(pitemName(k))}</span></button>`).join('')}</span></div>`}).join('')
-  :`<p class="muted pdnone">Nothing to wear yet. The <button type="button" class="linkb" id="towr">${esc(UIX.kiosk)}</button> has a pet corner: hats, scarves, glasses and more, named in ${esc(LANG.name)}.</p>`;
+  :`<p class="muted pdnone">Nothing to wear yet. The <button type="button" class="linkb" id="towr">${esc(UIX.kiosk)}</button> sells hats, scarves, glasses and more for your pet, named in ${esc(LANG.name)}.</p>`;
  return {html:`<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he?'he':'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
  <div class="pset">${roomHTML(p,mood==='sulk'?'sulk':st[1]==='egg'?'ok':'happy','','',true)}
  <div class="pform"><p class="pmsg">${st[1]==='egg'?`${esc(petName())} is still an egg. It hatches on your visit today.`:mood==='sulk'?`${esc(petName())} is sulking a bit. A visit will cheer ${p.he?'him':'her'} up.`:`<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood==='happy'?'doing great':'fine, but could use some care'}.`}<small>${st[2]}${nx?` · ${nx[2].toLowerCase()} on day ${nx[0]}`:' · all grown up'}</small></p>
@@ -245,7 +245,7 @@ function petNext(){const st=$('#stage'),s=pv;if(s.i>=s.n)return petEnd();look('p
  speakNew(txt,ear);
  tiles4(list,A,(ok)=>petAnswer(ok),isBonus?'two':'',!isBonus);
  const kc=wcard(line.k)||null;
- kit({hk:1,a:A,hintP:kc?hookLine(line.k):`<span class="muted">No memory hook for this one.</span>`,hintD:`In English: ${esc(line.en)}`},'pet');
+ actRow();
  fbSlot(res('bad','Not quite',`<p class="ptx" lang="${LANG.code}">${esc(txt)}</p><p>${esc(line.en)}</p><p>The answer: <b>${esc(A)}</b></p>`),'',B('nx','Next',1))}
 function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:'',en:''},m=needM(s.need);
  if(ok&&m)p.m[m]=Math.min(100,p.m[m]+(s.isBonus?10:24));p.t=Date.now();
@@ -257,7 +257,7 @@ function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:
  else fill(res(ok?'good':'bad',ok?`Right · ${esc(V.w)}: ${esc(V.en)}`:`Not quite · ${esc(petName())} wanted to ${esc(needEn(s.need))}`,`${ln}${ok?'':`<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`),B('nx','Next',1));
  $('#stage').dataset.saya=V.w||'';
  $('#nx').onclick=()=>{s.i++;petNext()}}
-function petEnd(){const s=pv,p=petState();inProg=null;stageEl.style.minHeight='';look('pet');const earned=chipsEarned(Math.floor(s.right/3));const mood=petMood(p),nx=pnext(p.days);
+function petEnd(){const s=pv,p=petState();inProg=null;stageEl.style.minHeight='';look('pet');const earned=chipsEarned(Math.floor(s.right/3)+(perkOn('verb')?1:0));const mood=petMood(p),nx=pnext(p.days);
  $('#stage').innerHTML=`<div class="pend">${roomHTML(p,mood==='sulk'?'sulk':'happy',mood==='happy'?'play':'','',true)}<div class="pendb"><h3>${mood==='happy'?`${esc(petName())} is very happy`:mood==='sulk'?`${esc(petName())} still needs a little care`:`${esc(petName())} is doing fine`}</h3>`+
   `<div class="big"><b>${s.right} of ${s.n}</b><span>right · ${pct(s)}%</span></div><dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div><div><dt>Day</dt><dd>${p.days||1}</dd></div></dl>`+
   `<p class="muted">The meters drift down slowly between visits. Come back tomorrow and ${esc(petName())} will be a day older${nx?`: ${nx[2].toLowerCase()} on day ${nx[0]}`:''}.</p></div></div>`+endBtns(s);

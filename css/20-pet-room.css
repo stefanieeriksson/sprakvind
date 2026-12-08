@@ -109,12 +109,8 @@
 @keyframes pin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .pgrow h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:8px 0 4px}.pgrow p{margin:0 0 14px;max-width:52ch;color:var(--pm)}
 @media (prefers-reduced-motion:reduce){.pgv .old{opacity:0;animation:none}.pgv .new{opacity:1;animation:none}.ppet .pbod,.ppet .pact{animation:none!important}}
-/* the pet corner in the kiosk */
-.pcorner{margin-top:18px}
-.pcorner h4{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-size:16px}.pcorner h4 small{font-weight:600;font-size:13px;opacity:.75}
+/* the kiosk's items for your pet */
 .slist .srow.owned .sbt button{opacity:.7}
-.pico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:light-dark(#efecff,#302a55)}
-.pico svg{width:30px;height:30px}
 /* "How tricky?" and the fifth meter, Wishes (levels 3 and 4) */
 .proom .pmet.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .pmet.m5{grid-template-columns:1fr 1fr 1fr}
@@ -155,7 +151,6 @@
 .stage[data-look=pet] .linkb{color:inherit}
 .proom .pmet i{background:light-dark(#e3d8ca,#3a3346)}
 .proom .pmet b{background:var(--pa,#f6c453);box-shadow:inset 0 0 0 1px rgba(150,105,12,.55)}
-.pico{background:#1b2a4a}
 /* the room scene keeps its own cosy colours, following the page's light or dark mode */
 .stage[data-look=pet] .proom,.stage[data-look=pet] .pgv{color-scheme:light dark;color:var(--ink)}
 /* phones, during a visit: the room, then the speech bubble under it (its tail points up). Last in the file so it wins over .petrow above */

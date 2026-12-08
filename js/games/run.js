@@ -113,7 +113,7 @@ function runNext(){const st=$('#stage'),s=run.s;topUp(s);run.pow=run.pow.filter(
  $('#pw').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;const o=st.querySelector('.opts');if(o&&o.dataset.done)return;const p=run.pow[+i];run.pow[+i]=null;
   if(p==='skip'){run.hist[s.i]=2;s.i++;runNext();return}if(p==='shield'){run.shield=true;runPanel();b.disabled=true;return}
   if(p==='hint'){const wrong=[...st.querySelectorAll('.opts button')].filter(x=>x.dataset.a!==mcA(c)&&!x.disabled);wrong.slice(0,Math.min(2,wrong.length-1)).forEach(ruleOut);b.disabled=true}};
- if(s.replay)kitCtx=null;else kit(c,'run');
+ actRow();
  fbSlot(res('bad','Not quite · second chance used',theAns(c),s.replay?'Replay':''),'',RLGHOST+B('x','Next',1))}
 function runEnd(){if(run&&run.s&&run.s.replay)return rlEnd(run.s);inProg=null;stageEl.style.minHeight='';const s=run.s,st=$('#stage'),bonus=perkOn('adj')?1:0,earned=Math.floor(run.score/50)+bonus;S.chips+=earned;look('run-arc');
  const smart=!s.t&&!s.shift,H=runHS();let rec=false,hsi=-1;

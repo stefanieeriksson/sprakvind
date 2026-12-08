@@ -66,7 +66,7 @@ function betNext(){const st=$('#stage'),s=bs;if(s.i>=s.n)return betEnd();if(!s.r
    :pay.fromPot?(pay.lost?`Not quite · ${pay.lost} out of today’s pot for ${chn.n}`:`Not quite · the pot is empty, nothing lost`):`Not quite · the house takes ${stake}`;
   fill(res(ok?'good':'bad',hd,ok?exp2(c):theAns(c),mult>1?'Double or nothing':''),rlBtn(base)+B('nx','Next',1));rlBind(s,base,c.dir);$('#nx').onclick=()=>{s.i++;betNext()};
   paint();save();if(needPick())setTimeout(()=>{if(needPick())openPick()},ok&&!RM()?1900:300)},null,true);
- if(s.replay)kitCtx=null;else kit(c,'bet',null,true);
+ actRow();
  fbSlot(res('bad','Not quite · the house takes 6',theAns(c),s.hot?'Double or nothing':''),'',RLGHOST+B('x','Next',1));
  const chips=st.querySelector('.bchips'),dbl=$('#dbl');
  const upd=()=>{chips.dataset.mult=mult;chips.querySelectorAll('.bchip').forEach(x=>x.disabled=!!bet||+x.dataset.b*mult>lim())};

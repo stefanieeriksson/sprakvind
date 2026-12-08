@@ -216,13 +216,11 @@ function witNext(){const st=$('#stage'),s=wv;if(s.i>=s.n)return witEnd();look('n
  st.innerHTML=progHTML(s,`Sketch · ${({easy:'Easy',medium:'Medium',hard:'Hard'})[s.lv]}${s.sn?' · surprise size':''}`,'Statement')+
   `<div class="wstmt"><div class="wst-h"><span>Witness statement</span><span>No. ${String(s.i+1).padStart(3,'0')} · ${pl(Object.keys(a).filter(k=>k!=='id'&&k!=='p').length,'detail')}</span></div><div class="wst-b">${ear?earCard(txt,'the statement'):`<p class="wtxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt,1,'Q')}`}</div>${ear0&&!ear?'<p class="muted wnv">No voice here, so the statement is shown.</p>':''}</div>`;
  speakNew(txt,ear);fitStmt();
- const ks=Object.values(c.wa||{}).flat().filter(w=>wcard(w)),k=mix(ks.slice())[0],j=Array.isArray(c.s)&&c.s.length>2?1+(Math.random()*(c.s.length-1)|0):0;
- const ctx={hk:1,hintP:k?hookLine(k):'<span class="muted">No memory hook for this one.</span>',hintD:Array.isArray(c.s)?`<span lang="${LANG.code}">${esc(c.s[j]||c.s[0])}</span> <span class="muted">=</span> ${esc(c.en[j]||c.en[0])}`:`In English: ${esc(stmtEn(c))}`};
  s.sk=Object.assign({},WBLANK);s.tab='who';
  st.insertAdjacentHTML('beforeend',`<div class="wsk"><div class="wboard" id="wboard"></div><div class="wpanel"><div class="wtabs" role="tablist" aria-label="Parts of the sketch" id="wtabs"></div><div class="wctl" id="wctl" role="tabpanel"></div><div class="wfoot"><span>Only what the witness mentions counts.</span><button type="button" class="wreset" id="wreset">Clear sketch</button></div><div class="wres" id="wres" hidden></div></div></div>`);
  drawSketch(seed);
  $('#wreset').onclick=()=>{if($('#stage .fb').dataset.done)return;s.sk=Object.assign({},WBLANK);drawSketch(seed)};
- kit(ctx,'wits');fbSlot(`<div class="ans nudge"><div><b>Hint:</b> a memory hook for one of the words in the statement, about this long.</div><div><b>Dictionary:</b> one sentence of the statement, with its English.</div></div>`,B('wdone','Done: compare with the statement',1),B('nx','Next',1));
+ actRow();fbSlot('',B('wdone','Done: compare with the statement',1),B('nx','Next',1));
  $('#wdone').onclick=()=>{if($('#stage .fb').dataset.done)return;witAnswer()}}
 function drawSketch(seed){const s=wv,a=s.sk;
  $('#wboard').innerHTML=`<div class="wchart">${suspectSvg(a,seed,'k',{hints:1})}</div>`;

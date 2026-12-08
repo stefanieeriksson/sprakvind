@@ -43,7 +43,7 @@ function formNext(cu){const st=$('#stage'),s=sv,sh=s.sh,xm=tkOn(sh,'more'),hard=
   `<div class="bkwork"><div class="bkcard bk-${sh.kind}"><div class="bkh">${head}<em>Fill in only what they ask for</em></div>`+
   fl.map(([k,l,opts,multi])=>`<div class="bkrow${k==='x'||k==='meal'?' bkx':''}"><span class="bkl" id="bk-${k}">${l}</span><div class="bkopts${opts.length>8&&/^\d+$/.test(opts[0][1])?' num':''}${multi?' multi':''}" role="group" aria-labelledby="bk-${k}" data-f="${k}"${multi?' data-multi="1"':''}>${opts.map(([v,t,h])=>`<button type="button" data-v="${v}" aria-pressed="false"${h?` class="flg" aria-label="${esc(t)}"`:''}>${h||esc(t)}</button>`).join('')}</div></div>`).join('')+
   `<div class="bkfoot"><button type="button" id="bkclr" class="mkclr">Clear the form</button></div></div></div>`;
- kit({},'mkt',k=>{if(k==='reloj'){if(!s.open)return false;s.left+=15000;s.lim=Math.max(s.lim,s.left);toast('+15 seconds of patience');return true}return false});
+ actRow();
  fbSlot(res('bad','Not quite · a detail was wrong',`They asked for <b lang="${LANG.code}">${esc(txt)}</b> <span class="muted">(${esc(ten)})</span><br>Day: Thursday, not Friday · Time: 9:30, not 8:00 · People: 3, not 4`),B('serve',sh.kind==='book'?'Confirm the booking':'Print the tickets',1),B('nx','Next customer',1));
  st.querySelector('.bkcard').onclick=e=>{if(!s.open)return;if(e.target.closest('#bkclr')){s.form={};st.querySelectorAll('.bkopts button').forEach(b=>b.setAttribute('aria-pressed','false'));return}
   const b=e.target.closest('.bkopts button[data-v]');if(!b)return;const g=b.closest('.bkopts'),k=g.dataset.f,v=b.dataset.v;

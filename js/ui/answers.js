@@ -1,15 +1,15 @@
 // ui/answers.js: The result box after answering and the four answer tiles (options, fitTiles).
 
 const ruleOut=b=>{b.disabled=true;b.classList.add('out')};
+// the row under a question that holds the Next / Check buttons
+function actRow(){$('#stage').insertAdjacentHTML('beforeend','<div class="act"><div class="nx"></div></div>')}
 const noId=h=>h.replace(/ id="[^"]*"/g,'');
 const ghost=h=>`<span class="ghost" aria-hidden="true" inert>${noId(h)}</span>`;
 function fbSlot(placeholder,before,after){const st=$('#stage');let act=st.querySelector('.act');
  if(!act){st.insertAdjacentHTML('beforeend','<div class="act"><div class="nx"></div></div>');act=st.querySelector('.act')}
  act.querySelector('.nx').innerHTML=`<div class="nb">${before||''}</div><div class="na">${after?ghost(after):''}</div>`;
- const h=hintsOn();
- st.insertAdjacentHTML('beforeend',`<div class="fb"><div class="hid" aria-hidden="true">${noId(placeholder)}</div>${h.length&&kitCtx?hintHTML(kitCtx.c,h):''}<div class="cur"></div></div>`)}
+ st.insertAdjacentHTML('beforeend',`<div class="fb"><div class="hid" aria-hidden="true">${noId(placeholder)}</div><div class="cur"></div></div>`)}
 function fill(html,btns){const st=$('#stage'),f=st.querySelector('.fb');f.dataset.done=1;f.querySelector('.cur').innerHTML=html;
- const hs=$('#hintslot');if(hs)hs.classList.add('hid');
  const nx=st.querySelector('.act .nx');if(nx){const nb=nx.querySelector('.nb'),na2=nx.querySelector('.na');if(nb)nb.classList.add('off');if(na2)na2.innerHTML=btns||''}nxOver()}
 // phones: in Run and the Casino the Next button sits on top of the middle of the running scene / the betting table, so there's no scrolling
 function nxOver(){if(typeof PHONE==='undefined'||!PHONE.matches)return;const st=$('#stage'),b=st.querySelector('#nx'),lk=st.dataset.look;if(!b)return;
