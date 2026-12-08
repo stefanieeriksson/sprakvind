@@ -14,7 +14,6 @@ function lpct(k){const n=lwords(k);return n?Math.round(100*lbox(k).filter(x=>x&&
 function langUI(){const cur=S.lang;
  $('#lpick').innerHTML=langKeys().map(k=>{const p=packOf(k),pr=lprog(k);return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k===cur}"><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native||p.meta.name)}</b><small>${esc(p.meta.name)}${BUILTIN[k]?'':' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`}).join('');
  $('#lchip').innerHTML=`<b>${esc(LANG.code.toUpperCase())}</b>${esc(LANG.native||LANG.name)}`;$('#lchip').setAttribute('aria-label',`Language: ${LANG.name}. Open settings to change language`);
- $('#foot').textContent=(LANG.about||`Language file: ${LANG.name}.`)+' His own lists, notes and old tests would replace them.';
  document.documentElement.dataset.lang=LANG.code}
 function applyLang(){buildLang(packOf(S.lang)||BUILTIN.es);curQ=null;kitCtx=null;try{pickVoice()}catch(e){}langUI();rmjSync()}
 function setLang(k){if(k===S.lang||!packOf(k))return;

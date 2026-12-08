@@ -18,12 +18,13 @@ function paint(){const sol=FAM.filter(o=>status(o.id)==='solid').length;
 
 // ---------- the games ----------
 const COLN=()=>['Garden','Garden'];
-const MODES=()=>[['cards','Study Hall','Study'],['run','Run','Run'],['bet','The Casino','Casino'],['mkt',UIX.market,UIX.marketShort],hasPet()&&['pet','Pocket pet','Pet'],hasWit()&&['wit','The witness','Witness'],['col',...COLN()],['shop',UIX.kiosk,UIX.kioskShort]].filter(Boolean);
+const MODES=()=>[hasPet()&&['pet','Pocket pet','Pet'],['cards','Study Hall','Study'],['run','Run','Run'],['bet','The Casino','Casino'],['mkt',UIX.market,UIX.marketShort],hasWit()&&['wit','The witness','Witness'],['col',...COLN()],['shop',UIX.kiosk,UIX.kioskShort]].filter(Boolean);
 const GIC={cards:'<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
  get run(){return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`},
  bet:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
  mkt:'<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
- pet:'<path d="M12 5.5c-4.4 0-7.4 3.6-7.4 7.8 0 3.9 3.1 6.2 7.4 6.2s7.4-2.3 7.4-6.2c0-4.2-3-7.8-7.4-7.8z"/><path d="M7.6 7.4 6.2 3.2l4 2.6M16.4 7.4l1.4-4.2-4 2.6"/><circle cx="9.6" cy="12.4" r="1" fill="currentColor"/><circle cx="14.4" cy="12.4" r="1" fill="currentColor"/><path d="M10.6 15.2c.9.7 1.9.7 2.8 0"/>',
+ pet:'<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
+
  wit:'<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
  garden:'<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
  creatures:'<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>',
