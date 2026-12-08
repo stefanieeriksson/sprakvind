@@ -1,0 +1,13 @@
+# netlify.toml: how Netlify deploys the public web copy (sprakvind.netlify.app).
+# Netlify is connected to this repo: every push to main is deployed automatically,
+# so the web copy follows the Claude artifact (main always mirrors it).
+# Only the files the game needs are published: tests/, tools/ and docs/ stay private.
+[build]
+  command = "rm -rf dist && mkdir dist && cp -r index.html js css languages dist/"
+  publish = "dist"
+
+# Language files and scripts change with each deploy; let browsers re-check them.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

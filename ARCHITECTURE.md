@@ -30,6 +30,7 @@ js/
     audio.js            Speech: the browser's voice, else Claude's voice; beeps.
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
     keyboard.js         Keyboard shortcuts and the key legend under the game.
+    analytics.js        Google Analytics "game_start" events, only on the public web copy (sprakvind.netlify.app); loaded last.
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
@@ -82,7 +83,7 @@ Every file starts with a one-line comment saying what it holds. To find somethin
    `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`).
 3. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
    exactly that order.
-4. `app/start.js` runs last but one (keyboard.js is last) and starts the game.
+4. `app/start.js` runs third from last (then keyboard.js, then analytics.js) and starts the game.
 
 They are **classic scripts, not modules**. All top-level `const`, `let` and `function`
 names live in one shared space, as if the files were one long script. That means:
@@ -182,3 +183,13 @@ comment saying what it styles. Later files override earlier ones, so a rule in
 | `python3 tests/screens.py` | Screenshots for comparing before/after a refactor | a few minutes |
 
 The smoke test needs Python Playwright with Chromium.
+
+### Analytics (web copy only)
+
+The Google tag (`GTM-TGHVNP3W`) is loaded by a small inline script at the top of
+`index.html`'s `<head>`, but only when the page runs on a host listed there
+(`sprakvind.netlify.app`). Inside Claude nothing loads. `js/core/analytics.js`
+wraps each game's round-start function and sends one `game_start` event
+(game, language, topic/shop, size). To add a host, e.g. a custom domain, add it
+in both places. No banner yet: fine for a private test; add a consent banner
+before sharing the web copy widely in the EU.

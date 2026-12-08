@@ -63,3 +63,11 @@ For big moments (a new language, a new game), add a tag like
 The artifact keeps its own version history, and every commit on `main` holds a
 full copy of the game's files. To roll back, check out an earlier commit and ask
 Claude to publish its files (`index.html`, `js/`, `css/`, `languages/`).
+
+## The public web copy (Netlify)
+
+`sprakvind.netlify.app` is a second home for the game, deployed by Netlify from
+this repo: **every push to `main` deploys automatically** (see `netlify.toml`).
+Because `main` always mirrors the Claude artifact, the web copy follows it with
+no extra step. Progress there is saved in the visitor's browser only, and Google
+Analytics runs only there (see ARCHITECTURE.md → Analytics).

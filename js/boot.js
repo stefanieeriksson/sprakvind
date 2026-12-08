@@ -34,7 +34,8 @@
       "app/wiring.js",
       "ui/settings.js",
       "app/start.js",
-      "core/keyboard.js"
+      "core/keyboard.js",
+      "core/analytics.js"
   ];
   // The page stays hidden (html.booting) until every script has run, so nothing
   // jumps while the header and the game fill in; only the small note below shows.
