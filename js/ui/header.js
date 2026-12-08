@@ -8,13 +8,13 @@ const SIC={fl:'<path d="M12 21.2c-3.9 0-6.6-2.6-6.6-6.3 0-3.4 2.4-5.1 3.5-8.2 1.
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 function paint(){const sol=FAM.filter(o=>status(o.id)==='solid').length;
  const rn=setupOf('run').n,bv=bests()[rn?String(rn):'s']||0,du=C.filter(due).length;
- const st=(k,icon,v,lab,full)=>`<div class="stat ${k}" role="listitem" title="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
+ const st=(k,icon,v,lab,full)=>`<div class="stat ${k}" role="listitem" data-tip="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
  $('#stats').innerHTML=st('fl',`<svg viewBox="0 0 24 24">${SIC.fl}</svg>`,S.streak+' d','Streak',`Streak: ${pl(S.streak,'day')}`)+
   chStat()+
   st('so',`<svg viewBox="0 0 24 24">${SIC.so}</svg>`,sol+'/'+FAM.length,'Solid',`${sol} of ${FAM.length} families solid`)+
   st('du',`<svg viewBox="0 0 24 24">${SIC.du}</svg>`,du,'Due',`${pl(du,'word')} due`)+
   st('tr',`<svg viewBox="0 0 24 24">${SIC.tr}</svg>`,bv,'Best run',`Best ${rn?sizeName(rn).toLowerCase():'surprise-size'} run: ${bv} points`);
- paintMini()}
+ paintMini();hdrFitSoon()}
 
 // ---------- the games ----------
 const COLN=()=>['Garden','Garden'];
@@ -33,5 +33,26 @@ let mode='cards';
 // the last activity is remembered (S.lm), so a returning visitor lands where they left off
 const lastMode=()=>{const ks=MODES().map(x=>x[0]);return ks.includes(S.lm)?S.lm:'cards'};
 function noteMode(){if(mode&&S.lm!==mode){S.lm=mode;save()}}
+// one line per activity, shown in the tab's tooltip when the header only has room for the icons
+const TABD=k=>{const ln=LANG.name||'the language';return {pet:`Look after your pet: tell it what to do, in ${ln}`,cards:'Flashcards: flip new words, type the ones you know',
+ run:'Arcade run: three lives, combos and power-ups',bet:'Bet chips on how sure you are of each word',mkt:`Work a shift: serve customers who order in ${ln}`,
+ wit:`Read a witness statement in ${ln}, then draw the person`,col:'See every word grow from seed to flower',shop:'Spend chips on helpers for tricky words'}[k]||''};
 function tabs(){$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
- return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode()}
+ return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode();hdrFitSoon()}
+
+// ---------- one header row: labels when they fit, then icon-only tabs, then compact metrics ----------
+// Each step is tried in turn and the first that fits on one row wins (classes on .top):
+//   (none) icons with labels · hi: icon-only tabs (tooltips) · hc: + metrics without their small labels
+//   hx: + tighter spacing, language chip shows its code only · h2r: two rows (narrow windows and phones)
+const HFIT=[[],['hi'],['hi','hc'],['hi','hc','hx'],['h2r']];
+function hdrFit(){const t=document.getElementById('top'),r=t&&t.querySelector('.hrow');if(!r)return;
+ const slim=t.classList.contains('slim'),was=t.className;if(slim)t.classList.remove('slim');
+ const set=cs=>{t.classList.remove('hi','hc','hx','h2r');cs.forEach(c=>t.classList.add(c))};
+ let pick=HFIT.length-1;
+ if(innerWidth>760)for(let i=0;i<HFIT.length-1;i++){set(HFIT[i]);if(r.scrollWidth<=r.clientWidth+1){pick=i;break}}
+ set(HFIT[pick]);
+ if(slim){const h0=t.offsetHeight;t.classList.add('slim');if(t.className!==was||t.style.marginBottom)t.style.marginBottom=(h0-t.offsetHeight)+'px'}}
+let hfitQ=0;
+function hdrFitSoon(){if(hfitQ)return;hfitQ=requestAnimationFrame(()=>{hfitQ=0;hdrFit()})}
+addEventListener('resize',hdrFitSoon);
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',hdrFitSoon);

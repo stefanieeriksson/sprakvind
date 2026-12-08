@@ -40,7 +40,7 @@ function casPay(ok,bet,mult){const c=cas(),stake=bet*mult,win=WINS[bet]*mult;
  S.chips-=stake;return{lost:stake,cg:0}}
 function chStat(){const c=cas(),ch=charOf(c.ch),extra=ch?`<em class="chg">(${HEART}${c.pot})</em>`:'';
  const full=`${pl(S.chips,'chip')}${ch?`, plus ${c.pot} for ${ch.n} today`:''}. Open your chips and charity stats`;
- return `<div class="stat ch" role="listitem"><button type="button" class="chbtn" id="chbtn" title="${esc(full)}" aria-label="${esc(full)}"><span class="si ch" aria-hidden="true"><i class="mini"></i></span><span aria-hidden="true"><b>${S.chips}${extra}</b><small>Chips</small></span></button></div>`}
+ return `<div class="stat ch" role="listitem"><button type="button" class="chbtn" id="chbtn" data-tip="${esc(full)}" aria-label="${esc(full)}"><span class="si ch" aria-hidden="true"><i class="mini"></i></span><span aria-hidden="true"><b>${S.chips}${extra}</b><small>Chips</small></span></button></div>`}
 let pickThen=null;
 function openPick(then){pickThen=then||null;const d=$('#chpick'),c=cas();
  $('#cpin').innerHTML=`<h3 id="cph">The house says: that’s enough for today</h3><p>You’ve won the daily maximum of <b>${CAP} chips</b> at the Casino. For the rest of today you play for a charity. Pick one:</p>

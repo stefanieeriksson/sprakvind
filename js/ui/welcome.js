@@ -6,10 +6,11 @@
 // S.ovc: the garden panel beside the game is folded away
 // (lastMode and noteMode live in ui/header.js, next to the tabs)
 
-// ---------- the garden panel: fold it to a slim handle and back ----------
+// ---------- the garden panel: fold it to a slim strip and back (the button sits top right of the panel; folded, the whole strip is the button) ----------
 function ovSync(){const on=!!S.ovc,b=$('#ovtog');document.documentElement.classList.toggle('ovc',on);if(!b)return;
  const nm=(S.colv==='creatures'?UIX.creatures:UIX.garden)||'Your garden';
- b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?`Show the panel: ${nm}`:`Hide the panel: ${nm}`);b.title=on?'Show the garden panel':'Hide the garden panel';
+ const what=S.colv==='creatures'?'creatures':'garden';
+ b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?`Show ${what}: ${nm}`:`Hide ${what}: ${nm}`);b.removeAttribute('title');b.dataset.tip=on?`Show ${what}`:`Hide ${what}`;
  const t=$('#ovtl');if(t){t.textContent=nm;t.lang=LANG.code||''}}
 function ovToggle(){S.ovc=S.ovc?0:1;save();ovSync();const b=$('#ovtog');if(b)b.focus()}
 $('#ovtog').onclick=ovToggle;

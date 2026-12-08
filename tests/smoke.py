@@ -383,6 +383,8 @@ def welcome_suite(r, pg):
     r.check(r.ev("document.documentElement.classList.contains('ovc')") and r.ev("document.querySelector('#ovtog').getAttribute('aria-expanded')") == 'false',
             'panel: the handle did not fold the garden panel')
     r.check(r.ev("document.querySelector('#stage').offsetWidth>document.querySelector('.ovw').offsetWidth*8"), 'panel: the game did not use the freed width')
+    r.check(r.ev("document.querySelector('.ovw').offsetWidth") <= 56, f'panel: the folded strip is {r.ev("document.querySelector(\'.ovw\').offsetWidth")}px wide, not slim')
+    r.check(r.ev("document.querySelector('#ovtog').dataset.tip") == 'Show garden', 'panel: the folded strip should say "Show garden"')
     reload()
     r.check(not r.ev(W + '.open'), 'welcome: shown again on a return visit')
     r.check(r.ev('mode') == 'mkt', f'return visit: landed in {r.ev("mode")}, not in the last activity (mkt)')
@@ -399,6 +401,62 @@ def welcome_suite(r, pg):
     pg.wait_for_timeout(300)
     r.check(not r.ev(W + '.open') and r.ev('S.wel') == 1, 'welcome: shown to someone with older saved progress')
     r.check(r.ev('mode') == 'cards', 'older save: should start in the Study Hall')
+
+
+def header_suite(r, pg):
+    """The header stays on one row at laptop widths: icon-only tabs with a quick tooltip when labels don't fit."""
+    top = "document.getElementById('top')"
+    for w, want in [(1100, 'hi'), (1280, 'hi'), (1366, 'hi'), (1440, 'hi'), (1536, 'hi'), (1920, '')]:
+        pg.set_viewport_size({'width': w, 'height': 900}); pg.wait_for_timeout(200)
+        cls, h, sw, cw = r.ev(f"[{top}.className,{top}.offsetHeight,{top}.querySelector('.hrow').scrollWidth,{top}.querySelector('.hrow').clientWidth]")
+        r.check('h2r' not in cls and h < 100, f'header at {w}px: not one row ({cls}, {h}px high)')
+        r.check(sw <= cw + 1, f'header at {w}px: the row overflows ({sw} > {cw})')
+        r.check((want in cls.split()) if want else ('hi' not in cls.split()), f'header at {w}px: expected "{want or "labels"}", got "{cls}"')
+        gear, last = r.ev("[document.getElementById('gear').getBoundingClientRect().left,document.querySelector('#tabs button:last-child').getBoundingClientRect().right]")
+        r.check(last <= gear, f'header at {w}px: the last tab runs into the settings button')
+    # the tooltip: name + one line, only while the labels are hidden
+    pg.set_viewport_size({'width': 1280, 'height': 900}); pg.wait_for_timeout(200)
+    pg.hover('#tabs [data-m="bet"]'); pg.wait_for_timeout(400)
+    tip = r.ev("(t=>t&&!t.hidden&&t.classList.contains('on')?t.textContent:'')(document.getElementById('tip'))")
+    r.check(tip.startswith('The Casino') and len(tip) > 20, f'header tooltip at 1280px: got "{tip}"')
+    pg.mouse.move(600, 700); pg.wait_for_timeout(200)
+    r.check(r.ev("document.getElementById('tip').hidden"), 'header tooltip: did not hide when the mouse left')
+    for k in r.ev("MODES().map(m=>m[0])"):
+        r.check(len(r.ev(f"document.querySelector('#tabs [data-m=\"{k}\"]').dataset.tipd")) > 15, f'header tooltip: no one-line description for {k}')
+    pg.set_viewport_size({'width': 1920, 'height': 900}); pg.wait_for_timeout(200)
+    pg.hover('#tabs [data-m="bet"]'); pg.wait_for_timeout(400)
+    r.check(r.ev("document.getElementById('tip').hidden"), 'header tooltip: shown although the labels are visible')
+    pg.mouse.move(600, 700)
+    pg.set_viewport_size({'width': 1000, 'height': 900}); pg.wait_for_timeout(200)
+    r.check('h2r' in r.ev(f"{top}.className"), 'header at 1000px: should fall back to two rows')
+    pg.set_viewport_size({'width': 1366, 'height': 900}); pg.wait_for_timeout(200)
+
+
+def analytics_suite(r, pg):
+    """Off the web copy nothing is sent; on it, each activity opened counts as one page view."""
+    r.check(not r.ev("location.search.includes('view=')") and not r.ev("(window.dataLayer||[]).some(e=>e&&e.event==='virtual_page_view')"),
+            'analytics: page views were sent although this is not the web copy')
+    r.ev("track('x',{}),pageView('test','Test')")   # must do nothing, and not throw
+    r.check(not r.ev("document.title.includes('Test')"), 'analytics: pageView changed the title off the web copy')
+    # pretend to be the web copy
+    r.ev("ANALYTICS_HOSTS.push(location.hostname);window.gtag=function(){};lastView=null")
+    r.tab('bet')
+    r.check(r.ev("document.title") == 'Språkvind – The Casino' and r.ev("location.search") == '?view=casino',
+            f'analytics: casino page view: title "{r.ev("document.title")}", address "{r.ev("location.search")}"')
+    n = lambda: r.ev("(window.dataLayer||[]).filter(e=>e&&e.event==='virtual_page_view').length")
+    k = n()
+    last = r.ev("(window.dataLayer||[]).filter(e=>e&&e.event==='virtual_page_view').pop()")
+    r.check(last and last.get('view') == 'casino' and last.get('page_path', '').endswith('?view=casino'), f'analytics: dataLayer event: {last}')
+    r.tab('bet')
+    r.check(n() == k, 'analytics: the same view counted twice in a row')
+    r.tab('run')
+    r.check(n() == k + 1 and r.ev("location.search") == '?view=run', 'analytics: moving to Run was not a page view')
+    pg.click('#wlogo'); pg.wait_for_timeout(150)
+    r.check(r.ev("location.search") == '?view=welcome', 'analytics: the welcome screen was not a page view')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    r.check(r.ev("location.search") == '?view=run', 'analytics: closing the welcome screen did not go back to the Run view')
+    # back to normal: not the web copy, plain address
+    r.ev("ANALYTICS_HOSTS.pop();delete window.gtag;lastView=null;history.replaceState(null,'',location.pathname);document.title='Språkvind'")
 
 
 def main():
@@ -457,6 +515,8 @@ def main():
 
             # 1b. the welcome screen, the last activity, the garden panel
             welcome_suite(r, pg); print(f'welcome: done ({time.time() - t0:.0f}s)')
+            header_suite(r, pg); print(f'header: done ({time.time() - t0:.0f}s)')
+            analytics_suite(r, pg); print(f'analytics: done ({time.time() - t0:.0f}s)')
 
             # 2. card ids per language
             ids_dir = os.path.join(ROOT, 'tests', 'card_ids')

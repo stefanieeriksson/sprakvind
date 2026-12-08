@@ -7,27 +7,33 @@
 .wlogo:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
 .wlogo .sr,.wel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- the garden panel: a handle on its edge folds it to a slim strip ---------- */
+/* ---------- the garden panel: a round button top right of the panel folds it to a slim strip; folded, the whole strip is the button ---------- */
 .ovw{position:relative}
-@media(min-width:761px){.ovw .mhrow{padding-right:12px}}
-.ovtog{position:absolute;z-index:2;top:20px;right:-16px;display:grid;place-items:center;width:30px;min-height:44px;margin:0;padding:0;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--teal);box-shadow:0 2px 8px -2px rgba(0,0,0,.18)}
-.ovtog:hover{background:var(--teal2)}
+@media(min-width:761px){.ovw .mhrow{padding-right:42px}}
+.ovtog{position:absolute;z-index:2;top:16px;right:12px;display:grid;place-items:center;width:34px;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--teal);cursor:pointer}
 .ovtog svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.ovch{width:16px;height:16px;stroke-width:2.4;transition:transform .2s}
+.ovic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--teal) 10%,transparent);transition:background .15s}
+.ovic svg{width:19px;height:19px;stroke-width:1.9}
+.ovar{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.ovtog:hover .ovic{background:color-mix(in srgb,var(--teal) 20%,transparent)}
+.ovtog:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .ovtog .ovpl,.ovtog .ovtl{display:none}
-html.ovc .main{grid-template-columns:58px minmax(0,1fr)}
-html.ovc .ovw{padding:0;overflow:hidden}
+/* folded: a slim card that hugs its content (button, sprout, the panel's name written downwards) */
+html.ovc .main{grid-template-columns:48px minmax(0,1fr);column-gap:clamp(14px,1.6vw,22px)}
+html.ovc .ovw{padding:0;overflow:hidden;border-radius:16px}
 html.ovc .ovw>:not(.ovtog){display:none}
-html.ovc .ovtog{position:static;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;min-height:260px;padding:14px 0 18px;border:0;border-radius:0;background:none;box-shadow:none}
-html.ovc .ovtog:hover{background:var(--teal2)}
-html.ovc .ovch{transform:rotate(180deg)}
-html.ovc .ovtog .ovpl{display:block;width:28px;height:28px;stroke-width:1.9;color:#2f8a3e}
-html.ovc .ovtog .ovtl{display:block;writing-mode:vertical-rl;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-size:21px;line-height:1;color:var(--teal);white-space:nowrap}
+html.ovc .ovtog{position:static;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:auto;padding:7px 0 16px;border-radius:0}
+html.ovc .ovtog:hover{background:color-mix(in srgb,var(--teal) 7%,transparent)}
+html.ovc .ovtog:focus-visible{outline-offset:-3px;border-radius:16px}
+html.ovc .ovar{transform:scaleX(-1)}
+html.ovc .ovtog .ovpl{display:block;width:24px;height:24px;stroke-width:1.9;color:#2f8a3e}
+html.ovc .ovtog .ovtl{display:block;writing-mode:vertical-rl;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-size:19px;line-height:1;color:var(--teal);white-space:nowrap}
 @media(max-width:760px){
- .ovtog{top:12px;right:12px}.ovw .mhrow{padding-right:40px}.ovch{transform:rotate(90deg)}
+ .ovtog{top:12px;right:12px}.ovw .mhrow{padding-right:42px}.ovar{transform:rotate(90deg)}
  html.ovc .main{grid-template-columns:minmax(0,1fr)}
- html.ovc .ovtog{flex-direction:row;justify-content:center;min-height:52px;padding:6px 14px}
- html.ovc .ovch{transform:rotate(-90deg)}html.ovc .ovtog .ovtl{writing-mode:horizontal-tb}}
+ html.ovc .ovtog{flex-direction:row;justify-content:center;padding:7px 14px}
+ html.ovc .ovar{transform:rotate(-90deg)}html.ovc .ovtog .ovtl{writing-mode:horizontal-tb}}
+@media (prefers-reduced-motion:reduce){.ovar,.ovic{transition:none}}
 
 /* ---------- the welcome screen ---------- */
 dialog.wel{--wn:#16233f;--wy:#f6c453;position:relative;width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;margin:auto;padding:30px 34px 26px;border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}

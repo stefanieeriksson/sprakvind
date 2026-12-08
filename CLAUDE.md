@@ -46,3 +46,5 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 6. Work that is not live yet goes on a `try/<name>` branch with a PR.
 7. Accuracy of language content matters more than quantity: write it, then do a
    separate review pass, and replace anything doubtful.
+8. Don't make screenshots or before/after pictures for the owner unless she asks
+   for them; check visuals yourself as needed.

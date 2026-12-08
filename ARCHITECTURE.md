@@ -30,7 +30,8 @@ js/
     audio.js            Speech: the browser's voice, else Claude's voice; beeps.
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
     keyboard.js         Keyboard shortcuts and the key legend under the game.
-    analytics.js        Google Analytics "game_start" events, only on the public web copy (sprakvind.netlify.app); loaded last.
+    analytics.js        Google Analytics on the public web copy only (sprakvind.netlify.app): "game_start" events
+                        and a page view per activity opened; loaded last.
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
@@ -46,7 +47,9 @@ js/
     kiosk.js            El kiosco ("shop"): boost price list and the pet corner.
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
-    header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES).
+    header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
+                        which keeps the header on one row (icon-only tabs, then compact metrics).
+    tooltip.js          The quick tooltip for anything with data-tip / data-tipd (tabs, metrics, garden fold).
     answers.js          The result box and the four answer tiles.
     art.js              Drawn plants, creatures, people (seeded by the word).
     sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
@@ -55,7 +58,7 @@ js/
     settings.js         The settings drawer: language picker, language files, switches.
     welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
                         "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
-                        panel folding to a slim handle (ovSync). Remembered in S: wel (seen), ovc (folded);
+                        panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);
                         the last activity S.lm is kept by noteMode/lastMode in header.js.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
@@ -195,5 +198,17 @@ The Google tag (`GTM-TGHVNP3W`) is loaded by a small inline script at the top of
 (`sprakvind.netlify.app`). Inside Claude nothing loads. `js/core/analytics.js`
 wraps each game's round-start function and sends one `game_start` event
 (game, language, topic/shop, size). To add a host, e.g. a custom domain, add it
-in both places. No banner yet: fine for a private test; add a consent banner
+in both places.
+
+Page views: every time a different activity opens (or the welcome screen), the
+same file sets the tab title to "Språkvind – <activity>", changes the address to
+`?view=<slug>` with `history.replaceState`, and pushes
+`{event: 'virtual_page_view', view, page_title, page_location, page_path}` to the
+GTM `dataLayer`. Slugs: pet, study_hall, run, casino, market, witness, garden,
+kiosk, welcome. The same view twice in a row counts once, and `?view=` never
+chooses the activity on load (the remembered last activity does). In GA4, the
+data stream's enhanced measurement setting "Page changes based on browser history
+events" (on by default) turns each address change into a page_view. Use that OR
+a GTM trigger on the `virtual_page_view` event that sends a GA4 page_view, not
+both, or every view counts twice. No banner yet: fine for a private test; add a consent banner
 before sharing the web copy widely in the EU.

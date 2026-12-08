@@ -1,8 +1,9 @@
 // core/analytics.js: Google Analytics events, ONLY on the public web copy.
 // The Google tag itself is loaded by the small inline script in index.html's <head>,
 // and only when the page runs on one of ANALYTICS_HOSTS (never inside Claude).
-// Here we send one "game_start" event when a round begins: which game, which
-// language and, where it applies, the chosen pack/shop. No personal data.
+// Here we send one "game_start" event when a round begins (which game, which
+// language and, where it applies, the chosen pack/shop) and a page view for every
+// activity that is opened (see the end of this file). No personal data.
 // To add a host (e.g. a custom domain), add it to ANALYTICS_HOSTS here AND in index.html.
 const ANALYTICS_HOSTS = ['sprakvind.netlify.app'];
 const analyticsOn = () => ANALYTICS_HOSTS.includes(location.hostname) && typeof window.gtag === 'function';
@@ -26,4 +27,41 @@ function track(name, params) {
       return orig.apply(this, arguments);
     };
   }
+})();
+
+// ---------- page views: every move to another activity (or the welcome screen) counts as a page ----------
+// On the web copy only: the tab title becomes "Språkvind – <activity>", the address gets ?view=<slug>
+// (history.replaceState, so GA4's "page changes based on browser history events" records a page_view),
+// and a "virtual_page_view" event goes to the GTM dataLayer. The same view twice in a row counts once.
+// ?view= is only a label: it does not choose the activity on load (the last activity still does).
+const VIEW_SLUG = { pet: 'pet', cards: 'study_hall', run: 'run', bet: 'casino', mkt: 'market', wit: 'witness', col: 'garden', shop: 'kiosk' };
+let lastView = null;
+function pageView(slug, title) {
+  if (!analyticsOn() || !slug || slug === lastView) return;
+  lastView = slug;
+  try {
+    document.title = 'Språkvind – ' + title;
+    const u = new URL(location.href);
+    u.searchParams.set('view', slug);
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    (window.dataLayer = window.dataLayer || []).push({ event: 'virtual_page_view', view: slug, language: S && S.lang,
+      page_title: document.title, page_location: location.href, page_path: u.pathname + u.search });
+  } catch (e) {}
+}
+function viewNow() {
+  const w = document.getElementById('welc');
+  if (w && w.open) return pageView('welcome', 'Welcome');
+  const m = (typeof MODES === 'function' ? MODES() : []).find(x => x[0] === mode);
+  pageView(VIEW_SLUG[mode], m ? m[1] : mode);
+}
+(function () {
+  // tabs() runs on every change of activity; openWelcome/closeWelcome bracket the welcome screen
+  for (const fn of ['tabs', 'openWelcome']) {
+    const orig = window[fn];
+    if (typeof orig !== 'function') continue;
+    window[fn] = function () { const r = orig.apply(this, arguments); viewNow(); return r; };
+  }
+  const w = document.getElementById('welc');
+  if (w) w.addEventListener('close', viewNow);
+  viewNow();   // the first view, once everything has loaded
 })();

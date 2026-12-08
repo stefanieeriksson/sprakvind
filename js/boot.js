@@ -9,6 +9,7 @@
       "core/state.js",
       "core/questions.js",
       "ui/header.js",
+      "ui/tooltip.js",
       "core/boosts.js",
       "ui/answers.js",
       "games/kiosk.js",
