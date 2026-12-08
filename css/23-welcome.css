@@ -31,6 +31,9 @@ html.ovc .ovar{transform:scaleX(-1)}
 html.ovc .ovtog .ovpl{display:block;width:24px;height:24px;stroke-width:1.9;color:#2f8a3e}
 html.ovc .ovtog .ovtl{display:block;writing-mode:vertical-rl;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-size:19px;line-height:1;color:var(--teal);white-space:nowrap}
 @media(max-width:760px){
+ /* phones: no garden panel at all, the game gets the whole width (the Garden tab still has it all) */
+ .main{grid-template-columns:minmax(0,1fr)}.ovw{display:none}
+ html,body{overflow-x:clip}   /* a safety net: nothing makes a phone page scroll sideways */
  .ovtog{top:12px;right:12px}.ovw .mhrow{padding-right:42px}.ovar{transform:rotate(90deg)}
  html.ovc .main{grid-template-columns:minmax(0,1fr)}
  html.ovc .ovtog{flex-direction:row;justify-content:center;padding:7px 14px}

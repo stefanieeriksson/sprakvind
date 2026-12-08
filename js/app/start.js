@@ -5,6 +5,8 @@ try{const l=localStorage.getItem(LS);if(l)load(l)}catch(e){}
 applyLang();
 mode=lastMode();const bootMode=mode;
 tabs();paint();start();voiceNote();ovSync();
+// a window that becomes phone-sized (or stops being one) updates the tabs; the Market and the Witness close there
+PHONE.addEventListener('change',()=>{if(phoneOff(mode)&&!inProg)start();else tabs()});
 if(!S.wel)openWelcome(true);
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
  udb=db;uid=id;store=db.collection('data/users/'+id).doc('palabritas');const snap=await store.get();const d=snap&&(snap.data?snap.data():snap);

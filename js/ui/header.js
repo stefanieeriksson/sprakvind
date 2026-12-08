@@ -18,7 +18,9 @@ function paint(){const sol=FAM.filter(o=>status(o.id)==='solid').length;
 
 // ---------- the games ----------
 const COLN=()=>['Garden','Garden'];
-const MODES=()=>[hasPet()&&['pet','Pocket pet','Pet'],['cards','Study Hall','Study'],['run','Run','Run'],['bet','The Casino','Casino'],['mkt',UIX.market,UIX.marketShort],hasWit()&&['wit','The witness','Witness'],['col',...COLN()],['shop',UIX.kiosk,UIX.kioskShort]].filter(Boolean);
+// phones (narrower than 760 px) skip the Market and the Witness, unless the pet's test mode is on
+const PHONE=matchMedia('(max-width:760px)'),phoneOff=m=>(m==='mkt'||m==='wit')&&PHONE.matches&&!S.petTest;
+const MODES=()=>[hasPet()&&['pet','Pocket pet','Pet'],['cards','Study Hall','Study'],['run','Run','Run'],['bet','The Casino','Casino'],['mkt',UIX.market,UIX.marketShort],hasWit()&&['wit','The witness','Witness'],['col',...COLN()],['shop',UIX.kiosk,UIX.kioskShort]].filter(x=>x&&!phoneOff(x[0]));
 const GIC={cards:'<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
  get run(){return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`},
  bet:'<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',

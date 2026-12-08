@@ -124,6 +124,8 @@ dialog#chpick .chnr{color:#9d968c}
 .dbtn{flex:none;min-width:118px;margin:0;border:0;background:var(--magd);color:#fff;font-weight:800;box-shadow:0 3px 0 #7d0f4b}
 .dbtn[aria-pressed=true]{background:#fff;color:var(--magd);box-shadow:0 0 0 3px var(--mag)}
 .dbtn:disabled{cursor:default}.dbtn:disabled:not([aria-pressed=true]){opacity:.45}
+/* phones: the rake slides in from the pot's own edge, not from beyond the screen */
+@media(max-width:760px){.pot{overflow:hidden}}
 @media(max-width:560px){.betrow{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:"ask pot" "chips chips";padding:12px}.bask{grid-area:ask}.pot{grid-area:pot;height:96px}.bchips{grid-area:chips;justify-content:space-between}.bchip{flex:1}.chd{flex-direction:column-reverse;align-items:stretch}.chd .bal{align-self:flex-end;margin-bottom:-4px}.dbl{flex-wrap:wrap}.dbtn{flex:1 1 100%}}
 /* the payout slip at the end of a round */
 .slipw{display:flex;justify-content:center;padding:6px 0 14px}
