@@ -439,24 +439,24 @@ def analytics_suite(r, pg):
     r.ev("track('x',{}),pageView('test','Test')")   # must do nothing, and not throw
     r.check(not r.ev("document.title.includes('Test')"), 'analytics: pageView changed the title off the web copy')
     # pretend to be the web copy
-    r.ev("ANALYTICS_HOSTS.push(location.hostname);window.gtag=function(){};lastView=null")
+    r.ev("window.__p0=location.pathname;ANALYTICS_HOSTS.push(location.hostname);window.gtag=function(){};lastView=null")
     r.tab('bet')
-    r.check(r.ev("document.title") == 'Språkvind – The Casino' and r.ev("location.search") == '?view=casino',
-            f'analytics: casino page view: title "{r.ev("document.title")}", address "{r.ev("location.search")}"')
+    r.check(r.ev("document.title") == 'Språkvind – The Casino' and r.ev("location.pathname") == '/casino',
+            f'analytics: casino page view: title "{r.ev("document.title")}", address "{r.ev("location.pathname")}"')
     n = lambda: r.ev("(window.dataLayer||[]).filter(e=>e&&e.event==='virtual_page_view').length")
     k = n()
     last = r.ev("(window.dataLayer||[]).filter(e=>e&&e.event==='virtual_page_view').pop()")
-    r.check(last and last.get('view') == 'casino' and last.get('page_path', '').endswith('?view=casino'), f'analytics: dataLayer event: {last}')
+    r.check(last and last.get('view') == 'casino' and last.get('page_path', '') == '/casino', f'analytics: dataLayer event: {last}')
     r.tab('bet')
     r.check(n() == k, 'analytics: the same view counted twice in a row')
     r.tab('run')
-    r.check(n() == k + 1 and r.ev("location.search") == '?view=run', 'analytics: moving to Run was not a page view')
+    r.check(n() == k + 1 and r.ev("location.pathname") == '/run', 'analytics: moving to Run was not a page view')
     pg.click('#wlogo'); pg.wait_for_timeout(150)
-    r.check(r.ev("location.search") == '?view=welcome', 'analytics: the welcome screen was not a page view')
+    r.check(r.ev("location.pathname") == '/welcome', 'analytics: the welcome screen was not a page view')
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
-    r.check(r.ev("location.search") == '?view=run', 'analytics: closing the welcome screen did not go back to the Run view')
+    r.check(r.ev("location.pathname") == '/run', 'analytics: closing the welcome screen did not go back to the Run view')
     # back to normal: not the web copy, plain address
-    r.ev("ANALYTICS_HOSTS.pop();delete window.gtag;lastView=null;history.replaceState(null,'',location.pathname);document.title='Språkvind'")
+    r.ev("ANALYTICS_HOSTS.pop();delete window.gtag;lastView=null;history.replaceState(null,'',window.__p0);document.title='Språkvind'")
 
 
 def main():
