@@ -57,7 +57,14 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 
 - She checks changes herself in the live page. Keep replies short and plain;
   no recaps of steps.
-- Design for laptop screens only (about 1100 px wide and up).
+- Laptops (about 1100 px and up) come first, but phones are supported now.
+  Phone mode is not 100% great yet, but it is much better than it was. Below
+  760 px (`PHONE` in js/ui/header.js): no garden side panel; the Market and the
+  Witness are hidden unless the pet's test mode is on (`phoneOff`); the five
+  trackers sit at the top of the Pet page instead of the header (`statsPlace`);
+  Run and Casino keep their start button stuck to the bottom of the screen, and
+  their Next button sits over the scene or table; and `html,body` never scroll
+  sideways. Check every visual change at 390 px wide as well as 1366 px.
 - Small visual tweaks: do them directly (no background job), run
   `python3 tests/smoke.py --quick` plus `node tools/check.js`, publish. Use the
   full suite for real features. Batch related tweaks into one publish.
@@ -65,8 +72,20 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
   to find them), and don't view screenshots unless a visual bug needs it.
-- Player-facing text around the game (welcome, tooltips, settings) is in English
-  for now. Don't give example words in a language she didn't ask about.
+- Player-facing text around the game (welcome, tooltips, settings) is in English,
+  except for the Svenska → English pack (`languages/en.json`, `meta.base: "sv"`):
+  with that pack active the whole game is in Swedish via js/core/i18n.js and
+  js/core/strings-sv.js. New player-facing text needs a Swedish entry in
+  strings-sv.js too. In en.json, fields that hold English in the other packs
+  hold Swedish. Don't give example words in a language she didn't ask about.
+- Game rules she chose: one best run (`S.bests.all`) for every Run length,
+  Survival included; Survival is Run's first option and default. The pack
+  choice (Smart mix, Surprise, packs, One/Many) is shared by the Study Hall, the
+  Casino and Run (`shareT` in js/core/sets.js); set sizes stay per game. Read
+  aloud defaults to Word (`palReadAloud`).
+- Analytics (web copy only): each activity has its own path (/run,
+  /study-hall …, `pageView` in js/core/analytics.js) and starting a round is
+  /play-<game>. netlify.toml serves index.html for those paths.
 - Taste so far: she disliked the original orange pet screen and a lavender
   version; she chose "cosy night room" (navy, white cards, lamp-yellow accent).
   Don't describe her choices with words she didn't use (e.g. "calmer").
