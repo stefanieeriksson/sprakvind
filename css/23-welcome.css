@@ -19,7 +19,8 @@
 .ovtog:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .ovtog .ovpl,.ovtog .ovtl{display:none}
 /* folded: a slim card that hugs its content (button, sprout, the panel's name written downwards) */
-html.ovc .main{grid-template-columns:48px minmax(0,1fr);column-gap:clamp(14px,1.6vw,22px)}
+/* folded, the strip sits close to the page edge and the game takes the room it gave up */
+html.ovc .main{grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding-left:12px;padding-right:max(2.5vw,16px)}
 html.ovc .ovw{padding:0;overflow:hidden;border-radius:16px}
 html.ovc .ovw>:not(.ovtog){display:none}
 html.ovc .ovtog{position:static;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:auto;padding:7px 0 16px;border-radius:0}
