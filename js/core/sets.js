@@ -3,7 +3,9 @@
 
 // ---------- sets: picked on a set-up screen before the Study Hall, Runs, The Casino and El Mercado ----------
 const SETM=['cards','bet','run','mkt','pet','wit'];
-const SIZES=[[7,'Small'],[10,'Medium'],[20,'Large'],[0,'Surprise me']];
+const SIZES=[[7,'Small'],[12,'Medium'],[20,'Large'],[0,'Surprise me']];
+// set sizes each mode allows, and its default (the pet and the witness have their own pickers)
+const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10]},SIZEDEF=[[7,12,20,0],12];
 const sizeName=n=>(SIZES.find(s=>s[0]===n)||SIZES[3])[1];
 const short=o=>o.en;
 const oName=id=>fam(id).en;
@@ -25,7 +27,7 @@ function setPickMany(on){const P=pickCfg;if(!P)return;S.pickMany=Object.assign({
 function pickSync(){const P=pickCfg;if(!P)return;const ids=tIds(P.cfg.t),many=pickMany(P.m),box=stageEl.querySelector('.setup');if(box)box.classList.toggle('many',many);
  stageEl.querySelectorAll('[data-k="t"] button[data-v]').forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',v===P.cfg.t||(v!==''&&v!=='*'&&ids.includes(v)))});paintMini()}
 function setupOf(m){S.setup=S.setup||{};const d=S.setup[m]||{};let t=typeof d.t==='string'?d.t:'';
- if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet'){if(!['1','2','3','4'].includes(t))t='1'}else if(t&&t!=='*')t=tIds(t).filter(id=>FAM.some(o=>o.id===id)).join('+');return {t,n:[7,10,20,0].includes(d.n)?d.n:10}}
+ if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet'){if(!['1','2','3','4'].includes(t))t='1'}else if(t&&t!=='*')t=tIds(t).filter(id=>FAM.some(o=>o.id===id)).join('+');const [ok,df]=SIZEOK[m]||SIZEDEF;let n=d.n;if(!SIZEOK[m]&&n===10)n=12;if(m==='pet'&&n===20)n=10;return {t,n:ok.includes(n)?n:df}}
 function orderCards(cs){const order=rank().map(o=>o.id),oi=c=>order.indexOf(c.o);
  return cs.filter(due).sort((a,b)=>oi(a)-oi(b)||box(a.id).b-box(b.id).b||Math.random()-.5)
   .concat(cs.filter(c=>!due(c)).sort((a,b)=>box(a.id).b-box(b.id).b||oi(a)-oi(b)||Math.random()-.5))}

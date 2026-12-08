@@ -54,8 +54,16 @@
 .ovw{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px 12px}
 .ovw h2{font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:27px;color:var(--teal)}
 .ovw>p{margin:4px 0 10px;font-size:14px;color:var(--mute)}
-.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--mute);margin-bottom:8px}
-.mleg span{display:flex;align-items:center;gap:3px}.mleg svg{width:22px;height:26px}
+.mleg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+/* status chips: the same colours as the pills on each row; picked chips get a ring, the rest fade */
+.mchip{min-height:30px;margin:0;padding:3px 11px;border:0;border-radius:999px;background:var(--s-need);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .15s,box-shadow .15s}
+.mchip b{font-weight:800;opacity:.7;margin-left:2px}
+.mchip.shaky{background:var(--s-shaky);color:#2b1300}.mchip.getting{background:var(--s-get);color:#1f2606}.mchip.solid{background:var(--s-solid);color:#fff}
+.mchip:hover{box-shadow:0 0 0 2px var(--line)}
+.mleg.on .mchip[aria-pressed=false]{opacity:.45}.mleg.on .mchip[aria-pressed=false]:hover{opacity:.8}
+.mchip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.mchip.mall{background:none;color:var(--mute);text-decoration:underline;padding:3px 6px}.mchip.mall:hover{box-shadow:none;color:var(--ink)}
+.mnone{padding:10px 6px;font-size:13.5px;color:var(--mute)}
 .mlist{list-style:none;margin:0;padding:0}
 .mrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic br br";gap:3px 10px;align-items:center;width:100%;min-height:0;margin:0;padding:8px 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
 .mlist li:first-child .mrow{border-top:0}

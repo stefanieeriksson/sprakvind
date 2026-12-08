@@ -170,7 +170,7 @@ function roomHTML(p,face,act,bump,big){const st=pstage(p.days);
   `<div class="ptag"><b>${esc(petName())}</b><span>${st[2]} · day ${p.days||0}</span></div>${meterHTML(p,bump)}</div>`}
 function meterHTML(p,bump){return `<ul class="pmet${PWISH?' m5':''}">${(PWISH?PETM5:PETM).map(m=>`<li${bump===m?' class="up"':''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`}
 // set-up: choose your pet the first time; after that, its room, the dress-up corner and how long a visit
-const PETSIZES=[[7,'Small'],[10,'Medium'],[20,'Large'],[0,'Surprise me']];
+const PETSIZES=[[4,'Small'],[7,'Medium'],[10,'Large'],[0,'Surprise me']];
 SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p.he?'he':'she');cfg.t=String(petLvFit(cfg.t,p));PWISH=+cfg.t>=3;
  if(!made){cfg.kind=cfg.kind||'kitty';cfg.col=cfg.col||'coral';
   const prev=k=>{const q=Object.assign({},p,{kind:k,col:cfg.col,days:7,wear:{}});return `<svg viewBox="0 0 120 112" aria-hidden="true">${petArt(q,'ok','')}</svg>`};
@@ -179,7 +179,7 @@ SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p
   <div class="pform"><h4 id="pcl">Colour</h4><div class="pcols" role="group" aria-labelledby="pcl" data-k="col">${PCOLS.map(([k,h])=>`<button class="pcol" data-v="${k}" aria-pressed="${cfg.col===k}" aria-label="${k}" title="${k}" style="--pc:${k==='cocoa'?'hsl(24 38% 52%)':`hsl(${h} 72% 70%)`}"></button>`).join('')}</div>
   <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name||'')}" placeholder="Pixel">
   <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g==='he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g==='she'}"><b>she</b></button></div>
-  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
+  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'4 to 10'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
   ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
   upd:cfg=>{const nm=($('#pname')&&$('#pname').value.trim())||'Pixel';$('#sgo').textContent=`Meet ${nm}`+(cfg.n?` · ${cfg.n} rounds`:'');
    document.querySelectorAll('.pkind svg').forEach((s,i)=>{const q=Object.assign({},p,{kind:PKINDS[i][0],col:cfg.col,days:7,wear:{}});s.innerHTML=petArt(q,'ok','')})}}}
@@ -196,7 +196,7 @@ SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p
  <details class="pdress"${own.length?' open':''}><summary>Dress up</summary><div class="pdin">${st[1]==='egg'&&own.length?`<p class="muted pdnone">${esc(petName())} can dress up once hatched.</p>`:dress}</div></details>
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
  <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k,h])=>`<button class="pcol" data-pcol="${k}" aria-pressed="${p.col===k}" aria-label="${k}" title="${k}" style="--pc:${k==='cocoa'?'hsl(24 38% 52%)':`hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
- <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
+ <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'4 to 10'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
  <h4 id="plv">How tricky?</h4><div class="seg plvseg" role="group" aria-labelledby="plv" data-k="t">${PLV.map(([L,l,d])=>{const has=petLvHas(L),open=petLvOpen(L,p),ok=has&&open,n=petPool(L).length;
    return `<button data-v="${L}" aria-pressed="${String(L)===cfg.t}"${ok?'':' disabled'} aria-label="${l}: ${ok?n+' things to do':!has?'coming soon for this language':'opens on day '+d}" title="${!has?'Coming soon for this language':!open?`Opens on day ${d}, when ${esc(petName())} is ${d===3?'a baby':'small'}`:n+' things to do'}"><b>${ok?L:'🔒'}</b><span>${l}</span><small>${ok?pl(n,'verb'):!has?'coming soon':'opens on day '+d}</small></button>`}).join('')}</div>
  <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
@@ -212,7 +212,7 @@ SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p
 function petGo(cfg){const p=petState(),inp=$('#pname');const nm=inp?inp.value.trim().slice(0,16):'';if(nm)p.name=nm;else if(!p.name)p.name='Pixel';p.he=cfg.g==='he'?1:0;
  if(!p.kind){p.kind=cfg.kind||'kitty';p.col=cfg.col||'coral'}
  const before=pstage(p.days)[1],t=today();if(p.lastDay!==t){p.days=(p.days||0)+1;p.lastDay=t}const after=pstage(p.days);
- let n=cfg.n,sn=false;if(!n){n=7+Math.floor(Math.random()*14);sn=true}
+ let n=cfg.n,sn=false;if(!n){n=4+Math.floor(Math.random()*7);sn=true}
  const lv=petLvFit(cfg.t,p);PWISH=lv>=3;const s={m:'pet',cfg,n,lv,i:0,ans:0,right:0,sn,key:'pet',t:'',recent:[],lastBonus:-3,miss:[]};pv=s;inProg='pet';save();if(sn)toast('Surprise: '+pl(n,'round'));
  if(before!==after[1])return petGrow(before,after,()=>petNext());
  petNext()}
