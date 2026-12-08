@@ -71,3 +71,9 @@ this repo: **every push to `main` deploys automatically** (see `netlify.toml`).
 Because `main` always mirrors the Claude artifact, the web copy follows it with
 no extra step. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
+
+Netlify's free plan builds a private repo only from commits by its one linked
+contributor (the repo owner). Commits by any other author are blocked
+("Unrecognized Git contributor"), so commits to `main` must be authored as
+`Stefanie Eriksson <stefanie1@protonmail.com>` (set with `git config user.name`
+and `git config user.email` in the clone). A `Co-Authored-By` line is fine.
