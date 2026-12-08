@@ -13,7 +13,7 @@ SUI.cards=(cfg,D)=>{const row=(v,cls,inner,lab)=>`<button class="prow ${cls}" da
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
  upd:cfg=>{const n=cfg.n,mins=k=>Math.round(k*15/60)+'–'+Math.round(k*22/60);$('#dn').textContent=n||'?';
   $('#dsum').textContent=n?`${n} cards, about ${mins(n)} minutes`:'7 to 20 cards, 2 to 7 minutes';
-  $('#sinfo').innerHTML=repeats(cfg)?repNote(cfg):cfg.t===''?'Due words from your weakest families come first.':cfg.t==='*'?'The family is a surprise until you start.':`${C.filter(c=>c.o===cfg.t&&due(c)).length} due in ${esc(oName(cfg.t))}.`;
+  $('#sinfo').innerHTML=repeats(cfg)?repNote(cfg):cfg.t===''?'Due words from your weakest families come first.':cfg.t==='*'?'The family is a surprise until you start.':`${C.filter(c=>tIds(cfg.t).includes(c.o)&&due(c)).length} due in ${esc(tName(cfg.t))}.`;
   $('#sgo').textContent=n?`Start ${n} cards`:'Start a surprise set'}}};
 
 // ---------- Study Hall: index cards (Leitner boxes) ----------

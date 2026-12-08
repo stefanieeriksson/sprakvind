@@ -10,7 +10,7 @@ but the old market shops use the same format. A language that leaves a place out
 | `oficina` | `items` | shop | office supplies: items + colour + quantity |
 | `farmacia` | `items` | service | chemist's: customer says symptoms, you pick remedies |
 | `reservas` | `book` | service | booking desk: day + time (+ people at a restaurant) |
-| `billetes` | `ticket` | service | ticket office: country + transport + one-way/return + day + time of day + tickets |
+| `billetes` | `ticket` | service | ticket office: country + transport + one-way/return + day + time of day + tickets (+ extras and meal with More options) |
 
 Keep the ids (`muebles`, `oficina`, `farmacia`, `reservas`, `billetes`) in every language so progress,
 set-up choices and the merge line up. `name` is the shop sign in your language, `en` the English subtitle.
@@ -117,6 +117,46 @@ The form's choices are fixed English chips drawn by the game, so `f` uses these 
   "nachmittags" = afternoon, "abends / in der Nacht" = evening; sv "på morgonen / på förmiddagen" = morning,
   "på eftermiddagen" = afternoon, "på kvällen" = evening; avoid ambiguous words (ja ゆうがた) or map them explicitly.
 - ≥ 20 orders.
+
+### Ticket office options: `more` and `hard` (Spanish and German so far)
+
+The set-up screen has two independent toggles for the ticket office, **More options** and **Harder
+sentences** (saved in `S.hide.mkt.more` / `.hard`, off by default). For a language without this
+content they are greyed out with a tooltip.
+
+```json
+{"id":"billetes", "...": "...",
+ "orders":[ {"t":"Un billete de tren a Suiza, de ida y vuelta, el lunes por la tarde.", "en":"...", "words":["..."],
+             "f":{"dest":"ch","mode":"train","trip":"ret","day":"mon","tod":"afternoon","n":1},
+             "hard":{"t":"Hola, buenas tardes. Tengo una reunión muy importante en Ginebra… Un billete de tren a Suiza, de ida y vuelta, el lunes por la tarde. Ah, ¿el tren tiene wifi?",
+                     "en":"Hello, good afternoon. I've got a very important meeting in Geneva… A return train ticket to Switzerland, on Monday afternoon. Oh, does the train have wifi?"}} ],
+ "more":[ {"t":"Un vuelo a Japón, solo ida, el martes por la noche. Quiero un menú vegetariano y asiento de pasillo.",
+           "en":"A one-way flight to Japan, on Tuesday evening. I'd like a vegetarian meal and an aisle seat.",
+           "words":["el vuelo","el martes","vegetariano/a","el pasillo"],
+           "f":{"dest":"jp","mode":"plane","trip":"one","day":"tue","tod":"evening","n":1,"x":["aisle"],"meal":"veg"},
+           "hard":{"t":"…","en":"…"}} ]}
+```
+- `more`: extra orders used only when More options is on (then the pool is `orders` + `more`). Each may
+  set `f.x`, a list of 0–3 different extras, and `f.meal`, one meal for the whole order (however many
+  tickets). Not every `more` order needs extras; `orders` must not use `x` or `meal`.
+- Extras (`x`): `pet` (travelling with a pet), `quiet` (quiet section), `sleeper` (sleeper car on a
+  train, or a cabin on a ferry), `first` (first class), `direct` (direct / non-stop), `express`,
+  `luggage` (extra luggage), `bike`, `skis`, `lounge`, `tour` (sightseeing package / guided tour),
+  `insure` (insurance), `window` (window seat), `aisle` (aisle seat), `flex` (flexible ticket),
+  `car` (car on the ferry), `wheel` (wheelchair assistance), `priority` (priority boarding / board first).
+  Keep them realistic for the transport (a car only on a ferry, a lounge for a flight).
+- Meals (`meal`): `veg` vegetarian, `vegan`, `child` child meal, `none` no meal, `snack`, `lowsalt`,
+  `lowsugar`, `nodairy` (no dairy), `noegg` (no egg).
+- Grading with More options on: the extras must be exactly the set the customer asked for (none if
+  they asked for none), and the meal exactly the one they named (none if they named none). The other
+  details are graded as before (only the keys in `f`).
+- `hard` (any order in `orders` or `more`): the same order said the hard way: chit-chat, reasons and
+  irrelevant words inside and around the sentence, sometimes a red herring ("my husband wants to fly,
+  but…"). It must keep every detail of `f` and add no conflicting one; only `f` is graded. When
+  Harder sentences is on, `hard.t` is shown (and read aloud) and `hard.en` in the feedback. Write one
+  for every order.
+- ≥ 25 `more` orders; cover every extra and every meal at least once. New words (extras, meals) go at
+  the END of the right `words` group (`travel`, `cafe`, `adj`, `ani`, `cosas`).
 
 ## Checking your file
 

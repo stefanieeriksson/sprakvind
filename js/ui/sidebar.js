@@ -8,20 +8,24 @@ function shopGroups(sh,out){if(!sh)return out;if(sh.id==='mix'){SHOPS.filter(x=>
  const js=JSON.stringify(sh.orders);if(/"c":"/.test(js)||/"col"/.test(js))out.add('col');if(sh.kind!=='items'||/"q":[2-9]/.test(js))out.add('num');
  if(sh.sz)wordGroups(SIZEW,out);return out}
 function inPlay(){if(mode==='col'||mode==='shop')return 'off';const out=new Set();
- if(['cards','bet','run'].includes(mode)){if(curShift&&curShift.m===mode)return curShift.g;const t=setupOf(mode).t;if(!t||t==='*')return null;out.add(t);return out}
+ if(['cards','bet','run'].includes(mode)){if(curShift&&curShift.m===mode)return curShift.g;const t=pickCfg&&pickCfg.m===mode?pickCfg.cfg.t:setupOf(mode).t;if(!t||t==='*')return null;tIds(t).forEach(x=>out.add(x));return out}
  if(mode==='mkt'){const sh=(sv&&(inProg==='mkt'||stageEl.querySelector('.mkend'))&&sv.sh)||SHOPS.find(x=>x.id===setupOf('mkt').t);return shopGroups(sh,out)}
  if(mode==='wit'){const lv=setupOf('wit').t;wordGroups(((PACK.witness||{}).cases||[]).filter(c=>wlvl(c)===lv).map(c=>c.wa),out);return out}
  if(mode==='pet'){wordGroups(PACK.pet||{},out);return out}
  return null}
-function syncMini(){const ip=inPlay(),sig=mode+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all');if(sig!==miniSig)paintMini()}
+const miniKey=ip=>mode+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all')+'|'+(pickActive()?'pick:'+pickCfg.cfg.t+(pickMany(mode)?'+m':''):'');
+function syncMini(){if(miniKey(inPlay())!==miniSig)paintMini()}
 // the overview beside the game: one row per family, a bar of its stages and how many are due
 function paintMini(){const el=$('#mini');if(!el)return;
- {const ip=inPlay(),on=(S.miniPlay||'all')==='play';miniSig=mode+'|'+(S.miniPlay||'all')+'|'+(ip==='off'?'off':ip?[...ip].sort().join(','):'all');
+ const pk=pickActive(),pids=pk?tIds(pickCfg.cfg.t):[];{const ip=inPlay(),on=(S.miniPlay||'all')==='play';miniSig=miniKey(ip);
   document.querySelectorAll('.mplay button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.mp==='play')===on);b.disabled=ip==='off';b.title=ip==='off'?'Shows every pack here':b.dataset.mp==='play'?'Only the packs this activity uses':'Every word pack'});
   document.querySelector('.mplay').classList.toggle('dis',ip==='off');
-  window.__mini=on&&ip&&ip!=='off'?ip:null}const cr=S.colv==='creatures',K=cr?'creatures':'garden';
- $('#minih').textContent=cr?UIX.creatures:UIX.garden;$('#minih').lang=LANG.code;$('#minis').textContent=cr?'Every word is a creature: egg, hatchling, youngster, fully grown.':'Every word is a plant: seed, sprout, young plant, in flower.';
+  window.__mini=!pk&&on&&ip&&ip!=='off'?ip:null}
+ // on a Study Hall / Casino / Run set-up screen the list picks what to play: "One · Many" replaces "All · In play"
+ {const mp=document.querySelector('.mplay'),mk=document.querySelector('.mpick');if(mp)mp.hidden=pk;if(mk){mk.hidden=!pk;mk.querySelectorAll('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.pm==='many')===(pk&&pickMany(mode))))}}
+ el.classList.toggle('picking',pk);const cr=S.colv==='creatures',K=cr?'creatures':'garden';
+ $('#minih').textContent=cr?UIX.creatures:UIX.garden;$('#minih').lang=LANG.code;$('#minis').textContent=pk?(pickMany(mode)?'Pick what to play: click as many packs as you like.':'Pick what to play: click a pack.'):cr?'Every word is a creature: egg, hatchling, youngster, fully grown.':'Every word is a plant: seed, sprout, young plant, in flower.';
  const ex=C.find(c=>c.o==='fruta');$('#minileg').innerHTML=['need','shaky','getting','solid'].map(l=>`<span><svg viewBox="0 0 60 70" aria-hidden="true">${cr?critArt(ex,l,false,false):plantArt(ex,l,false)}</svg>${STAGE[K][l]}</span>`).join('');
  el.innerHTML=rank().filter(f=>!window.__mini||window.__mini.has(f.id)).map(f=>{const cs=C.filter(c=>c.o===f.id),n=cs.length,cnt={need:0,shaky:0,getting:0,solid:0};cs.forEach(c=>cnt[wordLv(c)]++);const du=cs.filter(due).length,st=status(f.id);
-  return `<li><button class="mrow" data-f="${f.id}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. Open in the ${cr?'creature collection':'garden'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>`+
+  const sel=pk&&pids.includes(f.id);return `<li><button class="mrow${sel?' sel':''}" data-f="${f.id}"${pk?` aria-pressed="${sel}"`:''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. ${pk?'Pick it for this set':`Open in the ${cr?'creature collection':'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>`+
   `<span class="mbar" aria-hidden="true">${['solid','getting','shaky','need'].map(l=>cnt[l]?`<i class="${l}" style="width:${(100*cnt[l]/n).toFixed(1)}%"></i>`:'').join('')}</span><span class="mst ${st}">${STN[st]}</span></button></li>`}).join('')}

@@ -84,3 +84,7 @@
 .mkendb h4{margin:14px 0 8px;font-size:15px}
 .mkmiss{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.mkmiss li{padding:4px 10px;border-radius:999px;background:var(--teal2);font-size:14px}.mkmiss li span:last-child{color:var(--mute)}
 .stage[data-look=market] .endb{justify-content:center;margin-top:20px}
+/* ticket office options: the toggles on the set-up screen, and the extras / meal rows */
+.tkctl[hidden]{display:none}.hctl .hseg button:disabled{opacity:.45;cursor:not-allowed}
+.bkrow.bkx .bkopts button{font-size:13px;padding:3px 11px}
+.bkopts.multi button[aria-pressed=true]{border-radius:8px}

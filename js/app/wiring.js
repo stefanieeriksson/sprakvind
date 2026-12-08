@@ -16,7 +16,8 @@ new ResizeObserver(()=>{const h=stageEl.offsetHeight;if(h>(parseFloat(stageEl.st
  addEventListener('resize',()=>{if(slim){set(false);set(true)}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say)}});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;switchTo(b.dataset.m);toGame()});
-$('#mini').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;switchTo('col',()=>colStart(f));});
+$('#mini').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;if(pickActive())return pickTopic(f);switchTo('col',()=>colStart(f));});
+document.querySelector('.mpick').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b&&pickActive())setPickMany(b.dataset.pm==='many')});
 {let kh=false;try{kh=localStorage.getItem('palKeyHints')==='on'}catch(e){}
  const setKh=v=>{kh=v;document.documentElement.classList.toggle('kh-off',!kh);const b=$('#khb');b.setAttribute('aria-checked',kh);try{localStorage.setItem('palKeyHints',kh?'on':'off')}catch(e){}};
  setKh(kh);$('#khb').onclick=()=>setKh(!kh)}

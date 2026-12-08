@@ -18,7 +18,7 @@ function pool(c,dir){const okx=x=>x.t===c.t&&x.id!==c.id&&x.es!==c.es&&!EXS.has(
  else if(c.r){const rk=x=>x.r===c.r?0:(x.r==='p')===(c.r==='p')?1:2;xs=xs.sort((a,b)=>rk(a)-rk(b))}
  const v=x=>dir==='r'?x.en:x.es,A=dir==='r'?c.en:c.es;return uniq(xs.map(v)).filter(x=>x!==A).slice(0,10)}
 // play by ear: hide the written word (Casino, Run, Study Hall) or the order and shelf labels (market). Per mode, for every language.
-const HIDEDEF={cards:{word:'on'},bet:{word:'on'},run:{word:'on'},mkt:{labels:'auto',order:'on'},pet:{word:'on'},wit:{word:'on'}};
+const HIDEDEF={cards:{word:'on'},bet:{word:'on'},run:{word:'on'},mkt:{labels:'auto',order:'on',more:'off',hard:'off'},pet:{word:'on'},wit:{word:'on'}};
 const hideOf=(m,k)=>{const h=(S.hide&&S.hide[m])||{};const v=h[k];return v||(HIDEDEF[m]||{})[k]||'on'};
 const canSpeak=()=>!!vES||(!!(window.claude&&claude.use)&&ttsNS!==null);
 let curQ=null;

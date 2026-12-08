@@ -12,7 +12,7 @@ SUI.run=(cfg,D)=>{const meter=d=>{const k=d.n?Math.round(5*d.sol/d.n):0;return `
  <h4 id="lb">Run length</h4><div class="steps" role="group" aria-labelledby="lb" data-k="n">${SIZES.map(([v,l])=>`<button class="step" data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} questions"><b>${v||'?'}</b><span>${l==='Surprise me'?'Mystery':l}</span>${trk(v)}</button>`).join('')}</div>
  <dl class="brief"><div><dt>Level</dt><dd id="bl"></dd></div><div><dt>Questions</dt><dd id="bq"></dd></div><div><dt>Lives</dt><dd class="h">${lifeHTML(3)}</dd></div><div><dt id="bbt">Best</dt><dd id="bb"></dd></div></dl>
  ${hideCtl('run')}<p class="anote" id="sinfo"></p><button class="launch" id="sgo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.5 10z"/></svg>Start run</button>`,
- upd:cfg=>{$('#bl').textContent=cfg.t===''?'Smart mix':cfg.t==='*'?'Mystery':oName(cfg.t);$('#bq').textContent=cfg.n||'7–20';
+ upd:cfg=>{$('#bl').textContent=cfg.t===''?'Smart mix':cfg.t==='*'?'Mystery':tName(cfg.t);$('#bq').textContent=cfg.n||'7–20';
   const smart=cfg.t==='';$('#bbt').textContent=smart?`Best ${bestName(cfg.n)}`:'Best';$('#bb').textContent=smart?(bests()[bestKey(cfg.n)]||0):'Practice';
   const t2=[];if(!smart)t2.push('Focused runs are practice: only Smart mix runs set a best.');if(repeats(cfg))t2.push(repNote(cfg));if(!cfg.n)t2.push('The length is a surprise until the run starts.');
   $('#sinfo').innerHTML=t2.join(' ')}}};
@@ -122,7 +122,7 @@ function runEnd(){if(run&&run.s&&run.s.replay)return rlEnd(run.s);inProg=null;st
  paint();save();
  const done=s.i>=s.n;
  const stats=`<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.ans}${s.ans?` · ${pct(s)}%`:''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus?' (incl. bonus)':''}</dd></div><div><dt>${smart?'Best '+sz:'Best'}</dt><dd>${smart?(Bs[s.key]||0):'Practice'}</dd></div></dl>`;
- const best=smart?`<p class="rnote">${rec?'<b>New record!</b> ':''}Each run length keeps its own best.</p>`:`<p class="rnote"><b>Focused run (${esc(oName(s.t))}): practice only.</b> Only Smart mix runs set a best.</p>`;
+ const best=smart?`<p class="rnote">${rec?'<b>New record!</b> ':''}Each run length keeps its own best.</p>`:`<p class="rnote"><b>Focused run (${esc(tName(s.t))}): practice only.</b> Only Smart mix runs set a best.</p>`;
  const L=smart?(S.hs[s.key]||[]):[],p5=n=>String(n).padStart(5,'0');
  st.innerHTML=`<div class="rend rend-arc${done?'':' over'}"><div class="rsp" aria-hidden="true">${done?pxSvg(SPR.j,'',4)+pxSvg(SPR.coin,'',3):pxSvg(SPR.h,'',4)+pxSvg(SPR.crate,'',3)}</div><div class="reh"><h3>${done?'Stage clear':'Game over'}</h3><span>${setLabel(s)}</span></div><div class="rbig"><b>${p5(run.score)}</b><span>${hsi===0&&run.score>0?'New high score!':'Final score'}</span></div>`+
    (smart?`<h4>High scores · ${sz} runs</h4><ol class="hst">${L.map((e,i)=>`<li class="${i===hsi?'me':''}"><span>${i+1}</span><b>${p5(e.p)}</b><em>${i===hsi?'You, just now':esc(e.d)}</em></li>`).join('')||'<li class="none">No scores yet</li>'}</ol>`:'')+stats+best+`</div>`+rlListHTML()+endBtns(s,rlOffer());

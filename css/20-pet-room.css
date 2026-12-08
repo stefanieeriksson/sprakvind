@@ -97,3 +97,10 @@
 .slist .srow.owned .sbt button{opacity:.7}
 .pico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fde7d6}
 .pico svg{width:30px;height:30px}
+/* "How tricky?" and the fifth meter, Wishes (levels 3 and 4) */
+.proom .pmet.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pmet.m5{grid-template-columns:1fr 1fr 1fr}
+.plvseg button small{font-size:10.5px;color:var(--mute);font-weight:600}
+.plvseg button:disabled{opacity:.55;cursor:not-allowed}
+.plvseg button:disabled b{font-size:13px}
+.plvh{margin-top:4px}

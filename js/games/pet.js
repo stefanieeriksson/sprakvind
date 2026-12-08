@@ -6,10 +6,24 @@
 // and its four meters slowly drift down between visits. It never dies: at worst it sulks until you come back.
 const PETM=['food','energy','fun','clean'],PETL={food:'Food',energy:'Energy',fun:'Fun',clean:'Clean'};
 const PETMI={food:'<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/>',energy:'<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>',fun:'<circle cx="12" cy="12" r="7.5"/><path d="M5 10.5q7 3 14 0M12 4.5v15"/>',clean:'<path d="M12 4s-6 6.5-6 10.5a6 6 0 0 0 12 0C18 10.5 12 4 12 4z"/>'};
+// a 5th meter, Wishes, joins on difficulty levels 3 and 4 (random demands: a story, a photo, a dance…)
+const PETM5=PETM.concat(['wish']);PETL.wish='Wishes';PETMI.wish='<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>';
+let PWISH=false;// show the Wishes meter (set from the chosen difficulty)
 const NEEDM={eat:'food',drink:'food',sleep:'energy',play:'fun',run:'fun',swim:'clean',wash:'clean',read:'fun',listen:'fun'};
 const CLASH=[['play','run','swim'],['swim','drink','wash']];
-const clash=(a,b)=>a===b||CLASH.some(g=>g.includes(a)&&g.includes(b));
-const RATE={food:14,energy:20,fun:17,clean:24};// minutes per point
+const clash=(a,b)=>a===b||CLASH.concat((PACK.pet&&PACK.pet.near)||[]).some(g=>g.includes(a)&&g.includes(b));
+// the four levels of "How tricky?": level 1 = the language file's first care verbs; each verb may say which level it joins
+// ("lv") and which meter it fills ("m"); level 3 opens on day 3 (baby), level 4 on day 7 (small). See docs/pet-schema.md.
+const PLV=[[1,'Easy',0],[2,'Medium',0],[3,'Hard',3],[4,'Expert',7]];
+const vLv=k=>{const v=PACK.pet&&PACK.pet.verbs[k];return v&&v.lv?+v.lv:1};
+const needM=k=>NEEDM[k]||((PACK.pet&&PACK.pet.verbs[k])||{}).m||'';
+const needEn=k=>NEEDEN[k]||String(((PACK.pet&&PACK.pet.verbs[k])||{}).en||k).replace(/^to /,'');
+const petPool=L=>{const P=PACK.pet;return P?Object.keys(P.verbs).filter(k=>vLv(k)<=L&&needM(k)&&P.lines.some(l=>l.n===k)):[]};
+const petLvHas=L=>{for(let i=2;i<=L;i++)if(!Object.keys((PACK.pet||{}).verbs||{}).some(k=>vLv(k)===i&&PACK.pet.lines.some(l=>l.n===k)))return false;return !!PACK.pet};
+const petLvOpen=(L,p)=>(p.days||0)>=PLV[L-1][2];
+const petLvOk=(L,p)=>petLvHas(L)&&petLvOpen(L,p);
+const petLvFit=(t,p)=>{let L=Math.min(4,Math.max(1,+t||1));while(L>1&&!petLvOk(L,p))L--;return L};
+const RATE={food:14,energy:20,fun:17,clean:24,wish:30};// minutes per point
 const NEEDEN={eat:'eat',drink:'drink',sleep:'sleep',play:'play',run:'run',swim:'swim',wash:'wash',read:'read',listen:'listen to music'};
 const PKINDS=[['kitty','Kitty-ish','pointy ears and a curly tail'],['bear','Bear-ish','round ears'],['bug','Bug-ish','two bobbly antennae'],['goat','Goat-ish','little horns'],['bunny','Bunny-ish','long floppy ears'],['sprout','Sprout','a leaf on top']];
 const PCOLS=[['coral',8],['tangerine',28],['butter',46],['mint',150],['sky',202],['lavender',262],['rose',330],['cocoa',24]];
@@ -17,8 +31,8 @@ const PSTAGES=[[0,'egg','Egg'],[1,'hatch','Hatchling'],[3,'baby','Baby'],[7,'sma
 const pstage=d=>{let s=PSTAGES[0];for(const x of PSTAGES)if((d||0)>=x[0])s=x;return s};
 const pnext=d=>PSTAGES.find(x=>x[0]>(d||0));
 function petState(){let p=S.pet;if(!p||typeof p!=='object')p=S.pet={name:'',he:0,days:0,lastDay:'',m:{food:72,energy:68,fun:60,clean:80},t:Date.now()};
- p.m=p.m||{};for(const m of PETM)if(typeof p.m[m]!=='number')p.m[m]=70;p.wear=p.wear&&typeof p.wear==='object'?p.wear:{};
- const now=Date.now(),dt=Math.max(0,now-(p.t||now));if(dt>6e4){for(const m of PETM)p.m[m]=Math.max(5,p.m[m]-dt/(RATE[m]*6e4));p.t=now}
+ p.m=p.m||{};for(const m of PETM5)if(typeof p.m[m]!=='number')p.m[m]=70;p.wear=p.wear&&typeof p.wear==='object'?p.wear:{};
+ const now=Date.now(),dt=Math.max(0,now-(p.t||now));if(dt>6e4){for(const m of PETM5)p.m[m]=Math.max(5,p.m[m]-dt/(RATE[m]*6e4));p.t=now}
  return p}
 const petName=()=>{const p=petState();return p.name||'Pixel'};
 const petMood=p=>{const lo=Math.min(...PETM.map(m=>p.m[m])),av=PETM.reduce((s,m)=>s+p.m[m],0)/4;return lo<20?'sulk':av>70?'happy':'ok'};
@@ -154,10 +168,10 @@ function roomHTML(p,face,act,bump,big){const st=pstage(p.days);
   `<path d="M234 200h30a15 9 0 0 1-30 0z" fill="var(--rbowl)"/><path d="M286 190v-30M286 172q-11-7-13-18q11 2 13 11M286 166q9-9 17-7q-4 10-17 11" stroke="#5a9a52" stroke-width="2.4" fill="#6cc46a"/><rect x="277" y="186" width="18" height="14" rx="2" fill="var(--rpot,#c76b4a)"/></svg>`+
   `<div class="ppet ${face}" id="ppet">${petSvg(p,face,act)}</div>`+
   `<div class="ptag"><b>${esc(petName())}</b><span>${st[2]} · day ${p.days||0}</span></div>${meterHTML(p,bump)}</div>`}
-function meterHTML(p,bump){return `<ul class="pmet">${PETM.map(m=>`<li${bump===m?' class="up"':''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`}
+function meterHTML(p,bump){return `<ul class="pmet${PWISH?' m5':''}">${(PWISH?PETM5:PETM).map(m=>`<li${bump===m?' class="up"':''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`}
 // set-up: choose your pet the first time; after that, its room, the dress-up corner and how long a visit
 const PETSIZES=[[7,'Small'],[10,'Medium'],[20,'Large'],[0,'Surprise me']];
-SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p.he?'he':'she');
+SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p.he?'he':'she');cfg.t=String(petLvFit(cfg.t,p));PWISH=+cfg.t>=3;
  if(!made){cfg.kind=cfg.kind||'kitty';cfg.col=cfg.col||'coral';
   const prev=k=>{const q=Object.assign({},p,{kind:k,col:cfg.col,days:7,wear:{}});return `<svg viewBox="0 0 120 112" aria-hidden="true">${petArt(q,'ok','')}</svg>`};
   return {html:`<div class="peth"><div><h3>Pocket pet</h3><p>Choose a little creature to look after. It hatches on your first visit and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in ${esc(LANG.name)}.</p></div></div>
@@ -183,8 +197,12 @@ SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
  <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k,h])=>`<button class="pcol" data-pcol="${k}" aria-pressed="${p.col===k}" aria-label="${k}" title="${k}" style="--pc:${k==='cocoa'?'hsl(24 38% 52%)':`hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
+ <h4 id="plv">How tricky?</h4><div class="seg plvseg" role="group" aria-labelledby="plv" data-k="t">${PLV.map(([L,l,d])=>{const has=petLvHas(L),open=petLvOpen(L,p),ok=has&&open,n=petPool(L).length;
+   return `<button data-v="${L}" aria-pressed="${String(L)===cfg.t}"${ok?'':' disabled'} aria-label="${l}: ${ok?n+' things to do':!has?'coming soon for this language':'opens on day '+d}" title="${!has?'Coming soon for this language':!open?`Opens on day ${d}, when ${esc(petName())} is ${d===3?'a baby':'small'}`:n+' things to do'}"><b>${ok?L:'🔒'}</b><span>${l}</span><small>${ok?pl(n,'verb'):!has?'coming soon':'opens on day '+d}</small></button>`}).join('')}</div>
+ <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
  ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
- upd:cfg=>{$('#sgo').textContent=`Visit ${petName()}`+(cfg.n?` · ${cfg.n} rounds`:'')},
+ upd:cfg=>{$('#sgo').textContent=`Visit ${petName()}`+(cfg.n?` · ${cfg.n} rounds`:'')+(+cfg.t>1?` · ${PLV[+cfg.t-1][1].toLowerCase()}`:'');
+  const w=+cfg.t>=3;if(w!==PWISH){PWISH=w;const mt=$('#stage .pmet');if(mt)mt.outerHTML=meterHTML(petState())}},
  bind:()=>{const redraw=()=>{const r=$('#stage .proom');if(r)r.outerHTML=roomHTML(petState(),petMood(p)==='sulk'?'sulk':'happy','','',true)};
   document.querySelectorAll('[data-ps]').forEach(gp=>gp.onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;const sl=gp.dataset.ps;p.wear[sl]=b.dataset.pi||'';if(!p.wear[sl])delete p.wear[sl];
    gp.querySelectorAll('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();redraw()});
@@ -195,7 +213,7 @@ function petGo(cfg){const p=petState(),inp=$('#pname');const nm=inp?inp.value.tr
  if(!p.kind){p.kind=cfg.kind||'kitty';p.col=cfg.col||'coral'}
  const before=pstage(p.days)[1],t=today();if(p.lastDay!==t){p.days=(p.days||0)+1;p.lastDay=t}const after=pstage(p.days);
  let n=cfg.n,sn=false;if(!n){n=7+Math.floor(Math.random()*14);sn=true}
- const s={m:'pet',cfg,n,i:0,ans:0,right:0,sn,key:'pet',t:'',recent:[],lastBonus:-3,miss:[]};pv=s;inProg='pet';save();if(sn)toast('Surprise: '+pl(n,'round'));
+ const lv=petLvFit(cfg.t,p);PWISH=lv>=3;const s={m:'pet',cfg,n,lv,i:0,ans:0,right:0,sn,key:'pet',t:'',recent:[],lastBonus:-3,miss:[]};pv=s;inProg='pet';save();if(sn)toast('Surprise: '+pl(n,'round'));
  if(before!==after[1])return petGrow(before,after,()=>petNext());
  petNext()}
 // the moment it hatches or grows into its next stage
@@ -205,20 +223,20 @@ function petGrow(from,to,then){const p=petState();look('pet');const st=$('#stage
   `<h3>${from==='egg'?`${esc(petName())} hatched!`:`${esc(petName())} grew: ${to[2].toLowerCase()} now`}</h3><p>${from==='egg'?'Say hello. Look after it every day and it grows: baby on day 3, small on day 7, half-grown on day 14 and grown-up on day 30.':'Every day you visit counts.'}</p><div class="btns"><button class="pri" id="pgo">Start the visit</button></div></div>`;
  toast(from==='egg'?`${petName()} hatched!`:`${petName()} grew!`);$('#pgo').onclick=then;$('#pgo').focus({preventScroll:true})}
 let pv=null;
-function pickNeed(p){const L=PACK.pet.lines,needs=uniq(L.map(l=>l.n)).filter(n=>PACK.pet.verbs[n]&&NEEDM[n]);
- const w=needs.map(n=>Math.pow(105-p.m[NEEDM[n]],1.6)+8);let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<w.length-1){r-=w[i];i++}return needs[i]}
+function pickNeed(p,lv){const needs=petPool(lv||1);
+ const w=needs.map(n=>Math.pow(105-p.m[needM(n)],1.6)+8);let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<w.length-1){r-=w[i];i++}return needs[i]}
 function petNext(){const st=$('#stage'),s=pv;if(s.i>=s.n)return petEnd();look('pet');const p=petState(),P=PACK.pet,ear0=hideOf('pet','word')==='off',ear=ear0&&canSpeak();
  const bonus=(P.did||[]).length&&s.i>=2&&s.i-s.lastBonus>=4&&Math.random()<.4;
  let line,need,A,list,isBonus=false,claim='';
  if(bonus){isBonus=true;s.lastBonus=s.i;line=mix(P.did.filter(d=>!s.recent.includes(d.t)))[0]||P.did[0];need=line.n;const yes=Math.random()<.5;A=yes?'yes':'no';
   claim=(yes?line.yes:line.no).replace(/\{name\}/g,petName());list=[['yes','Yes, that’s right'],['no','No, that’s not it']]}
- else{need=pickNeed(p);const cand=P.lines.filter(l=>l.n===need);line=mix(cand.filter(l=>!s.recent.includes(l.t)))[0]||cand[0];
-  const V=P.verbs[need];A=V.w;const others=mix(Object.keys(P.verbs).filter(k=>!clash(k,need)&&NEEDM[k])).slice(0,3).map(k=>P.verbs[k].w);
+ else{need=pickNeed(p,s.lv);const cand=P.lines.filter(l=>l.n===need);line=mix(cand.filter(l=>!s.recent.includes(l.t)))[0]||cand[0];
+  const V=P.verbs[need];A=V.w;const others=mix(petPool(s.lv).filter(k=>!clash(k,need)&&P.verbs[k].w!==V.w)).slice(0,3).map(k=>P.verbs[k].w);
   list=mix([A].concat(others)).map(v=>[v,esc(v),v])}
  s.recent=s.recent.concat([line.t]).slice(-6);
  const txt=(!isBonus&&line.tf&&!p.he)?line.tf:line.t;Object.assign(s,{line,need,A,txt,isBonus,claim});
- const face=isBonus?'happy':need==='sleep'?'sleep':petMood(p)==='sulk'?'sulk':'ok';
- st.innerHTML=progHTML(s,`Visit · ${esc(petName())}${s.sn?' · surprise size':''}`,'Round')+
+ const face=isBonus?'happy':(need==='sleep'||(P.verbs[need]||{}).face==='sleep')?'sleep':petMood(p)==='sulk'?'sulk':'ok';
+ st.innerHTML=progHTML(s,`Visit · ${esc(petName())}${s.lv>1?' · '+PLV[s.lv-1][1].toLowerCase():''}${s.sn?' · surprise size':''}`,'Round')+
   `<div class="petrow">${roomHTML(p,face,'')}<div class="pbub"><div class="pbw">${ear?earCard(txt,'what your pet says'):`<p class="ptxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt,1,'Q')}`}</div>`+
   `<p class="pq">${isBonus?`${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>`:`What should ${esc(petName())} do?`}${ear0&&!ear?' <span class="muted">(No voice here, so the words are shown.)</span>':''}</p></div></div>`;
  speakNew(txt,ear);
@@ -226,14 +244,14 @@ function petNext(){const st=$('#stage'),s=pv;if(s.i>=s.n)return petEnd();look('p
  const kc=wcard(line.k)||null;
  kit({hk:1,a:A,hintP:kc?hookLine(line.k):`<span class="muted">No memory hook for this one.</span>`,hintD:`In English: ${esc(line.en)}`},'pet');
  fbSlot(res('bad','Not quite',`<p class="ptx" lang="${LANG.code}">${esc(txt)}</p><p>${esc(line.en)}</p><p>The answer: <b>${esc(A)}</b></p>`),'',B('nx','Next',1))}
-function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:'',en:''},m=NEEDM[s.need];
+function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:'',en:''},m=needM(s.need);
  if(ok&&m)p.m[m]=Math.min(100,p.m[m]+(s.isBonus?10:24));p.t=Date.now();
  recW(s.line.w,ok);recW([V.w],ok);if(!ok)s.miss.push(s.line);scored(s,ok);save();
- const rm=$('#stage .proom');if(rm){const face=ok?(s.need==='sleep'?'sleep':s.need==='eat'||s.need==='drink'?'eat':'happy'):'huh';rm.outerHTML=roomHTML(p,face,ok&&!s.isBonus?s.need:'',ok?m:'');
+ const rm=$('#stage .proom');if(rm){const vf=V.face,face=ok?(s.need==='sleep'||vf==='sleep'?'sleep':s.need==='eat'||s.need==='drink'||vf==='eat'?'eat':'happy'):'huh';rm.outerHTML=roomHTML(p,face,ok&&!s.isBonus?(V.act||s.need):'',ok?m:'');
   const pp=$('#ppet');if(pp)pp.classList.add(ok?'act':'conf')}
  const ln=`<p class="ptx"><span lang="${LANG.code}">${esc(s.txt)}</span>${spk(s.txt,0,'A')}</p><p class="muted">${esc(s.line.en)}</p>`;
  if(s.isBonus)fill(res(ok?'good':'bad',ok?'Right':'Not quite',`${ln}<p>${esc(petName())} ${s.A==='yes'?'really did':'didn’t do'} that: the sentence says “${esc(s.line.en)}”</p>`),B('nx','Next',1));
- else fill(res(ok?'good':'bad',ok?`Right · ${esc(V.w)}: ${esc(V.en)}`:`Not quite · ${esc(petName())} wanted to ${NEEDEN[s.need]}`,`${ln}${ok?'':`<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`),B('nx','Next',1));
+ else fill(res(ok?'good':'bad',ok?`Right · ${esc(V.w)}: ${esc(V.en)}`:`Not quite · ${esc(petName())} wanted to ${esc(needEn(s.need))}`,`${ln}${ok?'':`<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`),B('nx','Next',1));
  $('#stage').dataset.saya=V.w||'';
  $('#nx').onclick=()=>{s.i++;petNext()}}
 function petEnd(){const s=pv,p=petState();inProg=null;stageEl.style.minHeight='';look('pet');const earned=chipsEarned(Math.floor(s.right/3));const mood=petMood(p),nx=pnext(p.days);

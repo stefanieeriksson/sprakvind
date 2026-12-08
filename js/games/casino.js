@@ -12,7 +12,7 @@ SUI.bet=(cfg,D)=>{const pips=ex=>`<span class="pips" aria-hidden="true">${[1,2,3
  ${hideCtl('bet')}<div class="tfoot"><button class="deal" id="sgo"></button><p id="sinfo"></p></div>`,
  upd:cfg=>{$('#sgo').textContent=cfg.n?`Deal ${cfg.n} questions`:'Deal a surprise round';let t;
   if(cfg.t==='')t='Smart mix starts with your weakest words from the families you’ll use most.';else if(cfg.t==='*')t='A random family, spun on the reels when the round starts.';
-  else{const d=C.filter(c=>c.o===cfg.t&&due(c)).length;t=`${pl(tcount(cfg.t),'word')} in ${esc(oName(cfg.t))}, ${d} due.`+(repeats(cfg)?' Some come back to fill the round.':'')}
+  else{const ids=tIds(cfg.t),d=C.filter(c=>ids.includes(c.o)&&due(c)).length;t=`${pl(tcount(cfg.t),'word')} in ${esc(tName(cfg.t))}, ${d} due.`+(repeats(cfg)?' Some come back to fill the round.':'')}
   if(!cfg.n)t+=' The round has 7 to 20 questions; the reels decide.';$('#sinfo').innerHTML=t}}};
 
 // ---------- The Casino ----------

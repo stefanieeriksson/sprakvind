@@ -209,6 +209,140 @@ def lang_suite(r, code, quick):
         r.check(r.ev('S.chips') < before, f'{code}: buying in the kiosk did not cost chips')
 
 
+def picker_suite(r):
+    """The side panel as a pack picker on the set-up screens of Study Hall, The Casino and Run."""
+    pg = r.pg
+    r.ev("setLang('es')"); pg.wait_for_timeout(200)
+    for m in ('cards', 'bet', 'run'):
+        r.tab(m)
+        if not r.check(r.ev("pickActive()"), f'picker ({m}): side panel is not a picker on the set-up screen'):
+            continue
+        r.check(r.ev("document.querySelector('.mplay').hidden&&!document.querySelector('.mpick').hidden"),
+                f'picker ({m}): All/In play should hide and One/Many show')
+        ids = r.ev("[...document.querySelectorAll('#mini .mrow[data-f]')].map(b=>b.dataset.f)")
+        if not r.check(len(ids) >= 3, f'picker ({m}): fewer than 3 packs in the side panel'):
+            continue
+        row = lambda f: pg.click(f'#mini .mrow[data-f="{f}"]')
+        pg.click('.mpick [data-pm="one"]'); pg.wait_for_timeout(80)
+        row(ids[0]); pg.wait_for_timeout(80); row(ids[1]); pg.wait_for_timeout(80)
+        st = r.ev("""({t:pickCfg.cfg.t,on:[...document.querySelectorAll('#mini .mrow[aria-pressed=true]')].map(b=>b.dataset.f),
+            grid:[...document.querySelectorAll('#stage [data-k=t] button[aria-pressed=true]')].map(b=>b.dataset.v),many:!!document.querySelector('#stage .setup.many')})""")
+        r.check(st['t'] == ids[1] and st['on'] == [ids[1]] and not st['many'], f'picker ({m}): One mode did not keep just the last pack: {st}')
+        if m == 'cards':
+            r.check(st['grid'] == [ids[1]], f'picker ({m}): main topic grid not in sync: {st["grid"]}')
+        pg.click('.mpick [data-pm="many"]'); pg.wait_for_timeout(80)
+        row(ids[0]); pg.wait_for_timeout(80); row(ids[2]); pg.wait_for_timeout(80)
+        st = r.ev("""({t:pickCfg.cfg.t,on:[...document.querySelectorAll('#mini .mrow[aria-pressed=true]')].map(b=>b.dataset.f).sort(),
+            many:!!document.querySelector('#stage .setup.many'),lab:tName(pickCfg.cfg.t),txt:document.querySelector('#stage').textContent,mem:!!(S.pickMany&&S.pickMany[mode])})""")
+        want = sorted([ids[1], ids[0], ids[2]])
+        r.check(sorted(st['t'].split('+')) == want and st['on'] == want and st['many'] and st['mem'],
+                f'picker ({m}): Many mode did not add packs: {st["t"]} / {st["on"]}')
+        r.check(st['lab'] == '3 packs' and st['lab'] in st['txt'], f'picker ({m}): label should read "3 packs", got {st["lab"]!r}')
+        # a set made from three packs plays through
+        r.check(r.play(m, steps=140), f'picker ({m}): a set with 3 packs did not finish')
+        r.tab(m)
+        r.check(r.ev("pickActive()&&pickMany(mode)"), f'picker ({m}): Many was not remembered for this mode')
+        pg.click('.mpick [data-pm="one"]'); pg.wait_for_timeout(80)
+        r.check('+' not in r.ev("pickCfg.cfg.t"), f'picker ({m}): back to One should keep a single pack')
+    # during a round the panel is the ordinary garden list again
+    r.tab('cards'); r.key('Enter', 250)
+    r.check(r.ev("!pickActive()&&!document.querySelector('#mini .mlist.picking')"), 'picker: still picking during a round')
+    r.ev('inProg=null'); r.tab('bet'); r.tab('cards')
+
+
+def pet_levels(r, code, full):
+    """Pocket pet "How tricky?": which levels are open on which day, and how many verbs each level uses."""
+    pg = r.pg
+    r.ev(f"setLang('{code}')"); pg.wait_for_timeout(200)
+    if not r.ev('hasPet()'):
+        return
+    r.tab('pet')
+    if r.ev("!!document.querySelector('#stage .pkind')"):
+        pg.click('#stage .pkind'); pg.fill('#pname', 'Fini'); pg.wait_for_timeout(100)
+        r.play('pet', steps=60); r.tab('pet')
+    days0 = r.ev('S.pet.days||0')
+    sizes = r.ev('[1,2,3,4].map(L=>petPool(L).length)')
+    if full:
+        r.check(sizes == [9, 18, 27, 40], f'{code}: pet verbs per level should be 9/18/27/40, got {sizes}')
+    for days, want in ((0, [1, 2]), (3, [1, 2, 3]), (7, [1, 2, 3, 4])):
+        r.ev(f'S.pet.days={days};save()'); r.tab('cards'); r.tab('pet')
+        got = r.ev("[...document.querySelectorAll('#stage .plvseg button')].filter(b=>!b.disabled).map(b=>+b.dataset.v)")
+        exp = want if full else [1]
+        r.check(got == exp, f'{code}: pet levels open on day {days} should be {exp}, got {got}')
+        locked = r.ev("[...document.querySelectorAll('#stage .plvseg button:disabled')].map(b=>b.textContent)")
+        if full and days == 0:
+            r.check(all('day 3' in t or 'day 7' in t for t in locked) and len(locked) == 2, f'{code}: locked pet levels should say which day: {locked}')
+        if not full:
+            r.check(all('coming soon' in t.lower() for t in locked), f'{code}: missing pet levels should say coming soon: {locked}')
+    if full:
+        pg.click('#stage .plvseg button[data-v="4"]'); pg.wait_for_timeout(80)
+        r.check(r.ev("document.querySelectorAll('#stage .pmet li').length") == 5, f'{code}: level 4 should show the Wishes meter')
+        pg.click('#stage [aria-labelledby] button[data-v="5"]') if r.ev("!!document.querySelector('#stage [data-k=n] button[data-v=\"5\"]')") else None
+        r.key('Enter', 250)
+        seen = set()
+        for _ in range(40):
+            st = r.ev("pv&&inProg?{lv:pv.lv,need:pv.need,opts:[...document.querySelectorAll('#stage .opts.tiles:not(.done) button')].length}:null")
+            if not st:
+                break
+            r.check(st['lv'] == 4, f'{code}: pet visit should run at level 4, got {st["lv"]}')
+            seen.add(st['need'])
+            r.close_dialogs()
+            if r.state()['tiles']:
+                r.key('1')
+            else:
+                r.key('Enter', 100)
+        r.check(r.play('pet', steps=60) or not r.ev('!!inProg'), f'{code}: level-4 pet visit did not finish')
+        r.ev("S.setup.pet=Object.assign({},S.setup.pet,{t:'1'});save()")
+    r.ev(f'S.pet.days={days0};save()'); r.tab('cards')
+
+
+def ticket_suite(r, code, full):
+    """El Mercado's ticket office with "More options" and "Harder sentences" in all four combinations."""
+    pg = r.pg
+    r.ev(f"setLang('{code}')"); pg.wait_for_timeout(200)
+    r.tab('mkt')
+    sid = r.ev("(SHOPS.find(s=>s.kind==='ticket')||{}).id||''")
+    if not sid:
+        return
+    pg.click(f'#stage .shopc[data-v="{sid}"]'); pg.wait_for_timeout(80)
+    ui = r.ev("""(()=>{const t=document.querySelector('#stage .tkctl');return t?{shown:!t.hidden,off:[...t.querySelectorAll('button')].filter(b=>b.disabled).length}:null})()""")
+    if r.check(ui is not None and ui['shown'], f'{code}: ticket office options are not shown'):
+        r.check(ui['off'] == (0 if full else 4), f'{code}: ticket office toggles should be {"enabled" if full else "disabled"}: {ui}')
+    for more in ('off', 'on'):
+        for hard in ('off', 'on'):
+            res = r.ev(f"""(()=>{{S.hide=S.hide||{{}};S.hide.mkt=Object.assign({{}},S.hide.mkt,{{more:'{more}',hard:'{hard}'}});
+              const sh=SHOPS.find(s=>s.kind==='ticket');const n=14;mktGo({{t:sh.id,n}});let ok=0,served=0,xs=0,meals=0,hd=0,rows=0,keys=0;
+              for(let i=0;i<n;i++){{const o=sv.fo;if(!o)break;
+                if(sv.fkeys.includes('x'))keys++;if(document.querySelector('#stage .bkopts[data-f=x][data-multi]')&&document.querySelector('#stage .bkopts[data-f=meal]'))rows++;
+                if((o.f.x||[]).length)xs++;if(o.f.meal)meals++;if(o.hard&&sv.txt===o.hard.t)hd++;
+                for(const k of sv.fkeys){{if(k==='x')sv.form.x=(o.f.x||[]).slice();else if(o.f[k]!==undefined)sv.form[k]=String(o.f[k])}}
+                const b=sv.right;formServe(false);served++;if(sv.right>b)ok++;sv.i++;if(sv.i<sv.n)mktNext()}}
+              mktStop();inProg=null;
+              let wrong=0,tried=0;if('{more}'==='on'&&{str(full).lower()}){{mktGo({{t:sh.id,n:6}});
+                for(let i=0;i<6;i++){{const o=sv.fo;for(const k of sv.fkeys)if(k!=='x'&&o.f[k]!==undefined)sv.form[k]=String(o.f[k]);
+                  sv.form.x=(o.f.x||[]).length?(o.f.x||[]).slice(1):['bike'];const b=sv.right;formServe(false);tried++;if(sv.right===b)wrong++;sv.i++;if(sv.i<sv.n)mktNext()}}
+                mktStop();inProg=null}}
+              return {{ok,served,xs,meals,hd,rows,keys,wrong,tried}}}})()""")
+            tag = f'{code} ticket office more={more} hard={hard}'
+            print(f'  {tag}:', res)
+            r.check(res['served'] > 0 and res['ok'] == res['served'], f'{tag}: correct forms were not accepted: {res}')
+            on = more == 'on' and full
+            r.check(res['keys'] == (res['served'] if on else 0) and res['rows'] == (res['served'] if on else 0),
+                    f'{tag}: extras and meal rows should {"" if on else "not "}be on the form: {res}')
+            r.check(res['wrong'] == res['tried'], f'{tag}: a wrong set of extras was accepted: {res}')
+            r.check((res['hd'] == res['served']) if (hard == 'on' and full) else res['hd'] == 0, f'{tag}: hard sentences {"not " if hard == "on" else ""}used: {res}')
+            if not on:
+                r.check(res['xs'] == 0 and res['meals'] == 0, f'{tag}: orders with extras showed up without More options: {res}')
+    r.ev("S.hide.mkt=Object.assign({},S.hide.mkt,{more:'off',hard:'off'});save()")
+    # one real shift through the UI with both options on
+    if full:
+        r.ev("S.hide.mkt=Object.assign({},S.hide.mkt,{more:'on',hard:'on'})")
+        r.tab('cards'); r.tab('mkt'); pg.click(f'#stage .shopc[data-v="{sid}"]'); pg.wait_for_timeout(80)
+        r.play('mkt', steps=25)
+        r.ev("mktStop();inProg=null;S.hide.mkt=Object.assign({},S.hide.mkt,{more:'off',hard:'off'});save()")
+    r.tab('cards')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--quick', action='store_true')
@@ -268,21 +402,21 @@ def main():
             for code in LANGS:
                 ids = r.ev(f"(setLang('{code}'),C.map(c=>c.id))")
                 path = os.path.join(ids_dir, f'{code}.txt')
-                if a.update_ids or not os.path.exists(path):
-                    if os.path.exists(path):
-                        old = open(path).read().split()
-                        if ids[:len(old)] != old:
-                            fails.append(f'{code}: refusing to update card ids: existing ids changed')
-                            continue
-                    open(path, 'w').write('\n'.join(ids) + '\n')
-                    print(f'{code}: {len(ids)} card ids saved')
-                else:
-                    old = open(path).read().split()
-                    if ids[:len(old)] != old:
-                        bad = next(i for i, (x, y) in enumerate(zip(ids, old)) if x != y) if len(ids) >= len(old) else len(ids)
-                        fails.append(f'{code}: card ids changed or missing from position {bad} (saved progress would break)')
-                    elif len(ids) > len(old):
-                        r.notes.append(f'{code}: {len(ids) - len(old)} new card ids (run --update-ids to record them)')
+                # ids are group id + index, so words appended to ANY group add new ids without touching old ones.
+                # The snapshot is append-only: every id in it must still exist; --update-ids adds new ones at the end.
+                old = open(path).read().split() if os.path.exists(path) else []
+                have = set(ids)
+                gone = [x for x in old if x not in have]
+                new = [x for x in ids if x not in set(old)]
+                if gone:
+                    fails.append(f'{code}: card ids missing: {", ".join(gone[:5])}{" …" if len(gone) > 5 else ""} (saved progress would break)')
+                    if a.update_ids:
+                        fails.append(f'{code}: refusing to update card ids: existing ids changed')
+                elif a.update_ids or not old:
+                    open(path, 'w').write('\n'.join(old + new) + '\n')
+                    print(f'{code}: {len(old) + len(new)} card ids saved ({len(new)} new)')
+                elif new:
+                    r.notes.append(f'{code}: {len(new)} new card ids (run --update-ids to record them)')
 
             # 3. settings drawer
             pg.click('#gear'); pg.wait_for_timeout(150)
@@ -300,6 +434,13 @@ def main():
             for code in (['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)
                 print(f'{code}: played ({time.time() - t0:.0f}s)')
+            # 5. this update: pack picker, pet difficulty, ticket office options
+            picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
+            for code in (['es', 'fr'] if a.quick else LANGS):
+                pet_levels(r, code, code in ('es', 'de'))
+            for code in ['es', 'de', 'fr']:
+                ticket_suite(r, code, code in ('es', 'de'))
+            print(f'pet levels and ticket office: done ({time.time() - t0:.0f}s)')
             r.ev("setLang('es')")
             fails += r.fails
             fails += r.errors

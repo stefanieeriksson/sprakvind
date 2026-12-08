@@ -68,3 +68,8 @@
 .mst.shaky{background:var(--s-shaky);color:#2b1300}.mst.getting{background:var(--s-get);color:#1f2606}.mst.solid{background:var(--s-solid);color:#fff}
 .mbar{grid-area:br;display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--s-need)}
 .mbar i{display:block;height:100%}.mbar .solid{background:var(--s-solid)}.mbar .getting{background:var(--s-get)}.mbar .shaky{background:var(--s-shaky)}.mbar .need{background:var(--s-need)}
+/* the list picks packs on a set-up screen */
+.mlist.picking .mrow{position:relative}
+.mlist.picking .mrow.sel{background:color-mix(in srgb,var(--coral) 16%,transparent);box-shadow:inset 3px 0 0 var(--coral)}
+.mlist.picking .mrow.sel .mn b::after{content:" ✓";color:var(--coral)}
+.setup.many .prow .rad{border-radius:5px}

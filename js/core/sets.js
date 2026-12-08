@@ -8,8 +8,24 @@ const sizeName=n=>(SIZES.find(s=>s[0]===n)||SIZES[3])[1];
 const short=o=>o.en;
 const oName=id=>fam(id).en;
 const topics=()=>FAM;
+// a set-up topic: '' = Smart mix, '*' = Surprise me, 'verb' = one pack, 'verb+verb2' = several packs (One · Many)
+const PICKM=['cards','bet','run'];
+const tIds=t=>t&&t!=='*'?String(t).split('+').filter(Boolean):[];
+const tName=t=>{const ids=tIds(t);return ids.length===1?oName(ids[0]):ids.length===2?ids.map(oName).join(' + '):ids.length+' packs'};
+const pickMany=m=>!!(S.pickMany&&S.pickMany[m]);
+// while a Study Hall / Casino / Run set-up screen is open, the side panel picks packs too (ui/sidebar.js)
+let pickCfg=null;
+const pickActive=()=>!!(pickCfg&&pickCfg.m===mode&&PICKM.includes(mode)&&!inProg&&stageEl&&stageEl.querySelector('.setup'));
+function pickTopic(v){const P=pickCfg;if(!P)return;const {m,cfg}=P;
+ if(v===''||v==='*'||!pickMany(m))cfg.t=v;
+ else{const ids=tIds(cfg.t);const i=ids.indexOf(v);if(i>=0)ids.splice(i,1);else ids.push(v);cfg.t=ids.join('+')}
+ pickSync();P.ui.upd(cfg)}
+function setPickMany(on){const P=pickCfg;if(!P)return;S.pickMany=Object.assign({},S.pickMany,{[P.m]:on});
+ if(!on){const ids=tIds(P.cfg.t);if(ids.length>1)P.cfg.t=ids[0]}save();pickSync();P.ui.upd(P.cfg)}
+function pickSync(){const P=pickCfg;if(!P)return;const ids=tIds(P.cfg.t),many=pickMany(P.m),box=stageEl.querySelector('.setup');if(box)box.classList.toggle('many',many);
+ stageEl.querySelectorAll('[data-k="t"] button[data-v]').forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',v===P.cfg.t||(v!==''&&v!=='*'&&ids.includes(v)))});paintMini()}
 function setupOf(m){S.setup=S.setup||{};const d=S.setup[m]||{};let t=typeof d.t==='string'?d.t:'';
- if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet')t='';else if(t&&t!=='*'&&!FAM.some(o=>o.id===t))t='';return {t,n:[7,10,20,0].includes(d.n)?d.n:10}}
+ if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet'){if(!['1','2','3','4'].includes(t))t='1'}else if(t&&t!=='*')t=tIds(t).filter(id=>FAM.some(o=>o.id===id)).join('+');return {t,n:[7,10,20,0].includes(d.n)?d.n:10}}
 function orderCards(cs){const order=rank().map(o=>o.id),oi=c=>order.indexOf(c.o);
  return cs.filter(due).sort((a,b)=>oi(a)-oi(b)||box(a.id).b-box(b.id).b||Math.random()-.5)
   .concat(cs.filter(c=>!due(c)).sort((a,b)=>box(a.id).b-box(b.id).b||oi(a)-oi(b)||Math.random()-.5))}
@@ -20,9 +36,9 @@ function shiftSet(m,cards){const q=mix(cards.slice());return {m,cfg:setupOf(m),t
 function practiseShift(m,cards){if(!cards.length)return;switchTo(m,()=>{RL=null;curShift={m,g:new Set(cards.map(c=>c.o))};stageEl.style.minHeight='';GO[m](shiftSet(m,cards))});toGame()}
 function newSet(m,cfg){let t=cfg.t,st=false;if(t==='*'){const ts=topics();t=ts[Math.floor(Math.random()*ts.length)].id;st=true}
  let n=cfg.n,sn=false;if(!n){n=7+Math.floor(Math.random()*14);sn=true}
- const q=fillSet(orderCards(t?C.filter(c=>c.o===t):C),n);
+ const ids=tIds(t),q=fillSet(orderCards(t?C.filter(c=>ids.includes(c.o)):C),n);
  return {m,cfg,t,n:q.length,q,i:0,ans:0,right:0,st,sn,miss:[],key:cfg.n?String(cfg.n):'s',reps:q.length>new Set(q.map(c=>c.id)).size}}
-const setLabel=s=>s.shift?'From your shift':(s.t?(s.st?'Surprise family: ':'')+esc(fam(s.t).en):'Smart mix')+(s.sn?' · surprise size':'');
+const setLabel=s=>s.shift?'From your shift':(s.t?(s.st?'Surprise family: ':'')+esc(tName(s.t)):'Smart mix')+(s.sn?' · surprise size':'');
 const pct=s=>s.ans?Math.round(100*s.right/s.ans):0;
 function progHTML(s,label,word){if(stageEl)stageEl.classList.remove('rq','rqoff');return `<div class="prog" id="prog"><div class="ptop"><span class="pt">${label}</span><span class="pq">${word||'Question'} <b id="pq">${Math.min(s.i+1,s.n)}</b> of ${s.n}${rqBtn()}${s.m==='bet'||s.m==='run'?`<span class="rlc" id="rlc"${rlN()?'':' hidden'}>Replay list: ${rlN()}</span>`:''}</span><span class="pc"><b id="pp">${s.ans?pct(s)+'%':'–'}</b> correct so far</span></div><div class="bar pbar" role="progressbar" aria-label="Progress through the set" aria-valuemin="0" aria-valuemax="${s.n}" aria-valuenow="${s.i}"><i id="pb" style="width:${(100*s.i/s.n).toFixed(1)}%"></i></div></div>`}
 function scored(s,ok){s.ans++;if(ok)s.right++;const p=$('#pp'),b=$('#pb');if(p)p.textContent=pct(s)+'%';if(b){b.style.width=(100*(s.i+1)/s.n).toFixed(1)+'%';b.parentNode.setAttribute('aria-valuenow',s.i+1)}}
@@ -36,9 +52,9 @@ function look(v){if(v)stageEl.dataset.look=v;else{delete stageEl.dataset.look;de
 const lvB=l=>l?`<span class="lvb" title="Level ${esc(l)}" aria-label="level ${esc(l)}">${esc(l)}</span>`:'';
 function tdata(){return FAM.map(o=>{const cs=C.filter(c=>c.o===o.id);return {id:o.id,lv:o.lv,name:o.en,sv:o.es,st:status(o.id),n:cs.length,due:cs.filter(due).length,sol:cs.filter(c=>box(c.id).b>=3).length,ex:o.ex,reg:o.ic}})}
 const dueAll=()=>C.filter(due).length;
-const tcount=t=>C.filter(c=>c.o===t).length;
+const tcount=t=>{const ids=tIds(t);return C.filter(c=>ids.includes(c.o)).length};
 const repeats=cfg=>cfg.t&&cfg.t!=='*'&&(cfg.n?cfg.n>tcount(cfg.t):tcount(cfg.t)<20);
-const repNote=cfg=>{const k=tcount(cfg.t);return `${esc(oName(cfg.t))} has ${pl(k,'word')}, so ${cfg.n?'some come back to fill the set':'a bigger set brings some back'}.`};
+const repNote=cfg=>{const k=tcount(cfg.t);return `${esc(tName(cfg.t))} ${tIds(cfg.t).length>1?'have':'has'} ${pl(k,'word')}, so ${cfg.n?'some come back to fill the set':'a bigger set brings some back'}.`};
 const bestKey=n=>n?String(n):'s',bestName=n=>n?sizeName(n).toLowerCase():'surprise-size';
 const weakest=()=>rank().slice(0,2).map(o=>o.en);
 const COMMON=['','Rare','Useful','Common','Very common','Essential'];
@@ -79,11 +95,11 @@ const hideCtl=m=>m==='mkt'?`<div class="hctl" data-hm="mkt">${segH(m,'labels',[[
 // each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js),
 // SUI.cards (study-hall.js), SUI.mkt (market.js), SUI.pet (pet.js), SUI.wit (witness.js)
 const SUI={};
-function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#stage'),ui=SUI[m](cfg,tdata());
+function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#stage'),ui=SUI[m](cfg,tdata());pickCfg=PICKM.includes(m)?{m,cfg,ui}:null;
  look(lookOf(m));st.innerHTML=`<div class="setup su-${lookOf(m)==='run-arc'?'arcade':lookOf(m)}${m==='cards'?' su-planner':''}">${ui.html}</div>`;
- st.querySelectorAll('[data-hk]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-hv]');if(!b)return;S.hide=S.hide||{};S.hide[m]=Object.assign({},S.hide[m],{[g.dataset.hk]:b.dataset.hv});
+ st.querySelectorAll('[data-hk]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-hv]');if(!b||b.disabled)return;S.hide=S.hide||{};S.hide[m]=Object.assign({},S.hide[m],{[g.dataset.hk]:b.dataset.hv});
   g.querySelectorAll('button[data-hv]').forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
- st.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!g.contains(b))return;const k=g.dataset.k;cfg[k]=k==='n'?+b.dataset.v:b.dataset.v;
+ st.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!g.contains(b)||b.disabled)return;const k=g.dataset.k;if(k==='t'&&pickCfg)return pickTopic(b.dataset.v);cfg[k]=k==='n'?+b.dataset.v:b.dataset.v;
   g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));ui.upd(cfg)});
  $('#sgo').onclick=()=>{S.setup[m]={t:cfg.t,n:cfg.n};save();
   if(m==='mkt'){stageEl.style.minHeight='';look('');return mktGo(cfg)}
@@ -94,7 +110,7 @@ function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#
   if(s.st||s.sn)toast('Surprise: '+(s.t?fam(s.t).en:'Smart mix')+', '+pl(s.n,'question'));
   look('');GO[m](s)};
  {const pn=$('#pname');if(pn){pn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sgo').click()}};pn.oninput=()=>ui.upd(cfg)}}
- if(ui.bind)ui.bind();ui.upd(cfg)}
+ if(ui.bind)ui.bind();ui.upd(cfg);if(pickCfg)pickSync()}
 function endBtns(s,extra){return `<div class="btns endb">${extra||''}<button class="${extra?'':'pri'}" id="same">Same again</button><button id="newset">New set</button><button id="shop">${esc(UIX.kiosk)}</button></div>`}
 function bindEnd(s){$('#same').onclick=()=>{RL=null;if(s.m==='mkt')return mktGo(s.cfg,s);if(s.m==='pet')return petGo(s.cfg);if(s.m==='wit')return witGo(s.cfg);if(s.shift)return GO[s.m](shiftSet(s.m,s.q0));const s2=newSet(s.m,{t:s.t,n:s.n});s2.st=s.st;s2.sn=s.sn;s2.key=s.key;s2.cfg=s.cfg;GO[s.m](s2)};
  $('#newset').onclick=()=>{RL=null;stageEl.style.minHeight='';setup(s.m)};$('#shop').onclick=()=>switchTo('shop')}

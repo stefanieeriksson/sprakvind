@@ -22,6 +22,7 @@ js/
     questions.js        Asking a word one way or the other, wrong options, speaking, la pista, el diccionario.
     boosts.js           Boosts (ITEMS, prices) and the boost row under a question.
     sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
+                        Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
     replay.js           The replay list in the Casino and Run.
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
     japanese.js         Kana <-> romaji, romaji under Japanese text, romaji typing.
@@ -34,9 +35,11 @@ js/
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
     run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}.
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips.
-    market-services.js  El Mercado services: booking desk and ticket office (forms).
+    market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
+                        office's More options (extras TXTRA, meals TMEAL) and Harder sentences.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
-    pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours.
+    pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
+                        the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
     garden.js           The garden ("col"): beds per family, filters, one word up close.
     kiosk.js            El kiosco ("shop"): boost price list and the pet corner.
@@ -45,7 +48,8 @@ js/
     header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES).
     answers.js          The result box and the four answer tiles.
     art.js              Drawn plants, creatures, people (seeded by the word).
-    sidebar.js          The overview beside the game.
+    sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
+                        and Run it is the pack picker (One · Many).
     toast.js            The small pop-up message.
     settings.js         The settings drawer: language picker, language files, switches.
   app/
@@ -56,7 +60,8 @@ css/                    22 files, loaded in this order (the order matters: later
   08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
   15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
   20-pet-room  21-witness-sketch  22-romaji
-docs/shops-schema.md    The format of shops and services in a language file.
+docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
+docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
   check.js              Validates every language file with the game's own checkPack. `node tools/check.js`
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
@@ -115,7 +120,7 @@ languages/es.json ─► buildLang() ─► cards C (id, word, translation, grou
 |---|---|
 | Study Hall, Casino, Run | `groups`, `words` |
 | El Mercado | `shops` (see docs/shops-schema.md), `sizes`, `colours` |
-| Pocket pet | `pet`, `petItems` |
+| Pocket pet | `pet` (see docs/pet-schema.md), `petItems` |
 | The witness | `witness.cases` |
 | Kiosk, boosts | `boosts`, `boostsEn`, `ui` |
 
@@ -124,7 +129,7 @@ languages/es.json ─► buildLang() ─► cards C (id, word, translation, grou
 **Add words or a word pack.** Edit `languages/<code>.json`: append words to the end of a
 group in `words`, or add a new group to `groups` plus its list in `words`. Then
 `node tools/check.js`, then `python3 tests/smoke.py --update-ids` (it refuses if any
-existing id changed), then the full smoke test.
+existing id is gone; new ids are appended to the snapshot), then the full smoke test.
 
 **Add a language.** Copy a language file to `languages/<code>.json` and translate it.
 Add the code to `languages/index.json`. Run `node tools/check.js`, then
@@ -134,6 +139,14 @@ language's card ids on its first run).
 **Add a shop or a service.** Add an entry to `shops` in each language file, following
 `docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
 ticket office) in games/market-services.js; their styles are in css/14-market.css.
+
+**Add ticket office options for a language.** Add `more` (≥ 25 orders with `f.x` / `f.meal`) and a
+`hard` version to every order of its ticket office, as in `docs/shops-schema.md`. The toggles
+switch on by themselves once the content is there.
+
+**Add pet content or a difficulty level for a language.** Follow `docs/pet-schema.md`: verbs with
+`lv` and `m` (and `face`/`act`), 2–3 lines per verb, `near` groups. A level unlocks for a language
+as soon as it has verbs (with lines) for every level up to it.
 
 **Add a game.** Pick a short mode name, e.g. `quiz`.
 1. `js/games/quiz.js`: `SUI.quiz=(cfg,D)=>({html, ...})` for its set-up screen and a

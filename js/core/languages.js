@@ -23,7 +23,7 @@ function buildLang(p){PACK=p;LANG=Object.assign({fold:{},letters:[],genders:{},a
   C.push(c)});
  EXCL=p.exclude||[];EXS=new Set(EXCL.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
  COLS={};(p.colours||[]).forEach(k=>{COLS[k.k]=k});
- SHOPS=(p.shops||[]).filter(s=>s&&s.id).map(s=>{const kind=['book','ticket'].includes(s.kind)?s.kind:'items';return {id:String(s.id),es:s.name,en:s.en||'',f:s.group||'',aw:s.aw||['#7a3b1d','#fff'],orders:s.orders||[],kind,
+ SHOPS=(p.shops||[]).filter(s=>s&&s.id).map(s=>{const kind=['book','ticket'].includes(s.kind)?s.kind:'items';return {id:String(s.id),es:s.name,en:s.en||'',f:s.group||'',aw:s.aw||['#7a3b1d','#fff'],orders:s.orders||[],more:kind==='ticket'&&Array.isArray(s.more)?s.more:[],kind,
   cat:(s.cat==='service'||kind!=='items')?'service':'shop',shelf:Array.isArray(s.shelf)?s.shelf.map(String):null,icon:s.icon||'',sz:!!s.sizes,countries:Array.isArray(s.countries)?s.countries.filter(c=>c&&c.v&&c.w&&FLAGS[c.v]&&c.v!==(p.meta&&p.meta.home)).map(c=>({v:String(c.v),w:String(c.w)})):[],venues:s.venues&&typeof s.venues==='object'?s.venues:{}}});
  SIZEW=(p.sizes&&typeof p.sizes==='object')?p.sizes:{};
  ARTSG=(LANG.articles&&LANG.articles.sg)||[];ARTPL=(LANG.articles&&LANG.articles.pl)||[];
@@ -47,13 +47,20 @@ function checkPack(p){const E=[];const ok=(c,m)=>{if(!c)E.push(m)};
   for(const s of p.shops){if(!s||!s.id){E.push('A shop has no id.');continue}const kind=s.kind||'items';
    if(!['items','book','ticket'].includes(kind)){E.push(`Shop ${s.id}: "kind" should be items, book or ticket.`);continue}
    for(const w of (s.shelf||[]))if(!W.has(w))E.push(`Shop ${s.id}: the shelf item “${w}” is not in the words.`);
-   for(const o of (s.orders||[])){for(const it of (o.items||[]))for(const w of [it.w].concat(it.alt||[]))if(!W.has(w))E.push(`Shop ${s.id}: the order “${o.t}” uses “${w}”, which is not in the words.`);
+   if(s.more!==undefined&&(kind!=='ticket'||!Array.isArray(s.more)))E.push(`Shop ${s.id}: "more" is a list, and only the ticket office has one.`);
+   const MO=new Set(Array.isArray(s.more)?s.more:[]);
+   for(const o of (s.orders||[]).concat(Array.isArray(s.more)?s.more:[])){if(!o||typeof o!=='object'){E.push(`Shop ${s.id}: an order is not an object.`);continue}
+    if(o.hard!==undefined&&!(o.hard&&typeof o.hard.t==='string'&&o.hard.t&&typeof o.hard.en==='string'&&o.hard.en))E.push(`Shop ${s.id}: the order “${o.t}”: "hard" needs "t" and "en".`);
+    for(const it of (o.items||[]))for(const w of [it.w].concat(it.alt||[]))if(!W.has(w))E.push(`Shop ${s.id}: the order “${o.t}” uses “${w}”, which is not in the words.`);
     for(const w of (o.words||[]))if(!W.has(w))E.push(`Shop ${s.id}: the order “${o.t}” lists the word “${w}”, which is not in the words.`);
     for(const it of (o.items||[]))if(it.size!==undefined&&!['big','small'].includes(it.size))E.push(`Shop ${s.id}: the order “${o.t}”: size should be "big" or "small".`);
-    if(kind!=='items'){const b=formBad(kind,o.f,s);if(b)E.push(`Shop ${s.id}: the order “${o.t}”: ${b}.`)}}}}
+    if(kind!=='items'){const b=formBad(kind,o.f,s,MO.has(o));if(b)E.push(`Shop ${s.id}: the order “${o.t}”: ${b}.`)}}}}
  if(p.pet!==undefined){const P=p.pet;if(!P||typeof P!=='object'||!P.verbs||!Array.isArray(P.lines))E.push('"pet" needs "verbs" and "lines".');else{
   P.lines.forEach((l,i)=>{if(!l||!l.t||!l.en||!l.n)E.push(`pet line ${i+1}: needs "n", "t" and "en".`);else if(!P.verbs[l.n]||!P.verbs[l.n].w)E.push(`pet line “${l.t}”: no verb for "${l.n}" in pet.verbs.`)});
-  (P.did||[]).forEach((d,i)=>{if(!d||!d.t||!d.en||!d.yes||!d.no)E.push(`pet.did ${i+1}: needs "t", "en", "yes" and "no".`)})}}
+  (P.did||[]).forEach((d,i)=>{if(!d||!d.t||!d.en||!d.yes||!d.no)E.push(`pet.did ${i+1}: needs "t", "en", "yes" and "no".`)});
+  for(const k in P.verbs){const v=P.verbs[k]||{};if(v.lv!==undefined&&![1,2,3,4].includes(+v.lv))E.push(`pet verb ${k}: "lv" should be 1, 2, 3 or 4.`);
+   if(!['eat','drink','sleep','play','run','swim','wash','read','listen'].includes(k)&&!['food','energy','fun','clean','wish'].includes(v.m))E.push(`pet verb ${k}: "m" (the meter it fills) should be food, energy, fun, clean or wish.`)}
+  if(P.near!==undefined&&!(Array.isArray(P.near)&&P.near.every(g=>Array.isArray(g))))E.push('pet.near should be a list of lists of verb keys.')}}
  if(p.witness!==undefined){const Wt=p.witness;
   if(!Wt||!Array.isArray(Wt.cases))E.push('"witness" needs a list of "cases".');else Wt.cases.forEach((c,i)=>{const a=c&&c.a&&wconv(c.a);
    if(!c||!c.s||!c.en||!a||!a.p)E.push(`witness case ${i+1}: needs "s", "en" and "a" (with at least a.p).`);else for(const k in a){if(!WV[k])E.push(`witness case ${i+1}: unknown detail "${k}".`);else if(!WV[k].includes(a[k]))E.push(`witness case ${i+1}: a.${k} should be one of ${WV[k].join(', ')}.`)}})}
