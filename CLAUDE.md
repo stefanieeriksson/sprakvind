@@ -41,8 +41,12 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 4. Publishing is multi-file: `publish_files` with every served file
    (`index.html`, `js/**`, `css/**`, `languages/**`), each with `as` = its path
    in the repo. Use `mode: "replace"` when a file was removed or renamed.
-5. After publishing: commit to `main` with a plain-English message that
-   includes the new artifact version.
+5. After publishing: put the new artifact version in the message of the commit
+   that holds the change (no separate empty "Published" commits).
+9. Netlify deploys cost credits (each production deploy uses 15 of the free
+   plan's 300 a month). Every commit pushed to `main` must contain
+   `[skip netlify]` in its message, unless the owner asks to update the web
+   copy. Batch work into as few pushes as possible.
 6. Work that is not live yet goes on a `try/<name>` branch with a PR.
 7. Accuracy of language content matters more than quantity: write it, then do a
    separate review pass, and replace anything doubtful.
