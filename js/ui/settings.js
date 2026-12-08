@@ -11,9 +11,9 @@ function lbox(k){const o=k===S.lang?S.b:((S.L||{})[k]||{}).b;return o&&typeof o=
 function lwords(k){const p=packOf(k);let n=0;for(const ws of Object.values((p&&p.words)||{}))n+=(ws||[]).length;return n}
 function lprog(k){const b=lbox(k),n=lwords(k),sol=b.filter(x=>x&&x.b>=3).length;return b.length?`${sol} of ${n} words solid`:`${n} words · not started`}
 function lpct(k){const n=lwords(k);return n?Math.round(100*lbox(k).filter(x=>x&&x.b>=3).length/n):0}
-function langUI(){const cur=S.lang;
- $('#lpick').innerHTML=langKeys().map(k=>{const p=packOf(k),pr=lprog(k);return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k===cur}"><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native||p.meta.name)}</b><small>${esc(p.meta.name)}${BUILTIN[k]?'':' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`}).join('');
- $('#lchip').innerHTML=`<b>${esc(LANG.code.toUpperCase())}</b>${esc(LANG.native||LANG.name)}`;$('#lchip').setAttribute('aria-label',`Language: ${LANG.name}. Open settings to change language`);
+function langUI(){const cur=S.lang;i18nSync();
+ $('#lpick').innerHTML=langKeys().map(k=>{const p=packOf(k),pr=lprog(k);return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k===cur}"><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native||p.meta.name)}</b><small>${esc(langSub(p.meta))}${BUILTIN[k]?'':' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`}).join('');
+ $('#lchip').innerHTML=`<b>${esc(LANG.code.toUpperCase())}</b><span lang="${esc(LANG.code)}">${esc(LANG.native||LANG.name)}</span>`;$('#lchip').setAttribute('aria-label',`Language: ${langSub(LANG)}. Open settings to change language`);
  document.documentElement.dataset.lang=LANG.code;ovSync();{const w=$('#welc');if(w&&w.open)welRender()}}
 function applyLang(){buildLang(packOf(S.lang)||BUILTIN.es);curQ=null;kitCtx=null;try{pickVoice()}catch(e){}langUI();rmjSync()}
 function setLang(k){if(k===S.lang||!packOf(k))return;
@@ -65,7 +65,7 @@ $('#pfin').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value
  const rd=new FileReader();rd.onload=()=>{let p=null;try{p=JSON.parse(rd.result)}catch(x){er.innerHTML='<b>That file isn’t valid JSON.</b> A progress file is the .json file “Download my progress” gives you.';return}
   if(!p||typeof p!=='object'||p.format!==PFMT){er.innerHTML=p&&p.format==='palabritas-language/1'?'<b>That’s a language file, not a progress file.</b> Load it under Language → Advanced.':'<b>That isn’t a Språkvind progress file.</b> Use the .json file “Download my progress” gives you.';return}
   const st=p.state;if(!st||typeof st!=='object'||!((st.b&&typeof st.b==='object')||(st.L&&typeof st.L==='object'))){er.innerHTML='<b>That progress file is empty or damaged.</b> Download it again on the other device.';return}
-  pendProg=st;const d=new Date(p.saved),when=isNaN(d)?'an unknown date':d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  pendProg=st;const d=new Date(p.saved),when=isNaN(d)?'an unknown date':d.toLocaleString(LOC(),{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const here=JSON.parse(saveData()),a=$('#pask');
   a.innerHTML=`<p><b>The file</b> (saved ${esc(when)}): ${progSum(st)}.</p><p><b>This device now:</b> ${progSum(here)}. This will be replaced.</p><div class="xfile"><button type="button" class="xdbtn" id="pyes">Replace my progress</button><button type="button" class="xbtn" id="pno">Cancel</button></div>`;
   a.hidden=false;$('#pyes').onclick=progApply;$('#pno').onclick=()=>{progAskClose();$('#pld').focus()};$('#pno').focus()};

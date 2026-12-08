@@ -17,7 +17,8 @@ const clash=(a,b)=>a===b||CLASH.concat((PACK.pet&&PACK.pet.near)||[]).some(g=>g.
 const PLV=[[1,'Easy',0],[2,'Medium',0],[3,'Hard',3],[4,'Expert',7]];
 const vLv=k=>{const v=PACK.pet&&PACK.pet.verbs[k];return v&&v.lv?+v.lv:1};
 const needM=k=>NEEDM[k]||((PACK.pet&&PACK.pet.verbs[k])||{}).m||'';
-const needEn=k=>NEEDEN[k]||String(((PACK.pet&&PACK.pet.verbs[k])||{}).en||k).replace(/^to /,'');
+// what the pet wanted, in the base language: "eat" (English base, from NEEDEN or the verb's meaning without "to"), or the Swedish meaning as it is ("lyssna på musik")
+const needEn=k=>{const m=((PACK.pet&&PACK.pet.verbs[k])||{}).en;if(uiSv())return String(m||k).replace(/[()]/g,'').replace(/\s+/g,' ').trim();return NEEDEN[k]||String(m||k).replace(/^to /,'')};
 const petPool=L=>{const P=PACK.pet;return P?Object.keys(P.verbs).filter(k=>vLv(k)<=L&&needM(k)&&P.lines.some(l=>l.n===k)):[]};
 const petLvHas=L=>{for(let i=2;i<=L;i++)if(!Object.keys((PACK.pet||{}).verbs||{}).some(k=>vLv(k)===i&&PACK.pet.lines.some(l=>l.n===k)))return false;return !!PACK.pet};
 const petLvOpen=(L,p)=>(p.days||0)>=PLV[L-1][2];
@@ -42,6 +43,8 @@ const PITEMS={hat:{slot:'head',p:165,en:'hat'},cap:{slot:'head',p:95,en:'cap'},b
  scarf:{slot:'neck',p:85,en:'scarf'},bandana:{slot:'neck',p:60,en:'bandana'},tie:{slot:'neck',p:140,en:'tie'},glasses:{slot:'eyes',p:75,en:'glasses'},sunglasses:{slot:'eyes',p:215,en:'sunglasses'},socks:{slot:'feet',p:55,en:'socks'}};
 const PSLOTS=[['head','On the head'],['neck','Round the neck'],['eyes','Over the eyes'],['feet','On the feet']];
 const pitemName=k=>{const t=PACK&&PACK.petItems&&PACK.petItems[k];return t?t[0]:PITEMS[k].en};
+// what the item is, in the base language: the language file's second name for it when the base is Swedish, else English
+const pitemMean=k=>{const t=PACK&&PACK.petItems&&PACK.petItems[k];return uiSv()&&t&&t[1]?t[1]:PITEMS[k].en};
 const PITC={hat:'#3b4a8c',cap:'#d7322e',beanie:'#f08a2b',crown:'#f4c430',bow:'#f08cb6',scarf:'#2f9a46',bandana:'#d7322e',tie:'#2f5fd0',glasses:'#2a1d16',sunglasses:'#18181b',socks:'#8a4fc0'};
 // the pet itself: a round creature in our own style, drawn at its stage, with its face, clothes and what it's doing
 function petArt(p,face,act){const kind=p.kind||'kitty',hue=(PCOLS.find(c=>c[0]===p.col)||PCOLS[0])[1],cocoa=p.col==='cocoa',st=pstage(p.days)[1],ink='#2a1d16';

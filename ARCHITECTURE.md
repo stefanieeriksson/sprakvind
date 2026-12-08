@@ -18,6 +18,9 @@ js/
   boot.js               Loads languages/*.json into window.PAL_LANGS, then the scripts below, in order.
   core/                 The engine: data, state, rules, saving. No game-specific screens.
     languages.js        A language file turned into cards (buildLang): C, FAM, SHOPS, PACK, LANG, UIX; checkPack.
+    strings-sv.js       The game's own text in Swedish, keyed by the English text ("#" a number, "*" any text).
+    i18n.js             The base language: uiSv(), tr(), LOC(), langSub(); a page translator that shows the game's
+                        text in Swedish while a pack with meta.base "sv" is active (content marked lang= is left alone).
     state.js            The saved state S, word boxes (Leitner), levels, record() after every answer.
     questions.js        Asking a word one way or the other, wrong options, speaking, la pista, el diccionario.
     boosts.js           Boosts (ITEMS, prices) and the boost row under a question.
@@ -213,3 +216,17 @@ events" (on by default) turns each address change into a page_view. Use that OR
 a GTM trigger on the `virtual_page_view` event that sends a GA4 page_view, not
 both, or every view counts twice. No banner yet: fine for a private test; add a consent banner
 before sharing the web copy widely in the EU.
+
+## Recipe: a language file with a Swedish base (Svenska → English)
+
+- A pack with `meta.base: "sv"` uses the same fields as every other pack, but its meaning side is Swedish:
+  word meanings `en`, the second item of each `x` pair, notes, group names, perks, `boostsEn`, shop `en` names and
+  order translations are Swedish; the words, sentences and names to learn are English. Memory hooks may be left out
+  (la pista is then not offered for those words).
+- While such a pack is active, `<html lang>` is "sv" and core/i18n.js translates the game's own text on the page through
+  core/strings-sv.js. Anything inside an element with its own `lang` (the words being learned) is left alone, so keep
+  marking content with `lang="${LANG.code}"`.
+- New game text: write it in English as usual, then add its Swedish to core/strings-sv.js. Text built from pieces works
+  when the key uses "*" for the pieces (e.g. `"Visit *": "Hälsa på *"`); a piece that is itself a known text, or a
+  language name, is translated too. Code can call `tr('…')` directly, e.g. for labels it lowercases or joins.
+- Dates: use `LOC()` for the locale (sv-SE or en-GB).

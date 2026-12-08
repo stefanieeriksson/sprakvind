@@ -20,7 +20,16 @@ const WN={p:'Person',h:'Height',a:'Age',hl:'Hair',hs:'Hair style',hc:'Hair colou
  sh:'Shoes',shc:'Colour',soc:'Socks',sop:'Pattern',sc:'Scarf',gv:'Gloves',ti:'Tie',ob:'Holding',obc:'Colour',an:'Animal',as:'Size',ac:'Colour',pl:'Seen at'};
 const WNL={hdc:'head colour',tpc:'top colour',btc:'bottom colour',shc:'shoe colour',soc:'socks',sop:'sock pattern',obc:'colour of what they carry',as:'animal size',ac:'animal colour',hl:'hair length',hc:'hair colour',hs:'hair style',d:'how much',pl:'place'};
 const WEN={'?':'unknown',tshirt:'T-shirt',none:'none',rod:'fishing rod',pan:'frying pan',icecream:'ice cream',phone:'mobile phone',coffee:'cup of coffee',beanie:'woolly hat',sweater:'jumper',checked:'checked',stripes:'stripes',dots:'dots',no:'no',yes:'yes',plain:'plain',fish:'goldfish',chemist:'chemist’s',living:'living room'};
-const wen=v=>WEN[v]||v;
+// the same values in Swedish, for a language file with a Swedish base (the result box speaks the player's language)
+const WSV={'?':'okänt',man:'man',woman:'kvinna',boy:'pojke',girl:'flicka',tall:'lång',short:'kort',young:'ung',old:'gammal',long:'långt',bald:'flintskallig',straight:'rakt',curly:'lockigt',
+ red:'röd',blue:'blå',green:'grön',yellow:'gul',black:'svart',white:'vit',grey:'grå',brown:'brun',pink:'rosa',purple:'lila',orange:'orange',blond:'blond',
+ none:'ingen',beard:'skägg',moustache:'mustasch',glasses:'glasögon',sunglasses:'solglasögon',happy:'glad',sad:'ledsen',tired:'trött',angry:'arg',scared:'rädd',surprised:'förvånad',bored:'uttråkad',calm:'lugn',nervous:'nervös',
+ quite:'ganska',very:'mycket',no:'nej',yes:'ja',hat:'hatt',cap:'keps',beanie:'mössa',tshirt:'t-shirt',shirt:'skjorta',sweater:'tröja',jacket:'jacka',coat:'kappa',dress:'klänning',
+ trousers:'byxor',jeans:'jeans',shorts:'shorts',skirt:'kjol',shoes:'skor',boots:'stövlar',trainers:'gympaskor',sandals:'sandaler',plain:'enfärgade',stripes:'randiga',dots:'prickiga',checked:'rutiga',
+ book:'bok',umbrella:'paraply',guitar:'gitarr',rod:'fiskespö',skateboard:'skateboard',backpack:'ryggsäck',pan:'stekpanna',icecream:'glass',flowers:'blommor',balloon:'ballong',phone:'mobiltelefon',suitcase:'resväska',bag:'väska',ball:'boll',gun:'pistol',newspaper:'tidning',coffee:'kopp kaffe',camera:'kamera',
+ dog:'hund',cat:'katt',bird:'fågel',rabbit:'kanin',mouse:'mus',fish:'guldfisk',parrot:'papegoja',snake:'orm',hamster:'hamster',small:'liten',big:'stor',
+ street:'gatan',square:'torget',park:'parken',shop:'affären',market:'marknaden',hospital:'sjukhuset',chemist:'apoteket',station:'stationen',beach:'stranden',cinema:'bion',school:'skolan',kitchen:'köket',living:'vardagsrummet',bedroom:'sovrummet',garden:'trädgården'};
+const wen=v=>uiSv()?(WSV[v]||WEN[v]||v):(WEN[v]||v);
 const SWK=new Set(['hdc','tpc','btc','shc','soc','sc','gv','ti','obc','ac']);
 const WTABS=[['who','Person',['p','h','a']],['hair','Hair & face',['hl','hs','hc','bd','gl']],['mood','Mood',['m','d','dn']],['top','Head & top',['hd','hdc','tp','tpc']],
  ['legs','Legs & feet',['bt','btc','sh','shc','soc','sop']],['extra','Scarf, gloves, tie',['sc','gv','ti']],['carry','Holding',['ob','obc']],['ani','Animal',['an','as','ac']],['place','Place',['pl']]];
@@ -234,7 +243,7 @@ function witAnswer(){const s=wv,a=s.a,c=s.c,wa=c.wa||{},sk=s.sk;const off=wdiff(
  if(!ok)s.miss.push(c);scored(s,ok);
  const ctl=$('#wctl');if(ctl)ctl.querySelectorAll('button').forEach(b=>b.disabled=true);const rs=$('#wreset');if(rs)rs.disabled=true;
  const bd=$('#wboard');if(bd)bd.insertAdjacentHTML('beforeend',`<div class="wtruth"><span>The person</span>${suspectSvg(a,s.i*97+7,'t')}${a.pl?`<em>${esc(wen(a.pl))}</em>`:''}</div>`);
- const lst=off.length?`<p class="woff"><b>Off:</b> ${off.map(k=>`${(WNL[k]||WN[k]).toLowerCase()} <span class="muted">(</span>${esc(wDesc(k,a[k]))}<span class="muted">, ${WUNK(sk[k])?'left unknown':'not '+esc(wDesc(k,sk[k]))})</span>`).join(' · ')}</p>`:'';
+ const lst=off.length?`<p class="woff"><b>Off:</b> ${off.map(k=>`${tr(WNL[k]||WN[k]).toLowerCase()} <span class="muted">(</span>${esc(wDesc(k,a[k]))}<span class="muted">, ${WUNK(sk[k])?tr('left unknown'):tr('not {x}',{x:esc(wDesc(k,sk[k]))})})</span>`).join(' · ')}</p>`:'';
  const body=`<p class="ptx"><span lang="${LANG.code}">${esc(s.txt)}</span>${spk(s.txt,0,'A')}</p><p class="muted">${esc(stmtEn(c))}</p>${lst}`;
  const wr=$('#wres');wr.innerHTML=res(ok?'good':'bad',ok?'Spot on: every detail matches':`Close · ${pl(off.length,'detail')} off`,body);wr.hidden=false;
  fill('',B('nx','Next',1));

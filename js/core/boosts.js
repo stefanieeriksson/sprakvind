@@ -15,7 +15,7 @@ const ico=(k,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill
 const price=k=>Math.max(1,ITEMS[k].p-(k==='pista'&&perkOn('verb')?1:0)-(k==='comodin'&&perkOn('opron')?1:0));
 const HINTK=['pista','dicc'];
 let kitCtx=null;
-function kitHTML(c,m,hidden){const own=Object.keys(ITEMS).filter(k=>S.inv[k]>0&&ITEMS[k].m.includes(m));
+function kitHTML(c,m,hidden){const own=Object.keys(ITEMS).filter(k=>S.inv[k]>0&&ITEMS[k].m.includes(m)&&!(k==='pista'&&c&&c.nohk&&c.hintP==null));   // no hook, no la pista
  return {own,hints:own.filter(k=>HINTK.includes(k)),html:own.length?`<div class="btns kit${hidden?' slot hid':''}">${own.map(k=>`<button class="kitem" data-i="${k}" style="background:${LOOK[k].c}" title="${ITEMS[k].n} (${ITEMS[k].en})" aria-label="${ITEMS[k].n}, ${S.inv[k]} left">${ico(k,28)}<b>${S.inv[k]}</b></button>`).join('')}</div>`:''}}
 const hintHTML=(c,hints)=>c&&c.hk?`<div class="ans nudge hid" id="hintslot"><div class="hl1 hid" data-h="pista"><b>${esc(ITEMS.pista.n)}:</b> ${c.hintP!=null?c.hintP:hookText(c)}</div><div class="hl1 hid" data-h="dicc"><b>${esc(ITEMS.dicc.n)}:</b> ${c.hintD!=null?c.hintD:dictText(c)}</div></div>`:'';
 function kit(c,m,heal,hidden){kitCtx={c,m,heal,hidden};const k=kitHTML(c,m,hidden);

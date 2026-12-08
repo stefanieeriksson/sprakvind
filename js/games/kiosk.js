@@ -2,7 +2,7 @@
 
 // El kiosco: the corner kiosk's price list. One row per boost: what it does, how many you have, the price, Buy.
 const GAMEN={cards:'Study Hall',bet:'Casino',run:'Run',get mkt(){return UIX.market},pet:'Pocket pet',wit:'Witness',wits:'Witness'};
-const useIn=it=>!it.m.length?'Protects your streak':uniq(it.m.map(m=>GAMEN[m])).join(', ');
+const useIn=it=>!it.m.length?tr('Protects your streak'):uniq(it.m.map(m=>tr(GAMEN[m]))).join(', ');
 const PICO=(k,c)=>({hat:`<path d="M4 23h24" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><rect x="9" y="9" width="14" height="13" rx="2.5" fill="${c}"/><rect x="9" y="17" width="14" height="3" fill="#f4c430"/>`,
  cap:`<path d="M6 21q0-12 10-12t10 12z" fill="${c}"/><path d="M16 20h13q1 3-3 3H16z" fill="${c}"/><circle cx="16" cy="9" r="1.6" fill="#fff"/>`,
  beanie:`<path d="M6 22q0-14 10-14t10 14z" fill="${c}"/><rect x="5" y="20" width="22" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)"/><circle cx="16" cy="7" r="3.6" fill="#fff"/>`,
@@ -17,7 +17,7 @@ const PICO=(k,c)=>({hat:`<path d="M4 23h24" stroke="${c}" stroke-width="3.4" str
 const PSLOTD={head:'For the head.',neck:'For round the neck.',eyes:'For over the eyes.',feet:'For the feet.'};
 function petCornerHTML(){if(!hasPet())return '';const W=wardrobe();
  const rows=Object.entries(PITEMS).map(([k,it])=>{const has=!!W[k],can=S.chips>=it.p;
-  return `<li class="srow${has?' owned':''}"><span class="sic pico"><svg viewBox="0 0 32 32" aria-hidden="true">${PICO(k,PITC[k])}</svg></span><span class="snm"><b lang="${LANG.code}">${esc(pitemName(k))}</b><small>${esc(it.en)} · for your pet</small></span><span class="sds">${PSLOTD[it.slot]} Just for looks.</span>`+
+  return `<li class="srow${has?' owned':''}"><span class="sic pico"><svg viewBox="0 0 32 32" aria-hidden="true">${PICO(k,PITC[k])}</svg></span><span class="snm"><b lang="${LANG.code}">${esc(pitemName(k))}</b><small>${esc(pitemMean(k))} · for your pet</small></span><span class="sds">${PSLOTD[it.slot]} Just for looks.</span>`+
   `<span class="shv${has?' has':''}" aria-label="You have ${has?1:0}"><b>${has?1:0}</b></span><span class="spr" aria-label="${pl(it.p,'chip')}"><i aria-hidden="true"></i>${it.p}</span>`+
   `<span class="sbt">${has?'<button disabled>Owned</button>':`<button data-pbuy="${k}" ${can?'':'disabled'} aria-label="Buy ${esc(pitemName(k))} for ${pl(it.p,'chip')}${can?'':`, you need ${it.p-S.chips} more`}">${can?'Buy':'Need '+(it.p-S.chips)+' more'}</button>`}</span></li>`}).join('');
  return `<div class="pcorner"><h4>Pet corner <small>for ${esc(petName())} · just for looks · dress your pet on its set-up screen · every item is named in ${esc(LANG.name)}</small></h4>${S.petTest?'<p class="ptest">Test mode is on: every item is free to try on the pet’s set-up screen.</p>':''}<ul class="slist">${rows}</ul><p class="muted" style="margin:8px 2px 0;font-size:13px">Room colours: on ${esc(petName())}’s set-up screen, under “Decorate the room”, 40–300 chips a colour.</p></div>`}

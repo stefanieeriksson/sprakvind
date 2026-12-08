@@ -27,6 +27,7 @@
 .shopitem .sicon{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}.shopitem .sinfo{flex:1;min-width:0}.shopitem .have{flex:none;width:76px;text-align:center;line-height:1.1}.shopitem .have b{display:block;font-size:22px}.shopitem .have span{font-size:12px;opacity:.7}.kit button.kitem{position:relative;width:46px;height:46px;min-height:46px;padding:0;display:inline-grid;place-items:center;color:#fff;border:0}.kit button.kitem svg{flex:none}.kit button.kitem b{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:12px;line-height:18px;text-align:center}.kit button.kitem:disabled{opacity:.35;cursor:default}
 .fb{display:grid}.fb>*{grid-area:1/1;min-width:0}.fb>.hid,.slot.hid{visibility:hidden}
 .opts button.out{opacity:.4;text-decoration:line-through;cursor:default}
+html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rätt i rad"}
 #pw:empty::before{content:"Power-ups: earn one every 4 right in a row";color:var(--mute);font-size:14px;align-self:center}#pw{min-height:44px}#pw button:disabled{opacity:.4}
 .shopitem button{flex:none}.shopitem button:disabled{opacity:.45;cursor:not-allowed}
 .nudge{border-left-color:var(--amber)}
