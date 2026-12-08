@@ -36,6 +36,14 @@ dialog.sdrw::backdrop{background:rgba(10,6,4,.42);backdrop-filter:blur(2px)}
 .xlcn{display:flex;flex-direction:column;min-width:0}.xlcn b{font-size:15.5px;line-height:1.2}.xlcn small{font-size:11.5px;color:var(--mute);line-height:1.3}
 .xlbar{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}.xlbar i{display:block;height:100%;background:var(--s-solid)}
 .xnote{margin:10px 0 0;font-size:13px;color:var(--mute)}
+/* a foldable "Advanced" part inside a section */
+.xadv{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.xadv>summary{display:flex;align-items:center;gap:6px;width:max-content;min-height:32px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mute);list-style:none;border-radius:6px}
+.xadv>summary::-webkit-details-marker{display:none}
+.xadv>summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.xadv[open]>summary::before{transform:rotate(45deg)}
+.xadv>summary:hover{color:var(--ink)}.xadv>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.xadv .xfile{margin-top:6px}
 .xfile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .xbtn{min-height:36px;padding:6px 12px;font-size:13.5px;font-weight:700}
 .sdrw #lerr:empty{display:none}.sdrw #lerr{margin-top:10px}
