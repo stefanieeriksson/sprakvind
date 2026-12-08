@@ -1,4 +1,4 @@
-// js/boot.js: starts Palabritas.
+// js/boot.js: starts Språkvind (formerly Palabritas).
 // 1. loads the built-in language files listed in languages/index.json,
 // 2. then loads the game's scripts in the order below (later files may use earlier ones).
 // Every file's top-level names are shared (classic scripts, no modules, no build step).

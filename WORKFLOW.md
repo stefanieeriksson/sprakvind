@@ -1,4 +1,4 @@
-# How we work on Palabritas
+# How we work on Språkvind
 
 The goal: as little process as possible, while nothing ever gets lost and
 anyone can see what changed and why.

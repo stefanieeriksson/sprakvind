@@ -1,4 +1,6 @@
-# Palabritas
+# Språkvind
+
+*Formerly Palabritas.* The visible name is **Språkvind**; technical names (repo, web addresses, file names) use **sprakvind**. Saved progress still uses the old internal keys (`palabritas`), so nobody loses anything.
 
 A vocabulary game for the first, most painful stage of learning a language:
 building a base of words. Built with Claude, played in the browser.

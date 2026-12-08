@@ -42,7 +42,7 @@ $('#lfin').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value
  rd.onerror=()=>{er.textContent='The file could not be read.'};rd.readAsText(f)};
 // downloads go through the viewer's own save prompt; outside the viewer (no claude) a plain file link is used
 let dlns;(async()=>{try{dlns=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){dlns=null}if(window.claude&&!dlns)$('#lsave').hidden=true})();
-$('#lsave').onclick=async()=>{const txt=JSON.stringify(PACK,null,1),name=`palabritas-${String(LANG.code).replace(/[^A-Za-z0-9-]/g,'')}.json`;
+$('#lsave').onclick=async()=>{const txt=JSON.stringify(PACK,null,1),name=`sprakvind-${String(LANG.code).replace(/[^A-Za-z0-9-]/g,'')}.json`;
  if(dlns){try{await dlns.save({filename:name,data:txt});toast('Saved '+name)}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'A save is already waiting: try again in a moment':'This view can’t save files');if(c==='unavailable'||c==='host_unavailable'||c==='not_granted')$('#lsave').hidden=true}return}
  if(window.claude)return toast('This view can’t save files');
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloading '+name)}

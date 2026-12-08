@@ -1,4 +1,4 @@
-# Notes for Claude working on Palabritas
+# Notes for Claude working on Språkvind
 
 Read `WORKFLOW.md` first: `main` always mirrors the live artifact.
 Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
@@ -14,11 +14,15 @@ The witness, Garden, El kiosco.
 
 - Live artifact: https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia
   (slug `c9f206aa-8018-4737-bac6-9954041c867b`). It is shared publicly, so
-  republishing needs `shared_live: "public"` and `artifact_title: "Palabritas"`,
+  republishing needs `shared_live: "public"` and `artifact_title: "Språkvind"`,
   and the base version must be the live one (check with list_files).
 - Language data: `languages/<code>.json`, listed in `languages/index.json`.
   These are the source; edit them directly.
 - Shop/service data format: `docs/shops-schema.md`.
+
+## Naming
+
+The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs, file names). It was called Palabritas: the internal storage keys (`palabritas` localStorage key and db doc, `palabritas-pack:`), the language file format id `palabritas-language/1` and the repo folder name keep the old name on purpose. Never rename those, or saved progress and custom language files stop loading.
 
 ## Rules
 

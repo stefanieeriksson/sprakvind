@@ -1,4 +1,4 @@
-# How Palabritas is built
+# How Språkvind is built
 
 A one-page map. If you are about to change something, find it here first.
 
