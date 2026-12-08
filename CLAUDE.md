@@ -7,8 +7,8 @@ Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 
 A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese, published as a Claude artifact owned by the repo owner. Plain files,
-no build step: `index.html` (shell), `js/` (31 classic scripts loaded in order
-by `js/boot.js`), `css/` (22 files), `languages/` (one JSON file per language).
+no build step: `index.html` (shell), `js/` (32 classic scripts loaded in order
+by `js/boot.js`), `css/` (23 files), `languages/` (one JSON file per language).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
 

@@ -30,4 +30,4 @@ $('#rmjb').onclick=()=>{S.romaji=S.romaji==='on'?'off':'on';save();rmjSync();toa
  setAs(autoSay);bs.forEach(b=>b.onclick=()=>{setAs(b.dataset.as);if(autoSay!=='none'&&curQ&&curQ.dir==='r')say(autoSay==='word'?curQ.es:curQ.x[0])})}
 $('#snd').onclick=()=>{sound=!sound;$('#snd').setAttribute('aria-checked',sound);beep(true)};
 let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset progress'},3000);return}
- mktStop();{const lg=S.lang,cu=S.customs;S=fresh();S.customs=cu||{};S.lang=packOf(lg)?lg:'es';unstash(S.lang)}armed=false;e.target.textContent='Reset progress';inProg=null;parked=null;tabs();paint();start();save();toast('Progress reset')};
+ mktStop();{const lg=S.lang,cu=S.customs,wel=S.wel,ovc=S.ovc;S=fresh();S.customs=cu||{};S.wel=wel;S.ovc=ovc;S.lang=packOf(lg)?lg:'es';unstash(S.lang)}armed=false;e.target.textContent='Reset progress';inProg=null;parked=null;tabs();paint();start();save();toast('Progress reset')};

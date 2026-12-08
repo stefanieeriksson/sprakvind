@@ -30,5 +30,8 @@ const GIC={cards:'<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-
  creatures:'<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>',
  shop:'<path d="M4 20V10h16v10"/><path d="M3 10l2-5.5h14L21 10"/><path d="M3 10c0 1.4 1.3 2.3 2.6 2.3S8.3 11.4 8.3 10c0 1.4 1.3 2.3 2.6 2.3s2.6-.9 2.6-2.3c0 1.4 1.3 2.3 2.6 2.3S19 11.4 19 10"/><path d="M10 20v-4.5h4V20"/>'};
 let mode='cards';
+// the last activity is remembered (S.lm), so a returning visitor lands where they left off
+const lastMode=()=>{const ks=MODES().map(x=>x[0]);return ks.includes(S.lm)?S.lm:'cards'};
+function noteMode(){if(mode&&S.lm!==mode){S.lm=mode;save()}}
 function tabs(){$('#tabs').innerHTML=MODES().map(([k,v,s])=>{const ic=k==='col'?(S.colv==='creatures'?'creatures':'garden'):k;
- return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('')}
+ return `<button role="tab" class="g-${k}${k==='col'?' t-'+S.colv:''}" aria-selected="${k===mode}" aria-controls="stage" aria-label="${v}" data-m="${k}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`}).join('');noteMode()}

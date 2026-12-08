@@ -1,9 +1,12 @@
 /* 20-pet-room.css: Pocket pet: the creature in its room, and the pet corner in the kiosk. */
-/* Pocket pet, version 2: the creature in its cosy room is the star. Calm lavender
-   accent (--pa) on a soft background; the warm colours stay inside the room. */
-.stage[data-look=pet]{--pa:light-dark(#5b4bc4,#b9adff);--pat:light-dark(#fff,#1b1442);--pad:light-dark(#4335a3,#8a7de6);--pal:light-dark(#efecff,#302a55);
- --pb:light-dark(#fff,#24212f);--pl:light-dark(#dedaf0,#3b3752);--pm:light-dark(#555069,#bfbad4);
- background:light-dark(#f7f6fc,#1c1a26);border-color:light-dark(#e4e1f1,#2f2c40)}
+/* Pocket pet, version 3: a cosy night room. Deep navy panel, white cards with dark text, and a warm
+   lamp-yellow accent (--pa) for whatever is selected, focused or pressed. The same in light and dark mode;
+   the warm colours of the room scene itself stay as they are. */
+.stage[data-look=pet]{--pa:#f6c453;--pat:#1d1503;--pad:#b8871f;--pal:#fff4d6;--pnv:#16233f;
+ --pb:#fff;--pl:#d6daea;--pm:#c9d0e4;--pk:#1f2433;--pkm:#4f566e;--pgold:#946a0c;
+ color:#f7f1e3;background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.5px) 0 0/22px 22px,linear-gradient(170deg,#1b2a4a,#14213d 70%);border-color:#0f1a30;color-scheme:dark}
+/* white cards inside the night room: dark text, and the page's own colour words re-pointed at dark ones */
+.stage[data-look=pet] :is(.pkind,.pmsg,.pdress,.pchg,.pdeco,.rstats div,.pname){--pm:var(--pkm);--mute:var(--pkm);--ink:var(--pk);--line:var(--pl);color:var(--pk);color-scheme:light}
 .stage[data-look=pet] .ptop .pt,.stage[data-look=pet] .muted{color:var(--pm)}
 .stage[data-look=pet] .bar{background:light-dark(#e6e2f3,#2f2b42)}.stage[data-look=pet] .bar i{background:var(--pa)}
 .stage[data-look=pet] .seg{background:light-dark(#ebe8f6,#2a2738);box-shadow:inset 0 0 0 1px var(--pl)}
@@ -116,3 +119,39 @@
 .plvseg button:disabled{opacity:.55;cursor:not-allowed}
 .plvseg button:disabled b{font-size:13px}
 .plvh{margin-top:4px}
+
+/* ---------- the night room, details ---------- */
+.stage[data-look=pet] .peth p{color:var(--pm)}
+.stage[data-look=pet] .bar{background:rgba(255,255,255,.14)}
+.stage[data-look=pet] .seg{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.stage[data-look=pet] .seg button{color:#f1ece0}
+.stage[data-look=pet] .seg button span,.stage[data-look=pet] .seg button small{color:var(--pm)}
+.stage[data-look=pet] .seg button[aria-pressed=true]{background:var(--pa);color:var(--pat);box-shadow:0 2px 0 var(--pad)}
+.stage[data-look=pet] .seg button[aria-pressed=true] :is(b,span,small){color:var(--pat)}
+.stage[data-look=pet] .hseg{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.stage[data-look=pet] .hseg button[aria-pressed=true]{background:var(--pa);color:var(--pat);box-shadow:none}
+.stage[data-look=pet] .hh{color:var(--pm);opacity:1}
+.stage[data-look=pet] .pri{background:var(--pa);border-color:var(--pa);color:var(--pat);box-shadow:0 3px 0 var(--pad)}
+.stage[data-look=pet] .pname{border-color:var(--pl);background:#fff;color:var(--pk)}
+.stage[data-look=pet] .pname::placeholder{color:#6b7088;opacity:1}
+.stage[data-look=pet] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--pa);outline-offset:2px}
+.stage[data-look=pet] .pkind{border-color:transparent}
+.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}
+.stage[data-look=pet] .pkind[aria-pressed=true]{border-color:var(--pgold);background:var(--pal);box-shadow:0 0 0 3.5px var(--pa)}
+.stage[data-look=pet] .pcol{border-color:var(--pnv);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.stage[data-look=pet] .pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pnv),0 0 0 4.5px var(--pa)}
+.stage[data-look=pet] :is(.pdress,.pchg,.pdeco) .pcol{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.stage[data-look=pet] :is(.pdress,.pchg,.pdeco) .pcol[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pa),0 0 0 5.5px var(--pgold)}
+.stage[data-look=pet] :is(.pdseg,.rparts) button[aria-pressed=true]{background:var(--pa);border-color:var(--pgold);color:var(--pat)}
+.stage[data-look=pet] .rsw button[aria-pressed=true] .rc{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pa),0 0 0 5.5px var(--pgold)}
+.stage[data-look=pet] .rsets em{color:var(--pgold)}
+.stage[data-look=pet] .pmsg small{color:var(--pgold)}
+.stage[data-look=pet] .ptest{background:#fff3c4;color:#3a2e06}
+.stage[data-look=pet] .plvseg button small{color:var(--pm)}
+.stage[data-look=pet] .plvseg button[aria-pressed=true] small{color:var(--pat)}
+.stage[data-look=pet] .linkb{color:inherit}
+.proom .pmet i{background:light-dark(#e3d8ca,#3a3346)}
+.proom .pmet b{background:var(--pa,#f6c453);box-shadow:inset 0 0 0 1px rgba(150,105,12,.55)}
+.pico{background:#1b2a4a}
+/* the room scene keeps its own cosy colours, following the page's light or dark mode */
+.stage[data-look=pet] .proom,.stage[data-look=pet] .pgv{color-scheme:light dark;color:var(--ink)}

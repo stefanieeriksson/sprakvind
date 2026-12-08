@@ -16,7 +16,9 @@ What it checks
   served from the language data), Pocket pet, The witness (all three levels),
   the garden filters, buying in the kiosk, the settings drawer and switching
   language all work;
-- the game box keeps its height while a question is answered (Casino, Run).
+- the game box keeps its height while a question is answered (Casino, Run);
+- the welcome screen (first visit only, the logo, language cards, pet and jump links), landing
+  in the last activity on a return visit, and the garden panel folding away (remembered).
 
 It serves the folder over a local web server (the page loads its own files), with
 stand-in voices for all five languages, and a test-only hook `window.__ev` to read
@@ -343,6 +345,62 @@ def ticket_suite(r, code, full):
     r.tab('cards')
 
 
+def welcome_suite(r, pg):
+    """The welcome screen, the last activity on return, and the garden panel folding away."""
+    W = "document.querySelector('#welc')"
+    def reload():
+        pg.wait_for_timeout(900)  # saving waits 600 ms
+        pg.reload()
+        pg.wait_for_function('window.__ev && document.querySelector("#tabs [data-m]")', timeout=20000)
+        pg.wait_for_timeout(300)
+    r.check(r.ev(W + '.open'), 'welcome: not shown on a first visit')
+    r.check(r.ev("document.querySelectorAll('#welc [data-wl]').length") == len(LANGS), 'welcome: not one card per language')
+    r.check(not r.ev("document.querySelector('#welc .welhow').open"), 'welcome: "How it works" should start folded')
+    r.check(r.ev(W + '.contains(document.activeElement)'), 'welcome: focus is not inside the welcome screen')
+    pg.click('#welc [data-wl="fr"]'); pg.wait_for_timeout(250)
+    r.check(r.ev('LANG.code') == 'fr', 'welcome: picking French did not switch the language')
+    r.check(r.ev(W + '.open') and r.ev("document.querySelector('#welc [data-wl=\"fr\"]').getAttribute('aria-pressed')") == 'true',
+            'welcome: should stay open with French marked after picking it')
+    pg.click('#welc [data-wl="es"]'); pg.wait_for_timeout(250)
+    pg.click('#welc .welhow summary'); pg.wait_for_timeout(100)
+    r.check(r.ev("document.querySelector('#welc .welhow').open"), 'welcome: "How it works" did not unfold')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
+    r.check(not r.ev(W + '.open'), 'welcome: Esc did not close it')
+    r.check(r.ev('S.wel') == 1, 'welcome: closing it was not remembered')
+    pg.click('#wlogo'); pg.wait_for_timeout(150)
+    r.check(r.ev(W + '.open'), 'welcome: the Språkvind logo did not open it')
+    pg.click('#welc #welx'); pg.wait_for_timeout(150)
+    r.check(not r.ev(W + '.open'), 'welcome: the close button did not close it')
+    pg.click('#wlogo'); pg.wait_for_timeout(150)
+    pg.click('#welpet'); pg.wait_for_timeout(250)
+    r.check(not r.ev(W + '.open') and r.ev('mode') == 'pet', 'welcome: the pet button did not open the pocket pet')
+    for m in ['cards', 'bet', 'mkt']:
+        pg.click('#wlogo'); pg.wait_for_timeout(150)
+        pg.click(f'#welc .welj[data-wm="{m}"]'); pg.wait_for_timeout(250)
+        r.check(not r.ev(W + '.open') and r.ev('mode') == m, f'welcome: "jump straight in" did not open {m}')
+    # the garden panel folds away and back, and remembers it
+    pg.click('#ovtog'); pg.wait_for_timeout(150)
+    r.check(r.ev("document.documentElement.classList.contains('ovc')") and r.ev("document.querySelector('#ovtog').getAttribute('aria-expanded')") == 'false',
+            'panel: the handle did not fold the garden panel')
+    r.check(r.ev("document.querySelector('#stage').offsetWidth>document.querySelector('.ovw').offsetWidth*8"), 'panel: the game did not use the freed width')
+    reload()
+    r.check(not r.ev(W + '.open'), 'welcome: shown again on a return visit')
+    r.check(r.ev('mode') == 'mkt', f'return visit: landed in {r.ev("mode")}, not in the last activity (mkt)')
+    r.check(r.ev("document.documentElement.classList.contains('ovc')"), 'panel: folding was not remembered after a reload')
+    pg.click('#ovtog'); pg.wait_for_timeout(150)
+    r.check(not r.ev("document.documentElement.classList.contains('ovc')"), 'panel: the handle did not unfold the garden panel')
+    for m in ['pet', 'wit', 'col', 'shop', 'run']:
+        r.tab(m); reload()
+        r.check(r.ev('mode') == m, f'return visit: landed in {r.ev("mode")}, not in the last activity ({m})')
+    # a save from before the welcome screen counts as seen
+    pg.evaluate("localStorage.setItem('palabritas', JSON.stringify({b:{},L:{es:{}},lang:'es',chips:10,streak:0}))")
+    pg.reload()
+    pg.wait_for_function('window.__ev && document.querySelector("#tabs [data-m]")', timeout=20000)
+    pg.wait_for_timeout(300)
+    r.check(not r.ev(W + '.open') and r.ev('S.wel') == 1, 'welcome: shown to someone with older saved progress')
+    r.check(r.ev('mode') == 'cards', 'older save: should start in the Study Hall')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--quick', action='store_true')
@@ -396,6 +454,9 @@ def main():
             pg.goto(url)
             pg.wait_for_function('window.__ev && document.querySelector("#tabs [data-m]")', timeout=20000)
             pg.wait_for_timeout(300)
+
+            # 1b. the welcome screen, the last activity, the garden panel
+            welcome_suite(r, pg); print(f'welcome: done ({time.time() - t0:.0f}s)')
 
             # 2. card ids per language
             ids_dir = os.path.join(ROOT, 'tests', 'card_ids')

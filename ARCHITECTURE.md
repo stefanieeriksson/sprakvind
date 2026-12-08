@@ -3,14 +3,14 @@
 A one-page map. If you are about to change something, find it here first.
 
 Plain files, no build step, no framework. The page loads the language files, then
-31 small scripts in a fixed order. Every script's top-level names are shared, so a
+32 small scripts in a fixed order. Every script's top-level names are shared, so a
 function in one file can call a function in another.
 
 ## The map
 
 ```
 index.html              The page shell: header, the game box (#stage), dialogs, settings drawer markup.
-                        Links the 22 style files and loads js/boot.js. No game code in here.
+                        Links the 23 style files and loads js/boot.js. No game code in here.
 languages/
   index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja"].
   es.json de.json ...   One language each: words, groups, shops, pet and witness lines. THE SOURCE.
@@ -53,14 +53,18 @@ js/
                         and Run it is the pack picker (One · Many).
     toast.js            The small pop-up message.
     settings.js         The settings drawer: language picker, language files, switches.
+    welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
+                        "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
+                        panel folding to a slim handle (ovSync). Remembered in S: wel (seen), ovc (folded);
+                        the last activity S.lm is kept by noteMode/lastMode in header.js.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
     start.js            Start: load progress, apply the language, first paint, then the account's state.
-css/                    22 files, loaded in this order (the order matters: later rules win).
+css/                    23 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
   15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
-  20-pet-room  21-witness-sketch  22-romaji
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
@@ -157,7 +161,7 @@ as soon as it has verbs (with lines) for every level up to it.
 4. `core/sets.js`: add it to `SETM` and to the start button in `setup()`;
    `core/navigation.js`: the "Leave this…?" wording in `askLeave`.
 5. Keys, if any, in `core/keyboard.js`.
-6. Styles in a new `css/23-quiz.css`, linked at the end of the list in index.html.
+6. Styles in a new `css/24-quiz.css`, linked at the end of the list in index.html.
 7. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
 
 **Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in

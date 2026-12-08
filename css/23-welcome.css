@@ -1,0 +1,94 @@
+/* 23-welcome.css: The welcome screen, the Språkvind logo as its button, and the garden panel folding away. */
+
+/* ---------- the logo opens the welcome screen ---------- */
+.brand h1{margin:0}
+.wlogo{display:flex;align-items:center;gap:9px;min-height:0;margin:0;padding:2px 6px 2px 2px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit}
+.wlogo:hover{background:rgba(255,255,255,.08)}
+.wlogo:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+.wlogo .sr,.wel .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- the garden panel: a handle on its edge folds it to a slim strip ---------- */
+.ovw{position:relative}
+@media(min-width:761px){.ovw .mhrow{padding-right:12px}}
+.ovtog{position:absolute;z-index:2;top:20px;right:-16px;display:grid;place-items:center;width:30px;min-height:44px;margin:0;padding:0;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--teal);box-shadow:0 2px 8px -2px rgba(0,0,0,.18)}
+.ovtog:hover{background:var(--teal2)}
+.ovtog svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.ovch{width:16px;height:16px;stroke-width:2.4;transition:transform .2s}
+.ovtog .ovpl,.ovtog .ovtl{display:none}
+html.ovc .main{grid-template-columns:58px minmax(0,1fr)}
+html.ovc .ovw{padding:0;overflow:hidden}
+html.ovc .ovw>:not(.ovtog){display:none}
+html.ovc .ovtog{position:static;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;min-height:260px;padding:14px 0 18px;border:0;border-radius:0;background:none;box-shadow:none}
+html.ovc .ovtog:hover{background:var(--teal2)}
+html.ovc .ovch{transform:rotate(180deg)}
+html.ovc .ovtog .ovpl{display:block;width:28px;height:28px;stroke-width:1.9;color:#2f8a3e}
+html.ovc .ovtog .ovtl{display:block;writing-mode:vertical-rl;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-size:21px;line-height:1;color:var(--teal);white-space:nowrap}
+@media(max-width:760px){
+ .ovtog{top:12px;right:12px}.ovw .mhrow{padding-right:40px}.ovch{transform:rotate(90deg)}
+ html.ovc .main{grid-template-columns:minmax(0,1fr)}
+ html.ovc .ovtog{flex-direction:row;justify-content:center;min-height:52px;padding:6px 14px}
+ html.ovc .ovch{transform:rotate(-90deg)}html.ovc .ovtog .ovtl{writing-mode:horizontal-tb}}
+
+/* ---------- the welcome screen ---------- */
+dialog.wel{--wn:#16233f;--wy:#f6c453;position:relative;width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;margin:auto;padding:30px 34px 26px;border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog.wel::backdrop{background:rgba(14,22,40,.62);backdrop-filter:blur(3px)}
+.welx{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:0;background:transparent;color:var(--mute)}
+.welx:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.welx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.welhd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;padding-right:40px}
+.wellogo svg{display:block;width:54px;height:54px;padding:8px;border-radius:15px;background:#f2b134;stroke:#7a2a12}
+.welhd h2{margin:0;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,38px);line-height:1.05;letter-spacing:.005em;color:var(--ink)}
+.welhd p{grid-column:1/-1;margin:10px 0 0;max-width:60ch;font-size:16.5px;color:var(--mute)}
+.welsec{margin-top:22px}
+.welsec h3{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wellangs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wellang{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:0;margin:0;padding:10px 12px 11px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.wellang:hover{border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.wlc{display:inline-block;margin-bottom:4px;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.wellang b{font-size:16px;line-height:1.2}.wellang small{font-size:12.5px;color:var(--mute)}
+.wellang[aria-pressed=true]{border-color:var(--teal);background:var(--teal2);box-shadow:0 0 0 1.5px var(--teal)}
+.wellang[aria-pressed=true] .wlc{background:var(--teal);color:light-dark(#fff,#2a0f05)}
+.wellang[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3 6.8 10.8 11.8 5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.welnote{margin:8px 0 0;font-size:13px;color:var(--mute)}
+/* the big pet button: a little night room with a lamp, like the pet screen */
+.welpet{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;width:100%;margin:24px 0 0;padding:14px 22px 14px 14px;border:0;border-radius:22px;text-align:left;color:#f7f1e3;
+ background:radial-gradient(circle,rgba(255,255,255,.08) 1.2px,transparent 1.5px) 0 0/20px 20px,linear-gradient(165deg,#1f3157,var(--wn) 75%);box-shadow:0 12px 28px -14px rgba(10,20,45,.8),inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .15s,box-shadow .15s}
+.welpet:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(10,20,45,.85),inset 0 0 0 1px rgba(246,196,83,.5)}
+.welpet:focus-visible{outline:3px solid var(--wy);outline-offset:3px}
+.welpic{position:relative;display:block;width:132px;height:118px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 30% 18%,rgba(246,196,83,.42),transparent 70%),linear-gradient(#24365e,#1a2948 72%,#2a3a60 72%)}
+.welpic svg{position:absolute;left:50%;bottom:4px;width:104px;height:auto;transform:translateX(-50%);overflow:visible}
+.welpic .pbod{transform-origin:60px 100px;animation:pbreath 2.6s ease-in-out infinite}
+.wlamp{position:absolute;left:14px;top:0;width:22px;height:30px}
+.wlamp::before{content:"";position:absolute;left:10px;top:0;width:2px;height:12px;background:#6b7a9e}
+.wlamp::after{content:"";position:absolute;left:3px;top:11px;width:16px;height:10px;border-radius:8px 8px 3px 3px;background:var(--wy);box-shadow:0 6px 18px 4px rgba(246,196,83,.55)}
+.weltx b{display:block;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:clamp(23px,2.6vw,28px);line-height:1.1;color:#fff}
+.weltx small{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#c9d0e4}
+.welgo{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--wy);color:#1d1503;font-size:24px;font-weight:800;box-shadow:0 3px 0 #b8871f}
+/* jump straight in */
+.weljump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.welj{display:flex;align-items:center;gap:12px;min-height:0;margin:0;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.welj:hover{border-color:color-mix(in srgb,var(--teal) 55%,var(--line));transform:translateY(-1px)}
+.welj b{display:block;font-size:15.5px;line-height:1.2}.welj small{display:block;margin-top:2px;font-size:12.5px;line-height:1.3;color:var(--mute)}
+.wji{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+.wji svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wj-cards .wji{background:#f4eddc;color:#22303a;box-shadow:inset 0 0 0 1.5px #d8ccb2}
+.wj-bet .wji{background:#0f5a3a;color:#f2c14e}
+.wj-mkt .wji{background:linear-gradient(#fff3dd 0 0) 0 11px/100% 100% no-repeat,repeating-linear-gradient(90deg,#d9452f 0 6px,#fff3dd 6px 12px);color:#8a3a17}
+.wj-mkt .wji svg{margin-top:9px;width:20px;height:20px}
+/* how it works, folded away */
+.welhow{margin-top:20px;border-top:1px solid var(--line)}
+.welhow summary{display:flex;align-items:center;gap:8px;min-height:44px;padding-top:12px;cursor:pointer;font-weight:800;list-style:none}
+.welhow summary::-webkit-details-marker{display:none}
+.welhow summary::before{content:"";width:8px;height:8px;margin:0 4px 0 2px;border-right:2.4px solid currentColor;border-bottom:2.4px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.welhow[open] summary::before{transform:rotate(45deg)}
+.welhow summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.welhow ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.welhow li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;font-size:15px;line-height:1.45}
+.welhow li b{font-weight:800}
+.whi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+.whi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wh-plant{background:light-dark(#dff2d6,#203a1c);color:light-dark(#2f7a2a,#9be07a)}
+.wh-chip{background:light-dark(#fde9c4,#3d2f12);color:light-dark(#9a5c00,#f2c14e)}
+.wh-flame{background:light-dark(#ffe0d6,#40211a);color:light-dark(#c4421f,#ff9a6b)}
+@media(max-width:760px){.wellangs{grid-template-columns:repeat(2,minmax(0,1fr))}.weljump{grid-template-columns:minmax(0,1fr)}.welpet{grid-template-columns:auto minmax(0,1fr)}.welgo{display:none}.welpic{width:96px;height:96px}.welpic svg{width:80px}}
+@media (prefers-reduced-motion:reduce){.welpic .pbod{animation:none}.welpet,.welj{transition:none}.welpet:hover,.welj:hover{transform:none}}

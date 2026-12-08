@@ -2,7 +2,7 @@
 
 // ---------- state ----------
 const DAY=864e5,IV=[0,0,DAY,3*DAY,7*DAY,14*DAY];
-const fresh=()=>({b:{},stats:{},chips:10,streak:0,last:'',inv:{},setup:{},bests:{},hs:{},colv:'garden',mk:{},lang:'es',L:{},customs:{},hide:{}});
+const fresh=()=>({b:{},stats:{},chips:10,streak:0,last:'',inv:{},setup:{},bests:{},hs:{},colv:'garden',mk:{},lang:'es',L:{},customs:{},hide:{},wel:0});
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
 const PERL=['b','stats','setup','bests','hs','perks','mk'];
 function stash(){S.L=S.L&&typeof S.L==='object'?S.L:{};const o={};for(const k of PERL)if(S[k]!==undefined)o[k]=S[k];S.L[S.lang||'es']=o}
