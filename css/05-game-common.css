@@ -102,3 +102,6 @@ html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rät
 @media(max-width:760px){.nxhost{position:relative}
  #stage .nxover{position:absolute;left:50%;z-index:6;margin:0;min-width:150px;min-height:48px;font-size:17px;transform:translate(-50%,-50%);box-shadow:0 10px 26px -6px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.85)}
  .betrow.nxhost .bask,.betrow.nxhost .bchips,.betrow.nxhost .potl{opacity:.3;transition:opacity .2s}}
+
+/* phones: on the Casino and Run set-up screens the start button sticks to the bottom of the screen, like the Study Hall's bar */
+@media(max-width:760px){.su-table .tfoot{display:contents}.su-table #sgo,.su-arcade #sgo{position:sticky;bottom:12px;z-index:3;width:100%;justify-content:center;box-shadow:0 12px 28px -6px rgba(0,0,0,.65)}}

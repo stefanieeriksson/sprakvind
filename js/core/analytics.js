@@ -25,9 +25,13 @@ function track(name, params) {
         else if (cfg.n != null) p.size = cfg.n || 'surprise';
       }
       track('game_start', p);
-      return orig.apply(this, arguments);
+      const r = orig.apply(this, arguments);
+      playView(PLAY[fn]);
+      return r;
     };
   }
+  // Study Hall, Casino and Run start through the GO table (core/sets.js), which kept the unwrapped functions
+  if (typeof GO === 'object' && GO) for (const [m, fn] of [['cards', 'cardsGo'], ['bet', 'betGo'], ['run', 'runGo']]) if (GO[m]) GO[m] = window[fn];
 })();
 
 // ---------- page views: every move to another activity (or the welcome screen) counts as a page ----------
@@ -39,6 +43,13 @@ function track(name, params) {
 // netlify.toml serves index.html for these paths, so a reload or a shared link still opens the game.
 const VIEW_SLUG = { pet: 'pet', cards: 'study_hall', run: 'run', bet: 'casino', mkt: 'market', wit: 'witness', col: 'garden', shop: 'kiosk' };
 let lastView = null;
+// starting a round is a page of its own: /play-run, /play-casino … (every start counts, even the same game again)
+const PLAY = { cardsGo: 'study', betGo: 'casino', runGo: 'run', mktGo: 'market', petGo: 'pet', witGo: 'witness' };
+function playView(g) {
+  if (!g) return;
+  const m = (typeof MODES === 'function' ? MODES() : []).find(x => x[0] === mode);
+  lastView = null; pageView('play_' + g, (m ? m[1] : g) + ' · playing');
+}
 function pageView(slug, title) {
   if (!analyticsOn() || !slug || slug === lastView) return;
   lastView = slug;
@@ -60,7 +71,8 @@ function viewNow() {
 }
 (function () {
   // tabs() runs on every change of activity; openWelcome/closeWelcome bracket the welcome screen
-  for (const fn of ['tabs', 'openWelcome']) {
+  // start() runs when a set-up screen opens again after a round, so that counts as the activity's page again
+  for (const fn of ['tabs', 'openWelcome', 'start']) {
     const orig = window[fn];
     if (typeof orig !== 'function') continue;
     window[fn] = function () { const r = orig.apply(this, arguments); viewNow(); return r; };

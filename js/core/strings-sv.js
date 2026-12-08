@@ -658,6 +658,8 @@ window.SV_STRINGS={
 "Lives":"Liv",
 "Best":"Bäst",
 "Start run":"Starta loppet",
+"Start run · * questions":"Starta loppet · * frågor",
+"Start a survival run":"Starta ett överlevnadslopp",
 "Survival":"Överlevnad",
 "Survival: play until you lose all three lives":"Överlevnad: spela tills du har förlorat alla tre liv",
 "Mystery":"Mysterium",
