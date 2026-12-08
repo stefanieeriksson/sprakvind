@@ -136,3 +136,5 @@
 .rend-arc .hst li span,.rend-arc .hst li em{color:#bcc3e3}
 .rend-arc .hst li.me{background:rgba(255,236,39,.12);box-shadow:inset 0 0 0 2px #FFEC27}.rend-arc .hst li.me b{color:#FFEC27}
 .rend-arc .rstats div{border-radius:3px;background:rgba(255,255,255,.06)}
+/* five run lengths: Small, Medium, Large, Mystery, Survival */
+.stage[data-look=run-arc] .steps{grid-template-columns:repeat(5,minmax(0,1fr))}

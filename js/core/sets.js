@@ -5,8 +5,7 @@
 const SETM=['cards','bet','run','mkt','pet','wit'];
 const SIZES=[[7,'Small'],[12,'Medium'],[20,'Large'],[0,'Surprise me']];
 // set sizes each mode allows, and its default (the pet and the witness have their own pickers)
-const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10]},SIZEDEF=[[7,12,20,0],12];
-const sizeName=n=>(SIZES.find(s=>s[0]===n)||SIZES[3])[1];
+const SIZEOK={pet:[[4,7,10,0],4],wit:[[3,7,10,0],10],run:[[7,12,20,0,-1],12]},SIZEDEF=[[7,12,20,0],12];
 const short=o=>o.en;
 const oName=id=>fam(id).en;
 const topics=()=>FAM;
@@ -27,7 +26,7 @@ function setPickMany(on){const P=pickCfg;if(!P)return;S.pickMany=Object.assign({
 function pickSync(){const P=pickCfg;if(!P)return;const ids=tIds(P.cfg.t),many=pickMany(P.m),box=stageEl.querySelector('.setup');if(box)box.classList.toggle('many',many);
  stageEl.querySelectorAll('[data-k="t"] button[data-v]').forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',v===P.cfg.t||(v!==''&&v!=='*'&&ids.includes(v)))});paintMini()}
 function setupOf(m){S.setup=S.setup||{};const d=S.setup[m]||{};let t=typeof d.t==='string'?d.t:'';
- if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet'){if(!['1','2','3','4'].includes(t))t='1'}else if(t&&t!=='*')t=tIds(t).filter(id=>FAM.some(o=>o.id===id)).join('+');const [ok,df]=SIZEOK[m]||SIZEDEF;let n=d.n;if(!SIZEOK[m]&&n===10)n=12;if(m==='pet'&&n===20)n=10;return {t,n:ok.includes(n)?n:df}}
+ if(m==='mkt'){if(!SHOPS.some(s=>s.id===t))t='cafe'}else if(m==='wit'){if(!['easy','medium','hard'].includes(t))t='easy'}else if(m==='pet'){if(!['1','2','3','4'].includes(t))t='1'}else if(t&&t!=='*')t=tIds(t).filter(id=>FAM.some(o=>o.id===id)).join('+');const [ok,df]=SIZEOK[m]||SIZEDEF;let n=d.n;if((!SIZEOK[m]||m==='run')&&n===10)n=12;if(m==='pet'&&n===20)n=10;return {t,n:ok.includes(n)?n:df}}
 function orderCards(cs){const order=rank().map(o=>o.id),oi=c=>order.indexOf(c.o);
  return cs.filter(due).sort((a,b)=>oi(a)-oi(b)||box(a.id).b-box(b.id).b||Math.random()-.5)
   .concat(cs.filter(c=>!due(c)).sort((a,b)=>box(a.id).b-box(b.id).b||oi(a)-oi(b)||Math.random()-.5))}
@@ -37,12 +36,15 @@ function fillSet(pool,n){if(!pool.length)return [];if(pool.length>=n)return mix(
 function shiftSet(m,cards){const q=mix(cards.slice());return {m,cfg:setupOf(m),t:'',n:q.length,q,i:0,ans:0,right:0,st:false,sn:false,miss:[],key:'shift',shift:true,q0:cards.slice(),reps:false}}
 function practiseShift(m,cards){if(!cards.length)return;switchTo(m,()=>{RL=null;curShift={m,g:new Set(cards.map(c=>c.o))};stageEl.style.minHeight='';GO[m](shiftSet(m,cards))});toGame()}
 function newSet(m,cfg){let t=cfg.t,st=false;if(t==='*'){const ts=topics();t=ts[Math.floor(Math.random()*ts.length)].id;st=true}
- let n=cfg.n,sn=false;if(!n){n=7+Math.floor(Math.random()*14);sn=true}
+ let n=cfg.n,sn=false;const endless=n===-1;if(endless)n=40;else if(!n){n=7+Math.floor(Math.random()*14);sn=true}
  const ids=tIds(t),q=fillSet(orderCards(t?C.filter(c=>ids.includes(c.o)):C),n);
- return {m,cfg,t,n:q.length,q,i:0,ans:0,right:0,st,sn,miss:[],key:cfg.n?String(cfg.n):'s',reps:q.length>new Set(q.map(c=>c.id)).size}}
-const setLabel=s=>s.shift?'From your shift':(s.t?(s.st?'Surprise family: ':'')+esc(tName(s.t)):'Smart mix')+(s.sn?' · surprise size':'');
+ return {m,cfg,t,n:q.length,q,i:0,ans:0,right:0,st,sn,endless,miss:[],key:endless?'survival':cfg.n?String(cfg.n):'s',reps:q.length>new Set(q.map(c=>c.id)).size}}
+// Survival: top the queue up before it runs out, so the set only ends when the lives do
+function topUp(s){if(!s.endless||s.i<s.q.length-3)return;const ids=tIds(s.t),b=fillSet(orderCards(s.t?C.filter(c=>ids.includes(c.o)):C),20);if(!b.length)return;
+ const last=s.q[s.q.length-1];if(b.length>1&&last&&b[0].id===last.id)[b[0],b[1]]=[b[1],b[0]];s.q.push(...b);s.n=s.q.length}
+const setLabel=s=>s.shift?'From your shift':(s.t?(s.st?'Surprise family: ':'')+esc(tName(s.t)):'Smart mix')+(s.sn?' · surprise size':'')+(s.endless?' · Survival':'');
 const pct=s=>s.ans?Math.round(100*s.right/s.ans):0;
-function progHTML(s,label,word){if(stageEl)stageEl.classList.remove('rq','rqoff');return `<div class="prog" id="prog"><div class="ptop"><span class="pt">${label}</span><span class="pq">${word||'Question'} <b id="pq">${Math.min(s.i+1,s.n)}</b> of ${s.n}${rqBtn()}${s.m==='bet'||s.m==='run'?`<span class="rlc" id="rlc"${rlN()?'':' hidden'}>Replay list: ${rlN()}</span>`:''}</span><span class="pc"><b id="pp">${s.ans?pct(s)+'%':'–'}</b> correct so far</span></div><div class="bar pbar" role="progressbar" aria-label="Progress through the set" aria-valuemin="0" aria-valuemax="${s.n}" aria-valuenow="${s.i}"><i id="pb" style="width:${(100*s.i/s.n).toFixed(1)}%"></i></div></div>`}
+function progHTML(s,label,word){if(stageEl)stageEl.classList.remove('rq','rqoff');return `<div class="prog" id="prog"><div class="ptop"><span class="pt">${label}</span><span class="pq">${word||'Question'} <b id="pq">${Math.min(s.i+1,s.n)}</b>${s.endless?'':` of ${s.n}`}${rqBtn()}${s.m==='bet'||s.m==='run'?`<span class="rlc" id="rlc"${rlN()?'':' hidden'}>Replay list: ${rlN()}</span>`:''}</span><span class="pc"><b id="pp">${s.ans?pct(s)+'%':'–'}</b> correct so far</span></div>${s.endless?'':`<div class="bar pbar" role="progressbar" aria-label="Progress through the set" aria-valuemin="0" aria-valuemax="${s.n}" aria-valuenow="${s.i}"><i id="pb" style="width:${(100*s.i/s.n).toFixed(1)}%"></i></div>`}</div>`}
 function scored(s,ok){s.ans++;if(ok)s.right++;const p=$('#pp'),b=$('#pb');if(p)p.textContent=pct(s)+'%';if(b){b.style.width=(100*(s.i+1)/s.n).toFixed(1)+'%';b.parentNode.setAttribute('aria-valuenow',s.i+1)}}
 const bests=()=>(S.bests&&typeof S.bests==='object')?S.bests:(S.bests={});
 const STN={need:'Need',shaky:'Shaky',getting:'Getting there',solid:'Solid'};
@@ -57,7 +59,11 @@ const dueAll=()=>C.filter(due).length;
 const tcount=t=>{const ids=tIds(t);return C.filter(c=>ids.includes(c.o)).length};
 const repeats=cfg=>cfg.t&&cfg.t!=='*'&&(cfg.n?cfg.n>tcount(cfg.t):tcount(cfg.t)<20);
 const repNote=cfg=>{const k=tcount(cfg.t);return `${esc(tName(cfg.t))} ${tIds(cfg.t).length>1?'have':'has'} ${pl(k,'word')}, so ${cfg.n?'some come back to fill the set':'a bigger set brings some back'}.`};
-const bestKey=n=>n?String(n):'s',bestName=n=>n?sizeName(n).toLowerCase():'surprise-size';
+// Run keeps one best and one top-5 table for every length (key 'all'); older saves kept one per length, merged here on first read
+function runHS(){const B=bests();S.hs=S.hs&&typeof S.hs==='object'?S.hs:{};const H=S.hs;
+ if(typeof B.all!=='number')B.all=Math.max(0,...Object.entries(B).filter(([k,v])=>k!=='all'&&typeof v==='number').map(([,v])=>v));
+ if(!Array.isArray(H.all))H.all=Object.entries(H).filter(([k,v])=>k!=='all'&&Array.isArray(v)).flatMap(([,v])=>v).filter(e=>e&&typeof e.p==='number').sort((a,b)=>b.p-a.p).slice(0,5);
+ return {best:B.all,list:H.all}}
 const weakest=()=>rank().slice(0,2).map(o=>o.en);
 const COMMON=['','Rare','Useful','Common','Very common','Essential'];
 // small family badges
@@ -114,5 +120,5 @@ function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#
  {const pn=$('#pname');if(pn){pn.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sgo').click()}};pn.oninput=()=>ui.upd(cfg)}}
  if(ui.bind)ui.bind();ui.upd(cfg);if(pickCfg)pickSync()}
 function endBtns(s,extra){return `<div class="btns endb">${extra||''}<button class="${extra?'':'pri'}" id="same">Same again</button><button id="newset">New set</button><button id="shop">${esc(UIX.kiosk)}</button></div>`}
-function bindEnd(s){$('#same').onclick=()=>{RL=null;if(s.m==='mkt')return mktGo(s.cfg,s);if(s.m==='pet')return petGo(s.cfg);if(s.m==='wit')return witGo(s.cfg);if(s.shift)return GO[s.m](shiftSet(s.m,s.q0));const s2=newSet(s.m,{t:s.t,n:s.n});s2.st=s.st;s2.sn=s.sn;s2.key=s.key;s2.cfg=s.cfg;GO[s.m](s2)};
+function bindEnd(s){$('#same').onclick=()=>{RL=null;if(s.m==='mkt')return mktGo(s.cfg,s);if(s.m==='pet')return petGo(s.cfg);if(s.m==='wit')return witGo(s.cfg);if(s.shift)return GO[s.m](shiftSet(s.m,s.q0));const s2=newSet(s.m,{t:s.t,n:s.endless?-1:s.n});s2.st=s.st;s2.sn=s.sn;s2.key=s.key;s2.cfg=s.cfg;GO[s.m](s2)};
  $('#newset').onclick=()=>{RL=null;stageEl.style.minHeight='';setup(s.m)};$('#shop').onclick=()=>switchTo('shop')}

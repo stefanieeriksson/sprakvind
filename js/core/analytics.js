@@ -21,7 +21,8 @@ function track(name, params) {
       const p = { game };
       if (cfg && typeof cfg === 'object') {
         if (cfg.t != null) p.topic = String(cfg.t).slice(0, 60);
-        if (cfg.n != null) p.size = cfg.n || 'surprise';
+        if (cfg.endless) p.size = 'survival';
+        else if (cfg.n != null) p.size = cfg.n || 'surprise';
       }
       track('game_start', p);
       return orig.apply(this, arguments);
