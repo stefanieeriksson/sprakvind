@@ -7,13 +7,13 @@ const SIC={fl:'<path d="M12 21.2c-3.9 0-6.6-2.6-6.6-6.3 0-3.4 2.4-5.1 3.5-8.2 1.
  tr:'<path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 6H5.2a3 3 0 0 0 3 4.2M16 6h2.8a3 3 0 0 1-3 4.2M12 13.5v3.5M8.5 20.5h7M9.8 17h4.4"/>'};
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 function paint(){const sol=FAM.filter(o=>status(o.id)==='solid').length;
- const rn=setupOf('run').n,bv=bests()[rn?String(rn):'s']||0,du=C.filter(due).length;
+ const bv=runHS().best,du=C.filter(due).length;
  const st=(k,icon,v,lab,full)=>`<div class="stat ${k}" role="listitem" data-tip="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
  $('#stats').innerHTML=st('fl',`<svg viewBox="0 0 24 24">${SIC.fl}</svg>`,S.streak+' d','Streak',`Streak: ${pl(S.streak,'day')}`)+
   chStat()+
   st('so',`<svg viewBox="0 0 24 24">${SIC.so}</svg>`,sol+'/'+FAM.length,'Solid',`${sol} of ${FAM.length} families solid`)+
   st('du',`<svg viewBox="0 0 24 24">${SIC.du}</svg>`,du,'Due',`${pl(du,'word')} due`)+
-  st('tr',`<svg viewBox="0 0 24 24">${SIC.tr}</svg>`,bv,'Best run',`Best ${rn?sizeName(rn).toLowerCase():'surprise-size'} run: ${bv} points`);
+  st('tr',`<svg viewBox="0 0 24 24">${SIC.tr}</svg>`,bv,'Best run',`Best run: ${bv} points`);
  paintMini();hdrFitSoon()}
 
 // ---------- the games ----------
