@@ -48,3 +48,32 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
    separate review pass, and replace anything doubtful.
 8. Don't make screenshots or before/after pictures for the owner unless she asks
    for them; check visuals yourself as needed.
+
+## How the owner likes to work
+
+- She checks changes herself in the live page. Keep replies short and plain;
+  no recaps of steps.
+- Design for laptop screens only (about 1100 px wide and up).
+- Small visual tweaks: do them directly (no background job), run
+  `python3 tests/smoke.py --quick` plus `node tools/check.js`, publish. Use the
+  full suite for real features. Batch related tweaks into one publish.
+- Keep token use low: open only the files the change needs (use ARCHITECTURE.md
+  to find them), and don't view screenshots unless a visual bug needs it.
+- Player-facing text around the game (welcome, tooltips, settings) is in English
+  for now. Don't give example words in a language she didn't ask about.
+- Taste so far: she disliked the original orange pet screen and a lavender
+  version; she chose "cosy night room" (navy, white cards, lamp-yellow accent).
+  Don't describe her choices with words she didn't use (e.g. "calmer").
+- The web copy (sprakvind.netlify.app) deploys from `main`. The repo is public
+  because Netlify's free plan only builds a private repo from the owner's own
+  commits (see WORKFLOW.md).
+
+## Parked ideas (only when she asks)
+
+- Charity milestone badges shown in the pet's room.
+- Ticket office "more options" and "harder sentences" for fr, sv and ja
+  (es and de have them).
+- Past-tense verbs and other "more difficult" content.
+- Unlocking packs through garden progress or chips.
+- A cookie/consent banner for Google Analytics before wider sharing.
+- Other hosting (Firebase, Cloudflare) if Netlify becomes a problem.
