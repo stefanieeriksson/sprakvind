@@ -11,3 +11,10 @@
   for = "/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Each activity has its own address on the web copy (/run, /study-hall …, see js/core/analytics.js),
+# so analytics shows every activity as a page. Any path that isn't a real file serves the game.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

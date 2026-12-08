@@ -31,10 +31,12 @@ function track(name, params) {
 })();
 
 // ---------- page views: every move to another activity (or the welcome screen) counts as a page ----------
-// On the web copy only: the tab title becomes "Språkvind – <activity>", the address gets ?view=<slug>
-// (history.replaceState, so GA4's "page changes based on browser history events" records a page_view),
+// On the web copy only: the tab title becomes "Språkvind – <activity>", the address becomes /<slug>
+// (history.replaceState, so GA4's "page changes based on browser history events" records a page_view
+// whose page path is /<slug>: each activity shows as its own page in reports, Realtime included),
 // and a "virtual_page_view" event goes to the GTM dataLayer. The same view twice in a row counts once.
-// ?view= is only a label: it does not choose the activity on load (the last activity still does).
+// The path is only a label: it does not choose the activity on load (the last activity still does).
+// netlify.toml serves index.html for these paths, so a reload or a shared link still opens the game.
 const VIEW_SLUG = { pet: 'pet', cards: 'study_hall', run: 'run', bet: 'casino', mkt: 'market', wit: 'witness', col: 'garden', shop: 'kiosk' };
 let lastView = null;
 function pageView(slug, title) {
@@ -43,7 +45,8 @@ function pageView(slug, title) {
   try {
     document.title = 'Språkvind – ' + title;
     const u = new URL(location.href);
-    u.searchParams.set('view', slug);
+    u.pathname = '/' + slug.replace(/_/g, '-');
+    u.searchParams.delete('view');   // the old ?view= label
     history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     (window.dataLayer = window.dataLayer || []).push({ event: 'virtual_page_view', view: slug, language: S && S.lang,
       page_title: document.title, page_location: location.href, page_path: u.pathname + u.search });
