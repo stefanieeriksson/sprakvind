@@ -22,7 +22,7 @@ const HIDEDEF={cards:{word:'on'},bet:{word:'on'},run:{word:'on'},mkt:{labels:'au
 const hideOf=(m,k)=>{const h=(S.hide&&S.hide[m])||{};const v=h[k];return v||(HIDEDEF[m]||{})[k]||'on'};
 const canSpeak=()=>!!vES||(!!(window.claude&&claude.use)&&ttsNS!==null);
 let curQ=null;
-let autoSay='none';
+let autoSay='word';   // read aloud on a new question: 'word' by default
 function ask(c,dir){dir=dir||dirOf(c);const q=Object.assign({},c,{dir});q.a=dir==='r'?c.en:c.es;q.w=pool(c,dir);curQ=q;
  const ear=dir==='r'&&['cards','bet','run'].includes(mode)&&hideOf(mode,'word')==='off';q.ear=ear&&canSpeak();q.earNo=ear&&!q.ear;
  if(q.ear)setTimeout(()=>{if(curQ===q)say(autoSay==='sentence'?q.es+'. '+q.x[0]:q.es)},350);

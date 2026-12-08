@@ -25,8 +25,9 @@ $('#lvlb').onclick=()=>{S.lvlab=S.lvlab==='off'?'on':'off';save();prefSync()};
 $('#ptmb').onclick=()=>{S.petTest=!S.petTest;if(!S.petTest)petTidy();save();prefSync();toast(S.petTest?'Test mode: every pet item and room colour is free to try':'Test mode off: only what you bought stays');if((mode==='pet'||mode==='shop'||phoneOff(mode))&&!inProg)start();else tabs()};
 $('#rmjb').onclick=()=>{S.romaji=S.romaji==='on'?'off':'on';save();rmjSync();toast(S.romaji==='on'?'Romaji on everywhere. R hides it for one question.':'Romaji off. R shows it for one question.')};
 {const bs=[...document.querySelectorAll('.asay button')];
- const setAs=v=>{autoSay=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===v));try{localStorage.setItem('palAutoSay',v)}catch(e){}};
- try{const v=localStorage.getItem('palAutoSay');if(v==='word'||v==='sentence')autoSay=v}catch(e){}
+ const setAs=v=>{autoSay=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===v));try{localStorage.setItem('palReadAloud',v)}catch(e){}};
+ // saved under a new key: the old 'palAutoSay' was written on every load, so it can't tell a chosen Off from the old default
+ try{const v=localStorage.getItem('palReadAloud');if(v==='word'||v==='sentence'||v==='none')autoSay=v}catch(e){}
  setAs(autoSay);bs.forEach(b=>b.onclick=()=>{setAs(b.dataset.as);if(autoSay!=='none'&&curQ&&curQ.dir==='r')say(autoSay==='word'?curQ.es:curQ.x[0])})}
 $('#snd').onclick=()=>{sound=!sound;$('#snd').setAttribute('aria-checked',sound);beep(true)};
 let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset progress'},3000);return}
