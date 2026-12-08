@@ -86,6 +86,6 @@
 /* the quick tooltip (ui/tooltip.js): a bold name and one line under it */
 .tip{position:fixed;z-index:60;left:0;top:0;max-width:min(360px,calc(100vw - 16px));padding:7px 11px 8px;border-radius:10px;background:#fffaf1;color:#241d17;border:1px solid rgba(36,29,23,.14);box-shadow:0 10px 26px -8px rgba(0,0,0,.45);font:600 12.5px/1.35 Manrope,system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .12s,transform .12s}
 .tip.on{opacity:1;transform:none}.tip[hidden]{display:none}
-.tip b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap}
-.tip span{display:block;color:#5d5249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip b{display:block;font-size:13.5px;font-weight:800;text-wrap:balance}
+.tip span{display:block;color:#5d5249;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.tip{transition:none;transform:none}}

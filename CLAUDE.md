@@ -57,6 +57,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Small visual tweaks: do them directly (no background job), run
   `python3 tests/smoke.py --quick` plus `node tools/check.js`, publish. Use the
   full suite for real features. Batch related tweaks into one publish.
+- Simple changes: commit straight to `main`, no `try/` branch or PR. Bigger
+  features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
   to find them), and don't view screenshots unless a visual bug needs it.
 - Player-facing text around the game (welcome, tooltips, settings) is in English
