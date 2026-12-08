@@ -44,6 +44,10 @@ dialog.sdrw::backdrop{background:rgba(10,6,4,.42);backdrop-filter:blur(2px)}
 .xadv[open]>summary::before{transform:rotate(45deg)}
 .xadv>summary:hover{color:var(--ink)}.xadv>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .xadv .xfile{margin-top:6px}
+.xadv.xmv{margin-top:0;border-top:0;padding-top:0}.xadv.xmv>summary{font-size:15px;color:var(--ink)}
+.xpask{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid light-dark(#f0b9b2,#6b2a24);background:light-dark(#fff3f1,#2a1512);font-size:13.5px}
+.xpask p{margin:0 0 6px}.xpask .xfile{margin-top:8px}
+#perr:empty{display:none}#perr{margin-top:8px;padding:10px 14px;border-radius:10px;border:1px solid #e3a39c;background:light-dark(#fff1ef,#3a1f1c);font-size:14px}
 .xfile{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .xbtn{min-height:36px;padding:6px 12px;font-size:13.5px;font-weight:700}
 .sdrw #lerr:empty{display:none}.sdrw #lerr{margin-top:10px}
