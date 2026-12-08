@@ -14,15 +14,17 @@ const PICKM=['cards','bet','run'];
 const tIds=t=>t&&t!=='*'?String(t).split('+').filter(Boolean):[];
 const tName=t=>{const ids=tIds(t);return ids.length===1?oName(ids[0]):ids.length===2?ids.map(oName).join(' + '):ids.length+' packs'};
 const pickMany=m=>!!(S.pickMany&&S.pickMany[m]);
+// the pack choice (Smart mix, Surprise, one pack or several) is shared by the Study Hall, the Casino and Run: the last pick anywhere is preselected everywhere
+function shareT(t){S.setup=S.setup||{};for(const m of PICKM)S.setup[m]=Object.assign({},S.setup[m],{t});save()}
 // while a Study Hall / Casino / Run set-up screen is open, the side panel picks packs too (ui/sidebar.js)
 let pickCfg=null;
 const pickActive=()=>!!(pickCfg&&pickCfg.m===mode&&PICKM.includes(mode)&&!inProg&&stageEl&&stageEl.querySelector('.setup'));
 function pickTopic(v){const P=pickCfg;if(!P)return;const {m,cfg}=P;
  if(v===''||v==='*'||!pickMany(m))cfg.t=v;
  else{const ids=tIds(cfg.t);const i=ids.indexOf(v);if(i>=0)ids.splice(i,1);else ids.push(v);cfg.t=ids.join('+')}
- pickSync();P.ui.upd(cfg)}
-function setPickMany(on){const P=pickCfg;if(!P)return;S.pickMany=Object.assign({},S.pickMany,{[P.m]:on});
- if(!on){const ids=tIds(P.cfg.t);if(ids.length>1)P.cfg.t=ids[0]}save();pickSync();P.ui.upd(P.cfg)}
+ shareT(cfg.t);pickSync();P.ui.upd(cfg)}
+function setPickMany(on){const P=pickCfg;if(!P)return;S.pickMany=Object.assign({},S.pickMany);for(const m of PICKM)S.pickMany[m]=on;
+ if(!on){const ids=tIds(P.cfg.t);if(ids.length>1)P.cfg.t=ids[0]}shareT(P.cfg.t);pickSync();P.ui.upd(P.cfg)}
 function pickSync(){const P=pickCfg;if(!P)return;const ids=tIds(P.cfg.t),many=pickMany(P.m),box=stageEl.querySelector('.setup');if(box)box.classList.toggle('many',many);
  stageEl.querySelectorAll('[data-k="t"] button[data-v]').forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',v===P.cfg.t||(v!==''&&v!=='*'&&ids.includes(v)))});paintMini()}
 function setupOf(m){S.setup=S.setup||{};const d=S.setup[m]||{};let t=typeof d.t==='string'?d.t:'';
@@ -109,7 +111,7 @@ function setup(m){inProg=null;RL=null;curShift=null;const cfg=setupOf(m),st=$('#
   g.querySelectorAll('button[data-hv]').forEach(x=>x.setAttribute('aria-pressed',x===b));save()});
  st.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b||!g.contains(b)||b.disabled)return;const k=g.dataset.k;if(k==='t'&&pickCfg)return pickTopic(b.dataset.v);cfg[k]=k==='n'?+b.dataset.v:b.dataset.v;
   g.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));ui.upd(cfg)});
- $('#sgo').onclick=()=>{S.setup[m]={t:cfg.t,n:cfg.n};save();
+ $('#sgo').onclick=()=>{S.setup[m]={t:cfg.t,n:cfg.n};if(PICKM.includes(m))shareT(cfg.t);save();
   if(m==='mkt'){stageEl.style.minHeight='';look('');return mktGo(cfg)}
   if(m==='pet'){stageEl.style.minHeight='';return petGo(cfg)}
   if(m==='wit'){stageEl.style.minHeight='';return witGo(cfg)}

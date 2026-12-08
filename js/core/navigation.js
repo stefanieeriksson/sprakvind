@@ -26,5 +26,5 @@ let topEl=null;
 // on phones the Pet page's trackers sit just above the game: scroll to them, not past them
 const toGame=()=>{const ms=document.getElementById('mstats'),el=ms&&!ms.hidden?ms:stageEl,r=el.getBoundingClientRect(),hh=topEl.offsetHeight;if(r.top>=hh&&r.top<innerHeight*.45)return;
  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
-function practise(oid){switchTo('cards',()=>{S.setup=S.setup||{};S.setup.cards={...setupOf('cards'),t:oid};save();start()});toGame()}
+function practise(oid){switchTo('cards',()=>{S.setup=S.setup||{};S.setup.cards={...setupOf('cards'),t:oid};shareT(oid);start()});toGame()}
 function start(){rPrev=null;if(mode!=='shop'){RL=null;if(parked&&!inProg)parked=null}stageEl.style.minHeight='';look('');if((mode==='pet'&&!hasPet())||(mode==='wit'&&!hasWit())||phoneOff(mode)){mode='cards';tabs()}if(SETM.includes(mode))setup(mode);else if(mode==='col')colStart();else shopStart()}
