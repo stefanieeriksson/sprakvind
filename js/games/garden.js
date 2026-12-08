@@ -39,7 +39,7 @@ function bedHTML(f){const all=C.filter(c=>c.o===f.id),fl=gfOn(),cs=fl?all.filter
 // one word up close
 function wordDlg(c){const d=$('#wdlg'),x=S.b[c.id],cr=S.colv==='creatures',w=x&&wilt(c);
  const when=!x?'Not met yet':x.d<=Date.now()?'Due now':(()=>{const days=Math.ceil((x.d-Date.now())/DAY);return days<=1?'Tomorrow':'In '+days+' days'})();
- $('#wdin').innerHTML=`<div class="wdh"><svg viewBox="0 0 60 70" class="wart" aria-hidden="true">${artOf(c)}</svg><div><p class="wfam">${esc(fam(c.o).en)} · ${TYPN[c.t]}</p><h3 lang="${LANG.code}" id="wdt">${esc(c.es)}${spk(c.es,1)}</h3><p class="wen">${esc(c.en)}</p>${c.yo?`<p class="wyo"><span lang="${LANG.code}">${esc(c.yo)}</span>${spk(c.yo)}</p>`:''}</div></div>`+
+ $('#wdin').innerHTML=`<div class="wdh"><svg viewBox="0 0 60 70" class="wart" aria-hidden="true">${artOf(c)}</svg><div><p class="wfam">${esc(fam(c.o).en)} · ${tr(TYPN[c.t])}</p><h3 lang="${LANG.code}" id="wdt">${esc(c.es)}${spk(c.es,1)}</h3><p class="wen">${esc(c.en)}</p>${c.yo?`<p class="wyo"><span lang="${LANG.code}">${esc(c.yo)}</span>${spk(c.yo)}</p>`:''}</div></div>`+
   `<dl class="wdl"><div><dt>Stage</dt><dd>${stageN(c)}${w?(cr?' · asleep':' · wilting'):''}</dd></div><div><dt>Next review</dt><dd>${when}</dd></div><div><dt>Box</dt><dd>${box(c.id).b} of 5</dd></div></dl>`+
   `<div class="wex"><p lang="${LANG.code}">${esc(c.x[0])}${spk(c.x[0])}</p><p class="muted">${esc(c.x[1])}</p></div><p class="whk"><b>Memory hook:</b> ${esc(c.hk.replace(/\[([^\]]*)\]/g,'$1'))}</p>${c.nt?`<p class="wnt">${esc(c.nt)}</p>`:''}`;
  if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','');$('#wdx').focus()}

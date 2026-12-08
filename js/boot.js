@@ -5,6 +5,8 @@
 (function () {
   const SCRIPTS = [
       "core/languages.js",
+      "core/strings-sv.js",
+      "core/i18n.js",
       "ui/flags.js",
       "core/state.js",
       "core/questions.js",

@@ -97,7 +97,7 @@ function judgeKana(q,val){const kata=/[ァ-ヺ]/.test(q.es)&&!/[ぁ-ゖ]/.test(q
 // romaji under Japanese text: added to every element marked lang="ja" (outside the language picker)
 const rmjText=el=>{let t='';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.ro,kbd,.kb,[aria-hidden="true"]')&&n.parentElement!==el?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});while(w.nextNode())t+=w.currentNode.nodeValue;return t.replace(/[\s ]+/g,' ').trim()};
 function rmjScan(){if(LANG.script!=='kana')return;const L=LANG.code;
- document.querySelectorAll(`[lang="${L}"]`).forEach(el=>{if(el.closest('#lpick,svg,input,textarea,select,option,title,.ro'))return;
+ document.querySelectorAll(`[lang="${L}"]`).forEach(el=>{if(el.closest('#lpick,#lchip,svg,input,textarea,select,option,title,.ro'))return;
   if(el.querySelector(`[lang="${L}"]`))return;
   const t=rmjText(el),old=el.querySelector(':scope > .ro');if(old&&el.dataset.ro===t)return;
   if(old)old.remove();el.dataset.ro=t;if(!hasKana(t))return;

@@ -55,7 +55,7 @@ function pickCharity(id){const c=cas(),ch=charOf(id);if(!ch||c.ch)return;c.ch=id
 function chStats(){cas();const days=Object.entries(S.chr||{}).filter(([d,v])=>v&&charOf(v.c)).sort((a,b)=>a[0]<b[0]?-1:1);
  const tot={};let all=0,best=null;for(const [d,v] of days){tot[v.c]=(tot[v.c]||0)+v.n;all+=v.n;if(!best||v.n>best[1].n)best=[d,v]}
  return{days,tot,all,best}}
-const fmtDay=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const fmtDay=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(LOC(),{day:'numeric',month:'short'})};
 function openChips(){const d=$('#chdlg'),c=cas(),ch=charOf(c.ch),st=chStats(),mx=Math.max(1,...CHAR.map(x=>st.tot[x.id]||0));
  const W=600,H=130,n=30,bw=W/n,vals=[];for(let i=n-1;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const k=isoDay(dt);vals.push({k,v:(S.chr||{})[k]})}
  const vm=Math.max(1,...vals.map(x=>x.v?x.v.n:0));

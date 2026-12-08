@@ -34,6 +34,8 @@ function forms(q){const e=q.es,alt=q.alt||[];if(q.t==='a'){const m=e.match(/^(.+
 const foldIn=v=>{let o=String(v);for(const [k,r] of Object.entries(LANG.fold||{}))o=o.split(r).join(k);return o};
 
 function judge(q,val){if(LANG.script==='kana')return judgeKana(q,val);const ap=x=>String(x).replace(/['ʼ`´]/g,'’').replace(/’\s+/g,'’');const raw=ap(val.trim().replace(/\s+/g,' ')),v=raw.toLowerCase(),F=forms(q).map(x=>ap(x).toLowerCase());
+ // English verbs are written "to eat": "eat" on its own is right too
+ if(q.t==='v'&&/^en\b/.test(LANG.code||''))F.slice().forEach(x=>{if(x.startsWith('to '))F.push(x.slice(3))});
  const other=C.find(c=>c.o===q.o&&c.id!==q.id&&c.es===raw&&c.es!==q.es);if(other)return {ok:false,note:`That’s ${es1(other.es)}: ${esc(other.en)}. The answer is <b>${es1(q.es)}</b>`};
  if(F.includes(v)){if(LANG.capNouns&&q.t==='n'&&!forms(q).includes(raw)&&core(raw)!==core(q.es))return {ok:true,note:`Nouns take a capital letter: <b>${es1(q.es)}</b>`};return {ok:true,note:''}}
  if(Object.keys(LANG.fold||{}).length&&F.some(x=>foldIn(x)===foldIn(v)))return {ok:true,note:`Type the special letters when you can: <b>${es1(q.es)}</b>`};
@@ -44,6 +46,7 @@ function judge(q,val){if(LANG.script==='kana')return judgeKana(q,val);const ap=x
    return {ok:false,note:`Right word, wrong gender: <b>${es1(q.es)}</b> is ${esc(gn)} (${esc(el[q.g]||'')} → ${esc(m[1])})`}}}}
  if(q.t==='n'&&artIn(q)){const cv=na(foldIn(core(v))),cw=na(foldIn(core(q.es)));
   if(cv===cw&&na(foldIn(v))===cv)return {ok:true,note:`${v===core(q.es).toLowerCase()?'Remember the article':'Remember the article and the accent'}: <b>${es1(q.es)}</b>`};
+  if(cv===cw&&!Object.keys(LANG.genders||{}).length)return {ok:true,note:`Remember the article: <b>${es1(q.es)}</b>`};   // no genders (English): the other article is a slip, not a wrong word
   if(cv===cw)return {ok:false,note:`Right word, wrong article: it’s <b>${es1(q.es)}</b>`}}
  return {ok:false,note:`You wrote <b>${es1(val)}</b>`}}
 function cardNext(){const st=$('#stage'),s=fs;if(s.i>=s.n)return cardsEnd();const card=s.q[s.i],q=ask(card);look('hall');

@@ -18,6 +18,7 @@ function buildLang(p){PACK=p;LANG=Object.assign({fold:{},letters:[],genders:{},a
  UIX=Object.assign({market:'The market',marketShort:'Market',kiosk:'The kiosk',kioskShort:'Kiosk',priceList:'Price list',bye:'Thank you!',garden:'Your garden',creatures:'Your creatures',great:'Great!',nice:'Nice!',thanks:'Thanks!'},p.ui||{});
  FAM=p.groups.map(g=>({id:String(g.id),lv:/^[ABC][12]$/.test(g.lv||'')?g.lv:'A1',t:g.t,en:g.en||g.id,es:g.native||g.en||g.id,ex:+g.ex||3,ic:g.ic||g.id,hue:+g.hue||((String(g.id).length*47)%360),perk:g.perk||''}));
  C=[];for(const f of FAM)(p.words[f.id]||[]).forEach((w,i)=>{const c={id:f.id+(/\d$/.test(f.id)?'_':'')+i,o:f.id,t:(typeof w.t==='string'&&w.t)||f.t,es:w.w,en:w.en,e:w.e||'',x:Array.isArray(w.x)?w.x:['',''],hk:w.hk||('['+w.en+']'),nt:w.nt||''};
+  if(!w.hk)c.nohk=1;   // no memory hook in the file: la pista has nothing to show for this word
   if(w.f1)c.yo=w.f1;if(w.r)c.r=w.r;if(Array.isArray(w.alt))c.alt=w.alt;
   if(c.t==='n'){c.g=w.g||'';if(w.plOnly)c.plOnly=1;c.col=Array.isArray(w.col)?w.col:[];c.s=!!w.sell&&!!c.e&&!c.plOnly;c.pl=w.pl||'';c.def=w.def||''}
   C.push(c)});

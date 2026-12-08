@@ -54,7 +54,7 @@ function skyTile(code){const P=SKY[code]||SKY.x,W=72,H=30;let r='';const rect=(x
   if(roof!=='tower'&&i===1)rect(x+Math.floor(w/2)-1,H-3,2,3,'#2a2442')});
  return {svg:r,w:W,h:H}}
 const SPD={svg:'<rect x="4" y="6" width="22" height="1" fill="#FFF1E8"/><rect x="40" y="19" width="14" height="1" fill="#FFF1E8"/><rect x="18" y="31" width="30" height="1" fill="#FFF1E8"/><rect x="58" y="12" width="9" height="1" fill="#FFF1E8"/>',w:72,h:40};
-const WORLD={es:'MUNDO',de:'WELT',sv:'VÄRLD'};
+const WORLD={es:'MUNDO',de:'WELT',sv:'VÄRLD',en:'WORLD'};
 const STARS='18px 10px,74px 26px,131px 6px,190px 34px,246px 14px,302px 4px,357px 28px,412px 12px,470px 30px,523px 8px,588px 22px,640px 6px,701px 32px,757px 14px,812px 4px,870px 24px';
 const lifeHTML=l=>`<span class="lf lf-arc" role="img" aria-label="${l} of 3 lives">${[0,1,2].map(i=>`<i class="${l>=i+1?'f':l>i?'h':'e'}" style="background-image:${esc(HEADURI)}"></i>`).join('')}</span>`;
 const pxTrack=()=>{const s=run.s,a=s.endless?Math.max(0,s.i-15):0,len=s.endless?20:s.n;return `<span class="pxt" aria-hidden="true">${Array.from({length:len},(_,k)=>{const i=a+k;return `<i class="${run.hist[i]===1?'r':run.hist[i]===0?'w':run.hist[i]===2?'k':i===s.i?'c':''}"></i>`}).join('')}</span>`};
@@ -118,7 +118,7 @@ function runNext(){const st=$('#stage'),s=run.s;topUp(s);run.pow=run.pow.filter(
 function runEnd(){if(run&&run.s&&run.s.replay)return rlEnd(run.s);inProg=null;stageEl.style.minHeight='';const s=run.s,st=$('#stage'),bonus=perkOn('adj')?1:0,earned=Math.floor(run.score/50)+bonus;S.chips+=earned;look('run-arc');
  const smart=!s.t&&!s.shift,H=runHS();let rec=false,hsi=-1;
  if(smart&&run.score>H.best){S.bests.all=run.score;rec=true;toast('New best run!')}
- if(smart&&run.score>0){const L=H.list.slice(),d=new Date(),e={p:run.score,d:d.getDate()+' '+d.toLocaleString('en',{month:'short'})};L.push(e);L.sort((a,b)=>b.p-a.p);S.hs.all=L.slice(0,5);hsi=S.hs.all.indexOf(e)}
+ if(smart&&run.score>0){const L=H.list.slice(),d=new Date(),e={p:run.score,d:d.getDate()+' '+d.toLocaleString(LOC(),{month:'short'})};L.push(e);L.sort((a,b)=>b.p-a.p);S.hs.all=L.slice(0,5);hsi=S.hs.all.indexOf(e)}
  paint();save();
  const done=!s.endless&&s.i>=s.n;
  const stats=`<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.ans}${s.ans?` · ${pct(s)}%`:''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus?' (incl. bonus)':''}</dd></div><div><dt>Best</dt><dd>${smart?S.bests.all:'Practice'}</dd></div></dl>`;
