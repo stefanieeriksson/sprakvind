@@ -55,7 +55,8 @@ js/
     sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
                         and Run it is the pack picker (One · Many).
     toast.js            The small pop-up message.
-    settings.js         The settings drawer: language picker, language files, switches.
+    settings.js         The settings drawer: language picker, language files, switches,
+                        and "Move your progress" (download / load a progress file, format palabritas-progress/1).
     welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
                         "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
                         panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);

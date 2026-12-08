@@ -2,9 +2,12 @@
 
 // ---------- saving: the page's database (per person, private), else this browser ----------
 const LS='palabritas';
-function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{stash();const o=Object.assign({},S);for(const k of PERL)delete o[k];const data=JSON.stringify(o);
+// the saved state as one JSON string: every language's progress plus what they share (chips, streak, boosts, settings)
+function saveData(){stash();const o=Object.assign({},S);for(const k of PERL)delete o[k];return JSON.stringify(o)}
+async function saveNow(){clearTimeout(saveT);const data=saveData();
  try{localStorage.setItem(LS,data)}catch(e){}
- if(store)try{await store.set({state:data,saved:new Date().toISOString()})}catch(e){}},600)}
+ if(store)try{await store.set({state:data,saved:new Date().toISOString()})}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,600)}
 function load(json){try{const v=JSON.parse(json);if(v&&(v.b||v.L)){S=Object.assign(fresh(),v);if(!('wel' in v))S.wel=1;   // saves from before the welcome screen: already seen
  
   if(!v.L){S.L={};S.lang='es';stash()}   // a save from before language files: it was all Spanish

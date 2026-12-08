@@ -1,4 +1,4 @@
-// ui/settings.js: The settings drawer (gear): language picker, loading and downloading language files, switches.
+// ui/settings.js: The settings drawer (gear): language picker, language files, progress files between devices, switches.
 
 // ---------- language picker, language files from outside ----------
 const PK='palabritas-pack:';let udb=null,uid=null;
@@ -40,9 +40,38 @@ $('#lfin').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value
   if(S.lang===key){buildLang(p);langUI();tabs();paint();if(!inProg)start();toast(`${p.meta.name} file updated`)}else{langUI();setLang(key)}};
  rd.onerror=()=>{er.textContent='The file could not be read.'};rd.readAsText(f)};
 // downloads go through the viewer's own save prompt; outside the viewer (no claude) a plain file link is used
-let dlns;(async()=>{try{dlns=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){dlns=null}if(window.claude&&!dlns)$('#lsave').hidden=true})();
-$('#lsave').onclick=async()=>{const txt=JSON.stringify(PACK,null,1),name=`sprakvind-${String(LANG.code).replace(/[^A-Za-z0-9-]/g,'')}.json`;
- if(dlns){try{await dlns.save({filename:name,data:txt});toast('Saved '+name)}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'A save is already waiting: try again in a moment':'This view can’t save files');if(c==='unavailable'||c==='host_unavailable'||c==='not_granted')$('#lsave').hidden=true}return}
+const DLB=['#lsave','#pdl'];
+let dlns;(async()=>{try{dlns=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){dlns=null}if(window.claude&&!dlns)DLB.forEach(q=>$(q).hidden=true)})();
+async function dlFile(name,txt){
+ if(dlns){try{await dlns.save({filename:name,data:txt});toast('Saved '+name)}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'A save is already waiting: try again in a moment':'This view can’t save files');if(c==='unavailable'||c==='host_unavailable'||c==='not_granted')DLB.forEach(q=>$(q).hidden=true)}return}
  if(window.claude)return toast('This view can’t save files');
  try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloading '+name)}
- catch(e){toast('This view can’t save files')}};
+ catch(e){toast('This view can’t save files')}}
+$('#lsave').onclick=()=>dlFile(`sprakvind-${String(LANG.code).replace(/[^A-Za-z0-9-]/g,'')}.json`,JSON.stringify(PACK,null,1));
+// ---------- moving progress between devices: one file with the whole saved state ----------
+const PFMT='palabritas-progress/1';
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+// what a saved state holds, in a few words: languages started, chips, streak
+function progSum(st){const L=Object.assign({},st.L||{});if(st.lang&&st.b)L[st.lang]=Object.assign({},L[st.lang],{b:st.b});
+ const langs=Object.keys(L).filter(k=>L[k]&&L[k].b&&typeof L[k].b==='object'&&Object.keys(L[k].b).length);
+ const nm=k=>{const p=packOf(k);return p?p.meta.name:k};
+ return `${langs.length?pl(langs.length,'language')+' with progress ('+langs.map(k=>esc(nm(k))).join(', ')+')':'no word progress yet'} · ${pl(+st.chips||0,'chip')} · ${+st.streak||0}-day streak`}
+$('#pdl').onclick=()=>{const st=JSON.parse(saveData());dlFile(`sprakvind-progress-${ymd(new Date())}.json`,JSON.stringify({format:PFMT,saved:new Date().toISOString(),state:st}))};
+$('#pld').onclick=()=>$('#pfin').click();
+let pendProg=null;
+function progAskClose(){pendProg=null;const a=$('#pask');a.hidden=true;a.innerHTML=''}
+$('#pfin').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const er=$('#perr');er.innerHTML='';progAskClose();
+ if(f.size>20e6){er.textContent='That file is too big to be a progress file.';return}
+ const rd=new FileReader();rd.onload=()=>{let p=null;try{p=JSON.parse(rd.result)}catch(x){er.innerHTML='<b>That file isn’t valid JSON.</b> A progress file is the .json file “Download my progress” gives you.';return}
+  if(!p||typeof p!=='object'||p.format!==PFMT){er.innerHTML=p&&p.format==='palabritas-language/1'?'<b>That’s a language file, not a progress file.</b> Load it under Language → Advanced.':'<b>That isn’t a Språkvind progress file.</b> Use the .json file “Download my progress” gives you.';return}
+  const st=p.state;if(!st||typeof st!=='object'||!((st.b&&typeof st.b==='object')||(st.L&&typeof st.L==='object'))){er.innerHTML='<b>That progress file is empty or damaged.</b> Download it again on the other device.';return}
+  pendProg=st;const d=new Date(p.saved),when=isNaN(d)?'an unknown date':d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const here=JSON.parse(saveData()),a=$('#pask');
+  a.innerHTML=`<p><b>The file</b> (saved ${esc(when)}): ${progSum(st)}.</p><p><b>This device now:</b> ${progSum(here)}. This will be replaced.</p><div class="xfile"><button type="button" class="xdbtn" id="pyes">Replace my progress</button><button type="button" class="xbtn" id="pno">Cancel</button></div>`;
+  a.hidden=false;$('#pyes').onclick=progApply;$('#pno').onclick=()=>{progAskClose();$('#pld').focus()};$('#pno').focus()};
+ rd.onerror=()=>{er.textContent='The file could not be read.'};rd.readAsText(f)};
+async function progApply(){const st=pendProg;if(!st)return;progAskClose();
+ const cu=S.customs||{};mktStop();inProg=null;parked=null;
+ load(JSON.stringify(st));if(!S.customs||typeof S.customs!=='object'||!Object.keys(S.customs).length)S.customs=cu;
+ try{await fetchPacks()}catch(e){}if(!packOf(S.lang))unstash('es');
+ applyLang();prefSync();tabs();paint();start();await saveNow();closeSettings();toast('Progress loaded')}
