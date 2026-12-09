@@ -210,13 +210,16 @@ def lang_suite(r, code, quick):
     for sel in ['[data-gf]', '[data-gfd]', '.gfall']:
         if r.ev(f"!!document.querySelector('#stage {sel}')"):
             pg.click(f'#stage {sel}'); pg.wait_for_timeout(80)
-    # Kiosk: buy the cheapest boost
+    # Kiosk: no boosts any more; buy the cheapest item for the pet
+    r.ev("S.chips=Math.max(S.chips,500);paint()")
     r.tab('shop')
+    r.check(not r.ev("!!document.querySelector('#stage [data-buy], #stage .kit')"), f'{code}: boosts are still in the kiosk')
     before = r.ev('S.chips')
-    btn = pg.query_selector('#stage [data-buy]:not([disabled])')
+    btn = pg.query_selector('#stage [data-pbuy]:not([disabled])') if r.ev('hasPet()') else True
     if r.check(btn is not None, f'{code}: no buy button in the kiosk'):
-        btn.click(); pg.wait_for_timeout(100)
-        r.check(r.ev('S.chips') < before, f'{code}: buying in the kiosk did not cost chips')
+        if btn is not True:
+            btn.click(); pg.wait_for_timeout(100)
+            r.check(r.ev('S.chips') < before, f'{code}: buying in the kiosk did not cost chips')
 
 
 def picker_suite(r):

@@ -15,7 +15,7 @@ function langUI(){const cur=S.lang;i18nSync();
  $('#lpick').innerHTML=langKeys().map(k=>{const p=packOf(k),pr=lprog(k);return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k===cur}"><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native||p.meta.name)}</b><small>${esc(langSub(p.meta))}${BUILTIN[k]?'':' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`}).join('');
  $('#lchip').innerHTML=`<b>${esc(LANG.code.toUpperCase())}</b><span lang="${esc(LANG.code)}">${esc(LANG.native||LANG.name)}</span>`;$('#lchip').setAttribute('aria-label',`Language: ${langSub(LANG)}. Open settings to change language`);
  document.documentElement.dataset.lang=LANG.code;ovSync();{const w=$('#welc');if(w&&w.open)welRender()}}
-function applyLang(){buildLang(packOf(S.lang)||BUILTIN.es);curQ=null;kitCtx=null;try{pickVoice()}catch(e){}langUI();rmjSync()}
+function applyLang(){buildLang(packOf(S.lang)||BUILTIN.es);curQ=null;try{pickVoice()}catch(e){}langUI();rmjSync()}
 function setLang(k){if(k===S.lang||!packOf(k))return;
  const go=()=>{mktStop();inProg=null;parked=null;stash();unstash(k);applyLang();tabs();paint();start();save();toast(`Now practising ${LANG.name}`)};
  if(inProg)askLeave(inProg,go,()=>{});else go()}

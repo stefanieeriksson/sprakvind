@@ -15,7 +15,7 @@
 .stage[data-look=pet] .seg button[aria-pressed=true] b{color:var(--pa)}
 .stage[data-look=pet] .seg button[aria-pressed=true] span,.stage[data-look=pet] .seg button[aria-pressed=true] small{color:var(--pm)}
 .stage[data-look=pet] .pri{background:var(--pa);border-color:var(--pa);color:var(--pat);box-shadow:0 3px 0 var(--pad)}
-.stage[data-look=pet] .pri:hover{filter:brightness(1.06)}
+@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pri:hover{filter:brightness(1.06)}}
 .stage[data-look=pet] .rstats div{background:var(--pb)}
 .stage[data-look=pet] .pname{border-color:var(--pl);background:var(--pb)}
 .stage[data-look=pet] :is(button,input,select,textarea):focus-visible{outline-color:var(--pa)}
@@ -92,7 +92,7 @@
  .pset{flex-direction:column;align-items:stretch;gap:16px}.pset>.proom,.pset>.proom.big{width:100%;max-width:340px;height:auto;aspect-ratio:340/300;margin:0 auto}}
 .pkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pkind{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;margin:0;padding:8px 6px 10px;border-radius:16px;border:1.5px solid var(--pl);background:var(--pb);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-.pkind:hover{border-color:var(--pa);transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){.pkind:hover{border-color:var(--pa);transform:translateY(-1px)}}
 .pkind svg{width:88px;height:82px}
 .pkind b{font-size:14px}.pkind small{font-size:11.5px;line-height:1.25;color:var(--pm)}
 .pkind[aria-pressed=true]{border-color:var(--pa);background:var(--pal);box-shadow:0 0 0 1.5px var(--pa)}
@@ -109,12 +109,8 @@
 @keyframes pin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .pgrow h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:8px 0 4px}.pgrow p{margin:0 0 14px;max-width:52ch;color:var(--pm)}
 @media (prefers-reduced-motion:reduce){.pgv .old{opacity:0;animation:none}.pgv .new{opacity:1;animation:none}.ppet .pbod,.ppet .pact{animation:none!important}}
-/* the pet corner in the kiosk */
-.pcorner{margin-top:18px}
-.pcorner h4{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font-size:16px}.pcorner h4 small{font-weight:600;font-size:13px;opacity:.75}
+/* the kiosk's items for your pet */
 .slist .srow.owned .sbt button{opacity:.7}
-.pico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:light-dark(#efecff,#302a55)}
-.pico svg{width:30px;height:30px}
 /* "How tricky?" and the fifth meter, Wishes (levels 3 and 4) */
 .proom .pmet.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .pmet.m5{grid-template-columns:1fr 1fr 1fr}
@@ -139,7 +135,7 @@
 .stage[data-look=pet] .pname::placeholder{color:#6b7088;opacity:1}
 .stage[data-look=pet] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--pa);outline-offset:2px}
 .stage[data-look=pet] .pkind{border-color:transparent}
-.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}
+@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}}
 .stage[data-look=pet] .pkind[aria-pressed=true]{border-color:var(--pgold);background:var(--pal);box-shadow:0 0 0 3.5px var(--pa)}
 .stage[data-look=pet] .pcol{border-color:var(--pnv);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .stage[data-look=pet] .pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pnv),0 0 0 4.5px var(--pa)}
@@ -155,7 +151,6 @@
 .stage[data-look=pet] .linkb{color:inherit}
 .proom .pmet i{background:light-dark(#e3d8ca,#3a3346)}
 .proom .pmet b{background:var(--pa,#f6c453);box-shadow:inset 0 0 0 1px rgba(150,105,12,.55)}
-.pico{background:#1b2a4a}
 /* the room scene keeps its own cosy colours, following the page's light or dark mode */
 .stage[data-look=pet] .proom,.stage[data-look=pet] .pgv{color-scheme:light dark;color:var(--ink)}
 /* phones, during a visit: the room, then the speech bubble under it (its tail points up). Last in the file so it wins over .petrow above */

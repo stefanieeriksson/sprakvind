@@ -12,7 +12,6 @@
       "core/questions.js",
       "ui/header.js",
       "ui/tooltip.js",
-      "core/boosts.js",
       "ui/answers.js",
       "games/kiosk.js",
       "core/sets.js",
@@ -38,6 +37,7 @@
       "app/wiring.js",
       "ui/settings.js",
       "ui/welcome.js",
+      "ui/focus.js",
       "app/start.js",
       "core/keyboard.js",
       "core/analytics.js"

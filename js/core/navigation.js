@@ -3,8 +3,8 @@
 // ---------- moving between activities ----------
 let inProg=null,parked=null;
 function park(){const f=document.createDocumentFragment();while(stageEl.firstChild)f.appendChild(stageEl.firstChild);
- parked={m:mode,f,minH:stageEl.style.minHeight,kit:kitCtx,look:stageEl.dataset.look||'',hot:stageEl.dataset.hot}}
-function unpark(){const p=parked;parked=null;stageEl.style.minHeight=p.minH;stageEl.replaceChildren(p.f);look(p.look);if(p.m==='run')scDraw();if(p.hot)stageEl.dataset.hot=p.hot;kitCtx=p.kit;if(p.go)return p.go();refreshKit();
+ parked={m:mode,f,minH:stageEl.style.minHeight,look:stageEl.dataset.look||'',hot:stageEl.dataset.hot}}
+function unpark(){const p=parked;parked=null;stageEl.style.minHeight=p.minH;stageEl.replaceChildren(p.f);look(p.look);if(p.m==='run')scDraw();if(p.hot)stageEl.dataset.hot=p.hot;if(p.go)return p.go();
  document.querySelectorAll('#stage .tiles').forEach(fitTiles);
  if(p.m==='bet'&&bs&&!bs.replay&&inProg==='bet'){const ch=$('#stage .bchips'),bv=$('#balv');if(ch&&!ch.dataset.bet){if(S.chips<1){S.chips=1;bs.bstart--;paint();toast('Out of chips: the house spots you one')}
   const mu=+ch.dataset.mult||1;ch.querySelectorAll('.bchip').forEach(x=>x.disabled=+x.dataset.b*mu>S.chips)}

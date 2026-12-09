@@ -58,4 +58,4 @@ const welTrack=c=>{try{if(typeof window.track==='function')window.track('welcome
   if(e.target.closest('#welx'))return closeWelcome();
   const l=e.target.closest('[data-wl]');if(l){const k=l.dataset.wl;if(k!==S.lang){setLang(k);welTrack('lang:'+k)}welRender();return}
   const m=e.target.closest('[data-wm]');if(m){const to=m.dataset.wm;welTrack(to);closeWelcome();switchTo(to);toGame()}});
- $('#wlogo').onclick=()=>openWelcome(false)}
+ $('#wlogo').onclick=()=>focOn?focusLeave():openWelcome(false)}

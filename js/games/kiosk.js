@@ -1,38 +1,35 @@
-// games/kiosk.js: El kiosco: the boosts price list and the pet corner (wardrobe items for sale).
+// games/kiosk.js: El kiosco: the price list of things for your pet (wardrobe items for sale).
 
-// El kiosco: the corner kiosk's price list. One row per boost: what it does, how many you have, the price, Buy.
-const GAMEN={cards:'Study Hall',bet:'Casino',run:'Run',get mkt(){return UIX.market},pet:'Pocket pet',wit:'Witness',wits:'Witness'};
-const useIn=it=>!it.m.length?tr('Protects your streak'):uniq(it.m.map(m=>tr(GAMEN[m]))).join(', ');
-const PICO=(k,c)=>({hat:`<path d="M4 23h24" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><rect x="9" y="9" width="14" height="13" rx="2.5" fill="${c}"/><rect x="9" y="17" width="14" height="3" fill="#f4c430"/>`,
- cap:`<path d="M6 21q0-12 10-12t10 12z" fill="${c}"/><path d="M16 20h13q1 3-3 3H16z" fill="${c}"/><circle cx="16" cy="9" r="1.6" fill="#fff"/>`,
- beanie:`<path d="M6 22q0-14 10-14t10 14z" fill="${c}"/><rect x="5" y="20" width="22" height="5" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)"/><circle cx="16" cy="7" r="3.6" fill="#fff"/>`,
- crown:`<path d="M5 24V11l6 6 5-9 5 9 6-6v13z" fill="${c}" stroke="#b8861b" stroke-width="1.2"/><circle cx="16" cy="19" r="2" fill="#d7322e"/>`,
- bow:`<path d="M16 16 5 9v14zM16 16l11-7v14z" fill="${c}" stroke="#c4577f"/><circle cx="16" cy="16" r="3" fill="#c4577f"/>`,
- scarf:`<path d="M6 10q10 5 20 0v6q-10 5-20 0z" fill="${c}"/><rect x="18" y="14" width="6" height="13" rx="2" fill="${c}"/>`,
- bandana:`<path d="M5 9h22L16 25z" fill="${c}"/><circle cx="13" cy="13" r="1.4" fill="#fff"/><circle cx="19" cy="12" r="1.4" fill="#fff"/><circle cx="16" cy="18" r="1.4" fill="#fff"/>`,
- tie:`<path d="M13 4h6l-1 4 3 13-5 6-5-6 3-13z" fill="${c}"/>`,
- glasses:`<circle cx="10" cy="16" r="5.5" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="22" cy="16" r="5.5" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M15.5 16h1" stroke="${c}" stroke-width="2.2"/>`,
- sunglasses:`<rect x="4" y="12" width="11" height="8" rx="3.5" fill="${c}"/><rect x="17" y="12" width="11" height="8" rx="3.5" fill="${c}"/><path d="M15 14h2" stroke="${c}" stroke-width="2"/>`,
- socks:`<path d="M10 4h8v13l6 4q2 3-1 5l-9-4q-4-2-4-6z" fill="${c}"/><path d="M10 8h8" stroke="#fff" stroke-width="1.6"/>`})[k];
+// El kiosco: the corner kiosk's price list. One row per thing for your pet: what it is, whether you have it, the price, Buy.
+// each item: a solid tile in the kiosk's colours with a simple white drawing of the item on it
+const PBG={hat:'#3A4C8F',cap:'#C8453A',beanie:'#E07B2A',crown:'#B8861B',bow:'#C2477A',scarf:'#3E8E4F',bandana:'#7A4E2D',tie:'#2F6DB5',glasses:'#2E8A86',sunglasses:'#4A4458',socks:'#7B5EA7'};
+const PGLY={hat:'<path d="M3.5 18.5h17"/><path d="M7 18.5V6.5h10v12"/><path d="M7 14.5h10"/>',
+ cap:'<path d="M4.5 16.5a7.5 7.5 0 0 1 15 0z"/><path d="M19.5 16.5h2"/><path d="M12 9V8"/>',
+ beanie:'<path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><rect x="4.5" y="16.5" width="15" height="3.5" rx="1.5"/><circle cx="12" cy="7.5" r="2"/>',
+ crown:'<path d="M4 18.5V8l4.5 4.5L12 6l3.5 6.5L20 8v10.5z"/><path d="M4 15.5h16"/>',
+ bow:'<path d="M12 12 4 7.5v9zM12 12l8-4.5v9z"/><circle cx="12" cy="12" r="1.8" fill="#fff"/>',
+ scarf:'<path d="M5 8.5q7 4 14 0v4q-7 4-14 0z"/><path d="M13.5 14.3V20.5h3.5v-7.2"/>',
+ bandana:'<path d="M4 7h16l-8 13z"/><circle cx="9.5" cy="10" r="1" fill="#fff" stroke="none"/><circle cx="14.5" cy="10" r="1" fill="#fff" stroke="none"/><circle cx="12" cy="14" r="1" fill="#fff" stroke="none"/>',
+ tie:'<path d="M10 3.5h4l-1 3 2.5 9.5L12 20l-3.5-4L11 6.5z"/><path d="M10.6 6.5h2.8"/>',
+ glasses:'<circle cx="7.5" cy="13" r="3.8"/><circle cx="16.5" cy="13" r="3.8"/><path d="M11.3 12.6h1.4M3.7 12.2 2.5 10M20.3 12.2l1.2-2.2"/>',
+ sunglasses:'<path d="M3.5 10h7v3.5a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3zM13.5 10h7v3.5a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z" fill="#fff"/><path d="M10.5 11h3"/>',
+ socks:'<path d="M9 3.5h6v9l4.3 3.3a2.5 2.5 0 0 1-1.7 4.5l-6.4-2.5A4 4 0 0 1 9 14.3z"/><path d="M9 7h6"/>'};
+const pglyph=(k,sz=28)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PGLY[k]||''}</svg>`;
 const PSLOTD={head:'For the head.',neck:'For round the neck.',eyes:'For over the eyes.',feet:'For the feet.'};
-function petCornerHTML(){if(!hasPet())return '';const W=wardrobe();
- const rows=Object.entries(PITEMS).map(([k,it])=>{const has=!!W[k],can=S.chips>=it.p;
-  return `<li class="srow${has?' owned':''}"><span class="sic pico"><svg viewBox="0 0 32 32" aria-hidden="true">${PICO(k,PITC[k])}</svg></span><span class="snm"><b lang="${LANG.code}">${esc(pitemName(k))}</b><small>${esc(pitemMean(k))} · for your pet</small></span><span class="sds">${PSLOTD[it.slot]} Just for looks.</span>`+
+function petRowsHTML(){const W=wardrobe();
+ return Object.entries(PITEMS).map(([k,it])=>{const has=!!W[k],can=S.chips>=it.p;
+  return `<li class="srow${has?' owned':''}"><span class="sic" style="background:${PBG[k]||'#7A4E2D'}">${pglyph(k)}</span><span class="snm"><b lang="${LANG.code}">${esc(pitemName(k))}</b><small>${esc(pitemMean(k))} · for your pet</small></span><span class="sds">${PSLOTD[it.slot]} Just for looks.</span>`+
   `<span class="shv${has?' has':''}" aria-label="You have ${has?1:0}"><b>${has?1:0}</b></span><span class="spr" aria-label="${pl(it.p,'chip')}"><i aria-hidden="true"></i>${it.p}</span>`+
-  `<span class="sbt">${has?'<button disabled>Owned</button>':`<button data-pbuy="${k}" ${can?'':'disabled'} aria-label="Buy ${esc(pitemName(k))} for ${pl(it.p,'chip')}${can?'':`, you need ${it.p-S.chips} more`}">${can?'Buy':'Need '+(it.p-S.chips)+' more'}</button>`}</span></li>`}).join('');
- return `<div class="pcorner"><h4>Pet corner <small>for ${esc(petName())} · just for looks · dress your pet on its set-up screen · every item is named in ${esc(LANG.name)}</small></h4>${S.petTest?'<p class="ptest">Test mode is on: every item is free to try on the pet’s set-up screen.</p>':''}<ul class="slist">${rows}</ul><p class="muted" style="margin:8px 2px 0;font-size:13px">Room colours: on ${esc(petName())}’s set-up screen, under “Decorate the room”, 40–300 chips a colour.</p></div>`}
-function shopStart(){const st=$('#stage');look('kiosk');
- const rows=Object.entries(ITEMS).map(([k,it])=>{const n=S.inv[k]||0,p=price(k),can=S.chips>=p;
-  return `<li class="srow"><span class="sic" style="background:${LOOK[k].c}">${ico(k,24)}</span><span class="snm"><b lang="${LANG.code}">${esc(it.n)}</b><small>${it.en} · ${useIn(it)}</small></span><span class="sds">${it.d}</span>`+
-  `<span class="shv${n?' has':''}" aria-label="You have ${n}"><b>${n}</b></span><span class="spr" aria-label="${pl(p,'chip')}"><i aria-hidden="true"></i>${p}</span>`+
-  `<span class="sbt"><button data-buy="${k}" ${can?'':'disabled'} aria-label="Buy ${it.n} for ${pl(p,'chip')}${can?'':`, you need ${p-S.chips} more`}">${can?'Buy':'Need '+(p-S.chips)+' more'}</button></span></li>`}).join('');
+  `<span class="sbt">${has?'<button disabled>Owned</button>':`<button data-pbuy="${k}" ${can?'':'disabled'} aria-label="Buy ${esc(pitemName(k))} for ${pl(it.p,'chip')}${can?'':`, you need ${it.p-S.chips} more`}">${can?'Buy':'Need '+(it.p-S.chips)+' more'}</button>`}</span></li>`}).join('')}
+function shopStart(){const st=$('#stage');look('kiosk');const pet=hasPet();
  st.innerHTML=(parked?`<div class="parked">${inProg?`Your ${PAUSED[parked.m]} is paused.`:'Your replay list is waiting.'} <button id="back">Back to it</button></div>`:'')+
   `<div class="kiosk"><div class="awning" aria-hidden="true"></div><div class="sheet"><div class="shd"><div><h3 lang="${LANG.code}">${esc(UIX.kiosk)}</h3><p class="sform"><span lang="${LANG.code}">${esc(UIX.priceList)}</span> · price list · everything in chips</p></div>`+
   `<div class="wallet"><i class="mini" aria-hidden="true"></i><b>${S.chips}</b><span>${S.chips===1?'chip':'chips'} to spend</span></div></div>`+
-  `<p class="lede">Little helpers for a tricky word. They show you something; you still have to know it. Their names are ${esc(LANG.name)} too.</p>`+
-  `<div class="shead" aria-hidden="true"><span></span><span>Boost</span><span class="c-ds">What it does</span><span class="c-n">You have</span><span class="c-n">Price</span><span></span></div>`+
-  `<ul class="slist">${rows}</ul>`+petCornerHTML()+
+  (pet?`<p class="lede">Things for ${esc(petName())} to wear, just for looks. Dress your pet on its set-up screen. Every item is named in ${esc(LANG.name)}.</p>`+
+  (S.petTest?'<p class="ptest">Test mode is on: every item is free to try on the pet’s set-up screen.</p>':'')+
+  `<div class="shead" aria-hidden="true"><span></span><span>For your pet</span><span class="c-ds">What it is</span><span class="c-n">You have</span><span class="c-n">Price</span><span></span></div>`+
+  `<ul class="slist">${petRowsHTML()}</ul><p class="muted snote">Room colours: on ${esc(petName())}’s set-up screen, under “Decorate the room”, 40–300 chips a colour.</p>`
+  :`<p class="lede">Nothing for sale in ${esc(LANG.name)} yet: this language has no pocket pet.</p>`)+
   `<div class="sfoot"><p>Earn chips in The Casino (up to ${CAP} a day), in runs (+1 per 50 points), on visits to your pet, in the witness’s cases and from tips at ${esc(UIX.market)}.</p><p class="ssig" lang="${LANG.code}">${esc(UIX.bye)}</p></div></div></div>`;
  st.onclick=null;if(parked)$('#back').onclick=()=>switchTo(parked.m);
- st.querySelectorAll('[data-pbuy]').forEach(b=>b.onclick=()=>{const k=b.dataset.pbuy,it=PITEMS[k];if(S.chips<it.p||wardrobe()[k])return;S.chips-=it.p;wardrobe()[k]=1;const p=petState();if(p.kind&&!p.wear[it.slot])p.wear[it.slot]=k;beep(true);toast('Added to '+petName()+'’s wardrobe: '+pitemName(k));paint();save();shopStart();const nb=$(`[data-pbuy]`);if(nb&&!nb.disabled)nb.focus()});
- st.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,it=ITEMS[k],p=price(k);if(S.chips<p)return;S.chips-=p;S.inv[k]=(S.inv[k]||0)+1;beep(true);toast(it.n+' added to your pocket');paint();save();shopStart();const nb=$(`[data-buy="${k}"]`);if(nb&&!nb.disabled)nb.focus()})}
+ st.querySelectorAll('[data-pbuy]').forEach(b=>b.onclick=()=>{const k=b.dataset.pbuy,it=PITEMS[k];if(S.chips<it.p||wardrobe()[k])return;S.chips-=it.p;wardrobe()[k]=1;const p=petState();if(p.kind&&!p.wear[it.slot])p.wear[it.slot]=k;beep(true);toast('Added to '+petName()+'’s wardrobe: '+pitemName(k));paint();save();shopStart();const nb=$(`[data-pbuy]`);if(nb&&!nb.disabled)nb.focus()});}

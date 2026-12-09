@@ -1,6 +1,8 @@
 /* 14-market.css: El Mercado: shops, the counter, the service desks. */
 /* ---------- El Mercado ---------- */
 .stage[data-look=market]{background:repeating-linear-gradient(45deg,transparent 0 22px,var(--p-mk-stripe-a045,rgba(160,70,30,.045)) 22px 44px),light-dark(var(--p-mk-bg,#fbefe2),#2a1c15);border-color:light-dark(var(--p-mk-border,#efd7c1),#4a2f22)}
+/* once a shift has started (anything but the set-up screen): a solid background, no stripes */
+.stage[data-look=market]:not(:has(.su-market)){background:light-dark(var(--p-mk-play,var(--p-mk-bg,#fbefe2)),#2a1c15)}
 .su-market h3{font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:clamp(32px,4vw,40px);color:light-dark(var(--p-mk-title,#a23a20),#ffb48f)}
 .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.mh p{margin:6px 0 0;max-width:56ch;color:var(--mute);font-size:15px}
 .mstall{flex:none;position:relative;width:120px;height:78px;border-radius:8px 8px 4px 4px;background:linear-gradient(#e9c79a,#d9a86e);box-shadow:0 8px 14px -8px rgba(0,0,0,.45)}
@@ -10,7 +12,7 @@
 .shopg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .shopc[data-v=mix]{grid-column:span 2}
 .shopc{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:150px;margin:0;padding:0 0 10px;border:2px solid transparent;border-radius:14px;overflow:hidden;background:light-dark(var(--p-mk-card,#fffaf2),#3a2a20);text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -10px rgba(0,0,0,.4);transition:transform .15s}
-.shopc:hover{transform:translateY(-2px)}
+@media (hover:hover) and (pointer:fine){.shopc:hover{transform:translateY(-2px)}}
 .saw{display:block;height:24px;background:repeating-linear-gradient(90deg,var(--a1) 0 14px,var(--a2) 14px 28px);-webkit-mask:linear-gradient(#000 0 0) top/100% 17px no-repeat,radial-gradient(circle at 7.0px 17px,#000 7px,transparent 7.5px) 0 0/14px 100%;mask:linear-gradient(#000 0 0) top/100% 17px no-repeat,radial-gradient(circle at 7.0px 17px,#000 7px,transparent 7.5px) 0 0/14px 100%}
 .ssg{padding:2px 12px 0}.ssg b{display:block;font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:19px;line-height:1.15;color:light-dark(var(--p-mk-cardt,#3a1a0c),#ffe3cf)}.ssg small{font-size:12.5px;color:var(--mute)}
 .sem{padding:0 12px;font-size:20px;letter-spacing:2px;line-height:1.2;white-space:nowrap;overflow:hidden}
@@ -40,7 +42,7 @@
 .mkwork{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .mkshelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px;gap:8px 8px;padding:10px;border-radius:14px;background:linear-gradient(transparent 0 calc(100% - 6px),var(--p-mk-shelfe,#8a5a36) calc(100% - 6px)) 0 0/100% 92px,var(--p-mk-shelf,#c99a68);box-shadow:inset 0 0 0 3px var(--p-mk-shelfe,#a8764a)}
 .mki{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;margin:0;padding:4px;border:0;border-radius:10px;background:var(--p-mk-card,#fffaf2);color:var(--p-mk-ink,#2b1d16);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.mki:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.18)}.mki:active{transform:translateY(1px)}
+@media (hover:hover) and (pointer:fine){.mki:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.18)}}.mki:active{transform:translateY(1px)}
 .mki.empty{background:rgba(255,250,242,.28);box-shadow:none}
 .mke{font-size:30px;line-height:1}.mkl{font-size:13px;font-weight:700;line-height:1.1;text-align:center}.mkl.hidden{color:#a8927c}
 .mktray{display:flex;flex-direction:column;border-radius:14px;background:light-dark(var(--p-mk-tray,#fffdf8),#2f221b);border:2px dashed light-dark(var(--p-mk-trayl,#e2cdb7),#5b4334);padding:8px 10px;height:calc(3 * 84px + 2 * 8px + 20px)}

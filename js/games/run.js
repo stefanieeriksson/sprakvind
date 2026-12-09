@@ -7,15 +7,17 @@ SUI.run=(cfg,D)=>{const meter=d=>{const k=d.n?Math.round(5*d.sol/d.n):0;return `
   lv('*','surp','surp','Mystery level','<span>Random level</span><span></span>','Surprise me: a random family')]
   .concat(D.map(d=>lv(d.id,'',d.reg,esc(d.name)+lvB(d.lv),`${meter(d)}<span>${d.due} due</span>`,`${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${d.due} due`)));
  const trk=v=>v<0?`<span class="trk inf" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i%2?'mb':'on'}"></i>`).join('')}</span>`:`<span class="trk" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<(v||7)?'on':v?'':'mb'}"></i>`).join('')}</span>`;
- return {html:`<div class="ah"><div><h3>Run</h3><p>Three lives, combos and a power-up every 4 right in a row. Every 50 points earns a chip. Smart mix runs go on the high-score table.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin,'rcoin',3)}${pxSvg(SPR.j,'',4)}</span></div>
+ return {html:`<div class="ah"><div><h3>Run</h3><p>Three lives, combos and a power-up every 4 right in a row. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin,'rcoin',3)}${pxSvg(SPR.j,'',4)}</span></div>
  <h4 id="la">Choose a level</h4><div class="lvgrid" role="group" aria-labelledby="la" data-k="t">${tiles.join('')}</div>
  <h4 id="lb">Run length</h4><div class="steps" role="group" aria-labelledby="lb" data-k="n">${[[-1,'Survival']].concat(SIZES).map(([v,l])=>v<0?`<button class="step" data-v="-1" aria-pressed="${cfg.n===-1}" aria-label="Survival: play until you lose all three lives"><b>∞</b><span>Survival</span>${trk(v)}</button>`:`<button class="step" data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} questions"><b>${v||'?'}</b><span>${l==='Surprise me'?'Mystery':l}</span>${trk(v)}</button>`).join('')}</div>
  <dl class="brief"><div><dt>Level</dt><dd id="bl"></dd></div><div><dt>Questions</dt><dd id="bq"></dd></div><div><dt>Lives</dt><dd class="h">${lifeHTML(3)}</dd></div><div><dt id="bbt">Best</dt><dd id="bb"></dd></div></dl>
- ${hideCtl('run')}<div class="gofoot rfoot"><p class="anote" id="sinfo"></p><button class="launch" id="sgo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.5 10z"/></svg><span id="sgol">Start run</span></button></div>`,
+ ${hideCtl('run')}<div class="gofoot rgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="launch" id="sgo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.5 10z"/></svg><span id="sgol">Start run</span></button></div>`,
  upd:cfg=>{$('#sgol').textContent=cfg.n>0?`Start run · ${cfg.n} questions`:cfg.n<0?'Start a survival run':'Start run';$('#bl').textContent=cfg.t===''?'Smart mix':cfg.t==='*'?'Mystery':tName(cfg.t);$('#bq').textContent=cfg.n<0?'∞':cfg.n||'7–20';
-  const smart=cfg.t==='';$('#bbt').textContent='Best';$('#bb').textContent=smart?runHS().best:'Practice';
-  const t2=[];if(!smart)t2.push('Focused runs are practice: only Smart mix runs set a best.');if(repeats(cfg))t2.push(repNote(cfg));if(!cfg.n)t2.push('The length is a surprise until the run starts.');if(cfg.n<0)t2.push('Survival: no set length. Keep going until you lose all three lives.');
-  $('#sinfo').innerHTML=t2.join(' ')}}};
+  $('#bbt').textContent='Best';$('#bb').textContent=runHS().best;
+  // the start bar: how long, and what it draws from (Study Hall style); about 8–12 seconds a question
+  const n=cfg.n,mins=k=>{const lo=Math.max(1,Math.round(k*8/60));return lo+'–'+Math.max(lo+1,Math.round(k*12/60))};
+  $('#dsum').textContent=n<0?'Survival, as long as your lives last':n?`${n} questions, about ${mins(n)} minutes`:'7 to 20 questions, 1 to 4 minutes';
+  $('#sinfo').innerHTML=repeats(cfg)?repNote(cfg):cfg.t===''?'Due words from your weakest families come first.':cfg.t==='*'?'The level is a surprise until the run starts.':`${pl(tcount(cfg.t),'word')} in ${esc(tName(cfg.t))}, ${C.filter(c=>tIds(cfg.t).includes(c.o)&&due(c)).length} due.`}}};
 
 // ---------- Run: an 8-bit side-scroller at dusk. One art pixel = 3 screen pixels ----------
 const U=3,PSF='"Press Start 2P",ui-monospace,monospace';
@@ -113,18 +115,18 @@ function runNext(){const st=$('#stage'),s=run.s;topUp(s);run.pow=run.pow.filter(
  $('#pw').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;const i=b.dataset.p;const o=st.querySelector('.opts');if(o&&o.dataset.done)return;const p=run.pow[+i];run.pow[+i]=null;
   if(p==='skip'){run.hist[s.i]=2;s.i++;runNext();return}if(p==='shield'){run.shield=true;runPanel();b.disabled=true;return}
   if(p==='hint'){const wrong=[...st.querySelectorAll('.opts button')].filter(x=>x.dataset.a!==mcA(c)&&!x.disabled);wrong.slice(0,Math.min(2,wrong.length-1)).forEach(ruleOut);b.disabled=true}};
- if(s.replay)kitCtx=null;else kit(c,'run');
+ actRow();
  fbSlot(res('bad','Not quite · second chance used',theAns(c),s.replay?'Replay':''),'',RLGHOST+B('x','Next',1))}
 function runEnd(){if(run&&run.s&&run.s.replay)return rlEnd(run.s);inProg=null;stageEl.style.minHeight='';const s=run.s,st=$('#stage'),bonus=perkOn('adj')?1:0,earned=Math.floor(run.score/50)+bonus;S.chips+=earned;look('run-arc');
- const smart=!s.t&&!s.shift,H=runHS();let rec=false,hsi=-1;
- if(smart&&run.score>H.best){S.bests.all=run.score;rec=true;toast('New best run!')}
- if(smart&&run.score>0){const L=H.list.slice(),d=new Date(),e={p:run.score,d:d.getDate()+' '+d.toLocaleString(LOC(),{month:'short'})};L.push(e);L.sort((a,b)=>b.p-a.p);S.hs.all=L.slice(0,5);hsi=S.hs.all.indexOf(e)}
+ const H=runHS();let rec=false,hsi=-1;   // every run counts, whatever packs it used
+ if(run.score>H.best){S.bests.all=run.score;rec=true;toast('New best run!')}
+ if(run.score>0){const L=H.list.slice(),d=new Date(),e={p:run.score,d:d.getDate()+' '+d.toLocaleString(LOC(),{month:'short'})};L.push(e);L.sort((a,b)=>b.p-a.p);S.hs.all=L.slice(0,5);hsi=S.hs.all.indexOf(e)}
  paint();save();
  const done=!s.endless&&s.i>=s.n;
- const stats=`<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.ans}${s.ans?` · ${pct(s)}%`:''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus?' (incl. bonus)':''}</dd></div><div><dt>Best</dt><dd>${smart?S.bests.all:'Practice'}</dd></div></dl>`;
- const best=smart?(rec?'<p class="rnote"><b>New record!</b></p>':''):`<p class="rnote"><b>Focused run (${esc(tName(s.t))}): practice only.</b> Only Smart mix runs set a best.</p>`;
- const L=smart?(S.hs.all||[]):[],p5=n=>String(n).padStart(5,'0');
+ const stats=`<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.ans}${s.ans?` · ${pct(s)}%`:''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus?' (incl. bonus)':''}</dd></div><div><dt>Best</dt><dd>${S.bests.all||0}</dd></div></dl>`;
+ const best=rec?'<p class="rnote"><b>New record!</b></p>':'';
+ const L=S.hs.all||[],p5=n=>String(n).padStart(5,'0');
  st.innerHTML=`<div class="rend rend-arc${done?'':' over'}"><div class="rsp" aria-hidden="true">${done?pxSvg(SPR.j,'',4)+pxSvg(SPR.coin,'',3):pxSvg(SPR.h,'',4)+pxSvg(SPR.crate,'',3)}</div><div class="reh"><h3>${done?'Stage clear':'Game over'}</h3><span>${setLabel(s)}</span></div><div class="rbig"><b>${p5(run.score)}</b><span>${hsi===0&&run.score>0?'New high score!':'Final score'}</span></div>`+(s.endless?`<p class="rnote">You lasted ${pl(s.ans,'question')}.</p>`:'')+
-   (smart?`<h4>High scores</h4><ol class="hst">${L.map((e,i)=>`<li class="${i===hsi?'me':''}"><span>${i+1}</span><b>${p5(e.p)}</b><em>${i===hsi?'You, just now':esc(e.d)}</em></li>`).join('')||'<li class="none">No scores yet</li>'}</ol>`:'')+stats+best+`</div>`+rlListHTML()+endBtns(s,rlOffer());
+   `<h4>High scores</h4><ol class="hst">${L.map((e,i)=>`<li class="${i===hsi?'me':''}"><span>${i+1}</span><b>${p5(e.p)}</b><em>${i===hsi?'You, just now':esc(e.d)}</em></li>`).join('')||'<li class="none">No scores yet</li>'}</ol>`+stats+best+`</div>`+rlListHTML()+endBtns(s,rlOffer());
  bindEnd(s);rlBindGo()}
 const GO={cards:cardsGo,bet:betGo,run:runGo};

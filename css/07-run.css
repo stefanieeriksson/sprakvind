@@ -37,7 +37,7 @@
 .rfoot{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 10px 9px 14px}
 .rstop{flex:1;min-width:0;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rth{flex:none;margin-left:auto;min-height:28px;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06);border:1.5px dashed rgba(255,255,255,.32);color:var(--am)}
-.rth:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+@media (hover:hover) and (pointer:fine){.rth:hover{color:#fff;border-color:rgba(255,255,255,.6)}}
 .rt-arc .rhud{color:#c0b3f2;letter-spacing:.04em}
 .rt-arc .rhud .hv b{color:#ffe45e;text-shadow:0 0 8px rgba(255,228,94,.55);letter-spacing:.06em}
 .rt-arc .rhud .hi b{color:#3ff0e4;text-shadow:0 0 8px rgba(63,240,228,.5)}
@@ -139,5 +139,6 @@
 /* five run lengths: Small, Medium, Large, Mystery, Survival */
 .stage[data-look=run-arc] .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* Run's start bar (shape in 05-game-common.css .gofoot): the night sky behind the button */
-.rfoot{border-top:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--rb2,#0a0620) 90%,transparent)}
-.su-arcade .rfoot .anote{flex:1 1 230px;margin:0;min-height:0}.rfoot .launch{flex:none;width:auto;margin:0;padding:10px 26px;min-height:56px}
+.rgo,.rtrack .rfoot{border-top:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--rb2,#0a0620) 90%,transparent)}.rgo{padding-block:12px 17px}
+.rgo .pinfo{flex:1 1 230px}.rgo .pinfo b{color:var(--rtx)}.rgo .pinfo span{color:var(--am)}
+.rgo .launch{flex:none;width:auto;margin:0;padding:8px 22px;min-height:48px}

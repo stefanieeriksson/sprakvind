@@ -36,8 +36,7 @@ function keyQ(){if(mode==='pet'||mode==='wit'){const b=stageEl.querySelector('[d
  say(q.es);return true}
 function keyA(){if(mode==='mkt'||mode==='wit')return false;
  if(mode==='pet'){const v=stageEl.dataset.saya;if(answered()&&v){say(v);return true}toast('You’ll hear the answer after you answer',true);return true}const q=curQ;if(!q||!stageEl.querySelector('.q'))return false;
- const dl=stageEl.querySelector('#hintslot [data-h="dicc"]'),dict=q.dir==='r'&&dl&&!dl.classList.contains('hid')&&!dl.closest('.hid');
- if(!answered()&&!dict){toast('The sentence comes after you answer',true);return true}
+ if(!answered()){toast('The sentence comes after you answer',true);return true}
  say(q.x[0]);return true}
 // focus moved with Tab (keyboard navigation) vs. a mouse click: only the first keeps Enter and Space for the focused control
 let tabNav=false;

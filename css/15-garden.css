@@ -15,17 +15,17 @@
 .csum .ltired{margin-left:auto;font-size:14px;color:var(--mute)}.csum .ltired b{color:var(--ink);font-size:18px}
 .csum button.lg,.csum button.ltired{font:inherit;color:inherit;background:transparent;border:1.5px solid transparent;border-radius:12px;padding:3px 10px 3px 6px;min-height:44px;cursor:pointer;transition:background .15s,border-color .15s}
 .csum button.ltired{color:var(--mute);font-size:14px}
-.csum button.lg:hover,.csum button.ltired:hover{border-color:var(--line);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.04))}
+@media (hover:hover) and (pointer:fine){.csum button.lg:hover,.csum button.ltired:hover{border-color:var(--line);background:light-dark(var(--p-gd-sumhv-a60,rgba(255,255,255,.6)),rgba(255,255,255,.04))}}
 .csum button[aria-pressed=true]{background:light-dark(#fff,rgba(255,255,255,.1));border-color:light-dark(#2b2118,#f4ead8);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .csum button[aria-pressed=true] small,.csum button.ltired[aria-pressed=true]{color:var(--ink)}
-.csum .gfall{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:light-dark(#2b2118,#f4ead8);color:light-dark(#fff,#1d1712);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.csum .gfall{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:light-dark(var(--p-gd-chip,#2b2118),#f4ead8);color:light-dark(var(--p-gd-chipt,#fff),#1d1712);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .gfnone{margin:4px 2px 14px;color:var(--mute)}.gfnone .linkb{font:inherit;font-weight:700;background:none;border:0;padding:0;min-height:0;text-decoration:underline;color:var(--ink);cursor:pointer}
 .bmatch{font-weight:800;color:light-dark(#7a3b1d,#f0b48a)}
 .beds{display:flex;flex-direction:column;gap:10px}
 .bed{border-radius:14px;background:light-dark(var(--p-gd-bed,#fff),rgba(255,255,255,.04));border:1px solid light-dark(var(--p-gd-bedl,color-mix(in srgb,hsl(var(--h) 50% 50%) 22%,#fff)),rgba(255,255,255,.08));overflow:hidden}
 .bban{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
 .bt{flex:1;display:grid;grid-template-columns:38px minmax(0,1fr) auto 118px 104px 18px;align-items:center;gap:10px;min-height:56px;margin:0;padding:6px 8px;border:0;border-radius:10px;background:none;text-align:left}
-.bt:hover{background:color-mix(in srgb,hsl(var(--h) 60% 60%) 10%,transparent)}
+@media (hover:hover) and (pointer:fine){.bt:hover{background:color-mix(in srgb,hsl(var(--h) 60% 60%) 10%,transparent)}}
 .bic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:hsl(var(--h) 70% 92%);color:hsl(var(--h) 55% 32%)}
 .bn b{display:block;font-size:16px;line-height:1.2}.bn small{font-size:12.5px;color:var(--mute)}
 .bcnt{display:flex;gap:4px}.bp{font-style:normal;min-width:28px;padding:1px 6px;border-radius:999px;font-size:12.5px;font-weight:800;text-align:center;background:var(--s-need)}
@@ -44,7 +44,7 @@
 .bed.open .bplants{display:grid}
 .plt{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;min-height:0;height:96px;margin:0;padding:2px 0 0;border:0;border-radius:10px;background:none}
 .plt svg{width:56px;height:66px;transition:transform .2s}
-.plt:hover svg{transform:translateY(-3px) scale(1.05)}
+@media (hover:hover) and (pointer:fine){.plt:hover svg{transform:translateY(-3px) scale(1.05)}}
 .plt span{font-size:12px;font-weight:600;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .plt.lv-need span{color:var(--mute)}
 .plt.wilt span{color:light-dark(#8a6a4a,#c9a27a)}

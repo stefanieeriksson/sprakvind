@@ -6,8 +6,6 @@ const wcard=w=>C.find(c=>c.es===w)||null;
 function recW(ws,ok){for(const w of uniq((ws||[]).filter(Boolean))){const c=wcard(w);if(c)record(c,ok)}}
 const hasPet=()=>!!(PACK&&PACK.pet&&Array.isArray(PACK.pet.lines)&&PACK.pet.lines.length>=4&&PACK.pet.verbs);
 const hasWit=()=>!!(PACK&&PACK.witness&&Array.isArray(PACK.witness.cases)&&PACK.witness.cases.length>=4);
-const hookFull=c=>c&&c.hk?esc(c.hk.replace(/\[([^\]]*)\]/g,'$1')):'';
-const hookLine=w=>{const c=wcard(w);return c?`<b lang="${LANG.code}">${esc(c.es)}</b>: ${hookFull(c)}`:''};
 // four answer tiles, the same as everywhere else (keys 1–4), for a list of [value, label, aria] entries
 function tiles4(list,A,onDone,cls,lang){const st=$('#stage');
  st.insertAdjacentHTML('beforeend',`<div class="opts tiles${cls?' '+cls:''}" role="group" aria-label="Answer options">${list.map(([v,html,aria],i)=>`<button class="tile t${i}" data-a="${esc(v)}" aria-label="${SHN[i]}: ${esc(aria||v)}"><svg class="shp" viewBox="0 0 20 20" aria-hidden="true">${SHP[i]}</svg><span class="tx"${lang?` lang="${LANG.code}"`:''}>${html}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>`);

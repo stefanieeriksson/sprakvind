@@ -22,8 +22,7 @@ js/
     i18n.js             The base language: uiSv(), tr(), LOC(), langSub(); a page translator that shows the game's
                         text in Swedish while a pack with meta.base "sv" is active (content marked lang= is left alone).
     state.js            The saved state S, word boxes (Leitner), levels, record() after every answer.
-    questions.js        Asking a word one way or the other, wrong options, speaking, la pista, el diccionario.
-    boosts.js           Boosts (ITEMS, prices) and the boost row under a question.
+    questions.js        Asking a word one way or the other, wrong options, speaking.
     sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
     replay.js           The replay list in the Casino and Run.
@@ -47,13 +46,13 @@ js/
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
     garden.js           The garden ("col"): beds per family, filters, one word up close.
-    kiosk.js            El kiosco ("shop"): boost price list and the pet corner.
+    kiosk.js            El kiosco ("shop"): the price list of things for your pet (PBG tile colours, PGLY white drawings).
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
     header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
                         which keeps the header on one row (icon-only tabs, then compact metrics).
     tooltip.js          The quick tooltip for anything with data-tip / data-tipd (tabs, metrics, garden fold).
-    answers.js          The result box and the four answer tiles.
+    answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question).
     art.js              Drawn plants, creatures, people (seeded by the word).
     sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
                         and Run it is the pack picker (One · Many).
@@ -66,14 +65,16 @@ js/
                         "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
                         panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);
                         the last activity S.lm is kept by noteMode/lastMode in header.js.
+    focus.js            Focus mode (a Settings switch, S.focus): during a round, class "focus" on <html> hides the side pane
+                        and the header's tabs and metrics; the logo then asks to leave (focusLeave) and goes back to the set-up screen.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
     start.js            Start: load progress, apply the language, first paint, then the account's state.
-css/                    24 files, loaded in this order (the order matters: later rules win).
+css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
   15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
@@ -136,7 +137,7 @@ languages/es.json ─► buildLang() ─► cards C (id, word, translation, grou
 | El Mercado | `shops` (see docs/shops-schema.md), `sizes`, `colours` |
 | Pocket pet | `pet` (see docs/pet-schema.md), `petItems` |
 | The witness | `witness.cases` |
-| Kiosk, boosts | `boosts`, `boostsEn`, `ui` |
+| Kiosk | `petItems`, `ui` (`boosts` / `boostsEn` are no longer read: boosts were removed in Dec 2026, PR "Focus mode, kiosk without boosts") |
 
 ## Recipes
 
@@ -174,7 +175,7 @@ as soon as it has verbs (with lines) for every level up to it.
 7. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
 
 **Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in
-core/economy.js. Boosts and their prices: `ITEMS` in core/boosts.js. Pet items: `PITEMS`
+core/economy.js. Pet items: `PITEMS`
 and `RPP` in games/pet.js. Market tips: `tipRoll` in games/market.js.
 
 **Add a setting.** Markup in the settings drawer in index.html; what it does in
@@ -188,6 +189,9 @@ slot's fallback colour in css/ with the exported value (and its Original in `PAL
 Slots ending in a suffix like `-a045` are see-through copies the lab works out (rgba with that alpha). A new slot: add
 it to `PALS` (and Swedish labels to strings-sv.js) and use `var(--p-<id>,<colour>)` where the colour is.
 Per activity, `body[data-m=<mode>]` (set in tabs(), ui/header.js) carries the page and pack-panel colours (24-palette.css).
+
+**Hover styles.** Write every `:hover` rule inside `@media (hover:hover) and (pointer:fine){…}`: phones and tablets get no
+mouse-overs (the quick tooltip in ui/tooltip.js also ignores touch).
 
 **Change how something looks.** Find the file in css/ by its name; each starts with a
 comment saying what it styles. Later files override earlier ones, so a rule in
@@ -230,9 +234,9 @@ before sharing the web copy widely in the EU.
 ## Recipe: a language file with a Swedish base (Svenska → English)
 
 - A pack with `meta.base: "sv"` uses the same fields as every other pack, but its meaning side is Swedish:
-  word meanings `en`, the second item of each `x` pair, notes, group names, perks, `boostsEn`, shop `en` names and
+  word meanings `en`, the second item of each `x` pair, notes, group names, perks, shop `en` names and
   order translations are Swedish; the words, sentences and names to learn are English. Memory hooks may be left out
-  (la pista is then not offered for those words).
+  (the garden then shows none for those words).
 - While such a pack is active, `<html lang>` is "sv" and core/i18n.js translates the game's own text on the page through
   core/strings-sv.js. Anything inside an element with its own `lang` (the words being learned) is left alone, so keep
   marking content with `lang="${LANG.code}"`.
