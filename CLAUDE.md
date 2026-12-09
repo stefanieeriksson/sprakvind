@@ -8,7 +8,7 @@ Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese, published as a Claude artifact owned by the repo owner. Plain files,
 no build step: `index.html` (shell), `js/` (37 classic scripts loaded in order
-by `js/boot.js`), `css/` (24 files), `languages/` (one JSON file per language).
+by `js/boot.js`), `css/` (25 files), `languages/` (one JSON file per language).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
 
@@ -86,6 +86,10 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   choice (Smart mix, Surprise, packs, One/Many) is shared by the Study Hall, the
   Casino and Run (`shareT` in js/core/sets.js); set sizes stay per game. Read
   aloud defaults to Word (`palReadAloud`).
+- No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
+  reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
+- Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
+- Focus mode (Settings, js/ui/focus.js): during a round only the game and a header with Språkvind + Settings.
 - Analytics (web copy only): each activity has its own path (/run,
   /study-hall …, `pageView` in js/core/analytics.js) and starting a round is
   /play-<game>. netlify.toml serves index.html for those paths.
