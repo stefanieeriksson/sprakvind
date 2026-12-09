@@ -244,7 +244,6 @@ function petNext(){const st=$('#stage'),s=pv;if(s.i>=s.n)return petEnd();look('p
   `<p class="pq">${isBonus?`${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>`:`What should ${esc(petName())} do?`}${ear0&&!ear?' <span class="muted">(No voice here, so the words are shown.)</span>':''}</p></div></div>`;
  speakNew(txt,ear);
  tiles4(list,A,(ok)=>petAnswer(ok),isBonus?'two':'',!isBonus);
- const kc=wcard(line.k)||null;
  actRow();
  fbSlot(res('bad','Not quite',`<p class="ptx" lang="${LANG.code}">${esc(txt)}</p><p>${esc(line.en)}</p><p>The answer: <b>${esc(A)}</b></p>`),'',B('nx','Next',1))}
 function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:'',en:''},m=needM(s.need);

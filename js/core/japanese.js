@@ -105,7 +105,7 @@ function rmjScan(){if(LANG.script!=='kana')return;const L=LANG.code;
   el.insertAdjacentHTML('beforeend',`<span class="ro${inl?' roi':''}" aria-hidden="true">${esc(toRomaji(t))}</span>`)})}
 {let q=false;new MutationObserver(()=>{if(q||LANG.script!=='kana')return;q=true;requestAnimationFrame(()=>{q=false;rmjScan()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}
 function prefSync(){try{const on=!(S&&S.lvlab==='off');document.documentElement.classList.toggle('lv-off',!on);const b=document.getElementById('lvlb');if(b)b.setAttribute('aria-checked',on);
- const t=document.getElementById('ptmb');if(t)t.setAttribute('aria-checked',!!(S&&S.petTest))}catch(e){}}
+ const t=document.getElementById('ptmb');if(t)t.setAttribute('aria-checked',!!(S&&S.petTest));const f=document.getElementById('focb');if(f)f.setAttribute('aria-checked',!!(S&&S.focus))}catch(e){}}
 function rmjSync(){prefSync();try{const kana=LANG.script==='kana';document.documentElement.classList.toggle('rmj',!!(kana&&S&&S.romaji==='on'));const b=document.getElementById('rmjb');
  if(b){const r=document.getElementById('rmjrow');if(r)r.hidden=!kana;b.setAttribute('aria-checked',S.romaji==='on')}if(kana)rmjScan()}catch(e){}}
 function keyR(){if(LANG.script!=='kana'||!stageEl)return false;const all=document.documentElement.classList.contains('rmj'),c=all?'rqoff':'rq',on=!stageEl.classList.contains(c);stageEl.classList.toggle(c,on);

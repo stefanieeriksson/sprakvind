@@ -37,6 +37,7 @@
       "app/wiring.js",
       "ui/settings.js",
       "ui/welcome.js",
+      "ui/focus.js",
       "app/start.js",
       "core/keyboard.js",
       "core/analytics.js"

@@ -22,6 +22,7 @@ document.querySelector('.mpick').addEventListener('click',e=>{const b=e.target.c
  const setKh=v=>{kh=v;document.documentElement.classList.toggle('kh-off',!kh);const b=$('#khb');b.setAttribute('aria-checked',kh);try{localStorage.setItem('palKeyHints',kh?'on':'off')}catch(e){}};
  setKh(kh);$('#khb').onclick=()=>setKh(!kh)}
 $('#lvlb').onclick=()=>{S.lvlab=S.lvlab==='off'?'on':'off';save();prefSync()};
+$('#focb').onclick=()=>{S.focus=!S.focus;save();prefSync();focusSync()};
 $('#ptmb').onclick=()=>{S.petTest=!S.petTest;if(!S.petTest)petTidy();save();prefSync();palSync();toast(S.petTest?'Test mode: every pet item and room colour is free to try':'Test mode off: only what you bought stays');if((mode==='pet'||mode==='shop'||phoneOff(mode))&&!inProg)start();else tabs()};
 $('#rmjb').onclick=()=>{S.romaji=S.romaji==='on'?'off':'on';save();rmjSync();toast(S.romaji==='on'?'Romaji on everywhere. R hides it for one question.':'Romaji off. R shows it for one question.')};
 {const bs=[...document.querySelectorAll('.asay button')];

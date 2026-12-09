@@ -127,6 +127,6 @@ function runEnd(){if(run&&run.s&&run.s.replay)return rlEnd(run.s);inProg=null;st
  const best=rec?'<p class="rnote"><b>New record!</b></p>':'';
  const L=S.hs.all||[],p5=n=>String(n).padStart(5,'0');
  st.innerHTML=`<div class="rend rend-arc${done?'':' over'}"><div class="rsp" aria-hidden="true">${done?pxSvg(SPR.j,'',4)+pxSvg(SPR.coin,'',3):pxSvg(SPR.h,'',4)+pxSvg(SPR.crate,'',3)}</div><div class="reh"><h3>${done?'Stage clear':'Game over'}</h3><span>${setLabel(s)}</span></div><div class="rbig"><b>${p5(run.score)}</b><span>${hsi===0&&run.score>0?'New high score!':'Final score'}</span></div>`+(s.endless?`<p class="rnote">You lasted ${pl(s.ans,'question')}.</p>`:'')+
-   (smart?`<h4>High scores</h4><ol class="hst">${L.map((e,i)=>`<li class="${i===hsi?'me':''}"><span>${i+1}</span><b>${p5(e.p)}</b><em>${i===hsi?'You, just now':esc(e.d)}</em></li>`).join('')||'<li class="none">No scores yet</li>'}</ol>`:'')+stats+best+`</div>`+rlListHTML()+endBtns(s,rlOffer());
+   `<h4>High scores</h4><ol class="hst">${L.map((e,i)=>`<li class="${i===hsi?'me':''}"><span>${i+1}</span><b>${p5(e.p)}</b><em>${i===hsi?'You, just now':esc(e.d)}</em></li>`).join('')||'<li class="none">No scores yet</li>'}</ol>`+stats+best+`</div>`+rlListHTML()+endBtns(s,rlOffer());
  bindEnd(s);rlBindGo()}
 const GO={cards:cardsGo,bet:betGo,run:runGo};
