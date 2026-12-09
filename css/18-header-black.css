@@ -5,5 +5,5 @@
 .top .stat .si{background:rgba(255,255,255,.07)}
 .top .stat small{color:var(--p-hd-sub,#bdb5ad)}
 .top .tabs button{color:var(--p-hd-tab,#d7d0c9)}
-.top .tabs button:hover{background:rgba(255,255,255,.07);color:var(--p-hd-tabon,#fff)}
+@media (hover:hover) and (pointer:fine){.top .tabs button:hover{background:rgba(255,255,255,.07);color:var(--p-hd-tabon,#fff)}}
 .top .tabs button[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--p-hd-tabon,#fff)}

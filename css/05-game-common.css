@@ -56,7 +56,7 @@ html[lang=sv] #pw:empty::before{content:"Power-ups: du får en för varje 4 rät
 .opts.tiles .t1{--tc:#3A4CA6}.opts.tiles .t2{--tc:#A0500C}.opts.tiles .t3{--tc:#14705F}
 .tile .tx{display:block;width:100%;font-size:17px;overflow-wrap:normal;hyphens:manual}.tile .tx.hy{hyphens:auto}.tile .tx.brk{overflow-wrap:anywhere}
 .tile .shp{position:absolute;left:13px;top:13px;width:18px;height:18px;fill:#fff;opacity:.92}
-.opts.tiles .tile:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.22)}
+@media (hover:hover) and (pointer:fine){.opts.tiles .tile:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.22)}}
 .opts.tiles .tile:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
 .opts.tiles .tile:disabled{cursor:default}
 .opts.tiles .tile.ok,.opts.tiles .tile.bad{background:var(--tc);color:#fff;opacity:1}

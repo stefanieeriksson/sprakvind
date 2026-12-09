@@ -9,7 +9,7 @@
 .phd .r{text-align:right}
 .prow{width:100%;min-height:60px;margin:0;padding-block:9px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font-size:15px}
 .plist>.prow:first-child,.phd+.prow{border-top:0}
-.prow:hover{background:color-mix(in srgb,var(--teal2) 45%,transparent)}
+@media (hover:hover) and (pointer:fine){.prow:hover{background:color-mix(in srgb,var(--teal2) 45%,transparent)}}
 .prow .rad{width:18px;height:18px;border-radius:50%;border:2px solid var(--mute)}
 .prow[aria-pressed=true]{background:var(--teal2);box-shadow:inset 3px 0 0 var(--teal)}
 .prow[aria-pressed=true] small,.prow[aria-pressed=true] .rd{color:light-dark(#465c60,#9bb3b4)}
@@ -56,7 +56,7 @@
 .su-hall .phd{background:#f4eddc;border-bottom:2px solid var(--redr);color:var(--pmute)}
 .su-hall .prow{color:var(--pink);border-top:1px solid var(--rule)}
 .su-hall .plist>.prow:first-child,.su-hall .phd+.prow{border-top:0}
-.su-hall .prow:hover{background:#fdf6df}
+@media (hover:hover) and (pointer:fine){.su-hall .prow:hover{background:#fdf6df}}
 .su-hall .prow .rn small,.su-hall .prow .rp small,.su-hall .prow .rd{color:var(--pmute)}.su-hall .prow .rd b{color:var(--pink)}
 .su-hall .prow .rad{border-color:#8a8170}
 .su-hall .rbar{background:#ebe3d1}.su-hall .rbar i{background:#2c5d9a}

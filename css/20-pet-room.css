@@ -15,7 +15,7 @@
 .stage[data-look=pet] .seg button[aria-pressed=true] b{color:var(--pa)}
 .stage[data-look=pet] .seg button[aria-pressed=true] span,.stage[data-look=pet] .seg button[aria-pressed=true] small{color:var(--pm)}
 .stage[data-look=pet] .pri{background:var(--pa);border-color:var(--pa);color:var(--pat);box-shadow:0 3px 0 var(--pad)}
-.stage[data-look=pet] .pri:hover{filter:brightness(1.06)}
+@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pri:hover{filter:brightness(1.06)}}
 .stage[data-look=pet] .rstats div{background:var(--pb)}
 .stage[data-look=pet] .pname{border-color:var(--pl);background:var(--pb)}
 .stage[data-look=pet] :is(button,input,select,textarea):focus-visible{outline-color:var(--pa)}
@@ -92,7 +92,7 @@
  .pset{flex-direction:column;align-items:stretch;gap:16px}.pset>.proom,.pset>.proom.big{width:100%;max-width:340px;height:auto;aspect-ratio:340/300;margin:0 auto}}
 .pkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pkind{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;margin:0;padding:8px 6px 10px;border-radius:16px;border:1.5px solid var(--pl);background:var(--pb);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-.pkind:hover{border-color:var(--pa);transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){.pkind:hover{border-color:var(--pa);transform:translateY(-1px)}}
 .pkind svg{width:88px;height:82px}
 .pkind b{font-size:14px}.pkind small{font-size:11.5px;line-height:1.25;color:var(--pm)}
 .pkind[aria-pressed=true]{border-color:var(--pa);background:var(--pal);box-shadow:0 0 0 1.5px var(--pa)}
@@ -135,7 +135,7 @@
 .stage[data-look=pet] .pname::placeholder{color:#6b7088;opacity:1}
 .stage[data-look=pet] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--pa);outline-offset:2px}
 .stage[data-look=pet] .pkind{border-color:transparent}
-.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}
+@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}}
 .stage[data-look=pet] .pkind[aria-pressed=true]{border-color:var(--pgold);background:var(--pal);box-shadow:0 0 0 3.5px var(--pa)}
 .stage[data-look=pet] .pcol{border-color:var(--pnv);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .stage[data-look=pet] .pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pnv),0 0 0 4.5px var(--pa)}

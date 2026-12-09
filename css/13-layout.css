@@ -32,7 +32,7 @@
 .icard .qsub{color:var(--pmute)}
 .spk{min-height:0;width:32px;height:32px;padding:0;margin:0 0 0 6px;border-radius:50%;display:inline-grid;place-items:center;vertical-align:middle;background:transparent;border:1.5px solid currentColor;color:inherit;opacity:.78;flex:none}
 .spk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.spk:hover{opacity:1;background:rgba(127,127,127,.12)}
+@media (hover:hover) and (pointer:fine){.spk:hover{opacity:1;background:rgba(127,127,127,.12)}}
 .spk.big{width:42px;height:42px}.spk.big svg{width:22px;height:22px}
 .rx{display:flex;flex-direction:column;gap:2px;margin-top:6px}
 .rx .exs{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-weight:600}.rx .exs i{font-style:normal;margin-right:6px}
@@ -60,16 +60,16 @@ html[lang=sv] .rx .yo::before{content:"Jag-form: "}
 .mchip{min-height:30px;margin:0;padding:3px 11px;border:0;border-radius:999px;background:var(--s-need);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:opacity .15s,box-shadow .15s}
 .mchip b{font-weight:800;opacity:.7;margin-left:2px}
 .mchip.shaky{background:var(--s-shaky);color:#2b1300}.mchip.getting{background:var(--s-get);color:#1f2606}.mchip.solid{background:var(--s-solid);color:#fff}
-.mchip:hover{box-shadow:0 0 0 2px var(--line)}
-.mleg.on .mchip[aria-pressed=false]{opacity:.45}.mleg.on .mchip[aria-pressed=false]:hover{opacity:.8}
+@media (hover:hover) and (pointer:fine){.mchip:hover{box-shadow:0 0 0 2px var(--line)}}
+.mleg.on .mchip[aria-pressed=false]{opacity:.45}@media (hover:hover) and (pointer:fine){.mleg.on .mchip[aria-pressed=false]:hover{opacity:.8}}
 .mchip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
-.mchip.mall{background:none;color:var(--mute);text-decoration:underline;padding:3px 6px}.mchip.mall:hover{box-shadow:none;color:var(--ink)}
+.mchip.mall{background:none;color:var(--mute);text-decoration:underline;padding:3px 6px}@media (hover:hover) and (pointer:fine){.mchip.mall:hover{box-shadow:none;color:var(--ink)}}
 .mnone{padding:10px 6px;font-size:13.5px;color:var(--mute)}
 .mlist{list-style:none;margin:0;padding:0}
 .mrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic br br";gap:3px 10px;align-items:center;width:100%;min-height:0;margin:0;padding:8px 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
 .mlist li:first-child .mrow{border-top:0}
-.mrow:hover{background:var(--p-g-pnlhv-a55,color-mix(in srgb,var(--teal2) 55%,transparent))}
-.mrow:hover .mn b{color:var(--p-g-pnlhvt,var(--p-g-pnlt,inherit))}
+@media (hover:hover) and (pointer:fine){.mrow:hover{background:var(--p-g-pnlhv-a55,color-mix(in srgb,var(--teal2) 55%,transparent))}}
+@media (hover:hover) and (pointer:fine){.mrow:hover .mn b{color:var(--p-g-pnlhvt,var(--p-g-pnlt,inherit))}}
 .mic{grid-area:ic;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:hsl(var(--h) 70% 92%);color:hsl(var(--h) 55% 32%)}
 :root[data-theme=dark] .mic{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 70% 78%)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mic{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 70% 78%)}}
