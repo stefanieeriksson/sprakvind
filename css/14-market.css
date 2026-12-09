@@ -1,6 +1,8 @@
 /* 14-market.css: El Mercado: shops, the counter, the service desks. */
 /* ---------- El Mercado ---------- */
 .stage[data-look=market]{background:repeating-linear-gradient(45deg,transparent 0 22px,var(--p-mk-stripe-a045,rgba(160,70,30,.045)) 22px 44px),light-dark(var(--p-mk-bg,#fbefe2),#2a1c15);border-color:light-dark(var(--p-mk-border,#efd7c1),#4a2f22)}
+/* once a shift has started (anything but the set-up screen): a solid background, no stripes */
+.stage[data-look=market]:not(:has(.su-market)){background:light-dark(var(--p-mk-play,var(--p-mk-bg,#fbefe2)),#2a1c15)}
 .su-market h3{font-family:"Lilita One",Manrope,system-ui,sans-serif;font-weight:400;font-size:clamp(32px,4vw,40px);color:light-dark(var(--p-mk-title,#a23a20),#ffb48f)}
 .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.mh p{margin:6px 0 0;max-width:56ch;color:var(--mute);font-size:15px}
 .mstall{flex:none;position:relative;width:120px;height:78px;border-radius:8px 8px 4px 4px;background:linear-gradient(#e9c79a,#d9a86e);box-shadow:0 8px 14px -8px rgba(0,0,0,.45)}

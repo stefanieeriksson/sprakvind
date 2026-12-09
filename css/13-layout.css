@@ -68,11 +68,12 @@ html[lang=sv] .rx .yo::before{content:"Jag-form: "}
 .mlist{list-style:none;margin:0;padding:0}
 .mrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"ic nm st" "ic br br";gap:3px 10px;align-items:center;width:100%;min-height:0;margin:0;padding:8px 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left}
 .mlist li:first-child .mrow{border-top:0}
-.mrow:hover{background:color-mix(in srgb,var(--teal2) 55%,transparent)}
+.mrow:hover{background:var(--p-g-pnlhv-a55,color-mix(in srgb,var(--teal2) 55%,transparent))}
+.mrow:hover .mn b{color:var(--p-g-pnlhvt,var(--p-g-pnlt,inherit))}
 .mic{grid-area:ic;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:hsl(var(--h) 70% 92%);color:hsl(var(--h) 55% 32%)}
 :root[data-theme=dark] .mic{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 70% 78%)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mic{background:hsl(var(--h) 30% 22%);color:hsl(var(--h) 70% 78%)}}
-.mn{grid-area:nm;line-height:1.2}.mn b{font-size:14.5px}.mn small{display:block;font-size:12px;color:var(--mute)}
+.mn{grid-area:nm;line-height:1.2}.mn b{font-size:14.5px;color:var(--p-g-pnlt,inherit)}.mn small{display:block;font-size:12px;color:var(--mute)}
 .mst{grid-area:st;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--s-need);white-space:nowrap}
 .mst.shaky{background:var(--s-shaky);color:#2b1300}.mst.getting{background:var(--s-get);color:#1f2606}.mst.solid{background:var(--s-solid);color:#fff}
 .mbar{grid-area:br;display:flex;height:7px;border-radius:4px;overflow:hidden;background:var(--s-need)}
