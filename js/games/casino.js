@@ -9,11 +9,14 @@ SUI.bet=(cfg,D)=>{const pips=ex=>`<span class="pips" aria-hidden="true">${[1,2,3
  return {html:`<div class="th"><div><h3>The Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v,l],i)=>`<button class="pchip" data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v||'?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
- ${hideCtl('bet')}<div class="gofoot tfoot"><p id="sinfo"></p><button class="deal" id="sgo"></button></div>`,
- upd:cfg=>{$('#sgo').textContent=cfg.n?`Deal ${cfg.n} questions`:'Deal a surprise round';let t;
-  if(cfg.t==='')t='Smart mix starts with your weakest words from the families you’ll use most.';else if(cfg.t==='*')t='A random family, spun on the reels when the round starts.';
+ ${hideCtl('bet')}<div class="gofoot tfoot"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
+ upd:cfg=>{$('#sgo').textContent=cfg.n?`Deal ${cfg.n} questions`:'Deal a surprise round';
+  // the start bar: how long, and what it draws from (Study Hall style); about 12–18 seconds a question with the bet
+  const n=cfg.n,mins=k=>{const lo=Math.max(1,Math.round(k*12/60));return lo+'–'+Math.max(lo+1,Math.round(k*18/60))};
+  $('#dsum').textContent=n?`${n} questions, about ${mins(n)} minutes`:'7 to 20 questions, 2 to 6 minutes';
+  let t;if(cfg.t==='')t='Due words from your weakest families come first.';else if(cfg.t==='*')t='A random family, spun on the reels when the round starts.';
   else{const ids=tIds(cfg.t),d=C.filter(c=>ids.includes(c.o)&&due(c)).length;t=`${pl(tcount(cfg.t),'word')} in ${esc(tName(cfg.t))}, ${d} due.`+(repeats(cfg)?' Some come back to fill the round.':'')}
-  if(!cfg.n)t+=' The round has 7 to 20 questions; the reels decide.';$('#sinfo').innerHTML=t}}};
+  if(!n)t+=' <!---->The reels decide the length.';$('#sinfo').innerHTML=t}}};
 
 // ---------- The Casino ----------
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
