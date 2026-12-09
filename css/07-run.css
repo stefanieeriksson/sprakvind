@@ -139,6 +139,6 @@
 /* five run lengths: Small, Medium, Large, Mystery, Survival */
 .stage[data-look=run-arc] .steps{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* Run's start bar (shape in 05-game-common.css .gofoot): the night sky behind the button */
-.rgo{border-top:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--rb2,#0a0620) 90%,transparent);padding-block:12px 17px}
+.rgo,.rtrack .rfoot{border-top:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,var(--rb2,#0a0620) 90%,transparent)}.rgo{padding-block:12px 17px}
 .rgo .pinfo{flex:1 1 230px}.rgo .pinfo b{color:var(--rtx)}.rgo .pinfo span{color:var(--am)}
 .rgo .launch{flex:none;width:auto;margin:0;padding:8px 22px;min-height:48px}
