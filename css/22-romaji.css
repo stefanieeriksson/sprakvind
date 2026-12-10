@@ -1,10 +1,69 @@
 /* 22-romaji.css: Romaji under Japanese text. */
 /* romaji under Japanese text */
-.ro{display:none}
-html.rmj .ro,.stage.rq .ro{display:block;font-size:max(11px,.62em);font-weight:600;line-height:1.25;letter-spacing:.01em;opacity:.7;margin-top:2px;font-style:normal;text-transform:none;white-space:normal}
-html.rmj .ro.roi,.stage.rq .ro.roi{display:inline;margin-left:.3em}
-.ro.roi::before{content:"("}.ro.roi::after{content:")"}
-.stage.rqoff .ro{display:none!important}
-.stage button.rbtn{display:inline-flex;align-items:center;gap:4px;vertical-align:1px;margin:0 0 0 8px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.03em;padding:1px 8px;min-height:0;height:auto;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;opacity:.65;cursor:pointer;line-height:1.5;box-shadow:none;transform:none}
-@media (hover:hover) and (pointer:fine){.stage button.rbtn:hover{opacity:1}}.stage button.rbtn[aria-pressed=true]{opacity:1;background:color-mix(in srgb,currentColor 18%,transparent)}
-.stage button.rbtn kbd.kb{position:static;margin:0 0 0 2px;transform:none}
+.ro {
+  display: none;
+}
+html.rmj .ro,
+.stage.rq .ro {
+  display: block;
+  font-size: max(11px, 0.62em);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
+  margin-top: 2px;
+  font-style: normal;
+  text-transform: none;
+  white-space: normal;
+}
+html.rmj .ro.roi,
+.stage.rq .ro.roi {
+  display: inline;
+  margin-left: 0.3em;
+}
+.ro.roi::before {
+  content: '(';
+}
+.ro.roi::after {
+  content: ')';
+}
+.stage.rqoff .ro {
+  display: none !important;
+}
+.stage button.rbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: 1px;
+  margin: 0 0 0 8px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 1px 8px;
+  min-height: 0;
+  height: auto;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  line-height: 1.5;
+  box-shadow: none;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage button.rbtn:hover {
+    opacity: 1;
+  }
+}
+.stage button.rbtn[aria-pressed='true'] {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.stage button.rbtn kbd.kb {
+  position: static;
+  margin: 0 0 0 2px;
+  transform: none;
+}

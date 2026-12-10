@@ -1,65 +1,283 @@
 // core/languages.js: Language files: what one language brings (words, groups, shops, pet and witness lines), turned into cards.
 // BUILTIN comes from languages/*.json (loaded by js/boot.js). buildLang() makes the cards; checkPack() checks a file.
 
-const BUILTIN=window.PAL_LANGS;   // filled by js/boot.js from languages/*.json
+const BUILTIN = window.PAL_LANGS; // filled by js/boot.js from languages/*.json
 // ---------- language files ----------
 // Everything language-specific comes from one JSON "language file": its words and groups, articles, letters for typing,
 // the speech voice, the market's shops with ready-written orders, and the names of things in that language.
 // Built in: the files in languages/ (listed in languages/index.json). More can be loaded from a file (settings drawer).
 // Progress (word boxes, best runs, set-up choices) is kept per language; chips and the streak are shared.
-const LFMT='palabritas-language/1';
-let PACK=null,LANG={},UIX={},FAM=[],C=[],EXCL=[],EXS=new Set(),COLS={},SHOPS=[],SIZEW={},ARTSG=[],ARTPL=[],ARTRE=/(?!)/,CUSTOM={};
-const rxq=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const ELID=a=>/['’]$/.test(a);
-const packOf=k=>BUILTIN[k]||CUSTOM[k]||null;
-const langKeys=()=>Object.keys(BUILTIN).concat(Object.keys(CUSTOM));
-const langName=k=>{const p=packOf(k);return p?(p.meta.native||p.meta.name):k};
-function buildLang(p){PACK=p;LANG=Object.assign({fold:{},letters:[],genders:{},articles:{sg:[],pl:[]},diacritics:'accents',f1Label:'1st person',defLabel:''},p.meta);
- UIX=Object.assign({market:'The market',marketShort:'Market',kiosk:'The kiosk',kioskShort:'Kiosk',priceList:'Price list',bye:'Thank you!',garden:'Your garden',creatures:'Your creatures',great:'Great!',nice:'Nice!',thanks:'Thanks!'},p.ui||{});
- FAM=p.groups.map(g=>({id:String(g.id),lv:/^[ABC][12]$/.test(g.lv||'')?g.lv:'A1',t:g.t,en:g.en||g.id,es:g.native||g.en||g.id,ex:+g.ex||3,ic:g.ic||g.id,hue:+g.hue||((String(g.id).length*47)%360),perk:g.perk||''}));
- C=[];for(const f of FAM)(p.words[f.id]||[]).forEach((w,i)=>{const c={id:f.id+(/\d$/.test(f.id)?'_':'')+i,o:f.id,t:(typeof w.t==='string'&&w.t)||f.t,es:w.w,en:w.en,e:w.e||'',x:Array.isArray(w.x)?w.x:['',''],hk:w.hk||('['+w.en+']'),nt:w.nt||''};
-  if(w.f1)c.yo=w.f1;if(w.r)c.r=w.r;if(Array.isArray(w.alt))c.alt=w.alt;
-  if(c.t==='n'){c.g=w.g||'';if(w.plOnly)c.plOnly=1;c.col=Array.isArray(w.col)?w.col:[];c.s=!!w.sell&&!!c.e&&!c.plOnly;c.pl=w.pl||'';c.def=w.def||''}
-  C.push(c)});
- EXCL=p.exclude||[];EXS=new Set(EXCL.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
- COLS={};(p.colours||[]).forEach(k=>{COLS[k.k]=k});
- SHOPS=(p.shops||[]).filter(s=>s&&s.id).map(s=>{const kind=['book','ticket'].includes(s.kind)?s.kind:'items';return {id:String(s.id),es:s.name,en:s.en||'',f:s.group||'',aw:s.aw||['#7a3b1d','#fff'],orders:s.orders||[],more:kind==='ticket'&&Array.isArray(s.more)?s.more:[],kind,
-  cat:(s.cat==='service'||kind!=='items')?'service':'shop',shelf:Array.isArray(s.shelf)?s.shelf.map(String):null,icon:s.icon||'',sz:!!s.sizes,countries:Array.isArray(s.countries)?s.countries.filter(c=>c&&c.v&&c.w&&FLAGS[c.v]&&c.v!==(p.meta&&p.meta.home)).map(c=>({v:String(c.v),w:String(c.w)})):[],venues:s.venues&&typeof s.venues==='object'?s.venues:{}}});
- SIZEW=(p.sizes&&typeof p.sizes==='object')?p.sizes:{};
- ARTSG=(LANG.articles&&LANG.articles.sg)||[];ARTPL=(LANG.articles&&LANG.articles.pl)||[];
- const all=[...new Set(ARTSG.concat(ARTPL))];ARTRE=all.length?new RegExp('^('+all.map(a=>ELID(a)?rxq(a):rxq(a)+'(?= )').join('|')+') ?(.+)$'):/(?!)/;}
+const LFMT = 'palabritas-language/1';
+let PACK = null,
+  LANG = {},
+  UIX = {},
+  FAM = [],
+  C = [],
+  EXCL = [],
+  EXS = new Set(),
+  COLS = {},
+  SHOPS = [],
+  SIZEW = {},
+  ARTSG = [],
+  ARTPL = [],
+  ARTRE = /(?!)/,
+  CUSTOM = {};
+const rxq = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ELID = a => /['’]$/.test(a);
+const packOf = k => BUILTIN[k] || CUSTOM[k] || null;
+const langKeys = () => Object.keys(BUILTIN).concat(Object.keys(CUSTOM));
+const langName = k => {
+  const p = packOf(k);
+  return p ? p.meta.native || p.meta.name : k;
+};
+function buildLang(p) {
+  PACK = p;
+  LANG = Object.assign(
+    {
+      fold: {},
+      letters: [],
+      genders: {},
+      articles: { sg: [], pl: [] },
+      diacritics: 'accents',
+      f1Label: '1st person',
+      defLabel: ''
+    },
+    p.meta
+  );
+  UIX = Object.assign(
+    {
+      market: 'The market',
+      marketShort: 'Market',
+      kiosk: 'The kiosk',
+      kioskShort: 'Kiosk',
+      priceList: 'Price list',
+      bye: 'Thank you!',
+      garden: 'Your garden',
+      creatures: 'Your creatures',
+      great: 'Great!',
+      nice: 'Nice!',
+      thanks: 'Thanks!'
+    },
+    p.ui || {}
+  );
+  FAM = p.groups.map(g => ({
+    id: String(g.id),
+    lv: /^[ABC][12]$/.test(g.lv || '') ? g.lv : 'A1',
+    t: g.t,
+    en: g.en || g.id,
+    es: g.native || g.en || g.id,
+    ex: +g.ex || 3,
+    ic: g.ic || g.id,
+    hue: +g.hue || (String(g.id).length * 47) % 360,
+    perk: g.perk || ''
+  }));
+  C = [];
+  for (const f of FAM)
+    (p.words[f.id] || []).forEach((w, i) => {
+      const c = {
+        id: f.id + (/\d$/.test(f.id) ? '_' : '') + i,
+        o: f.id,
+        t: (typeof w.t === 'string' && w.t) || f.t,
+        es: w.w,
+        en: w.en,
+        e: w.e || '',
+        x: Array.isArray(w.x) ? w.x : ['', ''],
+        hk: w.hk || '[' + w.en + ']',
+        nt: w.nt || ''
+      };
+      if (w.f1) c.yo = w.f1;
+      if (w.r) c.r = w.r;
+      if (Array.isArray(w.alt)) c.alt = w.alt;
+      if (c.t === 'n') {
+        c.g = w.g || '';
+        if (w.plOnly) c.plOnly = 1;
+        c.col = Array.isArray(w.col) ? w.col : [];
+        c.s = !!w.sell && !!c.e && !c.plOnly;
+        c.pl = w.pl || '';
+        c.def = w.def || '';
+      }
+      C.push(c);
+    });
+  EXCL = p.exclude || [];
+  EXS = new Set(EXCL.flatMap(([a, b]) => [a + '|' + b, b + '|' + a]));
+  COLS = {};
+  (p.colours || []).forEach(k => {
+    COLS[k.k] = k;
+  });
+  SHOPS = (p.shops || [])
+    .filter(s => s && s.id)
+    .map(s => {
+      const kind = ['book', 'ticket'].includes(s.kind) ? s.kind : 'items';
+      return {
+        id: String(s.id),
+        es: s.name,
+        en: s.en || '',
+        f: s.group || '',
+        aw: s.aw || ['#7a3b1d', '#fff'],
+        orders: s.orders || [],
+        more: kind === 'ticket' && Array.isArray(s.more) ? s.more : [],
+        kind,
+        cat: s.cat === 'service' || kind !== 'items' ? 'service' : 'shop',
+        shelf: Array.isArray(s.shelf) ? s.shelf.map(String) : null,
+        icon: s.icon || '',
+        sz: !!s.sizes,
+        countries: Array.isArray(s.countries)
+          ? s.countries
+              .filter(c => c && c.v && c.w && FLAGS[c.v] && c.v !== (p.meta && p.meta.home))
+              .map(c => ({ v: String(c.v), w: String(c.w) }))
+          : [],
+        venues: s.venues && typeof s.venues === 'object' ? s.venues : {}
+      };
+    });
+  SIZEW = p.sizes && typeof p.sizes === 'object' ? p.sizes : {};
+  ARTSG = (LANG.articles && LANG.articles.sg) || [];
+  ARTPL = (LANG.articles && LANG.articles.pl) || [];
+  const all = [...new Set(ARTSG.concat(ARTPL))];
+  ARTRE = all.length
+    ? new RegExp('^(' + all.map(a => (ELID(a) ? rxq(a) : rxq(a) + '(?= )')).join('|') + ') ?(.+)$')
+    : /(?!)/;
+}
 // a language file that came from outside: check it before it is used
-function checkPack(p){const E=[];const ok=(c,m)=>{if(!c)E.push(m)};
- if(!p||typeof p!=='object')return ['The file is not a language file (no JSON object).'];
- ok(p.format===LFMT,`"format" should be "${LFMT}".`);ok(p.meta&&typeof p.meta==='object','"meta" is missing.');
- if(p.meta){ok(typeof p.meta.code==='string'&&/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(p.meta.code),'meta.code should be a language code like "it" or "pt-BR".');ok(typeof p.meta.name==='string'&&p.meta.name,'meta.name is missing.');
-  ok(Array.isArray(p.meta.speech)&&p.meta.speech.length,'meta.speech should list voice languages, e.g. ["it-IT","it"].');}
- ok(Array.isArray(p.groups)&&p.groups.length,'"groups" should be a list of word groups.');ok(p.words&&typeof p.words==='object','"words" is missing.');
- let n=0;if(Array.isArray(p.groups)&&p.words)for(const g of p.groups){if(!g||!g.id){E.push('A group has no id.');continue}
-  ok('nvadpxkch'.includes(g.t)&&g.t,`Group ${g.id}: t should be one of n, v, a, d, p, x, k, c, h.`);if(g.lv!==undefined)ok(/^[ABC][12]$/.test(g.lv),`Group ${g.id}: lv (level) should be A1, A2, B1, B2, C1 or C2.`);const ws=p.words[g.id];
-  if(!Array.isArray(ws)||!ws.length){E.push(`Group ${g.id} has no words.`);continue}
-  ws.forEach((w,i)=>{n++;if(!w||typeof w.w!=='string'||!w.w||typeof w.en!=='string'||!w.en)E.push(`Group ${g.id}, word ${i+1}: needs "w" and "en".`);
-   else if(w.x&&!(Array.isArray(w.x)&&w.x.length===2))E.push(`${w.w}: "x" should be [sentence, English].`);else if(w.t!==undefined&&!(typeof w.t==='string'&&w.t.length===1&&'nvadpxkch'.includes(w.t)))E.push(`${w.w}: "t" (its own word type) should be one of n, v, a, d, p, x, k, c, h.`)})}
- ok(n>=4,'A language file needs at least 4 words.');
- if(Array.isArray(p.shops)){const W=new Set(Object.values(p.words||{}).flat().map(w=>w&&w.w));
-  for(const s of p.shops){if(!s||!s.id){E.push('A shop has no id.');continue}const kind=s.kind||'items';
-   if(!['items','book','ticket'].includes(kind)){E.push(`Shop ${s.id}: "kind" should be items, book or ticket.`);continue}
-   for(const w of (s.shelf||[]))if(!W.has(w))E.push(`Shop ${s.id}: the shelf item “${w}” is not in the words.`);
-   if(s.more!==undefined&&(kind!=='ticket'||!Array.isArray(s.more)))E.push(`Shop ${s.id}: "more" is a list, and only the ticket office has one.`);
-   const MO=new Set(Array.isArray(s.more)?s.more:[]);
-   for(const o of (s.orders||[]).concat(Array.isArray(s.more)?s.more:[])){if(!o||typeof o!=='object'){E.push(`Shop ${s.id}: an order is not an object.`);continue}
-    if(o.hard!==undefined&&!(o.hard&&typeof o.hard.t==='string'&&o.hard.t&&typeof o.hard.en==='string'&&o.hard.en))E.push(`Shop ${s.id}: the order “${o.t}”: "hard" needs "t" and "en".`);
-    for(const it of (o.items||[]))for(const w of [it.w].concat(it.alt||[]))if(!W.has(w))E.push(`Shop ${s.id}: the order “${o.t}” uses “${w}”, which is not in the words.`);
-    for(const w of (o.words||[]))if(!W.has(w))E.push(`Shop ${s.id}: the order “${o.t}” lists the word “${w}”, which is not in the words.`);
-    for(const it of (o.items||[]))if(it.size!==undefined&&!['big','small'].includes(it.size))E.push(`Shop ${s.id}: the order “${o.t}”: size should be "big" or "small".`);
-    if(kind!=='items'){const b=formBad(kind,o.f,s,MO.has(o));if(b)E.push(`Shop ${s.id}: the order “${o.t}”: ${b}.`)}}}}
- if(p.pet!==undefined){const P=p.pet;if(!P||typeof P!=='object'||!P.verbs||!Array.isArray(P.lines))E.push('"pet" needs "verbs" and "lines".');else{
-  P.lines.forEach((l,i)=>{if(!l||!l.t||!l.en||!l.n)E.push(`pet line ${i+1}: needs "n", "t" and "en".`);else if(!P.verbs[l.n]||!P.verbs[l.n].w)E.push(`pet line “${l.t}”: no verb for "${l.n}" in pet.verbs.`)});
-  (P.did||[]).forEach((d,i)=>{if(!d||!d.t||!d.en||!d.yes||!d.no)E.push(`pet.did ${i+1}: needs "t", "en", "yes" and "no".`)});
-  for(const k in P.verbs){const v=P.verbs[k]||{};if(v.lv!==undefined&&![1,2,3,4].includes(+v.lv))E.push(`pet verb ${k}: "lv" should be 1, 2, 3 or 4.`);
-   if(!['eat','drink','sleep','play','run','swim','wash','read','listen'].includes(k)&&!['food','energy','fun','clean','wish'].includes(v.m))E.push(`pet verb ${k}: "m" (the meter it fills) should be food, energy, fun, clean or wish.`)}
-  if(P.near!==undefined&&!(Array.isArray(P.near)&&P.near.every(g=>Array.isArray(g))))E.push('pet.near should be a list of lists of verb keys.')}}
- if(p.witness!==undefined){const Wt=p.witness;
-  if(!Wt||!Array.isArray(Wt.cases))E.push('"witness" needs a list of "cases".');else Wt.cases.forEach((c,i)=>{const a=c&&c.a&&wconv(c.a);
-   if(!c||!c.s||!c.en||!a||!a.p)E.push(`witness case ${i+1}: needs "s", "en" and "a" (with at least a.p).`);else for(const k in a){if(!WV[k])E.push(`witness case ${i+1}: unknown detail "${k}".`);else if(!WV[k].includes(a[k]))E.push(`witness case ${i+1}: a.${k} should be one of ${WV[k].join(', ')}.`)}})}
- return E.slice(0,8)}
+function checkPack(p) {
+  const E = [];
+  const ok = (c, m) => {
+    if (!c) E.push(m);
+  };
+  if (!p || typeof p !== 'object') return ['The file is not a language file (no JSON object).'];
+  ok(p.format === LFMT, `"format" should be "${LFMT}".`);
+  ok(p.meta && typeof p.meta === 'object', '"meta" is missing.');
+  if (p.meta) {
+    ok(
+      typeof p.meta.code === 'string' && /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/.test(p.meta.code),
+      'meta.code should be a language code like "it" or "pt-BR".'
+    );
+    ok(typeof p.meta.name === 'string' && p.meta.name, 'meta.name is missing.');
+    ok(
+      Array.isArray(p.meta.speech) && p.meta.speech.length,
+      'meta.speech should list voice languages, e.g. ["it-IT","it"].'
+    );
+  }
+  ok(Array.isArray(p.groups) && p.groups.length, '"groups" should be a list of word groups.');
+  ok(p.words && typeof p.words === 'object', '"words" is missing.');
+  let n = 0;
+  if (Array.isArray(p.groups) && p.words)
+    for (const g of p.groups) {
+      if (!g || !g.id) {
+        E.push('A group has no id.');
+        continue;
+      }
+      ok('nvadpxkch'.includes(g.t) && g.t, `Group ${g.id}: t should be one of n, v, a, d, p, x, k, c, h.`);
+      if (g.lv !== undefined)
+        ok(/^[ABC][12]$/.test(g.lv), `Group ${g.id}: lv (level) should be A1, A2, B1, B2, C1 or C2.`);
+      const ws = p.words[g.id];
+      if (!Array.isArray(ws) || !ws.length) {
+        E.push(`Group ${g.id} has no words.`);
+        continue;
+      }
+      ws.forEach((w, i) => {
+        n++;
+        if (!w || typeof w.w !== 'string' || !w.w || typeof w.en !== 'string' || !w.en)
+          E.push(`Group ${g.id}, word ${i + 1}: needs "w" and "en".`);
+        else if (w.x && !(Array.isArray(w.x) && w.x.length === 2))
+          E.push(`${w.w}: "x" should be [sentence, English].`);
+        else if (
+          w.t !== undefined &&
+          !(typeof w.t === 'string' && w.t.length === 1 && 'nvadpxkch'.includes(w.t))
+        )
+          E.push(`${w.w}: "t" (its own word type) should be one of n, v, a, d, p, x, k, c, h.`);
+      });
+    }
+  ok(n >= 4, 'A language file needs at least 4 words.');
+  if (Array.isArray(p.shops)) {
+    const W = new Set(
+      Object.values(p.words || {})
+        .flat()
+        .map(w => w && w.w)
+    );
+    for (const s of p.shops) {
+      if (!s || !s.id) {
+        E.push('A shop has no id.');
+        continue;
+      }
+      const kind = s.kind || 'items';
+      if (!['items', 'book', 'ticket'].includes(kind)) {
+        E.push(`Shop ${s.id}: "kind" should be items, book or ticket.`);
+        continue;
+      }
+      for (const w of s.shelf || [])
+        if (!W.has(w)) E.push(`Shop ${s.id}: the shelf item “${w}” is not in the words.`);
+      if (s.more !== undefined && (kind !== 'ticket' || !Array.isArray(s.more)))
+        E.push(`Shop ${s.id}: "more" is a list, and only the ticket office has one.`);
+      const MO = new Set(Array.isArray(s.more) ? s.more : []);
+      for (const o of (s.orders || []).concat(Array.isArray(s.more) ? s.more : [])) {
+        if (!o || typeof o !== 'object') {
+          E.push(`Shop ${s.id}: an order is not an object.`);
+          continue;
+        }
+        if (
+          o.hard !== undefined &&
+          !(o.hard && typeof o.hard.t === 'string' && o.hard.t && typeof o.hard.en === 'string' && o.hard.en)
+        )
+          E.push(`Shop ${s.id}: the order “${o.t}”: "hard" needs "t" and "en".`);
+        for (const it of o.items || [])
+          for (const w of [it.w].concat(it.alt || []))
+            if (!W.has(w)) E.push(`Shop ${s.id}: the order “${o.t}” uses “${w}”, which is not in the words.`);
+        for (const w of o.words || [])
+          if (!W.has(w))
+            E.push(`Shop ${s.id}: the order “${o.t}” lists the word “${w}”, which is not in the words.`);
+        for (const it of o.items || [])
+          if (it.size !== undefined && !['big', 'small'].includes(it.size))
+            E.push(`Shop ${s.id}: the order “${o.t}”: size should be "big" or "small".`);
+        if (kind !== 'items') {
+          const b = formBad(kind, o.f, s, MO.has(o));
+          if (b) E.push(`Shop ${s.id}: the order “${o.t}”: ${b}.`);
+        }
+      }
+    }
+  }
+  if (p.pet !== undefined) {
+    const P = p.pet;
+    if (!P || typeof P !== 'object' || !P.verbs || !Array.isArray(P.lines))
+      E.push('"pet" needs "verbs" and "lines".');
+    else {
+      P.lines.forEach((l, i) => {
+        if (!l || !l.t || !l.en || !l.n) E.push(`pet line ${i + 1}: needs "n", "t" and "en".`);
+        else if (!P.verbs[l.n] || !P.verbs[l.n].w)
+          E.push(`pet line “${l.t}”: no verb for "${l.n}" in pet.verbs.`);
+      });
+      (P.did || []).forEach((d, i) => {
+        if (!d || !d.t || !d.en || !d.yes || !d.no)
+          E.push(`pet.did ${i + 1}: needs "t", "en", "yes" and "no".`);
+      });
+      for (const k in P.verbs) {
+        const v = P.verbs[k] || {};
+        if (v.lv !== undefined && ![1, 2, 3, 4].includes(+v.lv))
+          E.push(`pet verb ${k}: "lv" should be 1, 2, 3 or 4.`);
+        if (
+          !['eat', 'drink', 'sleep', 'play', 'run', 'swim', 'wash', 'read', 'listen'].includes(k) &&
+          !['food', 'energy', 'fun', 'clean', 'wish'].includes(v.m)
+        )
+          E.push(`pet verb ${k}: "m" (the meter it fills) should be food, energy, fun, clean or wish.`);
+      }
+      if (P.near !== undefined && !(Array.isArray(P.near) && P.near.every(g => Array.isArray(g))))
+        E.push('pet.near should be a list of lists of verb keys.');
+    }
+  }
+  if (p.witness !== undefined) {
+    const Wt = p.witness;
+    if (!Wt || !Array.isArray(Wt.cases)) E.push('"witness" needs a list of "cases".');
+    else
+      Wt.cases.forEach((c, i) => {
+        const a = c && c.a && wconv(c.a);
+        if (!c || !c.s || !c.en || !a || !a.p)
+          E.push(`witness case ${i + 1}: needs "s", "en" and "a" (with at least a.p).`);
+        else
+          for (const k in a) {
+            if (!WV[k]) E.push(`witness case ${i + 1}: unknown detail "${k}".`);
+            else if (!WV[k].includes(a[k]))
+              E.push(`witness case ${i + 1}: a.${k} should be one of ${WV[k].join(', ')}.`);
+          }
+      });
+  }
+  return E.slice(0, 8);
+}

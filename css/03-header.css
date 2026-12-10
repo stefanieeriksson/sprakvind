@@ -3,92 +3,645 @@
    When that row gets too full, hdrFit (ui/header.js) steps down: hi = icon-only game tabs (a tooltip names each one),
    hc = metrics without their small labels, hx = tighter spacing. Only narrow windows and phones get two rows (h2r):
    there the metrics form a row of five, and once you scroll only the games stay. */
-.top{--hb:light-dark(#a83f25,#5c2516);position:sticky;top:0;z-index:20;background:var(--hb);color:var(--p-hd-text,#fff);padding:10px max(2.4vw,16px);box-shadow:0 1px 0 rgba(0,0,0,.12),0 6px 18px -10px rgba(0,0,0,.45)}
-.hrow{display:flex;align-items:center;gap:10px 22px;max-width:1600px;margin:0 auto}
-.hl{flex:none}
-.hl{display:flex;align-items:center;gap:10px 18px}
-.brand{display:flex;align-items:center;gap:9px;flex:none}
-.brand h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1}
-.brand svg{flex:none;width:30px;height:30px;padding:5px;border-radius:9px;background:#ff5a4e;stroke:#fff}
-.stats{display:flex;align-items:stretch;gap:8px}
-.stat{display:flex;align-items:center;gap:9px;padding:6px 13px 6px 7px;border-radius:12px;white-space:nowrap;background:rgba(0,0,0,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.stat .si{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
-.stat .si svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.stat>span:last-child{display:flex;flex-direction:column;line-height:1.1}
-.stat b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.stat small{font-size:11.5px;color:#cfe6e3;font-weight:600}
-.si.fl{color:#ffb070}.si.fl svg{fill:#ff8a3d;stroke:#ffb070}.si.so{color:#7be8a0}.si.du{color:#fff}.si.tr{color:#f7d26a}
-.si .mini{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#F25CAB 0 44%,transparent 46%),repeating-conic-gradient(#fff 0 22deg,#F25CAB 22deg 60deg);box-shadow:0 2px 0 #7d0f4b}
-/* the games: each tab carries a small swatch of its own world */
-.tabs{display:flex;flex:none;gap:4px;margin-left:auto}
-.tabs>button{flex:none}
-.tabs button{--acc:#fff;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:80px;min-height:0;margin:0;padding:7px 8px 7px;border:0;border-radius:12px;background:none;color:#d6ecea;font-size:12.5px;font-weight:700;line-height:1.1;white-space:nowrap}
-.mhrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.mplay{display:inline-flex;padding:2px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.mplay button{margin:0;min-height:26px;padding:2px 10px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.mplay button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.mplay.dis{opacity:.45}.mplay button:disabled{cursor:not-allowed}
-.pnow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 0}.pnow>span{font-size:14px;font-weight:700;margin-right:4px;color:var(--mute)}
-.pnb{margin:0;padding:0;min-height:0;width:40px;height:40px;border-radius:11px;border:0;background:none;cursor:pointer}.pnb .gi{position:relative;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;overflow:hidden;transition:transform .15s}.pnb .gi svg{position:relative;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pnb.g-run .gi svg{stroke:none}@media (hover:hover) and (pointer:fine){.pnb:hover .gi{transform:translateY(-2px)}}.pnb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.tabs .gi{position:relative;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;overflow:hidden;transition:transform .15s}
-.tabs .gi svg{position:relative;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover) and (pointer:fine){.tabs button:hover{background:rgba(255,255,255,.08);color:#fff}}@media (hover:hover) and (pointer:fine){.tabs button:hover .gi{transform:translateY(-1px)}}
-.tabs button[aria-selected=true]{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
-.tabs button[aria-selected=true] .gi{box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.35)}
-.tabs button:focus-visible{outline:3px solid #fff;outline-offset:1px}
-/* The Casino: teal felt with a rail and a magenta chip */
-.tabs .g-bet{--acc:#F25CAB}.g-bet .gi{background:radial-gradient(circle at 50% 40%,#17808a,#0b4b50);color:#ff8cc6;box-shadow:inset 0 0 0 2.5px #d9b27c,inset 0 0 0 4px #06323a}
-/* Study Hall: walnut desk with an amber lamp-lit book */
-.tabs .g-cards{--acc:#f2c14e}.g-cards .gi{background:radial-gradient(circle at 80% 0,rgba(255,206,122,.55),transparent 60%),repeating-linear-gradient(91deg,rgba(0,0,0,.12) 0 1px,transparent 1px 5px),linear-gradient(175deg,#6b4428,#3e2615);color:#ffd27a}
-.tabs .sl{display:none}
-#stage,#mstats{scroll-margin-top:calc(var(--hh,80px) + 14px)}
-/* hi: the game tabs become icon squares; the name and a one-line description show in a tooltip */
-.top.hi .tabs{gap:3px}
-.top.hi .tabs button{min-width:0;padding:6px;gap:0;border-radius:11px}
-.top.hi .tabs .ll,.top.hi .tabs .sl{display:none}
-/* hc: the metrics drop their small labels (each still names itself in its tooltip and to screen readers) */
-.top.hc .stat small{display:none}
-.top.hc .stat:not(.ch),.top.hc .chbtn{padding:5px 11px 5px 6px;gap:7px}
-.top.hc .hrow{gap:10px 16px}
-/* hx: tighter still; the language chip shows only its code */
-.top.hx .hrow{gap:10px 12px}.top.hx .hl{gap:10px 12px}.top.hx .stats{gap:6px}
-.top.hx .brand h1{font-size:23px}
-.top.hx .lchip{font-size:0;padding:3px 8px}.top.hx .lchip b{font-size:12.5px;margin:0;opacity:1}
-.top.hx .stat .si{width:24px;height:24px}.top.hx .tabs .gi{width:32px;height:32px}
-.top.hx .tabs{gap:2px}.top.hx .tabs button{padding:5px}.top.hx .stat:not(.ch),.top.hx .chbtn{padding-right:9px}
-/* h2r (narrow windows, phones): name + metrics on the first row, the games across the second (that row is what stays when you scroll) */
-.top.h2r .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px}
-.top.h2r .hl{flex-wrap:wrap;grid-column:1;grid-row:1}
-.top.h2r .hrow>.gear{grid-column:2;grid-row:1}
-.top.h2r .hrow>.tabs{grid-column:1/-1;grid-row:2}
-.top.h2r.slim .hl{display:none}
-.top.h2r.slim .hrow>.tabs{grid-column:1;grid-row:1}
-.top.h2r .tabs{margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
-.top.h2r .tabs button{flex-direction:row;justify-content:center;gap:9px;min-width:0;padding:6px 8px;font-size:14px}
-.top.h2r .tabs .gi{width:32px;height:32px}
-@media(max-width:900px) and (min-width:761px){.top.h2r .tabs button{font-size:13px;gap:7px;padding:6px 4px}.top.h2r .tabs .ll{display:none}.top.h2r .tabs .sl{display:inline}}
-@media(max-width:760px){
- .top .stats{display:none}   /* phones: the trackers live at the top of the Pet page instead (statsPlace) */
- .mstats{margin:0 0 12px;padding:8px;border-radius:16px;background:var(--p-hd-bg,#121212);color:#f4ead8}
- .mstats .stat{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.mstats .stat small{color:#bdb5ad}
- .top{padding:8px 10px 8px}
- .hl{gap:8px}
- .brand h1{font-size:21px}.brand svg{width:26px;height:26px;padding:4px;border-radius:8px}
- .stats{flex:1 1 100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
- .stat{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:5px;row-gap:1px;padding:5px 3px 4px;border-radius:10px}
- .stat>span:last-child{display:contents}
- .stat .si{width:auto;height:auto;background:none}.stat .si svg{width:15px;height:15px}.si .mini{width:13px;height:13px;box-shadow:0 1.5px 0 #7d0f4b}
- .stat b{font-size:14px}
- .stat small{grid-column:1/-1;text-align:center;font-size:10.5px;line-height:1.15}
- .top.h2r .tabs{gap:3px}
- .top.h2r .tabs button{flex-direction:column;gap:3px;padding:5px 2px 6px;font-size:11.5px;border-radius:10px}
- .top.h2r .tabs .gi{width:28px;height:28px;border-radius:8px}.tabs .gi svg{width:16px;height:16px}
- .g-shop .gi{background:linear-gradient(#fffdf7,#fffdf7) 4px 6px/20px 19px no-repeat,#b98a55}.g-shop .gi::before{left:9px;width:10px;height:5px}.g-shop .gi svg{width:13px;height:13px;margin-top:4px}
- .top.h2r .tabs .ll{display:none}.top.h2r .tabs .sl{display:inline}
+.top {
+  --hb: light-dark(#a83f25, #5c2516);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--hb);
+  color: var(--p-hd-text, #fff);
+  padding: 10px max(2.4vw, 16px);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 6px 18px -10px rgba(0, 0, 0, 0.45);
 }
-@media(max-width:340px){.stat small{font-size:9.5px}.brand h1{font-size:19px}}
+.hrow {
+  display: flex;
+  align-items: center;
+  gap: 10px 22px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.hl {
+  flex: none;
+}
+.hl {
+  display: flex;
+  align-items: center;
+  gap: 10px 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+.brand h1 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.brand svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #ff5a4e;
+  stroke: #fff;
+}
+.stats {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 13px 6px 7px;
+  border-radius: 12px;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.17);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.stat .si {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+.stat .si svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stat > span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.stat b {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.stat small {
+  font-size: 11.5px;
+  color: #cfe6e3;
+  font-weight: 600;
+}
+.si.fl {
+  color: #ffb070;
+}
+.si.fl svg {
+  fill: #ff8a3d;
+  stroke: #ffb070;
+}
+.si.so {
+  color: #7be8a0;
+}
+.si.du {
+  color: #fff;
+}
+.si.tr {
+  color: #f7d26a;
+}
+.si .mini {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f25cab 0 44%, transparent 46%),
+    repeating-conic-gradient(#fff 0 22deg, #f25cab 22deg 60deg);
+  box-shadow: 0 2px 0 #7d0f4b;
+}
+/* the games: each tab carries a small swatch of its own world */
+.tabs {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-left: auto;
+}
+.tabs > button {
+  flex: none;
+}
+.tabs button {
+  --acc: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 80px;
+  min-height: 0;
+  margin: 0;
+  padding: 7px 8px 7px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: #d6ecea;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.mhrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mplay {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mplay button {
+  margin: 0;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mplay button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.mplay.dis {
+  opacity: 0.45;
+}
+.mplay button:disabled {
+  cursor: not-allowed;
+}
+.pnow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 0;
+}
+.pnow > span {
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 4px;
+  color: var(--mute);
+}
+.pnb {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pnb .gi {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+.pnb .gi svg {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pnb.g-run .gi svg {
+  stroke: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pnb:hover .gi {
+    transform: translateY(-2px);
+  }
+}
+.pnb:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.tabs .gi {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+.tabs .gi svg {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabs button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabs button:hover .gi {
+    transform: translateY(-1px);
+  }
+}
+.tabs button[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--acc);
+}
+.tabs button[aria-selected='true'] .gi {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.tabs button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+/* The Casino: teal felt with a rail and a magenta chip */
+.tabs .g-bet {
+  --acc: #f25cab;
+}
+.g-bet .gi {
+  background: radial-gradient(circle at 50% 40%, #17808a, #0b4b50);
+  color: #ff8cc6;
+  box-shadow:
+    inset 0 0 0 2.5px #d9b27c,
+    inset 0 0 0 4px #06323a;
+}
+/* Study Hall: walnut desk with an amber lamp-lit book */
+.tabs .g-cards {
+  --acc: #f2c14e;
+}
+.g-cards .gi {
+  background:
+    radial-gradient(circle at 80% 0, rgba(255, 206, 122, 0.55), transparent 60%),
+    repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 5px),
+    linear-gradient(175deg, #6b4428, #3e2615);
+  color: #ffd27a;
+}
+.tabs .sl {
+  display: none;
+}
+#stage,
+#mstats {
+  scroll-margin-top: calc(var(--hh, 80px) + 14px);
+}
+/* hi: the game tabs become icon squares; the name and a one-line description show in a tooltip */
+.top.hi .tabs {
+  gap: 3px;
+}
+.top.hi .tabs button {
+  min-width: 0;
+  padding: 6px;
+  gap: 0;
+  border-radius: 11px;
+}
+.top.hi .tabs .ll,
+.top.hi .tabs .sl {
+  display: none;
+}
+/* hc: the metrics drop their small labels (each still names itself in its tooltip and to screen readers) */
+.top.hc .stat small {
+  display: none;
+}
+.top.hc .stat:not(.ch),
+.top.hc .chbtn {
+  padding: 5px 11px 5px 6px;
+  gap: 7px;
+}
+.top.hc .hrow {
+  gap: 10px 16px;
+}
+/* hx: tighter still; the language chip shows only its code */
+.top.hx .hrow {
+  gap: 10px 12px;
+}
+.top.hx .hl {
+  gap: 10px 12px;
+}
+.top.hx .stats {
+  gap: 6px;
+}
+.top.hx .brand h1 {
+  font-size: 23px;
+}
+.top.hx .lchip {
+  font-size: 0;
+  padding: 3px 8px;
+}
+.top.hx .lchip b {
+  font-size: 12.5px;
+  margin: 0;
+  opacity: 1;
+}
+.top.hx .stat .si {
+  width: 24px;
+  height: 24px;
+}
+.top.hx .tabs .gi {
+  width: 32px;
+  height: 32px;
+}
+.top.hx .tabs {
+  gap: 2px;
+}
+.top.hx .tabs button {
+  padding: 5px;
+}
+.top.hx .stat:not(.ch),
+.top.hx .chbtn {
+  padding-right: 9px;
+}
+/* h2r (narrow windows, phones): name + metrics on the first row, the games across the second (that row is what stays when you scroll) */
+.top.h2r .hrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+}
+.top.h2r .hl {
+  flex-wrap: wrap;
+  grid-column: 1;
+  grid-row: 1;
+}
+.top.h2r .hrow > .gear {
+  grid-column: 2;
+  grid-row: 1;
+}
+.top.h2r .hrow > .tabs {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.top.h2r.slim .hl {
+  display: none;
+}
+.top.h2r.slim .hrow > .tabs {
+  grid-column: 1;
+  grid-row: 1;
+}
+.top.h2r .tabs {
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.top.h2r .tabs button {
+  flex-direction: row;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+.top.h2r .tabs .gi {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .top.h2r .tabs button {
+    font-size: 13px;
+    gap: 7px;
+    padding: 6px 4px;
+  }
+  .top.h2r .tabs .ll {
+    display: none;
+  }
+  .top.h2r .tabs .sl {
+    display: inline;
+  }
+}
+@media (max-width: 760px) {
+  .top .stats {
+    display: none;
+  } /* phones: the trackers live at the top of the Pet page instead (statsPlace) */
+  .mstats {
+    margin: 0 0 12px;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--p-hd-bg, #121212);
+    color: #f4ead8;
+  }
+  .mstats .stat {
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+  .mstats .stat small {
+    color: #bdb5ad;
+  }
+  .top {
+    padding: 8px 10px 8px;
+  }
+  .hl {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 21px;
+  }
+  .brand svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+    border-radius: 8px;
+  }
+  .stats {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 5px;
+    row-gap: 1px;
+    padding: 5px 3px 4px;
+    border-radius: 10px;
+  }
+  .stat > span:last-child {
+    display: contents;
+  }
+  .stat .si {
+    width: auto;
+    height: auto;
+    background: none;
+  }
+  .stat .si svg {
+    width: 15px;
+    height: 15px;
+  }
+  .si .mini {
+    width: 13px;
+    height: 13px;
+    box-shadow: 0 1.5px 0 #7d0f4b;
+  }
+  .stat b {
+    font-size: 14px;
+  }
+  .stat small {
+    grid-column: 1/-1;
+    text-align: center;
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+  .top.h2r .tabs {
+    gap: 3px;
+  }
+  .top.h2r .tabs button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 2px 6px;
+    font-size: 11.5px;
+    border-radius: 10px;
+  }
+  .top.h2r .tabs .gi {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+  .tabs .gi svg {
+    width: 16px;
+    height: 16px;
+  }
+  .g-shop .gi {
+    background:
+      linear-gradient(#fffdf7, #fffdf7) 4px 6px/20px 19px no-repeat,
+      #b98a55;
+  }
+  .g-shop .gi::before {
+    left: 9px;
+    width: 10px;
+    height: 5px;
+  }
+  .g-shop .gi svg {
+    width: 13px;
+    height: 13px;
+    margin-top: 4px;
+  }
+  .top.h2r .tabs .ll {
+    display: none;
+  }
+  .top.h2r .tabs .sl {
+    display: inline;
+  }
+}
+@media (max-width: 340px) {
+  .stat small {
+    font-size: 9.5px;
+  }
+  .brand h1 {
+    font-size: 19px;
+  }
+}
 /* side panel as a picker on Study Hall / Casino / Run set-up screens: "One · Many" */
-.mpick{display:inline-flex;padding:2px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.mpick button{margin:0;min-height:26px;padding:2px 10px;border:0;border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.mpick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.mplay[hidden],.mpick[hidden]{display:none}
+.mpick {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mpick button {
+  margin: 0;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mpick button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.mplay[hidden],
+.mpick[hidden] {
+  display: none;
+}
 /* the quick tooltip (ui/tooltip.js): a bold name and one line under it */
-.tip{position:fixed;z-index:60;left:0;top:0;max-width:min(360px,calc(100vw - 16px));padding:7px 11px 8px;border-radius:10px;background:#fffaf1;color:#241d17;border:1px solid rgba(36,29,23,.14);box-shadow:0 10px 26px -8px rgba(0,0,0,.45);font:600 12.5px/1.35 Manrope,system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .12s,transform .12s}
-.tip.on{opacity:1;transform:none}.tip[hidden]{display:none}
-.tip b{display:block;font-size:13.5px;font-weight:800;text-wrap:balance}
-.tip span{display:block;color:#5d5249;text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){.tip{transition:none;transform:none}}
+.tip {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  top: 0;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 7px 11px 8px;
+  border-radius: 10px;
+  background: #fffaf1;
+  color: #241d17;
+  border: 1px solid rgba(36, 29, 23, 0.14);
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.45);
+  font:
+    600 12.5px/1.35 Manrope,
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity 0.12s,
+    transform 0.12s;
+}
+.tip.on {
+  opacity: 1;
+  transform: none;
+}
+.tip[hidden] {
+  display: none;
+}
+.tip b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.tip span {
+  display: block;
+  color: #5d5249;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    transition: none;
+    transform: none;
+  }
+}

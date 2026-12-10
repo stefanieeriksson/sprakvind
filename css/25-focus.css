@@ -1,7 +1,23 @@
 /* 25-focus.css: Focus mode (Settings): during a round, no side pane, and the header keeps only Språkvind and the settings button (class "focus" on <html>, js/ui/focus.js). */
-html.focus .top .stats,html.focus .top .tabs,html.focus .top .lchip{display:none}
-html.focus .top .hrow{justify-content:space-between}
-html.focus .main{grid-template-columns:minmax(0,1fr)}
-html.focus .ovw{display:none}
-html.focus #mstats{display:none!important}
-@media(min-width:761px){html.focus .main{padding-left:max(2.5vw,16px)}}
+html.focus .top .stats,
+html.focus .top .tabs,
+html.focus .top .lchip {
+  display: none;
+}
+html.focus .top .hrow {
+  justify-content: space-between;
+}
+html.focus .main {
+  grid-template-columns: minmax(0, 1fr);
+}
+html.focus .ovw {
+  display: none;
+}
+html.focus #mstats {
+  display: none !important;
+}
+@media (min-width: 761px) {
+  html.focus .main {
+    padding-left: max(2.5vw, 16px);
+  }
+}

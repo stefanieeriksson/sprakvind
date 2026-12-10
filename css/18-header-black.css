@@ -1,9 +1,32 @@
 /* 18-header-black.css: The black top menu. */
 /* the top menu: black, so every game's own colours stand out against it */
-.top{--hb:var(--p-hd-bg,#121212);border-bottom:1px solid rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(0,0,0,.25),0 8px 22px -12px rgba(0,0,0,.7)}
-.top .stat{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.top .stat .si{background:rgba(255,255,255,.07)}
-.top .stat small{color:var(--p-hd-sub,#bdb5ad)}
-.top .tabs button{color:var(--p-hd-tab,#d7d0c9)}
-@media (hover:hover) and (pointer:fine){.top .tabs button:hover{background:rgba(255,255,255,.07);color:var(--p-hd-tabon,#fff)}}
-.top .tabs button[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--p-hd-tabon,#fff)}
+.top {
+  --hb: var(--p-hd-bg, #121212);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.25),
+    0 8px 22px -12px rgba(0, 0, 0, 0.7);
+}
+.top .stat {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+.top .stat .si {
+  background: rgba(255, 255, 255, 0.07);
+}
+.top .stat small {
+  color: var(--p-hd-sub, #bdb5ad);
+}
+.top .tabs button {
+  color: var(--p-hd-tab, #d7d0c9);
+}
+@media (hover: hover) and (pointer: fine) {
+  .top .tabs button:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--p-hd-tabon, #fff);
+  }
+}
+.top .tabs button[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--p-hd-tabon, #fff);
+}

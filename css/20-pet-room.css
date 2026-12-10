@@ -2,157 +2,944 @@
 /* Pocket pet, version 3: a cosy night room. Deep navy panel, white cards with dark text, and a warm
    lamp-yellow accent (--pa) for whatever is selected, focused or pressed. The same in light and dark mode;
    the warm colours of the room scene itself stay as they are. */
-.stage[data-look=pet]{--pa:var(--p-pt-pa,#f6c453);--pat:var(--p-pt-pat,#1d1503);--pad:var(--p-pt-pad,#b8871f);--pal:var(--p-pt-pal,#fff4d6);--pnv:var(--p-pt-pnv,#16233f);
- --pb:var(--p-pt-pb,#fff);--pl:var(--p-pt-pl,#d6daea);--pm:var(--p-pt-pm,#c9d0e4);--pk:var(--p-pt-pk,#1f2433);--pkm:var(--p-pt-pkm,#4f566e);--pgold:var(--p-pt-pgold,#946a0c);
- color:var(--p-pt-text,#f7f1e3);background:radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.5px) 0 0/22px 22px,linear-gradient(170deg,var(--p-pt-bg1,#1b2a4a),var(--p-pt-bg2,#14213d) 70%);border-color:var(--p-pt-edge,#0f1a30);color-scheme:dark}
+.stage[data-look='pet'] {
+  --pa: var(--p-pt-pa, #f6c453);
+  --pat: var(--p-pt-pat, #1d1503);
+  --pad: var(--p-pt-pad, #b8871f);
+  --pal: var(--p-pt-pal, #fff4d6);
+  --pnv: var(--p-pt-pnv, #16233f);
+  --pb: var(--p-pt-pb, #fff);
+  --pl: var(--p-pt-pl, #d6daea);
+  --pm: var(--p-pt-pm, #c9d0e4);
+  --pk: var(--p-pt-pk, #1f2433);
+  --pkm: var(--p-pt-pkm, #4f566e);
+  --pgold: var(--p-pt-pgold, #946a0c);
+  color: var(--p-pt-text, #f7f1e3);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1.2px, transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(170deg, var(--p-pt-bg1, #1b2a4a), var(--p-pt-bg2, #14213d) 70%);
+  border-color: var(--p-pt-edge, #0f1a30);
+  color-scheme: dark;
+}
 /* white cards inside the night room: dark text, and the page's own colour words re-pointed at dark ones */
-.stage[data-look=pet] :is(.pkind,.pmsg,.pdress,.pchg,.pdeco,.rstats div,.pname){--pm:var(--pkm);--mute:var(--pkm);--ink:var(--pk);--line:var(--pl);color:var(--pk);color-scheme:light}
-.stage[data-look=pet] .ptop .pt,.stage[data-look=pet] .muted{color:var(--pm)}
-.stage[data-look=pet] .bar{background:light-dark(#e6e2f3,#2f2b42)}.stage[data-look=pet] .bar i{background:var(--pa)}
-.stage[data-look=pet] .seg{background:light-dark(#ebe8f6,#2a2738);box-shadow:inset 0 0 0 1px var(--pl)}
-.stage[data-look=pet] .seg button{color:light-dark(#3b3650,#d9d5ea)}
-.stage[data-look=pet] .seg button[aria-pressed=true]{background:var(--pb);color:var(--pa);box-shadow:0 1px 2px rgba(30,20,80,.14),inset 0 0 0 1.5px var(--pa)}
-.stage[data-look=pet] .seg button[aria-pressed=true] b{color:var(--pa)}
-.stage[data-look=pet] .seg button[aria-pressed=true] span,.stage[data-look=pet] .seg button[aria-pressed=true] small{color:var(--pm)}
-.stage[data-look=pet] .pri{background:var(--pa);border-color:var(--pa);color:var(--pat);box-shadow:0 3px 0 var(--pad)}
-@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pri:hover{filter:brightness(1.06)}}
-.stage[data-look=pet] .rstats div{background:var(--pb)}
-.stage[data-look=pet] .pname{border-color:var(--pl);background:var(--pb)}
-.stage[data-look=pet] :is(button,input,select,textarea):focus-visible{outline-color:var(--pa)}
-.stage[data-look=pet] .pname::placeholder{color:var(--pm);opacity:.75}
-.proom{--rw:light-dark(#fde7d6,#3b2f3d);--rf:light-dark(#e9c9a8,#4a3a3e);--rsky:light-dark(#bfe3f7,#2a3d5c);--rwin:light-dark(#fff,#6a5a66);--rsun:light-dark(#ffd66b,#f2e3a0);
- --rbed:light-dark(#9fb7e8,#4f5f8f);--rf2:light-dark(#dcb894,#3f3236);--rpic:light-dark(#fff6ea,#4a3c48);--rpil:light-dark(#fff,#d9d4e8);--rbowl:light-dark(#e4813b,#c4643b);--rrug:light-dark(#f6b9a8,#6a4552);--rrug2:light-dark(#fff3ee,#8f6574);
- position:relative;flex:none;width:300px;height:268px;border-radius:24px;overflow:hidden;background:var(--rw);box-shadow:0 2px 0 rgba(0,0,0,.06),inset 0 0 0 1px light-dark(rgba(120,70,40,.12),rgba(255,255,255,.06))}
-.proom.big{width:340px;height:300px}
-.pscene{position:absolute;inset:0;width:100%;height:100%}
-.proom .ppet{position:absolute;left:50%;bottom:34px;width:70%;transform:translateX(-50%)}
-.proom .pcrit{display:block;width:100%;height:auto;overflow:visible}
-.ptag{position:absolute;left:12px;top:10px;display:flex;flex-direction:column;padding:6px 11px;border-radius:12px;background:light-dark(rgba(255,255,255,.85),rgba(30,24,32,.8));line-height:1.15}
-.ptag b{font-size:15px;font-weight:800;max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptag span{font-size:12px;font-weight:700;color:light-dark(#5e5148,#c9bab4)}
-.proom .pmet{position:absolute;left:10px;right:10px;bottom:8px;list-style:none;margin:0;padding:5px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-radius:12px;background:light-dark(rgba(255,255,255,.78),rgba(30,24,32,.78))}
-.proom .pmet li{display:flex;align-items:center;gap:4px;font-size:0}
-.proom .pmet svg{flex:none;width:14px;height:14px;fill:none;stroke:light-dark(#8a5a3a,#e7c9b8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.proom .pmet i{flex:1;display:block;height:6px;border-radius:3px;background:light-dark(#efdccd,#4a3a42);overflow:hidden}
-.proom .pmet b{display:block;height:100%;border-radius:3px;background:var(--pa,#7b6be0);transition:width .6s}
-.proom .pmet li.up b{background:#5fbf6a}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.ppet .pbod{transform-origin:60px 100px}
-.ppet.ok .pbod,.ppet.happy .pbod{animation:pbreath 2.6s ease-in-out infinite}
-.ppet.act .pbod{animation:phop .5s ease-in-out 3}
-.ppet.conf .pbod{animation:ptilt .45s ease-in-out 3}
-.ppet .pact{animation:pfade .5s ease-out}
-@keyframes pbreath{50%{transform:scale(1.03,.97)}}
-@keyframes phop{50%{transform:translateY(-8px)}}
-@keyframes ptilt{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-@keyframes pfade{from{opacity:0;transform:translateY(4px)}}
-.pset{display:flex;gap:26px;align-items:flex-start}
-.pform{flex:1;min-width:0}
-.pmsg{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--pb);box-shadow:inset 0 0 0 1px var(--pl);font-weight:600}
-.pmsg small{font-size:13px;font-weight:700;color:var(--pa)}
-.pdress,.pchg{margin:0 0 6px;border-radius:12px;background:var(--pb);box-shadow:inset 0 0 0 1px var(--pl)}
-.pdress summary,.pchg summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:14px}
-.pdin{padding:2px 12px 10px;display:grid;gap:7px}
-.pdrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center}
-.pdl{font-size:13px;font-weight:700;color:var(--pm)}.pdl .pdn{display:block;font-size:11px;font-weight:600;line-height:1.25;opacity:.85}
-.pdseg{display:flex;flex-wrap:wrap;gap:5px}
-.pdseg button{min-height:32px;margin:0;padding:3px 10px;border-radius:999px;border:1.5px solid var(--pl);background:var(--pb);font-size:13.5px;font-weight:600}
-.pdseg button[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:var(--pat);font-weight:800}
-.pdnone{margin:2px 12px 10px;font-size:14px}
-.linkb{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
-.pchg .pcols{padding:2px 12px 10px}
-.pdeco{margin:0 0 6px;border-radius:12px;background:var(--pb);box-shadow:inset 0 0 0 1px var(--pl)}
-.pdeco summary{cursor:pointer;padding:8px 12px;font-weight:800;font-size:14px}
-.rdin{padding:2px 12px 12px;display:grid;gap:10px}
-.rdin .rnote{margin:0;font-size:13px;color:var(--pm)}
-.rparts{display:flex;flex-wrap:wrap;gap:5px}
-.rparts button{min-height:30px;margin:0;padding:2px 10px;border-radius:999px;border:1.5px solid var(--pl);background:var(--pb);font-size:13px;font-weight:600}
-.rparts button[aria-pressed=true]{background:var(--pa);border-color:var(--pa);color:var(--pat);font-weight:800}
-.rsw{display:flex;flex-wrap:wrap;gap:8px}
-.rsw button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;min-height:0;margin:0;padding:0;border:0;background:none;font-size:11.5px;font-weight:700;color:inherit}
-.rsw .rc{display:block;width:40px;height:40px;border-radius:12px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-.rsw button[aria-pressed=true] .rc{box-shadow:0 0 0 2px var(--pb),0 0 0 4.5px var(--pa)}
-.rsw button.lk .rc{filter:saturate(.75)}
-.rsw .rlk{position:absolute;top:22px;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;padding:1px 5px;border-radius:7px;background:rgba(20,14,12,.78);color:#fff;font-size:10.5px;font-weight:800;line-height:15px}
-.rsw .rlk svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.4}
-.rsw small{font-size:11px;font-weight:700;color:var(--pm);white-space:nowrap}
-.rsets{display:flex;flex-wrap:wrap;gap:6px}
-.rprev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:12px;border:1px dashed var(--line);font-size:13.5px;color:var(--mute)}.rprev.on{border-style:solid;border-color:#e9a23b;background:color-mix(in srgb,#e9a23b 12%,transparent);color:var(--ink)}
-.rprev button{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin:0;padding:4px 12px;border-radius:999px;font-weight:700}.rprev .sw{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none}.rprev .sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.rprev.on .sw{background:#e9a23b}.rprev.on .sw::after{left:14px}
-.rsets button{display:flex;align-items:center;gap:7px;min-height:34px;margin:0;padding:4px 11px 4px 6px;border-radius:11px;border:1.5px solid var(--pl);background:var(--pb);font-size:13px;font-weight:700}
-.rsets .rmini{display:flex;width:30px;height:20px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.rsets .rmini i{flex:1}
-.rsets em{font-style:normal;font-weight:800;color:var(--pa)}
-.ptest{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:light-dark(#fff3c4,#4a3f1e);font-size:13px;font-weight:700}
-.pcols{display:flex;flex-wrap:wrap;gap:6px}
-.pcol{width:30px;height:30px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid var(--pb,#fff);background:var(--pc);box-shadow:0 0 0 1px rgba(0,0,0,.18);cursor:pointer}
-.pcols{gap:8px;margin-bottom:6px}
-.pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pb,#fff),0 0 0 4.5px var(--pa,#5b4bc4)}
-.pmake{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:760px){.pmake{grid-template-columns:minmax(0,1fr)}.pform .go{min-width:0;max-width:100%}
- /* phones: the room sits above the form (side by side left the form 0 px wide), and shrinks to fit */
- .pset{flex-direction:column;align-items:stretch;gap:16px}.pset>.proom,.pset>.proom.big{width:100%;max-width:340px;height:auto;aspect-ratio:340/300;margin:0 auto}}
-.pkinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pkind{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;margin:0;padding:8px 6px 10px;border-radius:16px;border:1.5px solid var(--pl);background:var(--pb);text-align:center;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-@media (hover:hover) and (pointer:fine){.pkind:hover{border-color:var(--pa);transform:translateY(-1px)}}
-.pkind svg{width:88px;height:82px}
-.pkind b{font-size:14px}.pkind small{font-size:11.5px;line-height:1.25;color:var(--pm)}
-.pkind[aria-pressed=true]{border-color:var(--pa);background:var(--pal);box-shadow:0 0 0 1.5px var(--pa)}
-.pmake .pform h4:first-child{margin-top:0}
-.petrow{display:flex;gap:22px;align-items:stretch;height:268px;margin:2px 0 6px}
-.pend{display:flex;gap:26px;align-items:flex-start;margin:6px 0 4px}
-.pgrow{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px}
-.pgv{position:relative;width:220px;height:205px}
-.pgv .pcrit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pgv .old{animation:pout 1.6s ease-in forwards}.pgv .old.wob{animation:pwob 1.4s ease-in-out,pout .4s 1.4s ease-in forwards}
-.pgv .new{opacity:0;animation:pin .6s 1.5s ease-out forwards}
-@keyframes pwob{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
-@keyframes pout{to{opacity:0;transform:scale(.8)}}
-@keyframes pin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.pgrow h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:8px 0 4px}.pgrow p{margin:0 0 14px;max-width:52ch;color:var(--pm)}
-@media (prefers-reduced-motion:reduce){.pgv .old{opacity:0;animation:none}.pgv .new{opacity:1;animation:none}.ppet .pbod,.ppet .pact{animation:none!important}}
+.stage[data-look='pet'] :is(.pkind, .pmsg, .pdress, .pchg, .pdeco, .rstats div, .pname) {
+  --pm: var(--pkm);
+  --mute: var(--pkm);
+  --ink: var(--pk);
+  --line: var(--pl);
+  color: var(--pk);
+  color-scheme: light;
+}
+.stage[data-look='pet'] .ptop .pt,
+.stage[data-look='pet'] .muted {
+  color: var(--pm);
+}
+.stage[data-look='pet'] .bar {
+  background: light-dark(#e6e2f3, #2f2b42);
+}
+.stage[data-look='pet'] .bar i {
+  background: var(--pa);
+}
+.stage[data-look='pet'] .seg {
+  background: light-dark(#ebe8f6, #2a2738);
+  box-shadow: inset 0 0 0 1px var(--pl);
+}
+.stage[data-look='pet'] .seg button {
+  color: light-dark(#3b3650, #d9d5ea);
+}
+.stage[data-look='pet'] .seg button[aria-pressed='true'] {
+  background: var(--pb);
+  color: var(--pa);
+  box-shadow:
+    0 1px 2px rgba(30, 20, 80, 0.14),
+    inset 0 0 0 1.5px var(--pa);
+}
+.stage[data-look='pet'] .seg button[aria-pressed='true'] b {
+  color: var(--pa);
+}
+.stage[data-look='pet'] .seg button[aria-pressed='true'] span,
+.stage[data-look='pet'] .seg button[aria-pressed='true'] small {
+  color: var(--pm);
+}
+.stage[data-look='pet'] .pri {
+  background: var(--pa);
+  border-color: var(--pa);
+  color: var(--pat);
+  box-shadow: 0 3px 0 var(--pad);
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage[data-look='pet'] .pri:hover {
+    filter: brightness(1.06);
+  }
+}
+.stage[data-look='pet'] .rstats div {
+  background: var(--pb);
+}
+.stage[data-look='pet'] .pname {
+  border-color: var(--pl);
+  background: var(--pb);
+}
+.stage[data-look='pet'] :is(button, input, select, textarea):focus-visible {
+  outline-color: var(--pa);
+}
+.stage[data-look='pet'] .pname::placeholder {
+  color: var(--pm);
+  opacity: 0.75;
+}
+.proom {
+  --rw: light-dark(#fde7d6, #3b2f3d);
+  --rf: light-dark(#e9c9a8, #4a3a3e);
+  --rsky: light-dark(#bfe3f7, #2a3d5c);
+  --rwin: light-dark(#fff, #6a5a66);
+  --rsun: light-dark(#ffd66b, #f2e3a0);
+  --rbed: light-dark(#9fb7e8, #4f5f8f);
+  --rf2: light-dark(#dcb894, #3f3236);
+  --rpic: light-dark(#fff6ea, #4a3c48);
+  --rpil: light-dark(#fff, #d9d4e8);
+  --rbowl: light-dark(#e4813b, #c4643b);
+  --rrug: light-dark(#f6b9a8, #6a4552);
+  --rrug2: light-dark(#fff3ee, #8f6574);
+  position: relative;
+  flex: none;
+  width: 300px;
+  height: 268px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--rw);
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px light-dark(rgba(120, 70, 40, 0.12), rgba(255, 255, 255, 0.06));
+}
+.proom.big {
+  width: 340px;
+  height: 300px;
+}
+.pscene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.proom .ppet {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  width: 70%;
+  transform: translateX(-50%);
+}
+.proom .pcrit {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ptag {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: light-dark(rgba(255, 255, 255, 0.85), rgba(30, 24, 32, 0.8));
+  line-height: 1.15;
+}
+.ptag b {
+  font-size: 15px;
+  font-weight: 800;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ptag span {
+  font-size: 12px;
+  font-weight: 700;
+  color: light-dark(#5e5148, #c9bab4);
+}
+.proom .pmet {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 5px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border-radius: 12px;
+  background: light-dark(rgba(255, 255, 255, 0.78), rgba(30, 24, 32, 0.78));
+}
+.proom .pmet li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0;
+}
+.proom .pmet svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: light-dark(#8a5a3a, #e7c9b8);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.proom .pmet i {
+  flex: 1;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: light-dark(#efdccd, #4a3a42);
+  overflow: hidden;
+}
+.proom .pmet b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--pa, #7b6be0);
+  transition: width 0.6s;
+}
+.proom .pmet li.up b {
+  background: #5fbf6a;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.ppet .pbod {
+  transform-origin: 60px 100px;
+}
+.ppet.ok .pbod,
+.ppet.happy .pbod {
+  animation: pbreath 2.6s ease-in-out infinite;
+}
+.ppet.act .pbod {
+  animation: phop 0.5s ease-in-out 3;
+}
+.ppet.conf .pbod {
+  animation: ptilt 0.45s ease-in-out 3;
+}
+.ppet .pact {
+  animation: pfade 0.5s ease-out;
+}
+@keyframes pbreath {
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+@keyframes phop {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes ptilt {
+  25% {
+    transform: rotate(-5deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes pfade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.pset {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+}
+.pform {
+  flex: 1;
+  min-width: 0;
+}
+.pmsg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--pb);
+  box-shadow: inset 0 0 0 1px var(--pl);
+  font-weight: 600;
+}
+.pmsg small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pa);
+}
+.pdress,
+.pchg {
+  margin: 0 0 6px;
+  border-radius: 12px;
+  background: var(--pb);
+  box-shadow: inset 0 0 0 1px var(--pl);
+}
+.pdress summary,
+.pchg summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.pdin {
+  padding: 2px 12px 10px;
+  display: grid;
+  gap: 7px;
+}
+.pdrow {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.pdl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pm);
+}
+.pdl .pdn {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0.85;
+}
+.pdseg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pdseg button {
+  min-height: 32px;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pl);
+  background: var(--pb);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.pdseg button[aria-pressed='true'] {
+  background: var(--pa);
+  border-color: var(--pa);
+  color: var(--pat);
+  font-weight: 800;
+}
+.pdnone {
+  margin: 2px 12px 10px;
+  font-size: 14px;
+}
+.linkb {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pchg .pcols {
+  padding: 2px 12px 10px;
+}
+.pdeco {
+  margin: 0 0 6px;
+  border-radius: 12px;
+  background: var(--pb);
+  box-shadow: inset 0 0 0 1px var(--pl);
+}
+.pdeco summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: 800;
+  font-size: 14px;
+}
+.rdin {
+  padding: 2px 12px 12px;
+  display: grid;
+  gap: 10px;
+}
+.rdin .rnote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--pm);
+}
+.rparts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rparts button {
+  min-height: 30px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--pl);
+  background: var(--pb);
+  font-size: 13px;
+  font-weight: 600;
+}
+.rparts button[aria-pressed='true'] {
+  background: var(--pa);
+  border-color: var(--pa);
+  color: var(--pat);
+  font-weight: 800;
+}
+.rsw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rsw button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 58px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: inherit;
+}
+.rsw .rc {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.rsw button[aria-pressed='true'] .rc {
+  box-shadow:
+    0 0 0 2px var(--pb),
+    0 0 0 4.5px var(--pa);
+}
+.rsw button.lk .rc {
+  filter: saturate(0.75);
+}
+.rsw .rlk {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 7px;
+  background: rgba(20, 14, 12, 0.78);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.rsw .rlk svg {
+  width: 9px;
+  height: 9px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.rsw small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pm);
+  white-space: nowrap;
+}
+.rsets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rprev {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.rprev.on {
+  border-style: solid;
+  border-color: #e9a23b;
+  background: color-mix(in srgb, #e9a23b 12%, transparent);
+  color: var(--ink);
+}
+.rprev button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.rprev .sw {
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+}
+.rprev .sw::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+.rprev.on .sw {
+  background: #e9a23b;
+}
+.rprev.on .sw::after {
+  left: 14px;
+}
+.rsets button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 11px 4px 6px;
+  border-radius: 11px;
+  border: 1.5px solid var(--pl);
+  background: var(--pb);
+  font-size: 13px;
+  font-weight: 700;
+}
+.rsets .rmini {
+  display: flex;
+  width: 30px;
+  height: 20px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+.rsets .rmini i {
+  flex: 1;
+}
+.rsets em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--pa);
+}
+.ptest {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: light-dark(#fff3c4, #4a3f1e);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pcols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pcol {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--pb, #fff);
+  background: var(--pc);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.pcols {
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pcol[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--pb, #fff),
+    0 0 0 4.5px var(--pa, #5b4bc4);
+}
+.pmake {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .pmake {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pform .go {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* phones: the room sits above the form (side by side left the form 0 px wide), and shrinks to fit */
+  .pset {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .pset > .proom,
+  .pset > .proom.big {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 340/300;
+    margin: 0 auto;
+  }
+}
+.pkinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pkind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 6px 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--pl);
+  background: var(--pb);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pkind:hover {
+    border-color: var(--pa);
+    transform: translateY(-1px);
+  }
+}
+.pkind svg {
+  width: 88px;
+  height: 82px;
+}
+.pkind b {
+  font-size: 14px;
+}
+.pkind small {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--pm);
+}
+.pkind[aria-pressed='true'] {
+  border-color: var(--pa);
+  background: var(--pal);
+  box-shadow: 0 0 0 1.5px var(--pa);
+}
+.pmake .pform h4:first-child {
+  margin-top: 0;
+}
+.petrow {
+  display: flex;
+  gap: 22px;
+  align-items: stretch;
+  height: 268px;
+  margin: 2px 0 6px;
+}
+.pend {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  margin: 6px 0 4px;
+}
+.pgrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.pgv {
+  position: relative;
+  width: 220px;
+  height: 205px;
+}
+.pgv .pcrit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pgv .old {
+  animation: pout 1.6s ease-in forwards;
+}
+.pgv .old.wob {
+  animation:
+    pwob 1.4s ease-in-out,
+    pout 0.4s 1.4s ease-in forwards;
+}
+.pgv .new {
+  opacity: 0;
+  animation: pin 0.6s 1.5s ease-out forwards;
+}
+@keyframes pwob {
+  20%,
+  60% {
+    transform: rotate(-8deg);
+  }
+  40%,
+  80% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes pout {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pgrow h3 {
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+.pgrow p {
+  margin: 0 0 14px;
+  max-width: 52ch;
+  color: var(--pm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgv .old {
+    opacity: 0;
+    animation: none;
+  }
+  .pgv .new {
+    opacity: 1;
+    animation: none;
+  }
+  .ppet .pbod,
+  .ppet .pact {
+    animation: none !important;
+  }
+}
 /* the kiosk's items for your pet */
-.slist .srow.owned .sbt button{opacity:.7}
+.slist .srow.owned .sbt button {
+  opacity: 0.7;
+}
 /* "How tricky?" and the fifth meter, Wishes (levels 3 and 4) */
-.proom .pmet.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.pmet.m5{grid-template-columns:1fr 1fr 1fr}
-.plvseg button small{font-size:10.5px;color:var(--mute);font-weight:600}
-.plvseg button:disabled{opacity:.55;cursor:not-allowed}
-.plvseg button:disabled b{font-size:13px}
-.plvh{margin-top:4px}
+.proom .pmet.m5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.pmet.m5 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.plvseg button small {
+  font-size: 10.5px;
+  color: var(--mute);
+  font-weight: 600;
+}
+.plvseg button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.plvseg button:disabled b {
+  font-size: 13px;
+}
+.plvh {
+  margin-top: 4px;
+}
 
 /* ---------- the night room, details ---------- */
-.stage[data-look=pet] .peth p{color:var(--pm)}
-.stage[data-look=pet] .bar{background:rgba(255,255,255,.14)}
-.stage[data-look=pet] .seg{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.stage[data-look=pet] .seg button{color:#f1ece0}
-.stage[data-look=pet] .seg button span,.stage[data-look=pet] .seg button small{color:var(--pm)}
-.stage[data-look=pet] .seg button[aria-pressed=true]{background:var(--pa);color:var(--pat);box-shadow:0 2px 0 var(--pad)}
-.stage[data-look=pet] .seg button[aria-pressed=true] :is(b,span,small){color:var(--pat)}
-.stage[data-look=pet] .hseg{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
-.stage[data-look=pet] .hseg button[aria-pressed=true]{background:var(--pa);color:var(--pat);box-shadow:none}
-.stage[data-look=pet] .hh{color:var(--pm);opacity:1}
-.stage[data-look=pet] .pri{background:var(--pa);border-color:var(--pa);color:var(--pat);box-shadow:0 3px 0 var(--pad)}
-.stage[data-look=pet] .pname{border-color:var(--pl);background:#fff;color:var(--pk)}
-.stage[data-look=pet] .pname::placeholder{color:#6b7088;opacity:1}
-.stage[data-look=pet] :is(button,input,select,textarea,summary):focus-visible{outline:3px solid var(--pa);outline-offset:2px}
-.stage[data-look=pet] .pkind{border-color:transparent}
-@media (hover:hover) and (pointer:fine){.stage[data-look=pet] .pkind:hover{border-color:var(--pa)}}
-.stage[data-look=pet] .pkind[aria-pressed=true]{border-color:var(--pgold);background:var(--pal);box-shadow:0 0 0 3.5px var(--pa)}
-.stage[data-look=pet] .pcol{border-color:var(--pnv);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
-.stage[data-look=pet] .pcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--pnv),0 0 0 4.5px var(--pa)}
-.stage[data-look=pet] :is(.pdress,.pchg,.pdeco) .pcol{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
-.stage[data-look=pet] :is(.pdress,.pchg,.pdeco) .pcol[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pa),0 0 0 5.5px var(--pgold)}
-.stage[data-look=pet] :is(.pdseg,.rparts) button[aria-pressed=true]{background:var(--pa);border-color:var(--pgold);color:var(--pat)}
-.stage[data-look=pet] .rsw button[aria-pressed=true] .rc{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--pa),0 0 0 5.5px var(--pgold)}
-.stage[data-look=pet] .rsets em{color:var(--pgold)}
-.stage[data-look=pet] .pmsg small{color:var(--pgold)}
-.stage[data-look=pet] .ptest{background:#fff3c4;color:#3a2e06}
-.stage[data-look=pet] .plvseg button small{color:var(--pm)}
-.stage[data-look=pet] .plvseg button[aria-pressed=true] small{color:var(--pat)}
-.stage[data-look=pet] .linkb{color:inherit}
-.proom .pmet i{background:light-dark(#e3d8ca,#3a3346)}
-.proom .pmet b{background:var(--pa,#f6c453);box-shadow:inset 0 0 0 1px rgba(150,105,12,.55)}
+.stage[data-look='pet'] .peth p {
+  color: var(--pm);
+}
+.stage[data-look='pet'] .bar {
+  background: rgba(255, 255, 255, 0.14);
+}
+.stage[data-look='pet'] .seg {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.stage[data-look='pet'] .seg button {
+  color: #f1ece0;
+}
+.stage[data-look='pet'] .seg button span,
+.stage[data-look='pet'] .seg button small {
+  color: var(--pm);
+}
+.stage[data-look='pet'] .seg button[aria-pressed='true'] {
+  background: var(--pa);
+  color: var(--pat);
+  box-shadow: 0 2px 0 var(--pad);
+}
+.stage[data-look='pet'] .seg button[aria-pressed='true'] :is(b, span, small) {
+  color: var(--pat);
+}
+.stage[data-look='pet'] .hseg {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+.stage[data-look='pet'] .hseg button[aria-pressed='true'] {
+  background: var(--pa);
+  color: var(--pat);
+  box-shadow: none;
+}
+.stage[data-look='pet'] .hh {
+  color: var(--pm);
+  opacity: 1;
+}
+.stage[data-look='pet'] .pri {
+  background: var(--pa);
+  border-color: var(--pa);
+  color: var(--pat);
+  box-shadow: 0 3px 0 var(--pad);
+}
+.stage[data-look='pet'] .pname {
+  border-color: var(--pl);
+  background: #fff;
+  color: var(--pk);
+}
+.stage[data-look='pet'] .pname::placeholder {
+  color: #6b7088;
+  opacity: 1;
+}
+.stage[data-look='pet'] :is(button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--pa);
+  outline-offset: 2px;
+}
+.stage[data-look='pet'] .pkind {
+  border-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stage[data-look='pet'] .pkind:hover {
+    border-color: var(--pa);
+  }
+}
+.stage[data-look='pet'] .pkind[aria-pressed='true'] {
+  border-color: var(--pgold);
+  background: var(--pal);
+  box-shadow: 0 0 0 3.5px var(--pa);
+}
+.stage[data-look='pet'] .pcol {
+  border-color: var(--pnv);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.stage[data-look='pet'] .pcol[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--pnv),
+    0 0 0 4.5px var(--pa);
+}
+.stage[data-look='pet'] :is(.pdress, .pchg, .pdeco) .pcol {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.stage[data-look='pet'] :is(.pdress, .pchg, .pdeco) .pcol[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4.5px var(--pa),
+    0 0 0 5.5px var(--pgold);
+}
+.stage[data-look='pet'] :is(.pdseg, .rparts) button[aria-pressed='true'] {
+  background: var(--pa);
+  border-color: var(--pgold);
+  color: var(--pat);
+}
+.stage[data-look='pet'] .rsw button[aria-pressed='true'] .rc {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4.5px var(--pa),
+    0 0 0 5.5px var(--pgold);
+}
+.stage[data-look='pet'] .rsets em {
+  color: var(--pgold);
+}
+.stage[data-look='pet'] .pmsg small {
+  color: var(--pgold);
+}
+.stage[data-look='pet'] .ptest {
+  background: #fff3c4;
+  color: #3a2e06;
+}
+.stage[data-look='pet'] .plvseg button small {
+  color: var(--pm);
+}
+.stage[data-look='pet'] .plvseg button[aria-pressed='true'] small {
+  color: var(--pat);
+}
+.stage[data-look='pet'] .linkb {
+  color: inherit;
+}
+.proom .pmet i {
+  background: light-dark(#e3d8ca, #3a3346);
+}
+.proom .pmet b {
+  background: var(--pa, #f6c453);
+  box-shadow: inset 0 0 0 1px rgba(150, 105, 12, 0.55);
+}
 /* the room scene keeps its own cosy colours, following the page's light or dark mode */
-.stage[data-look=pet] .proom,.stage[data-look=pet] .pgv{color-scheme:light dark;color:var(--ink)}
+.stage[data-look='pet'] .proom,
+.stage[data-look='pet'] .pgv {
+  color-scheme: light dark;
+  color: var(--ink);
+}
 /* phones, during a visit: the room, then the speech bubble under it (its tail points up). Last in the file so it wins over .petrow above */
-@media(max-width:760px){.petrow{flex-direction:column;height:auto;gap:14px}.petrow>.proom{width:100%;max-width:300px;height:auto;aspect-ratio:300/268;margin:0 auto}
- .petrow .pbub{flex:none;padding:14px 16px}.petrow .pbub::before{left:50%;top:-12px;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:light-dark(#fff,#2d2748)}}
+@media (max-width: 760px) {
+  .petrow {
+    flex-direction: column;
+    height: auto;
+    gap: 14px;
+  }
+  .petrow > .proom {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    aspect-ratio: 300/268;
+    margin: 0 auto;
+  }
+  .petrow .pbub {
+    flex: none;
+    padding: 14px 16px;
+  }
+  .petrow .pbub::before {
+    left: 50%;
+    top: -12px;
+    margin-left: -12px;
+    border: 12px solid transparent;
+    border-top: 0;
+    border-bottom-color: light-dark(#fff, #2d2748);
+  }
+}

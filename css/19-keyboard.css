@@ -1,16 +1,122 @@
 /* 19-keyboard.css: Key badges and the legend; topic grids. */
 /* keyboard shortcuts: small key badges on what the keys press, and a one-line legend under the game */
-kbd.kb{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:9px;border-radius:5px;font:700 11.5px/1 Manrope,system-ui,sans-serif;letter-spacing:0;color:inherit;background:rgba(127,127,127,.12);box-shadow:inset 0 0 0 1px currentColor;opacity:.7;vertical-align:1px;pointer-events:none}
-button.pri kbd.kb,.deal kbd.kb,.launch kbd.kb{background:rgba(255,255,255,.16);opacity:.85}
-.opts.tiles .tile kbd.kt{position:absolute;left:11px;bottom:10px;margin:0;color:#fff;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);opacity:.95}
-.bchip{position:relative}
-.bchip kbd.kc{position:absolute;top:-3px;right:50%;transform:translateX(30px);margin:0;color:#fff;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);opacity:1}
-.spk[data-k]{position:relative;overflow:visible}
-.spk[data-k]::after{content:attr(data-k);position:absolute;right:-6px;bottom:-6px;min-width:15px;height:15px;padding:0 3px;border-radius:4px;font:800 9.5px/15px Manrope,system-ui,sans-serif;text-align:center;background:var(--ink);color:var(--bg);pointer-events:none}
-.keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:12px 4px 0;font-size:13px;color:var(--mute)}
-html.kh-off kbd.kb,html.kh-off #keys{display:none!important}html.kh-off .spk[data-k]::after{display:none}
-.keys .kl{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
-.keys kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-right:3px;border-radius:5px;font:700 11.5px/1 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--line)}
+kbd.kb {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  margin-left: 9px;
+  border-radius: 5px;
+  font:
+    700 11.5px/1 Manrope,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+  color: inherit;
+  background: rgba(127, 127, 127, 0.12);
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.7;
+  vertical-align: 1px;
+  pointer-events: none;
+}
+button.pri kbd.kb,
+.deal kbd.kb,
+.launch kbd.kb {
+  background: rgba(255, 255, 255, 0.16);
+  opacity: 0.85;
+}
+.opts.tiles .tile kbd.kt {
+  position: absolute;
+  left: 11px;
+  bottom: 10px;
+  margin: 0;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  opacity: 0.95;
+}
+.bchip {
+  position: relative;
+}
+.bchip kbd.kc {
+  position: absolute;
+  top: -3px;
+  right: 50%;
+  transform: translateX(30px);
+  margin: 0;
+  color: #fff;
+  background: #1b1b1b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  opacity: 1;
+}
+.spk[data-k] {
+  position: relative;
+  overflow: visible;
+}
+.spk[data-k]::after {
+  content: attr(data-k);
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font:
+    800 9.5px/15px Manrope,
+    system-ui,
+    sans-serif;
+  text-align: center;
+  background: var(--ink);
+  color: var(--bg);
+  pointer-events: none;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 12px 4px 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+html.kh-off kbd.kb,
+html.kh-off #keys {
+  display: none !important;
+}
+html.kh-off .spk[data-k]::after {
+  display: none;
+}
+.keys .kl {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+.keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-right: 3px;
+  border-radius: 5px;
+  font:
+    700 11.5px/1 Manrope,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--card);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 1px 0 var(--line);
+}
 /* 14 families + Surprise fill the grids evenly when Smart mix runs across the top */
-.tgrid .tt.smart,.lvgrid .lv.smart{grid-column:1/-1}
-.tgrid .tt.smart{min-height:74px}
+.tgrid .tt.smart,
+.lvgrid .lv.smart {
+  grid-column: 1/-1;
+}
+.tgrid .tt.smart {
+  min-height: 74px;
+}

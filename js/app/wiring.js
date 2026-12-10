@@ -1,35 +1,227 @@
 // app/wiring.js: Wiring at start-up: dialogs, observers, header scrolling, tab clicks, settings switches, reset.
 
 // ---------- start ----------
-stageEl=$('#stage');topEl=$('#top');leaveDlg=$('#leave');
-$('#lvgo').onclick=()=>closeLeave(true);$('#lvstay').onclick=()=>closeLeave(false);
-leaveDlg.addEventListener('cancel',e=>{e.preventDefault();closeLeave(false)});
-{const d=$('#chdlg');$('#cdx').onclick=()=>{if(d.close)d.close();else d.removeAttribute('open')};d.addEventListener('click',e=>{if(e.target===d&&d.close)d.close()})}
-{const d=$('#chpick');d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b)pickCharity(b.dataset.ch)})}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#chbtn'))openChips()});
-{const d=$('#wdlg');$('#wdx').onclick=()=>{if(d.close)d.close();else d.removeAttribute('open')};d.addEventListener('click',e=>{if(e.target===d&&d.close)d.close()})}
-new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',topEl.offsetHeight+'px')).observe(topEl);
-new ResizeObserver(()=>{const h=stageEl.offsetHeight;if(h>(parseFloat(stageEl.style.minHeight)||0))stageEl.style.minHeight=h+'px'}).observe(stageEl);
-{let slim=false,tick=false;const set=on=>{if(on){const h0=topEl.offsetHeight;topEl.classList.add('slim');topEl.style.marginBottom=(h0-topEl.offsetHeight)+'px'}else{topEl.classList.remove('slim');topEl.style.marginBottom=''}};
- addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;
- if(!slim&&y>140){slim=true;set(true)}else if(slim&&y<40){slim=false;set(false)}})},{passive:true});
- addEventListener('resize',()=>{if(slim){set(false);set(true)}})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say)}});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;switchTo(b.dataset.m);toGame()});
-$('#mini').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;if(pickActive())return pickTopic(f);switchTo('col',()=>colStart(f));});
-document.querySelector('.mpick').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(b&&pickActive())setPickMany(b.dataset.pm==='many')});
-{let kh=false;try{kh=localStorage.getItem('palKeyHints')==='on'}catch(e){}
- const setKh=v=>{kh=v;document.documentElement.classList.toggle('kh-off',!kh);const b=$('#khb');b.setAttribute('aria-checked',kh);try{localStorage.setItem('palKeyHints',kh?'on':'off')}catch(e){}};
- setKh(kh);$('#khb').onclick=()=>setKh(!kh)}
-$('#lvlb').onclick=()=>{S.lvlab=S.lvlab==='off'?'on':'off';save();prefSync()};
-$('#focb').onclick=()=>{S.focus=!S.focus;save();prefSync();focusSync()};
-$('#ptmb').onclick=()=>{S.petTest=!S.petTest;if(!S.petTest)petTidy();save();prefSync();palSync();toast(S.petTest?'Test mode: every pet item and room colour is free to try':'Test mode off: only what you bought stays');if((mode==='pet'||mode==='shop'||phoneOff(mode))&&!inProg)start();else tabs()};
-$('#rmjb').onclick=()=>{S.romaji=S.romaji==='on'?'off':'on';save();rmjSync();toast(S.romaji==='on'?'Romaji on everywhere. R hides it for one question.':'Romaji off. R shows it for one question.')};
-{const bs=[...document.querySelectorAll('.asay button')];
- const setAs=v=>{autoSay=v;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.as===v));try{localStorage.setItem('palReadAloud',v)}catch(e){}};
- // saved under a new key: the old 'palAutoSay' was written on every load, so it can't tell a chosen Off from the old default
- try{const v=localStorage.getItem('palReadAloud');if(v==='word'||v==='sentence'||v==='none')autoSay=v}catch(e){}
- setAs(autoSay);bs.forEach(b=>b.onclick=()=>{setAs(b.dataset.as);if(autoSay!=='none'&&curQ&&curQ.dir==='r')say(autoSay==='word'?curQ.es:curQ.x[0])})}
-$('#snd').onclick=()=>{sound=!sound;$('#snd').setAttribute('aria-checked',sound);beep(true)};
-let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset progress'},3000);return}
- mktStop();{const lg=S.lang,cu=S.customs,wel=S.wel,ovc=S.ovc;S=fresh();S.customs=cu||{};S.wel=wel;S.ovc=ovc;S.lang=packOf(lg)?lg:'es';unstash(S.lang)}armed=false;e.target.textContent='Reset progress';inProg=null;parked=null;tabs();paint();start();save();toast('Progress reset')};
+stageEl = $('#stage');
+topEl = $('#top');
+leaveDlg = $('#leave');
+$('#lvgo').onclick = () => closeLeave(true);
+$('#lvstay').onclick = () => closeLeave(false);
+leaveDlg.addEventListener('cancel', e => {
+  e.preventDefault();
+  closeLeave(false);
+});
+{
+  const d = $('#chdlg');
+  $('#cdx').onclick = () => {
+    if (d.close) d.close();
+    else d.removeAttribute('open');
+  };
+  d.addEventListener('click', e => {
+    if (e.target === d && d.close) d.close();
+  });
+}
+{
+  const d = $('#chpick');
+  d.addEventListener('cancel', e => e.preventDefault());
+  d.addEventListener('click', e => {
+    const b = e.target.closest('[data-ch]');
+    if (b) pickCharity(b.dataset.ch);
+  });
+}
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('#chbtn')) openChips();
+});
+{
+  const d = $('#wdlg');
+  $('#wdx').onclick = () => {
+    if (d.close) d.close();
+    else d.removeAttribute('open');
+  };
+  d.addEventListener('click', e => {
+    if (e.target === d && d.close) d.close();
+  });
+}
+new ResizeObserver(() =>
+  document.documentElement.style.setProperty('--hh', topEl.offsetHeight + 'px')
+).observe(topEl);
+new ResizeObserver(() => {
+  const h = stageEl.offsetHeight;
+  if (h > (parseFloat(stageEl.style.minHeight) || 0)) stageEl.style.minHeight = h + 'px';
+}).observe(stageEl);
+{
+  let slim = false,
+    tick = false;
+  const set = on => {
+    if (on) {
+      const h0 = topEl.offsetHeight;
+      topEl.classList.add('slim');
+      topEl.style.marginBottom = h0 - topEl.offsetHeight + 'px';
+    } else {
+      topEl.classList.remove('slim');
+      topEl.style.marginBottom = '';
+    }
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => {
+        tick = false;
+        const y = scrollY;
+        if (!slim && y > 140) {
+          slim = true;
+          set(true);
+        } else if (slim && y < 40) {
+          slim = false;
+          set(false);
+        }
+      });
+    },
+    { passive: true }
+  );
+  addEventListener('resize', () => {
+    if (slim) {
+      set(false);
+      set(true);
+    }
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]');
+  if (b) {
+    e.preventDefault();
+    say(b.dataset.say);
+  }
+});
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]');
+  if (!b) return;
+  switchTo(b.dataset.m);
+  toGame();
+});
+$('#mini').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]');
+  if (!b) return;
+  const f = b.dataset.f;
+  if (pickActive()) return pickTopic(f);
+  switchTo('col', () => colStart(f));
+});
+document.querySelector('.mpick').addEventListener('click', e => {
+  const b = e.target.closest('[data-pm]');
+  if (b && pickActive()) setPickMany(b.dataset.pm === 'many');
+});
+{
+  let kh = false;
+  try {
+    kh = localStorage.getItem('palKeyHints') === 'on';
+  } catch (e) {}
+  const setKh = v => {
+    kh = v;
+    document.documentElement.classList.toggle('kh-off', !kh);
+    const b = $('#khb');
+    b.setAttribute('aria-checked', kh);
+    try {
+      localStorage.setItem('palKeyHints', kh ? 'on' : 'off');
+    } catch (e) {}
+  };
+  setKh(kh);
+  $('#khb').onclick = () => setKh(!kh);
+}
+$('#lvlb').onclick = () => {
+  S.lvlab = S.lvlab === 'off' ? 'on' : 'off';
+  save();
+  prefSync();
+};
+$('#focb').onclick = () => {
+  S.focus = !S.focus;
+  save();
+  prefSync();
+  focusSync();
+};
+$('#ptmb').onclick = () => {
+  S.petTest = !S.petTest;
+  if (!S.petTest) petTidy();
+  save();
+  prefSync();
+  palSync();
+  toast(
+    S.petTest
+      ? 'Test mode: every pet item and room colour is free to try'
+      : 'Test mode off: only what you bought stays'
+  );
+  if ((mode === 'pet' || mode === 'shop' || phoneOff(mode)) && !inProg) start();
+  else tabs();
+};
+$('#rmjb').onclick = () => {
+  S.romaji = S.romaji === 'on' ? 'off' : 'on';
+  save();
+  rmjSync();
+  toast(
+    S.romaji === 'on'
+      ? 'Romaji on everywhere. R hides it for one question.'
+      : 'Romaji off. R shows it for one question.'
+  );
+};
+{
+  const bs = [...document.querySelectorAll('.asay button')];
+  const setAs = v => {
+    autoSay = v;
+    bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.as === v));
+    try {
+      localStorage.setItem('palReadAloud', v);
+    } catch (e) {}
+  };
+  // saved under a new key: the old 'palAutoSay' was written on every load, so it can't tell a chosen Off from the old default
+  try {
+    const v = localStorage.getItem('palReadAloud');
+    if (v === 'word' || v === 'sentence' || v === 'none') autoSay = v;
+  } catch (e) {}
+  setAs(autoSay);
+  bs.forEach(
+    b =>
+      (b.onclick = () => {
+        setAs(b.dataset.as);
+        if (autoSay !== 'none' && curQ && curQ.dir === 'r') say(autoSay === 'word' ? curQ.es : curQ.x[0]);
+      })
+  );
+}
+$('#snd').onclick = () => {
+  sound = !sound;
+  $('#snd').setAttribute('aria-checked', sound);
+  beep(true);
+};
+let armed = false;
+$('#reset').onclick = e => {
+  if (!armed) {
+    armed = true;
+    e.target.textContent = 'Click again to reset';
+    setTimeout(() => {
+      armed = false;
+      e.target.textContent = 'Reset progress';
+    }, 3000);
+    return;
+  }
+  mktStop();
+  {
+    const lg = S.lang,
+      cu = S.customs,
+      wel = S.wel,
+      ovc = S.ovc;
+    S = fresh();
+    S.customs = cu || {};
+    S.wel = wel;
+    S.ovc = ovc;
+    S.lang = packOf(lg) ? lg : 'es';
+    unstash(S.lang);
+  }
+  armed = false;
+  e.target.textContent = 'Reset progress';
+  inProg = null;
+  parked = null;
+  tabs();
+  paint();
+  start();
+  save();
+  toast('Progress reset');
+};
