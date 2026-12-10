@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # pinned: Playwright's --with-deps knows the package names of this Ubuntu (it failed on ubuntu-latest)
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
