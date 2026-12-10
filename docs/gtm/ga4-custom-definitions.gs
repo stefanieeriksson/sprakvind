@@ -28,13 +28,13 @@ const DIMENSIONS = [
 const METRICS = [
   ['questions_answered', 'Questions answered', 'STANDARD'],
   ['percent_correct', 'Percent correct', 'STANDARD'],
-  ['chips_earned_own', 'Chips earned (own)', 'STANDARD'],
-  ['chips_earned_charity', 'Chips earned (charity)', 'STANDARD'],
+  ['chips_earned_own', 'Chips earned own', 'STANDARD'],
+  ['chips_earned_charity', 'Chips earned charity', 'STANDARD'],
   ['chips_won_today', 'Chips won today', 'STANDARD'],
   ['replay_added', 'Words added to replay', 'STANDARD'],
   ['replay_words', 'Replay words', 'STANDARD'],
   ['duration_seconds', 'Duration', 'SECONDS'],
-  ['cost', 'Cost (chips)', 'STANDARD'],
+  ['cost', 'Cost in chips', 'STANDARD'],
   ['chips_before', 'Chips before purchase', 'STANDARD'],
   ['score', 'Score', 'STANDARD']
 ];
