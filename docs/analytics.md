@@ -91,3 +91,13 @@ Admin → Custom definitions:
 
 `line` can stay unregistered (it is visible in DebugView and BigQuery). Mark `game_completed` as a key event if you
 want it as a conversion.
+
+## Import files for GTM (docs/gtm/)
+
+- `sprakvind-game-events.json`: every Data Layer Variable, the "All game events" trigger and the "GA4 – game events" tag.
+- `sprakvind-google-tag.json`: the Google Tag (G-HJMHB4XBBB) on Initialization – All Pages, for page views.
+  Import it only if the container has no Google Tag yet.
+
+Import in GTM: Admin → Import Container → choose the file → existing workspace → **Merge** → **Overwrite conflicting tags,
+triggers and variables**. In GA4 the dataLayer key `game` is sent as the parameter **`activity`** (variable
+"DLV – activity" reads the key `game`); every other parameter has the same name as its key. `transport_type` is not sent.
