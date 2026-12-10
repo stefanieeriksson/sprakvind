@@ -16,7 +16,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | Event | When | Parameters (besides `language`) |
 |---|---|---|
 | `game_setup_view` | A game's start screen is shown | `game` |
-| `game_start` | A round starts (after Start, "Same again", a Market practice set) | round parameters |
+| `game_start` | A round starts (after Start, "Play again", a Market practice set) | round parameters |
 | `word_pack_selected` | With every `game_start` of Study Hall, Casino and Run | `game`, `word_packs` |
 | `game_completed` | The round really finished (its end screen) | round parameters + results |
 | `game_exited` | The player left mid-round and confirmed "Leave this…?" | round parameters + results + `exit_reason` |

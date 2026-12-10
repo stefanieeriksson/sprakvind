@@ -492,8 +492,10 @@ function setup(m) {
   ui.upd(cfg);
   if (pickCfg) pickSync();
 }
+// every end screen: Play again (the same set and settings), the game's own extra (the replay list, the Study Hall's
+// missed cards) when there is one, and Exit (back to this activity's start screen, where a new set is chosen)
 function endBtns(s, extra) {
-  return `<div class="btns endb">${extra || ''}<button class="${extra ? '' : 'pri'}" id="same">Same again</button><button id="newset">New set</button><button id="shop">${esc(UIX.kiosk)}</button></div>`;
+  return `<div class="btns endb"><button class="pri" id="same">Play again</button>${(extra || '').replace(/ class="pri"/g, '')}<button id="endx">Exit</button></div>`;
 }
 function bindEnd(s) {
   $('#same').onclick = () => {
@@ -509,10 +511,9 @@ function bindEnd(s) {
     s2.cfg = s.cfg;
     GO[s.m](s2);
   };
-  $('#newset').onclick = () => {
+  $('#endx').onclick = () => {
     RL = null;
     stageEl.style.minHeight = '';
     setup(s.m);
   };
-  $('#shop').onclick = () => switchTo('shop');
 }

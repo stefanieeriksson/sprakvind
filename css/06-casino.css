@@ -354,7 +354,10 @@
   padding: 14px calc(var(--sp) - 5px);
   border-radius: 0 0 14px 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: light-dark(var(--p-cs-rail-a93, rgba(10, 74, 78, 0.93)), rgba(6, 40, 42, 0.93));
+  background: var(
+    --p-cs-bar-a93,
+    light-dark(var(--p-cs-rail-a93, rgba(10, 74, 78, 0.93)), rgba(6, 40, 42, 0.93))
+  );
 }
 .deal {
   flex: none;
@@ -470,6 +473,12 @@
   border-color: #fbfdfc;
   color: #0b3a3d;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+/* Next after an answer: the same pink as the progress bar */
+.stage[data-look='table'] #nx {
+  background: var(--p-cs-next, var(--mag));
+  border-color: var(--p-cs-next, var(--mag));
+  color: var(--p-cs-nextt, #3a0a22);
 }
 .stage[data-look='table'] .slide {
   box-shadow:

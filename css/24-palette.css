@@ -79,12 +79,18 @@ body[data-m='wit'] .ovw {
 .stage[data-look='garden'] .csum button[aria-pressed='true'] b {
   color: inherit;
 }
-/* the lab: a fold above the status chips; it may be long, so it scrolls on its own */
+/* the lab: a fold above the status chips; it may be long, so it scrolls on its own. Its own colours (lb-* slots),
+   so it stays readable whatever the page and the panel look like */
 .pal {
+  --line: var(--p-lb-line, var(--p-g-line, #eddccd));
+  --card: var(--p-lb-in, var(--p-g-card, #fdf4ea));
+  --ink: var(--p-lb-ink, var(--p-g-ink, #2b1d16));
+  --mute: var(--p-lb-mute, var(--p-g-mute, #75604f));
   margin: 2px 0 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--bg);
+  background: var(--p-lb-bg, var(--bg));
+  color: var(--ink);
 }
 .pal > summary {
   display: flex;

@@ -60,13 +60,15 @@ js/
     header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
                         which keeps the header on one row (icon-only tabs, then compact metrics).
     tooltip.js          The quick tooltip for anything with data-tip / data-tipd (tabs, metrics, garden fold).
-    answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question).
+    answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question);
+                        fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
+                        (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
     art.js              Drawn plants, creatures, people (seeded by the word).
     sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
                         and Run it is the pack picker (One · Many).
     toast.js            The small pop-up message.
     palette.js          The Colour lab (test mode, laptops): named colour slots (PALS), presets (PPRE), saved palettes in
-                        localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot> in light mode only.
+                        localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot>.
     settings.js         The settings drawer: language picker, language files, switches,
                         and "Move your progress" (download / load a progress file, format palabritas-progress/1).
     welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
@@ -227,7 +229,8 @@ Original values, is `PALS` in js/ui/palette.js. To make a palette exported from 
 slot's fallback colour in css/ with the exported value (and its Original in `PALS`), then check with tests/screens.py.
 Keep the old look viewable as a preset in `PPRE` (as "Original v1" was kept when Original v2, Dec 2026, baked in
 WIP's Garden and Kiosk), and give the other presets the old values of the baked slots they didn't set, so they keep
-their look. A fallback outside `light-dark()` also changes dark mode: wrap it as `light-dark(var(--p-x,<new>),<dark>)`.
+their look. The game has one look (light) in both OS modes (`color-scheme: light` in 01-base.css), so `light-dark()` always
+takes its first value; new colours need no dark value.
 Slots ending in a suffix like `-a045` are see-through copies the lab works out (rgba with that alpha). A new slot: add
 it to `PALS` (and Swedish labels to strings-sv.js) and use `var(--p-<id>,<colour>)` where the colour is.
 Per activity, `body[data-m=<mode>]` (set in tabs(), ui/header.js) carries the page and pack-panel colours (24-palette.css).

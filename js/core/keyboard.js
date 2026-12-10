@@ -17,6 +17,7 @@ function keyEnter() {
     go.click();
     return true;
   }
+  if (stageEl.classList.contains('fbwait')) return true; // the result shows once the animation is done
   const na = kbtns('.act .nx .na > button');
   if (na.length) {
     if (mode === 'cards' && na.length === 2) return true;

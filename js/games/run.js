@@ -464,7 +464,7 @@ function scEnter() {
     }
   });
 }
-function scRight(gain, pow) {
+function scRight(gain, pow, then) {
   const sc = scState();
   if (!sc) return;
   const D = STOP + 48,
@@ -492,10 +492,11 @@ function scRight(gain, pow) {
         sc.coin = false;
         scFloat('+' + gain, pow);
       }
+      then && then();
     }
   });
 }
-function scWrong(shield, dead) {
+function scWrong(shield, dead, then) {
   const sc = scState();
   if (!sc) return;
   scPlay({
@@ -518,6 +519,7 @@ function scWrong(shield, dead) {
           sc.dz = !shield;
           sc.down = !!dead;
           sc.f = dead ? 'h' : shield ? 'i' : 'h';
+          then && then();
         }
       })
   });
@@ -574,8 +576,9 @@ function runNext() {
     } else record(s.q[s.i], ok);
     scored(s, ok);
     runPanel();
-    if (ok) scRight(gain, gotPow);
-    else scWrong(shieldUsed, run.lives <= 0);
+    fbHold(); // the result and Next show once the runner has landed
+    if (ok) scRight(gain, gotPow, fbRelease);
+    else scWrong(shieldUsed, run.lives <= 0, fbRelease);
     {
       const px = $('#rtrack .pxt');
       if (px) px.outerHTML = pxTrack();

@@ -910,10 +910,10 @@
   background: var(--pa, #f6c453);
   box-shadow: inset 0 0 0 1px rgba(150, 105, 12, 0.55);
 }
-/* the room scene keeps its own cosy colours, following the page's light or dark mode */
+/* the room scene keeps its own cosy colours, in the page's (light) colours */
 .stage[data-look='pet'] .proom,
 .stage[data-look='pet'] .pgv {
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--ink);
 }
 /* phones, during a visit: the room, then the speech bubble under it (its tail points up). Last in the file so it wins over .petrow above */
