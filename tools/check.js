@@ -2,7 +2,7 @@
 //   node tools/check.js            (the repo folder)
 //   node tools/check.js <folder>   (another copy of the site)
 // Each language is a folder (languages/<code>/language.json + packs/<id>.json), put together as js/boot.js does.
-// Prints "<code> ok" per language, or the list of problems. No dependencies.
+// Prints "<code> ok" per language, or the list of problems. Also keeps languages/meta.json up to date. No dependencies.
 const fs = require('fs'),
   path = require('path');
 const dir = process.argv[2] || path.join(__dirname, '..');
@@ -77,5 +77,32 @@ for (const c of codes) {
   const E = layout[c].concat(checkPack(BUILTIN[c]));
   if (E.length) bad++;
   console.log(c, E.length ? E : 'ok');
+}
+// languages/meta.json: what the game loads at start-up about EVERY language (its meta and word count), so only
+// the active language's files are fetched (js/boot.js). It is made from the folders above. When it is out of
+// date this check rewrites it (commit the change); in CI (env CI set) it fails instead.
+{
+  const want = {};
+  for (const c of codes) {
+    let n = 0;
+    for (const ws of Object.values(BUILTIN[c].words || {})) n += (ws || []).length;
+    want[c] = { meta: BUILTIN[c].meta || { code: c, name: c }, words: n };
+  }
+  const txt = JSON.stringify(want, null, 1) + '\n';
+  let have = '';
+  try {
+    have = read('languages/meta.json');
+  } catch (e) {}
+  if (have !== txt) {
+    if (process.env.CI) {
+      bad++;
+      console.log('meta.json', [
+        'languages/meta.json is out of date: run node tools/check.js locally and commit it.'
+      ]);
+    } else {
+      fs.writeFileSync(path.join(dir, 'languages/meta.json'), txt);
+      console.log('meta.json', 'updated (commit languages/meta.json)');
+    }
+  } else console.log('meta.json', 'ok');
 }
 process.exit(bad ? 1 : 0);

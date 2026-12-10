@@ -30,7 +30,7 @@ Nature & weather, Travel & transport, Time & calendar, Countries.
 
 ## What's in this repo
 
-Plain files, no build step. **[ARCHITECTURE.md](ARCHITECTURE.md) is the map**: one line
+Plain files, no build step while working (the web copy gets a small one on Netlify: `tools/build-dist.js`). **[ARCHITECTURE.md](ARCHITECTURE.md) is the map**: one line
 per file, how the page loads, and recipes for common changes.
 
 | Path | What |

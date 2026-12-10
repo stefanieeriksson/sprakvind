@@ -2,7 +2,8 @@
 
 A one-page map. If you are about to change something, find it here first.
 
-Plain files, no build step, no framework. The page loads the language files, then
+Plain files, no framework, and no build step to run while working (the web copy gets one small build step on
+Netlify: tools/build-dist.js, see "The web copy build"). The page loads the language files, then
 37 small scripts in a fixed order. Every script's top-level names are shared, so a
 function in one file can call a function in another.
 
@@ -13,6 +14,8 @@ index.html              The page shell: header, the game box (#stage), dialogs, 
                         Links the 25 style files and loads js/boot.js. No game code in here.
 languages/
   index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja","en"].
+  meta.json             Every language's meta + word count, loaded at start-up for the language pickers.
+                        MADE by tools/check.js (it rewrites it when it is out of date; commit the change).
   <code>/language.json  One per language: meta, ui, shops, pet and witness lines, colours, sizes…; "packs" lists the
                         word pack ids in display order. THE SOURCE.
   <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
@@ -84,7 +87,9 @@ docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
-  check.js              Validates every language (folder layout + the game's own checkPack). `node tools/check.js`
+  check.js              Validates every language (folder layout + the game's own checkPack) and keeps
+                        languages/meta.json up to date. `node tools/check.js`
+  build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
   smoke.py              Plays every game in every language in a headless browser. Run before merging to main.
@@ -101,10 +106,16 @@ Every file starts with a one-line comment saying what it holds. To find somethin
 ## How loading works
 
 1. `index.html` loads `js/boot.js`.
-2. boot.js fetches `languages/index.json`, then each `<code>/language.json` and the pack files it lists
-   (`<code>/packs/<id>.json`), all in parallel. It puts each language back together in the one-file shape
-   (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Everything after this
-   step, and language files players load themselves, only ever sees that one-file shape.
+2. boot.js fetches `languages/index.json` and `languages/meta.json` (every language's meta and word count), and
+   then only the language the player last used (Spanish for a new player): its `<code>/language.json` and the
+   pack files it lists (`<code>/packs/<id>.json`), in parallel. It puts that language back together in the
+   one-file shape (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Every other
+   language is a stub there, `{meta, stub: true, words: n}`, until it is picked: `setLang` (ui/settings.js) calls
+   `ensureLang(k)` (core/languages.js), which fetches it through `window.palLoadLang` (boot.js) while the
+   language buttons show `aria-busy`. `langReady(k)` says whether a language is fetched. Code that switches the
+   language must go through `setLang` or `await ensureLang(S.lang)` before `applyLang()` (progress import and
+   the account's saved state do). Everything after this step, and language files players load themselves, only
+   ever sees the one-file shape.
 3. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
    exactly that order.
 4. `app/start.js` runs third from last (then keyboard.js, then analytics.js) and starts the game.
@@ -120,6 +131,22 @@ names live in one shared space, as if the files were one long script. That means
 
 Because the page fetches its own files, opening `index.html` straight from disk does not
 work in most browsers: use `tools/serve.sh`.
+
+## The web copy build (Netlify)
+
+Netlify runs `node tools/build-dist.js dist` (netlify.toml) and publishes dist/. The repo stays as it is; the
+build only changes how the web copy is served:
+
+- Each language becomes one file, `languages/<code>.json`, put together exactly as boot.js does, so the web copy
+  fetches one file per language instead of one per pack. boot.js knows because the build marks its script tag
+  `data-combined="1"`; an un-built copy (tools/serve.sh, the tests) loads the per-pack files.
+- js/, css/ and languages/ go under `v/<version>/` (a hash of their contents) and index.html points there.
+  netlify.toml lets browsers keep `/v/*` for a year (`immutable`); index.html gets Netlify's default (re-checked
+  on every visit). So a repeat visit fetches only index.html, and a new deploy always brings a new version folder:
+  never a stale mix. A file of an old version that's gone is a real 404 (a player who keeps an old page open past
+  a deploy sees "could not be loaded… reload the page" when picking another language).
+- boot.js finds the folder from its own address (`BASE`), so nothing else needs to know the version.
+- CI builds dist/ and runs `python3 tests/smoke.py --quick --dir dist` on it. Try it locally the same way.
 
 ## How data flows
 

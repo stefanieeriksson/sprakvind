@@ -68,7 +68,8 @@ Claude to revert the change on `main` and then deploy again.
 ## The public web copy (Netlify)
 
 `sprakvind.netlify.app` is a second home for the game, built by Netlify from
-`main`. **Stefanie deploys it herself, by hand, from Netlify** (each production
+`main` (Netlify runs `node tools/build-dist.js`: one file per language and long-cached versioned files; see
+ARCHITECTURE.md → The web copy build). **Stefanie deploys it herself, by hand, from Netlify** (each production
 deploy costs credits). Claude never deploys it: every commit to `main` carries
 `[skip netlify]`, and when a change is worth putting on the web copy Claude says
 it is ready to deploy. `[skip netlify]` stays in every commit message for as long as

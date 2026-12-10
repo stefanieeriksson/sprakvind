@@ -44,6 +44,9 @@ if (!S.wel) openWelcome(true);
       if (welAuto && S.wel) closeWelcome();
       if (!inProg && !parked && mode === bootMode) mode = lastMode();
       ovSync();
+      try {
+        await ensureLang(S.lang);
+      } catch (e) {}
       if (S.lang !== was || !PACK || PACK !== packOf(S.lang)) applyLang();
       else langUI();
       tabs();

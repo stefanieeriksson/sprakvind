@@ -8,7 +8,8 @@ Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese. The repo is the source of truth; players use the web copy (sprakvind.netlify.app), which the owner
 deploys herself from `main`. Plain files,
-no build step: `index.html` (shell), `js/` (37 classic scripts loaded in order
+no build step while working (Netlify runs tools/build-dist.js for the web copy: one file per language, long-cached
+versioned files): `index.html` (shell), `js/` (37 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
@@ -17,7 +18,8 @@ The witness, Garden, El kiosco.
   `c9f206aa-8018-4737-bac6-9954041c867b`) is **no longer updated**: it stays at its last version,
   1796904024-8fd3, unless the owner asks for an update (see "Only when she asks for an artifact update" below).
 - Language data: `languages/<code>/language.json` + `languages/<code>/packs/<id>.json`, listed in
-  `languages/index.json`. These are the source; edit them directly.
+  `languages/index.json`. These are the source; edit them directly. `languages/meta.json` is made by
+  `node tools/check.js` (commit it). Start-up loads only the active language; others load when picked.
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
   No code changes needed; memory hooks are optional.
 - Shop/service data format: `docs/shops-schema.md`.
