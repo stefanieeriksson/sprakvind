@@ -107,23 +107,11 @@ function rlEnd(s) {
   st.innerHTML =
     `<div class="rlend"><div class="rlh"><span class="rltag">${RPLAB}</span><h3>Replay done: ${s.right} of ${s.n} right</h3><p>No chips, scores or word levels changed. ${n ? `${pl(n, 'word')} still on your list.` : 'Your list is empty now.'}</p></div>` +
     `<ul class="rlwl">${(s.rr || []).map(x => `<li class="${x.ok ? 'ok' : 'no'}"><span class="rlm" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><b lang="${LANG.code}">${esc(x.c.es)}</b><small>${esc(x.c.en)}</small>${rlHas(x.c) ? '' : '<em>off the list</em>'}</li>`).join('')}</ul></div>` +
-    `<div class="btns endb">${n ? `<button class="pri" id="rlgo">Replay again (${n})</button>` : ''}<button${n ? '' : ' class="pri"'} id="rldone">Done with this list</button><button id="same">Same again</button><button id="shop">${esc(UIX.kiosk)}</button></div>`;
+    `<div class="btns endb">${n ? `<button class="pri" id="rlgo">Replay again (${n})</button>` : ''}<button${n ? '' : ' class="pri"'} id="endx">Exit</button></div>`;
   rlBindGo();
-  $('#rldone').onclick = () => {
+  $('#endx').onclick = () => {
     RL = null;
     setup(m);
-  };
-  $('#shop').onclick = () => switchTo('shop');
-  $('#same').onclick = () => {
-    const src = s.src;
-    RL = null;
-    if (src.shift) return GO[src.m](shiftSet(src.m, src.q0));
-    const s2 = newSet(src.m, { t: src.t, n: src.endless ? -1 : src.n });
-    s2.st = src.st;
-    s2.sn = src.sn;
-    s2.key = src.key;
-    s2.cfg = src.cfg;
-    GO[src.m](s2);
   };
   toGame();
 }

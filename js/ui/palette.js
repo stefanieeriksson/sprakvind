@@ -1,6 +1,6 @@
-// ui/palette.js: The Colour lab (test mode, laptops): every named colour slot, preset and saved palettes, applied live in light mode.
+// ui/palette.js: The Colour lab (test mode, laptops): every named colour slot, preset and saved palettes, applied live.
 // Each slot is a CSS variable --p-<id> used as var(--p-<id>,<original colour>) in css/, so with nothing set the page is the original.
-// Palettes are kept in this browser only (localStorage "sprakvind-palettes"), never in S. Only while test mode is on, only in light mode.
+// Palettes are kept in this browser only (localStorage "sprakvind-palettes"), never in S. Only while test mode is on (the game has one look: light, in both OS modes).
 
 // [area, id, label, Original colour, follows slot (shown until changed), {suffix: alpha} for see-through copies]
 const PALS = [
@@ -432,10 +432,6 @@ const palEff = (id, v) => {
   return v[id] || (s.i ? palEff(s.i, v) : s.d);
 };
 const palOn = () => !!(S && S.petTest) && !PHONE.matches;
-function palLight() {
-  const t = document.documentElement.dataset.theme;
-  return t === 'light' || (t !== 'dark' && !matchMedia('(prefers-color-scheme: dark)').matches);
-}
 const hexRgb = h => {
   const n = parseInt(h.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
@@ -451,7 +447,7 @@ const palHex = t => {
 // put the palette on the page: one CSS variable per changed slot (and its see-through copies); nothing at all for Original
 function palApply() {
   const st = document.documentElement.style,
-    v = palOn() && palLight() ? palVals() : {};
+    v = palOn() ? palVals() : {};
   for (const s of PALS) {
     const c = v[s.id];
     if (c) st.setProperty('--p-' + s.id, c);
@@ -507,7 +503,7 @@ function palPaint() {
     );
   };
   d.innerHTML =
-    `<summary><span>Colour lab</span><small>test mode · light mode only</small></summary><div class="palin">` +
+    `<summary><span>Colour lab</span><small>test mode</small></summary><div class="palin">` +
     `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original v2')}${Object.entries(
       PPRE
     )
@@ -739,12 +735,7 @@ document.addEventListener(
   },
   true
 );
-// light/dark can change underneath: the palette follows
+// a window that becomes phone-sized (or stops being one) adds or removes the lab
 try {
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => palApply());
-  new MutationObserver(() => palApply()).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme']
-  });
   PHONE.addEventListener('change', () => palSync());
 } catch (e) {}

@@ -803,6 +803,47 @@ html[lang='sv'] #pw:empty::before {
   }
 }
 
+/* the result card and Next wait for the game's own animation (fbHold / fbRelease in ui/answers.js) */
+.stage.fbwait .fb .cur,
+.stage.fbwait .act .na,
+.stage.fbwait .nxover,
+.stage.fbwait .fbo {
+  visibility: hidden;
+}
+/* laptops and tablets: in Run and the Casino the result card and its buttons sit over the right of the scene / table
+   (fbOverlay in ui/answers.js), hidden until the answer is in; narrow tablets: the full width */
+@media (min-width: 761px) {
+  .stage > .fbo {
+    position: absolute;
+    right: var(--sp);
+    z-index: 7;
+    width: clamp(340px, 42%, 540px);
+    display: grid;
+    gap: 10px;
+  }
+  .stage > .fbo:not(:has(.fb[data-done])) {
+    visibility: hidden;
+  }
+  .fbo .fb {
+    margin: 0;
+  }
+  .fbo .fb > .hid {
+    display: none;
+  }
+  .fbo .fb .res {
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+  }
+  .fbo .act {
+    margin: 0;
+    min-height: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .stage > .fbo {
+    left: var(--sp);
+    width: auto;
+  }
+}
 /* phones: on the Casino and Run set-up screens the start button sticks to the bottom of the screen, like the Study Hall's bar */
 /* the start bar of the Casino and Run: stuck to the bottom like the Study Hall's (.pfoot), each in its own colours */
 .gofoot {

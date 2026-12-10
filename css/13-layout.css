@@ -494,16 +494,6 @@ html[lang='sv'] .rx .yo::before {
   background: hsl(var(--h) 70% 92%);
   color: hsl(var(--h) 55% 32%);
 }
-:root[data-theme='dark'] .mic {
-  background: hsl(var(--h) 30% 22%);
-  color: hsl(var(--h) 70% 78%);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .mic {
-    background: hsl(var(--h) 30% 22%);
-    color: hsl(var(--h) 70% 78%);
-  }
-}
 .mn {
   grid-area: nm;
   line-height: 1.2;

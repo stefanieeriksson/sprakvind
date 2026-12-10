@@ -5,7 +5,7 @@
    COLOUR and TYPE: terracotta dominant, warm white, saffron and olive support; Lilita One for names, Manrope for everything else.
    LAYOUT: sticky header with metrics and the games; the garden overview left, the game right (laptop first). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light; /* one look: the light colours, whatever the device's light/dark setting */
   --bg: light-dark(var(--p-g-bg, #fffaf3), #1a1310);
   --ink: light-dark(var(--p-g-ink, #2b1d16), #f5ebe3);
   --mute: light-dark(var(--p-g-mute, #75604f), #b9a594);
@@ -23,9 +23,6 @@
 }
 :root[data-theme='light'] {
   color-scheme: light;
-}
-:root[data-theme='dark'] {
-  color-scheme: dark;
 }
 * {
   box-sizing: border-box;

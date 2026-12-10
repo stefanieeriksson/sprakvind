@@ -173,6 +173,12 @@ function potWin(stake) {
   }
   setTimeout(go, 1150);
 }
+// how long the pot's chips take to fly (potWin / potLose), so the result card waits for them
+function potT(ok, win) {
+  if (RM()) return 0;
+  const n = (($('#pot') && $('#pot').querySelectorAll('.pch').length) || 0) + (ok ? win || 0 : 0);
+  return ok ? 1800 + 35 * n : 900 + 25 * n;
+}
 function potLose() {
   const pot = $('#pot');
   if (!pot) return;
@@ -245,6 +251,7 @@ function betNext() {
         s.rr.push({ c: base, ok });
         beep(ok);
         scored(s, ok);
+        fbHold(potT(ok, WINS[bet] * mult));
         ok ? potWin(WINS[bet] * mult) : potLose();
         fill(
           res(
@@ -283,6 +290,7 @@ function betNext() {
         s.hot = false;
       }
       hotLook(s);
+      fbHold(potT(ok, win));
       ok ? potWin(win) : potLose();
       const chn = charOf(cas().ch),
         hd = ok

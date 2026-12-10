@@ -12,6 +12,7 @@ const noId = h => h.replace(/ id="[^"]*"/g, '');
 const ghost = h => `<span class="ghost" aria-hidden="true" inert>${noId(h)}</span>`;
 function fbSlot(placeholder, before, after) {
   const st = $('#stage');
+  fbRelease();
   let act = st.querySelector('.act');
   if (!act) {
     st.insertAdjacentHTML('beforeend', '<div class="act"><div class="nx"></div></div>');
@@ -23,6 +24,7 @@ function fbSlot(placeholder, before, after) {
     'beforeend',
     `<div class="fb"><div class="hid" aria-hidden="true">${noId(placeholder)}</div><div class="cur"></div></div>`
   );
+  fbOverlay();
 }
 function fill(html, btns) {
   const st = $('#stage'),
@@ -37,6 +39,46 @@ function fill(html, btns) {
     if (na2) na2.innerHTML = btns || '';
   }
   nxOver();
+  fbOverlay();
+}
+// the result card and Next wait until the game's own animation has finished (Run's runner, the Casino's chips),
+// so they never cover it mid-move. fbHold() before fill(); fbRelease() when the animation is done (or after ms).
+let fbT = 0;
+function fbHold(ms) {
+  const st = $('#stage');
+  clearTimeout(fbT);
+  st.classList.add('fbwait');
+  fbT = setTimeout(fbRelease, ms == null ? 3000 : ms); // never longer than that, whatever happens to the animation
+}
+function fbRelease() {
+  clearTimeout(fbT);
+  const st = $('#stage');
+  if (st && st.classList.contains('fbwait')) {
+    st.classList.remove('fbwait');
+    if (typeof legend === 'function') legend();
+  }
+}
+// laptops and tablets: in Run and the Casino the result card, with Replay list and Next under it, sits over the
+// right of the scene / table (full width on narrow tablets), so nothing below the answer tiles needs scrolling to
+const FBO = { 'run-arc': '.rtrack', table: '.chd + *' };
+function fbOverlay() {
+  if (typeof PHONE === 'undefined' || PHONE.matches) return;
+  const st = $('#stage'),
+    sel = FBO[st.dataset.look];
+  if (!sel) return;
+  const fb = st.querySelector(':scope > .fb'),
+    act = st.querySelector(':scope > .act'),
+    at = st.querySelector(':scope > ' + sel);
+  if (!fb || !at) return;
+  let o = st.querySelector(':scope > .fbo');
+  if (!o) {
+    o = document.createElement('div');
+    o.className = 'fbo';
+    st.appendChild(o);
+  }
+  o.style.top = at.offsetTop + (st.dataset.look === 'run-arc' ? 14 : 0) + 'px';
+  o.append(fb);
+  if (act) o.append(act);
 }
 // phones: in Run and the Casino the Next button sits on top of the middle of the running scene / the betting table, so there's no scrolling
 function nxOver() {

@@ -471,6 +471,12 @@
   color: #0b3a3d;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
 }
+/* Next after an answer: the same pink as the progress bar */
+.stage[data-look='table'] #nx {
+  background: var(--p-cs-next, var(--mag));
+  border-color: var(--p-cs-next, var(--mag));
+  color: var(--p-cs-nextt, #3a0a22);
+}
 .stage[data-look='table'] .slide {
   box-shadow:
     0 0 0 7px #1d1a22,
