@@ -36,12 +36,13 @@ per file, how the page loads, and recipes for common changes.
 | Path | What |
 |---|---|
 | `index.html` | The page shell: header, game box, dialogs. Loads everything else |
-| `languages/*.json` | One file per language: words, shops, pet and witness lines. **Edit these** |
+| `languages/<code>/` | One folder per language: `language.json` (shops, pet and witness lines…) and `packs/<id>.json` (one word pack each). **Edit these** |
 | `js/` | The game's code: `core/` (engine), `games/` (one file per game), `ui/`, `app/` |
 | `css/` | Styles, one file per area, loaded in numbered order |
-| `tools/check.js` | Validates every language file: `node tools/check.js` |
+| `tools/check.js` | Validates every language and pack: `node tools/check.js` (also runs on every PR) |
 | `tools/serve.sh` | Serves the game locally |
 | `tests/smoke.py` | Plays every game in every language in a headless browser |
+| `docs/adding-word-packs.md` | **How to add a word pack or words** (no programming) |
 | `docs/shops-schema.md` | Format of the shop and service content in a language file |
 | `ARCHITECTURE.md` | The map of the code |
 | `WORKFLOW.md` | How we work: when to commit to `main`, when to use a PR |

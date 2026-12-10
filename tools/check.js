@@ -1,30 +1,80 @@
 // tools/check.js: runs the game's own language-file checker (checkPack) on every built-in language.
 //   node tools/check.js            (the repo folder)
 //   node tools/check.js <folder>   (another copy of the site)
+// Each language is a folder (languages/<code>/language.json + packs/<id>.json), put together as js/boot.js does.
 // Prints "<code> ok" per language, or the list of problems. No dependencies.
-const fs = require('fs'), path = require('path');
+const fs = require('fs'),
+  path = require('path');
 const dir = process.argv[2] || path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
 // a piece of a source file: from `start` up to (not including) `end`, or to the end of the file
 const grab = (file, start, end) => {
-  const s = read(file), i = s.indexOf(start);
+  const s = read(file),
+    i = s.indexOf(start);
   if (i < 0) throw new Error(`check.js: "${start}" not found in ${file}`);
   const j = end ? s.indexOf(end, i) : -1;
   return s.slice(i, j < 0 ? undefined : j) + '\n';
 };
 let code = 'const esc=t=>String(t);\n';
-code += grab('js/core/languages.js', 'const LFMT=', '\n') ;
-code += grab('js/ui/flags.js', 'const FLAGS={');
-code += grab('js/core/languages.js', 'function checkPack(p){');
-code += grab('js/games/market-services.js', 'const FDAYS=', '\nconst fLab');
-code += grab('js/games/witness.js', 'const WCOL=', '\nconst wcount=');
+code += grab('js/core/languages.js', 'const LFMT =', '\n');
+code += grab('js/ui/flags.js', 'const FLAGS = {');
+code += grab('js/core/languages.js', 'function checkPack(p) {');
+code += grab('js/games/market-services.js', 'const FDAYS =', '\nconst fLab ');
+code += grab('js/games/witness.js', 'const WCOL =', '\nconst wcount =');
 const codes = JSON.parse(read('languages/index.json'));
 let bad = 0;
 const BUILTIN = {};
-for (const c of codes) BUILTIN[c] = JSON.parse(read(`languages/${c}.json`));
+const layout = {}; // problems with the folder layout itself, per language
+// the same assembly as js/boot.js: languages/<code>/language.json + languages/<code>/packs/<id>.json
+for (const c of codes) {
+  const E = (layout[c] = []);
+  const main = JSON.parse(read(`languages/${c}/language.json`));
+  const ids = Array.isArray(main.packs) ? main.packs : [];
+  if (!ids.length) E.push('language.json: "packs" should list the pack ids in display order.');
+  if (new Set(ids).size !== ids.length) E.push('language.json: a pack id is listed twice in "packs".');
+  const files = fs
+    .readdirSync(path.join(dir, `languages/${c}/packs`))
+    .filter(f => f.endsWith('.json'))
+    .map(f => f.slice(0, -5));
+  for (const f of files)
+    if (!ids.includes(f))
+      E.push(`packs/${f}.json is not listed in "packs" in language.json, so the game ignores it.`);
+  const out = {};
+  for (const [k, v] of Object.entries(main)) {
+    if (k !== 'packs') {
+      out[k] = v;
+      continue;
+    }
+    out.groups = [];
+    out.words = {};
+    for (const id of ids) {
+      if (!files.includes(id)) {
+        E.push(`"packs" lists ${id}, but packs/${id}.json does not exist.`);
+        continue;
+      }
+      let p;
+      try {
+        p = JSON.parse(read(`languages/${c}/packs/${id}.json`));
+      } catch (e) {
+        E.push(`packs/${id}.json is not valid JSON: ${e.message}`);
+        continue;
+      }
+      const { words, ...group } = Object.assign({ id }, p);
+      if (group.id !== id) E.push(`packs/${id}.json has "id": "${group.id}"; it must match its file name.`);
+      // built-in packs are stricter than files players load: every word needs an example pair
+      (words || []).forEach((w, i) => {
+        if (!(w && Array.isArray(w.x) && w.x.length === 2 && w.x[0] && w.x[1]))
+          E.push(`packs/${id}.json, word ${i + 1}: needs "x": [example sentence, its meaning].`);
+      });
+      out.groups.push(group);
+      out.words[group.id] = words || [];
+    }
+  }
+  BUILTIN[c] = out;
+}
 const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN);
 for (const c of codes) {
-  const E = checkPack(BUILTIN[c]);
+  const E = layout[c].concat(checkPack(BUILTIN[c]));
   if (E.length) bad++;
   console.log(c, E.length ? E : 'ok');
 }

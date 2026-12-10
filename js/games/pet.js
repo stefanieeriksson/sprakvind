@@ -4,260 +4,1027 @@
 // One pet for the whole account: a round little creature you pick (kind and colour) and name. It speaks whichever
 // language you practise, grows a day older on each day you visit (egg, hatchling, baby, small, half-grown, grown-up),
 // and its four meters slowly drift down between visits. It never dies: at worst it sulks until you come back.
-const PETM=['food','energy','fun','clean'],PETL={food:'Food',energy:'Energy',fun:'Fun',clean:'Clean'};
-const PETMI={food:'<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/>',energy:'<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>',fun:'<circle cx="12" cy="12" r="7.5"/><path d="M5 10.5q7 3 14 0M12 4.5v15"/>',clean:'<path d="M12 4s-6 6.5-6 10.5a6 6 0 0 0 12 0C18 10.5 12 4 12 4z"/>'};
+const PETM = ['food', 'energy', 'fun', 'clean'],
+  PETL = { food: 'Food', energy: 'Energy', fun: 'Fun', clean: 'Clean' };
+const PETMI = {
+  food: '<path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M9 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4"/>',
+  energy: '<path d="M13 3 6 13h5l-1 8 7-10h-5z"/>',
+  fun: '<circle cx="12" cy="12" r="7.5"/><path d="M5 10.5q7 3 14 0M12 4.5v15"/>',
+  clean: '<path d="M12 4s-6 6.5-6 10.5a6 6 0 0 0 12 0C18 10.5 12 4 12 4z"/>'
+};
 // a 5th meter, Wishes, joins on difficulty levels 3 and 4 (random demands: a story, a photo, a dance…)
-const PETM5=PETM.concat(['wish']);PETL.wish='Wishes';PETMI.wish='<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>';
-let PWISH=false;// show the Wishes meter (set from the chosen difficulty)
-const NEEDM={eat:'food',drink:'food',sleep:'energy',play:'fun',run:'fun',swim:'clean',wash:'clean',read:'fun',listen:'fun'};
-const CLASH=[['play','run','swim'],['swim','drink','wash']];
-const clash=(a,b)=>a===b||CLASH.concat((PACK.pet&&PACK.pet.near)||[]).some(g=>g.includes(a)&&g.includes(b));
+const PETM5 = PETM.concat(['wish']);
+PETL.wish = 'Wishes';
+PETMI.wish = '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>';
+let PWISH = false; // show the Wishes meter (set from the chosen difficulty)
+const NEEDM = {
+  eat: 'food',
+  drink: 'food',
+  sleep: 'energy',
+  play: 'fun',
+  run: 'fun',
+  swim: 'clean',
+  wash: 'clean',
+  read: 'fun',
+  listen: 'fun'
+};
+const CLASH = [
+  ['play', 'run', 'swim'],
+  ['swim', 'drink', 'wash']
+];
+const clash = (a, b) =>
+  a === b || CLASH.concat((PACK.pet && PACK.pet.near) || []).some(g => g.includes(a) && g.includes(b));
 // the four levels of "How tricky?": level 1 = the language file's first care verbs; each verb may say which level it joins
 // ("lv") and which meter it fills ("m"); level 3 opens on day 3 (baby), level 4 on day 7 (small). See docs/pet-schema.md.
-const PLV=[[1,'Easy',0],[2,'Medium',0],[3,'Hard',3],[4,'Expert',7]];
-const vLv=k=>{const v=PACK.pet&&PACK.pet.verbs[k];return v&&v.lv?+v.lv:1};
-const needM=k=>NEEDM[k]||((PACK.pet&&PACK.pet.verbs[k])||{}).m||'';
+const PLV = [
+  [1, 'Easy', 0],
+  [2, 'Medium', 0],
+  [3, 'Hard', 3],
+  [4, 'Expert', 7]
+];
+const vLv = k => {
+  const v = PACK.pet && PACK.pet.verbs[k];
+  return v && v.lv ? +v.lv : 1;
+};
+const needM = k => NEEDM[k] || ((PACK.pet && PACK.pet.verbs[k]) || {}).m || '';
 // what the pet wanted, in the base language: "eat" (English base, from NEEDEN or the verb's meaning without "to"), or the Swedish meaning as it is ("lyssna på musik")
-const needEn=k=>{const m=((PACK.pet&&PACK.pet.verbs[k])||{}).en;if(uiSv())return String(m||k).replace(/[()]/g,'').replace(/\s+/g,' ').trim();return NEEDEN[k]||String(m||k).replace(/^to /,'')};
-const petPool=L=>{const P=PACK.pet;return P?Object.keys(P.verbs).filter(k=>vLv(k)<=L&&needM(k)&&P.lines.some(l=>l.n===k)):[]};
-const petLvHas=L=>{for(let i=2;i<=L;i++)if(!Object.keys((PACK.pet||{}).verbs||{}).some(k=>vLv(k)===i&&PACK.pet.lines.some(l=>l.n===k)))return false;return !!PACK.pet};
-const petLvOpen=(L,p)=>(p.days||0)>=PLV[L-1][2];
-const petLvOk=(L,p)=>petLvHas(L)&&petLvOpen(L,p);
-const petLvFit=(t,p)=>{let L=Math.min(4,Math.max(1,+t||1));while(L>1&&!petLvOk(L,p))L--;return L};
-const RATE={food:14,energy:20,fun:17,clean:24,wish:30};// minutes per point
-const NEEDEN={eat:'eat',drink:'drink',sleep:'sleep',play:'play',run:'run',swim:'swim',wash:'wash',read:'read',listen:'listen to music'};
-const PKINDS=[['kitty','Kitty-ish','pointy ears and a curly tail'],['bear','Bear-ish','round ears'],['bug','Bug-ish','two bobbly antennae'],['goat','Goat-ish','little horns'],['bunny','Bunny-ish','long floppy ears'],['sprout','Sprout','a leaf on top']];
-const PCOLS=[['coral',8],['tangerine',28],['butter',46],['mint',150],['sky',202],['lavender',262],['rose',330],['cocoa',24]];
-const PSTAGES=[[0,'egg','Egg'],[1,'hatch','Hatchling'],[3,'baby','Baby'],[7,'small','Small'],[14,'half','Half-grown'],[30,'adult','Grown-up']];
-const pstage=d=>{let s=PSTAGES[0];for(const x of PSTAGES)if((d||0)>=x[0])s=x;return s};
-const pnext=d=>PSTAGES.find(x=>x[0]>(d||0));
-function petState(){let p=S.pet;if(!p||typeof p!=='object')p=S.pet={name:'',he:0,days:0,lastDay:'',m:{food:72,energy:68,fun:60,clean:80},t:Date.now()};
- p.m=p.m||{};for(const m of PETM5)if(typeof p.m[m]!=='number')p.m[m]=70;p.wear=p.wear&&typeof p.wear==='object'?p.wear:{};
- const now=Date.now(),dt=Math.max(0,now-(p.t||now));if(dt>6e4){for(const m of PETM5)p.m[m]=Math.max(5,p.m[m]-dt/(RATE[m]*6e4));p.t=now}
- return p}
-const petName=()=>{const p=petState();return p.name||'Pixel'};
-const petMood=p=>{const lo=Math.min(...PETM.map(m=>p.m[m])),av=PETM.reduce((s,m)=>s+p.m[m],0)/4;return lo<20?'sulk':av>70?'happy':'ok'};
-const wardrobe=()=>(S.wardrobe&&typeof S.wardrobe==='object')?S.wardrobe:(S.wardrobe={});
+const needEn = k => {
+  const m = ((PACK.pet && PACK.pet.verbs[k]) || {}).en;
+  if (uiSv())
+    return String(m || k)
+      .replace(/[()]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  return NEEDEN[k] || String(m || k).replace(/^to /, '');
+};
+const petPool = L => {
+  const P = PACK.pet;
+  return P ? Object.keys(P.verbs).filter(k => vLv(k) <= L && needM(k) && P.lines.some(l => l.n === k)) : [];
+};
+const petLvHas = L => {
+  for (let i = 2; i <= L; i++)
+    if (
+      !Object.keys((PACK.pet || {}).verbs || {}).some(
+        k => vLv(k) === i && PACK.pet.lines.some(l => l.n === k)
+      )
+    )
+      return false;
+  return !!PACK.pet;
+};
+const petLvOpen = (L, p) => (p.days || 0) >= PLV[L - 1][2];
+const petLvOk = (L, p) => petLvHas(L) && petLvOpen(L, p);
+const petLvFit = (t, p) => {
+  let L = Math.min(4, Math.max(1, +t || 1));
+  while (L > 1 && !petLvOk(L, p)) L--;
+  return L;
+};
+const RATE = { food: 14, energy: 20, fun: 17, clean: 24, wish: 30 }; // minutes per point
+const NEEDEN = {
+  eat: 'eat',
+  drink: 'drink',
+  sleep: 'sleep',
+  play: 'play',
+  run: 'run',
+  swim: 'swim',
+  wash: 'wash',
+  read: 'read',
+  listen: 'listen to music'
+};
+const PKINDS = [
+  ['kitty', 'Kitty-ish', 'pointy ears and a curly tail'],
+  ['bear', 'Bear-ish', 'round ears'],
+  ['bug', 'Bug-ish', 'two bobbly antennae'],
+  ['goat', 'Goat-ish', 'little horns'],
+  ['bunny', 'Bunny-ish', 'long floppy ears'],
+  ['sprout', 'Sprout', 'a leaf on top']
+];
+const PCOLS = [
+  ['coral', 8],
+  ['tangerine', 28],
+  ['butter', 46],
+  ['mint', 150],
+  ['sky', 202],
+  ['lavender', 262],
+  ['rose', 330],
+  ['cocoa', 24]
+];
+const PSTAGES = [
+  [0, 'egg', 'Egg'],
+  [1, 'hatch', 'Hatchling'],
+  [3, 'baby', 'Baby'],
+  [7, 'small', 'Small'],
+  [14, 'half', 'Half-grown'],
+  [30, 'adult', 'Grown-up']
+];
+const pstage = d => {
+  let s = PSTAGES[0];
+  for (const x of PSTAGES) if ((d || 0) >= x[0]) s = x;
+  return s;
+};
+const pnext = d => PSTAGES.find(x => x[0] > (d || 0));
+function petState() {
+  let p = S.pet;
+  if (!p || typeof p !== 'object')
+    p = S.pet = {
+      name: '',
+      he: 0,
+      days: 0,
+      lastDay: '',
+      m: { food: 72, energy: 68, fun: 60, clean: 80 },
+      t: Date.now()
+    };
+  p.m = p.m || {};
+  for (const m of PETM5) if (typeof p.m[m] !== 'number') p.m[m] = 70;
+  p.wear = p.wear && typeof p.wear === 'object' ? p.wear : {};
+  const now = Date.now(),
+    dt = Math.max(0, now - (p.t || now));
+  if (dt > 6e4) {
+    for (const m of PETM5) p.m[m] = Math.max(5, p.m[m] - dt / (RATE[m] * 6e4));
+    p.t = now;
+  }
+  return p;
+}
+const petName = () => {
+  const p = petState();
+  return p.name || 'Pixel';
+};
+const petMood = p => {
+  const lo = Math.min(...PETM.map(m => p.m[m])),
+    av = PETM.reduce((s, m) => s + p.m[m], 0) / 4;
+  return lo < 20 ? 'sulk' : av > 70 ? 'happy' : 'ok';
+};
+const wardrobe = () => (S.wardrobe && typeof S.wardrobe === 'object' ? S.wardrobe : (S.wardrobe = {}));
 // the wardrobe: cosmetic only. Names come from the language file, so dressing your pet is clothing vocabulary too.
-const PITEMS={hat:{slot:'head',p:165,en:'hat'},cap:{slot:'head',p:95,en:'cap'},beanie:{slot:'head',p:115,en:'woolly hat'},crown:{slot:'head',p:260,en:'crown'},bow:{slot:'head',p:45,en:'bow'},
- scarf:{slot:'neck',p:85,en:'scarf'},bandana:{slot:'neck',p:60,en:'bandana'},tie:{slot:'neck',p:140,en:'tie'},glasses:{slot:'eyes',p:75,en:'glasses'},sunglasses:{slot:'eyes',p:215,en:'sunglasses'},socks:{slot:'feet',p:55,en:'socks'}};
-const PSLOTS=[['head','On the head'],['neck','Round the neck'],['eyes','Over the eyes'],['feet','On the feet']];
-const pitemName=k=>{const t=PACK&&PACK.petItems&&PACK.petItems[k];return t?t[0]:PITEMS[k].en};
+const PITEMS = {
+  hat: { slot: 'head', p: 165, en: 'hat' },
+  cap: { slot: 'head', p: 95, en: 'cap' },
+  beanie: { slot: 'head', p: 115, en: 'woolly hat' },
+  crown: { slot: 'head', p: 260, en: 'crown' },
+  bow: { slot: 'head', p: 45, en: 'bow' },
+  scarf: { slot: 'neck', p: 85, en: 'scarf' },
+  bandana: { slot: 'neck', p: 60, en: 'bandana' },
+  tie: { slot: 'neck', p: 140, en: 'tie' },
+  glasses: { slot: 'eyes', p: 75, en: 'glasses' },
+  sunglasses: { slot: 'eyes', p: 215, en: 'sunglasses' },
+  socks: { slot: 'feet', p: 55, en: 'socks' }
+};
+const PSLOTS = [
+  ['head', 'On the head'],
+  ['neck', 'Round the neck'],
+  ['eyes', 'Over the eyes'],
+  ['feet', 'On the feet']
+];
+const pitemName = k => {
+  const t = PACK && PACK.petItems && PACK.petItems[k];
+  return t ? t[0] : PITEMS[k].en;
+};
 // what the item is, in the base language: the language file's second name for it when the base is Swedish, else English
-const pitemMean=k=>{const t=PACK&&PACK.petItems&&PACK.petItems[k];return uiSv()&&t&&t[1]?t[1]:PITEMS[k].en};
-const PITC={hat:'#3b4a8c',cap:'#d7322e',beanie:'#f08a2b',crown:'#f4c430',bow:'#f08cb6',scarf:'#2f9a46',bandana:'#d7322e',tie:'#2f5fd0',glasses:'#2a1d16',sunglasses:'#18181b',socks:'#8a4fc0'};
+const pitemMean = k => {
+  const t = PACK && PACK.petItems && PACK.petItems[k];
+  return uiSv() && t && t[1] ? t[1] : PITEMS[k].en;
+};
+const PITC = {
+  hat: '#3b4a8c',
+  cap: '#d7322e',
+  beanie: '#f08a2b',
+  crown: '#f4c430',
+  bow: '#f08cb6',
+  scarf: '#2f9a46',
+  bandana: '#d7322e',
+  tie: '#2f5fd0',
+  glasses: '#2a1d16',
+  sunglasses: '#18181b',
+  socks: '#8a4fc0'
+};
 // the pet itself: a round creature in our own style, drawn at its stage, with its face, clothes and what it's doing
-function petArt(p,face,act){const kind=p.kind||'kitty',hue=(PCOLS.find(c=>c[0]===p.col)||PCOLS[0])[1],cocoa=p.col==='cocoa',st=pstage(p.days)[1],ink='#2a1d16';
- const body=cocoa?'hsl(24 38% 52%)':`hsl(${hue} 72% 70%)`,dark=cocoa?'hsl(24 40% 34%)':`hsl(${hue} 50% 44%)`,belly=cocoa?'hsl(30 48% 80%)':`hsl(${hue} 85% 90%)`;
- const W=p.wear||{},EGG='M60 30C78 30 85 60 85 72C85 87 74 95 60 95C46 95 35 87 35 72C35 60 42 30 60 30Z';
- let g='';
- if(st==='egg')return g+'<ellipse cx="60" cy="98" rx="24" ry="3.6" fill="rgba(0,0,0,.12)"/>'+`<g class="pegg"><path d="${EGG}" fill="#fbf3e4" stroke="${dark}" stroke-width="1.6"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="${body}"/><ellipse cx="68" cy="76" rx="6" ry="4.5" fill="${body}"/><ellipse cx="55" cy="84" rx="4" ry="3" fill="${body}"/><path d="M46 44c3-6 8-9 13-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
- const S0={hatch:[16,14],baby:[19,17],small:[23,21],half:[27,25],adult:[31,28]}[st],rx=S0[0],ry=S0[1],cy=100-ry-4,top=cy-ry,sc=rx/23;
- g+=`<ellipse cx="60" cy="${st==='hatch'?101:99}" rx="${f1(st==='hatch'?rx+6:rx*.95)}" ry="${f1(st==='hatch'?3.4:2.6+rx*.06)}" fill="rgba(0,0,0,.12)"/>`;
- // ears, antennae, horns, leaf
- let ears='';const E=(s)=>s.replace(/\$x\(([-\d.]+)\)/g,(m,v)=>f1(60+(+v)*sc)).replace(/\$y\(([-\d.]+)\)/g,(m,v)=>f1(top+(+v)*sc));
- if(st!=='hatch'){
-  if(kind==='kitty')ears=E(`<path d="M$x(-15) $y(7)L$x(-19) $y(-12)L$x(-3) $y(2)ZM$x(15) $y(7)L$x(19) $y(-12)L$x(3) $y(2)Z" fill="${body}" stroke="${dark}" stroke-width="1.4"/><path d="M$x(-14) $y(4)L$x(-16) $y(-6)L$x(-7) $y(2)ZM$x(14) $y(4)L$x(16) $y(-6)L$x(7) $y(2)Z" fill="${belly}"/>`);
-  else if(kind==='bear')ears=E(`<circle cx="$x(-15)" cy="$y(4)" r="${f1(7*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4"/><circle cx="$x(15)" cy="$y(4)" r="${f1(7*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4"/><circle cx="$x(-15)" cy="$y(4)" r="${f1(3.6*sc)}" fill="${belly}"/><circle cx="$x(15)" cy="$y(4)" r="${f1(3.6*sc)}" fill="${belly}"/>`);
-  else if(kind==='bug')ears=E(`<path d="M$x(-5) $y(2)Q$x(-9) $y(-9) $x(-14) $y(-15)M$x(5) $y(2)Q$x(9) $y(-9) $x(14) $y(-15)" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="$x(-14)" cy="$y(-15)" r="${f1(3.6*sc)}" fill="${belly}" stroke="${dark}" stroke-width="1.2"/><circle cx="$x(14)" cy="$y(-15)" r="${f1(3.6*sc)}" fill="${belly}" stroke="${dark}" stroke-width="1.2"/>`);
-  else if(kind==='goat')ears=E(`<path d="M$x(-9) $y(4)q-6-10 2-16q-1 8 5 13zM$x(9) $y(4)q6-10-2-16q1 8-5 13z" fill="#f1e3c2" stroke="${dark}" stroke-width="1.2"/><ellipse cx="$x(-21)" cy="$y(12)" rx="${f1(6*sc)}" ry="${f1(3*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.2" transform="rotate(20 $x(-21) $y(12))"/><ellipse cx="$x(21)" cy="$y(12)" rx="${f1(6*sc)}" ry="${f1(3*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.2" transform="rotate(-20 $x(21) $y(12))"/>`);
-  else if(kind==='bunny')ears=E(`<ellipse cx="$x(-8)" cy="$y(-10)" rx="${f1(5*sc)}" ry="${f1(14*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4" transform="rotate(-12 $x(-8) $y(-10))"/><ellipse cx="$x(8)" cy="$y(-10)" rx="${f1(5*sc)}" ry="${f1(14*sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4" transform="rotate(12 $x(8) $y(-10))"/><ellipse cx="$x(-8)" cy="$y(-9)" rx="${f1(2.2*sc)}" ry="${f1(9*sc)}" fill="${belly}" transform="rotate(-12 $x(-8) $y(-9))"/><ellipse cx="$x(8)" cy="$y(-9)" rx="${f1(2.2*sc)}" ry="${f1(9*sc)}" fill="${belly}" transform="rotate(12 $x(8) $y(-9))"/>`);
-  else ears=E(`<path d="M$x(0) $y(2)q-1-7 2-11" stroke="#3d8b3d" stroke-width="2" fill="none"/><path d="M$x(2) $y(-8)c4-6 12-6 15-2c-4 5-11 6-15 2z" fill="#6cc46a" stroke="#3d8b3d" stroke-width="1.2"/><path d="M$x(0) $y(-4)c-3-5-10-6-13-2c3 4 10 5 13 2z" fill="#8fd68a" stroke="#3d8b3d" stroke-width="1.2"/>`)}
- const tail=(kind==='kitty'||kind==='goat')&&st!=='hatch'?`<path d="M${f1(60+rx-3)} ${f1(cy+ry*.3)}q${f1(14*sc)} ${f1(2*sc)} ${f1(12*sc)}-${f1(12*sc)}" stroke="${dark}" stroke-width="${f1(3.4*sc)}" fill="none" stroke-linecap="round"/>`:kind==='bunny'&&st!=='hatch'?`<circle cx="${f1(60+rx-2)}" cy="${f1(cy+ry*.45)}" r="${f1(5*sc)}" fill="#fff" stroke="${dark}" stroke-width="1"/>`:'';
- const feet=st==='hatch'?'':`<ellipse cx="${f1(60-rx*.45)}" cy="${f1(cy+ry-1)}" rx="${f1(6*sc)}" ry="${f1(3.6*sc)}" fill="${W.socks?PITC.socks:dark}"/><ellipse cx="${f1(60+rx*.45)}" cy="${f1(cy+ry-1)}" rx="${f1(6*sc)}" ry="${f1(3.6*sc)}" fill="${W.socks?PITC.socks:dark}"/>`+(W.socks?`<path d="M${f1(60-rx*.45-5*sc)} ${f1(cy+ry-2)}h${f1(10*sc)}M${f1(60+rx*.45-5*sc)} ${f1(cy+ry-2)}h${f1(10*sc)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`:'');
- const arms=['small','half','adult'].includes(st)?`<path d="M${f1(60-rx+2)} ${f1(cy+3)}q-${f1(7*sc)} ${f1(4*sc)}-${f1(6*sc)} ${f1(10*sc)}M${f1(60+rx-2)} ${f1(cy+3)}q${f1(7*sc)} ${f1(4*sc)} ${f1(6*sc)} ${f1(10*sc)}" stroke="${dark}" stroke-width="${f1(3.2*sc)}" fill="none" stroke-linecap="round"/>`:'';
- g+=tail+feet+ears+`<ellipse cx="60" cy="${f1(cy)}" rx="${rx}" ry="${ry}" fill="${body}" stroke="${dark}" stroke-width="1.6"/><ellipse cx="60" cy="${f1(cy+ry*.35)}" rx="${f1(rx*.58)}" ry="${f1(ry*.46)}" fill="${belly}"/>`+arms;
- const shell=st!=='hatch'?'':`<path d="M${f1(60-rx-5)} ${f1(cy+3)}L${f1(60-rx+3)} ${f1(cy-3)}L${f1(60-rx+10)} ${f1(cy+4)}L${f1(60-4)} ${f1(cy-3)}L60 ${f1(cy+4)}L${f1(60+5)} ${f1(cy-3)}L${f1(60+rx-9)} ${f1(cy+4)}L${f1(60+rx-2)} ${f1(cy-3)}L${f1(60+rx+5)} ${f1(cy+3)}V${f1(cy+ry+1)}Q60 ${f1(cy+ry+8)} ${f1(60-rx-5)} ${f1(cy+ry+1)}Z" fill="#fbf3e4" stroke="${dark}" stroke-width="1.4"/>`;
- // face (a hatchling peeks out above the crack, so its face sits higher; the shell front is drawn after it)
- const hk=st==='hatch',ex=rx*.36,ey=hk?cy-ry*.55:cy-ry*.22,es=Math.max(2.6,rx*.13),my=hk?cy-ry*.3:cy+ry*.12,chy=hk?cy-ry*.3:cy+1;let f='';
- const eyesO=`<circle cx="${f1(60-ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60+ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60-ex+es*.2)}" cy="${f1(ey+es*.15)}" r="${f1(es*.62)}" fill="${ink}"/><circle cx="${f1(60+ex+es*.2)}" cy="${f1(ey+es*.15)}" r="${f1(es*.62)}" fill="${ink}"/><circle cx="${f1(60-ex+es*.45)}" cy="${f1(ey-es*.2)}" r="${f1(es*.22)}" fill="#fff"/><circle cx="${f1(60+ex+es*.45)}" cy="${f1(ey-es*.2)}" r="${f1(es*.22)}" fill="#fff"/>`;
- const shut=`<path d="M${f1(60-ex-es)} ${f1(ey)}q${f1(es)} ${f1(es*.9)} ${f1(2*es)} 0M${f1(60+ex-es)} ${f1(ey)}q${f1(es)} ${f1(es*.9)} ${f1(2*es)} 0" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- const cheeks=`<circle cx="${f1(60-rx*.6)}" cy="${f1(chy)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/><circle cx="${f1(60+rx*.6)}" cy="${f1(chy)}" r="${f1(rx*.12)}" fill="#ff8fa3" opacity=".55"/>`;
- const m=w=>`<path d="${w}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- if(face==='sleep')f=shut+`<circle cx="60" cy="${f1(my+2)}" r="1.6" fill="${ink}"/>`;
- else if(face==='sulk')f=eyesO+`<path d="M${f1(60-ex-es)} ${f1(ey-es*1.5)}l${f1(2*es)} ${f1(es*.7)}M${f1(60+ex+es)} ${f1(ey-es*1.5)}l${f1(-2*es)} ${f1(es*.7)}" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>`+m(`M${f1(60-4)} ${f1(my+3)}q4-3 8 0`);
- else if(face==='eat')f=shut+cheeks+`<ellipse cx="60" cy="${f1(my+2)}" rx="3.4" ry="2.8" fill="#7a2c22"/>`;
- else if(face==='huh')f=eyesO+`<path d="M${f1(60+ex-es)} ${f1(ey-es*1.7)}q${f1(es)} -2 ${f1(2*es)} 0" stroke="${ink}" stroke-width="1.4" fill="none"/>`+m(`M${f1(60-3)} ${f1(my+2)}h6`)+`<text x="${f1(60+rx+2)}" y="${f1(top+6)}" font-size="16" font-weight="900" fill="${dark}" font-family="Manrope,system-ui,sans-serif">?</text>`;
- else if(face==='happy')f=shut+cheeks+`<path d="M${f1(60-5)} ${f1(my)}q5 6 10 0z" fill="#7a2c22"/>`;
- else f=eyesO+cheeks+m(`M${f1(60-4)} ${f1(my)}q4 3.4 8 0`);
- g+=f+shell;
- // what it wears
- const wc=k=>PITC[k];
- {const out=st!=='hatch';
-  if(W.eyes==='glasses')g+=`<circle cx="${f1(60-ex)}" cy="${f1(ey)}" r="${f1(es*1.55)}" fill="none" stroke="${wc('glasses')}" stroke-width="1.5"/><circle cx="${f1(60+ex)}" cy="${f1(ey)}" r="${f1(es*1.55)}" fill="none" stroke="${wc('glasses')}" stroke-width="1.5"/><path d="M${f1(60-ex+es*1.55)} ${f1(ey)}H${f1(60+ex-es*1.55)}" stroke="${wc('glasses')}" stroke-width="1.5"/>`;
-  if(W.eyes==='sunglasses')g+=`<rect x="${f1(60-ex-es*1.7)}" y="${f1(ey-es*1.2)}" width="${f1(es*3.4)}" height="${f1(es*2.3)}" rx="${f1(es*.9)}" fill="${wc('sunglasses')}"/><rect x="${f1(60+ex-es*1.7)}" y="${f1(ey-es*1.2)}" width="${f1(es*3.4)}" height="${f1(es*2.3)}" rx="${f1(es*.9)}" fill="${wc('sunglasses')}"/><path d="M${f1(60-ex+es*1.7)} ${f1(ey-es*.4)}H${f1(60+ex-es*1.7)}" stroke="${wc('sunglasses')}" stroke-width="1.6"/><path d="M${f1(60-ex-es)} ${f1(ey-es*.5)}l${f1(es*.8)} -${f1(es*.4)}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`;
-  const ny=cy+ry*.3;
-  if(out&&W.neck==='scarf')g+=`<path d="M${f1(60-rx*.72)} ${f1(ny)}q${f1(rx*.72)} ${f1(ry*.22)} ${f1(rx*1.44)} 0v${f1(5*sc)}q-${f1(rx*.72)} ${f1(ry*.22)}-${f1(rx*1.44)} 0z" fill="${wc('scarf')}"/><rect x="${f1(60+rx*.25)}" y="${f1(ny+3*sc)}" width="${f1(6*sc)}" height="${f1(10*sc)}" rx="2" fill="${wc('scarf')}"/>`;
-  if(out&&W.neck==='bandana')g+=`<path d="M${f1(60-rx*.7)} ${f1(ny)}q${f1(rx*.7)} ${f1(ry*.2)} ${f1(rx*1.4)} 0l-${f1(rx*.7)} ${f1(11*sc)}z" fill="${wc('bandana')}"/><circle cx="${f1(60-3*sc)}" cy="${f1(ny+4*sc)}" r="1.2" fill="#fff"/><circle cx="${f1(60+4*sc)}" cy="${f1(ny+3*sc)}" r="1.2" fill="#fff"/>`;
-  if(out&&W.neck==='tie')g+=`<path d="M${f1(60-2.6*sc)} ${f1(ny)}h${f1(5.2*sc)}l-${f1(1*sc)} ${f1(2.4*sc)}l${f1(2*sc)} ${f1(8*sc)}l-${f1(3.6*sc)} ${f1(3.2*sc)}l-${f1(3.6*sc)}-${f1(3.2*sc)}l${f1(2*sc)}-${f1(8*sc)}z" fill="${wc('tie')}"/>`;
-  const hx=60,hy0=top+2*sc;
-  if(W.head==='hat')g+=`<rect x="${f1(hx-15*sc)}" y="${f1(hy0-1)}" width="${f1(30*sc)}" height="${f1(4*sc)}" rx="2" fill="${wc('hat')}"/><path d="M${f1(hx-9*sc)} ${f1(hy0)}v-${f1(11*sc)}q0-3 3-3h${f1(18*sc-6)}q3 0 3 3v${f1(11*sc)}z" fill="${wc('hat')}"/><rect x="${f1(hx-9*sc)}" y="${f1(hy0-5*sc)}" width="${f1(18*sc)}" height="${f1(2.6*sc)}" fill="#f4c430"/>`;
-  if(W.head==='cap')g+=`<path d="M${f1(hx-12*sc)} ${f1(hy0+2)}q0-${f1(12*sc)} ${f1(12*sc)}-${f1(12*sc)}t${f1(12*sc)} ${f1(12*sc)}z" fill="${wc('cap')}"/><path d="M${f1(hx)} ${f1(hy0+1)}h${f1(18*sc)}q1 3-3 3h-${f1(15*sc)}z" fill="${wc('cap')}"/><circle cx="${hx}" cy="${f1(hy0-10*sc)}" r="1.6" fill="#fff"/>`;
-  if(W.head==='beanie')g+=`<path d="M${f1(hx-13*sc)} ${f1(hy0+3)}q0-${f1(15*sc)} ${f1(13*sc)}-${f1(15*sc)}t${f1(13*sc)} ${f1(15*sc)}z" fill="${wc('beanie')}"/><rect x="${f1(hx-14*sc)}" y="${f1(hy0)}" width="${f1(28*sc)}" height="${f1(5*sc)}" rx="2" fill="${wc('beanie')}" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><circle cx="${hx}" cy="${f1(hy0-13*sc)}" r="${f1(4*sc)}" fill="#fff"/>`;
-  if(W.head==='crown')g+=`<path d="M${f1(hx-11*sc)} ${f1(hy0+2)}v-${f1(10*sc)}l${f1(5.5*sc)} ${f1(5*sc)}l${f1(5.5*sc)}-${f1(8*sc)}l${f1(5.5*sc)} ${f1(8*sc)}l${f1(5.5*sc)}-${f1(5*sc)}v${f1(10*sc)}z" fill="${wc('crown')}" stroke="#b8861b" stroke-width="1"/><circle cx="${hx}" cy="${f1(hy0-3*sc)}" r="${f1(1.8*sc)}" fill="#d7322e"/>`;
-  if(W.head==='bow')g+=`<path d="M${f1(hx+6*sc)} ${f1(hy0+1)}l-${f1(9*sc)}-${f1(6*sc)}v${f1(12*sc)}zM${f1(hx+6*sc)} ${f1(hy0+1)}l${f1(9*sc)}-${f1(6*sc)}v${f1(12*sc)}z" fill="${wc('bow')}" stroke="#c4577f" stroke-width="1"/><circle cx="${f1(hx+6*sc)}" cy="${f1(hy0+1)}" r="${f1(2.6*sc)}" fill="#c4577f"/>`}
- // what it's doing
- const R=60+rx+6,Y=cy;
- const ACT={eat:`<path d="M${R} ${f1(Y+12)}h22a11 7 0 0 1-22 0z" fill="#e4813b"/><path d="M${R+3} ${f1(Y+11)}q8-6 16 0" fill="#f4c430"/>`,drink:`<path d="M${R+3} ${f1(Y)}h14l-2 16h-10z" fill="#d6ecf7" stroke="#5aa0c8" stroke-width="1"/><path d="M${R+4} ${f1(Y+6)}h12l-1.3 9.5h-9.4z" fill="#7cc4ef"/>`,
-  sleep:`<text x="${R}" y="${f1(top+4)}" font-size="16" font-weight="800" fill="#7d8fb3" font-family="Manrope,system-ui">z<tspan font-size="22" dy="-8">Z</tspan></text>`,play:`<circle cx="${R+10}" cy="${f1(Y+14)}" r="9" fill="#f4c430" stroke="#b8861b" stroke-width="1"/><path d="M${R+1} ${f1(Y+14)}h18M${R+10} ${f1(Y+5)}v18" stroke="#b8861b" stroke-width="1"/>`,
-  run:`<path d="M${f1(60-rx-8)} ${f1(Y-6)}h-14M${f1(60-rx-8)} ${f1(Y+2)}h-20M${f1(60-rx-8)} ${f1(Y+10)}h-12" stroke="${dark}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`,
-  swim:`<path d="M10 ${f1(cy+ry*.55)}q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#5aa0c8" stroke-width="3" fill="none" opacity=".8"/>`,
-  wash:`${[[R+4,Y-8,5],[R+14,Y-16,4],[R+10,Y+2,3.4],[60-rx-10,Y-12,4]].map(([x,y,r2])=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r2}" fill="rgba(180,220,245,.55)" stroke="#7fb8dd" stroke-width="1"/>`).join('')}`,
-  read:`<path d="M${R} ${f1(Y+4)}l11 3 11-3v14l-11 3-11-3z" fill="#fff" stroke="#3f6fb0" stroke-width="1.2"/><path d="M${R+11} ${f1(Y+7)}v14" stroke="#3f6fb0" stroke-width="1"/>`,
-  listen:`<text x="${R}" y="${f1(top+10)}" font-size="18" fill="#8a4fc0" font-family="system-ui">♪</text><text x="${R+12}" y="${f1(top-2)}" font-size="15" fill="#2f5fd0" font-family="system-ui">♫</text>`};
- if(act&&ACT[act])g+=`<g class="pact">${ACT[act]}</g>`;
- return g}
-const petSvg=(p,face,act,cls)=>`<svg class="pcrit${cls?' '+cls:''}" viewBox="0 0 120 112" aria-hidden="true"><g class="pbod">${petArt(p,face,act)}</g></svg>`;
+function petArt(p, face, act) {
+  const kind = p.kind || 'kitty',
+    hue = (PCOLS.find(c => c[0] === p.col) || PCOLS[0])[1],
+    cocoa = p.col === 'cocoa',
+    st = pstage(p.days)[1],
+    ink = '#2a1d16';
+  const body = cocoa ? 'hsl(24 38% 52%)' : `hsl(${hue} 72% 70%)`,
+    dark = cocoa ? 'hsl(24 40% 34%)' : `hsl(${hue} 50% 44%)`,
+    belly = cocoa ? 'hsl(30 48% 80%)' : `hsl(${hue} 85% 90%)`;
+  const W = p.wear || {},
+    EGG = 'M60 30C78 30 85 60 85 72C85 87 74 95 60 95C46 95 35 87 35 72C35 60 42 30 60 30Z';
+  let g = '';
+  if (st === 'egg')
+    return (
+      g +
+      '<ellipse cx="60" cy="98" rx="24" ry="3.6" fill="rgba(0,0,0,.12)"/>' +
+      `<g class="pegg"><path d="${EGG}" fill="#fbf3e4" stroke="${dark}" stroke-width="1.6"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="${body}"/><ellipse cx="68" cy="76" rx="6" ry="4.5" fill="${body}"/><ellipse cx="55" cy="84" rx="4" ry="3" fill="${body}"/><path d="M46 44c3-6 8-9 13-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`
+    );
+  const S0 = { hatch: [16, 14], baby: [19, 17], small: [23, 21], half: [27, 25], adult: [31, 28] }[st],
+    rx = S0[0],
+    ry = S0[1],
+    cy = 100 - ry - 4,
+    top = cy - ry,
+    sc = rx / 23;
+  g += `<ellipse cx="60" cy="${st === 'hatch' ? 101 : 99}" rx="${f1(st === 'hatch' ? rx + 6 : rx * 0.95)}" ry="${f1(st === 'hatch' ? 3.4 : 2.6 + rx * 0.06)}" fill="rgba(0,0,0,.12)"/>`;
+  // ears, antennae, horns, leaf
+  let ears = '';
+  const E = s =>
+    s
+      .replace(/\$x\(([-\d.]+)\)/g, (m, v) => f1(60 + +v * sc))
+      .replace(/\$y\(([-\d.]+)\)/g, (m, v) => f1(top + +v * sc));
+  if (st !== 'hatch') {
+    if (kind === 'kitty')
+      ears = E(
+        `<path d="M$x(-15) $y(7)L$x(-19) $y(-12)L$x(-3) $y(2)ZM$x(15) $y(7)L$x(19) $y(-12)L$x(3) $y(2)Z" fill="${body}" stroke="${dark}" stroke-width="1.4"/><path d="M$x(-14) $y(4)L$x(-16) $y(-6)L$x(-7) $y(2)ZM$x(14) $y(4)L$x(16) $y(-6)L$x(7) $y(2)Z" fill="${belly}"/>`
+      );
+    else if (kind === 'bear')
+      ears = E(
+        `<circle cx="$x(-15)" cy="$y(4)" r="${f1(7 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4"/><circle cx="$x(15)" cy="$y(4)" r="${f1(7 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4"/><circle cx="$x(-15)" cy="$y(4)" r="${f1(3.6 * sc)}" fill="${belly}"/><circle cx="$x(15)" cy="$y(4)" r="${f1(3.6 * sc)}" fill="${belly}"/>`
+      );
+    else if (kind === 'bug')
+      ears = E(
+        `<path d="M$x(-5) $y(2)Q$x(-9) $y(-9) $x(-14) $y(-15)M$x(5) $y(2)Q$x(9) $y(-9) $x(14) $y(-15)" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="$x(-14)" cy="$y(-15)" r="${f1(3.6 * sc)}" fill="${belly}" stroke="${dark}" stroke-width="1.2"/><circle cx="$x(14)" cy="$y(-15)" r="${f1(3.6 * sc)}" fill="${belly}" stroke="${dark}" stroke-width="1.2"/>`
+      );
+    else if (kind === 'goat')
+      ears = E(
+        `<path d="M$x(-9) $y(4)q-6-10 2-16q-1 8 5 13zM$x(9) $y(4)q6-10-2-16q1 8-5 13z" fill="#f1e3c2" stroke="${dark}" stroke-width="1.2"/><ellipse cx="$x(-21)" cy="$y(12)" rx="${f1(6 * sc)}" ry="${f1(3 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.2" transform="rotate(20 $x(-21) $y(12))"/><ellipse cx="$x(21)" cy="$y(12)" rx="${f1(6 * sc)}" ry="${f1(3 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.2" transform="rotate(-20 $x(21) $y(12))"/>`
+      );
+    else if (kind === 'bunny')
+      ears = E(
+        `<ellipse cx="$x(-8)" cy="$y(-10)" rx="${f1(5 * sc)}" ry="${f1(14 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4" transform="rotate(-12 $x(-8) $y(-10))"/><ellipse cx="$x(8)" cy="$y(-10)" rx="${f1(5 * sc)}" ry="${f1(14 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.4" transform="rotate(12 $x(8) $y(-10))"/><ellipse cx="$x(-8)" cy="$y(-9)" rx="${f1(2.2 * sc)}" ry="${f1(9 * sc)}" fill="${belly}" transform="rotate(-12 $x(-8) $y(-9))"/><ellipse cx="$x(8)" cy="$y(-9)" rx="${f1(2.2 * sc)}" ry="${f1(9 * sc)}" fill="${belly}" transform="rotate(12 $x(8) $y(-9))"/>`
+      );
+    else
+      ears = E(
+        `<path d="M$x(0) $y(2)q-1-7 2-11" stroke="#3d8b3d" stroke-width="2" fill="none"/><path d="M$x(2) $y(-8)c4-6 12-6 15-2c-4 5-11 6-15 2z" fill="#6cc46a" stroke="#3d8b3d" stroke-width="1.2"/><path d="M$x(0) $y(-4)c-3-5-10-6-13-2c3 4 10 5 13 2z" fill="#8fd68a" stroke="#3d8b3d" stroke-width="1.2"/>`
+      );
+  }
+  const tail =
+    (kind === 'kitty' || kind === 'goat') && st !== 'hatch'
+      ? `<path d="M${f1(60 + rx - 3)} ${f1(cy + ry * 0.3)}q${f1(14 * sc)} ${f1(2 * sc)} ${f1(12 * sc)}-${f1(12 * sc)}" stroke="${dark}" stroke-width="${f1(3.4 * sc)}" fill="none" stroke-linecap="round"/>`
+      : kind === 'bunny' && st !== 'hatch'
+        ? `<circle cx="${f1(60 + rx - 2)}" cy="${f1(cy + ry * 0.45)}" r="${f1(5 * sc)}" fill="#fff" stroke="${dark}" stroke-width="1"/>`
+        : '';
+  const feet =
+    st === 'hatch'
+      ? ''
+      : `<ellipse cx="${f1(60 - rx * 0.45)}" cy="${f1(cy + ry - 1)}" rx="${f1(6 * sc)}" ry="${f1(3.6 * sc)}" fill="${W.socks ? PITC.socks : dark}"/><ellipse cx="${f1(60 + rx * 0.45)}" cy="${f1(cy + ry - 1)}" rx="${f1(6 * sc)}" ry="${f1(3.6 * sc)}" fill="${W.socks ? PITC.socks : dark}"/>` +
+        (W.socks
+          ? `<path d="M${f1(60 - rx * 0.45 - 5 * sc)} ${f1(cy + ry - 2)}h${f1(10 * sc)}M${f1(60 + rx * 0.45 - 5 * sc)} ${f1(cy + ry - 2)}h${f1(10 * sc)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`
+          : '');
+  const arms = ['small', 'half', 'adult'].includes(st)
+    ? `<path d="M${f1(60 - rx + 2)} ${f1(cy + 3)}q-${f1(7 * sc)} ${f1(4 * sc)}-${f1(6 * sc)} ${f1(10 * sc)}M${f1(60 + rx - 2)} ${f1(cy + 3)}q${f1(7 * sc)} ${f1(4 * sc)} ${f1(6 * sc)} ${f1(10 * sc)}" stroke="${dark}" stroke-width="${f1(3.2 * sc)}" fill="none" stroke-linecap="round"/>`
+    : '';
+  g +=
+    tail +
+    feet +
+    ears +
+    `<ellipse cx="60" cy="${f1(cy)}" rx="${rx}" ry="${ry}" fill="${body}" stroke="${dark}" stroke-width="1.6"/><ellipse cx="60" cy="${f1(cy + ry * 0.35)}" rx="${f1(rx * 0.58)}" ry="${f1(ry * 0.46)}" fill="${belly}"/>` +
+    arms;
+  const shell =
+    st !== 'hatch'
+      ? ''
+      : `<path d="M${f1(60 - rx - 5)} ${f1(cy + 3)}L${f1(60 - rx + 3)} ${f1(cy - 3)}L${f1(60 - rx + 10)} ${f1(cy + 4)}L${f1(60 - 4)} ${f1(cy - 3)}L60 ${f1(cy + 4)}L${f1(60 + 5)} ${f1(cy - 3)}L${f1(60 + rx - 9)} ${f1(cy + 4)}L${f1(60 + rx - 2)} ${f1(cy - 3)}L${f1(60 + rx + 5)} ${f1(cy + 3)}V${f1(cy + ry + 1)}Q60 ${f1(cy + ry + 8)} ${f1(60 - rx - 5)} ${f1(cy + ry + 1)}Z" fill="#fbf3e4" stroke="${dark}" stroke-width="1.4"/>`;
+  // face (a hatchling peeks out above the crack, so its face sits higher; the shell front is drawn after it)
+  const hk = st === 'hatch',
+    ex = rx * 0.36,
+    ey = hk ? cy - ry * 0.55 : cy - ry * 0.22,
+    es = Math.max(2.6, rx * 0.13),
+    my = hk ? cy - ry * 0.3 : cy + ry * 0.12,
+    chy = hk ? cy - ry * 0.3 : cy + 1;
+  let f = '';
+  const eyesO = `<circle cx="${f1(60 - ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60 + ex)}" cy="${f1(ey)}" r="${f1(es)}" fill="#fff"/><circle cx="${f1(60 - ex + es * 0.2)}" cy="${f1(ey + es * 0.15)}" r="${f1(es * 0.62)}" fill="${ink}"/><circle cx="${f1(60 + ex + es * 0.2)}" cy="${f1(ey + es * 0.15)}" r="${f1(es * 0.62)}" fill="${ink}"/><circle cx="${f1(60 - ex + es * 0.45)}" cy="${f1(ey - es * 0.2)}" r="${f1(es * 0.22)}" fill="#fff"/><circle cx="${f1(60 + ex + es * 0.45)}" cy="${f1(ey - es * 0.2)}" r="${f1(es * 0.22)}" fill="#fff"/>`;
+  const shut = `<path d="M${f1(60 - ex - es)} ${f1(ey)}q${f1(es)} ${f1(es * 0.9)} ${f1(2 * es)} 0M${f1(60 + ex - es)} ${f1(ey)}q${f1(es)} ${f1(es * 0.9)} ${f1(2 * es)} 0" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  const cheeks = `<circle cx="${f1(60 - rx * 0.6)}" cy="${f1(chy)}" r="${f1(rx * 0.12)}" fill="#ff8fa3" opacity=".55"/><circle cx="${f1(60 + rx * 0.6)}" cy="${f1(chy)}" r="${f1(rx * 0.12)}" fill="#ff8fa3" opacity=".55"/>`;
+  const m = w => `<path d="${w}" stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if (face === 'sleep') f = shut + `<circle cx="60" cy="${f1(my + 2)}" r="1.6" fill="${ink}"/>`;
+  else if (face === 'sulk')
+    f =
+      eyesO +
+      `<path d="M${f1(60 - ex - es)} ${f1(ey - es * 1.5)}l${f1(2 * es)} ${f1(es * 0.7)}M${f1(60 + ex + es)} ${f1(ey - es * 1.5)}l${f1(-2 * es)} ${f1(es * 0.7)}" stroke="${ink}" stroke-width="1.5" stroke-linecap="round"/>` +
+      m(`M${f1(60 - 4)} ${f1(my + 3)}q4-3 8 0`);
+  else if (face === 'eat')
+    f = shut + cheeks + `<ellipse cx="60" cy="${f1(my + 2)}" rx="3.4" ry="2.8" fill="#7a2c22"/>`;
+  else if (face === 'huh')
+    f =
+      eyesO +
+      `<path d="M${f1(60 + ex - es)} ${f1(ey - es * 1.7)}q${f1(es)} -2 ${f1(2 * es)} 0" stroke="${ink}" stroke-width="1.4" fill="none"/>` +
+      m(`M${f1(60 - 3)} ${f1(my + 2)}h6`) +
+      `<text x="${f1(60 + rx + 2)}" y="${f1(top + 6)}" font-size="16" font-weight="900" fill="${dark}" font-family="Manrope,system-ui,sans-serif">?</text>`;
+  else if (face === 'happy')
+    f = shut + cheeks + `<path d="M${f1(60 - 5)} ${f1(my)}q5 6 10 0z" fill="#7a2c22"/>`;
+  else f = eyesO + cheeks + m(`M${f1(60 - 4)} ${f1(my)}q4 3.4 8 0`);
+  g += f + shell;
+  // what it wears
+  const wc = k => PITC[k];
+  {
+    const out = st !== 'hatch';
+    if (W.eyes === 'glasses')
+      g += `<circle cx="${f1(60 - ex)}" cy="${f1(ey)}" r="${f1(es * 1.55)}" fill="none" stroke="${wc('glasses')}" stroke-width="1.5"/><circle cx="${f1(60 + ex)}" cy="${f1(ey)}" r="${f1(es * 1.55)}" fill="none" stroke="${wc('glasses')}" stroke-width="1.5"/><path d="M${f1(60 - ex + es * 1.55)} ${f1(ey)}H${f1(60 + ex - es * 1.55)}" stroke="${wc('glasses')}" stroke-width="1.5"/>`;
+    if (W.eyes === 'sunglasses')
+      g += `<rect x="${f1(60 - ex - es * 1.7)}" y="${f1(ey - es * 1.2)}" width="${f1(es * 3.4)}" height="${f1(es * 2.3)}" rx="${f1(es * 0.9)}" fill="${wc('sunglasses')}"/><rect x="${f1(60 + ex - es * 1.7)}" y="${f1(ey - es * 1.2)}" width="${f1(es * 3.4)}" height="${f1(es * 2.3)}" rx="${f1(es * 0.9)}" fill="${wc('sunglasses')}"/><path d="M${f1(60 - ex + es * 1.7)} ${f1(ey - es * 0.4)}H${f1(60 + ex - es * 1.7)}" stroke="${wc('sunglasses')}" stroke-width="1.6"/><path d="M${f1(60 - ex - es)} ${f1(ey - es * 0.5)}l${f1(es * 0.8)} -${f1(es * 0.4)}" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`;
+    const ny = cy + ry * 0.3;
+    if (out && W.neck === 'scarf')
+      g += `<path d="M${f1(60 - rx * 0.72)} ${f1(ny)}q${f1(rx * 0.72)} ${f1(ry * 0.22)} ${f1(rx * 1.44)} 0v${f1(5 * sc)}q-${f1(rx * 0.72)} ${f1(ry * 0.22)}-${f1(rx * 1.44)} 0z" fill="${wc('scarf')}"/><rect x="${f1(60 + rx * 0.25)}" y="${f1(ny + 3 * sc)}" width="${f1(6 * sc)}" height="${f1(10 * sc)}" rx="2" fill="${wc('scarf')}"/>`;
+    if (out && W.neck === 'bandana')
+      g += `<path d="M${f1(60 - rx * 0.7)} ${f1(ny)}q${f1(rx * 0.7)} ${f1(ry * 0.2)} ${f1(rx * 1.4)} 0l-${f1(rx * 0.7)} ${f1(11 * sc)}z" fill="${wc('bandana')}"/><circle cx="${f1(60 - 3 * sc)}" cy="${f1(ny + 4 * sc)}" r="1.2" fill="#fff"/><circle cx="${f1(60 + 4 * sc)}" cy="${f1(ny + 3 * sc)}" r="1.2" fill="#fff"/>`;
+    if (out && W.neck === 'tie')
+      g += `<path d="M${f1(60 - 2.6 * sc)} ${f1(ny)}h${f1(5.2 * sc)}l-${f1(1 * sc)} ${f1(2.4 * sc)}l${f1(2 * sc)} ${f1(8 * sc)}l-${f1(3.6 * sc)} ${f1(3.2 * sc)}l-${f1(3.6 * sc)}-${f1(3.2 * sc)}l${f1(2 * sc)}-${f1(8 * sc)}z" fill="${wc('tie')}"/>`;
+    const hx = 60,
+      hy0 = top + 2 * sc;
+    if (W.head === 'hat')
+      g += `<rect x="${f1(hx - 15 * sc)}" y="${f1(hy0 - 1)}" width="${f1(30 * sc)}" height="${f1(4 * sc)}" rx="2" fill="${wc('hat')}"/><path d="M${f1(hx - 9 * sc)} ${f1(hy0)}v-${f1(11 * sc)}q0-3 3-3h${f1(18 * sc - 6)}q3 0 3 3v${f1(11 * sc)}z" fill="${wc('hat')}"/><rect x="${f1(hx - 9 * sc)}" y="${f1(hy0 - 5 * sc)}" width="${f1(18 * sc)}" height="${f1(2.6 * sc)}" fill="#f4c430"/>`;
+    if (W.head === 'cap')
+      g += `<path d="M${f1(hx - 12 * sc)} ${f1(hy0 + 2)}q0-${f1(12 * sc)} ${f1(12 * sc)}-${f1(12 * sc)}t${f1(12 * sc)} ${f1(12 * sc)}z" fill="${wc('cap')}"/><path d="M${f1(hx)} ${f1(hy0 + 1)}h${f1(18 * sc)}q1 3-3 3h-${f1(15 * sc)}z" fill="${wc('cap')}"/><circle cx="${hx}" cy="${f1(hy0 - 10 * sc)}" r="1.6" fill="#fff"/>`;
+    if (W.head === 'beanie')
+      g += `<path d="M${f1(hx - 13 * sc)} ${f1(hy0 + 3)}q0-${f1(15 * sc)} ${f1(13 * sc)}-${f1(15 * sc)}t${f1(13 * sc)} ${f1(15 * sc)}z" fill="${wc('beanie')}"/><rect x="${f1(hx - 14 * sc)}" y="${f1(hy0)}" width="${f1(28 * sc)}" height="${f1(5 * sc)}" rx="2" fill="${wc('beanie')}" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><circle cx="${hx}" cy="${f1(hy0 - 13 * sc)}" r="${f1(4 * sc)}" fill="#fff"/>`;
+    if (W.head === 'crown')
+      g += `<path d="M${f1(hx - 11 * sc)} ${f1(hy0 + 2)}v-${f1(10 * sc)}l${f1(5.5 * sc)} ${f1(5 * sc)}l${f1(5.5 * sc)}-${f1(8 * sc)}l${f1(5.5 * sc)} ${f1(8 * sc)}l${f1(5.5 * sc)}-${f1(5 * sc)}v${f1(10 * sc)}z" fill="${wc('crown')}" stroke="#b8861b" stroke-width="1"/><circle cx="${hx}" cy="${f1(hy0 - 3 * sc)}" r="${f1(1.8 * sc)}" fill="#d7322e"/>`;
+    if (W.head === 'bow')
+      g += `<path d="M${f1(hx + 6 * sc)} ${f1(hy0 + 1)}l-${f1(9 * sc)}-${f1(6 * sc)}v${f1(12 * sc)}zM${f1(hx + 6 * sc)} ${f1(hy0 + 1)}l${f1(9 * sc)}-${f1(6 * sc)}v${f1(12 * sc)}z" fill="${wc('bow')}" stroke="#c4577f" stroke-width="1"/><circle cx="${f1(hx + 6 * sc)}" cy="${f1(hy0 + 1)}" r="${f1(2.6 * sc)}" fill="#c4577f"/>`;
+  }
+  // what it's doing
+  const R = 60 + rx + 6,
+    Y = cy;
+  const ACT = {
+    eat: `<path d="M${R} ${f1(Y + 12)}h22a11 7 0 0 1-22 0z" fill="#e4813b"/><path d="M${R + 3} ${f1(Y + 11)}q8-6 16 0" fill="#f4c430"/>`,
+    drink: `<path d="M${R + 3} ${f1(Y)}h14l-2 16h-10z" fill="#d6ecf7" stroke="#5aa0c8" stroke-width="1"/><path d="M${R + 4} ${f1(Y + 6)}h12l-1.3 9.5h-9.4z" fill="#7cc4ef"/>`,
+    sleep: `<text x="${R}" y="${f1(top + 4)}" font-size="16" font-weight="800" fill="#7d8fb3" font-family="Manrope,system-ui">z<tspan font-size="22" dy="-8">Z</tspan></text>`,
+    play: `<circle cx="${R + 10}" cy="${f1(Y + 14)}" r="9" fill="#f4c430" stroke="#b8861b" stroke-width="1"/><path d="M${R + 1} ${f1(Y + 14)}h18M${R + 10} ${f1(Y + 5)}v18" stroke="#b8861b" stroke-width="1"/>`,
+    run: `<path d="M${f1(60 - rx - 8)} ${f1(Y - 6)}h-14M${f1(60 - rx - 8)} ${f1(Y + 2)}h-20M${f1(60 - rx - 8)} ${f1(Y + 10)}h-12" stroke="${dark}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>`,
+    swim: `<path d="M10 ${f1(cy + ry * 0.55)}q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="#5aa0c8" stroke-width="3" fill="none" opacity=".8"/>`,
+    wash: `${[
+      [R + 4, Y - 8, 5],
+      [R + 14, Y - 16, 4],
+      [R + 10, Y + 2, 3.4],
+      [60 - rx - 10, Y - 12, 4]
+    ]
+      .map(
+        ([x, y, r2]) =>
+          `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r2}" fill="rgba(180,220,245,.55)" stroke="#7fb8dd" stroke-width="1"/>`
+      )
+      .join('')}`,
+    read: `<path d="M${R} ${f1(Y + 4)}l11 3 11-3v14l-11 3-11-3z" fill="#fff" stroke="#3f6fb0" stroke-width="1.2"/><path d="M${R + 11} ${f1(Y + 7)}v14" stroke="#3f6fb0" stroke-width="1"/>`,
+    listen: `<text x="${R}" y="${f1(top + 10)}" font-size="18" fill="#8a4fc0" font-family="system-ui">♪</text><text x="${R + 12}" y="${f1(top - 2)}" font-size="15" fill="#2f5fd0" font-family="system-ui">♫</text>`
+  };
+  if (act && ACT[act]) g += `<g class="pact">${ACT[act]}</g>`;
+  return g;
+}
+const petSvg = (p, face, act, cls) =>
+  `<svg class="pcrit${cls ? ' ' + cls : ''}" viewBox="0 0 120 112" aria-hidden="true"><g class="pbod">${petArt(p, face, act)}</g></svg>`;
 // the pet's room colours: unlock a colour once (chips), then switch freely. Shared across languages, like the pet.
-const RPP={walls:300,floor:255,rug:215,window:180,bed:145,pillow:110,frame:85,pot:60,bowl:40},rpr=pt=>RPP[pt]||40;
+const RPP = {
+    walls: 300,
+    floor: 255,
+    rug: 215,
+    window: 180,
+    bed: 145,
+    pillow: 110,
+    frame: 85,
+    pot: 60,
+    bowl: 40
+  },
+  rpr = pt => RPP[pt] || 40;
 // a whole look: colours you don't own at full price, ones you already own at 60%, rounded to 5; free when nothing is missing
-const setPr=m=>{const e=Object.entries(m);if(e.every(([pt,id])=>rOwns(pt,id)))return 0;return Math.round(e.reduce((t,[pt,id])=>t+(rOwns(pt,id)?.6:1)*rpr(pt),0)/5)*5};
-const RPARTS=[['walls','Walls','--rw'],['floor','Floor','--rf'],['rug','Rug','--rrug'],['window','Window frame','--rwin'],['bed','Bed','--rbed'],['pillow','Pillow','--rpil'],['frame','Picture frame','--rpf'],['pot','Plant pot','--rpot'],['bowl','Food bowl','--rbowl']];
-const RPAL={
- walls:[['sage','#cfe0cf'],['sky','#cfe3f2'],['lilac','#e2d6ef'],['butter','#f8e7a6'],['blush','#f6d1d6'],['mint','#d3efe3'],['midnight','#2f3557']],
- floor:[['oak','#c99a6a'],['walnut','#8a5a3a'],['birch','#ead9c2'],['slate','#8b95a3'],['terracotta','#c97d5b'],['teal','#7fb3ad']],
- rug:[['teal','#6cc1b6'],['sun','#f4c95d'],['lavender','#b9a6e3'],['leaf','#8fcf8a'],['navy','#4a5a8f'],['coral','#f08a5d']],
- window:[['oak','#b7835a'],['black','#2b2b2b'],['sage','#8fb39a'],['blue','#5b7fc4'],['red','#c8553d'],['white','#ffffff']],
- bed:[['rose','#f2a7b5'],['sage','#a9cba4'],['mustard','#e8b54a'],['navy','#3f4f84'],['lilac','#b9a6e3'],['coral','#f08a5d']],
- pillow:[['lemon','#fbe7a1'],['pink','#f9cfdc'],['mint','#cdeedf'],['sky','#cfe3f2'],['grey','#d9d9de'],['navy','#4a5a8f']],
- frame:[['gold','#d4a72c'],['black','#2b2b2b'],['oak','#b7835a'],['teal','#3f9a92'],['red','#c8553d'],['white','#ffffff']],
- pot:[['white','#f4f1ea'],['navy','#3f4f84'],['yellow','#e8b54a'],['sage','#8fb39a'],['pink','#e98aa6'],['black','#2b2b2b']],
- bowl:[['blue','#4f7fd0'],['green','#4fa36a'],['pink','#e98aa6'],['yellow','#f0c03c'],['grey','#8b8f98'],['black','#2b2b2b']]};
-const RDEF={walls:'#fde7d6',floor:'#e9c9a8',rug:'#f6b9a8',window:'#ffffff',bed:'#9fb7e8',pillow:'#ffffff',frame:'#ffffff',pot:'#c76b4a',bowl:'#e4813b'};
-const RSETS=[['midnight','Midnight',{walls:'midnight',floor:'walnut',rug:'navy',window:'black',bed:'navy',pillow:'sky',frame:'gold',pot:'navy',bowl:'blue'}],
- ['forest','Forest',{walls:'sage',floor:'oak',rug:'leaf',window:'oak',bed:'sage',pillow:'mint',frame:'oak',pot:'sage',bowl:'green'}],
- ['sunny','Sunny',{walls:'butter',floor:'birch',rug:'sun',window:'white',bed:'mustard',pillow:'lemon',frame:'gold',pot:'yellow',bowl:'yellow'}]];
-const roomS=()=>{const r=(S.room&&typeof S.room==='object')?S.room:(S.room={});r.own=r.own&&typeof r.own==='object'?r.own:{};r.pick=r.pick&&typeof r.pick==='object'?r.pick:{};return r};
-const rHex=(part,id)=>{const c=(RPAL[part]||[]).find(x=>x[0]===id);return c?c[1]:''};
-const rOwns=(part,id)=>!id||!!S.petTest||!!roomS().own[part+':'+id];
-const petOwns=k=>!!S.petTest||!!wardrobe()[k];
-let rPrev=null; // preview: try any colour for free; nothing is bought or saved
-function roomStyle(){const r=roomS(),pk=rPrev||r.pick;let o='';for(const [part,,v] of RPARTS){const id=pk[part];if(!id||(!rPrev&&!rOwns(part,id)))continue;const h=rHex(part,id);if(!h)continue;o+=`${v}:${h};`;
-  if(part==='floor')o+=`--rf2:color-mix(in srgb,${h} 80%,#000);`;if(part==='rug')o+=`--rrug2:color-mix(in srgb,${h} 40%,#fff);`;if(part==='walls'&&id==='midnight')o+='--rsky:#24365c;--rsun:#f2e3a0;--rpic:#3e4466;'}
- return o}
+const setPr = m => {
+  const e = Object.entries(m);
+  if (e.every(([pt, id]) => rOwns(pt, id))) return 0;
+  return Math.round(e.reduce((t, [pt, id]) => t + (rOwns(pt, id) ? 0.6 : 1) * rpr(pt), 0) / 5) * 5;
+};
+const RPARTS = [
+  ['walls', 'Walls', '--rw'],
+  ['floor', 'Floor', '--rf'],
+  ['rug', 'Rug', '--rrug'],
+  ['window', 'Window frame', '--rwin'],
+  ['bed', 'Bed', '--rbed'],
+  ['pillow', 'Pillow', '--rpil'],
+  ['frame', 'Picture frame', '--rpf'],
+  ['pot', 'Plant pot', '--rpot'],
+  ['bowl', 'Food bowl', '--rbowl']
+];
+const RPAL = {
+  walls: [
+    ['sage', '#cfe0cf'],
+    ['sky', '#cfe3f2'],
+    ['lilac', '#e2d6ef'],
+    ['butter', '#f8e7a6'],
+    ['blush', '#f6d1d6'],
+    ['mint', '#d3efe3'],
+    ['midnight', '#2f3557']
+  ],
+  floor: [
+    ['oak', '#c99a6a'],
+    ['walnut', '#8a5a3a'],
+    ['birch', '#ead9c2'],
+    ['slate', '#8b95a3'],
+    ['terracotta', '#c97d5b'],
+    ['teal', '#7fb3ad']
+  ],
+  rug: [
+    ['teal', '#6cc1b6'],
+    ['sun', '#f4c95d'],
+    ['lavender', '#b9a6e3'],
+    ['leaf', '#8fcf8a'],
+    ['navy', '#4a5a8f'],
+    ['coral', '#f08a5d']
+  ],
+  window: [
+    ['oak', '#b7835a'],
+    ['black', '#2b2b2b'],
+    ['sage', '#8fb39a'],
+    ['blue', '#5b7fc4'],
+    ['red', '#c8553d'],
+    ['white', '#ffffff']
+  ],
+  bed: [
+    ['rose', '#f2a7b5'],
+    ['sage', '#a9cba4'],
+    ['mustard', '#e8b54a'],
+    ['navy', '#3f4f84'],
+    ['lilac', '#b9a6e3'],
+    ['coral', '#f08a5d']
+  ],
+  pillow: [
+    ['lemon', '#fbe7a1'],
+    ['pink', '#f9cfdc'],
+    ['mint', '#cdeedf'],
+    ['sky', '#cfe3f2'],
+    ['grey', '#d9d9de'],
+    ['navy', '#4a5a8f']
+  ],
+  frame: [
+    ['gold', '#d4a72c'],
+    ['black', '#2b2b2b'],
+    ['oak', '#b7835a'],
+    ['teal', '#3f9a92'],
+    ['red', '#c8553d'],
+    ['white', '#ffffff']
+  ],
+  pot: [
+    ['white', '#f4f1ea'],
+    ['navy', '#3f4f84'],
+    ['yellow', '#e8b54a'],
+    ['sage', '#8fb39a'],
+    ['pink', '#e98aa6'],
+    ['black', '#2b2b2b']
+  ],
+  bowl: [
+    ['blue', '#4f7fd0'],
+    ['green', '#4fa36a'],
+    ['pink', '#e98aa6'],
+    ['yellow', '#f0c03c'],
+    ['grey', '#8b8f98'],
+    ['black', '#2b2b2b']
+  ]
+};
+const RDEF = {
+  walls: '#fde7d6',
+  floor: '#e9c9a8',
+  rug: '#f6b9a8',
+  window: '#ffffff',
+  bed: '#9fb7e8',
+  pillow: '#ffffff',
+  frame: '#ffffff',
+  pot: '#c76b4a',
+  bowl: '#e4813b'
+};
+const RSETS = [
+  [
+    'midnight',
+    'Midnight',
+    {
+      walls: 'midnight',
+      floor: 'walnut',
+      rug: 'navy',
+      window: 'black',
+      bed: 'navy',
+      pillow: 'sky',
+      frame: 'gold',
+      pot: 'navy',
+      bowl: 'blue'
+    }
+  ],
+  [
+    'forest',
+    'Forest',
+    {
+      walls: 'sage',
+      floor: 'oak',
+      rug: 'leaf',
+      window: 'oak',
+      bed: 'sage',
+      pillow: 'mint',
+      frame: 'oak',
+      pot: 'sage',
+      bowl: 'green'
+    }
+  ],
+  [
+    'sunny',
+    'Sunny',
+    {
+      walls: 'butter',
+      floor: 'birch',
+      rug: 'sun',
+      window: 'white',
+      bed: 'mustard',
+      pillow: 'lemon',
+      frame: 'gold',
+      pot: 'yellow',
+      bowl: 'yellow'
+    }
+  ]
+];
+const roomS = () => {
+  const r = S.room && typeof S.room === 'object' ? S.room : (S.room = {});
+  r.own = r.own && typeof r.own === 'object' ? r.own : {};
+  r.pick = r.pick && typeof r.pick === 'object' ? r.pick : {};
+  return r;
+};
+const rHex = (part, id) => {
+  const c = (RPAL[part] || []).find(x => x[0] === id);
+  return c ? c[1] : '';
+};
+const rOwns = (part, id) => !id || !!S.petTest || !!roomS().own[part + ':' + id];
+const petOwns = k => !!S.petTest || !!wardrobe()[k];
+let rPrev = null; // preview: try any colour for free; nothing is bought or saved
+function roomStyle() {
+  const r = roomS(),
+    pk = rPrev || r.pick;
+  let o = '';
+  for (const [part, , v] of RPARTS) {
+    const id = pk[part];
+    if (!id || (!rPrev && !rOwns(part, id))) continue;
+    const h = rHex(part, id);
+    if (!h) continue;
+    o += `${v}:${h};`;
+    if (part === 'floor') o += `--rf2:color-mix(in srgb,${h} 80%,#000);`;
+    if (part === 'rug') o += `--rrug2:color-mix(in srgb,${h} 40%,#fff);`;
+    if (part === 'walls' && id === 'midnight') o += '--rsky:#24365c;--rsun:#f2e3a0;--rpic:#3e4466;';
+  }
+  return o;
+}
 // test mode off again: take off what wasn't bought, put back colours that weren't bought
-function petTidy(){const p=S.pet;if(p&&p.wear)for(const sl in p.wear){if(!wardrobe()[p.wear[sl]])delete p.wear[sl]}
- const r=roomS();for(const part in r.pick){if(!r.own[part+':'+r.pick[part]])delete r.pick[part]}}
-const LOCKI='<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="4.4" width="6.8" height="4.6" rx="1"/><path d="M3.2 4.4V3a1.8 1.8 0 0 1 3.6 0v1.4"/></svg>';
-let rpart='walls';
-function decoHTML(){const r=roomS(),pal=[['',RDEF[rpart]]].concat(RPAL[rpart]),cur=rPrev?(rPrev[rpart]||''):(r.pick[rpart]&&rOwns(rpart,r.pick[rpart])?r.pick[rpart]:'');
- const sw=pal.map(([id,h])=>{const own=rOwns(rpart,id),lab=id||'original';return `<button type="button" data-rc="${id}" class="${own?'':'lk'}" aria-pressed="${cur===id}" aria-label="${esc(lab)}${own?'':`: locked, ${rpr(rpart)} chips`}" style="--c:${h}"><span class="rc"></span>${own?'':`<span class="rlk">${LOCKI}${rpr(rpart)}</span>`}<small>${esc(lab)}</small></button>`}).join('');
- const sets=RSETS.map(([k,n,m])=>{const pr=setPr(m),miss=pr;
-  return `<button type="button" data-rset="${k}"><span class="rmini">${['walls','rug','bed'].map(pt=>`<i style="background:${rHex(pt,m[pt])}"></i>`).join('')}</span>${n}${miss?` <em>${pr}</em>`:''}</button>`}).join('')+`<button type="button" data-rset="">Original</button>`;
- return `<div class="rdin"><p class="rnote">${S.petTest?'Test mode is on: every colour is free to try.':`${RPARTS.find(x=>x[0]===rpart)[1]}: a new colour costs ${rpr(rpart)} chips, then switch freely. Prices run from 300 (walls) down to 40 (food bowl). A whole look costs the sum of its colours; ones you already own count at 60%. You have ${S.chips}.`}</p>
- <div class="rprev${rPrev?' on':''}"><button type="button" data-rpv role="switch" aria-checked="${!!rPrev}"><span class="sw" aria-hidden="true"></span>Preview mode</button><span>${rPrev?'Previewing: try any colour or look for free. Nothing is bought or saved. Turn it off to snap back.':'Try colours for free before you buy.'}</span></div>
- <div class="rparts" role="group" aria-label="Part of the room">${RPARTS.map(([k,n])=>`<button type="button" data-rp="${k}" aria-pressed="${k===rpart}">${n}</button>`).join('')}</div>
- <div class="rsw" role="group" aria-label="${esc(RPARTS.find(x=>x[0]===rpart)[1])} colour">${sw}</div>
- <div class="rsets" role="group" aria-label="Whole looks">${sets}</div></div>`}
-function decoBind(redraw){const box=$('#stage .pdeco .rdin');if(!box)return;const again=()=>{box.outerHTML=decoHTML();decoBind(redraw);redraw()};
- box.onclick=e=>{const pb=e.target.closest('[data-rp]');if(pb){rpart=pb.dataset.rp;again();return}
-  if(e.target.closest('[data-rpv]')){rPrev=rPrev?null:Object.assign({},roomS().pick);again();return}
-  if(rPrev){const c2=e.target.closest('[data-rc]');if(c2){const id=c2.dataset.rc;if(id)rPrev[rpart]=id;else delete rPrev[rpart];again();return}
-   const s2=e.target.closest('[data-rset]');if(s2){const k=s2.dataset.rset;rPrev=k?Object.assign({},RSETS.find(x=>x[0]===k)[2]):{};again();return}}
-  const cb=e.target.closest('[data-rc]');if(cb){const id=cb.dataset.rc,r=roomS();
-   if(!rOwns(rpart,id)){const P=rpr(rpart);if(S.chips<P)return toast(`Need ${P-S.chips} more chips for that colour`);S.chips-=P;r.own[rpart+':'+id]=1;beep(true);toast(`${id} unlocked for the ${RPARTS.find(x=>x[0]===rpart)[1].toLowerCase()}`);paint()}
-   if(id)r.pick[rpart]=id;else delete r.pick[rpart];save();again();return}
-  const sb=e.target.closest('[data-rset]');if(sb){const k=sb.dataset.rset,r=roomS();if(!k){r.pick={};save();again();return}
-   const m=RSETS.find(x=>x[0]===k)[2],miss=Object.entries(m).filter(([pt,id])=>!rOwns(pt,id)),pr=setPr(m);
-   if(pr){if(S.chips<pr)return toast(`Need ${pr-S.chips} more chips for that look`);S.chips-=pr;for(const [pt,id] of miss)r.own[pt+':'+id]=1;beep(true);toast(`${RSETS.find(x=>x[0]===k)[1]} unlocked`);paint()}
-   for(const [pt,id] of Object.entries(m))r.pick[pt]=id;save();again()}}}
+function petTidy() {
+  const p = S.pet;
+  if (p && p.wear)
+    for (const sl in p.wear) {
+      if (!wardrobe()[p.wear[sl]]) delete p.wear[sl];
+    }
+  const r = roomS();
+  for (const part in r.pick) {
+    if (!r.own[part + ':' + r.pick[part]]) delete r.pick[part];
+  }
+}
+const LOCKI =
+  '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.6" y="4.4" width="6.8" height="4.6" rx="1"/><path d="M3.2 4.4V3a1.8 1.8 0 0 1 3.6 0v1.4"/></svg>';
+let rpart = 'walls';
+function decoHTML() {
+  const r = roomS(),
+    pal = [['', RDEF[rpart]]].concat(RPAL[rpart]),
+    cur = rPrev ? rPrev[rpart] || '' : r.pick[rpart] && rOwns(rpart, r.pick[rpart]) ? r.pick[rpart] : '';
+  const sw = pal
+    .map(([id, h]) => {
+      const own = rOwns(rpart, id),
+        lab = id || 'original';
+      return `<button type="button" data-rc="${id}" class="${own ? '' : 'lk'}" aria-pressed="${cur === id}" aria-label="${esc(lab)}${own ? '' : `: locked, ${rpr(rpart)} chips`}" style="--c:${h}"><span class="rc"></span>${own ? '' : `<span class="rlk">${LOCKI}${rpr(rpart)}</span>`}<small>${esc(lab)}</small></button>`;
+    })
+    .join('');
+  const sets =
+    RSETS.map(([k, n, m]) => {
+      const pr = setPr(m),
+        miss = pr;
+      return `<button type="button" data-rset="${k}"><span class="rmini">${['walls', 'rug', 'bed'].map(pt => `<i style="background:${rHex(pt, m[pt])}"></i>`).join('')}</span>${n}${miss ? ` <em>${pr}</em>` : ''}</button>`;
+    }).join('') + `<button type="button" data-rset="">Original</button>`;
+  return `<div class="rdin"><p class="rnote">${S.petTest ? 'Test mode is on: every colour is free to try.' : `${RPARTS.find(x => x[0] === rpart)[1]}: a new colour costs ${rpr(rpart)} chips, then switch freely. Prices run from 300 (walls) down to 40 (food bowl). A whole look costs the sum of its colours; ones you already own count at 60%. You have ${S.chips}.`}</p>
+ <div class="rprev${rPrev ? ' on' : ''}"><button type="button" data-rpv role="switch" aria-checked="${!!rPrev}"><span class="sw" aria-hidden="true"></span>Preview mode</button><span>${rPrev ? 'Previewing: try any colour or look for free. Nothing is bought or saved. Turn it off to snap back.' : 'Try colours for free before you buy.'}</span></div>
+ <div class="rparts" role="group" aria-label="Part of the room">${RPARTS.map(([k, n]) => `<button type="button" data-rp="${k}" aria-pressed="${k === rpart}">${n}</button>`).join('')}</div>
+ <div class="rsw" role="group" aria-label="${esc(RPARTS.find(x => x[0] === rpart)[1])} colour">${sw}</div>
+ <div class="rsets" role="group" aria-label="Whole looks">${sets}</div></div>`;
+}
+function decoBind(redraw) {
+  const box = $('#stage .pdeco .rdin');
+  if (!box) return;
+  const again = () => {
+    box.outerHTML = decoHTML();
+    decoBind(redraw);
+    redraw();
+  };
+  box.onclick = e => {
+    const pb = e.target.closest('[data-rp]');
+    if (pb) {
+      rpart = pb.dataset.rp;
+      again();
+      return;
+    }
+    if (e.target.closest('[data-rpv]')) {
+      rPrev = rPrev ? null : Object.assign({}, roomS().pick);
+      again();
+      return;
+    }
+    if (rPrev) {
+      const c2 = e.target.closest('[data-rc]');
+      if (c2) {
+        const id = c2.dataset.rc;
+        if (id) rPrev[rpart] = id;
+        else delete rPrev[rpart];
+        again();
+        return;
+      }
+      const s2 = e.target.closest('[data-rset]');
+      if (s2) {
+        const k = s2.dataset.rset;
+        rPrev = k ? Object.assign({}, RSETS.find(x => x[0] === k)[2]) : {};
+        again();
+        return;
+      }
+    }
+    const cb = e.target.closest('[data-rc]');
+    if (cb) {
+      const id = cb.dataset.rc,
+        r = roomS();
+      if (!rOwns(rpart, id)) {
+        const P = rpr(rpart);
+        if (S.chips < P) return toast(`Need ${P - S.chips} more chips for that colour`);
+        S.chips -= P;
+        r.own[rpart + ':' + id] = 1;
+        beep(true);
+        toast(`${id} unlocked for the ${RPARTS.find(x => x[0] === rpart)[1].toLowerCase()}`);
+        paint();
+      }
+      if (id) r.pick[rpart] = id;
+      else delete r.pick[rpart];
+      save();
+      again();
+      return;
+    }
+    const sb = e.target.closest('[data-rset]');
+    if (sb) {
+      const k = sb.dataset.rset,
+        r = roomS();
+      if (!k) {
+        r.pick = {};
+        save();
+        again();
+        return;
+      }
+      const m = RSETS.find(x => x[0] === k)[2],
+        miss = Object.entries(m).filter(([pt, id]) => !rOwns(pt, id)),
+        pr = setPr(m);
+      if (pr) {
+        if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that look`);
+        S.chips -= pr;
+        for (const [pt, id] of miss) r.own[pt + ':' + id] = 1;
+        beep(true);
+        toast(`${RSETS.find(x => x[0] === k)[1]} unlocked`);
+        paint();
+      }
+      for (const [pt, id] of Object.entries(m)) r.pick[pt] = id;
+      save();
+      again();
+    }
+  };
+}
 // the pet's room: a soft corner with a window, a bed and a bowl
-function roomHTML(p,face,act,bump,big){const st=pstage(p.days);
- return `<div class="proom${big?' big':''}" aria-hidden="true" style="${roomStyle()}"><svg class="pscene" viewBox="0 0 300 268" preserveAspectRatio="xMidYMax slice"><rect width="300" height="268" fill="var(--rw)"/><rect y="188" width="300" height="80" fill="var(--rf)"/><path d="M0 188h300" stroke="var(--rf2)" stroke-width="3"/>`+
-  `<rect x="186" y="34" width="78" height="66" rx="7" fill="var(--rsky)" stroke="var(--rwin)" stroke-width="5"/><path d="M225 34v66M186 67h78" stroke="var(--rwin)" stroke-width="3"/><circle cx="205" cy="51" r="8" fill="var(--rsun)"/><path d="M234 82q6-6 12 0q6-5 12 1" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`+
-  `<path d="M40 80h44v30H40z" fill="var(--rpic)" stroke="var(--rpf,var(--rwin))" stroke-width="4"/><path d="M44 106l12-12 9 8 7-6 10 10" fill="none" stroke="var(--rsun)" stroke-width="2.4"/>`+
-  `<path d="M10 196h74a8 8 0 0 0 8-8v-14a10 10 0 0 0-10-10H18a10 10 0 0 0-10 10v14a8 8 0 0 0 2 8z" fill="var(--rbed)"/><rect x="16" y="160" width="30" height="13" rx="6.5" fill="var(--rpil)"/>`+
-  `<ellipse cx="150" cy="226" rx="104" ry="22" fill="var(--rrug)"/><ellipse cx="150" cy="226" rx="88" ry="15" fill="none" stroke="var(--rrug2)" stroke-width="2.6" stroke-dasharray="4 5"/>`+
-  `<path d="M234 200h30a15 9 0 0 1-30 0z" fill="var(--rbowl)"/><path d="M286 190v-30M286 172q-11-7-13-18q11 2 13 11M286 166q9-9 17-7q-4 10-17 11" stroke="#5a9a52" stroke-width="2.4" fill="#6cc46a"/><rect x="277" y="186" width="18" height="14" rx="2" fill="var(--rpot,#c76b4a)"/></svg>`+
-  `<div class="ppet ${face}" id="ppet">${petSvg(p,face,act)}</div>`+
-  `<div class="ptag"><b>${esc(petName())}</b><span>${st[2]} · day ${p.days||0}</span></div>${meterHTML(p,bump)}</div>`}
-function meterHTML(p,bump){return `<ul class="pmet${PWISH?' m5':''}">${(PWISH?PETM5:PETM).map(m=>`<li${bump===m?' class="up"':''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`}
+function roomHTML(p, face, act, bump, big) {
+  const st = pstage(p.days);
+  return (
+    `<div class="proom${big ? ' big' : ''}" aria-hidden="true" style="${roomStyle()}"><svg class="pscene" viewBox="0 0 300 268" preserveAspectRatio="xMidYMax slice"><rect width="300" height="268" fill="var(--rw)"/><rect y="188" width="300" height="80" fill="var(--rf)"/><path d="M0 188h300" stroke="var(--rf2)" stroke-width="3"/>` +
+    `<rect x="186" y="34" width="78" height="66" rx="7" fill="var(--rsky)" stroke="var(--rwin)" stroke-width="5"/><path d="M225 34v66M186 67h78" stroke="var(--rwin)" stroke-width="3"/><circle cx="205" cy="51" r="8" fill="var(--rsun)"/><path d="M234 82q6-6 12 0q6-5 12 1" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>` +
+    `<path d="M40 80h44v30H40z" fill="var(--rpic)" stroke="var(--rpf,var(--rwin))" stroke-width="4"/><path d="M44 106l12-12 9 8 7-6 10 10" fill="none" stroke="var(--rsun)" stroke-width="2.4"/>` +
+    `<path d="M10 196h74a8 8 0 0 0 8-8v-14a10 10 0 0 0-10-10H18a10 10 0 0 0-10 10v14a8 8 0 0 0 2 8z" fill="var(--rbed)"/><rect x="16" y="160" width="30" height="13" rx="6.5" fill="var(--rpil)"/>` +
+    `<ellipse cx="150" cy="226" rx="104" ry="22" fill="var(--rrug)"/><ellipse cx="150" cy="226" rx="88" ry="15" fill="none" stroke="var(--rrug2)" stroke-width="2.6" stroke-dasharray="4 5"/>` +
+    `<path d="M234 200h30a15 9 0 0 1-30 0z" fill="var(--rbowl)"/><path d="M286 190v-30M286 172q-11-7-13-18q11 2 13 11M286 166q9-9 17-7q-4 10-17 11" stroke="#5a9a52" stroke-width="2.4" fill="#6cc46a"/><rect x="277" y="186" width="18" height="14" rx="2" fill="var(--rpot,#c76b4a)"/></svg>` +
+    `<div class="ppet ${face}" id="ppet">${petSvg(p, face, act)}</div>` +
+    `<div class="ptag"><b>${esc(petName())}</b><span>${st[2]} · day ${p.days || 0}</span></div>${meterHTML(p, bump)}</div>`
+  );
+}
+function meterHTML(p, bump) {
+  return `<ul class="pmet${PWISH ? ' m5' : ''}">${(PWISH ? PETM5 : PETM).map(m => `<li${bump === m ? ' class="up"' : ''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`;
+}
 // set-up: choose your pet the first time; after that, its room, the dress-up corner and how long a visit
-const PETSIZES=[[4,'Small'],[7,'Medium'],[10,'Large'],[0,'Surprise me']];
-SUI.pet=(cfg)=>{const p=petState(),mood=petMood(p),made=!!p.kind;cfg.g=cfg.g||(p.he?'he':'she');cfg.t=String(petLvFit(cfg.t,p));PWISH=+cfg.t>=3;
- if(!made){cfg.kind=cfg.kind||'kitty';cfg.col=cfg.col||'coral';
-  const prev=k=>{const q=Object.assign({},p,{kind:k,col:cfg.col,days:7,wear:{}});return `<svg viewBox="0 0 120 112" aria-hidden="true">${petArt(q,'ok','')}</svg>`};
-  return {html:`<div class="peth"><div><h3>Pocket pet</h3><p>Choose a little creature to look after. It hatches on your first visit and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in ${esc(LANG.name)}.</p></div></div>
-  <div class="pmake"><div class="pkinds" role="group" aria-label="Kind of creature" data-k="kind">${PKINDS.map(([k,l,d])=>`<button class="pkind" data-v="${k}" aria-pressed="${cfg.kind===k}" aria-label="${l}: ${d}">${prev(k)}<b>${l}</b><small>${d}</small></button>`).join('')}</div>
-  <div class="pform"><h4 id="pcl">Colour</h4><div class="pcols" role="group" aria-labelledby="pcl" data-k="col">${PCOLS.map(([k,h])=>`<button class="pcol" data-v="${k}" aria-pressed="${cfg.col===k}" aria-label="${k}" title="${k}" style="--pc:${k==='cocoa'?'hsl(24 38% 52%)':`hsl(${h} 72% 70%)`}"></button>`).join('')}</div>
-  <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name||'')}" placeholder="Pixel">
-  <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g==='he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g==='she'}"><b>she</b></button></div>
-  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'4 to 10'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
+const PETSIZES = [
+  [4, 'Small'],
+  [7, 'Medium'],
+  [10, 'Large'],
+  [0, 'Surprise me']
+];
+SUI.pet = cfg => {
+  const p = petState(),
+    mood = petMood(p),
+    made = !!p.kind;
+  cfg.g = cfg.g || (p.he ? 'he' : 'she');
+  cfg.t = String(petLvFit(cfg.t, p));
+  PWISH = +cfg.t >= 3;
+  if (!made) {
+    cfg.kind = cfg.kind || 'kitty';
+    cfg.col = cfg.col || 'coral';
+    const prev = k => {
+      const q = Object.assign({}, p, { kind: k, col: cfg.col, days: 7, wear: {} });
+      return `<svg viewBox="0 0 120 112" aria-hidden="true">${petArt(q, 'ok', '')}</svg>`;
+    };
+    return {
+      html: `<div class="peth"><div><h3>Pocket pet</h3><p>Choose a little creature to look after. It hatches on your first visit and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in ${esc(LANG.name)}.</p></div></div>
+  <div class="pmake"><div class="pkinds" role="group" aria-label="Kind of creature" data-k="kind">${PKINDS.map(([k, l, d]) => `<button class="pkind" data-v="${k}" aria-pressed="${cfg.kind === k}" aria-label="${l}: ${d}">${prev(k)}<b>${l}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="pform"><h4 id="pcl">Colour</h4><div class="pcols" role="group" aria-labelledby="pcl" data-k="col">${PCOLS.map(([k, h]) => `<button class="pcol" data-v="${k}" aria-pressed="${cfg.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div>
+  <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || '')}" placeholder="Pixel">
+  <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g === 'he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g === 'she'}"><b>she</b></button></div>
+  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
   ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
-  upd:cfg=>{const nm=($('#pname')&&$('#pname').value.trim())||'Pixel';$('#sgo').textContent=`Meet ${nm}`+(cfg.n?` · ${cfg.n} rounds`:'');
-   document.querySelectorAll('.pkind svg').forEach((s,i)=>{const q=Object.assign({},p,{kind:PKINDS[i][0],col:cfg.col,days:7,wear:{}});s.innerHTML=petArt(q,'ok','')})}}}
- const st=pstage(p.days),nx=pnext(p.days),own=Object.keys(PITEMS).filter(petOwns),inShell=st[1]==='hatch';
- const ln=PACK.pet&&PACK.pet.say||'Hi!';
- const dress=own.length?PSLOTS.map(([sl,lab])=>{const its=own.filter(k=>PITEMS[k].slot===sl);if(!its.length)return '';
-   if(st[1]==='egg')return '';
-   return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell&&(sl==='neck'||sl==='feet')?'<small class="pdn">shows once out of the shell</small>':''}</span><span class="pdseg" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" aria-pressed="${!p.wear[sl]}">Nothing</button>${its.map(k=>`<button type="button" data-pi="${k}" aria-pressed="${p.wear[sl]===k}"><span lang="${LANG.code}">${esc(pitemName(k))}</span></button>`).join('')}</span></div>`}).join('')
-  :`<p class="muted pdnone">Nothing to wear yet. The <button type="button" class="linkb" id="towr">${esc(UIX.kiosk)}</button> sells hats, scarves, glasses and more for your pet, named in ${esc(LANG.name)}.</p>`;
- return {html:`<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he?'he':'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
- <div class="pset">${roomHTML(p,mood==='sulk'?'sulk':st[1]==='egg'?'ok':'happy','','',true)}
- <div class="pform"><p class="pmsg">${st[1]==='egg'?`${esc(petName())} is still an egg. It hatches on your visit today.`:mood==='sulk'?`${esc(petName())} is sulking a bit. A visit will cheer ${p.he?'him':'her'} up.`:`<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood==='happy'?'doing great':'fine, but could use some care'}.`}<small>${st[2]}${nx?` · ${nx[2].toLowerCase()} on day ${nx[0]}`:' · all grown up'}</small></p>
- ${S.petTest?'<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>':''}
- <details class="pdress"${own.length?' open':''}><summary>Dress up</summary><div class="pdin">${st[1]==='egg'&&own.length?`<p class="muted pdnone">${esc(petName())} can dress up once hatched.</p>`:dress}</div></details>
+      upd: cfg => {
+        const nm = ($('#pname') && $('#pname').value.trim()) || 'Pixel';
+        $('#sgo').textContent = `Meet ${nm}` + (cfg.n ? ` · ${cfg.n} rounds` : '');
+        document.querySelectorAll('.pkind svg').forEach((s, i) => {
+          const q = Object.assign({}, p, { kind: PKINDS[i][0], col: cfg.col, days: 7, wear: {} });
+          s.innerHTML = petArt(q, 'ok', '');
+        });
+      }
+    };
+  }
+  const st = pstage(p.days),
+    nx = pnext(p.days),
+    own = Object.keys(PITEMS).filter(petOwns),
+    inShell = st[1] === 'hatch';
+  const ln = (PACK.pet && PACK.pet.say) || 'Hi!';
+  const dress = own.length
+    ? PSLOTS.map(([sl, lab]) => {
+        const its = own.filter(k => PITEMS[k].slot === sl);
+        if (!its.length) return '';
+        if (st[1] === 'egg') return '';
+        return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="pdseg" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" aria-pressed="${!p.wear[sl]}">Nothing</button>${its.map(k => `<button type="button" data-pi="${k}" aria-pressed="${p.wear[sl] === k}"><span lang="${LANG.code}">${esc(pitemName(k))}</span></button>`).join('')}</span></div>`;
+      }).join('')
+    : `<p class="muted pdnone">Nothing to wear yet. The <button type="button" class="linkb" id="towr">${esc(UIX.kiosk)}</button> sells hats, scarves, glasses and more for your pet, named in ${esc(LANG.name)}.</p>`;
+  return {
+    html: `<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he ? 'he' : 'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
+ <div class="pset">${roomHTML(p, mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
+ <div class="pform"><p class="pmsg">${st[1] === 'egg' ? `${esc(petName())} is still an egg. It hatches on your visit today.` : mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
+ ${S.petTest ? '<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>' : ''}
+ <details class="pdress"${own.length ? ' open' : ''}><summary>Dress up</summary><div class="pdin">${st[1] === 'egg' && own.length ? `<p class="muted pdnone">${esc(petName())} can dress up once hatched.</p>` : dress}</div></details>
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
- <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k,h])=>`<button class="pcol" data-pcol="${k}" aria-pressed="${p.col===k}" aria-label="${k}" title="${k}" style="--pc:${k==='cocoa'?'hsl(24 38% 52%)':`hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
- <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cfg.n}" aria-label="${l}: ${v||'4 to 10'} rounds"><b>${v||'?'}</b><span>${l==='Surprise me'?'Surprise':l}</span></button>`).join('')}</div>
- <h4 id="plv">How tricky?</h4><div class="seg plvseg" role="group" aria-labelledby="plv" data-k="t">${PLV.map(([L,l,d])=>{const has=petLvHas(L),open=petLvOpen(L,p),ok=has&&open,n=petPool(L).length;
-   return `<button data-v="${L}" aria-pressed="${String(L)===cfg.t}"${ok?'':' disabled'} aria-label="${l}: ${ok?n+' things to do':!has?'coming soon for this language':'opens on day '+d}" title="${!has?'Coming soon for this language':!open?`Opens on day ${d}, when ${esc(petName())} is ${d===3?'a baby':'small'}`:n+' things to do'}"><b>${ok?L:'🔒'}</b><span>${l}</span><small>${ok?pl(n,'verb'):!has?'coming soon':'opens on day '+d}</small></button>`}).join('')}</div>
+ <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k, h]) => `<button class="pcol" data-pcol="${k}" aria-pressed="${p.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
+ <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
+ <h4 id="plv">How tricky?</h4><div class="seg plvseg" role="group" aria-labelledby="plv" data-k="t">${PLV.map(
+   ([L, l, d]) => {
+     const has = petLvHas(L),
+       open = petLvOpen(L, p),
+       ok = has && open,
+       n = petPool(L).length;
+     return `<button data-v="${L}" aria-pressed="${String(L) === cfg.t}"${ok ? '' : ' disabled'} aria-label="${l}: ${ok ? n + ' things to do' : !has ? 'coming soon for this language' : 'opens on day ' + d}" title="${!has ? 'Coming soon for this language' : !open ? `Opens on day ${d}, when ${esc(petName())} is ${d === 3 ? 'a baby' : 'small'}` : n + ' things to do'}"><b>${ok ? L : '🔒'}</b><span>${l}</span><small>${ok ? pl(n, 'verb') : !has ? 'coming soon' : 'opens on day ' + d}</small></button>`;
+   }
+ ).join('')}</div>
  <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
  ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
- upd:cfg=>{$('#sgo').textContent=`Visit ${petName()}`+(cfg.n?` · ${cfg.n} rounds`:'')+(+cfg.t>1?` · ${PLV[+cfg.t-1][1].toLowerCase()}`:'');
-  const w=+cfg.t>=3;if(w!==PWISH){PWISH=w;const mt=$('#stage .pmet');if(mt)mt.outerHTML=meterHTML(petState())}},
- bind:()=>{const redraw=()=>{const r=$('#stage .proom');if(r)r.outerHTML=roomHTML(petState(),petMood(p)==='sulk'?'sulk':'happy','','',true)};
-  document.querySelectorAll('[data-ps]').forEach(gp=>gp.onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;const sl=gp.dataset.ps;p.wear[sl]=b.dataset.pi||'';if(!p.wear[sl])delete p.wear[sl];
-   gp.querySelectorAll('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();redraw()});
-  document.querySelectorAll('[data-pcol]').forEach(b=>b.onclick=()=>{p.col=b.dataset.pcol;document.querySelectorAll('[data-pcol]').forEach(x=>x.setAttribute('aria-pressed',x===b));save();redraw()});
-  decoBind(redraw);
-  const tw=$('#towr');if(tw)tw.onclick=()=>switchTo('shop')}}};
-function petGo(cfg){const p=petState(),inp=$('#pname');const nm=inp?inp.value.trim().slice(0,16):'';if(nm)p.name=nm;else if(!p.name)p.name='Pixel';p.he=cfg.g==='he'?1:0;
- if(!p.kind){p.kind=cfg.kind||'kitty';p.col=cfg.col||'coral'}
- const before=pstage(p.days)[1],t=today();if(p.lastDay!==t){p.days=(p.days||0)+1;p.lastDay=t}const after=pstage(p.days);
- let n=cfg.n,sn=false;if(!n){n=4+Math.floor(Math.random()*7);sn=true}
- const lv=petLvFit(cfg.t,p);PWISH=lv>=3;const s={m:'pet',cfg,n,lv,i:0,ans:0,right:0,sn,key:'pet',t:'',recent:[],lastBonus:-3,miss:[]};pv=s;inProg='pet';save();if(sn)toast('Surprise: '+pl(n,'round'));
- if(before!==after[1])return petGrow(before,after,()=>petNext());
- petNext()}
+    upd: cfg => {
+      $('#sgo').textContent =
+        `Visit ${petName()}` +
+        (cfg.n ? ` · ${cfg.n} rounds` : '') +
+        (+cfg.t > 1 ? ` · ${PLV[+cfg.t - 1][1].toLowerCase()}` : '');
+      const w = +cfg.t >= 3;
+      if (w !== PWISH) {
+        PWISH = w;
+        const mt = $('#stage .pmet');
+        if (mt) mt.outerHTML = meterHTML(petState());
+      }
+    },
+    bind: () => {
+      const redraw = () => {
+        const r = $('#stage .proom');
+        if (r) r.outerHTML = roomHTML(petState(), petMood(p) === 'sulk' ? 'sulk' : 'happy', '', '', true);
+      };
+      document.querySelectorAll('[data-ps]').forEach(
+        gp =>
+          (gp.onclick = e => {
+            const b = e.target.closest('[data-pi]');
+            if (!b) return;
+            const sl = gp.dataset.ps;
+            p.wear[sl] = b.dataset.pi || '';
+            if (!p.wear[sl]) delete p.wear[sl];
+            gp.querySelectorAll('[data-pi]').forEach(x => x.setAttribute('aria-pressed', x === b));
+            save();
+            redraw();
+          })
+      );
+      document.querySelectorAll('[data-pcol]').forEach(
+        b =>
+          (b.onclick = () => {
+            p.col = b.dataset.pcol;
+            document.querySelectorAll('[data-pcol]').forEach(x => x.setAttribute('aria-pressed', x === b));
+            save();
+            redraw();
+          })
+      );
+      decoBind(redraw);
+      const tw = $('#towr');
+      if (tw) tw.onclick = () => switchTo('shop');
+    }
+  };
+};
+function petGo(cfg) {
+  const p = petState(),
+    inp = $('#pname');
+  const nm = inp ? inp.value.trim().slice(0, 16) : '';
+  if (nm) p.name = nm;
+  else if (!p.name) p.name = 'Pixel';
+  p.he = cfg.g === 'he' ? 1 : 0;
+  if (!p.kind) {
+    p.kind = cfg.kind || 'kitty';
+    p.col = cfg.col || 'coral';
+  }
+  const before = pstage(p.days)[1],
+    t = today();
+  if (p.lastDay !== t) {
+    p.days = (p.days || 0) + 1;
+    p.lastDay = t;
+  }
+  const after = pstage(p.days);
+  let n = cfg.n,
+    sn = false;
+  if (!n) {
+    n = 4 + Math.floor(Math.random() * 7);
+    sn = true;
+  }
+  const lv = petLvFit(cfg.t, p);
+  PWISH = lv >= 3;
+  const s = {
+    m: 'pet',
+    cfg,
+    n,
+    lv,
+    i: 0,
+    ans: 0,
+    right: 0,
+    sn,
+    key: 'pet',
+    t: '',
+    recent: [],
+    lastBonus: -3,
+    miss: []
+  };
+  pv = s;
+  inProg = 'pet';
+  save();
+  if (sn) toast('Surprise: ' + pl(n, 'round'));
+  if (before !== after[1]) return petGrow(before, after, () => petNext());
+  petNext();
+}
 // the moment it hatches or grows into its next stage
-function petGrow(from,to,then){const p=petState();look('pet');const st=$('#stage');stageEl.style.minHeight='';
- const q=Object.assign({},p,{days:PSTAGES.find(x=>x[1]===from)[0]});
- st.innerHTML=`<div class="pgrow"><div class="pgv"><svg class="pcrit old ${from==='egg'?'wob':''}" viewBox="0 0 120 112" aria-hidden="true">${petArt(q,'ok','')}</svg><svg class="pcrit new" viewBox="0 0 120 112" aria-hidden="true">${petArt(p,'happy','')}</svg></div>`+
-  `<h3>${from==='egg'?`${esc(petName())} hatched!`:`${esc(petName())} grew: ${to[2].toLowerCase()} now`}</h3><p>${from==='egg'?'Say hello. Look after it every day and it grows: baby on day 3, small on day 7, half-grown on day 14 and grown-up on day 30.':'Every day you visit counts.'}</p><div class="btns"><button class="pri" id="pgo">Start the visit</button></div></div>`;
- toast(from==='egg'?`${petName()} hatched!`:`${petName()} grew!`);$('#pgo').onclick=then;$('#pgo').focus({preventScroll:true})}
-let pv=null;
-function pickNeed(p,lv){const needs=petPool(lv||1);
- const w=needs.map(n=>Math.pow(105-p.m[needM(n)],1.6)+8);let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(r>w[i]&&i<w.length-1){r-=w[i];i++}return needs[i]}
-function petNext(){const st=$('#stage'),s=pv;if(s.i>=s.n)return petEnd();look('pet');const p=petState(),P=PACK.pet,ear0=hideOf('pet','word')==='off',ear=ear0&&canSpeak();
- const bonus=(P.did||[]).length&&s.i>=2&&s.i-s.lastBonus>=4&&Math.random()<.4;
- let line,need,A,list,isBonus=false,claim='';
- if(bonus){isBonus=true;s.lastBonus=s.i;line=mix(P.did.filter(d=>!s.recent.includes(d.t)))[0]||P.did[0];need=line.n;const yes=Math.random()<.5;A=yes?'yes':'no';
-  claim=(yes?line.yes:line.no).replace(/\{name\}/g,petName());list=[['yes','Yes, that’s right'],['no','No, that’s not it']]}
- else{need=pickNeed(p,s.lv);const cand=P.lines.filter(l=>l.n===need);line=mix(cand.filter(l=>!s.recent.includes(l.t)))[0]||cand[0];
-  const V=P.verbs[need];A=V.w;const others=mix(petPool(s.lv).filter(k=>!clash(k,need)&&P.verbs[k].w!==V.w)).slice(0,3).map(k=>P.verbs[k].w);
-  list=mix([A].concat(others)).map(v=>[v,esc(v),v])}
- s.recent=s.recent.concat([line.t]).slice(-6);
- const txt=(!isBonus&&line.tf&&!p.he)?line.tf:line.t;Object.assign(s,{line,need,A,txt,isBonus,claim});
- const face=isBonus?'happy':(need==='sleep'||(P.verbs[need]||{}).face==='sleep')?'sleep':petMood(p)==='sulk'?'sulk':'ok';
- st.innerHTML=progHTML(s,`Visit · ${esc(petName())}${s.lv>1?' · '+PLV[s.lv-1][1].toLowerCase():''}${s.sn?' · surprise size':''}`,'Round')+
-  `<div class="petrow">${roomHTML(p,face,'')}<div class="pbub"><div class="pbw">${ear?earCard(txt,'what your pet says'):`<p class="ptxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt,1,'Q')}`}</div>`+
-  `<p class="pq">${isBonus?`${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>`:`What should ${esc(petName())} do?`}${ear0&&!ear?' <span class="muted">(No voice here, so the words are shown.)</span>':''}</p></div></div>`;
- speakNew(txt,ear);
- tiles4(list,A,(ok)=>petAnswer(ok),isBonus?'two':'',!isBonus);
- actRow();
- fbSlot(res('bad','Not quite',`<p class="ptx" lang="${LANG.code}">${esc(txt)}</p><p>${esc(line.en)}</p><p>The answer: <b>${esc(A)}</b></p>`),'',B('nx','Next',1))}
-function petAnswer(ok){const s=pv,p=petState(),P=PACK.pet,V=P.verbs[s.need]||{w:'',en:''},m=needM(s.need);
- if(ok&&m)p.m[m]=Math.min(100,p.m[m]+(s.isBonus?10:24));p.t=Date.now();
- recW(s.line.w,ok);recW([V.w],ok);if(!ok)s.miss.push(s.line);scored(s,ok);save();
- const rm=$('#stage .proom');if(rm){const vf=V.face,face=ok?(s.need==='sleep'||vf==='sleep'?'sleep':s.need==='eat'||s.need==='drink'||vf==='eat'?'eat':'happy'):'huh';rm.outerHTML=roomHTML(p,face,ok&&!s.isBonus?(V.act||s.need):'',ok?m:'');
-  const pp=$('#ppet');if(pp)pp.classList.add(ok?'act':'conf')}
- const ln=`<p class="ptx"><span lang="${LANG.code}">${esc(s.txt)}</span>${spk(s.txt,0,'A')}</p><p class="muted">${esc(s.line.en)}</p>`;
- if(s.isBonus)fill(res(ok?'good':'bad',ok?'Right':'Not quite',`${ln}<p>${esc(petName())} ${s.A==='yes'?'really did':'didn’t do'} that: the sentence says “${esc(s.line.en)}”</p>`),B('nx','Next',1));
- else fill(res(ok?'good':'bad',ok?`Right · ${esc(V.w)}: ${esc(V.en)}`:`Not quite · ${esc(petName())} wanted to ${esc(needEn(s.need))}`,`${ln}${ok?'':`<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`),B('nx','Next',1));
- $('#stage').dataset.saya=V.w||'';
- $('#nx').onclick=()=>{s.i++;petNext()}}
-function petEnd(){const s=pv,p=petState();inProg=null;stageEl.style.minHeight='';look('pet');const earned=chipsEarned(Math.floor(s.right/3)+(perkOn('verb')?1:0));const mood=petMood(p),nx=pnext(p.days);
- $('#stage').innerHTML=`<div class="pend">${roomHTML(p,mood==='sulk'?'sulk':'happy',mood==='happy'?'play':'','',true)}<div class="pendb"><h3>${mood==='happy'?`${esc(petName())} is very happy`:mood==='sulk'?`${esc(petName())} still needs a little care`:`${esc(petName())} is doing fine`}</h3>`+
-  `<div class="big"><b>${s.right} of ${s.n}</b><span>right · ${pct(s)}%</span></div><dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div><div><dt>Day</dt><dd>${p.days||1}</dd></div></dl>`+
-  `<p class="muted">The meters drift down slowly between visits. Come back tomorrow and ${esc(petName())} will be a day older${nx?`: ${nx[2].toLowerCase()} on day ${nx[0]}`:''}.</p></div></div>`+endBtns(s);
- bindEnd(s)}
+function petGrow(from, to, then) {
+  const p = petState();
+  look('pet');
+  const st = $('#stage');
+  stageEl.style.minHeight = '';
+  const q = Object.assign({}, p, { days: PSTAGES.find(x => x[1] === from)[0] });
+  st.innerHTML =
+    `<div class="pgrow"><div class="pgv"><svg class="pcrit old ${from === 'egg' ? 'wob' : ''}" viewBox="0 0 120 112" aria-hidden="true">${petArt(q, 'ok', '')}</svg><svg class="pcrit new" viewBox="0 0 120 112" aria-hidden="true">${petArt(p, 'happy', '')}</svg></div>` +
+    `<h3>${from === 'egg' ? `${esc(petName())} hatched!` : `${esc(petName())} grew: ${to[2].toLowerCase()} now`}</h3><p>${from === 'egg' ? 'Say hello. Look after it every day and it grows: baby on day 3, small on day 7, half-grown on day 14 and grown-up on day 30.' : 'Every day you visit counts.'}</p><div class="btns"><button class="pri" id="pgo">Start the visit</button></div></div>`;
+  toast(from === 'egg' ? `${petName()} hatched!` : `${petName()} grew!`);
+  $('#pgo').onclick = then;
+  $('#pgo').focus({ preventScroll: true });
+}
+let pv = null;
+function pickNeed(p, lv) {
+  const needs = petPool(lv || 1);
+  const w = needs.map(n => Math.pow(105 - p.m[needM(n)], 1.6) + 8);
+  let r = Math.random() * w.reduce((a, b) => a + b, 0),
+    i = 0;
+  while (r > w[i] && i < w.length - 1) {
+    r -= w[i];
+    i++;
+  }
+  return needs[i];
+}
+function petNext() {
+  const st = $('#stage'),
+    s = pv;
+  if (s.i >= s.n) return petEnd();
+  look('pet');
+  const p = petState(),
+    P = PACK.pet,
+    ear0 = hideOf('pet', 'word') === 'off',
+    ear = ear0 && canSpeak();
+  const bonus = (P.did || []).length && s.i >= 2 && s.i - s.lastBonus >= 4 && Math.random() < 0.4;
+  let line,
+    need,
+    A,
+    list,
+    isBonus = false,
+    claim = '';
+  if (bonus) {
+    isBonus = true;
+    s.lastBonus = s.i;
+    line = mix(P.did.filter(d => !s.recent.includes(d.t)))[0] || P.did[0];
+    need = line.n;
+    const yes = Math.random() < 0.5;
+    A = yes ? 'yes' : 'no';
+    claim = (yes ? line.yes : line.no).replace(/\{name\}/g, petName());
+    list = [
+      ['yes', 'Yes, that’s right'],
+      ['no', 'No, that’s not it']
+    ];
+  } else {
+    need = pickNeed(p, s.lv);
+    const cand = P.lines.filter(l => l.n === need);
+    line = mix(cand.filter(l => !s.recent.includes(l.t)))[0] || cand[0];
+    const V = P.verbs[need];
+    A = V.w;
+    const others = mix(petPool(s.lv).filter(k => !clash(k, need) && P.verbs[k].w !== V.w))
+      .slice(0, 3)
+      .map(k => P.verbs[k].w);
+    list = mix([A].concat(others)).map(v => [v, esc(v), v]);
+  }
+  s.recent = s.recent.concat([line.t]).slice(-6);
+  const txt = !isBonus && line.tf && !p.he ? line.tf : line.t;
+  Object.assign(s, { line, need, A, txt, isBonus, claim });
+  const face = isBonus
+    ? 'happy'
+    : need === 'sleep' || (P.verbs[need] || {}).face === 'sleep'
+      ? 'sleep'
+      : petMood(p) === 'sulk'
+        ? 'sulk'
+        : 'ok';
+  st.innerHTML =
+    progHTML(
+      s,
+      `Visit · ${esc(petName())}${s.lv > 1 ? ' · ' + PLV[s.lv - 1][1].toLowerCase() : ''}${s.sn ? ' · surprise size' : ''}`,
+      'Round'
+    ) +
+    `<div class="petrow">${roomHTML(p, face, '')}<div class="pbub"><div class="pbw">${ear ? earCard(txt, 'what your pet says') : `<p class="ptxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt, 1, 'Q')}`}</div>` +
+    `<p class="pq">${isBonus ? `${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>` : `What should ${esc(petName())} do?`}${ear0 && !ear ? ' <span class="muted">(No voice here, so the words are shown.)</span>' : ''}</p></div></div>`;
+  speakNew(txt, ear);
+  tiles4(list, A, ok => petAnswer(ok), isBonus ? 'two' : '', !isBonus);
+  actRow();
+  fbSlot(
+    res(
+      'bad',
+      'Not quite',
+      `<p class="ptx" lang="${LANG.code}">${esc(txt)}</p><p>${esc(line.en)}</p><p>The answer: <b>${esc(A)}</b></p>`
+    ),
+    '',
+    B('nx', 'Next', 1)
+  );
+}
+function petAnswer(ok) {
+  const s = pv,
+    p = petState(),
+    P = PACK.pet,
+    V = P.verbs[s.need] || { w: '', en: '' },
+    m = needM(s.need);
+  if (ok && m) p.m[m] = Math.min(100, p.m[m] + (s.isBonus ? 10 : 24));
+  p.t = Date.now();
+  recW(s.line.w, ok);
+  recW([V.w], ok);
+  if (!ok) s.miss.push(s.line);
+  scored(s, ok);
+  save();
+  const rm = $('#stage .proom');
+  if (rm) {
+    const vf = V.face,
+      face = ok
+        ? s.need === 'sleep' || vf === 'sleep'
+          ? 'sleep'
+          : s.need === 'eat' || s.need === 'drink' || vf === 'eat'
+            ? 'eat'
+            : 'happy'
+        : 'huh';
+    rm.outerHTML = roomHTML(p, face, ok && !s.isBonus ? V.act || s.need : '', ok ? m : '');
+    const pp = $('#ppet');
+    if (pp) pp.classList.add(ok ? 'act' : 'conf');
+  }
+  const ln = `<p class="ptx"><span lang="${LANG.code}">${esc(s.txt)}</span>${spk(s.txt, 0, 'A')}</p><p class="muted">${esc(s.line.en)}</p>`;
+  if (s.isBonus)
+    fill(
+      res(
+        ok ? 'good' : 'bad',
+        ok ? 'Right' : 'Not quite',
+        `${ln}<p>${esc(petName())} ${s.A === 'yes' ? 'really did' : 'didn’t do'} that: the sentence says “${esc(s.line.en)}”</p>`
+      ),
+      B('nx', 'Next', 1)
+    );
+  else
+    fill(
+      res(
+        ok ? 'good' : 'bad',
+        ok
+          ? `Right · ${esc(V.w)}: ${esc(V.en)}`
+          : `Not quite · ${esc(petName())} wanted to ${esc(needEn(s.need))}`,
+        `${ln}${ok ? '' : `<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`
+      ),
+      B('nx', 'Next', 1)
+    );
+  $('#stage').dataset.saya = V.w || '';
+  $('#nx').onclick = () => {
+    s.i++;
+    petNext();
+  };
+}
+function petEnd() {
+  const s = pv,
+    p = petState();
+  inProg = null;
+  stageEl.style.minHeight = '';
+  look('pet');
+  const earned = chipsEarned(Math.floor(s.right / 3) + (perkOn('verb') ? 1 : 0));
+  const mood = petMood(p),
+    nx = pnext(p.days);
+  $('#stage').innerHTML =
+    `<div class="pend">${roomHTML(p, mood === 'sulk' ? 'sulk' : 'happy', mood === 'happy' ? 'play' : '', '', true)}<div class="pendb"><h3>${mood === 'happy' ? `${esc(petName())} is very happy` : mood === 'sulk' ? `${esc(petName())} still needs a little care` : `${esc(petName())} is doing fine`}</h3>` +
+    `<div class="big"><b>${s.right} of ${s.n}</b><span>right · ${pct(s)}%</span></div><dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div><div><dt>Day</dt><dd>${p.days || 1}</dd></div></dl>` +
+    `<p class="muted">The meters drift down slowly between visits. Come back tomorrow and ${esc(petName())} will be a day older${nx ? `: ${nx[2].toLowerCase()} on day ${nx[0]}` : ''}.</p></div></div>` +
+    endBtns(s);
+  bindEnd(s);
+}

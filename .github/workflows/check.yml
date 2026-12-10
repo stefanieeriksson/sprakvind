@@ -1,0 +1,49 @@
+# .github/workflows/check.yml: runs the language check, the load-order check and the smoke test on every pull
+# request and every push to main. Free for a public repo. It only reads the repo (no deploys, no pushes), so it
+# never triggers Netlify; Netlify deploys on its own from pushes to main.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    # pinned: Playwright's --with-deps knows the package names of this Ubuntu (it failed on ubuntu-latest)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Language files
+        run: node tools/check.js
+      - name: Load order
+        run: npm install --no-save acorn && node tests/load_order.js
+      - name: Install Playwright Chromium
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Same fallback font as the sandbox the tests were written in (Inter)
+        # web fonts are blocked in the smoke test, so text falls back to the system font; the header-fit checks
+        # depend on its width, and Ubuntu's default (DejaVu Sans) is much wider than Inter
+        run: |
+          sudo apt-get install -y fonts-inter
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias>
+            <alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias>
+          </fontconfig>
+          XML
+          fc-cache -f >/dev/null
+          fc-match sans-serif
+      - name: Smoke test (every game, every language, card ids)
+        run: python3 tests/smoke.py

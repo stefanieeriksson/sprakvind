@@ -1,15 +1,153 @@
 /* 17-settings-footer.css: Settings and the footer. */
 /* settings and the footer */
-.setb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:0}
-.setb .btns{margin:0}.asay{display:inline-flex;align-items:center;gap:2px;padding:3px 3px 3px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.asay .asl{font-size:14px;color:var(--mute);margin-right:6px}.asay button{min-height:38px;margin:0;padding:4px 12px;border:0;border-radius:9px;background:none}.asay button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}.setb p{margin:0;font-size:13.5px;color:var(--mute)}
-.lchip{margin-left:4px;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:700 12.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.lchip:hover{background:rgba(255,255,255,.18)}}.lchip b{font-weight:800;opacity:.75;margin-right:5px}
-.langb{padding-top:6px;padding-bottom:8px}.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.lrow h2{font-size:15px;margin:0;font-weight:800}
-.lpick{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.lpick button{min-height:38px;margin:0;padding:4px 14px;border:0;border-radius:9px;background:none;display:inline-flex;align-items:center;gap:7px}
-.lpick button small{font-size:11.5px;color:var(--mute);font-weight:700;letter-spacing:.04em}.lpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}.lpick button[aria-pressed=true] small{color:inherit;opacity:.7}
-.lfile{display:inline-flex;gap:8px;flex-wrap:wrap}.lnote{margin:8px 0 0;font-size:13.5px;color:var(--mute)}
-#lerr:empty{display:none}#lerr{margin-top:8px;padding:10px 14px;border-radius:10px;border:1px solid #e3a39c;background:light-dark(#fff1ef,#3a1f1c);font-size:14px}#lerr ul{margin:6px 0 0;padding-left:18px}
-.hint2{display:block;margin-top:2px}
+.setb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 0;
+}
+.setb .btns {
+  margin: 0;
+}
+.asay {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 3px 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.asay .asl {
+  font-size: 14px;
+  color: var(--mute);
+  margin-right: 6px;
+}
+.asay button {
+  min-height: 38px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+}
+.asay button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+.setb p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.lchip {
+  margin-left: 4px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font:
+    700 12.5px/1 Manrope,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lchip:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+.lchip b {
+  font-weight: 800;
+  opacity: 0.75;
+  margin-right: 5px;
+}
+.langb {
+  padding-top: 6px;
+  padding-bottom: 8px;
+}
+.lrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.lrow h2 {
+  font-size: 15px;
+  margin: 0;
+  font-weight: 800;
+}
+.lpick {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.lpick button {
+  min-height: 38px;
+  margin: 0;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.lpick button small {
+  font-size: 11.5px;
+  color: var(--mute);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lpick button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+.lpick button[aria-pressed='true'] small {
+  color: inherit;
+  opacity: 0.7;
+}
+.lfile {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lnote {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+#lerr:empty {
+  display: none;
+}
+#lerr {
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #e3a39c;
+  background: light-dark(#fff1ef, #3a1f1c);
+  font-size: 14px;
+}
+#lerr ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.hint2 {
+  display: block;
+  margin-top: 2px;
+}
 
-.stage[data-look=hall] .nudge .muted{color:#6a6152}
+.stage[data-look='hall'] .nudge .muted {
+  color: #6a6152;
+}

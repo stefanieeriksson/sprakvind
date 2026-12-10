@@ -1,7 +1,7 @@
 # Shops and services in Palabritas: data schema for language writers
 
-Every shop and service lives in the `shops` array of `languages/<code>.json` (one entry per place).
-`languages/es.json` is the complete example. The shapes below were written for the five newest places,
+Every shop and service lives in the `shops` array of `languages/<code>/language.json` (one entry per place).
+`languages/es/language.json` is the complete example. The shapes below were written for the five newest places,
 but the old market shops use the same format. A language that leaves a place out simply doesn't show it.
 
 | id (use these ids) | kind | cat | what you do |
@@ -160,6 +160,6 @@ content they are greyed out with a tooltip.
 
 ## Checking your file
 
-Edit `languages/<code>.json`, then run `node tools/check.js`: it runs the game's own `checkPack` on every
+Edit `languages/<code>/language.json`, then run `node tools/check.js`: it runs the game's own `checkPack` on every
 built-in language file and validates shelf words, item words, `alt`, `words`, sizes, and every `f` value
 against the form's choices. `python3 tests/smoke.py` then serves every shop and service with correct orders.

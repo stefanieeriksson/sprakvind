@@ -3,243 +3,684 @@
 // Palettes are kept in this browser only (localStorage "sprakvind-palettes"), never in S. Only while test mode is on, only in light mode.
 
 // [area, id, label, Original colour, follows slot (shown until changed), {suffix: alpha} for see-through copies]
-const PALS=[
- ["Everywhere","g-bg","Page background","#fffaf3"],
- ["Everywhere","g-card","Cards and boxes","#fdf4ea"],
- ["Everywhere","g-ink","Text","#2b1d16"],
- ["Everywhere","g-mute","Muted text","#75604f"],
- ["Everywhere","g-line","Lines and borders","#eddccd"],
- ["Everywhere","g-acc","Accent (buttons, titles)","#b5452a"],
- ["Everywhere","g-acc2","Accent tint","#f9e3d6"],
- ["Everywhere","g-prit","Text on accent buttons","#ffffff"],
- ["Everywhere","g-coral","Focus ring","#e0473a"],
- ["Everywhere","g-amber","Saffron highlight","#f2a93b"],
- ["Everywhere","g-pnl","Pack panel","#fdf4ea","g-card"],
- ["Everywhere","g-pnll","Pack panel border","#eddccd","g-line"],
- ["Everywhere","g-pnlh","Pack panel title","#b5452a","g-acc"],
- ["Everywhere","g-pnlt","Pack names","#2b1d16","g-ink"],
- ["Everywhere","g-pnlhv","Pack row mouse-over","#f9e3d6","g-acc2",{"a55":0.55}],
- ["Everywhere","g-pnlhvt","Pack names, mouse-over","#2b1d16","g-pnlt"],
- ["Status colours","s-need","Need","#e4d9cf"],
- ["Status colours","s-shaky","Shaky","#f08a2b"],
- ["Status colours","s-get","Getting there","#a8b94e"],
- ["Status colours","s-solid","Solid","#1fa64a"],
- ["Header","hd-bg","Background","#121212"],
- ["Header","hd-text","Text and numbers","#ffffff"],
- ["Header","hd-sub","Small labels","#bdb5ad"],
- ["Header","hd-tab","Activity names","#d7d0c9"],
- ["Header","hd-tabon","Activity name, chosen","#ffffff"],
- ["Study Hall","sh-wd1","Desk, light wood","#4b2f1d"],
- ["Study Hall","sh-wd2","Desk, dark wood","#382214"],
- ["Study Hall","sh-cream","Text on the desk","#f6ead6"],
- ["Study Hall","sh-cmute","Muted text on the desk","#dcc8a8"],
- ["Study Hall","sh-paper","Index cards","#fffdf6"],
- ["Study Hall","sh-pink","Card text","#22303a"],
- ["Study Hall","sh-pmute","Card muted text","#6a6152"],
- ["Study Hall","sh-rule","Card ruled lines","#d3e2f1"],
- ["Study Hall","sh-redr","Card red line","#e0605a"],
- ["Study Hall","sh-brass","Lamp and brass buttons","#e3b04b"],
- ["Study Hall","sh-brassd","Text on brass","#2a1808"],
- ["Study Hall","sh-hil","Highlighter","#ffe76a"],
- ["Study Hall","sh-edge","Desk edge","#2a180c"],
- ["Study Hall","sh-bar","Start bar","#2c190c"],
- ["Study Hall","sh-pg","Page background here","#fffaf3","g-bg"],
- ["Study Hall","sh-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Run","rn-rb1","Sky, top","#1d2b53"],
- ["Run","rn-rb2","Sky, bottom and start bar","#131c3d"],
- ["Run","rn-rtx","Text","#fff1e8"],
- ["Run","rn-ab","Tile borders","#34427c"],
- ["Run","rn-at","Tiles","#1a2552"],
- ["Run","rn-at2","Tiles, raised","#25336b"],
- ["Run","rn-li","Lines","#24316a"],
- ["Run","rn-off","Empty pips","#2c3a72"],
- ["Run","rn-hov","Hover","#6b7bc4"],
- ["Run","rn-am","Muted text","#bcc3e3"],
- ["Run","rn-ag","Blue highlight","#29adff"],
- ["Run","rn-acc","Yellow: button and choice","#ffec27"],
- ["Run","rn-acct","Text on yellow","#1d2b53"],
- ["Run","rn-accd","Button shadow","#ab5236"],
- ["Run","rn-title","Title","#ffec27"],
- ["Run","rn-pg","Page background here","#fffaf3","g-bg"],
- ["Run","rn-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Casino","cs-felt","Felt","#0f5e63"],
- ["Casino","cs-rail","Rail and start bar","#0a4a4e","",{"a93":0.93}],
- ["Casino","cs-text","Text on the felt","#f1faf8"],
- ["Casino","cs-fmute","Muted text on the felt","#bfe1dd"],
- ["Casino","cs-card","Cards on the table","#fbfdfc"],
- ["Casino","cs-mag","Magenta: choice","#f25cab"],
- ["Casino","cs-magd","Magenta, dark","#c81f7a"],
- ["Casino","cs-magt","Magenta tint","#fde9f3"],
- ["Casino","cs-deal","Deal button","#fbfdfc"],
- ["Casino","cs-dealt","Deal button text","#0b3a3d"],
- ["Casino","cs-pg","Page background here","#fffaf3","g-bg"],
- ["Casino","cs-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Market","mk-bg","Market background","#fbefe2"],
- ["Market","mk-border","Market border","#efd7c1"],
- ["Market","mk-stripe","Diagonal stripes (set-up screen)","#a0461e","",{"a045":0.045}],
- ["Market","mk-play","Background while serving","#fbefe2","mk-bg"],
- ["Market","mk-title","Title","#a23a20"],
- ["Market","mk-card","Shop cards and shelf items","#fffaf2"],
- ["Market","mk-cardt","Shop names","#3a1a0c"],
- ["Market","mk-tray","Counter tray and forms","#fffdf8"],
- ["Market","mk-trayl","Tray and form borders","#e2cdb7"],
- ["Market","mk-ink","Text at the counter","#2b1d16"],
- ["Market","mk-mute","Small text at the counter","#6b5646"],
- ["Market","mk-shelf","Shelf wood","#c99a68"],
- ["Market","mk-shelfe","Shelf edges","#a8764a"],
- ["Market","mk-pg","Page background here","#fffaf3","g-bg"],
- ["Market","mk-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Kiosk","ks-bg","Background","#eaf3ec"],
- ["Kiosk","ks-border","Border","#d1e4d6"],
- ["Kiosk","ks-green","Awning green and titles","#2e7d4f"],
- ["Kiosk","ks-cream","Awning cream","#fff3dd"],
- ["Kiosk","ks-paper","Price list paper","#fffdf7"],
- ["Kiosk","ks-ink","Price list text","#1f2b2c"],
- ["Kiosk","ks-mute","Price list muted text","#6a6152"],
- ["Kiosk","ks-rule","Price list lines","#d6e1ec"],
- ["Kiosk","ks-tag","Price tags","#fff3c4"],
- ["Kiosk","ks-stamp","Stamp blue","#1d3c8f"],
- ["Kiosk","ks-clip","Clipboard","#b98a55"],
- ["Kiosk","ks-pg","Page background here","#fffaf3","g-bg"],
- ["Kiosk","ks-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Garden","gd-bg1","Background, top","#eaf6e2"],
- ["Garden","gd-bg2","Background, lower","#f8fbf1"],
- ["Garden","gd-border","Border","#d4e8c8"],
- ["Garden","gd-title","Title","#2f6b1f"],
- ["Garden","gd-bed","Beds","#ffffff"],
- ["Garden","gd-sum","Summary strip","#ffffff","",{"a70":0.7}],
- ["Garden","gd-bedl","Bed borders","#e3ecdc"],
- ["Garden","gd-needt","Need count text","#2b1d16"],
- ["Garden","gd-prac","Practise buttons","#b5452a","g-acc"],
- ["Garden","gd-ink","Text","#2b1d16","g-ink"],
- ["Garden","gd-mute","Muted text","#75604f","g-mute"],
- ["Garden","gd-bedt","Text in the beds","#2b1d16","gd-ink"],
- ["Garden","gd-bedm","Muted text in the beds","#75604f","gd-mute"],
- ["Garden","gd-sumt","Filter strip text","#2b1d16","gd-ink"],
- ["Garden","gd-summ","Filter strip muted text","#75604f","gd-mute"],
- ["Garden","gd-sumhv","Filter mouse-over","#ffffff","",{"a60":0.6}],
- ["Garden","gd-chip","“Show all” button","#2b2118"],
- ["Garden","gd-chipt","“Show all” button text","#ffffff"],
- ["Garden","gd-pg","Page background here","#fffaf3","g-bg"],
- ["Garden","gd-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Pet","pt-pnv","Navy","#16233f"],
- ["Pet","pt-pa","Lamp yellow: choice","#f6c453"],
- ["Pet","pt-pat","Text on lamp yellow","#1d1503"],
- ["Pet","pt-pad","Lamp yellow, dark","#b8871f"],
- ["Pet","pt-pal","Lamp yellow, light","#fff4d6"],
- ["Pet","pt-pb","Cards","#ffffff"],
- ["Pet","pt-pl","Card lines","#d6daea"],
- ["Pet","pt-pm","Muted text on navy","#c9d0e4"],
- ["Pet","pt-pk","Card text","#1f2433"],
- ["Pet","pt-pkm","Card muted text","#4f566e"],
- ["Pet","pt-pgold","Gold text","#946a0c"],
- ["Pet","pt-text","Text on navy","#f7f1e3"],
- ["Pet","pt-bg1","Room panel, top","#1b2a4a"],
- ["Pet","pt-bg2","Room panel, lower","#14213d"],
- ["Pet","pt-edge","Room panel edge","#0f1a30"],
- ["Pet","pt-pg","Page background here","#fffaf3","g-bg"],
- ["Pet","pt-pnl","Pack panel here","#fdf4ea","g-pnl"],
- ["Witness","wt-bg","Station background","#1d1e22"],
- ["Witness","wt-edge","Station edge","#2c2d33"],
- ["Witness","wt-text","Text","#ecebe6"],
- ["Witness","wt-mute","Muted text","#b4b1a8"],
- ["Witness","wt-gold","Gold: bars and buttons","#c9a24a"],
- ["Witness","wt-goldd","Gold shadow","#7d6327"],
- ["Witness","wt-focus","Focus ring","#f3dc93"],
- ["Witness","wt-manila","Case file (manila)","#e3cf9f"],
- ["Witness","wt-mink","Case file text","#2b2416"],
- ["Witness","wt-mmute","Case file muted text","#5a4d30"],
- ["Witness","wt-paper","Statement paper","#e9dcb5"],
- ["Witness","wt-tab","Tabs","#4a4a52"],
- ["Witness","wt-truth","What really happened","#fff8e4"],
- ["Witness","wt-pg","Page background here","#fffaf3","g-bg"],
- ["Witness","wt-pnl","Pack panel here","#fdf4ea","g-pnl"]].map(([a,id,l,d,i,al])=>({a,id,l,d,i:i||'',al:al||null}));
-const PSL=Object.fromEntries(PALS.map(s=>[s.id,s])),PAREAS=[...new Set(PALS.map(s=>s.a))];
+const PALS = [
+  ['Everywhere', 'g-bg', 'Page background', '#fffaf3'],
+  ['Everywhere', 'g-card', 'Cards and boxes', '#fdf4ea'],
+  ['Everywhere', 'g-ink', 'Text', '#2b1d16'],
+  ['Everywhere', 'g-mute', 'Muted text', '#75604f'],
+  ['Everywhere', 'g-line', 'Lines and borders', '#eddccd'],
+  ['Everywhere', 'g-acc', 'Accent (buttons, titles)', '#b5452a'],
+  ['Everywhere', 'g-acc2', 'Accent tint', '#f9e3d6'],
+  ['Everywhere', 'g-prit', 'Text on accent buttons', '#ffffff'],
+  ['Everywhere', 'g-coral', 'Focus ring', '#e0473a'],
+  ['Everywhere', 'g-amber', 'Saffron highlight', '#f2a93b'],
+  ['Everywhere', 'g-pnl', 'Pack panel', '#fdf4ea', 'g-card'],
+  ['Everywhere', 'g-pnll', 'Pack panel border', '#eddccd', 'g-line'],
+  ['Everywhere', 'g-pnlh', 'Pack panel title', '#b5452a', 'g-acc'],
+  ['Everywhere', 'g-pnlt', 'Pack names', '#2b1d16', 'g-ink'],
+  ['Everywhere', 'g-pnlhv', 'Pack row mouse-over', '#f9e3d6', 'g-acc2', { a55: 0.55 }],
+  ['Everywhere', 'g-pnlhvt', 'Pack names, mouse-over', '#2b1d16', 'g-pnlt'],
+  ['Status colours', 's-need', 'Need', '#e4d9cf'],
+  ['Status colours', 's-shaky', 'Shaky', '#f08a2b'],
+  ['Status colours', 's-get', 'Getting there', '#a8b94e'],
+  ['Status colours', 's-solid', 'Solid', '#1fa64a'],
+  ['Header', 'hd-bg', 'Background', '#121212'],
+  ['Header', 'hd-text', 'Text and numbers', '#ffffff'],
+  ['Header', 'hd-sub', 'Small labels', '#bdb5ad'],
+  ['Header', 'hd-tab', 'Activity names', '#d7d0c9'],
+  ['Header', 'hd-tabon', 'Activity name, chosen', '#ffffff'],
+  ['Study Hall', 'sh-wd1', 'Desk, light wood', '#4b2f1d'],
+  ['Study Hall', 'sh-wd2', 'Desk, dark wood', '#382214'],
+  ['Study Hall', 'sh-cream', 'Text on the desk', '#f6ead6'],
+  ['Study Hall', 'sh-cmute', 'Muted text on the desk', '#dcc8a8'],
+  ['Study Hall', 'sh-paper', 'Index cards', '#fffdf6'],
+  ['Study Hall', 'sh-pink', 'Card text', '#22303a'],
+  ['Study Hall', 'sh-pmute', 'Card muted text', '#6a6152'],
+  ['Study Hall', 'sh-rule', 'Card ruled lines', '#d3e2f1'],
+  ['Study Hall', 'sh-redr', 'Card red line', '#e0605a'],
+  ['Study Hall', 'sh-brass', 'Lamp and brass buttons', '#e3b04b'],
+  ['Study Hall', 'sh-brassd', 'Text on brass', '#2a1808'],
+  ['Study Hall', 'sh-hil', 'Highlighter', '#ffe76a'],
+  ['Study Hall', 'sh-edge', 'Desk edge', '#2a180c'],
+  ['Study Hall', 'sh-bar', 'Start bar', '#2c190c'],
+  ['Study Hall', 'sh-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Study Hall', 'sh-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Run', 'rn-rb1', 'Sky, top', '#1d2b53'],
+  ['Run', 'rn-rb2', 'Sky, bottom and start bar', '#131c3d'],
+  ['Run', 'rn-rtx', 'Text', '#fff1e8'],
+  ['Run', 'rn-ab', 'Tile borders', '#34427c'],
+  ['Run', 'rn-at', 'Tiles', '#1a2552'],
+  ['Run', 'rn-at2', 'Tiles, raised', '#25336b'],
+  ['Run', 'rn-li', 'Lines', '#24316a'],
+  ['Run', 'rn-off', 'Empty pips', '#2c3a72'],
+  ['Run', 'rn-hov', 'Hover', '#6b7bc4'],
+  ['Run', 'rn-am', 'Muted text', '#bcc3e3'],
+  ['Run', 'rn-ag', 'Blue highlight', '#29adff'],
+  ['Run', 'rn-acc', 'Yellow: button and choice', '#ffec27'],
+  ['Run', 'rn-acct', 'Text on yellow', '#1d2b53'],
+  ['Run', 'rn-accd', 'Button shadow', '#ab5236'],
+  ['Run', 'rn-title', 'Title', '#ffec27'],
+  ['Run', 'rn-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Run', 'rn-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Casino', 'cs-felt', 'Felt', '#0f5e63'],
+  ['Casino', 'cs-rail', 'Rail and start bar', '#0a4a4e', '', { a93: 0.93 }],
+  ['Casino', 'cs-text', 'Text on the felt', '#f1faf8'],
+  ['Casino', 'cs-fmute', 'Muted text on the felt', '#bfe1dd'],
+  ['Casino', 'cs-card', 'Cards on the table', '#fbfdfc'],
+  ['Casino', 'cs-mag', 'Magenta: choice', '#f25cab'],
+  ['Casino', 'cs-magd', 'Magenta, dark', '#c81f7a'],
+  ['Casino', 'cs-magt', 'Magenta tint', '#fde9f3'],
+  ['Casino', 'cs-deal', 'Deal button', '#fbfdfc'],
+  ['Casino', 'cs-dealt', 'Deal button text', '#0b3a3d'],
+  ['Casino', 'cs-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Casino', 'cs-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Market', 'mk-bg', 'Market background', '#fbefe2'],
+  ['Market', 'mk-border', 'Market border', '#efd7c1'],
+  ['Market', 'mk-stripe', 'Diagonal stripes (set-up screen)', '#a0461e', '', { a045: 0.045 }],
+  ['Market', 'mk-play', 'Background while serving', '#fbefe2', 'mk-bg'],
+  ['Market', 'mk-title', 'Title', '#a23a20'],
+  ['Market', 'mk-card', 'Shop cards and shelf items', '#fffaf2'],
+  ['Market', 'mk-cardt', 'Shop names', '#3a1a0c'],
+  ['Market', 'mk-tray', 'Counter tray and forms', '#fffdf8'],
+  ['Market', 'mk-trayl', 'Tray and form borders', '#e2cdb7'],
+  ['Market', 'mk-ink', 'Text at the counter', '#2b1d16'],
+  ['Market', 'mk-mute', 'Small text at the counter', '#6b5646'],
+  ['Market', 'mk-shelf', 'Shelf wood', '#c99a68'],
+  ['Market', 'mk-shelfe', 'Shelf edges', '#a8764a'],
+  ['Market', 'mk-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Market', 'mk-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Kiosk', 'ks-bg', 'Background', '#eaf3ec'],
+  ['Kiosk', 'ks-border', 'Border', '#d1e4d6'],
+  ['Kiosk', 'ks-green', 'Awning green and titles', '#2e7d4f'],
+  ['Kiosk', 'ks-cream', 'Awning cream', '#fff3dd'],
+  ['Kiosk', 'ks-paper', 'Price list paper', '#fffdf7'],
+  ['Kiosk', 'ks-ink', 'Price list text', '#1f2b2c'],
+  ['Kiosk', 'ks-mute', 'Price list muted text', '#6a6152'],
+  ['Kiosk', 'ks-rule', 'Price list lines', '#d6e1ec'],
+  ['Kiosk', 'ks-tag', 'Price tags', '#fff3c4'],
+  ['Kiosk', 'ks-stamp', 'Stamp blue', '#1d3c8f'],
+  ['Kiosk', 'ks-clip', 'Clipboard', '#b98a55'],
+  ['Kiosk', 'ks-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Kiosk', 'ks-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Garden', 'gd-bg1', 'Background, top', '#eaf6e2'],
+  ['Garden', 'gd-bg2', 'Background, lower', '#f8fbf1'],
+  ['Garden', 'gd-border', 'Border', '#d4e8c8'],
+  ['Garden', 'gd-title', 'Title', '#2f6b1f'],
+  ['Garden', 'gd-bed', 'Beds', '#ffffff'],
+  ['Garden', 'gd-sum', 'Summary strip', '#ffffff', '', { a70: 0.7 }],
+  ['Garden', 'gd-bedl', 'Bed borders', '#e3ecdc'],
+  ['Garden', 'gd-needt', 'Need count text', '#2b1d16'],
+  ['Garden', 'gd-prac', 'Practise buttons', '#b5452a', 'g-acc'],
+  ['Garden', 'gd-ink', 'Text', '#2b1d16', 'g-ink'],
+  ['Garden', 'gd-mute', 'Muted text', '#75604f', 'g-mute'],
+  ['Garden', 'gd-bedt', 'Text in the beds', '#2b1d16', 'gd-ink'],
+  ['Garden', 'gd-bedm', 'Muted text in the beds', '#75604f', 'gd-mute'],
+  ['Garden', 'gd-sumt', 'Filter strip text', '#2b1d16', 'gd-ink'],
+  ['Garden', 'gd-summ', 'Filter strip muted text', '#75604f', 'gd-mute'],
+  ['Garden', 'gd-sumhv', 'Filter mouse-over', '#ffffff', '', { a60: 0.6 }],
+  ['Garden', 'gd-chip', '“Show all” button', '#2b2118'],
+  ['Garden', 'gd-chipt', '“Show all” button text', '#ffffff'],
+  ['Garden', 'gd-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Garden', 'gd-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Pet', 'pt-pnv', 'Navy', '#16233f'],
+  ['Pet', 'pt-pa', 'Lamp yellow: choice', '#f6c453'],
+  ['Pet', 'pt-pat', 'Text on lamp yellow', '#1d1503'],
+  ['Pet', 'pt-pad', 'Lamp yellow, dark', '#b8871f'],
+  ['Pet', 'pt-pal', 'Lamp yellow, light', '#fff4d6'],
+  ['Pet', 'pt-pb', 'Cards', '#ffffff'],
+  ['Pet', 'pt-pl', 'Card lines', '#d6daea'],
+  ['Pet', 'pt-pm', 'Muted text on navy', '#c9d0e4'],
+  ['Pet', 'pt-pk', 'Card text', '#1f2433'],
+  ['Pet', 'pt-pkm', 'Card muted text', '#4f566e'],
+  ['Pet', 'pt-pgold', 'Gold text', '#946a0c'],
+  ['Pet', 'pt-text', 'Text on navy', '#f7f1e3'],
+  ['Pet', 'pt-bg1', 'Room panel, top', '#1b2a4a'],
+  ['Pet', 'pt-bg2', 'Room panel, lower', '#14213d'],
+  ['Pet', 'pt-edge', 'Room panel edge', '#0f1a30'],
+  ['Pet', 'pt-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Pet', 'pt-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Witness', 'wt-bg', 'Station background', '#1d1e22'],
+  ['Witness', 'wt-edge', 'Station edge', '#2c2d33'],
+  ['Witness', 'wt-text', 'Text', '#ecebe6'],
+  ['Witness', 'wt-mute', 'Muted text', '#b4b1a8'],
+  ['Witness', 'wt-gold', 'Gold: bars and buttons', '#c9a24a'],
+  ['Witness', 'wt-goldd', 'Gold shadow', '#7d6327'],
+  ['Witness', 'wt-focus', 'Focus ring', '#f3dc93'],
+  ['Witness', 'wt-manila', 'Case file (manila)', '#e3cf9f'],
+  ['Witness', 'wt-mink', 'Case file text', '#2b2416'],
+  ['Witness', 'wt-mmute', 'Case file muted text', '#5a4d30'],
+  ['Witness', 'wt-paper', 'Statement paper', '#e9dcb5'],
+  ['Witness', 'wt-tab', 'Tabs', '#4a4a52'],
+  ['Witness', 'wt-truth', 'What really happened', '#fff8e4'],
+  ['Witness', 'wt-pg', 'Page background here', '#fffaf3', 'g-bg'],
+  ['Witness', 'wt-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl']
+].map(([a, id, l, d, i, al]) => ({ a, id, l, d, i: i || '', al: al || null }));
+const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
+  PAREAS = [...new Set(PALS.map(s => s.a))];
 // presets: only the slots they change; everything else stays Original. The black header is the same in all of them.
-const PPRE={
- wip:{"n":"WIP","d":"Your work in progress: the Everywhere, Kiosk and Garden colours; everything else Original.","c":{"g-bg":"#f4f1ec","g-card":"#faf8f4","g-line":"#e4ddd3","g-pnl":"#dedad4","g-acc2":"#f3e2d8","ks-bg":"#c2477a","ks-border":"#b92d77","ks-ink":"#2f7d4f","gd-bg1":"#34462d","gd-bg2":"#1e1f1e","gd-border":"#3e5335","gd-title":"#cfe8a6","gd-bed":"#d8e4d2","gd-ink":"#eef2e6","gd-mute":"#b9c2a6","gd-needt":"#2b1d16","gd-sum":"#3a4d32","gd-bedl":"#2e4724","gd-prac":"#9e432a","gd-bedt":"#000000","gd-bedm":"#4b5843","gd-sumt":"#eef2e6","gd-summ":"#c6cdb4","gd-sumhv":"#62775a","gd-chip":"#cfe8a6","gd-chipt":"#1e2a17"}},
- white:{"n":"Clean white","d":"White page and pack panel, a lighter Market, a dark green Garden, a deeper night room.","c":{"g-bg":"#ffffff","g-card":"#faf9f7","g-line":"#ebe5de","g-pnl":"#ffffff","mk-bg":"#fbf8f5","mk-border":"#efe5db","mk-stripe":"#b4441f","mk-card":"#ffffff","mk-tray":"#ffffff","mk-trayl":"#e8dccf","ks-bg":"#eef4f0","gd-bg1":"#27432f","gd-bg2":"#1d3425","gd-border":"#2f4f39","gd-title":"#b7e59a","gd-bed":"#2a4632","gd-ink":"#eef4e6","gd-mute":"#b9cbb0","pt-bg1":"#1a2747","pt-bg2":"#111b33","pt-pnv":"#131f3a","pt-edge":"#0b1428","gd-needt":"#2b1d16","gd-sum":"#2a4632","gd-bedl":"#2f4f39","gd-prac":"#f2a07f"}},
- stone:{"n":"Warm stone","d":"Warm grey page, a stone Market with darker stripes, a moss Garden, warm white pet cards.","c":{"g-bg":"#f4f1ec","g-card":"#faf8f4","g-line":"#e4ddd3","g-pnl":"#faf8f4","g-acc2":"#f3e2d8","mk-bg":"#f1ebe4","mk-border":"#e2d6c9","mk-stripe":"#7a4a2e","mk-card":"#fffdfa","mk-tray":"#fffdfa","mk-trayl":"#ddd0c2","ks-bg":"#ecf0ea","ks-border":"#d4ddd2","gd-bg1":"#34462d","gd-bg2":"#2a3a25","gd-border":"#3e5335","gd-title":"#cfe8a6","gd-bed":"#3a4d32","gd-ink":"#f1f3e8","gd-mute":"#c3cbb2","pt-bg1":"#1d2944","pt-bg2":"#162038","pt-pb":"#fbf7ee","pt-pa":"#ffcf5a","pt-pal":"#fff1cf","gd-needt":"#2b1d16","gd-sum":"#3a4d32","gd-bedl":"#3e5335","gd-prac":"#f0a884"}},
- deep:{"n":"Deeper colours","d":"Near-white page; deeper felt, sky, kiosk green and night room; a night Garden.","c":{"g-bg":"#fbf9f6","g-pnl":"#ffffff","g-card":"#fcfaf7","cs-felt":"#0b5357","cs-rail":"#083c40","rn-rb1":"#18234a","rn-rb2":"#0e1530","mk-bg":"#f6eee6","mk-border":"#e9d8c8","mk-stripe":"#b04a22","mk-card":"#ffffff","mk-tray":"#ffffff","ks-bg":"#e3ede7","ks-border":"#c9ddd0","ks-green":"#256b42","gd-bg1":"#16291e","gd-bg2":"#112219","gd-border":"#22392b","gd-title":"#9be07a","gd-bed":"#1d3427","gd-ink":"#e8f2e2","gd-mute":"#a9bfa3","pt-bg1":"#142240","pt-bg2":"#0d1830","pt-pnv":"#0f1c36","pt-edge":"#08112a","pt-pa":"#f8c74f","gd-needt":"#2b1d16","gd-sum":"#1d3427","gd-bedl":"#22392b","gd-prac":"#ec8b63"}},
- cool:{"n":"Cool white","d":"Cool grey-white page and panel, a white Market, a dark teal-green Garden, a petrol-blue night room.","c":{"g-bg":"#f6f7f8","g-card":"#fcfcfd","g-line":"#e2e5e9","g-pnl":"#ffffff","g-pnll":"#e2e5e9","g-acc2":"#f6e4dc","mk-bg":"#ffffff","mk-border":"#e9e3dd","mk-stripe":"#c0502a","mk-card":"#fbf8f5","mk-tray":"#ffffff","mk-trayl":"#e3d8cc","ks-bg":"#eef3f2","gd-bg1":"#1c3a34","gd-bg2":"#16302a","gd-border":"#264840","gd-title":"#a6e3b0","gd-bed":"#21423b","gd-ink":"#eaf4f0","gd-mute":"#a9c6be","pt-bg1":"#173246","pt-bg2":"#102434","pt-pnv":"#12293a","pt-edge":"#0b1c29","gd-needt":"#2b1d16","gd-sum":"#21423b","gd-bedl":"#264840","gd-prac":"#f2a07f"}}};
-const PKEY='sprakvind-palettes';
-let PST=null,palT=0;
-function palLoad(){if(PST)return;let v=null;try{v=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){}
- PST=Object.assign({act:'o',saved:{},drafts:{},open:false,folds:{}},v&&typeof v==='object'?v:{});
- if(PST.act!=='o'&&!palBaseOf(PST.act))PST.act='o'}
-function palSave(){clearTimeout(palT);palT=setTimeout(()=>{try{localStorage.setItem(PKEY,JSON.stringify(PST))}catch(e){}},150)}
+const PPRE = {
+  wip: {
+    n: 'WIP',
+    d: 'Your work in progress: the Everywhere, Kiosk and Garden colours; everything else Original.',
+    c: {
+      'g-bg': '#f4f1ec',
+      'g-card': '#faf8f4',
+      'g-line': '#e4ddd3',
+      'g-pnl': '#dedad4',
+      'g-acc2': '#f3e2d8',
+      'ks-bg': '#c2477a',
+      'ks-border': '#b92d77',
+      'ks-ink': '#2f7d4f',
+      'gd-bg1': '#34462d',
+      'gd-bg2': '#1e1f1e',
+      'gd-border': '#3e5335',
+      'gd-title': '#cfe8a6',
+      'gd-bed': '#d8e4d2',
+      'gd-ink': '#eef2e6',
+      'gd-mute': '#b9c2a6',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#3a4d32',
+      'gd-bedl': '#2e4724',
+      'gd-prac': '#9e432a',
+      'gd-bedt': '#000000',
+      'gd-bedm': '#4b5843',
+      'gd-sumt': '#eef2e6',
+      'gd-summ': '#c6cdb4',
+      'gd-sumhv': '#62775a',
+      'gd-chip': '#cfe8a6',
+      'gd-chipt': '#1e2a17'
+    }
+  },
+  white: {
+    n: 'Clean white',
+    d: 'White page and pack panel, a lighter Market, a dark green Garden, a deeper night room.',
+    c: {
+      'g-bg': '#ffffff',
+      'g-card': '#faf9f7',
+      'g-line': '#ebe5de',
+      'g-pnl': '#ffffff',
+      'mk-bg': '#fbf8f5',
+      'mk-border': '#efe5db',
+      'mk-stripe': '#b4441f',
+      'mk-card': '#ffffff',
+      'mk-tray': '#ffffff',
+      'mk-trayl': '#e8dccf',
+      'ks-bg': '#eef4f0',
+      'gd-bg1': '#27432f',
+      'gd-bg2': '#1d3425',
+      'gd-border': '#2f4f39',
+      'gd-title': '#b7e59a',
+      'gd-bed': '#2a4632',
+      'gd-ink': '#eef4e6',
+      'gd-mute': '#b9cbb0',
+      'pt-bg1': '#1a2747',
+      'pt-bg2': '#111b33',
+      'pt-pnv': '#131f3a',
+      'pt-edge': '#0b1428',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#2a4632',
+      'gd-bedl': '#2f4f39',
+      'gd-prac': '#f2a07f'
+    }
+  },
+  stone: {
+    n: 'Warm stone',
+    d: 'Warm grey page, a stone Market with darker stripes, a moss Garden, warm white pet cards.',
+    c: {
+      'g-bg': '#f4f1ec',
+      'g-card': '#faf8f4',
+      'g-line': '#e4ddd3',
+      'g-pnl': '#faf8f4',
+      'g-acc2': '#f3e2d8',
+      'mk-bg': '#f1ebe4',
+      'mk-border': '#e2d6c9',
+      'mk-stripe': '#7a4a2e',
+      'mk-card': '#fffdfa',
+      'mk-tray': '#fffdfa',
+      'mk-trayl': '#ddd0c2',
+      'ks-bg': '#ecf0ea',
+      'ks-border': '#d4ddd2',
+      'gd-bg1': '#34462d',
+      'gd-bg2': '#2a3a25',
+      'gd-border': '#3e5335',
+      'gd-title': '#cfe8a6',
+      'gd-bed': '#3a4d32',
+      'gd-ink': '#f1f3e8',
+      'gd-mute': '#c3cbb2',
+      'pt-bg1': '#1d2944',
+      'pt-bg2': '#162038',
+      'pt-pb': '#fbf7ee',
+      'pt-pa': '#ffcf5a',
+      'pt-pal': '#fff1cf',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#3a4d32',
+      'gd-bedl': '#3e5335',
+      'gd-prac': '#f0a884'
+    }
+  },
+  deep: {
+    n: 'Deeper colours',
+    d: 'Near-white page; deeper felt, sky, kiosk green and night room; a night Garden.',
+    c: {
+      'g-bg': '#fbf9f6',
+      'g-pnl': '#ffffff',
+      'g-card': '#fcfaf7',
+      'cs-felt': '#0b5357',
+      'cs-rail': '#083c40',
+      'rn-rb1': '#18234a',
+      'rn-rb2': '#0e1530',
+      'mk-bg': '#f6eee6',
+      'mk-border': '#e9d8c8',
+      'mk-stripe': '#b04a22',
+      'mk-card': '#ffffff',
+      'mk-tray': '#ffffff',
+      'ks-bg': '#e3ede7',
+      'ks-border': '#c9ddd0',
+      'ks-green': '#256b42',
+      'gd-bg1': '#16291e',
+      'gd-bg2': '#112219',
+      'gd-border': '#22392b',
+      'gd-title': '#9be07a',
+      'gd-bed': '#1d3427',
+      'gd-ink': '#e8f2e2',
+      'gd-mute': '#a9bfa3',
+      'pt-bg1': '#142240',
+      'pt-bg2': '#0d1830',
+      'pt-pnv': '#0f1c36',
+      'pt-edge': '#08112a',
+      'pt-pa': '#f8c74f',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#1d3427',
+      'gd-bedl': '#22392b',
+      'gd-prac': '#ec8b63'
+    }
+  },
+  cool: {
+    n: 'Cool white',
+    d: 'Cool grey-white page and panel, a white Market, a dark teal-green Garden, a petrol-blue night room.',
+    c: {
+      'g-bg': '#f6f7f8',
+      'g-card': '#fcfcfd',
+      'g-line': '#e2e5e9',
+      'g-pnl': '#ffffff',
+      'g-pnll': '#e2e5e9',
+      'g-acc2': '#f6e4dc',
+      'mk-bg': '#ffffff',
+      'mk-border': '#e9e3dd',
+      'mk-stripe': '#c0502a',
+      'mk-card': '#fbf8f5',
+      'mk-tray': '#ffffff',
+      'mk-trayl': '#e3d8cc',
+      'ks-bg': '#eef3f2',
+      'gd-bg1': '#1c3a34',
+      'gd-bg2': '#16302a',
+      'gd-border': '#264840',
+      'gd-title': '#a6e3b0',
+      'gd-bed': '#21423b',
+      'gd-ink': '#eaf4f0',
+      'gd-mute': '#a9c6be',
+      'pt-bg1': '#173246',
+      'pt-bg2': '#102434',
+      'pt-pnv': '#12293a',
+      'pt-edge': '#0b1c29',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#21423b',
+      'gd-bedl': '#264840',
+      'gd-prac': '#f2a07f'
+    }
+  }
+};
+const PKEY = 'sprakvind-palettes';
+let PST = null,
+  palT = 0;
+function palLoad() {
+  if (PST) return;
+  let v = null;
+  try {
+    v = JSON.parse(localStorage.getItem(PKEY) || 'null');
+  } catch (e) {}
+  PST = Object.assign(
+    { act: 'o', saved: {}, drafts: {}, open: false, folds: {} },
+    v && typeof v === 'object' ? v : {}
+  );
+  if (PST.act !== 'o' && !palBaseOf(PST.act)) PST.act = 'o';
+}
+function palSave() {
+  clearTimeout(palT);
+  palT = setTimeout(() => {
+    try {
+      localStorage.setItem(PKEY, JSON.stringify(PST));
+    } catch (e) {}
+  }, 150);
+}
 // a palette is "o" (Original), "p:<preset>" or "s:<saved name>"
-function palBaseOf(a){if(a==='o')return {};if(a.startsWith('p:'))return PPRE[a.slice(2)]?PPRE[a.slice(2)].c:null;return PST.saved[a.slice(2)]||null}
-const palVals=()=>PST.drafts[PST.act]||palBaseOf(PST.act)||{};
-const palDirty=()=>!!PST.drafts[PST.act];
-const palName=a=>a==='o'?'Original':a.startsWith('p:')?PPRE[a.slice(2)].n:a.slice(2);
-const palEff=(id,v)=>{v=v||palVals();const s=PSL[id];return v[id]||(s.i?palEff(s.i,v):s.d)};
-const palOn=()=>!!(S&&S.petTest)&&!PHONE.matches;
-function palLight(){const t=document.documentElement.dataset.theme;return t==='light'||(t!=='dark'&&!matchMedia('(prefers-color-scheme: dark)').matches)}
-const hexRgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255]};
-const palHex=t=>{t=String(t||'').trim().toLowerCase();if(!t.startsWith('#'))t='#'+t;if(/^#[0-9a-f]{3}$/.test(t))t='#'+[...t.slice(1)].map(c=>c+c).join('');return /^#[0-9a-f]{6}$/.test(t)?t:null};
+function palBaseOf(a) {
+  if (a === 'o') return {};
+  if (a.startsWith('p:')) return PPRE[a.slice(2)] ? PPRE[a.slice(2)].c : null;
+  return PST.saved[a.slice(2)] || null;
+}
+const palVals = () => PST.drafts[PST.act] || palBaseOf(PST.act) || {};
+const palDirty = () => !!PST.drafts[PST.act];
+const palName = a => (a === 'o' ? 'Original' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
+const palEff = (id, v) => {
+  v = v || palVals();
+  const s = PSL[id];
+  return v[id] || (s.i ? palEff(s.i, v) : s.d);
+};
+const palOn = () => !!(S && S.petTest) && !PHONE.matches;
+function palLight() {
+  const t = document.documentElement.dataset.theme;
+  return t === 'light' || (t !== 'dark' && !matchMedia('(prefers-color-scheme: dark)').matches);
+}
+const hexRgb = h => {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const palHex = t => {
+  t = String(t || '')
+    .trim()
+    .toLowerCase();
+  if (!t.startsWith('#')) t = '#' + t;
+  if (/^#[0-9a-f]{3}$/.test(t)) t = '#' + [...t.slice(1)].map(c => c + c).join('');
+  return /^#[0-9a-f]{6}$/.test(t) ? t : null;
+};
 // put the palette on the page: one CSS variable per changed slot (and its see-through copies); nothing at all for Original
-function palApply(){const st=document.documentElement.style,v=palOn()&&palLight()?palVals():{};
- for(const s of PALS){const c=v[s.id];if(c)st.setProperty('--p-'+s.id,c);else st.removeProperty('--p-'+s.id);
-  if(s.al)for(const [k,a] of Object.entries(s.al)){if(c){const [r,g,b]=hexRgb(c);st.setProperty(`--p-${s.id}-${k}`,`rgba(${r},${g},${b},${a})`)}else st.removeProperty(`--p-${s.id}-${k}`)}}}
+function palApply() {
+  const st = document.documentElement.style,
+    v = palOn() && palLight() ? palVals() : {};
+  for (const s of PALS) {
+    const c = v[s.id];
+    if (c) st.setProperty('--p-' + s.id, c);
+    else st.removeProperty('--p-' + s.id);
+    if (s.al)
+      for (const [k, a] of Object.entries(s.al)) {
+        if (c) {
+          const [r, g, b] = hexRgb(c);
+          st.setProperty(`--p-${s.id}-${k}`, `rgba(${r},${g},${b},${a})`);
+        } else st.removeProperty(`--p-${s.id}-${k}`);
+      }
+  }
+}
 // called after every side-panel paint and when test mode changes
-function palSync(){palLoad();const ov=$('#ovw'),has=$('#pal');
- if(!palOn()){if(has)has.remove();palApply();return}
- if(!has&&ov){const leg=$('#minileg');const d=document.createElement('details');d.className='pal';d.id='pal';d.open=!!PST.open;ov.insertBefore(d,leg);palPaint()}
- palApply()}
-function palPaint(){const d=$('#pal');if(!d)return;const a=PST.act,v=palVals(),sv=a.startsWith('s:'),dirty=palDirty();
- const opt=(k,n)=>`<option value="${esc(k)}"${k===a?' selected':''}>${esc(n)}${PST.drafts[k]?' •':''}</option>`;
- const saved=Object.keys(PST.saved).sort((x,y)=>x.localeCompare(y));
- const nChg=ar=>PALS.filter(s=>s.a===ar&&v[s.id]).length;
- const row=s=>{const e=palEff(s.id,v),own=!!v[s.id];return `<div class="palsl${own?' chg':''}" data-id="${s.id}"><label for="pc-${s.id}">${esc(s.l)}</label>`+
-  `<input type="color" id="pc-${s.id}" value="${e}"><input type="text" class="palhx" value="${e}" maxlength="7" spellcheck="false" aria-label="${esc(s.l)}: hex code">`+
-  `<button type="button" class="palrs" data-rs="${s.id}" title="Back to Original" aria-label="${esc(s.l)}: back to Original"${own?'':' disabled'}>↺</button></div>`};
- d.innerHTML=`<summary><span>Colour lab</span><small>test mode · light mode only</small></summary><div class="palin">`+
-  `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o','Original')}${Object.entries(PPRE).map(([k,p])=>opt('p:'+k,p.n)).join('')}</optgroup>`+
-  `${saved.length?`<optgroup label="Saved">${saved.map(n=>opt('s:'+n,n)).join('')}</optgroup>`:''}</select></label>`+
-  `<p class="palds">${a==='o'?'The game as it is today.':a.startsWith('p:')?esc(PPRE[a.slice(2)].d):'Saved in this browser.'}</p>`+
-  `<p class="palst"${dirty?'':' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>`+
-  `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv?esc(a.slice(2)):''}"><button type="button" data-pa="saveas">Save as new</button></div>`+
-  `<div class="palrow">${sv?`<button type="button" data-pa="save"${dirty?'':' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>`:'<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>`+
-  PAREAS.map(ar=>{const n=nChg(ar);return `<details class="palar" data-ar="${esc(ar)}"${PST.folds[ar]?' open':''}><summary>${esc(ar)}${n?` <small>${n} changed</small>`:''}</summary>${PALS.filter(s=>s.a===ar).map(row).join('')}</details>`}).join('')+
-  `<details class="palar palio"${PST.folds._io?' open':''} data-ar="_io"><summary>Export or import</summary><p class="palhint">Export shows this palette as text: copy it to keep it or to send it. To import, paste one here.</p>`+
-  `<textarea id="palio" rows="5" spellcheck="false" aria-label="Palette as text"></textarea><div class="palrow"><button type="button" data-pa="export">Export</button><button type="button" data-pa="copy">Copy</button><button type="button" data-pa="import">Import</button></div></details>`+
-  `</div>`}
+function palSync() {
+  palLoad();
+  const ov = $('#ovw'),
+    has = $('#pal');
+  if (!palOn()) {
+    if (has) has.remove();
+    palApply();
+    return;
+  }
+  if (!has && ov) {
+    const leg = $('#minileg');
+    const d = document.createElement('details');
+    d.className = 'pal';
+    d.id = 'pal';
+    d.open = !!PST.open;
+    ov.insertBefore(d, leg);
+    palPaint();
+  }
+  palApply();
+}
+function palPaint() {
+  const d = $('#pal');
+  if (!d) return;
+  const a = PST.act,
+    v = palVals(),
+    sv = a.startsWith('s:'),
+    dirty = palDirty();
+  const opt = (k, n) =>
+    `<option value="${esc(k)}"${k === a ? ' selected' : ''}>${esc(n)}${PST.drafts[k] ? ' •' : ''}</option>`;
+  const saved = Object.keys(PST.saved).sort((x, y) => x.localeCompare(y));
+  const nChg = ar => PALS.filter(s => s.a === ar && v[s.id]).length;
+  const row = s => {
+    const e = palEff(s.id, v),
+      own = !!v[s.id];
+    return (
+      `<div class="palsl${own ? ' chg' : ''}" data-id="${s.id}"><label for="pc-${s.id}">${esc(s.l)}</label>` +
+      `<input type="color" id="pc-${s.id}" value="${e}"><input type="text" class="palhx" value="${e}" maxlength="7" spellcheck="false" aria-label="${esc(s.l)}: hex code">` +
+      `<button type="button" class="palrs" data-rs="${s.id}" title="Back to Original" aria-label="${esc(s.l)}: back to Original"${own ? '' : ' disabled'}>↺</button></div>`
+    );
+  };
+  d.innerHTML =
+    `<summary><span>Colour lab</span><small>test mode · light mode only</small></summary><div class="palin">` +
+    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original')}${Object.entries(
+      PPRE
+    )
+      .map(([k, p]) => opt('p:' + k, p.n))
+      .join('')}</optgroup>` +
+    `${saved.length ? `<optgroup label="Saved">${saved.map(n => opt('s:' + n, n)).join('')}</optgroup>` : ''}</select></label>` +
+    `<p class="palds">${a === 'o' ? 'The game as it is today.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
+    `<p class="palst"${dirty ? '' : ' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>` +
+    `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv ? esc(a.slice(2)) : ''}"><button type="button" data-pa="saveas">Save as new</button></div>` +
+    `<div class="palrow">${sv ? `<button type="button" data-pa="save"${dirty ? '' : ' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>` : '<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>` +
+    PAREAS.map(ar => {
+      const n = nChg(ar);
+      return `<details class="palar" data-ar="${esc(ar)}"${PST.folds[ar] ? ' open' : ''}><summary>${esc(ar)}${n ? ` <small>${n} changed</small>` : ''}</summary>${PALS.filter(
+        s => s.a === ar
+      )
+        .map(row)
+        .join('')}</details>`;
+    }).join('') +
+    `<details class="palar palio"${PST.folds._io ? ' open' : ''} data-ar="_io"><summary>Export or import</summary><p class="palhint">Export shows this palette as text: copy it to keep it or to send it. To import, paste one here.</p>` +
+    `<textarea id="palio" rows="5" spellcheck="false" aria-label="Palette as text"></textarea><div class="palrow"><button type="button" data-pa="export">Export</button><button type="button" data-pa="copy">Copy</button><button type="button" data-pa="import">Import</button></div></details>` +
+    `</div>`;
+}
 // a colour changed: keep it in this palette's unsaved changes and show it at once
-function palSet(id,hex){const a=PST.act,v=Object.assign({},palVals());if(hex)v[id]=hex;else delete v[id];
- const base=palBaseOf(a)||{},same=Object.keys(v).length===Object.keys(base).length&&Object.keys(v).every(k=>base[k]===v[k]);
- if(same)delete PST.drafts[a];else PST.drafts[a]=v;palSave();palApply();palRefresh()}
+function palSet(id, hex) {
+  const a = PST.act,
+    v = Object.assign({}, palVals());
+  if (hex) v[id] = hex;
+  else delete v[id];
+  const base = palBaseOf(a) || {},
+    same = Object.keys(v).length === Object.keys(base).length && Object.keys(v).every(k => base[k] === v[k]);
+  if (same) delete PST.drafts[a];
+  else PST.drafts[a] = v;
+  palSave();
+  palApply();
+  palRefresh();
+}
 // update the swatches, the "changed" marks and the counts without rebuilding the panel (keeps focus and folds)
-function palRefresh(){const d=$('#pal');if(!d)return;const v=palVals();
- d.querySelectorAll('.palsl').forEach(r=>{const id=r.dataset.id,e=palEff(id,v),c=r.querySelector('input[type=color]'),t=r.querySelector('.palhx');
-  if(c.value!==e)c.value=e;if(document.activeElement!==t)t.value=e;r.classList.toggle('chg',!!v[id]);r.querySelector('.palrs').disabled=!v[id]});
- d.querySelectorAll('.palar[data-ar]').forEach(x=>{const ar=x.dataset.ar;if(ar==='_io')return;const n=PALS.filter(s=>s.a===ar&&v[s.id]).length,sm=x.querySelector('summary');let k=sm.querySelector('small');
-  if(n){if(!k){k=document.createElement('small');sm.append(' ',k)}k.textContent=`${n} changed`}else if(k)k.remove()});
- const dirty=palDirty(),st=d.querySelector('.palst'),sb=d.querySelector('[data-pa=save]'),o=d.querySelector(`#palsel option[value="${CSS.escape(PST.act)}"]`);
- if(st)st.hidden=!dirty;if(sb)sb.disabled=!dirty;if(o)o.textContent=palName(PST.act)+(dirty?' •':'')}
-function palNameOk(n){n=(n||'').trim().slice(0,40);if(!n){toast(tr('Type a name first'));return null}if(n==='Original'||Object.values(PPRE).some(p=>p.n===n)){toast(tr('That name is taken by a preset'));return null}return n}
-function palDo(k){const a=PST.act,nm=$('#palnm');
- if(k==='revert'){delete PST.drafts[a]}
- else if(k==='saveas'){const n=palNameOk(nm&&nm.value);if(!n)return;if(PST.saved[n]&&'s:'+n!==a){toast(tr('A palette with that name exists: pick another name'));return}
-  PST.saved[n]=Object.assign({},palVals());delete PST.drafts[a];delete PST.drafts['s:'+n];PST.act='s:'+n;toast(tr('Saved as *').replace('*',n))}
- else if(k==='save'&&a.startsWith('s:')){PST.saved[a.slice(2)]=Object.assign({},palVals());delete PST.drafts[a];toast(tr('Saved'))}
- else if(k==='rename'&&a.startsWith('s:')){const n=palNameOk(nm&&nm.value),o=a.slice(2);if(!n||n===o)return;if(PST.saved[n]){toast(tr('A palette with that name exists: pick another name'));return}
-  PST.saved[n]=PST.saved[o];delete PST.saved[o];if(PST.drafts[a]){PST.drafts['s:'+n]=PST.drafts[a];delete PST.drafts[a]}PST.act='s:'+n}
- else if(k==='del'&&a.startsWith('s:')){const b=$('#pal [data-pa=del]');if(!b.dataset.sure){b.dataset.sure=1;b.textContent=tr('Delete? Click again');return}
-  delete PST.saved[a.slice(2)];delete PST.drafts[a];PST.act='o';toast(tr('Palette deleted'))}
- else if(k==='export'){const io=$('#palio'),v=palVals();io.value=JSON.stringify({format:'sprakvind-palette/1',name:palName(a),colors:v},null,1);io.select();return}
- else if(k==='copy'){const io=$('#palio');if(!io.value)palDo('export');try{navigator.clipboard.writeText(io.value).then(()=>toast(tr('Copied')),()=>{io.select();toast(tr('Press Ctrl+C (or ⌘C) to copy'))})}catch(e){io.select();toast(tr('Press Ctrl+C (or ⌘C) to copy'))}return}
- else if(k==='import'){let o=null;try{o=JSON.parse($('#palio').value)}catch(e){}const c=o&&o.colors&&typeof o.colors==='object'?o.colors:null;
-  if(!c){toast(tr('That isn’t a palette: paste the text from Export'));return}const v={};for(const [id,h] of Object.entries(c)){const x=palHex(h);if(PSL[id]&&x)v[id]=x}
-  let n=String(o.name||'Imported').trim().slice(0,40)||'Imported';if(n==='Original'||Object.values(PPRE).some(p=>p.n===n))n+=' (copy)';let m=n,i=2;while(PST.saved[m])m=n+' '+i++;
-  PST.saved[m]=v;PST.act='s:'+m;toast(tr('Imported as *').replace('*',m))}
- palSave();palApply();palPaint()}
-document.addEventListener('input',e=>{const r=e.target.closest('#pal .palsl');if(!r)return;const id=r.dataset.id;
- if(e.target.type==='color')palSet(id,e.target.value.toLowerCase());
- else if(e.target.classList.contains('palhx')){const h=palHex(e.target.value);e.target.classList.toggle('bad',!h&&e.target.value.trim()!=='');if(h)palSet(id,h)}});
-document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#pal .palhx')){e.target.classList.remove('bad');palRefresh()}});
-document.addEventListener('change',e=>{if(e.target.id==='palsel'){PST.act=e.target.value;palSave();palApply();palPaint()}});
-document.addEventListener('click',e=>{const t=e.target.closest('#pal [data-pa],#pal [data-rs]');if(!t)return;if(t.dataset.rs)return palSet(t.dataset.rs,null);palDo(t.dataset.pa)});
-document.addEventListener('toggle',e=>{const t=e.target;if(!t.matches)return;if(t.id==='pal'){PST.open=t.open;palSave()}else if(t.matches('#pal .palar')){PST.folds[t.dataset.ar]=t.open;palSave()}},true);
+function palRefresh() {
+  const d = $('#pal');
+  if (!d) return;
+  const v = palVals();
+  d.querySelectorAll('.palsl').forEach(r => {
+    const id = r.dataset.id,
+      e = palEff(id, v),
+      c = r.querySelector('input[type=color]'),
+      t = r.querySelector('.palhx');
+    if (c.value !== e) c.value = e;
+    if (document.activeElement !== t) t.value = e;
+    r.classList.toggle('chg', !!v[id]);
+    r.querySelector('.palrs').disabled = !v[id];
+  });
+  d.querySelectorAll('.palar[data-ar]').forEach(x => {
+    const ar = x.dataset.ar;
+    if (ar === '_io') return;
+    const n = PALS.filter(s => s.a === ar && v[s.id]).length,
+      sm = x.querySelector('summary');
+    let k = sm.querySelector('small');
+    if (n) {
+      if (!k) {
+        k = document.createElement('small');
+        sm.append(' ', k);
+      }
+      k.textContent = `${n} changed`;
+    } else if (k) k.remove();
+  });
+  const dirty = palDirty(),
+    st = d.querySelector('.palst'),
+    sb = d.querySelector('[data-pa=save]'),
+    o = d.querySelector(`#palsel option[value="${CSS.escape(PST.act)}"]`);
+  if (st) st.hidden = !dirty;
+  if (sb) sb.disabled = !dirty;
+  if (o) o.textContent = palName(PST.act) + (dirty ? ' •' : '');
+}
+function palNameOk(n) {
+  n = (n || '').trim().slice(0, 40);
+  if (!n) {
+    toast(tr('Type a name first'));
+    return null;
+  }
+  if (n === 'Original' || Object.values(PPRE).some(p => p.n === n)) {
+    toast(tr('That name is taken by a preset'));
+    return null;
+  }
+  return n;
+}
+function palDo(k) {
+  const a = PST.act,
+    nm = $('#palnm');
+  if (k === 'revert') {
+    delete PST.drafts[a];
+  } else if (k === 'saveas') {
+    const n = palNameOk(nm && nm.value);
+    if (!n) return;
+    if (PST.saved[n] && 's:' + n !== a) {
+      toast(tr('A palette with that name exists: pick another name'));
+      return;
+    }
+    PST.saved[n] = Object.assign({}, palVals());
+    delete PST.drafts[a];
+    delete PST.drafts['s:' + n];
+    PST.act = 's:' + n;
+    toast(tr('Saved as *').replace('*', n));
+  } else if (k === 'save' && a.startsWith('s:')) {
+    PST.saved[a.slice(2)] = Object.assign({}, palVals());
+    delete PST.drafts[a];
+    toast(tr('Saved'));
+  } else if (k === 'rename' && a.startsWith('s:')) {
+    const n = palNameOk(nm && nm.value),
+      o = a.slice(2);
+    if (!n || n === o) return;
+    if (PST.saved[n]) {
+      toast(tr('A palette with that name exists: pick another name'));
+      return;
+    }
+    PST.saved[n] = PST.saved[o];
+    delete PST.saved[o];
+    if (PST.drafts[a]) {
+      PST.drafts['s:' + n] = PST.drafts[a];
+      delete PST.drafts[a];
+    }
+    PST.act = 's:' + n;
+  } else if (k === 'del' && a.startsWith('s:')) {
+    const b = $('#pal [data-pa=del]');
+    if (!b.dataset.sure) {
+      b.dataset.sure = 1;
+      b.textContent = tr('Delete? Click again');
+      return;
+    }
+    delete PST.saved[a.slice(2)];
+    delete PST.drafts[a];
+    PST.act = 'o';
+    toast(tr('Palette deleted'));
+  } else if (k === 'export') {
+    const io = $('#palio'),
+      v = palVals();
+    io.value = JSON.stringify({ format: 'sprakvind-palette/1', name: palName(a), colors: v }, null, 1);
+    io.select();
+    return;
+  } else if (k === 'copy') {
+    const io = $('#palio');
+    if (!io.value) palDo('export');
+    try {
+      navigator.clipboard.writeText(io.value).then(
+        () => toast(tr('Copied')),
+        () => {
+          io.select();
+          toast(tr('Press Ctrl+C (or ⌘C) to copy'));
+        }
+      );
+    } catch (e) {
+      io.select();
+      toast(tr('Press Ctrl+C (or ⌘C) to copy'));
+    }
+    return;
+  } else if (k === 'import') {
+    let o = null;
+    try {
+      o = JSON.parse($('#palio').value);
+    } catch (e) {}
+    const c = o && o.colors && typeof o.colors === 'object' ? o.colors : null;
+    if (!c) {
+      toast(tr('That isn’t a palette: paste the text from Export'));
+      return;
+    }
+    const v = {};
+    for (const [id, h] of Object.entries(c)) {
+      const x = palHex(h);
+      if (PSL[id] && x) v[id] = x;
+    }
+    let n =
+      String(o.name || 'Imported')
+        .trim()
+        .slice(0, 40) || 'Imported';
+    if (n === 'Original' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
+    let m = n,
+      i = 2;
+    while (PST.saved[m]) m = n + ' ' + i++;
+    PST.saved[m] = v;
+    PST.act = 's:' + m;
+    toast(tr('Imported as *').replace('*', m));
+  }
+  palSave();
+  palApply();
+  palPaint();
+}
+document.addEventListener('input', e => {
+  const r = e.target.closest('#pal .palsl');
+  if (!r) return;
+  const id = r.dataset.id;
+  if (e.target.type === 'color') palSet(id, e.target.value.toLowerCase());
+  else if (e.target.classList.contains('palhx')) {
+    const h = palHex(e.target.value);
+    e.target.classList.toggle('bad', !h && e.target.value.trim() !== '');
+    if (h) palSet(id, h);
+  }
+});
+document.addEventListener('focusout', e => {
+  if (e.target.matches && e.target.matches('#pal .palhx')) {
+    e.target.classList.remove('bad');
+    palRefresh();
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'palsel') {
+    PST.act = e.target.value;
+    palSave();
+    palApply();
+    palPaint();
+  }
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('#pal [data-pa],#pal [data-rs]');
+  if (!t) return;
+  if (t.dataset.rs) return palSet(t.dataset.rs, null);
+  palDo(t.dataset.pa);
+});
+document.addEventListener(
+  'toggle',
+  e => {
+    const t = e.target;
+    if (!t.matches) return;
+    if (t.id === 'pal') {
+      PST.open = t.open;
+      palSave();
+    } else if (t.matches('#pal .palar')) {
+      PST.folds[t.dataset.ar] = t.open;
+      palSave();
+    }
+  },
+  true
+);
 // light/dark can change underneath: the palette follows
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>palApply());new MutationObserver(()=>palApply()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});PHONE.addEventListener('change',()=>palSync())}catch(e){}
+try {
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => palApply());
+  new MutationObserver(() => palApply()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+  PHONE.addEventListener('change', () => palSync());
+} catch (e) {}

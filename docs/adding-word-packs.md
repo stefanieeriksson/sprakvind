@@ -1,0 +1,145 @@
+# Adding a word pack (or words) to Språkvind
+
+This guide is for anyone, a Claude chat with no other context included, who is given
+"here is a new word pack" plus a link to this repo
+(https://github.com/stefanieeriksson/sprakvind). Follow it top to bottom. No code changes are needed.
+
+## 1. Where packs live
+
+```
+languages/index.json              the built-in languages, in picker order: ["es","de","fr","sv","ja","en"]
+languages/<code>/language.json    everything about a language except its words; "packs" lists the pack ids in display order
+languages/<code>/packs/<id>.json  ONE word pack: its name, icon, colour, level and its words
+```
+
+`<code>` is the language being learned: es Spanish, de German, fr French, sv Swedish, ja Japanese,
+en English **for Swedish speakers**. In `en` the meanings, names and example translations are in
+**Swedish**, not English (see section 7).
+
+The game puts the files back together when it loads (js/boot.js). Every pack listed in `"packs"` shows up by itself
+in **Study Hall, the Casino, Run and the Garden**, and in the pack list beside the game. The Market, the Pocket pet
+and the Witness use their own hand-written content in `language.json` (shops, pet lines, witness cases). A new
+pack does **not** appear in those, and that is fine.
+
+## 2. Adding a new pack: the steps
+
+1. Create `languages/<code>/packs/<id>.json`. Copy `docs/pack-template.json` or, better, an existing pack of the
+   same language and the same kind of word. Example: `languages/es/packs/casa.json` for nouns,
+   `languages/es/packs/verb2.json` for verbs.
+2. Add `<id>` to the `"packs"` list in `languages/<code>/language.json`, where it should appear (usually at the end).
+3. Run the checks (section 6). `python3 tests/smoke.py --update-ids` records the new card ids.
+4. Ask the owner whether the same pack should also be made for the other languages. Each language has its own
+   files, and a pack only exists where it was added.
+5. Publish as a pull request (section 8).
+
+## 3. The pack file format
+
+```json
+{
+ "id": "kitchen",
+ "t": "n",
+ "en": "Kitchen",
+ "native": "La cocina",
+ "ex": 3,
+ "ic": "casa",
+ "hue": 30,
+ "lv": "A2",
+ "words": [
+  {"w": "la sartén", "en": "frying pan", "g": "f", "pl": "sartenes", "x": ["La sartén está caliente.", "The frying pan is hot."]},
+  {"w": "el horno", "en": "oven", "g": "m", "pl": "hornos", "x": ["El pan está en el horno.", "The bread is in the oven."], "hk": "…"}
+ ]
+}
+```
+
+One word per line, as above. Keep the file valid JSON: no trailing commas, and use straight double quotes `"` for JSON.
+Typographic quotes (’ “ ”) are fine *inside* the text.
+
+### Pack fields
+
+| Field | Required | What |
+|---|---|---|
+| `id` | yes | Short lowercase id, letters/digits only, unique in that language. **Must equal the file name.** Never change it later. |
+| `t` | yes | The default word type: `n` noun, `v` verb, `a` adjective, `d` adverb, `p` pronoun, `x` number, `c` linking word, `k` particle or question word, `h` phrase. |
+| `en` | yes | The pack's name in English (in Swedish for `en`). |
+| `native` | yes | The pack's name in the language being learned, e.g. "La cocina". |
+| `ex` | yes | How common these words are, 1–5: 1 rare, 3 useful, 5 essential. Weaker, more common packs come first in Smart mix. |
+| `ic` | yes | The icon (see below). |
+| `hue` | yes | The icon tile's colour as a hue, 0–360 (0 red, 30 orange, 55 yellow, 120 green, 180 teal, 205 blue, 265 purple, 320 pink). Pick one that differs from packs listed next to it. |
+| `lv` | no | CEFR level shown as a badge: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`. Leave it out for A1. |
+| `perk` | **no, leave it out** | The bonus text for completing a pack. Perks are built into the code for the original packs only. |
+
+### Icons (`ic`)
+
+Use one of these names; anything else shows a plain card icon:
+
+`pron` person · `opron` person with arrow · `verb` arrow · `cafe` cup · `num` # · `gente` people ·
+`adv` clock · `adj` sparkle · `col` palette · `fruta` apple · `casa` house · `ropa` shirt · `ani` paw ·
+`cosas` bag · `idea` light bulb · `work` briefcase · `link` chain · `feel` heart · `body` health ·
+`nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card.
+
+Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
+in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
+
+### Word fields
+
+| Field | Required | What |
+|---|---|---|
+| `w` | yes | The word as it is learned. Nouns include their article where the language has one: "la manzana", "der Apfel", "le pain", "ett äpple". German nouns are capitalised. Japanese is written in kana. |
+| `en` | yes | Its meaning (in Swedish for `en`). If two words in the game share a meaning, add a hint in brackets: "to be (who or what)". |
+| `x` | yes | An example pair: `["sentence in the language", "its translation"]`. Short, everyday, A1–B1 level. |
+| `hk` | no | A memory hook: a funny sound-alike sentence with the meaning in square brackets, e.g. `"A MANSION built entirely of [apple]s."` The Garden shows it when present. Optional. |
+| `nt` | no | A short note (irregular forms, a false friend, usage). |
+| `g` | nouns | Gender: Spanish/French `m`/`f`; German `m`/`f`/`n`; Swedish `c` (en-words) or `n` (ett-words); `pl` for plural-only words. Japanese and English have none. |
+| `pl` | nouns | The plural form, written the way that language's packs do it: German with its article ("die Häuser"), Spanish/French/Swedish/English without ("manzanas", "hus", "houses"). |
+| `def` | Swedish nouns | The definite form: "huset", "lägenheten". |
+| `f1` | verbs | The first-person present form, e.g. "yo soy", "ich bin", "jag är", "たべます". |
+| `alt` | no | Other spellings that count as right when typing: `["vale", "va"]`. |
+| `t` | no | This word's type when it differs from the pack's `t`. |
+| `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
+| `sell`, `col`, `plOnly`, `r` | no | Used by the Market and by pronouns. Leave them out in new packs unless you copy a pattern from an existing pack on purpose. |
+
+Copy the conventions of the existing packs in the same language: articles, capitals, kana, accents and the style of
+the meanings. When unsure, open two existing packs of that language and match them.
+
+## 4. Adding words to an existing pack
+
+Saved progress is keyed by **pack id + position** (the 4th word of `verb` is `verb3`; for a pack id that ends in
+a digit, the id gets a `_`, e.g. `verb2_3`). So:
+
+- **Only append** new words at the **end** of the `words` list.
+- **Never** reorder, remove or insert words in the middle, and never rename a pack id. Fixing a typo or a
+  translation in place is fine.
+- Then run `python3 tests/smoke.py --update-ids`. It refuses if an existing id disappeared.
+
+## 5. Quality
+
+Accuracy matters more than quantity. Write the words, then do a separate review pass: spelling, articles and
+gender, plural, the example sentence's grammar, and that the translation matches. Replace anything doubtful. Don't
+reuse a word that already exists in another pack of the same language (search the language's packs for it first).
+
+## 6. Checks
+
+```
+node tools/check.js                       # every language and pack is valid (also: listed in "packs", id = file name, examples present)
+npm install --no-save acorn               # once
+python3 tests/smoke.py --update-ids       # records the new card ids (appends to tests/card_ids/<code>.txt)
+python3 tests/smoke.py                    # plays every game in every language (~2 min)
+```
+
+The smoke test needs Python Playwright with Chromium (`pip install playwright` then `playwright install chromium`).
+The same checks run automatically on every pull request (GitHub Actions, `.github/workflows/check.yml`).
+
+## 7. The English pack for Swedish speakers (`languages/en`)
+
+`en` teaches English to Swedish speakers (`meta.base: "sv"`). Here `w` and the first item of `x` are **English**,
+and `en`, the second item of `x`, `native`… hold **Swedish**: `en` (the pack name) in Swedish, and `native` in English.
+Look at `languages/en/packs/casa.json` before writing one.
+
+## 8. Publishing
+
+Follow WORKFLOW.md and CLAUDE.md:
+
+- Work on a branch `try/<name>` and open a pull request. Put `[skip netlify]` in every commit message.
+- The owner publishes it, or asks Claude to: publish the files to the live artifact (CLAUDE.md, "Publishing is
+  multi-file"), then merge into `main`.
+- The artifact accepts at most 256 files per publish call. With many packs, send the rest in a second call.

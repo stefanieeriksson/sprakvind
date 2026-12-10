@@ -1,42 +1,131 @@
 // core/state.js: The saved state S (per language and shared), word boxes, levels and recording answers.
 
 // ---------- state ----------
-const DAY=864e5,IV=[0,0,DAY,3*DAY,7*DAY,14*DAY];
-const fresh=()=>({b:{},stats:{},chips:10,streak:0,last:'',inv:{},setup:{},bests:{},hs:{},colv:'garden',mk:{},lang:'es',L:{},customs:{},hide:{},wel:0});
+const DAY = 864e5,
+  IV = [0, 0, DAY, 3 * DAY, 7 * DAY, 14 * DAY];
+// S, the saved state (see save.js). Never rename these keys: saved progress depends on them.
+const fresh = () => ({
+  b: {}, // word boxes by card id: {b: box 1–5 (Leitner), d: when it is due again}
+  stats: {}, // per-game stats
+  chips: 10, // the chip balance (shared by all languages)
+  streak: 0, // days in a row played
+  last: '', // the last day played (today() format)
+  inv: {}, // old boost inventory: no longer read (boosts were removed)
+  setup: {}, // last set-up choice per mode: {t: topic/shop/level, n: size}
+  bests: {}, // best Run score (bests.all)
+  hs: {}, // Run high-score table (hs.all, top 5)
+  colv: 'garden', // the garden view: 'garden' (plants) or 'creatures'
+  mk: {}, // Market progress
+  lang: 'es', // the active language code
+  L: {}, // per-language parts (PERL below), swapped in and out by stash/unstash
+  customs: {}, // language files loaded by the player
+  hide: {}, // "listen only" / label choices per mode
+  wel: 0 // 1 once the welcome screen has been seen
+});
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
-const PERL=['b','stats','setup','bests','hs','perks','mk'];
-function stash(){S.L=S.L&&typeof S.L==='object'?S.L:{};const o={};for(const k of PERL)if(S[k]!==undefined)o[k]=S[k];S.L[S.lang||'es']=o}
-function unstash(k){const o=(S.L||{})[k]||{};for(const k2 of PERL)S[k2]=o[k2]&&typeof o[k2]==='object'?o[k2]:{};S.lang=k;stash()}
-let S=fresh();
-let sound=false,store=null,saveT=null;
-const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const allO=()=>FAM,allC=()=>C;
-const fam=id=>FAM.find(f=>f.id===id)||{id:'',en:'',es:'',hue:20};
-const cardBy=id=>C.find(c=>c.id===id);
-const byEs=es=>C.find(c=>c.es===es);
-const box=id=>(S.b[id]||{b:1,d:0});
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const PERL = ['b', 'stats', 'setup', 'bests', 'hs', 'perks', 'mk'];
+function stash() {
+  S.L = S.L && typeof S.L === 'object' ? S.L : {};
+  const o = {};
+  for (const k of PERL) if (S[k] !== undefined) o[k] = S[k];
+  S.L[S.lang || 'es'] = o;
+}
+function unstash(k) {
+  const o = (S.L || {})[k] || {};
+  for (const k2 of PERL) S[k2] = o[k2] && typeof o[k2] === 'object' ? o[k2] : {};
+  S.lang = k;
+  stash();
+}
+let S = fresh(); // everything that is saved; see fresh() above
+let sound = false, // beeps on/off
+  store = null,
+  saveT = null;
+const $ = s => document.querySelector(s);
+const esc = t =>
+  String(t).replace(
+    /[&<>"']/g,
+    m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]
+  );
+const allO = () => FAM,
+  allC = () => C;
+const fam = id => FAM.find(f => f.id === id) || { id: '', en: '', es: '', hue: 20 };
+const cardBy = id => C.find(c => c.id === id);
+const byEs = es => C.find(c => c.es === es);
+const box = id => S.b[id] || { b: 1, d: 0 };
+const today = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+};
 // a family's level: share of its words in box 3 or higher (right at least twice): Solid ≥80%, Getting there ≥50%, Shaky = some progress
-function status(oid){const cs=C.filter(c=>c.o===oid);if(!cs.length)return'need';
- const seen=cs.filter(c=>S.b[c.id]),hi=cs.filter(c=>box(c.id).b>=3).length;
- const r=hi/cs.length;if(r>=0.8)return'solid';if(r>=0.5)return'getting';if(seen.length&&r>=0.25||seen.length>=cs.length/2)return'shaky';return'need'}
+function status(oid) {
+  const cs = C.filter(c => c.o === oid);
+  if (!cs.length) return 'need';
+  const seen = cs.filter(c => S.b[c.id]),
+    hi = cs.filter(c => box(c.id).b >= 3).length;
+  const r = hi / cs.length;
+  if (r >= 0.8) return 'solid';
+  if (r >= 0.5) return 'getting';
+  if ((seen.length && r >= 0.25) || seen.length >= cs.length / 2) return 'shaky';
+  return 'need';
+}
 // a word's own level, which is also its plant's (or creature's) stage: seed, sprout, young, in flower
-const wordLv=c=>{const x=S.b[c.id];if(!x)return'need';return x.b>=4?'solid':x.b>=3?'getting':'shaky'};
-const wilt=c=>{const x=S.b[c.id];return !!x&&x.d<=Date.now()};
-const watered=c=>{const x=S.b[c.id];return !!x&&x.t&&Date.now()-x.t<10*60e3&&x.d>Date.now()};
-function due(c){const x=S.b[c.id];return !x||x.d<=Date.now()}
-function rank(){const w={need:0,shaky:1,getting:2,solid:3};return FAM.slice().sort((a,b)=>w[status(a.id)]-w[status(b.id)]||b.ex-a.ex)}
+const wordLv = c => {
+  const x = S.b[c.id];
+  if (!x) return 'need';
+  return x.b >= 4 ? 'solid' : x.b >= 3 ? 'getting' : 'shaky';
+};
+const wilt = c => {
+  const x = S.b[c.id];
+  return !!x && x.d <= Date.now();
+};
+const watered = c => {
+  const x = S.b[c.id];
+  return !!x && x.t && Date.now() - x.t < 10 * 60e3 && x.d > Date.now();
+};
+function due(c) {
+  const x = S.b[c.id];
+  return !x || x.d <= Date.now();
+}
+function rank() {
+  const w = { need: 0, shaky: 1, getting: 2, solid: 3 };
+  return FAM.slice().sort((a, b) => w[status(a.id)] - w[status(b.id)] || b.ex - a.ex);
+}
 // every word in a family in flower: its small bonus is on for good
-const perkOn=fid=>{const cs=C.filter(c=>c.o===fid);return cs.length>0&&cs.every(c=>box(c.id).b>=4)};
-function record(c,ok){const before=status(c.o),x=box(c.id),wasLv=wordLv(c);
- const b=ok?Math.min(5,x.b+1):1;S.b[c.id]={b,d:Date.now()+IV[b],t:Date.now()};
- const st=S.stats[c.o]||(S.stats[c.o]={r:0,w:0});ok?st.r++:st.w++;
- const t=today();if(S.last!==t){const y=new Date(Date.now()-DAY);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();if(!S.last||S.last===ys)S.streak=S.last?S.streak+1:1;else S.streak=1;S.last=t}
- beep(ok);const after=status(c.o),o=fam(c.o),lv={need:0,shaky:1,getting:2,solid:3};
- if(after==='solid'&&before!=='solid')toast(o.en+' is solid!');
- else if(after==='getting'&&lv[before]<2)toast(o.en+': getting there',true);
- else if(wordLv(c)==='solid'&&wasLv!=='solid')toast((S.colv==='creatures'?'Fully grown: ':'In flower: ')+c.es,true);
- if(perkOn(c.o)&&!(S.perks||{})[c.o]){S.perks=S.perks||{};S.perks[c.o]=1;toast(o.en+' complete!'+(o.perk?' Bonus on: '+o.perk:' Every word is solid.'))}
- paint();save()}
-const mix=a=>a.sort(()=>Math.random()-.5),uniq=a=>[...new Set(a)];
+const perkOn = fid => {
+  const cs = C.filter(c => c.o === fid);
+  return cs.length > 0 && cs.every(c => box(c.id).b >= 4);
+};
+function record(c, ok) {
+  const before = status(c.o),
+    x = box(c.id),
+    wasLv = wordLv(c);
+  const b = ok ? Math.min(5, x.b + 1) : 1;
+  S.b[c.id] = { b, d: Date.now() + IV[b], t: Date.now() };
+  const st = S.stats[c.o] || (S.stats[c.o] = { r: 0, w: 0 });
+  ok ? st.r++ : st.w++;
+  const t = today();
+  if (S.last !== t) {
+    const y = new Date(Date.now() - DAY);
+    const ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+    if (!S.last || S.last === ys) S.streak = S.last ? S.streak + 1 : 1;
+    else S.streak = 1;
+    S.last = t;
+  }
+  beep(ok);
+  const after = status(c.o),
+    o = fam(c.o),
+    lv = { need: 0, shaky: 1, getting: 2, solid: 3 };
+  if (after === 'solid' && before !== 'solid') toast(o.en + ' is solid!');
+  else if (after === 'getting' && lv[before] < 2) toast(o.en + ': getting there', true);
+  else if (wordLv(c) === 'solid' && wasLv !== 'solid')
+    toast((S.colv === 'creatures' ? 'Fully grown: ' : 'In flower: ') + c.es, true);
+  if (perkOn(c.o) && !(S.perks || {})[c.o]) {
+    S.perks = S.perks || {};
+    S.perks[c.o] = 1;
+    toast(o.en + ' complete!' + (o.perk ? ' Bonus on: ' + o.perk : ' Every word is solid.'));
+  }
+  paint();
+  save();
+}
+const mix = a => a.sort(() => Math.random() - 0.5),
+  uniq = a => [...new Set(a)];
