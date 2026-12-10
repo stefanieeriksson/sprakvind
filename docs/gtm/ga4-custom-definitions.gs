@@ -2,7 +2,7 @@
 // How: script.google.com → New project → paste this → Services (+) → add "Google Analytics Admin API" →
 // put your property id below → Run "registerAll" → allow access. Already registered ones are skipped.
 // The property id is a number: GA4 → Admin → Property details (top right), e.g. 123456789.
-const PROPERTY_ID = 'PUT_YOUR_PROPERTY_ID_HERE';
+const PROPERTY_ID = '568177609'; // Språkvind's GA4 property
 
 const DIMENSIONS = [
   ['activity', 'Activity', 'Which activity (study_hall, casino, run, market, pet, witness)'],
