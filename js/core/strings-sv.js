@@ -949,6 +949,9 @@ window.SV_STRINGS = {
   '* · file · *': '* · fil · *',
   'Language: *. Open settings to change language': 'Språk: *. Öppna inställningarna för att byta språk',
   'Now practising *': 'Nu övar du *',
+  'Loading *…': 'Hämtar *…',
+  '* could not be loaded. Check your connection, or reload the page, and try again.':
+    '* gick inte att hämta. Kontrollera anslutningen, eller ladda om sidan, och försök igen.',
   'That file is too big for a language file (over 3 MB).': 'Filen är för stor för en språkfil (över 3 MB).',
   'That file isn’t valid JSON.': 'Filen är inte giltig JSON.',
   'A language file is a .json file like the one “Download this language file” gives you.':

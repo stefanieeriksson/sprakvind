@@ -535,3 +535,12 @@ html.lv-off .lvb {
   vertical-align: 2px;
   white-space: nowrap;
 }
+/* a language that is still being fetched (js/ui/settings.js: langBusy) */
+.xlc[aria-busy='true'],
+.wellang[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+html.lloading {
+  cursor: progress;
+}

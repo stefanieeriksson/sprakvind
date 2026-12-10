@@ -120,7 +120,8 @@ reuse a word that already exists in another pack of the same language (search th
 ## 6. Checks
 
 ```
-node tools/check.js                       # every language and pack is valid (also: listed in "packs", id = file name, examples present)
+node tools/check.js                       # every language and pack is valid (also: listed in "packs", id = file name, examples present);
+                                          # it also updates languages/meta.json (word counts): commit that file too
 npm install --no-save acorn               # once
 python3 tests/smoke.py --update-ids       # records the new card ids (appends to tests/card_ids/<code>.txt)
 python3 tests/smoke.py                    # plays every game in every language (~2 min)

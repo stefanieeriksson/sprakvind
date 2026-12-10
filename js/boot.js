@@ -1,5 +1,6 @@
 // js/boot.js: starts Språkvind (formerly Palabritas).
-// 1. loads the built-in languages listed in languages/index.json (one folder each, one file per word pack),
+// 1. loads the list of built-in languages (languages/index.json + meta.json) and the active language
+//    (one folder each, one file per word pack); the others load when they are picked,
 // 2. then loads the game's scripts in the order below (later files may use earlier ones).
 // Every file's top-level names are shared (classic scripts, no modules, no build step).
 (function () {
@@ -44,13 +45,18 @@
   ];
   // The page stays hidden (html.booting) until every script has run, so nothing
   // jumps while the header and the game fill in; only the small note below shows.
+  // Where js/, css/ and languages/ are: next to index.html in the repo, under v/<version>/ on the web copy
+  // (tools/build-dist.js), which also puts each language in one file and marks this tag data-combined.
+  const me = document.currentScript,
+    BASE = me && me.src ? new URL('../', me.src).href : '',
+    COMBINED = !!(me && me.dataset && me.dataset.combined);
   const note = document.getElementById('bootmsg');
   const ready = () => {
     document.documentElement.classList.remove('booting');
     if (note) note.remove();
   };
   const get = p =>
-    fetch(p).then(r => {
+    fetch(BASE + p).then(r => {
       if (!r.ok) throw new Error(p + ': ' + r.status);
       return r.json();
     });
@@ -75,28 +81,70 @@
     return out;
   };
   const getLang = c =>
-    get('languages/' + c + '/language.json').then(main =>
-      Promise.all(
-        (main.packs || []).map(id =>
-          get('languages/' + c + '/packs/' + id + '.json').then(p => Object.assign({ id }, p))
-        )
-      ).then(packs => assemble(main, packs))
-    );
-  get('languages/index.json')
-    .then(codes =>
-      Promise.all(codes.map(getLang)).then(packs => {
+    COMBINED
+      ? get('languages/' + c + '.json')
+      : get('languages/' + c + '/language.json').then(main =>
+          Promise.all(
+            (main.packs || []).map(id =>
+              get('languages/' + c + '/packs/' + id + '.json').then(p => Object.assign({ id }, p))
+            )
+          ).then(packs => assemble(main, packs))
+        );
+  // Start-up loads only what the first screen needs: the language list with each language's meta
+  // (languages/meta.json: names, speech, word counts) and the ONE language the player last used.
+  // Every other language is a small stub ({meta, stub: true, words: n}) until it is picked:
+  // palLoadLang(code) fetches it then (js/core/languages.js: ensureLang).
+  const startCode = codes => {
+    let k = null;
+    try {
+      const st = JSON.parse(localStorage.getItem('palabritas') || 'null');
+      k = st && typeof st.lang === 'string' ? st.lang : null;
+    } catch (e) {}
+    return k && codes.includes(k) ? k : null;
+  };
+  const loading = {};
+  window.palLoadLang = c => {
+    const L = window.PAL_LANGS;
+    if (L && L[c] && !L[c].stub) return Promise.resolve(L[c]);
+    if (!loading[c])
+      loading[c] = getLang(c).then(
+        p => {
+          window.PAL_LANGS[c] = p;
+          return p;
+        },
+        e => {
+          delete loading[c];
+          throw e;
+        }
+      );
+    return loading[c];
+  };
+  Promise.all([get('languages/index.json'), get('languages/meta.json')])
+    .then(([codes, meta]) => {
+      const first = startCode(codes),
+        // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too
+        need = first ? [first] : codes.includes('es') ? ['es'] : codes.slice(0, 1);
+      return Promise.all(need.map(getLang)).then(full => {
         const L = {};
-        codes.forEach((c, i) => {
-          L[c] = packs[i];
+        codes.forEach(c => {
+          const i = need.indexOf(c);
+          L[c] =
+            i >= 0
+              ? full[i]
+              : {
+                  meta: (meta[c] || {}).meta || { code: c, name: c },
+                  stub: true,
+                  words: (meta[c] || {}).words || 0
+                };
         });
         return L;
-      })
-    )
+      });
+    })
     .then(L => {
       window.PAL_LANGS = L;
       SCRIPTS.forEach((f, i) => {
         const s = document.createElement('script');
-        s.src = 'js/' + f;
+        s.src = BASE + 'js/' + f;
         s.async = false;
         if (i === SCRIPTS.length - 1) {
           s.onload = ready;

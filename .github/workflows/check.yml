@@ -47,3 +47,7 @@ jobs:
           fc-match sans-serif
       - name: Smoke test (every game, every language, card ids)
         run: python3 tests/smoke.py
+      - name: Web copy build (what Netlify runs) and a quick smoke test of it
+        run: |
+          node tools/build-dist.js dist
+          python3 tests/smoke.py --quick --dir dist

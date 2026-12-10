@@ -52,7 +52,7 @@ HOOK_BLOCK = "\nwindow.__ev=s=>eval(s);\n}\n</script>"
 def prepare(src_dir):
     """Copy the site to a temp folder; add the test hook for a single-file page."""
     tmp = tempfile.mkdtemp(prefix='palsmoke-')
-    for name in ['index.html', 'js', 'css', 'languages']:
+    for name in ['index.html', 'js', 'css', 'languages', 'v']:  # v/: a built web copy (tools/build-dist.js)
         p = os.path.join(src_dir, name)
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(tmp, name))
@@ -60,7 +60,7 @@ def prepare(src_dir):
             shutil.copy(p, tmp)
     idx = os.path.join(tmp, 'index.html')
     html = open(idx, encoding='utf-8').read()
-    split = os.path.isdir(os.path.join(tmp, 'js'))
+    split = os.path.isdir(os.path.join(tmp, 'js')) or os.path.isdir(os.path.join(tmp, 'v'))
     if not split:
         i = html.rindex('\n}\n</script>')
         html = html[:i] + HOOK_BLOCK + html[i + len('\n}\n</script>'):]
@@ -484,12 +484,13 @@ def main():
     t0 = time.time()
     fails = []
 
-    # 1. the language checker
-    chk = subprocess.run(['node', os.path.join(ROOT, 'tools', 'check.js'), a.dir], capture_output=True, text=True)
+    # 1. the language checker (on the sources; a built web copy, dist/ with v/, is checked through its sources)
+    src = ROOT if os.path.isdir(os.path.join(a.dir, 'v')) else a.dir
+    chk = subprocess.run(['node', os.path.join(ROOT, 'tools', 'check.js'), src], capture_output=True, text=True)
     print(chk.stdout.strip())
     if chk.returncode != 0 or 'ok' not in chk.stdout or re.search(r'^\w+ \[', chk.stdout, re.M):
         fails.append('tools/check.js reported problems:\n' + chk.stdout + chk.stderr)
-    lo = subprocess.run(['node', os.path.join(ROOT, 'tests', 'load_order.js'), a.dir], capture_output=True, text=True)
+    lo = subprocess.run(['node', os.path.join(ROOT, 'tests', 'load_order.js'), src], capture_output=True, text=True)
     print(lo.stdout.strip())
     if lo.returncode != 0:
         fails.append('tests/load_order.js reported problems:\n' + lo.stdout + lo.stderr)
@@ -526,6 +527,10 @@ def main():
             pg.goto(url)
             pg.wait_for_function('window.__ev && document.querySelector("#tabs [data-m]")', timeout=20000)
             pg.wait_for_timeout(300)
+            # 1a. start-up fetches only the active language; the others are stubs until picked (js/boot.js)
+            loaded = r.ev("Object.keys(BUILTIN).filter(k=>!BUILTIN[k].stub)")
+            r.check(loaded == ['es'], f'start-up: expected only es to be loaded, got {loaded}')
+            r.check(r.ev("Object.values(BUILTIN).every(p=>p.meta&&p.meta.code)"), 'start-up: a language has no meta')
 
             # 1b. the welcome screen, the last activity, the garden panel
             welcome_suite(r, pg); print(f'welcome: done ({time.time() - t0:.0f}s)')
@@ -536,7 +541,7 @@ def main():
             ids_dir = os.path.join(ROOT, 'tests', 'card_ids')
             os.makedirs(ids_dir, exist_ok=True)
             for code in LANGS:
-                pairs = r.ev(f"(setLang('{code}'),C.map(c=>[c.id,c.es]))")
+                pairs = r.ev(f"setLang('{code}').then(()=>C.map(c=>[c.id,c.es]))")
                 ids = [i for i, _ in pairs]
                 word = dict(pairs)
                 path = os.path.join(ids_dir, f'{code}.txt')
@@ -576,7 +581,11 @@ def main():
             r.check(not r.ev("document.querySelector('#setp').open"), 'settings drawer did not close with Esc')
             # switching language through the drawer
             pg.click('#gear'); pg.wait_for_timeout(150)
-            pg.click('#lpick [data-l="de"]'); pg.wait_for_timeout(300)
+            pg.click('#lpick [data-l="de"]')
+            try:
+                pg.wait_for_function("LANG.code==='de'", timeout=10000)
+            except Exception:
+                pass
             r.check(r.ev('LANG.code') == 'de', 'switching language in the settings drawer did not work')
             if r.ev("document.querySelector('#setp').open"):
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)

@@ -54,6 +54,7 @@ function lbox(k) {
 }
 function lwords(k) {
   const p = packOf(k);
+  if (p && p.stub) return p.words || 0;
   let n = 0;
   for (const ws of Object.values((p && p.words) || {})) n += (ws || []).length;
   return n;
@@ -68,6 +69,7 @@ function lpct(k) {
   const n = lwords(k);
   return n ? Math.round((100 * lbox(k).filter(x => x && x.b >= 3).length) / n) : 0;
 }
+let langWant = null; // the language last asked for while it is being fetched (a later click wins)
 function langUI() {
   const cur = S.lang;
   i18nSync();
@@ -75,7 +77,7 @@ function langUI() {
     .map(k => {
       const p = packOf(k),
         pr = lprog(k);
-      return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k === cur}"><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native || p.meta.name)}</b><small>${esc(langSub(p.meta))}${BUILTIN[k] ? '' : ' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`;
+      return `<button type="button" class="xlc" data-l="${esc(k)}" aria-pressed="${k === cur}"${langWant === k ? ' aria-busy="true"' : ''}><span class="xlcc">${esc(p.meta.code.toUpperCase())}</span><span class="xlcn"><b lang="${esc(p.meta.code)}">${esc(p.meta.native || p.meta.name)}</b><small>${esc(langSub(p.meta))}${BUILTIN[k] ? '' : ' · file'} · ${esc(pr)}</small></span><span class="xlbar" aria-hidden="true"><i style="width:${lpct(k)}%"></i></span></button>`;
     })
     .join('');
   $('#lchip').innerHTML =
@@ -89,7 +91,24 @@ function langUI() {
   }
 }
 function applyLang() {
-  buildLang(packOf(S.lang) || BUILTIN.es);
+  // a stub (not fetched yet) can't be built: use the first language that is loaded, and fetch this one
+  let p = packOf(S.lang);
+  if (!p || p.stub) {
+    if (p && p.stub)
+      ensureLang(S.lang).then(
+        () => {
+          if (langReady(S.lang) && PACK !== packOf(S.lang)) {
+            applyLang();
+            tabs();
+            paint();
+            if (!inProg) start();
+          }
+        },
+        () => {}
+      );
+    p = [BUILTIN.es].concat(Object.values(BUILTIN)).find(x => x && !x.stub);
+  }
+  buildLang(p);
   curQ = null;
   try {
     pickVoice();
@@ -97,8 +116,16 @@ function applyLang() {
   langUI();
   rmjSync();
 }
+// the language buttons (settings, welcome) show that a language is still being fetched
+function langBusy(k, on) {
+  document.querySelectorAll('[data-l],[data-wl]').forEach(b => {
+    if ((b.dataset.l || b.dataset.wl) === k) b.setAttribute('aria-busy', on ? 'true' : 'false');
+  });
+  document.documentElement.classList.toggle('lloading', !!on);
+}
+// returns a promise that settles once the switch is done (or was cancelled / failed)
 function setLang(k) {
-  if (k === S.lang || !packOf(k)) return;
+  if (k === S.lang || !packOf(k)) return Promise.resolve();
   const go = () => {
     mktStop();
     inProg = null;
@@ -112,8 +139,37 @@ function setLang(k) {
     save();
     toast(`Now practising ${LANG.name}`);
   };
-  if (inProg) askLeave(inProg, go, () => {});
-  else go();
+  const load = () => {
+    if (langReady(k)) return Promise.resolve(go());
+    langWant = k;
+    langBusy(k, true);
+    const t = setTimeout(() => {
+      if (langWant === k) toast(`Loading ${langName(k)}…`);
+    }, 250);
+    return ensureLang(k).then(
+      () => {
+        clearTimeout(t);
+        langBusy(k, false);
+        if (langWant === k) {
+          langWant = null;
+          go();
+        }
+      },
+      () => {
+        clearTimeout(t);
+        langBusy(k, false);
+        if (langWant === k) langWant = null;
+        toast(
+          `${langName(k)} could not be loaded. Check your connection, or reload the page, and try again.`
+        );
+      }
+    );
+  };
+  if (inProg) {
+    ensureLang(k).catch(() => {}); // start fetching while the player decides
+    return new Promise(res => askLeave(inProg, () => load().then(res), res));
+  }
+  return load();
 }
 $('#lpick').addEventListener('click', e => {
   const b = e.target.closest('[data-l]');
@@ -364,6 +420,9 @@ async function progApply() {
     await fetchPacks();
   } catch (e) {}
   if (!packOf(S.lang)) unstash('es');
+  try {
+    await ensureLang(S.lang);
+  } catch (e) {}
   applyLang();
   prefSync();
   tabs();

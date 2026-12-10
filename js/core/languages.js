@@ -26,6 +26,15 @@ let PACK = null, // the whole language file (pet, witness, shops… are read str
 const rxq = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ELID = a => /['’]$/.test(a);
 const packOf = k => BUILTIN[k] || CUSTOM[k] || null;
+// a built-in language that has not been fetched yet is a stub {meta, stub: true, words: n} (see js/boot.js)
+const langReady = k => {
+  const p = packOf(k);
+  return !!(p && !p.stub);
+};
+// fetch a built-in language if it is still a stub; resolves when packOf(k) is the whole language
+function ensureLang(k) {
+  return langReady(k) || !BUILTIN[k] ? Promise.resolve() : window.palLoadLang(k);
+}
 const langKeys = () => Object.keys(BUILTIN).concat(Object.keys(CUSTOM));
 const langName = k => {
   const p = packOf(k);

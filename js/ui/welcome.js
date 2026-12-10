@@ -79,7 +79,7 @@ function welHTML() {
   <div class="wellangs" role="group" aria-labelledby="wellh">${keys
     .map(k => {
       const m = packOf(k).meta;
-      return `<button type="button" class="wellang" data-wl="${esc(k)}" aria-pressed="${k === cur}"><span class="wlc" aria-hidden="true">${esc(m.code.toUpperCase())}</span><b lang="${esc(m.code)}">${esc(m.native || m.name)}</b><small>${esc(langSub(m))}</small></button>`;
+      return `<button type="button" class="wellang" data-wl="${esc(k)}" aria-pressed="${k === cur}"${langWant === k ? ' aria-busy="true"' : ''}><span class="wlc" aria-hidden="true">${esc(m.code.toUpperCase())}</span><b lang="${esc(m.code)}">${esc(m.native || m.name)}</b><small>${esc(langSub(m))}</small></button>`;
     })
     .join('')}</div>
   <p class="welnote">Each language keeps its own progress. You can switch any time from the language button at the top.</p></section>

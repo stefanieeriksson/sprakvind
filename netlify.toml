@@ -1,16 +1,26 @@
-# netlify.toml: how Netlify deploys the public web copy (sprakvind.netlify.app).
-# Netlify is connected to this repo: every push to main is deployed automatically,
-# so the web copy follows the Claude artifact (main always mirrors it).
-# Only the files the game needs are published: tests/, tools/ and docs/ stay private.
+# netlify.toml: how Netlify builds the public web copy (sprakvind.netlify.app).
+# The owner deploys by hand from main (see WORKFLOW.md). Only the files the game needs are published:
+# tests/, tools/ and docs/ stay private.
+# tools/build-dist.js puts each language in ONE file and moves js/, css/ and languages/ under v/<version>/
+# (a hash of their contents), with index.html pointing there.
 [build]
-  command = "rm -rf dist && mkdir dist && cp -r index.html js css languages dist/"
+  command = "node tools/build-dist.js dist"
   publish = "dist"
 
-# Language files and scripts change with each deploy; let browsers re-check them.
+# Files under v/<version>/ never change at that address (a change makes a new version folder), so browsers
+# may keep them for a year. Everything else (index.html, the activity addresses) gets Netlify's default,
+# "public, max-age=0, must-revalidate": re-checked on every visit, so a new deploy is seen at once.
+# (No "/*" rule on purpose: two rules setting Cache-Control on one path could clash.)
 [[headers]]
-  for = "/*"
+  for = "/v/*"
   [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# A file of an older version that is gone after a new deploy is a real 404 (not the game page).
+[[redirects]]
+  from = "/v/*"
+  to = "/index.html"
+  status = 404
 
 # Each activity has its own address on the web copy (/run, /study-hall …, see js/core/analytics.js),
 # so analytics shows every activity as a page. Any path that isn't a real file serves the game.
