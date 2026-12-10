@@ -49,31 +49,31 @@ body[data-m='wit'] .ovw {
   background: var(--p-wt-pnl, var(--p-g-pnl, var(--card)));
 }
 .stage[data-look='garden'] .bp:not(.shaky, .getting, .solid) {
-  color: var(--p-gd-needt, inherit);
+  color: light-dark(var(--p-gd-needt, #2b1d16), currentColor);
 }
 .stage[data-look='garden'] .prac {
-  color: var(--p-gd-prac, var(--teal));
-  border-color: var(--p-gd-prac, var(--teal));
+  color: light-dark(var(--p-gd-prac, #9e432a), var(--teal));
+  border-color: light-dark(var(--p-gd-prac, #9e432a), var(--teal));
 }
 .stage[data-look='garden'] {
-  --ink: light-dark(var(--p-gd-ink, var(--p-g-ink, #2b1d16)), #f5ebe3);
-  --mute: light-dark(var(--p-gd-mute, var(--p-g-mute, #75604f)), #b9a594);
+  --ink: light-dark(var(--p-gd-ink, #eef2e6), #f5ebe3);
+  --mute: light-dark(var(--p-gd-mute, #b9c2a6), #b9a594);
   color: var(--ink);
 }
 /* the garden's beds and filter strip can have their own text colours (unset: the garden's text colours) */
 .stage[data-look='garden'] .bed {
-  --ink: light-dark(var(--p-gd-bedt, var(--p-gd-ink, var(--p-g-ink, #2b1d16))), #f5ebe3);
-  --mute: light-dark(var(--p-gd-bedm, var(--p-gd-mute, var(--p-g-mute, #75604f))), #b9a594);
+  --ink: light-dark(var(--p-gd-bedt, #000000), #f5ebe3);
+  --mute: light-dark(var(--p-gd-bedm, #4b5843), #b9a594);
   color: var(--ink);
 }
 .stage[data-look='garden'] .csum {
-  --ink: light-dark(var(--p-gd-sumt, var(--p-gd-ink, var(--p-g-ink, #2b1d16))), #f5ebe3);
-  --mute: light-dark(var(--p-gd-summ, var(--p-gd-mute, var(--p-g-mute, #75604f))), #b9a594);
+  --ink: light-dark(var(--p-gd-sumt, #eef2e6), #f5ebe3);
+  --mute: light-dark(var(--p-gd-summ, #c6cdb4), #b9a594);
   color: var(--ink);
 }
 .stage[data-look='garden'] .csum button[aria-pressed='true'] {
-  background: light-dark(var(--p-gd-bed, #fff), rgba(255, 255, 255, 0.1));
-  color: light-dark(var(--p-gd-bedt, var(--p-gd-ink, var(--p-g-ink, #2b1d16))), #f5ebe3);
+  background: light-dark(var(--p-gd-bed, #d8e4d2), rgba(255, 255, 255, 0.1));
+  color: light-dark(var(--p-gd-bedt, #000000), #f5ebe3);
 }
 .stage[data-look='garden'] .csum button[aria-pressed='true'] small,
 .stage[data-look='garden'] .csum button[aria-pressed='true'] b {

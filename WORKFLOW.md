@@ -7,37 +7,38 @@ anyone can see what changed and why.
 
 | Place | What it is | Who changes it |
 |---|---|---|
-| **The live page** (Claude artifact) | What people actually play | Published from a Claude chat |
-| **`main` on GitHub** | An exact copy of the live page's files, plus tests and tools | Updated right after every publish |
-| **Branches / pull requests** | Changes that are *not live yet* or come from someone else | Anyone |
+| **`main` on GitHub** | The source of truth: finished, tested work, ready to deploy | Claude (after the checks pass) or Stefanie |
+| **The web copy** (sprakvind.netlify.app) | What people actually play | Stefanie deploys it by hand from `main` |
+| **Branches / pull requests** | Work that isn't finished, or comes from someone else | Anyone |
+| *The Claude artifact* | *An older copy, frozen at 1796904024-8fd3* | *Only updated if Stefanie asks* |
 
-**The one rule: `main` always matches what is live.** If it's on `main`, it's
-published; if it's published, it's on `main`.
+**The one rule: `main` is always ready to deploy.** Claude never deploys anything;
+when `main` has something new, Claude says it's ready and Stefanie deploys it.
 
 ## Day to day (Stefanie + her Claude chat)
 
 1. Ask for a change in the chat.
-2. Claude edits, tests (`node tools/check.js`, `python3 tests/smoke.py`) and
-   publishes the page.
-3. Claude commits straight to `main`, with a plain-English message and the
-   artifact version, e.g. `Pet items priced 45–260 (artifact 1796674735-7469)`.
+2. Claude edits and tests (`node tools/check.js`, `python3 tests/smoke.py`).
+3. Claude commits straight to `main`, with a plain-English message and
+   `[skip netlify]`, e.g. `Pet items priced 45–260 [skip netlify]`, and says it's ready to deploy.
 
-No pull requests for this. The page was already tested and published, and a
-PR nobody reviews is just an extra click.
+No pull requests for small changes: they were already tested, and a PR nobody
+reviews is just an extra click.
 
 ## When to use a branch + pull request
 
 Use a PR **only** when one of these is true:
 
 - **Someone else is contributing** (e.g. a family member or their own Claude).
-  They open a PR; Stefanie (or her Claude) looks at it, publishes it, then merges.
-  This way nothing goes live that the owner hasn't seen.
-- **A big experiment that isn't live yet** (a new game, a redesign). Work on a
-  branch called `try/<name>`; merge it when it's published. If it's dropped,
-  just close the PR: nothing to undo.
+  They open a PR; Stefanie (or her Claude) looks at it, then merges.
+  This way nothing reaches `main` that the owner hasn't seen.
+- **A bigger change** (a new game, a redesign, a restructure). Work on a
+  branch called `try/<name>`; when it's finished and the checks pass, merge it as a
+  merge commit, so the whole change stays easy to find and to revert. If it's
+  dropped, just close the PR: nothing to undo.
 
-Rule of thumb: *if it's already live, it goes to `main`; if it isn't, it goes
-on a branch.*
+Rule of thumb: *if it's finished and tested, it goes to `main`; if it isn't, it
+goes on a branch.*
 
 ## What every change must keep true
 
@@ -60,16 +61,18 @@ For big moments (a new language, a new game), add a tag like
 
 ## If something breaks
 
-The artifact keeps its own version history, and every commit on `main` holds a
-full copy of the game's files. To roll back, check out an earlier commit and ask
-Claude to publish its files (`index.html`, `js/`, `css/`, `languages/`).
+Every commit on `main` holds a full copy of the game's files, and Netlify keeps
+its earlier deploys. To roll back, redeploy an earlier deploy in Netlify, or ask
+Claude to revert the change on `main` and then deploy again.
 
 ## The public web copy (Netlify)
 
-`sprakvind.netlify.app` is a second home for the game, deployed by Netlify from
-this repo: **every push to `main` deploys automatically** (see `netlify.toml`).
-Because `main` always mirrors the Claude artifact, the web copy follows it with
-no extra step. Progress there is saved in the visitor's browser only, and Google
+`sprakvind.netlify.app` is a second home for the game, built by Netlify from
+`main`. **Stefanie deploys it herself, by hand, from Netlify** (each production
+deploy costs credits). Claude never deploys it: every commit to `main` carries
+`[skip netlify]`, and when a change is worth putting on the web copy Claude says
+it is ready to deploy. `[skip netlify]` stays in every commit message for as long as
+Netlify's automatic builds are switched on. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
 
 Netlify's free plan builds a private repo only from commits by its one linked

@@ -105,16 +105,27 @@
 }
 /* folded: a slim card that hugs its content (button, sprout, the panel's name written downwards) */
 /* the panel sits close to the page edge, open or folded, so the game gets the room; folded, it is a slim strip */
+/* the game sits close to the header and the page edges (about half the old .band spacing) */
+.main {
+  padding-top: clamp(10px, 1.5vw, 20px);
+  padding-bottom: clamp(12px, 1.5vw, 20px);
+}
 @media (min-width: 761px) {
   .main {
-    padding-left: 12px;
-    padding-right: max(2.5vw, 16px);
-    column-gap: clamp(14px, 1.6vw, 22px);
+    padding-left: 10px;
+    padding-right: max(1.2vw, 12px);
+    column-gap: clamp(10px, 0.9vw, 12px);
+  }
+}
+@media (max-width: 760px) {
+  .main {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 html.ovc .main {
   grid-template-columns: 44px minmax(0, 1fr);
-  column-gap: 14px;
+  column-gap: 10px;
 }
 html.ovc .ovw {
   padding: 0;

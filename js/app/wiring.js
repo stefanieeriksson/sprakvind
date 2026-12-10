@@ -133,12 +133,6 @@ $('#lvlb').onclick = () => {
   save();
   prefSync();
 };
-$('#focb').onclick = () => {
-  S.focus = !S.focus;
-  save();
-  prefSync();
-  focusSync();
-};
 $('#ptmb').onclick = () => {
   S.petTest = !S.petTest;
   if (!S.petTest) petTidy();
@@ -186,9 +180,19 @@ $('#rmjb').onclick = () => {
       })
   );
 }
+// sounds: on by default for new players, remembered in this browser ('palSound')
+try {
+  sound = localStorage.getItem('palSound') !== 'off';
+} catch (e) {
+  sound = true;
+}
+$('#snd').setAttribute('aria-checked', sound);
 $('#snd').onclick = () => {
   sound = !sound;
   $('#snd').setAttribute('aria-checked', sound);
+  try {
+    localStorage.setItem('palSound', sound ? 'on' : 'off');
+  } catch (e) {}
   beep(true);
 };
 let armed = false;

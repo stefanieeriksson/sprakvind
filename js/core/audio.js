@@ -117,16 +117,58 @@ async function say(t) {
 
 // ---------- sound, toast, reset ----------
 let ac = null;
+// the shared Web Audio context for beeps and chip clinks. iPad/iPhone start it suspended and mute it with the
+// silent switch, so it is unlocked on the first tap/key (audioUnlock) and asks for the "playback" audio session.
+function audioCtx() {
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback')
+      navigator.audioSession.type = 'playback';
+  } catch (e) {}
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ac = new AC();
+  }
+  if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
+  return ac;
+}
+// first user gesture: start the context and play one silent sample; older iOS also needs a silent <audio>
+// playing so Web Audio follows the media volume instead of the ringer switch
+function audioUnlock() {
+  const a = audioCtx();
+  if (!a) return;
+  try {
+    const src = a.createBufferSource();
+    src.buffer = a.createBuffer(1, 1, 22050);
+    src.connect(a.destination);
+    src.start(0);
+  } catch (e) {}
+  try {
+    if (!audioUnlock.el) {
+      const el = new Audio(
+        'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+      );
+      el.setAttribute('playsinline', '');
+      audioUnlock.el = el;
+      const p = el.play();
+      if (p && p.catch) p.catch(() => {});
+    }
+  } catch (e) {}
+  if (a.state === 'running')
+    for (const t of ['touchend', 'pointerup', 'keydown']) document.removeEventListener(t, audioUnlock, true);
+}
+for (const t of ['touchend', 'pointerup', 'keydown']) document.addEventListener(t, audioUnlock, true);
 function beep(ok) {
   if (!sound) return;
   try {
-    ac = ac || new AudioContext();
-    const o = ac.createOscillator(),
-      g = ac.createGain();
+    const a = audioCtx();
+    if (!a) return;
+    const o = a.createOscillator(),
+      g = a.createGain();
     o.frequency.value = ok ? 660 : 220;
     g.gain.value = 0.06;
-    o.connect(g).connect(ac.destination);
+    o.connect(g).connect(a.destination);
     o.start();
-    o.stop(ac.currentTime + 0.12);
+    o.stop(a.currentTime + 0.12);
   } catch (e) {}
 }

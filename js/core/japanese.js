@@ -579,8 +579,6 @@ function prefSync() {
     if (b) b.setAttribute('aria-checked', on);
     const t = document.getElementById('ptmb');
     if (t) t.setAttribute('aria-checked', !!(S && S.petTest));
-    const f = document.getElementById('focb');
-    if (f) f.setAttribute('aria-checked', !!(S && S.focus));
   } catch (e) {}
 }
 function rmjSync() {

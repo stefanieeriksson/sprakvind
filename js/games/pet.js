@@ -697,6 +697,29 @@ function roomHTML(p, face, act, bump, big) {
 function meterHTML(p, bump) {
   return `<ul class="pmet${PWISH ? ' m5' : ''}">${(PWISH ? PETM5 : PETM).map(m => `<li${bump === m ? ' class="up"' : ''} title="${PETL[m]}: ${Math.round(p.m[m])}%"><svg viewBox="0 0 24 24" aria-hidden="true">${PETMI[m]}</svg><span class="sr">${PETL[m]}</span><i><b style="width:${Math.round(p.m[m])}%"></b></i></li>`).join('')}</ul>`;
 }
+// the set-up screen's start bar (stuck to the bottom, like the Study Hall's): a paw, one line about the visit, the button
+const PAW =
+  '<svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="23" fill="#fff" fill-opacity=".09"/>' +
+  '<g style="fill:var(--pa)"><ellipse cx="24" cy="30" rx="9" ry="7.5"/><ellipse cx="14" cy="21" rx="3.6" ry="4.6" transform="rotate(-18 14 21)"/>' +
+  '<ellipse cx="20.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(-6 20.5 14.5)"/><ellipse cx="27.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(6 27.5 14.5)"/>' +
+  '<ellipse cx="34" cy="21" rx="3.6" ry="4.6" transform="rotate(18 34 21)"/></g></svg>';
+const petGoBar = () =>
+  `<div class="gofoot pgo"><span class="gico pgico" aria-hidden="true">${PAW}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`;
+// about 15–25 seconds a round
+function petBarSync(cfg, nm, first) {
+  const n = cfg.n,
+    b = $('#dsum'),
+    sm = $('#sinfo');
+  if (!b) return;
+  b.textContent = n
+    ? `${n} rounds with ${nm}, about ${minsRange(n, 15, 25)} minutes`
+    : `4 to 10 rounds with ${nm}, ${minsOf(4, 15)} to ${minsOf(10, 25)} minutes`;
+  if (first) sm.textContent = `${nm} hatches on this first visit.`;
+  else {
+    const L = +cfg.t || 1;
+    sm.textContent = `${PLV[L - 1][1]}: ${pl(petPool(L).length, 'verb')} to understand.`;
+  }
+}
 // set-up: choose your pet the first time; after that, its room, the dress-up corner and how long a visit
 const PETSIZES = [
   [4, 'Small'],
@@ -725,10 +748,11 @@ SUI.pet = cfg => {
   <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || '')}" placeholder="Pixel">
   <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g === 'he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g === 'she'}"><b>she</b></button></div>
   <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
-  ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
+  ${hideCtl('pet')}</div></div>${petGoBar()}`,
       upd: cfg => {
         const nm = ($('#pname') && $('#pname').value.trim()) || 'Pixel';
         $('#sgo').textContent = `Meet ${nm}` + (cfg.n ? ` · ${cfg.n} rounds` : '');
+        petBarSync(cfg, nm, true);
         document.querySelectorAll('.pkind svg').forEach((s, i) => {
           const q = Object.assign({}, p, { kind: PKINDS[i][0], col: cfg.col, days: 7, wear: {} });
           s.innerHTML = petArt(q, 'ok', '');
@@ -768,12 +792,13 @@ SUI.pet = cfg => {
    }
  ).join('')}</div>
  <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
- ${hideCtl('pet')}<button class="pri go" id="sgo"></button></div></div>`,
+ ${hideCtl('pet')}</div></div>${petGoBar()}`,
     upd: cfg => {
       $('#sgo').textContent =
         `Visit ${petName()}` +
         (cfg.n ? ` · ${cfg.n} rounds` : '') +
         (+cfg.t > 1 ? ` · ${PLV[+cfg.t - 1][1].toLowerCase()}` : '');
+      petBarSync(cfg, petName(), false);
       const w = +cfg.t >= 3;
       if (w !== PWISH) {
         PWISH = w;

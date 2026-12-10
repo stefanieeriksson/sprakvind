@@ -819,6 +819,23 @@ html[lang='sv'] #pw:empty::before {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+/* the bar's little picture, like the Study Hall's card deck (Run: a runner and a coin; Casino: chips; Pet: a paw) */
+.gico {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.gico svg {
+  display: block;
+}
+@media (max-width: 600px) {
+  .gico {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   .gofoot {
     padding-block: 12px;

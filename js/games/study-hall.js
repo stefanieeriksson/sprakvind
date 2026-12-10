@@ -21,11 +21,9 @@ SUI.cards = (cfg, D) => {
       $('#dsum').textContent = n ? `${n} cards, about ${mins(n)} minutes` : '7 to 20 cards, 2 to 7 minutes';
       $('#sinfo').innerHTML = repeats(cfg)
         ? repNote(cfg)
-        : cfg.t === ''
-          ? 'Due words from your weakest families come first.'
-          : cfg.t === '*'
-            ? 'The family is a surprise until you start.'
-            : `${C.filter(c => tIds(cfg.t).includes(c.o) && due(c)).length} due in ${esc(tName(cfg.t))}.`;
+        : cfg.t === '*'
+          ? 'The family is a surprise until you start.'
+          : '';
       $('#sgo').textContent = n ? `Start ${n} cards` : 'Start a surprise set';
     }
   };
