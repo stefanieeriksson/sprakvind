@@ -97,6 +97,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Analytics (web copy only): each activity has its own path (/run,
   /study-hall …, `pageView` in js/core/analytics.js) and starting a round is
   /play-<game>. netlify.toml serves index.html for those paths.
+  Events go to the GTM dataLayer with fixed flat keys she set up in GTM (docs/analytics.md): never rename a key or
+  an event; a new event or key gets added to `TRACK_KEYS` and to docs/analytics.md, and she is told.
 - Taste so far: she disliked the original orange pet screen and a lavender
   version; she chose "cosy night room" (navy, white cards, lamp-yellow accent).
   Don't describe her choices with words she didn't use (e.g. "calmer").

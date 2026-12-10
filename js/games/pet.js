@@ -641,6 +641,12 @@ function decoBind(redraw) {
       if (!rOwns(rpart, id)) {
         const P = rpr(rpart);
         if (S.chips < P) return toast(`Need ${P - S.chips} more chips for that colour`);
+        track('store_purchase', {
+          item: rpart + ':' + id,
+          item_type: 'room_colour',
+          cost: P,
+          chips_before: S.chips
+        });
         S.chips -= P;
         r.own[rpart + ':' + id] = 1;
         beep(true);
@@ -649,6 +655,7 @@ function decoBind(redraw) {
       }
       if (id) r.pick[rpart] = id;
       else delete r.pick[rpart];
+      track('pet_item_equipped', { item: rpart + ':' + (id || 'none'), item_type: 'room_colour' });
       save();
       again();
       return;
@@ -668,6 +675,7 @@ function decoBind(redraw) {
         pr = setPr(m);
       if (pr) {
         if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that look`);
+        track('store_purchase', { item: 'set:' + k, item_type: 'room_set', cost: pr, chips_before: S.chips });
         S.chips -= pr;
         for (const [pt, id] of miss) r.own[pt + ':' + id] = 1;
         beep(true);
@@ -819,6 +827,7 @@ SUI.pet = cfg => {
             const sl = gp.dataset.ps;
             p.wear[sl] = b.dataset.pi || '';
             if (!p.wear[sl]) delete p.wear[sl];
+            track('pet_item_equipped', { item: sl + ':' + (b.dataset.pi || 'none'), item_type: 'pet_item' });
             gp.querySelectorAll('[data-pi]').forEach(x => x.setAttribute('aria-pressed', x === b));
             save();
             redraw();

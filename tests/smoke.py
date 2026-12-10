@@ -446,6 +446,105 @@ def header_suite(r, pg):
     pg.set_viewport_size({'width': 1366, 'height': 900}); pg.wait_for_timeout(200)
 
 
+def events_suite(r, pg):
+    """The analytics events (js/core/analytics.js) pushed to the GTM dataLayer on the web copy: rounds started,
+    completed, left and abandoned, set-up views, language, settings, kiosk, charity, errors."""
+    r.ev("window.__p0=location.pathname;ANALYTICS_HOSTS.push(location.hostname);window.dataLayer=[]")
+    evs = lambda name: r.ev(f"(window.dataLayer||[]).filter(e=>e&&e.event==='{name}')")
+    last = lambda name: (evs(name) or [None])[-1]
+    try:
+        # every push carries every key (unused ones undefined), so GTM never reuses an old value
+        r.ev("track('x_test',{game:'run'})")
+        e = r.ev("(()=>{const e=dataLayer.filter(x=>x.event==='x_test').pop();return Object.keys(e).length>=TRACK_KEYS.length+1&&e.language==='es'&&e.game==='run'})()")
+        r.check(e, 'events: a push does not carry every key')
+        # Study Hall: set-up view, start, completion
+        r.ev("S.setup.cards=Object.assign({},S.setup.cards,{n:7})")
+        r.tab('cards')
+        sv_ = last('game_setup_view')
+        r.check(sv_ and sv_.get('game') == 'study_hall', f'events: no game_setup_view for Study Hall: {sv_}')
+        r.check(r.play('cards'), 'events: Study Hall round did not finish')
+        st, dn = last('game_start'), last('game_completed')
+        r.check(st and st.get('game') == 'study_hall' and st.get('word_packs') and st.get('question_count') and st.get('game_parameters'),
+                f'events: game_start params: {st}')
+        r.check(last('word_pack_selected') and last('word_pack_selected').get('word_packs') == st.get('word_packs'), 'events: no word_pack_selected')
+        r.check(dn and dn.get('game') == 'study_hall' and dn.get('questions_answered', 0) > 0 and 'percent_correct' in dn
+                and 'chips_earned_own' in dn and 'chips_earned_charity' in dn and 'replay_added' in dn and 'duration_seconds' in dn
+                and dn.get('difficulty') is None, f'events: game_completed params: {dn}')
+        r.check(len(evs('game_completed')) == 1, 'events: game_completed sent more than once')
+        # the witness: difficulty, then left through the Språkvind button (focus mode)
+        r.tab('wit')
+        if r.ev("hasWit()"):
+            r.ev("document.querySelector('#stage [data-k=\"t\"] [data-v=\"medium\"]')?.click()")
+            r.pg.wait_for_timeout(100)
+            pg.click('#sgo'); pg.wait_for_timeout(300)
+            st = last('game_start')
+            r.check(st and st.get('game') == 'witness' and st.get('difficulty') == 'medium', f'events: witness game_start: {st}')
+            r.ev("focusLeave()"); pg.wait_for_timeout(150)
+            pg.click('#lvgo'); pg.wait_for_timeout(200)
+            ex = last('game_exited')
+            r.check(ex and ex.get('game') == 'witness' and ex.get('exit_reason') == 'leave' and ex.get('difficulty') == 'medium',
+                    f'events: game_exited (leave): {ex}')
+        # the Market: shop as the sub-game; left by switching activity
+        r.tab('mkt')
+        pg.click('#sgo'); pg.wait_for_timeout(300)
+        st = last('game_start')
+        r.check(st and st.get('game') == 'market' and st.get('sub_game') and 'shop=' in (st.get('game_parameters') or ''), f'events: market game_start: {st}')
+        r.ev("switchTo('cards')"); pg.wait_for_timeout(150)
+        pg.click('#lvgo'); pg.wait_for_timeout(200)
+        ex = last('game_exited')
+        r.check(ex and ex.get('game') == 'market' and ex.get('exit_reason') == 'activity', f'events: game_exited (activity): {ex}')
+        r.ev("typeof mktStop==='function'&&mktStop()")
+        # Run: abandoned once on pagehide, then left by switching language
+        r.tab('run')
+        pg.click('#sgo'); pg.wait_for_timeout(400)
+        r.ev("dispatchEvent(new Event('pagehide'));dispatchEvent(new Event('pagehide'))")
+        ab = evs('game_abandoned')
+        r.check(len(ab) == 1 and ab[0].get('game') == 'run' and ab[0].get('transport_type') == 'beacon', f'events: game_abandoned: {ab}')
+        r.ev("(setLang('de'),0)"); pg.wait_for_timeout(150)  # not awaited: it waits for the leave question
+        if r.ev("document.querySelector('#leave')&&document.querySelector('#leave').open"):
+            pg.click('#lvgo')
+        try:
+            pg.wait_for_function("LANG.code==='de'", timeout=10000)
+        except Exception:
+            pass
+        ex = last('game_exited')
+        r.check(ex and ex.get('game') == 'run' and ex.get('exit_reason') == 'language', f'events: game_exited (language): {ex}')
+        ls = last('language_selected')
+        r.check(ls and ls.get('language') == 'de' and ls.get('from_language') == 'es', f'events: language_selected: {ls}')
+        r.ev("setLang('es')")
+        # settings opened and changed
+        pg.click('#gear'); pg.wait_for_timeout(150)
+        r.check(last('settings_opened') is not None, 'events: no settings_opened')
+        pg.click('#khb'); pg.wait_for_timeout(100)
+        sc = last('settings_changed')
+        r.check(sc and sc.get('setting') == 'keyboard_hints' and sc.get('value') in ('on', 'off'), f'events: settings_changed: {sc}')
+        pg.click('#khb'); pg.wait_for_timeout(100)
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
+        # the kiosk: a purchase
+        if r.ev("hasPet()"):
+            r.ev("S.chips=Math.max(S.chips,900);S.petTest=false"); r.tab('shop')
+            b = r.ev("(()=>{const b=document.querySelector('#stage [data-pbuy]:not([disabled])');if(!b)return '';const k=b.dataset.pbuy;b.click();return k})()")
+            if b:
+                pu = last('store_purchase')
+                r.check(pu and pu.get('item') == b and pu.get('item_type') == 'pet_item' and pu.get('cost', 0) > 0 and pu.get('chips_before', 0) >= pu.get('cost', 0),
+                        f'events: store_purchase: {pu}')
+        # the Casino's daily cap
+        r.ev("(()=>{const c=cas();window.__cas0=JSON.stringify(c);c.won=CAP-1;c.ch=null;window.__ch0=S.chips;casPay(true,3,1)})()")
+        cr = last('charity_mode_reached')
+        r.check(cr and cr.get('game') == 'casino', f'events: charity_mode_reached: {cr}')
+        r.ev("Object.assign(cas(),JSON.parse(window.__cas0));S.chips=window.__ch0")
+        # errors: message without addresses, file name, at most 5 a page
+        r.ev("for(let i=0;i<7;i++)setTimeout(()=>{throw new Error('SMOKETEST boom https://example.com/x?y=1')})")
+        pg.wait_for_timeout(200)
+        je = evs('js_error')
+        r.check(len(je) == 5 and 'https' not in je[0].get('message', '') and 'SMOKETEST' in je[0].get('message', '') and 'line' in je[0],
+                f'events: js_error: {len(je)} {je[:1]}')
+        r.errors[:] = [x for x in r.errors if 'SMOKETEST' not in x]
+    finally:
+        r.ev("ANALYTICS_HOSTS.pop();window.dataLayer=[];history.replaceState(null,'',window.__p0);document.title='Språkvind'")
+        r.ev("typeof focusSync==='function'&&focusSync()")
+
+
 def analytics_suite(r, pg):
     """Off the web copy nothing is sent; on it, each activity opened counts as one page view."""
     r.check(not r.ev("location.search.includes('view=')") and not r.ev("(window.dataLayer||[]).some(e=>e&&e.event==='virtual_page_view')"),
@@ -453,7 +552,7 @@ def analytics_suite(r, pg):
     r.ev("track('x',{}),pageView('test','Test')")   # must do nothing, and not throw
     r.check(not r.ev("document.title.includes('Test')"), 'analytics: pageView changed the title off the web copy')
     # pretend to be the web copy
-    r.ev("window.__p0=location.pathname;ANALYTICS_HOSTS.push(location.hostname);window.gtag=function(){};lastView=null")
+    r.ev("window.__p0=location.pathname;ANALYTICS_HOSTS.push(location.hostname);lastView=null")
     r.tab('bet')
     r.check(r.ev("document.title") == 'Språkvind – The Casino' and r.ev("location.pathname") == '/casino',
             f'analytics: casino page view: title "{r.ev("document.title")}", address "{r.ev("location.pathname")}"')
@@ -470,7 +569,7 @@ def analytics_suite(r, pg):
     pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     r.check(r.ev("location.pathname") == '/run', 'analytics: closing the welcome screen did not go back to the Run view')
     # back to normal: not the web copy, plain address
-    r.ev("ANALYTICS_HOSTS.pop();delete window.gtag;lastView=null;history.replaceState(null,'',window.__p0);document.title='Språkvind'")
+    r.ev("ANALYTICS_HOSTS.pop();lastView=null;history.replaceState(null,'',window.__p0);document.title='Språkvind'")
 
 
 def main():
@@ -536,6 +635,7 @@ def main():
             welcome_suite(r, pg); print(f'welcome: done ({time.time() - t0:.0f}s)')
             header_suite(r, pg); print(f'header: done ({time.time() - t0:.0f}s)')
             analytics_suite(r, pg); print(f'analytics: done ({time.time() - t0:.0f}s)')
+            events_suite(r, pg); print(f'events: done ({time.time() - t0:.0f}s)')
 
             # 2. card ids per language
             ids_dir = os.path.join(ROOT, 'tests', 'card_ids')

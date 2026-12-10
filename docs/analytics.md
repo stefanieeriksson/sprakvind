@@ -1,0 +1,92 @@
+# Analytics: events and the GTM setup
+
+Only on the public web copy (sprakvind.netlify.app, `ANALYTICS_HOSTS` in `js/core/analytics.js`). Inside Claude and
+on a local copy nothing is sent. No personal data: no names, no typed answers, no ids.
+
+Every event is one flat push to the GTM dataLayer: `{event: '<name>', language, game, …}`. **Every push carries every
+parameter key**, with the ones that don't apply set to `undefined`: GTM keeps dataLayer values between pushes, so
+without this an event could pick up, say, the `difficulty` of an earlier one.
+
+Page views (`virtual_page_view`, one per activity, plus `/play-<game>` when a round starts) work as before (see
+ARCHITECTURE.md → Analytics) and are not part of the list below.
+
+## Events
+
+| Event | When | Parameters (besides `language`) |
+|---|---|---|
+| `game_setup_view` | A game's start screen is shown | `game` |
+| `game_start` | A round starts (after Start, "Same again", a Market practice set) | round parameters |
+| `word_pack_selected` | With every `game_start` of Study Hall, Casino and Run | `game`, `word_packs` |
+| `game_completed` | The round really finished (its end screen) | round parameters + results |
+| `game_exited` | The player left mid-round and confirmed "Leave this…?" | round parameters + results + `exit_reason` |
+| `game_abandoned` | The page was closed or hidden mid-round (at most once a round) | round parameters + results + `transport_type: "beacon"` |
+| `replay_round_started` | A replay-list round starts (Casino, Run; practice) | `game`, `replay_words` |
+| `new_best` | A Run beat the best score | `game`, `score` |
+| `language_selected` | The language changed (settings, welcome screen, a loaded file) | `language` (the new one), `from_language` |
+| `settings_opened` | The settings drawer opened | – |
+| `settings_changed` | A switch or the read-aloud choice changed | `setting` (sound, keyboard_hints, level_labels, romaji, test_mode, read_aloud), `value` |
+| `store_purchase` | Something bought with chips | `item`, `item_type` (pet_item, room_colour, room_set), `cost`, `chips_before` |
+| `pet_item_equipped` | A pet item put on or off, or a room colour picked | `item` (e.g. `head:hat`, `walls:Sage`, `…:none`), `item_type` |
+| `charity_mode_reached` | The Casino's daily cap (50 chips) reached: play for charity starts (once a day) | `game: casino`, `chips_won_today` |
+| `welcome_step` | A choice on the welcome screen | `step` (e.g. `lang:de`, `pet`, `cards`) |
+| `progress_exported` / `progress_imported` | "Move your progress": downloaded / loaded | – |
+| `custom_language_loaded` | A language file loaded in settings | `value` (its language code) |
+| `js_error` | An error in the game (at most 5 per page load; browser noise like ResizeObserver left out) | `message` (≤150 characters, no web addresses), `source` (file name), `line` |
+
+**Round parameters**
+
+| Parameter | What |
+|---|---|
+| `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness` |
+| `difficulty` | Witness: `easy` / `medium` / `hard`. Pet: `level_1` … `level_4`. Other games: not set |
+| `word_packs` | Study Hall, Casino, Run: pack ids joined with `+` (e.g. `verb+verb2`), `smart_mix`, `surprise`, or `market_practice` |
+| `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`) |
+| `game_parameters` | One flat string of `key=value` pairs joined with `;`. Market: `shop=fruta;labels=auto;order_text=on` (+ `more=…;hard=…` at the ticket office). Study Hall, Casino, Run: `show_word=on/off`. Pet: `show_text=…`. Witness: `statement_text=…` |
+| `question_count` | The planned number of questions (customers, pet rounds, cases), or `survival` / `surprise` |
+
+**Results** (`game_completed`, `game_exited`, `game_abandoned`)
+
+| Parameter | What |
+|---|---|
+| `questions_answered` | Questions answered in this round |
+| `percent_correct` | Right answers as a whole percentage of those answered |
+| `chips_earned_own` | Change in the player's own chips during the round (can be negative in the Casino) |
+| `chips_earned_charity` | Change in today's charity pot during the round |
+| `replay_added` | Words on the replay list at that moment (Casino, Run) |
+| `duration_seconds` | Seconds from the start of the round |
+| `exit_reason` | `game_exited` only: `leave` (the Språkvind button), `activity` (another activity), `language` (another language) |
+
+A player who switches to another tab mid-round and comes back sends `game_abandoned` and later still
+`game_completed` or `game_exited`: count a round as truly abandoned only when neither follows.
+
+## GTM setup (one trigger, one tag)
+
+1. **Variables → User-Defined Variables → New → Data Layer Variable**, Version 2, one per parameter, named like the
+   key: `language`, `game`, `sub_game`, `difficulty`, `word_packs`, `game_parameters`, `question_count`,
+   `questions_answered`, `percent_correct`, `chips_earned_own`, `chips_earned_charity`, `replay_added`,
+   `duration_seconds`, `exit_reason`, `replay_words`, `from_language`, `item`, `item_type`, `cost`, `chips_before`,
+   `chips_won_today`, `score`, `setting`, `value`, `step`, `message`, `source`, `line`.
+   (Built-in variable **Event** must be enabled: Variables → Configure → Event.)
+2. **Triggers → New → Custom Event**: Event name `.*`, tick "Use regex matching". "This trigger fires on: Some Custom
+   Events" where `Event` does not match RegEx `^gtm\.|^virtual_page_view$`.
+3. **Tags → New → Google Analytics: GA4 Event**: your Measurement ID, Event Name `{{Event}}`, and under Event
+   Parameters one row per variable from step 1 (name = the key, value = `{{key}}`). Parameters that are undefined
+   are simply not sent. Trigger: the one from step 2.
+4. Preview (Tag Assistant) on sprakvind.netlify.app, play a round, check the events, then Submit / Publish.
+
+GA4 sends with `sendBeacon` / keep-alive by default, so `game_abandoned` usually arrives while the page closes;
+`transport_type` is sent along as a plain parameter and needs no setup.
+
+## GA4: what to register
+
+Admin → Custom definitions:
+
+- **Custom dimensions (event scope):** `game`, `sub_game`, `difficulty`, `word_packs`, `game_parameters`,
+  `question_count`, `exit_reason`, `from_language`, `item`, `item_type`, `setting`, `value`, `step`, `message`,
+  `source`. (`language` too, if it isn't already registered.)
+- **Custom metrics (event scope):** `questions_answered`, `percent_correct`, `chips_earned_own`,
+  `chips_earned_charity`, `replay_added`, `duration_seconds` (unit: seconds), `replay_words`, `cost`,
+  `chips_before`, `chips_won_today`, `score`.
+
+`line` can stay unregistered (it is visible in DebugView and BigQuery). Mark `game_completed` as a key event if you
+want it as a conversion.

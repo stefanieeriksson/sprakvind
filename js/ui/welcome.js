@@ -145,7 +145,7 @@ function welSeen() {
 }
 const welTrack = c => {
   try {
-    if (typeof window.track === 'function') window.track('welcome_choice', { choice: c });
+    if (typeof window.track === 'function') window.track('welcome_step', { step: c });
   } catch (e) {}
 };
 {
