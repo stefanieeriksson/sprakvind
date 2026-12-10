@@ -517,7 +517,7 @@ def events_suite(r, pg):
         r.check(last('settings_opened') is not None, 'events: no settings_opened')
         pg.click('#khb'); pg.wait_for_timeout(100)
         sc = last('settings_changed')
-        r.check(sc and sc.get('setting') == 'keyboard_hints' and sc.get('value') in ('on', 'off'), f'events: settings_changed: {sc}')
+        r.check(sc and sc.get('setting') == 'keyboard_hints' and sc.get('setting_value') in ('on', 'off'), f'events: settings_changed: {sc}')
         pg.click('#khb'); pg.wait_for_timeout(100)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
         # the kiosk: a purchase

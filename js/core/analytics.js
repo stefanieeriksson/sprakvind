@@ -33,7 +33,8 @@ const TRACK_KEYS = [
   'chips_won_today',
   'score',
   'setting',
-  'value',
+  'setting_value',
+  'custom_language',
   'step',
   'message',
   'source',
@@ -278,9 +279,9 @@ function roundOver(name, extra) {
         if (sw && SET_NAME[sw.id])
           track('settings_changed', {
             setting: SET_NAME[sw.id],
-            value: sw.getAttribute('aria-checked') === 'true' ? 'on' : 'off'
+            setting_value: sw.getAttribute('aria-checked') === 'true' ? 'on' : 'off'
           });
-        else if (ra) track('settings_changed', { setting: 'read_aloud', value: ra.dataset.as });
+        else if (ra) track('settings_changed', { setting: 'read_aloud', setting_value: ra.dataset.as });
       });
     });
   // charity_mode_reached: the Casino's daily cap reached (once a day: what is won today only grows)
@@ -313,7 +314,7 @@ function roundOver(name, extra) {
   const sp2 = window.storePack;
   if (typeof sp2 === 'function')
     window.storePack = function (key, p) {
-      track('custom_language_loaded', { value: p && p.meta ? String(p.meta.code || key).slice(0, 20) : key });
+      track('custom_language_loaded', { custom_language: p && p.meta ? String(p.meta.code || key).slice(0, 20) : key });
       return sp2.apply(this, arguments);
     };
   // js_error: errors players run into (message without addresses, the file name, the line), at most 5 a page
