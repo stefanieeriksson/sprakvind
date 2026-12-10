@@ -87,7 +87,7 @@ tools/
   check.js              Validates every language (folder layout + the game's own checkPack). `node tools/check.js`
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
-  smoke.py              Plays every game in every language in a headless browser. Run before publishing.
+  smoke.py              Plays every game in every language in a headless browser. Run before merging to main.
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.

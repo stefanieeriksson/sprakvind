@@ -1,21 +1,21 @@
 # Notes for Claude working on Språkvind
 
-Read `WORKFLOW.md` first: `main` always mirrors the live artifact.
+Read `WORKFLOW.md` first: `main` is finished, tested work, ready for the owner to deploy.
 Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 
 ## What this is
 
 A web game for learning vocabulary in Spanish, German, French, Swedish and
-Japanese, published as a Claude artifact owned by the repo owner. Plain files,
+Japanese. The repo is the source of truth; players use the web copy (sprakvind.netlify.app), which the owner
+deploys herself from `main`. Plain files,
 no build step: `index.html` (shell), `js/` (37 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
 
-- Live artifact: https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia
-  (slug `c9f206aa-8018-4737-bac6-9954041c867b`). It is shared publicly, so
-  republishing needs `shared_live: "public"` and `artifact_title: "Språkvind"`,
-  and the base version must be the live one (check with list_files).
+- The Claude artifact (https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia, slug
+  `c9f206aa-8018-4737-bac6-9954041c867b`) is **no longer updated**: it stays at its last version,
+  1796904024-8fd3, unless the owner asks for an update (see "Only when she asks for an artifact update" below).
 - Language data: `languages/<code>/language.json` + `languages/<code>/packs/<id>.json`, listed in
   `languages/index.json`. These are the source; edit them directly.
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
@@ -32,28 +32,22 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
    `js/core/` or `js/ui/`, styles in the matching `css/` file. Start every new
    file with a one-line `// path: what it holds` comment and add it to
    ARCHITECTURE.md. A new script goes in `SCRIPTS` in `js/boot.js`.
-2. Before every publish: `node tools/check.js` and `python3 tests/smoke.py`
-   must both pass (the smoke test also runs `tests/load_order.js`; install
+2. Before anything goes to `main`: `node tools/check.js` and `python3 tests/smoke.py`
+   must both pass (and the GitHub check on a PR) (the smoke test also runs `tests/load_order.js`; install
    acorn with `npm install --no-save acorn` so it isn't skipped).
 3. Saved progress uses card ids built from group id + word index (groups whose
    id ends in a digit get an `_`). Never reorder or remove existing words;
    append new ones at the end of their group, then run
    `python3 tests/smoke.py --update-ids`. Don't change the localStorage key
    `palabritas` or the shape of the saved state without a migration.
-4. Publishing is multi-file: `publish_files` with every served file
-   (`index.html`, `js/**`, `css/**`, `languages/**`; list them with
-   `git ls-files index.html 'js/**' 'css/**' 'languages/**'`), each with `as` = its path
-   in the repo. A removed or renamed file goes in `remove`. One call takes at most
-   256 files (about 230 today); past that, send the rest in a second call.
-   Code style: Prettier (`.prettierrc.json`); see Conventions in ARCHITECTURE.md.
-5. After publishing: put the new artifact version in the message of the commit
-   that holds the change (no separate empty "Published" commits).
-9. Netlify deploys cost credits (each production deploy uses 15 of the free
-   plan's 300 a month). The owner deploys the web copy herself, by hand, from
-   Netlify: Claude never deploys it. Every commit pushed to `main` must contain
-   `[skip netlify]` in its message; when a change is worth putting on the web
-   copy, tell her it is ready to deploy. Batch work into as few pushes as possible.
-6. Work that is not live yet goes on a `try/<name>` branch with a PR.
+4. Code style: Prettier (`.prettierrc.json`); see Conventions in ARCHITECTURE.md.
+5. Claude never deploys or publishes anything: no Netlify deploys, no artifact publishes (unless she asks).
+   When `main` has new finished work, tell her it is ready to deploy. Netlify deploys cost credits (each
+   production deploy uses 15 of the free plan's 300 a month), so while Netlify's automatic builds are on,
+   every commit pushed to `main` must contain `[skip netlify]` in its message. Batch work into as few
+   pushes as possible.
+6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
+   is done and the checks pass.
 7. Accuracy of language content matters more than quantity: write it, then do a
    separate review pass, and replace anything doubtful.
 8. Don't make screenshots or before/after pictures for the owner unless she asks
@@ -61,7 +55,7 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 
 ## How the owner likes to work
 
-- She checks changes herself in the live page. Keep replies short and plain;
+- She checks changes herself on the web copy after she deploys. Keep replies short and plain;
   no recaps of steps.
 - Laptops (about 1100 px and up) come first, but phones are supported now.
   Phone mode is not 100% great yet, but it is much better than it was. Below
@@ -75,8 +69,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
   changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
 - Small visual tweaks: do them directly (no background job), run
-  `python3 tests/smoke.py --quick` plus `node tools/check.js`, publish. Use the
-  full suite for real features. Batch related tweaks into one publish.
+  `python3 tests/smoke.py --quick` plus `node tools/check.js`, commit. Use the
+  full suite for real features. Batch related tweaks into one push.
 - Simple changes: commit straight to `main`, no `try/` branch or PR. Bigger
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
@@ -117,3 +111,11 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Unlocking packs through garden progress or chips.
 - A cookie/consent banner for Google Analytics before wider sharing.
 - Other hosting (Firebase, Cloudflare) if Netlify becomes a problem.
+
+## Only when she asks for an artifact update
+
+The Claude artifact is frozen at 1796904024-8fd3. If she asks to update it: `publish_files` to slug
+`c9f206aa-8018-4737-bac6-9954041c867b` with every served file (`git ls-files index.html 'js/**' 'css/**' 'languages/**'`),
+each with `as` = its path in the repo, a removed or renamed file in `remove`, at most 256 files per call;
+`shared_live: "public"`, `artifact_title: "Språkvind"`, and the live version (from list_files) as the base.
+Mention the new artifact version in the commit message.

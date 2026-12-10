@@ -30,7 +30,7 @@ pack does **not** appear in those, and that is fine.
 3. Run the checks (section 6). `python3 tests/smoke.py --update-ids` records the new card ids.
 4. Ask the owner whether the same pack should also be made for the other languages. Each language has its own
    files, and a pack only exists where it was added.
-5. Publish as a pull request (section 8).
+5. Put it in a pull request (section 8).
 
 ## 3. The pack file format
 
@@ -135,11 +135,10 @@ The same checks run automatically on every pull request (GitHub Actions, `.githu
 and `en`, the second item of `x`, `native`… hold **Swedish**: `en` (the pack name) in Swedish, and `native` in English.
 Look at `languages/en/packs/casa.json` before writing one.
 
-## 8. Publishing
+## 8. Getting it into the game
 
 Follow WORKFLOW.md and CLAUDE.md:
 
 - Work on a branch `try/<name>` and open a pull request. Put `[skip netlify]` in every commit message.
-- The owner publishes it, or asks Claude to: publish the files to the live artifact (CLAUDE.md, "Publishing is
-  multi-file"), then merge into `main`.
-- The artifact accepts at most 256 files per publish call. With many packs, send the rest in a second call.
+- When the checks on the pull request pass, merge it into `main` (a merge commit), then tell the owner it is
+  ready to deploy. Claude never deploys or publishes: she deploys the web copy herself.
