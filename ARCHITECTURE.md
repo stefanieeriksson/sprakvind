@@ -39,7 +39,8 @@ js/
     audio.js            Speech: the browser's voice, else Claude's voice; beeps.
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
     keyboard.js         Keyboard shortcuts and the key legend under the game.
-    analytics.js        Google Analytics on the public web copy only (sprakvind.netlify.app): "game_start" events
+    analytics.js        Analytics on the public web copy only (sprakvind.netlify.app): GTM dataLayer events for rounds,
+                        language, settings, kiosk, errors (list + GTM setup: docs/analytics.md),
                         and a page view per activity opened; loaded last.
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
@@ -280,11 +281,15 @@ The smoke test needs Python Playwright with Chromium.
 
 ### Analytics (web copy only)
 
-The Google tag (`GTM-TGHVNP3W`) is loaded by a small inline script at the top of
+The Google tag (`GTM-K3CKKF6V`) is loaded by a small inline script at the top of
 `index.html`'s `<head>`, but only when the page runs on a host listed there
 (`sprakvind.netlify.app`). Inside Claude nothing loads. `js/core/analytics.js`
-wraps each game's round-start function and sends one `game_start` event
-(game, language, topic/shop, size). To add a host, e.g. a custom domain, add it
+pushes flat events to the GTM `dataLayer` (`track(name, params)`; every push carries every key in `TRACK_KEYS`).
+It wraps the games' start functions (game_start), `bindEnd` (game_completed), `askLeave` (game_exited),
+`setup` (game_setup_view), `setLang`, `openSettings`, `casPay`, `progApply`, `storePack`, and listens for
+pagehide/hidden (game_abandoned) and errors (js_error); the kiosk and the pet call `track` for purchases and
+items put on. The full list, the parameter names (fixed: her GTM uses them) and the GTM/GA4 setup:
+docs/analytics.md. Tested by `events_suite` in tests/smoke.py. To add a host, e.g. a custom domain, add it
 in both places.
 
 Page views: every time a different activity opens (or the welcome screen), the

@@ -81,6 +81,7 @@ function shopStart() {
         const k = b.dataset.pbuy,
           it = PITEMS[k];
         if (S.chips < it.p || wardrobe()[k]) return;
+        track('store_purchase', { item: k, item_type: 'pet_item', cost: it.p, chips_before: S.chips });
         S.chips -= it.p;
         wardrobe()[k] = 1;
         const p = petState();

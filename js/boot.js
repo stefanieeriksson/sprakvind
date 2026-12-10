@@ -3,6 +3,11 @@
 //    (one folder each, one file per word pack); the others load when they are picked,
 // 2. then loads the game's scripts in the order below (later files may use earlier ones).
 // Every file's top-level names are shared (classic scripts, no modules, no build step).
+// errors while the game loads are kept for js/core/analytics.js (loaded last), which reports them on the web copy
+window.__errq = [];
+addEventListener('error', e => {
+  if (window.__errq && e && e.message) window.__errq.push([e.message, e.filename, e.lineno]);
+});
 (function () {
   const SCRIPTS = [
     'core/languages.js',
