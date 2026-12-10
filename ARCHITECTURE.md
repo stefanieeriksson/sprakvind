@@ -281,7 +281,7 @@ The smoke test needs Python Playwright with Chromium.
 
 ### Analytics (web copy only)
 
-The Google tag (`GTM-TGHVNP3W`) is loaded by a small inline script at the top of
+The Google tag (`GTM-K3CKKF6V`) is loaded by a small inline script at the top of
 `index.html`'s `<head>`, but only when the page runs on a host listed there
 (`sprakvind.netlify.app`). Inside Claude nothing loads. `js/core/analytics.js`
 pushes flat events to the GTM `dataLayer` (`track(name, params)`; every push carries every key in `TRACK_KEYS`).

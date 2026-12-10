@@ -1,6 +1,7 @@
 # Analytics: events and the GTM setup
 
-Only on the public web copy (sprakvind.netlify.app, `ANALYTICS_HOSTS` in `js/core/analytics.js`). Inside Claude and
+Only on the public web copy (sprakvind.netlify.app, `ANALYTICS_HOSTS` in `js/core/analytics.js`), through the GTM
+container `GTM-K3CKKF6V` (loaded by the inline script at the top of index.html). Inside Claude and
 on a local copy nothing is sent. No personal data: no names, no typed answers, no ids.
 
 Every event is one flat push to the GTM dataLayer: `{event: '<name>', language, game, …}`. **Every push carries every
