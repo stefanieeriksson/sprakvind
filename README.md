@@ -5,7 +5,7 @@
 A vocabulary game for the first, most painful stage of learning a language:
 building a base of words. Built with Claude, played in the browser.
 
-**Play it:** https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia
+**Play it:** https://sprakvind.netlify.app/
 
 ## Languages
 
