@@ -37,7 +37,7 @@ function unstash(k) {
   stash();
 }
 let S = fresh(); // everything that is saved; see fresh() above
-let sound = false, // beeps on/off
+let sound = true, // beeps on/off (on by default; js/app/wiring.js reads palSound)
   store = null,
   saveT = null;
 const $ = s => document.querySelector(s);

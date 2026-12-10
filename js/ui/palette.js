@@ -76,8 +76,10 @@ const PALS = [
   ['Casino', 'cs-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
   ['Market', 'mk-bg', 'Market background', '#fbefe2'],
   ['Market', 'mk-border', 'Market border', '#efd7c1'],
-  ['Market', 'mk-stripe', 'Diagonal stripes (set-up screen)', '#a0461e', '', { a045: 0.045 }],
-  ['Market', 'mk-play', 'Background while serving', '#fbefe2', 'mk-bg'],
+  ['Market', 'mk-stripe', 'Diagonal stripes', '#a0461e', '', { a045: 0.045 }],
+  ['Market', 'mk-form', 'Form while serving (solid)', '#fdf6ee'],
+  ['Market', 'mk-forml', 'Form edge while serving', '#efdcc9'],
+  ['Market', 'mk-bar', 'Start bar', '#fbefe2', 'mk-bg'],
   ['Market', 'mk-title', 'Title', '#a23a20'],
   ['Market', 'mk-card', 'Shop cards and shelf items', '#fffaf2'],
   ['Market', 'mk-cardt', 'Shop names', '#3a1a0c'],
@@ -89,12 +91,12 @@ const PALS = [
   ['Market', 'mk-shelfe', 'Shelf edges', '#a8764a'],
   ['Market', 'mk-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Market', 'mk-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
-  ['Kiosk', 'ks-bg', 'Background', '#eaf3ec'],
-  ['Kiosk', 'ks-border', 'Border', '#d1e4d6'],
+  ['Kiosk', 'ks-bg', 'Background', '#c2477a'],
+  ['Kiosk', 'ks-border', 'Border', '#b92d77'],
   ['Kiosk', 'ks-green', 'Awning green and titles', '#2e7d4f'],
   ['Kiosk', 'ks-cream', 'Awning cream', '#fff3dd'],
   ['Kiosk', 'ks-paper', 'Price list paper', '#fffdf7'],
-  ['Kiosk', 'ks-ink', 'Price list text', '#1f2b2c'],
+  ['Kiosk', 'ks-ink', 'Price list text', '#2f7d4f'],
   ['Kiosk', 'ks-mute', 'Price list muted text', '#6a6152'],
   ['Kiosk', 'ks-rule', 'Price list lines', '#d6e1ec'],
   ['Kiosk', 'ks-tag', 'Price tags', '#fff3c4'],
@@ -102,24 +104,24 @@ const PALS = [
   ['Kiosk', 'ks-clip', 'Clipboard', '#b98a55'],
   ['Kiosk', 'ks-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Kiosk', 'ks-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
-  ['Garden', 'gd-bg1', 'Background, top', '#eaf6e2'],
-  ['Garden', 'gd-bg2', 'Background, lower', '#f8fbf1'],
-  ['Garden', 'gd-border', 'Border', '#d4e8c8'],
-  ['Garden', 'gd-title', 'Title', '#2f6b1f'],
-  ['Garden', 'gd-bed', 'Beds', '#ffffff'],
-  ['Garden', 'gd-sum', 'Summary strip', '#ffffff', '', { a70: 0.7 }],
-  ['Garden', 'gd-bedl', 'Bed borders', '#e3ecdc'],
+  ['Garden', 'gd-bg1', 'Background, top', '#34462d'],
+  ['Garden', 'gd-bg2', 'Background, lower', '#1e1f1e'],
+  ['Garden', 'gd-border', 'Border', '#3e5335'],
+  ['Garden', 'gd-title', 'Title', '#cfe8a6'],
+  ['Garden', 'gd-bed', 'Beds', '#d8e4d2'],
+  ['Garden', 'gd-sum', 'Summary strip', '#3a4d32', '', { a70: 0.7 }],
+  ['Garden', 'gd-bedl', 'Bed borders', '#2e4724'],
   ['Garden', 'gd-needt', 'Need count text', '#2b1d16'],
-  ['Garden', 'gd-prac', 'Practise buttons', '#b5452a', 'g-acc'],
-  ['Garden', 'gd-ink', 'Text', '#2b1d16', 'g-ink'],
-  ['Garden', 'gd-mute', 'Muted text', '#75604f', 'g-mute'],
-  ['Garden', 'gd-bedt', 'Text in the beds', '#2b1d16', 'gd-ink'],
-  ['Garden', 'gd-bedm', 'Muted text in the beds', '#75604f', 'gd-mute'],
-  ['Garden', 'gd-sumt', 'Filter strip text', '#2b1d16', 'gd-ink'],
-  ['Garden', 'gd-summ', 'Filter strip muted text', '#75604f', 'gd-mute'],
-  ['Garden', 'gd-sumhv', 'Filter mouse-over', '#ffffff', '', { a60: 0.6 }],
-  ['Garden', 'gd-chip', '“Show all” button', '#2b2118'],
-  ['Garden', 'gd-chipt', '“Show all” button text', '#ffffff'],
+  ['Garden', 'gd-prac', 'Practise buttons', '#9e432a'],
+  ['Garden', 'gd-ink', 'Text', '#eef2e6'],
+  ['Garden', 'gd-mute', 'Muted text', '#b9c2a6'],
+  ['Garden', 'gd-bedt', 'Text in the beds', '#000000'],
+  ['Garden', 'gd-bedm', 'Muted text in the beds', '#4b5843'],
+  ['Garden', 'gd-sumt', 'Filter strip text', '#eef2e6'],
+  ['Garden', 'gd-summ', 'Filter strip muted text', '#c6cdb4'],
+  ['Garden', 'gd-sumhv', 'Filter mouse-over', '#62775a', '', { a60: 0.6 }],
+  ['Garden', 'gd-chip', '“Show all” button', '#cfe8a6'],
+  ['Garden', 'gd-chipt', '“Show all” button text', '#1e2a17'],
   ['Garden', 'gd-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Garden', 'gd-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
   ['Pet', 'pt-pnv', 'Navy', '#16233f'],
@@ -137,6 +139,7 @@ const PALS = [
   ['Pet', 'pt-bg1', 'Room panel, top', '#1b2a4a'],
   ['Pet', 'pt-bg2', 'Room panel, lower', '#14213d'],
   ['Pet', 'pt-edge', 'Room panel edge', '#0f1a30'],
+  ['Pet', 'pt-bar', 'Start bar', '#121d36'],
   ['Pet', 'pt-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Pet', 'pt-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
   ['Witness', 'wt-bg', 'Station background', '#1d1e22'],
@@ -159,6 +162,33 @@ const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];
 // presets: only the slots they change; everything else stays Original. The black header is the same in all of them.
 const PPRE = {
+  v1: {
+    n: 'Original v1',
+    d: 'The look before Original v2: the light Garden and the green Kiosk.',
+    c: {
+      'ks-bg': '#eaf3ec',
+      'ks-border': '#d1e4d6',
+      'ks-ink': '#1f2b2c',
+      'gd-bg1': '#eaf6e2',
+      'gd-bg2': '#f8fbf1',
+      'gd-border': '#d4e8c8',
+      'gd-title': '#2f6b1f',
+      'gd-bed': '#ffffff',
+      'gd-ink': '#2b1d16',
+      'gd-mute': '#75604f',
+      'gd-needt': '#2b1d16',
+      'gd-sum': '#ffffff',
+      'gd-bedl': '#e3ecdc',
+      'gd-prac': '#b5452a',
+      'gd-bedt': '#2b1d16',
+      'gd-bedm': '#75604f',
+      'gd-sumt': '#2b1d16',
+      'gd-summ': '#75604f',
+      'gd-sumhv': '#ffffff',
+      'gd-chip': '#2b2118',
+      'gd-chipt': '#ffffff'
+    }
+  },
   wip: {
     n: 'WIP',
     d: 'Your work in progress: the Everywhere, Kiosk and Garden colours; everything else Original.',
@@ -220,7 +250,16 @@ const PPRE = {
       'gd-needt': '#2b1d16',
       'gd-sum': '#2a4632',
       'gd-bedl': '#2f4f39',
-      'gd-prac': '#f2a07f'
+      'gd-prac': '#f2a07f',
+      'ks-border': '#d1e4d6',
+      'ks-ink': '#1f2b2c',
+      'gd-bedt': '#eef4e6',
+      'gd-bedm': '#b9cbb0',
+      'gd-sumt': '#eef4e6',
+      'gd-summ': '#b9cbb0',
+      'gd-sumhv': '#ffffff',
+      'gd-chip': '#2b2118',
+      'gd-chipt': '#ffffff'
     }
   },
   stone: {
@@ -255,7 +294,15 @@ const PPRE = {
       'gd-needt': '#2b1d16',
       'gd-sum': '#3a4d32',
       'gd-bedl': '#3e5335',
-      'gd-prac': '#f0a884'
+      'gd-prac': '#f0a884',
+      'ks-ink': '#1f2b2c',
+      'gd-bedt': '#f1f3e8',
+      'gd-bedm': '#c3cbb2',
+      'gd-sumt': '#f1f3e8',
+      'gd-summ': '#c3cbb2',
+      'gd-sumhv': '#ffffff',
+      'gd-chip': '#2b2118',
+      'gd-chipt': '#ffffff'
     }
   },
   deep: {
@@ -292,7 +339,15 @@ const PPRE = {
       'gd-needt': '#2b1d16',
       'gd-sum': '#1d3427',
       'gd-bedl': '#22392b',
-      'gd-prac': '#ec8b63'
+      'gd-prac': '#ec8b63',
+      'ks-ink': '#1f2b2c',
+      'gd-bedt': '#e8f2e2',
+      'gd-bedm': '#a9bfa3',
+      'gd-sumt': '#e8f2e2',
+      'gd-summ': '#a9bfa3',
+      'gd-sumhv': '#ffffff',
+      'gd-chip': '#2b2118',
+      'gd-chipt': '#ffffff'
     }
   },
   cool: {
@@ -326,7 +381,16 @@ const PPRE = {
       'gd-needt': '#2b1d16',
       'gd-sum': '#21423b',
       'gd-bedl': '#264840',
-      'gd-prac': '#f2a07f'
+      'gd-prac': '#f2a07f',
+      'ks-border': '#d1e4d6',
+      'ks-ink': '#1f2b2c',
+      'gd-bedt': '#eaf4f0',
+      'gd-bedm': '#a9c6be',
+      'gd-sumt': '#eaf4f0',
+      'gd-summ': '#a9c6be',
+      'gd-sumhv': '#ffffff',
+      'gd-chip': '#2b2118',
+      'gd-chipt': '#ffffff'
     }
   }
 };
@@ -361,7 +425,7 @@ function palBaseOf(a) {
 }
 const palVals = () => PST.drafts[PST.act] || palBaseOf(PST.act) || {};
 const palDirty = () => !!PST.drafts[PST.act];
-const palName = a => (a === 'o' ? 'Original' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
+const palName = a => (a === 'o' ? 'Original v2' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
 const palEff = (id, v) => {
   v = v || palVals();
   const s = PSL[id];
@@ -444,13 +508,13 @@ function palPaint() {
   };
   d.innerHTML =
     `<summary><span>Colour lab</span><small>test mode · light mode only</small></summary><div class="palin">` +
-    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original')}${Object.entries(
+    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original v2')}${Object.entries(
       PPRE
     )
       .map(([k, p]) => opt('p:' + k, p.n))
       .join('')}</optgroup>` +
     `${saved.length ? `<optgroup label="Saved">${saved.map(n => opt('s:' + n, n)).join('')}</optgroup>` : ''}</select></label>` +
-    `<p class="palds">${a === 'o' ? 'The game as it is today.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
+    `<p class="palds">${a === 'o' ? 'The game as it is today: the original colours with the darker Garden and the pink Kiosk.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
     `<p class="palst"${dirty ? '' : ' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>` +
     `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv ? esc(a.slice(2)) : ''}"><button type="button" data-pa="saveas">Save as new</button></div>` +
     `<div class="palrow">${sv ? `<button type="button" data-pa="save"${dirty ? '' : ' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>` : '<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>` +
@@ -523,7 +587,7 @@ function palNameOk(n) {
     toast(tr('Type a name first'));
     return null;
   }
-  if (n === 'Original' || Object.values(PPRE).some(p => p.n === n)) {
+  if (n === 'Original' || n === 'Original v2' || Object.values(PPRE).some(p => p.n === n)) {
     toast(tr('That name is taken by a preset'));
     return null;
   }
@@ -617,7 +681,7 @@ function palDo(k) {
       String(o.name || 'Imported')
         .trim()
         .slice(0, 40) || 'Imported';
-    if (n === 'Original' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
+    if (n === 'Original' || n === 'Original v2' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
     let m = n,
       i = 2;
     while (PST.saved[m]) m = n + ' ' + i++;

@@ -55,7 +55,7 @@ SUI.run = (cfg, D) => {
    )
    .join('')}</div>
  <dl class="brief"><div><dt>Level</dt><dd id="bl"></dd></div><div><dt>Questions</dt><dd id="bq"></dd></div><div><dt>Lives</dt><dd class="h">${lifeHTML(3)}</dd></div><div><dt id="bbt">Best</dt><dd id="bb"></dd></div></dl>
- ${hideCtl('run')}<div class="gofoot rgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="launch" id="sgo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.5 10z"/></svg><span id="sgol">Start run</span></button></div>`,
+ ${hideCtl('run')}<div class="gofoot rgo"><span class="gico rgico" aria-hidden="true">${pxSvg(SPR.coin, 'rgc', 2)}${pxSvg(SPR.a, 'rgr', 3)}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="launch" id="sgo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6L16.5 10z"/></svg><span id="sgol">Start run</span></button></div>`,
     upd: cfg => {
       $('#sgol').textContent =
         cfg.n > 0 ? `Start run · ${cfg.n} questions` : cfg.n < 0 ? 'Start a survival run' : 'Start run';
@@ -63,25 +63,19 @@ SUI.run = (cfg, D) => {
       $('#bq').textContent = cfg.n < 0 ? '∞' : cfg.n || '7–20';
       $('#bbt').textContent = 'Best';
       $('#bb').textContent = runHS().best;
-      // the start bar: how long, and what it draws from (Study Hall style); about 8–12 seconds a question
-      const n = cfg.n,
-        mins = k => {
-          const lo = Math.max(1, Math.round((k * 8) / 60));
-          return lo + '–' + Math.max(lo + 1, Math.round((k * 12) / 60));
-        };
+      // the start bar: how long (about 12–18 seconds a question), Study Hall style
+      const n = cfg.n;
       $('#dsum').textContent =
         n < 0
           ? 'Survival, as long as your lives last'
           : n
-            ? `${n} questions, about ${mins(n)} minutes`
-            : '7 to 20 questions, 1 to 4 minutes';
+            ? `${n} questions, about ${minsRange(n, 12, 18)} minutes`
+            : `7 to 20 questions, ${minsOf(7, 12)} to ${minsOf(20, 18)} minutes`;
       $('#sinfo').innerHTML = repeats(cfg)
         ? repNote(cfg)
-        : cfg.t === ''
-          ? 'Due words from your weakest families come first.'
-          : cfg.t === '*'
-            ? 'The level is a surprise until the run starts.'
-            : `${pl(tcount(cfg.t), 'word')} in ${esc(tName(cfg.t))}, ${C.filter(c => tIds(cfg.t).includes(c.o) && due(c)).length} due.`;
+        : cfg.t === '*'
+          ? 'The level is a surprise until the run starts.'
+          : '';
     }
   };
 };

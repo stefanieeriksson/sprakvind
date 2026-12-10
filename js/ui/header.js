@@ -93,7 +93,7 @@ const TABD = k => {
       mkt: `Work a shift: serve customers who order in ${ln}`,
       wit: `Read a witness statement in ${ln}, then draw the person`,
       col: 'See every word grow from seed to flower',
-      shop: 'Spend chips on helpers for tricky words'
+      shop: 'Spend chips on things for your pet'
     }[k] || ''
   );
 };

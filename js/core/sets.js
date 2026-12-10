@@ -275,6 +275,12 @@ function tdata() {
   });
 }
 const dueAll = () => C.filter(due).length;
+// rough play time for a start bar: minutes for n questions at sec seconds each, or a range "lo–hi"
+const minsOf = (n, sec) => Math.max(1, Math.round((n * sec) / 60));
+const minsRange = (n, slo, shi) => {
+  const lo = minsOf(n, slo);
+  return lo + '–' + Math.max(lo + 1, minsOf(n, shi));
+};
 const tcount = t => {
   const ids = tIds(t);
   return C.filter(c => ids.includes(c.o)).length;

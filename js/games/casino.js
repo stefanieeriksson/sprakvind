@@ -1,5 +1,19 @@
 // games/casino.js: The Casino: bets with chips, the hot table and double or nothing, the payout slip, slot-machine reels.
 
+// the start bar's icon: a small stack of casino chips (colours from the Colour lab's Casino slots)
+function chipStackSvg() {
+  const chip = (cy, face, edge, dash) =>
+    `<ellipse cx="27" cy="${cy + 3.5}" rx="20" ry="7" style="fill:${edge}"/><rect x="7" y="${cy}" width="40" height="3.5" style="fill:${edge}"/>` +
+    `<ellipse cx="27" cy="${cy}" rx="20" ry="7" style="fill:${face}"/>` +
+    `<ellipse cx="27" cy="${cy}" rx="15.5" ry="5.2" fill="none" style="stroke:${dash || '#fff'}" stroke-width="2.2" stroke-dasharray="4.2 4.2"/>`;
+  return (
+    '<svg viewBox="0 0 56 48" width="56" height="48">' +
+    chip(37, 'var(--p-cs-card, #fbfdfc)', '#b8c9c7', 'var(--p-cs-mag, #f25cab)') +
+    chip(29, 'var(--p-cs-magd, #c81f7a)', '#8f1557') +
+    chip(21, 'var(--p-cs-mag, #f25cab)', 'var(--p-cs-magd, #c81f7a)') +
+    '<ellipse cx="27" cy="21" rx="9" ry="3" style="fill:var(--p-cs-magd, #c81f7a)" opacity=".35"/></svg>'
+  );
+}
 // The Casino: the stage becomes a card table, families are cards dealt on it, sizes are poker chips
 SUI.bet = (cfg, D) => {
   const pips = ex =>
@@ -33,29 +47,18 @@ SUI.bet = (cfg, D) => {
     html: `<div class="th"><div><h3>The Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
- ${hideCtl('bet')}<div class="gofoot tfoot"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
+ ${hideCtl('bet')}<div class="gofoot tfoot"><span class="gico cgico" aria-hidden="true">${chipStackSvg()}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
     upd: cfg => {
       $('#sgo').textContent = cfg.n ? `Deal ${cfg.n} questions` : 'Deal a surprise round';
-      // the start bar: how long, and what it draws from (Study Hall style); about 12–18 seconds a question with the bet
-      const n = cfg.n,
-        mins = k => {
-          const lo = Math.max(1, Math.round((k * 12) / 60));
-          return lo + '–' + Math.max(lo + 1, Math.round((k * 18) / 60));
-        };
+      // the start bar: how long (about 20–31 seconds a question with the bet), Study Hall style
+      const n = cfg.n;
       $('#dsum').textContent = n
-        ? `${n} questions, about ${mins(n)} minutes`
-        : '7 to 20 questions, 2 to 6 minutes';
-      let t;
-      if (cfg.t === '') t = 'Due words from your weakest families come first.';
-      else if (cfg.t === '*') t = 'A random family, spun on the reels when the round starts.';
-      else {
-        const ids = tIds(cfg.t),
-          d = C.filter(c => ids.includes(c.o) && due(c)).length;
-        t =
-          `${pl(tcount(cfg.t), 'word')} in ${esc(tName(cfg.t))}, ${d} due.` +
-          (repeats(cfg) ? ' Some come back to fill the round.' : '');
-      }
-      if (!n) t += ' <!---->The reels decide the length.';
+        ? `${n} questions, about ${minsRange(n, 20, 31)} minutes`
+        : `7 to 20 questions, ${minsOf(7, 20)} to ${minsOf(20, 31)} minutes`;
+      let t = '';
+      if (cfg.t === '*') t = 'A random family, spun on the reels when the round starts.';
+      else if (repeats(cfg)) t = 'Some words come back to fill the round.';
+      if (!n) t += (t ? ' <!---->' : '') + 'The reels decide the length.';
       $('#sinfo').innerHTML = t;
     }
   };
@@ -76,7 +79,7 @@ function hotLook(s) {
 function clink(n, delay) {
   if (!sound) return;
   try {
-    ac = ac || new AudioContext();
+    if (!audioCtx()) return;
     const t0 = ac.currentTime + (delay || 0) / 1000;
     for (let i = 0; i < Math.min(n, 6); i++) {
       const t = t0 + i * 0.07;
