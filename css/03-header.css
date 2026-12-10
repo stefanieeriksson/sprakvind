@@ -165,7 +165,7 @@
   display: inline-flex;
   padding: 2px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--p-pn-tg-a08, color-mix(in srgb, var(--ink) 8%, transparent));
 }
 .mplay button {
   margin: 0;
@@ -174,15 +174,15 @@
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--mute);
+  color: var(--p-pn-tgt, var(--mute));
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 .mplay button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--p-pn-tgon, var(--ink));
+  color: var(--p-pn-tgont, var(--bg));
 }
 .mplay.dis {
   opacity: 0.45;
@@ -574,7 +574,7 @@
   display: inline-flex;
   padding: 2px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  background: var(--p-pn-tg-a08, color-mix(in srgb, var(--ink) 8%, transparent));
 }
 .mpick button {
   margin: 0;
@@ -583,15 +583,15 @@
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--mute);
+  color: var(--p-pn-tgt, var(--mute));
   font: inherit;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 .mpick button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--p-pn-tgon, var(--ink));
+  color: var(--p-pn-tgont, var(--bg));
 }
 .mplay[hidden],
 .mpick[hidden] {

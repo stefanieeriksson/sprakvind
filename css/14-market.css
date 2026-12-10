@@ -10,6 +10,15 @@
     light-dark(var(--p-mk-bg, #fbefe2), #2a1c15);
   border-color: light-dark(var(--p-mk-border, #efd7c1), #4a2f22);
 }
+/* the Market's own text, accent and line colours (Colour lab: mk-*; unset: the same as everywhere) */
+.stage[data-look='market'] {
+  --teal: var(--p-mk-acc, var(--p-g-acc, #b5452a));
+  --teal2: var(--p-mk-acc2, var(--p-g-acc2, #f9e3d6));
+  --ink: var(--p-mk-text, var(--p-g-ink, #2b1d16));
+  --mute: var(--p-mk-sub, var(--p-g-mute, #75604f));
+  --line: var(--p-mk-line, var(--p-g-line, #eddccd));
+  color: var(--ink);
+}
 /* once a shift has started (anything but the set-up screen): the stripes stay as a frame, and the game sits on
    a solid "form" (its own Colour lab slot, mk-form), inset from the striped edge */
 .stage[data-look='market']:not(:has(.su-market)) {
@@ -79,6 +88,7 @@
   font-size: 15px;
   font-weight: 700;
   margin: 22px 0 10px;
+  color: var(--p-mk-h, inherit);
 }
 .shopg {
   display: grid;
@@ -162,9 +172,9 @@
   color: var(--s-solid);
 }
 .shopc[aria-pressed='true'] {
-  border-color: var(--teal);
+  border-color: var(--p-mk-sel, var(--teal));
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--teal) 30%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--p-mk-sel, var(--teal)) 30%, transparent),
     0 8px 18px -10px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px);
 }
@@ -176,7 +186,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--p-mk-sel, var(--teal));
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -186,6 +196,31 @@
 .mseg {
   max-width: 520px;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+/* the customer count: its own colours (mk-seg*) */
+.su-market .mseg {
+  background: var(--p-mk-seg, var(--teal2));
+}
+.su-market .mseg button {
+  color: var(--p-mk-segt, var(--ink));
+}
+.su-market .mseg button span {
+  color: var(--p-mk-segs, #465c60);
+}
+.su-market .mseg button[aria-pressed='true'] {
+  background: var(--p-mk-segon, var(--bg));
+}
+.su-market .mseg button[aria-pressed='true'] b {
+  color: var(--p-mk-segont, var(--teal));
+}
+/* the labels / order text toggles on the set-up screen */
+.su-market .hctl {
+  color: var(--p-mk-tg, inherit);
+}
+.su-market .go {
+  background: var(--p-mk-go, var(--teal));
+  border-color: var(--p-mk-go, var(--teal));
+  color: var(--p-mk-got, var(--p-g-prit, #fff));
 }
 .mkinfo {
   margin: 18px 0 0;
@@ -198,7 +233,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  border-top: 1px solid light-dark(var(--p-mk-border, #efd7c1), #4a2f22);
+  border-top: 1px solid var(--p-mk-barl, light-dark(var(--p-mk-border, #efd7c1), #4a2f22));
   background: color-mix(
     in srgb,
     light-dark(var(--p-mk-bar, var(--p-mk-bg, #fbefe2)), #2a1c15) 92%,
@@ -345,20 +380,20 @@
   flex: 1;
   height: 9px;
   border-radius: 5px;
-  background: #efe3d4;
+  background: var(--p-mk-patt, #efe3d4);
   overflow: hidden;
 }
 .mkbar i {
   display: block;
   height: 100%;
-  background: #2f9a46;
+  background: var(--p-mk-pat1, #2f9a46);
   transition: width 0.2s linear;
 }
 .mkbar.mid i {
-  background: #f0a12b;
+  background: var(--p-mk-pat2, #f0a12b);
 }
 .mkbar.low i {
-  background: #d64037;
+  background: var(--p-mk-pat3, #d64037);
 }
 .mkcust.grumpy .mkpl {
   color: #b13d36;
@@ -534,7 +569,7 @@
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--p-mk-h5, var(--mute));
 }
 .shopwrap h5:first-child {
   margin-top: 4px;

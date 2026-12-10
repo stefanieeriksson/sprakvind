@@ -373,7 +373,7 @@ html[lang='sv'] .rx .yo::before {
 .ovw > p {
   margin: 4px 0 10px;
   font-size: 14px;
-  color: var(--mute);
+  color: var(--p-pn-sub, var(--mute));
 }
 .mleg {
   display: flex;
@@ -388,8 +388,8 @@ html[lang='sv'] .rx .yo::before {
   padding: 3px 11px;
   border: 0;
   border-radius: 999px;
-  background: var(--s-need);
-  color: var(--ink);
+  background: var(--p-pn-cneed, var(--s-need));
+  color: var(--p-pn-cneedt, var(--ink));
   font: inherit;
   font-size: 12.5px;
   font-weight: 700;
@@ -404,20 +404,20 @@ html[lang='sv'] .rx .yo::before {
   margin-left: 2px;
 }
 .mchip.shaky {
-  background: var(--s-shaky);
+  background: var(--p-pn-cshaky, var(--s-shaky));
   color: #2b1300;
 }
 .mchip.getting {
-  background: var(--s-get);
+  background: var(--p-pn-cget, var(--s-get));
   color: #1f2606;
 }
 .mchip.solid {
-  background: var(--s-solid);
+  background: var(--p-pn-csolid, var(--s-solid));
   color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
   .mchip:hover {
-    box-shadow: 0 0 0 2px var(--line);
+    box-shadow: 0 0 0 2px var(--p-pn-line, var(--line));
   }
 }
 .mleg.on .mchip[aria-pressed='false'] {
@@ -431,24 +431,24 @@ html[lang='sv'] .rx .yo::before {
 .mchip[aria-pressed='true'] {
   box-shadow:
     0 0 0 2px var(--bg),
-    0 0 0 4px var(--ink);
+    0 0 0 4px var(--p-pn-ring, var(--ink));
 }
 .mchip.mall {
   background: none;
-  color: var(--mute);
+  color: var(--p-pn-all, var(--mute));
   text-decoration: underline;
   padding: 3px 6px;
 }
 @media (hover: hover) and (pointer: fine) {
   .mchip.mall:hover {
     box-shadow: none;
-    color: var(--ink);
+    color: var(--p-pn-cneedt, var(--ink));
   }
 }
 .mnone {
   padding: 10px 6px;
   font-size: 13.5px;
-  color: var(--mute);
+  color: var(--p-pn-sub, var(--mute));
 }
 .mlist {
   list-style: none;
@@ -466,9 +466,9 @@ html[lang='sv'] .rx .yo::before {
   margin: 0;
   padding: 8px 6px;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--p-pn-line, var(--line));
   border-radius: 0;
-  background: none;
+  background: var(--p-pn-row, none);
   text-align: left;
 }
 .mlist li:first-child .mrow {
@@ -505,7 +505,7 @@ html[lang='sv'] .rx .yo::before {
 .mn small {
   display: block;
   font-size: 12px;
-  color: var(--mute);
+  color: var(--p-pn-cnt, var(--mute));
 }
 .mst {
   grid-area: st;
@@ -513,19 +513,20 @@ html[lang='sv'] .rx .yo::before {
   font-weight: 700;
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--s-need);
+  background: var(--p-pn-pneed, var(--s-need));
+  color: var(--p-pn-pneedt, inherit);
   white-space: nowrap;
 }
 .mst.shaky {
-  background: var(--s-shaky);
+  background: var(--p-pn-pshaky, var(--s-shaky));
   color: #2b1300;
 }
 .mst.getting {
-  background: var(--s-get);
+  background: var(--p-pn-pget, var(--s-get));
   color: #1f2606;
 }
 .mst.solid {
-  background: var(--s-solid);
+  background: var(--p-pn-psolid, var(--s-solid));
   color: #fff;
 }
 .mbar {
@@ -534,7 +535,7 @@ html[lang='sv'] .rx .yo::before {
   height: 7px;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--s-need);
+  background: var(--p-pn-track, var(--s-need));
 }
 .mbar i {
   display: block;
@@ -550,19 +551,22 @@ html[lang='sv'] .rx .yo::before {
   background: var(--s-shaky);
 }
 .mbar .need {
-  background: var(--s-need);
+  background: var(--p-pn-track, var(--s-need));
 }
 /* the list picks packs on a set-up screen */
 .mlist.picking .mrow {
   position: relative;
 }
 .mlist.picking .mrow.sel {
-  background: color-mix(in srgb, var(--coral) 16%, transparent);
-  box-shadow: inset 3px 0 0 var(--coral);
+  background: var(--p-pn-sel-a16, color-mix(in srgb, var(--coral) 16%, transparent));
+  box-shadow: inset 3px 0 0 var(--p-pn-selb, var(--coral));
+}
+.mlist.picking .mrow.sel .mn b {
+  color: var(--p-pn-selt, var(--p-g-pnlt, inherit));
 }
 .mlist.picking .mrow.sel .mn b::after {
   content: ' ✓';
-  color: var(--coral);
+  color: var(--p-pn-selb, var(--coral));
 }
 .setup.many .prow .rad {
   border-radius: 5px;

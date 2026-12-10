@@ -30,7 +30,10 @@
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(
+    --p-g-page,
+    var(--bg)
+  ); /* the page behind the activities: its own lab slot, so it can be dark */
   color: var(--ink);
   font:
     16px/1.55 Manrope,

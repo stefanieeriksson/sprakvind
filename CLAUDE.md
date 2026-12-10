@@ -67,6 +67,12 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   Run and Casino keep their start button stuck to the bottom of the screen, and
   their Next button sits over the scene or table; and `html,body` never scroll
   sideways. Check every visual change at 390 px wide as well as 1366 px.
+- One look: the game is always light, whatever the device's light/dark setting (`color-scheme: light`, Dec 2026).
+  Don't add dark-mode colours.
+- End screens (every activity): "Play again" (the same set), the game's own extra when there is one (the replay
+  list, the Study Hall's missed cards), and "Exit" (back to that activity's start screen). No "New set" or Kiosk there.
+- Laptops/tablets: in Run and the Casino the result card, with Replay list and Next under it, sits over the right of the
+  scene / table (full width below 1000 px), and appears only once the animation is done (fbHold/fbOverlay in ui/answers.js).
 - Colour lab (test mode, laptops; js/ui/palette.js): she tries colours there and may hand over an exported
   palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
   changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
