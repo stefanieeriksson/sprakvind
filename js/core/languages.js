@@ -1,27 +1,28 @@
 // core/languages.js: Language files: what one language brings (words, groups, shops, pet and witness lines), turned into cards.
-// BUILTIN comes from languages/*.json (loaded by js/boot.js). buildLang() makes the cards; checkPack() checks a file.
+// BUILTIN comes from the languages/<code>/ folders (put together by js/boot.js). buildLang() makes the cards; checkPack() checks a file.
 
-const BUILTIN = window.PAL_LANGS; // filled by js/boot.js from languages/*.json
+const BUILTIN = window.PAL_LANGS; // filled by js/boot.js from languages/<code>/ (language.json + packs/)
 // ---------- language files ----------
 // Everything language-specific comes from one JSON "language file": its words and groups, articles, letters for typing,
 // the speech voice, the market's shops with ready-written orders, and the names of things in that language.
 // Built in: the files in languages/ (listed in languages/index.json). More can be loaded from a file (settings drawer).
 // Progress (word boxes, best runs, set-up choices) is kept per language; chips and the streak are shared.
 const LFMT = 'palabritas-language/1';
-let PACK = null,
-  LANG = {},
-  UIX = {},
-  FAM = [],
-  C = [],
-  EXCL = [],
-  EXS = new Set(),
-  COLS = {},
-  SHOPS = [],
-  SIZEW = {},
+// What buildLang() fills in for the active language:
+let PACK = null, // the whole language file (pet, witness, shops… are read straight from it)
+  LANG = {}, // the language's meta: code, name, speech voices, letters, articles…
+  UIX = {}, // names of things in that language (kiosk, garden…), from the file's "ui"
+  FAM = [], // the word packs ("families"/groups), in display order: {id, en, es (native name), ic, hue, lv…}
+  C = [], // every word as a card: {id, o (pack id), es (the word), en (meaning), t (type), x (example)…}
+  EXCL = [], // pairs of words never offered as each other's wrong answers
+  EXS = new Set(), // EXCL as "a|b" strings for quick lookups
+  COLS = {}, // colours by key, for the Market
+  SHOPS = [], // the Market's shops and services
+  SIZEW = {}, // clothing sizes, for the Market
   ARTSG = [],
   ARTPL = [],
   ARTRE = /(?!)/,
-  CUSTOM = {};
+  CUSTOM = {}; // language files the player loaded, by code
 const rxq = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const ELID = a => /['’]$/.test(a);
 const packOf = k => BUILTIN[k] || CUSTOM[k] || null;
@@ -82,7 +83,7 @@ function buildLang(p) {
         en: w.en,
         e: w.e || '',
         x: Array.isArray(w.x) ? w.x : ['', ''],
-        hk: w.hk || '[' + w.en + ']',
+        hk: w.hk || '', // memory hook: optional (the Garden shows it when there is one)
         nt: w.nt || ''
       };
       if (w.f1) c.yo = w.f1;

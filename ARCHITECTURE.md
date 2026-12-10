@@ -10,12 +10,16 @@ function in one file can call a function in another.
 
 ```
 index.html              The page shell: header, the game box (#stage), dialogs, settings drawer markup.
-                        Links the 24 style files and loads js/boot.js. No game code in here.
+                        Links the 25 style files and loads js/boot.js. No game code in here.
 languages/
-  index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja"].
-  es.json de.json ...   One language each: words, groups, shops, pet and witness lines. THE SOURCE.
+  index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja","en"].
+  <code>/language.json  One per language: meta, ui, shops, pet and witness lines, colours, sizes…; "packs" lists the
+                        word pack ids in display order. THE SOURCE.
+  <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
+                        How to add one: docs/adding-word-packs.md.
 js/
-  boot.js               Loads languages/*.json into window.PAL_LANGS, then the scripts below, in order.
+  boot.js               Loads every language folder and puts each back into the one-file shape (palabritas-language/1:
+                        groups + words) in window.PAL_LANGS, then the scripts below, in order.
   core/                 The engine: data, state, rules, saving. No game-specific screens.
     languages.js        A language file turned into cards (buildLang): C, FAM, SHOPS, PACK, LANG, UIX; checkPack.
     strings-sv.js       The game's own text in Swedish, keyed by the English text ("#" a number, "*" any text).
@@ -75,16 +79,20 @@ css/                    25 files, loaded in this order (the order matters: later
   08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
   15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
+docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
+docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 tools/
-  check.js              Validates every language file with the game's own checkPack. `node tools/check.js`
+  check.js              Validates every language (folder layout + the game's own checkPack). `node tools/check.js`
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
   smoke.py              Plays every game in every language in a headless browser. Run before publishing.
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
+.github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).
+.prettierrc.json        Formatting settings (see Conventions).
 ```
 
 Every file starts with a one-line comment saying what it holds. To find something:
@@ -93,8 +101,10 @@ Every file starts with a one-line comment saying what it holds. To find somethin
 ## How loading works
 
 1. `index.html` loads `js/boot.js`.
-2. boot.js fetches `languages/index.json`, then each `<code>.json`, and puts them in
-   `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`).
+2. boot.js fetches `languages/index.json`, then each `<code>/language.json` and the pack files it lists
+   (`<code>/packs/<id>.json`), all in parallel. It puts each language back together in the one-file shape
+   (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Everything after this
+   step, and language files players load themselves, only ever sees that one-file shape.
 3. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
    exactly that order.
 4. `app/start.js` runs third from last (then keyboard.js, then analytics.js) and starts the game.
@@ -114,7 +124,7 @@ work in most browsers: use `tools/serve.sh`.
 ## How data flows
 
 ```
-languages/es.json ─► buildLang() ─► cards C (id, word, translation, group)
+languages/es/ ──► buildLang() ─► cards C (id, word, translation, group)
                                     groups FAM, shops SHOPS, PACK (pet, witness lines)
                             │
           set-up screen (SUI.<mode>) ─► a set of cards ─► the game asks questions
@@ -137,16 +147,17 @@ languages/es.json ─► buildLang() ─► cards C (id, word, translation, grou
 | El Mercado | `shops` (see docs/shops-schema.md), `sizes`, `colours` |
 | Pocket pet | `pet` (see docs/pet-schema.md), `petItems` |
 | The witness | `witness.cases` |
-| Kiosk | `petItems`, `ui` (`boosts` / `boostsEn` are no longer read: boosts were removed in Dec 2026, PR "Focus mode, kiosk without boosts") |
+| Kiosk | `petItems`, `ui` (boosts were removed in Dec 2026, PR #5; their `boosts` / `boostsEn` data was dropped from the built-in languages in PR "Readable code, one file per word pack"; old custom files that still have them load fine) |
 
 ## Recipes
 
-**Add words or a word pack.** Edit `languages/<code>.json`: append words to the end of a
-group in `words`, or add a new group to `groups` plus its list in `words`. Then
-`node tools/check.js`, then `python3 tests/smoke.py --update-ids` (it refuses if any
-existing id is gone; new ids are appended to the snapshot), then the full smoke test.
+**Add a word pack, or words to a pack.** Follow docs/adding-word-packs.md. In short: a new
+`languages/<code>/packs/<id>.json` (copy docs/pack-template.json or a pack of the same language), its id added to
+`"packs"` in `languages/<code>/language.json`; new words only at the END of a pack. Then
+`node tools/check.js`, `python3 tests/smoke.py --update-ids` (it refuses if any existing id is gone; new ids are
+appended to the snapshot), then the full smoke test. No code changes. Memory hooks (`hk`) are optional.
 
-**Add a language.** Copy a language file to `languages/<code>.json` and translate it.
+**Add a language.** Copy a language folder to `languages/<code>/` and translate it (language.json and every pack).
 Add the code to `languages/index.json`. Run `node tools/check.js`, then
 `python3 tests/smoke.py` (it plays every language in index.json and records the new
 language's card ids on its first run).
@@ -197,11 +208,39 @@ mouse-overs (the quick tooltip in ui/tooltip.js also ignores touch).
 comment saying what it styles. Later files override earlier ones, so a rule in
 20-pet-room.css beats one in 08-pet.css.
 
+## Conventions
+
+- **Formatting:** Prettier, settings in `.prettierrc.json` (110 columns, single quotes). After editing, run
+  `npx prettier --write "js/**/*.js" "css/**/*.css"` (or just the files you touched). Long HTML/SVG template
+  strings stay on one line on purpose: breaking them would change the markup.
+- **Names:** short names are fine for locals. Shared top-level names live in one space across all files, so
+  they must be unique (load_order.js checks). New shared names: say what they are (`pickActive`, `shopGroups`).
+  Never rename a key of `S` (saved progress) or a pack/card id.
+- **Comments:** one line above anything non-obvious; each file starts with `// path: what it holds`.
+- **Glossary** of the short names used everywhere:
+
+| Name | What |
+|---|---|
+| `S` | The saved state (core/state.js `fresh()` lists every key). `S.L[code]` holds the per-language parts. |
+| `C` | Every word of the active language as a card: `id`, `o` (its pack id), `es` (the word itself, in ANY language), `en` (its meaning), `t` (type), `x` (example pair), `hk`, `nt`. |
+| `FAM` | The word packs ("families", `groups` in a language file): `id`, `en`, `es` (native name), `ic`, `hue`, `lv`, `ex`, `perk`. `fam(id)` finds one. |
+| `PACK`, `LANG`, `UIX` | The active language file, its `meta`, its `ui` names. |
+| `SHOPS`, `COLS`, `SIZEW` | The Market's shops, colours and sizes. |
+| `mode` | The open activity: `cards` Study Hall, `bet` Casino, `run`, `mkt` Market, `pet`, `wit` Witness, `col` Garden, `shop` Kiosk. |
+| `inProg` | The mode whose round is running (null on set-up and end screens). |
+| `SUI.<mode>` | A game's set-up screen; `setup(m)` shows it, `setupOf(m)` is the saved choice. |
+| `GO`, `cardsGo`/`betGo`/`runGo`, `mktGo`, `petGo`, `witGo` | Start a round. |
+| `sv` | The running Market shift. `RL` the replay list. `parked` a round paused while the kiosk is open. |
+| `record(card, ok)` | After every answer: moves the word between boxes, stats, perks. |
+| `box(id)`, `due(c)`, `wordLv(c)`, `status(packId)` | Leitner box of a card; whether it is due; need/shaky/getting/solid for a word or a pack. |
+| `paint()`, `paintMini()`, `look(v)` | Repaint the header metrics; the pack list beside the game; the stage's look. |
+| `t` in a set-up cfg | `''` Smart mix, `'*'` Surprise, `'verb'` one pack, `'verb+verb2'` several (`tIds`, `tName`). |
+
 ## Tests
 
 | Command | What | Time |
 |---|---|---|
-| `node tools/check.js` | Every language file is valid | 1 s |
+| `node tools/check.js` | Every language and pack is valid | 1 s |
 | `node tests/load_order.js` | No script uses a later script while loading (needs `npm install --no-save acorn`) | 1 s |
 | `python3 tests/smoke.py --quick` | Spanish only, every game once | ~20 s |
 | `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above | ~100 s |

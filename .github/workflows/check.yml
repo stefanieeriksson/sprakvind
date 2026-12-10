@@ -1,0 +1,33 @@
+# .github/workflows/check.yml: runs the language check, the load-order check and the smoke test on every pull
+# request and every push to main. Free for a public repo. It only reads the repo (no deploys, no pushes), so it
+# never triggers Netlify; Netlify deploys on its own from pushes to main.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Language files
+        run: node tools/check.js
+      - name: Load order
+        run: npm install --no-save acorn && node tests/load_order.js
+      - name: Install Playwright Chromium
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Smoke test (every game, every language, card ids)
+        run: python3 tests/smoke.py

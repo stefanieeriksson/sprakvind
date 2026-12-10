@@ -1,5 +1,5 @@
 // js/boot.js: starts Språkvind (formerly Palabritas).
-// 1. loads the built-in language files listed in languages/index.json,
+// 1. loads the built-in languages listed in languages/index.json (one folder each, one file per word pack),
 // 2. then loads the game's scripts in the order below (later files may use earlier ones).
 // Every file's top-level names are shared (classic scripts, no modules, no build step).
 (function () {
@@ -54,9 +54,37 @@
       if (!r.ok) throw new Error(p + ': ' + r.status);
       return r.json();
     });
+  // A built-in language is a folder: languages/<code>/language.json (everything but the words, with "packs":
+  // the pack ids in display order) and languages/<code>/packs/<id>.json (one word pack: its group fields + "words").
+  // They are put back together here into the one-file shape (palabritas-language/1) the game has always used.
+  const assemble = (main, packs) => {
+    const out = {};
+    for (const [k, v] of Object.entries(main)) {
+      if (k !== 'packs') {
+        out[k] = v;
+        continue;
+      }
+      out.groups = [];
+      out.words = {};
+      packs.forEach(p => {
+        const { words, ...group } = p;
+        out.groups.push(group);
+        out.words[group.id] = words || [];
+      });
+    }
+    return out;
+  };
+  const getLang = c =>
+    get('languages/' + c + '/language.json').then(main =>
+      Promise.all(
+        (main.packs || []).map(id =>
+          get('languages/' + c + '/packs/' + id + '.json').then(p => Object.assign({ id }, p))
+        )
+      ).then(packs => assemble(main, packs))
+    );
   get('languages/index.json')
     .then(codes =>
-      Promise.all(codes.map(c => get('languages/' + c + '.json'))).then(packs => {
+      Promise.all(codes.map(getLang)).then(packs => {
         const L = {};
         codes.forEach((c, i) => {
           L[c] = packs[i];

@@ -74,7 +74,7 @@ right `words` group with `f1`, `x`, `hk` (containing `[en]`) and `nt`, then run
 
 ## The full Spanish example
 
-Spanish (`languages/es.json`), all four levels: 9 + 9 + 9 + 13 verbs, 89 lines.
+Spanish (`languages/es/language.json`), all four levels: 9 + 9 + 9 + 13 verbs, 89 lines.
 
 ```json
 "pet": {

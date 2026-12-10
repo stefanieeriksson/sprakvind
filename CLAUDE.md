@@ -8,7 +8,7 @@ Read `ARCHITECTURE.md` next: it is the map of every file and has recipes.
 A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese, published as a Claude artifact owned by the repo owner. Plain files,
 no build step: `index.html` (shell), `js/` (37 classic scripts loaded in order
-by `js/boot.js`), `css/` (25 files), `languages/` (one JSON file per language).
+by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
 The witness, Garden, El kiosco.
 
@@ -16,8 +16,10 @@ The witness, Garden, El kiosco.
   (slug `c9f206aa-8018-4737-bac6-9954041c867b`). It is shared publicly, so
   republishing needs `shared_live: "public"` and `artifact_title: "Språkvind"`,
   and the base version must be the live one (check with list_files).
-- Language data: `languages/<code>.json`, listed in `languages/index.json`.
-  These are the source; edit them directly.
+- Language data: `languages/<code>/language.json` + `languages/<code>/packs/<id>.json`, listed in
+  `languages/index.json`. These are the source; edit them directly.
+- **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
+  No code changes needed; memory hooks are optional.
 - Shop/service data format: `docs/shops-schema.md`.
 
 ## Naming
@@ -39,8 +41,11 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
    `python3 tests/smoke.py --update-ids`. Don't change the localStorage key
    `palabritas` or the shape of the saved state without a migration.
 4. Publishing is multi-file: `publish_files` with every served file
-   (`index.html`, `js/**`, `css/**`, `languages/**`), each with `as` = its path
-   in the repo. Use `mode: "replace"` when a file was removed or renamed.
+   (`index.html`, `js/**`, `css/**`, `languages/**`; list them with
+   `git ls-files index.html 'js/**' 'css/**' 'languages/**'`), each with `as` = its path
+   in the repo. A removed or renamed file goes in `remove`. One call takes at most
+   256 files (about 230 today); past that, send the rest in a second call.
+   Code style: Prettier (`.prettierrc.json`); see Conventions in ARCHITECTURE.md.
 5. After publishing: put the new artifact version in the message of the commit
    that holds the change (no separate empty "Published" commits).
 9. Netlify deploys cost credits (each production deploy uses 15 of the free
