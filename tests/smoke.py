@@ -103,6 +103,8 @@ class Run:
           dlg:d?d.id:'', h:st.offsetHeight}})()""")
 
     def tab(self, m):
+        # focus mode hides the tabs during a round; a test that ends a round by setting inProg=null re-syncs it first
+        self.ev("typeof focusSync==='function'&&focusSync()")
         self.pg.click(f'#tabs [data-m="{m}"]')
         self.pg.evaluate('document.activeElement && document.activeElement.blur()')
         self.pg.wait_for_timeout(150)
@@ -250,7 +252,8 @@ def picker_suite(r):
         want = sorted([ids[1], ids[0], ids[2]])
         r.check(sorted(st['t'].split('+')) == want and st['on'] == want and st['many'] and st['mem'],
                 f'picker ({m}): Many mode did not add packs: {st["t"]} / {st["on"]}')
-        r.check(st['lab'] == '3 packs' and st['lab'] in st['txt'], f'picker ({m}): label should read "3 packs", got {st["lab"]!r}')
+        # (the start bars no longer repeat the pack names, so only the label itself is checked)
+        r.check(st['lab'] == '3 packs', f'picker ({m}): label should read "3 packs", got {st["lab"]!r}')
         # a set made from three packs plays through
         r.check(r.play(m, steps=140), f'picker ({m}): a set with 3 packs did not finish')
         r.tab(m)
