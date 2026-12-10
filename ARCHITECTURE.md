@@ -69,7 +69,7 @@ js/
                         "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
                         panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);
                         the last activity S.lm is kept by noteMode/lastMode in header.js.
-    focus.js            Focus mode (a Settings switch, S.focus): during a round, class "focus" on <html> hides the side pane
+    focus.js            Focus mode (always on): during a round, class "focus" on <html> hides the side pane
                         and the header's tabs and metrics; the logo then asks to leave (focusLeave) and goes back to the set-up screen.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
@@ -197,6 +197,9 @@ so it is saved.
 `var(--p-<slot>,<original>)` in css/ (e.g. `light-dark(var(--p-mk-bg,#fbefe2),#2a1c15)`); the slot list, with labels and
 Original values, is `PALS` in js/ui/palette.js. To make a palette exported from the lab the new look, replace each
 slot's fallback colour in css/ with the exported value (and its Original in `PALS`), then check with tests/screens.py.
+Keep the old look viewable as a preset in `PPRE` (as "Original v1" was kept when Original v2, Dec 2026, baked in
+WIP's Garden and Kiosk), and give the other presets the old values of the baked slots they didn't set, so they keep
+their look. A fallback outside `light-dark()` also changes dark mode: wrap it as `light-dark(var(--p-x,<new>),<dark>)`.
 Slots ending in a suffix like `-a045` are see-through copies the lab works out (rgba with that alpha). A new slot: add
 it to `PALS` (and Swedish labels to strings-sv.js) and use `var(--p-<id>,<colour>)` where the colour is.
 Per activity, `body[data-m=<mode>]` (set in tabs(), ui/header.js) carries the page and pack-panel colours (24-palette.css).

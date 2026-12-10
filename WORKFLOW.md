@@ -66,10 +66,12 @@ Claude to publish its files (`index.html`, `js/`, `css/`, `languages/`).
 
 ## The public web copy (Netlify)
 
-`sprakvind.netlify.app` is a second home for the game, deployed by Netlify from
-this repo: **every push to `main` deploys automatically** (see `netlify.toml`).
-Because `main` always mirrors the Claude artifact, the web copy follows it with
-no extra step. Progress there is saved in the visitor's browser only, and Google
+`sprakvind.netlify.app` is a second home for the game, built by Netlify from
+`main`. **Stefanie deploys it herself, by hand, from Netlify** (each production
+deploy costs credits). Claude never deploys it: every commit to `main` carries
+`[skip netlify]`, and when a change is worth putting on the web copy Claude says
+it is ready to deploy. Because `main` always mirrors the Claude artifact, a
+deploy of `main` gives the web copy the live version. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
 
 Netlify's free plan builds a private repo only from commits by its one linked

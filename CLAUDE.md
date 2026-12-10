@@ -49,9 +49,10 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 5. After publishing: put the new artifact version in the message of the commit
    that holds the change (no separate empty "Published" commits).
 9. Netlify deploys cost credits (each production deploy uses 15 of the free
-   plan's 300 a month). Every commit pushed to `main` must contain
-   `[skip netlify]` in its message, unless the owner asks to update the web
-   copy. Batch work into as few pushes as possible.
+   plan's 300 a month). The owner deploys the web copy herself, by hand, from
+   Netlify: Claude never deploys it. Every commit pushed to `main` must contain
+   `[skip netlify]` in its message; when a change is worth putting on the web
+   copy, tell her it is ready to deploy. Batch work into as few pushes as possible.
 6. Work that is not live yet goes on a `try/<name>` branch with a PR.
 7. Accuracy of language content matters more than quantity: write it, then do a
    separate review pass, and replace anything doubtful.
@@ -94,14 +95,16 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
-- Focus mode (Settings, js/ui/focus.js): during a round only the game and a header with Språkvind + Settings.
+- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
+- Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
+  summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet.
 - Analytics (web copy only): each activity has its own path (/run,
   /study-hall …, `pageView` in js/core/analytics.js) and starting a round is
   /play-<game>. netlify.toml serves index.html for those paths.
 - Taste so far: she disliked the original orange pet screen and a lavender
   version; she chose "cosy night room" (navy, white cards, lamp-yellow accent).
   Don't describe her choices with words she didn't use (e.g. "calmer").
-- The web copy (sprakvind.netlify.app) deploys from `main`. The repo is public
+- The web copy (sprakvind.netlify.app) is deployed by the owner by hand from `main`. The repo is public
   because Netlify's free plan only builds a private repo from the owner's own
   commits (see WORKFLOW.md).
 
