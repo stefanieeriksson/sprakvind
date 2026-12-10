@@ -3,23 +3,24 @@
 // ---------- state ----------
 const DAY = 864e5,
   IV = [0, 0, DAY, 3 * DAY, 7 * DAY, 14 * DAY];
+// S, the saved state (see save.js). Never rename these keys: saved progress depends on them.
 const fresh = () => ({
-  b: {},
-  stats: {},
-  chips: 10,
-  streak: 0,
-  last: '',
-  inv: {},
-  setup: {},
-  bests: {},
-  hs: {},
-  colv: 'garden',
-  mk: {},
-  lang: 'es',
-  L: {},
-  customs: {},
-  hide: {},
-  wel: 0
+  b: {}, // word boxes by card id: {b: box 1–5 (Leitner), d: when it is due again}
+  stats: {}, // per-game stats
+  chips: 10, // the chip balance (shared by all languages)
+  streak: 0, // days in a row played
+  last: '', // the last day played (today() format)
+  inv: {}, // old boost inventory: no longer read (boosts were removed)
+  setup: {}, // last set-up choice per mode: {t: topic/shop/level, n: size}
+  bests: {}, // best Run score (bests.all)
+  hs: {}, // Run high-score table (hs.all, top 5)
+  colv: 'garden', // the garden view: 'garden' (plants) or 'creatures'
+  mk: {}, // Market progress
+  lang: 'es', // the active language code
+  L: {}, // per-language parts (PERL below), swapped in and out by stash/unstash
+  customs: {}, // language files loaded by the player
+  hide: {}, // "listen only" / label choices per mode
+  wel: 0 // 1 once the welcome screen has been seen
 });
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
 const PERL = ['b', 'stats', 'setup', 'bests', 'hs', 'perks', 'mk'];
@@ -35,8 +36,8 @@ function unstash(k) {
   S.lang = k;
   stash();
 }
-let S = fresh();
-let sound = false,
+let S = fresh(); // everything that is saved; see fresh() above
+let sound = false, // beeps on/off
   store = null,
   saveT = null;
 const $ = s => document.querySelector(s);

@@ -149,7 +149,7 @@ const shelfLab = c => {
   return v === 'on' ? true : v === 'off' ? false : wordLv(c) === 'need' || wordLv(c) === 'shaky';
 };
 const patMul = shop => 1 + (shop === 'mix' ? (perkOn('adv') ? 0.1 : 0) : perkOn(shop) ? 0.1 : 0);
-let sv = null,
+let sv = null, // the running Market shift: {sh (shop), q (customers), i, …}
   mkTimer = null;
 function mktGo(cfg) {
   let n = cfg.n,

@@ -1,8 +1,8 @@
 // core/navigation.js: Moving between games: switchTo, the "Leave this set?" dialog, pausing for the kiosk, start().
 
 // ---------- moving between activities ----------
-let inProg = null,
-  parked = null;
+let inProg = null, // the mode whose round is running right now, or null on set-up/end screens
+  parked = null; // a round paused while the kiosk is open: {m, f (its DOM), …}
 function park() {
   const f = document.createDocumentFragment();
   while (stageEl.firstChild) f.appendChild(stageEl.firstChild);
