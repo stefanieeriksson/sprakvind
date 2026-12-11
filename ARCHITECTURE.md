@@ -50,7 +50,8 @@ js/
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
-    run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}.
+    run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}. A random power-up
+                        every 5 right in a row, a new world every 10 questions (RWORLDS), the optional ghost runner.
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
                         12-item shelf per shift (pickShelf, SHELF_ORDER by emoji; "Which items": random / need most
                         practice); orders must fit it. Shop colour on buttons/progress bar during a shift (shopCol).

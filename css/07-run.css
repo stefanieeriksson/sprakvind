@@ -966,3 +966,79 @@
 .meter.st-solid i.on {
   background: var(--s-solid);
 }
+/* the worlds (a new one every 10 questions, RWORLDS in games/run.js): each has its own sky */
+.scene[data-w='park'] {
+  background: linear-gradient(180deg, #29adff 0 45%, #6fcfff 45% 70%, #b8ecff 70%);
+}
+.scene[data-w='beach'] {
+  background: linear-gradient(180deg, #29adff 0 35%, #7fd6ff 35% 55%, #ffcc88 55% 75%, #ffa36b 75%);
+}
+.scene[data-w='forest'] {
+  background: linear-gradient(180deg, #3a8f8a 0 40%, #6fb79a 40% 65%, #a8d8a0 65%);
+}
+.scene[data-w='snow'] {
+  background: linear-gradient(180deg, #8fb3dd 0 40%, #b9d2ee 40% 68%, #e4eefa 68%);
+}
+.scene[data-w='night'] {
+  background: linear-gradient(180deg, #05081e 0 50%, #0e1438 50% 75%, #1d2b53 75%);
+}
+.scene[data-w='night'] .far {
+  filter: brightness(0.6);
+}
+.scene[data-w='space'] {
+  background: linear-gradient(180deg, #02010a 0 55%, #0d0724 55% 80%, #1a0b3a 80%);
+}
+.scene[data-w='space'] .far {
+  opacity: 0.9;
+}
+.scene .wsign {
+  left: 50%;
+  top: 14%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border: 3px solid #fff1e8;
+  background: #1d2b53;
+  color: #fff1e8;
+  font:
+    9px/1.5 'Press Start 2P',
+    ui-monospace,
+    monospace;
+  text-align: center;
+  white-space: nowrap;
+  animation: wsign 2.2s steps(11) forwards;
+  pointer-events: none;
+}
+.scene .wsign b {
+  display: block;
+  color: #ffec27;
+  font-weight: 400;
+}
+@keyframes wsign {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .wsign {
+    animation: none;
+    opacity: 0.9;
+  }
+}
+/* the ghost runner (Advanced options): your best run, see-through */
+.scene .gh {
+  left: 0;
+  bottom: 24px;
+  opacity: 0.35;
+  filter: grayscale(1) brightness(1.7);
+  pointer-events: none;
+}
+.rt-arc .hchip.dbl {
+  background: #ffec27;
+}
+.rt-arc .hchip.gch {
+  background: #c2c3c7;
+}
