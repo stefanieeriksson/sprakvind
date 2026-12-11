@@ -128,11 +128,12 @@ document.querySelector('.mpick').addEventListener('click', e => {
   setKh(kh);
   $('#khb').onclick = () => setKh(!kh);
 }
-$('#lvlb').onclick = () => {
-  S.lvlab = S.lvlab === 'off' ? 'on' : 'off';
-  save();
-  prefSync();
-};
+$('#lvlb') &&
+  ($('#lvlb').onclick = () => {
+    S.lvlab = S.lvlab === 'off' ? 'on' : 'off';
+    save();
+    prefSync();
+  });
 // Market promotions (games/market-progress.js)
 $('#mopb').onclick = () => {
   S.mopen = !S.mopen;

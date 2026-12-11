@@ -736,9 +736,8 @@
 
 /* laptops and tablets: packs are picked in the left panel, so the family list makes way for "Selected packs"
    (with removable chips); phones (no panel) keep the list and don't show the row */
-.psel[disabled] {
-  opacity: 0.75;
-  cursor: default;
+.psel.none {
+  opacity: 0.8;
 }
 .pselc {
   display: flex;

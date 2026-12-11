@@ -573,7 +573,7 @@ function rmjScan() {
 }
 function prefSync() {
   try {
-    const on = !(S && S.lvlab === 'off');
+    const on = false; // level labels are gone from the game (Dec 2026)
     document.documentElement.classList.toggle('lv-off', !on);
     const b = document.getElementById('lvlb');
     if (b) b.setAttribute('aria-checked', on);

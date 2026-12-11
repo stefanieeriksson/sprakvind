@@ -278,8 +278,8 @@ function look(v) {
     delete stageEl.dataset.hot;
   }
 }
-const lvB = l =>
-  l ? `<span class="lvb" title="Level ${esc(l)}" aria-label="level ${esc(l)}">${esc(l)}</span>` : '';
+// level labels (A1/A2/B1) are no longer shown in the game (Dec 2026); the language files keep them
+const lvB = () => '';
 function tdata() {
   return FAM.map(o => {
     const cs = C.filter(c => c.o === o.id);

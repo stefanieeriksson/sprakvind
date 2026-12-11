@@ -952,3 +952,17 @@
   padding: 8px 22px;
   min-height: 48px;
 }
+
+/* a level card's status: 4 steps lit in the status colour (Need, Shaky, Getting there, Solid) and its name */
+.meter.st-need i.on {
+  background: var(--s-need);
+}
+.meter.st-shaky i.on {
+  background: var(--s-shaky);
+}
+.meter.st-getting i.on {
+  background: var(--s-get);
+}
+.meter.st-solid i.on {
+  background: var(--s-solid);
+}

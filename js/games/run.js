@@ -3,8 +3,9 @@
 // Run: level select in an arcade cabinet
 SUI.run = (cfg, D) => {
   const meter = d => {
-    const k = d.n ? Math.round((5 * d.sol) / d.n) : 0;
-    return `<span class="meter" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span>`;
+    // the pack's status as 4 steps: Need 1, Shaky 2, Getting there 3, Solid 4 (lit in the status colour)
+    const k = { need: 1, shaky: 2, getting: 3, solid: 4 }[d.st] || 1;
+    return `<span class="meter st-${d.st}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span>`;
   };
   const lv = (v, cls, ic, name, row, lab) =>
     `<button class="lv ${cls}" data-v="${esc(v)}" aria-pressed="${v === cfg.t}" aria-label="${lab}"><span class="li">${rico(ic)}</span><span class="ln">${name}</span><span class="lr">${row}</span></button>`;
@@ -32,8 +33,8 @@ SUI.run = (cfg, D) => {
         '',
         d.reg,
         esc(d.name) + lvB(d.lv),
-        `${meter(d)}<span></span>`,
-        `${esc(d.name)}: ${d.sol} of ${d.n} words solid`
+        `${meter(d)}<span class="rst">${STN[d.st]}</span>`,
+        `${esc(d.name)}: ${STN[d.st]}`
       )
     )
   );

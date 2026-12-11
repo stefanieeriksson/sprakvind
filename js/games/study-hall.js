@@ -33,7 +33,15 @@ SUI.cards = (cfg, D) => {
         names = ids.map(id => (FAM.find(f => f.id === id) || {}).en || id);
       if (r) {
         r.dataset.v = ids.length ? cfg.t : '#none';
-        r.disabled = !ids.length;
+        r.classList.toggle('none', !ids.length);
+        // the packs are picked in the left panel: if it is folded away, open it
+        r.onclick = () => {
+          if (S.ovc) {
+            S.ovc = 0;
+            save();
+            ovSync();
+          }
+        };
         r.setAttribute('aria-pressed', !!ids.length);
         $('#pselx').textContent = ids.length ? names.join(', ') : 'Pick packs in the panel on the left.';
       }
