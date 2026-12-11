@@ -274,7 +274,7 @@ function cardsEnd() {
     save();
   }
   st.innerHTML =
-    `<div class="xlc"><div class="itop"><span>Study Hall · ${setLabel(s)}</span><span>${pl(s.n, 'card')}${s.reps ? ', some repeated' : ''}</span></div><div class="lb">` +
+    `<div class="lcard"><div class="itop"><span>Study Hall · ${setLabel(s)}</span><span>${pl(s.n, 'card')}${s.reps ? ', some repeated' : ''}</span></div><div class="lb">` +
     `<h3>${pct(s) >= 80 ? `<span lang="${LANG.code}">${esc(UIX.great)}</span>` : pct(s) >= 50 ? 'Good session.' : 'Good start. Every miss is a word you now know to revisit.'}</h3><div class="big"><b>${s.right} of ${s.n}</b><span>known · ${pct(s)}%</span></div>` +
     `<ul class="stamps" aria-label="${s.right} known, ${s.n - s.right} not yet">${res2.map(ok => `<li class="${ok ? '' : 'x'}">${ok ? '✓' : '✗'}</li>`).join('')}</ul>` +
     (k
@@ -293,7 +293,7 @@ function reviewNext(s, k) {
   if (!c) {
     stageEl.style.minHeight = '';
     st.innerHTML =
-      `<div class="xlc"><div class="itop"><span>Study Hall · review</span><span>done</span></div><div class="lb"><h3>Review done</h3><p>Those ${s.miss.length === 1 ? 'word comes' : 'words come'} back soon in your sets, since you missed ${s.miss.length === 1 ? 'it' : 'them'}. Set score: ${s.right} of ${s.n} (${pct(s)}%).</p></div></div>` +
+      `<div class="lcard"><div class="itop"><span>Study Hall · review</span><span>done</span></div><div class="lb"><h3>Review done</h3><p>Those ${s.miss.length === 1 ? 'word comes' : 'words come'} back soon in your sets, since you missed ${s.miss.length === 1 ? 'it' : 'them'}. Set score: ${s.right} of ${s.n} (${pct(s)}%).</p></div></div>` +
       endBtns(s);
     bindEnd(s);
     return;

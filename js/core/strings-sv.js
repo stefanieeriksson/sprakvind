@@ -1379,6 +1379,7 @@ window.SV_STRINGS = {
   Market: 'Marknaden',
   'Advanced options': 'Avancerade inställningar',
   'Selected packs': 'Valda paket',
+  Library: 'Bibliotek',
   'Pick packs in the panel on the left.': 'Välj paket i panelen till vänster.',
   'Remove *': 'Ta bort *',
   'Market background': 'Marknadens bakgrund',

@@ -165,8 +165,8 @@ function paintMini() {
   el.classList.toggle('picking', gp);
   const cr = S.colv === 'creatures',
     K = cr ? 'creatures' : 'garden';
-  $('#minih').textContent = cr ? UIX.creatures : UIX.garden;
-  $('#minih').lang = LANG.code;
+  $('#minih').textContent = 'Library'; // the left panel (her name for it, Dec 2026)
+  $('#minih').lang = 'en';
   $('#minis').textContent = pk
     ? pickMany(mode)
       ? 'Pick what to play: click as many packs as you like.'

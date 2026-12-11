@@ -777,3 +777,17 @@
     display: none;
   }
 }
+
+/* laptops and tablets: the wide index card flips over its top edge (like turning a card on a desk) instead of
+   spinning sideways, which looked odd on a long card */
+@media (min-width: 761px) {
+  .icard {
+    perspective: 2600px;
+  }
+  .icard.flip .iin {
+    transform: rotateX(-180deg);
+  }
+  .ibk {
+    transform: rotateX(180deg);
+  }
+}
