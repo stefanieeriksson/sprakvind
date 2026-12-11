@@ -38,6 +38,14 @@ function load(json) {
       } // a save from before language files: it was all Spanish
       for (const k of ['inv', 'customs', 'hide']) if (!S[k] || typeof S[k] !== 'object') S[k] = {};
       if (!packOf(S.lang)) S.lang = 'es';
+      // Dec 2026: chips, charity, the pet and the streak became per language; the language active then keeps them
+      // (the other languages start fresh), quietly, once
+      if (!v.plv) {
+        const o = (S.L[S.lang] = S.L[S.lang] || {});
+        for (const k of ['chips', 'cas', 'chr', 'pet', 'room', 'wardrobe', 'streak', 'last'])
+          if (v[k] !== undefined && o[k] === undefined) o[k] = v[k];
+        S.plv = 1;
+      }
       unstash(S.lang);
     }
   } catch (e) {}

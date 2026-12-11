@@ -7,7 +7,7 @@ const DAY = 864e5,
 const fresh = () => ({
   b: {}, // word boxes by card id: {b: box 1–5 (Leitner), d: when it is due again}
   stats: {}, // per-game stats
-  chips: 10, // the chip balance (shared by all languages)
+  chips: 10, // the chip balance (per language, see PERL)
   streak: 0, // days in a row played
   last: '', // the last day played (today() format)
   inv: {}, // old boost inventory: no longer read (boosts were removed)
@@ -20,10 +20,31 @@ const fresh = () => ({
   L: {}, // per-language parts (PERL below), swapped in and out by stash/unstash
   customs: {}, // language files loaded by the player
   hide: {}, // "listen only" / label choices per mode
-  wel: 0 // 1 once the welcome screen has been seen
+  wel: 0, // 1 once the welcome screen has been seen
+  plv: 1 // chips, charity, pet and streak are per language (saves without it are moved over once, in load())
 });
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
-const PERL = ['b', 'stats', 'setup', 'bests', 'hs', 'perks', 'mk'];
+// Since Dec 2026 also the chips, today's Casino (cap, charity pick), the charity history, the pet with its room and
+// wardrobe, and the streak: each language has its own (a friend plays German, her son English on the same device).
+const PERL = [
+  'b',
+  'stats',
+  'setup',
+  'bests',
+  'hs',
+  'perks',
+  'mk',
+  'chips',
+  'cas',
+  'chr',
+  'pet',
+  'room',
+  'wardrobe',
+  'streak',
+  'last'
+];
+// the per-language keys that are not objects, with what a language starts with
+const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null };
 function stash() {
   S.L = S.L && typeof S.L === 'object' ? S.L : {};
   const o = {};
@@ -32,7 +53,11 @@ function stash() {
 }
 function unstash(k) {
   const o = (S.L || {})[k] || {};
-  for (const k2 of PERL) S[k2] = o[k2] && typeof o[k2] === 'object' ? o[k2] : {};
+  for (const k2 of PERL) {
+    const v = o[k2];
+    if (k2 in PERLDEF) S[k2] = v !== undefined && v !== null ? v : PERLDEF[k2];
+    else S[k2] = v && typeof v === 'object' ? v : {};
+  }
   S.lang = k;
   stash();
 }

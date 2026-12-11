@@ -99,6 +99,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   choice (Smart mix, Surprise, packs, One/Many) is shared by the Study Hall, the
   Casino and Run (`shareT` in js/core/sets.js); set sizes stay per game. Read
   aloud defaults to Word (`palReadAloud`).
+- Per language (PERL in core/state.js, Dec 2026): word progress, set-ups, bests, Market promotions AND the chips, Casino day,
+  charity, the pet (room, wardrobe) and the streak. Old saves were moved over once (the active language kept them; S.plv).
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
