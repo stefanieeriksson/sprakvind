@@ -199,7 +199,18 @@ const PALS = [
   ['Letter drop', 'ld-3', 'Less common consonants (3 points)', '#4dabf7'],
   ['Letter drop', 'ld-4', 'Rare consonants (5 points)', '#da77f2'],
   ['Letter drop', 'ld-5', 'Rarest consonants (8 points)', '#ff6b6b'],
-  ['Letter drop', 'ld-grid', 'Grid background', '#2b2233']
+  ['Letter drop', 'ld-grid', 'Grid background', '#2b2233'],
+  ['Trains', 'tr-pg1', 'Page: top', '#dcedff'],
+  ['Trains', 'tr-pg2', 'Page: lower part', '#f1f7ff'],
+  ['Trains', 'tr-card', 'Start screen: station card', '#ffffff'],
+  ['Trains', 'tr-cargo', 'Start screen: “Today’s cargo” box', '#e3f1ff'],
+  ['Trains', 'tr-tk', 'Choices: ticket', '#ffffff'],
+  ['Trains', 'tr-tkb', 'Choices: band on top', '#5aa9ec'],
+  ['Trains', 'tr-tkt', 'Choices: text', '#24324a'],
+  ['Trains', 'tr-sel', 'Choices: chosen (band, ring and text)', '#c2382f'],
+  ['Trains', 'tr-bar', 'Start bar', '#1f4f3f'],
+  ['Trains', 'tr-bart', 'Start bar: text', '#ffffff'],
+  ['Trains', 'tr-bars', 'Start bar: small text', '#cfe6da']
 ].map(([a, id, l, d, i, al]) => ({ a, id, l, d, i: i || '', al: al || null }));
 const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];
@@ -615,6 +626,63 @@ const PPRE = {
     }
   }
 };
+// presets for Trains only (Dec 2026): the page, the station card, the tickets and the start bar
+Object.assign(PPRE, {
+  trmeadow: {
+    n: 'Trains: Meadow',
+    d: 'Trains on a pale green page, green ticket bands, a deep green start bar.',
+    c: {
+      'tr-pg1': '#d9efcf',
+      'tr-pg2': '#f3faef',
+      'tr-cargo': '#e2f2d8',
+      'tr-tkb': '#5aa84a',
+      'tr-tkt': '#22361f',
+      'tr-bar': '#1f4f3f'
+    }
+  },
+  trwhite: {
+    n: 'Trains: White and yellow',
+    d: 'Trains on a plain white page, the engine’s yellow on the tickets, a dark start bar.',
+    c: {
+      'tr-pg1': '#ffffff',
+      'tr-pg2': '#ffffff',
+      'tr-card': '#f4f4f7',
+      'tr-cargo': '#ffffff',
+      'tr-tk': '#f4f4f7',
+      'tr-tkb': '#ffd23f',
+      'tr-tkt': '#2b2233',
+      'tr-bar': '#2b2233',
+      'tr-bars': '#cfcbd6'
+    }
+  },
+  trsunset: {
+    n: 'Trains: Sunset',
+    d: 'Trains on a peach and lilac page, orange ticket bands, a plum start bar.',
+    c: {
+      'tr-pg1': '#ffd9c2',
+      'tr-pg2': '#f3ecfb',
+      'tr-cargo': '#ffe6d6',
+      'tr-tkb': '#ff8a4c',
+      'tr-tkt': '#3a2547',
+      'tr-sel': '#8a3fb0',
+      'tr-bar': '#4a2f5c',
+      'tr-bars': '#e3d3ee'
+    }
+  },
+  trnight: {
+    n: 'Trains: Grey and navy',
+    d: 'Trains on a light grey page, navy ticket bands and a navy start bar.',
+    c: {
+      'tr-pg1': '#e9ebf0',
+      'tr-pg2': '#f6f7f9',
+      'tr-cargo': '#e9ebf0',
+      'tr-tkb': '#2f4170',
+      'tr-tkt': '#1d2438',
+      'tr-bar': '#1d2a4f',
+      'tr-bars': '#c9d1e8'
+    }
+  }
+});
 // presets for the page, the pack panel and the Market only (everything else stays Original v2)
 Object.assign(PPRE, {
   night: {

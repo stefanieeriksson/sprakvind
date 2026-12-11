@@ -248,7 +248,7 @@ function sntDraw() {
               `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
           )
           .join('')
-      : '<span class="sntph">Tap the crates below in order</span>') + SNT_ENGINE;
+      : '') + SNT_ENGINE;
   // each tile keeps its number (its key) wherever the others go
   $('#sntbank').innerHTML = cu.order
     .map(

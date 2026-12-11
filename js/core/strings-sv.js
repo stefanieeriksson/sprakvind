@@ -1678,7 +1678,6 @@ window.SV_STRINGS = {
   'New best!': 'Nytt rekord!',
   'Got to': 'Kom till',
   'All aboard · # trains': 'Alla ombord · # tåg',
-  'Tap the crates below in order': 'Tryck på lådorna nedan i rätt ordning',
   'Couple the word carriages into a sentence in *': 'Koppla ihop ordvagnarna till en mening på *',
   'The daily letter puzzle: drop letters, make words': 'Dagens bokstavspussel: släpp bokstäver, bilda ord',
   'Employee of the month!': 'Månadens anställd!',
