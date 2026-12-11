@@ -97,6 +97,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
+- The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
+  it never navigates to the Garden. Only on the Garden page does a row open that pack there.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
   summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet.

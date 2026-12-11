@@ -131,7 +131,8 @@ function paintMini() {
   if (window.palSync) window.palSync(); // the Colour lab (ui/palette.js, loaded later)
 
   const pk = pickActive(),
-    pids = pk ? tIds(pickCfg.cfg.t) : [];
+    gp = panelPicks(),
+    pids = pk ? tIds(pickCfg.cfg.t) : gp ? tIds(sharedT()) : [];
   {
     const ip = inPlay(),
       on = (S.miniPlay || 'all') === 'play';
@@ -155,13 +156,13 @@ function paintMini() {
       mk = document.querySelector('.mpick');
     if (mp) mp.hidden = pk;
     if (mk) {
-      mk.hidden = !pk;
+      mk.hidden = !gp;
       mk.querySelectorAll('[data-pm]').forEach(b =>
-        b.setAttribute('aria-pressed', (b.dataset.pm === 'many') === (pk && pickMany(mode)))
+        b.setAttribute('aria-pressed', (b.dataset.pm === 'many') === pickMany('cards'))
       );
     }
   }
-  el.classList.toggle('picking', pk);
+  el.classList.toggle('picking', gp);
   const cr = S.colv === 'creatures',
     K = cr ? 'creatures' : 'garden';
   $('#minih').textContent = cr ? UIX.creatures : UIX.garden;
@@ -170,9 +171,13 @@ function paintMini() {
     ? pickMany(mode)
       ? 'Pick what to play: click as many packs as you like.'
       : 'Pick what to play: click a pack.'
-    : cr
-      ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'
-      : 'Every word is a plant: seed, sprout, young plant, in flower.';
+    : gp
+      ? ['mkt', 'pet', 'wit'].includes(mode)
+        ? 'Your pick for the Study Hall, the Casino and Run. This activity uses its own words.'
+        : 'Your pick for the Study Hall, the Casino and Run: click a pack.'
+      : cr
+        ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'
+        : 'Every word is a plant: seed, sprout, young plant, in flower.';
   const fams = rank().filter(f => !window.__mini || window.__mini.has(f.id)),
     scnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
   fams.forEach(f => scnt[status(f.id)]++);
@@ -196,9 +201,9 @@ function paintMini() {
         cs.forEach(c => cnt[wordLv(c)]++);
         const du = cs.filter(due).length,
           st = status(f.id);
-        const sel = pk && pids.includes(f.id);
+        const sel = gp && pids.includes(f.id);
         return (
-          `<li><button class="mrow${sel ? ' sel' : ''}" data-f="${f.id}"${pk ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. ${pk ? 'Pick it for this set' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>` +
+          `<li><button class="mrow${sel ? ' sel' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. ${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and Run' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>` +
           `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button></li>`
         );
       })

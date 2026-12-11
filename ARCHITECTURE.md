@@ -64,8 +64,10 @@ js/
                         fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
                         (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
     art.js              Drawn plants, creatures, people (seeded by the word).
-    sidebar.js          The overview beside the game; on the set-up screens of Study Hall, the Casino
-                        and Run it is the pack picker (One · Many).
+    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen but
+                        the Garden: on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
+                        (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
+                        which Market, Pet and Witness ignore. It never opens the Garden; on the Garden page a row opens that pack.
     toast.js            The small pop-up message.
     palette.js          The Colour lab (test mode, laptops): named colour slots (PALS), presets (PPRE), saved palettes in
                         localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot>.

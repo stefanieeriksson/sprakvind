@@ -104,12 +104,12 @@ $('#mini').addEventListener('click', e => {
   const b = e.target.closest('[data-f]');
   if (!b) return;
   const f = b.dataset.f;
-  if (pickActive()) return pickTopic(f);
-  switchTo('col', () => colStart(f));
+  if (panelPicks()) return panelPick(f); // the panel picks packs; it never opens the Garden
+  colStart(f); // on the Garden page itself, a row opens that pack there
 });
 document.querySelector('.mpick').addEventListener('click', e => {
   const b = e.target.closest('[data-pm]');
-  if (b && pickActive()) setPickMany(b.dataset.pm === 'many');
+  if (b && panelPicks()) setPickMany(b.dataset.pm === 'many');
 });
 {
   let kh = false;

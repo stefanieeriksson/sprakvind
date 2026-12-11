@@ -1001,6 +1001,11 @@ window.SV_STRINGS = {
   '*: *, * of * *, * due. *': '*: *, * av * *, * att öva. *',
   '* words · * due': '* ord · * att öva',
   'Pick it for this set': 'Välj det för den här omgången',
+  'Pick it for the Study Hall, the Casino and Run': 'Välj det för Läsesalen, Kasinot och Run',
+  'Your pick for the Study Hall, the Casino and Run. This activity uses its own words.':
+    'Ditt val för Läsesalen, Kasinot och Run. Den här aktiviteten använder sina egna ord.',
+  'Your pick for the Study Hall, the Casino and Run: click a pack.':
+    'Ditt val för Läsesalen, Kasinot och Run: klicka på ett paket.',
   'Open in the *': 'Öppna i *',
   'creature collection': 'samlingen av varelser',
   'Show *: *': 'Visa *: *',
@@ -1364,6 +1369,7 @@ window.SV_STRINGS = {
   'Market background': 'Marknadens bakgrund',
   'Market border': 'Marknadens kant',
   'Diagonal stripes': 'Diagonala ränder',
+  'Stripes while serving': 'Ränder medan du serverar',
   'Form while serving (solid)': 'Formuläret under passet (enfärgat)',
   'Form edge while serving': 'Formulärets kant under passet',
   'Shop cards and shelf items': 'Butikskort och varor på hyllan',

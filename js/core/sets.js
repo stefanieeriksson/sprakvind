@@ -66,16 +66,36 @@ function pickTopic(v) {
   pickSync();
   P.ui.upd(cfg);
 }
+// the side panel picks packs on every screen but the Garden: outside a Study Hall / Casino / Run set-up screen it
+// changes the shared pick (the next Study Hall, Casino or Run set starts from it); Market, Pet and Witness ignore it
+const panelPicks = () => mode !== 'col';
+const sharedT = () => setupOf('cards').t;
+function panelPick(v) {
+  if (pickActive()) return pickTopic(v);
+  let t = sharedT();
+  if (!pickMany('cards')) t = v;
+  else {
+    const ids = tIds(t),
+      i = ids.indexOf(v);
+    if (i >= 0) ids.splice(i, 1);
+    else ids.push(v);
+    t = ids.join('+');
+  }
+  shareT(t);
+  paintMini();
+}
 function setPickMany(on) {
-  const P = pickCfg;
-  if (!P) return;
+  const P = pickActive() ? pickCfg : null;
   S.pickMany = Object.assign({}, S.pickMany);
   for (const m of PICKM) S.pickMany[m] = on;
+  let t = P ? P.cfg.t : sharedT();
   if (!on) {
-    const ids = tIds(P.cfg.t);
-    if (ids.length > 1) P.cfg.t = ids[0];
+    const ids = tIds(t);
+    if (ids.length > 1) t = ids[0];
   }
-  shareT(P.cfg.t);
+  if (P) P.cfg.t = t;
+  shareT(t);
+  if (!P) return paintMini();
   pickSync();
   P.ui.upd(P.cfg);
 }
