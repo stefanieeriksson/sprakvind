@@ -62,6 +62,7 @@ js/
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
     letterdrop.js       Letter drop ("drop", Test mode): the daily puzzle, a 7×7 grid with gravity where words vanish;
+                        letter groups with points and Colour lab colours (LDCAT, ld-* slots), bombs, kept for the day;
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
     sentences.js        Sentence builder ("snt", Test mode): order shuffled word tiles into a pack's example sentence.
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
