@@ -55,6 +55,11 @@ Rules that keep saved progress safe:
              "items":[{"w":"el sofá","q":1,"col":"azul","size":"big"}],
              "words":["el salón"]} ]}
 ```
+- **Fixed shelf (Dec 2026):** in goods shops (not services, not the mixed market) the game puts out ONE set of 12
+  shelf items for the whole shift, sorted by `SHELF_ORDER` in js/games/market.js (keyed by the item's emoji; add new
+  emoji there). Only orders whose items are all on those 12 are asked, so every order should be short enough to fit,
+  and more short single-item orders ("Un café, por favor.") help shops with many items. `node tools/market-coverage.js`
+  shows how many orders fit per language and shop.
 - `items[]`: `w` (the item), `q` 1–6, optional `col` (a colour key that the item's `col` list contains), optional
   `size` `"big"|"small"` (only in a shop with `"sizes": true`), optional `alt: [w, ...]` = other shelf items that are also
   accepted (pharmacy: "algo para la tos" → syrup, but throat sweets are fine too).

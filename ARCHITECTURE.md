@@ -46,7 +46,9 @@ js/
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
     run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}.
-    market.js           El Mercado ("mkt"): shops with shelves, orders, tips.
+    market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
+                        12-item shelf per shift (pickShelf, SHELF_ORDER by emoji; "Which items": random / need most
+                        practice); orders must fit it. Shop colour on buttons/progress bar during a shift (shopCol).
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
                         office's More options (extras TXTRA, meals TMEAL) and Harder sentences.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.

@@ -100,6 +100,9 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. Only on the Garden page does a row open that pack there.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
+- Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
+  where more orders would help; writing more is parked until she asks). "Next customer" sits in the speech bubble
+  (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
   summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet.
 - Analytics (web copy only): each activity has its own path (/run,

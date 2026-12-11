@@ -836,3 +836,46 @@
 .bkopts.multi button[aria-pressed='true'] {
   border-radius: 8px;
 }
+/* during a shift: the shop's own colour (set by mktGo as --shopc / --shopt) on the main buttons and the progress bar */
+.stage[data-look='market'][data-shop]:not(:has(.su-market)) {
+  --teal: var(--shopc, var(--p-mk-acc, #660e67));
+}
+.stage[data-look='market'][data-shop]:not(:has(.su-market)) .pri {
+  color: var(--shopt, #fff);
+}
+/* "Next customer" in the speech bubble, at the right end of the patience bar (laptops and tablets; mkNxUp) */
+.mkbub {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mkbq {
+  flex: 1;
+  min-width: 0;
+}
+.mknx {
+  flex: none;
+}
+.mknx button,
+.mknxg {
+  min-height: 48px;
+  padding: 10px 22px;
+  font-size: 17px;
+  border-radius: 14px;
+}
+.mknxg {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid transparent;
+  font-weight: 700;
+  visibility: hidden; /* keeps the room from the start, so the patience bar doesn't jump when the button arrives */
+}
+@media (max-width: 760px) {
+  .mknx {
+    display: none;
+  }
+}
+/* "Which items" is only for goods shops */
+.pkctl[hidden] {
+  display: none;
+}
