@@ -1636,6 +1636,22 @@ window.SV_STRINGS = {
   Train: 'Tåg',
   Snake: 'Orm',
   'Theme (trying out)': 'Tema (testas)',
+  Trains: 'Tåg',
+  'Build the train: every word is a carriage. Put them in the right order to make a sentence in *, and the engine pulls it out of the station.':
+    'Bygg tåget: varje ord är en vagn. Sätt dem i rätt ordning så att de blir en mening på *, så drar loket ut tåget från stationen.',
+  'Feed the snake: every word makes it grow. Put the words in the right order to make a sentence in *, and watch it wriggle.':
+    'Mata ormen: varje ord får den att växa. Sätt orden i rätt ordning så att de blir en mening på *, och se den slingra sig.',
+  'Hear the sentence, read the translation, then tap the words in order.':
+    'Lyssna på meningen, läs översättningen och tryck sedan på orden i rätt ordning.',
+  'Sentences from your Library pick: *.': 'Meningar från ditt val i Biblioteket: *.',
+  'Sentences from all your unlocked packs. Pick packs in the Library to practise those.':
+    'Meningar från alla dina upplåsta paket. Välj paket i Biblioteket för att öva på dem.',
+  'All aboard · # sentences': 'Alla ombord · # meningar',
+  'All aboard': 'Alla ombord',
+  'All trains have left': 'Alla tåg har gått',
+  'The snake is full': 'Ormen är mätt',
+  'Trains · surprise size': 'Tåg · överraskningsstorlek',
+  'Snake · surprise size': 'Orm · överraskningsstorlek',
   'Employee of the month!': 'Månadens anställd!',
   'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
   'Open all markets': 'Öppna alla marknader',

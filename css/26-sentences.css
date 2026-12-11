@@ -1,4 +1,4 @@
-/* css/26-sentences.css: Sentence builder (games/sentences.js, Test mode): the word tiles, your sentence, the result */
+/* css/26-sentences.css: Trains and Snake (games/sentences.js, Test mode): the word tiles, your sentence, the result, both looks */
 .snth h3 {
   margin: 0 0 4px;
 }
@@ -281,5 +281,44 @@
   .sntans.th-train,
   .sntans.th-snake {
     overflow-x: auto;
+  }
+}
+
+/* the two games' own pages: a sky over the station, a meadow for the snake */
+.stage[data-look='trn'] {
+  background: linear-gradient(180deg, #e3f1ff 0, #fdf8ee 260px);
+}
+.stage[data-look='snk'] {
+  background: linear-gradient(180deg, #e6f6dc 0, #fbfaf0 260px);
+}
+.snth {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.snth .snfrom {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.snban {
+  flex: none;
+  width: 260px;
+  max-width: 42%;
+  height: auto;
+}
+.th-snake .snttail {
+  flex: none;
+  width: 26px;
+  margin-right: -2px;
+  align-self: center;
+}
+@media (max-width: 760px) {
+  .snth {
+    flex-direction: column-reverse;
+  }
+  .snban {
+    max-width: 100%;
+    width: 100%;
   }
 }

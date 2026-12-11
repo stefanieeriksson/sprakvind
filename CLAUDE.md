@@ -108,7 +108,7 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out get a tab only
-  with it on (MODES in ui/header.js): the Sentence builder (games/sentences.js), Letter drop (games/letterdrop.js,
+  with it on (MODES in ui/header.js): Trains and Snake (one sentence game in two looks, games/sentences.js), Letter drop (games/letterdrop.js,
   the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js). Smoke: testmode_suite.
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.

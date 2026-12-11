@@ -2,7 +2,7 @@
 // SUI holds each game's set-up screen; each game file adds its own (SUI.bet, SUI.run, ...).
 
 // ---------- sets: picked on a set-up screen before the Study Hall, Runs, The Casino and El Mercado ----------
-const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'drop'];
+const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'snk', 'drop'];
 const SIZES = [
   [7, 'Small'],
   [12, 'Medium'],
@@ -15,7 +15,8 @@ const SIZEOK = {
     wit: [[3, 7, 10, 0], 10],
     run: [[7, 12, 20, 0, -1], -1],
     mkt: [[4, 7, 12, 20, 0], 12],
-    snt: [[5, 10, 15, 0], 10]
+    trn: [[5, 10, 15, 0], 10],
+    snk: [[5, 10, 15, 0], 10]
   },
   SIZEDEF = [[7, 12, 20, 0], 12];
 const short = o => o.en;
@@ -123,7 +124,7 @@ function setupOf(m) {
     if (!['easy', 'medium', 'hard'].includes(t)) t = 'easy';
   } else if (m === 'pet') {
     if (!['1', '2', '3', '4'].includes(t)) t = '1';
-  } else if (m === 'snt') {
+  } else if (m === 'trn' || m === 'snk') {
     if (!['s', 'm', 'l'].includes(t)) t = 'm';
   } else if (m === 'drop') {
     t = '';
@@ -272,7 +273,8 @@ const LOOKS = {
   shop: 'kiosk',
   pet: 'pet',
   wit: 'noir',
-  snt: 'snt',
+  trn: 'trn',
+  snk: 'snk',
   drop: 'drop'
 };
 const lookOf = m => (m === 'col' ? (S.colv === 'creatures' ? 'nest' : 'garden') : LOOKS[m]);
@@ -452,14 +454,6 @@ const hideCtl = m =>
                 ['off', 'Off']
               ],
               'Show the translation'
-            )}${segH(
-              m,
-              'theme',
-              [
-                ['train', 'Train'],
-                ['snake', 'Snake']
-              ],
-              'Theme (trying out)'
             )}<p class="hh">Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.</p></div>`
           : `<div class="hctl" data-hm="${m}">${segH(
               m,
@@ -505,7 +499,8 @@ function setup(m) {
         const b = e.target.closest('button[data-hv]');
         if (!b || b.disabled) return;
         S.hide = S.hide || {};
-        S.hide[m] = Object.assign({}, S.hide[m], { [g.dataset.hk]: b.dataset.hv });
+        const hm = (g.closest('[data-hm]') || {}).dataset ? g.closest('[data-hm]').dataset.hm : m; // Trains and Snake share 'snt'
+        S.hide[hm] = Object.assign({}, S.hide[hm], { [g.dataset.hk]: b.dataset.hv });
         g.querySelectorAll('button[data-hv]').forEach(x => x.setAttribute('aria-pressed', x === b));
         save();
         syncMini();
@@ -543,9 +538,9 @@ function setup(m) {
       stageEl.style.minHeight = '';
       return witGo(cfg);
     }
-    if (m === 'snt') {
+    if (m === 'trn' || m === 'snk') {
       stageEl.style.minHeight = '';
-      return sntGo(cfg);
+      return m === 'trn' ? trnGo(cfg) : snkGo(cfg);
     }
     if (m === 'drop') {
       stageEl.style.minHeight = '';
@@ -594,7 +589,8 @@ function bindEnd(s) {
     if (s.m === 'mkt') return mktGo(s.cfg, s);
     if (s.m === 'pet') return petGo(s.cfg);
     if (s.m === 'wit') return witGo(s.cfg);
-    if (s.m === 'snt') return sntGo(s.cfg);
+    if (s.m === 'trn') return trnGo(s.cfg);
+    if (s.m === 'snk') return snkGo(s.cfg);
     if (s.m === 'drop') return dropGo(s.cfg);
     if (s.shift) return GO[s.m](shiftSet(s.m, s.q0));
     const s2 = newSet(s.m, { t: s.t, n: s.endless ? -1 : s.n });
