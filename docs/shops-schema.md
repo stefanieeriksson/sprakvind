@@ -168,3 +168,11 @@ content they are greyed out with a tooltip.
 Edit `languages/<code>/language.json`, then run `node tools/check.js`: it runs the game's own `checkPack` on every
 built-in language file and validates shelf words, item words, `alt`, `words`, sizes, and every `f` value
 against the form's choices. `python3 tests/smoke.py` then serves every shop and service with correct orders.
+
+## Generated orders (goods shops)
+
+Besides the hand-written `orders`, the game builds orders itself for the goods shops (js/games/market-orders.js), so
+every item on the shelf can be asked for, with numbers (1–6, small ones more often), colours (from the item's `col`)
+and 1–3 things. It needs each item's article in `w`, its gender `g` (es, de, fr) and its plural `pl` (without one, the
+item is only ordered one at a time). Hand-written orders are still worth adding for natural, varied sentences and for
+sizes (the generator never asks for a size). After adding shop items, run `python3 tools/make-order-gloss.py`.
