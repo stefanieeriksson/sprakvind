@@ -743,20 +743,25 @@
 .pselc {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: -4px 0 14px;
+  gap: 10px;
+  margin: 14px 0 22px;
 }
 .pselc:empty {
   display: none;
 }
-.pchip {
+.pselc .pchip {
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 4px 8px 4px 14px;
-  border-radius: 999px;
+  gap: 10px;
+  width: auto;
+  min-height: 38px;
+  height: auto;
+  padding: 6px 10px 6px 14px;
+  border-radius: 10px;
   font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 .pchip span {
   font-size: 18px;
