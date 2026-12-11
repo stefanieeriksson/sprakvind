@@ -104,7 +104,7 @@ const PALS = [
   ['Market', 'mk-border', 'Market border', '#e4ddd5'],
   ['Market', 'mk-stripe', 'Diagonal stripes', '#8a228b', '', { a045: 0.045 }],
   ['Market', 'mk-stripeb', 'Stripes as a solid colour (stronger; overrides the faint ones)', '#f5f5f5'],
-  ['Market', 'mk-stripew', 'Stripes while serving', '#f5f5f5', 'mk-stripeb'],
+  ['Market', 'mk-stripew', 'Stripes while serving', '#efe6ef', 'mk-stripeb'],
   ['Market', 'mk-form', 'Form while serving (solid)', '#ffffff'],
   ['Market', 'mk-forml', 'Form edge while serving', '#e4ddd5'],
   ['Market', 'mk-bar', 'Start bar', '#efe6ef'],
