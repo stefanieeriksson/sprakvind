@@ -314,7 +314,8 @@ const ymd = d =>
   String(d.getMonth() + 1).padStart(2, '0') +
   '-' +
   String(d.getDate()).padStart(2, '0');
-// what a saved state holds, in a few words: languages started, chips, streak
+// what a saved state holds, in a few words: languages started, chips, streak. Chips and the streak are per language
+// (Dec 2026): all the chips together, and the longest streak (older files keep them at the top)
 function progSum(st) {
   const L = Object.assign({}, st.L || {});
   if (st.lang && st.b) L[st.lang] = Object.assign({}, L[st.lang], { b: st.b });
@@ -325,7 +326,10 @@ function progSum(st) {
     const p = packOf(k);
     return p ? p.meta.name : k;
   };
-  return `${langs.length ? pl(langs.length, 'language') + ' with progress (' + langs.map(k => esc(nm(k))).join(', ') + ')' : 'no word progress yet'} · ${pl(+st.chips || 0, 'chip')} · ${+st.streak || 0}-day streak`;
+  const per = Object.values(st.L || {}).filter(o => o && typeof o === 'object'),
+    chips = per.length ? per.reduce((n, o) => n + (+o.chips || 0), 0) : +st.chips || 0,
+    streak = per.length ? Math.max(0, ...per.map(o => +o.streak || 0)) : +st.streak || 0;
+  return `${langs.length ? pl(langs.length, 'language') + ' with progress (' + langs.map(k => esc(nm(k))).join(', ') + ')' : 'no word progress yet'} · ${pl(chips, 'chip')} · ${streak}-day streak`;
 }
 $('#pdl').onclick = () => {
   const st = JSON.parse(saveData());
