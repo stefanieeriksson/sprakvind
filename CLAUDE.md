@@ -57,6 +57,10 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 
 ## How the owner likes to work
 
+- **Ask before any background job.** Never start a background agent, fork or subagent without asking her first and
+  getting a yes. Do small changes yourself, straight to `main`, with only `node tools/check.js` and
+  `python3 tests/smoke.py --quick`. Only real features get a `try/` branch and PR. Don't over-test (colours: no tests).
+  She watches her weekly token use closely: keep work and replies lean.
 - She checks changes herself on the web copy after she deploys. Keep replies short and plain;
   no recaps of steps.
 - Laptops (about 1100 px and up) come first, but phones are supported now.
