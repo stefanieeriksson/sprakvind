@@ -934,7 +934,9 @@ function petNext() {
     P = PACK.pet,
     ear0 = hideOf('pet', 'word') === 'off',
     ear = ear0 && canSpeak();
-  const bonus = (P.did || []).length && s.i >= 2 && s.i - s.lastBonus >= 4 && Math.random() < 0.4;
+  // no "is this right?" questions in picture mode: they need reading
+  const bonus =
+    petPics() !== 'pics' && (P.did || []).length && s.i >= 2 && s.i - s.lastBonus >= 4 && Math.random() < 0.4;
   let line,
     need,
     A,
@@ -949,18 +951,9 @@ function petNext() {
     const yes = Math.random() < 0.5;
     A = yes ? 'yes' : 'no';
     claim = (yes ? line.yes : line.no).replace(/\{name\}/g, petName());
-    const pm = petPics();
     list = [
-      [
-        'yes',
-        pm === 'words' ? 'Yes, that’s right' : PETYES + (pm === 'both' ? '<span class="ppw">Yes</span>' : ''),
-        'Yes, that’s right'
-      ],
-      [
-        'no',
-        pm === 'words' ? 'No, that’s not it' : PETNO + (pm === 'both' ? '<span class="ppw">No</span>' : ''),
-        'No, that’s not it'
-      ]
+      ['yes', 'Yes, that’s right'],
+      ['no', 'No, that’s not it']
     ];
   } else {
     need = pickNeed(p, s.lv);

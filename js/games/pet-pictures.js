@@ -5,7 +5,7 @@
 // players who don't read yet; with "Show what it says: Off" the pet's line is read aloud. After a right answer the
 // room shows the verb's prop next to the pet: pet.js has hand-placed ones for a few verbs, the rest use these.
 const PETPIC = {
-  eat: '<path d="M8 24h32a16 12 0 0 1-32 0z" fill="#e4813b"/><path d="M12 24q12-8 24 0" fill="#f4c430"/><path d="M31 6l-6 15" stroke="#7a5a3a" stroke-width="3" stroke-linecap="round"/>',
+  eat: '<path d="M8 21a16 12 0 0 1 32 0z" fill="#e4a04b"/><circle cx="17" cy="15" r="1.1" fill="#fff6dc"/><circle cx="24" cy="12.5" r="1.1" fill="#fff6dc"/><circle cx="31" cy="15" r="1.1" fill="#fff6dc"/><path d="M7 23q4 3 8 0t8 0t8 0t9 0v2H7z" fill="#5fb54a"/><rect x="7" y="25" width="34" height="6" rx="3" fill="#7a3f22"/><path d="M8 31h32l-2 3H10z" fill="#f4c430"/><path d="M8 34h32a3 3 0 0 1-3 5H11a3 3 0 0 1-3-5z" fill="#e4a04b"/>',
   drink:
     '<path d="M15 10h18l-3 30H18z" fill="#d6ecf7" stroke="#5aa0c8" stroke-width="2"/><path d="M16.5 20h15l-2 18h-11z" fill="#7cc4ef"/><path d="M28 4l-3 22" stroke="#e0473a" stroke-width="2.5" stroke-linecap="round"/>',
   sleep:
@@ -30,7 +30,7 @@ const PETPIC = {
   sing: '<rect x="17" y="5" width="14" height="21" rx="7" fill="#5f646d"/><path d="M12 22a12 12 0 0 0 24 0" stroke="#3b2f2f" stroke-width="3" fill="none"/><path d="M24 34v8M17 42h14" stroke="#3b2f2f" stroke-width="3" stroke-linecap="round"/><path d="M39 7l3-4M41 14h5" stroke="#8a4fc0" stroke-width="2.6" stroke-linecap="round"/>',
   warm: '<path d="M24 3c4 8 13 12 13 23a13 13 0 0 1-26 0c0-6 4-10 6-14 1 5 3 7 4 7 0-6 0-11 3-16z" fill="#f08a2b"/><path d="M24 22c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 3-5 4-8 0 2 1 3 2 3z" fill="#f4c430"/>',
   snack:
-    '<circle cx="24" cy="24" r="16" fill="#d9a066"/><circle cx="18" cy="18" r="2.6" fill="#5a3a22"/><circle cx="29" cy="19" r="2.6" fill="#5a3a22"/><circle cx="20" cy="29" r="2.6" fill="#5a3a22"/><circle cx="31" cy="30" r="2.2" fill="#5a3a22"/>',
+    '<rect x="4" y="16" width="40" height="11" rx="5.5" fill="#c8553d"/><path d="M6 26h36a6 6 0 0 1-6 8H12a6 6 0 0 1-6-8z" fill="#e8b067"/><path d="M6 22q0-3 3-3h30q3 0 3 3z" fill="#e8b067"/><path d="M9 21q3-3 6 0t6 0t6 0t6 0t6 0" stroke="#f4c430" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
   nap: '<rect x="5" y="20" width="38" height="19" rx="9.5" fill="#a9b8e0"/><path d="M13 29h22" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M32 6h8l-8 9h8" stroke="#5b6fa8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   comb: '<rect x="5" y="13" width="38" height="9" rx="3" fill="#e0473a"/><path d="M9 22v15M14 22v15M19 22v15M24 22v15M29 22v15M34 22v15M39 22v11" stroke="#e0473a" stroke-width="3" stroke-linecap="round"/>',
   photo:
@@ -56,7 +56,7 @@ const PETPIC = {
   tidy: '<path d="M33 3L22 26" stroke="#7a5a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M14 23l15 7-6 14c-7-2-12-6-13-11z" fill="#f4c430"/><path d="M13 35l7 4M16 29l9 4" stroke="#c49a2c" stroke-width="1.6"/>',
   nose: '<path d="M7 24h34v17H7z" fill="#7cc4ef"/><path d="M17 24c0-8 5-15 7-17 2 2 7 9 7 17" fill="#fff" stroke="#b9c3d6" stroke-width="1.6"/>',
   taste:
-    '<ellipse cx="18" cy="16" rx="9" ry="11" fill="#b9c3d6"/><path d="M23 25l16 17" stroke="#b9c3d6" stroke-width="5" stroke-linecap="round"/><ellipse cx="16" cy="13" rx="3" ry="4" fill="#fff" opacity=".7"/>',
+    '<path d="M15 22h18l-9 22z" fill="#e4a04b"/><path d="M18 26l10 6M30 26l-12 8M21 36l6-4" stroke="#c07a2c" stroke-width="1.4"/><circle cx="24" cy="15" r="9" fill="#f7a8c8"/><circle cx="16.5" cy="20" r="5" fill="#f7a8c8"/><circle cx="31.5" cy="20" r="5" fill="#f7a8c8"/><circle cx="24" cy="5.5" r="2.6" fill="#e0473a"/>',
   relax:
     '<path d="M5 22a19 15 0 0 1 38 0z" fill="#e0473a"/><path d="M11.3 22a6.3 4 0 0 1 12.7 0a6.3 4 0 0 1 12.7 0" fill="#fff" opacity=".55"/><path d="M24 22v20" stroke="#7a5a3a" stroke-width="3"/><path d="M14 42h20" stroke="#e8c98a" stroke-width="3" stroke-linecap="round"/>',
   paint:
@@ -80,8 +80,3 @@ const picNear = (a, b) => PICNEAR.some(g => g.includes(a) && g.includes(b));
 const petPics = () => hideOf('pet', 'btn'); // 'words' | 'pics' | 'both'
 const petPicSvg = k =>
   PETPIC[k] ? `<span class="ppic" aria-hidden="true"><svg viewBox="0 0 48 48">${PETPIC[k]}</svg></span>` : '';
-// yes / no for the pet's "tells you about its day" questions, as pictures
-const PETYES =
-  '<span class="ppic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#2f9a46"/><path d="M15 25l6 6 12-13" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-const PETNO =
-  '<span class="ppic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e0473a"/><path d="M17 17l14 14M31 17L17 31" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg></span>';
