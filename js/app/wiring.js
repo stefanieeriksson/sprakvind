@@ -133,6 +133,19 @@ $('#lvlb').onclick = () => {
   save();
   prefSync();
 };
+// Market promotions (games/market-progress.js)
+$('#mopb').onclick = () => {
+  S.mopen = !S.mopen;
+  save();
+  prefSync();
+  if (mode === 'mkt' && !inProg) start();
+};
+$('#mhdb').onclick = () => {
+  S.mhard = !S.mhard;
+  save();
+  prefSync();
+  if (mode === 'mkt' && !inProg) start();
+};
 $('#ptmb').onclick = () => {
   S.petTest = !S.petTest;
   if (!S.petTest) petTidy();

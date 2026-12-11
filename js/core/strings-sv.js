@@ -1459,6 +1459,23 @@ window.SV_STRINGS = {
     'Spelet som det är i dag: originalfärgerna med den mörkare trädgården och den rosa kiosken.',
   'Original v2': 'Original v2',
   'Original v3': 'Original v3',
+  Market: 'Marknaden',
+  'Next promotion': 'Nästa befordran',
+  'Your next promotion': 'Din nästa befordran',
+  'One perfect shift (every customer happy) of each size at':
+    'Ett perfekt pass (alla kunder nöjda) av varje storlek på',
+  'Harder promotion: get these word packs to Solid first:':
+    'Svårare befordran: få först de här ordpaketen till Säker:',
+  'All done. Your promotion can come in': 'Klart! Din befordran kan komma om',
+  'Practise these packs in *': 'Öva de här paketen i *',
+  'Employee of the month!': 'Månadens anställd!',
+  'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
+  'Open all markets': 'Öppna alla marknader',
+  'Play any shop or service. Your promotions are still saved and work the same.':
+    'Spela vilken butik eller tjänst som helst. Dina befordringar sparas ändå och fungerar likadant.',
+  'Harder promotion': 'Svårare befordran',
+  'To be promoted, every word pack your newest shop uses must also be Solid.':
+    'För att bli befordrad måste också varje ordpaket som din nyaste butik använder vara Säker.',
   Default: 'Standard',
   'The game as it is today (for now the same as Original v3).':
     'Spelet som det ser ut i dag (än så länge samma som Original v3).',

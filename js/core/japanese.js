@@ -579,6 +579,13 @@ function prefSync() {
     if (b) b.setAttribute('aria-checked', on);
     const t = document.getElementById('ptmb');
     if (t) t.setAttribute('aria-checked', !!(S && S.petTest));
+    for (const [id, k] of [
+      ['mopb', 'mopen'],
+      ['mhdb', 'mhard']
+    ]) {
+      const x = document.getElementById(id);
+      if (x) x.setAttribute('aria-checked', !!(S && S[k]));
+    }
   } catch (e) {}
 }
 function rmjSync() {

@@ -25,6 +25,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `new_best` | A Run beat the best score | `game`, `score` |
 | `language_selected` | The language changed (settings, welcome screen, a loaded file) | `language` (the new one), `from_language` |
 | `settings_opened` | The settings drawer opened | – |
+| `market_promotion` | A Market promotion: the player now also works at the next shop (games/market-progress.js) | `game` (market), `sub_game` (the new shop), `language` |
 | `settings_changed` | A switch or the read-aloud choice changed | `setting` (sound, keyboard_hints, level_labels, romaji, test_mode, read_aloud), `setting_value` |
 | `store_purchase` | Something bought with chips | `item`, `item_type` (pet_item, room_colour, room_set), `cost`, `chips_before` |
 | `pet_item_equipped` | A pet item put on or off, or a room colour picked | `item` (e.g. `head:hat`, `walls:Sage`, `…:none`), `item_type` |

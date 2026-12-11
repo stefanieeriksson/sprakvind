@@ -267,6 +267,8 @@ function roundOver(name, extra) {
     snd: 'sound',
     khb: 'keyboard_hints',
     lvlb: 'level_labels',
+    mopb: 'open_all_markets',
+    mhdb: 'harder_promotion',
     rmjb: 'romaji',
     ptmb: 'test_mode'
   };
@@ -314,7 +316,9 @@ function roundOver(name, extra) {
   const sp2 = window.storePack;
   if (typeof sp2 === 'function')
     window.storePack = function (key, p) {
-      track('custom_language_loaded', { custom_language: p && p.meta ? String(p.meta.code || key).slice(0, 20) : key });
+      track('custom_language_loaded', {
+        custom_language: p && p.meta ? String(p.meta.code || key).slice(0, 20) : key
+      });
       return sp2.apply(this, arguments);
     };
   // js_error: errors players run into (message without addresses, the file name, the line), at most 5 a page
