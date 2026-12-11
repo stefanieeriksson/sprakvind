@@ -214,6 +214,15 @@ def lang_suite(r, code, quick):
     for sel in ['[data-gf]', '[data-gfd]', '.gfall']:
         if r.ev(f"!!document.querySelector('#stage {sel}')"):
             pg.click(f'#stage {sel}'); pg.wait_for_timeout(80)
+    # Pet: buy a piece of clothing in Dress up (the kiosk is gone)
+    if r.ev("hasPet() && petState().kind && pstage(petState().days)[1] !== 'egg'"):
+        r.ev("S.chips=Math.max(S.chips,500);S.petTest=false;paint()")
+        r.tab('pet')
+        before = r.ev('S.chips')
+        k = r.ev("(()=>{const b=document.querySelector('#stage .pdsw .lk');if(!b)return '';const k=b.dataset.pi;b.click();return k})()")
+        if r.check(bool(k), f'{code}: no locked item in Dress up'):
+            r.check(r.ev('S.chips') < before and r.ev(f"!!wardrobe()['{k}'] && Object.values(petState().wear).includes('{k}')"),
+                    f'{code}: buying {k} in Dress up did not work')
 
 def picker_suite(r):
     """The side panel as a pack picker on the set-up screens of Study Hall, The Casino and Run."""

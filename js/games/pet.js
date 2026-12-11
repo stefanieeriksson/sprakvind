@@ -724,6 +724,53 @@ function decoBind(redraw) {
     }
   };
 }
+// Dress up (the pet's set-up screen): every item as a tile, like the room colours. A locked tile shows its price;
+// tap it to buy it (chips) and put it on; tap a bought one to put it on, "Nothing" to take that slot off.
+// (These were sold in El kiosco until Dec 2026.)
+const PNONE =
+  '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M7 17 17 7"/></svg>';
+function dressHTML(p, inShell) {
+  const prs = Object.values(PITEMS).map(it => it.p);
+  const rows = PSLOTS.map(([sl, lab]) => {
+    const its = Object.keys(PITEMS).filter(k => PITEMS[k].slot === sl);
+    const tiles = its
+      .map(k => {
+        const own = petOwns(k),
+          pr = PITEMS[k].p;
+        return `<button type="button" data-pi="${k}" class="pdt${own ? '' : ' lk'}" aria-pressed="${p.wear[sl] === k}" aria-label="${esc(pitemName(k))} (${esc(pitemMean(k))})${own ? '' : `: locked, ${pr} chips`}"><span class="rc" style="--c:${PBG[k] || '#7A4E2D'}">${pglyph(k, 26)}</span>${own ? '' : `<span class="rlk">${LOCKI}${pr}</span>`}<small lang="${LANG.code}">${esc(pitemName(k))}</small></button>`;
+      })
+      .join('');
+    return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="rsw pdsw" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" class="pdt" aria-pressed="${!p.wear[sl]}" aria-label="Nothing"><span class="rc pdx">${PNONE}</span><small>Nothing</small></button>${tiles}</span></div>`;
+  }).join('');
+  return `<div class="pdin"><p class="rnote">${S.petTest ? 'Test mode is on: every item is free to try.' : `Just for looks, named in ${esc(LANG.name)}. Buy an item once (${Math.min(...prs)}–${Math.max(...prs)} chips), then put it on or take it off freely. You have ${S.chips}.`}</p>${rows}</div>`;
+}
+function dressBind(p, inShell, redraw) {
+  const box = $('#stage .pdress .pdin');
+  if (!box || !box.querySelector('[data-ps]')) return;
+  box.onclick = e => {
+    const b = e.target.closest('[data-pi]');
+    if (!b) return;
+    const sl = b.closest('[data-ps]').dataset.ps,
+      k = b.dataset.pi;
+    if (k && !petOwns(k)) {
+      const pr = PITEMS[k].p;
+      if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that`);
+      track('store_purchase', { item: k, item_type: 'pet_item', cost: pr, chips_before: S.chips });
+      S.chips -= pr;
+      wardrobe()[k] = 1;
+      beep(true);
+      toast('Added to ' + petName() + '’s wardrobe: ' + pitemName(k));
+      paint();
+    }
+    if (k) p.wear[sl] = k;
+    else delete p.wear[sl];
+    track('pet_item_equipped', { item: sl + ':' + (k || 'none'), item_type: 'pet_item' });
+    save();
+    box.outerHTML = dressHTML(p, inShell);
+    dressBind(p, inShell, redraw);
+    redraw();
+  };
+}
 // the pet's room: a soft corner with a window, a bed and a bowl
 function roomHTML(p, face, act, bump, big) {
   const st = pstage(p.days);
@@ -809,20 +856,13 @@ SUI.pet = cfg => {
     own = Object.keys(PITEMS).filter(petOwns),
     inShell = st[1] === 'hatch';
   const ln = (PACK.pet && PACK.pet.say) || 'Hi!';
-  const dress = own.length
-    ? PSLOTS.map(([sl, lab]) => {
-        const its = own.filter(k => PITEMS[k].slot === sl);
-        if (!its.length) return '';
-        if (st[1] === 'egg') return '';
-        return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="pdseg" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" aria-pressed="${!p.wear[sl]}">Nothing</button>${its.map(k => `<button type="button" data-pi="${k}" aria-pressed="${p.wear[sl] === k}"><span lang="${LANG.code}">${esc(pitemName(k))}</span></button>`).join('')}</span></div>`;
-      }).join('')
-    : `<p class="muted pdnone">Nothing to wear yet.</p>`;
+  const dress = dressHTML(p, inShell);
   return {
     html: `<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he ? 'he' : 'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
  <div class="pset">${roomHTML(p, mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
  <div class="pform"><p class="pmsg">${st[1] === 'egg' ? `${esc(petName())} is still an egg. It hatches on your visit today.` : mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
  ${S.petTest ? '<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>' : ''}
- <details class="pdress"${own.length ? ' open' : ''}><summary>Dress up</summary><div class="pdin">${st[1] === 'egg' && own.length ? `<p class="muted pdnone">${esc(petName())} can dress up once hatched.</p>` : dress}</div></details>
+ <details class="pdress"${own.length ? ' open' : ''}><summary>Dress up</summary>${st[1] === 'egg' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up once hatched.</p></div>` : dress}</details>
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
  <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k, h]) => `<button class="pcol" data-pcol="${k}" aria-pressed="${p.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
@@ -855,20 +895,7 @@ SUI.pet = cfg => {
         const r = $('#stage .proom');
         if (r) r.outerHTML = roomHTML(petState(), petMood(p) === 'sulk' ? 'sulk' : 'happy', '', '', true);
       };
-      document.querySelectorAll('[data-ps]').forEach(
-        gp =>
-          (gp.onclick = e => {
-            const b = e.target.closest('[data-pi]');
-            if (!b) return;
-            const sl = gp.dataset.ps;
-            p.wear[sl] = b.dataset.pi || '';
-            if (!p.wear[sl]) delete p.wear[sl];
-            track('pet_item_equipped', { item: sl + ':' + (b.dataset.pi || 'none'), item_type: 'pet_item' });
-            gp.querySelectorAll('[data-pi]').forEach(x => x.setAttribute('aria-pressed', x === b));
-            save();
-            redraw();
-          })
-      );
+      dressBind(p, inShell, redraw);
       document.querySelectorAll('[data-pcol]').forEach(
         b =>
           (b.onclick = () => {

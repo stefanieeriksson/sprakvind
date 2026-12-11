@@ -335,6 +335,39 @@
   color: var(--pat);
   font-weight: 800;
 }
+/* Dress up tiles: the room-colour tiles (.rsw) with the item's drawing; names can be long, so wider and wrapping */
+.pdin .pdrow:has(.pdsw) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.rsw.pdsw {
+  gap: 8px 6px;
+}
+.rsw.pdsw button {
+  width: 72px;
+}
+.rsw.pdsw .rc {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.rsw.pdsw .rc.pdx {
+  background: var(--pb);
+  color: var(--pm);
+  box-shadow: inset 0 0 0 1.5px var(--pl);
+}
+.rsw.pdsw .rlk {
+  top: 24px;
+}
+.rsw.pdsw small {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+.pdin .rnote {
+  margin: 0 0 4px;
+}
 .pdnone {
   margin: 2px 12px 10px;
   font-size: 14px;
@@ -598,14 +631,17 @@
     min-width: 0;
     max-width: 100%;
   }
-  /* phones: the room sits above the form (side by side left the form 0 px wide), and shrinks to fit */
-  .pset {
+  /* phones: the room sits above the form (and above the end screen's text) (side by side left the form 0 px wide), and shrinks to fit */
+  .pset,
+  .pend {
     flex-direction: column;
     align-items: stretch;
     gap: 16px;
   }
   .pset > .proom,
-  .pset > .proom.big {
+  .pset > .proom.big,
+  .pend > .proom,
+  .pend > .proom.big {
     width: 100%;
     max-width: 340px;
     height: auto;
