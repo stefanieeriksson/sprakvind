@@ -1,8 +1,11 @@
 // games/sentences.js: Sentence builder ("snt", Test mode): put shuffled word tiles in order to rebuild an example sentence.
 //
-// The sentences are the example sentences of the unlocked packs (3–8 words), words due for review first. Tap a tile
-// to add it to your sentence, tap it there to send it back, then Check. Options (S.hide.snt): read the sentence aloud
-// at the start, show the translation at the start (otherwise after you answer). Only the original order counts.
+// The sentences are the example sentences of the unlocked packs, words due for review first; the start screen picks
+// their length (SNTLEN: 3–4, 4–6 or 5–9 words). Tap a tile (or press its number: a tile keeps its number) to add it
+// to your sentence, tap it there (or Backspace) to send it back, then Check. The tiles have no capital at the start
+// and no full stop; your sentence shows them (a capital on the first word, the end mark after the last).
+// Options (S.hide.snt): read the sentence aloud at the start, show the translation at the start (otherwise after
+// you answer). Only the original order counts.
 // It doesn't change the words' progress (ordering a sentence isn't knowing its word); a chip for every 3 right.
 const SNTSIZES = [
   [5, 'Small'],
@@ -10,19 +13,25 @@ const SNTSIZES = [
   [15, 'Large'],
   [0, 'Surprise me']
 ];
+const SNTLEN = {
+  s: [3, 4, 'Short', '3–4 words'],
+  m: [4, 6, 'Medium', '4–6 words'],
+  l: [5, 9, 'Long', '5–9 words']
+};
 const sntToks = t =>
   String(t || '')
     .trim()
     .split(/\s+/)
     .filter(Boolean);
 // the sentences to build: one per word, no repeats, words due for review first
-function sntPool() {
-  const seen = new Set(),
+function sntPool(len) {
+  const [lo, hi] = (SNTLEN[len] || SNTLEN.m).slice(0, 2),
+    seen = new Set(),
     out = [];
   for (const c of orderCards(openC())) {
     const t = (c.x || [])[0],
       n = sntToks(t).length;
-    if (!t || !c.x[1] || n < 3 || n > 8 || seen.has(t)) continue;
+    if (!t || !c.x[1] || n < lo || n > hi || seen.has(t)) continue;
     seen.add(t);
     out.push(c);
   }
@@ -30,6 +39,14 @@ function sntPool() {
 }
 SUI.snt = cfg => ({
   html: `<div class="snth"><div><h3>Sentence builder</h3><p>Put the words in order to build a sentence in ${esc(LANG.name)}. Hear it, read the translation, then tap the words in the right order. The sentences come from your unlocked word packs.</p></div></div>
+ <h4 id="snl">How long?</h4><div class="seg" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
+   SNTLEN
+ )
+   .map(
+     ([v, [, , l, d]]) =>
+       `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
+   )
+   .join('')}</div>
  <h4 id="snz">How many sentences?</h4><div class="seg" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '5 to 15'} sentences"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
  ${hideCtl('snt')}<div class="gofoot"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
   upd: cfg => {
@@ -49,7 +66,7 @@ function sntGo(cfg) {
     n = 5 + Math.floor(Math.random() * 11);
     sn = true;
   }
-  const pool = sntPool();
+  const pool = sntPool(cfg.t);
   if (!pool.length) return toast('No sentences in your packs yet');
   const q = fillSet(pool.slice(0, Math.max(n * 3, 30)), n);
   sb = { m: 'snt', cfg, t: '', n: q.length, q, i: 0, ans: 0, right: 0, sn, miss: [] };
@@ -61,7 +78,14 @@ function sntNext() {
   const s = sb;
   if (s.i >= s.n) return sntEnd();
   const c = s.q[s.i],
-    toks = sntToks(c.x[0]);
+    raw = sntToks(c.x[0]),
+    lead = (raw[0].match(/^[¿¡]+/) || [''])[0],
+    end = (raw[raw.length - 1].match(/[.!?。！？…]+$/) || [''])[0],
+    toks = raw.slice();
+  // the tiles: no opening ¿ ¡, no capital on the first word, no end mark (the sentence shows them when placed)
+  toks[0] = toks[0].slice(lead.length);
+  if (LANG.script !== 'kana') toks[0] = toks[0].charAt(0).toLocaleLowerCase(LANG.code) + toks[0].slice(1);
+  toks[toks.length - 1] = toks[toks.length - 1].slice(0, toks[toks.length - 1].length - end.length);
   // shuffle until the order differs from the sentence (when it can)
   let order = toks.map((t, k) => k);
   for (let k = 0; k < 12; k++) {
@@ -69,7 +93,7 @@ function sntNext() {
     if (order.some((o, j) => toks[o] !== toks[j])) break;
   }
   const trOn = hideOf('snt', 'tr') === 'on';
-  s.cur = { c, toks, order, picked: [] };
+  s.cur = { c, toks, order, picked: [], lead, end };
   $('#stage').innerHTML =
     progHTML(s, 'Sentence builder' + (s.sn ? ' · surprise size' : ''), 'Sentence') +
     `<div class="sntq">${spk(c.x[0], true)}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
@@ -101,18 +125,27 @@ function sntDraw() {
   const s = sb,
     cu = s.cur,
     L = LANG.code;
+  const full = cu.picked.length === cu.toks.length,
+    look = (t, j) => {
+      // how the word looks in the sentence: a capital (and ¿ ¡) on the first, the end mark after the last
+      if (j === 0)
+        t = cu.lead + (LANG.script === 'kana' ? t : t.charAt(0).toLocaleUpperCase(LANG.code) + t.slice(1));
+      if (full && j === cu.toks.length - 1) t += cu.end;
+      return t;
+    };
   $('#sntans').innerHTML = cu.picked.length
     ? cu.picked
         .map(
           (k, j) =>
-            `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(cu.toks[k])}</button>`
+            `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
         )
         .join('')
     : '<span class="sntph">Tap the words below in order</span>';
+  // each tile keeps its number (its key) wherever the others go
   $('#sntbank').innerHTML = cu.order
     .map(
-      k =>
-        `<button type="button" class="stile" data-tk="${k}" lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${esc(cu.toks[k])}</button>`
+      (k, n) =>
+        `<button type="button" class="stile" data-tk="${k}" data-n="${n + 1}" aria-keyshortcuts="${n + 1}" lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}><kbd class="snk" aria-hidden="true">${n + 1}</kbd>${esc(cu.toks[k])}</button>`
     )
     .join('');
   const ck = $('#sntck');
@@ -122,7 +155,7 @@ function sntCheck() {
   const s = sb,
     cu = s.cur;
   if (cu.done || cu.picked.length !== cu.toks.length) return;
-  const ok = cu.picked.map(k => cu.toks[k]).join(' ') === cu.toks.join(' ');
+  const ok = cu.picked.map(k => cu.toks[k]).join('\u0001') === cu.toks.join('\u0001');
   cu.done = true;
   beep(ok);
   if (!ok) s.miss.push(cu.c);

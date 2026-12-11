@@ -68,7 +68,7 @@
   margin: 0 auto;
   padding: 6px;
   border-radius: 16px;
-  background: #2b2233;
+  background: var(--p-ld-grid, #2b2233);
 }
 .ldcol {
   display: grid;
@@ -98,12 +98,68 @@
   font-weight: 800;
   color: #2b2233;
 }
+.ldc {
+  position: relative;
+}
 .ldc.on {
-  background: var(--lc);
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+/* the letter groups (Colour lab slots ld-*): vowels, then consonants from the commonest (1 point) to the rarest (8) */
+.ldc.cv {
+  background: var(--p-ld-v, #ffd43b);
+}
+.ldc.c1 {
+  background: var(--p-ld-1, #69db7c);
+}
+.ldc.c2 {
+  background: var(--p-ld-2, #38d9a9);
+}
+.ldc.c3 {
+  background: var(--p-ld-3, #4dabf7);
+}
+.ldc.c4 {
+  background: var(--p-ld-4, #da77f2);
+}
+.ldc.c5 {
+  background: var(--p-ld-5, #ff6b6b);
+}
+.ldc i {
+  font-style: normal;
+}
+.ldc sub {
+  position: absolute;
+  right: 12%;
+  bottom: 8%;
+  font-size: 0.42em;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.75;
+}
+/* a bomb: the letter in a circle */
+.ldc.bomb i {
+  display: grid;
+  place-items: center;
+  width: 72%;
+  aspect-ratio: 1;
+  border: 2.5px solid #2b2233;
+  border-radius: 50%;
+}
+.ldc.boom {
+  animation: ldboom 0.55s;
+}
+@keyframes ldboom {
+  40% {
+    background: #ff9f1c;
+    transform: scale(1.18) rotate(6deg);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
 }
 .ldnext .ldc {
   width: 46px;
+  font-size: 22px;
 }
 .ldnext .ldc.sm {
   width: 32px;
@@ -120,7 +176,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ldc.fl {
+  .ldc.fl,
+  .ldc.boom {
     animation: none;
     outline: 3px solid #fff;
   }

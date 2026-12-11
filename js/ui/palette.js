@@ -192,7 +192,14 @@ const PALS = [
   ['Witness', 'wt-tab', 'Tabs', '#4a4a52'],
   ['Witness', 'wt-truth', 'What really happened', '#fff8e4'],
   ['Witness', 'wt-pg', 'Page background here', '#fffaf3', 'g-bg'],
-  ['Witness', 'wt-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl']
+  ['Witness', 'wt-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
+  ['Letter drop', 'ld-v', 'Vowels (1 point)', '#ffd43b'],
+  ['Letter drop', 'ld-1', 'Commonest consonants (1 point)', '#69db7c'],
+  ['Letter drop', 'ld-2', 'Common consonants (2 points)', '#38d9a9'],
+  ['Letter drop', 'ld-3', 'Less common consonants (3 points)', '#4dabf7'],
+  ['Letter drop', 'ld-4', 'Rare consonants (5 points)', '#da77f2'],
+  ['Letter drop', 'ld-5', 'Rarest consonants (8 points)', '#ff6b6b'],
+  ['Letter drop', 'ld-grid', 'Grid background', '#2b2233']
 ].map(([a, id, l, d, i, al]) => ({ a, id, l, d, i: i || '', al: al || null }));
 const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];

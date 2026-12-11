@@ -123,7 +123,9 @@ function setupOf(m) {
     if (!['easy', 'medium', 'hard'].includes(t)) t = 'easy';
   } else if (m === 'pet') {
     if (!['1', '2', '3', '4'].includes(t)) t = '1';
-  } else if (m === 'snt' || m === 'drop') {
+  } else if (m === 'snt') {
+    if (!['s', 'm', 'l'].includes(t)) t = 'm';
+  } else if (m === 'drop') {
     t = '';
   } else if (t && t !== '*')
     t = tIds(t)

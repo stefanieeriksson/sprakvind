@@ -7,7 +7,7 @@
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
 // While typing an answer only Enter (check) and Esc (leave the box) work. El Mercado: Q = hear the order, Enter = serve, then next.
-const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt'];
+const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'drop'];
 const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[aria-hidden="true"]');
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
@@ -48,6 +48,18 @@ function keySpace() {
   return false;
 }
 function keyDigit(k) {
+  if (mode === 'drop') {
+    // Letter drop: the number of the column
+    const b = stageEl.querySelector(`.ldcol[data-c="${k - 1}"]`);
+    if (b && !b.disabled) b.click();
+    return true;
+  }
+  if (mode === 'snt') {
+    // Sentence builder: the word with that number
+    const b = stageEl.querySelector(`#sntbank [data-n="${k}"]`);
+    if (b && !b.disabled) b.click();
+    return true;
+  }
   if (mode === 'bet') {
     const ch = stageEl.querySelector('.bchips');
     if (ch && !ch.dataset.bet) {
@@ -177,7 +189,7 @@ document.addEventListener('keydown', e => {
   }
   if (!KEYG.includes(mode) || !stageEl.firstChild) return;
   const k = e.key,
-    ours = /^[1-4 ]$|^[dDqQaArRlLhH]$|^Enter$/.test(k);
+    ours = /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
   if (e.repeat) {
     if (k !== ' ') e.preventDefault();
@@ -196,9 +208,14 @@ document.addEventListener('keydown', e => {
   )
     return;
   let done = false;
-  if (k === 'Enter') done = keyEnter();
+  if (k === 'Backspace') {
+    // Sentence builder: take the last word back
+    const b = mode === 'snt' && kbtns('#sntans [data-pk]').pop();
+    if (b) b.click();
+    done = !!b;
+  } else if (k === 'Enter') done = keyEnter();
   else if (k === ' ') done = mode === 'cards' && keySpace();
-  else if (/^[1-4]$/.test(k)) done = keyDigit(+k);
+  else if (/^[1-9]$/.test(k)) done = keyDigit(+k);
   else if (k === 'd' || k === 'D') done = mode === 'bet' && keyD();
   else if (k === 'q' || k === 'Q') done = keyQ();
   else if (k === 'a' || k === 'A') done = keyA();
@@ -290,7 +307,12 @@ const KEYL = {
     ['↵', 'done, then next'],
     ['Q', 'hear the statement']
   ],
-  snt: [['↵', 'check, then next']]
+  snt: [
+    ['1–9', 'place that word'],
+    ['⌫', 'take the last word back'],
+    ['↵', 'check, then next']
+  ],
+  drop: [['1–7', 'drop in that column']]
 };
 const keysEl = document.createElement('p');
 keysEl.className = 'keys';
