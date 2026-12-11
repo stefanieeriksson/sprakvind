@@ -1,0 +1,105 @@
+/* css/26-sentences.css: Sentence builder (games/sentences.js, Test mode): the word tiles, your sentence, the result */
+.snth h3 {
+  margin: 0 0 4px;
+}
+.snth p {
+  margin: 0 0 12px;
+}
+.sntq {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 10px;
+}
+.sntt {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.sntt em {
+  font-weight: 600;
+  opacity: 0.75;
+}
+.sntans,
+.sntbank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 58px;
+  padding: 10px;
+  border-radius: 14px;
+}
+.sntans {
+  align-items: center;
+  border: 2px dashed var(--line);
+  margin-bottom: 10px;
+}
+.sntph {
+  opacity: 0.6;
+  font-weight: 600;
+}
+.sntbank {
+  background: var(--p-s-bank, rgba(0, 0, 0, 0.04));
+}
+.stile {
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1.5px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+.sntbank .stile:disabled {
+  visibility: hidden;
+}
+.sntans .stile.ok {
+  border-color: var(--p-s-solid, #1fa64a);
+  background: #e7f7ec;
+}
+.sntans .stile.no {
+  border-color: #d64545;
+  background: #fde8e8;
+}
+.sntans .stile:disabled {
+  opacity: 1;
+}
+.sntres {
+  margin-top: 10px;
+}
+.sntres .rb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.sntend .big b {
+  font-size: 32px;
+}
+.sntmiss {
+  padding: 0;
+  list-style: none;
+}
+.sntmiss li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+.sntmiss small {
+  width: 100%;
+  font-weight: 500;
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .stile {
+    font-size: 16px;
+    padding: 6px 11px;
+  }
+}

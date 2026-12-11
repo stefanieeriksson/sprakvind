@@ -51,8 +51,11 @@ const MODES = () =>
     ['bet', 'The Casino', 'Casino'],
     ['mkt', UIX.market, UIX.marketShort],
     hasWit() && ['wit', 'The witness', 'Witness'],
-    ['col', ...COLN()]
+    ['col', ...COLN()],
+    // games still being tried out: only with Test mode on (Settings)
+    S.petTest && ['snt', 'Sentence builder', 'Sentences']
   ].filter(x => x && !phoneOff(x[0]));
+const modeOn = m => MODES().some(x => x[0] === m);
 const GIC = {
   cards:
     '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
@@ -63,6 +66,7 @@ const GIC = {
   mkt: '<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
   pet: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
 
+  snt: '<rect x="2.5" y="7" width="6" height="5" rx="1.2"/><rect x="10" y="7" width="5" height="5" rx="1.2"/><rect x="16.5" y="7" width="5" height="5" rx="1.2"/><path d="M4 16.5h16M16.5 14l3.5 2.5-3.5 2.5"/>',
   wit: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
   garden:
     '<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',

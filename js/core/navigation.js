@@ -144,7 +144,7 @@ function start() {
   if (parked && !inProg) parked = null;
   stageEl.style.minHeight = '';
   look('');
-  if ((mode === 'pet' && !hasPet()) || (mode === 'wit' && !hasWit()) || phoneOff(mode)) {
+  if ((mode === 'pet' && !hasPet()) || (mode === 'wit' && !hasWit()) || phoneOff(mode) || !modeOn(mode)) {
     mode = 'cards';
     tabs();
   }

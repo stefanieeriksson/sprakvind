@@ -7,7 +7,7 @@
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
 // While typing an answer only Enter (check) and Esc (leave the box) work. El Mercado: Q = hear the order, Enter = serve, then next.
-const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit'];
+const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt'];
 const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[aria-hidden="true"]');
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
@@ -289,7 +289,8 @@ const KEYL = {
   wit: [
     ['↵', 'done, then next'],
     ['Q', 'hear the statement']
-  ]
+  ],
+  snt: [['↵', 'check, then next']]
 };
 const keysEl = document.createElement('p');
 keysEl.className = 'keys';

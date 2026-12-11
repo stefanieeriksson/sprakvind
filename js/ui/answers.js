@@ -108,7 +108,8 @@ const PAUSED = {
   run: 'run',
   mkt: 'shift at the market',
   pet: 'visit to your pet',
-  wit: 'case'
+  wit: 'case',
+  snt: 'sentence set'
 };
 // answer tiles: four equal tiles, each its own colour and shape; long answers shrink to fit, tiles never resize
 const SHP = [

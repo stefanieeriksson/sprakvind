@@ -59,7 +59,15 @@ function track(name, params) {
 }
 
 // ---------- rounds: game_setup_view, game_start, game_completed, game_exited, game_abandoned ----------
-const TGAME = { cards: 'study_hall', bet: 'casino', run: 'run', mkt: 'market', pet: 'pet', wit: 'witness' };
+const TGAME = {
+  cards: 'study_hall',
+  bet: 'casino',
+  run: 'run',
+  mkt: 'market',
+  pet: 'pet',
+  wit: 'witness',
+  snt: 'sentences'
+};
 let ROUND = null; // the round being played: {m, game, p (its params), t0, chips0, pot0, best0, done, hidden}
 const trkPot = () => {
   try {
@@ -101,6 +109,10 @@ function roundParams(m, a) {
     p.difficulty = 'level_' + (a.t || '1');
     p.question_count = a.n || 'surprise';
     p.game_parameters = 'show_text=' + (trkHide('pet', 'word') || 'on');
+  } else if (m === 'snt') {
+    p.question_count = a.n || 'surprise';
+    p.game_parameters =
+      'audio=' + (trkHide('snt', 'say') || 'on') + ';translation=' + (trkHide('snt', 'tr') || 'on');
   } else if (m === 'wit') {
     p.difficulty = a.t || 'easy';
     p.question_count = a.n || 'surprise';
@@ -111,7 +123,7 @@ function roundParams(m, a) {
 // the running state of a round, per game (each game keeps its own)
 function roundState(m) {
   try {
-    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv }[m] || null;
+    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, snt: sb }[m] || null;
   } catch (e) {
     return null;
   }
@@ -138,7 +150,15 @@ function roundOver(name, extra) {
     track('new_best', { game: R.game, score: +S.bests.all });
 }
 (function () {
-  const GO_FN = { cardsGo: 'cards', betGo: 'bet', runGo: 'run', mktGo: 'mkt', petGo: 'pet', witGo: 'wit' };
+  const GO_FN = {
+    cardsGo: 'cards',
+    betGo: 'bet',
+    runGo: 'run',
+    mktGo: 'mkt',
+    petGo: 'pet',
+    witGo: 'wit',
+    sntGo: 'snt'
+  };
   for (const [fn, m] of Object.entries(GO_FN)) {
     const orig = window[fn];
     if (typeof orig !== 'function') continue;
@@ -377,7 +397,8 @@ const VIEW_SLUG = {
   mkt: 'market',
   wit: 'witness',
   col: 'garden',
-  shop: 'kiosk'
+  shop: 'kiosk',
+  snt: 'sentences'
 };
 let lastView = null;
 // starting a round is a page of its own: /play-run, /play-casino … (every start counts, even the same game again)
@@ -387,7 +408,8 @@ const PLAY = {
   runGo: 'run',
   mktGo: 'market',
   petGo: 'pet',
-  witGo: 'witness'
+  witGo: 'witness',
+  sntGo: 'sentences'
 };
 function playView(g) {
   if (!g) return;
