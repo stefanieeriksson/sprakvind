@@ -28,23 +28,14 @@ const PALS = [
   ['Pack panel', 'pn-tgt', 'Toggles: text', '#75604f', 'g-mute'],
   ['Pack panel', 'pn-tgon', 'Toggles: chosen', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-tgont', 'Toggles: chosen text', '#ffffff'],
-  ['Pack panel', 'pn-cneed', 'Filter chip: Need', '#e4d9cf', 's-need'],
   ['Pack panel', 'pn-cneedt', 'Filter chip text: Need', '#2b1d16', 'g-ink'],
-  ['Pack panel', 'pn-cshaky', 'Filter chip: Shaky', '#f08a2b', 's-shaky'],
-  ['Pack panel', 'pn-cget', 'Filter chip: Getting there', '#a8b94e', 's-get'],
-  ['Pack panel', 'pn-csolid', 'Filter chip: Solid', '#1fa64a', 's-solid'],
   ['Pack panel', 'pn-ring', 'Filter chip, chosen: ring', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-all', '“Show all”', '#75604f', 'g-mute'],
   ['Pack panel', 'pn-row', 'Pack rows', '#ffffff'],
   ['Pack panel', 'pn-line', 'Lines between packs', '#e7e2dc'],
   ['Pack panel', 'g-pnlt', 'Pack names', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-cnt', 'Word counts', '#75604f', 'g-mute'],
-  ['Pack panel', 'pn-track', 'Progress bar, empty part', '#e4dfd8'],
-  ['Pack panel', 'pn-pneed', 'Status pill: Need', '#e4d9cf', 's-need'],
   ['Pack panel', 'pn-pneedt', 'Status pill text: Need', '#2b1d16', 'g-ink'],
-  ['Pack panel', 'pn-pshaky', 'Status pill: Shaky', '#f08a2b', 's-shaky'],
-  ['Pack panel', 'pn-pget', 'Status pill: Getting there', '#535e1c'],
-  ['Pack panel', 'pn-psolid', 'Status pill: Solid', '#1fa64a', 's-solid'],
   ['Pack panel', 'g-pnlhv', 'Pack row mouse-over', '#70c8ff'],
   ['Pack panel', 'g-pnlhvt', 'Pack names, mouse-over', '#2b1d16', 'g-pnlt'],
   ['Pack panel', 'pn-sel', 'Picked pack: row background', '#d4dbad'],
@@ -219,6 +210,11 @@ const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];
 // presets: only the slots they change; everything else stays Original. The black header is the same in all of them.
 const PPRE = {
+  v3: {
+    n: 'Original v3',
+    d: 'A near-black page, a light pack panel and a white Market with purple accents. The same as Default for now.',
+    c: {}
+  },
   v2: {
     n: 'Original v2',
     d: 'The look before Original v3: the cream page, pack panel and terracotta Market.',
@@ -228,7 +224,6 @@ const PPRE = {
       'g-pnl': '#fdf4ea',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -245,7 +240,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -285,7 +279,6 @@ const PPRE = {
       'g-pnl': '#fdf4ea',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -302,7 +295,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -346,7 +338,6 @@ const PPRE = {
       'g-pagetxt': '#75604f',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -363,7 +354,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -416,7 +406,6 @@ const PPRE = {
       'g-pagetxt': '#75604f',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -427,7 +416,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -482,7 +470,6 @@ const PPRE = {
       'g-pagetxt': '#75604f',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -493,7 +480,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -550,7 +536,6 @@ const PPRE = {
       'g-pagetxt': '#75604f',
       'g-pnll': '#eddccd',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -562,7 +547,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -616,7 +600,6 @@ const PPRE = {
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
       'pn-line': '#eddccd',
-      'pn-track': '#e4d9cf',
       'pn-tgont': '#fffaf3',
       'lb-bg': '#fffaf3',
       'lb-in': '#fdf4ea',
@@ -627,7 +610,6 @@ const PPRE = {
       'mk-seg': '#f9e3d6',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -649,7 +631,6 @@ Object.assign(PPRE, {
       'g-pnl': '#f8f6f3',
       'g-pnll': '#f8f6f3',
       'pn-line': '#e7e2dc',
-      'pn-track': '#e4dfd8',
       'pn-tgont': '#ffffff',
       'lb-bg': '#ffffff',
       'lb-in': '#f4f1ed',
@@ -667,7 +648,6 @@ Object.assign(PPRE, {
       'mk-segon': '#ffffff',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -700,11 +680,9 @@ Object.assign(PPRE, {
       'mk-bar': '#f1ece6',
       'mk-seg': '#e7e0d8',
       'mk-segon': '#ffffff',
-      'pn-track': '#e4d9cf',
       'lb-line': '#eddccd',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -722,7 +700,6 @@ Object.assign(PPRE, {
       'g-pnl': '#ffffff',
       'g-pnll': '#e2ded8',
       'pn-line': '#eeebe6',
-      'pn-track': '#e8e4de',
       'pn-tgont': '#ffffff',
       'lb-bg': '#f7f6f4',
       'lb-in': '#ffffff',
@@ -741,7 +718,6 @@ Object.assign(PPRE, {
       'lb-line': '#eddccd',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -759,7 +735,6 @@ Object.assign(PPRE, {
       'g-pnl': '#ffffff',
       'g-pnll': '#ece8e3',
       'pn-line': '#f0ece7',
-      'pn-track': '#ebe6e0',
       'pn-tgont': '#ffffff',
       'lb-bg': '#faf9f7',
       'lb-in': '#ffffff',
@@ -778,7 +753,6 @@ Object.assign(PPRE, {
       'lb-line': '#eddccd',
       'g-pnlhv': '#fbebdf',
       'pn-sel': '#f8d8ce',
-      'pn-pget': '#a8b94e',
       'pn-selb': '#e0473a',
       'pn-row': '#fdf4ea',
       'mk-acc': '#b5452a',
@@ -800,10 +774,7 @@ Object.assign(PPRE, {
       'pn-sub': '#b9b3aa',
       'g-pnlt': '#f6f2ec',
       'pn-cnt': '#b9b3aa',
-      'pn-track': '#3b3d44',
-      'pn-pneed': '#3b3d44',
       'pn-pneedt': '#f6f2ec',
-      'pn-cneed': '#3b3d44',
       'pn-cneedt': '#f6f2ec',
       'pn-ring': '#f2a93b',
       'pn-all': '#b9b3aa',
@@ -846,8 +817,7 @@ Object.assign(PPRE, {
       'mk-trayl': '#c9714d',
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
-      'mk-stripe': '#a0461e',
-      'pn-pget': '#a8b94e'
+      'mk-stripe': '#a0461e'
     }
   },
   navytile: {
@@ -862,10 +832,7 @@ Object.assign(PPRE, {
       'pn-sub': '#b8c0dd',
       'g-pnlt': '#ffffff',
       'pn-cnt': '#b8c0dd',
-      'pn-track': '#3a4782',
-      'pn-pneed': '#3a4782',
       'pn-pneedt': '#ffffff',
-      'pn-cneed': '#3a4782',
       'pn-cneedt': '#ffffff',
       'pn-ring': '#ffd54a',
       'pn-all': '#b8c0dd',
@@ -906,8 +873,7 @@ Object.assign(PPRE, {
       'mk-trayl': '#c8d4ee',
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
-      'mk-stripe': '#a0461e',
-      'pn-pget': '#a8b94e'
+      'mk-stripe': '#a0461e'
     }
   },
   sage: {
@@ -922,9 +888,6 @@ Object.assign(PPRE, {
       'pn-sub': '#4e6151',
       'g-pnlt': '#1f2a21',
       'pn-cnt': '#4e6151',
-      'pn-track': '#cbd8c5',
-      'pn-pneed': '#cbd8c5',
-      'pn-cneed': '#cbd8c5',
       'pn-all': '#4e6151',
       'pn-tg': '#d3dbd1',
       'pn-tgt': '#4e6151',
@@ -963,8 +926,7 @@ Object.assign(PPRE, {
       'mk-trayl': '#bfd0b5',
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
-      'mk-stripe': '#a0461e',
-      'pn-pget': '#a8b94e'
+      'mk-stripe': '#a0461e'
     }
   },
   rose: {
@@ -979,9 +941,6 @@ Object.assign(PPRE, {
       'pn-sub': '#6e4a56',
       'g-pnlt': '#2b1820',
       'pn-cnt': '#6e4a56',
-      'pn-track': '#ebd0d7',
-      'pn-pneed': '#ebd0d7',
-      'pn-cneed': '#ebd0d7',
       'pn-all': '#6e4a56',
       'pn-tg': '#e6d4d8',
       'pn-tgt': '#6e4a56',
@@ -1020,8 +979,7 @@ Object.assign(PPRE, {
       'mk-trayl': '#efc9d3',
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
-      'mk-stripe': '#a0461e',
-      'pn-pget': '#a8b94e'
+      'mk-stripe': '#a0461e'
     }
   },
   boldstripe: {
@@ -1032,9 +990,6 @@ Object.assign(PPRE, {
       'g-pnll': '#eeeae5',
       'pn-row': '#ffffff',
       'pn-line': '#efebe6',
-      'pn-track': '#ece6df',
-      'pn-pneed': '#ece6df',
-      'pn-cneed': '#ece6df',
       'g-pnlhv': '#fbeae3',
       'g-pnlhvt': '#2b1d16',
       'pn-sel': '#f6d3c6',
@@ -1057,7 +1012,6 @@ Object.assign(PPRE, {
       'mk-border': '#efd7c1',
       'mk-stripe': '#a0461e',
       'mk-trayl': '#e2cdb7',
-      'pn-pget': '#a8b94e',
       'mk-acc': '#b5452a',
       'mk-title': '#a23a20',
       'mk-sel': '#b5452a',
@@ -1097,7 +1051,7 @@ function palBaseOf(a) {
 }
 const palVals = () => PST.drafts[PST.act] || palBaseOf(PST.act) || {};
 const palDirty = () => !!PST.drafts[PST.act];
-const palName = a => (a === 'o' ? 'Original v3' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
+const palName = a => (a === 'o' ? 'Default' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
 const palEff = (id, v) => {
   v = v || palVals();
   const s = PSL[id];
@@ -1176,13 +1130,13 @@ function palPaint() {
   };
   d.innerHTML =
     `<summary><span>Colour lab</span><small>test mode</small></summary><div class="palin">` +
-    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original v3')}${Object.entries(
+    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Default')}${Object.entries(
       PPRE
     )
       .map(([k, p]) => opt('p:' + k, p.n))
       .join('')}</optgroup>` +
     `${saved.length ? `<optgroup label="Saved">${saved.map(n => opt('s:' + n, n)).join('')}</optgroup>` : ''}</select></label>` +
-    `<p class="palds">${a === 'o' ? 'The game as it is today: a near-black page, a light pack panel and a white Market with purple accents.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
+    `<p class="palds">${a === 'o' ? 'The game as it is today (for now the same as Original v3).' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
     `<p class="palst"${dirty ? '' : ' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>` +
     `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv ? esc(a.slice(2)) : ''}"><button type="button" data-pa="saveas">Save as new</button></div>` +
     `<div class="palrow">${sv ? `<button type="button" data-pa="save"${dirty ? '' : ' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>` : '<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>` +
@@ -1255,7 +1209,7 @@ function palNameOk(n) {
     toast(tr('Type a name first'));
     return null;
   }
-  if (n === 'Original' || n === 'Original v3' || Object.values(PPRE).some(p => p.n === n)) {
+  if (n === 'Original' || n === 'Default' || Object.values(PPRE).some(p => p.n === n)) {
     toast(tr('That name is taken by a preset'));
     return null;
   }
@@ -1349,7 +1303,7 @@ function palDo(k) {
       String(o.name || 'Imported')
         .trim()
         .slice(0, 40) || 'Imported';
-    if (n === 'Original' || n === 'Original v3' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
+    if (n === 'Original' || n === 'Default' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
     let m = n,
       i = 2;
     while (PST.saved[m]) m = n + ' ' + i++;

@@ -388,7 +388,7 @@ html[lang='sv'] .rx .yo::before {
   padding: 3px 11px;
   border: 0;
   border-radius: 999px;
-  background: var(--p-pn-cneed, var(--s-need));
+  background: var(--s-need);
   color: var(--p-pn-cneedt, var(--ink));
   font: inherit;
   font-size: 12.5px;
@@ -404,15 +404,15 @@ html[lang='sv'] .rx .yo::before {
   margin-left: 2px;
 }
 .mchip.shaky {
-  background: var(--p-pn-cshaky, var(--s-shaky));
+  background: var(--s-shaky);
   color: #2b1300;
 }
 .mchip.getting {
-  background: var(--p-pn-cget, var(--s-get));
+  background: var(--s-get);
   color: #1f2606;
 }
 .mchip.solid {
-  background: var(--p-pn-csolid, var(--s-solid));
+  background: var(--s-solid);
   color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -512,20 +512,20 @@ html[lang='sv'] .rx .yo::before {
   font-weight: 700;
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--p-pn-pneed, var(--s-need));
+  background: var(--s-need);
   color: var(--p-pn-pneedt, inherit);
   white-space: nowrap;
 }
 .mst.shaky {
-  background: var(--p-pn-pshaky, var(--s-shaky));
+  background: var(--s-shaky);
   color: #2b1300;
 }
 .mst.getting {
-  background: var(--p-pn-pget, #535e1c);
+  background: var(--s-get);
   color: #1f2606;
 }
 .mst.solid {
-  background: var(--p-pn-psolid, var(--s-solid));
+  background: var(--s-solid);
   color: #fff;
 }
 .mbar {
@@ -534,7 +534,7 @@ html[lang='sv'] .rx .yo::before {
   height: 7px;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--p-pn-track, #e4dfd8);
+  background: var(--s-need);
 }
 .mbar i {
   display: block;
@@ -550,7 +550,7 @@ html[lang='sv'] .rx .yo::before {
   background: var(--s-shaky);
 }
 .mbar .need {
-  background: var(--p-pn-track, #e4dfd8);
+  background: var(--s-need);
 }
 /* the list picks packs on a set-up screen */
 .mlist.picking .mrow {
