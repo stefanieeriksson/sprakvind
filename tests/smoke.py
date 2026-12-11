@@ -308,6 +308,14 @@ def testmode_suite(r, pg):
         r.check(r.ev("!!document.querySelector('#sntres .res.good')"), 'sentences: the right order was not accepted')
         r.key('Enter', 150)
     r.check(r.ev("sb.right")==3, f'sentences: expected 3 right, got {r.ev("sb.right")}')
+    # Colouring: paint the right thing in the right colour, 4 times
+    r.ev("S.setup.clr={t:'medium',n:4};inProg=null")
+    r.tab('clr')
+    pg.click('#sgo'); pg.wait_for_timeout(300)
+    for _ in range(4):
+        r.ev("(()=>{document.querySelector(`.clrpot[data-k='${cv.cur.k}']`).click();document.querySelector(`.clrsc .it[data-j='${cv.cur.j}']`).dispatchEvent(new MouseEvent('click',{bubbles:true}))})()")
+        pg.wait_for_timeout(1000)
+    r.check(r.ev("cv.free && cv.right===4"), f'colouring: expected 4 of 4 and free colouring, got {r.ev("[cv.right,cv.free]")}')
     r.ev("S.petTest=false;tabs();start()")
 
 
