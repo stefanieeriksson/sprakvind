@@ -1,4 +1,7 @@
 // games/run.js: Run: an 8-bit side-scroller with lives, combos and power-ups; one best and high-score table for every length; Survival plays until the lives run out.
+// Dec 2026: a random power-up every 5 right in a row (shield, double points for 5 questions, extra life), a new
+// world every 10 questions (RWORLDS: its own sky, skyline and ground; the best run remembers the furthest world),
+// and an optional ghost runner (Advanced options, off by default) that runs at the pace of your best run.
 
 // Run: level select in an arcade cabinet
 SUI.run = (cfg, D) => {
@@ -43,7 +46,7 @@ SUI.run = (cfg, D) => {
       ? `<span class="trk inf" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i % 2 ? 'mb' : 'on'}"></i>`).join('')}</span>`
       : `<span class="trk" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < (v || 7) ? 'on' : v ? '' : 'mb'}"></i>`).join('')}</span>`;
   return {
-    html: `<div class="ah"><div><h3>Run</h3><p>Three lives, combos and a power-up every 4 right in a row. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
+    html: `<div class="ah"><div><h3>Run</h3><p>Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
  <h4 id="la">Choose a level</h4><div class="lvgrid" role="group" aria-labelledby="la" data-k="t">${tiles.join('')}</div>
  <h4 id="lb">Run length</h4><div class="steps" role="group" aria-labelledby="lb" data-k="n">${[
    [-1, 'Survival']
@@ -63,7 +66,7 @@ SUI.run = (cfg, D) => {
       $('#bl').textContent = cfg.t === '' ? 'Smart mix' : cfg.t === '*' ? 'Mystery' : tName(cfg.t);
       $('#bq').textContent = cfg.n < 0 ? '∞' : cfg.n || '7–20';
       $('#bbt').textContent = 'Best';
-      $('#bb').textContent = runHS().best;
+      $('#bb').textContent = runHS().best + (S.bests.allw ? ' · ' + RWORLDS[S.bests.allw - 1].n : '');
       // the start bar: how long (about 12–18 seconds a question), Study Hall style
       const n = cfg.n;
       $('#dsum').textContent =
@@ -232,7 +235,7 @@ const SPR = {
   star: pxArt(['..Y..', '.YYY.', 'YYYYY', '.YYY.', '..Y..']),
   head: pxArt(['..RRRR..', '.RRRRRRR', '.SSSSES.', '.SSSSSS.', '..SSSS..'])
 };
-const GND = pxArt([
+const GNDROWS = [
   'HHHHHHHHHHHHHHHH',
   'hHhhhhHhhhhhHhhh',
   'DDDDDDDDDDDDDDDD',
@@ -241,7 +244,9 @@ const GND = pxArt([
   'DDDDDDDDDDDDDdDD',
   'DdDDDDDDDdDDDDDD',
   'DDDDDDDDDDDDDDDD'
-]);
+];
+const GND = pxArt(GNDROWS);
+GND.rows = GNDROWS;
 const HEADURI = pxUri(SPR.head);
 // a dusk skyline per language: whitewash and terracotta, half-timbering, falu-red houses
 const SKY = {
@@ -310,6 +315,86 @@ const SPD = {
   h: 40
 };
 const WORLD = { es: 'MUNDO', de: 'WELT', sv: 'VÄRLD', en: 'WORLD' };
+// ---------- the worlds: a new one every 10 questions (the last one, space, goes on for ever) ----------
+const pxTree = (r, x, h, c1, c2, trunk) => {
+  // a round tree: a trunk and a blob of leaves
+  r.push(`<rect x="${x + 2}" y="${30 - h}" width="2" height="${h}" fill="${trunk}"/>`);
+  r.push(`<rect x="${x + 1}" y="${30 - h - 6}" width="4" height="1" fill="${c1}"/>`);
+  r.push(`<rect x="${x}" y="${30 - h - 5}" width="6" height="3" fill="${c1}"/>`);
+  r.push(`<rect x="${x}" y="${30 - h - 2}" width="6" height="2" fill="${c2}"/>`);
+};
+function farTile(w) {
+  const r = [],
+    R = (x, y, ww, hh, c) => r.push(`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${c}"/>`);
+  if (w === 'park') {
+    [
+      [2, 8],
+      [14, 12],
+      [26, 7],
+      [40, 10],
+      [54, 13],
+      [64, 6]
+    ].forEach(([x, h], i) => pxTree(r, x, h, i % 2 ? '#008751' : '#00b543', '#006b3f', '#7E2553'));
+    R(0, 28, 72, 2, '#008751');
+  } else if (w === 'beach') {
+    R(0, 18, 72, 12, '#29ADFF');
+    R(0, 18, 72, 1, '#FFF1E8');
+    for (let x = 3; x < 72; x += 11) R(x, 23 + (x % 3), 4, 1, '#c2f0ff');
+    [8, 44].forEach(x => {
+      for (let y = 8; y < 30; y++) R(x + Math.floor((30 - y) / 8), y, 2, 1, '#AB5236');
+      R(x - 4, 7, 11, 1, '#00b543');
+      R(x - 6, 8, 4, 1, '#008751');
+      R(x + 5, 8, 4, 1, '#008751');
+      R(x - 2, 6, 6, 1, '#008751');
+    });
+  } else if (w === 'forest') {
+    [0, 9, 17, 27, 36, 45, 55, 63].forEach((x, i) => {
+      const h = 14 + ((i * 5) % 9);
+      for (let k = 0; k < h; k++) {
+        const ww = Math.max(1, Math.floor((k / h) * 8));
+        R(x + 4 - Math.floor(ww / 2), 30 - h + k, ww, 1, i % 2 ? '#0f5132' : '#147a46');
+      }
+    });
+  } else if (w === 'snow') {
+    [
+      [0, 24],
+      [20, 30],
+      [44, 26],
+      [62, 18]
+    ].forEach(([x, h]) => {
+      for (let k = 0; k < h; k++) {
+        const ww = 2 + Math.floor((k / h) * 26);
+        R(x + 13 - Math.floor(ww / 2), 30 - h + k, ww, 1, k < h * 0.3 ? '#FFF1E8' : '#83769C');
+      }
+    });
+  } else if (w === 'space') {
+    R(6, 6, 10, 10, '#FF77A8');
+    R(4, 10, 14, 2, '#FFCCAA');
+    R(48, 14, 6, 6, '#29ADFF');
+    R(49, 15, 2, 2, '#c2f0ff');
+    R(30, 3, 2, 2, '#FFEC27');
+    R(64, 8, 1, 1, '#FFF1E8');
+    R(24, 22, 1, 1, '#FFF1E8');
+  }
+  return { svg: r.join(''), w: 72, h: 30 };
+}
+const gndOf = (top, top2, soil, soil2) =>
+  pxArt(GND.rows)
+    .svg.replace(/#00E436/g, top)
+    .replace(/#008751/g, top2)
+    .replace(/#AB5236/g, soil)
+    .replace(/#7E2553/g, soil2);
+// id, name, far skyline (null: the language's own town), ground colours, stars
+const RWORLDS = [
+  { id: 'park', n: 'Park' },
+  { id: 'beach', n: 'Beach', g: ['#FFEC27', '#e8c95a', '#f2d49b', '#d9b36f'] },
+  { id: 'town', n: 'Town', town: 1, stars: 1 },
+  { id: 'forest', n: 'Forest', g: ['#147a46', '#0f5132', '#6b4226', '#4a2d1a'] },
+  { id: 'snow', n: 'Snow', g: ['#FFF1E8', '#c2d7ee', '#9fb4cc', '#83769C'] },
+  { id: 'night', n: 'Night city', town: 1, stars: 1, g: ['#5F574F', '#3d3a45', '#2b2533', '#1d1a24'] },
+  { id: 'space', n: 'Space', stars: 1, g: ['#C2C3C7', '#83769C', '#5F574F', '#3d3a45'] }
+];
+const rWorld = i => Math.min(RWORLDS.length - 1, Math.floor(i / 10));
 const STARS =
   '18px 10px,74px 26px,131px 6px,190px 34px,246px 14px,302px 4px,357px 28px,412px 12px,470px 30px,523px 8px,588px 22px,640px 6px,701px 32px,757px 14px,812px 4px,870px 24px';
 const lifeHTML = l =>
@@ -326,29 +411,55 @@ const pxTrack = () => {
 function hudHTML() {
   const s = run.s,
     m = Math.max(1, Math.min(run.combo, 5)),
-    sh = run.shield ? '<span class="hchip">2nd chance ready</span>' : '';
+    sh =
+      (run.shield ? '<span class="hchip">Shield on</span>' : '') +
+      (run.dbl ? `<span class="hchip dbl">×2 points · ${run.dbl} left</span>` : '') +
+      (run.ghost ? ghostChip() : '');
   const hi = s.t || s.shift ? null : Math.max(runHS().best, run.score),
     p5 = n => String(n).padStart(5, '0'),
     w = WORLD[LANG.code] || 'WORLD';
   return (
     lifeHTML(run.lives) +
-    `<span class="hv hw">${esc(w)} <b>1-${Math.min(s.i + 1, s.n)}</b></span><span class="hv">SCORE <b>${p5(run.score)}</b></span><span class="hv">COMBO <b>×${m}</b></span>${hi != null ? `<span class="hv hi">HI <b>${p5(hi)}</b></span>` : ''}` +
+    `<span class="hv hw">${esc(w)} <b>${rWorld(s.i) + 1}-${(s.i % 10) + 1}</b></span><span class="hv">SCORE <b>${p5(run.score)}</b></span><span class="hv">COMBO <b>×${m}</b></span>${hi != null ? `<span class="hv hi">HI <b>${p5(hi)}</b></span>` : ''}` +
     sh
   );
 }
 function sceneHTML() {
-  const f = ['a', 'b', 'i', 'j', 'h'];
-  return `<div class="scene" id="scene" role="img" aria-label="Your runner faces the next crate. Answer right to jump it."><i class="stars" style="box-shadow:${STARS.split(
-    ','
-  )
-    .map(s => s + ' #FFF1E8')
-    .join(',')}"></i>
- <i class="far" style="background-image:${esc(pxUri(skyTile(LANG.code), 2))}"></i><i class="gnd" style="background-image:${esc(pxUri(GND))}"></i><i class="spd" style="background-image:${esc(pxUri(SPD, 1))}"></i>
+  const f = ['a', 'b', 'i', 'j', 'h'],
+    i = run ? run.s.i : 0,
+    wi = rWorld(i),
+    W = RWORLDS[wi],
+    far = W.town ? skyTile(LANG.code) : farTile(W.id),
+    gnd = W.g ? { svg: gndOf(...W.g), w: GND.w, h: GND.h } : GND,
+    // a sign as you enter a world (and at the start)
+    sign =
+      i % 10 === 0 && i < RWORLDS.length * 10
+        ? `<i class="wsign"><b>${esc(WORLD[LANG.code] || 'WORLD')} ${wi + 1}</b>${esc(W.n)}</i>`
+        : '';
+  return `<div class="scene" id="scene" data-w="${W.id}" role="img" aria-label="${esc(W.n)}. Your runner faces the next crate. Answer right to jump it.">${
+    W.stars
+      ? `<i class="stars" style="box-shadow:${STARS.split(',')
+          .map(s => s + ' #FFF1E8')
+          .join(',')}"></i>`
+      : ''
+  }
+ <i class="far" style="background-image:${esc(pxUri(far, 2))}"></i><i class="gnd" style="background-image:${esc(pxUri(gnd))}"></i>${run && run.ghost ? `<i class="gh" id="sgh">${pxSvg(SPR.a)}</i>` : ''}${sign}<i class="spd" style="background-image:${esc(pxUri(SPD, 1))}"></i>
  <i class="ob" id="sob">${pxSvg(SPR.crate)}</i><i class="cn" id="scn">${pxSvg(SPR.coin)}</i><i class="gm" id="sgm">${pxSvg(SPR.gem)}</i><i class="fl" id="sfl"></i>
  <i class="pl" id="spl" data-f="i">${f.map(k => pxSvg(SPR[k], 'pf-' + k)).join('')}<i class="ring"></i><i class="dz">${pxSvg(SPR.star, '', 2)}${pxSvg(SPR.star, '', 2)}</i></i><i class="scan"></i></div>`;
 }
 const panelHTML = () =>
   `<div class="rtrack rt-arc" id="rtrack"><div class="rhud" id="hud">${hudHTML()}</div>${sceneHTML()}<div class="rfoot">${pxTrack()}</div></div>`;
+// the ghost: your best run's score after each question (S.bests.allg), shown as a see-through runner ahead or behind
+const ghostAt = () => {
+  const g = run.gtl,
+    i = run.s.i;
+  return i === 0 ? 0 : g[Math.min(i, g.length) - 1];
+};
+function ghostChip() {
+  const d = ghostAt() - run.score,
+    past = run.s.i > run.gtl.length;
+  return `<span class="hchip gch">${past ? 'Ghost finished' : d > 0 ? `Ghost +${d}` : d < 0 ? `You +${-d}` : 'Ghost level'}</span>`;
+}
 function runPanel() {
   const h = $('#hud');
   if (h) h.innerHTML = hudHTML();
@@ -428,6 +539,12 @@ function scDraw() {
   pl.classList.toggle('dazed', !!sc.dz);
   pl.classList.toggle('down', !!sc.down);
   pl.classList.toggle('sh', !!run.shield);
+  const gh = $('#sgh');
+  if (gh) {
+    const d = run.s.i > run.gtl.length ? -999 : ghostAt() - run.score;
+    gh.hidden = d === -999;
+    gh.style.transform = `translateX(${q3(PL + Math.max(-60, Math.min(150, d * 1.2)))}px)`;
+  }
 }
 function scFloat(txt, gem) {
   const fl = $('#sfl'),
@@ -527,7 +644,20 @@ function scWrong(shield, dead, then) {
 }
 let run = null;
 function runGo(s) {
-  run = { s, lives: 3, score: 0, combo: 0, pow: [], shield: false, over: false, hist: [] };
+  const gtl = Array.isArray(S.bests.allg) ? S.bests.allg : [];
+  run = {
+    s,
+    lives: 3,
+    score: 0,
+    combo: 0,
+    shield: false,
+    dbl: 0, // double points: questions left
+    over: false,
+    hist: [],
+    tl: [], // the score after each question (the ghost of a new best)
+    gtl,
+    ghost: !s.replay && hideOf('run', 'ghost') === 'on' && gtl.length > 0
+  };
   inProg = 'run';
   look('run-arc');
   runNext();
@@ -536,31 +666,31 @@ function runNext() {
   const st = $('#stage'),
     s = run.s;
   topUp(s);
-  run.pow = run.pow.filter(Boolean);
   const more = s.i < s.n && !run.over;
   look('run-arc');
   if (!more || run.lives <= 0) return runEnd();
   const base = s.q[s.i],
     c = ask(base, s.dirs && s.dirs[s.i]);
-  st.innerHTML =
-    progHTML(s, s.replay ? RPLAB : setLabel(s)) +
-    panelHTML() +
-    head(c) +
-    `<div class="btns" id="pw">${run.pow.map((p, i) => `<button data-p="${i}">${{ hint: 'Hint: remove 2', shield: 'Second chance', skip: 'Skip' }[p]}</button>`).join('')}</div>`;
+  st.innerHTML = progHTML(s, s.replay ? RPLAB : setLabel(s)) + panelHTML() + head(c);
   scEnter();
   options(c, ok => {
     let gain = 0,
       shieldUsed = false,
-      gotPow = false;
+      gotPow = '';
+    const dbl = run.dbl > 0;
+    if (run.dbl) run.dbl--;
     if (ok) {
       run.combo++;
-      gain = 10 * Math.min(run.combo, 5);
+      gain = 10 * Math.min(run.combo, 5) * (dbl ? 2 : 1);
       run.score += gain;
-      if (!s.replay && run.combo % 4 === 0) {
-        const p = ['hint', 'shield', 'skip'][Math.floor(Math.random() * 3)];
-        run.pow.push(p);
-        gotPow = true;
-        toast('Power-up: ' + { hint: 'hint', shield: 'second chance', skip: 'skip' }[p]);
+      // every 5 right in a row: a random power-up (an extra life only when one is missing)
+      if (!s.replay && run.combo % 5 === 0) {
+        const can = ['double'].concat(run.shield ? [] : ['shield'], run.lives < 3 ? ['life'] : []),
+          p = can[Math.floor(Math.random() * can.length)];
+        if (p === 'shield') run.shield = true;
+        else if (p === 'double') run.dbl = 5;
+        else run.lives++;
+        gotPow = { shield: 'SHIELD', double: '2X POINTS', life: '1UP' }[p];
       }
     } else {
       run.combo = 0;
@@ -571,6 +701,7 @@ function runNext() {
       } else run.lives = Math.max(0, run.lives - 1);
     }
     run.hist[s.i] = ok ? 1 : 0;
+    if (!s.replay) run.tl[s.i] = run.score;
     if (s.replay) {
       beep(ok);
       s.rr.push({ c: base, ok });
@@ -580,7 +711,7 @@ function runNext() {
     fbHold(); // the result and Next show once the runner has landed
     // phones: a short extra pause after the runner lands, so Next doesn't pop up over him
     const rel = () => setTimeout(fbRelease, PHONE.matches ? 450 : 0);
-    if (ok) scRight(gain, gotPow, rel);
+    if (ok) scRight(gotPow ? gain + ' ' + gotPow : gain, !!gotPow, rel);
     else scWrong(shieldUsed, run.lives <= 0, rel);
     {
       const px = $('#rtrack .pxt');
@@ -591,7 +722,7 @@ function runNext() {
         ok ? 'good' : 'bad',
         ok
           ? `Correct · +${gain} pts${s.replay ? ' (practice)' : ''}`
-          : `Not quite · ${s.replay ? 'practice, no life lost' : shieldUsed ? 'second chance used' : run.lives <= 0 ? 'out of lives' : '−1 life'}`,
+          : `Not quite · ${s.replay ? 'practice, no life lost' : shieldUsed ? 'the shield saved a life' : run.lives <= 0 ? 'out of lives' : '−1 life'}`,
         ok ? exp2(c) : theAns(c),
         s.replay ? 'Replay' : ''
       ),
@@ -603,37 +734,9 @@ function runNext() {
       runNext();
     };
   });
-  $('#pw').onclick = e => {
-    const b = e.target.closest('button[data-p]');
-    if (!b || b.disabled) return;
-    const i = b.dataset.p;
-    const o = st.querySelector('.opts');
-    if (o && o.dataset.done) return;
-    const p = run.pow[+i];
-    run.pow[+i] = null;
-    if (p === 'skip') {
-      run.hist[s.i] = 2;
-      s.i++;
-      runNext();
-      return;
-    }
-    if (p === 'shield') {
-      run.shield = true;
-      runPanel();
-      b.disabled = true;
-      return;
-    }
-    if (p === 'hint') {
-      const wrong = [...st.querySelectorAll('.opts button')].filter(
-        x => x.dataset.a !== mcA(c) && !x.disabled
-      );
-      wrong.slice(0, Math.min(2, wrong.length - 1)).forEach(ruleOut);
-      b.disabled = true;
-    }
-  };
   actRow();
   fbSlot(
-    res('bad', 'Not quite · second chance used', theAns(c), s.replay ? 'Replay' : ''),
+    res('bad', 'Not quite · the shield saved a life', theAns(c), s.replay ? 'Replay' : ''),
     '',
     RLGHOST + B('x', 'Next', 1)
   );
@@ -651,10 +754,12 @@ function runEnd() {
   const H = runHS();
   let rec = false,
     hsi = -1; // every run counts, whatever packs it used
+  const wr = rWorld(Math.max(0, s.ans - 1)) + 1; // the furthest world reached
   if (run.score > H.best) {
     S.bests.all = run.score;
+    S.bests.allw = wr;
+    S.bests.allg = run.tl.slice(0, 400);
     rec = true;
-    toast('New best run!');
   }
   if (run.score > 0) {
     const L = H.list.slice(),
@@ -674,7 +779,7 @@ function runEnd() {
     p5 = n => String(n).padStart(5, '0');
   st.innerHTML =
     `<div class="rend rend-arc${done ? '' : ' over'}"><div class="rsp" aria-hidden="true">${done ? pxSvg(SPR.j, '', 4) + pxSvg(SPR.coin, '', 3) : pxSvg(SPR.h, '', 4) + pxSvg(SPR.crate, '', 3)}</div><div class="reh"><h3>${done ? 'Stage clear' : 'Game over'}</h3><span>${setLabel(s)}</span></div><div class="rbig"><b>${p5(run.score)}</b><span>${hsi === 0 && run.score > 0 ? 'New high score!' : 'Final score'}</span></div>` +
-    (s.endless ? `<p class="rnote">You lasted ${pl(s.ans, 'question')}.</p>` : '') +
+    `<p class="rnote">${s.endless ? `You lasted ${pl(s.ans, 'question')} and reached` : 'You reached'} world ${wr}: ${esc(RWORLDS[wr - 1].n)}.</p>` +
     `<h4>High scores</h4><ol class="hst">${L.map((e, i) => `<li class="${i === hsi ? 'me' : ''}"><span>${i + 1}</span><b>${p5(e.p)}</b><em>${i === hsi ? 'You, just now' : esc(e.d)}</em></li>`).join('') || '<li class="none">No scores yet</li>'}</ol>` +
     stats +
     best +

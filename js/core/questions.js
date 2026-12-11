@@ -64,7 +64,7 @@ function pool(c, dir) {
 const HIDEDEF = {
   cards: { word: 'on' },
   bet: { word: 'on' },
-  run: { word: 'on' },
+  run: { word: 'on', ghost: 'off' },
   mkt: { labels: 'off', order: 'on', more: 'off', hard: 'off' }, // shelf labels: off for new players (Dec 2026)
   pet: { word: 'on', btn: 'words' },
   wit: { word: 'on' }

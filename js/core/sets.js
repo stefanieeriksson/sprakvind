@@ -436,7 +436,19 @@ const hideCtl = m =>
               ['off', 'Off (listen only)']
             ],
             'Show the word'
-          )}<p class="hh">Listen only: the word is read aloud and shows after you answer. English questions are not affected.</p></div>`;
+          )}${
+            m === 'run'
+              ? segH(
+                  m,
+                  'ghost',
+                  [
+                    ['off', 'Off'],
+                    ['on', 'On']
+                  ],
+                  'Ghost runner'
+                )
+              : ''
+          }<p class="hh">Listen only: the word is read aloud and shows after you answer. English questions are not affected.${m === 'run' ? ' Ghost runner: a see-through runner at the pace of your best run.' : ''}</p></div>`;
 // each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js),
 // SUI.cards (study-hall.js), SUI.mkt (market.js), SUI.pet (pet.js), SUI.wit (witness.js)
 const SUI = {};
