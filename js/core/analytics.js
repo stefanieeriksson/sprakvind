@@ -4,7 +4,13 @@
 // dataLayer, {event: name, ...params}; which of them reach GA4 is set up in GTM (docs/analytics.md has the
 // event list and the GTM steps). No personal data: no names, no typed answers, no ids.
 // To add a host (e.g. a custom domain), add it to ANALYTICS_HOSTS here AND in index.html.
-const ANALYTICS_HOSTS = ['sprakvind.netlify.app'];
+const ANALYTICS_HOSTS = [
+  'sprakvind.netlify.app',
+  'sprakvind.app',
+  'www.sprakvind.app',
+  'sprakvind.tech',
+  'www.sprakvind.tech'
+];
 const analyticsOn = () => ANALYTICS_HOSTS.includes(location.hostname);
 // Every parameter any event uses. Each push sets all of them (unused ones to undefined), because GTM keeps
 // dataLayer values between pushes: without this, an event would inherit e.g. the difficulty of an earlier one.
