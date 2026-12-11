@@ -138,6 +138,7 @@ function practise(oid) {
 }
 function start() {
   rPrev = null;
+  dPrev = null;
   RL = null;
   if (parked && !inProg) parked = null;
   stageEl.style.minHeight = '';

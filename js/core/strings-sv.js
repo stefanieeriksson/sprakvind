@@ -618,6 +618,9 @@ window.SV_STRINGS = {
   '* colour': 'Färg: *',
   'Whole looks': 'Hela stilar',
   'Preview mode': 'Förhandsvisning',
+  'Try things on for free before you buy.': 'Prova saker gratis innan du köper.',
+  'Previewing: try anything on for free. Nothing is bought or saved. Turn it off to snap back.':
+    'Förhandsvisning: prova vad du vill gratis. Inget köps eller sparas. Stäng av för att gå tillbaka.',
   'Test mode is on: every item is free to try.': 'Testläget är på: alla saker är gratis att prova.',
   'Just for looks, named in *. Buy an item once (*–* chips), then put it on or take it off freely. You have *.':
     'Bara för utseendets skull, på *. Köp en sak en gång (*–* marker), sätt sedan på eller ta av den när du vill. Du har *.',

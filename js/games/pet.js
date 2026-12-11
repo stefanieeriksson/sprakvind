@@ -579,6 +579,8 @@ const rHex = (part, id) => {
 const rOwns = (part, id) => !id || !!S.petTest || !!roomS().own[part + ':' + id];
 const petOwns = k => !!S.petTest || !!wardrobe()[k];
 let rPrev = null; // preview: try any colour for free; nothing is bought or saved
+let dPrev = null; // the same for clothes (Dress up): what the pet wears while previewing
+const dressView = p => (dPrev ? Object.assign({}, p, { wear: dPrev }) : p);
 function roomStyle() {
   const r = roomS(),
     pk = rPrev || r.pick;
@@ -730,28 +732,46 @@ function decoBind(redraw) {
 const PNONE =
   '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M7 17 17 7"/></svg>';
 function dressHTML(p, inShell) {
-  const prs = Object.values(PITEMS).map(it => it.p);
+  const w = dPrev || p.wear,
+    prs = Object.values(PITEMS).map(it => it.p);
   const rows = PSLOTS.map(([sl, lab]) => {
     const its = Object.keys(PITEMS).filter(k => PITEMS[k].slot === sl);
     const tiles = its
       .map(k => {
         const own = petOwns(k),
           pr = PITEMS[k].p;
-        return `<button type="button" data-pi="${k}" class="pdt${own ? '' : ' lk'}" aria-pressed="${p.wear[sl] === k}" aria-label="${esc(pitemName(k))} (${esc(pitemMean(k))})${own ? '' : `: locked, ${pr} chips`}"><span class="rc" style="--c:${PBG[k] || '#7A4E2D'}">${pglyph(k, 26)}</span>${own ? '' : `<span class="rlk">${LOCKI}${pr}</span>`}<small lang="${LANG.code}">${esc(pitemName(k))}</small></button>`;
+        return `<button type="button" data-pi="${k}" class="pdt${own ? '' : ' lk'}" aria-pressed="${w[sl] === k}" aria-label="${esc(pitemName(k))} (${esc(pitemMean(k))})${own ? '' : `: locked, ${pr} chips`}"><span class="rc" style="--c:${PBG[k] || '#7A4E2D'}">${pglyph(k, 26)}</span>${own ? '' : `<span class="rlk">${LOCKI}${pr}</span>`}<small lang="${LANG.code}">${esc(pitemName(k))}</small></button>`;
       })
       .join('');
-    return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="rsw pdsw" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" class="pdt" aria-pressed="${!p.wear[sl]}" aria-label="Nothing"><span class="rc pdx">${PNONE}</span><small>Nothing</small></button>${tiles}</span></div>`;
+    return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="rsw pdsw" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" class="pdt" aria-pressed="${!w[sl]}" aria-label="Nothing"><span class="rc pdx">${PNONE}</span><small>Nothing</small></button>${tiles}</span></div>`;
   }).join('');
-  return `<div class="pdin"><p class="rnote">${S.petTest ? 'Test mode is on: every item is free to try.' : `Just for looks, named in ${esc(LANG.name)}. Buy an item once (${Math.min(...prs)}–${Math.max(...prs)} chips), then put it on or take it off freely. You have ${S.chips}.`}</p>${rows}</div>`;
+  return `<div class="pdin"><p class="rnote">${S.petTest ? 'Test mode is on: every item is free to try.' : `Just for looks, named in ${esc(LANG.name)}. Buy an item once (${Math.min(...prs)}–${Math.max(...prs)} chips), then put it on or take it off freely. You have ${S.chips}.`}</p>
+ <div class="rprev${dPrev ? ' on' : ''}"><button type="button" data-dpv role="switch" aria-checked="${!!dPrev}"><span class="sw" aria-hidden="true"></span>Preview mode</button><span>${dPrev ? 'Previewing: try anything on for free. Nothing is bought or saved. Turn it off to snap back.' : 'Try things on for free before you buy.'}</span></div>${rows}</div>`;
 }
 function dressBind(p, inShell, redraw) {
   const box = $('#stage .pdress .pdin');
   if (!box || !box.querySelector('[data-ps]')) return;
+  const again = () => {
+    box.outerHTML = dressHTML(p, inShell);
+    dressBind(p, inShell, redraw);
+    redraw();
+  };
   box.onclick = e => {
+    if (e.target.closest('[data-dpv]')) {
+      dPrev = dPrev ? null : Object.assign({}, p.wear);
+      again();
+      return;
+    }
     const b = e.target.closest('[data-pi]');
     if (!b) return;
     const sl = b.closest('[data-ps]').dataset.ps,
       k = b.dataset.pi;
+    if (dPrev) {
+      if (k) dPrev[sl] = k;
+      else delete dPrev[sl];
+      again();
+      return;
+    }
     if (k && !petOwns(k)) {
       const pr = PITEMS[k].p;
       if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that`);
@@ -766,9 +786,7 @@ function dressBind(p, inShell, redraw) {
     else delete p.wear[sl];
     track('pet_item_equipped', { item: sl + ':' + (k || 'none'), item_type: 'pet_item' });
     save();
-    box.outerHTML = dressHTML(p, inShell);
-    dressBind(p, inShell, redraw);
-    redraw();
+    again();
   };
 }
 // the pet's room: a soft corner with a window, a bed and a bowl
@@ -859,7 +877,7 @@ SUI.pet = cfg => {
   const dress = dressHTML(p, inShell);
   return {
     html: `<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he ? 'he' : 'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
- <div class="pset">${roomHTML(p, mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
+ <div class="pset">${roomHTML(dressView(p), mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
  <div class="pform"><p class="pmsg">${st[1] === 'egg' ? `${esc(petName())} is still an egg. It hatches on your visit today.` : mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
  ${S.petTest ? '<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>' : ''}
  <details class="pdress"${own.length ? ' open' : ''}><summary>Dress up</summary>${st[1] === 'egg' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up once hatched.</p></div>` : dress}</details>
@@ -893,7 +911,14 @@ SUI.pet = cfg => {
     bind: () => {
       const redraw = () => {
         const r = $('#stage .proom');
-        if (r) r.outerHTML = roomHTML(petState(), petMood(p) === 'sulk' ? 'sulk' : 'happy', '', '', true);
+        if (r)
+          r.outerHTML = roomHTML(
+            dressView(petState()),
+            petMood(p) === 'sulk' ? 'sulk' : 'happy',
+            '',
+            '',
+            true
+          );
       };
       dressBind(p, inShell, redraw);
       document.querySelectorAll('[data-pcol]').forEach(
