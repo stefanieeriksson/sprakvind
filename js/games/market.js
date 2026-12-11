@@ -477,13 +477,10 @@ function mktNext() {
     if (!li) return;
     const t = s.tray.find(x => x.c.id === li.dataset.id);
     if (!t) return;
-    const dq = e.target.closest('[data-dq]'),
-      cb = e.target.closest('[data-col]'),
+    const cb = e.target.closest('[data-col]'),
       zb = e.target.closest('[data-sz]'),
       x = e.target.closest('.tlx');
-    if (dq) {
-      t.q = Math.max(1, Math.min(6, t.q + +dq.dataset.dq));
-    } else if (cb) {
+    if (cb) {
       t.col = t.col === cb.dataset.col ? null : cb.dataset.col;
     } else if (zb) {
       t.size = t.size === zb.dataset.sz ? null : zb.dataset.sz;
@@ -498,6 +495,11 @@ function mktNext() {
     drawTray();
   };
   $('#serve').onclick = () => mkServe(false);
+  // phones: tapping the customer serves (the Serve button stays too); tapping the speech bubble says the order again
+  const av = st.querySelector('.mkcust .mkav'),
+    bq = st.querySelector('.mkbq');
+  if (av) av.onclick = () => PHONE.matches && s.open && mkServe(false);
+  if (bq) bq.onclick = e => !e.target.closest('button') && say(txt);
   drawTray();
   mkBar();
   if (autoSay !== 'none' || ordEar)
@@ -515,12 +517,12 @@ function drawTray() {
         .map(
           t =>
             `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${t.c.e}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
-            `<span class="qty" role="group" aria-label="How many"><button data-dq="-1" aria-label="One fewer"${t.q <= 1 ? ' disabled' : ''}>−</button><b>${t.q}</b><button data-dq="1" aria-label="One more"${t.q >= 6 ? ' disabled' : ''}>+</button></span>` +
+            `<span class="qty" aria-label="How many: ${t.q}"><b>${t.q}</b></span>` +
             `<span class="sw" role="group" aria-label="Size and colour">${s.sh.sz ? `<span class="szg" role="group" aria-label="Size">${['big', 'small'].map(k => `<button class="szb" data-sz="${k}" aria-pressed="${t.size === k}">${k === 'big' ? 'Big' : 'Small'}</button>`).join('')}</span>` : ''}${t.c.col.map(k => `<button class="swb" data-col="${k}" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-pressed="${t.col === k}" aria-label="${esc((COLS[k] || {}).en || k)}" title="${esc((COLS[k] || {}).en || k)}"></button>`).join('')}</span>` +
             `<button class="tlx" aria-label="Take it off the counter">×</button></li>`
         )
         .join('')
-    : `<li class="tempty">Click things on the shelf to put them here. Click again for more of the same.${shopItems(s.shop).some(c => c.col.length) ? ` Pick ${s.sh.sz ? 'a size and ' : ''}a colour if they asked for one.` : ''}</li>`;
+    : '';
 }
 function mkBar() {
   const s = sv,
@@ -633,10 +635,24 @@ function mkServe(timeout) {
     B('nx', nxLabel(s), 1)
   );
   mkNxUp();
+  mkCover();
   $('#nx').onclick = () => {
     s.i++;
     mktNext();
   };
+}
+// tablets and phones: the answer covers the shelf (the counter stays in view, so you see what you served);
+// on phones "Next customer" goes just above it (not inside), so there is little to scroll
+function mkCover() {
+  const st = $('#stage'),
+    fb = st && st.querySelector('.fb'),
+    sh = st && st.querySelector('.mkshelf');
+  if (!fb || !sh || !matchMedia('(max-width: 1000px), (pointer: coarse)').matches) return;
+  fb.classList.add('mkcover');
+  sh.appendChild(fb);
+  const act = st.querySelector('.act'),
+    work = st.querySelector('.mkwork');
+  if (PHONE.matches && act && work) work.before(act);
 }
 // laptops and tablets: "Serve" (while serving) and then "Next customer" / "End shift" sit in the same spot, in the
 // customer's speech bubble at the right end of the patience bar. A hidden placeholder (the widest label) keeps the
@@ -648,6 +664,8 @@ function mkNxUp(id = 'nx') {
   slot.querySelectorAll('button').forEach(x => x !== b && x.remove());
   slot.appendChild(b);
   slot.classList.add('on');
+  const act = $('#stage .act');
+  if (act) act.hidden = true; // nothing left in it: no gap between the counter and the answer
 }
 // the last customer's button ends the shift
 const nxLabel = s => (s && s.i + 1 >= s.n ? 'End shift' : 'Next customer');
