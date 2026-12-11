@@ -298,7 +298,7 @@ def testmode_suite(r, pg):
     """Games behind Test mode (Settings): their tabs show only with it on; each plays a round."""
     r.ev("setLang('es')"); pg.wait_for_timeout(300)
     r.ev("S.petTest=false;tabs()")
-    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"trn\"]')"), 'test mode: the Trains tab shows with Test mode off')
+    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"drop\"]')"), 'test mode: the Letter drop tab shows with Test mode off')
     r.ev("S.petTest=true;tabs()")
     r.tab('trn')
     pg.click('#sgo'); pg.wait_for_timeout(300)

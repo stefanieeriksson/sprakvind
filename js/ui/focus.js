@@ -1,6 +1,6 @@
 // ui/focus.js: Focus mode (always on): during a round of Study Hall, Run, The Casino, El Mercado, Pocket pet or The witness, no side pane and a header with only "Språkvind" and Settings.
 // On while a round is in progress (after Start); off on set-up and end screens, in the Garden and the Kiosk. Clicking "Språkvind" then asks "Leave this…?" and goes back to that game's set-up screen.
-const FOCM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'snk', 'drop'];
+const FOCM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'drop'];
 let focOn = false;
 const focWanted = () => !!inProg && FOCM.includes(inProg) && mode === inProg;
 function focusSync() {

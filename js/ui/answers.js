@@ -110,7 +110,6 @@ const PAUSED = {
   pet: 'visit to your pet',
   wit: 'case',
   trn: 'train set',
-  snk: 'snake set',
   drop: 'puzzle'
 };
 // answer tiles: four equal tiles, each its own colour and shape; long answers shrink to fit, tiles never resize

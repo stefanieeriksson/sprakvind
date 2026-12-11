@@ -1,16 +1,15 @@
-// games/sentences.js: Trains ("trn") and Snake ("snk"), Test mode: put shuffled word tiles in order to rebuild an example sentence.
+// games/sentences.js: Trains ("trn"): put the word carriages in order to rebuild an example sentence; the engine pulls it away.
 //
-// One game in two looks being tried out: Trains (each word a carriage behind an engine that drives off when the
-// sentence is right) and Snake (each word a segment of a snake that grows). They share everything else, including
-// their options (S.hide.snt) and the start screen's choices (each game keeps its own set-up).
 // The sentences are the example sentences of the unlocked packs; with packs picked in the Library, only those packs'
 // sentences (each has at least one of their words). Sentences seen lately (S.sntr) come last, so they don't repeat.
-// The start screen picks their length (SNTLEN: 3–4, 4–6 or 5–9 words; Japanese, whose words are longer: 2–3, 3–4,
-// 4+). Tap a tile (or press its number: a tile keeps its number) to add it to your sentence, tap it there (or
-// Backspace) to send it back, then Check. The tiles have no capital at the start and no full stop; your sentence
-// shows them (a capital on the first word, the end mark after the last). Options: read the sentence aloud at the
-// start, show the translation at the start (otherwise after you answer). Only the original order counts.
+// The start screen (a station: the train coming in carries a real sentence) picks their length (SNTLEN: 3–4, 4–6 or
+// 5–9 words; Japanese, whose words are longer: 2–3, 3–4, 4+). Tap a crate (or press its number: a crate keeps its
+// number) to add it as a carriage, tap a carriage (or Backspace) to send it back, then Check. The crates have no
+// capital at the start and no full stop; the train shows them (a capital on the first word, the end mark after the
+// last). Options (S.hide.snt): read the sentence aloud at the start, show the translation at the start (otherwise
+// after you answer). Only the original order counts.
 // It doesn't change the words' progress (ordering a sentence isn't knowing its word); a chip for every 3 right.
+// (Dec 2026: a Snake look was tried next to this one and dropped.)
 const SNTSIZES = [
   [5, 'Small'],
   [10, 'Medium'],
@@ -23,8 +22,7 @@ const SNTLEN = {
   l: [5, 9, 'Long', '5–9 words']
 };
 const SNTLEN_JA = { s: [2, 3], m: [3, 4], l: [4, 9] };
-const SNTM = ['trn', 'snk'];
-const sntTheme = () => ((sb ? sb.m : mode) === 'snk' ? 'snake' : 'train');
+const SNTM = ['trn'];
 const sntToks = t =>
   String(t || '')
     .trim()
@@ -50,12 +48,28 @@ function sntPool(len) {
   const R = new Set(S.sntr || []);
   return out.filter(c => !R.has(c.x[0])).concat(out.filter(c => R.has(c.x[0])));
 }
-function sntSetup(cfg, m) {
-  const tr = m === 'trn',
-    pk = sntPicked();
+// the start screen's station: hills, the sun, a station, and the train coming in with a real sentence on board
+function sntHero(words) {
+  const W = (words.length ? words : ['·', '·', '·']).slice(0, 6),
+    ws = W.map(w => Math.max(64, w.length * 11 + 28)),
+    gap = 12,
+    front = 500,
+    total = ws.reduce((t, w) => t + w + gap, 0);
+  let x = front - total;
+  const cars = W.map((w, i) => {
+    const cw = ws[i],
+      g = `<g class="car"><rect x="${x}" y="150" width="${cw}" height="40" rx="6" fill="${['#ffd23f', '#8fd0ff', '#9be3a6', '#ffb3a6', '#d9b8ff', '#ffd9a0'][i % 6]}" stroke="#2b2233" stroke-width="3"/><text x="${x + cw / 2}" y="176" text-anchor="middle" lang="${LANG.code}">${esc(w)}</text><circle cx="${x + 16}" cy="194" r="8" fill="#3a3540" stroke="#8a8f98" stroke-width="3"/><circle cx="${x + cw - 16}" cy="194" r="8" fill="#3a3540" stroke="#8a8f98" stroke-width="3"/><path d="M${x + cw} 178h${gap}" stroke="#2b2233" stroke-width="3"/></g>`;
+    x += cw + gap;
+    return g;
+  }).join('');
+  return `<svg class="snhero" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="snsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs><rect width="800" height="230" fill="url(#snsky)"/><circle cx="690" cy="58" r="44" fill="#ffe7a3" opacity=".6"/><circle cx="690" cy="58" r="30" fill="#ffd166"/><g class="cloud" fill="#fff"><ellipse cx="120" cy="50" rx="44" ry="15"/><ellipse cx="150" cy="40" rx="28" ry="14"/></g><g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="420" cy="34" rx="36" ry="12"/><ellipse cx="444" cy="27" rx="22" ry="11"/></g><path d="M0 150c90-60 190-70 300-34s200 20 300-20 160-20 200 0v134H0z" fill="#b7e0a8"/><path d="M0 182c120-34 240-40 380-18s260 10 420-10v76H0z" fill="#8fcf86"/><g fill="#5fae5a" stroke="#3c7d3a" stroke-width="2"><circle cx="90" cy="150" r="16"/><circle cx="240" cy="142" r="12"/><circle cx="330" cy="152" r="14"/></g><g stroke="#2b2233" stroke-width="3" stroke-linejoin="round"><path d="M612 196V120h160v76z" fill="#fff4e0"/><path d="M600 122l92-36 92 36z" fill="#e5413b"/><rect x="636" y="140" width="30" height="30" rx="3" fill="#bfe6ff"/><rect x="718" y="140" width="30" height="56" rx="3" fill="#c98b5a"/><circle cx="692" cy="108" r="11" fill="#fff"/><path d="M692 101v7l5 3" fill="none" stroke-width="2.5"/></g><text class="snsign" x="692" y="134" text-anchor="middle">${esc(LANG.native || LANG.name)}</text><path d="M0 198h800" stroke="#9e9a92" stroke-width="10"/><path d="M0 214h800" stroke="#8a6b4a" stroke-width="4"/><path d="${Array.from({ length: 40 }, (_, i) => `M${i * 20 + 4} 218h10`).join('')}" stroke="#a5876a" stroke-width="6"/><g class="herotrain">${cars}<g transform="translate(${front} 132) scale(1.05)">${SNT_ENGINE_G}</g><g class="puffs" fill="#fff"><circle class="puff" cx="${front + 70}" cy="122" r="9"/><circle class="puff p2" cx="${front + 64}" cy="112" r="7"/><circle class="puff p3" cx="${front + 72}" cy="104" r="5"/></g></g></svg>`;
+}
+function sntSetup(cfg) {
+  const pk = sntPicked(),
+    sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<div class="snth ${tr ? 'sh-trn' : 'sh-snk'}"><div><h3>${tr ? 'Trains' : 'Snake'}</h3><p>${tr ? `Build the train: every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls it out of the station.` : `Feed the snake: every word makes it grow. Put the words in the right order to make a sentence in ${esc(LANG.name)}, and watch it wriggle.`} Hear the sentence, read the translation, then tap the words in order.</p><p class="snfrom">${pk.length ? `Sentences from your Library pick: ${esc(tName(pk.join('+')))}.` : 'Sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div>${tr ? SNT_BANNER_TRN : SNT_BANNER_SNK}</div>
- <h4 id="snl">How long?</h4><div class="seg" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
+    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
+ <h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
    .map(
@@ -63,11 +77,11 @@ function sntSetup(cfg, m) {
        `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
    )
    .join('')}</div>
- <h4 id="snz">How many sentences?</h4><div class="seg" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '5 to 15'} sentences"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
- ${hideCtl('snt')}<div class="gofoot"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
+ <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '5 to 15'} sentences"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
+ ${hideCtl('snt')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
-      $('#sgo').textContent = (tr ? 'All aboard' : 'Start') + (n ? ` · ${n} sentences` : '');
+      $('#sgo').textContent = 'All aboard' + (n ? ` · ${n} trains` : '');
       $('#dsum').textContent = n
         ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
         : `5 to 15 sentences, ${minsOf(5, 20)} to ${minsOf(15, 35)} minutes`;
@@ -75,28 +89,14 @@ function sntSetup(cfg, m) {
     }
   };
 }
-SUI.trn = cfg => sntSetup(cfg, 'trn');
-SUI.snk = cfg => sntSetup(cfg, 'snk');
-// two themes being tried out (Test mode; Settings in the game's options): a train whose carriages are the words,
-// pulled by an engine that drives off when the sentence is right, or a snake that grows a segment per word
+SUI.trn = cfg => sntSetup(cfg);
+// the engine at the front of the train (on the right): it moves along as the sentence grows
 const SNT_ENGINE_G =
   '<g stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"><path d="M14 46V14h22v32z" fill="#e5413b"/><path d="M10 12h30v6H10z" fill="#2b2233"/><rect x="19" y="20" width="12" height="10" rx="2" fill="#bfe6ff"/><path d="M36 46V26h38c6 0 8 4 8 8v12z" fill="#2f6fe0"/><path d="M62 26V14h8v12z" fill="#3a3540"/><path d="M82 46l8 8H76z" fill="#ffd23f"/><circle cx="80" cy="36" r="3" fill="#ffd23f"/></g><g class="smoke" fill="#e8e8ee"><circle cx="66" cy="8" r="5"/><circle cx="58" cy="4" r="4"/></g><g fill="#3a3540" stroke="#8a8f98" stroke-width="3"><circle cx="26" cy="50" r="7"/><circle cx="50" cy="50" r="6"/><circle cx="68" cy="50" r="6"/></g>';
 const SNT_ENGINE = `<svg class="sntfront" viewBox="0 0 92 60" aria-hidden="true">${SNT_ENGINE_G}</svg>`;
-const SNT_HEAD_G =
-  '<path class="tongue" d="M60 30h8l3-3M68 30l3 3" fill="none" stroke="#e5413b" stroke-width="2.5" stroke-linecap="round"/><path d="M2 14c10-6 28-10 44-6 10 3 16 10 16 18s-6 15-16 18c-16 4-34 0-44-6z" fill="#4fb35f" stroke="#1f6b33" stroke-width="2.5"/><circle cx="40" cy="18" r="6" fill="#fff" stroke="#1f6b33" stroke-width="2"/><circle cx="42" cy="18" r="3" fill="#2b2233"/><circle cx="53" cy="29" r="1.6" fill="#1f6b33"/><path d="M14 22c4 3 8 3 12 0M14 32c4 3 8 3 12 0" fill="none" stroke="#2f8a45" stroke-width="2"/>';
-const SNT_HEAD = `<svg class="sntfront" viewBox="0 0 70 52" aria-hidden="true">${SNT_HEAD_G}</svg>`;
-// the snake's tail: always there, so a new snake is a tail and a head
-const SNT_TAIL =
-  '<svg class="snttail" viewBox="0 0 30 30" aria-hidden="true"><path d="M30 6C18 6 6 10 2 18c6 0 14 4 28 6z" fill="#8fd694" stroke="#1f6b33" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-// the start screens' pictures
-const SNT_BANNER_TRN = `<svg class="snban" viewBox="0 0 260 110" aria-hidden="true"><path d="M0 70c40-22 80-26 120-12s80 12 140-8v60H0z" fill="#cfe9c5"/><path d="M0 92h260" stroke="#8a6b4a" stroke-width="3"/><path d="M6 96h8M26 96h8M46 96h8M66 96h8M86 96h8M106 96h8M126 96h8M146 96h8M166 96h8M186 96h8M206 96h8M226 96h8M246 96h8" stroke="#a5876a" stroke-width="4"/><g stroke="#2b2233" stroke-width="2"><rect x="10" y="62" width="44" height="22" rx="3" fill="#ffd23f"/><rect x="60" y="62" width="44" height="22" rx="3" fill="#8fd0ff"/><rect x="110" y="62" width="44" height="22" rx="3" fill="#9be3a6"/></g><g fill="#3a3540" stroke="#8a8f98" stroke-width="2"><circle cx="20" cy="88" r="4"/><circle cx="44" cy="88" r="4"/><circle cx="70" cy="88" r="4"/><circle cx="94" cy="88" r="4"/><circle cx="120" cy="88" r="4"/><circle cx="144" cy="88" r="4"/></g><g transform="translate(160 34) scale(.6)">${SNT_ENGINE_G}</g><g fill="#fff" opacity=".9"><ellipse cx="200" cy="20" rx="14" ry="6"/><ellipse cx="222" cy="14" rx="10" ry="5"/></g></svg>`;
-const SNT_BANNER_SNK = `<svg class="snban" viewBox="0 0 260 110" aria-hidden="true"><path d="M0 80c50-10 90-6 140 2s90 6 120-4v32H0z" fill="#cfeec0"/><path d="M14 70c20-30 50-30 66-6s46 26 66 0 46-26 66 0" fill="none" stroke="#1f6b33" stroke-width="20" stroke-linecap="round"/><path d="M14 70c20-30 50-30 66-6s46 26 66 0 46-26 66 0" fill="none" stroke="#8fd694" stroke-width="15" stroke-linecap="round" stroke-dasharray="14 4"/><g transform="translate(200 44) scale(.75)">${SNT_HEAD_G}</g><circle cx="248" cy="74" r="8" fill="#e5413b" stroke="#2b2233" stroke-width="2"/><path d="M248 66c0-4 2-6 4-7" stroke="#2f8a45" stroke-width="2.5" fill="none"/></svg>`;
 let sb = null;
 function trnGo(cfg) {
   sntGo(cfg, 'trn');
-}
-function snkGo(cfg) {
-  sntGo(cfg, 'snk');
 }
 function sntGo(cfg, m) {
   let n = cfg.n,
@@ -139,10 +139,10 @@ function sntNext() {
   const trOn = hideOf('snt', 'tr') === 'on';
   s.cur = { c, toks, order, picked: [], lead, end };
   $('#stage').innerHTML =
-    progHTML(s, (s.m === 'trn' ? 'Trains' : 'Snake') + (s.sn ? ' · surprise size' : ''), 'Sentence') +
+    progHTML(s, 'Trains' + (s.sn ? ' · surprise size' : ''), 'Train') +
     `<div class="sntq">${spk(c.x[0], true, 'Q')}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
-    `<div class="sntans th-${sntTheme()}" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
-    `<div class="sntbank th-${sntTheme()}" id="sntbank" role="group" aria-label="Words to place"></div>` +
+    `<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
+    `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div>` +
     `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
@@ -177,10 +177,8 @@ function sntDraw() {
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
-  // the words, then the engine or the snake's head at the front (on the right): it moves along as the sentence grows
-  const snake = sntTheme() === 'snake';
+  // the carriages, then the engine at the front (on the right): it moves along as the train grows
   $('#sntans').innerHTML =
-    (snake ? SNT_TAIL : '') +
     (cu.picked.length
       ? cu.picked
           .map(
@@ -188,10 +186,7 @@ function sntDraw() {
               `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
           )
           .join('')
-      : snake
-        ? ''
-        : '<span class="sntph">Tap the words below in order</span>') +
-    (snake ? SNT_HEAD : SNT_ENGINE);
+      : '<span class="sntph">Tap the crates below in order</span>') + SNT_ENGINE;
   // each tile keeps its number (its key) wherever the others go
   $('#sntbank').innerHTML = cu.order
     .map(
@@ -212,7 +207,7 @@ function sntCheck() {
   if (!ok) s.miss.push(cu.c);
   scored(s, ok);
   sntDraw();
-  $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off / the snake slithers; a wrong order jolts
+  $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off; a wrong order jolts
   $('#stage .sntt').innerHTML = esc(cu.c.x[1]);
   $('#stage .act .na').innerHTML = B('nx', s.i + 1 >= s.n ? 'See results' : 'Next', 1);
   $('#sntres').innerHTML = res(
@@ -233,7 +228,7 @@ function sntEnd() {
   const earned = chipsEarned(Math.floor(s.right / 3));
   look(s.m);
   $('#stage').innerHTML =
-    `<div class="sntend"><h3>${s.m === 'trn' ? 'All trains have left' : 'The snake is full'}</h3><div class="big"><b>${s.right} of ${s.n}</b><span>right first time · ${pct(s)}%</span></div>` +
+    `<div class="sntend"><h3>All trains have left</h3><div class="big"><b>${s.right} of ${s.n}</b><span>right first time · ${pct(s)}%</span></div>` +
     `<dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div></dl>` +
     (s.miss.length
       ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`

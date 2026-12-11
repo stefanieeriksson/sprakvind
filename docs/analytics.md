@@ -40,7 +40,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 
 | Parameter | What |
 |---|---|
-| `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness`, `trains`, `snake`, `letter_drop` (Test mode) |
+| `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness`, `trains`, `letter_drop` (Test mode) |
 | `difficulty` | Witness: `easy` / `medium` / `hard`. Pet: `level_1` … `level_4`. Other games: not set |
 | `word_packs` | Study Hall, Casino, Run: pack ids joined with `+` (e.g. `verb+verb2`), `smart_mix`, `surprise`, or `market_practice` |
 | `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`) |
