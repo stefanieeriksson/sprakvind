@@ -52,7 +52,7 @@ HOOK_BLOCK = "\nwindow.__ev=s=>eval(s);\n}\n</script>"
 def prepare(src_dir):
     """Copy the site to a temp folder; add the test hook for a single-file page."""
     tmp = tempfile.mkdtemp(prefix='palsmoke-')
-    for name in ['index.html', 'js', 'css', 'languages', 'v', 'sw.js', 'manifest.webmanifest', 'icons']:  # v/: a built web copy (tools/build-dist.js); sw/manifest/icons: the installable app
+    for name in ['index.html', 'js', 'css', 'languages', 'v', 'sw.js', 'manifest.webmanifest', 'icons', 'data']:  # v/: a built web copy (tools/build-dist.js); sw/manifest/icons: the installable app
         p = os.path.join(src_dir, name)
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(tmp, name))
@@ -316,6 +316,15 @@ def testmode_suite(r, pg):
         r.ev("(()=>{document.querySelector(`.clrpot[data-k='${cv.cur.k}']`).click();document.querySelector(`.clrsc .it[data-j='${cv.cur.j}']`).dispatchEvent(new MouseEvent('click',{bubbles:true}))})()")
         pg.wait_for_timeout(1000)
     r.check(r.ev("cv.free && cv.right===4"), f'colouring: expected 4 of 4 and free colouring, got {r.ev("[cv.right,cv.free]")}')
+    # Letter drop: the word list loads and 10 letters drop
+    r.ev("inProg=null")
+    r.tab('drop')
+    pg.click('#sgo'); pg.wait_for_timeout(1200)
+    for _ in range(10):
+        r.ev("(()=>{if(ld.busy)return;const cs=[...document.querySelectorAll('.ldcol:not([disabled])')];cs[Math.floor(Math.random()*cs.length)].click()})()")
+        pg.wait_for_timeout(300)
+    pg.wait_for_timeout(1500)
+    r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
     r.ev("S.petTest=false;tabs();start()")
 
 

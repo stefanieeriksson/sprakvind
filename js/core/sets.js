@@ -2,7 +2,7 @@
 // SUI holds each game's set-up screen; each game file adds its own (SUI.bet, SUI.run, ...).
 
 // ---------- sets: picked on a set-up screen before the Study Hall, Runs, The Casino and El Mercado ----------
-const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'clr'];
+const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'clr', 'drop'];
 const SIZES = [
   [7, 'Small'],
   [12, 'Medium'],
@@ -126,7 +126,7 @@ function setupOf(m) {
     if (!['1', '2', '3', '4'].includes(t)) t = '1';
   } else if (m === 'clr') {
     if (!['easy', 'medium'].includes(t)) t = 'easy';
-  } else if (m === 'snt') {
+  } else if (m === 'snt' || m === 'drop') {
     t = '';
   } else if (t && t !== '*')
     t = tIds(t)
@@ -274,7 +274,8 @@ const LOOKS = {
   pet: 'pet',
   wit: 'noir',
   snt: 'snt',
-  clr: 'clr'
+  clr: 'clr',
+  drop: 'drop'
 };
 const lookOf = m => (m === 'col' ? (S.colv === 'creatures' ? 'nest' : 'garden') : LOOKS[m]);
 const LAMP = `<svg class="lamp" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="94" rx="36" ry="4.5" fill="rgba(0,0,0,.35)"/><path d="M36 93h48c0-4-2.5-6.5-6-6.5H42c-3.5 0-6 2.5-6 6.5z" fill="#c38d2a"/><path d="M42 87h36" stroke="#f1cd72" stroke-width="1.4" stroke-linecap="round"/><rect x="57" y="44" width="6" height="44" rx="3" fill="#d8a640"/><rect x="58.2" y="46" width="1.6" height="40" rx=".8" fill="#f5d98c"/><path d="M12 45c0-16 21-27 48-27s48 11 48 27z" fill="#1f5a43"/><path d="M20 39c4-11 19-17 37-17.5" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M11 45.5h98" stroke="#d8a640" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="60" cy="48.5" rx="42" ry="3.4" fill="#ffe6a3"/><path d="M78 47v13" stroke="#d8a640" stroke-width="1.2"/><circle cx="78" cy="62" r="2.2" fill="#d8a640"/></svg>`;
@@ -554,6 +555,10 @@ function setup(m) {
       stageEl.style.minHeight = '';
       return clrGo(cfg);
     }
+    if (m === 'drop') {
+      stageEl.style.minHeight = '';
+      return dropGo(cfg);
+    }
     const s = newSet(m, cfg);
     if (!s.n) return toast('No words in this family yet');
     stageEl.style.minHeight = '';
@@ -599,6 +604,7 @@ function bindEnd(s) {
     if (s.m === 'wit') return witGo(s.cfg);
     if (s.m === 'snt') return sntGo(s.cfg);
     if (s.m === 'clr') return clrGo(s.cfg);
+    if (s.m === 'drop') return dropGo(s.cfg);
     if (s.shift) return GO[s.m](shiftSet(s.m, s.q0));
     const s2 = newSet(s.m, { t: s.t, n: s.endless ? -1 : s.n });
     s2.st = s.st;

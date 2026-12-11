@@ -81,6 +81,10 @@ fs.writeFileSync(
     .toString()
     .replace(/"src": "icons\/([^"?]+)"/g, `"src": "icons/$1?v=${ver}"`)
 );
+// the Letter drop word lists (games/letterdrop.js fetches data/letterdrop/<code>.txt when the game starts)
+fs.mkdirSync(path.join(out, 'data', 'letterdrop'), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'data', 'letterdrop')))
+  fs.copyFileSync(path.join(root, 'data', 'letterdrop', f), path.join(out, 'data', 'letterdrop', f));
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'icons')))
   fs.copyFileSync(path.join(root, 'icons', f), path.join(out, 'icons', f));
