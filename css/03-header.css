@@ -646,3 +646,30 @@
     transform: none;
   }
 }
+/* phones: the game tabs are icons only (the names didn't fit); each still names itself to screen readers */
+@media (max-width: 760px) {
+  .top[class] .tabs .ll,
+  .top[class] .tabs .sl {
+    display: none;
+  }
+  .top[class] .hrow > .tabs {
+    justify-self: stretch;
+  }
+  .top[class] .tabs {
+    margin: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .top[class] .tabs button {
+    justify-content: center;
+    gap: 0;
+    min-width: 0;
+    padding: 5px 0;
+  }
+  .top[class] .tabs .gi {
+    width: 38px;
+    height: 38px;
+  }
+}
