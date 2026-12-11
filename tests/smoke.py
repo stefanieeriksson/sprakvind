@@ -294,6 +294,23 @@ def progression_suite(r, pg):
     r.check(r.ev("openFAM().length===FAM.length"), 'progression: Enable all language packs should open every pack')
 
 
+def testmode_suite(r, pg):
+    """Games behind Test mode (Settings): their tabs show only with it on; each plays a round."""
+    r.ev("setLang('es')"); pg.wait_for_timeout(300)
+    r.ev("S.petTest=false;tabs()")
+    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"snt\"]')"), 'test mode: the Sentence builder tab shows with Test mode off')
+    r.ev("S.petTest=true;tabs()")
+    r.tab('snt')
+    pg.click('#sgo'); pg.wait_for_timeout(300)
+    for _ in range(3):
+        r.ev("sb.cur.toks.forEach((t,j)=>{const b=[...document.querySelectorAll('#sntbank [data-tk]:not([disabled])')].find(x=>sb.cur.toks[+x.dataset.tk]===t);b.click()})")
+        r.key('Enter', 120)
+        r.check(r.ev("!!document.querySelector('#sntres .res.good')"), 'sentences: the right order was not accepted')
+        r.key('Enter', 150)
+    r.check(r.ev("sb.right")==3, f'sentences: expected 3 right, got {r.ev("sb.right")}')
+    r.ev("S.petTest=false;tabs();start()")
+
+
 def pet_levels(r, code, full):
     """Pocket pet "How tricky?": which levels are open on which day, and how many verbs each level uses."""
     pg = r.pg
@@ -717,6 +734,7 @@ def main():
             # 5. this update: pack picker, pet difficulty, ticket office options
             picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
             progression_suite(r, pg); print(f'progression: done ({time.time() - t0:.0f}s)')
+            testmode_suite(r, pg); print(f'test mode games: done ({time.time() - t0:.0f}s)')
             for code in (['es', 'fr'] if a.quick else LANGS):
                 pet_levels(r, code, True)  # every language has all four pet levels
             for code in ['es', 'de', 'fr']:

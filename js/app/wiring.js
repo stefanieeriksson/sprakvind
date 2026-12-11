@@ -171,10 +171,10 @@ $('#ptmb').onclick = () => {
   palSync();
   toast(
     S.petTest
-      ? 'Test mode: every pet item and room colour is free to try'
+      ? 'Test mode on: new games at the top, and every pet item and room colour free'
       : 'Test mode off: only what you bought stays'
   );
-  if ((mode === 'pet' || phoneOff(mode)) && !inProg) start();
+  if ((mode === 'pet' || phoneOff(mode) || !modeOn(mode)) && !inProg) start();
   else tabs();
 };
 $('#rmjb').onclick = () => {
