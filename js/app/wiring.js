@@ -45,6 +45,11 @@ new ResizeObserver(() =>
   document.documentElement.style.setProperty('--hh', topEl.offsetHeight + 'px')
 ).observe(topEl);
 new ResizeObserver(() => {
+  // only during a round does the stage keep its tallest height (so nothing jumps); start and end screens fit their content
+  if (!inProg) {
+    if (stageEl.style.minHeight && !parked) stageEl.style.minHeight = '';
+    return;
+  }
   const h = stageEl.offsetHeight;
   if (h > (parseFloat(stageEl.style.minHeight) || 0)) stageEl.style.minHeight = h + 'px';
 }).observe(stageEl);

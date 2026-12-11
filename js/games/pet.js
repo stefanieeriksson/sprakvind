@@ -1045,6 +1045,13 @@ function petAnswer(ok) {
     s.i++;
     petNext();
   };
+  // like the Market's customer: tapping the pet (its room) brings the next question
+  const room = $('#stage .proom');
+  if (room)
+    room.onclick = () => {
+      const nx = $('#nx');
+      if (nx && pv === s) nx.click();
+    };
 }
 function petEnd() {
   const s = pv,

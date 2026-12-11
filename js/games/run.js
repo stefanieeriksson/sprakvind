@@ -578,8 +578,10 @@ function runNext() {
     scored(s, ok);
     runPanel();
     fbHold(); // the result and Next show once the runner has landed
-    if (ok) scRight(gain, gotPow, fbRelease);
-    else scWrong(shieldUsed, run.lives <= 0, fbRelease);
+    // phones: a short extra pause after the runner lands, so Next doesn't pop up over him
+    const rel = () => setTimeout(fbRelease, PHONE.matches ? 450 : 0);
+    if (ok) scRight(gain, gotPow, rel);
+    else scWrong(shieldUsed, run.lives <= 0, rel);
     {
       const px = $('#rtrack .pxt');
       if (px) px.outerHTML = pxTrack();
@@ -683,3 +685,10 @@ function runEnd() {
   rlBindGo();
 }
 const GO = { cards: cardsGo, bet: betGo, run: runGo };
+
+// phones: tapping the little scene moves on, like Next (the button stays too)
+document.addEventListener('click', e => {
+  if (mode !== 'run' || !PHONE.matches || !e.target.closest('#rtrack')) return;
+  const nx = $('#nx');
+  if (nx && !stageEl.classList.contains('fbwait')) nx.click();
+});

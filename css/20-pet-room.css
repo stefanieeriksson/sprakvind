@@ -960,3 +960,20 @@
   margin: 0;
   min-width: 200px;
 }
+
+/* touch screens: bigger tap targets for Dress up, Decorate the room and Change colour, and their buttons */
+@media (pointer: coarse) {
+  .pdress summary,
+  .pchg summary,
+  .pdeco summary {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+  .stage[data-look='pet'] :is(.pdress, .pchg, .pdeco) .pcol {
+    width: 44px;
+    height: 44px;
+  }
+  .pcols {
+    gap: 12px;
+  }
+}

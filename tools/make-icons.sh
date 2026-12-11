@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/make-icons.sh: draws the app icons (icons/*.png, favicon) from the header's Språkvind logo mark
-# (the speech bubble in index.html .wlogo: white strokes on coral #ff5a4e). Needs rsvg-convert (librsvg).
+# (the speech bubble in index.html .wlogo: dark red #7a2a12 strokes on gold #f2b134, as in the black header). Needs rsvg-convert (librsvg).
 #   bash tools/make-icons.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -10,7 +10,7 @@ svg() {
   local s=$1 rx=$2
   local tx ty
   tx=$(python3 -c "print(256-12*$s)"); ty=$(python3 -c "print(256-12.75*$s)")
-  printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="%s" fill="#ff5a4e"/><g transform="translate(%s %s) scale(%s)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</g></svg>' "$rx" "$tx" "$ty" "$s" "$GLYPH"
+  printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="%s" fill="#f2b134"/><g transform="translate(%s %s) scale(%s)" fill="none" stroke="#7a2a12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</g></svg>' "$rx" "$tx" "$ty" "$s" "$GLYPH"
 }
 svg 15 112 > icons/icon.svg          # "any": rounded square, like the header logo
 svg 12 0 > icons/maskable.svg        # maskable: full bleed, glyph inside the 80% safe zone
