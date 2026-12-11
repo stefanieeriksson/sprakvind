@@ -182,7 +182,7 @@
 }
 .mplay button[aria-pressed='true'] {
   background: var(--p-pn-tgon, var(--ink));
-  color: var(--p-pn-tgont, var(--bg));
+  color: var(--p-pn-tgont, #ffffff);
 }
 .mplay.dis {
   opacity: 0.45;
@@ -405,6 +405,7 @@
 .top.h2r .hrow > .tabs {
   grid-column: 1/-1;
   grid-row: 2;
+  justify-self: end; /* the games sit against the right, by the settings button */
 }
 .top.h2r.slim .hl {
   display: none;
@@ -412,6 +413,7 @@
 .top.h2r.slim .hrow > .tabs {
   grid-column: 1;
   grid-row: 1;
+  justify-self: end;
 }
 .top.h2r .tabs {
   margin: 0;
@@ -591,7 +593,7 @@
 }
 .mpick button[aria-pressed='true'] {
   background: var(--p-pn-tgon, var(--ink));
-  color: var(--p-pn-tgont, var(--bg));
+  color: var(--p-pn-tgont, #ffffff);
 }
 .mplay[hidden],
 .mpick[hidden] {

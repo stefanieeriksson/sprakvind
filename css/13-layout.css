@@ -359,8 +359,8 @@ html[lang='sv'] .rx .yo::before {
 }
 /* the overview beside the game */
 .ovw {
-  background: var(--p-g-pnl, var(--card));
-  border: 1px solid var(--p-g-pnll, var(--line));
+  background: var(--p-g-pnl, #f8f6f3);
+  border: 1px solid var(--p-g-pnll, #f8f6f3);
   border-radius: 20px;
   padding: 18px 16px 12px;
 }
@@ -417,7 +417,7 @@ html[lang='sv'] .rx .yo::before {
 }
 @media (hover: hover) and (pointer: fine) {
   .mchip:hover {
-    box-shadow: 0 0 0 2px var(--p-pn-line, var(--line));
+    box-shadow: 0 0 0 2px var(--p-pn-line, #e7e2dc);
   }
 }
 .mleg.on .mchip[aria-pressed='false'] {
@@ -465,9 +465,9 @@ html[lang='sv'] .rx .yo::before {
   min-height: 0;
   margin: 0;
   padding: 8px 6px;
-  border: 1px solid var(--p-pn-line, var(--line));
+  border: 1px solid var(--p-pn-line, #e7e2dc);
   border-radius: 8px;
-  background: var(--p-pn-row, none);
+  background: var(--p-pn-row, #ffffff);
   text-align: left;
 }
 .mlist li + li {
@@ -475,7 +475,7 @@ html[lang='sv'] .rx .yo::before {
 }
 @media (hover: hover) and (pointer: fine) {
   .mrow:hover {
-    background: var(--p-g-pnlhv, color-mix(in srgb, var(--teal2) 55%, transparent));
+    background: var(--p-g-pnlhv, #70c8ff);
   }
 }
 @media (hover: hover) and (pointer: fine) {
@@ -521,7 +521,7 @@ html[lang='sv'] .rx .yo::before {
   color: #2b1300;
 }
 .mst.getting {
-  background: var(--p-pn-pget, var(--s-get));
+  background: var(--p-pn-pget, #535e1c);
   color: #1f2606;
 }
 .mst.solid {
@@ -534,7 +534,7 @@ html[lang='sv'] .rx .yo::before {
   height: 7px;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--p-pn-track, var(--s-need));
+  background: var(--p-pn-track, #e4dfd8);
 }
 .mbar i {
   display: block;
@@ -550,22 +550,22 @@ html[lang='sv'] .rx .yo::before {
   background: var(--s-shaky);
 }
 .mbar .need {
-  background: var(--p-pn-track, var(--s-need));
+  background: var(--p-pn-track, #e4dfd8);
 }
 /* the list picks packs on a set-up screen */
 .mlist.picking .mrow {
   position: relative;
 }
 .mlist.picking .mrow.sel {
-  background: var(--p-pn-sel, color-mix(in srgb, var(--coral) 16%, transparent));
-  box-shadow: inset 3px 0 0 var(--p-pn-selb, var(--coral));
+  background: var(--p-pn-sel, #d4dbad);
+  box-shadow: inset 3px 0 0 var(--p-pn-selb, #2f3413);
 }
 .mlist.picking .mrow.sel .mn b {
   color: var(--p-pn-selt, var(--p-g-pnlt, inherit));
 }
 .mlist.picking .mrow.sel .mn b::after {
   content: ' ✓';
-  color: var(--p-pn-selb, var(--coral));
+  color: var(--p-pn-selb, #2f3413);
 }
 .setup.many .prow .rad {
   border-radius: 5px;

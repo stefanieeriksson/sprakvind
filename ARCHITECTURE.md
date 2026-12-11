@@ -228,7 +228,8 @@ so it is saved.
 Original values, is `PALS` in js/ui/palette.js. To make a palette exported from the lab the new look, replace each
 slot's fallback colour in css/ with the exported value (and its Original in `PALS`), then check with tests/screens.py.
 Keep the old look viewable as a preset in `PPRE` (as "Original v1" was kept when Original v2, Dec 2026, baked in
-WIP's Garden and Kiosk), and give the other presets the old values of the baked slots they didn't set, so they keep
+WIP's Garden and Kiosk, and "Original v2" was kept when Original v3 baked in her WIP v5: near-black page, light pack
+panel, white Market with purple accents; the Market awnings use the Market title colour), and give the other presets the old values of the baked slots they didn't set, so they keep
 their look. The game has one look (light) in both OS modes (`color-scheme: light` in 01-base.css), so `light-dark()` always
 takes its first value; new colours need no dark value.
 Slots ending in a suffix like `-a045` are see-through copies the lab works out (rgba with that alpha). A new slot: add

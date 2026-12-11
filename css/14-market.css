@@ -5,14 +5,14 @@
     repeating-linear-gradient(
       45deg,
       transparent 0 22px,
-      var(--p-mk-stripeb, var(--p-mk-stripe-a045, rgba(160, 70, 30, 0.045))) 22px 44px
+      var(--p-mk-stripeb, var(--p-mk-stripe-a045, #efe6ef)) 22px 44px
     ),
-    light-dark(var(--p-mk-bg, #fbefe2), #2a1c15);
-  border-color: light-dark(var(--p-mk-border, #efd7c1), #4a2f22);
+    light-dark(var(--p-mk-bg, #ffffff), #2a1c15);
+  border-color: light-dark(var(--p-mk-border, #e4ddd5), #4a2f22);
 }
 /* the Market's own text, accent and line colours (Colour lab: mk-*; unset: the same as everywhere) */
 .stage[data-look='market'] {
-  --teal: var(--p-mk-acc, var(--p-g-acc, #b5452a));
+  --teal: var(--p-mk-acc, #660e67);
   --teal2: var(--p-mk-acc2, var(--p-g-acc2, #f9e3d6));
   --ink: var(--p-mk-text, var(--p-g-ink, #2b1d16));
   --mute: var(--p-mk-sub, var(--p-g-mute, #75604f));
@@ -30,14 +30,14 @@
   inset: clamp(8px, 1vw, 12px);
   z-index: -1;
   border-radius: 14px;
-  background: light-dark(var(--p-mk-form, #fdf6ee), #2f2019);
-  box-shadow: 0 0 0 1px light-dark(var(--p-mk-forml, #efdcc9), #4a2f22);
+  background: light-dark(var(--p-mk-form, #ffffff), #2f2019);
+  box-shadow: 0 0 0 1px light-dark(var(--p-mk-forml, #e4ddd5), #4a2f22);
 }
 .su-market h3 {
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-weight: 400;
   font-size: clamp(32px, 4vw, 40px);
-  color: light-dark(var(--p-mk-title, #a23a20), #ffb48f);
+  color: light-dark(var(--p-mk-title, #660e67), #ffb48f);
 }
 .mh {
   display: flex;
@@ -110,7 +110,7 @@
   border: 2px solid transparent;
   border-radius: 14px;
   overflow: hidden;
-  background: light-dark(var(--p-mk-card, #fffaf2), #3a2a20);
+  background: light-dark(var(--p-mk-card, #ffffff), #3a2a20);
   text-align: left;
   box-shadow:
     0 1px 0 rgba(0, 0, 0, 0.08),
@@ -125,7 +125,7 @@
 .saw {
   display: block;
   height: 24px;
-  background: repeating-linear-gradient(90deg, var(--a1) 0 14px, var(--a2) 14px 28px);
+  background: repeating-linear-gradient(90deg, var(--p-mk-title, #660e67) 0 14px, var(--a2) 14px 28px);
   -webkit-mask:
     linear-gradient(#000 0 0) top/100% 17px no-repeat,
     radial-gradient(circle at 7px 17px, #000 7px, transparent 7.5px) 0 0/14px 100%;
@@ -172,9 +172,9 @@
   color: var(--s-solid);
 }
 .shopc[aria-pressed='true'] {
-  border-color: var(--p-mk-sel, var(--teal));
+  border-color: var(--p-mk-sel, #660e67);
   box-shadow:
-    0 0 0 3px color-mix(in srgb, var(--p-mk-sel, var(--teal)) 30%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--p-mk-sel, #660e67) 30%, transparent),
     0 8px 18px -10px rgba(0, 0, 0, 0.5);
   transform: translateY(-3px);
 }
@@ -186,7 +186,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--p-mk-sel, var(--teal));
+  background: var(--p-mk-sel, #660e67);
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -199,7 +199,7 @@
 }
 /* the customer count: its own colours (mk-seg*) */
 .su-market .mseg {
-  background: var(--p-mk-seg, var(--teal2));
+  background: var(--p-mk-seg, #c8a1c9);
 }
 .su-market .mseg button {
   color: var(--p-mk-segt, var(--ink));
@@ -211,15 +211,15 @@
   background: var(--p-mk-segon, var(--bg));
 }
 .su-market .mseg button[aria-pressed='true'] b {
-  color: var(--p-mk-segont, var(--teal));
+  color: var(--p-mk-segont, #660e67);
 }
 /* the labels / order text toggles on the set-up screen */
 .su-market .hctl {
   color: var(--p-mk-tg, inherit);
 }
 .su-market .go {
-  background: var(--p-mk-go, var(--teal));
-  border-color: var(--p-mk-go, var(--teal));
+  background: var(--p-mk-go, #660e67);
+  border-color: var(--p-mk-go, #660e67);
   color: var(--p-mk-got, var(--p-g-prit, #fff));
 }
 .mkinfo {
@@ -233,12 +233,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px 24px;
-  border-top: 1px solid var(--p-mk-barl, light-dark(var(--p-mk-border, #efd7c1), #4a2f22));
-  background: color-mix(
-    in srgb,
-    light-dark(var(--p-mk-bar, var(--p-mk-bg, #fbefe2)), #2a1c15) 92%,
-    transparent
-  );
+  border-top: 1px solid var(--p-mk-barl, light-dark(var(--p-mk-border, #e4ddd5), #4a2f22));
+  background: color-mix(in srgb, light-dark(var(--p-mk-bar, #efe6ef), #2a1c15) 92%, transparent);
 }
 .mksz {
   flex: 1 1 340px;
@@ -274,7 +270,7 @@
   height: 28px;
   background: repeating-linear-gradient(
     90deg,
-    var(--a1) 0 26px,
+    var(--p-mk-title, #660e67) 0 26px,
     color-mix(in srgb, var(--a2) 85%, #fff) 26px 52px
   );
   -webkit-mask:
@@ -428,7 +424,7 @@
   padding: 4px;
   border: 0;
   border-radius: 10px;
-  background: var(--p-mk-card, #fffaf2);
+  background: var(--p-mk-card, #ffffff);
   color: var(--p-mk-ink, #2b1d16);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
 }
@@ -462,8 +458,8 @@
   display: flex;
   flex-direction: column;
   border-radius: 14px;
-  background: light-dark(var(--p-mk-tray, #fffdf8), #2f221b);
-  border: 2px dashed light-dark(var(--p-mk-trayl, #e2cdb7), #5b4334);
+  background: light-dark(var(--p-mk-tray, #ffffff), #2f221b);
+  border: 2px dashed light-dark(var(--p-mk-trayl, #ddd3c8), #5b4334);
   padding: 8px 10px;
   height: calc(3 * 84px + 2 * 8px + 20px);
 }
@@ -598,15 +594,15 @@
 .bkcard {
   position: relative;
   border-radius: 14px;
-  background: light-dark(var(--p-mk-tray, #fffdf8), #2b211b);
-  border: 2px solid light-dark(var(--p-mk-trayl, #e2cdb7), #5b4334);
+  background: light-dark(var(--p-mk-tray, #ffffff), #2b211b);
+  border: 2px solid light-dark(var(--p-mk-trayl, #ddd3c8), #5b4334);
   padding: 12px 18px 10px;
   box-shadow:
     0 1px 0 rgba(0, 0, 0, 0.06),
     0 10px 22px -16px rgba(0, 0, 0, 0.45);
 }
 .bk-ticket {
-  background: light-dark(linear-gradient(90deg, #fff7ee, var(--p-mk-tray, #fffdf8)), #2b211b);
+  background: light-dark(linear-gradient(90deg, #fff7ee, var(--p-mk-tray, #ffffff)), #2b211b);
   border-style: dashed;
 }
 .bkh {
@@ -705,7 +701,7 @@
   margin: 4px auto 0;
   border-radius: 16px;
   overflow: hidden;
-  background: light-dark(var(--p-mk-card, #fffaf2), #2f221b);
+  background: light-dark(var(--p-mk-card, #ffffff), #2f221b);
   box-shadow:
     0 1px 0 rgba(0, 0, 0, 0.08),
     0 12px 26px -14px rgba(0, 0, 0, 0.5);

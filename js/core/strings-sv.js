@@ -1441,6 +1441,11 @@ window.SV_STRINGS = {
   'The game as it is today: the original colours with the darker Garden and the pink Kiosk.':
     'Spelet som det är i dag: originalfärgerna med den mörkare trädgården och den rosa kiosken.',
   'Original v2': 'Original v2',
+  'Original v3': 'Original v3',
+  'The look before Original v3: the cream page, pack panel and terracotta Market.':
+    'Utseendet före Original v3: den krämfärgade sidan, ordpaketspanelen och den terrakottafärgade marknaden.',
+  'The game as it is today: a near-black page, a light pack panel and a white Market with purple accents.':
+    'Spelet som det ser ut i dag: en nästan svart sida, en ljus ordpaketspanel och en vit marknad med lila detaljer.',
   'Original v1': 'Original v1',
   'The look before Original v2: the light Garden and the green Kiosk.':
     'Utseendet före Original v2: den ljusa trädgården och den gröna kiosken.',

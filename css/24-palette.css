@@ -4,49 +4,49 @@ body[data-m='cards'] {
   --bg: light-dark(var(--p-sh-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='cards'] .ovw {
-  background: var(--p-sh-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-sh-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='run'] {
   --bg: light-dark(var(--p-rn-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='run'] .ovw {
-  background: var(--p-rn-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-rn-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='bet'] {
   --bg: light-dark(var(--p-cs-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='bet'] .ovw {
-  background: var(--p-cs-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-cs-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='mkt'] {
   --bg: light-dark(var(--p-mk-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='mkt'] .ovw {
-  background: var(--p-mk-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-mk-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='shop'] {
   --bg: light-dark(var(--p-ks-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='shop'] .ovw {
-  background: var(--p-ks-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-ks-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='col'] {
   --bg: light-dark(var(--p-gd-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='col'] .ovw {
-  background: var(--p-gd-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-gd-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='pet'] {
   --bg: light-dark(var(--p-pt-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='pet'] .ovw {
-  background: var(--p-pt-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-pt-pnl, var(--p-g-pnl, #f8f6f3));
 }
 body[data-m='wit'] {
   --bg: light-dark(var(--p-wt-pg, var(--p-g-bg, #fffaf3)), #1a1310);
 }
 body[data-m='wit'] .ovw {
-  background: var(--p-wt-pnl, var(--p-g-pnl, var(--card)));
+  background: var(--p-wt-pnl, var(--p-g-pnl, #f8f6f3));
 }
 .stage[data-look='garden'] .bp:not(.shaky, .getting, .solid) {
   color: light-dark(var(--p-gd-needt, #2b1d16), currentColor);
@@ -82,14 +82,14 @@ body[data-m='wit'] .ovw {
 /* the lab: a fold above the status chips; it may be long, so it scrolls on its own. Its own colours (lb-* slots),
    so it stays readable whatever the page and the panel look like */
 .pal {
-  --line: var(--p-lb-line, var(--p-g-line, #eddccd));
-  --card: var(--p-lb-in, var(--p-g-card, #fdf4ea));
+  --line: var(--p-lb-line, #e4dfd8);
+  --card: var(--p-lb-in, #f4f1ed);
   --ink: var(--p-lb-ink, var(--p-g-ink, #2b1d16));
   --mute: var(--p-lb-mute, var(--p-g-mute, #75604f));
   margin: 2px 0 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--p-lb-bg, var(--bg));
+  background: var(--p-lb-bg, #ffffff);
   color: var(--ink);
 }
 .pal > summary {

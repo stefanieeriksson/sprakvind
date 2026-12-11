@@ -5,8 +5,8 @@
 // [area, id, label, Original colour, follows slot (shown until changed), {suffix: alpha} for see-through copies]
 const PALS = [
   ['Everywhere', 'g-bg', 'Page background (also light surfaces)', '#fffaf3'],
-  ['Everywhere', 'g-page', 'Page behind the activities only', '#fffaf3', 'g-bg'],
-  ['Everywhere', 'g-pagetxt', 'Key hints on the page', '#75604f', 'g-mute'],
+  ['Everywhere', 'g-page', 'Page behind the activities only', '#17181b'],
+  ['Everywhere', 'g-pagetxt', 'Key hints on the page', '#c9c4bd'],
   ['Everywhere', 'g-card', 'Cards and boxes', '#fdf4ea'],
   ['Everywhere', 'g-ink', 'Text', '#2b1d16'],
   ['Everywhere', 'g-mute', 'Muted text', '#75604f'],
@@ -20,14 +20,14 @@ const PALS = [
   ['Status colours', 's-shaky', 'Shaky', '#f08a2b'],
   ['Status colours', 's-get', 'Getting there', '#a8b94e'],
   ['Status colours', 's-solid', 'Solid', '#1fa64a'],
-  ['Pack panel', 'g-pnl', 'Panel background', '#fdf4ea', 'g-card'],
-  ['Pack panel', 'g-pnll', 'Panel border', '#eddccd', 'g-line'],
+  ['Pack panel', 'g-pnl', 'Panel background', '#f8f6f3'],
+  ['Pack panel', 'g-pnll', 'Panel border', '#f8f6f3'],
   ['Pack panel', 'g-pnlh', 'Heading', '#b5452a', 'g-acc'],
   ['Pack panel', 'pn-sub', 'Text under the heading', '#75604f', 'g-mute'],
   ['Pack panel', 'pn-tg', 'Toggles (All · In play, One · Many): track', '#ece3d9'],
   ['Pack panel', 'pn-tgt', 'Toggles: text', '#75604f', 'g-mute'],
   ['Pack panel', 'pn-tgon', 'Toggles: chosen', '#2b1d16', 'g-ink'],
-  ['Pack panel', 'pn-tgont', 'Toggles: chosen text', '#fffaf3', 'g-bg'],
+  ['Pack panel', 'pn-tgont', 'Toggles: chosen text', '#ffffff'],
   ['Pack panel', 'pn-cneed', 'Filter chip: Need', '#e4d9cf', 's-need'],
   ['Pack panel', 'pn-cneedt', 'Filter chip text: Need', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-cshaky', 'Filter chip: Shaky', '#f08a2b', 's-shaky'],
@@ -35,26 +35,26 @@ const PALS = [
   ['Pack panel', 'pn-csolid', 'Filter chip: Solid', '#1fa64a', 's-solid'],
   ['Pack panel', 'pn-ring', 'Filter chip, chosen: ring', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-all', '“Show all”', '#75604f', 'g-mute'],
-  ['Pack panel', 'pn-row', 'Pack rows', '#fdf4ea', 'g-pnl'],
-  ['Pack panel', 'pn-line', 'Lines between packs', '#eddccd', 'g-line'],
+  ['Pack panel', 'pn-row', 'Pack rows', '#ffffff'],
+  ['Pack panel', 'pn-line', 'Lines between packs', '#e7e2dc'],
   ['Pack panel', 'g-pnlt', 'Pack names', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-cnt', 'Word counts', '#75604f', 'g-mute'],
-  ['Pack panel', 'pn-track', 'Progress bar, empty part', '#e4d9cf', 's-need'],
+  ['Pack panel', 'pn-track', 'Progress bar, empty part', '#e4dfd8'],
   ['Pack panel', 'pn-pneed', 'Status pill: Need', '#e4d9cf', 's-need'],
   ['Pack panel', 'pn-pneedt', 'Status pill text: Need', '#2b1d16', 'g-ink'],
   ['Pack panel', 'pn-pshaky', 'Status pill: Shaky', '#f08a2b', 's-shaky'],
-  ['Pack panel', 'pn-pget', 'Status pill: Getting there', '#a8b94e', 's-get'],
+  ['Pack panel', 'pn-pget', 'Status pill: Getting there', '#535e1c'],
   ['Pack panel', 'pn-psolid', 'Status pill: Solid', '#1fa64a', 's-solid'],
-  ['Pack panel', 'g-pnlhv', 'Pack row mouse-over', '#fbebdf'],
+  ['Pack panel', 'g-pnlhv', 'Pack row mouse-over', '#70c8ff'],
   ['Pack panel', 'g-pnlhvt', 'Pack names, mouse-over', '#2b1d16', 'g-pnlt'],
-  ['Pack panel', 'pn-sel', 'Picked pack: row background', '#f8d8ce'],
-  ['Pack panel', 'pn-selb', 'Picked pack: edge and tick', '#e0473a', 'g-coral'],
+  ['Pack panel', 'pn-sel', 'Picked pack: row background', '#d4dbad'],
+  ['Pack panel', 'pn-selb', 'Picked pack: edge and tick', '#2f3413'],
   ['Pack panel', 'pn-selt', 'Picked pack: name', '#2b1d16', 'g-pnlt'],
-  ['Colour lab', 'lb-bg', 'Background', '#fffaf3', 'g-bg'],
+  ['Colour lab', 'lb-bg', 'Background', '#ffffff'],
   ['Colour lab', 'lb-ink', 'Text', '#2b1d16', 'g-ink'],
   ['Colour lab', 'lb-mute', 'Muted text', '#75604f', 'g-mute'],
-  ['Colour lab', 'lb-line', 'Lines', '#eddccd', 'g-line'],
-  ['Colour lab', 'lb-in', 'Inputs and buttons', '#fdf4ea', 'g-card'],
+  ['Colour lab', 'lb-line', 'Lines', '#e4dfd8'],
+  ['Colour lab', 'lb-in', 'Inputs and buttons', '#f4f1ed'],
   ['Header', 'hd-bg', 'Background', '#121212'],
   ['Header', 'hd-text', 'Text and numbers', '#ffffff'],
   ['Header', 'hd-sub', 'Small labels', '#bdb5ad'],
@@ -109,39 +109,39 @@ const PALS = [
   ['Casino', 'cs-dealt', 'Deal button text', '#0b3a3d'],
   ['Casino', 'cs-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Casino', 'cs-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
-  ['Market', 'mk-bg', 'Market background', '#fbefe2'],
-  ['Market', 'mk-border', 'Market border', '#efd7c1'],
-  ['Market', 'mk-stripe', 'Diagonal stripes', '#a0461e', '', { a045: 0.045 }],
-  ['Market', 'mk-stripeb', 'Stripes as a solid colour (stronger; overrides the faint ones)', '#f7e7d9'],
-  ['Market', 'mk-form', 'Form while serving (solid)', '#fdf6ee'],
-  ['Market', 'mk-forml', 'Form edge while serving', '#efdcc9'],
-  ['Market', 'mk-bar', 'Start bar', '#fbefe2', 'mk-bg'],
+  ['Market', 'mk-bg', 'Market background', '#ffffff'],
+  ['Market', 'mk-border', 'Market border', '#e4ddd5'],
+  ['Market', 'mk-stripe', 'Diagonal stripes', '#8a228b', '', { a045: 0.045 }],
+  ['Market', 'mk-stripeb', 'Stripes as a solid colour (stronger; overrides the faint ones)', '#efe6ef'],
+  ['Market', 'mk-form', 'Form while serving (solid)', '#ffffff'],
+  ['Market', 'mk-forml', 'Form edge while serving', '#e4ddd5'],
+  ['Market', 'mk-bar', 'Start bar', '#efe6ef'],
   ['Market', 'mk-barl', 'Start bar top line', '#efd7c1', 'mk-border'],
   ['Market', 'mk-text', 'Text', '#2b1d16', 'g-ink'],
   ['Market', 'mk-sub', 'Muted text', '#75604f', 'g-mute'],
   ['Market', 'mk-line', 'Lines', '#eddccd', 'g-line'],
-  ['Market', 'mk-acc', 'Accent (buttons, choices)', '#b5452a', 'g-acc'],
+  ['Market', 'mk-acc', 'Accent (buttons, choices)', '#660e67'],
   ['Market', 'mk-acc2', 'Accent tint', '#f9e3d6', 'g-acc2'],
   ['Market', 'mk-h', 'Section headings', '#2b1d16', 'mk-text'],
   ['Market', 'mk-h5', '“Shops” and “Services” labels', '#75604f', 'mk-sub'],
-  ['Market', 'mk-sel', 'Chosen shop: edge and tick', '#b5452a', 'mk-acc'],
-  ['Market', 'mk-seg', 'Customer count: track', '#f9e3d6', 'mk-acc2'],
+  ['Market', 'mk-sel', 'Chosen shop: edge and tick', '#660e67'],
+  ['Market', 'mk-seg', 'Customer count: track', '#c8a1c9'],
   ['Market', 'mk-segt', 'Customer count: numbers', '#2b1d16', 'mk-text'],
   ['Market', 'mk-segs', 'Customer count: small labels', '#465c60'],
   ['Market', 'mk-segon', 'Customer count: chosen', '#fffaf3', 'mk-pg'],
-  ['Market', 'mk-segont', 'Customer count: chosen number', '#b5452a', 'mk-acc'],
+  ['Market', 'mk-segont', 'Customer count: chosen number', '#660e67'],
   ['Market', 'mk-tg', 'Labels and order text toggles', '#2b1d16', 'mk-text'],
-  ['Market', 'mk-go', 'Start button', '#b5452a', 'mk-acc'],
+  ['Market', 'mk-go', 'Start button', '#660e67'],
   ['Market', 'mk-got', 'Start button text', '#ffffff', 'g-prit'],
   ['Market', 'mk-patt', 'Patience bar: track', '#efe3d4'],
   ['Market', 'mk-pat1', 'Patience bar: plenty', '#2f9a46'],
   ['Market', 'mk-pat2', 'Patience bar: getting short', '#f0a12b'],
   ['Market', 'mk-pat3', 'Patience bar: nearly gone', '#d64037'],
-  ['Market', 'mk-title', 'Title', '#a23a20'],
-  ['Market', 'mk-card', 'Shop cards and shelf items', '#fffaf2'],
+  ['Market', 'mk-title', 'Title', '#660e67'],
+  ['Market', 'mk-card', 'Shop cards and shelf items', '#ffffff'],
   ['Market', 'mk-cardt', 'Shop names', '#3a1a0c'],
-  ['Market', 'mk-tray', 'Counter tray and forms', '#fffdf8'],
-  ['Market', 'mk-trayl', 'Tray and form borders', '#e2cdb7'],
+  ['Market', 'mk-tray', 'Counter tray and forms', '#ffffff'],
+  ['Market', 'mk-trayl', 'Tray and form borders', '#ddd3c8'],
   ['Market', 'mk-ink', 'Text at the counter', '#2b1d16'],
   ['Market', 'mk-mute', 'Small text at the counter', '#6b5646'],
   ['Market', 'mk-shelf', 'Shelf wood', '#c99a68'],
@@ -219,6 +219,42 @@ const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];
 // presets: only the slots they change; everything else stays Original. The black header is the same in all of them.
 const PPRE = {
+  v2: {
+    n: 'Original v2',
+    d: 'The look before Original v3: the cream page, pack panel and terracotta Market.',
+    c: {
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnl': '#fdf4ea',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-bg': '#fbefe2',
+      'mk-border': '#efd7c1',
+      'mk-stripe': '#a0461e',
+      'mk-card': '#fffaf2',
+      'mk-tray': '#fffdf8',
+      'mk-trayl': '#e2cdb7',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
+    }
+  },
   v1: {
     n: 'Original v1',
     d: 'The look before Original v2: the light Garden and the green Kiosk.',
@@ -243,7 +279,37 @@ const PPRE = {
       'gd-summ': '#75604f',
       'gd-sumhv': '#ffffff',
       'gd-chip': '#2b2118',
-      'gd-chipt': '#ffffff'
+      'gd-chipt': '#ffffff',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnl': '#fdf4ea',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-bg': '#fbefe2',
+      'mk-border': '#efd7c1',
+      'mk-stripe': '#a0461e',
+      'mk-card': '#fffaf2',
+      'mk-tray': '#fffdf8',
+      'mk-trayl': '#e2cdb7',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   wip: {
@@ -275,7 +341,36 @@ const PPRE = {
       'gd-summ': '#c6cdb4',
       'gd-sumhv': '#62775a',
       'gd-chip': '#cfe8a6',
-      'gd-chipt': '#1e2a17'
+      'gd-chipt': '#1e2a17',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-bg': '#fbefe2',
+      'mk-border': '#efd7c1',
+      'mk-stripe': '#a0461e',
+      'mk-card': '#fffaf2',
+      'mk-tray': '#fffdf8',
+      'mk-trayl': '#e2cdb7',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   white: {
@@ -316,7 +411,30 @@ const PPRE = {
       'gd-summ': '#b9cbb0',
       'gd-sumhv': '#ffffff',
       'gd-chip': '#2b2118',
-      'gd-chipt': '#ffffff'
+      'gd-chipt': '#ffffff',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   stone: {
@@ -359,7 +477,30 @@ const PPRE = {
       'gd-summ': '#c3cbb2',
       'gd-sumhv': '#ffffff',
       'gd-chip': '#2b2118',
-      'gd-chipt': '#ffffff'
+      'gd-chipt': '#ffffff',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   deep: {
@@ -404,7 +545,31 @@ const PPRE = {
       'gd-summ': '#a9bfa3',
       'gd-sumhv': '#ffffff',
       'gd-chip': '#2b2118',
-      'gd-chipt': '#ffffff'
+      'gd-chipt': '#ffffff',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'g-pnll': '#eddccd',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-trayl': '#e2cdb7',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   cool: {
@@ -447,7 +612,29 @@ const PPRE = {
       'gd-summ': '#a9c6be',
       'gd-sumhv': '#ffffff',
       'gd-chip': '#2b2118',
-      'gd-chipt': '#ffffff'
+      'gd-chipt': '#ffffff',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'pn-line': '#eddccd',
+      'pn-track': '#e4d9cf',
+      'pn-tgont': '#fffaf3',
+      'lb-bg': '#fffaf3',
+      'lb-in': '#fdf4ea',
+      'lb-line': '#eddccd',
+      'mk-form': '#fdf6ee',
+      'mk-forml': '#efdcc9',
+      'mk-bar': '#fbefe2',
+      'mk-seg': '#f9e3d6',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   }
 };
@@ -477,7 +664,17 @@ Object.assign(PPRE, {
       'mk-forml': '#e4ddd5',
       'mk-bar': '#f5f2ee',
       'mk-seg': '#ebe5de',
-      'mk-segon': '#ffffff'
+      'mk-segon': '#ffffff',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   charcoal: {
@@ -502,7 +699,19 @@ Object.assign(PPRE, {
       'mk-forml': '#e0d7cd',
       'mk-bar': '#f1ece6',
       'mk-seg': '#e7e0d8',
-      'mk-segon': '#ffffff'
+      'mk-segon': '#ffffff',
+      'pn-track': '#e4d9cf',
+      'lb-line': '#eddccd',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   stonepg: {
@@ -527,7 +736,19 @@ Object.assign(PPRE, {
       'mk-forml': '#e1dcd5',
       'mk-bar': '#f3f1ee',
       'mk-seg': '#e9e5e0',
-      'mk-segon': '#ffffff'
+      'mk-segon': '#ffffff',
+      'g-pagetxt': '#75604f',
+      'lb-line': '#eddccd',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   paper: {
@@ -552,7 +773,19 @@ Object.assign(PPRE, {
       'mk-forml': '#ece6df',
       'mk-bar': '#fbfaf8',
       'mk-seg': '#f1ece6',
-      'mk-segon': '#ffffff'
+      'mk-segon': '#ffffff',
+      'g-pagetxt': '#75604f',
+      'lb-line': '#eddccd',
+      'g-pnlhv': '#fbebdf',
+      'pn-sel': '#f8d8ce',
+      'pn-pget': '#a8b94e',
+      'pn-selb': '#e0473a',
+      'pn-row': '#fdf4ea',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   },
   inkterra: {
@@ -610,7 +843,11 @@ Object.assign(PPRE, {
       'mk-form': '#fffaf5',
       'mk-forml': '#c9714d',
       'mk-tray': '#fffdf9',
-      'mk-trayl': '#c9714d'
+      'mk-trayl': '#c9714d',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'mk-stripe': '#a0461e',
+      'pn-pget': '#a8b94e'
     }
   },
   navytile: {
@@ -666,7 +903,11 @@ Object.assign(PPRE, {
       'mk-form': '#ffffff',
       'mk-forml': '#c8d4ee',
       'mk-tray': '#ffffff',
-      'mk-trayl': '#c8d4ee'
+      'mk-trayl': '#c8d4ee',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'mk-stripe': '#a0461e',
+      'pn-pget': '#a8b94e'
     }
   },
   sage: {
@@ -719,7 +960,11 @@ Object.assign(PPRE, {
       'mk-form': '#fbfdf9',
       'mk-forml': '#bfd0b5',
       'mk-tray': '#ffffff',
-      'mk-trayl': '#bfd0b5'
+      'mk-trayl': '#bfd0b5',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'mk-stripe': '#a0461e',
+      'pn-pget': '#a8b94e'
     }
   },
   rose: {
@@ -772,7 +1017,11 @@ Object.assign(PPRE, {
       'mk-form': '#ffffff',
       'mk-forml': '#efc9d3',
       'mk-tray': '#ffffff',
-      'mk-trayl': '#efc9d3'
+      'mk-trayl': '#efc9d3',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'mk-stripe': '#a0461e',
+      'pn-pget': '#a8b94e'
     }
   },
   boldstripe: {
@@ -799,7 +1048,21 @@ Object.assign(PPRE, {
       'mk-seg': '#f6e4d6',
       'mk-segon': '#fbefe2',
       'mk-form': '#ffffff',
-      'mk-forml': '#e8cdb4'
+      'mk-forml': '#e8cdb4',
+      'g-page': '#fffaf3',
+      'g-pagetxt': '#75604f',
+      'pn-tgont': '#fffaf3',
+      'lb-line': '#eddccd',
+      'mk-bg': '#fbefe2',
+      'mk-border': '#efd7c1',
+      'mk-stripe': '#a0461e',
+      'mk-trayl': '#e2cdb7',
+      'pn-pget': '#a8b94e',
+      'mk-acc': '#b5452a',
+      'mk-title': '#a23a20',
+      'mk-sel': '#b5452a',
+      'mk-segont': '#b5452a',
+      'mk-go': '#b5452a'
     }
   }
 });
@@ -834,7 +1097,7 @@ function palBaseOf(a) {
 }
 const palVals = () => PST.drafts[PST.act] || palBaseOf(PST.act) || {};
 const palDirty = () => !!PST.drafts[PST.act];
-const palName = a => (a === 'o' ? 'Original v2' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
+const palName = a => (a === 'o' ? 'Original v3' : a.startsWith('p:') ? PPRE[a.slice(2)].n : a.slice(2));
 const palEff = (id, v) => {
   v = v || palVals();
   const s = PSL[id];
@@ -913,13 +1176,13 @@ function palPaint() {
   };
   d.innerHTML =
     `<summary><span>Colour lab</span><small>test mode</small></summary><div class="palin">` +
-    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original v2')}${Object.entries(
+    `<label class="palpk"><span>Palette</span><select id="palsel"><optgroup label="Presets">${opt('o', 'Original v3')}${Object.entries(
       PPRE
     )
       .map(([k, p]) => opt('p:' + k, p.n))
       .join('')}</optgroup>` +
     `${saved.length ? `<optgroup label="Saved">${saved.map(n => opt('s:' + n, n)).join('')}</optgroup>` : ''}</select></label>` +
-    `<p class="palds">${a === 'o' ? 'The game as it is today: the original colours with the darker Garden and the pink Kiosk.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
+    `<p class="palds">${a === 'o' ? 'The game as it is today: a near-black page, a light pack panel and a white Market with purple accents.' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
     `<p class="palst"${dirty ? '' : ' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>` +
     `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv ? esc(a.slice(2)) : ''}"><button type="button" data-pa="saveas">Save as new</button></div>` +
     `<div class="palrow">${sv ? `<button type="button" data-pa="save"${dirty ? '' : ' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>` : '<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>` +
@@ -992,7 +1255,7 @@ function palNameOk(n) {
     toast(tr('Type a name first'));
     return null;
   }
-  if (n === 'Original' || n === 'Original v2' || Object.values(PPRE).some(p => p.n === n)) {
+  if (n === 'Original' || n === 'Original v3' || Object.values(PPRE).some(p => p.n === n)) {
     toast(tr('That name is taken by a preset'));
     return null;
   }
@@ -1086,7 +1349,7 @@ function palDo(k) {
       String(o.name || 'Imported')
         .trim()
         .slice(0, 40) || 'Imported';
-    if (n === 'Original' || n === 'Original v2' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
+    if (n === 'Original' || n === 'Original v3' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
     let m = n,
       i = 2;
     while (PST.saved[m]) m = n + ' ' + i++;
