@@ -8,7 +8,9 @@
 // capital at the start and no full stop; the train shows them (a capital on the first word, the end mark after the
 // last). Options (S.hide.snt): read the sentence aloud at the start, show the translation at the start (otherwise
 // after you answer). Only the original order counts.
-// It doesn't change the words' progress (ordering a sentence isn't knowing its word); a chip for every 3 right.
+// Word progress (Dec 2026, her rule): only with packs picked in the Library. A train right first time is half a right
+// answer for the word whose example sentence it is (two halves move the word up one step: S.b[id].h holds a half);
+// a wrong order never counts against it. With no pick (all packs) it doesn't count at all. A chip for every 3 right.
 // (Dec 2026: a Snake look was tried next to this one and dropped.)
 const SNTSIZES = [
   [5, 'Small'],
@@ -68,7 +70,7 @@ function sntSetup(cfg) {
   const pk = sntPicked(),
     sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
+    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}. A train right first time counts half a right answer for its word.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those (and to count toward their words).'}</p></div></div>
  <h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
@@ -113,7 +115,7 @@ function sntGo(cfg, m) {
     .filter(t => !q.some(c => c.x[0] === t))
     .concat(q.map(c => c.x[0]))
     .slice(-150);
-  sb = { m, cfg, t: '', n: q.length, q, i: 0, ans: 0, right: 0, sn, miss: [] };
+  sb = { m, cfg, t: '', n: q.length, q, i: 0, ans: 0, right: 0, sn, miss: [], pick: sntPicked().length > 0 };
   inProg = m;
   look(m);
   sntNext();
@@ -197,6 +199,16 @@ function sntDraw() {
   const ck = $('#sntck');
   if (ck) ck.disabled = cu.done || cu.picked.length !== cu.toks.length;
 }
+// half a right answer: the second half moves the word up like a right answer anywhere else (record in core/state.js)
+function sntHalf(c) {
+  const x = S.b[c.id];
+  if (x && x.h) record(c, true);
+  else {
+    S.b[c.id] = Object.assign({}, box(c.id), { h: 1 });
+    if (!x) S.b[c.id].d = Date.now(); // a new word: due now, like any word not seen yet
+    save();
+  }
+}
 function sntCheck() {
   const s = sb,
     cu = s.cur;
@@ -205,6 +217,7 @@ function sntCheck() {
   cu.done = true;
   beep(ok);
   if (!ok) s.miss.push(cu.c);
+  if (ok && s.pick) sntHalf(cu.c);
   scored(s, ok);
   sntDraw();
   $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off; a wrong order jolts
