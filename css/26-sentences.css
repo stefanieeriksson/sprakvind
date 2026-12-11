@@ -1,4 +1,4 @@
-/* css/26-sentences.css: Trains and Snake (games/sentences.js, Test mode): the word tiles, your sentence, the result, both looks */
+/* css/26-sentences.css: Trains (games/sentences.js): the station start screen, the crates, the train, the result */
 .snth h3 {
   margin: 0 0 4px;
 }
@@ -114,13 +114,12 @@
   }
 }
 
-/* themes being tried out (games/sentences.js): the front (engine / snake head) sits after the last word */
+/* the engine sits after the last carriage */
 .sntans .sntfront {
   flex: none;
   order: 99;
 }
-.sntans.th-train,
-.sntans.th-snake {
+.sntans.th-train {
   flex-wrap: nowrap;
   overflow: hidden;
   align-items: flex-end;
@@ -197,56 +196,6 @@
   border-color: #9a6b3a;
   background: repeating-linear-gradient(90deg, #f2d7ae 0 18px, #ebcb9b 18px 20px);
 }
-/* the snake: green segments that overlap a little, the head in front */
-.sntans.th-snake {
-  gap: 0;
-  padding-left: 14px;
-  background: linear-gradient(180deg, #fbfdf6 0 70%, #dff3d3 70%);
-  border-radius: 14px;
-}
-.th-snake .sntfront {
-  width: 70px;
-  margin-left: -10px;
-}
-.sntans.th-snake .stile {
-  margin: 0 0 0 -6px;
-  border: 2.5px solid #1f6b33;
-  border-radius: 22px;
-  background: #8fd694;
-}
-.sntans.th-snake .stile:nth-of-type(2n) {
-  background: #b6e6a8;
-  transform: translateY(-5px);
-}
-.sntans.th-snake .stile:first-of-type {
-  border-radius: 30px 22px 22px 8px;
-}
-.sntans.th-snake.go .stile,
-.sntans.th-snake.go .sntfront {
-  animation: sntwave 0.5s ease-in-out 4 alternate;
-  animation-delay: calc(var(--i, 6) * 70ms);
-}
-@keyframes sntwave {
-  from {
-    translate: 0 -6px;
-  }
-  to {
-    translate: 0 6px;
-  }
-}
-.th-snake .tongue {
-  animation: snttongue 1.6s steps(2) infinite;
-}
-@keyframes snttongue {
-  50% {
-    opacity: 0;
-  }
-}
-.sntbank.th-snake .stile {
-  border-color: #6aa84f;
-  border-radius: 20px;
-  background: #eef9e6;
-}
 .sntans.bump {
   animation: sntbump 0.4s;
 }
@@ -263,11 +212,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sntans.th-train.go > *,
-  .sntans.th-snake.go .stile,
-  .sntans.th-snake.go .sntfront,
   .sntans.bump,
   .th-train .smoke,
-  .th-snake .tongue {
     animation: none;
   }
 }
@@ -275,50 +221,142 @@
   .th-train .sntfront {
     width: 64px;
   }
-  .th-snake .sntfront {
-    width: 50px;
-  }
-  .sntans.th-train,
-  .sntans.th-snake {
+  .sntans.th-train {
     overflow-x: auto;
   }
 }
 
-/* the two games' own pages: a sky over the station, a meadow for the snake */
+/* the page: a sky over the station */
 .stage[data-look='trn'] {
   background: linear-gradient(180deg, #e3f1ff 0, #fdf8ee 260px);
 }
-.stage[data-look='snk'] {
-  background: linear-gradient(180deg, #e6f6dc 0, #fbfaf0 260px);
+
+/* the tab: a little train under a blue sky on green grass */
+.tabs .g-trn {
+  --acc: #8fd0ff;
 }
-.snth {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+.g-trn .gi svg {
+  width: 30px;
+  height: 30px;
+  margin-top: 3px;
 }
-.snth .snfrom {
+.g-trn .gi {
+  background:
+    linear-gradient(transparent 70%, #7cc47a 70%),
+    linear-gradient(180deg, #7cc7ff, #d8f0ff);
+}
+/* the start screen: the station */
+.snh {
+  overflow: hidden;
+  margin: -4px 0 14px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
+}
+.snhero {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 26vw, 230px);
+}
+.snhero text {
+  font: 800 16px Manrope, system-ui, sans-serif;
+  fill: #2b2233;
+}
+.snhero .snsign {
+  font-size: 12px;
+  fill: #2b2233;
+}
+.snhb {
+  padding: 12px 18px 14px;
+}
+.snhb h3 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+.snhb p {
+  margin: 0;
+}
+.snhb .snfrom {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e3f1ff;
   font-size: 14px;
-  opacity: 0.8;
+  font-weight: 600;
 }
-.snban {
-  flex: none;
-  width: 260px;
-  max-width: 42%;
+.snhero .herotrain {
+  animation: snarrive 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes snarrive {
+  from {
+    transform: translateX(-640px);
+  }
+}
+.snhero .cloud {
+  animation: sncloud 40s linear infinite alternate;
+}
+.snhero .cloud.c2 {
+  animation-duration: 55s;
+}
+@keyframes sncloud {
+  to {
+    transform: translateX(80px);
+  }
+}
+.snhero .puff {
+  animation: snpuff 1.6s ease-out infinite;
+}
+.snhero .puff.p2 {
+  animation-delay: 0.5s;
+}
+.snhero .puff.p3 {
+  animation-delay: 1s;
+}
+@keyframes snpuff {
+  from {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-26px, -34px) scale(1.6);
+  }
+}
+.snhero .puff {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* the choices as train tickets: a cream stub with a punched edge; the chosen one gets a red stamp */
+.stage[data-look='trn'] .sntix {
+  gap: 8px;
+  background: none;
+  padding: 0;
+}
+.stage[data-look='trn'] .sntix button {
+  position: relative;
+  min-width: 92px;
+  border: 1.5px dashed #c9a46b;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 0 50%, transparent 7px, #fff8e6 7.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 7px, #fff8e6 7.5px) right / 51% 100% no-repeat;
+  color: #5a3d22;
+}
+.stage[data-look='trn'] .sntix button[aria-pressed='true'] {
+  border-style: solid;
+  border-color: #c2382f;
+  color: #c2382f;
+  box-shadow: inset 0 0 0 1.5px #c2382f;
+}
+.trgico svg {
+  width: 44px;
   height: auto;
 }
-.th-snake .snttail {
-  flex: none;
-  width: 26px;
-  margin-right: -2px;
-  align-self: center;
-}
-@media (max-width: 760px) {
-  .snth {
-    flex-direction: column-reverse;
-  }
-  .snban {
-    max-width: 100%;
-    width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .snhero .herotrain,
+  .snhero .cloud,
+  .snhero .puff {
+    animation: none;
   }
 }

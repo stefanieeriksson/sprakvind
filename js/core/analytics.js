@@ -67,7 +67,6 @@ const TGAME = {
   pet: 'pet',
   wit: 'witness',
   trn: 'trains',
-  snk: 'snake',
   drop: 'letter_drop'
 };
 let ROUND = null; // the round being played: {m, game, p (its params), t0, chips0, pot0, best0, done, hidden}
@@ -113,7 +112,7 @@ function roundParams(m, a) {
     p.game_parameters = 'show_text=' + (trkHide('pet', 'word') || 'on');
   } else if (m === 'drop') {
     p.game_parameters = 'practice=' + (a && a.practice ? 'yes' : 'no');
-  } else if (m === 'trn' || m === 'snk') {
+  } else if (m === 'trn') {
     p.question_count = a.n || 'surprise';
     p.game_parameters =
       'audio=' + (trkHide('snt', 'say') || 'on') + ';translation=' + (trkHide('snt', 'tr') || 'on');
@@ -127,10 +126,7 @@ function roundParams(m, a) {
 // the running state of a round, per game (each game keeps its own)
 function roundState(m) {
   try {
-    return (
-      { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, trn: sb, snk: sb, drop: ld }[m] ||
-      null
-    );
+    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, trn: sb, drop: ld }[m] || null;
   } catch (e) {
     return null;
   }
@@ -165,7 +161,6 @@ function roundOver(name, extra) {
     petGo: 'pet',
     witGo: 'wit',
     trnGo: 'trn',
-    snkGo: 'snk',
     dropGo: 'drop'
   };
   for (const [fn, m] of Object.entries(GO_FN)) {
@@ -408,7 +403,6 @@ const VIEW_SLUG = {
   col: 'garden',
   shop: 'kiosk',
   trn: 'trains',
-  snk: 'snake',
   drop: 'letter_drop'
 };
 let lastView = null;
@@ -421,7 +415,6 @@ const PLAY = {
   petGo: 'pet',
   witGo: 'witness',
   trnGo: 'trains',
-  snkGo: 'snake',
   dropGo: 'letter_drop'
 };
 function playView(g) {

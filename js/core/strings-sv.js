@@ -1652,6 +1652,18 @@ window.SV_STRINGS = {
   'The snake is full': 'Ormen är mätt',
   'Trains · surprise size': 'Tåg · överraskningsstorlek',
   'Snake · surprise size': 'Orm · överraskningsstorlek',
+  'Every word is a carriage. Put them in the right order to make a sentence in *, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.':
+    'Varje ord är en vagn. Sätt dem i rätt ordning så att de blir en mening på *, så drar loket ut ditt tåg från stationen. Lyssna, läs översättningen och tryck sedan på lådorna i rätt ordning.',
+  'Today’s cargo: sentences from your Library pick, *.':
+    'Dagens last: meningar från ditt val i Biblioteket, *.',
+  'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.':
+    'Dagens last: meningar från alla dina upplåsta paket. Välj paket i Biblioteket för att öva på dem.',
+  'How long a train?': 'Hur långt tåg?',
+  'How many trains?': 'Hur många tåg?',
+  'All aboard · # trains': 'Alla ombord · # tåg',
+  'Tap the crates below in order': 'Tryck på lådorna nedan i rätt ordning',
+  'Couple the word carriages into a sentence in *': 'Koppla ihop ordvagnarna till en mening på *',
+  'The daily letter puzzle: drop letters, make words': 'Dagens bokstavspussel: släpp bokstäver, bilda ord',
   'Employee of the month!': 'Månadens anställd!',
   'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
   'Open all markets': 'Öppna alla marknader',

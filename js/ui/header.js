@@ -49,12 +49,11 @@ const MODES = () =>
     ['cards', 'Study Hall', 'Study'],
     ['run', 'Run', 'Run'],
     ['bet', 'The Casino', 'Casino'],
+    ['trn', 'Trains', 'Trains'],
     ['mkt', UIX.market, UIX.marketShort],
     hasWit() && ['wit', 'The witness', 'Witness'],
     ['col', ...COLN()],
     // games still being tried out: only with Test mode on (Settings)
-    S.petTest && ['trn', 'Trains', 'Trains'],
-    S.petTest && ['snk', 'Snake', 'Snake'],
     S.petTest && ['drop', 'Letter drop', 'Daily']
   ].filter(x => x && !phoneOff(x[0]));
 const modeOn = m => MODES().some(x => x[0] === m);
@@ -69,8 +68,7 @@ const GIC = {
   pet: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
 
   drop: '<rect x="4" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="14" width="5" height="5" rx="1"/><rect x="15" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="8.5" width="5" height="5" rx="1"/><path d="M12 2.5v3.5M10.3 4.5 12 6.2l1.7-1.7"/>',
-  trn: '<path d="M3 16V8.5h6V16M9 16v-4h9a2 2 0 0 1 2 2v2z"/><path d="M14 12V8.5h3V12M2 16h20"/><circle cx="6.5" cy="18.5" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/><circle cx="17.5" cy="18.5" r="1.7"/>',
-  snk: '<path d="M4 17c0-3 3-3.5 5-3.5s5-.5 5-3.5-2.5-3.5-4.5-3.5"/><path d="M14 10c0-3 2.5-4.5 5-4.5s2.5 2.5 0 3"/><circle cx="18.6" cy="7" r=".8" fill="currentColor"/><path d="M4 17c0 2 2 3 4 3h4"/>',
+  trn: '<path d="M2 16.2h20" stroke="#5a3d22" stroke-width="1.6"/><path d="M3.2 15.4V9.6h4.6v5.8z" fill="#ffd23f" stroke="#1c1830" stroke-width="1.2"/><path d="M8.6 15.4V9.6h4.6v5.8z" fill="#8fd0ff" stroke="#1c1830" stroke-width="1.2"/><path d="M14 15.4V7.2h3.2v3.2h2.6c.9 0 1.4.6 1.4 1.4v3.6z" fill="#e5413b" stroke="#1c1830" stroke-width="1.2" stroke-linejoin="round"/><path d="M18.6 10.4V7.6h1.6v2.8z" fill="#1c1830"/><circle cx="19.9" cy="4.6" r="1.4" fill="#fff" stroke="none"/><circle cx="18.2" cy="3.4" r="1" fill="#fff" stroke="none" opacity=".8"/><g fill="#1c1830" stroke="#c9ccd3" stroke-width=".9"><circle cx="5.5" cy="17" r="1.3"/><circle cx="10.9" cy="17" r="1.3"/><circle cx="15.6" cy="17" r="1.3"/><circle cx="19.2" cy="17" r="1.3"/></g>',
   wit: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
   garden:
     '<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
@@ -98,6 +96,8 @@ const TABD = k => {
       cards: 'Flashcards: flip new words, type the ones you know',
       run: 'Arcade run: three lives, combos and power-ups',
       bet: 'Bet chips on how sure you are of each word',
+      trn: `Couple the word carriages into a sentence in ${ln}`,
+      drop: 'The daily letter puzzle: drop letters, make words',
       mkt: `Work a shift: serve customers who order in ${ln}`,
       wit: `Read a witness statement in ${ln}, then draw the person`,
       col: 'See every word grow from seed to flower'
