@@ -105,7 +105,7 @@ function askLeave(m, yes, no) {
   if (leaveDlg.showModal) {
     if (!leaveDlg.open) leaveDlg.showModal();
   } else leaveDlg.setAttribute('open', '');
-  $('#lvstay').focus();
+  $('#lvgo').focus(); // Leave is the default: you asked to leave
 }
 function closeLeave(ok) {
   const f = ok ? leaveYes : leaveNo;

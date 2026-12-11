@@ -3,7 +3,7 @@
 // ---------- keyboard shortcuts ----------
 // Every multiple-choice question: 1 2 3 4 = the tiles, left to right, top to bottom (answers at once).
 // The Casino: before the bet 1 2 3 = bet that many chips, D = double or nothing (D again takes it back).
-// Enter = Next / Continue, Start on a set-up screen, the highlighted button on an end screen.
+// Enter = Next / Continue (Run and the Casino: also 1–4 once answered, without waiting for the animation), Start on a set-up screen, the highlighted button on an end screen.
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
 // While typing an answer only Enter (check) and Esc (leave the box) work. El Mercado: Q = hear the order, Enter = serve, then next.
@@ -17,7 +17,8 @@ function keyEnter() {
     go.click();
     return true;
   }
-  if (stageEl.classList.contains('fbwait')) return true; // the result shows once the animation is done
+  clearTimeout(fbT);
+  stageEl.classList.remove('fbwait'); // no need to wait for the animation (Run's runner, the Casino's chips): Enter goes on at once
   const na = kbtns('.act .nx .na > button');
   if (na.length) {
     if (mode === 'cards' && na.length === 2) return true;
@@ -66,6 +67,8 @@ function keyDigit(k) {
     return false;
   }
   const bx = stageEl.querySelector('.opts.tiles');
+  // Run and the Casino: once answered, 1–4 work like Enter (Next), so your hand can stay on the digits
+  if (bx && bx.dataset.done && (mode === 'run' || mode === 'bet')) return keyEnter();
   if (!bx || bx.dataset.done || bx.closest('.hid')) return false;
   const ts = bx.querySelectorAll('.tile'),
     t = ts[tileIx(ts.length, k)];
@@ -166,6 +169,12 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (document.querySelector('dialog[open]')) return;
+  // Esc during a round: the "Leave this…?" question (Leave is its default; Esc again stays)
+  if (e.key === 'Escape' && inProg && typeof focusLeave === 'function') {
+    e.preventDefault();
+    focusLeave();
+    return;
+  }
   if (!KEYG.includes(mode) || !stageEl.firstChild) return;
   const k = e.key,
     ours = /^[1-4 ]$|^[dDqQaArRlLhH]$|^Enter$/.test(k);
