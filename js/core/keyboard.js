@@ -7,7 +7,6 @@
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
 // While typing an answer only Enter (check) and Esc (leave the box) work. El Mercado: Q = hear the order, Enter = serve, then next.
-const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'drop'];
 const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[aria-hidden="true"]');
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
@@ -193,7 +192,7 @@ document.addEventListener('keydown', e => {
     focusLeave();
     return;
   }
-  if (!KEYG.includes(mode) || !stageEl.firstChild) return;
+  if (!isRound(mode) || !stageEl.firstChild) return;
   const k = e.key,
     ours = /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
@@ -249,7 +248,7 @@ stageEl.addEventListener('click', e => {
   }
 });
 function deco() {
-  if (!KEYG.includes(mode)) return;
+  if (!isRound(mode)) return;
   stageEl.querySelectorAll('.opts.tiles').forEach(bx => {
     const ts = bx.querySelectorAll('.tile');
     ts.forEach((b, i) => badge(b, String(tileKey(ts.length, i)), 'kt'));
@@ -271,62 +270,12 @@ function deco() {
     b.title = 'Listen (Q)';
   });
 }
-const KEYL = {
-  cards: [
-    ['Space', 'show / check'],
-    ['1', 'not yet'],
-    ['2', 'knew it'],
-    ['Q', 'hear word'],
-    ['A', 'hear sentence'],
-    ['Esc', 'leave typing']
-  ],
-
-  bet: [
-    ['1–3', 'bet'],
-    ['D', 'double'],
-    ['1 2 | 3 4', 'answer: left column | right column'],
-    ['↵', 'next'],
-    ['H', 'hear only'],
-    ['L', 'replay list'],
-    ['Q', 'hear word'],
-    ['A', 'hear sentence']
-  ],
-  run: [
-    ['1 2 | 3 4', 'answer: left column | right column'],
-    ['↵', 'next'],
-    ['H', 'hear only'],
-    ['L', 'replay list'],
-    ['Q', 'hear word'],
-    ['A', 'hear sentence']
-  ],
-  mkt: [
-    ['Q', 'hear the order'],
-    ['↵', 'serve, then next customer']
-  ],
-  pet: [
-    ['1 2 | 3 4', 'answer: left column | right column'],
-    ['↵', 'next'],
-    ['Q', 'hear it again'],
-    ['A', 'hear the answer']
-  ],
-  wit: [
-    ['↵', 'done, then next'],
-    ['Q', 'hear the statement']
-  ],
-  trn: [
-    ['1–9', 'place that word'],
-    ['⌫', 'take the last word back'],
-    ['Q', 'hear the sentence'],
-    ['↵', 'check, then next']
-  ],
-  drop: [['1–7', 'drop in that column']]
-};
 const keysEl = document.createElement('p');
 keysEl.className = 'keys';
 keysEl.id = 'keys';
 stageEl.after(keysEl);
 function legend() {
-  const on = KEYG.includes(mode);
+  const on = isRound(mode);
   keysEl.hidden = !on;
   if (!on) return;
   const su = !!stageEl.querySelector('#sgo');
@@ -343,7 +292,7 @@ function legend() {
               .replace(/^./, c => c.toLowerCase())
           ]
         ]
-      : KEYL[mode];
+      : gameOf(mode).keys || [];
   if (LANG.script === 'kana') L = L.concat([['R', 'romaji']]);
   const h =
     '<span class="kl">Keyboard</span>' + L.map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join('');

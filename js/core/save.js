@@ -37,6 +37,11 @@ function load(json) {
         stash();
       } // a save from before language files: it was all Spanish
       for (const k of ['inv', 'customs', 'hide']) if (!S[k] || typeof S[k] !== 'object') S[k] = {};
+      // Dec 2026: Trains' options moved from S.hide.snt to S.hide.trn (its mode id)
+      if (S.hide.snt) {
+        S.hide.trn = Object.assign({}, S.hide.snt, S.hide.trn);
+        delete S.hide.snt;
+      }
       if (!packOf(S.lang)) S.lang = 'es';
       // Dec 2026: chips, charity, the pet and the streak became per language; the language active then keeps them
       // (the other languages start fresh), quietly, once

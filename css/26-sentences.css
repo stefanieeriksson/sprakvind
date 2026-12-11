@@ -413,12 +413,10 @@
 }
 
 /* the page: a sky over the station */
-/* the page: white (her pick, Dec 2026); no border line. The start bar is square and covers the page's edges: the
-   page's own rounded corners round it off at the very end */
+/* the page: white (her pick, Dec 2026), with no border line */
 .stage[data-look='trn'] {
   background: linear-gradient(180deg, var(--p-tr-pg1, #ffffff) 0, var(--p-tr-pg2, #ffffff) 320px);
   border-color: transparent;
-  clip-path: inset(0 round 20px);
 }
 
 /* the tab: a little train under a blue sky on green grass */
@@ -583,9 +581,6 @@
 /* the start bar (shape in 05-game-common.css .gofoot): a solid railway green */
 .trgo {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  margin: 24px calc(-1 * var(--sp) - 1px) calc(-1 * var(--sp) - 1px);
-  padding-inline: calc(var(--sp) + 1px);
-  border-radius: 0;
   background: var(--p-tr-bar, #2b2233);
 }
 .trgo .pinfo b {

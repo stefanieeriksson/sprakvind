@@ -762,7 +762,7 @@ function mktEnd() {
        ]
          .map(
            ([m, n]) =>
-             `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[m]}</svg></span></button>`
+             `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(m)}</svg></span></button>`
          )
          .join('')}</div>`
      : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
@@ -771,3 +771,65 @@ function mktEnd() {
   bindEnd(s);
   st.querySelectorAll('[data-pn]').forEach(b => (b.onclick = () => practiseShift(b.dataset.pn, s.missW)));
 }
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('mkt', {
+  tab: 60,
+  name: () => UIX.market,
+  short: () => UIX.marketShort,
+  icon: '<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
+  tip: ln => `Work a shift: serve customers who order in ${ln}`,
+  look: 'market',
+  go: 'mktGo',
+  sizes: [[4, 7, 12, 20, 0], 12],
+  topic: t => (SHOPS.some(s => s.id === t) ? t : 'cafe'),
+  // goods shops: which 12 items (random / need most practice), and the shelf order (down the columns / along the rows)
+  extra: d => ({ pk: d.pk === 'weak' ? 'weak' : 'rand', so: d.so === 'row' ? 'row' : 'col' }),
+  opts: [
+    [
+      'labels',
+      'off',
+      [
+        ['auto', 'Auto'],
+        ['on', 'On'],
+        ['off', 'Off']
+      ],
+      'Labels under the pictures'
+    ], // off for new players (Dec 2026)
+    [
+      'order',
+      'on',
+      [
+        ['on', 'On'],
+        ['off', 'Off (listen only)']
+      ],
+      'Order text'
+    ]
+  ],
+  optsNote:
+    'Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.',
+  hide: { more: 'off', hard: 'off' }, // the ticket office's own options (games/market-services.js)
+  keys: [
+    ['Q', 'hear the order'],
+    ['↵', 'serve, then next customer']
+  ],
+  leave: 'Leave the shop?',
+  leaveNote: 'The customers so far still count toward your words.',
+  state: () => sv,
+  track: 'market',
+  view: 'market',
+  play: 'market',
+  params: (p, a) => {
+    const sh = SHOPS.find(x => x.id === a.t) || {},
+      gp = [
+        'shop=' + (a.t || ''),
+        'labels=' + (trkHide('mkt', 'labels') || 'auto'),
+        'order_text=' + (trkHide('mkt', 'order') || 'on')
+      ];
+    if (sh.kind === 'ticket')
+      gp.push('more=' + (trkHide('mkt', 'more') || 'off'), 'hard=' + (trkHide('mkt', 'hard') || 'off'));
+    p.sub_game = a.t;
+    p.question_count = a.n || 'surprise';
+    p.game_parameters = gp.join(';');
+  }
+});

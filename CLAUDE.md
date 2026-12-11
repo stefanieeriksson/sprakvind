@@ -9,7 +9,7 @@ A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese. The repo is the source of truth; players use the web copy (sprakvind.netlify.app), which the owner
 deploys herself from `main`. Plain files,
 no build step while working (Netlify runs tools/build-dist.js for the web copy: one file per language, long-cached
-versioned files): `index.html` (shell), `js/` (37 classic scripts loaded in order
+versioned files): `index.html` (shell), `js/` (44 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services), Pocket pet,
 The witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
@@ -85,6 +85,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Small visual tweaks: do them directly (no background job), run
   `python3 tests/smoke.py --quick` plus `node tools/check.js`, commit. Use the
   full suite for real features. Batch related tweaks into one push.
+- Games describe themselves once (Dec 2026): `game(id, {...})` at the end of their own file, read by everything else
+  (core/games.js lists the fields). Don't add per-game lists elsewhere.
 - Simple changes: commit straight to `main`, no `try/` branch or PR. Bigger
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
@@ -133,7 +135,9 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
   offline after the first visit. Only the built web copy registers the service worker.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
-  summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet.
+  summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet. The bars are solid,
+  square and flush with the page's edges (she dislikes see-through bars and corners showing under them); the page's
+  rounded corners round the bar off at the very end (`.stage:has(.gofoot, .pfoot)` in 05-game-common.css).
 - Analytics (web copy only): each activity has its own path (/run,
   /study-hall …, `pageView` in js/core/analytics.js) and starting a round is
   /play-<game>. netlify.toml serves index.html for those paths.

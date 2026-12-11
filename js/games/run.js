@@ -797,3 +797,46 @@ document.addEventListener('click', e => {
   const nx = $('#nx');
   if (nx && !stageEl.classList.contains('fbwait')) nx.click();
 });
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('run', {
+  tab: 30,
+  name: 'Run',
+  short: 'Run',
+  icon: () => {
+    return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`;
+  },
+  tip: 'Arcade run: three lives, combos and power-ups',
+  look: 'run-arc',
+  go: 'runGo',
+  words: true,
+  sizes: [[7, 12, 20, 0, -1], -1],
+  sizeMap: { 10: 12 },
+  opts: [
+    OPT_WORD,
+    [
+      'ghost',
+      'off',
+      [
+        ['off', 'Off'],
+        ['on', 'On']
+      ],
+      'Ghost runner'
+    ]
+  ],
+  optsNote: NOTE_WORD + ' Ghost runner: a see-through runner at the pace of your best run.',
+  keys: [
+    ['1 2 | 3 4', 'answer: left column | right column'],
+    ['↵', 'next'],
+    ['H', 'hear only'],
+    ['L', 'replay list'],
+    ['Q', 'hear word'],
+    ['A', 'hear sentence']
+  ],
+  leave: 'Leave this run?',
+  state: () => run && run.s,
+  track: 'run',
+  view: 'run',
+  play: 'run',
+  params: (p, a) => wordParams(p, a, 'run')
+});

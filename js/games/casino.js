@@ -474,3 +474,34 @@ document.addEventListener('click', e => {
   const nx = $('#nx');
   if (nx && !stageEl.classList.contains('fbwait')) nx.click();
 });
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('bet', {
+  tab: 40,
+  name: 'The Casino',
+  short: 'Casino',
+  icon: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
+  tip: 'Bet chips on how sure you are of each word',
+  look: 'table',
+  go: 'betGo',
+  words: true,
+  sizeMap: { 10: 12 },
+  opts: [OPT_WORD],
+  optsNote: NOTE_WORD,
+  keys: [
+    ['1–3', 'bet'],
+    ['D', 'double'],
+    ['1 2 | 3 4', 'answer: left column | right column'],
+    ['↵', 'next'],
+    ['H', 'hear only'],
+    ['L', 'replay list'],
+    ['Q', 'hear word'],
+    ['A', 'hear sentence']
+  ],
+  leave: 'Leave the table?',
+  state: () => bs,
+  track: 'casino',
+  view: 'casino',
+  play: 'casino',
+  params: (p, a) => wordParams(p, a, 'bet')
+});

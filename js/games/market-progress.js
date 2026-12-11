@@ -108,7 +108,7 @@ function mkNextHTML(card) {
       ]
         .map(
           ([m, n]) =>
-            `<button type="button" class="pnb g-${m}" data-pk="${m}" title="Practise these packs in ${n}" aria-label="Practise these packs in ${n}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[m]}</svg></span></button>`
+            `<button type="button" class="pnb g-${m}" data-pk="${m}" title="Practise these packs in ${n}" aria-label="Practise these packs in ${n}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(m)}</svg></span></button>`
         )
         .join('')}</div>`;
   else if (st.shifts && st.wait)

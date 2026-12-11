@@ -61,19 +61,16 @@ function pool(c, dir) {
     .slice(0, 10);
 }
 // play by ear: hide the written word (Casino, Run, Study Hall) or the order and shelf labels (market). Per mode, for every language.
-const HIDEDEF = {
-  cards: { word: 'on' },
-  bet: { word: 'on' },
-  run: { word: 'on', ghost: 'off' },
-  mkt: { labels: 'off', order: 'on', more: 'off', hard: 'off' }, // shelf labels: off for new players (Dec 2026)
-  pet: { word: 'on', btn: 'words' },
-  wit: { word: 'on' },
-  snt: { say: 'on', tr: 'on' } // Trains (games/sentences.js)
+// the default of an option: the game's opts (core/games.js), or its other hidden options (hide)
+const hideDef = (m, k) => {
+  const g = gameOf(m),
+    o = (g.opts || []).find(x => x[0] === k);
+  return o ? o[1] : (g.hide || {})[k];
 };
 const hideOf = (m, k) => {
   const h = (S.hide && S.hide[m]) || {};
   const v = h[k];
-  return v || (HIDEDEF[m] || {})[k] || 'on';
+  return v || hideDef(m, k) || 'on';
 };
 const canSpeak = () => !!vES || (!!(window.claude && claude.use) && ttsNS !== null);
 let curQ = null;

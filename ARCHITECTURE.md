@@ -34,6 +34,8 @@ js/
                         packOpen/openFAM/openC (Smart mix, Surprise, Library, Garden, header use only open packs),
                         a pick after a pack's first Solid (progCheck after end screens and leaving), promotions'
                         packs (promoPacks), "Enable all language packs" (S.apk), packsMissing for Pet/Witness levels.
+    games.js            The activities (GAMES): each game describes itself with game(id, {...}) in its own file
+                        (tab, icon, sizes, options, keys, leave wording, analytics names); everything reads it.
     questions.js        Asking a word one way or the other, wrong options, speaking.
     sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
@@ -72,7 +74,7 @@ js/
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
-    header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
+    header.js           Header metrics (paint), game tabs (tabs), the list of tabs (MODES, from GAMES), and hdrFit,
                         which keeps the header on one row (icon-only tabs, then compact metrics).
     tooltip.js          The quick tooltip for anything with data-tip / data-tipd (tabs, metrics, garden fold).
     answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question);
@@ -227,14 +229,15 @@ as soon as it has verbs (with lines) for every level up to it.
 
 **Add a game.** Pick a short mode name, e.g. `quiz`.
 1. `js/games/quiz.js`: `SUI.quiz=(cfg,D)=>({html, ...})` for its set-up screen and a
-   `quizGo(cfg)` play loop. Copy the shape of an existing game.
-2. Add it to `SCRIPTS` in js/boot.js, after `core/sets.js` and before `app/wiring.js`.
-3. `ui/header.js`: add it to `MODES` (tab label) and give it an icon in `GIC`.
-4. `core/sets.js`: add it to `SETM` and to the start button in `setup()`;
-   `core/navigation.js`: the "Leave this…?" wording in `askLeave`.
-5. Keys, if any, in `core/keyboard.js`.
-6. Styles in a new `css/24-quiz.css`, linked at the end of the list in index.html.
-7. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
+   `quizGo(cfg)` play loop. Copy the shape of an existing game (sentences.js is a small one).
+2. At the end of that file, describe it once with `game('quiz', {...})`: tab position, name, icon, tooltip,
+   look, `go: 'quizGo'`, sizes, options, keyboard legend, leave wording and analytics names (`track`, `view`,
+   `play`, `params`). The fields are listed at the top of core/games.js; every other file reads them from there.
+   New analytics values go in docs/analytics.md, and she is told.
+3. Add it to `SCRIPTS` in js/boot.js, after `core/sets.js` and before `app/wiring.js`.
+4. Game-specific key handling (beyond the legend), if any, in `core/keyboard.js`.
+5. Styles in a new `css/29-quiz.css`, linked at the end of the list in index.html.
+6. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
 
 **Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in
 core/economy.js. Pet items: `PITEMS`

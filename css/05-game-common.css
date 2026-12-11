@@ -856,11 +856,14 @@ html[lang='sv'] #pw:empty::before {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  margin: 24px calc(-1 * var(--sp)) calc(-1 * var(--sp));
-  padding: 14px var(--sp);
-  border-radius: 0 0 19px 19px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  margin: 24px calc(-1 * var(--sp) - 1px) calc(-1 * var(--sp) - 1px);
+  padding: 14px calc(var(--sp) + 1px);
+  border-radius: 0;
+}
+/* every start bar (.gofoot, the Study Hall's .pfoot) is solid and square and covers the page's edge, so nothing shows
+   beside or under it while it is stuck; at the very end the page's own rounded corners round it off */
+.stage:has(.gofoot, .pfoot) {
+  clip-path: inset(0 round 20px);
 }
 /* the bar's little picture, like the Study Hall's card deck (Run: a runner and a coin; Casino: chips; Pet: a paw) */
 .gico {

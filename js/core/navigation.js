@@ -83,24 +83,13 @@ let leaveDlg = null,
 function askLeave(m, yes, no) {
   leaveYes = yes;
   leaveNo = no;
-  $('#lvh').textContent =
-    m === 'mkt'
-      ? 'Leave the shop?'
-      : m === 'run'
-        ? 'Leave this run?'
-        : m === 'bet'
-          ? 'Leave the table?'
-          : m === 'pet'
-            ? 'Leave your pet?'
-            : m === 'wit'
-              ? 'Leave the case?'
-              : 'Leave this set?';
+  const g = gameOf(m);
+  $('#lvh').textContent = g.leave || 'Leave this set?';
   $('#lvp').textContent =
-    (m === 'mkt'
-      ? 'The customers so far still count toward your words.'
-      : (bs && bs.replay && m === 'bet') || (run && run.s && run.s.replay && m === 'run')
+    (g.leaveNote ||
+      ((bs && bs.replay && m === 'bet') || (run && run.s && run.s.replay && m === 'run')
         ? 'This replay is practice: nothing to lose.'
-        : 'Your answers so far still count toward your words.') +
+        : 'Your answers so far still count toward your words.')) +
     (rlN() ? ' Your replay list will be cleared.' : '');
   if (leaveDlg.showModal) {
     if (!leaveDlg.open) leaveDlg.showModal();
@@ -148,6 +137,6 @@ function start() {
     mode = 'cards';
     tabs();
   }
-  if (SETM.includes(mode)) setup(mode);
-  else if (mode === 'col') colStart();
+  if (isRound(mode)) setup(mode);
+  else if (gameOf(mode).open) gameOf(mode).open();
 }
