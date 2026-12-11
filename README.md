@@ -7,6 +7,11 @@ building a base of words. Built with Claude, played in the browser.
 
 **Play it:** https://sprakvind.netlify.app/
 
+## Working with Claude on this repo
+
+Claude must ask the owner before starting any background job (agent, fork or subagent). Small changes are done
+directly with a quick check; see CLAUDE.md.
+
 ## Languages
 
 Spanish (Spain), German, French, Swedish and Japanese (kana, with optional romaji).
