@@ -495,10 +495,17 @@ function mktNext() {
     drawTray();
   };
   $('#serve').onclick = () => mkServe(false);
-  // phones: tapping the customer serves (the Serve button stays too); tapping the speech bubble says the order again
+  // tapping the customer moves things on: it serves, and after the answer it brings the next customer (the
+  // buttons stay too); tapping the speech bubble says the order again
   const av = st.querySelector('.mkcust .mkav'),
     bq = st.querySelector('.mkbq');
-  if (av) av.onclick = () => PHONE.matches && s.open && mkServe(false);
+  if (av)
+    av.onclick = () => {
+      if (sv !== s) return;
+      if (s.open) return mkServe(false);
+      const nx = $('#nx');
+      if (nx) nx.click();
+    };
   if (bq) bq.onclick = e => !e.target.closest('button') && say(txt);
   drawTray();
   mkBar();

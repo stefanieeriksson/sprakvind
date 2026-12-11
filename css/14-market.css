@@ -937,3 +937,32 @@
 .mkbq {
   cursor: pointer;
 }
+
+/* phones: the counter grows with what's on it (max 4 lines), never its own scrollbar */
+@media (max-width: 760px) {
+  .mktray {
+    height: auto;
+    min-height: 120px;
+  }
+  #tray {
+    overflow: visible;
+  }
+}
+/* tablets: the answer is a card sized to what it says, centred over the shelf (not covering all of it) */
+@media (min-width: 761px) {
+  .mkshelf > .fb.mkcover {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92%, 560px);
+    max-height: calc(100% - 16px);
+  }
+  .mkshelf > .fb.mkcover .res {
+    min-height: 0;
+  }
+}
+/* the customer moves things on: tap to serve, then tap again for the next customer (every screen size) */
+.mkcust .mkav {
+  cursor: pointer;
+}
