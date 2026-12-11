@@ -33,7 +33,7 @@ const SNTTOD = [
 const sntTodIn = () => 7 + Math.floor(Math.random() * 4); // trains until the next time of day (Endless)
 // the scene behind the train: the sun (or moon and stars) and two rows of hills; the colours come from data-tod
 const SNT_SKY =
-  '<span class="sntsky" aria-hidden="true"><i class="sntsun"></i><i class="sntstars"></i><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="h1" d="M0 100V52C90 20 190 22 300 46S470 70 560 40 760 14 860 38 960 50 1000 44V100z"/><path class="h2" d="M0 100V74C120 52 240 58 360 72S560 86 680 66 880 58 1000 70V100z"/></svg></span>';
+  '<span class="sntsky" aria-hidden="true"><i class="sntsun"></i><i class="sntstars"></i><i class="sntcl c1"></i><i class="sntcl c2"></i><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="h1" d="M0 100V52C90 20 190 22 300 46S470 70 560 40 760 14 860 38 960 50 1000 44V100z"/><path class="h2" d="M0 100V74C120 52 240 58 360 72S560 86 680 66 880 58 1000 70V100z"/></svg></span>';
 const SNTLEN = {
   s: [3, 4, 'Short', '3–4 words'],
   m: [4, 6, 'Medium', '4–6 words'],
@@ -86,7 +86,7 @@ function sntSetup(cfg) {
   const pk = sntPicked(),
     sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}. A train right first time counts half a right answer for its word.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those (and to count toward their words).'}</p></div></div>
+    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
  <h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
