@@ -14,7 +14,7 @@ What it checks
   (saved progress depends on them; new ids may only be appended);
 - Study Hall, The Casino, Run, every El Mercado shop and service (correct orders
   served from the language data), Pocket pet, The witness (all three levels),
-  the garden filters, buying in the kiosk, the settings drawer and switching
+  the garden filters, the settings drawer and switching
   language all work;
 - the game box keeps its height while a question is answered (Casino, Run);
 - the welcome screen (first visit only, the logo, language cards, pet and jump links), landing
@@ -214,17 +214,6 @@ def lang_suite(r, code, quick):
     for sel in ['[data-gf]', '[data-gfd]', '.gfall']:
         if r.ev(f"!!document.querySelector('#stage {sel}')"):
             pg.click(f'#stage {sel}'); pg.wait_for_timeout(80)
-    # Kiosk: no boosts any more; buy the cheapest item for the pet
-    r.ev("S.chips=Math.max(S.chips,500);paint()")
-    r.tab('shop')
-    r.check(not r.ev("!!document.querySelector('#stage [data-buy], #stage .kit')"), f'{code}: boosts are still in the kiosk')
-    before = r.ev('S.chips')
-    btn = pg.query_selector('#stage [data-pbuy]:not([disabled])') if r.ev('hasPet()') else True
-    if r.check(btn is not None, f'{code}: no buy button in the kiosk'):
-        if btn is not True:
-            btn.click(); pg.wait_for_timeout(100)
-            r.check(r.ev('S.chips') < before, f'{code}: buying in the kiosk did not cost chips')
-
 
 def picker_suite(r):
     """The side panel as a pack picker on the set-up screens of Study Hall, The Casino and Run."""
@@ -407,7 +396,7 @@ def welcome_suite(r, pg):
     r.check(r.ev("document.documentElement.classList.contains('ovc')"), 'panel: folding was not remembered after a reload')
     pg.click('#ovtog'); pg.wait_for_timeout(150)
     r.check(not r.ev("document.documentElement.classList.contains('ovc')"), 'panel: the handle did not unfold the garden panel')
-    for m in ['pet', 'wit', 'col', 'shop', 'run']:
+    for m in ['pet', 'wit', 'col', 'run']:
         r.tab(m); reload()
         r.check(r.ev('mode') == m, f'return visit: landed in {r.ev("mode")}, not in the last activity ({m})')
     # a save from before the welcome screen counts as seen
@@ -522,14 +511,6 @@ def events_suite(r, pg):
         r.check(sc and sc.get('setting') == 'keyboard_hints' and sc.get('setting_value') in ('on', 'off'), f'events: settings_changed: {sc}')
         pg.click('#khb'); pg.wait_for_timeout(100)
         pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
-        # the kiosk: a purchase
-        if r.ev("hasPet()"):
-            r.ev("S.chips=Math.max(S.chips,900);S.petTest=false"); r.tab('shop')
-            b = r.ev("(()=>{const b=document.querySelector('#stage [data-pbuy]:not([disabled])');if(!b)return '';const k=b.dataset.pbuy;b.click();return k})()")
-            if b:
-                pu = last('store_purchase')
-                r.check(pu and pu.get('item') == b and pu.get('item_type') == 'pet_item' and pu.get('cost', 0) > 0 and pu.get('chips_before', 0) >= pu.get('cost', 0),
-                        f'events: store_purchase: {pu}')
         # the Casino's daily cap
         r.ev("(()=>{const c=cas();window.__cas0=JSON.stringify(c);c.won=CAP-1;c.ch=null;window.__ch0=S.chips;casPay(true,3,1)})()")
         cr = last('charity_mode_reached')

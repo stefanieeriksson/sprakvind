@@ -50,8 +50,7 @@ const MODES = () =>
     ['bet', 'The Casino', 'Casino'],
     ['mkt', UIX.market, UIX.marketShort],
     hasWit() && ['wit', 'The witness', 'Witness'],
-    ['col', ...COLN()],
-    ['shop', UIX.kiosk, UIX.kioskShort]
+    ['col', ...COLN()]
   ].filter(x => x && !phoneOff(x[0]));
 const GIC = {
   cards:
@@ -67,10 +66,9 @@ const GIC = {
   garden:
     '<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
   creatures:
-    '<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>',
-  shop: '<path d="M4 20V10h16v10"/><path d="M3 10l2-5.5h14L21 10"/><path d="M3 10c0 1.4 1.3 2.3 2.6 2.3S8.3 11.4 8.3 10c0 1.4 1.3 2.3 2.6 2.3s2.6-.9 2.6-2.3c0 1.4 1.3 2.3 2.6 2.3S19 11.4 19 10"/><path d="M10 20v-4.5h4V20"/>'
+    '<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>'
 };
-let mode = 'cards'; // the open activity: cards (Study Hall), bet (Casino), run, mkt, pet, wit, col (Garden), shop (Kiosk)
+let mode = 'cards'; // the open activity: cards (Study Hall), bet (Casino), run, mkt, pet, wit, col (Garden)
 // the last activity is remembered (S.lm), so a returning visitor lands where they left off
 const lastMode = () => {
   const ks = MODES().map(x => x[0]);
@@ -93,8 +91,7 @@ const TABD = k => {
       bet: 'Bet chips on how sure you are of each word',
       mkt: `Work a shift: serve customers who order in ${ln}`,
       wit: `Read a witness statement in ${ln}, then draw the person`,
-      col: 'See every word grow from seed to flower',
-      shop: 'Spend chips on things for your pet'
+      col: 'See every word grow from seed to flower'
     }[k] || ''
   );
 };

@@ -168,6 +168,39 @@ const PITEMS = {
   sunglasses: { slot: 'eyes', p: 215, en: 'sunglasses' },
   socks: { slot: 'feet', p: 55, en: 'socks' }
 };
+// each wardrobe item: a solid tile with a simple white drawing of the item on it (were the kiosk's)
+const PBG = {
+  hat: '#3A4C8F',
+  cap: '#C8453A',
+  beanie: '#E07B2A',
+  crown: '#B8861B',
+  bow: '#C2477A',
+  scarf: '#3E8E4F',
+  bandana: '#7A4E2D',
+  tie: '#2F6DB5',
+  glasses: '#2E8A86',
+  sunglasses: '#4A4458',
+  socks: '#7B5EA7'
+};
+const PGLY = {
+  hat: '<path d="M3.5 18.5h17"/><path d="M7 18.5V6.5h10v12"/><path d="M7 14.5h10"/>',
+  cap: '<path d="M4.5 16.5a7.5 7.5 0 0 1 15 0z"/><path d="M19.5 16.5h2"/><path d="M12 9V8"/>',
+  beanie:
+    '<path d="M5.5 16.5a6.5 6.5 0 0 1 13 0"/><rect x="4.5" y="16.5" width="15" height="3.5" rx="1.5"/><circle cx="12" cy="7.5" r="2"/>',
+  crown: '<path d="M4 18.5V8l4.5 4.5L12 6l3.5 6.5L20 8v10.5z"/><path d="M4 15.5h16"/>',
+  bow: '<path d="M12 12 4 7.5v9zM12 12l8-4.5v9z"/><circle cx="12" cy="12" r="1.8" fill="#fff"/>',
+  scarf: '<path d="M5 8.5q7 4 14 0v4q-7 4-14 0z"/><path d="M13.5 14.3V20.5h3.5v-7.2"/>',
+  bandana:
+    '<path d="M4 7h16l-8 13z"/><circle cx="9.5" cy="10" r="1" fill="#fff" stroke="none"/><circle cx="14.5" cy="10" r="1" fill="#fff" stroke="none"/><circle cx="12" cy="14" r="1" fill="#fff" stroke="none"/>',
+  tie: '<path d="M10 3.5h4l-1 3 2.5 9.5L12 20l-3.5-4L11 6.5z"/><path d="M10.6 6.5h2.8"/>',
+  glasses:
+    '<circle cx="7.5" cy="13" r="3.8"/><circle cx="16.5" cy="13" r="3.8"/><path d="M11.3 12.6h1.4M3.7 12.2 2.5 10M20.3 12.2l1.2-2.2"/>',
+  sunglasses:
+    '<path d="M3.5 10h7v3.5a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3zM13.5 10h7v3.5a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z" fill="#fff"/><path d="M10.5 11h3"/>',
+  socks: '<path d="M9 3.5h6v9l4.3 3.3a2.5 2.5 0 0 1-1.7 4.5l-6.4-2.5A4 4 0 0 1 9 14.3z"/><path d="M9 7h6"/>'
+};
+const pglyph = (k, sz = 28) =>
+  `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PGLY[k] || ''}</svg>`;
 const PSLOTS = [
   ['head', 'On the head'],
   ['neck', 'Round the neck'],
@@ -783,7 +816,7 @@ SUI.pet = cfg => {
         if (st[1] === 'egg') return '';
         return `<div class="pdrow"><span class="pdl" id="pd-${sl}">${lab}${inShell && (sl === 'neck' || sl === 'feet') ? '<small class="pdn">shows once out of the shell</small>' : ''}</span><span class="pdseg" role="group" aria-labelledby="pd-${sl}" data-ps="${sl}"><button type="button" data-pi="" aria-pressed="${!p.wear[sl]}">Nothing</button>${its.map(k => `<button type="button" data-pi="${k}" aria-pressed="${p.wear[sl] === k}"><span lang="${LANG.code}">${esc(pitemName(k))}</span></button>`).join('')}</span></div>`;
       }).join('')
-    : `<p class="muted pdnone">Nothing to wear yet. The <button type="button" class="linkb" id="towr">${esc(UIX.kiosk)}</button> sells hats, scarves, glasses and more for your pet, named in ${esc(LANG.name)}.</p>`;
+    : `<p class="muted pdnone">Nothing to wear yet.</p>`;
   return {
     html: `<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he ? 'he' : 'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
  <div class="pset">${roomHTML(p, mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
@@ -846,8 +879,6 @@ SUI.pet = cfg => {
           })
       );
       decoBind(redraw);
-      const tw = $('#towr');
-      if (tw) tw.onclick = () => switchTo('shop');
     }
   };
 };

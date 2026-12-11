@@ -39,7 +39,6 @@ SCENES = [
     ('witness-setup', [('tab', 'wit')]),
     ('witness-play', [('tab', 'wit'), ('key', 'Enter')]),
     ('garden', [('tab', 'col')]),
-    ('kiosk', [('tab', 'shop')]),
     ('settings', [('tab', 'cards'), ('click', '#gear')]),
 ]
 

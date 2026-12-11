@@ -19,7 +19,6 @@ addEventListener('error', e => {
     'ui/header.js',
     'ui/tooltip.js',
     'ui/answers.js',
-    'games/kiosk.js',
     'core/sets.js',
     'core/replay.js',
     'core/navigation.js',

@@ -3,6 +3,7 @@
 // ---------- moving between activities ----------
 let inProg = null, // the mode whose round is running right now, or null on set-up/end screens
   parked = null; // a round paused while the kiosk is open: {m, f (its DOM), …}
+// Nothing parks a round since El kiosco was removed (Dec 2026, PR "Remove El kiosco"); kept for a comeback.
 function park() {
   const f = document.createDocumentFragment();
   while (stageEl.firstChild) f.appendChild(stageEl.firstChild);
@@ -43,14 +44,7 @@ function unpark() {
 }
 function switchTo(m, then) {
   if (m === mode && !then) {
-    if (!inProg && !parked && m !== 'shop') start();
-    return;
-  }
-  if (m === 'shop') {
-    if ((inProg || (rlN() && RL.m === mode)) && !parked) park();
-    mode = 'shop';
-    tabs();
-    start();
+    if (!inProg && !parked) start();
     return;
   }
   if (parked && parked.m === m && !then) {
@@ -144,10 +138,8 @@ function practise(oid) {
 }
 function start() {
   rPrev = null;
-  if (mode !== 'shop') {
-    RL = null;
-    if (parked && !inProg) parked = null;
-  }
+  RL = null;
+  if (parked && !inProg) parked = null;
   stageEl.style.minHeight = '';
   look('');
   if ((mode === 'pet' && !hasPet()) || (mode === 'wit' && !hasWit()) || phoneOff(mode)) {
@@ -156,5 +148,4 @@ function start() {
   }
   if (SETM.includes(mode)) setup(mode);
   else if (mode === 'col') colStart();
-  else shopStart();
 }

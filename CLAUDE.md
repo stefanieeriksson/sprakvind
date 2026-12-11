@@ -12,7 +12,8 @@ no build step while working (Netlify runs tools/build-dist.js for the web copy: 
 versioned files): `index.html` (shell), `js/` (37 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, El Mercado (shops and services), Pocket pet,
-The witness, Garden, El kiosco.
+The witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
+pet clothes are bought in the Pet's Dress up, like room colours.)
 
 - The Claude artifact (https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia, slug
   `c9f206aa-8018-4737-bac6-9954041c867b`) is **no longer updated**: it stays at its last version,
@@ -75,7 +76,7 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - One look: the game is always light, whatever the device's light/dark setting (`color-scheme: light`, Dec 2026).
   Don't add dark-mode colours.
 - End screens (every activity): "Play again" (the same set), the game's own extra when there is one (the replay
-  list, the Study Hall's missed cards), and "Exit" (back to that activity's start screen). No "New set" or Kiosk there.
+  list, the Study Hall's missed cards), and "Exit" (back to that activity's start screen). No "New set" there.
 - Laptops/tablets: in Run and the Casino the result card, with Replay list and Next under it, sits over the right of the
   scene / table (full width below 1000 px), and appears only once the animation is done (fbHold/fbOverlay in ui/answers.js).
 - Colour lab (test mode, laptops; js/ui/palette.js): she tries colours there and may hand over an exported

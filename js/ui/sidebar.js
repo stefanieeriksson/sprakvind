@@ -64,7 +64,7 @@ function shopGroups(sh, out) {
 const liveCfg = m =>
   setCfg && setCfg.m === m && !inProg && stageEl && stageEl.querySelector('.setup') ? setCfg.cfg : null;
 function inPlay() {
-  if (mode === 'col' || mode === 'shop') return 'off';
+  if (mode === 'col') return 'off';
   const out = new Set();
   if (['cards', 'bet', 'run'].includes(mode)) {
     if (curShift && curShift.m === mode) return curShift.g;
