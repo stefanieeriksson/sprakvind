@@ -2,7 +2,7 @@
 // SUI holds each game's set-up screen; each game file adds its own (SUI.bet, SUI.run, ...).
 
 // ---------- sets: picked on a set-up screen before the Study Hall, Runs, The Casino and El Mercado ----------
-const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'clr', 'drop'];
+const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'drop'];
 const SIZES = [
   [7, 'Small'],
   [12, 'Medium'],
@@ -15,8 +15,7 @@ const SIZEOK = {
     wit: [[3, 7, 10, 0], 10],
     run: [[7, 12, 20, 0, -1], -1],
     mkt: [[4, 7, 12, 20, 0], 12],
-    snt: [[5, 10, 15, 0], 10],
-    clr: [[4, 7, 12], 7]
+    snt: [[5, 10, 15, 0], 10]
   },
   SIZEDEF = [[7, 12, 20, 0], 12];
 const short = o => o.en;
@@ -124,8 +123,6 @@ function setupOf(m) {
     if (!['easy', 'medium', 'hard'].includes(t)) t = 'easy';
   } else if (m === 'pet') {
     if (!['1', '2', '3', '4'].includes(t)) t = '1';
-  } else if (m === 'clr') {
-    if (!['easy', 'medium'].includes(t)) t = 'easy';
   } else if (m === 'snt' || m === 'drop') {
     t = '';
   } else if (t && t !== '*')
@@ -274,7 +271,6 @@ const LOOKS = {
   pet: 'pet',
   wit: 'noir',
   snt: 'snt',
-  clr: 'clr',
   drop: 'drop'
 };
 const lookOf = m => (m === 'col' ? (S.colv === 'creatures' ? 'nest' : 'garden') : LOOKS[m]);
@@ -437,55 +433,45 @@ const hideCtl = m =>
             ],
             'Statement text'
           )}<p class="hh">Listen only: the statement is read aloud and shows after you answer.</p></div>`
-        : m === 'clr'
-          ? `<div class="hctl" data-hm="clr">${segH(
+        : m === 'snt'
+          ? `<div class="hctl" data-hm="snt">${segH(
               m,
-              'txt',
+              'say',
               [
-                ['off', 'Off'],
-                ['on', 'On']
+                ['on', 'On'],
+                ['off', 'Off']
               ],
-              'Show what to paint as text'
-            )}<p class="hh">Off: it is only said aloud (for players who can’t read yet). The speaker button says it again.</p></div>`
-          : m === 'snt'
-            ? `<div class="hctl" data-hm="snt">${segH(
-                m,
-                'say',
-                [
-                  ['on', 'On'],
-                  ['off', 'Off']
-                ],
-                'Read the sentence aloud'
-              )}${segH(
-                m,
-                'tr',
-                [
-                  ['on', 'On'],
-                  ['off', 'Off']
-                ],
-                'Show the translation'
-              )}<p class="hh">Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.</p></div>`
-            : `<div class="hctl" data-hm="${m}">${segH(
-                m,
-                'word',
-                [
-                  ['on', 'On'],
-                  ['off', 'Off (listen only)']
-                ],
-                'Show the word'
-              )}${
-                m === 'run'
-                  ? segH(
-                      m,
-                      'ghost',
-                      [
-                        ['off', 'Off'],
-                        ['on', 'On']
-                      ],
-                      'Ghost runner'
-                    )
-                  : ''
-              }<p class="hh">Listen only: the word is read aloud and shows after you answer. English questions are not affected.${m === 'run' ? ' Ghost runner: a see-through runner at the pace of your best run.' : ''}</p></div>`;
+              'Read the sentence aloud'
+            )}${segH(
+              m,
+              'tr',
+              [
+                ['on', 'On'],
+                ['off', 'Off']
+              ],
+              'Show the translation'
+            )}<p class="hh">Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.</p></div>`
+          : `<div class="hctl" data-hm="${m}">${segH(
+              m,
+              'word',
+              [
+                ['on', 'On'],
+                ['off', 'Off (listen only)']
+              ],
+              'Show the word'
+            )}${
+              m === 'run'
+                ? segH(
+                    m,
+                    'ghost',
+                    [
+                      ['off', 'Off'],
+                      ['on', 'On']
+                    ],
+                    'Ghost runner'
+                  )
+                : ''
+            }<p class="hh">Listen only: the word is read aloud and shows after you answer. English questions are not affected.${m === 'run' ? ' Ghost runner: a see-through runner at the pace of your best run.' : ''}</p></div>`;
 // each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js),
 // SUI.cards (study-hall.js), SUI.mkt (market.js), SUI.pet (pet.js), SUI.wit (witness.js)
 const SUI = {};
@@ -551,10 +537,6 @@ function setup(m) {
       stageEl.style.minHeight = '';
       return sntGo(cfg);
     }
-    if (m === 'clr') {
-      stageEl.style.minHeight = '';
-      return clrGo(cfg);
-    }
     if (m === 'drop') {
       stageEl.style.minHeight = '';
       return dropGo(cfg);
@@ -603,7 +585,6 @@ function bindEnd(s) {
     if (s.m === 'pet') return petGo(s.cfg);
     if (s.m === 'wit') return witGo(s.cfg);
     if (s.m === 'snt') return sntGo(s.cfg);
-    if (s.m === 'clr') return clrGo(s.cfg);
     if (s.m === 'drop') return dropGo(s.cfg);
     if (s.shift) return GO[s.m](shiftSet(s.m, s.q0));
     const s2 = newSet(s.m, { t: s.t, n: s.endless ? -1 : s.n });

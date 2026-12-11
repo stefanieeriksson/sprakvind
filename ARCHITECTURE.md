@@ -61,8 +61,6 @@ js/
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
-    colouring.js        Colouring ("clr", Test mode): hear "Paint the cat blue", pick the colour, tap the thing;
-                        three silly scenes (CLRSCENES), things matched to words by emoji, phrases per language (clrSay).
     letterdrop.js       Letter drop ("drop", Test mode): the daily puzzle, a 7×7 grid with gravity where words vanish;
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
     sentences.js        Sentence builder ("snt", Test mode): order shuffled word tiles into a pack's example sentence.
@@ -100,7 +98,7 @@ js/
 css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
-  15-garden  17-settings-footer  26-sentences  27-colouring  28-letterdrop  18-header-black  19-keyboard
+  15-garden  17-settings-footer  26-sentences  28-letterdrop  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
