@@ -199,6 +199,7 @@ language's card ids on its first run).
 **Add a shop or a service.** Add an entry to `shops` in each language file, following
 `docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
 ticket office) in games/market-services.js; their styles are in css/14-market.css.
+- `js/games/market-progress.js`: Market promotions (path, rules, start-screen status, locked next shop, promotion badge).
 
 **Add ticket office options for a language.** Add `more` (≥ 25 orders with `f.x` / `f.meal`) and a
 `hard` version to every order of its ticket office, as in `docs/shops-schema.md`. The toggles

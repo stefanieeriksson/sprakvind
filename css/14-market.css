@@ -964,3 +964,103 @@
 .mkcust .mkav {
   cursor: pointer;
 }
+
+/* promotions (games/market-progress.js): the status toward the next shop, the locked next shop, the badge */
+.mkprog {
+  margin: 14px 0 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--p-mk-card, #ffffff);
+  border: 1px solid var(--p-mk-border, #e4ddd5);
+}
+.mkprog h5 {
+  margin: 0 0 4px;
+}
+.mkprog p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.mkticks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.mkticks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--p-mk-border, #e4ddd5);
+  font-weight: 800;
+  font-size: 14px;
+}
+.mkticks li span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--p-mk-border, #d8cfc5);
+  font-size: 13px;
+}
+.mkticks li.ok span {
+  background: var(--s-solid);
+  border-color: var(--s-solid);
+  color: #fff;
+}
+.mkpk .pnb,
+.mkprog .pnow {
+  margin-top: 6px;
+}
+.shopc.locked {
+  opacity: 0.5;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
+.shopc.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 16px;
+}
+.mkpromo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff4c2, #ffe08a);
+  color: #3a2a00;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+}
+.mkpromo b {
+  display: block;
+  font-size: 18px;
+}
+.mkpromo span b {
+  display: inline;
+  font-size: inherit;
+}
+.mkpst {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #c9961a;
+  color: #fff;
+  font-size: 26px;
+}
+/* phones: the shops go down the screen as cards, then the status, then the next shop */
+@media (max-width: 760px) {
+  .su-market .shopg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -28,14 +28,25 @@ SUI.mkt = cfg => {
             .join('');
     return `<button class="shopc" data-v="${s.id}" aria-pressed="${s.id === cfg.t}" style="--a1:${s.aw[0]};--a2:${s.aw[1]}" aria-label="${esc(s.es)}, ${esc(s.en)}${f ? ', ' + STN[st] : ''}"><span class="saw" aria-hidden="true"></span><span class="ssg"><b lang="${LANG.code}">${esc(s.es)}</b><small>${esc(s.en)}</small></span><span class="sem" aria-hidden="true">${em}</span><span class="smeta">${meta}${pk ? ' · <em>+10% patience</em>' : ''}</span></button>`;
   };
-  const shopsA = SHOPS.filter(s => s.cat !== 'service'),
-    servA = phoneServOff() ? [] : SHOPS.filter(s => s.cat === 'service');
+  // promotions (games/market-progress.js): only the shops you work at, in the order you earn them (all with
+  // "Open all markets"); the wait for a promotion may have run out since the last shift
+  const promo = mkPromote(),
+    pIx = s => (MK_PATH.includes(s.id) ? MK_PATH.indexOf(s.id) : 99),
+    mine = SHOPS.filter(s => mkOpen(s.id)).sort((a, b) => (S.mopen ? 0 : pIx(a) - pIx(b))),
+    shopsA = mine.filter(s => s.cat !== 'service'),
+    servA = phoneServOff() ? [] : mine.filter(s => s.cat === 'service');
+  if (!mkOpen(cfg.t)) cfg.t = mkCur();
+  const locked = h =>
+    h.replace(
+      '<button class="shopc" data-v=',
+      '<button class="shopc locked" disabled aria-disabled="true" data-x='
+    );
   // phones: a saved service isn't offered, so start in the first shop instead
   if (phoneServOff() && (SHOPS.find(x => x.id === cfg.t) || {}).cat === 'service' && shopsA.length)
     cfg.t = shopsA[0].id;
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
- <h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>
+ ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
  ${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
    ['rand', 'Random'],
    ['weak', 'Need most practice']
@@ -65,6 +76,7 @@ SUI.mkt = cfg => {
    )
    .join('')}</div></div>
  <button class="pri go" id="sgo"></button></div>`,
+    bind: () => mkBindNext($('#stage')),
     upd: cfg => {
       const s = SHOPS.find(x => x.id === cfg.t) || SHOPS[0];
       const tk = $('#stage .tkctl');
@@ -720,8 +732,10 @@ function mktEnd() {
     paint();
     save();
   }
-  const d = new Date();
+  const d = new Date(),
+    promo = mkAfterShift(s);
   st.innerHTML =
+    (promo ? mkBadge(promo) : '') +
     `<div class="mkend"><div class="mkendh" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><span class="mkaw" aria-hidden="true"></span><b lang="${LANG.code}">${esc(s.sh.es)}</b><span>Shift report · ${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}</span></div>
  <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>
  <dl class="rstats mkst"><div><dt>Tips</dt><dd>+${s.tips} chips${bonus ? ' · +1 bonus' : ''}</dd></div><div><dt>Shop</dt><dd lang="${LANG.code}">${esc(s.sh.es)}</dd></div><div><dt>Patience bonus</dt><dd>${patMul(s.shop) > 1 ? '+10%' : '–'}</dd></div></dl>
@@ -738,7 +752,8 @@ function mktEnd() {
          )
          .join('')}</div>`
      : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
- }</div></div>` + endBtns(s);
+ }</div></div>` +
+    endBtns(s);
   bindEnd(s);
   st.querySelectorAll('[data-pn]').forEach(b => (b.onclick = () => practiseShift(b.dataset.pn, s.missW)));
 }

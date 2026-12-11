@@ -105,6 +105,8 @@ class Run:
     def tab(self, m):
         # focus mode hides the tabs during a round; a test that ends a round by setting inProg=null re-syncs it first
         self.ev("typeof focusSync==='function'&&focusSync()")
+        if m == 'mkt':  # Market promotions lock shops: the tests play every shop ("Open all markets")
+            self.ev("S.mopen=true")
         self.pg.click(f'#tabs [data-m="{m}"]')
         self.pg.evaluate('document.activeElement && document.activeElement.blur()')
         self.pg.wait_for_timeout(150)

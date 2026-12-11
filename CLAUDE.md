@@ -108,6 +108,10 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help; writing more is parked until she asks). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
+- Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
+  perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
+  shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"
+  (Settings) shows all. Phones stop at the Mixed market. Progress is per language in S.mk.p. Smoke tests set S.mopen.
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
   same spot in the speech bubble. Goods shops have "Shelf order": Columns (default, sorted down each column) / Rows.
 - Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
