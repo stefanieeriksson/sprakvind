@@ -68,7 +68,7 @@ const HIDEDEF = {
   mkt: { labels: 'off', order: 'on', more: 'off', hard: 'off' }, // shelf labels: off for new players (Dec 2026)
   pet: { word: 'on', btn: 'words' },
   wit: { word: 'on' },
-  snt: { say: 'on', tr: 'on' }
+  snt: { say: 'on', tr: 'on', theme: 'train' }
 };
 const hideOf = (m, k) => {
   const h = (S.hide && S.hide[m]) || {};

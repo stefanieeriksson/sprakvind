@@ -58,6 +58,13 @@ SUI.snt = cfg => ({
     $('#sinfo').textContent = 'A chip for every 3 sentences right.';
   }
 });
+// two themes being tried out (Test mode; Settings in the game's options): a train whose carriages are the words,
+// pulled by an engine that drives off when the sentence is right, or a snake that grows a segment per word
+const SNT_ENGINE =
+  '<svg class="sntfront" viewBox="0 0 92 60" aria-hidden="true"><g stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"><path d="M14 46V14h22v32z" fill="#e5413b"/><path d="M10 12h30v6H10z" fill="#2b2233"/><rect x="19" y="20" width="12" height="10" rx="2" fill="#bfe6ff"/><path d="M36 46V26h38c6 0 8 4 8 8v12z" fill="#2f6fe0"/><path d="M62 26V14h8v12z" fill="#3a3540"/><path d="M82 46l8 8H76z" fill="#ffd23f"/><circle cx="80" cy="36" r="3" fill="#ffd23f"/></g><g class="smoke" fill="#e8e8ee"><circle cx="66" cy="8" r="5"/><circle cx="58" cy="4" r="4"/></g><g fill="#3a3540" stroke="#8a8f98" stroke-width="3"><circle cx="26" cy="50" r="7"/><circle cx="50" cy="50" r="6"/><circle cx="68" cy="50" r="6"/></g></svg>';
+const SNT_HEAD =
+  '<svg class="sntfront" viewBox="0 0 70 52" aria-hidden="true"><path class="tongue" d="M60 30h8l3-3M68 30l3 3" fill="none" stroke="#e5413b" stroke-width="2.5" stroke-linecap="round"/><path d="M2 14c10-6 28-10 44-6 10 3 16 10 16 18s-6 15-16 18c-16 4-34 0-44-6z" fill="#4fb35f" stroke="#1f6b33" stroke-width="2.5"/><circle cx="40" cy="18" r="6" fill="#fff" stroke="#1f6b33" stroke-width="2"/><circle cx="42" cy="18" r="3" fill="#2b2233"/><circle cx="53" cy="29" r="1.6" fill="#1f6b33"/><path d="M14 22c4 3 8 3 12 0M14 32c4 3 8 3 12 0" fill="none" stroke="#2f8a45" stroke-width="2"/></svg>';
+const sntTheme = () => (hideOf('snt', 'theme') === 'snake' ? 'snake' : 'train');
 let sb = null;
 function sntGo(cfg) {
   let n = cfg.n,
@@ -97,8 +104,8 @@ function sntNext() {
   $('#stage').innerHTML =
     progHTML(s, 'Sentence builder' + (s.sn ? ' · surprise size' : ''), 'Sentence') +
     `<div class="sntq">${spk(c.x[0], true, 'Q')}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
-    `<div class="sntans" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
-    `<div class="sntbank" id="sntbank" role="group" aria-label="Words to place"></div>` +
+    `<div class="sntans th-${sntTheme()}" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
+    `<div class="sntbank th-${sntTheme()}" id="sntbank" role="group" aria-label="Words to place"></div>` +
     `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
@@ -133,14 +140,17 @@ function sntDraw() {
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
-  $('#sntans').innerHTML = cu.picked.length
-    ? cu.picked
-        .map(
-          (k, j) =>
-            `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
-        )
-        .join('')
-    : '<span class="sntph">Tap the words below in order</span>';
+  // the words, then the engine or the snake's head at the front (on the right): it moves along as the sentence grows
+  $('#sntans').innerHTML =
+    (cu.picked.length
+      ? cu.picked
+          .map(
+            (k, j) =>
+              `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
+          )
+          .join('')
+      : '<span class="sntph">Tap the words below in order</span>') +
+    (sntTheme() === 'snake' ? SNT_HEAD : SNT_ENGINE);
   // each tile keeps its number (its key) wherever the others go
   $('#sntbank').innerHTML = cu.order
     .map(
@@ -161,6 +171,7 @@ function sntCheck() {
   if (!ok) s.miss.push(cu.c);
   scored(s, ok);
   sntDraw();
+  $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off / the snake slithers; a wrong order jolts
   $('#stage .sntt').innerHTML = esc(cu.c.x[1]);
   $('#stage .act .na').innerHTML = B('nx', s.i + 1 >= s.n ? 'See results' : 'Next', 1);
   $('#sntres').innerHTML = res(

@@ -113,3 +113,173 @@
     padding: 6px 11px;
   }
 }
+
+/* themes being tried out (games/sentences.js): the front (engine / snake head) sits after the last word */
+.sntans .sntfront {
+  flex: none;
+  order: 99;
+}
+.sntans.th-train,
+.sntans.th-snake {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  align-items: flex-end;
+  border: 0;
+  min-height: 86px;
+}
+/* the train: carriages on a track, wheels under each */
+.sntans.th-train {
+  gap: 10px;
+  padding-bottom: 16px;
+  background:
+    linear-gradient(#8a6b4a, #8a6b4a) 0 calc(100% - 6px) / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #a5876a 0 5px, transparent 5px 20px) 0 calc(100% - 1px) / 100% 9px
+      no-repeat,
+    linear-gradient(180deg, #e8f4ff, #fdfbf4);
+  border-radius: 14px;
+}
+.th-train .sntfront {
+  width: 92px;
+  margin-bottom: -6px;
+}
+.sntans.th-train .stile {
+  position: relative;
+  min-width: 60px;
+  margin-bottom: 8px;
+  border: 2.5px solid #2b2233;
+  border-radius: 6px 6px 3px 3px;
+  background: #ffd23f;
+}
+.sntans.th-train .stile:nth-of-type(4n + 2) {
+  background: #8fd0ff;
+}
+.sntans.th-train .stile:nth-of-type(4n + 3) {
+  background: #9be3a6;
+}
+.sntans.th-train .stile:nth-of-type(4n + 4) {
+  background: #ffb3a6;
+}
+.sntans.th-train .stile::before,
+.sntans.th-train .stile::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  width: 11px;
+  height: 11px;
+  border: 3px solid #8a8f98;
+  border-radius: 50%;
+  background: #3a3540;
+}
+.sntans.th-train .stile::before {
+  left: 8px;
+}
+.sntans.th-train .stile::after {
+  right: 8px;
+}
+.sntans.th-train.go > * {
+  animation: sntdepart 1.8s ease-in 0.3s forwards;
+}
+@keyframes sntdepart {
+  to {
+    transform: translateX(110vw);
+  }
+}
+.th-train .smoke {
+  animation: sntsmoke 1.2s ease-out infinite;
+}
+@keyframes sntsmoke {
+  to {
+    opacity: 0;
+    transform: translate(-8px, -8px);
+  }
+}
+.sntbank.th-train .stile {
+  border-color: #9a6b3a;
+  background: repeating-linear-gradient(90deg, #f2d7ae 0 18px, #ebcb9b 18px 20px);
+}
+/* the snake: green segments that overlap a little, the head in front */
+.sntans.th-snake {
+  gap: 0;
+  padding-left: 14px;
+  background: linear-gradient(180deg, #fbfdf6 0 70%, #dff3d3 70%);
+  border-radius: 14px;
+}
+.th-snake .sntfront {
+  width: 70px;
+  margin-left: -10px;
+}
+.sntans.th-snake .stile {
+  margin: 0 0 0 -6px;
+  border: 2.5px solid #1f6b33;
+  border-radius: 22px;
+  background: #8fd694;
+}
+.sntans.th-snake .stile:nth-of-type(2n) {
+  background: #b6e6a8;
+  transform: translateY(-5px);
+}
+.sntans.th-snake .stile:first-of-type {
+  border-radius: 30px 22px 22px 8px;
+}
+.sntans.th-snake.go .stile,
+.sntans.th-snake.go .sntfront {
+  animation: sntwave 0.5s ease-in-out 4 alternate;
+  animation-delay: calc(var(--i, 6) * 70ms);
+}
+@keyframes sntwave {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+.th-snake .tongue {
+  animation: snttongue 1.6s steps(2) infinite;
+}
+@keyframes snttongue {
+  50% {
+    opacity: 0;
+  }
+}
+.sntbank.th-snake .stile {
+  border-color: #6aa84f;
+  border-radius: 20px;
+  background: #eef9e6;
+}
+.sntans.bump {
+  animation: sntbump 0.4s;
+}
+@keyframes sntbump {
+  25% {
+    translate: -6px 0;
+  }
+  50% {
+    translate: 6px 0;
+  }
+  75% {
+    translate: -3px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sntans.th-train.go > *,
+  .sntans.th-snake.go .stile,
+  .sntans.th-snake.go .sntfront,
+  .sntans.bump,
+  .th-train .smoke,
+  .th-snake .tongue {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .th-train .sntfront {
+    width: 64px;
+  }
+  .th-snake .sntfront {
+    width: 50px;
+  }
+  .sntans.th-train,
+  .sntans.th-snake {
+    overflow-x: auto;
+  }
+}

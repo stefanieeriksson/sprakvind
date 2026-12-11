@@ -452,6 +452,14 @@ const hideCtl = m =>
                 ['off', 'Off']
               ],
               'Show the translation'
+            )}${segH(
+              m,
+              'theme',
+              [
+                ['train', 'Train'],
+                ['snake', 'Snake']
+              ],
+              'Theme (trying out)'
             )}<p class="hh">Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.</p></div>`
           : `<div class="hctl" data-hm="${m}">${segH(
               m,
