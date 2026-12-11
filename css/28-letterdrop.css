@@ -1,0 +1,154 @@
+/* css/28-letterdrop.css: Letter drop (games/letterdrop.js, Test mode): the grid, the coloured letter blocks, the chart */
+.ldh h3 {
+  margin: 0 0 4px;
+}
+.ldh p {
+  margin: 0 0 10px;
+}
+.ldst {
+  margin: 8px 0;
+}
+.ldchart {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 6px 0 4px;
+}
+.ldchart rect {
+  fill: #b9c3d6;
+}
+.ldchart rect.hi {
+  fill: var(--p-s-solid, #1fa64a);
+}
+.ldchart .x {
+  stroke: #d64545;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.ldchart text {
+  font-size: 9px;
+  fill: currentColor;
+  opacity: 0.6;
+}
+.ldtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.ldnext {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ldlab {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.ldsc {
+  display: grid;
+  text-align: right;
+  line-height: 1.1;
+}
+.ldsc b {
+  font-size: 28px;
+}
+.ldsc span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.ldg {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 4px;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 16px;
+  background: #2b2233;
+}
+.ldcol {
+  display: grid;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+.ldcol:disabled {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ldcol:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+.ldc {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: clamp(16px, 4.6vw, 24px);
+  font-weight: 800;
+  color: #2b2233;
+}
+.ldc.on {
+  background: var(--lc);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+.ldnext .ldc {
+  width: 46px;
+}
+.ldnext .ldc.sm {
+  width: 32px;
+  font-size: 16px;
+  opacity: 0.75;
+}
+.ldc.fl {
+  animation: ldfl 0.45s;
+}
+@keyframes ldfl {
+  50% {
+    background: #fff;
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ldc.fl {
+    animation: none;
+    outline: 3px solid #fff;
+  }
+}
+.ldlog {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  min-height: 26px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+.ldlog small,
+.ldwords small {
+  opacity: 0.7;
+}
+.ldend .big b {
+  font-size: 36px;
+}
+.ldwords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0;
+  list-style: none;
+}
+.ldwords em {
+  font-style: normal;
+  opacity: 0.7;
+}

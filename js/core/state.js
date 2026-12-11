@@ -26,7 +26,7 @@ const fresh = () => ({
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
 // Since Dec 2026 also the chips, today's Casino (cap, charity pick), the charity history, the pet with its room and
 // wardrobe, and the streak: each language has its own (a friend plays German, her son English on the same device).
-// pg: which word packs are unlocked (core/progression.js).
+// pg: which word packs are unlocked (core/progression.js). ld: the daily Letter drop points (games/letterdrop.js).
 const PERL = [
   'b',
   'stats',
@@ -43,7 +43,8 @@ const PERL = [
   'wardrobe',
   'streak',
   'last',
-  'pg'
+  'pg',
+  'ld'
 ];
 // the per-language keys that are not objects, with what a language starts with
 const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null };
