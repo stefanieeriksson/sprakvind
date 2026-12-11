@@ -1594,8 +1594,8 @@ window.SV_STRINGS = {
   'The great street parade': 'Den stora gatuparaden',
   'Letter drop': 'Bokstavsregn',
   Daily: 'Dagens',
-  'Today’s puzzle in *: # letters fall one at a time, and you pick the column. Any word across or down (#+ letters) vanishes and the letters above drop, which can make more words. No clock. Everyone gets the same letters today; you can play once a day.':
-    'Dagens pussel på *: # bokstäver faller en i taget, och du väljer kolumnen. Varje ord vågrätt eller lodrätt (minst # bokstäver) försvinner och bokstäverna ovanför faller ner, vilket kan ge fler ord. Ingen klocka. Alla får samma bokstäver i dag; du kan spela en gång om dagen.',
+  'Today’s puzzle in *: # letters fall one at a time, and you pick the column. Any word across or down, forwards or backwards (#+ letters), vanishes and the letters above drop, which can make more words. No clock. Everyone gets the same letters today; you can play once a day.':
+    'Dagens pussel på *: # bokstäver faller en i taget, och du väljer kolumnen. Varje ord vågrätt eller lodrätt, framlänges eller baklänges (minst # bokstäver), försvinner och bokstäverna ovanför faller ner, vilket kan ge fler ord. Ingen klocka. Alla får samma bokstäver i dag; du kan spela en gång om dagen.',
   '# points': '# poäng',
   'not played yet': 'inte spelat än',
   'Days in a row at #+': 'Dagar i rad med #+',

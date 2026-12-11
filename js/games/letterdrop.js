@@ -3,7 +3,8 @@
 // Rules (Dec 2026, the owner's design):
 // - A 7×7 grid (Japanese: 6×6 with kana) with gravity. One letter at a time, the next two shown. Tap a column (or
 //   press its number) to drop it.
-// - Any word read left to right or top to bottom (3+ letters; Japanese 2+ kana) vanishes and the letters above drop;
+// - Any word read along a row or a column, either way (left to right, right to left, top to bottom, bottom to top;
+//   3+ letters, Japanese 2+ kana) vanishes and the letters above drop;
 //   new words made by the drop vanish too (a combo). No time limit.
 // - Letters have a value, like Scrabble, and a colour per group (LDCAT; the colours are Colour lab slots ld-*):
 //   vowels 1 (and only vowels in that group), then the consonants by how common they are in the language: 1, 2, 3, 5, 8.
@@ -172,7 +173,7 @@ SUI.drop = () => {
     done = L.d[ldDay()],
     cur = L.cur;
   return {
-    html: `<div class="ldh"><div><h3>Letter drop</h3><p>Today’s puzzle in ${esc(LANG.name)}: ${ldCount()} letters fall one at a time, and you pick the column. Any word across or down (${ldMin()}+ letters) vanishes and the letters above drop, which can make more words. No clock. Everyone gets the same letters today; you can play once a day.</p></div></div>
+    html: `<div class="ldh"><div><h3>Letter drop</h3><p>Today’s puzzle in ${esc(LANG.name)}: ${ldCount()} letters fall one at a time, and you pick the column. Any word across or down, forwards or backwards (${ldMin()}+ letters), vanishes and the letters above drop, which can make more words. No clock. Everyone gets the same letters today; you can play once a day.</p></div></div>
  <dl class="rstats ldst"><div><dt>Today</dt><dd>${done != null ? done + ' points' : cur ? 'in progress' : 'not played yet'}</dd></div><div><dt>Best</dt><dd>${st.best}</dd></div><div><dt>Days in a row at ${ldX()}+</dt><dd>${st.run}</dd></div></dl>
  ${ldChart(st.last30)}
  <p class="hh">Points: 1 for each letter you drop. A word scores its letters’ points added up × its length, and a combo (a word made by letters dropping) doubles, then triples… Vowels and the commonest letters are worth 1, rarer ones 2, 3, 5 and 8 (the colour shows which). A letter in a circle is a bomb: when its word vanishes, it clears the 8 squares around it. Word lists: FrequencyWords (Hermit Dave, CC BY-SA 4.0) checked against Hunspell dictionaries.</p>
@@ -263,6 +264,9 @@ function ldFind() {
   const lines = [];
   for (let r = 0; r < N; r++) lines.push(Array.from({ length: N }, (_, c) => [r, c]));
   for (let c = 0; c < N; c++) lines.push(Array.from({ length: N }, (_, r) => [r, c]));
+  // backwards too: right to left and bottom to top
+  lines.push(...lines.map(l => l.slice().reverse()));
+  const have = new Set(); // the same letters read both ways count once
   for (const line of lines) {
     const got = [];
     for (let len = N; len >= min; len--)
@@ -271,8 +275,13 @@ function ldFind() {
         if (cs.some(([r, c]) => !s.g[r][c])) continue;
         if (got.some(([a2, l2]) => a >= a2 && a + len <= a2 + l2)) continue;
         const w = cs.map(([r, c]) => s.g[r][c]).join('');
-        if (LDW.set.has(w)) {
+        const key = cs
+          .map(x => x.join(','))
+          .sort()
+          .join(' ');
+        if (LDW.set.has(w) && !have.has(key)) {
           got.push([a, len]);
+          have.add(key);
           found.push({ w, cs });
         }
       }
