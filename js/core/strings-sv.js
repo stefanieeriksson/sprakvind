@@ -1296,6 +1296,23 @@ window.SV_STRINGS = {
   'A light warm-grey page, a white pack panel and a grey-stone Market with brown stripes.':
     'En ljus varmgrå sida, en vit ordpaketspanel och en gråstensfärgad marknad med bruna ränder.',
   'Paper white': 'Pappersvitt',
+  'Ink panel, terracotta Market': 'Bläckpanel, terrakottamarknad',
+  'A near-black pack panel with saffron accents; a warm terracotta Market with strong stripes and white cards.':
+    'En nästan svart ordpaketspanel med saffransgula detaljer; en varm terrakottafärgad marknad med tydliga ränder och vita kort.',
+  'Navy panel, blue-tile Market': 'Marinblå panel, blåkaklad marknad',
+  'A navy pack panel with lamp-yellow accents, like the pet room; a blue-and-white Market with clear stripes.':
+    'En marinblå ordpaketspanel med lampgula detaljer, som husdjurets rum; en blåvit marknad med tydliga ränder.',
+  'Sage panel and Market': 'Salviagrön panel och marknad',
+  'A sage-green pack panel with a deeper green mouse-over and picks; a sage Market with green accents and a green Start button.':
+    'En salviagrön ordpaketspanel med mörkare grönt för markering och val; en salviagrön marknad med gröna detaljer och en grön startknapp.',
+  'Rose panel, candy-stripe Market': 'Rosa panel, polkagrisrandig marknad',
+  'A dusty-rose pack panel with the Kiosk pink for mouse-over and picks; a white-and-rose striped Market with pink accents.':
+    'En dovt rosa ordpaketspanel med kioskens rosa för markering och val; en vit- och rosarandig marknad med rosa detaljer.',
+  'White panel, bold-stripe Market': 'Vit panel, kraftigt randig marknad',
+  'A white pack panel with a terracotta mouse-over and picks; today’s Market colours with much stronger stripes and white cards, bar and form.':
+    'En vit ordpaketspanel med terrakotta för markering och val; dagens marknadsfärger med mycket tydligare ränder och vita kort, list och formulär.',
+  'Stripes as a solid colour (stronger; overrides the faint ones)':
+    'Ränder i hel färg (tydligare; ersätter de svaga)',
   'A white page and pack panel, a near-white Market with clearer terracotta stripes.':
     'En vit sida och ordpaketspanel, en nästan vit marknad med tydligare terrakottaränder.',
   Header: 'Toppmenyn',
