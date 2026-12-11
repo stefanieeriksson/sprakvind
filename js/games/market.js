@@ -33,7 +33,17 @@ SUI.mkt = cfg => {
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  <h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>
- ${hideCtl('mkt')}${tkCtl()}<p class="mkinfo" id="sinfo"></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+ ${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
+   ['rand', 'Random'],
+   ['weak', 'Need most practice']
+ ]
+   .map(
+     ([v, t]) =>
+       `<button type="button" data-v="${v}" aria-pressed="${(cfg.pk || 'rand') === v}">${t}</button>`
+   )
+   .join(
+     ''
+   )}</span><p class="hh">The shop puts out 12 things for the whole shift, always in the same places.</p></div>${tkCtl()}<p class="mkinfo" id="sinfo"></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -47,6 +57,8 @@ SUI.mkt = cfg => {
       const s = SHOPS.find(x => x.id === cfg.t) || SHOPS[0];
       const tk = $('#stage .tkctl');
       if (tk) tk.hidden = s.kind !== 'ticket';
+      const pk = $('#stage .pkctl');
+      if (pk) pk.hidden = !goodsShop(s);
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
       $('#sinfo').innerHTML =
         (s.kind === 'book'
@@ -57,7 +69,9 @@ SUI.mkt = cfg => {
               ? 'Customers say what’s wrong; you pick what helps from the shelf.'
               : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
         (cfg.n ? '' : ' 7 to 20 customers.') +
-        (s.kind === 'items' ? ' Shelf labels show until you know a word well.' : '');
+        (s.kind === 'items' && hideOf('mkt', 'labels') === 'auto'
+          ? ' Shelf labels show until you know a word well.'
+          : '');
     }
   };
 };
@@ -118,7 +132,126 @@ const shopOrders = id =>
     ? SHOPS.filter(s => s.f).flatMap(s => s.orders || [])
     : (SHOPS.find(s => s.id === id) || {}).orders || [];
 const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
-function mkOrder(shop, k, grumpy, used) {
+// goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
+const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && sh.id !== 'mix';
+
+/* SHELF_ORDER: where things sit on a goods shop's shelf, so players find them in the same spot every time.
+   Keyed by the item's emoji (language-independent; the variation selector U+FE0F is ignored). Within a shop:
+   - cafe:    drinks → food (bread, eggs, savoury dishes) → sweets
+   - fruta:   fruits, then vegetables; each by colour: red → orange → yellow → green → purple/brown
+   - ropa:    tops (incl. dresses and swimwear) → bottoms → socks and shoes → accessories
+   - ani:     pets → farm animals → wild animals → birds and sea animals
+   - casa:    by room: kitchen → bathroom → bedroom and living room
+   - ciudad:  by type: reading (books, papers, maps) → writing and cutting → carrying and filing
+   - muebles: by room: living room → bedroom
+   - oficina: writing → paper → tools → tech
+   Emoji not listed sort last, by emoji, so the order is always the same. New shop items: add their emoji here.
+   The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
+const SHELF_ORDER = {
+  cafe: '☕ 🍵 🫖 🥛 🧃 🍞 🥖 🥯 🥐 🥪 🥚 🧀 🥗 🍲 🍜 🍛 🍙 🍱 🍕 🍔 🌭 🥞 🍥 🧁 🍰 🍪 🍩 🍫 🍦 🍨',
+  fruta: '🍎 🍓 🍒 🍉 🍊 🍑 🥭 🍌 🍋 🍍 🍐 🍈 🥝 🥑 🥥 🍅 🥕 🌽 🥬 🥒 🫑 🥦 🍆 🧅 🧄 🥔 🍄',
+  ropa: '👕 👚 👔 🧶 👗 🧥 🩱 👙 👖 🩳 🧦 👟 👞 👢 👡 🩴 🧢 👒 🧣 🧤 👜 ⌚ 💍 👓 🕶 ☂',
+  ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐎 🐄 🐖 🐑 🐐 🐔 🦆 🦁 🐅 🐯 🐘 🐒 🐻 🐼 🦒 🦓 🐺 🦊 🐍 🐸 🐝 🦋 🕷 🐦 🦜 🦉 🐧 🐟 🐬 🐋',
+  casa: '🍽 🥃 🍴 🔪 🥄 🍳 🧼 🪞 🛏 🛋 🪑 💡 🕯 📺 ☎ 🪴 🌸 📦 🧺 🔑',
+  ciudad: '📕 📓 📰 🗺 📅 ✏ 🖊 🧽 📏 ✂ 📁 ✉ 🎒',
+  muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
+  oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
+};
+const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'casa', 'ciudad', 'muebles', 'oficina'];
+const emo = e => String(e || '').replace(/️/g, '');
+const SHELF_RANK = Object.fromEntries(
+  Object.entries(SHELF_ORDER).map(([k, v]) => [
+    k,
+    Object.fromEntries(v.split(' ').map((e, i) => [emo(e), i]))
+  ])
+);
+const shelfRank = (shop, c) => {
+  const r = (SHELF_RANK[shop] || {})[emo(c.e)];
+  return r === undefined ? 999 : r;
+};
+const byEmo = (a, b) => (emo(a.e) < emo(b.e) ? -1 : emo(a.e) > emo(b.e) ? 1 : 0);
+function shelfSort(shop, cs) {
+  if (shop === 'mix') {
+    const src = c => {
+      const i = MIX_ORDER.indexOf(c.o);
+      return i < 0 ? 99 : i;
+    };
+    return cs.slice().sort((a, b) => src(a) - src(b) || shelfRank(a.o, a) - shelfRank(b.o, b) || byEmo(a, b));
+  }
+  return cs.slice().sort((a, b) => shelfRank(shop, a) - shelfRank(shop, b) || byEmo(a, b));
+}
+// the cards an order needs (null if an item is missing in this language)
+const ordCards = o => {
+  const cs = (o.items || []).map(it => itemOf(it.w));
+  return cs.length && cs.every(Boolean) ? cs : null;
+};
+const weakness = c => box(c.id).b + (due(c) ? 0 : 2); // lower = needs more practice (the same measure as mkOrder)
+/* Goods shops: one set of 12 shelf items for the whole shift (all of them if the shop has ≤ 12).
+   'rand': many candidate sets (random ones, and ones built from random orders); keep one of the best few by how
+   many orders fit, so shifts vary. 'weak': the 12 weakest items, then a few swaps if fewer than 6 orders fit.
+   Orders whose items are all on the shelf are the only ones asked (see mkOrder). */
+function pickShelf(shop, pk) {
+  const items = shopItems(shop);
+  if (items.length <= 12) return shelfSort(shop, items);
+  const ords = shopOrders(shop)
+    .map(ordCards)
+    .filter(Boolean)
+    .map(cs => [...new Set(cs)]);
+  const fits = set => ords.reduce((n, cs) => n + (cs.every(c => set.has(c)) ? 1 : 0), 0);
+  const topUp = set => {
+    for (const c of mix(items.slice())) {
+      if (set.size >= 12) break;
+      set.add(c);
+    }
+    return set;
+  };
+  let best;
+  if (pk === 'weak') {
+    const order = mix(items.slice()).sort((a, b) => weakness(a) - weakness(b));
+    let set = new Set(order.slice(0, 12));
+    for (let k = 0; k < 4 && fits(set) < 6; k++) {
+      // swap one of the less weak picks for an item that lets the most orders fit
+      const cur = fits(set),
+        outs = [...set].sort((a, b) => weakness(b) - weakness(a)).slice(0, 4);
+      let swap = null,
+        top = cur;
+      for (const o of outs)
+        for (const c of items) {
+          if (set.has(c)) continue;
+          const t = new Set(set);
+          t.delete(o);
+          t.add(c);
+          const f = fits(t);
+          if (f > top) {
+            top = f;
+            swap = t;
+          }
+        }
+      if (!swap) break;
+      set = swap;
+    }
+    best = set;
+  } else {
+    const cands = [];
+    for (let k = 0; k < 40; k++) cands.push(new Set(mix(items.slice()).slice(0, 12)));
+    for (let k = 0; k < 40; k++) {
+      const set = new Set();
+      for (const cs of mix(ords.slice()))
+        if (set.size + cs.filter(c => !set.has(c)).length <= 12) cs.forEach(c => set.add(c));
+      cands.push(topUp(set));
+    }
+    const ranked = cands.map(set => ({ set, f: fits(set) })).sort((a, b) => b.f - a.f);
+    best = ranked[Math.floor(Math.random() * Math.min(5, ranked.length))].set;
+  }
+  // always at least one order that fits
+  if (!fits(best) && ords.length) {
+    const cs = ords[Math.floor(Math.random() * ords.length)];
+    const keep = [...best].filter(c => !cs.includes(c)).slice(0, 12 - cs.length);
+    best = new Set(cs.concat(keep));
+  }
+  return shelfSort(shop, [...best]);
+}
+function mkOrder(shop, k, grumpy, used, shelf) {
   const all = shopOrders(shop)
     .map(o => ({
       o,
@@ -130,7 +263,8 @@ function mkOrder(shop, k, grumpy, used) {
         alts: (it.alt || []).map(w => itemOf(w)).filter(Boolean)
       }))
     }))
-    .filter(x => x.lines.length && x.lines.every(l => l.c));
+    .filter(x => x.lines.length && x.lines.every(l => l.c))
+    .filter(x => !shelf || x.lines.every(l => shelf.has(l.c)));
   if (!all.length) return null;
   let n = k < 2 ? 1 : k < 5 ? 1 + (Math.random() < 0.5) : 1 + Math.floor(Math.random() * 3);
   n = Math.min(3, n + (grumpy ? 1 : 0));
@@ -138,10 +272,15 @@ function mkOrder(shop, k, grumpy, used) {
   let cs = fresh.filter(x => x.lines.length === n);
   if (!cs.length) cs = fresh.filter(x => Math.abs(x.lines.length - n) === 1);
   if (!cs.length) cs = fresh.length ? fresh : all;
+  if (cs.length > 1 && used.last) {
+    const nl = cs.filter(x => x.o.t !== used.last); // not the same order twice in a row
+    if (nl.length) cs = nl;
+  }
   const w = x => x.lines.reduce((a, l) => a + box(l.c.id).b + (due(l.c) ? 0 : 2), 0) / x.lines.length;
   cs = mix(cs.slice()).sort((a, b) => w(a) - w(b));
   const pick = cs[Math.floor(Math.random() * Math.min(4, cs.length))];
   used.add(pick.o.t);
+  used.last = pick.o.t;
   return pick;
 }
 const shelfLab = c => {
@@ -149,6 +288,37 @@ const shelfLab = c => {
   return v === 'on' ? true : v === 'off' ? false : wordLv(c) === 'need' || wordLv(c) === 'shaky';
 };
 const patMul = shop => 1 + (shop === 'mix' ? (perkOn('adv') ? 0.1 : 0) : perkOn(shop) ? 0.1 : 0);
+// during a shift the shop's own colour (its awning colour) is the colour of the main buttons and the progress bar;
+// the text on them is white or near-black, whichever reads at 4.5:1 (the colour is darkened a little if neither does)
+function shopCol(sh) {
+  const hex = /^#[0-9a-f]{6}$/i.test((sh.aw || [])[0] || '') ? sh.aw[0] : '#660e67';
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = h =>
+    rgb(h)
+      .map(v => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const cr = (a, b) => {
+    const x = lum(a),
+      y = lum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const dark = '#1f1410';
+  let c = hex;
+  for (let k = 0; k < 12; k++) {
+    if (cr(c, '#ffffff') >= 4.5) return { c, t: '#ffffff' };
+    if (k === 0 && cr(c, dark) >= 4.5) return { c, t: dark };
+    c =
+      '#' +
+      rgb(c)
+        .map(v =>
+          Math.round(v * 0.9)
+            .toString(16)
+            .padStart(2, '0')
+        )
+        .join('');
+  }
+  return { c, t: '#ffffff' };
+}
 let sv = null, // the running Market shift: {sh (shop), q (customers), i, …}
   mkTimer = null;
 function mktGo(cfg) {
@@ -174,10 +344,15 @@ function mktGo(cfg) {
     open: false,
     key: 'm',
     t: sh.id,
-    used: new Set()
+    used: new Set(),
+    shelf: goodsShop(sh) ? pickShelf(sh.id, cfg.pk) : null // the fixed 12 for this shift (goods shops)
   };
   inProg = 'mkt';
   look('market');
+  const sc = shopCol(sh);
+  stageEl.dataset.shop = sh.id;
+  stageEl.style.setProperty('--shopc', sc.c);
+  stageEl.style.setProperty('--shopt', sc.t);
   if (sn) toast('Surprise: ' + pl(n, 'customer'));
   if (!mkTimer) mkTimer = setInterval(mkTick, 200);
   mktNext();
@@ -207,7 +382,7 @@ function mktNext() {
   look('market');
   if (s.sh.kind !== 'items') return formNext(customer());
   const cu = customer(),
-    od = mkOrder(s.shop, s.i, cu.grumpy, s.used);
+    od = mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
@@ -226,13 +401,14 @@ function mktNext() {
       1000 *
       patMul(s.shop)
   );
-  let shelf =
-    items.length <= 12
+  let shelf = s.shelf
+    ? s.shelf.slice()
+    : items.length <= 12
       ? items.slice()
       : mix(items.filter(c => !lines.some(l => l.c === c)))
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
-  shelf = mix(shelf);
+  shelf = s.shelf ? shelf : s.shop === 'mix' ? shelfSort('mix', shelf) : mix(shelf);
   Object.assign(s, {
     lines,
     txt,
@@ -251,7 +427,7 @@ function mktNext() {
     progHTML(s, `${esc(s.sh.es)}${s.sn ? ' · surprise size' : ''}`, 'Customer') +
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
-    `<div class="mkbub">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div></div></div>` +
+    `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
     `<div class="mkwork"><div class="mkshelf" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
     `<div class="mktray"><div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
   actRow();
@@ -438,10 +614,21 @@ function mkServe(timeout) {
     ),
     B('nx', 'Next customer', 1)
   );
+  mkNxUp();
   $('#nx').onclick = () => {
     s.i++;
     mktNext();
   };
+}
+// laptops and tablets: "Next customer" sits in the customer's speech bubble, at the right end of the patience bar
+// (a hidden placeholder keeps its room from the start, so nothing jumps); phones keep it in the row under the shelf
+function mkNxUp() {
+  const b = $('#nx'),
+    slot = $('#stage .mknx');
+  if (!b || !slot || (typeof PHONE !== 'undefined' && PHONE.matches)) return;
+  slot.textContent = '';
+  slot.appendChild(b);
+  slot.classList.add('on');
 }
 // tips: most happy customers just say thanks; about 1 in 3 leaves a chip or two. A family bonus makes a tip more likely.
 function tipRoll(bonus) {

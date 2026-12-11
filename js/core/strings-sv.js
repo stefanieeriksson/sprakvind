@@ -206,6 +206,11 @@ window.SV_STRINGS = {
   On: 'På',
   Off: 'Av',
   'Labels under the pictures': 'Etiketter under bilderna',
+  'Which items': 'Vilka varor',
+  Random: 'Slumpat',
+  'Need most practice': 'Behöver mest övning',
+  'The shop puts out 12 things for the whole shift, always in the same places.':
+    'Butiken ställer fram 12 saker för hela passet, alltid på samma platser.',
   'Off (listen only)': 'Av (bara lyssna)',
   'Order text': 'Beställningens text',
   'Show what it says': 'Visa vad det säger',

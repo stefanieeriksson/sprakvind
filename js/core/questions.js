@@ -65,7 +65,7 @@ const HIDEDEF = {
   cards: { word: 'on' },
   bet: { word: 'on' },
   run: { word: 'on' },
-  mkt: { labels: 'auto', order: 'on', more: 'off', hard: 'off' },
+  mkt: { labels: 'off', order: 'on', more: 'off', hard: 'off' }, // shelf labels: off for new players (Dec 2026)
   pet: { word: 'on' },
   wit: { word: 'on' }
 };

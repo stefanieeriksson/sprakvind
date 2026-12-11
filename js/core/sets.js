@@ -130,7 +130,9 @@ function setupOf(m) {
   let n = d.n;
   if ((!SIZEOK[m] || m === 'run') && n === 10) n = 12;
   if (m === 'pet' && n === 20) n = 10;
-  return { t, n: ok.includes(n) ? n : df };
+  const r = { t, n: ok.includes(n) ? n : df };
+  if (m === 'mkt') r.pk = d.pk === 'weak' ? 'weak' : 'rand'; // goods shops: which 12 items (random / need most practice)
+  return r;
 }
 function orderCards(cs) {
   const order = rank().map(o => o.id),
@@ -438,6 +440,9 @@ function setup(m) {
   pickCfg = PICKM.includes(m) ? { m, cfg, ui } : null;
   setCfg = { m, cfg };
   look(lookOf(m));
+  delete stageEl.dataset.shop; // the Market's shop colour is for a shift only
+  stageEl.style.removeProperty('--shopc');
+  stageEl.style.removeProperty('--shopt');
   st.innerHTML = `<div class="setup su-${lookOf(m) === 'run-arc' ? 'arcade' : lookOf(m)}${m === 'cards' ? ' su-planner' : ''}">${ui.html}</div>`;
   st.querySelectorAll('[data-hk]').forEach(
     g =>
@@ -466,6 +471,7 @@ function setup(m) {
   );
   $('#sgo').onclick = () => {
     S.setup[m] = { t: cfg.t, n: cfg.n };
+    if (m === 'mkt') S.setup[m].pk = cfg.pk === 'weak' ? 'weak' : 'rand';
     if (PICKM.includes(m)) shareT(cfg.t);
     save();
     if (m === 'mkt') {
