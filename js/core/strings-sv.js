@@ -1263,7 +1263,7 @@ window.SV_STRINGS = {
   'Status pill: Solid': 'Statusetikett: Säker',
   'Pack row mouse-over': 'Ordpaketsrad under muspekaren',
   'Pack names, mouse-over': 'Ordpaketens namn under muspekaren',
-  'Picked pack (choosing packs)': 'Valt ordpaket (när du väljer)',
+  'Picked pack: row background': 'Valt ordpaket: radens bakgrund',
   'Picked pack: edge and tick': 'Valt ordpaket: kant och bock',
   'Picked pack: name': 'Valt ordpaket: namn',
   'Inputs and buttons': 'Fält och knappar',
