@@ -6,7 +6,8 @@
 // 2. js/, css/ and languages/ go under dist/v/<ver>/, where <ver> is a hash of their contents, and index.html
 //    points there. Those files never change at a given address, so netlify.toml lets browsers keep them for a
 //    year; index.html itself is re-checked on every visit, so a new deploy always comes with its own new files.
-// An un-built copy (tools/serve.sh, the tests) still works: boot.js then loads the per-pack files.
+// 3. manifest.webmanifest, icons/ and sw.js (stamped with this version) for the installable app.
+// An un-built copy (tools/serve.sh, the tests) still works: boot.js then loads the per-pack files (and no service worker).
 const fs = require('fs'),
   path = require('path'),
   crypto = require('crypto');
@@ -68,6 +69,25 @@ const nCss = (before.match(/href="css\//g) || []).length;
 if (!nCss || html.includes('href="css/') || !html.includes(`v/${ver}/js/boot.js`))
   throw new Error('build-dist: index.html did not have the expected css/ links and js/boot.js script');
 fs.writeFileSync(path.join(out, 'index.html'), html);
+
+// 3. The installable app (PWA, docs/pwa.md): manifest, icons and the service worker at the site root. sw.js gets this
+// deploy's version and the files to keep for offline play (the active language is added by the page, js/boot.js).
+fs.copyFileSync(path.join(root, 'manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
+fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'icons')))
+  fs.copyFileSync(path.join(root, 'icons', f), path.join(out, 'icons', f));
+const pre = files
+  .filter(f => !f.startsWith('languages'))
+  .concat(['languages/index.json', 'languages/meta.json'])
+  .map(f => `v/${ver}/${f.split(path.sep).join('/')}`);
+let sw = rd('sw.js').toString();
+const swBefore = sw;
+sw = sw
+  .replace("const VER = 'dev';", `const VER = '${ver}';`)
+  .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(pre)};`);
+if (sw === swBefore || sw.includes("VER = 'dev'"))
+  throw new Error('build-dist: sw.js did not have the VER/PRECACHE lines');
+fs.writeFileSync(path.join(out, 'sw.js'), sw);
 console.log(
   `dist: version ${ver}, ${files.length} source files, ${codes.length} languages (${nCss} style sheets)`
 );

@@ -29,7 +29,10 @@ SUI.mkt = cfg => {
     return `<button class="shopc" data-v="${s.id}" aria-pressed="${s.id === cfg.t}" style="--a1:${s.aw[0]};--a2:${s.aw[1]}" aria-label="${esc(s.es)}, ${esc(s.en)}${f ? ', ' + STN[st] : ''}"><span class="saw" aria-hidden="true"></span><span class="ssg"><b lang="${LANG.code}">${esc(s.es)}</b><small>${esc(s.en)}</small></span><span class="sem" aria-hidden="true">${em}</span><span class="smeta">${meta}${pk ? ' · <em>+10% patience</em>' : ''}</span></button>`;
   };
   const shopsA = SHOPS.filter(s => s.cat !== 'service'),
-    servA = SHOPS.filter(s => s.cat === 'service');
+    servA = phoneServOff() ? [] : SHOPS.filter(s => s.cat === 'service');
+  // phones: a saved service isn't offered, so start in the first shop instead
+  if (phoneServOff() && (SHOPS.find(x => x.id === cfg.t) || {}).cat === 'service' && shopsA.length)
+    cfg.t = shopsA[0].id;
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  <h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>
@@ -43,7 +46,16 @@ SUI.mkt = cfg => {
    )
    .join(
      ''
-   )}</span><p class="hh">The shop puts out 12 things for the whole shift, always in the same places.</p></div>${tkCtl()}<p class="mkinfo" id="sinfo"></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+   )}</span><p class="hh">The shop puts out 12 things for the whole shift, always in the same places.</p></div><div class="hctl soctl" data-hm="mkt"><span class="hl" id="h-mkt-so">Shelf order</span><span class="hseg" role="group" aria-labelledby="h-mkt-so" data-k="so">${[
+   ['col', 'Columns'],
+   ['row', 'Rows']
+ ]
+   .map(
+     ([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${(cfg.so || 'col') === v}">${t}</button>`
+   )
+   .join(
+     ''
+   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}<p class="mkinfo" id="sinfo"></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -59,6 +71,8 @@ SUI.mkt = cfg => {
       if (tk) tk.hidden = s.kind !== 'ticket';
       const pk = $('#stage .pkctl');
       if (pk) pk.hidden = !goodsShop(s);
+      const so = $('#stage .soctl');
+      if (so) so.hidden = !(goodsShop(s) || s.id === 'mix');
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
       $('#sinfo').innerHTML =
         (s.kind === 'book'
@@ -133,6 +147,8 @@ const shopOrders = id =>
     : (SHOPS.find(s => s.id === id) || {}).orders || [];
 const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
 // goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
+// phones show the goods shops and the mixed market; the services (pharmacy, booking desk, tickets) need test mode there
+const phoneServOff = () => typeof PHONE !== 'undefined' && PHONE.matches && !S.petTest;
 const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && sh.id !== 'mix';
 
 /* SHELF_ORDER: where things sit on a goods shop's shelf, so players find them in the same spot every time.
@@ -438,8 +454,10 @@ function mktNext() {
       `They asked for <b lang="${LANG.code}">${esc(txt)}</b> <span class="muted">(${esc(ten)})</span><br>You served: ${esc(lines.map(lineShort).join(', '))}`
     ),
     B('serve', 'Serve', 1),
-    B('nx', 'Next customer', 1)
+    B('nx', nxLabel(s), 1)
   );
+  mkNxUp('serve');
+  mkArrange(s);
   st.querySelector('.mkshelf').onclick = e => {
     const b = e.target.closest('.mki[data-id]');
     if (!b || !s.open) return;
@@ -612,7 +630,7 @@ function mkServe(timeout) {
         ? `${nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span>`
         : `They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span><br>You served: <span lang="${LANG.code}">${esc(served)}</span>`
     ),
-    B('nx', 'Next customer', 1)
+    B('nx', nxLabel(s), 1)
   );
   mkNxUp();
   $('#nx').onclick = () => {
@@ -620,15 +638,34 @@ function mkServe(timeout) {
     mktNext();
   };
 }
-// laptops and tablets: "Next customer" sits in the customer's speech bubble, at the right end of the patience bar
-// (a hidden placeholder keeps its room from the start, so nothing jumps); phones keep it in the row under the shelf
-function mkNxUp() {
-  const b = $('#nx'),
+// laptops and tablets: "Serve" (while serving) and then "Next customer" / "End shift" sit in the same spot, in the
+// customer's speech bubble at the right end of the patience bar. A hidden placeholder (the widest label) keeps the
+// room from the start, so nothing jumps; phones keep the buttons in the row under the shelf.
+function mkNxUp(id = 'nx') {
+  const b = $('#' + id),
     slot = $('#stage .mknx');
   if (!b || !slot || (typeof PHONE !== 'undefined' && PHONE.matches)) return;
-  slot.textContent = '';
+  slot.querySelectorAll('button').forEach(x => x !== b && x.remove());
   slot.appendChild(b);
   slot.classList.add('on');
+}
+// the last customer's button ends the shift
+const nxLabel = s => (s && s.i + 1 >= s.n ? 'End shift' : 'Next customer');
+// shelf order (start screen, "Shelf order"): Columns fills the sorted things down column 1, then column 2 …;
+// Rows keeps them left to right. The DOM is put in the visual order, so Tab follows what you see.
+function mkArrange(s) {
+  const g = $('#stage .mkshelf');
+  if (!g) return;
+  const kids = [...g.children];
+  kids.forEach((k, i) => (k.dataset.k = k.dataset.k || i));
+  const byK = kids.slice().sort((a, b) => a.dataset.k - b.dataset.k);
+  if ((s.cfg && s.cfg.so) === 'row') return byK.forEach(k => g.appendChild(k));
+  const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 4,
+    rows = Math.ceil(byK.length / cols);
+  byK
+    .map((k, i) => [k, (i % rows) * cols + Math.floor(i / rows)])
+    .sort((a, b) => a[1] - b[1])
+    .forEach(([k]) => g.appendChild(k));
 }
 // tips: most happy customers just say thanks; about 1 in 3 leaves a chip or two. A family bonus makes a tip more likely.
 function tipRoll(bonus) {

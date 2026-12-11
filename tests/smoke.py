@@ -52,7 +52,7 @@ HOOK_BLOCK = "\nwindow.__ev=s=>eval(s);\n}\n</script>"
 def prepare(src_dir):
     """Copy the site to a temp folder; add the test hook for a single-file page."""
     tmp = tempfile.mkdtemp(prefix='palsmoke-')
-    for name in ['index.html', 'js', 'css', 'languages', 'v']:  # v/: a built web copy (tools/build-dist.js)
+    for name in ['index.html', 'js', 'css', 'languages', 'v', 'sw.js', 'manifest.webmanifest', 'icons']:  # v/: a built web copy (tools/build-dist.js); sw/manifest/icons: the installable app
         p = os.path.join(src_dir, name)
         if os.path.isdir(p):
             shutil.copytree(p, os.path.join(tmp, name))

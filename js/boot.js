@@ -56,6 +56,14 @@ addEventListener('error', e => {
     BASE = me && me.src ? new URL('../', me.src).href : '',
     COMBINED = !!(me && me.dataset && me.dataset.combined);
   const note = document.getElementById('bootmsg');
+  // Links to other sites open in a new tab, so the installed app (no address bar) never leaves the game.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.origin && a.origin !== location.origin && !a.target) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+  });
   const ready = () => {
     document.documentElement.classList.remove('booting');
     if (note) note.remove();
@@ -108,6 +116,7 @@ addEventListener('error', e => {
     return k && codes.includes(k) ? k : null;
   };
   const loading = {};
+  let startLangs = [];
   window.palLoadLang = c => {
     const L = window.PAL_LANGS;
     if (L && L[c] && !L[c].stub) return Promise.resolve(L[c]);
@@ -129,6 +138,7 @@ addEventListener('error', e => {
       const first = startCode(codes),
         // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too
         need = first ? [first] : codes.includes('es') ? ['es'] : codes.slice(0, 1);
+      startLangs = need;
       return Promise.all(need.map(getLang)).then(full => {
         const L = {};
         codes.forEach(c => {
@@ -157,6 +167,24 @@ addEventListener('error', e => {
         }
         document.body.appendChild(s);
       });
+    })
+    .then(() => {
+      // The installable app (docs/pwa.md): only on the built web copy, over https (or localhost to test).
+      // The service worker keeps this deploy's files for offline play; it is also told to keep the language
+      // in use (it loaded before the worker was running). Other languages are kept when first picked.
+      const okHost = location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+      if (!COMBINED || !okHost || !('serviceWorker' in navigator)) return;
+      navigator.serviceWorker
+        .register('sw.js') // next to index.html (relative, so a copy in a sub-folder works too)
+        .then(() => navigator.serviceWorker.ready)
+        .then(reg => {
+          if (reg.active)
+            reg.active.postMessage({
+              type: 'cache',
+              urls: startLangs.map(c => BASE + 'languages/' + c + '.json')
+            });
+        })
+        .catch(() => {});
     })
     .catch(e => {
       if (note) note.textContent = 'The word lists could not be loaded. Reload the page to try again.';

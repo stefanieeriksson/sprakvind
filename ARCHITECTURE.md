@@ -328,3 +328,7 @@ before sharing the web copy widely in the EU.
   when the key uses "*" for the pieces (e.g. `"Visit *": "Hälsa på *"`); a piece that is itself a known text, or a
   language name, is translated too. Code can call `tr('…')` directly, e.g. for labels it lowercases or joins.
 - Dates: use `LOC()` for the locale (sv-SE or en-GB).
+
+**Installable app (PWA).** `manifest.webmanifest`, `icons/` (made by `tools/make-icons.sh`) and `sw.js` at the site
+root; `tools/build-dist.js` copies them and stamps `sw.js` with the deploy's version; `js/boot.js` registers it on the
+built web copy only. Opens without an address bar. See docs/pwa.md.
