@@ -413,12 +413,12 @@
 }
 
 /* the page: a sky over the station */
-/* the page: a sky over the station, fading to a pale blue (no cream) */
+/* the page: white (her pick, Dec 2026); no border line. The start bar is square and covers the page's edges: the
+   page's own rounded corners round it off at the very end */
 .stage[data-look='trn'] {
-  background: linear-gradient(180deg, var(--p-tr-pg1, #dcedff) 0, var(--p-tr-pg2, #f1f7ff) 320px);
-  clip-path: inset(
-    0 round 20px
-  ); /* the start bar is square: the page's own corners round it off at the end */
+  background: linear-gradient(180deg, var(--p-tr-pg1, #ffffff) 0, var(--p-tr-pg2, #ffffff) 320px);
+  border-color: transparent;
+  clip-path: inset(0 round 20px);
 }
 
 /* the tab: a little train under a blue sky on green grass */
@@ -438,7 +438,7 @@
   overflow: hidden;
   margin: -4px 0 14px;
   border-radius: 18px;
-  background: var(--p-tr-card, #fff);
+  background: var(--p-tr-card, #f4f4f7);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.06);
 }
 .snhero {
@@ -472,7 +472,7 @@
   margin-top: 8px;
   padding: 3px 10px;
   border-radius: 12px;
-  background: var(--p-tr-cargo, #e3f1ff);
+  background: var(--p-tr-cargo, #ffffff);
   font-size: 14px;
   font-weight: 600;
 }
@@ -536,25 +536,25 @@
   border: 0;
   border-radius: 8px;
   background:
-    linear-gradient(var(--p-tr-tkb, #5aa9ec), var(--p-tr-tkb, #5aa9ec)) top / 100% 7px no-repeat,
-    radial-gradient(circle at 0 60%, transparent 6px, var(--p-tr-tk, #fff) 6.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 60%, transparent 6px, var(--p-tr-tk, #fff) 6.5px) right / 51% 100%
+    linear-gradient(var(--p-tr-tkb, #ffd23f), var(--p-tr-tkb, #ffd23f)) top / 100% 7px no-repeat,
+    radial-gradient(circle at 0 60%, transparent 6px, var(--p-tr-tk, #f4f4f7) 6.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 60%, transparent 6px, var(--p-tr-tk, #f4f4f7) 6.5px) right / 51% 100%
       no-repeat;
   box-shadow: 0 2px 6px rgba(30, 60, 110, 0.16);
-  color: var(--p-tr-tkt, #24324a);
+  color: var(--p-tr-tkt, #2b2233);
 }
 .stage[data-look='trn'] .sntix button b {
   font-size: 18px;
 }
 .stage[data-look='trn'] .sntix button span {
-  color: var(--p-tr-tkt, #24324a);
+  color: var(--p-tr-tkt, #2b2233);
   opacity: 0.8;
 }
 .stage[data-look='trn'] .sntix button[aria-pressed='true'] {
   background:
     linear-gradient(var(--p-tr-sel, #c2382f), var(--p-tr-sel, #c2382f)) top / 100% 7px no-repeat,
-    radial-gradient(circle at 0 60%, transparent 6px, var(--p-tr-tk, #fff) 6.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% 60%, transparent 6px, var(--p-tr-tk, #fff) 6.5px) right / 51% 100%
+    radial-gradient(circle at 0 60%, transparent 6px, var(--p-tr-tk, #f4f4f7) 6.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 60%, transparent 6px, var(--p-tr-tk, #f4f4f7) 6.5px) right / 51% 100%
       no-repeat;
   box-shadow:
     0 0 0 2.5px var(--p-tr-sel, #c2382f),
@@ -583,14 +583,16 @@
 /* the start bar (shape in 05-game-common.css .gofoot): a solid railway green */
 .trgo {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 24px calc(-1 * var(--sp) - 1px) calc(-1 * var(--sp) - 1px);
+  padding-inline: calc(var(--sp) + 1px);
   border-radius: 0;
-  background: var(--p-tr-bar, #1f4f3f);
+  background: var(--p-tr-bar, #2b2233);
 }
 .trgo .pinfo b {
   color: var(--p-tr-bart, #fff);
 }
 .trgo .pinfo span {
-  color: var(--p-tr-bars, #cfe6da);
+  color: var(--p-tr-bars, #cfcbd6);
 }
 .trgico svg {
   width: 44px;

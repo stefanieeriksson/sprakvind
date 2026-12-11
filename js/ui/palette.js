@@ -200,17 +200,17 @@ const PALS = [
   ['Letter drop', 'ld-4', 'Rare consonants (5 points)', '#da77f2'],
   ['Letter drop', 'ld-5', 'Rarest consonants (8 points)', '#ff6b6b'],
   ['Letter drop', 'ld-grid', 'Grid background', '#2b2233'],
-  ['Trains', 'tr-pg1', 'Page: top', '#dcedff'],
-  ['Trains', 'tr-pg2', 'Page: lower part', '#f1f7ff'],
-  ['Trains', 'tr-card', 'Start screen: station card', '#ffffff'],
-  ['Trains', 'tr-cargo', 'Start screen: “Today’s cargo” box', '#e3f1ff'],
-  ['Trains', 'tr-tk', 'Choices: ticket', '#ffffff'],
-  ['Trains', 'tr-tkb', 'Choices: band on top', '#5aa9ec'],
-  ['Trains', 'tr-tkt', 'Choices: text', '#24324a'],
+  ['Trains', 'tr-pg1', 'Page: top', '#ffffff'],
+  ['Trains', 'tr-pg2', 'Page: lower part', '#ffffff'],
+  ['Trains', 'tr-card', 'Start screen: station card', '#f4f4f7'],
+  ['Trains', 'tr-cargo', 'Start screen: “Today’s cargo” box', '#ffffff'],
+  ['Trains', 'tr-tk', 'Choices: ticket', '#f4f4f7'],
+  ['Trains', 'tr-tkb', 'Choices: band on top', '#ffd23f'],
+  ['Trains', 'tr-tkt', 'Choices: text', '#2b2233'],
   ['Trains', 'tr-sel', 'Choices: chosen (band, ring and text)', '#c2382f'],
-  ['Trains', 'tr-bar', 'Start bar', '#1f4f3f'],
+  ['Trains', 'tr-bar', 'Start bar', '#2b2233'],
   ['Trains', 'tr-bart', 'Start bar: text', '#ffffff'],
-  ['Trains', 'tr-bars', 'Start bar: small text', '#cfe6da']
+  ['Trains', 'tr-bars', 'Start bar: small text', '#cfcbd6']
 ].map(([a, id, l, d, i, al]) => ({ a, id, l, d, i: i || '', al: al || null }));
 const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
   PAREAS = [...new Set(PALS.map(s => s.a))];
@@ -626,7 +626,8 @@ const PPRE = {
     }
   }
 };
-// presets for Trains only (Dec 2026): the page, the station card, the tickets and the start bar
+// presets for Trains only (Dec 2026; the default is her pick, white and yellow): the page, the station card, the
+// tickets and the start bar
 Object.assign(PPRE, {
   trmeadow: {
     n: 'Trains: Meadow',
@@ -638,21 +639,6 @@ Object.assign(PPRE, {
       'tr-tkb': '#5aa84a',
       'tr-tkt': '#22361f',
       'tr-bar': '#1f4f3f'
-    }
-  },
-  trwhite: {
-    n: 'Trains: White and yellow',
-    d: 'Trains on a plain white page, the engine’s yellow on the tickets, a dark start bar.',
-    c: {
-      'tr-pg1': '#ffffff',
-      'tr-pg2': '#ffffff',
-      'tr-card': '#f4f4f7',
-      'tr-cargo': '#ffffff',
-      'tr-tk': '#f4f4f7',
-      'tr-tkb': '#ffd23f',
-      'tr-tkt': '#2b2233',
-      'tr-bar': '#2b2233',
-      'tr-bars': '#cfcbd6'
     }
   },
   trsunset: {
