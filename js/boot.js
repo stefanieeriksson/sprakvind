@@ -33,6 +33,7 @@ addEventListener('error', e => {
     'games/market-services.js',
     'games/market-progress.js',
     'games/pet-witness-common.js',
+    'games/pet-pictures.js',
     'games/pet.js',
     'games/witness.js',
     'ui/art.js',
