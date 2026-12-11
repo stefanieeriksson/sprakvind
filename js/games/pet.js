@@ -880,7 +880,6 @@ SUI.pet = cfg => {
   }
   const st = pstage(p.days),
     nx = pnext(p.days),
-    own = Object.keys(PITEMS).filter(petOwns),
     inShell = st[1] === 'hatch';
   const ln = (PACK.pet && PACK.pet.say) || 'Hi!';
   const dress = dressHTML(p, inShell);
@@ -889,7 +888,7 @@ SUI.pet = cfg => {
  <div class="pset">${roomHTML(dressView(p), mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
  <div class="pform"><p class="pmsg">${st[1] === 'egg' ? `${esc(petName())} is still an egg. It hatches on your visit today.` : mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
  ${S.petTest ? '<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>' : ''}
- <details class="pdress"${own.length ? ' open' : ''}><summary>Dress up</summary>${st[1] === 'egg' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up once hatched.</p></div>` : dress}</details>
+ <details class="pdress"><summary>Dress up</summary>${st[1] === 'egg' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up once hatched.</p></div>` : dress}</details>
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
  <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k, h]) => `<button class="pcol" data-pcol="${k}" aria-pressed="${p.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
