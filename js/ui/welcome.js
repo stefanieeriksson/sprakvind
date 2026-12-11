@@ -12,8 +12,8 @@ function ovSync() {
     b = $('#ovtog');
   document.documentElement.classList.toggle('ovc', on);
   if (!b) return;
-  const nm = (S.colv === 'creatures' ? UIX.creatures : UIX.garden) || 'Your garden';
-  const what = S.colv === 'creatures' ? 'creatures' : 'garden';
+  const nm = 'Library', // the left panel's name (Dec 2026)
+    what = 'library';
   b.setAttribute('aria-expanded', String(!on));
   b.setAttribute('aria-label', on ? `Show ${what}: ${nm}` : `Hide ${what}: ${nm}`);
   b.removeAttribute('title');
@@ -21,7 +21,7 @@ function ovSync() {
   const t = $('#ovtl');
   if (t) {
     t.textContent = nm;
-    t.lang = LANG.code || '';
+    t.lang = 'en';
   }
 }
 function ovToggle() {

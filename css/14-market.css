@@ -1127,3 +1127,51 @@
 .su-market .mseg button b {
   font-size: 19px;
 }
+
+/* promotion: green and celebratory */
+.mkpromo {
+  background: linear-gradient(135deg, #1f9a49, #43c46b 55%, #8be0a3);
+  color: #fff;
+  padding: 18px 22px;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px #ffd54a,
+    0 14px 30px -12px rgba(18, 110, 50, 0.7);
+  animation: mkpop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.mkpromo b {
+  font-size: 21px;
+  letter-spacing: 0.01em;
+}
+.mkpromo span b {
+  color: #fff6c9;
+}
+.mkpst {
+  width: 54px;
+  height: 54px;
+  font-size: 30px;
+  background: #ffd54a;
+  color: #8a5a00;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+@keyframes mkpop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkpromo {
+    animation: none;
+  }
+}
+/* phones: the "?" says enough on its own */
+@media (max-width: 760px) {
+  .su-market .mseg button[data-v='0'] span {
+    display: none;
+  }
+}
