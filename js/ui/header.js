@@ -9,9 +9,10 @@ const SIC = {
 };
 const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 function paint() {
-  const sol = FAM.filter(o => status(o.id) === 'solid').length;
+  const OF = openFAM(),
+    sol = OF.filter(o => status(o.id) === 'solid').length;
   const bv = runHS().best,
-    du = C.filter(due).length;
+    du = openC().filter(due).length;
   const st = (k, icon, v, lab, full) =>
     `<div class="stat ${k}" role="listitem" data-tip="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
   $('#stats').innerHTML =
@@ -26,9 +27,9 @@ function paint() {
     st(
       'so',
       `<svg viewBox="0 0 24 24">${SIC.so}</svg>`,
-      sol + '/' + FAM.length,
+      sol + '/' + OF.length,
       'Solid',
-      `${sol} of ${FAM.length} families solid`
+      `${sol} of ${OF.length} families solid`
     ) +
     st('du', `<svg viewBox="0 0 24 24">${SIC.du}</svg>`, du, 'Due', `${pl(du, 'word')} due`) +
     st('tr', `<svg viewBox="0 0 24 24">${SIC.tr}</svg>`, bv, 'Best run', `Best run: ${bv} points`);
@@ -41,7 +42,7 @@ const COLN = () => ['Garden', 'Garden'];
 // phones (narrower than 760 px) skip the Witness, unless the pet's test mode is on. The Market shows on phones,
 // with its goods shops only (services stay test-mode only there: phoneServ in games/market.js)
 const PHONE = matchMedia('(max-width:760px)'),
-  phoneOff = m => (m === 'col' && PHONE.matches) || (m === 'wit' && PHONE.matches && !S.petTest); // phones: no Garden, no Witness (test mode shows the Witness)
+  phoneOff = m => m === 'wit' && PHONE.matches && !S.petTest; // phones: no Witness (test mode shows it); the Garden is back (Dec 2026: picks wait there)
 const MODES = () =>
   [
     hasPet() && ['pet', 'Pocket pet', 'Pet'],

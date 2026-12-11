@@ -72,7 +72,16 @@ const petLvHas = L => {
   return !!PACK.pet;
 };
 const petLvOpen = (L, p) => (p.days || 0) >= PLV[L - 1][2];
-const petLvOk = (L, p) => petLvHas(L) && petLvOpen(L, p);
+// language pack progression (core/progression.js): levels 2–4 need the packs their verbs come from; level 1 is always open
+const petLvNeed = L =>
+  L <= 1 || !PACK.pet
+    ? []
+    : packsMissing(
+        Object.keys(PACK.pet.verbs)
+          .filter(k => vLv(k) <= L)
+          .map(k => PACK.pet.verbs[k].w)
+      );
+const petLvOk = (L, p) => petLvHas(L) && petLvOpen(L, p) && !petLvNeed(L).length;
 const petLvFit = (t, p) => {
   let L = Math.min(4, Math.max(1, +t || 1));
   while (L > 1 && !petLvOk(L, p)) L--;
@@ -888,12 +897,25 @@ SUI.pet = cfg => {
    ([L, l, d]) => {
      const has = petLvHas(L),
        open = petLvOpen(L, p),
-       ok = has && open,
-       n = petPool(L).length;
-     return `<button data-v="${L}" aria-pressed="${String(L) === cfg.t}"${ok ? '' : ' disabled'} aria-label="${l}: ${ok ? n + ' things to do' : !has ? 'coming soon for this language' : 'opens on day ' + d}" title="${!has ? 'Coming soon for this language' : !open ? `Opens on day ${d}, when ${esc(petName())} is ${d === 3 ? 'a baby' : 'small'}` : n + ' things to do'}"><b>${ok ? L : '🔒'}</b><span>${l}</span><small>${ok ? pl(n, 'verb') : !has ? 'coming soon' : 'opens on day ' + d}</small></button>`;
+       nd = petLvNeed(L),
+       ok = has && open && !nd.length,
+       n = petPool(L).length,
+       why = !has
+         ? 'Coming soon for this language'
+         : !open
+           ? `Opens on day ${d}, when ${esc(petName())} is ${d === 3 ? 'a baby' : 'small'}`
+           : nd.length
+             ? 'Needs the word packs: ' + esc(packNames(nd))
+             : n + ' things to do';
+     return `<button data-v="${L}" aria-pressed="${String(L) === cfg.t}"${ok ? '' : ' disabled'} aria-label="${l}: ${ok ? n + ' things to do' : why}" title="${why}"><b>${ok ? L : '🔒'}</b><span>${l}</span><small>${ok ? pl(n, 'verb') : !has ? 'coming soon' : !open ? 'opens on day ' + d : 'needs packs'}</small></button>`;
    }
  ).join('')}</div>
- <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
+ ${(() => {
+   const nd = [2, 3, 4].map(petLvNeed).find(x => x.length);
+   return nd
+     ? `<p class="hh plvn">🔒 Higher levels need more word packs: ${esc(packNames(nd))}. Unlock them with your picks.</p>`
+     : '';
+ })()}<p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
     upd: cfg => {
       $('#sgo').textContent =

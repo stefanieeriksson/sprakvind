@@ -89,3 +89,105 @@ dialog.dlg .btns {
   justify-content: flex-end;
   margin-top: 16px;
 }
+/* language pack progression (ui/unlock.js): the "Pick a new word pack" picker and its waiting row */
+dialog.dlg.unl {
+  width: min(640px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+}
+.unlg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.unlc {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  text-align: left;
+  font-weight: 600;
+}
+.unlc .mic {
+  flex: none;
+}
+.unlc[aria-pressed='true'] {
+  border-color: var(--p-s-solid, #1fa64a);
+  box-shadow: 0 0 0 2px var(--p-s-solid, #1fa64a);
+}
+.unlc:disabled {
+  opacity: 0.5;
+}
+.unln {
+  display: grid;
+  gap: 2px;
+  line-height: 1.25;
+}
+.unln small {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.unln .unlo {
+  color: var(--p-s-solid, #1a8a3e);
+  opacity: 1;
+}
+.unlrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--p-s-solid, #1fa64a);
+  color: #fff;
+  text-align: left;
+  font-weight: 600;
+}
+.unlrow b {
+  display: block;
+  font-size: 15px;
+}
+.unlrow small {
+  display: block;
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+.unlrow.off {
+  background: var(--line);
+  color: inherit;
+  font-size: 13px;
+}
+.unlst {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p-s-solid, #1fa64a);
+  font-size: 17px;
+}
+.unlrow.off .unlst {
+  color: inherit;
+}
+.munl {
+  list-style: none;
+}
+dialog.dlg.unl .btns {
+  position: sticky;
+  bottom: -24px;
+  margin: 12px -24px -24px;
+  padding: 12px 24px 16px;
+  background: var(--card);
+}

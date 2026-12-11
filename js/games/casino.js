@@ -425,7 +425,7 @@ function betEnd() {
 }
 function slotReveal(s, then) {
   const reels = [];
-  if (s.st) reels.push({ lab: 'Family', items: FAM.map(o => o.en), fin: fam(s.t).en });
+  if (s.st) reels.push({ lab: 'Family', items: topics().map(o => o.en), fin: fam(s.t).en });
   if (s.sn)
     reels.push({
       lab: 'Questions',

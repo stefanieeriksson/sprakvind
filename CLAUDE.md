@@ -102,10 +102,15 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   aloud defaults to Word (`palReadAloud`).
 - Per language (PERL in core/state.js, Dec 2026): word progress, set-ups, bests, Market promotions AND the chips, Casino day,
   charity, the pet (room, wardrobe) and the streak. Old saves were moved over once (the active language kept them; S.plv).
+- Language pack progression (core/progression.js, rules in its header; Dec 2026): a language starts with 11 starter
+  packs; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
+  Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
+  packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
+  Smoke tests set S.apk (progression_suite tests the locks).
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
-- Phones have no Garden (phoneOff). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
+- Phones have the Garden again (Dec 2026, for pack picks). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
   Surprise me, Selected packs (picked in the left panel, removable chips there); phones keep the family list.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. Only on the Garden page does a row open that pack there.

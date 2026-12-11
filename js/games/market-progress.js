@@ -7,6 +7,7 @@
 // - At most one promotion per 48 hours (counted from the last promotion; the first has no wait).
 // - "Harder promotion" (Settings, S.mhard): also every word pack the newest shop uses (the packs the left panel
 //   shows for it, shopGroups) must be Solid. Losing Solid later never takes a promotion away.
+// - A promotion also unlocks the new shop's word packs (promoPacks in core/progression.js).
 // - "Open all markets" (Settings, S.mopen) lets you play any shop; progress is still saved and works the same.
 // - Phones stop at the Mixed market until the services work there (phoneServOff).
 // - Progress is per language (S.mk is in PERL).
@@ -56,6 +57,7 @@ function mkNeed() {
     packs = S.mhard ? [...shopGroups(mkShop(cur), new Set())].filter(o => status(o) !== 'solid') : [];
   return { cur, next: mkNext(), sizes, shifts, wait, packs, ready: shifts && !wait && !packs.length };
 }
+let mkPromoPk = []; // word packs the last promotion unlocked, for its badge
 // promote if everything is met (after a shift, and when the Market opens: the wait may have run out meanwhile)
 function mkPromote() {
   const nx = mkNext();
@@ -63,6 +65,7 @@ function mkPromote() {
   const p = mkP();
   p.at++;
   p.t = Date.now();
+  mkPromoPk = promoPacks(nx); // the new shop's word packs come with the promotion (core/progression.js)
   save();
   track('market_promotion', { game: 'market', sub_game: nx });
   return nx;
@@ -132,4 +135,4 @@ function mkBindNext(root) {
 }
 // the promotion badge on a shift's end card (or at the top of the start screen when the wait ran out meanwhile)
 const mkBadge = id =>
-  `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>Employee of the month!</b><span>You’ve been promoted: you now also work at <b lang="${LANG.code}">${esc((mkShop(id) || {}).es || id)}</b>.</span></div></div>`;
+  `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>Employee of the month!</b><span>You’ve been promoted: you now also work at <b lang="${LANG.code}">${esc((mkShop(id) || {}).es || id)}</b>.${mkPromoPk.length ? ` New word ${mkPromoPk.length === 1 ? 'pack' : 'packs'}: ${esc(packNames(mkPromoPk))}.` : ''}</span></div></div>`;
