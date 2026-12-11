@@ -109,6 +109,12 @@ function keyD() {
   return true;
 }
 function keyQ() {
+  if (mode === 'snt') {
+    // Sentence builder: hear the sentence again
+    if (!sb || !sb.cur || !inProg) return false;
+    say(sb.cur.c.x[0]);
+    return true;
+  }
   if (mode === 'pet' || mode === 'wit') {
     const b = stageEl.querySelector('[data-sayq]');
     if (b) {
@@ -310,6 +316,7 @@ const KEYL = {
   snt: [
     ['1–9', 'place that word'],
     ['⌫', 'take the last word back'],
+    ['Q', 'hear the sentence'],
     ['↵', 'check, then next']
   ],
   drop: [['1–7', 'drop in that column']]

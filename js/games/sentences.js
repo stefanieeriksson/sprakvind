@@ -96,7 +96,7 @@ function sntNext() {
   s.cur = { c, toks, order, picked: [], lead, end };
   $('#stage').innerHTML =
     progHTML(s, 'Sentence builder' + (s.sn ? ' · surprise size' : ''), 'Sentence') +
-    `<div class="sntq">${spk(c.x[0], true)}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
+    `<div class="sntq">${spk(c.x[0], true, 'Q')}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
     `<div class="sntans" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
     `<div class="sntbank" id="sntbank" role="group" aria-label="Words to place"></div>` +
     `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;

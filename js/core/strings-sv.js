@@ -1632,6 +1632,7 @@ window.SV_STRINGS = {
   'place that word': 'placera det ordet',
   'take the last word back': 'ta tillbaka sista ordet',
   'drop in that column': 'släpp i den kolumnen',
+  'hear the sentence': 'hör meningen',
   'Employee of the month!': 'Månadens anställd!',
   'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
   'Open all markets': 'Öppna alla marknader',
