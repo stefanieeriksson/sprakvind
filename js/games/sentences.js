@@ -6,7 +6,7 @@
 // 5–9 words; Japanese, whose words are longer: 2–3, 3–4, 4+). Tap a crate (or press its number: a crate keeps its
 // number) to add it as a carriage, tap a carriage (or Backspace) to send it back, then Check. The crates have no
 // capital at the start and no full stop; the train shows them (a capital on the first word, the end mark after the
-// last). Options (S.hide.snt): read the sentence aloud at the start, show the translation at the start (otherwise
+// last). Options (S.hide.trn): read the sentence aloud at the start, show the translation at the start (otherwise
 // after you answer). Only the original order counts.
 // Word progress (Dec 2026, her rule): only with packs picked in the Library. A train right first time is half a right
 // answer for the word whose example sentence it is (two halves move the word up one step: S.b[id].h holds a half);
@@ -96,7 +96,7 @@ function sntSetup(cfg) {
    )
    .join('')}</div>
  <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Endless: play until you lose all three lives' : `${l}: ${v} sentences`}"><b>${v < 0 ? '∞' : v}</b><span>${l}</span></button>`).join('')}</div>
- ${hideCtl('snt')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
+ ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Endless');
@@ -192,7 +192,7 @@ function sntNext() {
     order = mix(order.slice());
     if (order.some((o, j) => toks[o] !== toks[j])) break;
   }
-  const trOn = hideOf('snt', 'tr') === 'on';
+  const trOn = hideOf('trn', 'tr') === 'on';
   s.cur = { c, toks, order, picked: [], lead, end };
   $('#stage').innerHTML =
     progHTML(
@@ -225,7 +225,7 @@ function sntNext() {
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
-  if (hideOf('snt', 'say') === 'on') say(c.x[0]);
+  if (hideOf('trn', 'say') === 'on') say(c.x[0]);
 }
 function sntDraw() {
   const s = sb,
@@ -325,3 +325,53 @@ function sntEnd() {
     endBtns(s);
   bindEnd(s);
 }
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('trn', {
+  tab: 50,
+  name: 'Trains',
+  short: 'Trains',
+  icon: '<path d="M2 16.2h20" stroke="#5a3d22" stroke-width="1.6"/><path d="M3.2 15.4V9.6h4.6v5.8z" fill="#ffd23f" stroke="#1c1830" stroke-width="1.2"/><path d="M8.6 15.4V9.6h4.6v5.8z" fill="#8fd0ff" stroke="#1c1830" stroke-width="1.2"/><path d="M14 15.4V7.2h3.2v3.2h2.6c.9 0 1.4.6 1.4 1.4v3.6z" fill="#e5413b" stroke="#1c1830" stroke-width="1.2" stroke-linejoin="round"/><path d="M18.6 10.4V7.6h1.6v2.8z" fill="#1c1830"/><circle cx="19.9" cy="4.6" r="1.4" fill="#fff" stroke="none"/><circle cx="18.2" cy="3.4" r="1" fill="#fff" stroke="none" opacity=".8"/><g fill="#1c1830" stroke="#c9ccd3" stroke-width=".9"><circle cx="5.5" cy="17" r="1.3"/><circle cx="10.9" cy="17" r="1.3"/><circle cx="15.6" cy="17" r="1.3"/><circle cx="19.2" cy="17" r="1.3"/></g>',
+  tip: ln => `Couple the word carriages into a sentence in ${ln}`,
+  look: 'trn',
+  go: 'trnGo',
+  sizes: [[4, 7, 12, 20, -1], 7],
+  topic: t => (['s', 'm', 'l'].includes(t) ? t : 'm'),
+  opts: [
+    [
+      'say',
+      'on',
+      [
+        ['on', 'On'],
+        ['off', 'Off']
+      ],
+      'Read the sentence aloud'
+    ],
+    [
+      'tr',
+      'on',
+      [
+        ['on', 'On'],
+        ['off', 'Off']
+      ],
+      'Show the translation'
+    ]
+  ],
+  optsNote:
+    'Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.',
+  keys: [
+    ['1–9', 'place that word'],
+    ['⌫', 'take the last word back'],
+    ['Q', 'hear the sentence'],
+    ['↵', 'check, then next']
+  ],
+  state: () => sb,
+  track: 'trains',
+  view: 'trains',
+  play: 'trains',
+  params: (p, a) => {
+    p.question_count = a.n === -1 || a.endless ? 'survival' : a.n;
+    p.game_parameters =
+      'audio=' + (trkHide('trn', 'say') || 'on') + ';translation=' + (trkHide('trn', 'tr') || 'on');
+  }
+});

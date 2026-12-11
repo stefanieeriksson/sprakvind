@@ -1196,3 +1196,57 @@ function petEnd() {
     endBtns(s);
   bindEnd(s);
 }
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('pet', {
+  tab: 10,
+  show: () => hasPet(),
+  name: 'Pocket pet',
+  short: 'Pet',
+  icon: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
+  tip: ln => `Look after your pet: tell it what to do, in ${ln}`,
+  look: 'pet',
+  go: 'petGo',
+  sizes: [[4, 7, 10, 0], 4],
+  sizeMap: { 20: 10 },
+  topic: t => (['1', '2', '3', '4'].includes(t) ? t : '1'),
+  opts: [
+    [
+      'word',
+      'on',
+      [
+        ['on', 'On'],
+        ['off', 'Off (listen only)']
+      ],
+      'Show what it says'
+    ],
+    [
+      'btn',
+      'words',
+      [
+        ['words', 'Words'],
+        ['pics', 'Pictures'],
+        ['both', 'Both']
+      ],
+      'Buttons'
+    ]
+  ],
+  optsNote:
+    'Listen only: you hear what your pet says; the words show after you answer. Pictures: for players who don’t read yet (try them with listen only).',
+  keys: [
+    ['1 2 | 3 4', 'answer: left column | right column'],
+    ['↵', 'next'],
+    ['Q', 'hear it again'],
+    ['A', 'hear the answer']
+  ],
+  leave: 'Leave your pet?',
+  state: () => pv,
+  track: 'pet',
+  view: 'pet',
+  play: 'pet',
+  params: (p, a) => {
+    p.difficulty = 'level_' + (a.t || '1');
+    p.question_count = a.n || 'surprise';
+    p.game_parameters = 'show_text=' + (trkHide('pet', 'word') || 'on');
+  }
+});

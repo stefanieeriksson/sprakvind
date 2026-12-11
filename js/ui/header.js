@@ -38,43 +38,16 @@ function paint() {
 }
 
 // ---------- the games ----------
-const COLN = () => ['Garden', 'Garden'];
-// phones (narrower than 760 px) skip the Witness, unless the pet's test mode is on. The Market shows on phones,
-// with its goods shops only (services stay test-mode only there: phoneServ in games/market.js)
+// phones (narrower than 760 px) skip the games marked phone: false (the Witness), unless Test mode is on
 const PHONE = matchMedia('(max-width:760px)'),
-  phoneOff = m => m === 'wit' && PHONE.matches && !S.petTest; // phones: no Witness (test mode shows it); the Garden is back (Dec 2026: picks wait there)
+  phoneOff = m => gameOf(m).phone === false && PHONE.matches && !S.petTest;
+// the tabs, from GAMES (core/games.js): [id, name, short name], in header order
 const MODES = () =>
-  [
-    hasPet() && ['pet', 'Pocket pet', 'Pet'],
-    ['cards', 'Study Hall', 'Study'],
-    ['run', 'Run', 'Run'],
-    ['bet', 'The Casino', 'Casino'],
-    ['trn', 'Trains', 'Trains'],
-    ['mkt', UIX.market, UIX.marketShort],
-    hasWit() && ['wit', 'The witness', 'Witness'],
-    ['col', ...COLN()],
-    // games still being tried out: only with Test mode on (Settings)
-    S.petTest && ['drop', 'Letter drop', 'Daily']
-  ].filter(x => x && !phoneOff(x[0]));
+  Object.values(GAMES)
+    .filter(g => g.tab != null && (!g.show || g.show()) && (!g.test || S.petTest) && !phoneOff(g.id))
+    .sort((a, b) => a.tab - b.tab)
+    .map(g => [g.id, gv(g.name), gv(g.short)]);
 const modeOn = m => MODES().some(x => x[0] === m);
-const GIC = {
-  cards:
-    '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
-  get run() {
-    return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`;
-  },
-  bet: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
-  mkt: '<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
-  pet: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
-
-  drop: '<rect x="4" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="14" width="5" height="5" rx="1"/><rect x="15" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="8.5" width="5" height="5" rx="1"/><path d="M12 2.5v3.5M10.3 4.5 12 6.2l1.7-1.7"/>',
-  trn: '<path d="M2 16.2h20" stroke="#5a3d22" stroke-width="1.6"/><path d="M3.2 15.4V9.6h4.6v5.8z" fill="#ffd23f" stroke="#1c1830" stroke-width="1.2"/><path d="M8.6 15.4V9.6h4.6v5.8z" fill="#8fd0ff" stroke="#1c1830" stroke-width="1.2"/><path d="M14 15.4V7.2h3.2v3.2h2.6c.9 0 1.4.6 1.4 1.4v3.6z" fill="#e5413b" stroke="#1c1830" stroke-width="1.2" stroke-linejoin="round"/><path d="M18.6 10.4V7.6h1.6v2.8z" fill="#1c1830"/><circle cx="19.9" cy="4.6" r="1.4" fill="#fff" stroke="none"/><circle cx="18.2" cy="3.4" r="1" fill="#fff" stroke="none" opacity=".8"/><g fill="#1c1830" stroke="#c9ccd3" stroke-width=".9"><circle cx="5.5" cy="17" r="1.3"/><circle cx="10.9" cy="17" r="1.3"/><circle cx="15.6" cy="17" r="1.3"/><circle cx="19.2" cy="17" r="1.3"/></g>',
-  wit: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
-  garden:
-    '<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
-  creatures:
-    '<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>'
-};
 let mode = 'cards'; // the open activity: cards (Study Hall), bet (Casino), run, mkt, pet, wit, col (Garden)
 // the last activity is remembered (S.lm), so a returning visitor lands where they left off
 const lastMode = () => {
@@ -88,28 +61,12 @@ function noteMode() {
   }
 }
 // one line per activity, shown in the tab's tooltip when the header only has room for the icons
-const TABD = k => {
-  const ln = LANG.name || 'the language';
-  return (
-    {
-      pet: `Look after your pet: tell it what to do, in ${ln}`,
-      cards: 'Flashcards: flip new words, type the ones you know',
-      run: 'Arcade run: three lives, combos and power-ups',
-      bet: 'Bet chips on how sure you are of each word',
-      trn: `Couple the word carriages into a sentence in ${ln}`,
-      drop: 'The daily letter puzzle: drop letters, make words',
-      mkt: `Work a shift: serve customers who order in ${ln}`,
-      wit: `Read a witness statement in ${ln}, then draw the person`,
-      col: 'See every word grow from seed to flower'
-    }[k] || ''
-  );
-};
+const TABD = k => gv(gameOf(k).tip, LANG.name || 'the language') || '';
 function tabs() {
   document.body.dataset.m = mode || '';
   $('#tabs').innerHTML = MODES()
     .map(([k, v, s]) => {
-      const ic = k === 'col' ? (S.colv === 'creatures' ? 'creatures' : 'garden') : k;
-      return `<button role="tab" class="g-${k}${k === 'col' ? ' t-' + S.colv : ''}" aria-selected="${k === mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[ic]}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`;
+      return `<button role="tab" class="g-${k}${gv(gameOf(k).tabClass) || ''}" aria-selected="${k === mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(k)}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`;
     })
     .join('');
   noteMode();

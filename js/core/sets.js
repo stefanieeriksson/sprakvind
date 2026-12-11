@@ -2,22 +2,14 @@
 // SUI holds each game's set-up screen; each game file adds its own (SUI.bet, SUI.run, ...).
 
 // ---------- sets: picked on a set-up screen before the Study Hall, Runs, The Casino and El Mercado ----------
-const SETM = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'drop'];
 const SIZES = [
   [7, 'Small'],
   [12, 'Medium'],
   [20, 'Large'],
   [0, 'Surprise me']
 ];
-// set sizes each mode allows, and its default (the pet and the witness have their own pickers)
-const SIZEOK = {
-    pet: [[4, 7, 10, 0], 4],
-    wit: [[3, 7, 10, 0], 10],
-    run: [[7, 12, 20, 0, -1], -1],
-    mkt: [[4, 7, 12, 20, 0], 12],
-    trn: [[4, 7, 12, 20, -1], 7]
-  },
-  SIZEDEF = [[7, 12, 20, 0], 12];
+// set sizes when a game doesn't name its own (its sizes field in core/games.js)
+const SIZEDEF = [[7, 12, 20, 0], 12];
 const short = o => o.en;
 const oName = id => fam(id).en;
 const topics = () => openFAM(); // locked packs are never in Surprise (core/progression.js)
@@ -115,30 +107,18 @@ function pickSync() {
 }
 function setupOf(m) {
   S.setup = S.setup || {};
-  const d = S.setup[m] || {};
+  const d = S.setup[m] || {},
+    g = gameOf(m);
   let t = typeof d.t === 'string' ? d.t : '';
-  if (m === 'mkt') {
-    if (!SHOPS.some(s => s.id === t)) t = 'cafe';
-  } else if (m === 'wit') {
-    if (!['easy', 'medium', 'hard'].includes(t)) t = 'easy';
-  } else if (m === 'pet') {
-    if (!['1', '2', '3', '4'].includes(t)) t = '1';
-  } else if (m === 'trn') {
-    if (!['s', 'm', 'l'].includes(t)) t = 'm';
-  } else if (m === 'drop') {
-    t = '';
-  } else if (t && t !== '*')
+  if (g.topic) t = g.topic(t);
+  else if (t && t !== '*')
     t = tIds(t)
       .filter(id => FAM.some(o => o.id === id) && packOpen(id))
       .join('+');
-  const [ok, df] = SIZEOK[m] || SIZEDEF;
+  const [ok, df] = g.sizes || SIZEDEF;
   let n = d.n;
-  if ((!SIZEOK[m] || m === 'run') && n === 10) n = 12;
-  if (m === 'pet' && n === 20) n = 10;
-  const r = { t, n: ok.includes(n) ? n : df };
-  if (m === 'mkt') r.pk = d.pk === 'weak' ? 'weak' : 'rand'; // goods shops: which 12 items (random / need most practice)
-  if (m === 'mkt') r.so = d.so === 'row' ? 'row' : 'col'; // shelf order: down the columns (default) or along the rows
-  return r;
+  if (g.sizeMap && n in g.sizeMap) n = g.sizeMap[n];
+  return Object.assign({ t, n: ok.includes(n) ? n : df }, g.extra ? g.extra(d) : {});
 }
 function orderCards(cs) {
   const order = rank().map(o => o.id),
@@ -264,18 +244,7 @@ function scored(s, ok) {
 }
 const bests = () => (S.bests && typeof S.bests === 'object' ? S.bests : (S.bests = {}));
 const STN = { need: 'Need', shaky: 'Shaky', getting: 'Getting there', solid: 'Solid' };
-const LOOKS = {
-  bet: 'table',
-  run: 'run-arc',
-  cards: 'hall',
-  mkt: 'market',
-  shop: 'kiosk',
-  pet: 'pet',
-  wit: 'noir',
-  trn: 'trn',
-  drop: 'drop'
-};
-const lookOf = m => (m === 'col' ? (S.colv === 'creatures' ? 'nest' : 'garden') : LOOKS[m]);
+const lookOf = m => gv(gameOf(m).look);
 const LAMP = `<svg class="lamp" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="94" rx="36" ry="4.5" fill="rgba(0,0,0,.35)"/><path d="M36 93h48c0-4-2.5-6.5-6-6.5H42c-3.5 0-6 2.5-6 6.5z" fill="#c38d2a"/><path d="M42 87h36" stroke="#f1cd72" stroke-width="1.4" stroke-linecap="round"/><rect x="57" y="44" width="6" height="44" rx="3" fill="#d8a640"/><rect x="58.2" y="46" width="1.6" height="40" rx=".8" fill="#f5d98c"/><path d="M12 45c0-16 21-27 48-27s48 11 48 27z" fill="#1f5a43"/><path d="M20 39c4-11 19-17 37-17.5" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M11 45.5h98" stroke="#d8a640" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="60" cy="48.5" rx="42" ry="3.4" fill="#ffe6a3"/><path d="M78 47v13" stroke="#d8a640" stroke-width="1.2"/><circle cx="78" cy="62" r="2.2" fill="#d8a640"/></svg>`;
 let stageEl = null;
 function look(v) {
@@ -386,96 +355,12 @@ const rico = r =>
   `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIC[r] || RIC.x}</svg>`;
 const segH = (m, k, opts, lab) =>
   `<span class="hl" id="h-${m}-${k}">${lab}</span><span class="hseg" role="group" aria-labelledby="h-${m}-${k}" data-hk="${k}">${opts.map(([v, t]) => `<button type="button" data-hv="${v}" aria-pressed="${hideOf(m, k) === v}">${t}</button>`).join('')}</span>`;
-const hideCtl = m =>
-  m === 'mkt'
-    ? `<div class="hctl" data-hm="mkt">${segH(
-        m,
-        'labels',
-        [
-          ['auto', 'Auto'],
-          ['on', 'On'],
-          ['off', 'Off']
-        ],
-        'Labels under the pictures'
-      )}${segH(
-        m,
-        'order',
-        [
-          ['on', 'On'],
-          ['off', 'Off (listen only)']
-        ],
-        'Order text'
-      )}<p class="hh">Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.</p></div>`
-    : m === 'pet'
-      ? `<div class="hctl" data-hm="pet">${segH(
-          m,
-          'word',
-          [
-            ['on', 'On'],
-            ['off', 'Off (listen only)']
-          ],
-          'Show what it says'
-        )}${segH(
-          m,
-          'btn',
-          [
-            ['words', 'Words'],
-            ['pics', 'Pictures'],
-            ['both', 'Both']
-          ],
-          'Buttons'
-        )}<p class="hh">Listen only: you hear what your pet says; the words show after you answer. Pictures: for players who don’t read yet (try them with listen only).</p></div>`
-      : m === 'wit'
-        ? `<div class="hctl" data-hm="wit">${segH(
-            m,
-            'word',
-            [
-              ['on', 'On'],
-              ['off', 'Off (listen only)']
-            ],
-            'Statement text'
-          )}<p class="hh">Listen only: the statement is read aloud and shows after you answer.</p></div>`
-        : m === 'snt'
-          ? `<div class="hctl" data-hm="snt">${segH(
-              m,
-              'say',
-              [
-                ['on', 'On'],
-                ['off', 'Off']
-              ],
-              'Read the sentence aloud'
-            )}${segH(
-              m,
-              'tr',
-              [
-                ['on', 'On'],
-                ['off', 'Off']
-              ],
-              'Show the translation'
-            )}<p class="hh">Both at the start of each sentence. The speaker button reads it aloud any time; with the translation off it shows after you answer.</p></div>`
-          : `<div class="hctl" data-hm="${m}">${segH(
-              m,
-              'word',
-              [
-                ['on', 'On'],
-                ['off', 'Off (listen only)']
-              ],
-              'Show the word'
-            )}${
-              m === 'run'
-                ? segH(
-                    m,
-                    'ghost',
-                    [
-                      ['off', 'Off'],
-                      ['on', 'On']
-                    ],
-                    'Ghost runner'
-                  )
-                : ''
-            }<p class="hh">Listen only: the word is read aloud and shows after you answer. English questions are not affected.${m === 'run' ? ' Ghost runner: a see-through runner at the pace of your best run.' : ''}</p></div>`;
-// each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js),
-// SUI.cards (study-hall.js), SUI.mkt (market.js), SUI.pet (pet.js), SUI.wit (witness.js)
+// the options row on a set-up screen, from the game's opts (core/games.js); kept in S.hide[m]
+const hideCtl = m => {
+  const g = gameOf(m);
+  return `<div class="hctl" data-hm="${m}">${(g.opts || []).map(([k, , vs, lab]) => segH(m, k, vs, lab)).join('')}${g.optsNote ? `<p class="hh">${gv(g.optsNote)}</p>` : ''}</div>`;
+};
+// each game's file adds its own set-up screen: SUI.bet (casino.js), SUI.run (run.js), SUI.trn (sentences.js) …
 const SUI = {};
 function setup(m) {
   inProg = null;
@@ -497,8 +382,7 @@ function setup(m) {
         const b = e.target.closest('button[data-hv]');
         if (!b || b.disabled) return;
         S.hide = S.hide || {};
-        const hm = (g.closest('[data-hm]') || {}).dataset ? g.closest('[data-hm]').dataset.hm : m; // Trains keeps its options under 'snt'
-        S.hide[hm] = Object.assign({}, S.hide[hm], { [g.dataset.hk]: b.dataset.hv });
+        S.hide[m] = Object.assign({}, S.hide[m], { [g.dataset.hk]: b.dataset.hv });
         g.querySelectorAll('button[data-hv]').forEach(x => x.setAttribute('aria-pressed', x === b));
         save();
         syncMini();
@@ -518,31 +402,14 @@ function setup(m) {
       })
   );
   $('#sgo').onclick = () => {
-    S.setup[m] = { t: cfg.t, n: cfg.n };
-    if (m === 'mkt') S.setup[m].pk = cfg.pk === 'weak' ? 'weak' : 'rand';
-    if (m === 'mkt') S.setup[m].so = cfg.so === 'row' ? 'row' : 'col';
+    const g = gameOf(m);
+    S.setup[m] = Object.assign({ t: cfg.t, n: cfg.n }, g.extra ? g.extra(cfg) : {});
     if (PICKM.includes(m)) shareT(cfg.t);
     save();
-    if (m === 'mkt') {
+    // games that start from their set-up choices (the Market, the pet, the witness, Trains, Letter drop)
+    if (!g.words) {
       stageEl.style.minHeight = '';
-      look('');
-      return mktGo(cfg);
-    }
-    if (m === 'pet') {
-      stageEl.style.minHeight = '';
-      return petGo(cfg);
-    }
-    if (m === 'wit') {
-      stageEl.style.minHeight = '';
-      return witGo(cfg);
-    }
-    if (m === 'trn') {
-      stageEl.style.minHeight = '';
-      return trnGo(cfg);
-    }
-    if (m === 'drop') {
-      stageEl.style.minHeight = '';
-      return dropGo(cfg);
+      return window[g.go](cfg);
     }
     const s = newSet(m, cfg);
     if (!s.n) return toast('No words in this family yet');
@@ -584,11 +451,7 @@ function bindEnd(s) {
   progCheck(); // a first Solid pack earns a pick, offered once the end screen is up (core/progression.js)
   $('#same').onclick = () => {
     RL = null;
-    if (s.m === 'mkt') return mktGo(s.cfg, s);
-    if (s.m === 'pet') return petGo(s.cfg);
-    if (s.m === 'wit') return witGo(s.cfg);
-    if (s.m === 'trn') return trnGo(s.cfg);
-    if (s.m === 'drop') return dropGo(s.cfg);
+    if (!gameOf(s.m).words) return window[gameOf(s.m).go](s.cfg);
     if (s.shift) return GO[s.m](shiftSet(s.m, s.q0));
     const s2 = newSet(s.m, { t: s.t, n: s.endless ? -1 : s.n });
     s2.st = s.st;

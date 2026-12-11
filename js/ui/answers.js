@@ -102,16 +102,6 @@ function nxOver() {
 const B = (id, t, pri) => `<button${pri ? ' class="pri"' : ''} id="${id}">${t}</button>`;
 const res = (kind, title, body, label) =>
   `<div class="res ${kind}">${label ? `<div class="rl">${label}</div>` : ''}<div class="rh">${kind === 'good' || kind === 'bad' ? `<span class="ri" aria-hidden="true">${kind === 'good' ? '✓' : '✗'}</span>` : ''}<span>${title}</span></div>${body ? `<div class="rb">${body}</div>` : ''}</div>`;
-const PAUSED = {
-  cards: 'Study Hall set',
-  bet: 'Casino round',
-  run: 'run',
-  mkt: 'shift at the market',
-  pet: 'visit to your pet',
-  wit: 'case',
-  trn: 'train set',
-  drop: 'puzzle'
-};
 // answer tiles: four equal tiles, each its own colour and shape; long answers shrink to fit, tiles never resize
 const SHP = [
   '<circle cx="10" cy="10" r="7"/>',

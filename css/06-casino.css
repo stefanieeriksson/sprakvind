@@ -350,14 +350,12 @@
   line-height: 1.2;
 }
 .tfoot {
-  margin: 26px calc(5px - var(--sp)) calc(5px - var(--sp));
-  padding: 14px calc(var(--sp) - 5px);
-  border-radius: 0 0 14px 14px;
+  margin-top: 26px; /* the rest of its shape: .gofoot (05-game-common.css), over the rail at the bottom */
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   background: var(
-    --p-cs-bar-a93,
-    light-dark(var(--p-cs-rail-a93, rgba(10, 74, 78, 0.93)), rgba(6, 40, 42, 0.93))
-  );
+    --p-cs-bar,
+    light-dark(var(--p-cs-rail, #0a4a4e), #06282a)
+  ); /* solid, like every start bar */
 }
 .deal {
   flex: none;

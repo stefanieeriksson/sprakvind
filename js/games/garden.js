@@ -163,3 +163,19 @@ function wordDlg(c) {
   } else d.setAttribute('open', '');
   $('#wdx').focus();
 }
+
+// ---------- this activity in the list of activities (core/games.js): no set-up screen, it opens straight away ----------
+game('col', {
+  tab: 80,
+  name: 'Garden',
+  short: 'Garden',
+  icon: () =>
+    S.colv === 'creatures'
+      ? '<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>'
+      : '<path d="M12 21v-8"/><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 2 6 6zM12 12c0-3.6 2.2-6 6-6 0 3.6-2.4 6-6 6z"/>',
+  tabClass: () => ' t-' + S.colv,
+  tip: 'See every word grow from seed to flower',
+  look: () => (S.colv === 'creatures' ? 'nest' : 'garden'),
+  open: () => colStart(),
+  view: 'garden'
+});

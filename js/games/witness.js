@@ -1100,3 +1100,44 @@ function witEnd() {
     endBtns(s);
   bindEnd(s);
 }
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('wit', {
+  tab: 70,
+  show: () => hasWit(),
+  phone: false, // phones: only with Test mode on
+  name: 'The witness',
+  short: 'Witness',
+  icon: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
+  tip: ln => `Read a witness statement in ${ln}, then draw the person`,
+  look: 'noir',
+  go: 'witGo',
+  sizes: [[3, 7, 10, 0], 10],
+  topic: t => (['easy', 'medium', 'hard'].includes(t) ? t : 'easy'),
+  opts: [
+    [
+      'word',
+      'on',
+      [
+        ['on', 'On'],
+        ['off', 'Off (listen only)']
+      ],
+      'Statement text'
+    ]
+  ],
+  optsNote: 'Listen only: the statement is read aloud and shows after you answer.',
+  keys: [
+    ['↵', 'done, then next'],
+    ['Q', 'hear the statement']
+  ],
+  leave: 'Leave the case?',
+  state: () => wv,
+  track: 'witness',
+  view: 'witness',
+  play: 'witness',
+  params: (p, a) => {
+    p.difficulty = a.t || 'easy';
+    p.question_count = a.n || 'surprise';
+    p.game_parameters = 'statement_text=' + (trkHide('wit', 'word') || 'on');
+  }
+});

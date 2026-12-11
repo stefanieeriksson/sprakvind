@@ -311,3 +311,31 @@ function reviewNext(s, k) {
     $('#rn').onclick = () => reviewNext(s, k + 1);
   };
 }
+
+// ---------- this game in the list of activities (core/games.js) ----------
+game('cards', {
+  tab: 20,
+  name: 'Study Hall',
+  short: 'Study',
+  icon: '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
+  tip: 'Flashcards: flip new words, type the ones you know',
+  look: 'hall',
+  go: 'cardsGo',
+  words: true,
+  sizeMap: { 10: 12 },
+  opts: [OPT_WORD],
+  optsNote: NOTE_WORD,
+  keys: [
+    ['Space', 'show / check'],
+    ['1', 'not yet'],
+    ['2', 'knew it'],
+    ['Q', 'hear word'],
+    ['A', 'hear sentence'],
+    ['Esc', 'leave typing']
+  ],
+  state: () => fs,
+  track: 'study_hall',
+  view: 'study_hall',
+  play: 'study',
+  params: (p, a) => wordParams(p, a, 'cards')
+});

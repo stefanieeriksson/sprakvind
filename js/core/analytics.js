@@ -59,16 +59,8 @@ function track(name, params) {
 }
 
 // ---------- rounds: game_setup_view, game_start, game_completed, game_exited, game_abandoned ----------
-const TGAME = {
-  cards: 'study_hall',
-  bet: 'casino',
-  run: 'run',
-  mkt: 'market',
-  pet: 'pet',
-  wit: 'witness',
-  trn: 'trains',
-  drop: 'letter_drop'
-};
+// each game's analytics name (core/games.js: track)
+const TGAME = new Proxy({}, { get: (o, m) => gameOf(m).track });
 let ROUND = null; // the round being played: {m, game, p (its params), t0, chips0, pot0, best0, done, hidden}
 const trkPot = () => {
   try {
@@ -89,44 +81,15 @@ const trkHide = (m, k) => {
 // the set-up choices for the Market, the pet and the witness)
 function roundParams(m, a) {
   a = a || {};
-  const p = { game: TGAME[m] };
-  if (m === 'cards' || m === 'bet' || m === 'run') {
-    p.word_packs = a.shift ? 'market_practice' : a.st ? 'surprise' : a.t ? String(a.t) : 'smart_mix';
-    p.question_count = a.endless ? 'survival' : a.sn ? 'surprise' : a.n;
-    p.game_parameters = 'show_word=' + (trkHide(m, 'word') || 'on');
-  } else if (m === 'mkt') {
-    const sh = (typeof SHOPS !== 'undefined' && SHOPS.find(x => x.id === a.t)) || {},
-      gp = [
-        'shop=' + (a.t || ''),
-        'labels=' + (trkHide('mkt', 'labels') || 'auto'),
-        'order_text=' + (trkHide('mkt', 'order') || 'on')
-      ];
-    if (sh.kind === 'ticket')
-      gp.push('more=' + (trkHide('mkt', 'more') || 'off'), 'hard=' + (trkHide('mkt', 'hard') || 'off'));
-    p.sub_game = a.t;
-    p.question_count = a.n || 'surprise';
-    p.game_parameters = gp.join(';');
-  } else if (m === 'pet') {
-    p.difficulty = 'level_' + (a.t || '1');
-    p.question_count = a.n || 'surprise';
-    p.game_parameters = 'show_text=' + (trkHide('pet', 'word') || 'on');
-  } else if (m === 'drop') {
-    p.game_parameters = 'practice=' + (a && a.practice ? 'yes' : 'no');
-  } else if (m === 'trn') {
-    p.question_count = a.n === -1 || a.endless ? 'survival' : a.n;
-    p.game_parameters =
-      'audio=' + (trkHide('snt', 'say') || 'on') + ';translation=' + (trkHide('snt', 'tr') || 'on');
-  } else if (m === 'wit') {
-    p.difficulty = a.t || 'easy';
-    p.question_count = a.n || 'surprise';
-    p.game_parameters = 'statement_text=' + (trkHide('wit', 'word') || 'on');
-  }
+  const p = { game: TGAME[m] },
+    g = gameOf(m);
+  if (g.params) g.params(p, a);
   return p;
 }
 // the running state of a round, per game (each game keeps its own)
 function roundState(m) {
   try {
-    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, trn: sb, drop: ld }[m] || null;
+    return (gameOf(m).state || (() => null))() || null;
   } catch (e) {
     return null;
   }
@@ -153,16 +116,11 @@ function roundOver(name, extra) {
     track('new_best', { game: R.game, score: +S.bests.all });
 }
 (function () {
-  const GO_FN = {
-    cardsGo: 'cards',
-    betGo: 'bet',
-    runGo: 'run',
-    mktGo: 'mkt',
-    petGo: 'pet',
-    witGo: 'wit',
-    trnGo: 'trn',
-    dropGo: 'drop'
-  };
+  const GO_FN = Object.fromEntries(
+    Object.values(GAMES)
+      .filter(g => g.go)
+      .map(g => [g.go, g.id])
+  );
   for (const [fn, m] of Object.entries(GO_FN)) {
     const orig = window[fn];
     if (typeof orig !== 'function') continue;
@@ -190,7 +148,7 @@ function roundOver(name, extra) {
           if (p.word_packs) track('word_pack_selected', { game: p.game, word_packs: p.word_packs });
         }
       } catch (e) {}
-      playView(PLAY[fn]);
+      playView(gameOf(m).play);
       return r;
     };
   }
@@ -393,30 +351,9 @@ function roundOver(name, extra) {
 // and a "virtual_page_view" event goes to the GTM dataLayer. The same view twice in a row counts once.
 // The path is only a label: it does not choose the activity on load (the last activity still does).
 // netlify.toml serves index.html for these paths, so a reload or a shared link still opens the game.
-const VIEW_SLUG = {
-  pet: 'pet',
-  cards: 'study_hall',
-  run: 'run',
-  bet: 'casino',
-  mkt: 'market',
-  wit: 'witness',
-  col: 'garden',
-  shop: 'kiosk',
-  trn: 'trains',
-  drop: 'letter_drop'
-};
 let lastView = null;
-// starting a round is a page of its own: /play-run, /play-casino … (every start counts, even the same game again)
-const PLAY = {
-  cardsGo: 'study',
-  betGo: 'casino',
-  runGo: 'run',
-  mktGo: 'market',
-  petGo: 'pet',
-  witGo: 'witness',
-  trnGo: 'trains',
-  dropGo: 'letter_drop'
-};
+// starting a round is a page of its own: /play-run, /play-casino … (every start counts, even the same game again;
+// each game's play name is in core/games.js)
 function playView(g) {
   if (!g) return;
   const m = (typeof MODES === 'function' ? MODES() : []).find(x => x[0] === mode);
@@ -446,7 +383,7 @@ function viewNow() {
   const w = document.getElementById('welc');
   if (w && w.open) return pageView('welcome', 'Welcome');
   const m = (typeof MODES === 'function' ? MODES() : []).find(x => x[0] === mode);
-  pageView(VIEW_SLUG[mode], m ? m[1] : mode);
+  pageView(gameOf(mode).view, m ? m[1] : mode);
 }
 (function () {
   // tabs() runs on every change of activity; openWelcome/closeWelcome bracket the welcome screen

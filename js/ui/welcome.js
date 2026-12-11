@@ -88,7 +88,7 @@ function welHTML() {
   <div class="weljump">${WJUMP()
     .map(
       ([m, l, d]) =>
-        `<button type="button" class="welj wj-${m}" data-wm="${m}"><span class="wji" aria-hidden="true"><svg viewBox="0 0 24 24">${GIC[m]}</svg></span><span><b${m === 'mkt' ? ` lang="${esc(LANG.code)}"` : ''}>${esc(l)}</b><small>${esc(d)}</small></span></button>`
+        `<button type="button" class="welj wj-${m}" data-wm="${m}"><span class="wji" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(m)}</svg></span><span><b${m === 'mkt' ? ` lang="${esc(LANG.code)}"` : ''}>${esc(l)}</b><small>${esc(d)}</small></span></button>`
     )
     .join('')}</div></section>
  <details class="welhow"><summary>How it works</summary><ul>

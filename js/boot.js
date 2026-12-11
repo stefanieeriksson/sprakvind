@@ -16,6 +16,7 @@ addEventListener('error', e => {
     'ui/flags.js',
     'core/state.js',
     'core/progression.js',
+  'core/games.js',
     'core/questions.js',
     'ui/header.js',
     'ui/tooltip.js',
