@@ -7,7 +7,7 @@
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
 // While typing an answer only Enter (check) and Esc (leave the box) work. El Mercado: Q = hear the order, Enter = serve, then next.
-const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'snt', 'drop'];
+const KEYG = ['cards', 'bet', 'run', 'mkt', 'pet', 'wit', 'trn', 'snk', 'drop'];
 const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[aria-hidden="true"]');
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
@@ -54,7 +54,7 @@ function keyDigit(k) {
     if (b && !b.disabled) b.click();
     return true;
   }
-  if (mode === 'snt') {
+  if (SNTM.includes(mode)) {
     // Sentence builder: the word with that number
     const b = stageEl.querySelector(`#sntbank [data-n="${k}"]`);
     if (b && !b.disabled) b.click();
@@ -109,7 +109,7 @@ function keyD() {
   return true;
 }
 function keyQ() {
-  if (mode === 'snt') {
+  if (SNTM.includes(mode)) {
     // Sentence builder: hear the sentence again
     if (!sb || !sb.cur || !inProg) return false;
     say(sb.cur.c.x[0]);
@@ -216,7 +216,7 @@ document.addEventListener('keydown', e => {
   let done = false;
   if (k === 'Backspace') {
     // Sentence builder: take the last word back
-    const b = mode === 'snt' && kbtns('#sntans [data-pk]').pop();
+    const b = SNTM.includes(mode) && kbtns('#sntans [data-pk]').pop();
     if (b) b.click();
     done = !!b;
   } else if (k === 'Enter') done = keyEnter();
@@ -313,7 +313,7 @@ const KEYL = {
     ['↵', 'done, then next'],
     ['Q', 'hear the statement']
   ],
-  snt: [
+  trn: [
     ['1–9', 'place that word'],
     ['⌫', 'take the last word back'],
     ['Q', 'hear the sentence'],
@@ -321,6 +321,7 @@ const KEYL = {
   ],
   drop: [['1–7', 'drop in that column']]
 };
+KEYL.snk = KEYL.trn;
 const keysEl = document.createElement('p');
 keysEl.className = 'keys';
 keysEl.id = 'keys';

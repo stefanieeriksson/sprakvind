@@ -298,9 +298,9 @@ def testmode_suite(r, pg):
     """Games behind Test mode (Settings): their tabs show only with it on; each plays a round."""
     r.ev("setLang('es')"); pg.wait_for_timeout(300)
     r.ev("S.petTest=false;tabs()")
-    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"snt\"]')"), 'test mode: the Sentence builder tab shows with Test mode off')
+    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"trn\"]')"), 'test mode: the Trains tab shows with Test mode off')
     r.ev("S.petTest=true;tabs()")
-    r.tab('snt')
+    r.tab('trn')
     pg.click('#sgo'); pg.wait_for_timeout(300)
     for _ in range(3):
         r.ev("sb.cur.toks.forEach((t,j)=>{const b=[...document.querySelectorAll('#sntbank [data-tk]:not([disabled])')].find(x=>sb.cur.toks[+x.dataset.tk]===t);b.click()})")
@@ -312,9 +312,10 @@ def testmode_suite(r, pg):
     r.ev("inProg=null")
     r.tab('drop')
     pg.click('#sgo'); pg.wait_for_timeout(1200)
-    for _ in range(10):
-        r.ev("(()=>{if(ld.busy)return;const cs=[...document.querySelectorAll('.ldcol:not([disabled])')];cs[Math.floor(Math.random()*cs.length)].click()})()")
-        pg.wait_for_timeout(300)
+    for _ in range(60):  # a word or a bomb keeps the grid busy for a moment: wait for it
+        if r.ev("ld.i>=10 || inProg!=='drop'"): break
+        r.ev("(()=>{if(ld.busy)return;const cs=[...document.querySelectorAll('.ldcol:not([disabled])')];if(cs.length)cs[Math.floor(Math.random()*cs.length)].click()})()")
+        pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
     r.ev("S.petTest=false;tabs();start()")
