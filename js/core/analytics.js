@@ -66,7 +66,8 @@ const TGAME = {
   mkt: 'market',
   pet: 'pet',
   wit: 'witness',
-  snt: 'sentences'
+  snt: 'sentences',
+  clr: 'colouring'
 };
 let ROUND = null; // the round being played: {m, game, p (its params), t0, chips0, pot0, best0, done, hidden}
 const trkPot = () => {
@@ -109,6 +110,9 @@ function roundParams(m, a) {
     p.difficulty = 'level_' + (a.t || '1');
     p.question_count = a.n || 'surprise';
     p.game_parameters = 'show_text=' + (trkHide('pet', 'word') || 'on');
+  } else if (m === 'clr') {
+    p.difficulty = a.t || 'easy';
+    p.question_count = a.n;
   } else if (m === 'snt') {
     p.question_count = a.n || 'surprise';
     p.game_parameters =
@@ -123,7 +127,7 @@ function roundParams(m, a) {
 // the running state of a round, per game (each game keeps its own)
 function roundState(m) {
   try {
-    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, snt: sb }[m] || null;
+    return { cards: fs, bet: bs, run: run && run.s, mkt: sv, pet: pv, wit: wv, snt: sb, clr: cv }[m] || null;
   } catch (e) {
     return null;
   }
@@ -157,7 +161,8 @@ function roundOver(name, extra) {
     mktGo: 'mkt',
     petGo: 'pet',
     witGo: 'wit',
-    sntGo: 'snt'
+    sntGo: 'snt',
+    clrGo: 'clr'
   };
   for (const [fn, m] of Object.entries(GO_FN)) {
     const orig = window[fn];
@@ -398,7 +403,8 @@ const VIEW_SLUG = {
   wit: 'witness',
   col: 'garden',
   shop: 'kiosk',
-  snt: 'sentences'
+  snt: 'sentences',
+  clr: 'colouring'
 };
 let lastView = null;
 // starting a round is a page of its own: /play-run, /play-casino … (every start counts, even the same game again)
@@ -409,7 +415,8 @@ const PLAY = {
   mktGo: 'market',
   petGo: 'pet',
   witGo: 'witness',
-  sntGo: 'sentences'
+  sntGo: 'sentences',
+  clrGo: 'colouring'
 };
 function playView(g) {
   if (!g) return;

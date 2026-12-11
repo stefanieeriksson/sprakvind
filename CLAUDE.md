@@ -108,7 +108,7 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out get a tab only
-  with it on (MODES in ui/header.js): the Sentence builder (games/sentences.js). Smoke: testmode_suite.
+  with it on (MODES in ui/header.js): the Sentence builder (games/sentences.js), Colouring (games/colouring.js). Smoke: testmode_suite.
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
