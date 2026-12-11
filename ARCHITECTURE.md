@@ -56,7 +56,6 @@ js/
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
     garden.js           The garden ("col"): beds per family, filters, one word up close.
-    kiosk.js            El kiosco ("shop"): the price list of things for your pet (PBG tile colours, PGLY white drawings).
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
     header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
@@ -86,8 +85,8 @@ js/
     start.js            Start: load progress, apply the language, first paint, then the account's state.
 css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
-  08-pet  09-witness  10-study-hall  11-kiosk  12-sets-dialogs  13-layout  14-market
-  15-garden  16-kiosk-prices  17-settings-footer  18-header-black  19-keyboard
+  08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
+  15-garden  17-settings-footer  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
@@ -181,7 +180,7 @@ languages/es/ ──► buildLang() ─► cards C (id, word, translation, group
 | El Mercado | `shops` (see docs/shops-schema.md), `sizes`, `colours` |
 | Pocket pet | `pet` (see docs/pet-schema.md), `petItems` |
 | The witness | `witness.cases` |
-| Kiosk | `petItems`, `ui` (boosts were removed in Dec 2026, PR #5; their `boosts` / `boostsEn` data was dropped from the built-in languages in PR "Readable code, one file per word pack"; old custom files that still have them load fine) |
+| Kiosk | `petItems`, `ui` (boosts were removed in Dec 2026, PR #5; their `boosts` / `boostsEn` data was dropped from the built-in languages in PR "Readable code, one file per word pack"; old custom files that still have them load fine) | (El kiosco itself was removed in Dec 2026, PR \"Remove El kiosco\"; pet clothes are bought in the Pet's Dress up; `petItems` and `ui.kiosk` are still used)
 
 ## Recipes
 
@@ -270,7 +269,7 @@ comment saying what it styles. Later files override earlier ones, so a rule in
 | `FAM` | The word packs ("families", `groups` in a language file): `id`, `en`, `es` (native name), `ic`, `hue`, `lv`, `ex`, `perk`. `fam(id)` finds one. |
 | `PACK`, `LANG`, `UIX` | The active language file, its `meta`, its `ui` names. |
 | `SHOPS`, `COLS`, `SIZEW` | The Market's shops, colours and sizes. |
-| `mode` | The open activity: `cards` Study Hall, `bet` Casino, `run`, `mkt` Market, `pet`, `wit` Witness, `col` Garden, `shop` Kiosk. |
+| `mode` | The open activity: `cards` Study Hall, `bet` Casino, `run`, `mkt` Market, `pet`, `wit` Witness, `col` Garden (`shop` was the Kiosk, removed Dec 2026). |
 | `inProg` | The mode whose round is running (null on set-up and end screens). |
 | `SUI.<mode>` | A game's set-up screen; `setup(m)` shows it, `setupOf(m)` is the saved choice. |
 | `GO`, `cardsGo`/`betGo`/`runGo`, `mktGo`, `petGo`, `witGo` | Start a round. |

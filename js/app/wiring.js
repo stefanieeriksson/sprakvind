@@ -163,7 +163,7 @@ $('#ptmb').onclick = () => {
       ? 'Test mode: every pet item and room colour is free to try'
       : 'Test mode off: only what you bought stays'
   );
-  if ((mode === 'pet' || mode === 'shop' || phoneOff(mode)) && !inProg) start();
+  if ((mode === 'pet' || phoneOff(mode)) && !inProg) start();
   else tabs();
 };
 $('#rmjb').onclick = () => {
