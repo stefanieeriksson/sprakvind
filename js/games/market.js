@@ -293,9 +293,23 @@ function mkOrder(shop, k, grumpy, used, shelf) {
     }))
     .filter(x => x.lines.length && x.lines.every(l => l.c))
     .filter(x => !shelf || x.lines.every(l => shelf.has(l.c)));
-  if (!all.length) return null;
   let n = k < 2 ? 1 : k < 5 ? 1 + (Math.random() < 0.5) : 1 + Math.floor(Math.random() * 3);
   n = Math.min(3, n + (grumpy ? 1 : 0));
+  // goods shops (not services): most orders are generated from the shelf (games/market-orders.js), so every item
+  // can be asked for; the hand-written ones still come up, and fill in for languages without a generator
+  const sh = SHOPS.find(x => x.id === shop) || {};
+  if (sh.cat !== 'service' && genLang() && (!all.length || Math.random() < GEN_SHARE)) {
+    const pool = shelf ? [...shelf] : shopItems(shop);
+    for (let i = 0; i < 6; i++) {
+      const g = genOrder(pool, n);
+      if (g && g.o.t !== used.last) {
+        used.add(g.o.t);
+        used.last = g.o.t;
+        return g;
+      }
+    }
+  }
+  if (!all.length) return null;
   const fresh = all.filter(x => !used.has(x.o.t));
   let cs = fresh.filter(x => x.lines.length === n);
   if (!cs.length) cs = fresh.filter(x => Math.abs(x.lines.length - n) === 1);
