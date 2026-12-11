@@ -6,16 +6,17 @@ const VER = 'dev';
 const PRECACHE = [];
 const SHELL = 'sprakvind-shell', // the page itself (index.html), refreshed from the network whenever online
   STATIC = 'sprakvind-static', // the app icons
-  VCACHE = 'sprakvind-v-' + VER; // this deploy's versioned files (never change at their address)
+  VCACHE = 'sprakvind-v-' + VER, // this deploy's versioned files (never change at their address)
+  ROOT = new URL('./', self.registration ? self.registration.scope : self.location).href; // where index.html is
 
 self.addEventListener('install', e => {
   e.waitUntil(
     (async () => {
       const v = await caches.open(VCACHE);
-      await v.addAll(PRECACHE);
+      await v.addAll(PRECACHE.map(f => ROOT + f));
       const sh = await caches.open(SHELL);
-      const r = await fetch('/', { cache: 'reload' });
-      if (r.ok) await sh.put('/', r);
+      const r = await fetch(ROOT, { cache: 'reload' });
+      if (r.ok) await sh.put(ROOT, r);
       await self.skipWaiting();
     })()
   );
@@ -61,18 +62,18 @@ self.addEventListener('fetch', e => {
         try {
           const r = await fetch(req);
           if (r.ok && r.headers.get('content-type')?.includes('text/html'))
-            (await caches.open(SHELL)).put('/', r.clone());
+            (await caches.open(SHELL)).put(ROOT, r.clone());
           return r;
         } catch (err) {
-          return (await caches.match('/', { cacheName: SHELL })) || Response.error();
+          return (await caches.match(ROOT, { cacheName: SHELL })) || Response.error();
         }
       })()
     );
     return;
   }
   // versioned files and icons: from the cache when there, else the network (and keep it)
-  const versioned = url.pathname.startsWith('/v/' + VER + '/');
-  const fixed = url.pathname.startsWith('/icons/');
+  const versioned = url.href.startsWith(ROOT + 'v/' + VER + '/');
+  const fixed = url.href.startsWith(ROOT + 'icons/');
   if (!versioned && !fixed) return;
   e.respondWith(
     (async () => {

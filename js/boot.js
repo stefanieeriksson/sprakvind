@@ -175,7 +175,7 @@ addEventListener('error', e => {
       const okHost = location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname);
       if (!COMBINED || !okHost || !('serviceWorker' in navigator)) return;
       navigator.serviceWorker
-        .register('/sw.js')
+        .register('sw.js') // next to index.html (relative, so a copy in a sub-folder works too)
         .then(() => navigator.serviceWorker.ready)
         .then(reg => {
           if (reg.active)

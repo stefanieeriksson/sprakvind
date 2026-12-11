@@ -79,7 +79,7 @@ for (const f of fs.readdirSync(path.join(root, 'icons')))
 const pre = files
   .filter(f => !f.startsWith('languages'))
   .concat(['languages/index.json', 'languages/meta.json'])
-  .map(f => `/v/${ver}/${f.split(path.sep).join('/')}`);
+  .map(f => `v/${ver}/${f.split(path.sep).join('/')}`);
 let sw = rd('sw.js').toString();
 const swBefore = sw;
 sw = sw
