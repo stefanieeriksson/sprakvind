@@ -81,8 +81,10 @@ function fbOverlay() {
   if (act) o.append(act);
 }
 // phones: in Run and the Casino the Next button sits on top of the middle of the running scene / the betting table, so there's no scrolling
+// phones (Dec 2026): Next stays in its normal row under the answers; tapping the scene / table moves on instead
+// (games/run.js, games/casino.js). Kept as a no-op so the games' calls stay harmless.
 function nxOver() {
-  if (typeof PHONE === 'undefined' || !PHONE.matches) return;
+  return;
   const st = $('#stage'),
     b = st.querySelector('#nx'),
     lk = st.dataset.look;

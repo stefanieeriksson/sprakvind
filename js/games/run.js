@@ -595,7 +595,7 @@ function runNext() {
         ok ? exp2(c) : theAns(c),
         s.replay ? 'Replay' : ''
       ),
-      rlBtn(base) + B('nx', 'Next', 1)
+      rlBtn(base) + B('nx', !s.replay && run.lives <= 0 ? 'Game over' : 'Next', 1)
     );
     rlBind(s, base, c.dir);
     $('#nx').onclick = () => {
@@ -688,7 +688,7 @@ const GO = { cards: cardsGo, bet: betGo, run: runGo };
 
 // phones: tapping the little scene moves on, like Next (the button stays too)
 document.addEventListener('click', e => {
-  if (mode !== 'run' || !PHONE.matches || !e.target.closest('#rtrack')) return;
+  if (mode !== 'run' || !PHONE.matches || !e.target.closest('#rtrack') || e.target.closest('button')) return;
   const nx = $('#nx');
   if (nx && !stageEl.classList.contains('fbwait')) nx.click();
 });

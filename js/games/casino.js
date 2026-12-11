@@ -461,3 +461,16 @@ function slotReveal(s, then) {
   if (sound && !rm) reels.forEach((r, i) => clink(2, 1250 + i * 500));
   setTimeout(then, rm ? 1100 : 2300 + (reels.length - 1) * 500);
 }
+
+// phones: tapping the table moves on, like Next (the button stays in its row under the answers)
+document.addEventListener('click', e => {
+  if (
+    mode !== 'bet' ||
+    !PHONE.matches ||
+    e.target.closest('button, .opts') ||
+    !e.target.closest('#stage .chd + *')
+  )
+    return;
+  const nx = $('#nx');
+  if (nx && !stageEl.classList.contains('fbwait')) nx.click();
+});
