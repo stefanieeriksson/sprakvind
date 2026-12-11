@@ -113,7 +113,7 @@ function roundParams(m, a) {
   } else if (m === 'drop') {
     p.game_parameters = 'practice=' + (a && a.practice ? 'yes' : 'no');
   } else if (m === 'trn') {
-    p.question_count = a.n || 'surprise';
+    p.question_count = a.n === -1 || a.endless ? 'survival' : a.n;
     p.game_parameters =
       'audio=' + (trkHide('snt', 'say') || 'on') + ';translation=' + (trkHide('snt', 'tr') || 'on');
   } else if (m === 'wit') {

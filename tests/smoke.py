@@ -308,6 +308,13 @@ def testmode_suite(r, pg):
         r.check(r.ev("!!document.querySelector('#sntres .res.good')"), 'sentences: the right order was not accepted')
         r.key('Enter', 150)
     r.check(r.ev("sb.right")==3, f'sentences: expected 3 right, got {r.ev("sb.right")}')
+    # Endless: three wrong orders end the game; the scene has a time of day
+    r.ev("trnGo({t:'m',n:-1})")
+    r.check(r.ev("sb.endless && sb.lives===3 && stageEl.dataset.tod==='dawn'"), 'trains endless: did not start at sunrise with 3 lives')
+    for _ in range(3):
+        r.ev("const cu=sb.cur;cu.picked=cu.toks.map((t,j)=>j).reverse();if(cu.toks.join()===cu.toks.slice().reverse().join())cu.picked.push(cu.picked.shift());sntCheck()")
+        pg.click('#nx'); pg.wait_for_timeout(100)
+    r.check(r.ev("inProg===null && !!document.querySelector('.sntend')"), 'trains endless: three wrong orders did not end the game')
     # Letter drop: the word list loads and 10 letters drop
     r.ev("inProg=null")
     r.tab('drop')

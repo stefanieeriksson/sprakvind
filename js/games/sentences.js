@@ -11,13 +11,29 @@
 // Word progress (Dec 2026, her rule): only with packs picked in the Library. A train right first time is half a right
 // answer for the word whose example sentence it is (two halves move the word up one step: S.b[id].h holds a half);
 // a wrong order never counts against it. With no pick (all packs) it doesn't count at all. A chip for every 3 right.
+// How many trains: 4, 7, 12, 20 or Endless (-1: three lives, a wrong order costs one; S.bests.trn is the most trains
+// right in one Endless game). The scene (sky, hills, track, a meadow for the crates) has a time of day (SNTTOD, on
+// the stage as data-tod): a set of 4–20 keeps one, picked at random; Endless starts at sunrise and moves on to the
+// next time every 7–10 trains, round and round.
 // (Dec 2026: a Snake look was tried next to this one and dropped.)
 const SNTSIZES = [
-  [5, 'Small'],
-  [10, 'Medium'],
-  [15, 'Large'],
-  [0, 'Surprise me']
+  [4, 'Quick'],
+  [7, 'Small'],
+  [12, 'Medium'],
+  [20, 'Large'],
+  [-1, 'Endless']
 ];
+const SNTTOD = [
+  ['dawn', 'Sunrise'],
+  ['noon', 'Noon'],
+  ['aft', 'Afternoon'],
+  ['dusk', 'Sunset'],
+  ['night', 'Night']
+];
+const sntTodIn = () => 7 + Math.floor(Math.random() * 4); // trains until the next time of day (Endless)
+// the scene behind the train: the sun (or moon and stars) and two rows of hills; the colours come from data-tod
+const SNT_SKY =
+  '<span class="sntsky" aria-hidden="true"><i class="sntsun"></i><i class="sntstars"></i><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="h1" d="M0 100V52C90 20 190 22 300 46S470 70 560 40 760 14 860 38 960 50 1000 44V100z"/><path class="h2" d="M0 100V74C120 52 240 58 360 72S560 86 680 66 880 58 1000 70V100z"/></svg></span>';
 const SNTLEN = {
   s: [3, 4, 'Short', '3–4 words'],
   m: [4, 6, 'Medium', '4–6 words'],
@@ -79,15 +95,19 @@ function sntSetup(cfg) {
        `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
    )
    .join('')}</div>
- <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '5 to 15'} sentences"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
+ <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Endless: play until you lose all three lives' : `${l}: ${v} sentences`}"><b>${v < 0 ? '∞' : v}</b><span>${l}</span></button>`).join('')}</div>
  ${hideCtl('snt')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
-      $('#sgo').textContent = 'All aboard' + (n ? ` · ${n} trains` : '');
-      $('#dsum').textContent = n
-        ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
-        : `5 to 15 sentences, ${minsOf(5, 20)} to ${minsOf(15, 35)} minutes`;
-      $('#sinfo').textContent = 'A chip for every 3 sentences right.';
+      $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Endless');
+      $('#dsum').textContent =
+        n > 0
+          ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
+          : 'Endless, as long as your lives last';
+      $('#sinfo').textContent =
+        n > 0
+          ? 'A chip for every 3 sentences right.'
+          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.';
     }
   };
 }
@@ -101,28 +121,62 @@ function trnGo(cfg) {
   sntGo(cfg, 'trn');
 }
 function sntGo(cfg, m) {
-  let n = cfg.n,
-    sn = false;
-  if (!n) {
-    n = 5 + Math.floor(Math.random() * 11);
-    sn = true;
-  }
+  const endless = cfg.n === -1,
+    n = endless ? 20 : cfg.n;
   const pool = sntPool(cfg.t);
   if (!pool.length) return toast('No sentences in your packs yet');
   const q = fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
-  // remember them, so the next sets start with other sentences
-  S.sntr = (S.sntr || [])
-    .filter(t => !q.some(c => c.x[0] === t))
-    .concat(q.map(c => c.x[0]))
-    .slice(-150);
-  sb = { m, cfg, t: '', n: q.length, q, i: 0, ans: 0, right: 0, sn, miss: [], pick: sntPicked().length > 0 };
+  sntSeen(q);
+  sb = {
+    m,
+    cfg,
+    t: '',
+    n: q.length,
+    q,
+    i: 0,
+    ans: 0,
+    right: 0,
+    miss: [],
+    pick: sntPicked().length > 0,
+    endless
+  };
+  if (endless) Object.assign(sb, { lives: 3, tod: 0, todIn: sntTodIn() });
+  else sb.tod = Math.floor(Math.random() * SNTTOD.length);
   inProg = m;
   look(m);
   sntNext();
 }
+// remember them, so the next sets start with other sentences
+function sntSeen(q) {
+  S.sntr = (S.sntr || [])
+    .filter(t => !q.some(c => c.x[0] === t))
+    .concat(q.map(c => c.x[0]))
+    .slice(-150);
+}
+// Endless: more sentences before the queue runs out (the ones not just played first)
+function sntTopUp(s) {
+  if (s.i < s.q.length - 3) return;
+  const last = new Set(s.q.slice(-30).map(c => c.x[0])),
+    pool = sntPool(s.cfg.t),
+    b = pool.filter(c => !last.has(c.x[0])).slice(0, 20);
+  const add = b.length ? b : fillSet(pool, 10);
+  sntSeen(add);
+  s.q.push(...add);
+  s.n = s.q.length;
+}
 function sntNext() {
   const s = sb;
+  if (s.endless) {
+    if (s.lives <= 0) return sntEnd();
+    sntTopUp(s);
+    // the day goes by: the next time of day every 7–10 trains
+    if (s.i && --s.todIn <= 0) {
+      s.tod = (s.tod + 1) % SNTTOD.length;
+      s.todIn = sntTodIn();
+    }
+  }
   if (s.i >= s.n) return sntEnd();
+  stageEl.dataset.tod = SNTTOD[s.tod][0];
   const c = s.q[s.i],
     raw = sntToks(c.x[0]),
     lead = (raw[0].match(/^[¿¡]+/) || [''])[0],
@@ -141,10 +195,16 @@ function sntNext() {
   const trOn = hideOf('snt', 'tr') === 'on';
   s.cur = { c, toks, order, picked: [], lead, end };
   $('#stage').innerHTML =
-    progHTML(s, 'Trains' + (s.sn ? ' · surprise size' : ''), 'Train') +
+    progHTML(
+      s,
+      s.endless
+        ? `Trains · Endless · <span class="sntod">${SNTTOD[s.tod][1]}</span> <span class="sntlv" role="img" aria-label="${s.lives} of 3 lives">${'♥'.repeat(s.lives)}<i>${'♥'.repeat(3 - s.lives)}</i></span>`
+        : 'Trains',
+      'Train'
+    ) +
     `<div class="sntq">${spk(c.x[0], true, 'Q')}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
-    `<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
-    `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div>` +
+    `<div class="sntscene">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
+    `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div></div>` +
     `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
@@ -217,19 +277,27 @@ function sntCheck() {
   cu.done = true;
   beep(ok);
   if (!ok) s.miss.push(cu.c);
+  if (!ok && s.endless) s.lives--;
   if (ok && s.pick) sntHalf(cu.c);
   scored(s, ok);
   sntDraw();
   $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off; a wrong order jolts
   $('#stage .sntt').innerHTML = esc(cu.c.x[1]);
-  $('#stage .act .na').innerHTML = B('nx', s.i + 1 >= s.n ? 'See results' : 'Next', 1);
+  const over = s.endless ? s.lives <= 0 : s.i + 1 >= s.n;
+  $('#stage .act .na').innerHTML = B('nx', over ? (s.endless ? 'Game over' : 'See results') : 'Next', 1);
+  if (s.endless) {
+    const lv = $('#stage .sntlv');
+    lv.innerHTML = `${'♥'.repeat(s.lives)}<i>${'♥'.repeat(3 - s.lives)}</i>`;
+    lv.setAttribute('aria-label', `${s.lives} of 3 lives`);
+  }
   $('#sntres').innerHTML = res(
     ok ? 'good' : 'bad',
-    ok ? 'Correct' : 'Not quite',
+    ok ? 'Correct' : s.endless ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}` : 'Not quite',
     `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}`
   );
   $('#nx').onclick = () => {
     s.i++;
+    if (s.endless && s.lives <= 0) s.n = s.i; // the game ends here
     sntNext();
   };
   $('#nx').focus();
@@ -238,11 +306,18 @@ function sntEnd() {
   const s = sb;
   inProg = null;
   stageEl.style.minHeight = '';
+  delete stageEl.dataset.tod;
   const earned = chipsEarned(Math.floor(s.right / 3));
+  // Endless: the most trains right in one game (per language, like Run's best)
+  const best = s.endless && s.right > (S.bests.trn || 0);
+  if (best) {
+    S.bests.trn = s.right;
+    save();
+  }
   look(s.m);
   $('#stage').innerHTML =
-    `<div class="sntend"><h3>All trains have left</h3><div class="big"><b>${s.right} of ${s.n}</b><span>right first time · ${pct(s)}%</span></div>` +
-    `<dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div></dl>` +
+    `<div class="sntend"><h3>${s.endless ? 'Out of lives' : 'All trains have left'}</h3><div class="big"><b>${s.endless ? `${s.right} trains` : `${s.right} of ${s.n}`}</b><span>right first time · ${pct(s)}%</span></div>` +
+    `<dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div>${s.endless ? `<div><dt>Best</dt><dd>${best ? 'New best!' : S.bests.trn || 0}</dd></div><div><dt>Got to</dt><dd>${SNTTOD[s.tod][1]}</dd></div>` : ''}</dl>` +
     (s.miss.length
       ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
       : '') +

@@ -126,16 +126,168 @@
   border: 0;
   min-height: 86px;
 }
-/* the train: carriages on a track, wheels under each */
-.sntans.th-train {
+/* the train: carriages on a track, wheels under each, in front of the sky and the hills (.sntsky); the crates wait
+   in the meadow below. The colours are the time of day's (data-tod on the stage, set by games/sentences.js). */
+.stage {
+  --sk1: #a9d8ff;
+  --sk2: #e6f5ff;
+  --sun: #ffd23f;
+  --hl1: #9fd68a;
+  --hl2: #7cc26a;
+  --gr1: #8fcb74;
+  --gr2: #79b862;
+}
+.stage[data-tod='dawn'] {
+  --sk1: #f6c3d6;
+  --sk2: #ffe4bd;
+  --sun: #ffad4a;
+  --hl1: #a9cf93;
+  --hl2: #88bb76;
+  --gr1: #96c77e;
+  --gr2: #82b46b;
+}
+.stage[data-tod='aft'] {
+  --sk1: #b9ddff;
+  --sk2: #fff1d2;
+  --sun: #ffc23a;
+  --hl1: #93cc7c;
+  --hl2: #6fb55c;
+  --gr1: #89c46d;
+  --gr2: #73b05a;
+}
+.stage[data-tod='dusk'] {
+  --sk1: #7d6fbf;
+  --sk2: #ffa676;
+  --sun: #ff7b45;
+  --hl1: #7c9a63;
+  --hl2: #5f8150;
+  --gr1: #7aa261;
+  --gr2: #678f51;
+}
+.stage[data-tod='night'] {
+  --sk1: #18224a;
+  --sk2: #36457f;
+  --sun: #f6f1cf;
+  --hl1: #2f4c3e;
+  --hl2: #243e32;
+  --gr1: #456a50;
+  --gr2: #395a43;
+}
+.sntscene {
+  display: grid;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+/* the sky (with the hills and the track) stays put; the train in front of it scrolls on narrow screens */
+.sntscene > .sntans.th-train {
+  grid-area: 1 / 1;
+  z-index: 1;
+  min-width: 0;
+  margin: 0;
   gap: 10px;
   padding-bottom: 16px;
+  background: none;
+  border-radius: 0;
+}
+.sntscene > .sntbank {
+  grid-area: 2 / 1;
+}
+.sntsky {
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sk1), var(--sk2));
+}
+.sntsky::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12px;
   background:
-    linear-gradient(#8a6b4a, #8a6b4a) 0 calc(100% - 6px) / 100% 3px no-repeat,
-    repeating-linear-gradient(90deg, #a5876a 0 5px, transparent 5px 20px) 0 calc(100% - 1px) / 100% 9px
-      no-repeat,
-    linear-gradient(180deg, #e8f4ff, #fdfbf4);
-  border-radius: 14px;
+    linear-gradient(#8a6b4a, #8a6b4a) 0 3px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #a5876a 0 5px, transparent 5px 20px) 0 2px / 100% 9px no-repeat,
+    var(--hl2);
+}
+.sntans.th-train .stile {
+  flex: none;
+}
+.sntsky svg {
+  position: absolute;
+  inset: auto 0 10px;
+  width: 100%;
+  height: 56%;
+}
+.sntsky .h1 {
+  fill: var(--hl1);
+}
+.sntsky .h2 {
+  fill: var(--hl2);
+}
+.sntsun {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--sun) 30%, transparent);
+}
+.stage[data-tod='dawn'] .sntsun {
+  left: 34%;
+  top: 46%;
+}
+.stage[data-tod='aft'] .sntsun {
+  left: 72%;
+  top: 18px;
+}
+.stage[data-tod='dusk'] .sntsun {
+  left: 86%;
+  top: 44%;
+}
+.stage[data-tod='night'] .sntsun {
+  left: 80%;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  box-shadow: inset -7px -3px 0 rgba(0, 0, 0, 0.12);
+}
+.sntstars {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #fff 0 1px, transparent 1.6px) 0 0 / 97px 41px,
+    radial-gradient(circle, #fff 0 0.8px, transparent 1.4px) 31px 17px / 61px 37px;
+  opacity: 0.8;
+}
+.stage[data-tod='night'] .sntstars {
+  display: block;
+}
+.stage[data-tod='night'] .sntph,
+.stage[data-tod='dusk'] .sntph {
+  color: #fff;
+  opacity: 0.85;
+}
+/* the meadow: grass with a few tufts */
+.sntbank.th-train {
+  border-radius: 0 0 14px 14px;
+  background:
+    radial-gradient(ellipse 5px 3px at 50% 100%, var(--gr2) 98%, transparent) 0 0 / 37px 19px,
+    radial-gradient(ellipse 4px 3px at 50% 100%, var(--gr2) 98%, transparent) 15px 9px / 53px 23px,
+    linear-gradient(180deg, var(--gr1), var(--gr2));
+}
+.sntlv {
+  margin-left: 6px;
+  color: #e5413b;
+  letter-spacing: 1px;
+}
+.sntlv i {
+  font-style: normal;
+  color: #000;
+  opacity: 0.18;
 }
 .th-train .sntfront {
   width: 92px;
@@ -213,7 +365,7 @@
 @media (prefers-reduced-motion: reduce) {
   .sntans.th-train.go > *,
   .sntans.bump,
-  .th-train .smoke,
+  .th-train .smoke {
     animation: none;
   }
 }
@@ -241,9 +393,7 @@
   margin-top: 3px;
 }
 .g-trn .gi {
-  background:
-    linear-gradient(transparent 70%, #7cc47a 70%),
-    linear-gradient(180deg, #7cc7ff, #d8f0ff);
+  background: linear-gradient(transparent 70%, #7cc47a 70%), linear-gradient(180deg, #7cc7ff, #d8f0ff);
 }
 /* the start screen: the station */
 .snh {
@@ -259,7 +409,10 @@
   height: clamp(150px, 26vw, 230px);
 }
 .snhero text {
-  font: 800 16px Manrope, system-ui, sans-serif;
+  font:
+    800 16px Manrope,
+    system-ui,
+    sans-serif;
   fill: #2b2233;
 }
 .snhero .snsign {

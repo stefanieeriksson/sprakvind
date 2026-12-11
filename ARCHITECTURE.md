@@ -66,6 +66,8 @@ js/
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
     sentences.js        Trains ("trn"): the station start screen; order shuffled
                         word tiles into a pack's example sentence (the Library's pick when there is one).
+                        4/7/12/20 trains or Endless (3 lives); the scene's time of day (SNTTOD, stage data-tod)
+                        moves on every 7–10 trains in Endless.
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
   ui/                   Shared pieces of screen.

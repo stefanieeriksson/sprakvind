@@ -45,7 +45,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `word_packs` | Study Hall, Casino, Run: pack ids joined with `+` (e.g. `verb+verb2`), `smart_mix`, `surprise`, or `market_practice` |
 | `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`) |
 | `game_parameters` | One flat string of `key=value` pairs joined with `;`. Market: `shop=fruta;labels=auto;order_text=on` (+ `more=…;hard=…` at the ticket office). Study Hall, Casino, Run: `show_word=on/off`. Pet: `show_text=…`. Witness: `statement_text=…` |
-| `question_count` | The planned number of questions (customers, pet rounds, cases), or `survival` / `surprise` |
+| `question_count` | The planned number of questions (customers, pet rounds, cases), or `survival` (Run's Survival, Trains' Endless) / `surprise` |
 
 **Results** (`game_completed`, `game_exited`, `game_abandoned`)
 
