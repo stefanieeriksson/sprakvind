@@ -408,7 +408,16 @@ const hideCtl = m =>
             ['off', 'Off (listen only)']
           ],
           'Show what it says'
-        )}<p class="hh">Listen only: you hear what your pet says; the words show after you answer.</p></div>`
+        )}${segH(
+          m,
+          'btn',
+          [
+            ['words', 'Words'],
+            ['pics', 'Pictures'],
+            ['both', 'Both']
+          ],
+          'Buttons'
+        )}<p class="hh">Listen only: you hear what your pet says; the words show after you answer. Pictures: for players who don’t read yet (try them with listen only).</p></div>`
       : m === 'wit'
         ? `<div class="hctl" data-hm="wit">${segH(
             m,

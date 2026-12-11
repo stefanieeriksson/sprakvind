@@ -223,6 +223,7 @@ as soon as it has verbs (with lines) for every level up to it.
 
 **Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in
 core/economy.js. Pet items: `PITEMS`
+- `js/games/pet-pictures.js`: one drawing per pet verb (40, same in every language) for picture-mode buttons (Pet → Advanced options → Buttons) and room props; `PICNEAR` keeps look-alikes apart.
 and `RPP` in games/pet.js. Market tips: `tipRoll` in games/market.js.
 
 **Add a setting.** Markup in the settings drawer in index.html; what it does in

@@ -977,3 +977,39 @@
     gap: 12px;
   }
 }
+
+/* picture mode (pet-pictures.js): a drawing on a white disc on each answer button, the word under it with "Both" */
+.opts.pics button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.ppic {
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 9vw, 84px);
+  height: clamp(58px, 9vw, 84px);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+.ppic svg {
+  width: 72%;
+  height: 72%;
+}
+.ppw {
+  font-size: 0.9em;
+}
+/* the start screen's extra choices, folded away (same look as the Market's) */
+.petadv {
+  margin: 14px 0 6px;
+}
+.petadv > summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 6px 0;
+}

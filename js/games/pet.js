@@ -363,6 +363,9 @@ function petArt(p, face, act) {
     listen: `<text x="${R}" y="${f1(top + 10)}" font-size="18" fill="#8a4fc0" font-family="system-ui">♪</text><text x="${R + 12}" y="${f1(top - 2)}" font-size="15" fill="#2f5fd0" font-family="system-ui">♫</text>`
   };
   if (act && ACT[act]) g += `<g class="pact">${ACT[act]}</g>`;
+  // every other verb: its picture (pet-pictures.js) as a small prop beside the pet
+  else if (act && typeof PETPIC !== 'undefined' && PETPIC[act])
+    g += `<g class="pact" transform="translate(${f1(Math.min(R, 94))} ${f1(Y - 14)}) scale(0.5)">${PETPIC[act]}</g>`;
   return g;
 }
 const petSvg = (p, face, act, cls) =>
@@ -756,7 +759,7 @@ SUI.pet = cfg => {
   <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || '')}" placeholder="Pixel">
   <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g === 'he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g === 'she'}"><b>she</b></button></div>
   <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
-  ${hideCtl('pet')}</div></div>${petGoBar()}`,
+  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
       upd: cfg => {
         const nm = ($('#pname') && $('#pname').value.trim()) || 'Pixel';
         $('#sgo').textContent = `Meet ${nm}` + (cfg.n ? ` · ${cfg.n} rounds` : '');
@@ -800,7 +803,7 @@ SUI.pet = cfg => {
    }
  ).join('')}</div>
  <p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
- ${hideCtl('pet')}</div></div>${petGoBar()}`,
+ <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
     upd: cfg => {
       $('#sgo').textContent =
         `Visit ${petName()}` +
@@ -946,9 +949,18 @@ function petNext() {
     const yes = Math.random() < 0.5;
     A = yes ? 'yes' : 'no';
     claim = (yes ? line.yes : line.no).replace(/\{name\}/g, petName());
+    const pm = petPics();
     list = [
-      ['yes', 'Yes, that’s right'],
-      ['no', 'No, that’s not it']
+      [
+        'yes',
+        pm === 'words' ? 'Yes, that’s right' : PETYES + (pm === 'both' ? '<span class="ppw">Yes</span>' : ''),
+        'Yes, that’s right'
+      ],
+      [
+        'no',
+        pm === 'words' ? 'No, that’s not it' : PETNO + (pm === 'both' ? '<span class="ppw">No</span>' : ''),
+        'No, that’s not it'
+      ]
     ];
   } else {
     need = pickNeed(p, s.lv);
@@ -956,10 +968,22 @@ function petNext() {
     line = mix(cand.filter(l => !s.recent.includes(l.t)))[0] || cand[0];
     const V = P.verbs[need];
     A = V.w;
-    const others = mix(petPool(s.lv).filter(k => !clash(k, need) && P.verbs[k].w !== V.w))
-      .slice(0, 3)
-      .map(k => P.verbs[k].w);
-    list = mix([A].concat(others)).map(v => [v, esc(v), v]);
+    // picture mode (pet-pictures.js): no two look-alike pictures among the choices, if the level has enough verbs
+    const pm = petPics(),
+      ks = mix(petPool(s.lv).filter(k => !clash(k, need) && P.verbs[k].w !== V.w)),
+      pick = [];
+    for (const k of ks)
+      if (
+        pick.length < 3 &&
+        (pm === 'words' || (PETPIC[k] && !picNear(k, need) && !pick.some(c => picNear(c, k))))
+      )
+        pick.push(k);
+    for (const k of ks) if (pick.length < 3 && !pick.includes(k)) pick.push(k);
+    const lab = k =>
+      pm === 'words'
+        ? esc(P.verbs[k].w)
+        : petPicSvg(k) + (pm === 'both' || !PETPIC[k] ? `<span class="ppw">${esc(P.verbs[k].w)}</span>` : '');
+    list = mix([need].concat(pick)).map(k => [P.verbs[k].w, lab(k), P.verbs[k].w]);
   }
   s.recent = s.recent.concat([line.t]).slice(-6);
   const txt = !isBonus && line.tf && !p.he ? line.tf : line.t;
@@ -980,7 +1004,13 @@ function petNext() {
     `<div class="petrow">${roomHTML(p, face, '')}<div class="pbub"><div class="pbw">${ear ? earCard(txt, 'what your pet says') : `<p class="ptxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt, 1, 'Q')}`}</div>` +
     `<p class="pq">${isBonus ? `${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>` : `What should ${esc(petName())} do?`}${ear0 && !ear ? ' <span class="muted">(No voice here, so the words are shown.)</span>' : ''}</p></div></div>`;
   speakNew(txt, ear);
-  tiles4(list, A, ok => petAnswer(ok), isBonus ? 'two' : '', !isBonus);
+  tiles4(
+    list,
+    A,
+    ok => petAnswer(ok),
+    [isBonus ? 'two' : '', petPics() !== 'words' ? 'pics' : ''].join(' ').trim(),
+    !isBonus
+  );
   actRow();
   fbSlot(
     res(
