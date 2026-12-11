@@ -115,6 +115,8 @@ const GEN_FRAMES = {
     ['{X}, please.', '{X}, tack.']
   ]
 };
+// German nouns that take -n/-en after 'einen' (einen Löwen, einen Affen)
+const GEN_DE_WEAK = { Löwe: 'Löwen', Affe: 'Affen', Elefant: 'Elefanten', Bär: 'Bären' };
 const GEN_AND = { es: 'y', de: 'und', fr: 'et', sv: 'och', en: 'and' };
 
 // translations of the things, matched by picture (made by tools/make-order-gloss.py; don't edit by hand)
@@ -453,9 +455,10 @@ function genNP(lang, c, q, col) {
   }
   if (lang === 'de') {
     if (q > 1) return `${genNum(q)} ${F ? F + 'e ' : ''}${N.pl}`;
-    const art = { m: 'einen', f: 'eine', n: 'ein' }[N.g],
+    const n1 = N.g === 'm' && GEN_DE_WEAK[N.n] ? GEN_DE_WEAK[N.n] : N.n,
+      art = { m: 'einen', f: 'eine', n: 'ein' }[N.g],
       adj = F ? F + { m: 'en', f: 'e', n: 'es' }[N.g] + ' ' : '';
-    return `${art} ${adj}${N.n}`;
+    return `${art} ${adj}${n1}`;
   }
   if (lang === 'sv') {
     if (q > 1) return `${genNum(q)} ${F ? F[2] + ' ' : ''}${N.pl}`;

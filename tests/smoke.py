@@ -400,7 +400,7 @@ def welcome_suite(r, pg):
             'panel: the handle did not fold the garden panel')
     r.check(r.ev("document.querySelector('#stage').offsetWidth>document.querySelector('.ovw').offsetWidth*8"), 'panel: the game did not use the freed width')
     r.check(r.ev("document.querySelector('.ovw').offsetWidth") <= 56, f'panel: the folded strip is {r.ev("document.querySelector(\'.ovw\').offsetWidth")}px wide, not slim')
-    r.check(r.ev("document.querySelector('#ovtog').dataset.tip") == 'Show garden', 'panel: the folded strip should say "Show garden"')
+    r.check(r.ev("document.querySelector('#ovtog').dataset.tip") == 'Show library', 'panel: the folded strip should say "Show library"')
     reload()
     r.check(not r.ev(W + '.open'), 'welcome: shown again on a return visit')
     r.check(r.ev('mode') == 'mkt', f'return visit: landed in {r.ev("mode")}, not in the last activity (mkt)')
