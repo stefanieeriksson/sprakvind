@@ -243,7 +243,7 @@ def picker_suite(r):
         pg.click('.mpick [data-pm="one"]'); pg.wait_for_timeout(80)
         row(ids[0]); pg.wait_for_timeout(80); row(ids[1]); pg.wait_for_timeout(80)
         st = r.ev("""({t:pickCfg.cfg.t,on:[...document.querySelectorAll('#mini .mrow[aria-pressed=true]')].map(b=>b.dataset.f),
-            grid:[...document.querySelectorAll('#stage [data-k=t] button[aria-pressed=true]')].map(b=>b.dataset.v),many:!!document.querySelector('#stage .setup.many')})""")
+            grid:[...document.querySelectorAll('#stage [data-k=t] button[aria-pressed=true]:not(.psel)')].map(b=>b.dataset.v),many:!!document.querySelector('#stage .setup.many')})""")
         r.check(st['t'] == ids[1] and st['on'] == [ids[1]] and not st['many'], f'picker ({m}): One mode did not keep just the last pack: {st}')
         if m == 'cards':
             r.check(st['grid'] == [ids[1]], f'picker ({m}): main topic grid not in sync: {st["grid"]}')

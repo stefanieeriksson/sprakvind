@@ -24,8 +24,8 @@ SUI.bet = (cfg, D) => {
     tile(
       '',
       'smart',
-      `<span class="tn"><span aria-hidden="true">✦</span> Smart mix</span><span class="tx2"><span class="tm"><span>Weakest, most common words first</span></span><span class="tm"><em>${dueAll()} due</em></span></span>`,
-      `Smart mix: weakest, most common words first, ${dueAll()} due`
+      `<span class="tn"><span aria-hidden="true">✦</span> Smart mix</span><span class="tx2"><span class="tm"><span>Weakest, most common words first</span></span></span>`,
+      `Smart mix: weakest, most common words first`
     ),
     tile(
       '*',
@@ -38,8 +38,8 @@ SUI.bet = (cfg, D) => {
       tile(
         d.id,
         'st-' + d.st,
-        `<span class="tn">${esc(d.name)}${lvB(d.lv)}</span><span class="tx2"><span class="tst"><i class="sdot ${d.st}" aria-hidden="true"></i><span><em>${STN[d.st]}</em> · ${d.due} due</span></span><span class="tex">${pips(d.ex)}<span>${COMMON[d.ex]} words</span></span></span>`,
-        `${esc(d.name)}: ${STN[d.st]}, ${d.due} due, ${COMMON[d.ex].toLowerCase()} words`
+        `<span class="tn">${esc(d.name)}${lvB(d.lv)}</span><span class="tx2"><span class="tst"><i class="sdot ${d.st}" aria-hidden="true"></i><span><em>${STN[d.st]}</em></span></span><span class="tex">${pips(d.ex)}<span>${COMMON[d.ex]} words</span></span></span>`,
+        `${esc(d.name)}: ${STN[d.st]}, ${COMMON[d.ex].toLowerCase()} words`
       )
     )
   );

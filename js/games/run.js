@@ -14,7 +14,7 @@ SUI.run = (cfg, D) => {
       'smart',
       'smart',
       'Smart mix',
-      `<span>Weakest first</span><span>${dueAll()} due</span>`,
+      `<span>Weakest first</span><span></span>`,
       'Smart mix: weakest words first'
     ),
     lv(
@@ -32,8 +32,8 @@ SUI.run = (cfg, D) => {
         '',
         d.reg,
         esc(d.name) + lvB(d.lv),
-        `${meter(d)}<span>${d.due} due</span>`,
-        `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${d.due} due`
+        `${meter(d)}<span></span>`,
+        `${esc(d.name)}: ${d.sol} of ${d.n} words solid`
       )
     )
   );

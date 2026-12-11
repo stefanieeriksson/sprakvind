@@ -41,7 +41,7 @@ const COLN = () => ['Garden', 'Garden'];
 // phones (narrower than 760 px) skip the Witness, unless the pet's test mode is on. The Market shows on phones,
 // with its goods shops only (services stay test-mode only there: phoneServ in games/market.js)
 const PHONE = matchMedia('(max-width:760px)'),
-  phoneOff = m => m === 'wit' && PHONE.matches && !S.petTest;
+  phoneOff = m => (m === 'col' && PHONE.matches) || (m === 'wit' && PHONE.matches && !S.petTest); // phones: no Garden, no Witness (test mode shows the Witness)
 const MODES = () =>
   [
     hasPet() && ['pet', 'Pocket pet', 'Pet'],

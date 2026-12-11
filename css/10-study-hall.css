@@ -733,3 +733,43 @@
 .pinfo span:empty {
   display: none;
 }
+
+/* laptops and tablets: packs are picked in the left panel, so the family list makes way for "Selected packs"
+   (with removable chips); phones (no panel) keep the list and don't show the row */
+.psel[disabled] {
+  opacity: 0.75;
+  cursor: default;
+}
+.pselc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 14px;
+}
+.pselc:empty {
+  display: none;
+}
+.pchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 8px 4px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.pchip span {
+  font-size: 18px;
+  line-height: 1;
+}
+@media (min-width: 761px) {
+  .pfams {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .psel,
+  .pselc {
+    display: none;
+  }
+}

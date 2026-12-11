@@ -9,8 +9,10 @@ SUI.cards = (cfg, D) => {
     html: `<div class="hh"><div><h3>Study Hall</h3><p class="lede">Pull up a chair. New words go ${esc(LANG.name)} → English: say the meaning in your head, then flip. Words you know well come back the other way, and you type them in ${esc(LANG.name)}.</p></div>${LAMP}</div>
  <div data-k="t" role="group" aria-label="Family">
  <div class="plist">${row('', 'wide', `<span class="rn"><b>Smart mix</b><small>${w.length ? `Starts with ${esc(w.join(' and '))}: your weakest families among the words you’ll use most.` : 'Your weakest, most common words first.'}</small></span><span class="rd"><b>${dueAll()}</b>due</span>`)}
- ${row('*', 'wide', '<span class="rn"><b>Surprise me</b><small>A random family, shown when the set starts.</small></span><span class="rd"></span>')}</div>
- <div class="plist"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
+ ${row('*', 'wide', '<span class="rn"><b>Surprise me</b><small>A random family, shown when the set starts.</small></span><span class="rd"></span>')}
+ <button class="prow wide psel" id="pselr" data-v="" aria-pressed="false"><span class="rad" aria-hidden="true"></span><span class="rn"><b>Selected packs</b><small id="pselx"></small></span><span class="rd"></span></button></div>
+ <div class="pselc" id="pselc"></div>
+ <div class="plist pfams"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
  ${D.map(d => row(d.id, '', `<span class="rn"><b>${esc(d.name)}${lvB(d.lv)}</b><small lang="${LANG.code}">${esc(d.sv)}</small></span><span class="rp"><span class="rbar"><i style="width:${d.n ? ((100 * d.sol) / d.n).toFixed(0) : 0}%"></i></span><small>${d.sol} of ${d.n}</small></span><span class="rs"><i class="sdot ${d.st}"></i>${STN[d.st]}</span><span class="rd"><b>${d.due}</b><span class="dl">due</span></span>`, `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${STN[d.st]}, ${d.due} due`)).join('')}</div></div>
  <div class="segw"><h4 id="pz">Cards in the set</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${SIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} cards"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
@@ -25,6 +27,35 @@ SUI.cards = (cfg, D) => {
           ? 'The family is a surprise until you start.'
           : '';
       $('#sgo').textContent = n ? `Start ${n} cards` : 'Start a surprise set';
+      // laptops and tablets: the packs are picked in the left panel; this row stands for them (phones keep the list)
+      const ids = tIds(cfg.t),
+        r = $('#pselr'),
+        names = ids.map(id => (FAM.find(f => f.id === id) || {}).en || id);
+      if (r) {
+        r.dataset.v = ids.length ? cfg.t : '#none';
+        r.disabled = !ids.length;
+        r.setAttribute('aria-pressed', !!ids.length);
+        $('#pselx').textContent = ids.length ? names.join(', ') : 'Pick packs in the panel on the left.';
+      }
+      const c = $('#pselc');
+      if (c) {
+        c.innerHTML = ids
+          .map(
+            (id, i) =>
+              `<button type="button" class="pchip" data-rm="${esc(id)}" aria-label="Remove ${esc(names[i])}">${esc(names[i])}<span aria-hidden="true">×</span></button>`
+          )
+          .join('');
+        c.querySelectorAll('[data-rm]').forEach(
+          b =>
+            (b.onclick = () => {
+              const rest = tIds(cfg.t).filter(x => x !== b.dataset.rm);
+              cfg.t = rest.join('+');
+              shareT(cfg.t);
+              pickSync();
+              SUI.cards && $('#pselr') && pickCfg && pickCfg.ui.upd(cfg);
+            })
+        );
+      }
     }
   };
 };
