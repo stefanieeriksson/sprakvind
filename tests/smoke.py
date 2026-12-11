@@ -107,6 +107,9 @@ class Run:
         self.ev("typeof focusSync==='function'&&focusSync()")
         if m == 'mkt':  # Market promotions lock shops: the tests play every shop ("Open all markets")
             self.ev("S.mopen=true")
+        # language pack progression locks packs: the tests play every pack ("Enable all language packs");
+        # progression_suite tests the locks themselves
+        self.ev("S.apk=true")
         self.pg.click(f'#tabs [data-m="{m}"]')
         self.pg.evaluate('document.activeElement && document.activeElement.blur()')
         self.pg.wait_for_timeout(150)
@@ -264,6 +267,31 @@ def picker_suite(r):
     r.tab('cards'); r.key('Enter', 250)
     r.check(r.ev("!pickActive()&&!document.querySelector('#mini .mlist.picking')"), 'picker: still picking during a round')
     r.ev('inProg=null'); r.tab('bet'); r.tab('cards')
+
+
+def progression_suite(r, pg):
+    """Language pack progression (core/progression.js): starter packs, a pick after a first Solid, promotions, the override."""
+    r.ev("setLang('es')"); pg.wait_for_timeout(300)
+    r.ev("S.apk=false;S.pg={};paint()")
+    r.tab('col'); r.ev("S.apk=false;unlockRefresh()"); pg.wait_for_timeout(150)
+    start = ['cafe', 'num', 'col', 'adj', 'adv', 'gente', 'ani', 'ciudad', 'fruta', 'verb', 'pron']
+    got = r.ev("openFAM().map(f=>f.id)")
+    r.check(sorted(got) == sorted(start) or set(start) <= set(got), f'progression: a fresh language should open the starter packs, got {got}')
+    r.check(r.ev("document.querySelectorAll('#stage .bed').length") == len(got), 'progression: the Garden should show only unlocked packs')
+    r.check(r.ev("wLvNeed('medium').length>0 && wLvNeed('easy').length===0"), 'progression: Witness Medium should need packs, Easy none')
+    r.check(r.ev("!pickable().some(f=>f.id==='verb3') && pickable().some(f=>f.id==='verb2')"), 'progression: Verbs 3 needs Verbs 2 first')
+    # a first Solid earns one pick; the picker opens; picking unlocks the pack
+    r.ev("C.filter(c=>c.o==='num').forEach(c=>S.b[c.id]={b:4,d:Date.now()+9e8,t:1});progCheck()")
+    pg.wait_for_timeout(700)
+    r.check(r.ev("!!(document.getElementById('unl')||{}).open"), 'progression: the picker did not open after a first Solid')
+    pg.click('#unl [data-unp="ropa"]'); pg.click('#unlgo'); pg.wait_for_timeout(200)
+    r.check(r.ev("!!pg().un.ropa && pg().pk===0"), 'progression: picking Clothes did not unlock it')
+    r.ev("progCheck()"); pg.wait_for_timeout(600)
+    r.check(not r.ev("!!(document.getElementById('unl')||{}).open"), 'progression: the same Solid earned a second pick')
+    r.ev("promoPacks('farmacia')")
+    r.check(r.ev("!!pg().un.body"), 'progression: a promotion to the pharmacy should unlock Body & health')
+    r.ev("S.apk=true;paint()")
+    r.check(r.ev("openFAM().length===FAM.length"), 'progression: Enable all language packs should open every pack')
 
 
 def pet_levels(r, code, full):
@@ -688,6 +716,7 @@ def main():
                 print(f'{code}: played ({time.time() - t0:.0f}s)')
             # 5. this update: pack picker, pet difficulty, ticket office options
             picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
+            progression_suite(r, pg); print(f'progression: done ({time.time() - t0:.0f}s)')
             for code in (['es', 'fr'] if a.quick else LANGS):
                 pet_levels(r, code, True)  # every language has all four pet levels
             for code in ['es', 'de', 'fr']:

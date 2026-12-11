@@ -1492,6 +1492,35 @@ window.SV_STRINGS = {
     'Svårare befordran: få först de här ordpaketen till Säker:',
   'All done. Your promotion can come in': 'Klart! Din befordran kan komma om',
   'Practise these packs in *': 'Öva de här paketen i *',
+  'Pick a new word pack': 'Välj ett nytt ordpaket',
+  'Pick # new word packs': 'Välj # nya ordpaket',
+  'A pack of yours reached Solid.': 'Ett av dina paket blev Säkert.',
+  'A new word pack to pick. Turn off “Enable all language packs” in Settings to pick.':
+    'Ett nytt ordpaket att välja. Stäng av ”Aktivera alla språkpaket” i Inställningar för att välja.',
+  '# new word packs to pick. Turn off “Enable all language packs” in Settings to pick.':
+    '# nya ordpaket att välja. Stäng av ”Aktivera alla språkpaket” i Inställningar för att välja.',
+  'One of your packs reached Solid, so you can unlock one more. It joins Smart mix, Surprise, the Library and the Garden.':
+    'Ett av dina paket blev Säkert, så du får låsa upp ett till. Det kommer med i Smart blandning, Överraska mig, Biblioteket och Trädgården.',
+  'One of your packs reached Solid, so you can unlock one more (# picks waiting). It joins Smart mix, Surprise, the Library and the Garden.':
+    'Ett av dina paket blev Säkert, så du får låsa upp ett till (# val väntar). Det kommer med i Smart blandning, Överraska mig, Biblioteket och Trädgården.',
+  ' · # words': ' · # ord',
+  'Opens more of: *': 'Öppnar mer i: *',
+  'After *': 'Efter *',
+  Later: 'Senare',
+  'Pick a pack': 'Välj ett paket',
+  'Unlock *': 'Lås upp *',
+  'Unlocked: *': 'Upplåst: *',
+  'Word packs': 'Ordpaket',
+  'Enable all language packs': 'Aktivera alla språkpaket',
+  'Play every word pack. What you learn still counts, and your unlocked packs and picks are kept for when you turn it off.':
+    'Spela alla ordpaket. Det du lär dig räknas ändå, och dina upplåsta paket och val sparas tills du stänger av det.',
+  'Needs the word packs: *': 'Behöver ordpaketen: *',
+  'needs packs': 'behöver paket',
+  '🔒 Higher levels need more word packs: *. Unlock them with your picks.':
+    '🔒 Högre nivåer behöver fler ordpaket: *. Lås upp dem med dina val.',
+  '🔒 *': '🔒 *',
+  '. New word pack: *.': '. Nytt ordpaket: *.',
+  '. New word packs: *.': '. Nya ordpaket: *.',
   'Employee of the month!': 'Månadens anställd!',
   'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
   'Open all markets': 'Öppna alla marknader',

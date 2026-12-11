@@ -26,6 +26,7 @@ const fresh = () => ({
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
 // Since Dec 2026 also the chips, today's Casino (cap, charity pick), the charity history, the pet with its room and
 // wardrobe, and the streak: each language has its own (a friend plays German, her son English on the same device).
+// pg: which word packs are unlocked (core/progression.js).
 const PERL = [
   'b',
   'stats',
@@ -41,7 +42,8 @@ const PERL = [
   'room',
   'wardrobe',
   'streak',
-  'last'
+  'last',
+  'pg'
 ];
 // the per-language keys that are not objects, with what a language starts with
 const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null };
@@ -113,7 +115,7 @@ function due(c) {
 }
 function rank() {
   const w = { need: 0, shaky: 1, getting: 2, solid: 3 };
-  return FAM.slice().sort((a, b) => w[status(a.id)] - w[status(b.id)] || b.ex - a.ex);
+  return openFAM().sort((a, b) => w[status(a.id)] - w[status(b.id)] || b.ex - a.ex);
 }
 // every word in a family in flower: its small bonus is on for good
 const perkOn = fid => {
@@ -121,9 +123,7 @@ const perkOn = fid => {
   return cs.length > 0 && cs.every(c => box(c.id).b >= 4);
 };
 function record(c, ok) {
-  const before = status(c.o),
-    x = box(c.id),
-    wasLv = wordLv(c);
+  const x = box(c.id);
   const b = ok ? Math.min(5, x.b + 1) : 1;
   S.b[c.id] = { b, d: Date.now() + IV[b], t: Date.now() };
   const st = S.stats[c.o] || (S.stats[c.o] = { r: 0, w: 0 });
@@ -137,17 +137,11 @@ function record(c, ok) {
     S.last = t;
   }
   beep(ok);
-  const after = status(c.o),
-    o = fam(c.o),
-    lv = { need: 0, shaky: 1, getting: 2, solid: 3 };
-  if (after === 'solid' && before !== 'solid') toast(o.en + ' is solid!');
-  else if (after === 'getting' && lv[before] < 2) toast(o.en + ': getting there', true);
-  else if (wordLv(c) === 'solid' && wasLv !== 'solid')
-    toast((S.colv === 'creatures' ? 'Fully grown: ' : 'In flower: ') + c.es, true);
+  // no pop-ups mid-game when a word or pack goes up a level (removed Dec 2026): a new Solid pack shows after the
+  // activity, with its pick (core/progression.js)
   if (perkOn(c.o) && !(S.perks || {})[c.o]) {
     S.perks = S.perks || {};
     S.perks[c.o] = 1;
-    toast(o.en + ' complete!' + (o.perk ? ' Bonus on: ' + o.perk : ' Every word is solid.'));
   }
   paint();
   save();

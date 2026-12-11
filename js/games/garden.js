@@ -20,9 +20,10 @@ function colStart(focus) {
   if (focus) {
     openBeds()[focus] = 1;
   } else if (!Object.values(openBeds()).some(Boolean)) openBeds()[rank()[0].id] = 1;
-  const cnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
-  C.forEach(c => cnt[wordLv(c)]++);
-  const tired = C.filter(c => S.b[c.id] && wilt(c)).length;
+  const cnt = { need: 0, shaky: 0, getting: 0, solid: 0 },
+    OC = openC(); // only the unlocked packs (core/progression.js)
+  OC.forEach(c => cnt[wordLv(c)]++);
+  const tired = OC.filter(c => S.b[c.id] && wilt(c)).length;
   const ex = C.find(c => c.o === 'fruta') || C[0];
   const leg = ['need', 'shaky', 'getting', 'solid']
     .map(
@@ -31,9 +32,11 @@ function colStart(focus) {
     )
     .join('');
   st.innerHTML =
-    `<div class="colw"><div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>` +
+    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>` +
     `<div class="csum" role="group" aria-label="Filter the ${cr ? 'collection' : 'garden'}: pick one or more stages, and/or due for review">${leg}<button type="button" class="ltired" data-gfd aria-pressed="${GF.due}" title="Show only words due for review"><b>${tired}</b> ${cr ? 'asleep: due for review' : 'wilting: due for review'}</button><button type="button" class="gfall"${gfOn() ? '' : ' hidden'}>Show all</button></div></div>` +
-    `<p class="gfnone" hidden>No plants match these filters. <button type="button" class="linkb gfall2">Show all</button></p><div class="beds">${FAM.map(f => bedHTML(f)).join('')}</div></div>`;
+    `<p class="gfnone" hidden>No plants match these filters. <button type="button" class="linkb gfall2">Show all</button></p><div class="beds">${openFAM()
+      .map(f => bedHTML(f))
+      .join('')}</div></div>`;
   gfPaint();
   st.querySelector('.csum').onclick = e => {
     const b = e.target.closest('button');
@@ -47,7 +50,9 @@ function colStart(focus) {
       GF.due = false;
     } else return;
     GF.shut = {};
-    st.querySelector('.beds').innerHTML = FAM.map(f => bedHTML(f)).join('');
+    st.querySelector('.beds').innerHTML = openFAM()
+      .map(f => bedHTML(f))
+      .join('');
     gfPaint();
     if (b.classList.contains('gfall')) (st.querySelector('.csum .lg') || b).focus();
   };
@@ -56,7 +61,9 @@ function colStart(focus) {
     GF.st.clear();
     GF.due = false;
     GF.shut = {};
-    st.querySelector('.beds').innerHTML = FAM.map(f => bedHTML(f)).join('');
+    st.querySelector('.beds').innerHTML = openFAM()
+      .map(f => bedHTML(f))
+      .join('');
     gfPaint();
     const f0 = st.querySelector('.csum .lg');
     if (f0) f0.focus();

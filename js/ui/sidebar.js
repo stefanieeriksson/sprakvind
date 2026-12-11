@@ -192,6 +192,7 @@ function paintMini() {
   $('#minileg').classList.toggle('on', miniSt.size > 0);
   const shown = fams.filter(f => !miniSt.size || miniSt.has(status(f.id)));
   el.innerHTML =
+    (typeof unlockRowHTML === 'function' ? unlockRowHTML(true) : '') +
     (shown.length ? '' : '<li class="mnone">No packs match. Pick another status or show all.</li>') +
     shown
       .map(f => {

@@ -273,6 +273,7 @@ function roundOver(name, extra) {
     snd: 'sound',
     khb: 'keyboard_hints',
     lvlb: 'level_labels',
+    apkb: 'enable_all_packs',
     mopb: 'open_all_markets',
     mhdb: 'harder_promotion',
     rmjb: 'romaji',

@@ -28,7 +28,12 @@ js/
     strings-sv.js       The game's own text in Swedish, keyed by the English text ("#" a number, "*" any text).
     i18n.js             The base language: uiSv(), tr(), LOC(), langSub(); a page translator that shows the game's
                         text in Swedish while a pack with meta.base "sv" is active (content marked lang= is left alone).
-    state.js            The saved state S, word boxes (Leitner), levels, record() after every answer.
+    state.js            The saved state S, word boxes (Leitner), levels, record() after every answer (no level-up
+                        pop-ups during games since Dec 2026).
+    progression.js      Language pack progression (rules in its header): starter packs (PSTART), S.pg per language,
+                        packOpen/openFAM/openC (Smart mix, Surprise, Library, Garden, header use only open packs),
+                        a pick after a pack's first Solid (progCheck after end screens and leaving), promotions'
+                        packs (promoPacks), "Enable all language packs" (S.apk), packsMissing for Pet/Witness levels.
     questions.js        Asking a word one way or the other, wrong options, speaking.
     sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
@@ -55,7 +60,8 @@ js/
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
     witness.js          The witness ("wit"): statements, the sketch, the three levels.
-    garden.js           The garden ("col"): beds per family, filters, one word up close.
+    garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
+                        Back on phones since Dec 2026: a waiting pick shows at its top there.
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
     header.js           Header metrics (paint), game tabs (tabs), the list of games (MODES), and hdrFit,
@@ -70,6 +76,8 @@ js/
                         (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
                         which Market, Pet and Witness ignore. It never opens the Garden; on the Garden page a row opens that pack.
     toast.js            The small pop-up message.
+    unlock.js           The "Pick a new word pack" picker (unlockOffer, styles in css/12-sets-dialogs.css) and the
+                        waiting row at the top of the Library and the Garden (unlockRowHTML).
     palette.js          The Colour lab (test mode, laptops): named colour slots (PALS), presets (PPRE), saved palettes in
                         localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot>.
     settings.js         The settings drawer: language picker, language files, switches,

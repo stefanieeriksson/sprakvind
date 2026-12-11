@@ -19,7 +19,7 @@ const SIZEOK = {
   SIZEDEF = [[7, 12, 20, 0], 12];
 const short = o => o.en;
 const oName = id => fam(id).en;
-const topics = () => FAM;
+const topics = () => openFAM(); // locked packs are never in Surprise (core/progression.js)
 // a set-up topic: '' = Smart mix, '*' = Surprise me, 'verb' = one pack, 'verb+verb2' = several packs (One · Many)
 const PICKM = ['cards', 'bet', 'run'];
 const tIds = t => (t && t !== '*' ? String(t).split('+').filter(Boolean) : []);
@@ -124,7 +124,7 @@ function setupOf(m) {
     if (!['1', '2', '3', '4'].includes(t)) t = '1';
   } else if (t && t !== '*')
     t = tIds(t)
-      .filter(id => FAM.some(o => o.id === id))
+      .filter(id => FAM.some(o => o.id === id) && packOpen(id))
       .join('+');
   const [ok, df] = SIZEOK[m] || SIZEDEF;
   let n = d.n;
@@ -206,7 +206,7 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(t ? C.filter(c => ids.includes(c.o)) : C), n);
+    q = fillSet(orderCards(t ? C.filter(c => ids.includes(c.o)) : openC()), n);
   return {
     m,
     cfg,
@@ -228,7 +228,7 @@ function newSet(m, cfg) {
 function topUp(s) {
   if (!s.endless || s.i < s.q.length - 3) return;
   const ids = tIds(s.t),
-    b = fillSet(orderCards(s.t ? C.filter(c => ids.includes(c.o)) : C), 20);
+    b = fillSet(orderCards(s.t ? C.filter(c => ids.includes(c.o)) : openC()), 20);
   if (!b.length) return;
   const last = s.q[s.q.length - 1];
   if (b.length > 1 && last && b[0].id === last.id) [b[0], b[1]] = [b[1], b[0]];
@@ -281,7 +281,7 @@ function look(v) {
 // level labels (A1/A2/B1) are no longer shown in the game (Dec 2026); the language files keep them
 const lvB = () => '';
 function tdata() {
-  return FAM.map(o => {
+  return openFAM().map(o => {
     const cs = C.filter(c => c.o === o.id);
     return {
       id: o.id,
@@ -297,7 +297,7 @@ function tdata() {
     };
   });
 }
-const dueAll = () => C.filter(due).length;
+const dueAll = () => openC().filter(due).length;
 // rough play time for a start bar: minutes for n questions at sec seconds each, or a range "lo–hi"
 const minsOf = (n, sec) => Math.max(1, Math.round((n * sec) / 60));
 const minsRange = (n, slo, shi) => {
@@ -535,6 +535,7 @@ function endBtns(s, extra) {
   return `<div class="btns endb"><button class="pri" id="same">Play again</button>${(extra || '').replace(/ class="pri"/g, '')}<button id="endx">Exit</button></div>`;
 }
 function bindEnd(s) {
+  progCheck(); // a first Solid pack earns a pick, offered once the end screen is up (core/progression.js)
   $('#same').onclick = () => {
     RL = null;
     if (s.m === 'mkt') return mktGo(s.cfg, s);

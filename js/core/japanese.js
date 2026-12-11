@@ -580,6 +580,7 @@ function prefSync() {
     const t = document.getElementById('ptmb');
     if (t) t.setAttribute('aria-checked', !!(S && S.petTest));
     for (const [id, k] of [
+      ['apkb', 'apk'],
       ['mopb', 'mopen'],
       ['mhdb', 'mhard']
     ]) {

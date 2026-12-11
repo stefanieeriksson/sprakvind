@@ -139,6 +139,17 @@ $('#lvlb') &&
     save();
     prefSync();
   });
+// language pack progression: the waiting row (Library, Garden) opens the picker (ui/unlock.js)
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-unl]')) unlockOffer();
+});
+// language pack progression (core/progression.js): open every pack while on
+$('#apkb').onclick = () => {
+  S.apk = !S.apk;
+  save();
+  prefSync();
+  unlockRefresh();
+};
 // Market promotions (games/market-progress.js)
 $('#mopb').onclick = () => {
   S.mopen = !S.mopen;

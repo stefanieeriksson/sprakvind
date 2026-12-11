@@ -864,13 +864,27 @@ const WSIZES = [
   [10, 'Large'],
   [0, 'Surprise me']
 ];
+// language pack progression (core/progression.js): Medium and Hard need the packs their statements' words come from
+const wLvNeed = lv => {
+  if (lv === 'easy') return [];
+  const ws = [];
+  for (const c of PACK.witness.cases)
+    if (wlvl(c) === lv) for (const v of Object.values(c.wa || {})) ws.push(...(Array.isArray(v) ? v : [v]));
+  return packsMissing(ws);
+};
 SUI.wit = cfg => {
   if (![3, 7, 10, 0].includes(cfg.n)) cfg.n = 7;
+  if (wLvNeed(cfg.t).length) cfg.t = 'easy';
   const cs = PACK.witness.cases,
     cnt = l => cs.filter(c => wlvl(c) === l).length;
   return {
     html: `<div class="nh"><div><h3>The witness</h3><p>Someone saw it all. Read (or listen to) the statement in ${esc(LANG.name)}, then draw the person. Easy cases ask about who they are, their mood and any animal; Medium adds hair and face, what’s on their head and top, and what they carry; Hard uses everything, plus where they were seen. Only what the witness mentions counts.</p></div><svg class="nbadge" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l6 7 9-1 1 9 7 6-5 8 2 9-9 2-3 8-8-4-8 4-3-8-9-2 2-9-5-8 7-6 1-9 9 1z" fill="#c9a24a"/><circle cx="30" cy="30" r="12" fill="#a8822f"/><path d="M30 22l2.4 5 5.4.6-4 3.7 1.1 5.4L30 34l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#f3dc93"/></svg></div>
- <h4 id="wa">Difficulty</h4><div class="wmodes w3" role="group" aria-labelledby="wa" data-k="t">${WDIFF.map(([v, l, s], i) => `<button class="wmode" data-v="${v}" aria-pressed="${cfg.t === v}"><span class="wmi dl" aria-hidden="true">${[0, 1, 2].map(j => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</span><b>${l}</b><small>${s} per statement · ${pl(cnt(v), 'statement')}</small><small class="wcats">${esc(wTabNames(v).join(' · '))}</small></button>`).join('')}</div>
+ <h4 id="wa">Difficulty</h4><div class="wmodes w3" role="group" aria-labelledby="wa" data-k="t">${WDIFF.map(
+   ([v, l, s], i) => {
+     const nd = wLvNeed(v);
+     return `<button class="wmode" data-v="${v}" aria-pressed="${cfg.t === v}"${nd.length ? ` disabled title="Needs the word packs: ${esc(packNames(nd))}"` : ''}><span class="wmi dl" aria-hidden="true">${[0, 1, 2].map(j => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</span><b>${nd.length ? '🔒 ' : ''}${l}</b><small>${s} per statement · ${pl(cnt(v), 'statement')}</small><small class="wcats">${nd.length ? 'Needs the word packs: ' + esc(packNames(nd)) : esc(wTabNames(v).join(' · '))}</small></button>`;
+   }
+ ).join('')}</div>
  <div class="segw"><h4 id="wz">Statements in the case</h4><div class="seg" role="group" aria-labelledby="wz" data-k="n">${WSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '3 to 10'} statements"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('wit')}<div class="wgo"><p id="sinfo"></p><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
@@ -890,7 +904,8 @@ function witGo(cfg) {
     n = 3 + Math.floor(Math.random() * 8);
     sn = true;
   }
-  const lv = ['easy', 'medium', 'hard'].includes(cfg.t) ? cfg.t : 'easy';
+  let lv = ['easy', 'medium', 'hard'].includes(cfg.t) ? cfg.t : 'easy';
+  if (wLvNeed(lv).length) lv = 'easy';
   let cs = PACK.witness.cases.map((c, i) => Object.assign({ id: 'w' + i }, c)).filter(c => wlvl(c) === lv);
   if (!cs.length) cs = PACK.witness.cases.map((c, i) => Object.assign({ id: 'w' + i }, c));
   const q = fillSet(cs, n);
