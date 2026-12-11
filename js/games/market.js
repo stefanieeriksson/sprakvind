@@ -47,7 +47,7 @@ SUI.mkt = cfg => {
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
- ${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
+ <details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
    ['rand', 'Random'],
    ['weak', 'Need most practice']
  ]
@@ -66,7 +66,7 @@ SUI.mkt = cfg => {
    )
    .join(
      ''
-   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}<p class="mkinfo" id="sinfo"></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)

@@ -1377,6 +1377,7 @@ window.SV_STRINGS = {
   'Deal button': 'Ge-knappen',
   'Deal button text': 'Ge-knappens text',
   Market: 'Marknaden',
+  'Advanced options': 'Avancerade inställningar',
   'Market background': 'Marknadens bakgrund',
   'Market border': 'Marknadens kant',
   'Diagonal stripes': 'Diagonala ränder',

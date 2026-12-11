@@ -1064,3 +1064,55 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* the start screen's extra choices (labels, order text, which items, shelf order, ticket options), folded away */
+.mkadv {
+  margin: 14px 0 6px;
+}
+.mkadv > summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 6px 0;
+}
+.mkadv[open] > summary {
+  margin-bottom: 6px;
+}
+
+/* the promotion box pops a little: the Market's accent on its edge, title and chips */
+.mkprog {
+  background: color-mix(in srgb, var(--p-mk-title, #660e67) 6%, #fff);
+  border: 1px solid color-mix(in srgb, var(--p-mk-title, #660e67) 22%, #fff);
+  border-left: 6px solid var(--p-mk-title, #660e67);
+  padding: 14px 18px;
+  box-shadow: 0 8px 18px -14px rgba(0, 0, 0, 0.45);
+}
+.mkprog h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  color: var(--p-mk-title, #660e67);
+}
+.mkprog h5::before {
+  content: '★';
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--p-mk-title, #660e67);
+  color: #fff;
+  font-size: 15px;
+}
+.mkticks li {
+  background: #fff;
+  border-color: color-mix(in srgb, var(--p-mk-title, #660e67) 30%, #fff);
+}
+.mkticks li span {
+  border-color: color-mix(in srgb, var(--p-mk-title, #660e67) 40%, #fff);
+}
+.mkticks li.ok {
+  border-color: var(--s-solid);
+  background: color-mix(in srgb, var(--s-solid) 10%, #fff);
+}
