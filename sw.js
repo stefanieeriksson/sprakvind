@@ -5,7 +5,7 @@
 const VER = 'dev';
 const PRECACHE = [];
 const SHELL = 'sprakvind-shell', // the page itself (index.html), refreshed from the network whenever online
-  STATIC = 'sprakvind-static', // the app icons
+  STATIC = 'sprakvind-static-' + VER, // the app icons (per deploy, so a new logo shows)
   VCACHE = 'sprakvind-v-' + VER, // this deploy's versioned files (never change at their address)
   ROOT = new URL('./', self.registration ? self.registration.scope : self.location).href; // where index.html is
 
@@ -27,7 +27,11 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     (async () => {
       for (const k of await caches.keys())
-        if (k.startsWith('sprakvind-v-') && k !== VCACHE) await caches.delete(k);
+        if (
+          (k.startsWith('sprakvind-v-') && k !== VCACHE) ||
+          (k.startsWith('sprakvind-static') && k !== STATIC)
+        )
+          await caches.delete(k);
       await self.clients.claim();
     })()
   );

@@ -68,11 +68,19 @@ html = html.replace(
 const nCss = (before.match(/href="css\//g) || []).length;
 if (!nCss || html.includes('href="css/') || !html.includes(`v/${ver}/js/boot.js`))
   throw new Error('build-dist: index.html did not have the expected css/ links and js/boot.js script');
+// the icons keep their address, so each deploy asks for them with its version: browsers and the service worker
+// can't keep showing an old logo
+html = html.replace(/(href|src)="icons\/([^"?]+)"/g, `$1="icons/$2?v=${ver}"`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
 // 3. The installable app (PWA, docs/pwa.md): manifest, icons and the service worker at the site root. sw.js gets this
 // deploy's version and the files to keep for offline play (the active language is added by the page, js/boot.js).
-fs.copyFileSync(path.join(root, 'manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
+fs.writeFileSync(
+  path.join(out, 'manifest.webmanifest'),
+  rd('manifest.webmanifest')
+    .toString()
+    .replace(/"src": "icons\/([^"?]+)"/g, `"src": "icons/$1?v=${ver}"`)
+);
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'icons')))
   fs.copyFileSync(path.join(root, 'icons', f), path.join(out, 'icons', f));
