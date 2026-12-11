@@ -12,7 +12,7 @@
 //   dropped and any combos are done, the square it was in and the 8 around it are cleared (the letters there score
 //   their values), the letters drop again, and more words can follow. A bomb caught in a blast goes off too.
 // - Everyone gets the same letters on the same day (seeded by the date and the language): 50 letters (Japanese 40),
-//   never more than 3 consonants in a row (Japanese: plain frequency). The game ends after the last letter, or
+//   about a third vowels, never more than 3 consonants or 2 vowels in a row (Japanese: plain frequency). The game ends after the last letter, or
 //   earlier when the letter fits nowhere.
 // - Once a day (per language, S.ld); an unfinished puzzle is kept for the day (S.ld.cur) and continues where you
 //   left it. Test mode also offers practice rounds that don't count (and aren't kept).
@@ -110,15 +110,17 @@ function ldLetters(seed, n) {
   const r = ldRng(seed),
     out = [],
     bomb = [];
-  let cons = 0;
+  let cons = 0,
+    vows = 0;
   for (let i = 0; i < n; i++) {
     let ch;
     if (ldJa()) ch = ldPick(r, LDW.vow.concat(LDW.con));
     else {
-      // about 4 in 10 are vowels, and never more than 3 consonants in a row
-      const v = cons >= 3 || r() < 0.4;
+      // about a third are vowels: never more than 3 consonants or 2 vowels in a row
+      const v = cons >= 3 || (vows < 2 && r() < 0.28);
       ch = ldPick(r, v ? LDW.vow : LDW.con);
       cons = v ? 0 : cons + 1;
+      vows = v ? vows + 1 : 0;
     }
     out.push(ch);
     bomb.push(r() < LD_BOMB);
