@@ -207,6 +207,11 @@ window.SV_STRINGS = {
   Off: 'Av',
   'Labels under the pictures': 'Etiketter under bilderna',
   'Which items': 'Vilka varor',
+  'Shelf order': 'Hyllans ordning',
+  Columns: 'Kolumner',
+  Rows: 'Rader',
+  'Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.':
+    'Kolumner: de sorterade varorna fyller hyllan uppifrån och ned, en kolumn i taget. Rader: från vänster till höger.',
   Random: 'Slumpat',
   'Need most practice': 'Behöver mest övning',
   'The shop puts out 12 things for the whole shift, always in the same places.':
@@ -482,6 +487,7 @@ window.SV_STRINGS = {
   'Confirm the booking': 'Bekräfta bokningen',
   'Print the tickets': 'Skriv ut biljetterna',
   'Next customer': 'Nästa kund',
+  'End shift': 'Avsluta passet',
   ', not *': ', inte *',
   '* · tip +* *': '* · dricks +* *',
   'Too slow · the customer left': 'För långsamt · kunden gick',

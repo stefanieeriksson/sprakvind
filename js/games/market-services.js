@@ -249,7 +249,7 @@ function formNext(cu) {
       `They asked for <b lang="${LANG.code}">${esc(txt)}</b> <span class="muted">(${esc(ten)})</span><br>Day: Thursday, not Friday · Time: 9:30, not 8:00 · People: 3, not 4`
     ),
     B('serve', sh.kind === 'book' ? 'Confirm the booking' : 'Print the tickets', 1),
-    B('nx', 'Next customer', 1)
+    B('nx', nxLabel(sv), 1)
   );
   st.querySelector('.bkcard').onclick = e => {
     if (!s.open) return;
@@ -374,7 +374,7 @@ function formServe(timeout) {
           : `Not quite · ${wrong.length === 1 ? 'one detail was' : wrong.length + ' details were'} wrong`,
       `${ok && nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(s.txt)}</b> <span class="muted">(${esc(s.ten)})</span>${!ok && wrong.length ? '<br>' + wrong.join(' · ') : ''}`
     ),
-    B('nx', 'Next customer', 1)
+    B('nx', nxLabel(s), 1)
   );
   $('#nx').onclick = () => {
     s.i++;

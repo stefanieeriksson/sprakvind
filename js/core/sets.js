@@ -132,6 +132,7 @@ function setupOf(m) {
   if (m === 'pet' && n === 20) n = 10;
   const r = { t, n: ok.includes(n) ? n : df };
   if (m === 'mkt') r.pk = d.pk === 'weak' ? 'weak' : 'rand'; // goods shops: which 12 items (random / need most practice)
+  if (m === 'mkt') r.so = d.so === 'row' ? 'row' : 'col'; // shelf order: down the columns (default) or along the rows
   return r;
 }
 function orderCards(cs) {
@@ -472,6 +473,7 @@ function setup(m) {
   $('#sgo').onclick = () => {
     S.setup[m] = { t: cfg.t, n: cfg.n };
     if (m === 'mkt') S.setup[m].pk = cfg.pk === 'weak' ? 'weak' : 'rand';
+    if (m === 'mkt') S.setup[m].so = cfg.so === 'row' ? 'row' : 'col';
     if (PICKM.includes(m)) shareT(cfg.t);
     save();
     if (m === 'mkt') {

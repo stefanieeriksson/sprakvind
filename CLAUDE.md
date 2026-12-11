@@ -61,8 +61,9 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   no recaps of steps.
 - Laptops (about 1100 px and up) come first, but phones are supported now.
   Phone mode is not 100% great yet, but it is much better than it was. Below
-  760 px (`PHONE` in js/ui/header.js): no garden side panel; the Market and the
-  Witness are hidden unless the pet's test mode is on (`phoneOff`); the five
+  760 px (`PHONE` in js/ui/header.js): no garden side panel; the Witness is hidden unless the pet's test mode is on
+  (`phoneOff`); the Market shows, with its goods shops and the mixed market only (services need test mode there,
+  `phoneServOff` in games/market.js); the five
   trackers sit at the top of the Pet page instead of the header (`statsPlace`);
   Run and Casino keep their start button stuck to the bottom of the screen, and
   their Next button sits over the scene or table; and `html,body` never scroll
@@ -103,6 +104,10 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help; writing more is parked until she asks). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
+- Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
+  same spot in the speech bubble. Goods shops have "Shelf order": Columns (default, sorted down each column) / Rows.
+- Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
+  offline after the first visit. Only the built web copy registers the service worker.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
   summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet.
 - Analytics (web copy only): each activity has its own path (/run,

@@ -570,11 +570,17 @@
     --mkrow: clamp(84px, calc((100svh - 480px) / 3), 120px);
   }
 }
-/* phones: the boxes are narrow, so the pictures keep their old size */
+/* phones (the Market shows there now): the shelf over the full width, the counter under it */
+@media (max-width: 760px) {
+  .mkwork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* phones: the shelf has the full width, so the pictures can be a bit bigger than they used to be */
 @media (max-width: 760px) {
   .mke,
   .mki.nolab .mke {
-    font-size: 30px;
+    font-size: 38px;
   }
 }
 /* touch screens: bigger + / − / remove targets on the counter */
@@ -855,6 +861,11 @@
 }
 .mknx {
   flex: none;
+  display: grid; /* Serve, then Next customer / End shift, in the same cell; the hidden placeholder keeps the width */
+  justify-items: end;
+}
+.mknx > * {
+  grid-area: 1/1;
 }
 .mknx button,
 .mknxg {
@@ -875,7 +886,8 @@
     display: none;
   }
 }
-/* "Which items" is only for goods shops */
+/* "Which items" is only for goods shops, "Shelf order" for goods shops and the mixed market */
+.soctl[hidden],
 .pkctl[hidden] {
   display: none;
 }
