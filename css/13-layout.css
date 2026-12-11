@@ -465,14 +465,13 @@ html[lang='sv'] .rx .yo::before {
   min-height: 0;
   margin: 0;
   padding: 8px 6px;
-  border: 0;
-  border-top: 1px solid var(--p-pn-line, var(--line));
-  border-radius: 0;
+  border: 1px solid var(--p-pn-line, var(--line));
+  border-radius: 8px;
   background: var(--p-pn-row, none);
   text-align: left;
 }
-.mlist li:first-child .mrow {
-  border-top: 0;
+.mlist li + li {
+  margin-top: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
   .mrow:hover {
