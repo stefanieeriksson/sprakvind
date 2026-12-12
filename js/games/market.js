@@ -100,7 +100,7 @@ SUI.mkt = cfg => {
       const fxc = $('#stage .fxctl');
       if (fxc) fxc.hidden = !s.fix;
       const so = $('#stage .soctl');
-      if (so) so.hidden = !(goodsShop(s) || s.id === 'mix');
+      if (so) so.hidden = !(goodsShop(s) || s.id === 'mix' || s.resto);
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
       $('#sinfo').innerHTML =
         (s.kind === 'book'
@@ -109,9 +109,11 @@ SUI.mkt = cfg => {
             ? 'Travellers ask for tickets abroad: pick the country (by its flag), how they travel, one-way or return, when and how many.'
             : s.id === 'farmacia'
               ? 'Customers say what’s wrong; you pick what helps from the shelf.'
-              : s.fix
-                ? `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${hideOf('mkt', 'when') === 'on' ? ', and when to come' : ''}.`
-                : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
+              : s.resto
+                ? 'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.'
+                : s.fix
+                  ? `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${hideOf('mkt', 'when') === 'on' ? ', and when to come' : ''}.`
+                  : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
         (cfg.n ? '' : ' 7 to 20 customers.') +
         (s.kind === 'items' && hideOf('mkt', 'labels') === 'auto'
           ? ' Shelf labels show until you know a word well.'
@@ -148,6 +150,7 @@ const shopItems = (id, tg) => {
     return C.filter(c => c.s && SHOPS.some(s => s.f === c.o || (s.groups || []).includes(c.o)));
   const sh = SHOPS.find(s => s.id === id);
   if (sh && sh.kind !== 'items') return [];
+  if (sh && sh.resto) return restoCards(sh); // the restaurant's menu (games/market-resto.js)
   if (sh && sh.shelf) return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && c.e));
   if (sh && sh.groups) {
     const half = sh.groups.includes(tg) ? tg : null;
@@ -423,6 +426,11 @@ function mktGo(cfg) {
     used: new Set(),
     shelf: goodsShop(sh) ? pickShelf(sh.id, cfg.pk, cfg.tg) : null // the fixed 12 for this shift (goods shops)
   };
+  // the restaurant: the shift's menu, 4 dishes per course (games/market-resto.js)
+  if (restoOn(sh)) {
+    sv.rshelf = restoShelf(sh);
+    sv.shelf = sv.rshelf.map(x => x.c);
+  }
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -458,12 +466,15 @@ function mktNext() {
   look('market');
   if (s.sh.kind !== 'items') return formNext(customer());
   const cu = customer(),
-    od = mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null);
+    od = restoOn(s.sh)
+      ? restoOrder(s)
+      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
   }
   const fx = fixOn(s.sh) ? fixStart(s, od.o) : null; // the fix-it service: where, what (when): games/market-fix.js
+  const rs = restoOn(s.sh) ? restoStart(s, od) : null; // the restaurant: without / extra / on the side
   const lines = od.lines,
     txt = od.o.t + (fx && fx.wh ? ' ' + fx.wh.t : ''),
     ten = (od.o.en || '') + (fx && fx.wh ? ' ' + fx.wh.en : ''),
@@ -474,7 +485,8 @@ function mktNext() {
       14 * lines.length +
       6 * lines.filter(l => l.col).length +
       5 * lines.filter(l => l.size).length +
-      3 * lines.filter(l => l.q > 1).length) *
+      3 * lines.filter(l => l.q > 1).length +
+      (rs ? 8 * restoN(od.o) : 0)) *
       1000 *
       patMul(s.shop)
   );
@@ -498,6 +510,7 @@ function mktNext() {
     cu,
     fo: null,
     fx,
+    rs,
     ow: (od.o.words || []).slice()
   });
   const lab = shelfLab;
@@ -506,8 +519,8 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf${fx ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
-    `<div class="mktray">${fx ? fixPanel(s) : ''}<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
+    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
   actRow();
   fbSlot(
     res(
@@ -558,6 +571,7 @@ function mktNext() {
   };
   $('#serve').onclick = () => mkServe(false);
   if (fx) fixBind(s);
+  if (rs) restoBind(s);
   // tapping the customer moves things on: it serves, and after the answer it brings the next customer (the
   // buttons stay too); tapping the speech bubble says the order again
   const av = st.querySelector('.mkcust .mkav'),
@@ -632,7 +646,7 @@ function mkServe(timeout) {
         cok: !!t && (!l.col || t.col === l.col)
       };
     });
-  const fxr = s.fx ? fixCheck(s, timeout) : null;
+  const fxr = s.fx ? fixCheck(s, timeout) : s.rs ? restoCheck(s, timeout) : null;
   const ok = !timeout && per.every(p => p.ok) && s.tray.length === s.lines.length && (!fxr || fxr.ok);
   per.forEach(p => {
     record(p.l.c, !timeout && !!p.t);

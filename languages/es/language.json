@@ -57,6 +57,7 @@
   "opron",
   "verb",
   "cafe",
+  "resto",
   "num",
   "gente",
   "adv",
@@ -6876,6 +6877,475 @@
      "thing": "la puerta"
     }
    ]
+  },
+  {
+   "id": "resto",
+   "name": "El restaurante",
+   "en": "Restaurant",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🍽️",
+   "aw": [
+    "#8e2b2b",
+    "#fbe9e4"
+   ],
+   "orders": [],
+   "resto": {
+    "menu": {
+     "main": [
+      {
+       "k": "pizza",
+       "w": "la pizza",
+       "o": "una pizza",
+       "g": "a pizza",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "mushroom",
+        "olive",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "hamburger",
+       "w": "la hamburguesa",
+       "o": "una hamburguesa",
+       "g": "a hamburger",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "egg",
+        "ketchup",
+        "mayo",
+        "mustard"
+       ]
+      },
+      {
+       "k": "pasta",
+       "w": "la pasta",
+       "o": "un plato de pasta",
+       "g": "pasta",
+       "mods": [
+        "cheese",
+        "mushroom",
+        "garlic",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "fish",
+       "w": "el pescado",
+       "o": "pescado",
+       "g": "fish",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "chicken",
+       "w": "el pollo",
+       "o": "pollo",
+       "g": "chicken",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "hotsauce",
+        "mayo"
+       ]
+      },
+      {
+       "k": "soup",
+       "w": "la sopa",
+       "o": "una sopa",
+       "g": "a soup",
+       "mods": [
+        "cheese",
+        "onion",
+        "egg"
+       ]
+      },
+      {
+       "k": "paella",
+       "w": "la paella",
+       "o": "una paella",
+       "g": "a paella",
+       "mods": [
+        "lemon",
+        "garlic",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "taco",
+       "w": "el taco",
+       "o": "unos tacos",
+       "g": "some tacos",
+       "mods": [
+        "onion",
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "burrito",
+       "w": "el burrito",
+       "o": "un burrito",
+       "g": "a burrito",
+       "mods": [
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "kebab",
+       "w": "el kebab",
+       "o": "un kebab",
+       "g": "a kebab",
+       "mods": [
+        "onion",
+        "tomato",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "prawns",
+       "w": "la gamba",
+       "o": "unas gambas",
+       "g": "some prawns",
+       "mods": [
+        "garlic",
+        "lemon",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      }
+     ],
+     "side": [
+      {
+       "k": "chips",
+       "w": "las patatas fritas",
+       "o": "unas patatas fritas",
+       "g": "chips"
+      },
+      {
+       "k": "rice",
+       "w": "el arroz",
+       "o": "arroz",
+       "g": "rice"
+      },
+      {
+       "k": "salad",
+       "w": "la ensalada",
+       "o": "una ensalada",
+       "g": "a salad"
+      },
+      {
+       "k": "bread",
+       "w": "el pan",
+       "o": "pan",
+       "g": "some bread"
+      },
+      {
+       "k": "sweetcorn",
+       "w": "el maíz",
+       "o": "maíz",
+       "g": "sweetcorn"
+      },
+      {
+       "k": "olives",
+       "w": "la aceituna",
+       "o": "unas aceitunas",
+       "g": "some olives"
+      }
+     ],
+     "dessert": [
+      {
+       "k": "ice cream",
+       "w": "el helado",
+       "o": "un helado",
+       "g": "an ice cream"
+      },
+      {
+       "k": "cake",
+       "w": "la tarta",
+       "o": "un trozo de tarta",
+       "g": "a piece of cake"
+      },
+      {
+       "k": "flan",
+       "w": "el flan",
+       "o": "un flan",
+       "g": "a crème caramel"
+      },
+      {
+       "k": "pie",
+       "w": "la tarta de manzana",
+       "o": "un trozo de tarta de manzana",
+       "g": "a piece of pie"
+      },
+      {
+       "k": "waffle",
+       "w": "el gofre",
+       "o": "un gofre",
+       "g": "a waffle"
+      },
+      {
+       "k": "biscuit",
+       "w": "la galleta",
+       "o": "unas galletas",
+       "g": "some biscuits"
+      },
+      {
+       "k": "muffin",
+       "w": "la magdalena",
+       "o": "una magdalena",
+       "g": "a muffin"
+      }
+     ],
+     "drink": [
+      {
+       "k": "water",
+       "w": "el agua",
+       "o": "agua",
+       "g": "water"
+      },
+      {
+       "k": "juice",
+       "w": "el zumo",
+       "o": "un zumo",
+       "g": "a juice"
+      },
+      {
+       "k": "coffee",
+       "w": "el café",
+       "o": "un café",
+       "g": "a coffee"
+      },
+      {
+       "k": "tea",
+       "w": "el té",
+       "o": "un té",
+       "g": "a tea"
+      },
+      {
+       "k": "milk",
+       "w": "la leche",
+       "o": "un vaso de leche",
+       "g": "a glass of milk"
+      },
+      {
+       "k": "fizzy",
+       "w": "el refresco",
+       "o": "un refresco",
+       "g": "a fizzy drink"
+      }
+     ]
+    },
+    "mods": [
+     {
+      "k": "onion",
+      "w": "la cebolla",
+      "e": "🧅",
+      "no": "sin cebolla",
+      "ex": "con cebolla extra",
+      "gno": "without onion",
+      "gex": "with extra onion"
+     },
+     {
+      "k": "cheese",
+      "w": "el queso",
+      "e": "🧀",
+      "no": "sin queso",
+      "ex": "con queso extra",
+      "gno": "without cheese",
+      "gex": "with extra cheese"
+     },
+     {
+      "k": "tomato",
+      "w": "el tomate",
+      "e": "🍅",
+      "no": "sin tomate",
+      "ex": "con tomate extra",
+      "gno": "without tomato",
+      "gex": "with extra tomato"
+     },
+     {
+      "k": "garlic",
+      "w": "el ajo",
+      "e": "🧄",
+      "no": "sin ajo",
+      "ex": "con ajo extra",
+      "gno": "without garlic",
+      "gex": "with extra garlic"
+     },
+     {
+      "k": "mushroom",
+      "w": "la seta",
+      "e": "🍄",
+      "no": "sin setas",
+      "ex": "con setas extra",
+      "gno": "without mushrooms",
+      "gex": "with extra mushrooms"
+     },
+     {
+      "k": "olive",
+      "w": "la aceituna",
+      "e": "🫒",
+      "no": "sin aceitunas",
+      "ex": "con aceitunas extra",
+      "gno": "without olives",
+      "gex": "with extra olives"
+     },
+     {
+      "k": "ham",
+      "w": "el jamón",
+      "e": "🥓",
+      "no": "sin jamón",
+      "ex": "con jamón extra",
+      "gno": "without ham",
+      "gex": "with extra ham"
+     },
+     {
+      "k": "egg",
+      "w": "el huevo",
+      "e": "🥚",
+      "no": "sin huevo",
+      "ex": "con huevo extra",
+      "gno": "without egg",
+      "gex": "with an extra egg"
+     },
+     {
+      "k": "chilli",
+      "w": "la guindilla",
+      "e": "🌶️",
+      "no": "sin guindilla",
+      "ex": "con guindilla extra",
+      "gno": "without chilli",
+      "gex": "with extra chilli"
+     },
+     {
+      "k": "avocado",
+      "w": "el aguacate",
+      "e": "🥑",
+      "no": "sin aguacate",
+      "ex": "con aguacate extra",
+      "gno": "without avocado",
+      "gex": "with extra avocado"
+     },
+     {
+      "k": "lemon",
+      "w": "el limón",
+      "e": "🍋",
+      "no": "sin limón",
+      "ex": "con limón extra",
+      "gno": "without lemon",
+      "gex": "with extra lemon"
+     },
+     {
+      "k": "ketchup",
+      "w": "el kétchup",
+      "dot": "#d32f2f",
+      "no": "sin kétchup",
+      "ex": "con kétchup extra",
+      "gno": "without ketchup",
+      "gex": "with extra ketchup",
+      "sd": "con el kétchup aparte",
+      "gsd": "with the ketchup on the side"
+     },
+     {
+      "k": "mayo",
+      "w": "la mayonesa",
+      "dot": "#fbf6e4",
+      "no": "sin mayonesa",
+      "ex": "con mayonesa extra",
+      "gno": "without mayonnaise",
+      "gex": "with extra mayonnaise",
+      "sd": "con la mayonesa aparte",
+      "gsd": "with the mayonnaise on the side"
+     },
+     {
+      "k": "mustard",
+      "w": "la mostaza",
+      "dot": "#e0b000",
+      "no": "sin mostaza",
+      "ex": "con mostaza extra",
+      "gno": "without mustard",
+      "gex": "with extra mustard",
+      "sd": "con la mostaza aparte",
+      "gsd": "with the mustard on the side"
+     },
+     {
+      "k": "sauce",
+      "w": "la salsa",
+      "dot": "#7a4a26",
+      "no": "sin salsa",
+      "ex": "con salsa extra",
+      "gno": "without sauce",
+      "gex": "with extra sauce",
+      "sd": "con la salsa aparte",
+      "gsd": "with the sauce on the side"
+     },
+     {
+      "k": "hotsauce",
+      "w": "la salsa picante",
+      "dot": "#ef6c00",
+      "no": "sin salsa picante",
+      "ex": "con salsa picante extra",
+      "gno": "without hot sauce",
+      "gex": "with extra hot sauce",
+      "sd": "con la salsa picante aparte",
+      "gsd": "with the hot sauce on the side"
+     },
+     {
+      "k": "garlicsauce",
+      "w": "el alioli",
+      "dot": "#e2d29c",
+      "no": "sin alioli",
+      "ex": "con alioli extra",
+      "gno": "without garlic sauce",
+      "gex": "with extra garlic sauce",
+      "sd": "con el alioli aparte",
+      "gsd": "with the garlic sauce on the side"
+     }
+    ],
+    "say": {
+     "open": [
+      [
+       "Para mí, ",
+       ", por favor.",
+       "For me, ",
+       ", please."
+      ],
+      [
+       "Hola. Quiero ",
+       ", por favor.",
+       "Hi. I’d like ",
+       ", please."
+      ],
+      [
+       "¿Me pone ",
+       ", por favor?",
+       "Can I have ",
+       ", please?"
+      ]
+     ],
+     "and": " y ",
+     "gand": " and "
+    }
+   }
   }
  ],
  "pet": {

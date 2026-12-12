@@ -132,6 +132,7 @@ function buildLang(p) {
         shelf: Array.isArray(s.shelf) ? s.shelf.map(String) : null,
         groups: Array.isArray(s.groups) && s.groups.length > 1 ? s.groups.map(String) : null,
         fix: s.fix && typeof s.fix === 'object' && Array.isArray(s.fix.rooms) ? s.fix : null,
+        resto: s.resto && typeof s.resto === 'object' && s.resto.menu ? s.resto : null,
         icon: s.icon || '',
         sz: !!s.sizes,
         countries: Array.isArray(s.countries)

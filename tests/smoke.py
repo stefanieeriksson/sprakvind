@@ -176,7 +176,7 @@ def lang_suite(r, code, quick):
       for(const id of ids){const sh=SHOPS.find(x=>x.id===id);let served=0,ok=0;
         try{
           if(sh.kind==='items'){const n=Math.min(3,shopOrders(id).length);mktGo({t:id,n});
-            for(let i=0;i<n;i++){sv.tray=sv.lines.map(l=>({c:l.c,q:l.q,col:l.col,size:l.size}));if(sv.fx){sv.fx.room=sv.fx.o.room;sv.fx.thing=sv.fx.o.thing;if(sv.fx.wh)sv.fx.when=sv.fx.wh.k}const b=sv.right;mkServe(false);served++;if(sv.right>b)ok++;sv.i++;if(sv.i<sv.n)mktNext()}}
+            for(let i=0;i<n;i++){sv.tray=sv.lines.map(l=>({c:l.c,q:l.q,col:l.col,size:l.size}));if(sv.rs){const m=sv.rs.o.mods;m.no.forEach(k=>sv.rs.no.add(k));m.ex.forEach(k=>sv.rs.ex.add(k));m.sd.forEach(k=>sv.rs.sdp.add(k))}if(sv.fx){sv.fx.room=sv.fx.o.room;sv.fx.thing=sv.fx.o.thing;if(sv.fx.wh)sv.fx.when=sv.fx.wh.k}const b=sv.right;mkServe(false);served++;if(sv.right>b)ok++;sv.i++;if(sv.i<sv.n)mktNext()}}
           else{const n=Math.min(3,sh.orders.length);mktGo({t:id,n:n+1});
             for(let i=0;i<n;i++){const o=sv.fo;if(!o)break;for(const k of sv.fkeys)sv.form[k]=o.f[k];const b=sv.right;formServe(false);served++;if(sv.right>b)ok++;sv.i++;if(sv.i<sv.n)mktNext()}}
         }catch(e){out[id]='ERR '+e.message;continue}

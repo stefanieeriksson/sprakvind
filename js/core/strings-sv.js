@@ -1382,6 +1382,13 @@ window.SV_STRINGS = {
   Both: 'Båda',
   'On sale': 'Till salu',
   'Ask when': 'Fråga när',
+  Without: 'Utan',
+  Extra: 'Extra',
+  'On the side': 'Vid sidan',
+  'The changes:': 'Ändringarna:',
+  none: 'inga',
+  'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.':
+    'Kunderna beställer en måltid (en huvudrätt, ett tillbehör, en efterrätt, en dryck) och ändrar ibland: ställ fram rätterna och markera utan, extra eller vid sidan.',
   Where: 'Var',
   What: 'Vad',
   When: 'När',

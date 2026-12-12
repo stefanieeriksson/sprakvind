@@ -45,6 +45,14 @@ Rules that keep saved progress safe:
   `die Niederlande` (plOnly), `das Vereinigte Königreich`; fr `la France`, `le Portugal`, `les Pays-Bas` (plOnly), `l’Inde`;
   sv `Frankrike`, `Nederländerna`, `Storbritannien`; ja katakana/hiragana: `フランス`, `イギリス`, `ちゅうごく`, `にほん` (skip — home).
 
+## The restaurant (`resto`)
+
+A service with no hand-written orders: `"resto": {"menu": {"main": [...], "side": [...], "dessert": [...], "drink": [...]},
+"mods": [...], "say": {...}}`. A dish: `{"k", "w" (the word), "o" (how it is ordered: "una pizza"), "g" (its
+translation)}`, a main also `"mods": [keys]`. A change: `{"k", "w", "e" (picture) or "dot" (a sauce's colour), "no",
+"ex", "sd" (sauces only: on the side), "gno", "gex", "gsd" (translations)}`. `say.open`: [[start, end, translated
+start, translated end] …], `and`, `gand`. Orders are made by js/games/market-resto.js. Not in Japanese yet.
+
 ## The fix-it service (`fix`)
 
 A service (`"kind":"items","cat":"service"`) with a `shelf` of 16 tools (the Tools pack) and

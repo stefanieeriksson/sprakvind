@@ -61,6 +61,7 @@ js/
                         practice); orders must fit it. Shop colour on buttons/progress bar during a shift (shopCol).
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
+    market-resto.js   The restaurant: the shift's menu (4 per course), orders with changes, the note card.
                         office's More options (extras TXTRA, meals TMEAL) and Harder sentences.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
