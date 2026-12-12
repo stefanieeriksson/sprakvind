@@ -21,15 +21,30 @@ code += grab('js/ui/flags.js', 'const FLAGS = {');
 code += grab('js/core/languages.js', 'function checkPack(p) {');
 code += grab('js/games/market-services.js', 'const FDAYS =', '\nconst fLab ');
 code += grab('js/games/witness.js', 'const WCOL =', '\nconst wcount =');
-// every product's languages (products/<id>.json: langRoot); each root has its own index.json and meta.json
-const roots = fs
-  .readdirSync(path.join(dir, 'products'))
-  .filter(f => f.endsWith('.json'))
-  .map(f => JSON.parse(read('products/' + f)).langRoot);
+// every product's languages (products/<id>.json: langRoot); each root has its own index.json and meta.json.
+// Products may share a root (the same languages). One code in two DIFFERENT roots is an error: they'd be two
+// languages with one code (one would go unchecked, and progress files could mix them up).
+const PRODS = {}; // root → the product ids that use it
+for (const f of fs.readdirSync(path.join(dir, 'products')).filter(f => f.endsWith('.json'))) {
+  const p = JSON.parse(read('products/' + f));
+  (PRODS[p.langRoot] = PRODS[p.langRoot] || []).push(p.id);
+}
+const roots = Object.keys(PRODS);
 const ROOT = {}; // language code → its root folder
-for (const r of roots) for (const c of JSON.parse(read(r + '/index.json'))) ROOT[c] = r;
-const codes = Object.keys(ROOT);
 let bad = 0;
+for (const r of roots)
+  for (const c of JSON.parse(read(r + '/index.json'))) {
+    if (ROOT[c] && ROOT[c] !== r) {
+      bad++;
+      console.log(c, [
+        `The code "${c}" is used by two different language folders: ${ROOT[c]}/${c} and ${r}/${c}. Give one of them its own code.`
+      ]);
+      continue;
+    }
+    ROOT[c] = r;
+  }
+const label = c => PRODS[ROOT[c]].join('+') + ': ' + c; // "hp: sv-hp", so a failure says which product
+const codes = Object.keys(ROOT);
 const BUILTIN = {};
 const layout = {}; // problems with the folder layout itself, per language
 // the same assembly as js/boot.js: languages/<code>/language.json + languages/<code>/packs/<id>.json
@@ -83,7 +98,7 @@ const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN)
 for (const c of codes) {
   const E = layout[c].concat(checkPack(BUILTIN[c]));
   if (E.length) bad++;
-  console.log(c, E.length ? E : 'ok');
+  console.log(label(c), E.length ? E : 'ok');
 }
 // <root>/meta.json (languages/meta.json for startgrind): what the game loads at start-up about EVERY language of that
 // root (its meta and word count), so only the active language's files are fetched (js/boot.js). It is made from the
