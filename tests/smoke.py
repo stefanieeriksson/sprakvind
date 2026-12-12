@@ -154,6 +154,9 @@ class Run:
                     self.pg.wait_for_timeout(500)
                 self.key('2', 100)
                 continue
+            if mode == 'mkt' and self.ev("!!document.querySelector('#serve:disabled')"):
+                # Serve stays greyed out until something is picked (Dec 2026): put one thing on the counter / pick an option
+                self.ev("(document.querySelector('#stage .mki:not(.empty)')||document.querySelector('#stage .bkopts button')||document.querySelector('#stage .fxb')||{click(){}}).click()")
             self.key('Enter', 120)
         return started and not self.state()['prog']
 

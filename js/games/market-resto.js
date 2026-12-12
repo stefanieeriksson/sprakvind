@@ -152,6 +152,7 @@ function restoBind(s) {
         .querySelectorAll('.fxb')
         .forEach(x => x.setAttribute('aria-pressed', s.rs[g.dataset.rs].has(x.dataset.v)))
     );
+    mkServeUp();
   };
 }
 // serving: the changes must match too; each asked-for change counts toward its word
@@ -172,15 +173,16 @@ function restoCheck(s, timeout) {
       if (c) record(c, !timeout && set.has(k));
       asked.push(mm[t]);
     });
-  const picked = [];
+  const chips = [];
   for (const [t, set] of [
     ['no', r.no],
     ['ex', r.ex],
     ['sd', r.sdp]
-  ])
-    set.forEach(k => picked.push(restoMod(s.sh, k)[t]));
-  return {
-    ok,
-    html: `The changes: <b lang="${LANG.code}">${asked.length ? esc(asked.join(' · ')) : 'none'}</b>${ok ? '' : `<br>You picked: <span lang="${LANG.code}">${picked.length ? esc(picked.join(' · ')) : 'none'}</span>`}`
-  };
+  ]) {
+    m[t].forEach(k =>
+      chips.push(set.has(k) ? { k: 'ok', a: restoMod(s.sh, k)[t] } : { k: 'miss', b: restoMod(s.sh, k)[t] })
+    );
+    set.forEach(k => m[t].includes(k) || chips.push({ k: 'extra', a: restoMod(s.sh, k)[t] }));
+  }
+  return { ok, chips };
 }

@@ -94,6 +94,7 @@ function fixBind(s) {
     b.parentNode
       .querySelectorAll('.fxb')
       .forEach(x => x.setAttribute('aria-pressed', x.dataset.v === s.fx[k]));
+    mkServeUp();
   };
 }
 // serving: where, what (and when) must match too; the room and the thing count toward their words
@@ -107,20 +108,15 @@ function fixCheck(s, timeout) {
     tc = wcard(o.thing);
   if (rc) record(rc, !timeout && okR);
   if (tc) record(tc, !timeout && okT);
-  // the tools that do the job: the first one, then the others that also count
-  const tools = s.lines
-    .map(l => {
-      const [c, ...alt] = [l.c].concat(l.alts).map(x => esc(core(x.es)));
-      return alt.length ? `${c} (or ${alt.join(', ')})` : c;
-    })
-    .join(' + ');
-  const job = [fixLab(o.room), fixLab(o.thing)].concat(f.wh ? [esc(f.wh.k)] : [], [tools]).join(' · '),
-    got = [f.room ? fixLab(f.room) : '–', f.thing ? fixLab(f.thing) : '–']
-      .concat(f.wh ? [f.when ? esc(f.when) : '–'] : [])
-      .join(' · ');
-  const placeOk = okR && okT && okW;
+  const ch = (want, got, lab) =>
+    got === want
+      ? { k: 'ok', a: lab(got) }
+      : got
+        ? { k: 'bad', a: lab(got), b: lab(want) }
+        : { k: 'miss', b: lab(want) };
+  const nm = w => core(w);
   return {
     ok: okR && okT && okW,
-    html: `The job: <b lang="${LANG.code}">${job}</b>${placeOk ? '' : `<br>You picked: <span lang="${LANG.code}">${got}</span>`}`
+    chips: [ch(o.room, f.room, nm), ch(o.thing, f.thing, nm)].concat(f.wh ? [ch(f.wh.k, f.when, x => x)] : [])
   };
 }

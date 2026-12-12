@@ -692,6 +692,93 @@ html[lang='sv'] #pw:empty::before {
 .res.bad .ri {
   background: #d64037;
 }
+.res .vchips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.res .vlab {
+  flex-basis: 100%;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+/* the answer piece by piece (ui/answers.js vChips): right, wrong (→ the right one), missing, not asked for */
+.vc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px 3px 3px;
+  border: 1.5px solid;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.vc i {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+}
+.vc.ok {
+  border-color: #a8dcb7;
+  background: #effaf2;
+  color: #11702e;
+}
+.vc.ok i {
+  background: #178a3b;
+}
+.vc.bad {
+  border-color: #f1b7b1;
+  background: #fff2f0;
+  color: #9c2b23;
+}
+.vc.bad i {
+  background: #d64037;
+}
+.vc.bad s {
+  text-decoration-thickness: 1.5px;
+  opacity: 0.8;
+}
+.vc .vto {
+  opacity: 0.55;
+}
+.vc.bad b {
+  color: #11702e;
+  font-weight: 800;
+}
+.vc.miss {
+  border-style: dashed;
+  border-color: #b9c3cb;
+  background: #f5f7f8;
+  color: #46525c;
+}
+.vc.miss i {
+  background: #8d9aa4;
+}
+.vc small {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.vc.none {
+  padding: 3px 11px;
+  border-color: #cfd6dc;
+  color: var(--mute);
+}
 .res .rb {
   margin-top: 8px;
   font-size: 16px;

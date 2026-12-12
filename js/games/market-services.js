@@ -256,6 +256,7 @@ function formNext(cu) {
     if (e.target.closest('#bkclr')) {
       s.form = {};
       st.querySelectorAll('.bkopts button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      mkServeUp();
       return;
     }
     const b = e.target.closest('.bkopts button[data-v]');
@@ -272,6 +273,7 @@ function formNext(cu) {
       g.querySelectorAll('button[data-v]').forEach(x =>
         x.setAttribute('aria-pressed', a.includes(x.dataset.v))
       );
+      mkServeUp();
       return;
     }
     if (String(s.form[k]) === v) delete s.form[k];
@@ -279,8 +281,10 @@ function formNext(cu) {
     g.querySelectorAll('button[data-v]').forEach(x =>
       x.setAttribute('aria-pressed', String(s.form[k]) === x.dataset.v)
     );
+    mkServeUp();
   };
   $('#serve').onclick = () => mkServe(false);
+  mkServeUp();
   mkBar();
   if (autoSay !== 'none' || ordEar)
     setTimeout(() => {
@@ -357,9 +361,20 @@ function formServe(timeout) {
   });
   const lab = (k, v) => (v === undefined ? 'nothing' : fLab(fl, k, v)),
     name = k => (fl.find(x => x[0] === k) || [k, k])[1].replace(/^Time: /, '').replace(/ \(.*\)$/, '');
-  const wrong = per
-    .filter(p => !p.ok)
-    .map(p => `${esc(name(p.k))}: <b>${esc(lab(p.k, p.want))}</b>, not ${esc(lab(p.k, p.got))}`);
+  const wrong = per.filter(p => !p.ok),
+    empty = v => v === undefined || (Array.isArray(v) && !v.length),
+    chips = per
+      .filter(p => !(empty(p.want) && empty(p.got)))
+      .map(p => {
+        const n = name(p.k) + ': ';
+        return p.ok
+          ? { k: 'ok', a: n + lab(p.k, p.got), tl: false }
+          : empty(p.got)
+            ? { k: 'miss', b: n + lab(p.k, p.want), tl: false }
+            : empty(p.want)
+              ? { k: 'extra', a: n + lab(p.k, p.got), tl: false }
+              : { k: 'bad', a: n + lab(p.k, p.got), b: lab(p.k, p.want), tl: false };
+      });
   const av = $('#stage .mkcust');
   if (av) av.classList.add(ok ? 'happy' : 'cross');
   fill(
@@ -372,7 +387,7 @@ function formServe(timeout) {
         : timeout
           ? 'Too slow · the customer left'
           : `Not quite · ${wrong.length === 1 ? 'one detail was' : wrong.length + ' details were'} wrong`,
-      `${ok && nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(s.txt)}</b> <span class="muted">(${esc(s.ten)})</span>${!ok && wrong.length ? '<br>' + wrong.join(' · ') : ''}`
+      `${ok && nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(s.txt)}</b> <span class="muted">(${esc(s.ten)})</span>${!ok ? vChips(chips, 'You filled in') : ''}`
     ),
     B('nx', nxLabel(s), 1)
   );
