@@ -506,7 +506,7 @@ def header_suite(r, pg):
     pg.set_viewport_size({'width': 1280, 'height': 900}); pg.wait_for_timeout(200)
     pg.hover('#tabs [data-m="bet"]'); pg.wait_for_timeout(400)
     tip = r.ev("(t=>t&&!t.hidden&&t.classList.contains('on')?t.textContent:'')(document.getElementById('tip'))")
-    r.check(tip.startswith('The Casino') and len(tip) > 20, f'header tooltip at 1280px: got "{tip}"')
+    r.check(tip.startswith('Casino') and len(tip) > 20, f'header tooltip at 1280px: got "{tip}"')
     pg.mouse.move(600, 700); pg.wait_for_timeout(200)
     r.check(r.ev("document.getElementById('tip').hidden"), 'header tooltip: did not hide when the mouse left')
     for k in r.ev("MODES().map(m=>m[0])"):
@@ -620,7 +620,7 @@ def analytics_suite(r, pg):
     # pretend to be the web copy
     r.ev("window.__p0=location.pathname;ANALYTICS_HOSTS.push(location.hostname);lastView=null")
     r.tab('bet')
-    r.check(r.ev("document.title") == 'Språkvind – The Casino' and r.ev("location.pathname") == '/casino',
+    r.check(r.ev("document.title") == 'Språkvind – Casino' and r.ev("location.pathname") == '/casino',
             f'analytics: casino page view: title "{r.ev("document.title")}", address "{r.ev("location.pathname")}"')
     n = lambda: r.ev("(window.dataLayer||[]).filter(e=>e&&e.event==='virtual_page_view').length")
     k = n()
