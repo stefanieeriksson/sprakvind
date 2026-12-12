@@ -1,0 +1,152 @@
+/* css/29-gull.css: The gull (games/gull.js, HP only): a harbour scene with the gull and its speech bubble, and its
+   stolen words beside it. Phones: one column. */
+.stage[data-look='gull'] {
+  background: linear-gradient(#bfe2f5 0%, #e8f5fb 55%, #6fa8c8 55%, #4f8db3 100%);
+}
+.glwrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.glscene {
+  position: relative;
+  min-height: 320px;
+}
+.glbird .gullsvg {
+  display: block;
+  width: min(100%, 380px);
+  margin: 90px auto 0;
+}
+.glbird::after {
+  /* the pier it stands on */
+  content: '';
+  display: block;
+  width: 72%;
+  height: 14px;
+  margin: -16px auto 0;
+  background: #8a6448;
+  border-radius: 4px;
+  box-shadow: 0 6px 0 #6b4c33;
+}
+.glsay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 14px 18px;
+  background: #fff;
+  color: #1d2433;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+.glsay::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  right: 34%;
+  border: 12px solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+.glside {
+  background: #fff;
+  color: #1d2433;
+  border-radius: 16px;
+  padding: 18px;
+}
+.gllv {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+.glh {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+.glh span {
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.glwords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.glword {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 2px solid #d6dde6;
+  border-radius: 12px;
+  background: #f7fafc;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.glword span {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+.glword.on {
+  border-color: #1d4fb8;
+  background: #eaf1ff;
+}
+.glq:not(:empty) {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e9ef;
+}
+.glqw {
+  margin: 0 0 10px;
+}
+.glopts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.glopt {
+  padding: 12px;
+  border: 2px solid #d6dde6;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.glopt.right {
+  border-color: #14b37d;
+  background: #e5f8f0;
+}
+.glopt.wrong {
+  border-color: #e2231a;
+  background: #fdecea;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glword:hover,
+  .glopt:not(:disabled):hover {
+    border-color: #1d4fb8;
+  }
+}
+@media (max-width: 760px) {
+  .glwrap {
+    grid-template-columns: 1fr;
+  }
+  .glscene {
+    min-height: 260px;
+  }
+  .glbird .gullsvg {
+    width: min(100%, 300px);
+    margin-top: 80px;
+  }
+  .glopts {
+    grid-template-columns: 1fr;
+  }
+}

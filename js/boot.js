@@ -48,6 +48,8 @@ addEventListener('error', e => {
     'games/letterdrop.js',
     'ui/art.js',
     'games/garden.js',
+    'games/gull-art.js',
+    'games/gull.js',
     'ui/unlock.js',
     'ui/sidebar.js',
     'core/audio.js',
