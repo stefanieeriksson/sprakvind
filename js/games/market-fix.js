@@ -77,12 +77,20 @@ function fixCheck(s, timeout) {
     tc = wcard(o.thing);
   if (rc) record(rc, !timeout && okR);
   if (tc) record(tc, !timeout && okT);
-  const job = [fixLab(o.room), fixLab(o.thing)].concat(f.wh ? [esc(f.wh.k)] : []).join(' · '),
+  // the tools that do the job: the first one, then the others that also count
+  const tools = s.lines
+    .map(l => {
+      const [c, ...alt] = [l.c].concat(l.alts).map(x => esc(core(x.es)));
+      return alt.length ? `${c} (or ${alt.join(', ')})` : c;
+    })
+    .join(' + ');
+  const job = [fixLab(o.room), fixLab(o.thing)].concat(f.wh ? [esc(f.wh.k)] : [], [tools]).join(' · '),
     got = [f.room ? fixLab(f.room) : '–', f.thing ? fixLab(f.thing) : '–']
       .concat(f.wh ? [f.when ? esc(f.when) : '–'] : [])
       .join(' · ');
+  const placeOk = okR && okT && okW;
   return {
     ok: okR && okT && okW,
-    html: `The job: <b lang="${LANG.code}">${job}</b>${okR && okT && okW ? '' : ` · you picked <span lang="${LANG.code}">${got}</span>`}`
+    html: `The job: <b lang="${LANG.code}">${job}</b>${placeOk ? '' : `<br>You picked: <span lang="${LANG.code}">${got}</span>`}`
   };
 }

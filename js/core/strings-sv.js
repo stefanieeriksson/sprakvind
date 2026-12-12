@@ -1386,7 +1386,8 @@ window.SV_STRINGS = {
   What: 'Vad',
   When: 'När',
   'The job:': 'Jobbet:',
-  'you picked': 'du valde',
+  'You picked:': 'Du valde:',
+  '(or *)': '(eller *)',
   'On: customers also say when to come (today, tomorrow morning, Monday …); pick that too.':
     'På: kunderna säger också när du ska komma (i dag, i morgon förmiddag, på måndag …); välj det också.',
   'Customers say what’s broken and where: pick the room, the thing and the tools that fix it.':
