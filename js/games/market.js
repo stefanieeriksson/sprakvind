@@ -168,8 +168,9 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    - cafe:    drinks → food (bread, eggs, savoury dishes) → sweets
    - fruta:   fruits, then vegetables; each by colour: red → orange → yellow → green → purple/brown
    - ropa:    tops (incl. dresses and swimwear) → bottoms → socks and shoes → accessories
-   - ani:     pets → farm animals → wild animals → birds and sea animals
-   - casa:    by room: kitchen → bathroom → bedroom and living room
+   - ani:     pets → farm animals (the pet & farm shop)
+   - wild:    big animals → woods and small animals → creepy-crawlies → birds → sea animals (the exotic shop)
+   - casa:    kitchen → bathroom → cleaning → sewing → the rest
    - ciudad:  by type: reading (books, papers, maps) → writing and cutting → carrying and filing
    - muebles: by room: living room → bedroom
    - oficina: writing → paper → tools → tech
@@ -177,15 +178,17 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
 const SHELF_ORDER = {
   cafe: '☕ 🍵 🫖 🥛 🧃 💧 🍞 🥖 🥯 🥐 🥪 🧈 🥚 🍳 🥓 🧀 🥗 🍲 🍜 🍝 🍚 🍛 🍙 🍣 🍱 🥩 🍗 🍕 🍔 🌭 🍟 🧂 🥞 🍥 🧁 🍰 🍪 🍩 🍫 🍦 🍨',
-  fruta: '🍎 🍓 🍒 🍉 🍊 🍑 🥭 🍌 🍋 🍍 🍐 🍈 🥝 🥑 🫒 🍇 🫐 🥥 🌰 🍅 🌶 🥕 🍠 🌽 🥬 🥒 🫑 🥦 🫛 🍆 🧅 🧄 🥔 🫚 🍄 🫘',
+  fruta:
+    '🍎 🍓 🍒 🍉 🍊 🍑 🥭 🍌 🍋 🍍 🍐 🍈 🥝 🥑 🫒 🍇 🫐 🥥 🌰 🍅 🌶 🥕 🍠 🌽 🥬 🥒 🫑 🥦 🫛 🍆 🧅 🧄 🥔 🫚 🍄 🫘',
   ropa: '👕 👚 👔 🧶 👗 🧥 🩱 👙 🩲 👖 🩳 🧦 👟 👞 👠 🩰 👢 👡 🩴 🧢 🎩 👒 🧣 🧤 🎀 👜 ⌚ 💍 👓 🕶 ☂',
-  ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐎 🐄 🐖 🐑 🐐 🐔 🦆 🦁 🐅 🐯 🐘 🐒 🐻 🐼 🦒 🦓 🐺 🦊 🐍 🐸 🐝 🦋 🕷 🐦 🦜 🦉 🐧 🐟 🐠 🐬 🐋',
-  casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🧼 🪞 🛏 🛋 💺 🪑 📚 🖼 🕰 🏺 💡 🕯 📺 ☎ 🪴 🌸 📦 🧺 🔑 🏠 🚪 🪟',
+  ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐦 🦜 🐟 🐠 🐎 🐄 🐂 🐖 🐑 🐐 🐔 🐓 🐤 🦃 🦆 🦙',
+  wild: '🦁 🐅 🐯 🐘 🦏 🦛 🦒 🦓 🐫 🦘 🐨 🐼 🐻 🐺 🦊 🦌 🐒 🦔 🐿 🦦 🦇 🐍 🐊 🦖 🦄 🐸 🐌 🐞 🐝 🦋 🕷 🦉 🦢 🦚 🦩 🐧 🦭 🐬 🐋 🦈 🐙 🦀',
+  casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🫙 🧼 🪥 🧺 🧹 🪣 🧵 🪡 🧷 ⏰ 🔦 💡 📺 ☎ 🌸 📦 🔑',
   ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
   oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
 };
-const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'casa', 'ciudad', 'muebles', 'oficina'];
+const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'casa', 'ciudad', 'muebles', 'oficina'];
 const emo = e => String(e || '').replace(/️/g, '');
 const SHELF_RANK = Object.fromEntries(
   Object.entries(SHELF_ORDER).map(([k, v]) => [

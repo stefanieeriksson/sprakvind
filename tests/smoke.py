@@ -275,6 +275,14 @@ def progression_suite(r, pg):
     r.ev("S.apk=false;S.pg={};paint()")
     r.tab('col'); r.ev("S.apk=false;unlockRefresh()"); pg.wait_for_timeout(150)
     start = ['cafe', 'num', 'col', 'adj', 'adv', 'gente', 'ani', 'ciudad', 'fruta', 'verb', 'pron']
+    # pack splits (core/moves.js): a save from before the split keeps its progress per word, once
+    mv = r.ev("""(()=>{const m=(PACK.moves||[])[0]; if(!m) return 'none';
+      const old=Object.keys(m.ids)[0], nu=m.ids[old], keep={b:S.b,pg:S.pg,mv:S.mv,setup:S.setup};
+      S.b={[old]:{b:4,d:1,t:1}}; S.pg={v:1,un:{ani:1},sol:{},pk:0}; S.mv={}; S.setup={cards:{t:'ani',n:12}};
+      packMoves(); const ok=!!S.b[nu] && !S.b[old] && S.pg.un.wild===1 && S.setup.cards.t==='ani+wild' && S.mv[String(m.v)];
+      packMoves(); const once=!!S.b[nu];
+      Object.assign(S,keep); return ok && once ? 'ok' : JSON.stringify([S.b,S.pg])})()""")
+    r.check(mv in ('ok', 'none'), f'pack moves: old progress should follow its words once, got {mv}')
     got = r.ev("openFAM().map(f=>f.id)")
     r.check(sorted(got) == sorted(start) or set(start) <= set(got), f'progression: a fresh language should open the starter packs, got {got}')
     r.check(r.ev("document.querySelectorAll('#stage .bed').length") == len(got), 'progression: the Garden should show only unlocked packs')

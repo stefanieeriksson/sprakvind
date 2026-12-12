@@ -77,9 +77,12 @@
   "adj",
   "col",
   "fruta",
+  "home",
   "casa",
+  "furn",
   "ropa",
   "ani",
+  "wild",
   "ciudad",
   "cosas",
   "abstract",
@@ -1779,24 +1782,14 @@
   },
   {
    "id": "ani",
-   "name": "Le magasin de jouets",
-   "en": "Toy shop",
+   "name": "L’animalerie",
+   "en": "Pet & farm shop",
    "group": "ani",
    "aw": [
     "#d27b17",
     "#fff6dc"
    ],
    "orders": [
-    {
-     "t": "Je voudrais un loup, s’il vous plaît.",
-     "en": "I’d like a wolf, please.",
-     "items": [
-      {
-       "w": "le loup",
-       "q": 1
-      }
-     ]
-    },
     {
      "t": "Bonjour. Un poisson, s’il vous plaît.",
      "en": "A fish, please.",
@@ -1848,16 +1841,72 @@
      ]
     },
     {
-     "t": "Il me faut un canard et trois grenouilles.",
-     "en": "I need a duck and three frogs.",
+     "t": "Il me faut un cochon.",
+     "en": "I need a pig.",
      "items": [
       {
-       "w": "le canard",
+       "w": "le cochon",
        "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Je cherche une souris.",
+     "en": "I’m looking for a mouse.",
+     "items": [
+      {
+       "w": "la souris",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Il me faut trois chats.",
+     "en": "I need three cats.",
+     "items": [
+      {
+       "w": "le chat",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "Pour la petite ferme de mon fils : deux vaches, trois moutons et une poule, s’il vous plaît.",
+     "en": "For my son’s little farm: two cows, three sheep and a hen, please.",
+     "items": [
+      {
+       "w": "la vache",
+       "q": 2
       },
       {
-       "w": "la grenouille",
+       "w": "le mouton",
        "q": 3
+      },
+      {
+       "w": "la poule",
+       "q": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "name": "La boutique d’animaux exotiques",
+   "en": "Exotic animal shop",
+   "group": "wild",
+   "aw": [
+    "#2e6b3f",
+    "#e6f2e4"
+   ],
+   "orders": [
+    {
+     "t": "Je voudrais un loup, s’il vous plaît.",
+     "en": "I’d like a wolf, please.",
+     "items": [
+      {
+       "w": "le loup",
+       "q": 1
       }
      ]
     },
@@ -1904,26 +1953,6 @@
      ]
     },
     {
-     "t": "Il me faut un cochon.",
-     "en": "I need a pig.",
-     "items": [
-      {
-       "w": "le cochon",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Je cherche une souris.",
-     "en": "I’m looking for a mouse.",
-     "items": [
-      {
-       "w": "la souris",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "Je voudrais quatre loups, s’il vous plaît.",
      "en": "I’d like four wolves, please.",
      "items": [
@@ -1944,16 +1973,6 @@
      ]
     },
     {
-     "t": "Il me faut trois chats.",
-     "en": "I need three cats.",
-     "items": [
-      {
-       "w": "le chat",
-       "q": 3
-      }
-     ]
-    },
-    {
      "t": "Je cherche trois serpents.",
      "en": "I’m looking for three snakes.",
      "items": [
@@ -1964,58 +1983,12 @@
      ]
     },
     {
-     "t": "Je voudrais un chat et deux girafes, s’il vous plaît.",
-     "en": "I’d like a cat and two giraffes, please.",
-     "items": [
-      {
-       "w": "le chat",
-       "q": 1
-      },
-      {
-       "w": "la girafe",
-       "q": 2
-      }
-     ]
-    },
-    {
      "t": "Bonjour. Six éléphants, s’il vous plaît.",
      "en": "Six elephants, please.",
      "items": [
       {
        "w": "l’éléphant",
        "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Il me faut quatre serpents et trois moutons.",
-     "en": "I need four snakes and three sheep.",
-     "items": [
-      {
-       "w": "le serpent",
-       "q": 4
-      },
-      {
-       "w": "le mouton",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Je cherche deux loups, deux lions et trois poules.",
-     "en": "I’m looking for two wolves, two lions and three hens.",
-     "items": [
-      {
-       "w": "le loup",
-       "q": 2
-      },
-      {
-       "w": "le lion",
-       "q": 2
-      },
-      {
-       "w": "la poule",
-       "q": 3
       }
      ]
     },
@@ -2048,24 +2021,6 @@
       {
        "w": "le dauphin",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Pour la petite ferme de mon fils : deux vaches, trois moutons et une poule, s’il vous plaît.",
-     "en": "For my son’s little farm: two cows, three sheep and a hen, please.",
-     "items": [
-      {
-       "w": "la vache",
-       "q": 2
-      },
-      {
-       "w": "le mouton",
-       "q": 3
-      },
-      {
-       "w": "la poule",
-       "q": 1
       }
      ]
     },
@@ -2154,16 +2109,6 @@
      ]
     },
     {
-     "t": "Je cherche deux chaises.",
-     "en": "I’m looking for two chairs.",
-     "items": [
-      {
-       "w": "la chaise",
-       "q": 2
-      }
-     ]
-    },
-    {
      "t": "Je voudrais deux assiettes vertes, s’il vous plaît.",
      "en": "I’d like two green plates, please.",
      "items": [
@@ -2171,46 +2116,6 @@
        "w": "l’assiette",
        "q": 2,
        "col": "vert"
-      }
-     ]
-    },
-    {
-     "t": "Bonjour. Trois canapés noirs, s’il vous plaît.",
-     "en": "Three black sofas, please.",
-     "items": [
-      {
-       "w": "le canapé",
-       "q": 3,
-       "col": "noir"
-      }
-     ]
-    },
-    {
-     "t": "Il me faut une bougie et quatre boîtes.",
-     "en": "I need a candle and four boxes.",
-     "items": [
-      {
-       "w": "la bougie",
-       "q": 1
-      },
-      {
-       "w": "la boîte",
-       "q": 4
-      }
-     ]
-    },
-    {
-     "t": "Je cherche une assiette rouge et deux canapés.",
-     "en": "I’m looking for a red plate and two sofas.",
-     "items": [
-      {
-       "w": "l’assiette",
-       "q": 1,
-       "col": "rouge"
-      },
-      {
-       "w": "le canapé",
-       "q": 2
       }
      ]
     },
@@ -2225,24 +2130,6 @@
       {
        "w": "le verre",
        "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Bonjour. Six paniers, deux chaises et deux téléphones, s’il vous plaît.",
-     "en": "Six baskets, two chairs and two telephones, please.",
-     "items": [
-      {
-       "w": "le panier",
-       "q": 6
-      },
-      {
-       "w": "la chaise",
-       "q": 2
-      },
-      {
-       "w": "le téléphone",
-       "q": 2
       }
      ]
     },
@@ -2298,78 +2185,6 @@
      ]
     },
     {
-     "t": "Je cherche deux bougies jaunes.",
-     "en": "I’m looking for two yellow candles.",
-     "items": [
-      {
-       "w": "la bougie",
-       "q": 2,
-       "col": "jaune"
-      }
-     ]
-    },
-    {
-     "t": "Je voudrais un canapé et trois clés, s’il vous plaît.",
-     "en": "I’d like a sofa and three keys, please.",
-     "items": [
-      {
-       "w": "le canapé",
-       "q": 1
-      },
-      {
-       "w": "la clé",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Bonjour. Un canapé noir et quatre chaises, s’il vous plaît.",
-     "en": "A black sofa and four chairs, please.",
-     "items": [
-      {
-       "w": "le canapé",
-       "q": 1,
-       "col": "noir"
-      },
-      {
-       "w": "la chaise",
-       "q": 4
-      }
-     ]
-    },
-    {
-     "t": "Il me faut quatre miroirs et trois paniers.",
-     "en": "I need four mirrors and three baskets.",
-     "items": [
-      {
-       "w": "le miroir",
-       "q": 4
-      },
-      {
-       "w": "le panier",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Je cherche un téléphone, trois miroirs et deux chaises.",
-     "en": "I’m looking for a telephone, three mirrors and two chairs.",
-     "items": [
-      {
-       "w": "le téléphone",
-       "q": 1
-      },
-      {
-       "w": "le miroir",
-       "q": 3
-      },
-      {
-       "w": "la chaise",
-       "q": 2
-      }
-     ]
-    },
-    {
      "t": "Je déménage. Quatre assiettes, quatre verres et un panier, s’il vous plaît.",
      "en": "I’m moving house. Four plates, four glasses and a basket, please.",
      "items": [
@@ -2412,55 +2227,6 @@
       {
        "w": "l’ampoule",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Pour un dîner romantique : deux bougies rouges et une plante, s’il vous plaît.",
-     "en": "For a romantic dinner: two red candles and a plant, please.",
-     "items": [
-      {
-       "w": "la bougie",
-       "q": 2,
-       "col": "rouge"
-      },
-      {
-       "w": "la plante",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "J’ai besoin d’un miroir, d’une clé et de trois savons.",
-     "en": "I need a mirror, a key and three bars of soap.",
-     "items": [
-      {
-       "w": "le miroir",
-       "q": 1
-      },
-      {
-       "w": "la clé",
-       "q": 1
-      },
-      {
-       "w": "le savon",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Je voudrais deux chaises noires et une boîte blanche, s’il vous plaît.",
-     "en": "I’d like two black chairs and a white box, please.",
-     "items": [
-      {
-       "w": "la chaise",
-       "q": 2,
-       "col": "noir"
-      },
-      {
-       "w": "la boîte",
-       "q": 1,
-       "col": "blanc"
       }
      ]
     }
@@ -3311,6 +3077,68 @@
       },
       {
        "w": "l’horloge",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Je cherche deux chaises.",
+     "en": "I’m looking for two chairs.",
+     "items": [
+      {
+       "w": "la chaise",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "Bonjour. Trois canapés noirs, s’il vous plaît.",
+     "en": "Three black sofas, please.",
+     "items": [
+      {
+       "w": "le canapé",
+       "q": 3,
+       "col": "noir"
+      }
+     ]
+    },
+    {
+     "t": "Je cherche deux bougies jaunes.",
+     "en": "I’m looking for two yellow candles.",
+     "items": [
+      {
+       "w": "la bougie",
+       "q": 2,
+       "col": "jaune"
+      }
+     ]
+    },
+    {
+     "t": "Bonjour. Un canapé noir et quatre chaises, s’il vous plaît.",
+     "en": "A black sofa and four chairs, please.",
+     "items": [
+      {
+       "w": "le canapé",
+       "q": 1,
+       "col": "noir"
+      },
+      {
+       "w": "la chaise",
+       "q": 4
+      }
+     ]
+    },
+    {
+     "t": "Pour un dîner romantique : deux bougies rouges et une plante, s’il vous plaît.",
+     "en": "For a romantic dinner: two red candles and a plant, please.",
+     "items": [
+      {
+       "w": "la bougie",
+       "q": 2,
+       "col": "rouge"
+      },
+      {
+       "w": "la plante",
        "q": 1
       }
      ]
@@ -9347,5 +9175,84 @@
  "sizes": {
   "big": "grand/e",
   "small": "petit/e"
- }
+ },
+ "moves": [
+  {
+   "v": 1,
+   "ids": {
+    "ani14": "wild0",
+    "ani15": "wild1",
+    "ani16": "wild2",
+    "ani17": "wild3",
+    "ani18": "wild4",
+    "ani19": "wild5",
+    "ani20": "wild6",
+    "ani21": "wild7",
+    "ani22": "wild8",
+    "ani23": "wild9",
+    "ani24": "wild10",
+    "ani25": "wild11",
+    "ani26": "wild12",
+    "ani27": "wild13",
+    "ani28": "wild14",
+    "ani29": "wild15",
+    "ani30": "wild16",
+    "ani31": "wild17",
+    "ani32": "ani14",
+    "ani33": "ani15",
+    "casa0": "home0",
+    "casa1": "home1",
+    "casa2": "home2",
+    "casa3": "home3",
+    "casa4": "home4",
+    "casa5": "home5",
+    "casa6": "home6",
+    "casa7": "home7",
+    "casa8": "home8",
+    "casa9": "furn0",
+    "casa10": "furn1",
+    "casa11": "furn2",
+    "casa12": "furn3",
+    "casa13": "furn4",
+    "casa14": "casa0",
+    "casa15": "furn5",
+    "casa16": "casa1",
+    "casa17": "casa2",
+    "casa18": "casa3",
+    "casa19": "casa4",
+    "casa20": "casa5",
+    "casa21": "casa6",
+    "casa22": "casa7",
+    "casa23": "casa8",
+    "casa24": "furn6",
+    "casa25": "casa9",
+    "casa26": "home9",
+    "casa27": "furn7",
+    "casa28": "casa10",
+    "casa29": "casa11",
+    "casa30": "casa12",
+    "casa31": "casa13",
+    "casa32": "casa14",
+    "casa33": "casa15",
+    "casa34": "furn8",
+    "casa35": "furn9",
+    "casa36": "furn10",
+    "casa37": "furn11",
+    "casa38": "furn12",
+    "casa39": "furn13"
+   },
+   "packs": {
+    "ani": [
+     "wild"
+    ],
+    "casa": [
+     "home",
+     "furn"
+    ]
+   },
+   "shops": [
+    "wild"
+   ]
+  }
+ ]
 }
