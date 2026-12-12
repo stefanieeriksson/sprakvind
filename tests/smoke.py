@@ -9,6 +9,7 @@ Run it before every publish:
 What it checks
 - the language checker (tools/check.js) passes for every language;
 - the load-order check (tests/load_order.js) passes, if acorn is installed;
+- the sync merge rules and the chip ledger (tests/sync_merge.js) work;
 - no page errors and no console errors (blocked web fonts are ignored);
 - every card id in tests/card_ids/<lang>.txt still exists and still holds the same word (no reordering)
   (saved progress depends on them; new ids may only be appended);
@@ -658,6 +659,10 @@ def main():
     print(lo.stdout.strip())
     if lo.returncode != 0:
         fails.append('tests/load_order.js reported problems:\n' + lo.stdout + lo.stderr)
+    sm = subprocess.run(['node', os.path.join(ROOT, 'tests', 'sync_merge.js')], capture_output=True, text=True)
+    print(sm.stdout.strip())
+    if sm.returncode != 0:
+        fails.append('tests/sync_merge.js reported problems:\n' + sm.stdout + sm.stderr)
 
     from playwright.sync_api import sync_playwright
     tmp, split = prepare(a.dir)

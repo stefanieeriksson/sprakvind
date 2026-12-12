@@ -36,7 +36,8 @@ js/
     i18n.js             The base language: uiSv(), tr(), LOC(), langSub(); a page translator that shows the game's
                         text in Swedish while a pack with meta.base "sv" is active (content marked lang= is left alone).
     state.js            The saved state S, word boxes (Leitner), levels, record() after every answer (no level-up
-                        pop-ups during games since Dec 2026).
+                        pop-ups during games since Dec 2026). The chip ledger (S.cl per language): games change
+                        chips only with earn(n) / spend(n), never S.chips directly (sync needs the totals).
     progression.js      Language pack progression (rules in its header): starter packs (PSTART), S.pg per language,
                         packOpen/openFAM/openC (Smart mix, Surprise, Library, Garden, header use only open packs),
                         a pick after a pack's first Solid (progCheck after end screens and leaving), promotions'
@@ -54,6 +55,9 @@ js/
     economy.js          Chips: Casino payouts, the daily cap (CAP), playing for charity.
     audio.js            Speech: the browser's voice, else Claude's voice; beeps.
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
+    sync.js             Sync across devices with a code, no login (Settings → Sync across devices; rules in its
+                        header). The server is the sprakvind-sync repo (Cloud Run + Firestore), set as "syncUrl" in
+                        products/<id>.json; without it the section is hidden. Merge rules: syncLang().
     keyboard.js         Keyboard shortcuts and the key legend under the game.
     analytics.js        Analytics on the public web copy only (sprakvind.netlify.app): GTM dataLayer events for rounds,
                         language, settings, kiosk, errors (list + GTM setup: docs/analytics.md),
@@ -135,6 +139,7 @@ tests/
   smoke.py              Plays every game in every language in a headless browser. Run before merging to main.
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
+  sync_merge.js         The sync merge rules and the chip ledger, in Node (run by smoke.py).
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
 .github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).
 .prettierrc.json        Formatting settings (see Conventions).
@@ -202,7 +207,9 @@ languages/es/ ──► buildLang() ─► cards C (id, word, translation, group
                             │
                      record(card, ok) ─► S (boxes, stats, chips) ─► save()
                                                                      ├─ localStorage "palabritas"
-                                                                     └─ the person's database doc
+                                                                     ├─ the person's database doc
+                                                                     └─ the sync server, with a code
+                                                                        (activity end / page hidden; core/sync.js)
 ```
 
 - **Card ids** are `group id + word index` (a `_` is added when the group id ends in a
@@ -324,6 +331,7 @@ comment saying what it styles. Later files override earlier ones, so a rule in
 |---|---|---|
 | `node tools/check.js` | Every language and pack is valid | 1 s |
 | `node tests/load_order.js` | No script uses a later script while loading (needs `npm install --no-save acorn`) | 1 s |
+| `node tests/sync_merge.js` | Sync merge rules and the chip ledger | 1 s |
 | `python3 tests/smoke.py --quick` | Spanish only, every game once | ~20 s |
 | `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above | ~100 s |
 | `python3 tests/screens.py` | Screenshots for comparing before/after a refactor | a few minutes |

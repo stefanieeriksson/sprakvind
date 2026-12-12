@@ -116,7 +116,7 @@ function casPay(ok, bet, mult) {
     const room = Math.max(0, CAP - c.won),
       w = Math.min(win, room),
       r = win - w;
-    S.chips += w;
+    earn(w);
     c.won += w;
     c.pend += r;
     return { win, w, cg: 0, pend: r };
@@ -127,7 +127,7 @@ function casPay(ok, bet, mult) {
     chrNote();
     return { lost: l, cg: -l, fromPot: 1 };
   }
-  S.chips -= stake;
+  spend(stake);
   return { lost: stake, cg: 0 };
 }
 function chStat() {

@@ -184,6 +184,7 @@ function openSettings(sec, opener) {
   langUI();
   voicesPanel();
   voiceNote();
+  syncUI();
   if (!d.open) {
     if (d.showModal) d.showModal();
     else d.setAttribute('open', '');

@@ -338,7 +338,7 @@ function formServe(timeout) {
   if (ok) {
     tip = tipRoll(0);
     if (tip) {
-      S.chips += tip;
+      earn(tip);
       s.tips += tip;
       paint();
       save();

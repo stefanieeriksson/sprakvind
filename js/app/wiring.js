@@ -249,6 +249,8 @@ $('#reset').onclick = e => {
     S.lang = packOf(lg) ? lg : LANG0();
     unstash(S.lang);
   }
+  // a synced device stops syncing (the next sync would bring the progress back); the code keeps the old progress
+  if (syncStop()) toast(tr('Progress reset. Syncing stopped on this device.'));
   armed = false;
   e.target.textContent = 'Reset progress';
   inProg = null;

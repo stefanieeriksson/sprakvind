@@ -740,7 +740,7 @@ function mkServe(timeout) {
         (perkOn('num') && s.lines.some(l => l.q > 1) ? 1 : 0)
     );
     if (tip) {
-      S.chips += tip;
+      earn(tip);
       s.tips += tip;
       paint();
       save();
@@ -848,7 +848,7 @@ function mktEnd() {
   const st = $('#stage');
   const bonus = perkOn('opron') ? 1 : 0;
   if (bonus) {
-    S.chips += bonus;
+    earn(bonus);
     paint();
     save();
   }

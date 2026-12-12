@@ -226,7 +226,7 @@ function betNext() {
     lim = () => (s.replay || forCharity() ? Infinity : S.chips);
   let note = s.replay ? 'Practice: bet for fun, no chips move.' : '';
   if (!s.replay && !fc && S.chips < 1) {
-    S.chips = 1;
+    earn(1 - S.chips);
     s.bstart--;
     note = 'Out of chips: the house spots you one.';
     paint();
@@ -380,7 +380,7 @@ function betEnd() {
   hotLook(s);
   const bonus = perkOn('gente') ? 1 : 0;
   if (bonus) {
-    S.chips += bonus;
+    earn(bonus);
     paint();
     save();
   }
