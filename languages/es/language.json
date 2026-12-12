@@ -7071,7 +7071,7 @@
     "el desatascador",
     "la ratonera",
     "el extintor",
-    "el ladrillo"
+    "el pincel"
    ],
    "fix": {
     "rooms": [
@@ -7079,7 +7079,12 @@
      "el baño",
      "el dormitorio",
      "el salón",
-     "el jardín"
+     "el jardín",
+     "el garaje",
+     "el balcón",
+     "el sótano",
+     "el desván",
+     "el despacho"
     ],
     "things": [
      "la nevera",
@@ -7178,7 +7183,12 @@
      "la bañera": "@bath",
      "el sofá": "@sofa",
      "el cuadro": "@picture",
-     "la valla": "@fence"
+     "la valla": "@fence",
+     "el garaje": "@garage",
+     "el balcón": "@balcony",
+     "el sótano": "@basement",
+     "el desván": "@attic",
+     "el despacho": "@office"
     }
    },
    "orders": [
@@ -7515,18 +7525,6 @@
      "thing": "el cuadro"
     },
     {
-     "t": "Quiero hacer un muro pequeño junto a la valla del jardín. Para empezar, necesito un ladrillo.",
-     "en": "I want to build a small wall next to the garden fence. I need a brick to start with.",
-     "items": [
-      {
-       "w": "el ladrillo",
-       "q": 1
-      }
-     ],
-     "room": "el jardín",
-     "thing": "la valla"
-    },
-    {
      "t": "La puerta de la cocina está rota y no tengo herramientas. Traiga todas sus herramientas, por favor.",
      "en": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
      "items": [
@@ -7769,6 +7767,499 @@
      ],
      "room": "el baño",
      "thing": "la bañera"
+    },
+    {
+     "t": "La puerta del garaje ya no se puede cerrar con llave. Necesito un candado nuevo.",
+     "en": "The garage door can’t be locked any more. I need a new lock for it.",
+     "items": [
+      {
+       "w": "el candado",
+       "q": 1,
+       "alt": [
+        "la cadena"
+       ]
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la puerta"
+    },
+    {
+     "t": "La lámpara del garaje está rota y el techo es muy alto. No llego ni subido a una silla.",
+     "en": "The lamp in the garage is broken and the ceiling is very high. I can’t reach it, even standing on a chair.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "El enchufe del garaje se está cayendo de la pared. Hay que volver a atornillarlo.",
+     "en": "The socket in the garage is hanging off the wall. It needs to be screwed back on.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1,
+       "alt": [
+        "el tornillo",
+        "la caja de herramientas"
+       ]
+      }
+     ],
+     "room": "el garaje",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "La ventana del garaje está atascada y no se abre. Ya lo he probado todo.",
+     "en": "The window in the garage is stuck and won’t open. I’ve tried everything already.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1,
+       "alt": [
+        "el martillo"
+       ]
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Hay un ratón viviendo en la nevera del garaje. ¡Se ha comido todo mi queso!",
+     "en": "A mouse is living in the fridge in the garage. It’s eaten all my cheese!",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la nevera"
+    },
+    {
+     "t": "La puerta del balcón cuesta mucho de abrir. Creo que las bisagras están flojas.",
+     "en": "The balcony door is hard to open. I think the hinges are loose.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1,
+       "alt": [
+        "la caja de herramientas"
+       ]
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la puerta"
+    },
+    {
+     "t": "A la mesa del balcón le falta un tornillo. ¡Se ha caído a la calle!",
+     "en": "The table on the balcony has lost a screw. It fell down onto the street!",
+     "items": [
+      {
+       "w": "el tornillo",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Una silla del balcón está rota. A una pata le hacen falta unos clavos.",
+     "en": "A chair on the balcony is broken. One leg needs a few nails.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1,
+       "alt": [
+        "el tornillo",
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero colgar una lámpara en el balcón. Necesita algo de donde colgar.",
+     "en": "I want to hang a lamp on the balcony. It needs something to hang from.",
+     "items": [
+      {
+       "w": "el gancho",
+       "q": 1,
+       "alt": [
+        "el martillo"
+       ]
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Hay un árbol que crece pegado a la ventana del balcón. Hay que cortar algunas ramas.",
+     "en": "A tree is growing right up against the balcony window. Some branches have to go.",
+     "items": [
+      {
+       "w": "la sierra",
+       "q": 1,
+       "alt": [
+        "el hacha"
+       ]
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la ventana"
+    },
+    {
+     "t": "El grifo del sótano gotea. La tuerca está muy vieja y floja.",
+     "en": "The tap in the basement is dripping. The nut is very old and loose.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1,
+       "alt": [
+        "la caja de herramientas"
+       ]
+      }
+     ],
+     "room": "el sótano",
+     "thing": "el grifo"
+    },
+    {
+     "t": "La lámpara del sótano no funciona y está todo oscuro. Está muy arriba, en el techo.",
+     "en": "The lamp in the basement doesn’t work and it’s pitch dark. It hangs high up on the ceiling.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Hay ratones detrás de la nevera del sótano. Por la noche los oigo.",
+     "en": "There are mice behind the fridge in the basement. I can hear them at night.",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la nevera"
+    },
+    {
+     "t": "El fregadero del sótano está atascado. El agua huele fatal.",
+     "en": "The sink in the basement is blocked. The water smells terrible.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "el fregadero"
+    },
+    {
+     "t": "La puerta del sótano no se puede cerrar con llave. Ahí abajo guardo mi mejor vino.",
+     "en": "The basement door can’t be locked. I keep my best wine down there.",
+     "items": [
+      {
+       "w": "el candado",
+       "q": 1,
+       "alt": [
+        "la cadena"
+       ]
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la puerta"
+    },
+    {
+     "t": "No llego a la ventana del desván. Está arriba del todo, en el tejado.",
+     "en": "I can’t reach the window in the attic. It’s high up in the roof.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la ventana"
+    },
+    {
+     "t": "¡Sale humo de la lámpara vieja del desván! ¡Huele a quemado!",
+     "en": "Smoke is coming from the old lamp in the attic! I can smell something burning!",
+     "items": [
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "La cama vieja del desván se está desmontando. Le hacen falta unos clavos.",
+     "en": "The old bed in the attic is falling apart. It needs a few nails.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1,
+       "alt": [
+        "el tornillo",
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el desván",
+     "thing": "la cama"
+    },
+    {
+     "t": "He encontrado un cuadro antiguo en el desván y quiero colgarlo allí. Necesito algo para colgarlo.",
+     "en": "I’ve found an old picture in the attic and want to hang it up there. I need something to hang it on.",
+     "items": [
+      {
+       "w": "el gancho",
+       "q": 1,
+       "alt": [
+        "el martillo"
+       ]
+      }
+     ],
+     "room": "el desván",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Se me ha caído una llave debajo del sofá del desván. Es de metal y no llego.",
+     "en": "I’ve dropped a key under the sofa in the attic. It’s made of metal and I can’t reach it.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "el sofá"
+    },
+    {
+     "t": "La silla del despacho se mueve. Los tornillos de debajo del asiento están flojos.",
+     "en": "The chair in the office wobbles. The screws under the seat are loose.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1,
+       "alt": [
+        "el tornillo"
+       ]
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la silla"
+    },
+    {
+     "t": "El enchufe del despacho no funciona. No tengo ni idea de qué le pasa.",
+     "en": "The socket in the office doesn’t work. I have no idea what’s wrong with it.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el despacho",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "La lámpara del despacho cuelga suelta del techo. Necesita un gancho nuevo en el techo.",
+     "en": "The lamp in the office is hanging loose from the ceiling. It needs a new hook in the ceiling.",
+     "items": [
+      {
+       "w": "el gancho",
+       "q": 1,
+       "alt": [
+        "la escalera de mano",
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero colgar un cuadro en el despacho. Tengo que clavar un clavo en la pared.",
+     "en": "I want to hang a picture in the office. I have to knock a nail into the wall.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1,
+       "alt": [
+        "el gancho"
+       ]
+      }
+     ],
+     "room": "el despacho",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "La mesa del despacho es demasiado larga para la habitación. Hay que quitarle unos diez centímetros.",
+     "en": "The table in the office is too long for the room. About ten centimetres have to come off.",
+     "items": [
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la mesa"
+    },
+    {
+     "t": "La ventana del despacho no cierra. La manilla se ha soltado.",
+     "en": "The office window won’t close. The handle has come loose.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1,
+       "alt": [
+        "la caja de herramientas"
+       ]
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Quiero pintar la puerta de la cocina de amarillo. El color de ahora es muy aburrido.",
+     "en": "I want to paint the kitchen door yellow. The old colour is so boring.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la puerta"
+    },
+    {
+     "t": "Quiero pintar la puerta del baño de rosa. Mi hija ha elegido el color.",
+     "en": "I want to paint the bathroom door pink. My daughter chose the colour.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la puerta"
+    },
+    {
+     "t": "Quiero pintar la cama del dormitorio de blanco. Es vieja, pero todavía es una buena cama.",
+     "en": "I want to paint the bed in the bedroom white. It’s old, but it’s still a good bed.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la cama"
+    },
+    {
+     "t": "Quiero pintar la mesa del salón de verde. Ya he comprado la pintura.",
+     "en": "I want to paint the table in the living room green. I’ve already bought the paint.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero pintar la valla del jardín de rojo. La nuestra es la única gris de la calle.",
+     "en": "I want to paint the fence in the garden red. Ours is the only grey one in the street.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "Quiero pintar la puerta del garaje de negro. Así no se verá la suciedad.",
+     "en": "I want to paint the garage door black. Then nobody will see the dirt.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la puerta"
+    },
+    {
+     "t": "Quiero pintar la silla del balcón de azul. Azul como el mar.",
+     "en": "I want to paint the chair on the balcony blue. Blue like the sea.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero pintar la ventana del sótano de blanco. Ahí abajo está muy oscuro.",
+     "en": "I want to paint the window in the basement white. It’s so dark down there.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Quiero pintar la silla vieja del desván de amarillo. Así parecerá nueva.",
+     "en": "I want to paint the old chair in the attic yellow. Then it will look like new.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero pintar la puerta del despacho de azul. Mi jefe dice que el azul ayuda a pensar.",
+     "en": "I want to paint the office door blue. My boss says blue helps you think.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la puerta"
     }
    ]
   },

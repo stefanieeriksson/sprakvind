@@ -5328,7 +5328,7 @@
     "ラバーカップ",
     "ねずみとり",
     "しょうかき",
-    "れんが"
+    "はけ"
    ],
    "fix": {
     "rooms": [
@@ -5336,7 +5336,12 @@
      "おふろば",
      "しんしつ",
      "リビング",
-     "にわ"
+     "にわ",
+     "ガレージ",
+     "ベランダ",
+     "ちかしつ",
+     "やねうら",
+     "オフィス"
     ],
     "things": [
      "れいぞうこ",
@@ -5379,7 +5384,12 @@
      "おふろ": "@bath",
      "ソファ": "@sofa",
      "え": "@picture",
-     "フェンス": "@fence"
+     "フェンス": "@fence",
+     "ガレージ": "@garage",
+     "ベランダ": "@balcony",
+     "ちかしつ": "@basement",
+     "やねうら": "@attic",
+     "オフィス": "@office"
     },
     "when": [
      {
@@ -5772,18 +5782,6 @@
      "thing": "え"
     },
     {
-     "t": "にわの フェンスの よこに ちいさい かべを つくりたいです。まず れんがが ひつようです。",
-     "en": "I want to build a small wall next to the garden fence. I need a brick to start with.",
-     "items": [
-      {
-       "w": "れんが",
-       "q": 1
-      }
-     ],
-     "room": "にわ",
-     "thing": "フェンス"
-    },
-    {
      "t": "だいどころの ドアが こわれて いますが、どうぐが ありません。どうぐを ぜんぶ もって きて ください。",
      "en": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
      "items": [
@@ -6026,6 +6024,499 @@
      ],
      "room": "おふろば",
      "thing": "おふろ"
+    },
+    {
+     "t": "ガレージの ドアに かぎが かからなく なりました。あたらしい なんきんじょうが ひつようです。",
+     "en": "The garage door can’t be locked any more. I need a new lock for it.",
+     "items": [
+      {
+       "w": "なんきんじょう",
+       "q": 1,
+       "alt": [
+        "くさり"
+       ]
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "ドア"
+    },
+    {
+     "t": "ガレージの ランプが こわれて います。てんじょうが とても たかいです。いすに のっても とどきません。",
+     "en": "The lamp in the garage is broken and the ceiling is very high. I can’t reach it, even standing on a chair.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "ランプ"
+    },
+    {
+     "t": "ガレージの コンセントが かべから はずれそうです。ねじで とめなおさないと いけません。",
+     "en": "The socket in the garage is hanging off the wall. It needs to be screwed back on.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "ねじ",
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "コンセント"
+    },
+    {
+     "t": "ガレージの まどが ひっかかって あきません。もう いろいろ ためしました。",
+     "en": "The window in the garage is stuck and won’t open. I’ve tried everything already.",
+     "items": [
+      {
+       "w": "どうぐばこ",
+       "q": 1,
+       "alt": [
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "まど"
+    },
+    {
+     "t": "ガレージの れいぞうこに ねずみが すんで います。チーズを ぜんぶ たべられました！",
+     "en": "A mouse is living in the fridge in the garage. It’s eaten all my cheese!",
+     "items": [
+      {
+       "w": "ねずみとり",
+       "q": 1
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "ベランダの ドアが なかなか あきません。ちょうつがいが ゆるんで いると おもいます。",
+     "en": "The balcony door is hard to open. I think the hinges are loose.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "ドア"
+    },
+    {
+     "t": "ベランダの テーブルの ねじが ひとつ なくなりました。みちに おちて しまいました！",
+     "en": "The table on the balcony has lost a screw. It fell down onto the street!",
+     "items": [
+      {
+       "w": "ねじ",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "テーブル"
+    },
+    {
+     "t": "ベランダの いすが こわれて います。あしに くぎが いくつか ひつようです。",
+     "en": "A chair on the balcony is broken. One leg needs a few nails.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "ねじ",
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "いす"
+    },
+    {
+     "t": "ベランダに ランプを つるしたいです。つるす ものが ひつようです。",
+     "en": "I want to hang a lamp on the balcony. It needs something to hang from.",
+     "items": [
+      {
+       "w": "フック",
+       "q": 1,
+       "alt": [
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "ランプ"
+    },
+    {
+     "t": "ベランダの まどの すぐ そばに きが はえて います。えだを なんぼんか きらないと いけません。",
+     "en": "A tree is growing right up against the balcony window. Some branches have to go.",
+     "items": [
+      {
+       "w": "のこぎり",
+       "q": 1,
+       "alt": [
+        "おの"
+       ]
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "まど"
+    },
+    {
+     "t": "ちかしつの じゃぐちから みずが おちます。ナットが ふるくて ゆるんで います。",
+     "en": "The tap in the basement is dripping. The nut is very old and loose.",
+     "items": [
+      {
+       "w": "スパナ",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "じゃぐち"
+    },
+    {
+     "t": "ちかしつの ランプが つかなくて、まっくらです。てんじょうの たかい ところに あります。",
+     "en": "The lamp in the basement doesn’t work and it’s pitch dark. It hangs high up on the ceiling.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "ランプ"
+    },
+    {
+     "t": "ちかしつの れいぞうこの うしろに ねずみが います。よる おとが きこえます。",
+     "en": "There are mice behind the fridge in the basement. I can hear them at night.",
+     "items": [
+      {
+       "w": "ねずみとり",
+       "q": 1
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "ちかしつの ながしが つまって います。みずが とても くさいです。",
+     "en": "The sink in the basement is blocked. The water smells terrible.",
+     "items": [
+      {
+       "w": "ラバーカップ",
+       "q": 1
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "ながし"
+    },
+    {
+     "t": "ちかしつの ドアに かぎが かかりません。いちばん いい ワインが あるんです。",
+     "en": "The basement door can’t be locked. I keep my best wine down there.",
+     "items": [
+      {
+       "w": "なんきんじょう",
+       "q": 1,
+       "alt": [
+        "くさり"
+       ]
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "ドア"
+    },
+    {
+     "t": "やねうらの まどに てが とどきません。やねの たかい ところに あります。",
+     "en": "I can’t reach the window in the attic. It’s high up in the roof.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1
+      }
+     ],
+     "room": "やねうら",
+     "thing": "まど"
+    },
+    {
+     "t": "やねうらの ふるい ランプから けむりが でて います！こげた においが します！",
+     "en": "Smoke is coming from the old lamp in the attic! I can smell something burning!",
+     "items": [
+      {
+       "w": "しょうかき",
+       "q": 1
+      }
+     ],
+     "room": "やねうら",
+     "thing": "ランプ"
+    },
+    {
+     "t": "やねうらの ふるい ベッドが こわれそうです。くぎが いくつか ひつようです。",
+     "en": "The old bed in the attic is falling apart. It needs a few nails.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "ねじ",
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "やねうら",
+     "thing": "ベッド"
+    },
+    {
+     "t": "やねうらで ふるい えを みつけました。そこに かけたいです。かける ものが ひつようです。",
+     "en": "I’ve found an old picture in the attic and want to hang it up there. I need something to hang it on.",
+     "items": [
+      {
+       "w": "フック",
+       "q": 1,
+       "alt": [
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "やねうら",
+     "thing": "え"
+    },
+    {
+     "t": "やねうらの ソファの したに かぎを おとしました。きんぞくですが、てが とどきません。",
+     "en": "I’ve dropped a key under the sofa in the attic. It’s made of metal and I can’t reach it.",
+     "items": [
+      {
+       "w": "じしゃく",
+       "q": 1
+      }
+     ],
+     "room": "やねうら",
+     "thing": "ソファ"
+    },
+    {
+     "t": "オフィスの いすが ぐらぐら します。すわる ところの したの ねじが ゆるんで います。",
+     "en": "The chair in the office wobbles. The screws under the seat are loose.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "ねじ"
+       ]
+      }
+     ],
+     "room": "オフィス",
+     "thing": "いす"
+    },
+    {
+     "t": "オフィスの コンセントが つかえません。なにが わるいのか ぜんぜん わかりません。",
+     "en": "The socket in the office doesn’t work. I have no idea what’s wrong with it.",
+     "items": [
+      {
+       "w": "どうぐばこ",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "オフィス",
+     "thing": "コンセント"
+    },
+    {
+     "t": "オフィスの ランプが てんじょうから ぶらさがって います。てんじょうに あたらしい フックが ひつようです。",
+     "en": "The lamp in the office is hanging loose from the ceiling. It needs a new hook in the ceiling.",
+     "items": [
+      {
+       "w": "フック",
+       "q": 1,
+       "alt": [
+        "はしご",
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "オフィス",
+     "thing": "ランプ"
+    },
+    {
+     "t": "オフィスに えを かけたいです。かべに くぎを うたないと いけません。",
+     "en": "I want to hang a picture in the office. I have to knock a nail into the wall.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "フック"
+       ]
+      }
+     ],
+     "room": "オフィス",
+     "thing": "え"
+    },
+    {
+     "t": "オフィスの テーブルが へやに たいして ながすぎます。じゅっセンチぐらい きらないと いけません。",
+     "en": "The table in the office is too long for the room. About ten centimetres have to come off.",
+     "items": [
+      {
+       "w": "のこぎり",
+       "q": 1
+      }
+     ],
+     "room": "オフィス",
+     "thing": "テーブル"
+    },
+    {
+     "t": "オフィスの まどが しまりません。とってが とれて しまいました。",
+     "en": "The office window won’t close. The handle has come loose.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "オフィス",
+     "thing": "まど"
+    },
+    {
+     "t": "だいどころの ドアを きいろに ぬりたいです。いまの いろは つまらないです。",
+     "en": "I want to paint the kitchen door yellow. The old colour is so boring.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "ドア"
+    },
+    {
+     "t": "おふろばの ドアを ピンクに ぬりたいです。むすめが いろを えらびました。",
+     "en": "I want to paint the bathroom door pink. My daughter chose the colour.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "おふろば",
+     "thing": "ドア"
+    },
+    {
+     "t": "しんしつの ベッドを しろに ぬりたいです。ふるいですが、まだ いい ベッドです。",
+     "en": "I want to paint the bed in the bedroom white. It’s old, but it’s still a good bed.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "ベッド"
+    },
+    {
+     "t": "リビングの テーブルを みどりに ぬりたいです。ペンキは もう かいました。",
+     "en": "I want to paint the table in the living room green. I’ve already bought the paint.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "リビング",
+     "thing": "テーブル"
+    },
+    {
+     "t": "にわの フェンスを あかに ぬりたいです。この みちで はいいろなのは うちだけです。",
+     "en": "I want to paint the fence in the garden red. Ours is the only grey one in the street.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "にわ",
+     "thing": "フェンス"
+    },
+    {
+     "t": "ガレージの ドアを くろに ぬりたいです。そう すれば よごれが みえません。",
+     "en": "I want to paint the garage door black. Then nobody will see the dirt.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "ガレージ",
+     "thing": "ドア"
+    },
+    {
+     "t": "ベランダの いすを あおに ぬりたいです。うみのような あおです。",
+     "en": "I want to paint the chair on the balcony blue. Blue like the sea.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "ベランダ",
+     "thing": "いす"
+    },
+    {
+     "t": "ちかしつの まどを しろに ぬりたいです。したは とても くらいです。",
+     "en": "I want to paint the window in the basement white. It’s so dark down there.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "ちかしつ",
+     "thing": "まど"
+    },
+    {
+     "t": "やねうらの ふるい いすを きいろに ぬりたいです。あたらしく みえるでしょう。",
+     "en": "I want to paint the old chair in the attic yellow. Then it will look like new.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "やねうら",
+     "thing": "いす"
+    },
+    {
+     "t": "オフィスの ドアを あおに ぬりたいです。じょうしが あおは かんがえるのに いいと いいます。",
+     "en": "I want to paint the office door blue. My boss says blue helps you think.",
+     "items": [
+      {
+       "w": "はけ",
+       "q": 1
+      }
+     ],
+     "room": "オフィス",
+     "thing": "ドア"
     }
    ]
   },

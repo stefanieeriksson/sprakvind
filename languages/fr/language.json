@@ -6272,7 +6272,7 @@
     "la ventouse",
     "la tapette à souris",
     "l’extincteur",
-    "la brique"
+    "le pinceau"
    ],
    "fix": {
     "rooms": [
@@ -6280,7 +6280,12 @@
      "la salle de bains",
      "la chambre",
      "le salon",
-     "le jardin"
+     "le jardin",
+     "le garage",
+     "le balcon",
+     "la cave",
+     "le grenier",
+     "le bureau"
     ],
     "things": [
      "le frigo",
@@ -6379,7 +6384,12 @@
      "la baignoire": "@bath",
      "le canapé": "@sofa",
      "le cadre": "@picture",
-     "la clôture": "@fence"
+     "la clôture": "@fence",
+     "le garage": "@garage",
+     "le balcon": "@balcony",
+     "la cave": "@basement",
+     "le grenier": "@attic",
+     "le bureau": "@office"
     }
    },
    "orders": [
@@ -6716,18 +6726,6 @@
      "thing": "le cadre"
     },
     {
-     "t": "Je veux construire un petit mur à côté de la clôture du jardin. Pour commencer, il me faut une brique.",
-     "en": "I want to build a small wall next to the garden fence. I need a brick to start with.",
-     "items": [
-      {
-       "w": "la brique",
-       "q": 1
-      }
-     ],
-     "room": "le jardin",
-     "thing": "la clôture"
-    },
-    {
      "t": "La porte de la cuisine est cassée et je n’ai pas d’outils. Apportez tous vos outils, s’il vous plaît.",
      "en": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
      "items": [
@@ -6970,6 +6968,499 @@
      ],
      "room": "la salle de bains",
      "thing": "la baignoire"
+    },
+    {
+     "t": "On ne peut plus fermer à clé la porte du garage. Il me faut un nouveau cadenas.",
+     "en": "The garage door can’t be locked any more. I need a new lock for it.",
+     "items": [
+      {
+       "w": "le cadenas",
+       "q": 1,
+       "alt": [
+        "la chaîne"
+       ]
+      }
+     ],
+     "room": "le garage",
+     "thing": "la porte"
+    },
+    {
+     "t": "La lampe du garage est cassée et le plafond est très haut. Je n’y arrive pas, même debout sur une chaise.",
+     "en": "The lamp in the garage is broken and the ceiling is very high. I can’t reach it, even standing on a chair.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le garage",
+     "thing": "la lampe"
+    },
+    {
+     "t": "La prise du garage se détache du mur. Il faut la revisser.",
+     "en": "The socket in the garage is hanging off the wall. It needs to be screwed back on.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1,
+       "alt": [
+        "la vis",
+        "la boîte à outils"
+       ]
+      }
+     ],
+     "room": "le garage",
+     "thing": "la prise"
+    },
+    {
+     "t": "La fenêtre du garage est coincée et ne s’ouvre pas. J’ai déjà tout essayé.",
+     "en": "The window in the garage is stuck and won’t open. I’ve tried everything already.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1,
+       "alt": [
+        "le marteau"
+       ]
+      }
+     ],
+     "room": "le garage",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Une souris habite dans le frigo du garage. Elle a mangé tout mon fromage !",
+     "en": "A mouse is living in the fridge in the garage. It’s eaten all my cheese!",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "le frigo"
+    },
+    {
+     "t": "La porte du balcon s’ouvre mal. Je crois que les charnières sont desserrées.",
+     "en": "The balcony door is hard to open. I think the hinges are loose.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1,
+       "alt": [
+        "la boîte à outils"
+       ]
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la porte"
+    },
+    {
+     "t": "Il manque une vis à la table du balcon. Elle est tombée dans la rue !",
+     "en": "The table on the balcony has lost a screw. It fell down onto the street!",
+     "items": [
+      {
+       "w": "la vis",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la table"
+    },
+    {
+     "t": "Une chaise du balcon est cassée. Un pied a besoin de quelques clous.",
+     "en": "A chair on the balcony is broken. One leg needs a few nails.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1,
+       "alt": [
+        "la vis",
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux accrocher une lampe sur le balcon. Il lui faut quelque chose pour la suspendre.",
+     "en": "I want to hang a lamp on the balcony. It needs something to hang from.",
+     "items": [
+      {
+       "w": "le crochet",
+       "q": 1,
+       "alt": [
+        "le marteau"
+       ]
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Un arbre pousse juste contre la fenêtre du balcon. Il faut couper quelques branches.",
+     "en": "A tree is growing right up against the balcony window. Some branches have to go.",
+     "items": [
+      {
+       "w": "la scie",
+       "q": 1,
+       "alt": [
+        "la hache"
+       ]
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Le robinet de la cave fuit. L’écrou est très vieux et desserré.",
+     "en": "The tap in the basement is dripping. The nut is very old and loose.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1,
+       "alt": [
+        "la boîte à outils"
+       ]
+      }
+     ],
+     "room": "la cave",
+     "thing": "le robinet"
+    },
+    {
+     "t": "La lampe de la cave ne marche pas et il fait tout noir. Elle est tout en haut, au plafond.",
+     "en": "The lamp in the basement doesn’t work and it’s pitch dark. It hangs high up on the ceiling.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "la cave",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Il y a des souris derrière le frigo de la cave. Je les entends la nuit.",
+     "en": "There are mice behind the fridge in the basement. I can hear them at night.",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "le frigo"
+    },
+    {
+     "t": "L’évier de la cave est bouché. L’eau sent très mauvais.",
+     "en": "The sink in the basement is blocked. The water smells terrible.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "l’évier"
+    },
+    {
+     "t": "On ne peut pas fermer la porte de la cave à clé. J’y garde mon meilleur vin.",
+     "en": "The basement door can’t be locked. I keep my best wine down there.",
+     "items": [
+      {
+       "w": "le cadenas",
+       "q": 1,
+       "alt": [
+        "la chaîne"
+       ]
+      }
+     ],
+     "room": "la cave",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je n’arrive pas à atteindre la fenêtre du grenier. Elle est tout en haut, dans le toit.",
+     "en": "I can’t reach the window in the attic. It’s high up in the roof.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "De la fumée sort de la vieille lampe du grenier ! Ça sent le brûlé !",
+     "en": "Smoke is coming from the old lamp in the attic! I can smell something burning!",
+     "items": [
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Le vieux lit du grenier tombe en morceaux. Il faut quelques clous.",
+     "en": "The old bed in the attic is falling apart. It needs a few nails.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1,
+       "alt": [
+        "la vis",
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le lit"
+    },
+    {
+     "t": "J’ai trouvé un vieux tableau au grenier et je veux l’accrocher là-haut. Il me faut quelque chose pour l’accrocher.",
+     "en": "I’ve found an old picture in the attic and want to hang it up there. I need something to hang it on.",
+     "items": [
+      {
+       "w": "le crochet",
+       "q": 1,
+       "alt": [
+        "le marteau"
+       ]
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le cadre"
+    },
+    {
+     "t": "J’ai fait tomber une clé sous le canapé du grenier. Elle est en métal et je n’arrive pas à l’attraper.",
+     "en": "I’ve dropped a key under the sofa in the attic. It’s made of metal and I can’t reach it.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le canapé"
+    },
+    {
+     "t": "La chaise du bureau bouge. Les vis sous le siège sont desserrées.",
+     "en": "The chair in the office wobbles. The screws under the seat are loose.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1,
+       "alt": [
+        "la vis"
+       ]
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la chaise"
+    },
+    {
+     "t": "La prise du bureau ne marche pas. Je n’ai aucune idée de ce qui ne va pas.",
+     "en": "The socket in the office doesn’t work. I have no idea what’s wrong with it.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la prise"
+    },
+    {
+     "t": "La lampe du bureau pend du plafond. Il lui faut un nouveau crochet au plafond.",
+     "en": "The lamp in the office is hanging loose from the ceiling. It needs a new hook in the ceiling.",
+     "items": [
+      {
+       "w": "le crochet",
+       "q": 1,
+       "alt": [
+        "l’échelle",
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux accrocher un tableau dans le bureau. Je dois planter un clou dans le mur.",
+     "en": "I want to hang a picture in the office. I have to knock a nail into the wall.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1,
+       "alt": [
+        "le crochet"
+       ]
+      }
+     ],
+     "room": "le bureau",
+     "thing": "le cadre"
+    },
+    {
+     "t": "La table du bureau est trop longue pour la pièce. Il faut enlever une dizaine de centimètres.",
+     "en": "The table in the office is too long for the room. About ten centimetres have to come off.",
+     "items": [
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la table"
+    },
+    {
+     "t": "La fenêtre du bureau ne ferme pas. La poignée s’est détachée.",
+     "en": "The office window won’t close. The handle has come loose.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1,
+       "alt": [
+        "la boîte à outils"
+       ]
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Je veux peindre la porte de la cuisine en jaune. L’ancienne couleur est trop triste.",
+     "en": "I want to paint the kitchen door yellow. The old colour is so boring.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je veux peindre la porte de la salle de bains en rose. C’est ma fille qui a choisi la couleur.",
+     "en": "I want to paint the bathroom door pink. My daughter chose the colour.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je veux peindre le lit de la chambre en blanc. Il est vieux, mais c’est encore un bon lit.",
+     "en": "I want to paint the bed in the bedroom white. It’s old, but it’s still a good bed.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le lit"
+    },
+    {
+     "t": "Je veux peindre la table du salon en vert. J’ai déjà acheté la peinture.",
+     "en": "I want to paint the table in the living room green. I’ve already bought the paint.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux peindre la clôture du jardin en rouge. La nôtre est la seule grise de la rue.",
+     "en": "I want to paint the fence in the garden red. Ours is the only grey one in the street.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "Je veux peindre la porte du garage en noir. Comme ça, on ne verra pas la saleté.",
+     "en": "I want to paint the garage door black. Then nobody will see the dirt.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je veux peindre la chaise du balcon en bleu. Bleue comme la mer.",
+     "en": "I want to paint the chair on the balcony blue. Blue like the sea.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux peindre la fenêtre de la cave en blanc. Il fait si sombre en bas.",
+     "en": "I want to paint the window in the basement white. It’s so dark down there.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Je veux peindre la vieille chaise du grenier en jaune. Comme ça, elle aura l’air neuve.",
+     "en": "I want to paint the old chair in the attic yellow. Then it will look like new.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux peindre la porte du bureau en bleu. Mon patron dit que le bleu aide à réfléchir.",
+     "en": "I want to paint the office door blue. My boss says blue helps you think.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la porte"
     }
    ]
   },

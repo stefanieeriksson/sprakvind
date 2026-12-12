@@ -7791,7 +7791,7 @@
     "a plunger",
     "a mousetrap",
     "a fire extinguisher",
-    "a brick"
+    "a paintbrush"
    ],
    "fix": {
     "rooms": [
@@ -7799,7 +7799,12 @@
      "a bathroom",
      "a bedroom",
      "a living room",
-     "a garden"
+     "a garden",
+     "a garage",
+     "a balcony",
+     "a basement",
+     "an attic",
+     "an office"
     ],
     "things": [
      "a fridge",
@@ -7898,7 +7903,12 @@
      "a bath": "@bath",
      "a sofa": "@sofa",
      "a picture": "@picture",
-     "a fence": "@fence"
+     "a fence": "@fence",
+     "a garage": "@garage",
+     "a balcony": "@balcony",
+     "a basement": "@basement",
+     "an attic": "@attic",
+     "an office": "@office"
     }
    },
    "orders": [
@@ -8235,18 +8245,6 @@
      "thing": "a picture"
     },
     {
-     "t": "I want to build a small wall next to the garden fence. I need a brick to start with.",
-     "en": "Jag vill bygga en liten mur vid staketet i trädgården. Till att börja med behöver jag en tegelsten.",
-     "items": [
-      {
-       "w": "a brick",
-       "q": 1
-      }
-     ],
-     "room": "a garden",
-     "thing": "a fence"
-    },
-    {
      "t": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
      "en": "Dörren i köket är trasig och jag har inga verktyg. Ta med alla dina verktyg, tack.",
      "items": [
@@ -8489,6 +8487,499 @@
      ],
      "room": "a bathroom",
      "thing": "a bath"
+    },
+    {
+     "t": "The garage door can’t be locked any more. I need a new lock for it.",
+     "en": "Det går inte att låsa dörren till garaget längre. Jag behöver ett nytt lås till den.",
+     "items": [
+      {
+       "w": "a padlock",
+       "q": 1,
+       "alt": [
+        "a chain"
+       ]
+      }
+     ],
+     "room": "a garage",
+     "thing": "a door"
+    },
+    {
+     "t": "The lamp in the garage is broken and the ceiling is very high. I can’t reach it, even standing on a chair.",
+     "en": "Lampan i garaget är trasig och taket är väldigt högt. Jag når inte ens om jag står på en stol.",
+     "items": [
+      {
+       "w": "a ladder",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a garage",
+     "thing": "a lamp"
+    },
+    {
+     "t": "The socket in the garage is hanging off the wall. It needs to be screwed back on.",
+     "en": "Eluttaget i garaget hänger löst från väggen. Det måste skruvas fast igen.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1,
+       "alt": [
+        "a screw",
+        "a toolbox"
+       ]
+      }
+     ],
+     "room": "a garage",
+     "thing": "a socket"
+    },
+    {
+     "t": "The window in the garage is stuck and won’t open. I’ve tried everything already.",
+     "en": "Fönstret i garaget har fastnat och går inte att öppna. Jag har redan provat allt.",
+     "items": [
+      {
+       "w": "a toolbox",
+       "q": 1,
+       "alt": [
+        "a hammer"
+       ]
+      }
+     ],
+     "room": "a garage",
+     "thing": "a window"
+    },
+    {
+     "t": "A mouse is living in the fridge in the garage. It’s eaten all my cheese!",
+     "en": "En mus bor i kylskåpet i garaget. Den har ätit upp all min ost!",
+     "items": [
+      {
+       "w": "a mousetrap",
+       "q": 1
+      }
+     ],
+     "room": "a garage",
+     "thing": "a fridge"
+    },
+    {
+     "t": "The balcony door is hard to open. I think the hinges are loose.",
+     "en": "Balkongdörren är svår att öppna. Jag tror att gångjärnen sitter löst.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1,
+       "alt": [
+        "a toolbox"
+       ]
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a door"
+    },
+    {
+     "t": "The table on the balcony has lost a screw. It fell down onto the street!",
+     "en": "Bordet på balkongen har tappat en skruv. Den ramlade ner på gatan!",
+     "items": [
+      {
+       "w": "a screw",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a table"
+    },
+    {
+     "t": "A chair on the balcony is broken. One leg needs a few nails.",
+     "en": "En stol på balkongen är trasig. Ett ben behöver några spikar.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1,
+       "alt": [
+        "a screw",
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a chair"
+    },
+    {
+     "t": "I want to hang a lamp on the balcony. It needs something to hang from.",
+     "en": "Jag vill hänga upp en lampa på balkongen. Den behöver något att hänga i.",
+     "items": [
+      {
+       "w": "a hook",
+       "q": 1,
+       "alt": [
+        "a hammer"
+       ]
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a lamp"
+    },
+    {
+     "t": "A tree is growing right up against the balcony window. Some branches have to go.",
+     "en": "Ett träd växer precis intill balkongfönstret. Några grenar måste bort.",
+     "items": [
+      {
+       "w": "a saw",
+       "q": 1,
+       "alt": [
+        "an axe"
+       ]
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a window"
+    },
+    {
+     "t": "The tap in the basement is dripping. The nut is very old and loose.",
+     "en": "Kranen i källaren droppar. Muttern är väldigt gammal och sitter löst.",
+     "items": [
+      {
+       "w": "a spanner",
+       "q": 1,
+       "alt": [
+        "a toolbox"
+       ]
+      }
+     ],
+     "room": "a basement",
+     "thing": "a tap"
+    },
+    {
+     "t": "The lamp in the basement doesn’t work and it’s pitch dark. It hangs high up on the ceiling.",
+     "en": "Lampan i källaren fungerar inte och det är kolsvart. Den sitter högt uppe i taket.",
+     "items": [
+      {
+       "w": "a ladder",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a basement",
+     "thing": "a lamp"
+    },
+    {
+     "t": "There are mice behind the fridge in the basement. I can hear them at night.",
+     "en": "Det finns möss bakom kylskåpet i källaren. Jag hör dem på nätterna.",
+     "items": [
+      {
+       "w": "a mousetrap",
+       "q": 1
+      }
+     ],
+     "room": "a basement",
+     "thing": "a fridge"
+    },
+    {
+     "t": "The sink in the basement is blocked. The water smells terrible.",
+     "en": "Diskhon i källaren är stopp. Vattnet luktar hemskt.",
+     "items": [
+      {
+       "w": "a plunger",
+       "q": 1
+      }
+     ],
+     "room": "a basement",
+     "thing": "a sink"
+    },
+    {
+     "t": "The basement door can’t be locked. I keep my best wine down there.",
+     "en": "Det går inte att låsa källardörren. Där nere har jag mitt bästa vin.",
+     "items": [
+      {
+       "w": "a padlock",
+       "q": 1,
+       "alt": [
+        "a chain"
+       ]
+      }
+     ],
+     "room": "a basement",
+     "thing": "a door"
+    },
+    {
+     "t": "I can’t reach the window in the attic. It’s high up in the roof.",
+     "en": "Jag når inte fönstret i vindsrummet. Det sitter högt uppe i taket.",
+     "items": [
+      {
+       "w": "a ladder",
+       "q": 1
+      }
+     ],
+     "room": "an attic",
+     "thing": "a window"
+    },
+    {
+     "t": "Smoke is coming from the old lamp in the attic! I can smell something burning!",
+     "en": "Det kommer rök från den gamla lampan i vindsrummet! Det luktar bränt!",
+     "items": [
+      {
+       "w": "a fire extinguisher",
+       "q": 1
+      }
+     ],
+     "room": "an attic",
+     "thing": "a lamp"
+    },
+    {
+     "t": "The old bed in the attic is falling apart. It needs a few nails.",
+     "en": "Den gamla sängen i vindsrummet håller på att gå sönder. Den behöver några spikar.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1,
+       "alt": [
+        "a screw",
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "an attic",
+     "thing": "a bed"
+    },
+    {
+     "t": "I’ve found an old picture in the attic and want to hang it up there. I need something to hang it on.",
+     "en": "Jag har hittat en gammal tavla i vindsrummet och vill hänga upp den där. Jag behöver något att hänga den på.",
+     "items": [
+      {
+       "w": "a hook",
+       "q": 1,
+       "alt": [
+        "a hammer"
+       ]
+      }
+     ],
+     "room": "an attic",
+     "thing": "a picture"
+    },
+    {
+     "t": "I’ve dropped a key under the sofa in the attic. It’s made of metal and I can’t reach it.",
+     "en": "Jag har tappat en nyckel under soffan i vindsrummet. Den är av metall och jag når den inte.",
+     "items": [
+      {
+       "w": "a magnet",
+       "q": 1
+      }
+     ],
+     "room": "an attic",
+     "thing": "a sofa"
+    },
+    {
+     "t": "The chair in the office wobbles. The screws under the seat are loose.",
+     "en": "Stolen på kontoret vickar. Skruvarna under sitsen sitter löst.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1,
+       "alt": [
+        "a screw"
+       ]
+      }
+     ],
+     "room": "an office",
+     "thing": "a chair"
+    },
+    {
+     "t": "The socket in the office doesn’t work. I have no idea what’s wrong with it.",
+     "en": "Eluttaget på kontoret fungerar inte. Jag har ingen aning om vad som är fel.",
+     "items": [
+      {
+       "w": "a toolbox",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "an office",
+     "thing": "a socket"
+    },
+    {
+     "t": "The lamp in the office is hanging loose from the ceiling. It needs a new hook in the ceiling.",
+     "en": "Lampan på kontoret hänger löst från taket. Den behöver en ny krok i taket.",
+     "items": [
+      {
+       "w": "a hook",
+       "q": 1,
+       "alt": [
+        "a ladder",
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "an office",
+     "thing": "a lamp"
+    },
+    {
+     "t": "I want to hang a picture in the office. I have to knock a nail into the wall.",
+     "en": "Jag vill hänga upp en tavla på kontoret. Jag måste slå in en spik i väggen.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1,
+       "alt": [
+        "a hook"
+       ]
+      }
+     ],
+     "room": "an office",
+     "thing": "a picture"
+    },
+    {
+     "t": "The table in the office is too long for the room. About ten centimetres have to come off.",
+     "en": "Bordet på kontoret är för långt för rummet. Ungefär tio centimeter måste bort.",
+     "items": [
+      {
+       "w": "a saw",
+       "q": 1
+      }
+     ],
+     "room": "an office",
+     "thing": "a table"
+    },
+    {
+     "t": "The office window won’t close. The handle has come loose.",
+     "en": "Fönstret på kontoret går inte att stänga. Handtaget har lossnat.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1,
+       "alt": [
+        "a toolbox"
+       ]
+      }
+     ],
+     "room": "an office",
+     "thing": "a window"
+    },
+    {
+     "t": "I want to paint the kitchen door yellow. The old colour is so boring.",
+     "en": "Jag vill måla köksdörren gul. Den gamla färgen är så tråkig.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a door"
+    },
+    {
+     "t": "I want to paint the bathroom door pink. My daughter chose the colour.",
+     "en": "Jag vill måla badrumsdörren rosa. Min dotter valde färgen.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a bathroom",
+     "thing": "a door"
+    },
+    {
+     "t": "I want to paint the bed in the bedroom white. It’s old, but it’s still a good bed.",
+     "en": "Jag vill måla sängen i sovrummet vit. Den är gammal, men den är fortfarande bra.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a bed"
+    },
+    {
+     "t": "I want to paint the table in the living room green. I’ve already bought the paint.",
+     "en": "Jag vill måla bordet i vardagsrummet grönt. Jag har redan köpt färgen.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a living room",
+     "thing": "a table"
+    },
+    {
+     "t": "I want to paint the fence in the garden red. Ours is the only grey one in the street.",
+     "en": "Jag vill måla staketet i trädgården rött. Vårt är det enda grå på gatan.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a garden",
+     "thing": "a fence"
+    },
+    {
+     "t": "I want to paint the garage door black. Then nobody will see the dirt.",
+     "en": "Jag vill måla garagedörren svart. Då syns inte smutsen.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a garage",
+     "thing": "a door"
+    },
+    {
+     "t": "I want to paint the chair on the balcony blue. Blue like the sea.",
+     "en": "Jag vill måla stolen på balkongen blå. Blå som havet.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a balcony",
+     "thing": "a chair"
+    },
+    {
+     "t": "I want to paint the window in the basement white. It’s so dark down there.",
+     "en": "Jag vill måla fönstret i källaren vitt. Det är så mörkt där nere.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "a basement",
+     "thing": "a window"
+    },
+    {
+     "t": "I want to paint the old chair in the attic yellow. Then it will look like new.",
+     "en": "Jag vill måla den gamla stolen i vindsrummet gul. Då ser den ut som ny.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "an attic",
+     "thing": "a chair"
+    },
+    {
+     "t": "I want to paint the office door blue. My boss says blue helps you think.",
+     "en": "Jag vill måla kontorsdörren blå. Min chef säger att blått hjälper en att tänka.",
+     "items": [
+      {
+       "w": "a paintbrush",
+       "q": 1
+      }
+     ],
+     "room": "an office",
+     "thing": "a door"
     }
    ]
   },
