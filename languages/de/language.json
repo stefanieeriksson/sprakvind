@@ -93,7 +93,8 @@
   "nature",
   "travel",
   "time",
-  "country"
+  "country",
+  "tools"
  ],
  "exclude": [
   [
@@ -6809,6 +6810,448 @@
       "t": "Guten Abend. Ich muss im Zug für eine Prüfung lernen und brauche Ruhe. Eine Fahrkarte für den Schnellzug nach Österreich für Dienstagabend, im Ruhebereich.",
       "en": "Good evening. I have to study for an exam on the train and I need peace and quiet. An express train ticket to Austria for Tuesday evening, in the quiet section."
      }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "name": "Der Handwerker",
+   "en": "Fix-it service (handyman)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "der Hammer",
+    "der Schraubenzieher",
+    "der Schraubenschlüssel",
+    "die Säge",
+    "die Axt",
+    "die Schraube",
+    "der Haken",
+    "die Kette",
+    "der Magnet",
+    "das Vorhängeschloss",
+    "die Leiter",
+    "der Werkzeugkasten",
+    "die Saugglocke",
+    "die Mausefalle",
+    "der Feuerlöscher",
+    "der Ziegelstein"
+   ],
+   "fix": {
+    "rooms": [
+     "die Küche",
+     "das Badezimmer",
+     "das Schlafzimmer",
+     "das Wohnzimmer",
+     "der Garten"
+    ],
+    "things": [
+     "der Kühlschrank",
+     "der Wasserhahn",
+     "die Dusche",
+     "die Toilette",
+     "die Spüle",
+     "die Steckdose",
+     "die Tür",
+     "das Fenster",
+     "das Bett",
+     "der Stuhl",
+     "der Tisch",
+     "die Lampe",
+     "der Fernseher",
+     "die Badewanne",
+     "das Sofa",
+     "das Bild",
+     "der Zaun"
+    ],
+    "when": [
+     {
+      "k": "heute",
+      "t": "Können Sie heute kommen?",
+      "en": "Can you come today?",
+      "e": "☀️"
+     },
+     {
+      "k": "morgen früh",
+      "t": "Können Sie morgen früh kommen?",
+      "en": "Can you come tomorrow morning?",
+      "e": "🌅"
+     },
+     {
+      "k": "morgen Nachmittag",
+      "t": "Können Sie morgen Nachmittag kommen?",
+      "en": "Can you come tomorrow afternoon?",
+      "e": "🌇"
+     },
+     {
+      "k": "am Montag",
+      "t": "Können Sie am Montag kommen?",
+      "en": "Can you come on Monday?",
+      "e": "💼"
+     },
+     {
+      "k": "am Samstag",
+      "t": "Können Sie am Samstag kommen?",
+      "en": "Can you come on Saturday?",
+      "e": "🎉"
+     }
+    ],
+    "e": {
+     "die Küche": "🍳",
+     "das Badezimmer": "🛁",
+     "das Schlafzimmer": "🛌",
+     "das Wohnzimmer": "🛋️",
+     "der Garten": "🌳",
+     "der Kühlschrank": "🧊",
+     "der Wasserhahn": "🚰",
+     "die Dusche": "🚿",
+     "die Toilette": "🚽",
+     "die Spüle": "🫧",
+     "die Steckdose": "🔌",
+     "die Tür": "🚪",
+     "das Fenster": "🪟",
+     "das Bett": "🛏️",
+     "der Stuhl": "🪑",
+     "der Tisch": "🍽️",
+     "die Lampe": "💡",
+     "der Fernseher": "📺",
+     "die Badewanne": "🛀",
+     "das Sofa": "🛋️",
+     "das Bild": "🖼️",
+     "der Zaun": "🚧"
+    }
+   },
+   "orders": [
+    {
+     "t": "Der Wasserhahn in der Küche tropft.",
+     "en": "The tap in the kitchen is dripping.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Wasserhahn"
+    },
+    {
+     "t": "Der Wasserhahn im Badezimmer tropft.",
+     "en": "The tap in the bathroom is dripping.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "der Wasserhahn"
+    },
+    {
+     "t": "Die Toilette im Badezimmer ist verstopft.",
+     "en": "The toilet in the bathroom is blocked.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Toilette"
+    },
+    {
+     "t": "Die Spüle in der Küche ist verstopft.",
+     "en": "The sink in the kitchen is blocked.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Spüle"
+    },
+    {
+     "t": "Der Kühlschrank in der Küche macht ein komisches Geräusch.",
+     "en": "The fridge in the kitchen is making a strange noise.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Die Lampe im Wohnzimmer ist locker.",
+     "en": "The lamp in the living room is loose.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Das Bett im Schlafzimmer wackelt: Eine Schraube fehlt.",
+     "en": "The bed in the bedroom wobbles: a screw is missing.",
+     "items": [
+      {
+       "w": "die Schraube",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Bett"
+    },
+    {
+     "t": "Ein Stuhl in der Küche ist kaputt.",
+     "en": "A chair in the kitchen is broken.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Die Tür im Garten kann man nicht abschließen.",
+     "en": "The garden door can’t be locked.",
+     "items": [
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich komme nicht an das Fenster im Schlafzimmer: Es ist sehr hoch.",
+     "en": "I can’t reach the bedroom window: it’s very high.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "In der Küche ist eine Maus hinter dem Kühlschrank!",
+     "en": "There’s a mouse behind the fridge in the kitchen!",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Aus dem Fernseher im Wohnzimmer kommt Rauch!",
+     "en": "Smoke is coming out of the TV in the living room!",
+     "items": [
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "der Fernseher"
+    },
+    {
+     "t": "Der Zaun im Garten ist kaputt.",
+     "en": "The fence in the garden is broken.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Ein großer Ast liegt auf dem Zaun im Garten.",
+     "en": "A big branch is lying on the garden fence.",
+     "items": [
+      {
+       "w": "die Säge",
+       "q": 1,
+       "alt": [
+        "die Axt"
+       ]
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Die Dusche im Badezimmer hört nicht auf zu tropfen.",
+     "en": "The shower in the bathroom won’t stop dripping.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Dusche"
+    },
+    {
+     "t": "Ich möchte im Wohnzimmer ein Bild aufhängen.",
+     "en": "I want to hang a picture in the living room.",
+     "items": [
+      {
+       "w": "der Haken",
+       "q": 1,
+       "alt": [
+        "der Hammer"
+       ]
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Die Steckdose im Schlafzimmer ist locker.",
+     "en": "The socket in the bedroom is loose.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Der Tisch im Wohnzimmer wackelt sehr.",
+     "en": "The table in the living room wobbles a lot.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1,
+       "alt": [
+        "die Schraube"
+       ]
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Mir ist ein Schlüssel hinter das Sofa im Wohnzimmer gefallen.",
+     "en": "A key has fallen behind the sofa in the living room.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Sofa"
+    },
+    {
+     "t": "Das Wasser in der Badewanne im Badezimmer läuft nicht ab.",
+     "en": "The water in the bath in the bathroom won’t drain.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Badewanne"
+    },
+    {
+     "t": "Der Hund macht die Tür im Garten auf und läuft weg.",
+     "en": "The dog opens the garden door and runs off.",
+     "items": [
+      {
+       "w": "die Kette",
+       "q": 1,
+       "alt": [
+        "das Vorhängeschloss"
+       ]
+      }
+     ],
+     "room": "der Garten",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Die Lampe im Schlafzimmer hängt sehr hoch, ich komme nicht dran.",
+     "en": "The lamp in the bedroom is very high, I can’t reach it.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte im Schlafzimmer ein Bild aufhängen. Ich brauche einen Hammer und einen Haken.",
+     "en": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Ich möchte neben dem Zaun im Garten eine kleine Mauer bauen.",
+     "en": "I want to build a small wall next to the garden fence.",
+     "items": [
+      {
+       "w": "der Ziegelstein",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Die Küchentür ist kaputt und ich habe kein Werkzeug.",
+     "en": "The kitchen door is broken and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher",
+        "der Hammer"
+       ]
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Tür"
     }
    ]
   }

@@ -84,7 +84,8 @@
   "nature",
   "travel",
   "time",
-  "country"
+  "country",
+  "tools"
  ],
  "exclude": [
   [
@@ -6687,6 +6688,448 @@
       "tod": "evening",
       "n": 3
      }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "name": "Fixaren",
+   "en": "Fix-it service (handyman)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "en hammare",
+    "en skruvmejsel",
+    "en skiftnyckel",
+    "en såg",
+    "en yxa",
+    "en skruv",
+    "en krok",
+    "en kedja",
+    "en magnet",
+    "ett hänglås",
+    "en stege",
+    "en verktygslåda",
+    "en vaskrensare",
+    "en musfälla",
+    "en brandsläckare",
+    "en tegelsten"
+   ],
+   "fix": {
+    "rooms": [
+     "ett kök",
+     "ett badrum",
+     "ett sovrum",
+     "ett vardagsrum",
+     "en trädgård"
+    ],
+    "things": [
+     "ett kylskåp",
+     "en kran",
+     "en dusch",
+     "en toalett",
+     "en diskho",
+     "ett eluttag",
+     "en dörr",
+     "ett fönster",
+     "en säng",
+     "en stol",
+     "ett bord",
+     "en lampa",
+     "en tv",
+     "ett badkar",
+     "en soffa",
+     "en tavla",
+     "ett staket"
+    ],
+    "when": [
+     {
+      "k": "i dag",
+      "t": "Kan du komma i dag?",
+      "en": "Can you come today?",
+      "e": "☀️"
+     },
+     {
+      "k": "i morgon förmiddag",
+      "t": "Kan du komma i morgon förmiddag?",
+      "en": "Can you come tomorrow morning?",
+      "e": "🌅"
+     },
+     {
+      "k": "i morgon eftermiddag",
+      "t": "Kan du komma i morgon eftermiddag?",
+      "en": "Can you come tomorrow afternoon?",
+      "e": "🌇"
+     },
+     {
+      "k": "på måndag",
+      "t": "Kan du komma på måndag?",
+      "en": "Can you come on Monday?",
+      "e": "💼"
+     },
+     {
+      "k": "på lördag",
+      "t": "Kan du komma på lördag?",
+      "en": "Can you come on Saturday?",
+      "e": "🎉"
+     }
+    ],
+    "e": {
+     "ett kök": "🍳",
+     "ett badrum": "🛁",
+     "ett sovrum": "🛌",
+     "ett vardagsrum": "🛋️",
+     "en trädgård": "🌳",
+     "ett kylskåp": "🧊",
+     "en kran": "🚰",
+     "en dusch": "🚿",
+     "en toalett": "🚽",
+     "en diskho": "🫧",
+     "ett eluttag": "🔌",
+     "en dörr": "🚪",
+     "ett fönster": "🪟",
+     "en säng": "🛏️",
+     "en stol": "🪑",
+     "ett bord": "🍽️",
+     "en lampa": "💡",
+     "en tv": "📺",
+     "ett badkar": "🛀",
+     "en soffa": "🛋️",
+     "en tavla": "🖼️",
+     "ett staket": "🚧"
+    }
+   },
+   "orders": [
+    {
+     "t": "Kranen i köket droppar.",
+     "en": "The tap in the kitchen is dripping.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en kran"
+    },
+    {
+     "t": "Kranen i badrummet droppar.",
+     "en": "The tap in the bathroom is dripping.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en kran"
+    },
+    {
+     "t": "Toaletten i badrummet är stopp.",
+     "en": "The toilet in the bathroom is blocked.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en toalett"
+    },
+    {
+     "t": "Diskhon i köket är stopp.",
+     "en": "The sink in the kitchen is blocked.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en diskho"
+    },
+    {
+     "t": "Kylskåpet i köket låter konstigt.",
+     "en": "The fridge in the kitchen is making a strange noise.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "ett kylskåp"
+    },
+    {
+     "t": "Lampan i vardagsrummet sitter löst.",
+     "en": "The lamp in the living room is loose.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Sängen i sovrummet vickar: det fattas en skruv.",
+     "en": "The bed in the bedroom wobbles: a screw is missing.",
+     "items": [
+      {
+       "w": "en skruv",
+       "q": 1,
+       "alt": [
+        "en skruvmejsel"
+       ]
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en säng"
+    },
+    {
+     "t": "En stol i köket är trasig.",
+     "en": "A chair in the kitchen is broken.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1,
+       "alt": [
+        "en skruvmejsel"
+       ]
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en stol"
+    },
+    {
+     "t": "Det går inte att låsa dörren i trädgården.",
+     "en": "The garden door can’t be locked.",
+     "items": [
+      {
+       "w": "ett hänglås",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Jag når inte fönstret i sovrummet: det sitter väldigt högt.",
+     "en": "I can’t reach the window in the bedroom: it’s very high.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Det finns en mus bakom kylskåpet i köket!",
+     "en": "There’s a mouse behind the fridge in the kitchen!",
+     "items": [
+      {
+       "w": "en musfälla",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "ett kylskåp"
+    },
+    {
+     "t": "Det kommer rök ur tv:n i vardagsrummet!",
+     "en": "Smoke is coming out of the TV in the living room!",
+     "items": [
+      {
+       "w": "en brandsläckare",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en tv"
+    },
+    {
+     "t": "Staketet i trädgården är trasigt.",
+     "en": "The fence in the garden is broken.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "En stor gren ligger på staketet i trädgården.",
+     "en": "A big branch is lying on the fence in the garden.",
+     "items": [
+      {
+       "w": "en såg",
+       "q": 1,
+       "alt": [
+        "en yxa"
+       ]
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Duschen i badrummet slutar inte droppa.",
+     "en": "The shower in the bathroom won’t stop dripping.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en dusch"
+    },
+    {
+     "t": "Jag vill hänga upp en tavla i vardagsrummet.",
+     "en": "I want to hang a picture in the living room.",
+     "items": [
+      {
+       "w": "en krok",
+       "q": 1,
+       "alt": [
+        "en hammare"
+       ]
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Eluttaget i sovrummet sitter löst.",
+     "en": "The socket in the bedroom is loose.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Bordet i vardagsrummet vickar mycket.",
+     "en": "The table in the living room wobbles a lot.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1,
+       "alt": [
+        "en skruv"
+       ]
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag har tappat en nyckel bakom soffan i vardagsrummet.",
+     "en": "I’ve dropped a key behind the sofa in the living room.",
+     "items": [
+      {
+       "w": "en magnet",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en soffa"
+    },
+    {
+     "t": "Vattnet i badkaret i badrummet rinner inte ut.",
+     "en": "The water in the bath in the bathroom won’t drain.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "ett badkar"
+    },
+    {
+     "t": "Hunden öppnar dörren i trädgården och springer iväg.",
+     "en": "The dog opens the garden door and runs off.",
+     "items": [
+      {
+       "w": "en kedja",
+       "q": 1,
+       "alt": [
+        "ett hänglås"
+       ]
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Lampan i sovrummet hänger väldigt högt, jag når inte.",
+     "en": "The lamp in the bedroom hangs very high, I can’t reach it.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Jag vill hänga upp en tavla i sovrummet. Jag behöver en hammare och en krok.",
+     "en": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Jag vill bygga en liten mur vid staketet i trädgården.",
+     "en": "I want to build a small wall by the fence in the garden.",
+     "items": [
+      {
+       "w": "en tegelsten",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Dörren i köket är trasig och jag har inga verktyg.",
+     "en": "The door in the kitchen is broken and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "en verktygslåda",
+       "q": 1,
+       "alt": [
+        "en skruvmejsel",
+        "en hammare"
+       ]
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en dörr"
     }
    ]
   }

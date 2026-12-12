@@ -85,7 +85,8 @@
   "nature",
   "travel",
   "time",
-  "country"
+  "country",
+  "tools"
  ],
  "exclude": [
   [
@@ -6397,6 +6398,448 @@
       "t": "Buenas noches. Tengo que estudiar para un examen durante el viaje y necesito silencio. Un billete de tren exprés a Alemania para el martes por la noche, en la zona tranquila.",
       "en": "Good evening. I have to study for an exam during the journey and I need silence. An express train ticket to Germany for Tuesday evening, in the quiet section."
      }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "name": "La ferretería",
+   "en": "Fix-it service (hardware)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "el martillo",
+    "el destornillador",
+    "la llave inglesa",
+    "la sierra",
+    "el hacha",
+    "el tornillo",
+    "el gancho",
+    "la cadena",
+    "el imán",
+    "el candado",
+    "la escalera de mano",
+    "la caja de herramientas",
+    "el desatascador",
+    "la ratonera",
+    "el extintor",
+    "el ladrillo"
+   ],
+   "fix": {
+    "rooms": [
+     "la cocina",
+     "el baño",
+     "el dormitorio",
+     "el salón",
+     "el jardín"
+    ],
+    "things": [
+     "la nevera",
+     "el grifo",
+     "la ducha",
+     "el váter",
+     "el fregadero",
+     "el enchufe",
+     "la puerta",
+     "la ventana",
+     "la cama",
+     "la silla",
+     "la mesa",
+     "la lámpara",
+     "la televisión",
+     "la bañera",
+     "el sofá",
+     "el cuadro",
+     "la valla"
+    ],
+    "when": [
+     {
+      "k": "hoy",
+      "t": "¿Puede venir hoy?",
+      "en": "Can you come today?",
+      "e": "☀️"
+     },
+     {
+      "k": "mañana por la mañana",
+      "t": "¿Puede venir mañana por la mañana?",
+      "en": "Can you come tomorrow morning?",
+      "e": "🌅"
+     },
+     {
+      "k": "mañana por la tarde",
+      "t": "¿Puede venir mañana por la tarde?",
+      "en": "Can you come tomorrow afternoon?",
+      "e": "🌇"
+     },
+     {
+      "k": "el lunes",
+      "t": "¿Puede venir el lunes?",
+      "en": "Can you come on Monday?",
+      "e": "💼"
+     },
+     {
+      "k": "el sábado",
+      "t": "¿Puede venir el sábado?",
+      "en": "Can you come on Saturday?",
+      "e": "🎉"
+     }
+    ],
+    "e": {
+     "la cocina": "🍳",
+     "el baño": "🛁",
+     "el dormitorio": "🛌",
+     "el salón": "🛋️",
+     "el jardín": "🌳",
+     "la nevera": "🧊",
+     "el grifo": "🚰",
+     "la ducha": "🚿",
+     "el váter": "🚽",
+     "el fregadero": "🫧",
+     "el enchufe": "🔌",
+     "la puerta": "🚪",
+     "la ventana": "🪟",
+     "la cama": "🛏️",
+     "la silla": "🪑",
+     "la mesa": "🍽️",
+     "la lámpara": "💡",
+     "la televisión": "📺",
+     "la bañera": "🛀",
+     "el sofá": "🛋️",
+     "el cuadro": "🖼️",
+     "la valla": "🚧"
+    }
+   },
+   "orders": [
+    {
+     "t": "El grifo de la cocina gotea.",
+     "en": "The kitchen tap is dripping.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el grifo"
+    },
+    {
+     "t": "El grifo del baño gotea.",
+     "en": "The bathroom tap is dripping.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "el grifo"
+    },
+    {
+     "t": "El váter del baño está atascado.",
+     "en": "The toilet in the bathroom is blocked.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "el váter"
+    },
+    {
+     "t": "El fregadero de la cocina está atascado.",
+     "en": "The kitchen sink is blocked.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el fregadero"
+    },
+    {
+     "t": "La nevera de la cocina hace un ruido raro.",
+     "en": "The fridge in the kitchen is making a strange noise.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la nevera"
+    },
+    {
+     "t": "La lámpara del salón está suelta.",
+     "en": "The lamp in the living room is loose.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "La cama del dormitorio se mueve: falta un tornillo.",
+     "en": "The bed in the bedroom wobbles: a screw is missing.",
+     "items": [
+      {
+       "w": "el tornillo",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la cama"
+    },
+    {
+     "t": "Una silla de la cocina está rota.",
+     "en": "One of the kitchen chairs is broken.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1,
+       "alt": [
+        "el destornillador"
+       ]
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la silla"
+    },
+    {
+     "t": "La puerta del jardín no se puede cerrar con llave.",
+     "en": "The garden door can’t be locked.",
+     "items": [
+      {
+       "w": "el candado",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la puerta"
+    },
+    {
+     "t": "No llego a la ventana del dormitorio: está muy alta.",
+     "en": "I can’t reach the bedroom window: it’s very high.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la ventana"
+    },
+    {
+     "t": "¡Hay un ratón detrás de la nevera, en la cocina!",
+     "en": "There’s a mouse behind the fridge, in the kitchen!",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la nevera"
+    },
+    {
+     "t": "¡Sale humo de la televisión del salón!",
+     "en": "Smoke is coming out of the TV in the living room!",
+     "items": [
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la televisión"
+    },
+    {
+     "t": "La valla del jardín está rota.",
+     "en": "The garden fence is broken.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "Hay una rama grande encima de la valla del jardín.",
+     "en": "There’s a big branch on top of the garden fence.",
+     "items": [
+      {
+       "w": "la sierra",
+       "q": 1,
+       "alt": [
+        "el hacha"
+       ]
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "La ducha del baño no deja de gotear.",
+     "en": "The shower in the bathroom won’t stop dripping.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la ducha"
+    },
+    {
+     "t": "Quiero colgar un cuadro en el salón.",
+     "en": "I want to hang a picture in the living room.",
+     "items": [
+      {
+       "w": "el gancho",
+       "q": 1,
+       "alt": [
+        "el martillo"
+       ]
+      }
+     ],
+     "room": "el salón",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "El enchufe del dormitorio está suelto.",
+     "en": "The socket in the bedroom is loose.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "La mesa del salón se mueve mucho.",
+     "en": "The table in the living room wobbles a lot.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1,
+       "alt": [
+        "el tornillo"
+       ]
+      }
+     ],
+     "room": "el salón",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Se me ha caído una llave detrás del sofá del salón.",
+     "en": "I’ve dropped a key behind the sofa in the living room.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el sofá"
+    },
+    {
+     "t": "La bañera del baño no se vacía.",
+     "en": "The bath in the bathroom won’t empty.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la bañera"
+    },
+    {
+     "t": "El perro abre la puerta del jardín y se escapa.",
+     "en": "The dog opens the garden door and runs off.",
+     "items": [
+      {
+       "w": "la cadena",
+       "q": 1,
+       "alt": [
+        "el candado"
+       ]
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la puerta"
+    },
+    {
+     "t": "La lámpara del dormitorio está muy alta y no llego.",
+     "en": "The lamp in the bedroom is very high and I can’t reach it.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero colgar un cuadro en el dormitorio. Necesito un martillo y un gancho.",
+     "en": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Quiero hacer un muro pequeño junto a la valla del jardín.",
+     "en": "I want to build a small wall next to the garden fence.",
+     "items": [
+      {
+       "w": "el ladrillo",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "La puerta de la cocina está rota y no tengo herramientas.",
+     "en": "The kitchen door is broken and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1,
+       "alt": [
+        "el destornillador",
+        "el martillo"
+       ]
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la puerta"
     }
    ]
   }

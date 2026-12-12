@@ -1175,3 +1175,62 @@
     display: none;
   }
 }
+/* the fix-it service (games/market-fix.js): the job card (WHERE, WHAT, WHEN) above the counter; 16 tools, 4 × 4 */
+.mkfix {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.fxr {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.fxl {
+  flex: none;
+  width: 48px;
+  padding-top: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.fxo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.fxb {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.fxe {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.fxn {
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+.fxb[aria-pressed='true'] {
+  border-color: var(--shopc, #c0662a);
+  background: color-mix(in srgb, var(--shopc, #c0662a) 16%, #fff);
+  box-shadow: inset 0 0 0 1.5px var(--shopc, #c0662a);
+}
+.mkshelf.fx {
+  grid-auto-rows: calc(var(--mkrow) * 0.74);
+}

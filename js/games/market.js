@@ -66,7 +66,7 @@ SUI.mkt = cfg => {
    )
    .join(
      ''
-   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -97,6 +97,8 @@ SUI.mkt = cfg => {
             )
             .join('');
       }
+      const fxc = $('#stage .fxctl');
+      if (fxc) fxc.hidden = !s.fix;
       const so = $('#stage .soctl');
       if (so) so.hidden = !(goodsShop(s) || s.id === 'mix');
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
@@ -107,7 +109,9 @@ SUI.mkt = cfg => {
             ? 'Travellers ask for tickets abroad: pick the country (by its flag), how they travel, one-way or return, when and how many.'
             : s.id === 'farmacia'
               ? 'Customers say what’s wrong; you pick what helps from the shelf.'
-              : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
+              : s.fix
+                ? `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${hideOf('mkt', 'when') === 'on' ? ', and when to come' : ''}.`
+                : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
         (cfg.n ? '' : ' 7 to 20 customers.') +
         (s.kind === 'items' && hideOf('mkt', 'labels') === 'auto'
           ? ' Shelf labels show until you know a word well.'
@@ -196,6 +200,7 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    - ciudad:  by type: reading (books, papers, maps) → writing and cutting → carrying and filing
    - muebles: by room: living room → bedroom
    - oficina: writing → paper → tools → tech
+   - fix:     the fix-it service's 16 tools, 4 × 4: hitting and cutting → fixing → reaching and carrying → the rest
    Emoji not listed sort last, by emoji, so the order is always the same. New shop items: add their emoji here.
    The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
 const SHELF_ORDER = {
@@ -209,7 +214,8 @@ const SHELF_ORDER = {
   casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🫙 🧼 🪥 🧺 🧹 🪣 🧵 🪡 🧷 ⏰ 🔦 💡 📺 ☎ 🌸 📦 🔑',
   ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
-  oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
+  oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨',
+  fix: '🔨 🪛 🔧 🪚 🪓 🔩 🪝 ⛓ 🧲 🔒 🪜 🧰 🪠 🪤 🧯 🧱'
 };
 const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'toys', 'casa', 'ciudad', 'muebles', 'oficina'];
 const emo = e => String(e || '').replace(/️/g, '');
@@ -457,9 +463,10 @@ function mktNext() {
     toast('This shop has no orders in this language file');
     return mktEnd();
   }
+  const fx = fixOn(s.sh) ? fixStart(s, od.o) : null; // the fix-it service: where, what (when): games/market-fix.js
   const lines = od.lines,
-    txt = od.o.t,
-    ten = od.o.en || '',
+    txt = od.o.t + (fx && fx.wh ? ' ' + fx.wh.t : ''),
+    ten = (od.o.en || '') + (fx && fx.wh ? ' ' + fx.wh.en : ''),
     items = shopItems(s.shop),
     ordEar = hideOf('mkt', 'order') === 'off' && canSpeak();
   const lim = Math.round(
@@ -473,12 +480,12 @@ function mktNext() {
   );
   let shelf = s.shelf
     ? s.shelf.slice()
-    : items.length <= 12
+    : items.length <= (fx ? 16 : 12)
       ? items.slice()
       : mix(items.filter(c => !lines.some(l => l.c === c)))
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
-  shelf = s.shelf ? shelf : s.shop === 'mix' ? shelfSort('mix', shelf) : mix(shelf);
+  shelf = s.shelf ? shelf : s.shop === 'mix' || fx ? shelfSort(s.shop, shelf) : mix(shelf);
   Object.assign(s, {
     lines,
     txt,
@@ -490,6 +497,7 @@ function mktNext() {
     tray: [],
     cu,
     fo: null,
+    fx,
     ow: (od.o.words || []).slice()
   });
   const lab = shelfLab;
@@ -498,8 +506,8 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
-    `<div class="mktray"><div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
+    `<div class="mkwork"><div class="mkshelf${fx ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mktray">${fx ? fixPanel(s) : ''}<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
   actRow();
   fbSlot(
     res(
@@ -549,6 +557,7 @@ function mktNext() {
     drawTray();
   };
   $('#serve').onclick = () => mkServe(false);
+  if (fx) fixBind(s);
   // tapping the customer moves things on: it serves, and after the answer it brings the next customer (the
   // buttons stay too); tapping the speech bubble says the order again
   const av = st.querySelector('.mkcust .mkav'),
@@ -623,7 +632,8 @@ function mkServe(timeout) {
         cok: !!t && (!l.col || t.col === l.col)
       };
     });
-  const ok = !timeout && per.every(p => p.ok) && s.tray.length === s.lines.length;
+  const fxr = s.fx ? fixCheck(s, timeout) : null;
+  const ok = !timeout && per.every(p => p.ok) && s.tray.length === s.lines.length && (!fxr || fxr.ok);
   per.forEach(p => {
     record(p.l.c, !timeout && !!p.t);
     if (p.l.q > 1 && LANG.script !== 'kana') {
@@ -691,7 +701,7 @@ function mkServe(timeout) {
           : 'Not quite · they wanted something else',
       ok
         ? `${nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span>`
-        : `They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span><br>You served: <span lang="${LANG.code}">${esc(served)}</span>`
+        : `They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span><br>You served: <span lang="${LANG.code}">${esc(served)}</span>${fxr ? '<br>' + fxr.html : ''}`
     ),
     B('nx', nxLabel(s), 1)
   );
@@ -840,7 +850,7 @@ game('mkt', {
   ],
   optsNote:
     'Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.',
-  hide: { more: 'off', hard: 'off' }, // the ticket office's own options (games/market-services.js)
+  hide: { more: 'off', hard: 'off', when: 'off' }, // the ticket office's own options (games/market-services.js); when: the fix-it service (games/market-fix.js)
   keys: [
     ['Q', 'hear the order'],
     ['↵', 'serve, then next customer']
@@ -858,6 +868,7 @@ game('mkt', {
         'labels=' + (trkHide('mkt', 'labels') || 'auto'),
         'order_text=' + (trkHide('mkt', 'order') || 'on')
       ];
+    if (sh.fix) gp.push('when=' + (trkHide('mkt', 'when') || 'off'));
     if (sh.kind === 'ticket')
       gp.push('more=' + (trkHide('mkt', 'more') || 'off'), 'hard=' + (trkHide('mkt', 'hard') || 'off'));
     p.sub_game = a.t;

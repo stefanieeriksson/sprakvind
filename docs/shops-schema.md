@@ -45,6 +45,15 @@ Rules that keep saved progress safe:
   `die Niederlande` (plOnly), `das Vereinigte Königreich`; fr `la France`, `le Portugal`, `les Pays-Bas` (plOnly), `l’Inde`;
   sv `Frankrike`, `Nederländerna`, `Storbritannien`; ja katakana/hiragana: `フランス`, `イギリス`, `ちゅうごく`, `にほん` (skip — home).
 
+## The fix-it service (`fix`)
+
+A service (`"kind":"items","cat":"service"`) with a `shelf` of 16 tools (the Tools pack) and
+`"fix": {"rooms": [w…], "things": [w…], "e": {w: emoji}, "when": [{"k": "hoy", "t": "¿Puede venir hoy?", "en": "Can you come today?", "e": "☀️"}…]}`.
+The rooms and things are shown as their pictures (`e`); the word under each follows the shelf-label setting.
+Each order: `t`, `en`, `items` (the tools; `alt` = other tools that also do the job), `room` and `thing` (words from
+the packs). The room is always said in the sentence. "Ask when" (Advanced options) adds a `when` sentence to the order
+and a WHEN row. Code: js/games/market-fix.js. Not in Japanese yet (docs/japanese-backlog.md).
+
 ## A shop with two packs (`groups`)
 
 `{"id":"toys","group":"toys","groups":["toys","sport"], …}`: the shop sells the words of both packs, and the start

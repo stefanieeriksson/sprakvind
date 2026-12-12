@@ -131,6 +131,7 @@ function buildLang(p) {
         cat: s.cat === 'service' || kind !== 'items' ? 'service' : 'shop',
         shelf: Array.isArray(s.shelf) ? s.shelf.map(String) : null,
         groups: Array.isArray(s.groups) && s.groups.length > 1 ? s.groups.map(String) : null,
+        fix: s.fix && typeof s.fix === 'object' && Array.isArray(s.fix.rooms) ? s.fix : null,
         icon: s.icon || '',
         sz: !!s.sizes,
         countries: Array.isArray(s.countries)
