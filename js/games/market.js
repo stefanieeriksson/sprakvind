@@ -68,7 +68,7 @@ SUI.mkt = cfg => {
    )
    .join(
      ''
-   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}${hardCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -99,6 +99,8 @@ SUI.mkt = cfg => {
             )
             .join('');
       }
+      const hgc = $('#stage .hgctl');
+      if (hgc) hgc.hidden = !(goodsShop(s) || s.id === 'mix');
       const fxc = $('#stage .fxctl');
       if (fxc) fxc.hidden = !s.fix;
       const so = $('#stage .soctl');
@@ -477,12 +479,12 @@ function mktNext() {
   }
   const fx = fixOn(s.sh) ? fixStart(s, od.o) : null; // the fix-it service: where, what (when): games/market-fix.js
   const rs = restoOn(s.sh) ? restoStart(s, od) : null; // the restaurant: without / extra / on the side
-  const lines = od.lines,
-    txt = od.o.t + (fx && fx.wh ? ' ' + fx.wh.t : ''),
+  const lines = od.lines;
+  let txt = od.o.t + (fx && fx.wh ? ' ' + fx.wh.t : ''),
     ten = (od.o.en || '') + (fx && fx.wh ? ' ' + fx.wh.en : ''),
     items = shopItems(s.shop),
     ordEar = hideOf('mkt', 'order') === 'off' && canSpeak();
-  const lim = Math.round(
+  let lim = Math.round(
     (26 +
       14 * lines.length +
       6 * lines.filter(l => l.col).length +
@@ -500,6 +502,13 @@ function mktNext() {
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : s.shop === 'mix' || fx ? shelfSort(s.shop, shelf) : mix(shelf);
+  // Harder sentences (games/market-harder.js): small talk before the order, or a thing they don't want after it
+  const hx = hardExtra(s.sh, lines, shelf);
+  if (hx) {
+    txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
+    ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
+    lim += 5000 * patMul(s.shop);
+  }
   Object.assign(s, {
     lines,
     txt,
@@ -885,6 +894,7 @@ game('mkt', {
         'order_text=' + (trkHide('mkt', 'order') || 'on')
       ];
     if (sh.fix) gp.push('when=' + (trkHide('mkt', 'when') || 'off'));
+    if (goodsShop(sh) || sh.id === 'mix') gp.push('hard=' + (trkHide('mkt', 'hard') || 'off'));
     if (sh.kind === 'ticket')
       gp.push('more=' + (trkHide('mkt', 'more') || 'off'), 'hard=' + (trkHide('mkt', 'hard') || 'off'));
     p.sub_game = a.t;

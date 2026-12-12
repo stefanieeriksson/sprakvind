@@ -383,7 +383,10 @@ function setup(m) {
         if (!b || b.disabled) return;
         S.hide = S.hide || {};
         S.hide[m] = Object.assign({}, S.hide[m], { [g.dataset.hk]: b.dataset.hv });
-        g.querySelectorAll('button[data-hv]').forEach(x => x.setAttribute('aria-pressed', x === b));
+        // the same setting can have two rows (the Market's Harder sentences: goods shops and ticket office)
+        st.querySelectorAll(`[data-hk="${g.dataset.hk}"] button[data-hv]`).forEach(
+          x => x.disabled || x.setAttribute('aria-pressed', x.dataset.hv === b.dataset.hv)
+        );
         save();
         syncMini();
       })
