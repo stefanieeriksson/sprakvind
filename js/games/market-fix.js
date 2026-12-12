@@ -33,22 +33,22 @@ function fixStart(s, o) {
   return { o, things, wh, room: null, thing: null, when: null };
 }
 const fixLab = w => esc(core((wcard(w) || {}).es || w));
-// the job card: WHERE, WHAT (and WHEN) above the counter
+// the job card: WHERE, WHAT (and WHEN) above the counter, as pictures (fix.e in the language file); the word under a
+// picture follows the shelf-label setting (Advanced options → Labels), so with labels off you must know the word
 function fixPanel(s) {
   const f = s.fx,
-    row = (k, lab, vals, txt) =>
-      `<div class="fxr" role="group" aria-label="${lab}"><span class="fxl">${lab}</span><span class="fxo" data-fx="${k}">${vals.map(v => `<button type="button" class="fxb" data-v="${esc(v)}" aria-pressed="false" lang="${LANG.code}">${txt(v)}</button>`).join('')}</span></div>`;
+    fe = s.sh.fix.e || {},
+    tile = (v, pic, lab, name) =>
+      `<button type="button" class="fxb${lab ? '' : ' nolab'}" data-v="${esc(v)}" aria-pressed="false" aria-label="${lab ? name : 'Unlabelled picture'}"><span class="fxe" aria-hidden="true">${pic}</span>${lab ? `<span class="fxn" lang="${LANG.code}">${name}</span>` : ''}</button>`,
+    word = w => tile(w, fe[w] || '❔', shelfLab(wcard(w) || {}), fixLab(w)),
+    row = (k, lab, html) =>
+      `<div class="fxr" role="group" aria-label="${lab}"><span class="fxl">${lab}</span><span class="fxo" data-fx="${k}">${html}</span></div>`;
   return (
     `<div class="mkfix">` +
-    row('room', 'Where', s.sh.fix.rooms || [], fixLab) +
-    row('thing', 'What', f.things, fixLab) +
+    row('room', 'Where', (s.sh.fix.rooms || []).map(word).join('')) +
+    row('thing', 'What', f.things.map(word).join('')) +
     (f.wh
-      ? row(
-          'when',
-          'When',
-          s.sh.fix.when.map(x => x.k),
-          esc
-        )
+      ? row('when', 'When', s.sh.fix.when.map(x => tile(x.k, x.e || '📅', true, esc(x.k))).join(''))
       : '') +
     `</div>`
   );

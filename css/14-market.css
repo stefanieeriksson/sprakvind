@@ -1193,7 +1193,7 @@
 .fxl {
   flex: none;
   width: 48px;
-  padding-top: 5px;
+  padding-top: 16px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1206,18 +1206,30 @@
   gap: 5px;
 }
 .fxb {
-  padding: 4px 10px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 4px 6px;
   border: 1.5px solid var(--line);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #fff;
   font: inherit;
-  font-size: 14px;
   cursor: pointer;
+}
+.fxe {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.fxn {
+  font-size: 11.5px;
+  line-height: 1.2;
 }
 .fxb[aria-pressed='true'] {
   border-color: var(--shopc, #c0662a);
-  background: var(--shopc, #c0662a);
-  color: var(--shopt, #fff);
+  background: color-mix(in srgb, var(--shopc, #c0662a) 16%, #fff);
+  box-shadow: inset 0 0 0 1.5px var(--shopc, #c0662a);
 }
 .mkshelf.fx {
   grid-auto-rows: calc(var(--mkrow) * 0.74);
