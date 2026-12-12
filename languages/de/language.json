@@ -7483,7 +7483,7 @@
     "die Saugglocke",
     "die Mausefalle",
     "der Feuerlöscher",
-    "der Ziegelstein"
+    "der Pinsel"
    ],
    "fix": {
     "rooms": [
@@ -7491,7 +7491,12 @@
      "das Badezimmer",
      "das Schlafzimmer",
      "das Wohnzimmer",
-     "der Garten"
+     "der Garten",
+     "die Garage",
+     "der Balkon",
+     "der Keller",
+     "der Dachboden",
+     "das Büro"
     ],
     "things": [
      "der Kühlschrank",
@@ -7590,7 +7595,12 @@
      "die Badewanne": "@bath",
      "das Sofa": "@sofa",
      "das Bild": "@picture",
-     "der Zaun": "@fence"
+     "der Zaun": "@fence",
+     "die Garage": "@garage",
+     "der Balkon": "@balcony",
+     "der Keller": "@basement",
+     "der Dachboden": "@attic",
+     "das Büro": "@office"
     }
    },
    "orders": [
@@ -7927,18 +7937,6 @@
      "thing": "das Bild"
     },
     {
-     "t": "Ich möchte neben dem Zaun im Garten eine kleine Mauer bauen. Für den Anfang brauche ich einen Ziegelstein.",
-     "en": "I want to build a small wall next to the garden fence. I need a brick to start with.",
-     "items": [
-      {
-       "w": "der Ziegelstein",
-       "q": 1
-      }
-     ],
-     "room": "der Garten",
-     "thing": "der Zaun"
-    },
-    {
      "t": "Die Küchentür ist kaputt und ich habe kein Werkzeug. Bringen Sie bitte Ihr ganzes Werkzeug mit.",
      "en": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
      "items": [
@@ -8181,6 +8179,499 @@
      ],
      "room": "das Badezimmer",
      "thing": "die Badewanne"
+    },
+    {
+     "t": "Die Garagentür lässt sich nicht mehr abschließen. Ich brauche ein neues Schloss dafür.",
+     "en": "The garage door can’t be locked any more. I need a new lock for it.",
+     "items": [
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1,
+       "alt": [
+        "die Kette"
+       ]
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Die Lampe in der Garage ist kaputt und die Decke ist sehr hoch. Ich komme nicht mal auf einem Stuhl dran.",
+     "en": "The lamp in the garage is broken and the ceiling is very high. I can’t reach it, even standing on a chair.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Die Steckdose in der Garage hängt aus der Wand. Sie muss wieder festgeschraubt werden.",
+     "en": "The socket in the garage is hanging off the wall. It needs to be screwed back on.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1,
+       "alt": [
+        "die Schraube",
+        "der Werkzeugkasten"
+       ]
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Das Fenster in der Garage klemmt und geht nicht auf. Ich habe schon alles versucht.",
+     "en": "The window in the garage is stuck and won’t open. I’ve tried everything already.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1,
+       "alt": [
+        "der Hammer"
+       ]
+      }
+     ],
+     "room": "die Garage",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Im Kühlschrank in der Garage wohnt eine Maus. Sie hat meinen ganzen Käse gefressen!",
+     "en": "A mouse is living in the fridge in the garage. It’s eaten all my cheese!",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Die Balkontür geht schwer auf. Ich glaube, die Scharniere sind locker.",
+     "en": "The balcony door is hard to open. I think the hinges are loose.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1,
+       "alt": [
+        "der Werkzeugkasten"
+       ]
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Am Tisch auf dem Balkon fehlt eine Schraube. Sie ist auf die Straße gefallen!",
+     "en": "The table on the balcony has lost a screw. It fell down onto the street!",
+     "items": [
+      {
+       "w": "die Schraube",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ein Stuhl auf dem Balkon ist kaputt. Ein Bein braucht ein paar Nägel.",
+     "en": "A chair on the balcony is broken. One leg needs a few nails.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1,
+       "alt": [
+        "die Schraube",
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte auf dem Balkon eine Lampe aufhängen. Sie braucht etwas, woran sie hängen kann.",
+     "en": "I want to hang a lamp on the balcony. It needs something to hang from.",
+     "items": [
+      {
+       "w": "der Haken",
+       "q": 1,
+       "alt": [
+        "der Hammer"
+       ]
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ein Baum wächst direkt vor dem Balkonfenster. Ein paar Äste müssen weg.",
+     "en": "A tree is growing right up against the balcony window. Some branches have to go.",
+     "items": [
+      {
+       "w": "die Säge",
+       "q": 1,
+       "alt": [
+        "die Axt"
+       ]
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Der Wasserhahn im Keller tropft. Die Mutter ist sehr alt und locker.",
+     "en": "The tap in the basement is dripping. The nut is very old and loose.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1,
+       "alt": [
+        "der Werkzeugkasten"
+       ]
+      }
+     ],
+     "room": "der Keller",
+     "thing": "der Wasserhahn"
+    },
+    {
+     "t": "Die Lampe im Keller geht nicht und es ist stockdunkel. Sie hängt ganz oben an der Decke.",
+     "en": "The lamp in the basement doesn’t work and it’s pitch dark. It hangs high up on the ceiling.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Hinter dem Kühlschrank im Keller sind Mäuse. Nachts kann ich sie hören.",
+     "en": "There are mice behind the fridge in the basement. I can hear them at night.",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Die Spüle im Keller ist verstopft. Das Wasser stinkt furchtbar.",
+     "en": "The sink in the basement is blocked. The water smells terrible.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Spüle"
+    },
+    {
+     "t": "Die Kellertür lässt sich nicht abschließen. Da unten steht mein bester Wein.",
+     "en": "The basement door can’t be locked. I keep my best wine down there.",
+     "items": [
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1,
+       "alt": [
+        "die Kette"
+       ]
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich komme nicht an das Fenster auf dem Dachboden. Es ist ganz oben im Dach.",
+     "en": "I can’t reach the window in the attic. It’s high up in the roof.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Aus der alten Lampe auf dem Dachboden kommt Rauch! Es riecht verbrannt!",
+     "en": "Smoke is coming from the old lamp in the attic! I can smell something burning!",
+     "items": [
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Das alte Bett auf dem Dachboden fällt auseinander. Es braucht ein paar Nägel.",
+     "en": "The old bed in the attic is falling apart. It needs a few nails.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1,
+       "alt": [
+        "die Schraube",
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Bett"
+    },
+    {
+     "t": "Ich habe auf dem Dachboden ein altes Bild gefunden und möchte es dort aufhängen. Ich brauche etwas, woran ich es aufhängen kann.",
+     "en": "I’ve found an old picture in the attic and want to hang it up there. I need something to hang it on.",
+     "items": [
+      {
+       "w": "der Haken",
+       "q": 1,
+       "alt": [
+        "der Hammer"
+       ]
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Mir ist ein Schlüssel unter das Sofa auf dem Dachboden gefallen. Er ist aus Metall und ich komme nicht dran.",
+     "en": "I’ve dropped a key under the sofa in the attic. It’s made of metal and I can’t reach it.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Sofa"
+    },
+    {
+     "t": "Der Stuhl im Büro wackelt. Die Schrauben unter dem Sitz sind locker.",
+     "en": "The chair in the office wobbles. The screws under the seat are loose.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1,
+       "alt": [
+        "die Schraube"
+       ]
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Die Steckdose im Büro funktioniert nicht. Ich habe keine Ahnung, was los ist.",
+     "en": "The socket in the office doesn’t work. I have no idea what’s wrong with it.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1,
+       "alt": [
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Die Lampe im Büro hängt locker von der Decke. Sie braucht einen neuen Haken in der Decke.",
+     "en": "The lamp in the office is hanging loose from the ceiling. It needs a new hook in the ceiling.",
+     "items": [
+      {
+       "w": "der Haken",
+       "q": 1,
+       "alt": [
+        "die Leiter",
+        "der Schraubenzieher"
+       ]
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte im Büro ein Bild aufhängen. Ich muss einen Nagel in die Wand schlagen.",
+     "en": "I want to hang a picture in the office. I have to knock a nail into the wall.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1,
+       "alt": [
+        "der Haken"
+       ]
+      }
+     ],
+     "room": "das Büro",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Der Tisch im Büro ist zu lang für den Raum. Etwa zehn Zentimeter müssen ab.",
+     "en": "The table in the office is too long for the room. About ten centimetres have to come off.",
+     "items": [
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Das Fenster im Büro geht nicht zu. Der Griff hat sich gelöst.",
+     "en": "The office window won’t close. The handle has come loose.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1,
+       "alt": [
+        "der Werkzeugkasten"
+       ]
+      }
+     ],
+     "room": "das Büro",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Ich möchte die Küchentür gelb streichen. Die alte Farbe ist so langweilig.",
+     "en": "I want to paint the kitchen door yellow. The old colour is so boring.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte die Badezimmertür rosa streichen. Meine Tochter hat die Farbe ausgesucht.",
+     "en": "I want to paint the bathroom door pink. My daughter chose the colour.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte das Bett im Schlafzimmer weiß streichen. Es ist alt, aber noch gut.",
+     "en": "I want to paint the bed in the bedroom white. It’s old, but it’s still a good bed.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Bett"
+    },
+    {
+     "t": "Ich möchte den Tisch im Wohnzimmer grün streichen. Die Farbe habe ich schon gekauft.",
+     "en": "I want to paint the table in the living room green. I’ve already bought the paint.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte den Zaun im Garten rot streichen. Unserer ist der einzige graue in der Straße.",
+     "en": "I want to paint the fence in the garden red. Ours is the only grey one in the street.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Ich möchte die Garagentür schwarz streichen. Dann sieht man den Schmutz nicht.",
+     "en": "I want to paint the garage door black. Then nobody will see the dirt.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte den Stuhl auf dem Balkon blau streichen. Blau wie das Meer.",
+     "en": "I want to paint the chair on the balcony blue. Blue like the sea.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte das Fenster im Keller weiß streichen. Da unten ist es so dunkel.",
+     "en": "I want to paint the window in the basement white. It’s so dark down there.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Ich möchte den alten Stuhl auf dem Dachboden gelb streichen. Dann sieht er aus wie neu.",
+     "en": "I want to paint the old chair in the attic yellow. Then it will look like new.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte die Bürotür blau streichen. Mein Chef sagt, Blau hilft beim Denken.",
+     "en": "I want to paint the office door blue. My boss says blue helps you think.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Tür"
     }
    ]
   },

@@ -208,6 +208,7 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    - muebles: by room: living room → bedroom
    - oficina: writing → paper → tools → tech
    - fix:     the fix-it service's 16 tools, 4 × 4: hitting and cutting → fixing → reaching and carrying → the rest
+              (the paintbrush took the brick's place in Dec 2026, for painting jobs)
    Emoji not listed sort last, by emoji, so the order is always the same. New shop items: add their emoji here.
    The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
 const SHELF_ORDER = {
@@ -222,7 +223,7 @@ const SHELF_ORDER = {
   ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
   oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨',
-  fix: '🔨 🪛 🔧 🪚 🪓 🔩 🪝 ⛓ 🧲 🔒 🪜 🧰 🪠 🪤 🧯 🧱'
+  fix: '🔨 🪛 🔧 🪚 🪓 🔩 🪝 ⛓ 🧲 🔒 🪜 🧰 🪠 🪤 🧯 🖌'
 };
 const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'toys', 'casa', 'ciudad', 'muebles', 'oficina'];
 const emo = e => String(e || '').replace(/️/g, '');
@@ -334,7 +335,7 @@ function mkOrder(shop, k, grumpy, used, shelf, things) {
     }))
     .filter(x => x.lines.length && x.lines.every(l => l.c))
     .filter(x => !shelf || x.lines.every(l => shelf.has(l.c)))
-    .filter(x => !things || things.includes(x.o.thing)); // fix-it: only jobs for the shift's things
+    .filter(x => !things || (things.things.includes(x.o.thing) && things.rooms.includes(x.o.room))); // fix-it: the shift's rooms and things
   let n = k < 2 ? 1 : k < 5 ? 1 + (Math.random() < 0.5) : 1 + Math.floor(Math.random() * 3);
   n = Math.min(3, n + (grumpy ? 1 : 0));
   // goods shops (not services): most orders are generated from the shelf (games/market-orders.js), so every item
@@ -436,8 +437,8 @@ function mktGo(cfg) {
     sv.rshelf = restoShelf(sh);
     sv.shelf = sv.rshelf.map(x => x.c);
   }
-  // the fix-it service: the shift's 8 things to fix (WHAT), fixed like a goods shelf (games/market-fix.js)
-  if (fixOn(sh)) sv.fxset = fixThings(sh);
+  // the fix-it service: the shift's 5 rooms (WHERE) and 7 things (WHAT), fixed like a goods shelf (games/market-fix.js)
+  if (fixOn(sh)) sv.fxset = fixSet(sh);
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);

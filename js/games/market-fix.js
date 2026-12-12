@@ -1,7 +1,7 @@
 // games/market-fix.js: The Market's fix-it service: a customer says what's broken and where; pick WHERE, WHAT and the tools.
 //
 // A service shop with "fix" in the language file (docs/shops-schema.md): rooms (WHERE, the Home pack's rooms),
-// things (WHAT: the pool of fixable things; each shift shows the same 8, fixThings), when (WHEN, an option: Advanced
+// things (WHAT: the pool of fixable things; each shift shows the same 5 rooms and 7 things, fixSet), when (WHEN, an option: Advanced
 // options → "Ask when"; the customer also asks for a day and you pick it). Each order has "room" and "thing" (words)
 // and its tools in "items" (alt = other tools that also do the job). The shelf shows all 16 tools (4 × 4), always in
 // the same places (SHELF_ORDER.fix in games/market.js). Right needs the tools AND where AND what (AND when).
@@ -23,21 +23,35 @@ function fixCtl() {
       ''
     )}</span><p class="hh">On: customers also say which day to come; pick it (the days are short forms, in order).</p></div>`;
 }
-// the shift's 8 things to fix (Dec 2026, like a goods shop's fixed shelf): taken from jobs in random order until
-// there are 8, so every thing has jobs (8 things fit 16–27 of the 41 jobs); in the list's own order
-function fixThings(sh) {
-  const pool = (sh.fix.things || []).filter(w => wcard(w)),
-    pick = [];
-  for (const o of mix(sh.orders.slice()))
-    if (pool.includes(o.thing) && !pick.includes(o.thing) && pick.length < 8) pick.push(o.thing);
-  return pool.filter(w => pick.includes(w));
+// the shift's rooms and things (Dec 2026, like a goods shop's fixed shelf): 5 rooms (WHERE) and 7 things (WHAT),
+// taken from jobs in random order while they still fit, so every one has jobs (with 10 rooms and 76 jobs that is
+// about 25 jobs a shift, rarely under 15); each in its list's own order
+const FIX_ROOMS = 5,
+  FIX_THINGS = 7;
+function fixSet(sh) {
+  const rp = (sh.fix.rooms || []).filter(w => wcard(w)),
+    tp = (sh.fix.things || []).filter(w => wcard(w)),
+    R = [],
+    T = [];
+  for (const o of mix(sh.orders.slice())) {
+    if (!rp.includes(o.room) || !tp.includes(o.thing)) continue;
+    const r = R.includes(o.room) || R.length < FIX_ROOMS,
+      t = T.includes(o.thing) || T.length < FIX_THINGS;
+    if (r && t) {
+      if (!R.includes(o.room)) R.push(o.room);
+      if (!T.includes(o.thing)) T.push(o.thing);
+    }
+  }
+  return { rooms: rp.filter(w => R.includes(w)), things: tp.filter(w => T.includes(w)) };
 }
 // a new job: the WHAT choices (the shift's things) and (with Ask when) the day they ask for
 function fixStart(s, o) {
   const fx = s.sh.fix,
-    things = s.fxset && s.fxset.includes(o.thing) ? s.fxset : fixThings(s.sh),
+    set =
+      s.fxset && s.fxset.things.includes(o.thing) && s.fxset.rooms.includes(o.room) ? s.fxset : fixSet(s.sh),
+    things = set.things,
     wh = fixAskWhen() && (fx.when || []).length ? fx.when[Math.floor(Math.random() * fx.when.length)] : null;
-  return { o, things, wh, room: null, thing: null, when: null };
+  return { o, things, rooms: set.rooms, wh, room: null, thing: null, when: null };
 }
 const fixLab = w => esc(core((wcard(w) || {}).es || w));
 // the job card: WHERE, WHAT (and WHEN) above the counter, as pictures (fix.e in the language file); the word under a
@@ -52,7 +66,7 @@ function fixPanel(s) {
       `<div class="fxr" role="group" aria-label="${lab}"><span class="fxl">${lab}</span><span class="fxo" data-fx="${k}">${html}</span></div>`;
   return (
     `<div class="mkfix">` +
-    row('room', 'Where', (s.sh.fix.rooms || []).map(word).join('')) +
+    row('room', 'Where', (f.rooms || s.sh.fix.rooms || []).map(word).join('')) +
     row('thing', 'What', f.things.map(word).join('')) +
     (f.wh
       ? row(

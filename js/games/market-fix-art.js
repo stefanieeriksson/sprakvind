@@ -34,6 +34,31 @@ const FIX_ART = {
     '#8fd17a',
     `<circle cx="50" cy="13" r="6" fill="#ffd34d" ${FXO}/><rect x="16" y="28" width="5" height="19" rx="1" fill="#9a6a3c" ${FXO}/><circle cx="18.5" cy="21" r="10" fill="#5aa469" ${FXO}/><circle cx="14" cy="19" r="2" fill="#e8636b"/><circle cx="22" cy="24" r="2" fill="#e8636b"/><path d="M42 46v-9" stroke="#4f8f3f" stroke-width="2"/><circle cx="42" cy="34" r="3.5" fill="#f28cb1" ${FXO}/><circle cx="42" cy="34" r="1.3" fill="#ffd34d"/><path d="M50 46v-6" stroke="#4f8f3f" stroke-width="2"/><circle cx="50" cy="38" r="2.6" fill="#fff" ${FXO}/>`
   ),
+  garage: fxRoom(
+    '#e4e6ea',
+    '#9aa0a8',
+    `<rect x="8" y="10" width="48" height="36" rx="2" fill="#c7ccd3" ${FXO}/><path d="M8 19h48M8 28h48M8 37h48" stroke="#a9b0b9" stroke-width="2"/><rect x="14" y="30" width="36" height="14" rx="5" fill="#e8636b" ${FXO}/><path d="M19 30l4-7h18l4 7" fill="#f28c8f" ${FXO}/><circle cx="21" cy="45" r="4" fill="#4a3b35"/><circle cx="43" cy="45" r="4" fill="#4a3b35"/><circle cx="46" cy="35" r="1.6" fill="#ffd34d"/>`
+  ),
+  balcony: fxRoom(
+    '#cfeefd',
+    '#e9dcc7',
+    `<circle cx="14" cy="13" r="5" fill="#ffd34d" ${FXO}/><path d="M36 12c2-3 7-3 8 0 3-1 6 1 5 4H34c-1-2 0-4 2-4z" fill="#fff" ${FXO}/><path d="M4 30h56" stroke="#4a3b35" stroke-width="3" stroke-linecap="round"/><path d="M10 30v16M18 30v16M26 30v16M34 30v16M42 30v16M50 30v16" stroke="#4a3b35" stroke-width="2"/><path d="M44 30v-6" stroke="#4f8f3f" stroke-width="2"/><circle cx="44" cy="21" r="4" fill="#f28cb1" ${FXO}/><rect x="39" y="24" width="10" height="6" rx="1" fill="#c98a4f" ${FXO}/>`
+  ),
+  basement: fxRoom(
+    '#8f7e72',
+    '#5f544c',
+    `<path d="M2 14h60M2 26h60M2 38h60M14 2v12M34 2v12M54 2v12M24 14v12M44 14v12M14 26v12M34 26v12M54 26v12" stroke="#7b6b60" stroke-width="1.5"/><path d="M32 4v6" ${FXO}/><circle cx="32" cy="13" r="4" fill="#ffe08a" ${FXO}/><path d="M24 20l-3 3M40 20l3 3M32 21v4" stroke="#ffe08a" stroke-width="2" stroke-linecap="round"/><path d="M6 46V40h8v-6h8v-6h8v18z" fill="#b8763e" ${FXO}/><rect x="40" y="34" width="14" height="12" rx="1" fill="#d9b382" ${FXO}/><path d="M40 39h14" ${FXO}/>`
+  ),
+  attic: fxRoom(
+    '#f3e2c4',
+    '#c99f78',
+    `<path d="M2 26L32 4l30 22" fill="none" stroke="#9a6a3c" stroke-width="4" stroke-linejoin="round"/><path d="M14 17v29M50 17v29" stroke="#b8763e" stroke-width="3"/><circle cx="32" cy="22" r="6" fill="#bfe3f7" ${FXO}/><path d="M26 22h12M32 16v12" ${FXO}/><rect x="20" y="36" width="12" height="10" rx="1" fill="#d9b382" ${FXO}/><rect x="28" y="30" width="10" height="7" rx="1" fill="#e9c995" ${FXO}/><path d="M40 46l4-9h6l4 9" fill="#fff" ${FXO}/>`
+  ),
+  office: fxRoom(
+    '#e3ecf3',
+    '#b69a7e',
+    `<rect x="6" y="8" width="16" height="22" rx="1" fill="#c98a4f" ${FXO}/><path d="M6 15h16M6 22h16" ${FXO}/><rect x="9" y="10" width="3" height="5" fill="#e8636b"/><rect x="13" y="10" width="3" height="5" fill="#5aa469"/><rect x="10" y="17" width="3" height="5" fill="#7fa7e0"/><rect x="30" y="14" width="22" height="15" rx="2" fill="#3a3f4b" ${FXO}/><rect x="33" y="17" width="16" height="9" fill="#7fc8ef"/><path d="M41 29v4" ${FXO}/><rect x="26" y="33" width="32" height="5" rx="1.5" fill="#c98a4f" ${FXO}/><path d="M29 38v8M55 38v8" ${FXO}/>`
+  ),
   // ---- things (WHAT) ----
   fridge: `<rect x="17" y="5" width="30" height="53" rx="6" fill="#eaf3f8" ${FXO}/><path d="M17 24h30" ${FXO}/><rect x="40" y="11" width="3" height="8" rx="1.5" fill="#8d9aa4"/><rect x="40" y="29" width="3" height="13" rx="1.5" fill="#8d9aa4"/><circle cx="25" cy="14" r="2.6" fill="#e8636b"/><rect x="23" y="31" width="7" height="5" rx="1" fill="#ffd34d" transform="rotate(-8 26 33)"/><path d="M21 58v2M43 58v2" ${FXO}/>`,
   tap: `<rect x="4" y="18" width="7" height="14" rx="2" fill="#b9c6cf" ${FXO}/><path d="M11 21h23a9 9 0 0 1 9 9v5h-8v-3a2 2 0 0 0-2-2H11z" fill="#d3dde3" ${FXO}/><path d="M24 21v-6" ${FXO}/><rect x="16" y="10" width="16" height="5" rx="2.5" fill="#d3dde3" ${FXO}/><path d="M39 40c-3 4-4.5 6.5-4.5 8.5a4.5 4.5 0 0 0 9 0c0-2-1.5-4.5-4.5-8.5z" fill="#5bb6ea" ${FXO}/>`,
