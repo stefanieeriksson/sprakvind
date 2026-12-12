@@ -25,6 +25,7 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
   No code changes needed; memory hooks are optional.
 - Shop/service data format: `docs/shops-schema.md`.
+- When a feature skips Japanese, add a line to `docs/japanese-backlog.md` (from 12 Dec 2026).
 
 ## Naming
 

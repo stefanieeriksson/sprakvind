@@ -19,6 +19,9 @@ Each has a beginner base (A1) plus A2/B1 packs: Verbs 2 and 3, Abstract &
 concepts, Linking words, Workplace, Feelings & character, Body & health,
 Nature & weather, Travel & transport, Time & calendar, Countries.
 
+Some features are built for the other languages first and come to Japanese later; what Japanese is still
+missing is listed in `docs/japanese-backlog.md` (kept from 12 Dec 2026 on).
+
 ## Games
 
 - **Study Hall:** flashcards with spaced repetition and typing.
