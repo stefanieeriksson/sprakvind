@@ -86,7 +86,8 @@ const today = () => {
   const d = new Date();
   return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 };
-// a family's level: share of its words in box 3 or higher (right at least twice): Solid ≥80%, Getting there ≥50%, Shaky = some progress
+// a family's level: share of its words in box 3 or higher (right at least twice): Solid ≥80%, Getting there ≥30% (was 50%
+// until Dec 2026: Need and Shaky lasted too long), Shaky = a quarter of the words seen or one right twice
 function status(oid) {
   const cs = C.filter(c => c.o === oid);
   if (!cs.length) return 'need';
@@ -94,8 +95,8 @@ function status(oid) {
     hi = cs.filter(c => box(c.id).b >= 3).length;
   const r = hi / cs.length;
   if (r >= 0.8) return 'solid';
-  if (r >= 0.5) return 'getting';
-  if ((seen.length && r >= 0.25) || seen.length >= cs.length / 2) return 'shaky';
+  if (r >= 0.3) return 'getting';
+  if (hi || seen.length >= cs.length / 4) return 'shaky';
   return 'need';
 }
 // a word's own level, which is also its plant's (or creature's) stage: seed, sprout, young, in flower
