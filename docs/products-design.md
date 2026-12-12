@@ -28,7 +28,7 @@ without slowing down work on the original product.
 - **Separate progress, separate URL.** One deployment = one product.
 - **Analytics: a separate GA property per product.** Each product config holds its own GTM/GA ids and
   core/analytics.js reads them from there; no new dataLayer key. docs/analytics.md gets a section per product.
-- **HP's Swedish has its own language code, `svhp`**, so tests, card ids, moves and progress files can't mix it
+- **HP's Swedish has its own language code, `sv-hp`** (the checker wants codes like "it" or "pt-BR"), so tests, card ids, moves and progress files can't mix it
   up with startgrind's `sv`.
 - **Chips and charity stay in HP** (the Casino works unchanged).
 - **HP gets a companion based on the gull from the syv repo** (copied, the two evolve separately; see below).
@@ -39,7 +39,7 @@ without slowing down work on the original product.
 
 ```
 product (startgrind, hp, …)
- ├─ languages it offers        startgrind: es de fr sv ja en   ·   hp: svhp (HP Swedish)
+ ├─ languages it offers        startgrind: es de fr sv ja en   ·   hp: sv-hp (HP Swedish)
  ├─ activities it shows        (each activity declares its products)
  ├─ default settings
  ├─ pack progression           (starter packs, prerequisites)
@@ -53,7 +53,7 @@ product (startgrind, hp, …)
   "id": "hp",
   "name": "Språkvind HP",
   "langRoot": "products/hp/languages",
-  "languages": ["svhp"],
+  "languages": ["sv-hp"],
   "storageKey": "sprakvind-hp",
   "defaults": { "apk": 0 },
   "progression": { "start": ["…"], "needs": { "…": "…" } },
