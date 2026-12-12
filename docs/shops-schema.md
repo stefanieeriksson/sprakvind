@@ -51,7 +51,9 @@ A service with no hand-written orders: `"resto": {"menu": {"main": [...], "side"
 "mods": [...], "say": {...}}`. A dish: `{"k", "w" (the word), "o" (how it is ordered: "una pizza"), "g" (its
 translation)}`, a main also `"mods": [keys]`. A change: `{"k", "w", "e" (picture) or "dot" (a sauce's colour), "no",
 "ex", "sd" (sauces only: on the side), "gno", "gex", "gsd" (translations)}`. `say.open`: [[start, end, translated
-start, translated end] …], `and`, `gand`. Orders are made by js/games/market-resto.js. Not in Japanese yet.
+start, translated end] …], `and`, `gand`; optional `sep` (between dishes, default ", "). Japanese: `after`
+[start, end, translated start, translated end] puts the changes in their own sentence after the order ("{m}は …で。", `{m}` =
+the main's `o`, or its `gn` in the translation), joined with `mand` / `gmand`. Orders are made by js/games/market-resto.js.
 
 ## The fix-it service (`fix`)
 
