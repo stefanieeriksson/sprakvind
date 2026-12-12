@@ -594,7 +594,7 @@ function mktNext() {
   if (av)
     av.onclick = () => {
       if (sv !== s) return;
-      if (s.open) return mkServe(false);
+      if (s.open) return mkCan(s) && mkServe(false);
       const nx = $('#nx');
       if (nx) nx.click();
     };
@@ -605,6 +605,30 @@ function mktNext() {
     setTimeout(() => {
       if (sv === s && s.open) say(txt);
     }, 300);
+}
+// Serve stays greyed out until something is picked (Dec 2026, every shop and service): an item on the counter, a tile
+// (fix-it, restaurant) or a field of a form. Running out of patience still serves.
+const mkCan = s =>
+  !!s &&
+  (s.fo
+    ? Object.values(s.form || {}).some(v => v !== undefined && !(Array.isArray(v) && !v.length))
+    : s.tray.length > 0 ||
+      !!(s.fx && (s.fx.room || s.fx.thing || s.fx.when)) ||
+      !!(s.rs && s.rs.no.size + s.rs.ex.size + s.rs.sdp.size > 0));
+function mkServeUp() {
+  const b = $('#serve');
+  if (b && sv) b.disabled = !sv.open || !mkCan(sv);
+}
+// the counter, piece by piece: each order line right, wrong (what it should have been) or missing; things on the
+// counter that weren't asked for. The fix-it service and the restaurant name things without a count.
+function mkChips(s, per) {
+  const nm = l => (s.fx || s.rs ? core(l.c.es) : lineShort(l)),
+    used = new Set(per.map(p => p.t).filter(Boolean));
+  return per
+    .map(p =>
+      p.ok ? { k: 'ok', a: nm(p.t) } : p.t ? { k: 'bad', a: nm(p.t), b: nm(p.l) } : { k: 'miss', b: nm(p.l) }
+    )
+    .concat(s.tray.filter(t => !used.has(t)).map(t => ({ k: 'extra', a: nm(t) })));
 }
 function drawTray() {
   const s = sv,
@@ -622,6 +646,7 @@ function drawTray() {
         )
         .join('')
     : '';
+  mkServeUp();
 }
 function mkBar() {
   const s = sv,
@@ -713,9 +738,7 @@ function mkServe(timeout) {
   }
   const lng = s.txt,
     en = s.ten;
-  const served = s.tray.length
-    ? s.tray.map(t => lineShort({ c: t.c, q: t.q, col: t.col, size: t.size })).join(', ')
-    : 'nothing';
+  const chips = mkChips(s, per).concat(fxr ? fxr.chips : []);
   const av = $('#stage .mkcust');
   if (av) av.classList.add(ok ? 'happy' : 'cross');
   fill(
@@ -730,7 +753,7 @@ function mkServe(timeout) {
           : 'Not quite · they wanted something else',
       ok
         ? `${nice ? esc(nice) + '<br>' : ''}They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span>`
-        : `They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span><br>You served: <span lang="${LANG.code}">${esc(served)}</span>${fxr ? '<br>' + fxr.html : ''}`
+        : `They asked for <b lang="${LANG.code}">${esc(lng)}</b> <span class="muted">(${esc(en)})</span>${vChips(chips, 'You served') || '<div class="vchips"><span class="vlab">You served</span><span class="vc none">nothing</span></div>'}`
     ),
     B('nx', nxLabel(s), 1)
   );

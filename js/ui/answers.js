@@ -99,6 +99,27 @@ function nxOver() {
   b.style.top =
     Math.round(ref === host ? host.clientHeight / 2 : ref.offsetTop + ref.offsetHeight / 2) + 'px';
 }
+// the answer piece by piece (the Market and Trains, Dec 2026): each piece you picked is right (green ✓), wrong (red ✗,
+// then the right one) or not asked for, and anything you left out shows as missing. {k: 'ok' | 'bad' | 'miss' |
+// 'extra', a: your piece, b: the right one (text), tl: the pieces are in the language being learned}
+const vChip = x => {
+  const w = t => `<span${x.tl === false ? '' : ` lang="${LANG.code}"`}>${esc(t)}</span>`;
+  return x.k === 'ok'
+    ? `<span class="vc ok"><i aria-hidden="true">✓</i>${w(x.a)}</span>`
+    : x.k === 'miss'
+      ? `<span class="vc miss"><i aria-hidden="true">+</i>${w(x.b)}<small>missing</small></span>`
+      : x.k === 'extra'
+        ? `<span class="vc bad"><i aria-hidden="true">✗</i><s>${w(x.a)}</s><small>not asked for</small></span>`
+        : `<span class="vc bad"><i aria-hidden="true">✗</i><s>${w(x.a)}</s>${x.b != null ? `<span class="vto" aria-label="should be">→</span><b>${w(x.b)}</b>` : ''}</span>`;
+};
+const vChips = (xs, lab) =>
+  xs && xs.length
+    ? `<div class="vchips">${lab ? `<span class="vlab">${lab}</span>` : ''}${xs
+        .map((x, i) => [x, i])
+        .sort((a, b) => (a[0].k === 'miss') - (b[0].k === 'miss') || a[1] - b[1]) // what you picked first, then what's missing
+        .map(([x]) => vChip(x))
+        .join('')}</div>`
+    : '';
 const B = (id, t, pri) => `<button${pri ? ' class="pri"' : ''} id="${id}">${t}</button>`;
 const res = (kind, title, body, label) =>
   `<div class="res ${kind}">${label ? `<div class="rl">${label}</div>` : ''}<div class="rh">${kind === 'good' || kind === 'bad' ? `<span class="ri" aria-hidden="true">${kind === 'good' ? '✓' : '✗'}</span>` : ''}<span>${title}</span></div>${body ? `<div class="rb">${body}</div>` : ''}</div>`;
