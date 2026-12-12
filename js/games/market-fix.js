@@ -47,7 +47,7 @@ function fixPanel(s) {
     fe = s.sh.fix.e || {},
     tile = (v, pic, lab, name) =>
       `<button type="button" class="fxb${lab ? '' : ' nolab'}" data-v="${esc(v)}" aria-pressed="false" aria-label="${lab ? name : 'Unlabelled picture'}"><span class="fxe" aria-hidden="true">${pic}</span>${lab ? `<span class="fxn" lang="${LANG.code}">${name}</span>` : ''}</button>`,
-    word = w => tile(w, fe[w] || '❔', shelfLab(wcard(w) || {}), fixLab(w)),
+    word = w => tile(w, fixPic(fe[w]), shelfLab(wcard(w) || {}), fixLab(w)),
     row = (k, lab, html) =>
       `<div class="fxr" role="group" aria-label="${lab}"><span class="fxl">${lab}</span><span class="fxo" data-fx="${k}">${html}</span></div>`;
   return (

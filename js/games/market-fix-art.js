@@ -1,0 +1,64 @@
+// games/market-fix-art.js: the fix-it service's pictures (WHERE and WHAT): one drawn set, 64 × 64 SVG, one style.
+//
+// Rooms are small framed scenes (wall, floor, one or two things), things are single objects on no background, so a
+// bath and a bathroom never look alike. The language files point at them as "@key" in the shop's fix.e (by word);
+// anything else there is shown as it is (an emoji). Dec 2026: replaced the emojis, which didn't read well.
+const FXO = 'stroke="#4a3b35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+// a room: rounded frame, wall colour, floor band, then the scene
+const fxRoom = (wall, floor, scene) =>
+  `<rect x="2" y="2" width="60" height="60" rx="12" fill="${wall}"/><path d="M2 46h60v4a12 12 0 0 1-12 12H14A12 12 0 0 1 2 50z" fill="${floor}"/>${scene}<rect x="2" y="2" width="60" height="60" rx="12" fill="none" ${FXO}/>`;
+const FIX_ART = {
+  // ---- rooms (WHERE) ----
+  kitchen: fxRoom(
+    '#fff3d6',
+    '#d7b48a',
+    `<rect x="8" y="12" width="16" height="4" rx="1" fill="#c99566" ${FXO}/><rect x="10" y="7" width="4" height="5" rx="1" fill="#e8636b"/><rect x="16" y="8" width="5" height="4" rx="1" fill="#7cc4a4"/><path d="M33 9c-2 3 2 4 0 7M39 9c-2 3 2 4 0 7" fill="none" stroke="#b9a99a" stroke-width="1.6" stroke-linecap="round"/><rect x="28" y="19" width="16" height="7" rx="2" fill="#e8636b" ${FXO}/><path d="M26 21h2M44 21h2" ${FXO}/><rect x="24" y="27" width="24" height="21" rx="2" fill="#fff" ${FXO}/><rect x="28" y="35" width="16" height="9" rx="1.5" fill="#4a3b35"/><circle cx="29" cy="31" r="1.3" fill="#4a3b35"/><circle cx="34" cy="31" r="1.3" fill="#4a3b35"/>`
+  ),
+  bathroom: fxRoom(
+    '#d6f0f2',
+    '#a9c7cf',
+    `<path d="M2 14h60M2 26h60M2 38h60M14 2v44M26 2v44M38 2v44M50 2v44" stroke="#bfe2e6" stroke-width="1.2"/><ellipse cx="32" cy="17" rx="8" ry="9" fill="#eef9ff" ${FXO}/><path d="M28 13l4-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M19 31h26a13 7 0 0 1-26 0z" fill="#fff" ${FXO}/><rect x="29" y="37" width="6" height="11" fill="#fff" ${FXO}/><rect x="47" y="24" width="8" height="15" rx="2" fill="#f2a65a" ${FXO}/>`
+  ),
+  bedroom: fxRoom(
+    '#e9e2f5',
+    '#c9b49a',
+    `<rect x="34" y="8" width="20" height="18" rx="2" fill="#2f3a66" ${FXO}/><path d="M48 12a4 4 0 1 0 2 6 3.2 3.2 0 1 1-2-6z" fill="#ffe08a"/><circle cx="40" cy="14" r="1" fill="#fff"/><circle cx="43" cy="21" r="0.9" fill="#fff"/><rect x="8" y="26" width="5" height="22" rx="1.5" fill="#b8763e" ${FXO}/><rect x="13" y="36" width="34" height="8" rx="2" fill="#7fa7e0" ${FXO}/><rect x="14" y="31" width="10" height="6" rx="3" fill="#fff" ${FXO}/><path d="M13 44v4M47 44v4" ${FXO}/>`
+  ),
+  living: fxRoom(
+    '#ffe5d6',
+    '#c99f78',
+    `<rect x="24" y="8" width="16" height="12" rx="1.5" fill="#bfe3f7" stroke="#d9a441" stroke-width="2.5"/><path d="M26 18l5-5 4 4 3-2 2 3" fill="none" stroke="#5aa469" stroke-width="1.6" stroke-linejoin="round"/><path d="M50 14h8l-2 8h-4z" fill="#ffd966" ${FXO}/><path d="M54 22v24M51 46h6" ${FXO}/><rect x="10" y="30" width="34" height="10" rx="4" fill="#4fa3a5" ${FXO}/><rect x="6" y="33" width="7" height="12" rx="3" fill="#3f8a8c" ${FXO}/><rect x="41" y="33" width="7" height="12" rx="3" fill="#3f8a8c" ${FXO}/><rect x="13" y="38" width="28" height="7" rx="2" fill="#5bb5b7" ${FXO}/>`
+  ),
+  garden: fxRoom(
+    '#cfeefd',
+    '#8fd17a',
+    `<circle cx="50" cy="13" r="6" fill="#ffd34d" ${FXO}/><rect x="16" y="28" width="5" height="19" rx="1" fill="#9a6a3c" ${FXO}/><circle cx="18.5" cy="21" r="10" fill="#5aa469" ${FXO}/><circle cx="14" cy="19" r="2" fill="#e8636b"/><circle cx="22" cy="24" r="2" fill="#e8636b"/><path d="M42 46v-9" stroke="#4f8f3f" stroke-width="2"/><circle cx="42" cy="34" r="3.5" fill="#f28cb1" ${FXO}/><circle cx="42" cy="34" r="1.3" fill="#ffd34d"/><path d="M50 46v-6" stroke="#4f8f3f" stroke-width="2"/><circle cx="50" cy="38" r="2.6" fill="#fff" ${FXO}/>`
+  ),
+  // ---- things (WHAT) ----
+  fridge: `<rect x="17" y="5" width="30" height="53" rx="6" fill="#eaf3f8" ${FXO}/><path d="M17 24h30" ${FXO}/><rect x="40" y="11" width="3" height="8" rx="1.5" fill="#8d9aa4"/><rect x="40" y="29" width="3" height="13" rx="1.5" fill="#8d9aa4"/><circle cx="25" cy="14" r="2.6" fill="#e8636b"/><rect x="23" y="31" width="7" height="5" rx="1" fill="#ffd34d" transform="rotate(-8 26 33)"/><path d="M21 58v2M43 58v2" ${FXO}/>`,
+  tap: `<rect x="4" y="18" width="7" height="14" rx="2" fill="#b9c6cf" ${FXO}/><path d="M11 21h23a9 9 0 0 1 9 9v5h-8v-3a2 2 0 0 0-2-2H11z" fill="#d3dde3" ${FXO}/><path d="M24 21v-6" ${FXO}/><rect x="16" y="10" width="16" height="5" rx="2.5" fill="#d3dde3" ${FXO}/><path d="M39 40c-3 4-4.5 6.5-4.5 8.5a4.5 4.5 0 0 0 9 0c0-2-1.5-4.5-4.5-8.5z" fill="#5bb6ea" ${FXO}/>`,
+  shower: `<path d="M12 4v10a8 8 0 0 0 8 8h10" fill="none" stroke="#8d9aa4" stroke-width="4" stroke-linecap="round"/><path d="M26 16h20l-3 9H29z" fill="#d3dde3" ${FXO}/><path d="M30 30l-2 6M36 30v7M42 30l2 6M33 41l-1 5M39 41l1 5M30 50l-1 5M36 49v6M42 50l1 5" stroke="#5bb6ea" stroke-width="2.4" stroke-linecap="round"/>`,
+  toilet: `<rect x="13" y="6" width="22" height="16" rx="3" fill="#fff" ${FXO}/><rect x="26" y="9" width="6" height="3" rx="1.5" fill="#c9d4db"/><path d="M10 26h38c0 9-6 15-14 16l2 14H20l2-14c-8-2-12-8-12-16z" fill="#fff" ${FXO}/><path d="M10 26c4 3 34 3 38 0" fill="none" ${FXO}/><rect x="9" y="22" width="40" height="4" rx="2" fill="#eef2f4" ${FXO}/>`,
+  sink: `<path d="M34 30V16a7 7 0 0 1 14 0v3" fill="none" stroke="#8d9aa4" stroke-width="4" stroke-linecap="round"/><path d="M26 30v-4M30 30v-4" stroke="#8d9aa4" stroke-width="3" stroke-linecap="round"/><rect x="4" y="30" width="56" height="8" rx="2" fill="#d9c3a5" ${FXO}/><path d="M14 38h36l-3 14H17z" fill="#c9d4db" ${FXO}/><ellipse cx="25" cy="45" rx="6" ry="2.5" fill="#fff" ${FXO}/>`,
+  socket: `<rect x="11" y="11" width="42" height="42" rx="9" fill="#fff" ${FXO}/><circle cx="32" cy="32" r="13" fill="#eef1f3" ${FXO}/><circle cx="27" cy="32" r="2.6" fill="#4a3b35"/><circle cx="37" cy="32" r="2.6" fill="#4a3b35"/><path d="M32 19v3M32 42v3" stroke="#b9c6cf" stroke-width="2" stroke-linecap="round"/>`,
+  door: `<rect x="15" y="5" width="34" height="54" rx="3" fill="#b8763e" ${FXO}/><rect x="20" y="10" width="24" height="18" rx="2" fill="#c98a4f" ${FXO}/><rect x="20" y="33" width="24" height="20" rx="2" fill="#c98a4f" ${FXO}/><circle cx="43" cy="31" r="2.6" fill="#ffd34d" ${FXO}/><path d="M10 59h44" ${FXO}/>`,
+  window: `<rect x="9" y="8" width="46" height="40" rx="3" fill="#bfe3f7" ${FXO}/><path d="M32 8v40M9 28h46" ${FXO}/><path d="M14 20l4-5M38 20l4-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="5" y="48" width="54" height="6" rx="2" fill="#e9dcc7" ${FXO}/>`,
+  bed: `<rect x="6" y="14" width="6" height="40" rx="2" fill="#b8763e" ${FXO}/><rect x="52" y="28" width="6" height="26" rx="2" fill="#b8763e" ${FXO}/><rect x="12" y="34" width="40" height="10" rx="2" fill="#fff" ${FXO}/><rect x="14" y="27" width="12" height="8" rx="4" fill="#fff" ${FXO}/><path d="M24 34h28v10H28c-3 0-4-3-4-5z" fill="#7fa7e0" ${FXO}/><path d="M12 44h40v6H12z" fill="#c98a4f" ${FXO}/>`,
+  chair: `<rect x="20" y="6" width="5" height="52" rx="2" fill="#b8763e" ${FXO}/><rect x="40" y="32" width="5" height="26" rx="2" fill="#b8763e" ${FXO}/><rect x="25" y="10" width="15" height="4" rx="1" fill="#c98a4f" ${FXO}/><rect x="25" y="18" width="15" height="4" rx="1" fill="#c98a4f" ${FXO}/><rect x="18" y="31" width="30" height="6" rx="2" fill="#d9a441" ${FXO}/>`,
+  table: `<rect x="5" y="20" width="54" height="7" rx="2" fill="#c98a4f" ${FXO}/><rect x="10" y="27" width="5" height="30" rx="1.5" fill="#b8763e" ${FXO}/><rect x="49" y="27" width="5" height="30" rx="1.5" fill="#b8763e" ${FXO}/><path d="M15 32h34" ${FXO}/><circle cx="26" cy="15" r="4" fill="#fff" ${FXO}/><rect x="38" y="10" width="6" height="10" rx="2" fill="#bfe3f7" ${FXO}/>`,
+  lamp: `<path d="M20 8h24l7 22H13z" fill="#ffd966" ${FXO}/><path d="M18 18h28" stroke="#f2c14e" stroke-width="2"/><rect x="30" y="30" width="4" height="18" fill="#8d9aa4" ${FXO}/><path d="M20 56c0-5 5-8 12-8s12 3 12 8z" fill="#7a8a96" ${FXO}/><path d="M32 30v4" ${FXO}/>`,
+  tv: `<path d="M24 4l8 8 8-8" fill="none" ${FXO}/><rect x="5" y="12" width="54" height="36" rx="5" fill="#3a3f4b" ${FXO}/><rect x="10" y="17" width="44" height="26" rx="3" fill="#7fc8ef"/><path d="M14 38l9-10 7 7 6-5 8 8" fill="none" stroke="#5aa469" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46" cy="23" r="3" fill="#ffd34d"/><path d="M20 48l-3 8M44 48l3 8" ${FXO}/>`,
+  bath: `<circle cx="20" cy="16" r="4" fill="#fff" ${FXO}/><circle cx="28" cy="11" r="3" fill="#fff" ${FXO}/><circle cx="34" cy="18" r="3.5" fill="#fff" ${FXO}/><path d="M6 26h52v6c0 10-8 16-18 16H24C14 48 6 42 6 32z" fill="#fff" ${FXO}/><path d="M4 26h56" stroke="#4a3b35" stroke-width="3" stroke-linecap="round"/><path d="M12 30h40" stroke="#bfe3f7" stroke-width="3" stroke-linecap="round"/><path d="M14 47l-3 9M50 47l3 9" stroke="#d9a441" stroke-width="3.5" stroke-linecap="round"/><path d="M50 26V14a5 5 0 0 1 10 0" fill="none" stroke="#8d9aa4" stroke-width="3" stroke-linecap="round"/>`,
+  sofa: `<rect x="10" y="16" width="44" height="18" rx="6" fill="#4fa3a5" ${FXO}/><rect x="4" y="26" width="11" height="22" rx="5" fill="#3f8a8c" ${FXO}/><rect x="49" y="26" width="11" height="22" rx="5" fill="#3f8a8c" ${FXO}/><rect x="15" y="34" width="17" height="12" rx="3" fill="#5bb5b7" ${FXO}/><rect x="32" y="34" width="17" height="12" rx="3" fill="#5bb5b7" ${FXO}/><path d="M10 48v6M54 48v6" ${FXO}/>`,
+  picture: `<path d="M22 14l10-9 10 9" fill="none" ${FXO}/><rect x="8" y="14" width="48" height="38" rx="2" fill="#d9a441" ${FXO}/><rect x="14" y="20" width="36" height="26" fill="#cfeefd" ${FXO}/><path d="M14 46l12-14 8 8 6-5 10 11z" fill="#5aa469" ${FXO}/><circle cx="42" cy="27" r="3.5" fill="#ffd34d"/>`,
+  fence: `<path d="M4 26h56M4 44h56" stroke="#9a6a3c" stroke-width="5" stroke-linecap="round"/>${[
+    8, 22, 36, 50
+  ]
+    .map(x => `<path d="M${x} 58V16l3-6 3 6v42z" fill="#f4ecdf" ${FXO}/>`)
+    .join('')}<path d="M2 58h60" stroke="#5aa469" stroke-width="3" stroke-linecap="round"/>`
+};
+// a picture for a fix.e value: "@key" → the drawing (inline SVG), anything else as it is
+const fixPic = v =>
+  typeof v === 'string' && v[0] === '@' && FIX_ART[v.slice(1)]
+    ? `<svg viewBox="0 0 64 64" class="fxsvg" aria-hidden="true">${FIX_ART[v.slice(1)]}</svg>`
+    : v || '❔';

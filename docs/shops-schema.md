@@ -58,7 +58,7 @@ the main's `o`, or its `gn` in the translation), joined with `mand` / `gmand`. O
 ## The fix-it service (`fix`)
 
 A service (`"kind":"items","cat":"service"`) with a `shelf` of 16 tools (the Tools pack) and
-`"fix": {"rooms": [w…], "things": [w…], "e": {w: emoji}, "when": [{"k": "lunes", "a": "L", "t": "¿Puede venir el lunes?", "en": "Can you come on Monday?"}…]}`: today, tomorrow, then
+`"fix": {"rooms": [w…], "things": [w…], "e": {w: "@key" (a drawing in js/games/market-fix-art.js) or an emoji}, "when": [{"k": "lunes", "a": "L", "t": "¿Puede venir el lunes?", "en": "Can you come on Monday?"}…]}`: today, tomorrow, then
 the 7 days in the language's usual order, `a` = the short form shown on the tile (no pictures). A job's `t` ends with a hint at the tool.
 The rooms and things are shown as their pictures (`e`); the word under each follows the shelf-label setting.
 Each order: `t`, `en`, `items` (the tools; `alt` = other tools that also do the job), `room` and `thing` (words from
