@@ -1,6 +1,7 @@
 # Analytics: events and the GTM setup
 
-Only on the public web copy (sprakvind.netlify.app, `ANALYTICS_HOSTS` in `js/core/analytics.js`), through the GTM
+Only on the public web copy (sprakvind.tech, `ANALYTICS_HOSTS` in `js/core/analytics.js`; since Dec 2026 not on
+sprakvind.netlify.app, which the owner uses for testing), through the GTM
 container `GTM-K3CKKF6V` (loaded by the inline script at the top of index.html). Inside Claude and
 on a local copy nothing is sent. No personal data: no names, no typed answers, no ids.
 
@@ -75,7 +76,7 @@ A player who switches to another tab mid-round and comes back sends `game_abando
 3. **Tags → New → Google Analytics: GA4 Event**: your Measurement ID, Event Name `{{Event}}`, and under Event
    Parameters one row per variable from step 1 (name = the key, value = `{{key}}`). Parameters that are undefined
    are simply not sent. Trigger: the one from step 2.
-4. Preview (Tag Assistant) on sprakvind.netlify.app, play a round, check the events, then Submit / Publish.
+4. Preview (Tag Assistant) on sprakvind.tech (sprakvind.netlify.app doesn't load GTM any more), play a round, check the events, then Submit / Publish.
 
 GA4 sends with `sendBeacon` / keep-alive by default, so `game_abandoned` usually arrives while the page closes;
 `transport_type` is sent along as a plain parameter and needs no setup.
