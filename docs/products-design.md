@@ -26,6 +26,10 @@ without slowing down work on the original product.
 - **Each product owns its languages.** HP gets its own Swedish (HP words, Swedish definitions,
   `meta.base: "sv"`, so the whole interface is Swedish through core/i18n.js).
 - **Separate progress, separate URL.** One deployment = one product.
+- **Analytics: a separate GA property per product.** Each product config holds its own GTM/GA ids and
+  core/analytics.js reads them from there; no new dataLayer key. docs/analytics.md gets a section per product.
+- **HP's Swedish has its own language code, `svhp`**, so tests, card ids, moves and progress files can't mix it
+  up with startgrind's `sv`.
 - **Chips and charity stay in HP** (the Casino works unchanged).
 - **HP gets a companion based on the gull from the syv repo** (copied, the two evolve separately; see below).
 - **Only seen words can be due** (a general change, not HP-specific; see below).
@@ -35,7 +39,7 @@ without slowing down work on the original product.
 
 ```
 product (startgrind, hp, …)
- ├─ languages it offers        startgrind: es de fr sv ja en   ·   hp: sv (HP Swedish)
+ ├─ languages it offers        startgrind: es de fr sv ja en   ·   hp: svhp (HP Swedish)
  ├─ activities it shows        (each activity declares its products)
  ├─ default settings
  ├─ pack progression           (starter packs, prerequisites)
@@ -49,7 +53,7 @@ product (startgrind, hp, …)
   "id": "hp",
   "name": "Språkvind HP",
   "langRoot": "products/hp/languages",
-  "languages": ["sv"],
+  "languages": ["svhp"],
   "storageKey": "sprakvind-hp",
   "defaults": { "apk": 0 },
   "progression": { "start": ["…"], "needs": { "…": "…" } },
@@ -130,17 +134,27 @@ into the product config or the language file, never into checks for a product id
 
 ## Order of work (each step leaves startgrind working)
 
+Timing: start after the Market's restaurant work, between Market steps, not alongside them.
+
 1. `products/startgrind.json` + loading it; behaviour identical to today. Tests unchanged.
 2. Move starter packs and prerequisites into it.
-3. `products` field on games, `?product=` switch, storage key per product.
+3. `products` field on games (document it in the field list at the top of core/games.js), `?product=` switch,
+   storage key per product.
 4. `PRODUCT` in build-dist.js, check.js and smoke.py per product.
-5. `products/hp.json` + HP Swedish with the first ORD packs; Study Hall, Casino and Run in HP.
-6. Second Netlify site.
+5. **Five answer options** in Study Hall, Run and the Casino (they are built for four: a 2 × 2 grid, keys 1–4).
+   The biggest engine change for HP, on shared game screens: its own step and PR.
+6. **Hand-picked wrong options:** the engine reads a word's own `wo` list (see HP content) before falling back
+   to the same pack and type.
+7. `products/hp.json` + HP Swedish; Study Hall, Casino and Run in HP.
+8. Second Netlify site with an ignore rule per site, so each builds only when its own or shared files change
+   (a push without `[skip netlify]` would otherwise build both: 2 × 15 credits).
 
 Separate from all of this (can go first): **only seen words are due.** core/state.js `due()` returns true for
 words never seen (`!x || …`), so every unseen word counts as due and Study Hall's Smart mix shows a huge "due"
 number before you start. Change: only words with a box can be due; unseen words still get picked for practice.
-Check the callers of `due()`/`dueAll()` when doing it.
+It needs a plan for new words: if unseen words are never due, Smart mix must bring them in another way (e.g. a
+share of unseen words per set), or they stop appearing. Check every caller of `due()`/`dueAll()`, including the
+Market's weak-item shelf and Trains.
 
 ## HP content: ORD packs first
 
@@ -160,9 +174,11 @@ those come later.
 **Pack format:** today's format; the meaning field holds a short Swedish definition (`base: "sv"`), plus an
 example sentence and a note on origin or root. **No memory hooks.** Fixed expressions use type `h`.
 
-**Wrong options:** the engine picks other words of the same type from the same pack and skips near-synonyms
-(EXCL). Tightly themed packs should give decent near-misses. Hand-written wrong options per word would be an
-engine change: later, if needed.
+**Wrong options:** the engine picks other words of the same type from the same pack and deliberately skips
+near-synonyms (EXCL), but HP's difficulty is exactly the near-misses. So each HP word gets four hand-picked
+wrong options in a `wo` field (written now, read by the engine in step 6), in the same style and length as
+the definition so the right answer doesn't stand out. The gull's tutor mode uses the same list for its
+confident wrong guesses.
 
 **Size:** well beyond a first handful. Themes to start: Latin/Greek roots, French loans, German loans,
 academic verbs, abstract nouns, character adjectives, fixed expressions, older/formal Swedish, science words.
@@ -184,7 +200,5 @@ Three activities, all wanted:
 ## Open questions
 
 - Which existing activities HP shows in v1 besides Study Hall, Casino and Run (Garden? Letter drop?).
-- HP analytics: own GA stream or the same container with a product key (a new key needs `TRACK_KEYS` and
-  docs/analytics.md).
 - HP domain.
 - How the gull's shop and room share code with the Pocket pet.
