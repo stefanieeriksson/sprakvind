@@ -314,6 +314,7 @@ function reviewNext(s, k) {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('cards', {
+  products: ['startgrind', 'hp'],
   tab: 20,
   name: 'Study Hall',
   short: 'Study',

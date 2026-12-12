@@ -96,9 +96,13 @@ want it as a conversion.
 
 ## Import files for GTM (docs/gtm/)
 
-- `sprakvind-game-events.json`: every Data Layer Variable, the "All game events" trigger and the "GA4 – game events" tag.
-- `sprakvind-google-tag.json`: the Google Tag (G-HJMHB4XBBB) on Initialization – All Pages, for page views.
-  Import it only if the container has no Google Tag yet.
+- `sprakvind-container.json`: everything in one file: every Data Layer Variable, the "All game events" trigger, the
+  "GA4 – game events" tag, the Google Tag (Initialization – All Pages, for page views) and the lookup table
+  **GA4 Measurement ID**.
+
+**Two products, one container (Dec 2026).** Both tags use `{{GA4 Measurement ID}}`, a lookup table on Page Hostname:
+the main game's addresses → `G-HJMHB4XBBB`, HP's (`hpsv.netlify.app`) → `G-FNWN412069` (its own GA4 property).
+A new address goes in that table AND in `ANALYTICS_HOSTS` (js/core/analytics.js) and index.html.
 
 Import in GTM: Admin → Import Container → choose the file → existing workspace → **Merge** → **Overwrite conflicting tags,
 triggers and variables**. In GA4 the dataLayer key `game` is sent as the parameter **`activity`** (variable

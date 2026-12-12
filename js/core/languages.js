@@ -2,6 +2,9 @@
 // BUILTIN comes from the languages/<code>/ folders (put together by js/boot.js). buildLang() makes the cards; checkPack() checks a file.
 
 const BUILTIN = window.PAL_LANGS; // filled by js/boot.js from languages/<code>/ (language.json + packs/)
+// the product (js/boot.js, products/<id>.json) and its fallback language: Spanish, or the product's first language
+const PRODUCT = (window.PAL_PRODUCT && window.PAL_PRODUCT.id) || 'startgrind';
+const LANG0 = () => (BUILTIN.es ? 'es' : Object.keys(BUILTIN)[0] || 'es');
 // ---------- language files ----------
 // Everything language-specific comes from one JSON "language file": its words and groups, articles, letters for typing,
 // the speech voice, the market's shops with ready-written orders, and the names of things in that language.

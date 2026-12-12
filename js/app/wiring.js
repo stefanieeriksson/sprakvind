@@ -246,7 +246,7 @@ $('#reset').onclick = e => {
     S.customs = cu || {};
     S.wel = wel;
     S.ovc = ovc;
-    S.lang = packOf(lg) ? lg : 'es';
+    S.lang = packOf(lg) ? lg : LANG0();
     unstash(S.lang);
   }
   armed = false;

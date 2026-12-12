@@ -800,6 +800,7 @@ document.addEventListener('click', e => {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('run', {
+  products: ['startgrind', 'hp'],
   tab: 30,
   name: 'Run',
   short: 'Run',

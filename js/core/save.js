@@ -1,7 +1,7 @@
-// core/save.js: Saving: the page's database (per person) and this browser (localStorage key "palabritas").
+// core/save.js: Saving: the page's database (per person) and this browser (localStorage key "palabritas"; per product).
 
 // ---------- saving: the page's database (per person, private), else this browser ----------
-const LS = 'palabritas';
+const LS = (window.PAL_PRODUCT && window.PAL_PRODUCT.storageKey) || 'palabritas'; // per product (startgrind: palabritas)
 // the saved state as one JSON string: every language's progress plus what they share (chips, streak, settings)
 function saveData() {
   stash();
@@ -42,7 +42,7 @@ function load(json) {
         S.hide.trn = Object.assign({}, S.hide.snt, S.hide.trn);
         delete S.hide.snt;
       }
-      if (!packOf(S.lang)) S.lang = 'es';
+      if (!packOf(S.lang)) S.lang = LANG0();
       // Dec 2026: chips, charity, the pet and the streak became per language; the language active then keeps them
       // (the other languages start fresh), quietly, once
       if (!v.plv) {

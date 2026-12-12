@@ -21,19 +21,41 @@ code += grab('js/ui/flags.js', 'const FLAGS = {');
 code += grab('js/core/languages.js', 'function checkPack(p) {');
 code += grab('js/games/market-services.js', 'const FDAYS =', '\nconst fLab ');
 code += grab('js/games/witness.js', 'const WCOL =', '\nconst wcount =');
-const codes = JSON.parse(read('languages/index.json'));
+// every product's languages (products/<id>.json: langRoot); each root has its own index.json and meta.json.
+// Products may share a root (the same languages). One code in two DIFFERENT roots is an error: they'd be two
+// languages with one code (one would go unchecked, and progress files could mix them up).
+const PRODS = {}; // root → the product ids that use it
+for (const f of fs.readdirSync(path.join(dir, 'products')).filter(f => f.endsWith('.json'))) {
+  const p = JSON.parse(read('products/' + f));
+  (PRODS[p.langRoot] = PRODS[p.langRoot] || []).push(p.id);
+}
+const roots = Object.keys(PRODS);
+const ROOT = {}; // language code → its root folder
 let bad = 0;
+for (const r of roots)
+  for (const c of JSON.parse(read(r + '/index.json'))) {
+    if (ROOT[c] && ROOT[c] !== r) {
+      bad++;
+      console.log(c, [
+        `The code "${c}" is used by two different language folders: ${ROOT[c]}/${c} and ${r}/${c}. Give one of them its own code.`
+      ]);
+      continue;
+    }
+    ROOT[c] = r;
+  }
+const label = c => PRODS[ROOT[c]].join('+') + ': ' + c; // "hp: sv-hp", so a failure says which product
+const codes = Object.keys(ROOT);
 const BUILTIN = {};
 const layout = {}; // problems with the folder layout itself, per language
 // the same assembly as js/boot.js: languages/<code>/language.json + languages/<code>/packs/<id>.json
 for (const c of codes) {
   const E = (layout[c] = []);
-  const main = JSON.parse(read(`languages/${c}/language.json`));
+  const main = JSON.parse(read(`${ROOT[c]}/${c}/language.json`));
   const ids = Array.isArray(main.packs) ? main.packs : [];
   if (!ids.length) E.push('language.json: "packs" should list the pack ids in display order.');
   if (new Set(ids).size !== ids.length) E.push('language.json: a pack id is listed twice in "packs".');
   const files = fs
-    .readdirSync(path.join(dir, `languages/${c}/packs`))
+    .readdirSync(path.join(dir, `${ROOT[c]}/${c}/packs`))
     .filter(f => f.endsWith('.json'))
     .map(f => f.slice(0, -5));
   for (const f of files)
@@ -54,7 +76,7 @@ for (const c of codes) {
       }
       let p;
       try {
-        p = JSON.parse(read(`languages/${c}/packs/${id}.json`));
+        p = JSON.parse(read(`${ROOT[c]}/${c}/packs/${id}.json`));
       } catch (e) {
         E.push(`packs/${id}.json is not valid JSON: ${e.message}`);
         continue;
@@ -76,14 +98,14 @@ const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN)
 for (const c of codes) {
   const E = layout[c].concat(checkPack(BUILTIN[c]));
   if (E.length) bad++;
-  console.log(c, E.length ? E : 'ok');
+  console.log(label(c), E.length ? E : 'ok');
 }
-// languages/meta.json: what the game loads at start-up about EVERY language (its meta and word count), so only
-// the active language's files are fetched (js/boot.js). It is made from the folders above. When it is out of
-// date this check rewrites it (commit the change); in CI (env CI set) it fails instead.
-{
+// <root>/meta.json (languages/meta.json for startgrind): what the game loads at start-up about EVERY language of that
+// root (its meta and word count), so only the active language's files are fetched (js/boot.js). It is made from the
+// folders above. When it is out of date this check rewrites it (commit the change); in CI (env CI set) it fails instead.
+for (const r of roots) {
   const want = {};
-  for (const c of codes) {
+  for (const c of codes.filter(c => ROOT[c] === r)) {
     let n = 0;
     for (const ws of Object.values(BUILTIN[c].words || {})) n += (ws || []).length;
     want[c] = { meta: BUILTIN[c].meta || { code: c, name: c }, words: n };
@@ -91,18 +113,18 @@ for (const c of codes) {
   const txt = JSON.stringify(want, null, 1) + '\n';
   let have = '';
   try {
-    have = read('languages/meta.json');
+    have = read(r + '/meta.json');
   } catch (e) {}
   if (have !== txt) {
     if (process.env.CI) {
       bad++;
       console.log('meta.json', [
-        'languages/meta.json is out of date: run node tools/check.js locally and commit it.'
+        `${r}/meta.json is out of date: run node tools/check.js locally and commit it.`
       ]);
     } else {
-      fs.writeFileSync(path.join(dir, 'languages/meta.json'), txt);
-      console.log('meta.json', 'updated (commit languages/meta.json)');
+      fs.writeFileSync(path.join(dir, r, 'meta.json'), txt);
+      console.log('meta.json', `updated (commit ${r}/meta.json)`);
     }
-  } else console.log('meta.json', 'ok');
+  } else console.log('meta.json', r, 'ok');
 }
 process.exit(bad ? 1 : 0);

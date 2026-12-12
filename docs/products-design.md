@@ -1,7 +1,7 @@
 # Design: products (startgrind + HP) on one engine
 
-*Status: agreed direction (merged Dec 2026). Nothing here is built yet. HP's first word packs are in
-`products/hp/` (not wired in).*
+*Status: agreed direction (merged Dec 2026). Built so far (try/products): steps 1, 3 and 4 (product configs, `?product=`,
+storage key per product, `products` on games, build and check per product). HP's content is in `products/hp/`.*
 
 ## Why
 

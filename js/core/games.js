@@ -22,12 +22,16 @@
 //   leave      the leave dialog's question; leaveNote: its line (text).
 //   state      () => the running round (for analytics). track/view/play: its analytics names (never rename them).
 //   params     (p, a) => fills p, the round's analytics parameters, from a (the start function's argument).
+//   products   the products it belongs to (docs/products-design.md): ['startgrind', 'hp']. Leave it out for
+//              startgrind only.
 
 const GAMES = {};
 function game(id, d) {
   GAMES[id] = Object.assign(GAMES[id] || {}, d, { id });
 }
 const gameOf = m => GAMES[m] || {};
+// whether a game is in the running product (no products field = startgrind only)
+const gameIn = m => (gameOf(m).products || ['startgrind']).includes(PRODUCT);
 // a field that may be a function: its value
 const gv = (x, ...a) => (typeof x === 'function' ? x(...a) : x);
 const isRound = m => !!gameOf(m).go;
