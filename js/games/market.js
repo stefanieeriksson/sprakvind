@@ -863,8 +863,8 @@ function mktEnd() {
    s.missW.length
      ? `<h4>Words to look at again</h4><ul class="mkmiss">${s.missW.map(c => `<li><span aria-hidden="true">${c.e}</span><b lang="${LANG.code}">${esc(c.es)}</b> <span>${esc(enCore(c))}</span></li>`).join('')}</ul><div class="pnow"><span>Practise these now</span>${[
          ['cards', 'the Study Hall'],
-         ['run', 'a Run'],
-         ['bet', 'The Casino']
+         ['run', 'the Arcade'],
+         ['bet', 'the Casino']
        ]
          .map(
            ([m, n]) =>

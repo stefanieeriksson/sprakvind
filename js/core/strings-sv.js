@@ -282,7 +282,7 @@ window.SV_STRINGS = {
   '1 word': '1 ord',
   '*: *, * due, * words': '*: *, * att öva, * ord',
   'The Casino': 'Kasinot',
-  Casino: 'Kasino',
+  Casino: 'Kasinot',
   'Pick a family of words': 'Välj en ordfamilj',
   'How many questions?': 'Hur många frågor?',
   '*: * questions': '*: * frågor',
@@ -404,6 +404,7 @@ window.SV_STRINGS = {
   'Memory hook:': 'Minnesknep:',
   'Study Hall': 'Läsesalen',
   Run: 'Löpet',
+  Arcade: 'Arkaden',
   'Pocket pet': 'Fickdjuret',
   Witness: 'Vittnet',
   'The witness': 'Vittnet',
@@ -438,8 +439,8 @@ window.SV_STRINGS = {
   '* to spend': '* att spendera',
   'You have': 'Du har',
   Price: 'Pris',
-  'Earn chips in The Casino (up to * a day), in runs (+1 per 50 points), on visits to your pet, in the witness’s cases and from tips at *.':
-    'Tjäna marker på Kasinot (upp till * om dagen), i Löpet (+1 per 50 poäng), när du besöker ditt djur, i vittnets fall och från dricks på *.',
+  'Earn chips in the Casino (up to * a day), in the Arcade (+1 per 50 points), on visits to your pet, in the witness’s cases and from tips at *.':
+    'Tjäna marker på Kasinot (upp till * om dagen), i Arkaden (+1 per 50 poäng), när du besöker ditt djur, i vittnets fall och från dricks på *.',
   'Added to': 'Tillagd i',
   '’s wardrobe:': 's garderob:',
   Today: 'I dag',
@@ -599,6 +600,8 @@ window.SV_STRINGS = {
   'Practise these now': 'Öva de här nu',
   'the Study Hall': 'Läsesalen',
   'a Run': 'ett Lopp',
+  'the Arcade': 'Arkaden',
+  'the Casino': 'Kasinot',
   'Practise these * in *': 'Öva de här * i *',
   'Every order spot on.': 'Varje beställning helt rätt.',
   'Answer options': 'Svarsalternativ',
@@ -1044,11 +1047,11 @@ window.SV_STRINGS = {
   '*: *, * of * *, * due. *': '*: *, * av * *, * att öva. *',
   '* words · * due': '* ord · * att öva',
   'Pick it for this set': 'Välj det för den här omgången',
-  'Pick it for the Study Hall, the Casino and Run': 'Välj det för Läsesalen, Kasinot och Run',
-  'Your pick for the Study Hall, the Casino and Run. This activity uses its own words.':
-    'Ditt val för Läsesalen, Kasinot och Run. Den här aktiviteten använder sina egna ord.',
-  'Your pick for the Study Hall, the Casino and Run: click a pack.':
-    'Ditt val för Läsesalen, Kasinot och Run: klicka på ett paket.',
+  'Pick it for the Study Hall, the Casino and the Arcade': 'Välj det för Läsesalen, Kasinot och Arkaden',
+  'Your pick for the Study Hall, the Casino and the Arcade. This activity uses its own words.':
+    'Ditt val för Läsesalen, Kasinot och Arkaden. Den här aktiviteten använder sina egna ord.',
+  'Your pick for the Study Hall, the Casino and the Arcade: click a pack.':
+    'Ditt val för Läsesalen, Kasinot och Arkaden: klicka på ett paket.',
   'Open in the *': 'Öppna i *',
   'creature collection': 'samlingen av varelser',
   'Show *: *': 'Visa *: *',

@@ -878,7 +878,7 @@ SUI.wit = cfg => {
   const cs = PACK.witness.cases,
     cnt = l => cs.filter(c => wlvl(c) === l).length;
   return {
-    html: `<div class="nh"><div><h3>The witness</h3><p>Someone saw it all. Read (or listen to) the statement in ${esc(LANG.name)}, then draw the person. Easy cases ask about who they are, their mood and any animal; Medium adds hair and face, what’s on their head and top, and what they carry; Hard uses everything, plus where they were seen. Only what the witness mentions counts.</p></div><svg class="nbadge" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l6 7 9-1 1 9 7 6-5 8 2 9-9 2-3 8-8-4-8 4-3-8-9-2 2-9-5-8 7-6 1-9 9 1z" fill="#c9a24a"/><circle cx="30" cy="30" r="12" fill="#a8822f"/><path d="M30 22l2.4 5 5.4.6-4 3.7 1.1 5.4L30 34l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#f3dc93"/></svg></div>
+    html: `<div class="nh"><div><h3>Witness</h3><p>Someone saw it all. Read (or listen to) the statement in ${esc(LANG.name)}, then draw the person. Easy cases ask about who they are, their mood and any animal; Medium adds hair and face, what’s on their head and top, and what they carry; Hard uses everything, plus where they were seen. Only what the witness mentions counts.</p></div><svg class="nbadge" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4l6 7 9-1 1 9 7 6-5 8 2 9-9 2-3 8-8-4-8 4-3-8-9-2 2-9-5-8 7-6 1-9 9 1z" fill="#c9a24a"/><circle cx="30" cy="30" r="12" fill="#a8822f"/><path d="M30 22l2.4 5 5.4.6-4 3.7 1.1 5.4L30 34l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#f3dc93"/></svg></div>
  <h4 id="wa">Difficulty</h4><div class="wmodes w3" role="group" aria-labelledby="wa" data-k="t">${WDIFF.map(
    ([v, l, s], i) => {
      const nd = wLvNeed(v);
@@ -1106,7 +1106,7 @@ game('wit', {
   tab: 70,
   show: () => hasWit(),
   phone: false, // phones: only with Test mode on
-  name: 'The witness',
+  name: 'Witness',
   short: 'Witness',
   icon: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
   tip: ln => `Read a witness statement in ${ln}, then draw the person`,

@@ -44,7 +44,7 @@ const WIC = {
 };
 const WJUMP = () => [
   ['cards', 'Study Hall', 'Flip index cards'],
-  ['bet', 'The Casino', 'Bet on how sure you are'],
+  ['bet', 'Casino', 'Bet on how sure you are'],
   ['mkt', UIX.market, 'Serve customers who order out loud']
 ];
 let welAuto = false;

@@ -46,7 +46,7 @@ SUI.run = (cfg, D) => {
       ? `<span class="trk inf" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i % 2 ? 'mb' : 'on'}"></i>`).join('')}</span>`
       : `<span class="trk" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < (v || 7) ? 'on' : v ? '' : 'mb'}"></i>`).join('')}</span>`;
   return {
-    html: `<div class="ah"><div><h3>Run</h3><p>Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
+    html: `<div class="ah"><div><h3>Arcade</h3><p>Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
  <h4 id="la">Choose a level</h4><div class="lvgrid" role="group" aria-labelledby="la" data-k="t">${tiles.join('')}</div>
  <h4 id="lb">Run length</h4><div class="steps" role="group" aria-labelledby="lb" data-k="n">${[
    [-1, 'Survival']
@@ -802,8 +802,8 @@ document.addEventListener('click', e => {
 game('run', {
   products: ['startgrind', 'hp'],
   tab: 30,
-  name: 'Run',
-  short: 'Run',
+  name: 'Arcade',
+  short: 'Arcade',
   icon: () => {
     return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`;
   },

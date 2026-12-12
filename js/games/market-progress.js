@@ -107,8 +107,8 @@ function mkNextHTML(card) {
       `<p class="mkpk">Harder promotion: get these word packs to Solid first: <b>${st.packs.map(o => esc((FAM.find(f => f.id === o) || {}).en || o)).join(', ')}</b></p>` +
       `<div class="pnow">${[
         ['cards', 'the Study Hall'],
-        ['run', 'a Run'],
-        ['bet', 'The Casino']
+        ['run', 'the Arcade'],
+        ['bet', 'the Casino']
       ]
         .map(
           ([m, n]) =>

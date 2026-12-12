@@ -44,7 +44,7 @@ SUI.bet = (cfg, D) => {
     )
   );
   return {
-    html: `<div class="th"><div><h3>The Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
+    html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
  ${hideCtl('bet')}<div class="gofoot tfoot"><span class="gico cgico" aria-hidden="true">${chipStackSvg()}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
@@ -479,7 +479,7 @@ document.addEventListener('click', e => {
 game('bet', {
   products: ['startgrind', 'hp'],
   tab: 40,
-  name: 'The Casino',
+  name: 'Casino',
   short: 'Casino',
   icon: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
   tip: 'Bet chips on how sure you are of each word',

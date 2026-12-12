@@ -175,8 +175,8 @@ function paintMini() {
       : 'Pick what to play: click a pack.'
     : gp
       ? ['mkt', 'pet', 'wit'].includes(mode)
-        ? 'Your pick for the Study Hall, the Casino and Run. This activity uses its own words.'
-        : 'Your pick for the Study Hall, the Casino and Run: click a pack.'
+        ? 'Your pick for the Study Hall, the Casino and the Arcade. This activity uses its own words.'
+        : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.'
       : cr
         ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'
         : 'Every word is a plant: seed, sprout, young plant, in flower.';
@@ -206,7 +206,7 @@ function paintMini() {
           st = status(f.id);
         const sel = gp && pids.includes(f.id);
         return (
-          `<li><button class="mrow${sel ? ' sel' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. ${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and Run' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>` +
+          `<li><button class="mrow${sel ? ' sel' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du} due. ${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and the Arcade' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words · ${du} due</small></span>` +
           `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button></li>`
         );
       })

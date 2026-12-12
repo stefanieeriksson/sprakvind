@@ -59,7 +59,7 @@ function buildLang(p) {
   );
   UIX = Object.assign(
     {
-      market: 'The market',
+      market: 'Market',
       marketShort: 'Market',
       kiosk: 'The kiosk',
       kioskShort: 'Kiosk',

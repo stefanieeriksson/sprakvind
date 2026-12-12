@@ -25,15 +25,15 @@ missing is listed in `docs/japanese-backlog.md` (kept from 12 Dec 2026 on).
 ## Games
 
 - **Study Hall:** flashcards with spaced repetition and typing.
-- **Run:** a retro side-scroller quiz with lives and combos.
-- **The Casino:** bet chips on how sure you are; a daily cap, then you play for
+- **Arcade:** a retro side-scroller quiz with lives and combos (called Run until Dec 2026).
+- **Casino:** bet chips on how sure you are; a daily cap, then you play for
   a made-up charity.
 - **El Mercado:** run a shop or a service (café, fruit, clothes, toys, home,
   stationery, furniture, office supplies, pharmacy, booking desk, ticket office)
   and serve customers who order out loud.
 - **Pocket pet:** a creature that tells you how it feels; you pick what to do.
   Dress it and decorate its room with chips.
-- **The witness:** sketch a suspect from a witness statement.
+- **Witness:** sketch a suspect from a witness statement.
 - **Garden:** every word is a plant that grows as you learn it.
 
 ## What's in this repo

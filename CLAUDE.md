@@ -11,9 +11,9 @@ deploys herself from `main`. Plain files,
 no build step while working (Netlify runs tools/build-dist.js for the web copy: one file per language, long-cached
 versioned files): `index.html` (shell), `js/` (45 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
-Modes: Study Hall, Run, The Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services; the pet & farm
+Modes: Study Hall, Arcade (was Run), Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services; the pet & farm
 shop, the exotic animal shop, the toys & sports shop, the fix-it service and the restaurant since Dec 2026), Pocket pet,
-The witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
+Witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
 pet clothes are bought in the Pet's Dress up, like room colours.)
 
 - The Claude artifact (https://claude.ai/artifact/RwMLgqxhJqRkdyVBDpCBia, slug
@@ -30,6 +30,10 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 ## Naming
 
 The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs, file names). It was called Palabritas: the internal storage keys (`palabritas` localStorage key and db doc, `palabritas-pack:`) and the language file format id `palabritas-language/1` keep the old name on purpose. (The GitHub repo itself is now `stefanieeriksson/sprakvind`.) Never rename those, or saved progress and custom language files stop loading.
+
+Game names (Dec 2026): players see **Arcade** (was Run), **Casino** and **Witness** (no "The"), and **Market** as the
+English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names changed: the ids (`run`, `bet`,
+`wit`), file names, state keys and analytics names stay, so older notes saying "Run" mean the Arcade.
 
 ## Rules
 
