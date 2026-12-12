@@ -418,6 +418,20 @@ function syWhen(t) {
     ? ''
     : d.toLocaleString(LOC(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
+// Safari on iPhone/iPad (not the home-screen app) deletes a site's saved data after 7 days of Safari use without a visit
+const syIosWeb = () =>
+  (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
+  !navigator.standalone &&
+  !matchMedia('(display-mode: standalone)').matches;
+const syIosNote = on =>
+  syIosWeb()
+    ? `<p class="xnote">${tr(
+        on
+          ? 'On iPhone and iPad, Safari deletes saved progress after 7 days of use without a visit. Add Språkvind to your home screen (Share → Add to Home Screen), or note your code: the progress is safe with it.'
+          : 'On iPhone and iPad, Safari deletes saved progress after 7 days of use without a visit. Add Språkvind to your home screen (Share → Add to Home Screen), or create a code to keep it safe.'
+      )}</p>`
+    : '';
 function syncUI(mode) {
   const sec = $('#sec-sync'),
     box = $('#syncin');
@@ -433,7 +447,7 @@ function syncUI(mode) {
         : tr('Not synced yet.');
     box.innerHTML = `<p class="xnote">${tr('This device syncs with the code')} <b class="sycd">${syPretty(SY.code)}</b>. ${esc(st)}</p>
 <p class="xnote">${tr('Enter the code on your other devices, or open the link there. Anyone with the code can see and change this progress, so keep it to yourself.')}</p>
-<div class="xfile"><button type="button" class="xbtn" id="sylink">${tr('Share link')}</button><button type="button" class="xbtn" id="synow">${tr('Sync now')}</button><button type="button" class="xbtn" id="syoff">${tr('Stop syncing on this device')}</button></div>${err}`;
+${syIosNote(true)}<div class="xfile"><button type="button" class="xbtn" id="sylink">${tr('Share link')}</button><button type="button" class="xbtn" id="synow">${tr('Sync now')}</button><button type="button" class="xbtn" id="syoff">${tr('Stop syncing on this device')}</button></div>${err}`;
     $('#sylink').onclick = syShare;
     $('#synow').onclick = () => syncRun('now');
     $('#syoff').onclick = () => {
@@ -480,7 +494,7 @@ function syncUI(mode) {
     return;
   }
   box.innerHTML = `<p class="xnote">${tr('Keep the same progress on your phone, tablet and computer. No account: you get a code to enter on your other devices.')}</p>
-<div class="xfile"><button type="button" class="xbtn" id="sycr">${tr('Create a code')}</button><button type="button" class="xbtn" id="syhave">${tr('I have a code')}</button></div>${err}`;
+${syIosNote(false)}<div class="xfile"><button type="button" class="xbtn" id="sycr">${tr('Create a code')}</button><button type="button" class="xbtn" id="syhave">${tr('I have a code')}</button></div>${err}`;
   $('#sycr').onclick = syCreate;
   $('#syhave').onclick = () => {
     syErr = '';

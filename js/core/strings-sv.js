@@ -1791,6 +1791,10 @@ window.SV_STRINGS = {
     'Synkkoden finns inte längre, så synkningen är avstängd på den här enheten.',
   'Sync failed for now; it will try again later.':
     'Synkningen misslyckades just nu; den försöker igen senare.',
+  'On iPhone and iPad, Safari deletes saved progress after 7 days of use without a visit. Add Språkvind to your home screen (Share → Add to Home Screen), or note your code: the progress is safe with it.':
+    'På iPhone och iPad raderar Safari sparade framsteg efter 7 dagars användning utan besök. Lägg Språkvind på hemskärmen (Dela → Lägg till på hemskärmen), eller anteckna din kod: med den är framstegen kvar.',
+  'On iPhone and iPad, Safari deletes saved progress after 7 days of use without a visit. Add Språkvind to your home screen (Share → Add to Home Screen), or create a code to keep it safe.':
+    'På iPhone och iPad raderar Safari sparade framsteg efter 7 dagars användning utan besök. Lägg Språkvind på hemskärmen (Dela → Lägg till på hemskärmen), eller skapa en kod så att de är kvar.',
   'Progress reset. Syncing stopped on this device.':
     'Framstegen är nollställda. Synkningen är avstängd på den här enheten.'
 };
