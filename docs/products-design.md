@@ -1,7 +1,7 @@
 # Design: products (startgrind + HP) on one engine
 
-*Status: agreed direction (merged Dec 2026). Built so far (try/products): steps 1, 3 and 4 (product configs, `?product=`,
-storage key per product, `products` on games, build and check per product). HP's content is in `products/hp/`.*
+*Status: built (Dec 2026): steps 1, 3 and 4, HP live at hpsv.netlify.app with the gull. What's next for HP:
+`products/hp/README.md`.*
 
 ## Why
 
