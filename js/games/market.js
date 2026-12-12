@@ -176,12 +176,12 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    Emoji not listed sort last, by emoji, so the order is always the same. New shop items: add their emoji here.
    The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
 const SHELF_ORDER = {
-  cafe: '☕ 🍵 🫖 🥛 🧃 🍞 🥖 🥯 🥐 🥪 🥚 🧀 🥗 🍲 🍜 🍛 🍙 🍱 🍕 🍔 🌭 🥞 🍥 🧁 🍰 🍪 🍩 🍫 🍦 🍨',
-  fruta: '🍎 🍓 🍒 🍉 🍊 🍑 🥭 🍌 🍋 🍍 🍐 🍈 🥝 🥑 🥥 🍅 🥕 🌽 🥬 🥒 🫑 🥦 🍆 🧅 🧄 🥔 🍄',
-  ropa: '👕 👚 👔 🧶 👗 🧥 🩱 👙 👖 🩳 🧦 👟 👞 👢 👡 🩴 🧢 👒 🧣 🧤 👜 ⌚ 💍 👓 🕶 ☂',
-  ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐎 🐄 🐖 🐑 🐐 🐔 🦆 🦁 🐅 🐯 🐘 🐒 🐻 🐼 🦒 🦓 🐺 🦊 🐍 🐸 🐝 🦋 🕷 🐦 🦜 🦉 🐧 🐟 🐬 🐋',
-  casa: '🍽 🥃 🍴 🔪 🥄 🍳 🧼 🪞 🛏 🛋 🪑 💡 🕯 📺 ☎ 🪴 🌸 📦 🧺 🔑',
-  ciudad: '📕 📓 📰 🗺 📅 ✏ 🖊 🧽 📏 ✂ 📁 ✉ 🎒',
+  cafe: '☕ 🍵 🫖 🥛 🧃 💧 🍞 🥖 🥯 🥐 🥪 🧈 🥚 🍳 🥓 🧀 🥗 🍲 🍜 🍝 🍚 🍛 🍙 🍣 🍱 🥩 🍗 🍕 🍔 🌭 🍟 🧂 🥞 🍥 🧁 🍰 🍪 🍩 🍫 🍦 🍨',
+  fruta: '🍎 🍓 🍒 🍉 🍊 🍑 🥭 🍌 🍋 🍍 🍐 🍈 🥝 🥑 🫒 🍇 🫐 🥥 🌰 🍅 🌶 🥕 🍠 🌽 🥬 🥒 🫑 🥦 🫛 🍆 🧅 🧄 🥔 🫚 🍄 🫘',
+  ropa: '👕 👚 👔 🧶 👗 🧥 🩱 👙 🩲 👖 🩳 🧦 👟 👞 👠 🩰 👢 👡 🩴 🧢 🎩 👒 🧣 🧤 🎀 👜 ⌚ 💍 👓 🕶 ☂',
+  ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐎 🐄 🐖 🐑 🐐 🐔 🦆 🦁 🐅 🐯 🐘 🐒 🐻 🐼 🦒 🦓 🐺 🦊 🐍 🐸 🐝 🦋 🕷 🐦 🦜 🦉 🐧 🐟 🐠 🐬 🐋',
+  casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🧼 🪞 🛏 🛋 💺 🪑 📚 🖼 🕰 🏺 💡 🕯 📺 ☎ 🪴 🌸 📦 🧺 🔑 🏠 🚪 🪟',
+  ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
   oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
 };
