@@ -45,6 +45,13 @@ Rules that keep saved progress safe:
   `die Niederlande` (plOnly), `das Vereinigte Königreich`; fr `la France`, `le Portugal`, `les Pays-Bas` (plOnly), `l’Inde`;
   sv `Frankrike`, `Nederländerna`, `Storbritannien`; ja katakana/hiragana: `フランス`, `イギリス`, `ちゅうごく`, `にほん` (skip — home).
 
+## A shop with two packs (`groups`)
+
+`{"id":"toys","group":"toys","groups":["toys","sport"], …}`: the shop sells the words of both packs, and the start
+screen offers each half or both ("On sale": Toys / Sports / Both, saved as `tg` in the Market set-up). A word with
+`"both": 1` shows in either half (the scooter, the sledge, roller skates, a frisbee). Hand-written orders should stay
+within one half, so they come up in it. Since Dec 2026: the toys & sports shop.
+
 ## Item shops (`kind: "items"`)
 
 ```json

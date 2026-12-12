@@ -103,6 +103,7 @@ function buildLang(p) {
         if (w.plOnly) c.plOnly = 1;
         c.col = Array.isArray(w.col) ? w.col : [];
         c.s = !!w.sell && !!c.e && !c.plOnly;
+        if (w.both) c.both = 1; // a shop with two packs (toys & sports) shows it in either half
         c.pl = w.pl || '';
         c.def = w.def || '';
       }
@@ -129,6 +130,7 @@ function buildLang(p) {
         kind,
         cat: s.cat === 'service' || kind !== 'items' ? 'service' : 'shop',
         shelf: Array.isArray(s.shelf) ? s.shelf.map(String) : null,
+        groups: Array.isArray(s.groups) && s.groups.length > 1 ? s.groups.map(String) : null,
         icon: s.icon || '',
         sz: !!s.sizes,
         countries: Array.isArray(s.countries)

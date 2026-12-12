@@ -5,7 +5,8 @@
 // - the word boxes in S.b get their new card ids (words that stayed in the old pack are renumbered too);
 // - a new pack is unlocked wherever its old pack was, and counts as having earned its pick if the old one had;
 // - every saved pack choice (S.setup[mode].t, the Library pick) that held the old pack also holds the new ones;
-// - a shop added to the Market path before a player's current shop moves them one step on (they had passed it).
+// - a shop added to the Market path before a player's current shop moves them one step on (they had passed it), with
+//   its packs opened.
 // Word and pack progress (Solid and so on) is counted from the boxes, so it follows by itself.
 function packMoves() {
   const mv = (PACK && PACK.moves) || [];
@@ -39,7 +40,11 @@ function packMoves() {
       for (const id of m.shops || []) {
         const i = mkPath().indexOf(id),
           p = mkP();
-        if (i >= 0 && p.at >= i) p.at++;
+        if (i >= 0 && p.at >= i) {
+          p.at++;
+          // a shop they had passed: its packs open, as its promotion would have done
+          for (const o of shopGroups(mkShop(id), new Set())) g.un[o] = 1;
+        }
       }
     } catch (e) {}
     S.mv[v] = 1;
