@@ -5,7 +5,11 @@ humour plus some general Swedish. Its lines are the `gull` section of HP's langu
 (`products/hp/languages/sv-hp/language.json`), one list per event, Swedish only. Code: `js/games/gull.js` (the
 activity) and `js/games/gull-art.js` (the drawing).
 
-**Built (Dec 2026):** the gull, its greetings, getting more irritated after days away, and stealing words (1).
+**Built (Dec 2026):** the gull on its pier in a Gothenburg harbour (sky by time of day, Läppstiftet, the red crane,
+a ferry, boats' wake), talking (typed out, beak moving), blinking, bobbing, hopping and ruffling up. A home view with
+the three activities as cards and the start bar; rounds with the game's answer tiles (four, five in tutor mode; keys
+1–5, Enter), the answer's example and note; end screens with Spela igen / Avsluta. Stolen words lie on the pier as
+tags and fly back when won. Level badge with a bar. Fixed heights: the page never changes size between views.
 
 ## Three activities
 
