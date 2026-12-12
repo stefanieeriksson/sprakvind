@@ -208,4 +208,14 @@ ok('merging is stable: merging the result again changes nothing', () => {
   assert.equal(sj({ a: 1, b: { c: 2, d: 3 } }), sj({ b: { d: 3, c: 2 }, a: 1 }));
 });
 
+ok('last played moves when the progress changes (a room colour too), not for set-ups', () => {
+  run(`S = fresh(); S.lang = 'es'; S.at = 0; syTouch();`);
+  run(`S.setup = {study: {t: 'cafe'}}; syTouch();`);
+  assert.equal(run('S.at'), 0);
+  run(`S.room = {own: {'wall:red': 1}, pick: {wall: 'red'}}; syTouch();`);
+  assert.ok(run('S.at') > 0);
+  run(`S.at = 0; syTouch();`);
+  assert.equal(run('S.at'), 0); // nothing new since the last check
+});
+
 console.log('sync_merge: ok (' + n + ' checks)');

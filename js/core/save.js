@@ -11,6 +11,7 @@ function saveData() {
 }
 async function saveNow() {
   clearTimeout(saveT);
+  syTouch(); // "last played" moves when this language's progress changed (core/sync.js)
   const data = saveData();
   try {
     localStorage.setItem(LS, data);

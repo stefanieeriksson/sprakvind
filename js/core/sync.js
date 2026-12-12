@@ -249,6 +249,20 @@ function syncState() {
   }
   return JSON.parse(JSON.stringify({ v: 1, L }));
 }
+// "last played" (S.at, per language) moves whenever the active language's synced parts change: answers and chips, but
+// also a room colour picked, a Letter drop move or the Casino day. syncLang() uses it to tell the newer side.
+// Called on every save (core/save.js saveNow); changes that came from a merge don't count (syncApply resets the base).
+let syPart = null; // {lang, h}: the active language's synced parts at the last check
+function syPartHash() {
+  const o = {};
+  for (const k of PERL) if (!SY_KEEP.includes(k) && k !== 'at' && S[k] !== undefined) o[k] = S[k];
+  return syHash(syJson(o));
+}
+function syTouch() {
+  const h = syPartHash();
+  if (syPart && syPart.lang === S.lang && syPart.h !== h) S.at = Date.now();
+  syPart = { lang: S.lang, h };
+}
 // a merged state becomes this device's (set-ups stay), saved here and shown
 function syncApply(m) {
   stash();
@@ -260,6 +274,7 @@ function syncApply(m) {
     S.L[k] = n;
   }
   unstash(S.lang);
+  syPart = { lang: S.lang, h: syPartHash() };
   try {
     localStorage.setItem(LS, saveData());
   } catch (e) {}
@@ -539,6 +554,7 @@ function syncStop() {
 // ---------- start-up (app/start.js) ----------
 function syncStart() {
   syLoad();
+  syTouch(); // the starting point for last played (S.at)
   syncUI();
   if (!syUrl()) return;
   // a share link: #sync=CODE opens Settings at the sync section and asks before merging
