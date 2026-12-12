@@ -1,5 +1,59 @@
 /* css/29-gull.css: The gull (games/gull.js, HP only): a harbour scene with the gull and its speech bubble, and its
    stolen words beside it. Phones: one column. */
+.tabs .g-gull {
+  --acc: #ffc400;
+}
+.g-gull .gi {
+  background: linear-gradient(#bfe2f5 0 64%, #6fa8c8 64%);
+}
+.g-gull .gi .gullsvg {
+  stroke: none;
+}
+.gltabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.gltab {
+  padding: 7px 12px;
+  border: 2px solid #d6dde6;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gltab[aria-pressed='true'] {
+  border-color: #1d2433;
+  background: #1d2433;
+  color: #fff;
+}
+.glscore {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+.glgull {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  color: #4b5563;
+}
+.glopts.five .glopt:last-child {
+  grid-column: 1 / -1;
+}
+.glgo {
+  display: block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2c14e;
+  color: #1d2433;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 .stage[data-look='gull'] {
   background: linear-gradient(#bfe2f5 0%, #e8f5fb 55%, #6fa8c8 55%, #4f8db3 100%);
 }

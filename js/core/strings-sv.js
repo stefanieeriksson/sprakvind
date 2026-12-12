@@ -8,6 +8,17 @@ window.SV_STRINGS = {
   '{n} won back': '{n} ord tillbaka',
   'Stolen words': 'Stulna ord',
   'Nothing stolen right now.': 'Inget stulet just nu.',
+  Duel: 'Duell',
+  'Teach the gull': 'Lär måsen',
+  '{n} words, you against the gull. Win and you get 5 chips (once a day).':
+    '{n} ord, du mot måsen. Vinner du får du 5 marker (en gång om dagen).',
+  'Start the duel': 'Starta duellen',
+  You: 'Du',
+  '+5 chips': '+5 marker',
+  'Word {i} of {n}': 'Ord {i} av {n}',
+  'The gull answered: {x}': 'Måsen svarade: {x}',
+  'The gull is sure it knows. Pick the right meaning.': 'Måsen är säker på sin sak. Välj rätt betydelse.',
+  'Next word': 'Nästa ord',
   'The gull steals your words. Win them back.': 'Måsen snor dina ord. Ta tillbaka dem.',
   'Test mode: every pet item and room colour is free to try':
     'Testläge: alla saker och rumsfärger till djuret är gratis att prova',
