@@ -1,7 +1,7 @@
 // games/market-fix.js: The Market's fix-it service: a customer says what's broken and where; pick WHERE, WHAT and the tools.
 //
 // A service shop with "fix" in the language file (docs/shops-schema.md): rooms (WHERE, the Home pack's rooms),
-// things (WHAT: the pool of fixable things; each customer shows theirs plus 7 others), when (WHEN, an option: Advanced
+// things (WHAT: the pool of fixable things; each shift shows the same 8, fixThings), when (WHEN, an option: Advanced
 // options → "Ask when"; the customer also asks for a day and you pick it). Each order has "room" and "thing" (words)
 // and its tools in "items" (alt = other tools that also do the job). The shelf shows all 16 tools (4 × 4), always in
 // the same places (SHELF_ORDER.fix in games/market.js). Right needs the tools AND where AND what (AND when).
@@ -23,12 +23,19 @@ function fixCtl() {
       ''
     )}</span><p class="hh">On: customers also say which day to come; pick it (the days are short forms, in order).</p></div>`;
 }
-// a new job: the WHAT choices and (with Ask when) the day they ask for
+// the shift's 8 things to fix (Dec 2026, like a goods shop's fixed shelf): taken from jobs in random order until
+// there are 8, so every thing has jobs (8 things fit 16–27 of the 41 jobs); in the list's own order
+function fixThings(sh) {
+  const pool = (sh.fix.things || []).filter(w => wcard(w)),
+    pick = [];
+  for (const o of mix(sh.orders.slice()))
+    if (pool.includes(o.thing) && !pick.includes(o.thing) && pick.length < 8) pick.push(o.thing);
+  return pool.filter(w => pick.includes(w));
+}
+// a new job: the WHAT choices (the shift's things) and (with Ask when) the day they ask for
 function fixStart(s, o) {
   const fx = s.sh.fix,
-    pool = (fx.things || []).filter(w => wcard(w)),
-    others = mix(pool.filter(w => w !== o.thing)).slice(0, 7),
-    things = pool.filter(w => w === o.thing || others.includes(w)), // in the list's own order: same places each time
+    things = s.fxset && s.fxset.includes(o.thing) ? s.fxset : fixThings(s.sh),
     wh = fixAskWhen() && (fx.when || []).length ? fx.when[Math.floor(Math.random() * fx.when.length)] : null;
   return { o, things, wh, room: null, thing: null, when: null };
 }

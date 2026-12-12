@@ -320,7 +320,7 @@ function pickShelf(shop, pk, tg) {
   }
   return shelfSort(shop, [...best]);
 }
-function mkOrder(shop, k, grumpy, used, shelf) {
+function mkOrder(shop, k, grumpy, used, shelf, things) {
   const all = shopOrders(shop)
     .map(o => ({
       o,
@@ -333,7 +333,8 @@ function mkOrder(shop, k, grumpy, used, shelf) {
       }))
     }))
     .filter(x => x.lines.length && x.lines.every(l => l.c))
-    .filter(x => !shelf || x.lines.every(l => shelf.has(l.c)));
+    .filter(x => !shelf || x.lines.every(l => shelf.has(l.c)))
+    .filter(x => !things || things.includes(x.o.thing)); // fix-it: only jobs for the shift's things
   let n = k < 2 ? 1 : k < 5 ? 1 + (Math.random() < 0.5) : 1 + Math.floor(Math.random() * 3);
   n = Math.min(3, n + (grumpy ? 1 : 0));
   // goods shops (not services): most orders are generated from the shelf (games/market-orders.js), so every item
@@ -435,6 +436,8 @@ function mktGo(cfg) {
     sv.rshelf = restoShelf(sh);
     sv.shelf = sv.rshelf.map(x => x.c);
   }
+  // the fix-it service: the shift's 8 things to fix (WHAT), fixed like a goods shelf (games/market-fix.js)
+  if (fixOn(sh)) sv.fxset = fixThings(sh);
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -472,7 +475,7 @@ function mktNext() {
   const cu = customer(),
     od = restoOn(s.sh)
       ? restoOrder(s)
-      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null);
+      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
