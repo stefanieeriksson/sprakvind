@@ -56,8 +56,8 @@ start, translated end] …], `and`, `gand`. Orders are made by js/games/market-r
 ## The fix-it service (`fix`)
 
 A service (`"kind":"items","cat":"service"`) with a `shelf` of 16 tools (the Tools pack) and
-`"fix": {"rooms": [w…], "things": [w…], "e": {w: emoji}, "when": [{"k": "lunes", "a": "L", "t": "¿Puede venir el lunes?", "en": "Can you come on Monday?"}…]}`: the 7 days in the
-language's usual order, `a` = the short form shown on the tile (no pictures). A job's `t` ends with a hint at the tool.
+`"fix": {"rooms": [w…], "things": [w…], "e": {w: emoji}, "when": [{"k": "lunes", "a": "L", "t": "¿Puede venir el lunes?", "en": "Can you come on Monday?"}…]}`: today, tomorrow, then
+the 7 days in the language's usual order, `a` = the short form shown on the tile (no pictures). A job's `t` ends with a hint at the tool.
 The rooms and things are shown as their pictures (`e`); the word under each follows the shelf-label setting.
 Each order: `t`, `en`, `items` (the tools; `alt` = other tools that also do the job), `room` and `thing` (words from
 the packs). The room is always said in the sentence. "Ask when" (Advanced options) adds a `when` sentence to the order

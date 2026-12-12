@@ -54,7 +54,7 @@ function fixPanel(s) {
           s.sh.fix.when
             .map(
               x =>
-                `<button type="button" class="fxb fxday" data-v="${esc(x.k)}" aria-pressed="false" aria-label="${esc(x.k)}"><span class="fxe" lang="${LANG.code}" aria-hidden="true">${esc(x.a || x.k)}</span></button>`
+                `<button type="button" class="fxb fxday${(x.a || x.k).length > 3 ? ' fxwd' : ''}" data-v="${esc(x.k)}" aria-pressed="false" aria-label="${esc(x.k)}"><span class="fxe" lang="${LANG.code}" aria-hidden="true">${esc(x.a || x.k)}</span></button>`
             )
             .join('')
         )
