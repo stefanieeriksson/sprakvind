@@ -49,7 +49,7 @@ function restoOrder(s) {
   }
   const say = (x, g) => {
     let p = g ? x.d.g : x.d.o;
-    if (x === main) {
+    if (x === main && !R.say.after) {
       const ms = [];
       for (const t of ['no', 'ex', 'sd'])
         mods[t].forEach(k => ms.push(restoMod(s.sh, k)[(g ? 'g' : '') + t]));
@@ -57,7 +57,22 @@ function restoOrder(s) {
     }
     return p;
   };
-  const list = (ps, and) => (ps.length === 1 ? ps[0] : ps.slice(0, -1).join(', ') + and + ps[ps.length - 1]);
+  const list = (ps, and, sep) =>
+    ps.length === 1 ? ps[0] : ps.slice(0, -1).join(sep || ', ') + and + ps[ps.length - 1];
+  // ja (say.after): the changes come as their own sentence after the order ("ケバブは たまねぎ ぬきで おねがいします。")
+  const tail = g => {
+    const a = R.say.after;
+    if (!a || !main) return '';
+    const ms = [];
+    for (const t of ['no', 'ex', 'sd']) mods[t].forEach(k => ms.push(restoMod(s.sh, k)[(g ? 'g' : '') + t]));
+    if (!ms.length) return '';
+    return (
+      ' ' +
+      (g ? a[2] : a[0]).replace('{m}', g ? main.d.gn || main.d.g : main.d.o) +
+      ms.join(g ? R.say.gmand || R.say.gand : R.say.mand || R.say.and) +
+      (g ? a[3] : a[1])
+    );
+  };
   const op = R.say.open[Math.floor(Math.random() * R.say.open.length)];
   return {
     o: {
@@ -65,16 +80,19 @@ function restoOrder(s) {
         op[0] +
         list(
           pick.map(x => say(x, false)),
-          R.say.and
+          R.say.and,
+          R.say.sep
         ) +
-        op[1],
+        op[1] +
+        tail(false),
       en:
         op[2] +
         list(
           pick.map(x => say(x, true)),
           R.say.gand
         ) +
-        op[3],
+        op[3] +
+        tail(true),
       mods
     },
     lines: pick.map(x => ({ c: x.c, q: 1, col: null, size: null, alts: [] }))

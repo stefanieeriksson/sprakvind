@@ -42,6 +42,7 @@
   "opron",
   "verb",
   "cafe",
+  "resto",
   "num",
   "gente",
   "adv",
@@ -70,7 +71,8 @@
   "adv2",
   "link",
   "feel",
-  "nature"
+  "nature",
+  "tools"
  ],
  "exclude": [
   [
@@ -4656,6 +4658,1217 @@
      }
     }
    ]
+  },
+  {
+   "id": "fix",
+   "name": "べんりや",
+   "en": "Fix-it service (handyman)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "かなづち",
+    "ドライバー",
+    "スパナ",
+    "のこぎり",
+    "おの",
+    "ねじ",
+    "フック",
+    "くさり",
+    "じしゃく",
+    "なんきんじょう",
+    "はしご",
+    "どうぐばこ",
+    "ラバーカップ",
+    "ねずみとり",
+    "しょうかき",
+    "れんが"
+   ],
+   "fix": {
+    "rooms": [
+     "だいどころ",
+     "おふろば",
+     "しんしつ",
+     "リビング",
+     "にわ"
+    ],
+    "things": [
+     "れいぞうこ",
+     "じゃぐち",
+     "シャワー",
+     "トイレ",
+     "ながし",
+     "コンセント",
+     "ドア",
+     "まど",
+     "ベッド",
+     "いす",
+     "テーブル",
+     "ランプ",
+     "テレビ",
+     "おふろ",
+     "ソファ",
+     "え",
+     "フェンス"
+    ],
+    "e": {
+     "だいどころ": "🍳",
+     "おふろば": "🛁",
+     "しんしつ": "🛌",
+     "リビング": "🛋️",
+     "にわ": "🌳",
+     "れいぞうこ": "🧊",
+     "じゃぐち": "🚰",
+     "シャワー": "🚿",
+     "トイレ": "🚽",
+     "ながし": "🫧",
+     "コンセント": "🔌",
+     "ドア": "🚪",
+     "まど": "🪟",
+     "ベッド": "🛏️",
+     "いす": "🪑",
+     "テーブル": "🍽️",
+     "ランプ": "💡",
+     "テレビ": "📺",
+     "おふろ": "🛀",
+     "ソファ": "🛋️",
+     "え": "🖼️",
+     "フェンス": "🚧"
+    },
+    "when": [
+     {
+      "k": "きょう",
+      "a": "きょう",
+      "t": "きょう きて もらえますか。",
+      "en": "Can you come today?"
+     },
+     {
+      "k": "あした",
+      "a": "あした",
+      "t": "あした きて もらえますか。",
+      "en": "Can you come tomorrow?"
+     },
+     {
+      "k": "げつようび",
+      "a": "げつようび",
+      "t": "げつようびに きて もらえますか。",
+      "en": "Can you come on Monday?"
+     },
+     {
+      "k": "かようび",
+      "a": "かようび",
+      "t": "かようびに きて もらえますか。",
+      "en": "Can you come on Tuesday?"
+     },
+     {
+      "k": "すいようび",
+      "a": "すいようび",
+      "t": "すいようびに きて もらえますか。",
+      "en": "Can you come on Wednesday?"
+     },
+     {
+      "k": "もくようび",
+      "a": "もくようび",
+      "t": "もくようびに きて もらえますか。",
+      "en": "Can you come on Thursday?"
+     },
+     {
+      "k": "きんようび",
+      "a": "きんようび",
+      "t": "きんようびに きて もらえますか。",
+      "en": "Can you come on Friday?"
+     },
+     {
+      "k": "どようび",
+      "a": "どようび",
+      "t": "どようびに きて もらえますか。",
+      "en": "Can you come on Saturday?"
+     },
+     {
+      "k": "にちようび",
+      "a": "にちようび",
+      "t": "にちようびに きて もらえますか。",
+      "en": "Can you come on Sunday?"
+     }
+    ]
+   },
+   "orders": [
+    {
+     "t": "だいどころの じゃぐちから みずが ぽたぽた おちます。ナットを しめる ものが ひつようです。",
+     "en": "The kitchen tap is dripping. I need something to tighten the nut.",
+     "items": [
+      {
+       "w": "スパナ",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "じゃぐち"
+    },
+    {
+     "t": "おふろばの じゃぐちから みずが ぽたぽた おちます。スパナが ひつようだと おもいます。",
+     "en": "The bathroom tap is dripping. I think I need a spanner.",
+     "items": [
+      {
+       "w": "スパナ",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "おふろば",
+     "thing": "じゃぐち"
+    },
+    {
+     "t": "おふろばの トイレが つまって います。つまりを とる ものは ありますか。",
+     "en": "The toilet in the bathroom is blocked. Have you got something to unblock it?",
+     "items": [
+      {
+       "w": "ラバーカップ",
+       "q": 1
+      }
+     ],
+     "room": "おふろば",
+     "thing": "トイレ"
+    },
+    {
+     "t": "だいどころの ながしが つまって います。ラバーカップで なおるかも しれません。",
+     "en": "The kitchen sink is blocked. Maybe a plunger will do.",
+     "items": [
+      {
+       "w": "ラバーカップ",
+       "q": 1,
+       "alt": [
+        "スパナ"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "ながし"
+    },
+    {
+     "t": "だいどころの れいぞうこから へんな おとが します。うしろの ねじを はずす ひつようが あります。",
+     "en": "The fridge in the kitchen is making a strange noise. The back has to be unscrewed.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "スパナ",
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "リビングの ランプが ぐらぐら して います。ドライバーを もって きて ください。",
+     "en": "The lamp in the living room is loose. Bring a screwdriver, please.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "はしご",
+        "ねじ"
+       ]
+      }
+     ],
+     "room": "リビング",
+     "thing": "ランプ"
+    },
+    {
+     "t": "しんしつの ベッドが ぐらぐら します。ねじが ひとつ ありません。あたらしい ねじが ひつようです。",
+     "en": "The bed in the bedroom wobbles: a screw is missing. I need a new screw.",
+     "items": [
+      {
+       "w": "ねじ",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "ベッド"
+    },
+    {
+     "t": "だいどころの いすが ひとつ こわれて います。あしを たたいて もとに もどさないと いけません。",
+     "en": "One of the kitchen chairs is broken. The leg has to be knocked back into place.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "ドライバー",
+        "ねじ"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "いす"
+    },
+    {
+     "t": "にわの ドアに かぎが かかりません。かぎを かける ものが ひつようです。",
+     "en": "I can’t lock the garden door. I need something to lock it with.",
+     "items": [
+      {
+       "w": "なんきんじょう",
+       "q": 1,
+       "alt": [
+        "くさり"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "ドア"
+    },
+    {
+     "t": "しんしつの まどに てが とどきません。とても たかいです。のぼる ものが ひつようです。",
+     "en": "I can’t reach the bedroom window: it’s very high. I need something to climb up on.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "まど"
+    },
+    {
+     "t": "だいどころの れいぞうこの うしろに ねずみが います！つかまえる ものは ありますか。",
+     "en": "There’s a mouse behind the fridge in the kitchen! Have you got something to catch it?",
+     "items": [
+      {
+       "w": "ねずみとり",
+       "q": 1
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "リビングの テレビから けむりが でて います！はやく、ひを けさないと！",
+     "en": "Smoke is coming out of the TV in the living room! Quick, we have to put out the fire!",
+     "items": [
+      {
+       "w": "しょうかき",
+       "q": 1
+      }
+     ],
+     "room": "リビング",
+     "thing": "テレビ"
+    },
+    {
+     "t": "にわの フェンスが こわれて います。くぎが いくつか ぬけて います。",
+     "en": "The garden fence is broken. A few nails have come loose.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "のこぎり"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "フェンス"
+    },
+    {
+     "t": "にわの フェンスの うえに おおきな えだが あります。ちいさく きらないと いけません。",
+     "en": "There’s a big branch on top of the garden fence. It has to be cut into smaller pieces.",
+     "items": [
+      {
+       "w": "のこぎり",
+       "q": 1,
+       "alt": [
+        "おの"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "フェンス"
+    },
+    {
+     "t": "おふろばの シャワーから みずが ずっと おちて います。したの ナットが ゆるんで います。",
+     "en": "The shower in the bathroom won’t stop dripping. The nut underneath is loose.",
+     "items": [
+      {
+       "w": "スパナ",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "おふろば",
+     "thing": "シャワー"
+    },
+    {
+     "t": "リビングに えを かけたいです。かける ものが ひつようです。",
+     "en": "I want to hang a picture in the living room. I need something to hang it on.",
+     "items": [
+      {
+       "w": "フック",
+       "q": 1,
+       "alt": [
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "リビング",
+     "thing": "え"
+    },
+    {
+     "t": "しんしつの コンセントが ぐらぐら して います。ねじを しめないと いけません。",
+     "en": "The socket in the bedroom is loose. The screws need tightening.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "コンセント"
+    },
+    {
+     "t": "リビングの テーブルが とても ぐらぐら します。ドライバーは ありますか。",
+     "en": "The table in the living room wobbles a lot. Have you got a screwdriver?",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "ねじ",
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "リビング",
+     "thing": "テーブル"
+    },
+    {
+     "t": "リビングの ソファの うしろに かぎを おとしました。かぎは きんぞくで できて います。",
+     "en": "I’ve dropped a key behind the sofa in the living room. The key is made of metal.",
+     "items": [
+      {
+       "w": "じしゃく",
+       "q": 1
+      }
+     ],
+     "room": "リビング",
+     "thing": "ソファ"
+    },
+    {
+     "t": "おふろばの おふろの みずが ながれません。ラバーカップは ありますか。",
+     "en": "The bath in the bathroom won’t empty. Have you got a plunger?",
+     "items": [
+      {
+       "w": "ラバーカップ",
+       "q": 1
+      }
+     ],
+     "room": "おふろば",
+     "thing": "おふろ"
+    },
+    {
+     "t": "いぬが にわの ドアを あけて にげて しまいます。くさりを つけて もらえますか。",
+     "en": "The dog opens the garden door and runs off. Can you put a chain on it?",
+     "items": [
+      {
+       "w": "くさり",
+       "q": 1,
+       "alt": [
+        "なんきんじょう"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "ドア"
+    },
+    {
+     "t": "しんしつの ランプは とても たかくて、てが とどきません。はしごが ひつようです。",
+     "en": "The lamp in the bedroom is very high and I can’t reach it. You’ll need a ladder.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "ランプ"
+    },
+    {
+     "t": "しんしつに えを かけたいです。かなづちと フックが ひつようです。",
+     "en": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1
+      },
+      {
+       "w": "フック",
+       "q": 1
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "え"
+    },
+    {
+     "t": "にわの フェンスの よこに ちいさい かべを つくりたいです。まず れんがが ひつようです。",
+     "en": "I want to build a small wall next to the garden fence. I need a brick to start with.",
+     "items": [
+      {
+       "w": "れんが",
+       "q": 1
+      }
+     ],
+     "room": "にわ",
+     "thing": "フェンス"
+    },
+    {
+     "t": "だいどころの ドアが こわれて いますが、どうぐが ありません。どうぐを ぜんぶ もって きて ください。",
+     "en": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
+     "items": [
+      {
+       "w": "どうぐばこ",
+       "q": 1,
+       "alt": [
+        "ドライバー",
+        "かなづち"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "ドア"
+    },
+    {
+     "t": "だいどころの まどが しまりません。とってが ゆるんで います。",
+     "en": "The kitchen window won’t close. The handle is loose.",
+     "items": [
+      {
+       "w": "ドライバー",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "まど"
+    },
+    {
+     "t": "にわの テーブルが たかすぎます。あしを すこし みじかく きらないと いけません。",
+     "en": "The table in the garden is too high. The legs need to be cut a little shorter.",
+     "items": [
+      {
+       "w": "のこぎり",
+       "q": 1
+      }
+     ],
+     "room": "にわ",
+     "thing": "テーブル"
+    },
+    {
+     "t": "だいどころの ランプが つきません。でんきゅうが とても たかい ところに あります。",
+     "en": "The lamp in the kitchen doesn’t work. The bulb is very high up.",
+     "items": [
+      {
+       "w": "はしご",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "ランプ"
+    },
+    {
+     "t": "しんしつの テレビが かべから おちました。かべに あたらしい ねじが ひつようです。",
+     "en": "The TV in the bedroom has fallen off the wall. It needs a new screw in the wall.",
+     "items": [
+      {
+       "w": "ねじ",
+       "q": 1,
+       "alt": [
+        "ドライバー",
+        "フック"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "テレビ"
+    },
+    {
+     "t": "リビングの ソファの あしが とれました。くぎが いくつか ひつようです。",
+     "en": "A leg of the sofa in the living room has come off. It needs a few nails.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "ねじ",
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "リビング",
+     "thing": "ソファ"
+    },
+    {
+     "t": "しんしつの ベッドの したに ねずみが います！うちの ねこは なまけもので、つかまえて くれません。",
+     "en": "There’s a mouse under the bed in the bedroom! My cat is too lazy to catch it.",
+     "items": [
+      {
+       "w": "ねずみとり",
+       "q": 1
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "ベッド"
+    },
+    {
+     "t": "となりの いぬが にわの フェンスを とびこえます。いたは もう あります。くぎで うつ だけです。",
+     "en": "The neighbours’ dog jumps over the fence in the garden. I’ve got the wood: it just needs nailing on.",
+     "items": [
+      {
+       "w": "かなづち",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "フェンス"
+    },
+    {
+     "t": "きの えだが しんしつの まどに あたって います。えだを きらないと いけません。",
+     "en": "A tree’s branches are hitting the bedroom window. The branches have to be cut off.",
+     "items": [
+      {
+       "w": "のこぎり",
+       "q": 1,
+       "alt": [
+        "おの"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "まど"
+    },
+    {
+     "t": "リビングに あたらしい ランプを つるしたいです。てんじょうに つるす ものが ひつようです。",
+     "en": "I want to hang a new lamp in the living room. It needs something in the ceiling to hang from.",
+     "items": [
+      {
+       "w": "フック",
+       "q": 1,
+       "alt": [
+        "はしご"
+       ]
+      }
+     ],
+     "room": "リビング",
+     "thing": "ランプ"
+    },
+    {
+     "t": "おふろばの トイレの みずが ずっと ながれて います。パイプが ゆるんで いると おもいます。",
+     "en": "The water in the toilet in the bathroom keeps running. I think a pipe is loose.",
+     "items": [
+      {
+       "w": "スパナ",
+       "q": 1,
+       "alt": [
+        "どうぐばこ"
+       ]
+      }
+     ],
+     "room": "おふろば",
+     "thing": "トイレ"
+    },
+    {
+     "t": "おふろばの シャワーの みずが ながれません。かみの けが たくさん つまって いると おもいます。",
+     "en": "The water in the shower in the bathroom won’t go down. I think it’s full of hair.",
+     "items": [
+      {
+       "w": "ラバーカップ",
+       "q": 1
+      }
+     ],
+     "room": "おふろば",
+     "thing": "シャワー"
+    },
+    {
+     "t": "だいどころの れいぞうこから けむりが でて います！ほのおも みえます！",
+     "en": "Smoke is coming out of the fridge in the kitchen! And now I can see flames!",
+     "items": [
+      {
+       "w": "しょうかき",
+       "q": 1
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "にわから じてんしゃを ぬすまれました。ドアに かぎを かけたいです。かぎで しめる ものが ひつようです。",
+     "en": "Someone has stolen my bike from the garden. I want to lock the door. I need something that locks with a key.",
+     "items": [
+      {
+       "w": "なんきんじょう",
+       "q": 1,
+       "alt": [
+        "くさり"
+       ]
+      }
+     ],
+     "room": "にわ",
+     "thing": "ドア"
+    },
+    {
+     "t": "だいどころの れいぞうこの うしろに かぎを おとしました。きんぞくを ひきつける ものが あると いいです。",
+     "en": "I’ve dropped my keys behind the fridge in the kitchen. Something that pulls metal would be perfect.",
+     "items": [
+      {
+       "w": "じしゃく",
+       "q": 1
+      }
+     ],
+     "room": "だいどころ",
+     "thing": "れいぞうこ"
+    },
+    {
+     "t": "しんしつの いすが ぐらぐら します。ねじが ひとつ おちました。ふるい ねじが どこにも ありません。",
+     "en": "The chair in the bedroom wobbles: a screw has fallen out. I can’t find the old one anywhere.",
+     "items": [
+      {
+       "w": "ねじ",
+       "q": 1,
+       "alt": [
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "しんしつ",
+     "thing": "いす"
+    },
+    {
+     "t": "おふろばの おふろから みずが あちこち もれて います。なにが わるいか わからないので、どうぐを ぜんぶ もって きて ください。",
+     "en": "The bath in the bathroom is leaking everywhere. I don’t know what’s wrong, so bring all your tools.",
+     "items": [
+      {
+       "w": "どうぐばこ",
+       "q": 1,
+       "alt": [
+        "スパナ",
+        "ドライバー"
+       ]
+      }
+     ],
+     "room": "おふろば",
+     "thing": "おふろ"
+    }
+   ]
+  },
+  {
+   "id": "resto",
+   "name": "レストラン",
+   "en": "Restaurant",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🍽️",
+   "aw": [
+    "#8e2b2b",
+    "#fbe9e4"
+   ],
+   "orders": [],
+   "resto": {
+    "menu": {
+     "main": [
+      {
+       "k": "pizza",
+       "w": "ピザ",
+       "o": "ピザ",
+       "g": "a pizza",
+       "gn": "pizza",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "mushroom",
+        "olive",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "hamburger",
+       "w": "ハンバーガー",
+       "o": "ハンバーガー",
+       "g": "a hamburger",
+       "gn": "hamburger",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "egg",
+        "ketchup",
+        "mayo",
+        "mustard"
+       ]
+      },
+      {
+       "k": "pasta",
+       "w": "パスタ",
+       "o": "パスタ",
+       "g": "pasta",
+       "gn": "pasta",
+       "mods": [
+        "cheese",
+        "mushroom",
+        "garlic",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "fish",
+       "w": "さかな",
+       "o": "さかな",
+       "g": "fish",
+       "gn": "fish",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "chicken",
+       "w": "とりにく",
+       "o": "とりにく",
+       "g": "chicken",
+       "gn": "chicken",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "hotsauce",
+        "mayo"
+       ]
+      },
+      {
+       "k": "soup",
+       "w": "スープ",
+       "o": "スープ",
+       "g": "a soup",
+       "gn": "soup",
+       "mods": [
+        "cheese",
+        "onion",
+        "egg"
+       ]
+      },
+      {
+       "k": "paella",
+       "w": "パエリア",
+       "o": "パエリア",
+       "g": "a paella",
+       "gn": "paella",
+       "mods": [
+        "lemon",
+        "garlic",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "taco",
+       "w": "タコス",
+       "o": "タコス",
+       "g": "some tacos",
+       "gn": "tacos",
+       "mods": [
+        "onion",
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "burrito",
+       "w": "ブリトー",
+       "o": "ブリトー",
+       "g": "a burrito",
+       "gn": "burrito",
+       "mods": [
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "kebab",
+       "w": "ケバブ",
+       "o": "ケバブ",
+       "g": "a kebab",
+       "gn": "kebab",
+       "mods": [
+        "onion",
+        "tomato",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "prawns",
+       "w": "えび",
+       "o": "えび",
+       "g": "some prawns",
+       "gn": "prawns",
+       "mods": [
+        "garlic",
+        "lemon",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      }
+     ],
+     "side": [
+      {
+       "k": "chips",
+       "w": "フライドポテト",
+       "o": "フライドポテト",
+       "g": "chips"
+      },
+      {
+       "k": "rice",
+       "w": "ごはん",
+       "o": "ごはん",
+       "g": "rice"
+      },
+      {
+       "k": "salad",
+       "w": "サラダ",
+       "o": "サラダ",
+       "g": "a salad"
+      },
+      {
+       "k": "bread",
+       "w": "パン",
+       "o": "パン",
+       "g": "some bread"
+      },
+      {
+       "k": "sweetcorn",
+       "w": "とうもろこし",
+       "o": "とうもろこし",
+       "g": "sweetcorn"
+      },
+      {
+       "k": "olives",
+       "w": "オリーブ",
+       "o": "オリーブ",
+       "g": "some olives"
+      }
+     ],
+     "dessert": [
+      {
+       "k": "ice cream",
+       "w": "アイスクリーム",
+       "o": "アイスクリーム",
+       "g": "an ice cream"
+      },
+      {
+       "k": "cake",
+       "w": "ケーキ",
+       "o": "ケーキ",
+       "g": "a piece of cake"
+      },
+      {
+       "k": "flan",
+       "w": "プリン",
+       "o": "プリン",
+       "g": "a crème caramel"
+      },
+      {
+       "k": "pie",
+       "w": "パイ",
+       "o": "パイ",
+       "g": "a piece of pie"
+      },
+      {
+       "k": "waffle",
+       "w": "ワッフル",
+       "o": "ワッフル",
+       "g": "a waffle"
+      },
+      {
+       "k": "biscuit",
+       "w": "クッキー",
+       "o": "クッキー",
+       "g": "some biscuits"
+      }
+     ],
+     "drink": [
+      {
+       "k": "water",
+       "w": "みず",
+       "o": "みず",
+       "g": "water"
+      },
+      {
+       "k": "juice",
+       "w": "ジュース",
+       "o": "ジュース",
+       "g": "a juice"
+      },
+      {
+       "k": "coffee",
+       "w": "コーヒー",
+       "o": "コーヒー",
+       "g": "a coffee"
+      },
+      {
+       "k": "tea",
+       "w": "おちゃ",
+       "o": "おちゃ",
+       "g": "a tea"
+      },
+      {
+       "k": "milk",
+       "w": "ぎゅうにゅう",
+       "o": "ぎゅうにゅう",
+       "g": "a glass of milk"
+      },
+      {
+       "k": "fizzy",
+       "w": "ソーダ",
+       "o": "ソーダ",
+       "g": "a fizzy drink"
+      }
+     ]
+    },
+    "mods": [
+     {
+      "k": "onion",
+      "w": "たまねぎ",
+      "e": "🧅",
+      "no": "たまねぎぬき",
+      "ex": "たまねぎおおめ",
+      "gno": "without onion",
+      "gex": "with extra onion"
+     },
+     {
+      "k": "cheese",
+      "w": "チーズ",
+      "e": "🧀",
+      "no": "チーズぬき",
+      "ex": "チーズおおめ",
+      "gno": "without cheese",
+      "gex": "with extra cheese"
+     },
+     {
+      "k": "tomato",
+      "w": "トマト",
+      "e": "🍅",
+      "no": "トマトぬき",
+      "ex": "トマトおおめ",
+      "gno": "without tomato",
+      "gex": "with extra tomato"
+     },
+     {
+      "k": "garlic",
+      "w": "にんにく",
+      "e": "🧄",
+      "no": "にんにくぬき",
+      "ex": "にんにくおおめ",
+      "gno": "without garlic",
+      "gex": "with extra garlic"
+     },
+     {
+      "k": "mushroom",
+      "w": "きのこ",
+      "e": "🍄",
+      "no": "きのこぬき",
+      "ex": "きのこおおめ",
+      "gno": "without mushrooms",
+      "gex": "with extra mushrooms"
+     },
+     {
+      "k": "olive",
+      "w": "オリーブ",
+      "e": "🫒",
+      "no": "オリーブぬき",
+      "ex": "オリーブおおめ",
+      "gno": "without olives",
+      "gex": "with extra olives"
+     },
+     {
+      "k": "ham",
+      "w": "ハム",
+      "e": "🥓",
+      "no": "ハムぬき",
+      "ex": "ハムおおめ",
+      "gno": "without ham",
+      "gex": "with extra ham"
+     },
+     {
+      "k": "egg",
+      "w": "たまご",
+      "e": "🥚",
+      "no": "たまごぬき",
+      "ex": "たまご ついか",
+      "gno": "without egg",
+      "gex": "with an extra egg"
+     },
+     {
+      "k": "chilli",
+      "w": "とうがらし",
+      "e": "🌶️",
+      "no": "とうがらしぬき",
+      "ex": "とうがらしおおめ",
+      "gno": "without chilli",
+      "gex": "with extra chilli"
+     },
+     {
+      "k": "avocado",
+      "w": "アボカド",
+      "e": "🥑",
+      "no": "アボカドぬき",
+      "ex": "アボカドおおめ",
+      "gno": "without avocado",
+      "gex": "with extra avocado"
+     },
+     {
+      "k": "lemon",
+      "w": "レモン",
+      "e": "🍋",
+      "no": "レモンぬき",
+      "ex": "レモンおおめ",
+      "gno": "without lemon",
+      "gex": "with extra lemon"
+     },
+     {
+      "k": "ketchup",
+      "w": "ケチャップ",
+      "dot": "#d32f2f",
+      "no": "ケチャップぬき",
+      "ex": "ケチャップおおめ",
+      "gno": "without ketchup",
+      "gex": "with extra ketchup",
+      "sd": "ケチャップべつ",
+      "gsd": "with the ketchup on the side"
+     },
+     {
+      "k": "mayo",
+      "w": "マヨネーズ",
+      "dot": "#fbf6e4",
+      "no": "マヨネーズぬき",
+      "ex": "マヨネーズおおめ",
+      "gno": "without mayonnaise",
+      "gex": "with extra mayonnaise",
+      "sd": "マヨネーズべつ",
+      "gsd": "with the mayonnaise on the side"
+     },
+     {
+      "k": "mustard",
+      "w": "マスタード",
+      "dot": "#e0b000",
+      "no": "マスタードぬき",
+      "ex": "マスタードおおめ",
+      "gno": "without mustard",
+      "gex": "with extra mustard",
+      "sd": "マスタードべつ",
+      "gsd": "with the mustard on the side"
+     },
+     {
+      "k": "sauce",
+      "w": "ソース",
+      "dot": "#7a4a26",
+      "no": "ソースぬき",
+      "ex": "ソースおおめ",
+      "gno": "without sauce",
+      "gex": "with extra sauce",
+      "sd": "ソースべつ",
+      "gsd": "with the sauce on the side"
+     },
+     {
+      "k": "hotsauce",
+      "w": "ホットソース",
+      "dot": "#ef6c00",
+      "no": "ホットソースぬき",
+      "ex": "ホットソースおおめ",
+      "gno": "without hot sauce",
+      "gex": "with extra hot sauce",
+      "sd": "ホットソースべつ",
+      "gsd": "with the hot sauce on the side"
+     },
+     {
+      "k": "garlicsauce",
+      "w": "ガーリックソース",
+      "dot": "#e2d29c",
+      "no": "ガーリックソースぬき",
+      "ex": "ガーリックソースおおめ",
+      "gno": "without garlic sauce",
+      "gex": "with extra garlic sauce",
+      "sd": "ガーリックソースべつ",
+      "gsd": "with the garlic sauce on the side"
+     }
+    ],
+    "say": {
+     "open": [
+      [
+       "すみません、",
+       "を ください。",
+       "Excuse me, ",
+       ", please."
+      ],
+      [
+       "",
+       "を おねがいします。",
+       "I’d like ",
+       ", please."
+      ],
+      [
+       "ええと、",
+       "に します。",
+       "Um, I’ll have ",
+       "."
+      ]
+     ],
+     "and": "と ",
+     "sep": "と ",
+     "gand": " and ",
+     "after": [
+      "{m}は ",
+      "で。",
+      "The {m} ",
+      "."
+     ],
+     "mand": "、",
+     "gmand": " and "
+    }
+   }
   }
  ],
  "pet": {
