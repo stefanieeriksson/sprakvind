@@ -128,7 +128,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   it never navigates to the Garden. Only on the Garden page does a row open that pack there.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
-  where more orders would help; writing more is parked until she asks). "Next customer" sits in the speech bubble
+  where more orders would help). She likes hand-written orders: longer ones and a bit silly are welcome (55 added
+  12 Dec 2026, all six languages). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
@@ -138,6 +139,23 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   rules per language; es, de, fr, sv, en; not ja), the hand-written ones in the language files still come up (40%).
   After adding shop items run `python3 tools/make-order-gloss.py` (the translation tables). "Harder sentences" (same
   setting as the ticket office's) adds small talk or a decoy to 4 in 10 goods-shop orders (games/market-harder.js, ja too).
+- Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
+  (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
+  served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey
+  dashed "missing" last. Tapping the result card goes to the next customer / question (app/wiring.js). Services are
+  listed restaurant first, then the fix-it service.
+- Fix-it service (games/market-fix.js, -fix-art.js; her choices, Dec 2026): 10 rooms, 20 things, 16 tools; each shift
+  shows a fixed 5 rooms (WHERE) and 7 things (WHAT), like a goods shelf; tools are picked by tapping (no counts); about
+  30% of jobs need two tools, and the job's text always makes that clear (plus a hint at the tool); 160 jobs, every
+  thing in at least 4 jobs, each tool in roughly 8–20, painting spread over many things; WHEN = today, tomorrow and
+  the 7 days as short forms (ja: full kana words), no pictures. All pictures are drawn in one style (rooms framed
+  scenes, things and tools single objects): new rooms/things/tools get a drawing too. Shelf order: tools first.
+- Restaurant (games/market-resto.js): 4 × 4 menu, one column per course; 60% full meals, the rest 1–3 courses; 0–2
+  changes (without / extra / on the side, on the side only for sauces); sauces are colour dots, the brown one "sauce".
+- Pack levels (status() in core/state.js, Dec 2026): Getting there at 30% of a pack's words right twice (was 50%),
+  Shaky from a quarter seen or one right twice, Solid stays at 80%.
+- She works in this chat: no background tasks or agents (she said so, 12 Dec 2026). Push to `main` with
+  `git pull --rebase` (no merge commits).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
   same spot in the speech bubble. Goods shops have "Shelf order": Columns (default, sorted down each column) / Rows.
 - Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
