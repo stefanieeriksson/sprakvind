@@ -110,6 +110,9 @@ a digit, the id gets a `_`, e.g. `verb2_3`). So:
 - **Never** reorder, remove or insert words in the middle, and never rename a pack id. Fixing a typo or a
   translation in place is fine.
 - Then run `python3 tests/smoke.py --update-ids`. It refuses if an existing id disappeared.
+- Moving words to another pack (splitting a pack) is possible, but only with a move list in `language.json`
+  (`"moves"`, see js/core/moves.js): every old card id → its new id, so saved progress follows. The Dec 2026 split of
+  Animals and Home (tools are in the git history of that change) is the example; tests/card_ids are rewritten with it.
 
 ## 5. Quality
 

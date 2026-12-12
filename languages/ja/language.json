@@ -48,9 +48,12 @@
   "adj",
   "col",
   "fruta",
+  "home",
   "casa",
+  "furn",
   "ropa",
   "ani",
+  "wild",
   "ciudad",
   "cosas",
   "body",
@@ -1240,7 +1243,7 @@
   {
    "id": "ani",
    "name": "おもちゃや",
-   "en": "Toy shop (toy animals)",
+   "en": "Toy shop (pets and farm animals)",
    "group": "ani",
    "aw": [
     "#d27b17",
@@ -1258,22 +1261,114 @@
      ]
     },
     {
-     "t": "すみません、ライオンの ぬいぐるみを ふたつ ください。",
-     "en": "Two toy lions, please.",
-     "items": [
-      {
-       "w": "ライオン",
-       "q": 2
-      }
-     ]
-    },
-    {
      "t": "あひるの ぬいぐるみを みっつ ください。",
      "en": "Three toy ducks, please.",
      "items": [
       {
        "w": "あひる",
        "q": 3
+      }
+     ]
+    },
+    {
+     "t": "すみません、にわとりの ぬいぐるみを ふたつ ください。",
+     "en": "Two toy chickens, please.",
+     "items": [
+      {
+       "w": "にわとり",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "こんにちは。ぶたの ぬいぐるみを みっつ ください。",
+     "en": "Three toy pigs, please.",
+     "items": [
+      {
+       "w": "ぶた",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "すみません、かめの ぬいぐるみを みっつ ください。",
+     "en": "Three toy tortoises, please.",
+     "items": [
+      {
+       "w": "かめ",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "おんどりの ぬいぐるみを ひとつ ください。",
+     "en": "A toy rooster, please.",
+     "items": [
+      {
+       "w": "おんどり",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "しちめんちょうの ぬいぐるみを ひとつ ください。",
+     "en": "A toy turkey, please.",
+     "items": [
+      {
+       "w": "しちめんちょう",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "おうしの ぬいぐるみを ひとつ ください。",
+     "en": "A toy bull, please.",
+     "items": [
+      {
+       "w": "おうし",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "リャマの ぬいぐるみを ひとつ ください。",
+     "en": "A toy llama, please.",
+     "items": [
+      {
+       "w": "リャマ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "ひよこの ぬいぐるみを ひとつ ください。",
+     "en": "A toy chick, please.",
+     "items": [
+      {
+       "w": "ひよこ",
+       "q": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "name": "ぬいぐるみや",
+   "en": "Soft toy shop (wild animals)",
+   "group": "wild",
+   "aw": [
+    "#2e6b3f",
+    "#e6f2e4"
+   ],
+   "orders": [
+    {
+     "t": "すみません、ライオンの ぬいぐるみを ふたつ ください。",
+     "en": "Two toy lions, please.",
+     "items": [
+      {
+       "w": "ライオン",
+       "q": 2
       }
      ]
     },
@@ -1293,16 +1388,6 @@
      "items": [
       {
        "w": "イルカ",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "すみません、にわとりの ぬいぐるみを ふたつ ください。",
-     "en": "Two toy chickens, please.",
-     "items": [
-      {
-       "w": "にわとり",
        "q": 2
       }
      ]
@@ -1338,30 +1423,6 @@
      ]
     },
     {
-     "t": "こんにちは。ぶたの ぬいぐるみを みっつ ください。",
-     "en": "Three toy pigs, please.",
-     "items": [
-      {
-       "w": "ぶた",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "すみません、キリンの ぬいぐるみを ふたつと、ぶたの ぬいぐるみを ひとつ ください。",
-     "en": "Two toy giraffes and a toy pig, please.",
-     "items": [
-      {
-       "w": "キリン",
-       "q": 2
-      },
-      {
-       "w": "ぶた",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "すみません、パンダの ぬいぐるみを みっつと、キリンの ぬいぐるみを ふたつ ください。",
      "en": "Three toy pandas and two toy giraffes, please.",
      "items": [
@@ -1372,30 +1433,6 @@
       {
        "w": "キリン",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "すみません、かめの ぬいぐるみを みっつ ください。",
-     "en": "Three toy tortoises, please.",
-     "items": [
-      {
-       "w": "かめ",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "ぞうの ぬいぐるみを ひとつと、ねずみの ぬいぐるみを みっつ ください。",
-     "en": "A toy elephant and three toy mice, please.",
-     "items": [
-      {
-       "w": "ぞう",
-       "q": 1
-      },
-      {
-       "w": "ねずみ",
-       "q": 3
       }
      ]
     },
@@ -1428,30 +1465,222 @@
      ]
     },
     {
-     "t": "キリンの ぬいぐるみを ふたつと、あひるの ぬいぐるみを ふたつ ください。",
-     "en": "Two toy giraffes and two toy ducks, please.",
+     "t": "わにの ぬいぐるみを ひとつ ください。",
+     "en": "A toy crocodile, please.",
      "items": [
       {
-       "w": "キリン",
-       "q": 2
-      },
-      {
-       "w": "あひる",
-       "q": 2
+       "w": "わに",
+       "q": 1
       }
      ]
     },
     {
-     "t": "ぶたの ぬいぐるみを ふたつと、ぞうの ぬいぐるみを ふたつ ください。",
-     "en": "Two toy pigs and two toy elephants, please.",
+     "t": "さめの ぬいぐるみを ひとつ ください。",
+     "en": "A toy shark, please.",
      "items": [
       {
-       "w": "ぶた",
-       "q": 2
-      },
+       "w": "さめ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "たこの ぬいぐるみを ひとつ ください。",
+     "en": "A toy octopus, please.",
+     "items": [
       {
-       "w": "ぞう",
-       "q": 2
+       "w": "たこ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "かにの ぬいぐるみを ひとつ ください。",
+     "en": "A toy crab, please.",
+     "items": [
+      {
+       "w": "かに",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "かたつむりの ぬいぐるみを ひとつ ください。",
+     "en": "A toy snail, please.",
+     "items": [
+      {
+       "w": "かたつむり",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "てんとうむしの ぬいぐるみを ひとつ ください。",
+     "en": "A toy ladybird, please.",
+     "items": [
+      {
+       "w": "てんとうむし",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "はりねずみの ぬいぐるみを ひとつ ください。",
+     "en": "A toy hedgehog, please.",
+     "items": [
+      {
+       "w": "はりねずみ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "カンガルーの ぬいぐるみを ひとつ ください。",
+     "en": "A toy kangaroo, please.",
+     "items": [
+      {
+       "w": "カンガルー",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "フラミンゴの ぬいぐるみを ひとつ ください。",
+     "en": "A toy flamingo, please.",
+     "items": [
+      {
+       "w": "フラミンゴ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "らくだの ぬいぐるみを ひとつ ください。",
+     "en": "A toy camel, please.",
+     "items": [
+      {
+       "w": "らくだ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "かばの ぬいぐるみを ひとつ ください。",
+     "en": "A toy hippo, please.",
+     "items": [
+      {
+       "w": "かば",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "さいの ぬいぐるみを ひとつ ください。",
+     "en": "A toy rhino, please.",
+     "items": [
+      {
+       "w": "さい",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "かわうその ぬいぐるみを ひとつ ください。",
+     "en": "A toy otter, please.",
+     "items": [
+      {
+       "w": "かわうそ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "りすの ぬいぐるみを ひとつ ください。",
+     "en": "A toy squirrel, please.",
+     "items": [
+      {
+       "w": "りす",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "コアラの ぬいぐるみを ひとつ ください。",
+     "en": "A toy koala, please.",
+     "items": [
+      {
+       "w": "コアラ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "しかの ぬいぐるみを ひとつ ください。",
+     "en": "A toy deer, please.",
+     "items": [
+      {
+       "w": "しか",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "はくちょうの ぬいぐるみを ひとつ ください。",
+     "en": "A toy swan, please.",
+     "items": [
+      {
+       "w": "はくちょう",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "くじゃくの ぬいぐるみを ひとつ ください。",
+     "en": "A toy peacock, please.",
+     "items": [
+      {
+       "w": "くじゃく",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "こうもりの ぬいぐるみを ひとつ ください。",
+     "en": "A toy bat, please.",
+     "items": [
+      {
+       "w": "こうもり",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "あざらしの ぬいぐるみを ひとつ ください。",
+     "en": "A toy seal, please.",
+     "items": [
+      {
+       "w": "あざらし",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "きょうりゅうの ぬいぐるみを ひとつ ください。",
+     "en": "A toy dinosaur, please.",
+     "items": [
+      {
+       "w": "きょうりゅう",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "ユニコーンの ぬいぐるみを ひとつ ください。",
+     "en": "A toy unicorn, please.",
+     "items": [
+      {
+       "w": "ユニコーン",
+       "q": 1
       }
      ]
     }
@@ -1518,16 +1747,6 @@
      ]
     },
     {
-     "t": "こんにちは。いすを ひとつ ください。",
-     "en": "A chair, please.",
-     "items": [
-      {
-       "w": "いす",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "はこを ふたつ ください。",
      "en": "Two boxes, please.",
      "items": [
@@ -1548,30 +1767,6 @@
      ]
     },
     {
-     "t": "すみません、いすを みっつと、ろうそくを さんぼん ください。",
-     "en": "Three chairs and three candles, please.",
-     "items": [
-      {
-       "w": "いす",
-       "q": 3
-      },
-      {
-       "w": "ろうそく",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "ろうそくを いっぽん ください。",
-     "en": "A candle, please.",
-     "items": [
-      {
-       "w": "ろうそく",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "すみません、フォークを にほんと、かぎを ふたつ ください。",
      "en": "Two forks and two keys, please.",
      "items": [
@@ -1582,20 +1777,6 @@
       {
        "w": "かぎ",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "ろうそくを さんぼんと、せっけんを いっこ ください。",
-     "en": "Three candles and a bar of soap, please.",
-     "items": [
-      {
-       "w": "ろうそく",
-       "q": 3
-      },
-      {
-       "w": "せっけん",
-       "q": 1
       }
      ]
     },
@@ -1648,20 +1829,6 @@
      ]
     },
     {
-     "t": "かがみを みっつと、かごを ひとつ ください。",
-     "en": "Three mirrors and a basket, please.",
-     "items": [
-      {
-       "w": "かがみ",
-       "q": 3
-      },
-      {
-       "w": "かご",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "こんにちは。はなを さんぼんと、スプーンを さんぼん ください。",
      "en": "Three flowers and three spoons, please.",
      "items": [
@@ -1672,6 +1839,86 @@
       {
        "w": "スプーン",
        "q": 3
+      }
+     ]
+    },
+    {
+     "t": "ほうきを ひとつ ください。",
+     "en": "One broom, please.",
+     "items": [
+      {
+       "w": "ほうき",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "バケツを ひとつ ください。",
+     "en": "One bucket, please.",
+     "items": [
+      {
+       "w": "バケツ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "はブラシを ひとつ ください。",
+     "en": "One toothbrush, please.",
+     "items": [
+      {
+       "w": "はブラシ",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "めざましどけいを ひとつ ください。",
+     "en": "One alarm clock, please.",
+     "items": [
+      {
+       "w": "めざましどけい",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "かいちゅうでんとうを ひとつ ください。",
+     "en": "One torch, please.",
+     "items": [
+      {
+       "w": "かいちゅうでんとう",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "はりを ひとつ ください。",
+     "en": "One needle, please.",
+     "items": [
+      {
+       "w": "はり",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "あんぜんピンを ひとつ ください。",
+     "en": "One safety pin, please.",
+     "items": [
+      {
+       "w": "あんぜんピン",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "びんを ひとつ ください。",
+     "en": "One jar, please.",
+     "items": [
+      {
+       "w": "びん",
+       "q": 1
       }
      ]
     }
@@ -2283,6 +2530,40 @@
        "w": "ろうそく",
        "q": 5,
        "col": "shiro"
+      }
+     ]
+    },
+    {
+     "t": "こんにちは。いすを ひとつ ください。",
+     "en": "A chair, please.",
+     "items": [
+      {
+       "w": "いす",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "すみません、いすを みっつと、ろうそくを さんぼん ください。",
+     "en": "Three chairs and three candles, please.",
+     "items": [
+      {
+       "w": "いす",
+       "q": 3
+      },
+      {
+       "w": "ろうそく",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "ろうそくを いっぽん ください。",
+     "en": "A candle, please.",
+     "items": [
+      {
+       "w": "ろうそく",
+       "q": 1
       }
      ]
     }
@@ -8517,5 +8798,85 @@
  "sizes": {
   "big": "おおきい",
   "small": "ちいさい"
- }
+ },
+ "moves": [
+  {
+   "v": 1,
+   "ids": {
+    "ani14": "wild0",
+    "ani15": "wild1",
+    "ani16": "wild2",
+    "ani17": "wild3",
+    "ani18": "wild4",
+    "ani19": "wild5",
+    "ani20": "wild6",
+    "ani21": "wild7",
+    "ani22": "wild8",
+    "ani23": "wild9",
+    "ani24": "wild10",
+    "ani25": "wild11",
+    "ani26": "wild12",
+    "ani27": "wild13",
+    "ani28": "wild14",
+    "ani29": "ani14",
+    "ani30": "ani15",
+    "ani31": "wild15",
+    "casa0": "home0",
+    "casa1": "home1",
+    "casa2": "home2",
+    "casa3": "home3",
+    "casa4": "home4",
+    "casa5": "home5",
+    "casa6": "home6",
+    "casa7": "home7",
+    "casa8": "furn0",
+    "casa9": "furn1",
+    "casa10": "furn2",
+    "casa11": "furn3",
+    "casa12": "furn4",
+    "casa13": "furn5",
+    "casa14": "casa0",
+    "casa15": "casa1",
+    "casa16": "casa2",
+    "casa17": "casa3",
+    "casa18": "casa4",
+    "casa19": "casa5",
+    "casa20": "casa6",
+    "casa21": "casa7",
+    "casa22": "casa8",
+    "casa23": "furn6",
+    "casa24": "casa9",
+    "casa25": "home8",
+    "casa26": "casa10",
+    "casa27": "casa11",
+    "casa28": "casa12",
+    "casa29": "casa13",
+    "casa30": "casa14",
+    "casa31": "casa15",
+    "casa32": "casa16",
+    "casa33": "home9",
+    "casa34": "home10",
+    "casa35": "furn7",
+    "casa36": "furn8",
+    "casa37": "furn9",
+    "casa38": "furn10",
+    "casa39": "furn11",
+    "casa40": "furn12",
+    "casa41": "furn13",
+    "casa42": "furn14"
+   },
+   "packs": {
+    "ani": [
+     "wild"
+    ],
+    "casa": [
+     "home",
+     "furn"
+    ]
+   },
+   "shops": [
+    "wild"
+   ]
+  }
+ ]
 }

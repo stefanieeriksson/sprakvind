@@ -62,9 +62,12 @@
   "adj",
   "col",
   "fruta",
+  "home",
   "casa",
+  "furn",
   "ropa",
   "ani",
+  "wild",
   "ciudad",
   "cosas",
   "abstract",
@@ -2709,24 +2712,14 @@
   },
   {
    "id": "ani",
-   "name": "Leksaksaffären",
-   "en": "Toy shop (toy animals)",
+   "name": "Djuraffären",
+   "en": "Pet & farm shop",
    "group": "ani",
    "aw": [
     "#d27b17",
     "#fff6dc"
    ],
    "orders": [
-    {
-     "t": "Jag skulle vilja ha en björn.",
-     "en": "I’d like a bear.",
-     "items": [
-      {
-       "w": "en björn",
-       "q": 1
-      }
-     ]
-    },
     {
      "t": "Två katter, tack.",
      "en": "Two cats, please.",
@@ -2744,6 +2737,102 @@
       {
        "w": "en häst",
        "q": 3
+      }
+     ]
+    },
+    {
+     "t": "Fyra ankor, tack.",
+     "en": "Four ducks, please.",
+     "items": [
+      {
+       "w": "en anka",
+       "q": 4
+      }
+     ]
+    },
+    {
+     "t": "En hund och två kaniner, tack.",
+     "en": "A dog and two rabbits, please.",
+     "items": [
+      {
+       "w": "en hund",
+       "q": 1
+      },
+      {
+       "w": "en kanin",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "En ko, en gris och två hönor, tack.",
+     "en": "A cow, a pig and two hens, please.",
+     "items": [
+      {
+       "w": "en ko",
+       "q": 1
+      },
+      {
+       "w": "en gris",
+       "q": 1
+      },
+      {
+       "w": "en höna",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "En get och en fågel, tack.",
+     "en": "A goat and a bird, please.",
+     "items": [
+      {
+       "w": "en get",
+       "q": 1
+      },
+      {
+       "w": "en fågel",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Till leksaksbondgården: två kor, tre får och en höna, tack.",
+     "en": "For the toy farm: two cows, three sheep and a hen, please.",
+     "items": [
+      {
+       "w": "en ko",
+       "q": 2
+      },
+      {
+       "w": "ett får",
+       "q": 3
+      },
+      {
+       "w": "en höna",
+       "q": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "name": "Affären för exotiska djur",
+   "en": "Exotic animal shop",
+   "group": "wild",
+   "aw": [
+    "#2e6b3f",
+    "#e6f2e4"
+   ],
+   "orders": [
+    {
+     "t": "Jag skulle vilja ha en björn.",
+     "en": "I’d like a bear.",
+     "items": [
+      {
+       "w": "en björn",
+       "q": 1
       }
      ]
     },
@@ -2772,16 +2861,6 @@
      ]
     },
     {
-     "t": "Fyra ankor, tack.",
-     "en": "Four ducks, please.",
-     "items": [
-      {
-       "w": "en anka",
-       "q": 4
-      }
-     ]
-    },
-    {
      "t": "Jag tar två apor och en giraff.",
      "en": "I’ll take two monkeys and a giraffe.",
      "items": [
@@ -2792,34 +2871,6 @@
       {
        "w": "en giraff",
        "q": 1
-      }
-     ]
-    },
-    {
-     "t": "En hund och två kaniner, tack.",
-     "en": "A dog and two rabbits, please.",
-     "items": [
-      {
-       "w": "en hund",
-       "q": 1
-      },
-      {
-       "w": "en kanin",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Jag skulle vilja ha en zebra och tre får.",
-     "en": "I’d like a zebra and three sheep.",
-     "items": [
-      {
-       "w": "en zebra",
-       "q": 1
-      },
-      {
-       "w": "ett får",
-       "q": 3
       }
      ]
     },
@@ -2866,20 +2917,6 @@
      ]
     },
     {
-     "t": "Två pingviner och en sköldpadda, tack.",
-     "en": "Two penguins and a tortoise, please.",
-     "items": [
-      {
-       "w": "en pingvin",
-       "q": 2
-      },
-      {
-       "w": "en sköldpadda",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "Jag tar sex bin och en fjäril.",
      "en": "I’ll take six bees and a butterfly.",
      "items": [
@@ -2889,66 +2926,6 @@
       },
       {
        "w": "en fjäril",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "En ko, en gris och två hönor, tack.",
-     "en": "A cow, a pig and two hens, please.",
-     "items": [
-      {
-       "w": "en ko",
-       "q": 1
-      },
-      {
-       "w": "en gris",
-       "q": 1
-      },
-      {
-       "w": "en höna",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Jag skulle vilja ha tre möss och en orm.",
-     "en": "I’d like three mice and a snake.",
-     "items": [
-      {
-       "w": "en mus",
-       "q": 3
-      },
-      {
-       "w": "en orm",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "En get och en fågel, tack.",
-     "en": "A goat and a bird, please.",
-     "items": [
-      {
-       "w": "en get",
-       "q": 1
-      },
-      {
-       "w": "en fågel",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Jag letar efter två spindlar och en guldfisk.",
-     "en": "I’m looking for two spiders and a goldfish.",
-     "items": [
-      {
-       "w": "en spindel",
-       "q": 2
-      },
-      {
-       "w": "en guldfisk",
        "q": 1
       }
      ]
@@ -3014,24 +2991,6 @@
      ]
     },
     {
-     "t": "Till leksaksbondgården: två kor, tre får och en höna, tack.",
-     "en": "For the toy farm: two cows, three sheep and a hen, please.",
-     "items": [
-      {
-       "w": "en ko",
-       "q": 2
-      },
-      {
-       "w": "ett får",
-       "q": 3
-      },
-      {
-       "w": "en höna",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "En uggla och en groda, tack. Det är en present.",
      "en": "An owl and a frog, please. It’s a present.",
      "items": [
@@ -3086,33 +3045,12 @@
    ],
    "orders": [
     {
-     "t": "Jag behöver en stol.",
-     "en": "I need a chair.",
-     "items": [
-      {
-       "w": "en stol",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "Två glas, tack.",
      "en": "Two glasses, please.",
      "items": [
       {
        "w": "ett glas",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Jag skulle vilja ha en röd soffa.",
-     "en": "I’d like a red sofa.",
-     "items": [
-      {
-       "w": "en soffa",
-       "q": 1,
-       "col": "röd"
       }
      ]
     },
@@ -3131,17 +3069,6 @@
      ]
     },
     {
-     "t": "Jag letar efter ett vitt ljus.",
-     "en": "I’m looking for a white candle.",
-     "items": [
-      {
-       "w": "ett ljus",
-       "q": 1,
-       "col": "vit"
-      }
-     ]
-    },
-    {
      "t": "Kan jag få sex blå tallrikar?",
      "en": "Can I have six blue plates?",
      "items": [
@@ -3149,44 +3076,6 @@
        "w": "en tallrik",
        "q": 6,
        "col": "blå"
-      }
-     ]
-    },
-    {
-     "t": "En växt och en korg, tack.",
-     "en": "A plant and a basket, please.",
-     "items": [
-      {
-       "w": "en växt",
-       "q": 1
-      },
-      {
-       "w": "en korg",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Jag behöver två lampor och en tvål.",
-     "en": "I need two lamps and a soap.",
-     "items": [
-      {
-       "w": "en lampa",
-       "q": 2
-      },
-      {
-       "w": "en tvål",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Jag skulle vilja ha en spegel.",
-     "en": "I’d like a mirror.",
-     "items": [
-      {
-       "w": "en spegel",
-       "q": 1
       }
      ]
     },
@@ -3215,21 +3104,6 @@
      ]
     },
     {
-     "t": "Jag tar två gröna stolar och en säng.",
-     "en": "I’ll take two green chairs and a bed.",
-     "items": [
-      {
-       "w": "en stol",
-       "q": 2,
-       "col": "grön"
-      },
-      {
-       "w": "en säng",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "Fem skedar och två glas, tack.",
      "en": "Five spoons and two glasses, please.",
      "items": [
@@ -3240,22 +3114,6 @@
       {
        "w": "ett glas",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Jag behöver tre gula ljus och en grå låda.",
-     "en": "I need three yellow candles and a grey box.",
-     "items": [
-      {
-       "w": "ett ljus",
-       "q": 3,
-       "col": "gul"
-      },
-      {
-       "w": "en låda",
-       "q": 1,
-       "col": "grå"
       }
      ]
     },
@@ -3275,36 +3133,6 @@
      ]
     },
     {
-     "t": "En röd låda, två korgar och en växt, tack.",
-     "en": "A red box, two baskets and a plant, please.",
-     "items": [
-      {
-       "w": "en låda",
-       "q": 1,
-       "col": "röd"
-      },
-      {
-       "w": "en korg",
-       "q": 2
-      },
-      {
-       "w": "en växt",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Jag letar efter en grå soffa.",
-     "en": "I’m looking for a grey sofa.",
-     "items": [
-      {
-       "w": "en soffa",
-       "q": 1,
-       "col": "grå"
-      }
-     ]
-    },
-    {
      "t": "Jag skulle vilja ha två knivar, en sked och en tvål.",
      "en": "I’d like two knives, a spoon and a soap.",
      "items": [
@@ -3319,31 +3147,6 @@
       {
        "w": "en tvål",
        "q": 1
-      }
-     ]
-    },
-    {
-     "t": "En säng och två speglar, tack.",
-     "en": "A bed and two mirrors, please.",
-     "items": [
-      {
-       "w": "en säng",
-       "q": 1
-      },
-      {
-       "w": "en spegel",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Jag tar fyra vita stolar.",
-     "en": "I’ll take four white chairs.",
-     "items": [
-      {
-       "w": "en stol",
-       "q": 4,
-       "col": "vit"
       }
      ]
     },
@@ -3380,69 +3183,6 @@
       {
        "w": "en sked",
        "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Jag behöver en spegel, en nyckel och tre tvålar.",
-     "en": "I need a mirror, a key and three bars of soap.",
-     "items": [
-      {
-       "w": "en spegel",
-       "q": 1
-      },
-      {
-       "w": "en nyckel",
-       "q": 1
-      },
-      {
-       "w": "en tvål",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Till en romantisk middag: två röda ljus och en växt, tack.",
-     "en": "For a romantic dinner: two red candles and a plant, please.",
-     "items": [
-      {
-       "w": "ett ljus",
-       "q": 2,
-       "col": "röd"
-      },
-      {
-       "w": "en växt",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Jag skulle vilja ha två svarta stolar och en vit låda, tack.",
-     "en": "I’d like two black chairs and a white box, please.",
-     "items": [
-      {
-       "w": "en stol",
-       "q": 2,
-       "col": "svart"
-      },
-      {
-       "w": "en låda",
-       "q": 1,
-       "col": "vit"
-      }
-     ]
-    },
-    {
-     "t": "Kan jag få en lampa och en tv?",
-     "en": "Can I have a lamp and a TV?",
-     "items": [
-      {
-       "w": "en lampa",
-       "q": 1
-      },
-      {
-       "w": "en tv",
-       "q": 1
       }
      ]
     }
@@ -4311,6 +4051,114 @@
       },
       {
        "w": "en väggklocka",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Jag behöver en stol.",
+     "en": "I need a chair.",
+     "items": [
+      {
+       "w": "en stol",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Jag skulle vilja ha en röd soffa.",
+     "en": "I’d like a red sofa.",
+     "items": [
+      {
+       "w": "en soffa",
+       "q": 1,
+       "col": "röd"
+      }
+     ]
+    },
+    {
+     "t": "Jag letar efter ett vitt ljus.",
+     "en": "I’m looking for a white candle.",
+     "items": [
+      {
+       "w": "ett ljus",
+       "q": 1,
+       "col": "vit"
+      }
+     ]
+    },
+    {
+     "t": "Jag skulle vilja ha en spegel.",
+     "en": "I’d like a mirror.",
+     "items": [
+      {
+       "w": "en spegel",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Jag tar två gröna stolar och en säng.",
+     "en": "I’ll take two green chairs and a bed.",
+     "items": [
+      {
+       "w": "en stol",
+       "q": 2,
+       "col": "grön"
+      },
+      {
+       "w": "en säng",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Jag letar efter en grå soffa.",
+     "en": "I’m looking for a grey sofa.",
+     "items": [
+      {
+       "w": "en soffa",
+       "q": 1,
+       "col": "grå"
+      }
+     ]
+    },
+    {
+     "t": "En säng och två speglar, tack.",
+     "en": "A bed and two mirrors, please.",
+     "items": [
+      {
+       "w": "en säng",
+       "q": 1
+      },
+      {
+       "w": "en spegel",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "Jag tar fyra vita stolar.",
+     "en": "I’ll take four white chairs.",
+     "items": [
+      {
+       "w": "en stol",
+       "q": 4,
+       "col": "vit"
+      }
+     ]
+    },
+    {
+     "t": "Till en romantisk middag: två röda ljus och en växt, tack.",
+     "en": "For a romantic dinner: two red candles and a plant, please.",
+     "items": [
+      {
+       "w": "ett ljus",
+       "q": 2,
+       "col": "röd"
+      },
+      {
+       "w": "en växt",
        "q": 1
       }
      ]
@@ -10334,5 +10182,82 @@
  "sizes": {
   "big": "stor",
   "small": "liten"
- }
+ },
+ "moves": [
+  {
+   "v": 1,
+   "ids": {
+    "ani14": "wild0",
+    "ani15": "wild1",
+    "ani16": "wild2",
+    "ani17": "wild3",
+    "ani18": "wild4",
+    "ani19": "wild5",
+    "ani20": "wild6",
+    "ani21": "wild7",
+    "ani22": "wild8",
+    "ani23": "wild9",
+    "ani24": "wild10",
+    "ani25": "wild11",
+    "ani26": "wild12",
+    "ani27": "wild13",
+    "ani28": "wild14",
+    "ani29": "wild15",
+    "ani30": "wild16",
+    "ani31": "wild17",
+    "ani32": "ani14",
+    "ani33": "ani15",
+    "casa0": "home0",
+    "casa1": "home1",
+    "casa2": "home2",
+    "casa3": "home3",
+    "casa4": "home4",
+    "casa5": "home5",
+    "casa6": "home6",
+    "casa7": "home7",
+    "casa8": "home8",
+    "casa9": "furn0",
+    "casa10": "furn1",
+    "casa11": "furn2",
+    "casa12": "furn3",
+    "casa13": "furn4",
+    "casa14": "furn5",
+    "casa15": "furn6",
+    "casa16": "casa0",
+    "casa17": "casa1",
+    "casa18": "casa2",
+    "casa19": "casa3",
+    "casa20": "casa4",
+    "casa21": "casa5",
+    "casa22": "casa6",
+    "casa23": "casa7",
+    "casa24": "furn7",
+    "casa25": "casa8",
+    "casa26": "home9",
+    "casa27": "furn8",
+    "casa28": "casa9",
+    "casa29": "casa10",
+    "casa30": "casa11",
+    "casa31": "casa12",
+    "casa32": "casa13",
+    "casa33": "casa14",
+    "casa34": "furn9",
+    "casa35": "furn10",
+    "casa36": "furn11",
+    "casa37": "furn12"
+   },
+   "packs": {
+    "ani": [
+     "wild"
+    ],
+    "casa": [
+     "home",
+     "furn"
+    ]
+   },
+   "shops": [
+    "wild"
+   ]
+  }
+ ]
 }

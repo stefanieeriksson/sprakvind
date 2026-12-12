@@ -34,6 +34,8 @@ js/
                         packOpen/openFAM/openC (Smart mix, Surprise, Library, Garden, header use only open packs),
                         a pick after a pack's first Solid (progCheck after end screens and leaving), promotions'
                         packs (promoPacks), "Enable all language packs" (S.apk), packsMissing for Pet/Witness levels.
+    moves.js            Word moves between packs (a pack split): a language file's "moves" carry saved progress,
+                        unlocks, pack choices and the Market path over to the new card ids, once per language.
     games.js            The activities (GAMES): each game describes itself with game(id, {...}) in its own file
                         (tab, icon, sizes, options, keys, leave wording, analytics names); everything reads it.
     questions.js        Asking a word one way or the other, wrong options, speaking.

@@ -109,6 +109,7 @@ function applyLang() {
     p = [BUILTIN.es].concat(Object.values(BUILTIN)).find(x => x && !x.stub);
   }
   buildLang(p);
+  packMoves(); // core/moves.js: saved progress follows words that moved to another pack
   curQ = null;
   try {
     pickVoice();

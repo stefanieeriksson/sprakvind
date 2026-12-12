@@ -63,9 +63,12 @@
   "adj",
   "col",
   "fruta",
+  "home",
   "casa",
+  "furn",
   "ropa",
   "ani",
+  "wild",
   "ciudad",
   "cosas",
   "abstract",
@@ -1940,12 +1943,100 @@
   },
   {
    "id": "ani",
-   "name": "La juguetería",
-   "en": "Toy shop (toy animals)",
+   "name": "La tienda de animales",
+   "en": "Pet & farm shop",
    "group": "ani",
    "aw": [
     "#d27b17",
     "#fff6dc"
+   ],
+   "orders": [
+    {
+     "t": "Quiero tres peces, por favor.",
+     "en": "Three fish, please.",
+     "items": [
+      {
+       "w": "el pez",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "Buenos días. Busco dos ratones.",
+     "en": "Two mice, please.",
+     "items": [
+      {
+       "w": "el ratón",
+       "q": 2
+      }
+     ]
+    },
+    {
+     "t": "Necesito tres patos, por favor.",
+     "en": "Three ducks, please.",
+     "items": [
+      {
+       "w": "el pato",
+       "q": 3
+      }
+     ]
+    },
+    {
+     "t": "Necesito un pato y seis tortugas, por favor.",
+     "en": "A duck and six turtles, please.",
+     "items": [
+      {
+       "w": "el pato",
+       "q": 1
+      },
+      {
+       "w": "la tortuga",
+       "q": 6
+      }
+     ]
+    },
+    {
+     "t": "Quiero dos peces y seis gatos, por favor.",
+     "en": "Two fish and six cats, please.",
+     "items": [
+      {
+       "w": "el pez",
+       "q": 2
+      },
+      {
+       "w": "el gato",
+       "q": 6
+      }
+     ]
+    },
+    {
+     "t": "Para la granja de juguete: dos vacas, tres ovejas y una gallina, por favor.",
+     "en": "For the toy farm: two cows, three sheep and a hen, please.",
+     "items": [
+      {
+       "w": "la vaca",
+       "q": 2
+      },
+      {
+       "w": "la oveja",
+       "q": 3
+      },
+      {
+       "w": "la gallina",
+       "q": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "name": "La tienda de animales exóticos",
+   "en": "Exotic animal shop",
+   "group": "wild",
+   "aw": [
+    "#2e6b3f",
+    "#e6f2e4"
    ],
    "orders": [
     {
@@ -1979,50 +2070,6 @@
      ]
     },
     {
-     "t": "Quiero tres peces, por favor.",
-     "en": "Three fish, please.",
-     "items": [
-      {
-       "w": "el pez",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco dos ratones.",
-     "en": "Two mice, please.",
-     "items": [
-      {
-       "w": "el ratón",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Necesito tres patos, por favor.",
-     "en": "Three ducks, please.",
-     "items": [
-      {
-       "w": "el pato",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Hola. Quiero dos pájaros y una jirafa, por favor.",
-     "en": "Two birds and a giraffe, please.",
-     "items": [
-      {
-       "w": "el pájaro",
-       "q": 2
-      },
-      {
-       "w": "la jirafa",
-       "q": 1
-      }
-     ]
-    },
-    {
      "t": "Quiero tres abejas y dos ballenas, por favor.",
      "en": "Three bees and two whales, please.",
      "items": [
@@ -2033,34 +2080,6 @@
       {
        "w": "la ballena",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Necesito un pato y seis tortugas, por favor.",
-     "en": "A duck and six turtles, please.",
-     "items": [
-      {
-       "w": "el pato",
-       "q": 1
-      },
-      {
-       "w": "la tortuga",
-       "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco cuatro cebras y cinco gatos.",
-     "en": "Four zebras and five cats, please.",
-     "items": [
-      {
-       "w": "la cebra",
-       "q": 4
-      },
-      {
-       "w": "el gato",
-       "q": 5
       }
      ]
     },
@@ -2079,34 +2098,6 @@
      ]
     },
     {
-     "t": "Quiero dos peces y seis gatos, por favor.",
-     "en": "Two fish and six cats, please.",
-     "items": [
-      {
-       "w": "el pez",
-       "q": 2
-      },
-      {
-       "w": "el gato",
-       "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Necesito un mono y cinco perros, por favor.",
-     "en": "A monkey and five dogs, please.",
-     "items": [
-      {
-       "w": "el mono",
-       "q": 1
-      },
-      {
-       "w": "el perro",
-       "q": 5
-      }
-     ]
-    },
-    {
      "t": "Buenos días. Busco un pingüino y seis tigres.",
      "en": "A penguin and six tigers, please.",
      "items": [
@@ -2117,60 +2108,6 @@
       {
        "w": "el tigre",
        "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Quiero un perro, un gato y una abeja, por favor.",
-     "en": "A dog, a cat and a bee, please.",
-     "items": [
-      {
-       "w": "el perro",
-       "q": 1
-      },
-      {
-       "w": "el gato",
-       "q": 1
-      },
-      {
-       "w": "la abeja",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Quiero seis cebras, una jirafa y cuatro conejos, por favor.",
-     "en": "Six zebras, a giraffe and four rabbits, please.",
-     "items": [
-      {
-       "w": "la cebra",
-       "q": 6
-      },
-      {
-       "w": "la jirafa",
-       "q": 1
-      },
-      {
-       "w": "el conejo",
-       "q": 4
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco cuatro gatos, dos ratones y una serpiente.",
-     "en": "Four cats, two mice and a snake, please.",
-     "items": [
-      {
-       "w": "el gato",
-       "q": 4
-      },
-      {
-       "w": "el ratón",
-       "q": 2
-      },
-      {
-       "w": "la serpiente",
-       "q": 1
       }
      ]
     },
@@ -2188,42 +2125,6 @@
       },
       {
        "w": "la cebra",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Necesito tres patos, una vaca y dos zorros, por favor.",
-     "en": "Three ducks, a cow and two foxes, please.",
-     "items": [
-      {
-       "w": "el pato",
-       "q": 3
-      },
-      {
-       "w": "la vaca",
-       "q": 1
-      },
-      {
-       "w": "el zorro",
-       "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco cinco ratones, dos vacas y un tigre.",
-     "en": "Five mice, two cows and a tiger, please.",
-     "items": [
-      {
-       "w": "el ratón",
-       "q": 5
-      },
-      {
-       "w": "la vaca",
-       "q": 2
-      },
-      {
-       "w": "el tigre",
        "q": 1
       }
      ]
@@ -2257,24 +2158,6 @@
       {
        "w": "el delfín",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Para la granja de juguete: dos vacas, tres ovejas y una gallina, por favor.",
-     "en": "For the toy farm: two cows, three sheep and a hen, please.",
-     "items": [
-      {
-       "w": "la vaca",
-       "q": 2
-      },
-      {
-       "w": "la oveja",
-       "q": 3
-      },
-      {
-       "w": "la gallina",
-       "q": 1
       }
      ]
     },
@@ -2333,64 +2216,12 @@
    ],
    "orders": [
     {
-     "t": "Hola. Quiero una cama, por favor.",
-     "en": "A bed, please.",
-     "items": [
-      {
-       "w": "la cama",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco seis velas.",
-     "en": "Six candles, please.",
-     "items": [
-      {
-       "w": "la vela",
-       "q": 6
-      }
-     ]
-    },
-    {
      "t": "Necesito seis cestas, por favor.",
      "en": "Six baskets, please.",
      "items": [
       {
        "w": "la cesta",
        "q": 6
-      }
-     ]
-    },
-    {
-     "t": "Necesito cinco plantas, por favor.",
-     "en": "Five plants, please.",
-     "items": [
-      {
-       "w": "la planta",
-       "q": 5
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco tres sillas amarillas.",
-     "en": "Three yellow chairs, please.",
-     "items": [
-      {
-       "w": "la silla",
-       "q": 3,
-       "col": "amarillo"
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco dos velas verdes.",
-     "en": "Two green candles, please.",
-     "items": [
-      {
-       "w": "la vela",
-       "q": 2,
-       "col": "verde"
       }
      ]
     },
@@ -2409,21 +2240,6 @@
      ]
     },
     {
-     "t": "Quiero un jabón y una vela azul, por favor.",
-     "en": "A soap and a blue candle, please.",
-     "items": [
-      {
-       "w": "el jabón",
-       "q": 1
-      },
-      {
-       "w": "la vela",
-       "q": 1,
-       "col": "azul"
-      }
-     ]
-    },
-    {
      "t": "Necesito dos llaves y dos cestas, por favor.",
      "en": "Two keys and two baskets, please.",
      "items": [
@@ -2434,20 +2250,6 @@
       {
        "w": "la cesta",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Hola. Quiero una silla y un teléfono, por favor.",
-     "en": "A chair and a phone, please.",
-     "items": [
-      {
-       "w": "la silla",
-       "q": 1
-      },
-      {
-       "w": "el teléfono",
-       "q": 1
       }
      ]
     },
@@ -2494,59 +2296,6 @@
      ]
     },
     {
-     "t": "Quiero seis sillas blancas y cinco plantas, por favor.",
-     "en": "Six white chairs and five plants, please.",
-     "items": [
-      {
-       "w": "la silla",
-       "q": 6,
-       "col": "blanco"
-      },
-      {
-       "w": "la planta",
-       "q": 5
-      }
-     ]
-    },
-    {
-     "t": "Hola. Quiero una llave, cuatro cajas grises y cinco espejos, por favor.",
-     "en": "A key, four grey boxes and five mirrors, please.",
-     "items": [
-      {
-       "w": "la llave",
-       "q": 1
-      },
-      {
-       "w": "la caja",
-       "q": 4,
-       "col": "gris"
-      },
-      {
-       "w": "el espejo",
-       "q": 5
-      }
-     ]
-    },
-    {
-     "t": "Buenos días. Busco una silla roja, tres plantas y cinco cuchillos.",
-     "en": "A red chair, three plants and five knives, please.",
-     "items": [
-      {
-       "w": "la silla",
-       "q": 1,
-       "col": "rojo"
-      },
-      {
-       "w": "la planta",
-       "q": 3
-      },
-      {
-       "w": "el cuchillo",
-       "q": 5
-      }
-     ]
-    },
-    {
      "t": "Quiero dos vasos, dos televisiones y una cesta, por favor.",
      "en": "Two glasses, two televisions and a basket, please.",
      "items": [
@@ -2561,61 +2310,6 @@
       {
        "w": "la cesta",
        "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Quiero dos cestas, cuatro sillas y cuatro televisiones, por favor.",
-     "en": "Two baskets, four chairs and four televisions, please.",
-     "items": [
-      {
-       "w": "la cesta",
-       "q": 2
-      },
-      {
-       "w": "la silla",
-       "q": 4
-      },
-      {
-       "w": "la televisión",
-       "q": 4
-      }
-     ]
-    },
-    {
-     "t": "Quiero un sofá, tres velas y cinco cuchillos, por favor.",
-     "en": "A sofa, three candles and five knives, please.",
-     "items": [
-      {
-       "w": "el sofá",
-       "q": 1
-      },
-      {
-       "w": "la vela",
-       "q": 3
-      },
-      {
-       "w": "el cuchillo",
-       "q": 5
-      }
-     ]
-    },
-    {
-     "t": "Quiero una vela roja, tres llaves y dos vasos, por favor.",
-     "en": "A red candle, three keys and two glasses, please.",
-     "items": [
-      {
-       "w": "la vela",
-       "q": 1,
-       "col": "rojo"
-      },
-      {
-       "w": "la llave",
-       "q": 3
-      },
-      {
-       "w": "el vaso",
-       "q": 2
       }
      ]
     },
@@ -2662,55 +2356,6 @@
       {
        "w": "la bombilla",
        "q": 2
-      }
-     ]
-    },
-    {
-     "t": "Para una cena romántica: dos velas rojas y una planta, por favor.",
-     "en": "For a romantic dinner: two red candles and a plant, please.",
-     "items": [
-      {
-       "w": "la vela",
-       "q": 2,
-       "col": "rojo"
-      },
-      {
-       "w": "la planta",
-       "q": 1
-      }
-     ]
-    },
-    {
-     "t": "Necesito un espejo, una llave y tres jabones.",
-     "en": "I need a mirror, a key and three bars of soap.",
-     "items": [
-      {
-       "w": "el espejo",
-       "q": 1
-      },
-      {
-       "w": "la llave",
-       "q": 1
-      },
-      {
-       "w": "el jabón",
-       "q": 3
-      }
-     ]
-    },
-    {
-     "t": "Quiero dos sillas negras y una caja blanca, por favor.",
-     "en": "I’d like two black chairs and a white box, please.",
-     "items": [
-      {
-       "w": "la silla",
-       "q": 2,
-       "col": "negro"
-      },
-      {
-       "w": "la caja",
-       "q": 1,
-       "col": "blanco"
       }
      ]
     }
@@ -3567,6 +3212,88 @@
       },
       {
        "w": "el reloj de pared",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Hola. Quiero una cama, por favor.",
+     "en": "A bed, please.",
+     "items": [
+      {
+       "w": "la cama",
+       "q": 1
+      }
+     ]
+    },
+    {
+     "t": "Buenos días. Busco seis velas.",
+     "en": "Six candles, please.",
+     "items": [
+      {
+       "w": "la vela",
+       "q": 6
+      }
+     ]
+    },
+    {
+     "t": "Necesito cinco plantas, por favor.",
+     "en": "Five plants, please.",
+     "items": [
+      {
+       "w": "la planta",
+       "q": 5
+      }
+     ]
+    },
+    {
+     "t": "Buenos días. Busco tres sillas amarillas.",
+     "en": "Three yellow chairs, please.",
+     "items": [
+      {
+       "w": "la silla",
+       "q": 3,
+       "col": "amarillo"
+      }
+     ]
+    },
+    {
+     "t": "Buenos días. Busco dos velas verdes.",
+     "en": "Two green candles, please.",
+     "items": [
+      {
+       "w": "la vela",
+       "q": 2,
+       "col": "verde"
+      }
+     ]
+    },
+    {
+     "t": "Quiero seis sillas blancas y cinco plantas, por favor.",
+     "en": "Six white chairs and five plants, please.",
+     "items": [
+      {
+       "w": "la silla",
+       "q": 6,
+       "col": "blanco"
+      },
+      {
+       "w": "la planta",
+       "q": 5
+      }
+     ]
+    },
+    {
+     "t": "Para una cena romántica: dos velas rojas y una planta, por favor.",
+     "en": "For a romantic dinner: two red candles and a plant, please.",
+     "items": [
+      {
+       "w": "la vela",
+       "q": 2,
+       "col": "rojo"
+      },
+      {
+       "w": "la planta",
        "q": 1
       }
      ]
@@ -9936,5 +9663,85 @@
  "sizes": {
   "big": "grande",
   "small": "pequeño/a"
- }
+ },
+ "moves": [
+  {
+   "v": 1,
+   "ids": {
+    "ani14": "wild0",
+    "ani15": "wild1",
+    "ani16": "wild2",
+    "ani17": "wild3",
+    "ani18": "wild4",
+    "ani19": "wild5",
+    "ani20": "wild6",
+    "ani21": "wild7",
+    "ani22": "wild8",
+    "ani23": "wild9",
+    "ani24": "wild10",
+    "ani25": "wild11",
+    "ani26": "wild12",
+    "ani27": "wild13",
+    "ani28": "wild14",
+    "ani29": "wild15",
+    "ani30": "wild16",
+    "ani31": "wild17",
+    "ani32": "ani14",
+    "ani33": "ani15",
+    "ani34": "ani16",
+    "casa0": "home0",
+    "casa1": "home1",
+    "casa2": "home2",
+    "casa3": "home3",
+    "casa4": "home4",
+    "casa5": "home5",
+    "casa6": "home6",
+    "casa7": "home7",
+    "casa8": "home8",
+    "casa9": "furn0",
+    "casa10": "furn1",
+    "casa11": "furn2",
+    "casa12": "furn3",
+    "casa13": "furn4",
+    "casa14": "casa0",
+    "casa15": "furn5",
+    "casa16": "casa1",
+    "casa17": "casa2",
+    "casa18": "casa3",
+    "casa19": "casa4",
+    "casa20": "casa5",
+    "casa21": "casa6",
+    "casa22": "casa7",
+    "casa23": "casa8",
+    "casa24": "furn6",
+    "casa25": "casa9",
+    "casa26": "home9",
+    "casa27": "furn7",
+    "casa28": "casa10",
+    "casa29": "casa11",
+    "casa30": "casa12",
+    "casa31": "casa13",
+    "casa32": "casa14",
+    "casa33": "casa15",
+    "casa34": "furn8",
+    "casa35": "furn9",
+    "casa36": "furn10",
+    "casa37": "furn11",
+    "casa38": "furn12",
+    "casa39": "furn13"
+   },
+   "packs": {
+    "ani": [
+     "wild"
+    ],
+    "casa": [
+     "home",
+     "furn"
+    ]
+   },
+   "shops": [
+    "wild"
+   ]
+  }
+ ]
 }

@@ -20,6 +20,7 @@ const MK_PATH = [
   'oficina',
   'ropa',
   'muebles',
+  'wild', // Dec 2026: the exotic animal shop (saves past it are moved on a step: core/moves.js)
   'mix',
   'reservas',
   'billetes',

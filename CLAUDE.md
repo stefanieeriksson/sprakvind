@@ -9,9 +9,10 @@ A web game for learning vocabulary in Spanish, German, French, Swedish and
 Japanese. The repo is the source of truth; players use the web copy (sprakvind.netlify.app), which the owner
 deploys herself from `main`. Plain files,
 no build step while working (Netlify runs tools/build-dist.js for the web copy: one file per language, long-cached
-versioned files): `index.html` (shell), `js/` (44 classic scripts loaded in order
+versioned files): `index.html` (shell), `js/` (45 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
-Modes: Study Hall, Run, The Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services), Pocket pet,
+Modes: Study Hall, Run, The Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services; the pet & farm
+shop and the exotic animal shop since Dec 2026), Pocket pet,
 The witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
 pet clothes are bought in the Pet's Dress up, like room colours.)
 
@@ -41,7 +42,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 3. Saved progress uses card ids built from group id + word index (groups whose
    id ends in a digit get an `_`). Never reorder or remove existing words;
    append new ones at the end of their group, then run
-   `python3 tests/smoke.py --update-ids`. Don't change the localStorage key
+   `python3 tests/smoke.py --update-ids`. Moving words between packs needs a `moves` list (js/core/moves.js;
+   Dec 2026: Animals → Pets & farm + Wild animals, Home → Household + Home + Furniture). Don't change the localStorage key
    `palabritas` or the shape of the saved state without a migration.
 4. Code style: Prettier (`.prettierrc.json`); see Conventions in ARCHITECTURE.md.
 5. Claude never deploys or publishes anything: no Netlify deploys, no artifact publishes (unless she asks).
