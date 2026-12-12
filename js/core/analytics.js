@@ -113,6 +113,7 @@ function roundOver(name, extra) {
   const R = ROUND;
   R.done = true;
   track(name, Object.assign(roundStats(R), extra || {}));
+  syncSoon(); // the end of an activity: send new progress to other devices (core/sync.js)
   if (R.m === 'run' && S.bests && +S.bests.all > R.best0)
     track('new_best', { game: R.game, score: +S.bests.all });
 }

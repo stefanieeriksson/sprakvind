@@ -113,7 +113,7 @@ function glReact(kind) {
 // "+2 marker" rising from the level badge
 function glChips(n) {
   if (!n) return;
-  S.chips += n;
+  earn(n);
   paint();
   const sc = stageEl.querySelector('.glscene');
   if (!sc) return;

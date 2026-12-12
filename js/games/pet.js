@@ -694,7 +694,7 @@ function decoBind(redraw) {
           cost: P,
           chips_before: S.chips
         });
-        S.chips -= P;
+        spend(P);
         r.own[rpart + ':' + id] = 1;
         beep(true);
         toast(`${id} unlocked for the ${RPARTS.find(x => x[0] === rpart)[1].toLowerCase()}`);
@@ -723,7 +723,7 @@ function decoBind(redraw) {
       if (pr) {
         if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that look`);
         track('store_purchase', { item: 'set:' + k, item_type: 'room_set', cost: pr, chips_before: S.chips });
-        S.chips -= pr;
+        spend(pr);
         for (const [pt, id] of miss) r.own[pt + ':' + id] = 1;
         beep(true);
         toast(`${RSETS.find(x => x[0] === k)[1]} unlocked`);
@@ -785,7 +785,7 @@ function dressBind(p, inShell, redraw) {
       const pr = PITEMS[k].p;
       if (S.chips < pr) return toast(`Need ${pr - S.chips} more chips for that`);
       track('store_purchase', { item: k, item_type: 'pet_item', cost: pr, chips_before: S.chips });
-      S.chips -= pr;
+      spend(pr);
       wardrobe()[k] = 1;
       beep(true);
       toast('Added to ' + petName() + '’s wardrobe: ' + pitemName(k));

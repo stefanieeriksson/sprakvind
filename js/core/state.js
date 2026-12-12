@@ -29,6 +29,7 @@ const fresh = () => ({
 // pg: which word packs are unlocked (core/progression.js). ld: the daily Letter drop points (games/letterdrop.js).
 // gl: the HP gull (games/gull.js): last visit, stolen words, words won back.
 // mv: which word moves between packs this language's progress has had (core/moves.js).
+// cl: the chip ledger (chipLedger below). at: when this language was last played (ms), for "newest wins" in sync.
 const PERL = [
   'b',
   'stats',
@@ -48,10 +49,12 @@ const PERL = [
   'pg',
   'ld',
   'mv',
-  'gl'
+  'gl',
+  'cl',
+  'at'
 ];
 // the per-language keys that are not objects, with what a language starts with
-const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null };
+const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null, cl: null, at: 0 };
 function stash() {
   S.L = S.L && typeof S.L === 'object' ? S.L : {};
   const o = {};
@@ -69,6 +72,51 @@ function unstash(k) {
   stash();
 }
 let S = fresh(); // everything that is saved; see fresh() above
+// ---------- the chip ledger (Dec 2026, for sync across devices, js/core/sync.js) ----------
+// Per language, S.cl = {b: chips from before the ledger, d: {device id: [earned, spent]}}. The balance is always
+// b + everything earned − everything spent, on every device. Both totals only grow, so sync keeps each device's higher
+// totals: a purchase on one device is never undone by another device's older, higher balance. Games change chips only
+// with earn(n) / spend(n). A direct change to S.chips (tests) moves b, so the balance and the ledger always agree.
+const DEV = (() => {
+  try {
+    let d = localStorage.getItem('sprakvind-device');
+    if (!d) {
+      d = (
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Math.random().toString(36).slice(2) + Date.now().toString(36)
+      )
+        .replace(/-/g, '')
+        .slice(0, 12);
+      localStorage.setItem('sprakvind-device', d);
+    }
+    return d;
+  } catch (e) {
+    return 'nostore';
+  }
+})();
+const clSum = l =>
+  Object.values(l.d || {}).reduce((n, x) => n + (+(x && x[0]) || 0) - (+(x && x[1]) || 0), +l.b || 0);
+// a language's ledger (o: S or a part of S.L), made from its balance the first time; returns it
+function chipLedger(o) {
+  if (!o.cl || typeof o.cl !== 'object' || !o.cl.d || typeof o.cl.d !== 'object')
+    o.cl = { b: +o.chips || 0, d: {} };
+  const ch = o.chips === undefined || o.chips === null ? PERLDEF.chips : +o.chips || 0,
+    off = ch - clSum(o.cl);
+  if (off) o.cl.b = (+o.cl.b || 0) + off;
+  return o.cl;
+}
+function earn(n) {
+  n = Math.round(+n || 0);
+  if (!n) return;
+  const l = chipLedger(S),
+    x = (l.d[DEV] = Array.isArray(l.d[DEV]) ? l.d[DEV] : [0, 0]);
+  if (n > 0) x[0] += n;
+  else x[1] -= n;
+  S.chips = clSum(l);
+  S.at = Date.now();
+}
+const spend = n => earn(-n);
 let sound = true, // beeps on/off (on by default; js/app/wiring.js reads palSound)
   store = null,
   saveT = null;
@@ -132,6 +180,7 @@ function record(c, ok) {
   const x = box(c.id);
   const b = ok ? Math.min(5, x.b + 1) : 1;
   S.b[c.id] = { b, d: Date.now() + IV[b], t: Date.now() };
+  S.at = Date.now();
   const st = S.stats[c.o] || (S.stats[c.o] = { r: 0, w: 0 });
   ok ? st.r++ : st.w++;
   const t = today();

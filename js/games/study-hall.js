@@ -269,7 +269,7 @@ function cardsEnd() {
     res2 = s.res || [];
   const bonus = perkOn('pron') ? 1 : 0;
   if (bonus) {
-    S.chips += bonus;
+    earn(bonus);
     paint();
     save();
   }

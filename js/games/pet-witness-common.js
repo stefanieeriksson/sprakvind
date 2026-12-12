@@ -56,7 +56,7 @@ function speakNew(txt, ear) {
 }
 function chipsEarned(n, why) {
   if (n > 0) {
-    S.chips += n;
+    earn(n);
     paint();
     save();
   }

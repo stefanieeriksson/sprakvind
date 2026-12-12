@@ -1748,5 +1748,49 @@ window.SV_STRINGS = {
   'Press Ctrl+C (or ⌘C) to copy': 'Tryck Ctrl+C (eller ⌘C) för att kopiera',
   'That isn’t a palette: paste the text from Export':
     'Det där är ingen palett: klistra in texten från Exportera',
-  'Imported as *': 'Importerad som *'
+  'Imported as *': 'Importerad som *',
+  // Sync across devices (core/sync.js)
+  'Sync across devices': 'Synka mellan enheter',
+  'This device syncs with the code': 'Den här enheten synkar med koden',
+  'Offline: it will sync when you’re back online.': 'Offline: den synkar när du är uppkopplad igen.',
+  'Last synced {t}.': 'Senast synkad {t}.',
+  'Not synced yet.': 'Inte synkad än.',
+  'Enter the code on your other devices, or open the link there. Anyone with the code can see and change this progress, so keep it to yourself.':
+    'Skriv in koden på dina andra enheter, eller öppna länken där. Den som har koden kan se och ändra framstegen, så håll den för dig själv.',
+  'Share link': 'Dela länk',
+  'Sync now': 'Synka nu',
+  'Stop syncing on this device': 'Sluta synka på den här enheten',
+  'Syncing stopped on this device. Your progress here stays.':
+    'Synkningen är avstängd på den här enheten. Dina framsteg här finns kvar.',
+  'The code': 'Koden',
+  'This device now:': 'Den här enheten nu:',
+  'Both are kept: for each thing, the most progress wins.':
+    'Båda behålls: för varje sak vinner det som har kommit längst.',
+  'Merge and sync': 'Slå ihop och synka',
+  'Type the code from your other device.': 'Skriv koden från din andra enhet.',
+  'Sync code': 'Synkkod',
+  Connect: 'Anslut',
+  'Keep the same progress on your phone, tablet and computer. No account: you get a code to enter on your other devices.':
+    'Ha samma framsteg på mobilen, surfplattan och datorn. Inget konto: du får en kod att skriva in på dina andra enheter.',
+  'Create a code': 'Skapa en kod',
+  'I have a code': 'Jag har en kod',
+  'Could not create a code right now. Try again later.':
+    'Det gick inte att skapa en kod just nu. Försök igen senare.',
+  'You’re offline. Connect to the internet to create a code.':
+    'Du är offline. Anslut till internet för att skapa en kod.',
+  'That doesn’t look like a sync code. It is three letters and eight digits, like ABC-1234-5678.':
+    'Det ser inte ut som en synkkod. Den har tre bokstäver och åtta siffror, som ABC-1234-5678.',
+  'No progress was found for that code. Check it and try again.':
+    'Inga framsteg hittades för den koden. Kontrollera den och försök igen.',
+  'Could not check the code right now. Try again later.':
+    'Det gick inte att kontrollera koden just nu. Försök igen senare.',
+  'You’re offline. Connect to the internet to use a code.':
+    'Du är offline. Anslut till internet för att använda en kod.',
+  'Link copied. Open it on your other device.': 'Länken är kopierad. Öppna den på din andra enhet.',
+  'This sync code no longer exists, so syncing stopped on this device.':
+    'Synkkoden finns inte längre, så synkningen är avstängd på den här enheten.',
+  'Sync failed for now; it will try again later.':
+    'Synkningen misslyckades just nu; den försöker igen senare.',
+  'Progress reset. Syncing stopped on this device.':
+    'Framstegen är nollställda. Synkningen är avstängd på den här enheten.'
 };

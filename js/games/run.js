@@ -749,7 +749,7 @@ function runEnd() {
     st = $('#stage'),
     bonus = perkOn('adj') ? 1 : 0,
     earned = Math.floor(run.score / 50) + bonus;
-  S.chips += earned;
+  earn(earned);
   look('run-arc');
   const H = runHS();
   let rec = false,

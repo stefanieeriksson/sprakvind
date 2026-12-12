@@ -140,6 +140,11 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
   setting as the ticket office's) adds small talk or a decoy to 4 in 10 goods-shop orders (games/market-harder.js, ja too).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
   same spot in the speech bubble. Goods shops have "Shelf order": Columns (default, sorted down each column) / Rows.
+- Sync across devices (core/sync.js, Dec 2026; server: the sprakvind-sync repo): no login, a code like ABC-1234-5678.
+  Only S.L travels (minus set-ups); the most progress wins; chips via the ledger, so games use earn()/spend(), never
+  `S.chips +=`. A new per-language key in PERL merges by syMax (objects key by key, numbers higher, the rest from the
+  side played last); give it a rule in SY_RULES if that's wrong for it. Each product has its own codes ("syncUrl" in
+  products/<id>.json). Sync saves at an activity's end (at most every 5 min) and once when hidden, only with news.
 - Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
   offline after the first visit. Only the built web copy registers the service worker.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line

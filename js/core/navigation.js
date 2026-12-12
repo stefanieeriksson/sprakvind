@@ -30,7 +30,7 @@ function unpark() {
       bv = $('#balv');
     if (ch && !ch.dataset.bet) {
       if (S.chips < 1) {
-        S.chips = 1;
+        earn(1 - S.chips);
         bs.bstart--;
         paint();
         toast('Out of chips: the house spots you one');

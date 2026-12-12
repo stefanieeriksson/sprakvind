@@ -57,6 +57,7 @@ addEventListener('error', e => {
     'ui/toast.js',
     'ui/palette.js',
     'core/save.js',
+    'core/sync.js',
     'app/wiring.js',
     'ui/settings.js',
     'ui/welcome.js',
