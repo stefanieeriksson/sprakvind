@@ -60,6 +60,9 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 
 ## How the owner likes to work
 
+- **Test only what a change touches** (Dec 2026, her rule): a change to one shop doesn't need every activity in every
+  language. Check the changed thing (a quick script or the relevant smoke suite); we're in build-and-test mode and catch
+  the rest as we go. `node tools/check.js` always.
 - **Ask before any background job.** Never start a background agent, fork or subagent without asking her first and
   getting a yes. Do small changes yourself, straight to `main`, with only `node tools/check.js` and
   `python3 tests/smoke.py --quick`. Only real features get a `try/` branch and PR. Don't over-test (colours: no tests).
