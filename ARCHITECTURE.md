@@ -23,7 +23,9 @@ languages/
 products/                The products (docs/products-design.md): one engine, one product per deployment.
   startgrind.json       Today's game: langRoot "languages", storageKey "palabritas". The default.
   hp.json               HP (Högskoleprovet): langRoot "products/hp/languages", storageKey "sprakvind-hp".
-  hp/                   HP's content: languages/ (index.json, meta.json, sv-hp/ like languages/<code>/), gull/.
+  hp/                   HP's content: languages/ (index.json, meta.json, sv-hp/ like languages/<code>/), gull/, icons/
+                        (made by tools/make-hp-icons.sh from the gull) and manifest.webmanifest. hp.json also sets the
+                        title, icons, manifest and header logo; tools/build-dist.js uses them for PRODUCT=hp.
 js/
   boot.js               Picks the product (built copy: product.json; repo: ?product=hp, kept for the tab, else
                         startgrind) into window.PAL_PRODUCT, then loads every language folder and puts each back into the one-file shape (palabritas-language/1:

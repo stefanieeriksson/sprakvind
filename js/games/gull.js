@@ -277,12 +277,11 @@ game('gull', {
   tab: 10, // first: HP's own activity
   name: 'The gull',
   short: 'Gull',
-  // the gull's own head (gullSVG mini), nested in the tab's 24×24 icon
+  // the whole gull on its pier (her pick "2", Dec 2026), nested in the tab's 24×24 icon
   icon: () =>
-    gullSVG({ mini: true, adult: glLevel() >= 2, mood: 'smug' }).replace(
-      '<svg ',
-      '<svg x="0" y="0" width="24" height="24" '
-    ),
+    gullSVG({ adult: glLevel() >= 2, mood: 'smug', eq: { hold: 'rakmacka' } })
+      .replace(/viewBox="[^"]*"/, 'viewBox="6 20 214 180"')
+      .replace('<svg ', '<svg x="0" y="0" width="24" height="24" '),
   tip: 'The gull steals your words. Win them back.',
   look: 'gull',
   open: () => glStart(),
