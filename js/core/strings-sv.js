@@ -1380,6 +1380,7 @@ window.SV_STRINGS = {
   Words: 'Ord',
   Pictures: 'Bilder',
   Both: 'Båda',
+  'On sale': 'Till salu',
   'Listen only: you hear what your pet says; the words show after you answer. Pictures: for players who don’t read yet (try them with listen only).':
     'Bara lyssna: du hör vad ditt husdjur säger, och orden visas när du har svarat. Bilder: för spelare som inte kan läsa än (prova med bara lyssna).',
   Yes: 'Ja',

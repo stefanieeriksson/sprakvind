@@ -47,7 +47,7 @@ SUI.mkt = cfg => {
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
- <details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
+ <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div><details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
    ['rand', 'Random'],
    ['weak', 'Need most practice']
  ]
@@ -83,6 +83,20 @@ SUI.mkt = cfg => {
       if (tk) tk.hidden = s.kind !== 'ticket';
       const pk = $('#stage .pkctl');
       if (pk) pk.hidden = !goodsShop(s);
+      // a two-pack shop (toys & sports): its halves, or both
+      const tgc = $('#stage .tgctl');
+      if (tgc) {
+        tgc.hidden = !s.groups;
+        if (s.groups)
+          $('#tgseg').innerHTML = s.groups
+            .map(id => [id, (fam(id) || {}).en || id])
+            .concat([['both', 'Both']])
+            .map(
+              ([v, t]) =>
+                `<button type="button" data-v="${v}" aria-pressed="${(s.groups.includes(cfg.tg) ? cfg.tg : 'both') === v}">${esc(t)}</button>`
+            )
+            .join('');
+      }
       const so = $('#stage .soctl');
       if (so) so.hidden = !(goodsShop(s) || s.id === 'mix');
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
@@ -123,11 +137,18 @@ function tkCtl() {
 // ---------- El Mercado: a shift behind the counter ----------
 // A customer orders in Spanish (numbers, colours that agree, and 1-3 things). He puts them on the counter and serves
 // before their patience runs out. Every noun, number and colour in the order counts toward its word.
-const shopItems = id => {
-  if (id === 'mix') return C.filter(c => c.s && SHOPS.some(s => s.f === c.o));
+// A shop with "groups" (two packs: the toys & sports shop) sells both, or one half (tg: a pack id; words marked
+// "both" show in either half).
+const shopItems = (id, tg) => {
+  if (id === 'mix')
+    return C.filter(c => c.s && SHOPS.some(s => s.f === c.o || (s.groups || []).includes(c.o)));
   const sh = SHOPS.find(s => s.id === id);
   if (sh && sh.kind !== 'items') return [];
   if (sh && sh.shelf) return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && c.e));
+  if (sh && sh.groups) {
+    const half = sh.groups.includes(tg) ? tg : null;
+    return C.filter(c => c.s && sh.groups.includes(c.o) && (!half || c.o === half || c.both));
+  }
   return C.filter(c => c.s && c.o === id);
 };
 // sizes (furniture): the language file names its words for big and small under "sizes"
@@ -169,6 +190,7 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    - fruta:   fruits, then vegetables; each by colour: red → orange → yellow → green → purple/brown
    - ropa:    tops (incl. dresses and swimwear) → bottoms → socks and shoes → accessories
    - ani:     pets → farm animals (the pet & farm shop)
+   - toys:    toys (games, then things that move) → the ones in both halves → sports (balls, rackets, gear, the trophy)
    - wild:    big animals → woods and small animals → creepy-crawlies → birds → sea animals (the exotic shop)
    - casa:    kitchen → bathroom → cleaning → sewing → the rest
    - ciudad:  by type: reading (books, papers, maps) → writing and cutting → carrying and filing
@@ -183,12 +205,13 @@ const SHELF_ORDER = {
   ropa: '👕 👚 👔 🧶 👗 🧥 🩱 👙 🩲 👖 🩳 🧦 👟 👞 👠 🩰 👢 👡 🩴 🧢 🎩 👒 🧣 🧤 🎀 👜 ⌚ 💍 👓 🕶 ☂',
   ani: '🐕 🐈 🐇 🐹 🐁 🐭 🐢 🐦 🦜 🐟 🐠 🐎 🐄 🐂 🐖 🐑 🐐 🐔 🐓 🐤 🦃 🦆 🦙',
   wild: '🦁 🐅 🐯 🐘 🦏 🦛 🦒 🦓 🐫 🦘 🐨 🐼 🐻 🐺 🦊 🦌 🐒 🦔 🐿 🦦 🦇 🐍 🐊 🦖 🦄 🐸 🐌 🐞 🐝 🦋 🕷 🦉 🦢 🦚 🦩 🐧 🦭 🐬 🐋 🦈 🐙 🦀',
+  toys: '🧸 🪀 🪁 🎲 🧩 🃏 ♟ 🎯 🪆 🪄 🪅 🥁 🎮 🚀 🚁 🛴 🛷 🛼 🥏 🏀 🏐 🏉 🏓 🏸 🥊 🎿 ⛸ 🏒 🤿 🏹 🏆',
   casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🫙 🧼 🪥 🧺 🧹 🪣 🧵 🪡 🧷 ⏰ 🔦 💡 📺 ☎ 🌸 📦 🔑',
   ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
   oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
 };
-const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'casa', 'ciudad', 'muebles', 'oficina'];
+const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'toys', 'casa', 'ciudad', 'muebles', 'oficina'];
 const emo = e => String(e || '').replace(/️/g, '');
 const SHELF_RANK = Object.fromEntries(
   Object.entries(SHELF_ORDER).map(([k, v]) => [
@@ -221,13 +244,15 @@ const weakness = c => box(c.id).b + (due(c) ? 0 : 2); // lower = needs more prac
    'rand': many candidate sets (random ones, and ones built from random orders); keep one of the best few by how
    many orders fit, so shifts vary. 'weak': the 12 weakest items, then a few swaps if fewer than 6 orders fit.
    Orders whose items are all on the shelf are the only ones asked (see mkOrder). */
-function pickShelf(shop, pk) {
-  const items = shopItems(shop);
+function pickShelf(shop, pk, tg) {
+  const items = shopItems(shop, tg);
   if (items.length <= 12) return shelfSort(shop, items);
+  const inShop = new Set(items);
   const ords = shopOrders(shop)
     .map(ordCards)
     .filter(Boolean)
-    .map(cs => [...new Set(cs)]);
+    .map(cs => [...new Set(cs)])
+    .filter(cs => cs.every(c => inShop.has(c))); // only orders for this half (toys or sports)
   const fits = set => ords.reduce((n, cs) => n + (cs.every(c => set.has(c)) ? 1 : 0), 0);
   const topUp = set => {
     for (const c of mix(items.slice())) {
@@ -390,7 +415,7 @@ function mktGo(cfg) {
     key: 'm',
     t: sh.id,
     used: new Set(),
-    shelf: goodsShop(sh) ? pickShelf(sh.id, cfg.pk) : null // the fixed 12 for this shift (goods shops)
+    shelf: goodsShop(sh) ? pickShelf(sh.id, cfg.pk, cfg.tg) : null // the fixed 12 for this shift (goods shops)
   };
   inProg = 'mkt';
   look('market');
@@ -787,7 +812,11 @@ game('mkt', {
   sizes: [[4, 7, 12, 20, 0], 12],
   topic: t => (SHOPS.some(s => s.id === t) ? t : 'cafe'),
   // goods shops: which 12 items (random / need most practice), and the shelf order (down the columns / along the rows)
-  extra: d => ({ pk: d.pk === 'weak' ? 'weak' : 'rand', so: d.so === 'row' ? 'row' : 'col' }),
+  extra: d => ({
+    pk: d.pk === 'weak' ? 'weak' : 'rand',
+    so: d.so === 'row' ? 'row' : 'col',
+    tg: typeof d.tg === 'string' ? d.tg : 'both' // a two-pack shop: one half, or both
+  }),
   opts: [
     [
       'labels',
