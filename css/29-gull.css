@@ -1,5 +1,14 @@
-/* css/29-gull.css: The gull (games/gull.js, HP only): a harbour scene with the gull and its speech bubble, and its
-   stolen words beside it. Phones: one column. */
+/* css/29-gull.css: The gull (games/gull.js, HP only). A harbour scene (games/gull-art.js) with the gull on its pier,
+   its speech bubble, its level and the words it stole lying on the pier; under it a navy panel (her "cosy night" colours:
+   navy, white cards, lamp yellow) with the three activities, the rounds (the game's own answer tiles) and the end screen.
+   Fixed heights for the scene and the panel's parts, so nothing jumps between states. Phones: one column. */
+.stage[data-look='gull'] {
+  --acc: #ffc400;
+  --acct: #1d2433;
+  --accd: #b38900;
+  background: linear-gradient(#14284a, #0e1d36);
+  color: #fff;
+}
 .tabs .g-gull {
   --acc: #ffc400;
 }
@@ -9,198 +18,576 @@
 .g-gull .gi .gullsvg {
   stroke: none;
 }
-.gltabs {
+.glw {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 14px;
+  flex-direction: column;
+  gap: 18px;
 }
-.gltab {
-  padding: 7px 12px;
-  border: 2px solid #d6dde6;
-  border-radius: 999px;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.gltab[aria-pressed='true'] {
-  border-color: #1d2433;
-  background: #1d2433;
-  color: #fff;
-}
-.glscore {
-  margin: 0 0 10px;
-  font-size: 1.1rem;
-}
-.glgull {
-  min-height: 1.4em;
-  margin: 10px 0 0;
-  color: #4b5563;
-}
-.glopts.five .glopt:last-child {
-  grid-column: 1 / -1;
-}
-.glgo {
-  display: block;
-  margin-top: 14px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 12px;
-  background: #f2c14e;
-  color: #1d2433;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-.stage[data-look='gull'] {
-  background: linear-gradient(#bfe2f5 0%, #e8f5fb 55%, #6fa8c8 55%, #4f8db3 100%);
-}
-.glwrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
+
+/* ---------- the scene ---------- */
 .glscene {
   position: relative;
-  min-height: 320px;
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.glharb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.glferry {
+  animation: glferry 46s linear infinite;
+}
+@keyframes glferry {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(1100px);
+  }
+}
+.glclouds {
+  animation: gldrift 60s ease-in-out infinite alternate;
+}
+.glbirds {
+  animation: gldrift 24s ease-in-out infinite alternate;
+}
+@keyframes gldrift {
+  to {
+    transform: translateX(60px);
+  }
+}
+.glbird {
+  position: absolute;
+  left: 16%;
+  bottom: calc(21% - 16px);
+  width: 34%;
+  max-width: 300px;
 }
 .glbird .gullsvg {
   display: block;
-  width: min(100%, 380px);
-  margin: 90px auto 0;
+  width: 100%;
+  animation: glbob 2.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
 }
-.glbird::after {
-  /* the pier it stands on */
-  content: '';
-  display: block;
-  width: 72%;
-  height: 14px;
-  margin: -16px auto 0;
-  background: #8a6448;
-  border-radius: 4px;
-  box-shadow: 0 6px 0 #6b4c33;
+@keyframes glbob {
+  50% {
+    transform: translateY(-4px) scaleY(1.01);
+  }
 }
-.glsay {
+.geye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glblink 5.5s infinite;
+}
+@keyframes glblink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+.glbird.hop {
+  animation: glhop 0.6s ease-out;
+}
+@keyframes glhop {
+  40% {
+    transform: translateY(-22px);
+  }
+  70% {
+    transform: translateY(2px);
+  }
+}
+.glbird.ruffle {
+  animation: glruffle 0.55s ease-in-out;
+}
+@keyframes glruffle {
+  20% {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  45% {
+    transform: rotate(4deg) scale(1.06);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+/* the speech bubble: a fixed box, so the lines never move anything */
+.glbub {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
+  top: 16px;
+  left: 52%;
+  right: 16px;
+  height: 124px;
   padding: 14px 18px;
   background: #fff;
   color: #1d2433;
-  border-radius: 16px;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
 }
-.glsay::after {
+.glbub::after {
   content: '';
   position: absolute;
-  bottom: -12px;
-  right: 34%;
-  border: 12px solid transparent;
+  left: 6%;
+  bottom: -14px;
+  border: 14px solid transparent;
   border-top-color: #fff;
   border-bottom: 0;
+  border-left-width: 0;
 }
-.glside {
-  background: #fff;
-  color: #1d2433;
-  border-radius: 16px;
-  padding: 18px;
-}
-.gllv {
-  margin: 0 0 6px;
-  font-size: 0.9rem;
-  color: #6b7280;
-}
-.glh {
-  margin: 0 0 12px;
-  font-size: 1.25rem;
-}
-.glh span {
-  color: #6b7280;
-  font-weight: 600;
+.glsay {
+  margin: 0;
   font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.glwords {
+/* its level: a navy badge with a lamp-yellow bar */
+.gllevel {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: min(24%, 200px);
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(14, 29, 54, 0.88);
+  color: #fff;
+}
+.gllevel b {
+  display: block;
+  font-size: 0.9rem;
+}
+.glbar {
+  display: block;
+  height: 7px;
+  margin: 6px 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.glbar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #ffc400;
+}
+.gllevel small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+/* the stolen words, lying on the pier as luggage tags */
+.glloot {
+  position: absolute;
+  left: 52%;
+  right: 14px;
+  bottom: calc(21% - 2px);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap-reverse;
   gap: 8px;
 }
-.glword {
+.gltag {
+  position: relative;
+  padding: 6px 12px 6px 22px;
+  border-radius: 6px 12px 12px 6px;
+  background: #fff4d6;
+  color: #5a3a1c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(calc((var(--i) - 1.5) * 3deg));
+}
+.gltag::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #d8453b;
+}
+.gltag.new {
+  animation: gldrop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: calc(0.5s + var(--i) * 0.25s);
+}
+@keyframes gldrop {
+  from {
+    transform: translate(-120px, -160px) rotate(-30deg);
+    opacity: 0;
+  }
+}
+.gltag.back {
+  animation: glback 0.8s ease-in forwards;
+}
+@keyframes glback {
+  to {
+    transform: translate(40px, -140px) rotate(20deg) scale(0.6);
+    opacity: 0;
+  }
+}
+.glplus {
+  position: absolute;
+  left: 18px;
+  top: 92px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffc400;
+  color: #1d2433;
+  font-weight: 800;
+  animation: glplus 1.6s ease-out forwards;
+}
+@keyframes glplus {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  20% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-36px);
+    opacity: 0;
+  }
+}
+
+/* ---------- the panel ---------- */
+/* one height for home, round and end, so the page never changes size between them */
+.glpanel {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+.glcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.glcard {
+  --cc: #d8453b;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  padding: 10px 14px;
-  border: 2px solid #d6dde6;
-  border-radius: 12px;
-  background: #f7fafc;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-.glword span {
-  font-size: 0.8rem;
-  color: #6b7280;
-}
-.glword.on {
-  border-color: #1d4fb8;
-  background: #eaf1ff;
-}
-.glq:not(:empty) {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid #e5e9ef;
-}
-.glqw {
-  margin: 0 0 10px;
-}
-.glopts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.glopt {
-  padding: 12px;
-  border: 2px solid #d6dde6;
-  border-radius: 12px;
+  gap: 6px;
+  min-height: 250px;
+  padding: 20px;
+  border: 3px solid transparent;
+  border-radius: 16px;
   background: #fff;
-  color: inherit;
+  color: #1d2433;
   font: inherit;
   text-align: left;
   cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.12s,
+    border-color 0.12s;
 }
-.glopt.right {
-  border-color: #14b37d;
-  background: #e5f8f0;
+.glcard.c-duel {
+  --cc: #2f6fd6;
 }
-.glopt.wrong {
-  border-color: #e2231a;
-  background: #fdecea;
+.glcard.c-tutor {
+  --cc: #14a06f;
+}
+.glcard[aria-pressed='true'] {
+  border-color: #ffc400;
+  transform: translateY(-3px);
+}
+.glci {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border-radius: 12px;
+  background: var(--cc);
+}
+.glci svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glcard b {
+  font-size: 1.15rem;
+}
+.glcd {
+  color: #4b5563;
+  line-height: 1.35;
+}
+.glcs {
+  margin-top: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cc) 14%, #fff);
+  color: var(--cc);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.glhint {
+  margin: 16px 0 0;
+  color: #d9e2f2;
+}
+.gllink {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffc400;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.glgo {
+  margin-top: auto;
+  background: #0b1830;
+  color: #fff;
+}
+.glgo .launch {
+  width: auto;
+  min-width: 240px;
+  margin: 0 0 0 auto;
+}
+.glgo .pinfo b {
+  display: block;
+  font-size: 1.05rem;
+}
+.glgo .pinfo span {
+  color: #c7d2e6;
+}
+.glmini {
+  width: 58px;
+}
+.launch:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* a round */
+.glround {
+  display: flex;
+  flex-direction: column;
+}
+.glrh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+  color: #c7d2e6;
+  font-weight: 600;
+}
+.gldots {
+  display: flex;
+  gap: 5px;
+}
+.gldots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.gldots i.d {
+  background: #c7d2e6;
+}
+.gldots i.on {
+  background: #ffc400;
+}
+.glsc {
+  margin-left: auto;
+  color: #fff;
+}
+.glword {
+  margin: 12px 0 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.glround .opts.tiles .t4 {
+  --tc: #6b3fa0;
+}
+.glround .opts.tiles.five .tile:last-child {
+  grid-column: 1 / -1;
+}
+.glround .tile .kb {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+}
+/* the answer's own space is reserved, so the tiles never move when it appears */
+.glfb {
+  min-height: 180px;
+}
+.glres {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.glres.y {
+  color: #6be0a8;
+}
+.glres.n {
+  color: #ffb4a8;
+}
+.glres.n b {
+  color: #fff;
+}
+.glgull {
+  margin: 4px 0 0;
+  color: #c7d2e6;
+}
+.glex {
+  margin: 8px 0 0;
+  font-style: italic;
+  color: #e6ecf7;
+}
+.glnt {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #aebbd3;
+}
+.glnext {
+  width: auto;
+  min-width: 220px;
+}
+
+/* the end screen */
+.glend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 300px;
+  text-align: center;
+}
+.glbig {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+}
+.glchips {
+  min-height: 1.5em;
+  margin: 0;
+  color: #ffc400;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.glendb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.glendb .launch {
+  width: auto;
+  min-width: 200px;
+  margin: 0;
+}
+.glexit {
+  min-height: 60px;
+  min-width: 160px;
+  padding: 0 20px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
 }
 @media (hover: hover) and (pointer: fine) {
-  .glword:hover,
-  .glopt:not(:disabled):hover {
-    border-color: #1d4fb8;
+  .glcard:hover {
+    transform: translateY(-3px);
+  }
+  .glexit:hover {
+    border-color: #fff;
   }
 }
+
+/* phones */
 @media (max-width: 760px) {
-  .glwrap {
-    grid-template-columns: 1fr;
-  }
   .glscene {
-    min-height: 260px;
+    height: 260px;
   }
-  .glbird .gullsvg {
-    width: min(100%, 300px);
-    margin-top: 80px;
+  .glpanel {
+    min-height: 810px;
   }
-  .glopts {
+  .glbird {
+    width: 42%;
+    left: 1%;
+  }
+  .glbub {
+    left: 40%;
+    right: 10px;
+    top: 10px;
+    height: 128px;
+    padding: 9px 12px;
+  }
+  .glsay {
+    font-size: 0.86rem;
+    -webkit-line-clamp: 6;
+  }
+  .gllevel {
+    display: none;
+  }
+  .glloot {
+    left: 34%;
+    right: 6px;
+    gap: 5px;
+  }
+  .gltag {
+    font-size: 0.74rem;
+    padding: 3px 7px 3px 15px;
+  }
+  .gltag::before {
+    left: 6px;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+  }
+  .glcards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .glcard {
+    min-height: 0;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    column-gap: 12px;
+  }
+  .glci {
+    grid-row: span 3;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+  }
+  .glcs {
+    justify-self: start;
+  }
+  .glgo .launch {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .glround .opts.tiles {
     grid-template-columns: 1fr;
   }
 }

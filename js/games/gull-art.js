@@ -75,7 +75,7 @@ function gullSVG(o) {
   else {
     var er = m === 'shock' ? 7 : 5.5;
     g +=
-      '<circle cx="168" cy="64" r="' +
+      '<g class="geye"><circle cx="168" cy="64" r="' +
       er +
       '" fill="' +
       C.eye +
@@ -83,7 +83,7 @@ function gullSVG(o) {
       C.ring +
       '" stroke-width="1.6"/><circle cx="169.5" cy="64" r="' +
       (m === 'shock' ? 1.8 : 2.4) +
-      '" fill="#111"/>';
+      '" fill="#111"/></g>';
     if (m === 'tired') g += '<path d="M158 57 Q166 54 176 58 L176 66 Q166 63 158 67Z" fill="' + C.b + '"/>';
     else if (m === 'smug')
       g += '<path d="M158 57 Q166 54 176 58 L176 62 Q166 60 158 63Z" fill="' + C.b + '"/>';
@@ -146,4 +146,55 @@ function gullSVG(o) {
     g +
     '</g></svg>'
   );
+}
+
+// the gull's home: a Gothenburg harbour, 1000 × 300, the pier's top at y 236. The sky follows the time of day.
+function gullHarbour() {
+  const h = new Date().getHours(),
+    night = h < 6 || h >= 21,
+    eve = !night && h >= 17;
+  const sky = night ? ['#16213f', '#33467a'] : eve ? ['#f08a5d', '#fcd38b'] : ['#5fb8ea', '#cdeefb'];
+  const far = night ? '#2a3a63' : eve ? '#b5768a' : '#8fb2c9',
+    near = night ? '#22305a' : eve ? '#94607a' : '#6f97b3';
+  let s = `<svg class="glharb" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="glsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="glsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? '#1f3d66' : '#2f78a8'}"/><stop offset="1" stop-color="${night ? '#122640' : '#1b4f78'}"/></linearGradient></defs><rect width="1000" height="300" fill="url(#glsky)"/>`;
+  s += night
+    ? '<circle cx="840" cy="62" r="22" fill="#f4f1d0"/><circle cx="850" cy="56" r="20" fill="#16213f"/>' +
+      [
+        [120, 40],
+        [260, 70],
+        [420, 30],
+        [560, 64],
+        [700, 26],
+        [930, 90],
+        [330, 110]
+      ]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".8"/>`)
+        .join('')
+    : `<circle cx="${eve ? 780 : 840}" cy="${eve ? 120 : 64}" r="${eve ? 34 : 28}" fill="${eve ? '#ffcf6b' : '#fff3b0'}"/>`;
+  if (!night)
+    s +=
+      '<g class="glclouds" fill="#fff" opacity=".9"><ellipse cx="150" cy="70" rx="58" ry="16"/><ellipse cx="185" cy="58" rx="34" ry="18"/><ellipse cx="560" cy="48" rx="46" ry="12"/><ellipse cx="588" cy="40" rx="26" ry="13"/></g>';
+  s += `<g class="glbirds" fill="none" stroke="${night ? '#c8d3f0' : '#3b4a5a'}" stroke-width="2.2" stroke-linecap="round"><path d="M300 92 q7 -7 14 0 q7 -7 14 0"/><path d="M352 112 q5 -5 10 0 q5 -5 10 0"/></g>`;
+  // the far shore with the red Eriksberg crane; the near shore with houses, Masthuggskyrkan and Läppstiftet
+  s += `<path d="M0 196 L0 176 L80 172 L160 178 L240 170 L330 176 L420 168 L520 174 L600 170 L700 176 L820 170 L920 176 L1000 172 L1000 196Z" fill="${far}"/>`;
+  s +=
+    '<g fill="#d8453b"><rect x="610" y="96" width="7" height="78"/><rect x="664" y="96" width="7" height="78"/><rect x="596" y="90" width="110" height="10"/><rect x="694" y="78" width="12" height="16"/></g><path d="M617 100 L652 132" stroke="#d8453b" stroke-width="4"/>';
+  s += `<g fill="${near}"><rect x="30" y="150" width="46" height="46"/><rect x="82" y="136" width="34" height="60"/><rect x="122" y="156" width="52" height="40"/><path d="M190 196 L190 148 L208 132 L226 148 L226 196Z"/><rect x="202" y="96" width="12" height="40"/><path d="M200 98 L208 70 L216 98Z"/><rect x="236" y="160" width="60" height="36"/><rect x="790" y="150" width="62" height="46"/><rect x="926" y="140" width="40" height="56"/><rect x="740" y="164" width="44" height="32"/></g>`;
+  s +=
+    '<rect x="880" y="84" width="34" height="112" fill="#f4f1ea"/><rect x="880" y="84" width="34" height="34" fill="#d8453b"/><rect x="890" y="70" width="14" height="16" fill="#d8453b"/>';
+  // the river, with a ferry (Älvsnabben) crossing slowly
+  s += '<rect y="192" width="1000" height="108" fill="url(#glsea)"/>';
+  s +=
+    '<g class="glferry"><path d="M0 206 h84 l-10 14 h-66z" fill="#f4f1ea"/><rect x="18" y="192" width="44" height="14" rx="2" fill="#f4f1ea"/><rect x="24" y="196" width="32" height="5" fill="#2b5a87"/><rect x="0" y="212" width="84" height="3" fill="#d8453b"/></g>';
+  s +=
+    '<g class="glwaves" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M40 270 q12 -6 24 0 M180 284 q12 -6 24 0 M420 274 q12 -6 24 0 M610 290 q12 -6 24 0 M820 278 q12 -6 24 0 M930 292 q12 -6 24 0"/></g>';
+  // the pier: planks, posts and a rope
+  s +=
+    '<rect x="0" y="236" width="1000" height="16" fill="#9a6a43"/><rect x="0" y="252" width="1000" height="6" fill="#6e4a2e"/>';
+  for (let i = 0; i < 20; i++) s += `<path d="M${i * 52 + 26} 236 v16" stroke="#7b5233" stroke-width="2"/>`;
+  for (let i = 0; i < 6; i++)
+    s += `<rect x="${i * 190 + 40}" y="252" width="16" height="48" fill="#6e4a2e"/><rect x="${i * 190 + 36}" y="226" width="24" height="12" rx="3" fill="#8a5d3b"/>`;
+  s +=
+    '<path d="M48 232 q95 26 190 0 q95 26 190 0 q95 26 190 0 q95 26 190 0 q95 26 190 0" fill="none" stroke="#e8d3a2" stroke-width="3"/>';
+  return s + '</svg>';
 }
