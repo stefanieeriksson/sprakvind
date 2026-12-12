@@ -6260,19 +6260,19 @@
     "le marteau",
     "le tournevis",
     "la clé à molette",
+    "la perceuse",
     "la scie",
-    "la hache",
-    "la vis",
-    "le crochet",
-    "la chaîne",
-    "l’aimant",
-    "le cadenas",
+    "le mètre ruban",
+    "le pinceau",
     "l’échelle",
     "la boîte à outils",
     "la ventouse",
+    "la vis",
+    "le crochet",
+    "le cadenas",
+    "l’aimant",
     "la tapette à souris",
-    "l’extincteur",
-    "le pinceau"
+    "l’extincteur"
    ],
    "fix": {
     "rooms": [
@@ -6304,7 +6304,10 @@
      "la baignoire",
      "le canapé",
      "le cadre",
-     "la clôture"
+     "la clôture",
+     "la machine à laver",
+     "le four",
+     "le radiateur"
     ],
     "when": [
      {
@@ -6389,7 +6392,26 @@
      "le balcon": "@balcony",
      "la cave": "@basement",
      "le grenier": "@attic",
-     "le bureau": "@office"
+     "le bureau": "@office",
+     "le marteau": "@hammer",
+     "le tournevis": "@screwdriver",
+     "la clé à molette": "@spanner",
+     "la perceuse": "@drill",
+     "la scie": "@saw",
+     "le mètre ruban": "@tape",
+     "le pinceau": "@brush",
+     "l’échelle": "@ladder",
+     "la boîte à outils": "@toolbox",
+     "la ventouse": "@plunger",
+     "la vis": "@screw",
+     "le crochet": "@hook",
+     "le cadenas": "@padlock",
+     "l’aimant": "@magnet",
+     "la tapette à souris": "@mousetrap",
+     "l’extincteur": "@ext",
+     "la machine à laver": "@washer",
+     "le four": "@oven",
+     "le radiateur": "@radiator"
     }
    },
    "orders": [
@@ -6519,10 +6541,7 @@
      "items": [
       {
        "w": "le cadenas",
-       "q": 1,
-       "alt": [
-        "la chaîne"
-       ]
+       "q": 1
       }
      ],
      "room": "le jardin",
@@ -6585,10 +6604,7 @@
      "items": [
       {
        "w": "la scie",
-       "q": 1,
-       "alt": [
-        "la hache"
-       ]
+       "q": 1
       }
      ],
      "room": "le jardin",
@@ -6680,15 +6696,12 @@
      "thing": "la baignoire"
     },
     {
-     "t": "Le chien ouvre la porte du jardin et s’enfuit. Vous pouvez y mettre une chaîne ?",
-     "en": "The dog opens the garden door and runs away. Can you put a chain on it?",
+     "t": "Le chien ouvre la porte du jardin et s’enfuit. Vous pouvez y mettre un cadenas ?",
+     "en": "The dog opens the garden door and runs away. Can you put a padlock on it?",
      "items": [
       {
-       "w": "la chaîne",
-       "q": 1,
-       "alt": [
-        "le cadenas"
-       ]
+       "w": "le cadenas",
+       "q": 1
       }
      ],
      "room": "le jardin",
@@ -6848,10 +6861,7 @@
      "items": [
       {
        "w": "la scie",
-       "q": 1,
-       "alt": [
-        "la hache"
-       ]
+       "q": 1
       }
      ],
      "room": "la chambre",
@@ -6917,10 +6927,7 @@
      "items": [
       {
        "w": "le cadenas",
-       "q": 1,
-       "alt": [
-        "la chaîne"
-       ]
+       "q": 1
       }
      ],
      "room": "le jardin",
@@ -6975,10 +6982,7 @@
      "items": [
       {
        "w": "le cadenas",
-       "q": 1,
-       "alt": [
-        "la chaîne"
-       ]
+       "q": 1
       }
      ],
      "room": "le garage",
@@ -7109,10 +7113,7 @@
      "items": [
       {
        "w": "la scie",
-       "q": 1,
-       "alt": [
-        "la hache"
-       ]
+       "q": 1
       }
      ],
      "room": "le balcon",
@@ -7178,10 +7179,7 @@
      "items": [
       {
        "w": "le cadenas",
-       "q": 1,
-       "alt": [
-        "la chaîne"
-       ]
+       "q": 1
       }
      ],
      "room": "la cave",
@@ -7461,6 +7459,1202 @@
      ],
      "room": "le bureau",
      "thing": "la porte"
+    },
+    {
+     "t": "Je veux un nouveau four dans la cuisine, mais l’ancien est encore branché. Il faut dévisser le tuyau à l’arrière.",
+     "en": "I want a new oven in the kitchen, but the old one is still connected. The pipe at the back has to be undone.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le four"
+    },
+    {
+     "t": "Le four de la cuisine est en feu ! J’ai oublié la pizza !",
+     "en": "The oven in the kitchen is on fire! I forgot the pizza!",
+     "items": [
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le four"
+    },
+    {
+     "t": "Le nouveau four ne rentre pas dans la cuisine. Je dois d’abord mesurer l’espace, puis il faut scier un bout de l’étagère.",
+     "en": "The new oven doesn’t fit in the kitchen. First I need to measure the gap, then a bit of the shelf has to be sawn off.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le four"
+    },
+    {
+     "t": "Une souris vit derrière le four de la cuisine. Elle sort chaque fois que je fais un gâteau.",
+     "en": "A mouse lives behind the oven in the kitchen. It comes out every time I bake.",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le four"
+    },
+    {
+     "t": "L’évier de la cuisine est bouché et le tuyau en dessous est desserré. Il faut le déboucher et resserrer le tuyau.",
+     "en": "The kitchen sink is blocked and the pipe underneath is loose. It needs unblocking, and the pipe needs tightening.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      },
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "l’évier"
+    },
+    {
+     "t": "Je veux mettre une machine à laver dans la cuisine. Je dois mesurer la place et brancher l’eau.",
+     "en": "I want to put a washing machine in the kitchen. I need to measure the space and connect the water.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "Je veux une petite étagère près de la fenêtre de la cuisine. Je dois percer des trous et la visser.",
+     "en": "I want a little shelf by the kitchen window. I need to drill holes and screw it on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Je veux sortir la vieille machine à laver de la salle de bains. Il faut d’abord débrancher le tuyau d’eau.",
+     "en": "I want to take the old washing machine out of the bathroom. The water pipe has to be disconnected first.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "L’eau de la machine à laver de la salle de bains ne s’écoule pas. Quelque chose bouche le tuyau.",
+     "en": "The water in the washing machine in the bathroom won’t drain. Something is stuck in the pipe.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "Je veux une machine à laver plus grande dans la salle de bains. Est-ce qu’elle rentrera ? Je dois savoir combien de place il y a.",
+     "en": "I want a bigger washing machine in the bathroom. Will it fit? I need to know how much space there is.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "Je veux de nouvelles toilettes dans la salle de bains. Il faut d’abord détacher les anciennes du tuyau d’eau.",
+     "en": "I want a new toilet in the bathroom. The old one has to be undone from the water pipe first.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "les toilettes"
+    },
+    {
+     "t": "L’évier de la cuisine s’est détaché du mur. Il faut percer de nouveaux trous et le revisser.",
+     "en": "The sink in the kitchen has come away from the wall. New holes have to be drilled, and it has to be screwed back on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "l’évier"
+    },
+    {
+     "t": "Je veux accrocher un rideau de douche dans la salle de bains. Il me faut des trous dans le mur et deux crochets.",
+     "en": "I want to hang a shower curtain in the bathroom. I need holes in the wall and two hooks.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la douche"
+    },
+    {
+     "t": "Les toilettes de la salle de bains font un bruit bizarre toute la nuit. Je n’ai aucune idée de ce qui ne va pas.",
+     "en": "The toilet in the bathroom makes a strange noise all night. I have no idea what’s wrong.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "les toilettes"
+    },
+    {
+     "t": "Le panneau de la baignoire de la salle de bains s’est détaché. Il faut des vis neuves, bien serrées.",
+     "en": "The side panel of the bath in the bathroom has come off. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la baignoire"
+    },
+    {
+     "t": "Le robinet de la salle de bains bouge. Il manque une vis, et il faut resserrer les autres.",
+     "en": "The tap in the bathroom wobbles. A screw is missing, and the others need tightening.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "le robinet"
+    },
+    {
+     "t": "Je veux peindre le radiateur de la chambre en blanc. Il a un peu jauni.",
+     "en": "I want to paint the radiator in the bedroom white. It has gone a bit yellow.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "La nuit, quelque chose gratte derrière le radiateur de la chambre. Je crois que c’est une souris.",
+     "en": "Something scratches behind the radiator in the bedroom at night. I think it’s a mouse.",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "Le lit de la chambre est trop haut. Je dois mesurer les pieds et les scier plus courts.",
+     "en": "The bed in the bedroom is too high. I need to measure the legs and saw them shorter.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le lit"
+    },
+    {
+     "t": "Je veux une nouvelle lampe au plafond de la chambre. Le plafond est haut, et l’ancienne lampe est vissée.",
+     "en": "I want a new lamp on the bedroom ceiling. The ceiling is high, and the old lamp is screwed on.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux accrocher des rideaux à la fenêtre de la chambre. Il me faut des trous dans le mur et des crochets.",
+     "en": "I want to hang curtains at the bedroom window. I need holes in the wall and hooks.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "La télévision de la chambre ne marche plus. Je ne sais pas du tout pourquoi.",
+     "en": "The TV in the bedroom has stopped working. I have no idea why.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la télévision"
+    },
+    {
+     "t": "Je veux enlever la vieille prise du mur de la chambre. Elle tient avec deux vis.",
+     "en": "I want to take the old socket off the wall in the bedroom. It’s held on with two screws.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la prise"
+    },
+    {
+     "t": "Je veux trois tableaux bien alignés dans la chambre. Je dois d’abord mesurer, puis planter les clous.",
+     "en": "I want three pictures in a straight line in the bedroom. I have to measure first and then knock in the nails.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "le marteau",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Je veux mettre la télévision au mur dans le salon. Il faut percer et la visser.",
+     "en": "I want the TV on the wall in the living room. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la télévision"
+    },
+    {
+     "t": "Je veux acheter un cache pour le radiateur du salon. Je dois savoir quelle largeur il fait.",
+     "en": "I want to buy a cover for the radiator in the living room. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "J’ai fait tomber une boîte entière d’épingles derrière le canapé du salon. Quelque chose qui attire le métal irait plus vite.",
+     "en": "I’ve dropped a whole box of pins behind the sofa in the living room. Something that picks up metal would be quicker.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "le canapé"
+    },
+    {
+     "t": "Je veux peindre le cadre de la grande fenêtre du salon. Le haut est difficile à atteindre.",
+     "en": "I want to paint the big window frame in the living room. The top is very high up.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "De la fumée sort de la lampe du plafond du salon ! Elle est trop haute pour l’atteindre !",
+     "en": "Smoke is coming from the lamp on the ceiling in the living room! It’s too high to reach!",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux accrocher un tableau très lourd dans le salon. Il faut un crochet solide dans un trou percé.",
+     "en": "I want to hang a very heavy picture in the living room. It needs a strong hook in a drilled hole.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Je veux un nouveau canapé pour le salon. D’abord, je dois savoir quelle longueur fait l’ancien.",
+     "en": "I want a new sofa for the living room. First I need to know how long the old one is.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "le canapé"
+    },
+    {
+     "t": "Je veux une nouvelle prise à côté du canapé du salon. Il faut percer un trou et visser la prise.",
+     "en": "I want a new socket next to the sofa in the living room. A hole has to be drilled and the socket screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la prise"
+    },
+    {
+     "t": "Je veux que la clôture du jardin soit plus basse. Je dois la mesurer et en scier un morceau.",
+     "en": "I want the fence in the garden to be lower. I need to measure it and saw a piece off.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "L’arbre près de la clôture du jardin est trop grand. Quelqu’un doit monter et scier le haut.",
+     "en": "The tree by the fence in the garden is too tall. Someone has to climb up and saw off the top.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "Je veux un cadenas sur la porte du jardin. Il faut d’abord percer des trous pour le fixer.",
+     "en": "I want a padlock on the garden door. Holes have to be drilled for it first.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le cadenas",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je veux transformer la vieille table du jardin en banc. Il faut scier les pieds et clouer une planche.",
+     "en": "I want to turn the old table in the garden into a bench. The legs have to be sawn off and a board nailed on.",
+     "items": [
+      {
+       "w": "la scie",
+       "q": 1
+      },
+      {
+       "w": "le marteau",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux un robinet dehors, dans le jardin. Il faut le raccorder au tuyau d’eau.",
+     "en": "I want a tap outside in the garden. It has to be connected to the water pipe.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "le robinet"
+    },
+    {
+     "t": "Une chaise du jardin est tombée en morceaux. Il faut des vis neuves, bien serrées.",
+     "en": "A chair in the garden has fallen apart. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux accrocher une lampe au mur de la maison, dans le jardin. Il me faut un trou dans le mur et un crochet.",
+     "en": "I want to hang a lamp on the house wall in the garden. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la lampe"
+    },
+    {
+     "t": "La clôture du jardin est cassée et moche. D’abord, il faut clouer les planches, puis lui donner une nouvelle couleur.",
+     "en": "The fence in the garden is broken and ugly. First the boards need nailing, then a new colour.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      },
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "Je veux mettre la machine à laver dans le garage. Il faut brancher l’eau.",
+     "en": "I want to put the washing machine in the garage. The water has to be connected.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "La porte du garage frotte par terre. Je dois mesurer de combien, puis il faut scier un peu le bas.",
+     "en": "The garage door scrapes on the floor. I have to measure how much, then a bit has to be sawn off the bottom.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la porte"
+    },
+    {
+     "t": "Des étincelles et de la fumée sortent de la prise du garage !",
+     "en": "Sparks and smoke are coming out of the socket in the garage!",
+     "items": [
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la prise"
+    },
+    {
+     "t": "La fenêtre du garage est cassée. Je veux la boucher avec une planche. Quelques clous suffiront.",
+     "en": "The window in the garage is broken. I want to cover it with a board. A few nails will hold it.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Je veux un petit radiateur au mur du garage. Il faut percer et le visser.",
+     "en": "I want a small radiator on the wall in the garage. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "J’ai fait tomber des clous derrière le frigo du garage. Ils sont trop petits pour les ramasser à la main.",
+     "en": "I’ve dropped some nails behind the fridge in the garage. They’re too small to pick up by hand.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "le frigo"
+    },
+    {
+     "t": "Je veux transformer la vieille table du garage en établi. Il faut percer des trous et visser des planches.",
+     "en": "I want to turn the old table in the garage into a workbench. Holes have to be drilled and boards screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux une longue lampe au milieu du plafond du garage. Je dois mesurer où est le milieu et percer les trous.",
+     "en": "I want a long lamp in the middle of the garage ceiling. I need to measure where the middle is and drill the holes.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la perceuse",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la lampe"
+    },
+    {
+     "t": "La grande porte du garage est bloquée à mi-hauteur. Je n’arrive pas en haut, et je ne sais pas ce qui ne va pas.",
+     "en": "The big garage door is stuck halfway up. I can’t reach the top, and I don’t know what’s wrong.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1
+      },
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "le garage",
+     "thing": "la porte"
+    },
+    {
+     "t": "La table du balcon est trop grande. Je vais mesurer le balcon, puis il faudra scier la table.",
+     "en": "The table on the balcony is too big. I’ll measure the balcony, then the table has to be sawn smaller.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la table"
+    },
+    {
+     "t": "La lampe au-dessus de la porte du balcon est cassée. Elle est en hauteur et vissée.",
+     "en": "The lamp above the balcony door is broken. It’s high up, and it’s screwed on.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Nous partons en vacances. Je veux fermer la porte du balcon de l’extérieur.",
+     "en": "We’re going on holiday. I want to lock the balcony door from the outside.",
+     "items": [
+      {
+       "w": "le cadenas",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la porte"
+    },
+    {
+     "t": "La clôture du balcon bouge. Il faut resserrer les écrous.",
+     "en": "The fence on the balcony wobbles. The nuts need tightening.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la clôture"
+    },
+    {
+     "t": "Je veux peindre la clôture du balcon en vert, comme un petit jardin.",
+     "en": "I want to paint the fence on the balcony green, like a little garden.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la clôture"
+    },
+    {
+     "t": "La fenêtre au-dessus de la porte du balcon est restée bloquée ouverte, et elle est très haute.",
+     "en": "The window above the balcony door is stuck open, and it’s very high up.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Un pied de la table du balcon s’est détaché. Il faut des vis neuves, bien serrées.",
+     "en": "A leg has come off the table on the balcony. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux accrocher une lanterne au mur du balcon. Il me faut un trou dans le mur et un crochet.",
+     "en": "I want to hang a lantern on the balcony wall. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "le balcon",
+     "thing": "la lampe"
+    },
+    {
+     "t": "La machine à laver de la cave fuit. Le tuyau à l’arrière est desserré.",
+     "en": "The washing machine in the basement is leaking. The hose at the back is loose.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "La machine à laver de la cave est pleine d’eau. L’évacuation est bouchée et le tuyau est desserré.",
+     "en": "The washing machine in the basement is full of water. The drain is blocked and the hose is loose.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      },
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "Le radiateur de la cave fuit par en bas. Un écrou s’est desserré.",
+     "en": "The radiator in the basement is leaking at the bottom. A nut has come loose.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "Il y a une vieille douche à la cave. L’eau ne s’écoule pas, et le pommeau est desserré.",
+     "en": "There’s an old shower in the basement. The water won’t drain, and the shower head is loose.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      },
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la douche"
+    },
+    {
+     "t": "La prise de la cave fume ! Ça sent le plastique brûlé !",
+     "en": "The socket in the basement is smoking! I can smell burning plastic!",
+     "items": [
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la prise"
+    },
+    {
+     "t": "Je veux une table de ping-pong à la cave. Est-ce qu’il y a assez de place ? Je dois mesurer.",
+     "en": "I want a table tennis table in the basement. Is there enough room? I need to measure.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux un frigo plus grand à la cave. Je dois savoir combien de place il y a.",
+     "en": "I want a bigger fridge in the basement. I need to know how much space there is.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "le frigo"
+    },
+    {
+     "t": "Il y a un nid de souris derrière la machine à laver de la cave !",
+     "en": "There’s a mouse nest behind the washing machine in the basement!",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "la machine à laver"
+    },
+    {
+     "t": "Je veux accrocher un vieux tableau de famille à la cave. Un clou dans le mur, et le tableau pend à un crochet.",
+     "en": "I want to hang an old family picture in the basement. A nail goes in the wall, and the picture hangs on a hook.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "la cave",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Je veux peindre le vieux radiateur du grenier en bleu.",
+     "en": "I want to paint the old radiator in the attic blue.",
+     "items": [
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "La fenêtre de toit du grenier ne ferme pas. Elle est en hauteur, et la poignée est desserrée.",
+     "en": "The roof window in the attic won’t close. It’s high up, and the handle is loose.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Je veux suspendre une lampe à la grosse poutre du grenier. Elle est très haute.",
+     "en": "I want to hang a lamp from the big beam in the attic. It’s very high up.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux monter le nouveau lit au grenier. Il est arrivé dans un grand carton, et je n’ai pas d’outils.",
+     "en": "I want to put together the new bed in the attic. It came in a big box, and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le lit"
+    },
+    {
+     "t": "J’accrochais un tableau au grenier et j’ai fait tomber tous les clous par terre. Quelque chose qui attire le métal m’aiderait.",
+     "en": "I was hanging a picture in the attic and dropped all the nails on the floor. Something that picks up metal would help.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Il y a une vieille baignoire au grenier qu’on veut enlever. Elle est encore raccordée à l’eau, et je ne sais pas comment la démonter.",
+     "en": "There’s an old bath in the attic that we want to take out. It’s still connected to the water, and I don’t know how it comes apart.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      },
+      {
+       "w": "la boîte à outils",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la baignoire"
+    },
+    {
+     "t": "Une souris vit en haut, près de la fenêtre du grenier. Il faut mettre un piège là-haut, et c’est très haut.",
+     "en": "A mouse lives up by the window in the attic. A trap has to go up there, and it’s very high.",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      },
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "La vieille chaise à bascule du grenier est cassée et moche. Il faut la clouer et lui donner une nouvelle couleur.",
+     "en": "The old rocking chair in the attic is broken and ugly. It needs nailing together and a new colour.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      },
+      {
+       "w": "le pinceau",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux fermer la porte du grenier à clé. Mes enfants montent et jouent avec tout.",
+     "en": "I want to lock the attic door. My children go up there and play with everything.",
+     "items": [
+      {
+       "w": "le cadenas",
+       "q": 1
+      }
+     ],
+     "room": "le grenier",
+     "thing": "la porte"
+    },
+    {
+     "t": "Le radiateur du bureau gargouille. Il y a de l’air dedans, et il faut ouvrir une petite vis sur le côté.",
+     "en": "The radiator in the office gurgles. There’s air in it, and a little screw on the side has to be opened.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "le radiateur"
+    },
+    {
+     "t": "Je veux accrocher un grand tableau dans le bureau, pile au milieu. Je mesure d’abord, puis je perce.",
+     "en": "I want to hang a big picture in the office, exactly in the middle. I’ll measure first, then drill.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la perceuse",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Je veux une étagère sous la table du bureau. Il faut percer et la visser.",
+     "en": "I want a shelf under the table in the office. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la table"
+    },
+    {
+     "t": "Je veux suspendre une lampe au-dessus de la table du bureau. Il me faut un trou dans le plafond et un crochet.",
+     "en": "I want to hang a lamp over the table in the office. I need a hole in the ceiling and a hook.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux une nouvelle prise sous la table du bureau. Je dois mesurer où elle va et percer un trou.",
+     "en": "I want a new socket under the table in the office. I need to measure where it goes and drill a hole.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la perceuse",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la prise"
+    },
+    {
+     "t": "J’ai fait tomber tous mes trombones sous la chaise du bureau. Quelque chose qui attire le métal serait parfait.",
+     "en": "I’ve dropped all my paper clips under the chair in the office. Something that picks up metal would be perfect.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la chaise"
+    },
+    {
+     "t": "Je veux un nouveau store pour la fenêtre du bureau. Je dois savoir quelle largeur elle fait.",
+     "en": "I want new blinds for the office window. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "La nouvelle porte du bureau est trop haute. Je dois la mesurer et en scier un peu.",
+     "en": "The new office door is too tall. I need to measure it and saw a bit off.",
+     "items": [
+      {
+       "w": "le mètre ruban",
+       "q": 1
+      },
+      {
+       "w": "la scie",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je veux une télévision au mur du bureau pour les réunions. Il faut percer et la visser.",
+     "en": "I want a TV on the wall in the office for meetings. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "la perceuse",
+       "q": 1
+      },
+      {
+       "w": "la vis",
+       "q": 1
+      }
+     ],
+     "room": "le bureau",
+     "thing": "la télévision"
     }
    ]
   },

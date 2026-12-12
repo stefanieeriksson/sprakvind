@@ -155,7 +155,9 @@ const shopItems = (id, tg) => {
   const sh = SHOPS.find(s => s.id === id);
   if (sh && sh.kind !== 'items') return [];
   if (sh && sh.resto) return restoCards(sh); // the restaurant's menu (games/market-resto.js)
-  if (sh && sh.shelf) return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && c.e));
+  // (the fix-it service's tools are drawn: fix.e gives a picture to words with no emoji, like the drill)
+  if (sh && sh.shelf)
+    return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && (c.e || (sh.fix && (sh.fix.e || {})[c.es]))));
   if (sh && sh.groups) {
     const half = sh.groups.includes(tg) ? tg : null;
     return C.filter(c => c.s && sh.groups.includes(c.o) && (!half || c.o === half || c.both));
@@ -207,8 +209,7 @@ const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && s
    - ciudad:  by type: reading (books, papers, maps) → writing and cutting → carrying and filing
    - muebles: by room: living room → bedroom
    - oficina: writing → paper → tools → tech
-   - fix:     the fix-it service's 16 tools, 4 × 4: hitting and cutting → fixing → reaching and carrying → the rest
-              (the paintbrush took the brick's place in Dec 2026, for painting jobs)
+   - fix:     not here: the fix-it service's shelf keeps its shelf list's order (tools first; shelfSort)
    Emoji not listed sort last, by emoji, so the order is always the same. New shop items: add their emoji here.
    The mixed market keeps changing its shelf per customer, sorted by source shop (MIX_ORDER), then by that shop's order. */
 const SHELF_ORDER = {
@@ -222,8 +223,7 @@ const SHELF_ORDER = {
   casa: '🍽 🥃 ☕ 🥛 🍴 🥢 🔪 🥄 🍳 🍲 🫙 🧼 🪥 🧺 🧹 🪣 🧵 🪡 🧷 ⏰ 🔦 💡 📺 ☎ 🌸 📦 🔑',
   ciudad: '📕 📓 📰 🗺 📅 🔖 ✏ 🖊 🖌 🧽 📏 ✂ 📌 🏷 📄 📁 ✉ 🎒 💻 🖼',
   muebles: '🛋 💺 🪑 📚 🖼 🕰 🏺 🪴 🕯 💡 🛏 🪞',
-  oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨',
-  fix: '🔨 🪛 🔧 🪚 🪓 🔩 🪝 ⛓ 🧲 🔒 🪜 🧰 🪠 🪤 🧯 🖌'
+  oficina: '✏ 🖊 🖍 📄 🗒 📓 ✉ 📁 📏 ✂ 🗜 📎 🧮 🔋 💻 ⌨ 🖨'
 };
 const MIX_ORDER = ['cafe', 'fruta', 'ropa', 'ani', 'wild', 'toys', 'casa', 'ciudad', 'muebles', 'oficina'];
 const emo = e => String(e || '').replace(/️/g, '');
@@ -239,6 +239,10 @@ const shelfRank = (shop, c) => {
 };
 const byEmo = (a, b) => (emo(a.e) < emo(b.e) ? -1 : emo(a.e) > emo(b.e) ? 1 : 0);
 function shelfSort(shop, cs) {
+  // the fix-it service: the order of its shelf list (tools first, then the rest; the tools have no emoji to sort by)
+  const fsh = SHOPS.find(x => x.id === shop);
+  if (fsh && fsh.fix && Array.isArray(fsh.shelf))
+    return cs.slice().sort((a, b) => fsh.shelf.indexOf(a.es) - fsh.shelf.indexOf(b.es));
   if (shop === 'mix') {
     const src = c => {
       const i = MIX_ORDER.indexOf(c.o);
@@ -534,8 +538,8 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
-    `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul></div></div>`;
+    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}"${fx ? ' aria-pressed="false"' : ''} aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : c.e}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}${fx ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();
   fbSlot(
     res(
@@ -553,6 +557,17 @@ function mktNext() {
     if (!b || !s.open) return;
     const c = cardBy(b.dataset.id),
       t = s.tray.find(x => x.c === c);
+    // the fix-it service: tap a tool to pick it, tap again to put it back (no counts); picked tools light up
+    if (s.fx) {
+      s.tray = t ? s.tray.filter(x => x !== t) : s.tray.concat([{ c, q: 1, col: null, size: null }]);
+      st.querySelectorAll('.mkshelf .mki[data-id]').forEach(x =>
+        x.setAttribute(
+          'aria-pressed',
+          s.tray.some(y => y.c.id === x.dataset.id)
+        )
+      );
+      return drawTray();
+    }
     if (t) {
       if (t.q < 6) t.q++;
     } else {
@@ -579,11 +594,12 @@ function mktNext() {
     } else return;
     drawTray();
   };
-  $('#clr').onclick = () => {
-    if (!s.open) return;
-    s.tray = [];
-    drawTray();
-  };
+  if ($('#clr'))
+    $('#clr').onclick = () => {
+      if (!s.open) return;
+      s.tray = [];
+      drawTray();
+    };
   $('#serve').onclick = () => mkServe(false);
   if (fx) fixBind(s);
   if (rs) restoBind(s);

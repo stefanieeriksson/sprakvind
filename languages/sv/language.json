@@ -7349,19 +7349,19 @@
     "en hammare",
     "en skruvmejsel",
     "en skiftnyckel",
+    "en borrmaskin",
     "en såg",
-    "en yxa",
-    "en skruv",
-    "en krok",
-    "en kedja",
-    "en magnet",
-    "ett hänglås",
+    "ett måttband",
+    "en pensel",
     "en stege",
     "en verktygslåda",
     "en vaskrensare",
+    "en skruv",
+    "en krok",
+    "ett hänglås",
+    "en magnet",
     "en musfälla",
-    "en brandsläckare",
-    "en pensel"
+    "en brandsläckare"
    ],
    "fix": {
     "rooms": [
@@ -7393,7 +7393,10 @@
      "ett badkar",
      "en soffa",
      "en tavla",
-     "ett staket"
+     "ett staket",
+     "en tvättmaskin",
+     "en ugn",
+     "ett element"
     ],
     "when": [
      {
@@ -7478,7 +7481,26 @@
      "en balkong": "@balcony",
      "en källare": "@basement",
      "ett vindsrum": "@attic",
-     "ett kontor": "@office"
+     "ett kontor": "@office",
+     "en hammare": "@hammer",
+     "en skruvmejsel": "@screwdriver",
+     "en skiftnyckel": "@spanner",
+     "en borrmaskin": "@drill",
+     "en såg": "@saw",
+     "ett måttband": "@tape",
+     "en pensel": "@brush",
+     "en stege": "@ladder",
+     "en verktygslåda": "@toolbox",
+     "en vaskrensare": "@plunger",
+     "en skruv": "@screw",
+     "en krok": "@hook",
+     "ett hänglås": "@padlock",
+     "en magnet": "@magnet",
+     "en musfälla": "@mousetrap",
+     "en brandsläckare": "@ext",
+     "en tvättmaskin": "@washer",
+     "en ugn": "@oven",
+     "ett element": "@radiator"
     }
    },
    "orders": [
@@ -7608,10 +7630,7 @@
      "items": [
       {
        "w": "ett hänglås",
-       "q": 1,
-       "alt": [
-        "en kedja"
-       ]
+       "q": 1
       }
      ],
      "room": "en trädgård",
@@ -7674,10 +7693,7 @@
      "items": [
       {
        "w": "en såg",
-       "q": 1,
-       "alt": [
-        "en yxa"
-       ]
+       "q": 1
       }
      ],
      "room": "en trädgård",
@@ -7769,15 +7785,12 @@
      "thing": "ett badkar"
     },
     {
-     "t": "Hunden öppnar dörren i trädgården och springer iväg. Kan du sätta en kedja på den?",
-     "en": "The dog opens the garden door and runs off. Can you put a chain on it?",
+     "t": "Hunden öppnar dörren i trädgården och springer iväg. Kan du sätta ett hänglås på den?",
+     "en": "The dog opens the garden door and runs off. Can you put a padlock on it?",
      "items": [
       {
-       "w": "en kedja",
-       "q": 1,
-       "alt": [
-        "ett hänglås"
-       ]
+       "w": "ett hänglås",
+       "q": 1
       }
      ],
      "room": "en trädgård",
@@ -7937,10 +7950,7 @@
      "items": [
       {
        "w": "en såg",
-       "q": 1,
-       "alt": [
-        "en yxa"
-       ]
+       "q": 1
       }
      ],
      "room": "ett sovrum",
@@ -8006,10 +8016,7 @@
      "items": [
       {
        "w": "ett hänglås",
-       "q": 1,
-       "alt": [
-        "en kedja"
-       ]
+       "q": 1
       }
      ],
      "room": "en trädgård",
@@ -8064,10 +8071,7 @@
      "items": [
       {
        "w": "ett hänglås",
-       "q": 1,
-       "alt": [
-        "en kedja"
-       ]
+       "q": 1
       }
      ],
      "room": "ett garage",
@@ -8198,10 +8202,7 @@
      "items": [
       {
        "w": "en såg",
-       "q": 1,
-       "alt": [
-        "en yxa"
-       ]
+       "q": 1
       }
      ],
      "room": "en balkong",
@@ -8267,10 +8268,7 @@
      "items": [
       {
        "w": "ett hänglås",
-       "q": 1,
-       "alt": [
-        "en kedja"
-       ]
+       "q": 1
       }
      ],
      "room": "en källare",
@@ -8550,6 +8548,1202 @@
      ],
      "room": "ett kontor",
      "thing": "en dörr"
+    },
+    {
+     "t": "Jag vill ha en ny ugn i köket, men den gamla är fortfarande inkopplad. Röret på baksidan måste lossas.",
+     "en": "I want a new oven in the kitchen, but the old one is still connected. The pipe at the back has to be undone.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en ugn"
+    },
+    {
+     "t": "Det brinner i ugnen i köket! Jag glömde pizzan!",
+     "en": "The oven in the kitchen is on fire! I forgot the pizza!",
+     "items": [
+      {
+       "w": "en brandsläckare",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en ugn"
+    },
+    {
+     "t": "Den nya ugnen får inte plats i köket. Först måste jag mäta mellanrummet, sedan måste en bit av hyllan sågas bort.",
+     "en": "The new oven doesn’t fit in the kitchen. First I need to measure the gap, then a bit of the shelf has to be sawn off.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en ugn"
+    },
+    {
+     "t": "En mus bor bakom ugnen i köket. Den kommer fram varje gång jag bakar.",
+     "en": "A mouse lives behind the oven in the kitchen. It comes out every time I bake.",
+     "items": [
+      {
+       "w": "en musfälla",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en ugn"
+    },
+    {
+     "t": "Diskhon i köket är stopp och röret under sitter löst. Den måste rensas och röret dras åt.",
+     "en": "The kitchen sink is blocked and the pipe underneath is loose. It needs unblocking, and the pipe needs tightening.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      },
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en diskho"
+    },
+    {
+     "t": "Jag vill ställa en tvättmaskin i köket. Jag måste mäta utrymmet och koppla in vattnet.",
+     "en": "I want to put a washing machine in the kitchen. I need to measure the space and connect the water.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Jag vill ha en liten hylla vid köksfönstret. Jag måste borra hål och skruva fast den.",
+     "en": "I want a little shelf by the kitchen window. I need to drill holes and screw it on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Jag vill ta ut den gamla tvättmaskinen ur badrummet. Först måste vattenröret kopplas loss.",
+     "en": "I want to take the old washing machine out of the bathroom. The water pipe has to be disconnected first.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Vattnet i tvättmaskinen i badrummet rinner inte ut. Något har fastnat i röret.",
+     "en": "The water in the washing machine in the bathroom won’t drain. Something is stuck in the pipe.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Jag vill ha en större tvättmaskin i badrummet. Får den plats? Jag måste veta hur mycket utrymme det finns.",
+     "en": "I want a bigger washing machine in the bathroom. Will it fit? I need to know how much space there is.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Jag vill ha en ny toalett i badrummet. Den gamla måste först lossas från vattenröret.",
+     "en": "I want a new toilet in the bathroom. The old one has to be undone from the water pipe first.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en toalett"
+    },
+    {
+     "t": "Diskhon i köket har lossnat från väggen. Nya hål måste borras och den måste skruvas fast igen.",
+     "en": "The sink in the kitchen has come away from the wall. New holes have to be drilled, and it has to be screwed back on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett kök",
+     "thing": "en diskho"
+    },
+    {
+     "t": "Jag vill hänga upp ett duschdraperi i badrummet. Jag behöver hål i väggen och två krokar.",
+     "en": "I want to hang a shower curtain in the bathroom. I need holes in the wall and two hooks.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en dusch"
+    },
+    {
+     "t": "Toaletten i badrummet låter konstigt hela natten. Jag har ingen aning om vad som är fel.",
+     "en": "The toilet in the bathroom makes a strange noise all night. I have no idea what’s wrong.",
+     "items": [
+      {
+       "w": "en verktygslåda",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en toalett"
+    },
+    {
+     "t": "Panelen på badkaret i badrummet har lossnat. Den behöver nya skruvar som skruvas i ordentligt.",
+     "en": "The side panel of the bath in the bathroom has come off. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "ett badkar"
+    },
+    {
+     "t": "Kranen i badrummet vickar. En skruv saknas, och de andra måste dras åt.",
+     "en": "The tap in the bathroom wobbles. A screw is missing, and the others need tightening.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett badrum",
+     "thing": "en kran"
+    },
+    {
+     "t": "Jag vill måla elementet i sovrummet vitt. Det har blivit lite gult.",
+     "en": "I want to paint the radiator in the bedroom white. It has gone a bit yellow.",
+     "items": [
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett element"
+    },
+    {
+     "t": "På nätterna skrapar det bakom elementet i sovrummet. Jag tror att det är en mus.",
+     "en": "Something scratches behind the radiator in the bedroom at night. I think it’s a mouse.",
+     "items": [
+      {
+       "w": "en musfälla",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett element"
+    },
+    {
+     "t": "Sängen i sovrummet är för hög. Jag måste mäta benen och såga av dem.",
+     "en": "The bed in the bedroom is too high. I need to measure the legs and saw them shorter.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en säng"
+    },
+    {
+     "t": "Jag vill ha en ny lampa i taket i sovrummet. Taket är högt, och den gamla lampan är fastskruvad.",
+     "en": "I want a new lamp on the bedroom ceiling. The ceiling is high, and the old lamp is screwed on.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Jag vill hänga upp gardiner vid fönstret i sovrummet. Jag behöver hål i väggen och krokar.",
+     "en": "I want to hang curtains at the bedroom window. I need holes in the wall and hooks.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Tv:n i sovrummet har slutat fungera. Jag har ingen aning om varför.",
+     "en": "The TV in the bedroom has stopped working. I have no idea why.",
+     "items": [
+      {
+       "w": "en verktygslåda",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en tv"
+    },
+    {
+     "t": "Jag vill ta bort det gamla eluttaget från väggen i sovrummet. Det sitter fast med två skruvar.",
+     "en": "I want to take the old socket off the wall in the bedroom. It’s held on with two screws.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Jag vill ha tre tavlor i en rak rad i sovrummet. Jag måste mäta först och sedan slå i spikarna.",
+     "en": "I want three pictures in a straight line in the bedroom. I have to measure first and then knock in the nails.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en hammare",
+       "q": 1
+      }
+     ],
+     "room": "ett sovrum",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Jag vill ha tv:n på väggen i vardagsrummet. Det måste borras och skruvas fast.",
+     "en": "I want the TV on the wall in the living room. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en tv"
+    },
+    {
+     "t": "Jag vill köpa ett skydd till elementet i vardagsrummet. Jag måste veta hur brett det är.",
+     "en": "I want to buy a cover for the radiator in the living room. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "ett element"
+    },
+    {
+     "t": "Jag har tappat en hel ask knappnålar bakom soffan i vardagsrummet. Något som drar till sig metall vore snabbare.",
+     "en": "I’ve dropped a whole box of pins behind the sofa in the living room. Something that picks up metal would be quicker.",
+     "items": [
+      {
+       "w": "en magnet",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en soffa"
+    },
+    {
+     "t": "Jag vill måla karmen på det stora fönstret i vardagsrummet. Överkanten sitter väldigt högt.",
+     "en": "I want to paint the big window frame in the living room. The top is very high up.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Det kommer rök från taklampan i vardagsrummet! Den sitter för högt för att nå!",
+     "en": "Smoke is coming from the lamp on the ceiling in the living room! It’s too high to reach!",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en brandsläckare",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Jag vill hänga upp en väldigt tung tavla i vardagsrummet. Den behöver en stark krok i ett borrat hål.",
+     "en": "I want to hang a very heavy picture in the living room. It needs a strong hook in a drilled hole.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Jag vill ha en ny soffa till vardagsrummet. Först måste jag veta hur lång den gamla är.",
+     "en": "I want a new sofa for the living room. First I need to know how long the old one is.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "en soffa"
+    },
+    {
+     "t": "Jag vill ha ett nytt eluttag bredvid soffan i vardagsrummet. Ett hål måste borras och uttaget skruvas fast.",
+     "en": "I want a new socket next to the sofa in the living room. A hole has to be drilled and the socket screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett vardagsrum",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Jag vill att staketet i trädgården ska bli lägre. Jag måste mäta det och såga av en bit.",
+     "en": "I want the fence in the garden to be lower. I need to measure it and saw a piece off.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Trädet vid staketet i trädgården är för högt. Någon måste klättra upp och såga av toppen.",
+     "en": "The tree by the fence in the garden is too tall. Someone has to climb up and saw off the top.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Jag vill ha ett hänglås på dörren i trädgården. Först måste det borras hål för det.",
+     "en": "I want a padlock on the garden door. Holes have to be drilled for it first.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "ett hänglås",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Jag vill göra om det gamla bordet i trädgården till en bänk. Benen måste sågas av och en bräda spikas fast.",
+     "en": "I want to turn the old table in the garden into a bench. The legs have to be sawn off and a board nailed on.",
+     "items": [
+      {
+       "w": "en såg",
+       "q": 1
+      },
+      {
+       "w": "en hammare",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag vill ha en kran ute i trädgården. Den måste kopplas till vattenröret.",
+     "en": "I want a tap outside in the garden. It has to be connected to the water pipe.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en kran"
+    },
+    {
+     "t": "En stol i trädgården har gått isär. Den behöver nya skruvar som skruvas i ordentligt.",
+     "en": "A chair in the garden has fallen apart. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en stol"
+    },
+    {
+     "t": "Jag vill hänga upp en lampa på husväggen i trädgården. Jag behöver ett hål i väggen och en krok.",
+     "en": "I want to hang a lamp on the house wall in the garden. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Staketet i trädgården är trasigt och fult. Först måste brädorna spikas fast, sedan ska det få en ny färg.",
+     "en": "The fence in the garden is broken and ugly. First the boards need nailing, then a new colour.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      },
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "en trädgård",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Jag vill ställa tvättmaskinen i garaget. Vattnet måste kopplas in.",
+     "en": "I want to put the washing machine in the garage. The water has to be connected.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Garagedörren skrapar i golvet. Jag måste mäta hur mycket, sedan måste en bit sågas av längst ner.",
+     "en": "The garage door scrapes on the floor. I have to measure how much, then a bit has to be sawn off the bottom.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Det kommer gnistor och rök ur eluttaget i garaget!",
+     "en": "Sparks and smoke are coming out of the socket in the garage!",
+     "items": [
+      {
+       "w": "en brandsläckare",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Fönstret i garaget är trasigt. Jag vill täcka det med en bräda. Några spikar håller den.",
+     "en": "The window in the garage is broken. I want to cover it with a board. A few nails will hold it.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Jag vill ha ett litet element på väggen i garaget. Det måste borras och skruvas fast.",
+     "en": "I want a small radiator on the wall in the garage. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "ett element"
+    },
+    {
+     "t": "Jag har tappat några spikar bakom kylskåpet i garaget. De är för små för att plocka upp med handen.",
+     "en": "I’ve dropped some nails behind the fridge in the garage. They’re too small to pick up by hand.",
+     "items": [
+      {
+       "w": "en magnet",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "ett kylskåp"
+    },
+    {
+     "t": "Jag vill göra om det gamla bordet i garaget till en arbetsbänk. Hål måste borras och brädor skruvas fast.",
+     "en": "I want to turn the old table in the garage into a workbench. Holes have to be drilled and boards screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag vill ha en lång lampa mitt i taket i garaget. Jag måste mäta var mitten är och borra hålen.",
+     "en": "I want a long lamp in the middle of the garage ceiling. I need to measure where the middle is and drill the holes.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Den stora garagedörren har fastnat halvvägs upp. Jag når inte upp, och jag vet inte vad som är fel.",
+     "en": "The big garage door is stuck halfway up. I can’t reach the top, and I don’t know what’s wrong.",
+     "items": [
+      {
+       "w": "en verktygslåda",
+       "q": 1
+      },
+      {
+       "w": "en stege",
+       "q": 1
+      }
+     ],
+     "room": "ett garage",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Bordet på balkongen är för stort. Jag mäter balkongen, sedan måste bordet sågas mindre.",
+     "en": "The table on the balcony is too big. I’ll measure the balcony, then the table has to be sawn smaller.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Lampan ovanför balkongdörren är trasig. Den sitter högt och är fastskruvad.",
+     "en": "The lamp above the balcony door is broken. It’s high up, and it’s screwed on.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Vi ska åka på semester. Jag vill låsa balkongdörren utifrån.",
+     "en": "We’re going on holiday. I want to lock the balcony door from the outside.",
+     "items": [
+      {
+       "w": "ett hänglås",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Staketet på balkongen vickar. Muttrarna måste dras åt.",
+     "en": "The fence on the balcony wobbles. The nuts need tightening.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Jag vill måla staketet på balkongen grönt, som en liten trädgård.",
+     "en": "I want to paint the fence on the balcony green, like a little garden.",
+     "items": [
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "ett staket"
+    },
+    {
+     "t": "Fönstret ovanför balkongdörren har fastnat öppet, och det sitter väldigt högt.",
+     "en": "The window above the balcony door is stuck open, and it’s very high up.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Ett ben har lossnat från bordet på balkongen. Det behöver nya skruvar som skruvas i ordentligt.",
+     "en": "A leg has come off the table on the balcony. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag vill hänga upp en lykta på väggen på balkongen. Jag behöver ett hål i väggen och en krok.",
+     "en": "I want to hang a lantern on the balcony wall. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "en balkong",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Tvättmaskinen i källaren läcker. Slangen på baksidan sitter löst.",
+     "en": "The washing machine in the basement is leaking. The hose at the back is loose.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Tvättmaskinen i källaren är full av vatten. Avloppet är stopp och slangen sitter löst.",
+     "en": "The washing machine in the basement is full of water. The drain is blocked and the hose is loose.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      },
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Elementet i källaren läcker nedtill. En mutter har lossnat.",
+     "en": "The radiator in the basement is leaking at the bottom. A nut has come loose.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "ett element"
+    },
+    {
+     "t": "Det finns en gammal dusch i källaren. Vattnet rinner inte undan, och duschmunstycket sitter löst.",
+     "en": "There’s an old shower in the basement. The water won’t drain, and the shower head is loose.",
+     "items": [
+      {
+       "w": "en vaskrensare",
+       "q": 1
+      },
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "en dusch"
+    },
+    {
+     "t": "Eluttaget i källaren ryker! Det luktar bränd plast!",
+     "en": "The socket in the basement is smoking! I can smell burning plastic!",
+     "items": [
+      {
+       "w": "en brandsläckare",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Jag vill ha ett pingisbord i källaren. Finns det plats? Jag måste mäta.",
+     "en": "I want a table tennis table in the basement. Is there enough room? I need to measure.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag vill ha ett större kylskåp i källaren. Jag måste veta hur mycket utrymme det finns.",
+     "en": "I want a bigger fridge in the basement. I need to know how much space there is.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "ett kylskåp"
+    },
+    {
+     "t": "Det finns ett musbo bakom tvättmaskinen i källaren!",
+     "en": "There’s a mouse nest behind the washing machine in the basement!",
+     "items": [
+      {
+       "w": "en musfälla",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "en tvättmaskin"
+    },
+    {
+     "t": "Jag vill hänga upp en gammal familjetavla i källaren. En spik ska i väggen, och tavlan hänger på en krok.",
+     "en": "I want to hang an old family picture in the basement. A nail goes in the wall, and the picture hangs on a hook.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "en källare",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Jag vill måla det gamla elementet i vindsrummet blått.",
+     "en": "I want to paint the old radiator in the attic blue.",
+     "items": [
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "ett element"
+    },
+    {
+     "t": "Takfönstret i vindsrummet går inte att stänga. Det sitter högt upp, och handtaget sitter löst.",
+     "en": "The roof window in the attic won’t close. It’s high up, and the handle is loose.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Jag vill hänga en lampa i den stora bjälken i vindsrummet. Den sitter väldigt högt.",
+     "en": "I want to hang a lamp from the big beam in the attic. It’s very high up.",
+     "items": [
+      {
+       "w": "en stege",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Jag vill sätta ihop den nya sängen i vindsrummet. Den kom i en stor kartong, och jag har inga verktyg.",
+     "en": "I want to put together the new bed in the attic. It came in a big box, and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "en verktygslåda",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "en säng"
+    },
+    {
+     "t": "Jag höll på att hänga upp en tavla i vindsrummet och tappade alla spikar på golvet. Något som drar till sig metall skulle hjälpa.",
+     "en": "I was hanging a picture in the attic and dropped all the nails on the floor. Something that picks up metal would help.",
+     "items": [
+      {
+       "w": "en magnet",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Det står ett gammalt badkar i vindsrummet som vi vill ta bort. Det är fortfarande inkopplat till vattnet, och jag vet inte hur man tar isär det.",
+     "en": "There’s an old bath in the attic that we want to take out. It’s still connected to the water, and I don’t know how it comes apart.",
+     "items": [
+      {
+       "w": "en skiftnyckel",
+       "q": 1
+      },
+      {
+       "w": "en verktygslåda",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "ett badkar"
+    },
+    {
+     "t": "En mus bor uppe vid fönstret i vindsrummet. Det måste upp en fälla där, och det är väldigt högt.",
+     "en": "A mouse lives up by the window in the attic. A trap has to go up there, and it’s very high.",
+     "items": [
+      {
+       "w": "en musfälla",
+       "q": 1
+      },
+      {
+       "w": "en stege",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Den gamla gungstolen i vindsrummet är trasig och ful. Den måste spikas ihop och få en ny färg.",
+     "en": "The old rocking chair in the attic is broken and ugly. It needs nailing together and a new colour.",
+     "items": [
+      {
+       "w": "en hammare",
+       "q": 1
+      },
+      {
+       "w": "en pensel",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "en stol"
+    },
+    {
+     "t": "Jag vill låsa dörren till vindsrummet. Mina barn går upp dit och leker med allt.",
+     "en": "I want to lock the attic door. My children go up there and play with everything.",
+     "items": [
+      {
+       "w": "ett hänglås",
+       "q": 1
+      }
+     ],
+     "room": "ett vindsrum",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Elementet på kontoret bubblar. Det är luft i det, och en liten skruv på sidan måste öppnas.",
+     "en": "The radiator in the office gurgles. There’s air in it, and a little screw on the side has to be opened.",
+     "items": [
+      {
+       "w": "en skruvmejsel",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "ett element"
+    },
+    {
+     "t": "Jag vill hänga upp en stor tavla på kontoret, precis i mitten. Först mäter jag, sedan borrar jag.",
+     "en": "I want to hang a big picture in the office, exactly in the middle. I’ll measure first, then drill.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "en tavla"
+    },
+    {
+     "t": "Jag vill ha en hylla under bordet på kontoret. Den måste borras och skruvas fast.",
+     "en": "I want a shelf under the table in the office. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "ett bord"
+    },
+    {
+     "t": "Jag vill hänga en lampa över bordet på kontoret. Jag behöver ett hål i taket och en krok.",
+     "en": "I want to hang a lamp over the table in the office. I need a hole in the ceiling and a hook.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en krok",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "en lampa"
+    },
+    {
+     "t": "Jag vill ha ett nytt eluttag under bordet på kontoret. Jag måste mäta var det ska sitta och borra ett hål.",
+     "en": "I want a new socket under the table in the office. I need to measure where it goes and drill a hole.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "ett eluttag"
+    },
+    {
+     "t": "Jag har tappat alla mina gem under stolen på kontoret. Något som drar till sig metall vore perfekt.",
+     "en": "I’ve dropped all my paper clips under the chair in the office. Something that picks up metal would be perfect.",
+     "items": [
+      {
+       "w": "en magnet",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "en stol"
+    },
+    {
+     "t": "Jag vill ha en ny rullgardin till fönstret på kontoret. Jag måste veta hur brett det är.",
+     "en": "I want new blinds for the office window. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "ett fönster"
+    },
+    {
+     "t": "Den nya kontorsdörren är för hög. Jag måste mäta den och såga av en bit.",
+     "en": "The new office door is too tall. I need to measure it and saw a bit off.",
+     "items": [
+      {
+       "w": "ett måttband",
+       "q": 1
+      },
+      {
+       "w": "en såg",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "en dörr"
+    },
+    {
+     "t": "Jag vill ha en tv på väggen på kontoret till möten. Det måste borras och skruvas fast.",
+     "en": "I want a TV on the wall in the office for meetings. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "en borrmaskin",
+       "q": 1
+      },
+      {
+       "w": "en skruv",
+       "q": 1
+      }
+     ],
+     "room": "ett kontor",
+     "thing": "en tv"
     }
    ]
   },
