@@ -9,7 +9,8 @@ const ANALYTICS_HOSTS = [
   'sprakvind.app',
   'www.sprakvind.app',
   'sprakvind.tech',
-  'www.sprakvind.tech'
+  'www.sprakvind.tech',
+  'hpsv.netlify.app' // HP (products/hp.json): same GTM container, its own GA4 property (docs/analytics.md)
 ];
 const analyticsOn = () => ANALYTICS_HOSTS.includes(location.hostname);
 // Every parameter any event uses. Each push sets all of them (unused ones to undefined), because GTM keeps
