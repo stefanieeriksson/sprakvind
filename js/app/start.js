@@ -19,7 +19,7 @@ PHONE.addEventListener('change', () => {
   else tabs();
 });
 if (!S.wel) openWelcome(true);
-syncStart(); // sync across devices, when this device has a code (core/sync.js)
+setTimeout(syncStart); // sync across devices, when this device has a code (core/sync.js; after every script)
 (async () => {
   try {
     if (!window.claude || !claude.use) return;

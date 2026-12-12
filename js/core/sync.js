@@ -209,6 +209,10 @@ function syStore() {
   } catch (e) {}
 }
 const syOn = () => !!(syUrl() && SY.code);
+// analytics (core/analytics.js; docs/analytics.md): existing keys only, so GTM and GA4 need no changes
+const syTrack = (name, p) => {
+  if (typeof track === 'function') track(name, p);
+};
 // JSON with its keys in a fixed order, so the same state always gives the same text (and hash) on every device
 function syJson(v) {
   if (Array.isArray(v)) return '[' + v.map(x => (x === undefined ? 'null' : syJson(x))).join(',') + ']';
@@ -365,6 +369,7 @@ async function syncRun(why) {
         const merged = syncMerge(mine, theirs, syMoves);
         if (syHash(syJson(merged)) !== h) {
           syncApply(merged);
+          syTrack('sync_progress_loaded', { item_type: why });
           mine = syncState();
           js = syJson(mine);
           h = syHash(js);
@@ -389,6 +394,7 @@ async function syncRun(why) {
     } else if (r.status === 404) {
       syErr = tr('This sync code no longer exists, so syncing stopped on this device.');
       SY = {};
+      syTrack('sync_stopped', { exit_reason: 'code_gone' });
     } else syErr = tr('Sync failed for now; it will try again later.');
   } catch (e) {
     syErr = navigator.onLine ? tr('Sync failed for now; it will try again later.') : '';
@@ -431,6 +437,7 @@ function syncUI(mode) {
     $('#sylink').onclick = syShare;
     $('#synow').onclick = () => syncRun('now');
     $('#syoff').onclick = () => {
+      syTrack('sync_stopped', { exit_reason: 'button' });
       SY = {};
       syErr = '';
       syStore();
@@ -443,6 +450,7 @@ function syncUI(mode) {
     box.innerHTML = `<div class="xpask"><p><b>${tr('The code')} ${syPretty(syPend.code)}:</b> ${syPend.sum}.</p><p><b>${tr('This device now:')}</b> ${progSum(syncState())}.</p><p>${tr('Both are kept: for each thing, the most progress wins.')}</p><div class="xfile"><button type="button" class="xbtn" id="syyes">${tr('Merge and sync')}</button><button type="button" class="xbtn" id="syno">${tr('Cancel')}</button></div></div>${err}`;
     $('#syyes').onclick = () => {
       const c = syPend.code;
+      syTrack('sync_joined', { item_type: syPend.via });
       syPend = null;
       SY = { code: c, ver: -1 };
       syStore();
@@ -486,6 +494,7 @@ async function syCreate() {
     if (r.status !== 201 || !SY_ID_RE.test(r.body.id || '')) throw new Error('create');
     SY = { code: r.body.id, ver: 0 };
     syStore();
+    syTrack('sync_code_created');
     await syncRun('now');
   } catch (e) {
     syErr = navigator.onLine
@@ -495,7 +504,7 @@ async function syCreate() {
   syncUI();
 }
 // a typed or linked code: see what it holds, then ask before merging (unless it holds nothing yet)
-async function syJoin(raw) {
+async function syJoin(raw, via) {
   const c = syClean(raw);
   syTyped = String(raw || '');
   syErr = '';
@@ -514,10 +523,11 @@ async function syJoin(raw) {
       if (!theirs) {
         SY = { code: c, ver: r.body.version };
         syStore();
+        syTrack('sync_joined', { item_type: via || 'typed' });
         await syncRun('now');
         return syncUI();
       }
-      syPend = { code: c, sum: progSum(theirs) };
+      syPend = { code: c, sum: progSum(theirs), via: via || 'typed' };
       return syncUI();
     }
   } catch (e) {
@@ -544,6 +554,7 @@ async function syShare() {
 // Reset progress stops syncing here (otherwise the next sync would bring the progress back)
 function syncStop() {
   if (!SY.code) return false;
+  syTrack('sync_stopped', { exit_reason: 'reset' });
   SY = {};
   syErr = '';
   syStore();
@@ -568,7 +579,7 @@ function syncStart() {
         try {
           openSettings('sec-sync');
         } catch (e) {}
-        syJoin(m[1]);
+        syJoin(m[1], 'link');
       }, 400);
   }
   document.addEventListener('visibilitychange', () => {

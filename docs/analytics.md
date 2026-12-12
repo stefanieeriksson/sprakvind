@@ -34,6 +34,10 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `charity_mode_reached` | The Casino's daily cap (50 chips) reached: play for charity starts (once a day) | `game: casino`, `chips_won_today` |
 | `welcome_step` | A choice on the welcome screen | `step` (e.g. `lang:de`, `pet`, `cards`) |
 | `progress_exported` / `progress_imported` | "Move your progress": downloaded / loaded | – |
+| `sync_code_created` | Sync across devices (core/sync.js): a new code made on this device | – |
+| `sync_joined` | This device joined an existing code (after "Merge and sync", or at once if the code held nothing yet) | `item_type`: `link` (opened a share link) / `typed` |
+| `sync_progress_loaded` | Progress from another device was merged into this one (only when it changed something here) | `item_type`: when (`start`, `back` after 2+ min away, `online`, `end` of an activity, `hide`, `now` the button, `join`) |
+| `sync_stopped` | This device stopped syncing | `exit_reason`: `button` ("Stop syncing on this device"), `reset` (Reset progress), `code_gone` (the code was deleted) |
 | `custom_language_loaded` | A language file loaded in settings | `custom_language` (its language code) |
 | `js_error` | An error in the game (at most 5 per page load; browser noise like ResizeObserver left out) | `message` (≤150 characters, no web addresses), `source` (file name), `line` |
 
