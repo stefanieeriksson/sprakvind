@@ -424,7 +424,7 @@ async function progApply() {
   try {
     await fetchPacks();
   } catch (e) {}
-  if (!packOf(S.lang)) unstash('es');
+  if (!packOf(S.lang)) unstash(LANG0());
   try {
     await ensureLang(S.lang);
   } catch (e) {}

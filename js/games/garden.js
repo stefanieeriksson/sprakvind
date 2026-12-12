@@ -166,6 +166,7 @@ function wordDlg(c) {
 
 // ---------- this activity in the list of activities (core/games.js): no set-up screen, it opens straight away ----------
 game('col', {
+  products: ['startgrind', 'hp'],
   tab: 80,
   name: 'Garden',
   short: 'Garden',

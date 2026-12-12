@@ -16,7 +16,7 @@ const fresh = () => ({
   hs: {}, // Run high-score table (hs.all, top 5)
   colv: 'garden', // the garden view: 'garden' (plants) or 'creatures'
   mk: {}, // Market progress
-  lang: 'es', // the active language code
+  lang: LANG0(), // the active language code
   L: {}, // per-language parts (PERL below), swapped in and out by stash/unstash
   customs: {}, // language files loaded by the player
   hide: {}, // "listen only" / label choices per mode
@@ -54,7 +54,7 @@ function stash() {
   S.L = S.L && typeof S.L === 'object' ? S.L : {};
   const o = {};
   for (const k of PERL) if (S[k] !== undefined) o[k] = S[k];
-  S.L[S.lang || 'es'] = o;
+  S.L[S.lang || LANG0()] = o;
 }
 function unstash(k) {
   const o = (S.L || {})[k] || {};

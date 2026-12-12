@@ -477,6 +477,7 @@ document.addEventListener('click', e => {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('bet', {
+  products: ['startgrind', 'hp'],
   tab: 40,
   name: 'The Casino',
   short: 'Casino',

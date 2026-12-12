@@ -1,5 +1,8 @@
 // js/boot.js: starts Språkvind (formerly Palabritas).
-// 1. loads the list of built-in languages (languages/index.json + meta.json) and the active language
+// 0. picks the product (docs/products-design.md): startgrind (today's game, the default) or hp. The built web copy
+//    has one product (tools/build-dist.js writes it to product.json); in the repo, ?product=hp picks one (kept for the tab).
+//    Its config (products/<id>.json) says where its languages are (langRoot) and its storage key; it becomes PAL_PRODUCT.
+// 1. loads the list of built-in languages (<langRoot>/index.json + meta.json) and the active language
 //    (one folder each, one file per word pack); the others load when they are picked,
 // 2. then loads the game's scripts in the order below (later files may use earlier ones).
 // Every file's top-level names are shared (classic scripts, no modules, no build step).
@@ -103,13 +106,27 @@ addEventListener('error', e => {
     }
     return out;
   };
+  // the product: built copy → product.json; repo → products/<id>.json, id from ?product= (kept for this tab)
+  let pid = 'startgrind';
+  try {
+    const q = new URLSearchParams(location.search).get('product');
+    if (q && /^[a-z]+$/.test(q)) sessionStorage.setItem('sprakvind-product', q);
+    pid = sessionStorage.getItem('sprakvind-product') || pid;
+  } catch (e) {}
+  let ROOT = 'languages/';
+  const getProduct = () =>
+    get(COMBINED ? 'product.json' : 'products/' + pid + '.json').then(p => {
+      window.PAL_PRODUCT = p;
+      if (!COMBINED) ROOT = p.langRoot.replace(/\/?$/, '/');
+      return p;
+    });
   const getLang = c =>
     COMBINED
-      ? get('languages/' + c + '.json')
-      : get('languages/' + c + '/language.json').then(main =>
+      ? get(ROOT + c + '.json')
+      : get(ROOT + c + '/language.json').then(main =>
           Promise.all(
             (main.packs || []).map(id =>
-              get('languages/' + c + '/packs/' + id + '.json').then(p => Object.assign({ id }, p))
+              get(ROOT + c + '/packs/' + id + '.json').then(p => Object.assign({ id }, p))
             )
           ).then(packs => assemble(main, packs))
         );
@@ -120,7 +137,7 @@ addEventListener('error', e => {
   const startCode = codes => {
     let k = null;
     try {
-      const st = JSON.parse(localStorage.getItem('palabritas') || 'null');
+      const st = JSON.parse(localStorage.getItem(window.PAL_PRODUCT.storageKey) || 'null');
       k = st && typeof st.lang === 'string' ? st.lang : null;
     } catch (e) {}
     return k && codes.includes(k) ? k : null;
@@ -143,7 +160,8 @@ addEventListener('error', e => {
       );
     return loading[c];
   };
-  Promise.all([get('languages/index.json'), get('languages/meta.json')])
+  getProduct()
+    .then(() => Promise.all([get(ROOT + 'index.json'), get(ROOT + 'meta.json')]))
     .then(([codes, meta]) => {
       const first = startCode(codes),
         // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too

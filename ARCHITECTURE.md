@@ -20,8 +20,13 @@ languages/
                         word pack ids in display order. THE SOURCE.
   <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
                         How to add one: docs/adding-word-packs.md.
+products/                The products (docs/products-design.md): one engine, one product per deployment.
+  startgrind.json       Today's game: langRoot "languages", storageKey "palabritas". The default.
+  hp.json               HP (Högskoleprovet): langRoot "products/hp/languages", storageKey "sprakvind-hp".
+  hp/                   HP's content: languages/ (index.json, meta.json, sv-hp/ like languages/<code>/), gull/.
 js/
-  boot.js               Loads every language folder and puts each back into the one-file shape (palabritas-language/1:
+  boot.js               Picks the product (built copy: product.json; repo: ?product=hp, kept for the tab, else
+                        startgrind) into window.PAL_PRODUCT, then loads every language folder and puts each back into the one-file shape (palabritas-language/1:
                         groups + words) in window.PAL_LANGS, then the scripts below, in order.
   core/                 The engine: data, state, rules, saving. No game-specific screens.
     languages.js        A language file turned into cards (buildLang): C, FAM, SHOPS, PACK, LANG, UIX; checkPack.
@@ -134,7 +139,11 @@ Every file starts with a one-line comment saying what it holds. To find somethin
 ## How loading works
 
 1. `index.html` loads `js/boot.js`.
-2. boot.js fetches `languages/index.json` and `languages/meta.json` (every language's meta and word count), and
+2. boot.js loads the product's config (`products/<id>.json`; `product.json` on the built copy). Its `langRoot` is
+   where the languages are (`languages/` for startgrind) and its `storageKey` is where progress is saved. Games show
+   only in their products (`products` in `game()`, `gameIn()` in core/games.js; none = startgrind). Build one product
+   with `PRODUCT=hp node tools/build-dist.js`; check.js covers every product's languages.
+3. boot.js fetches `<langRoot>/index.json` and `<langRoot>/meta.json` (every language's meta and word count), and
    then only the language the player last used (Spanish for a new player): its `<code>/language.json` and the
    pack files it lists (`<code>/packs/<id>.json`), in parallel. It puts that language back together in the
    one-file shape (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Every other
@@ -144,9 +153,9 @@ Every file starts with a one-line comment saying what it holds. To find somethin
    language must go through `setLang` or `await ensureLang(S.lang)` before `applyLang()` (progress import and
    the account's saved state do). Everything after this step, and language files players load themselves, only
    ever sees the one-file shape.
-3. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
+4. boot.js adds the scripts in the `SCRIPTS` list with `async=false`, so they run in
    exactly that order.
-4. `app/start.js` runs third from last (then keyboard.js, then analytics.js) and starts the game.
+5. `app/start.js` runs third from last (then keyboard.js, then analytics.js) and starts the game.
 
 They are **classic scripts, not modules**. All top-level `const`, `let` and `function`
 names live in one shared space, as if the files were one long script. That means:

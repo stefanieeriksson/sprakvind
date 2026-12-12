@@ -1,6 +1,8 @@
 // tools/build-dist.js: builds the web copy (Netlify runs it: see netlify.toml). Node only, no dependencies.
 //   node tools/build-dist.js [outDir]      (default: dist)
 // What it does, so the web copy loads fast and caches well:
+// 0. One product per build (docs/products-design.md): PRODUCT=hp (env), default startgrind. Its config
+//    (products/<id>.json) goes to dist/v/<ver>/product.json and its languages (langRoot) to dist/v/<ver>/languages/.
 // 1. Every built-in language becomes ONE file, dist/v/<ver>/languages/<code>.json, put together exactly as
 //    js/boot.js does from languages/<code>/language.json + packs/<id>.json (the repo keeps the packs separate).
 // 2. js/, css/ and languages/ go under dist/v/<ver>/, where <ver> is a hash of their contents, and index.html
@@ -20,9 +22,13 @@ const walk = d =>
     .flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
     .sort();
 
+const PRODUCT = process.env.PRODUCT || 'startgrind';
+if (!/^[a-z]+$/.test(PRODUCT)) throw new Error('build-dist: PRODUCT should be a product id like hp');
+const CFG = JSON.parse(rd(`products/${PRODUCT}.json`));
+const LROOT = CFG.langRoot.replace(/\/$/, '');
 // the same assembly as js/boot.js (assemble) and tools/check.js
 function assemble(c) {
-  const main = JSON.parse(rd(`languages/${c}/language.json`));
+  const main = JSON.parse(rd(`${LROOT}/${c}/language.json`));
   const o = {};
   for (const [k, v] of Object.entries(main)) {
     if (k !== 'packs') {
@@ -32,7 +38,7 @@ function assemble(c) {
     o.groups = [];
     o.words = {};
     for (const id of main.packs || []) {
-      const { words, ...group } = Object.assign({ id }, JSON.parse(rd(`languages/${c}/packs/${id}.json`)));
+      const { words, ...group } = Object.assign({ id }, JSON.parse(rd(`${LROOT}/${c}/packs/${id}.json`)));
       o.groups.push(group);
       o.words[group.id] = words || [];
     }
@@ -40,21 +46,23 @@ function assemble(c) {
   return o;
 }
 
-const files = ['js', 'css', 'languages'].flatMap(walk);
+const files = ['js', 'css'].flatMap(walk),
+  langFiles = walk(LROOT);
 const h = crypto.createHash('sha256');
-for (const f of files) h.update(f + '\0').update(rd(f));
+for (const f of files.concat(langFiles, [`products/${PRODUCT}.json`])) h.update(f + '\0').update(rd(f));
 const ver = h.digest('hex').slice(0, 12);
 const vdir = path.join(out, 'v', ver);
 
 fs.rmSync(out, { recursive: true, force: true });
-for (const f of files.filter(f => !f.startsWith('languages'))) {
+for (const f of files) {
   fs.mkdirSync(path.dirname(path.join(vdir, f)), { recursive: true });
   fs.copyFileSync(path.join(root, f), path.join(vdir, f));
 }
-const codes = JSON.parse(rd('languages/index.json'));
+const codes = JSON.parse(rd(`${LROOT}/index.json`));
 fs.mkdirSync(path.join(vdir, 'languages'), { recursive: true });
 for (const f of ['index.json', 'meta.json'])
-  fs.copyFileSync(path.join(root, 'languages', f), path.join(vdir, 'languages', f));
+  fs.copyFileSync(path.join(root, LROOT, f), path.join(vdir, 'languages', f));
+fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFG));
 for (const c of codes)
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
 
@@ -89,8 +97,7 @@ fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'icons')))
   fs.copyFileSync(path.join(root, 'icons', f), path.join(out, 'icons', f));
 const pre = files
-  .filter(f => !f.startsWith('languages'))
-  .concat(['languages/index.json', 'languages/meta.json'])
+  .concat(['languages/index.json', 'languages/meta.json', 'product.json'])
   .map(f => `v/${ver}/${f.split(path.sep).join('/')}`);
 let sw = rd('sw.js').toString();
 const swBefore = sw;
@@ -101,5 +108,5 @@ if (sw === swBefore || sw.includes("VER = 'dev'"))
   throw new Error('build-dist: sw.js did not have the VER/PRECACHE lines');
 fs.writeFileSync(path.join(out, 'sw.js'), sw);
 console.log(
-  `dist: version ${ver}, ${files.length} source files, ${codes.length} languages (${nCss} style sheets)`
+  `dist (${PRODUCT}): version ${ver}, ${files.length} source files, ${codes.length} languages (${nCss} style sheets)`
 );

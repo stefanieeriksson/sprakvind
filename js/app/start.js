@@ -29,7 +29,7 @@ if (!S.wel) openWelcome(true);
     if (!id) return;
     udb = db;
     uid = id;
-    store = db.collection('data/users/' + id).doc('palabritas');
+    store = db.collection('data/users/' + id).doc(LS);
     const snap = await store.get();
     const d = snap && (snap.data ? snap.data() : snap);
     if (d && d.state) {

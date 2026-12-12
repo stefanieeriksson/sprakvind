@@ -44,7 +44,9 @@ const PHONE = matchMedia('(max-width:760px)'),
 // the tabs, from GAMES (core/games.js): [id, name, short name], in header order
 const MODES = () =>
   Object.values(GAMES)
-    .filter(g => g.tab != null && (!g.show || g.show()) && (!g.test || S.petTest) && !phoneOff(g.id))
+    .filter(
+      g => g.tab != null && gameIn(g.id) && (!g.show || g.show()) && (!g.test || S.petTest) && !phoneOff(g.id)
+    )
     .sort((a, b) => a.tab - b.tab)
     .map(g => [g.id, gv(g.name), gv(g.short)]);
 const modeOn = m => MODES().some(x => x[0] === m);
