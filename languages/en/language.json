@@ -7180,34 +7180,46 @@
     ],
     "when": [
      {
-      "k": "today",
-      "t": "Can you come today?",
-      "en": "Kan du komma i dag?",
-      "e": "☀️"
+      "k": "Sunday",
+      "a": "S",
+      "t": "Can you come on Sunday?",
+      "en": "Kan du komma på söndag?"
      },
      {
-      "k": "tomorrow morning",
-      "t": "Can you come tomorrow morning?",
-      "en": "Kan du komma i morgon förmiddag?",
-      "e": "🌅"
-     },
-     {
-      "k": "tomorrow afternoon",
-      "t": "Can you come tomorrow afternoon?",
-      "en": "Kan du komma i morgon eftermiddag?",
-      "e": "🌇"
-     },
-     {
-      "k": "on Monday",
+      "k": "Monday",
+      "a": "M",
       "t": "Can you come on Monday?",
-      "en": "Kan du komma på måndag?",
-      "e": "💼"
+      "en": "Kan du komma på måndag?"
      },
      {
-      "k": "on Saturday",
+      "k": "Tuesday",
+      "a": "T",
+      "t": "Can you come on Tuesday?",
+      "en": "Kan du komma på tisdag?"
+     },
+     {
+      "k": "Wednesday",
+      "a": "W",
+      "t": "Can you come on Wednesday?",
+      "en": "Kan du komma på onsdag?"
+     },
+     {
+      "k": "Thursday",
+      "a": "Th",
+      "t": "Can you come on Thursday?",
+      "en": "Kan du komma på torsdag?"
+     },
+     {
+      "k": "Friday",
+      "a": "F",
+      "t": "Can you come on Friday?",
+      "en": "Kan du komma på fredag?"
+     },
+     {
+      "k": "Saturday",
+      "a": "S",
       "t": "Can you come on Saturday?",
-      "en": "Kan du komma på lördag?",
-      "e": "🎉"
+      "en": "Kan du komma på lördag?"
      }
     ],
     "e": {
@@ -7237,8 +7249,8 @@
    },
    "orders": [
     {
-     "t": "The kitchen tap is dripping.",
-     "en": "Kranen i köket droppar.",
+     "t": "The kitchen tap is dripping. I need something to tighten the nut.",
+     "en": "Kranen i köket droppar. Jag behöver något att dra åt muttern med.",
      "items": [
       {
        "w": "a spanner",
@@ -7252,8 +7264,8 @@
      "thing": "a tap"
     },
     {
-     "t": "The bathroom tap is dripping.",
-     "en": "Kranen i badrummet droppar.",
+     "t": "The bathroom tap is dripping. I think I need a spanner.",
+     "en": "Kranen i badrummet droppar. Jag tror att jag behöver en skiftnyckel.",
      "items": [
       {
        "w": "a spanner",
@@ -7267,8 +7279,8 @@
      "thing": "a tap"
     },
     {
-     "t": "The toilet in the bathroom is blocked.",
-     "en": "Toaletten i badrummet är stopp.",
+     "t": "The toilet in the bathroom is blocked. Have you got something to unblock it?",
+     "en": "Toaletten i badrummet är stopp. Har du något att rensa den med?",
      "items": [
       {
        "w": "a plunger",
@@ -7279,8 +7291,8 @@
      "thing": "a toilet"
     },
     {
-     "t": "The kitchen sink is blocked.",
-     "en": "Diskhon i köket är stopp.",
+     "t": "The kitchen sink is blocked. Maybe a plunger will do.",
+     "en": "Diskhon i köket är stopp. En vaskrensare kanske hjälper.",
      "items": [
       {
        "w": "a plunger",
@@ -7294,8 +7306,8 @@
      "thing": "a sink"
     },
     {
-     "t": "The fridge in the kitchen is making a strange noise.",
-     "en": "Kylskåpet i köket låter konstigt.",
+     "t": "The fridge in the kitchen is making a strange noise. The back has to be unscrewed.",
+     "en": "Kylskåpet i köket låter konstigt. Man måste skruva loss baksidan.",
      "items": [
       {
        "w": "a screwdriver",
@@ -7310,8 +7322,8 @@
      "thing": "a fridge"
     },
     {
-     "t": "The lamp in the living room is loose.",
-     "en": "Lampan i vardagsrummet sitter löst.",
+     "t": "The lamp in the living room is loose. Bring a screwdriver, please.",
+     "en": "Lampan i vardagsrummet sitter löst. Ta med en skruvmejsel, tack.",
      "items": [
       {
        "w": "a screwdriver",
@@ -7326,8 +7338,8 @@
      "thing": "a lamp"
     },
     {
-     "t": "The bed in the bedroom wobbles: a screw is missing.",
-     "en": "Sängen i sovrummet vickar: det fattas en skruv.",
+     "t": "The bed in the bedroom wobbles: a screw is missing. I need a new screw.",
+     "en": "Sängen i sovrummet vickar: det fattas en skruv. Jag behöver en ny skruv.",
      "items": [
       {
        "w": "a screw",
@@ -7341,8 +7353,8 @@
      "thing": "a bed"
     },
     {
-     "t": "One of the kitchen chairs is broken.",
-     "en": "En av stolarna i köket är trasig.",
+     "t": "One of the kitchen chairs is broken. The leg has to be knocked back into place.",
+     "en": "En av stolarna i köket är trasig. Benet måste knackas på plats igen.",
      "items": [
       {
        "w": "a hammer",
@@ -7357,8 +7369,8 @@
      "thing": "a chair"
     },
     {
-     "t": "I can’t lock the garden door.",
-     "en": "Jag kan inte låsa dörren i trädgården.",
+     "t": "I can’t lock the garden door. I need something to lock it with.",
+     "en": "Jag kan inte låsa dörren i trädgården. Jag behöver något att låsa den med.",
      "items": [
       {
        "w": "a padlock",
@@ -7372,8 +7384,8 @@
      "thing": "a door"
     },
     {
-     "t": "I can’t reach the bedroom window: it’s very high.",
-     "en": "Jag når inte fönstret i sovrummet: det sitter väldigt högt.",
+     "t": "I can’t reach the bedroom window: it’s very high. I need something to climb up on.",
+     "en": "Jag når inte fönstret i sovrummet: det sitter väldigt högt. Jag behöver något att klättra upp på.",
      "items": [
       {
        "w": "a ladder",
@@ -7384,8 +7396,8 @@
      "thing": "a window"
     },
     {
-     "t": "There’s a mouse behind the fridge in the kitchen!",
-     "en": "Det finns en mus bakom kylskåpet i köket!",
+     "t": "There’s a mouse behind the fridge in the kitchen! Have you got something to catch it?",
+     "en": "Det finns en mus bakom kylskåpet i köket! Har du något att fånga den med?",
      "items": [
       {
        "w": "a mousetrap",
@@ -7396,8 +7408,8 @@
      "thing": "a fridge"
     },
     {
-     "t": "Smoke is coming out of the TV in the living room!",
-     "en": "Det kommer rök ur tv:n i vardagsrummet!",
+     "t": "Smoke is coming out of the TV in the living room! Quick, we have to put out the fire!",
+     "en": "Det kommer rök ur tv:n i vardagsrummet! Snabbt, vi måste släcka elden!",
      "items": [
       {
        "w": "a fire extinguisher",
@@ -7408,8 +7420,8 @@
      "thing": "a TV"
     },
     {
-     "t": "The garden fence is broken.",
-     "en": "Staketet i trädgården är trasigt.",
+     "t": "The garden fence is broken. A few nails have come loose.",
+     "en": "Staketet i trädgården är trasigt. Några spikar har lossnat.",
      "items": [
       {
        "w": "a hammer",
@@ -7423,8 +7435,8 @@
      "thing": "a fence"
     },
     {
-     "t": "There’s a big branch on top of the garden fence.",
-     "en": "Det ligger en stor gren på staketet i trädgården.",
+     "t": "There’s a big branch on top of the garden fence. It has to be cut into smaller pieces.",
+     "en": "Det ligger en stor gren på staketet i trädgården. Den måste kapas i mindre bitar.",
      "items": [
       {
        "w": "a saw",
@@ -7438,8 +7450,8 @@
      "thing": "a fence"
     },
     {
-     "t": "The shower in the bathroom won’t stop dripping.",
-     "en": "Duschen i badrummet slutar inte droppa.",
+     "t": "The shower in the bathroom won’t stop dripping. The nut underneath is loose.",
+     "en": "Duschen i badrummet slutar inte droppa. Muttern under sitter löst.",
      "items": [
       {
        "w": "a spanner",
@@ -7453,8 +7465,8 @@
      "thing": "a shower"
     },
     {
-     "t": "I want to hang a picture in the living room.",
-     "en": "Jag vill hänga upp en tavla i vardagsrummet.",
+     "t": "I want to hang a picture in the living room. I need something to hang it on.",
+     "en": "Jag vill hänga upp en tavla i vardagsrummet. Jag behöver något att hänga den på.",
      "items": [
       {
        "w": "a hook",
@@ -7468,8 +7480,8 @@
      "thing": "a picture"
     },
     {
-     "t": "The socket in the bedroom is loose.",
-     "en": "Eluttaget i sovrummet sitter löst.",
+     "t": "The socket in the bedroom is loose. The screws need tightening.",
+     "en": "Eluttaget i sovrummet sitter löst. Skruvarna måste dras åt.",
      "items": [
       {
        "w": "a screwdriver",
@@ -7483,8 +7495,8 @@
      "thing": "a socket"
     },
     {
-     "t": "The table in the living room wobbles a lot.",
-     "en": "Bordet i vardagsrummet vickar mycket.",
+     "t": "The table in the living room wobbles a lot. Have you got a screwdriver?",
+     "en": "Bordet i vardagsrummet vickar mycket. Har du en skruvmejsel?",
      "items": [
       {
        "w": "a screwdriver",
@@ -7499,8 +7511,8 @@
      "thing": "a table"
     },
     {
-     "t": "I’ve dropped a key behind the sofa in the living room.",
-     "en": "Jag har tappat en nyckel bakom soffan i vardagsrummet.",
+     "t": "I’ve dropped a key behind the sofa in the living room. The key is made of metal.",
+     "en": "Jag har tappat en nyckel bakom soffan i vardagsrummet. Nyckeln är av metall.",
      "items": [
       {
        "w": "a magnet",
@@ -7511,8 +7523,8 @@
      "thing": "a sofa"
     },
     {
-     "t": "The bath in the bathroom won’t empty.",
-     "en": "Badkaret i badrummet töms inte.",
+     "t": "The bath in the bathroom won’t empty. Have you got a plunger?",
+     "en": "Badkaret i badrummet töms inte. Har du en vaskrensare?",
      "items": [
       {
        "w": "a plunger",
@@ -7523,8 +7535,8 @@
      "thing": "a bath"
     },
     {
-     "t": "The dog opens the garden door and runs off.",
-     "en": "Hunden öppnar dörren i trädgården och springer iväg.",
+     "t": "The dog opens the garden door and runs off. Can you put a chain on it?",
+     "en": "Hunden öppnar dörren i trädgården och springer iväg. Kan du sätta en kedja på den?",
      "items": [
       {
        "w": "a chain",
@@ -7538,8 +7550,8 @@
      "thing": "a door"
     },
     {
-     "t": "The lamp in the bedroom is very high and I can’t reach it.",
-     "en": "Lampan i sovrummet sitter väldigt högt och jag når inte.",
+     "t": "The lamp in the bedroom is very high and I can’t reach it. You’ll need a ladder.",
+     "en": "Lampan i sovrummet sitter väldigt högt och jag når inte. Du behöver en stege.",
      "items": [
       {
        "w": "a ladder",
@@ -7569,8 +7581,8 @@
      "thing": "a picture"
     },
     {
-     "t": "I want to build a small wall next to the garden fence.",
-     "en": "Jag vill bygga en liten mur vid staketet i trädgården.",
+     "t": "I want to build a small wall next to the garden fence. I need a brick to start with.",
+     "en": "Jag vill bygga en liten mur vid staketet i trädgården. Till att börja med behöver jag en tegelsten.",
      "items": [
       {
        "w": "a brick",
@@ -7581,8 +7593,8 @@
      "thing": "a fence"
     },
     {
-     "t": "The kitchen door is broken and I haven’t got any tools.",
-     "en": "Dörren i köket är trasig och jag har inga verktyg.",
+     "t": "The kitchen door is broken and I haven’t got any tools. Bring all your tools, please.",
+     "en": "Dörren i köket är trasig och jag har inga verktyg. Ta med alla dina verktyg, tack.",
      "items": [
       {
        "w": "a toolbox",

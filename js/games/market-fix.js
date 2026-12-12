@@ -21,7 +21,7 @@ function fixCtl() {
     )
     .join(
       ''
-    )}</span><p class="hh">On: customers also say when to come (today, tomorrow morning, Monday …); pick that too.</p></div>`;
+    )}</span><p class="hh">On: customers also say which day to come; pick it (the days are short forms, in order).</p></div>`;
 }
 // a new job: the WHAT choices and (with Ask when) the day they ask for
 function fixStart(s, o) {
@@ -48,7 +48,16 @@ function fixPanel(s) {
     row('room', 'Where', (s.sh.fix.rooms || []).map(word).join('')) +
     row('thing', 'What', f.things.map(word).join('')) +
     (f.wh
-      ? row('when', 'When', s.sh.fix.when.map(x => tile(x.k, x.e || '📅', true, esc(x.k))).join(''))
+      ? row(
+          'when',
+          'When',
+          s.sh.fix.when
+            .map(
+              x =>
+                `<button type="button" class="fxb fxday" data-v="${esc(x.k)}" aria-pressed="false" aria-label="${esc(x.k)}"><span class="fxe" lang="${LANG.code}" aria-hidden="true">${esc(x.a || x.k)}</span></button>`
+            )
+            .join('')
+        )
       : '') +
     `</div>`
   );

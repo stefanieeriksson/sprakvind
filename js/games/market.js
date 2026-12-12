@@ -34,7 +34,9 @@ SUI.mkt = cfg => {
     pIx = s => (MK_PATH.includes(s.id) ? MK_PATH.indexOf(s.id) : 99),
     mine = SHOPS.filter(s => mkOpen(s.id)).sort((a, b) => (S.mopen ? 0 : pIx(a) - pIx(b))),
     shopsA = mine.filter(s => s.cat !== 'service'),
-    servA = phoneServOff() ? [] : mine.filter(s => s.cat === 'service');
+    // services: the restaurant first, then the fix-it service, then the rest (her order, Dec 2026)
+    sIx = s => (['resto', 'fix'].includes(s.id) ? ['resto', 'fix'].indexOf(s.id) : 9),
+    servA = phoneServOff() ? [] : mine.filter(s => s.cat === 'service').sort((a, b) => sIx(a) - sIx(b));
   if (!mkOpen(cfg.t)) cfg.t = mkCur();
   const locked = h =>
     h.replace(
