@@ -1,7 +1,7 @@
-# Design proposal: products (Foundations + HP) on one engine
+# Design: products (startgrind + HP) on one engine
 
-*Status: proposal for review (Dec 2026). Nothing here is built. Reviewers: Stefanie and the Claude session
-that works on the repo. This file is the only change in its PR, so it can't conflict with other work.*
+*Status: agreed direction (merged Dec 2026). Nothing here is built yet. HP's first word packs are in
+`products/hp/` (not wired in).*
 
 ## Why
 
@@ -15,11 +15,14 @@ without slowing down work on the original product.
 
 ## Decisions so far
 
-- **"Product"** is the layer above languages. Products: **Foundations** (working name for today's game), **HP**,
+- **`startgrind` and `hp` are technical IDs**, used in code, config and when we need to talk about the
+  products specifically. Players never see them: the original stays **Språkvind** on its URL, and HP gets
+  its own name in its branding.
+- **"Product"** is the layer above languages. Products: **`startgrind`** (today's game), **`hp`**,
   maybe **Kids** later (not separated for now). (`mode` is already used for the current activity in the code,
   `track` by analytics, `variant` by language meta.)
 - **Products and activities are many-to-many.** Study Hall, Casino and Run are in both; the Market, Witness,
-  Trains etc. stay Foundations-only; new HP activities are HP-only.
+  Trains etc. stay startgrind-only; new HP activities are HP-only.
 - **Each product owns its languages.** HP gets its own Swedish (HP words, Swedish definitions,
   `meta.base: "sv"`, so the whole interface is Swedish through core/i18n.js).
 - **Separate progress, separate URL.** One deployment = one product.
@@ -31,8 +34,8 @@ without slowing down work on the original product.
 ## The model
 
 ```
-product (foundations, hp, …)
- ├─ languages it offers        foundations: es de fr sv ja en   ·   hp: sv (HP Swedish)
+product (startgrind, hp, …)
+ ├─ languages it offers        startgrind: es de fr sv ja en   ·   hp: sv (HP Swedish)
  ├─ activities it shows        (each activity declares its products)
  ├─ default settings
  ├─ pack progression           (starter packs, prerequisites)
@@ -54,7 +57,7 @@ product (foundations, hp, …)
 }
 ```
 
-`products/foundations.json` describes exactly what the game does today: `langRoot: "languages"` (no files move),
+`products/startgrind.json` describes exactly what the game does today: `langRoot: "languages"` (no files move),
 `storageKey: "palabritas"` (must never change), today's starter packs and prerequisites.
 
 ### 2. Activities declare their products (the "describe yourself once" rule)
@@ -63,10 +66,10 @@ CLAUDE.md says games describe themselves once in `game(id, {...})` and per-game 
 So the many-to-many link lives on the game side:
 
 ```js
-game('casino', { …, products: ['foundations', 'hp'] });
+game('casino', { …, products: ['startgrind', 'hp'] });
 ```
 
-**A game without `products` means `['foundations']`**, so no existing game file has to change. Only games that
+**A game without `products` means `['startgrind']`**, so no existing game file has to change. Only games that
 join HP get the field. If a game needs different settings in a product (e.g. Run with five options and a
 timer in HP), the product config can hold an override keyed by game id; add that only when needed.
 
@@ -75,12 +78,12 @@ The test-mode tab list (`MODES` in ui/header.js) also filters by product.
 ### 3. Progression per product
 
 `PSTART` and `PREQ` in core/progression.js move into the product config. The other pack-id references (Market
-promotions via `shopGroups`, `petLvNeed`, `wLvNeed`) belong to Foundations-only games and stay as they are.
+promotions via `shopGroups`, `petLvNeed`, `wLvNeed`) belong to startgrind-only games and stay as they are.
 A product with none of its listed starter packs keeps today's rule: every pack is open.
 
 ### 4. Saved progress
 
-- Foundations keeps `palabritas` (localStorage key in core/save.js and js/boot.js, and the db doc in
+- startgrind keeps `palabritas` (localStorage key in core/save.js and js/boot.js, and the db doc in
   js/app/start.js). Nothing changes for existing players.
 - HP uses its own key (`sprakvind-hp`) and db doc. Locally both run on localhost, so the separate key matters.
 - Progress files get a `product` field; loading one from another product is refused with a plain message.
@@ -88,34 +91,34 @@ A product with none of its listed starter packs keeps today's rule: every pack i
 
 ### 5. Build, deploy, local dev
 
-- `tools/build-dist.js` reads `PRODUCT` (env var, default `foundations`) and copies only that product's languages,
+- `tools/build-dist.js` reads `PRODUCT` (env var, default `startgrind`) and copies only that product's languages,
   manifest, icons and texts. `netlify.toml` stays one file.
 - Second Netlify site from the same repo with `PRODUCT=hp` set in its environment, own domain.
 - **Netlify credits:** both sites build from `main`, so `[skip netlify]` must keep working for both (it does:
   it's per commit). Deploying both costs 2 × 15 credits; deploy HP only when it changed.
-- Locally: `?product=hp` picks the product (default Foundations), no rebuild.
+- Locally: `?product=hp` picks the product (default startgrind), no rebuild.
 
 ### 6. Checks and tests
 
 - `tools/check.js` and `tests/smoke.py` loop over products → their languages → their activities, instead of
   every game in every language from `languages/index.json`.
-- Card ids: Foundations keeps `tests/card_ids/<code>.txt`; HP gets `tests/card_ids/hp/<code>.txt`.
+- Card ids: startgrind keeps `tests/card_ids/<code>.txt`; HP gets `tests/card_ids/hp/<code>.txt`.
 - The welcome test ("one card per language") counts the active product's languages.
 
-## Impact on working on Foundations
+## Impact on working on startgrind
 
 What changes for each kind of change made today, once the refactor is in:
 
 | Change | Impact |
 |---|---|
 | New word pack or words | None. Same files, same steps. |
-| New game | None by default (no `products` field = Foundations). Add the field only if it should be in HP. |
-| Change to a Foundations-only game (Market, Pet, Witness, Trains, Letter drop) | None. |
+| New game | None by default (no `products` field = startgrind). Add the field only if it should be in HP. |
+| Change to a startgrind-only game (Market, Pet, Witness, Trains, Letter drop) | None. |
 | Change to a shared game (Study Hall, Casino, Run) | **The real ongoing cost.** It must also work in HP: Swedish interface (strings-sv.js entries are already required), HP's question format, the HP smoke run. Small, but every time. |
-| Progression rules | Edit `products/foundations.json` instead of constants in progression.js. Same effort. |
+| Progression rules | Edit `products/startgrind.json` instead of constants in progression.js. Same effort. |
 | New setting | Optional per-product default. |
-| Saved state | Unchanged for Foundations. |
-| Deploy | Unchanged for Foundations. |
+| Saved state | Unchanged for startgrind. |
+| Deploy | Unchanged for startgrind. |
 | Full smoke run | A little longer (HP: about 3 activities × 1 language). |
 
 **The one-time refactor touches busy files:** js/boot.js, core/save.js, app/start.js, core/progression.js,
@@ -125,9 +128,9 @@ do it in a quiet window when no other session is working, as one short `try/prod
 **Risk to watch:** HP-only checks creeping into shared code (`if (product === 'hp')`). Rule: differences go
 into the product config or the language file, never into checks for a product id in shared code.
 
-## Order of work (each step leaves Foundations working)
+## Order of work (each step leaves startgrind working)
 
-1. `products/foundations.json` + loading it; behaviour identical to today. Tests unchanged.
+1. `products/startgrind.json` + loading it; behaviour identical to today. Tests unchanged.
 2. Move starter packs and prerequisites into it.
 3. `products` field on games, `?product=` switch, storage key per product.
 4. `PRODUCT` in build-dist.js, check.js and smoke.py per product.
@@ -180,7 +183,6 @@ Three activities, all wanted:
 
 ## Open questions
 
-- Final name for the original product (Foundations is a working name).
 - Which existing activities HP shows in v1 besides Study Hall, Casino and Run (Garden? Letter drop?).
 - HP analytics: own GA stream or the same container with a product key (a new key needs `TRACK_KEYS` and
   docs/analytics.md).
