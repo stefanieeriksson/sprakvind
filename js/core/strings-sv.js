@@ -1395,6 +1395,8 @@ window.SV_STRINGS = {
   'The job:': 'Jobbet:',
   'You picked:': 'Du valde:',
   '(or *)': '(eller *)',
+  'On: about 4 in 10 customers say one more thing: small talk, or something they don’t want. Only the order counts.':
+    'På: ungefär 4 av 10 kunder säger en sak till: småprat, eller något de inte vill ha. Bara beställningen räknas.',
   'On: customers also say which day to come; pick it (the days are short forms, in order).':
     'På: kunderna säger också vilken dag du ska komma; välj den (dagarna är förkortade, i ordning).',
   'Customers say what’s broken and where: pick the room, the thing and the tools that fix it.':
