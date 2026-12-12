@@ -3,6 +3,8 @@
 // What it does, so the web copy loads fast and caches well:
 // 0. One product per build (docs/products-design.md): PRODUCT=hp (env), default startgrind. Its config
 //    (products/<id>.json) goes to dist/v/<ver>/product.json and its languages (langRoot) to dist/v/<ver>/languages/.
+//    Optional in the config: title (the page title), icons (a folder like icons/), manifest (the app manifest) and
+//    logo (the header's logo, shown from icons/ on the web copy).
 // 1. Every built-in language becomes ONE file, dist/v/<ver>/languages/<code>.json, put together exactly as
 //    js/boot.js does from languages/<code>/language.json + packs/<id>.json (the repo keeps the packs separate).
 // 2. js/, css/ and languages/ go under dist/v/<ver>/, where <ver> is a hash of their contents, and index.html
@@ -50,6 +52,7 @@ const files = ['js', 'css'].flatMap(walk),
   langFiles = walk(LROOT);
 const h = crypto.createHash('sha256');
 for (const f of files.concat(langFiles, [`products/${PRODUCT}.json`])) h.update(f + '\0').update(rd(f));
+if (CFG.icons) for (const f of walk(CFG.icons)) h.update(f + '\0').update(rd(f));
 const ver = h.digest('hex').slice(0, 12);
 const vdir = path.join(out, 'v', ver);
 
@@ -62,7 +65,11 @@ const codes = JSON.parse(rd(`${LROOT}/index.json`));
 fs.mkdirSync(path.join(vdir, 'languages'), { recursive: true });
 for (const f of ['index.json', 'meta.json'])
   fs.copyFileSync(path.join(root, LROOT, f), path.join(vdir, 'languages', f));
-fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFG));
+const ICONS = CFG.icons || 'icons',
+  MANIFEST = CFG.manifest || 'manifest.webmanifest';
+const CFGOUT = Object.assign({}, CFG);
+if (CFG.logo) CFGOUT.logo = 'icons/' + path.basename(CFG.logo) + '?v=' + ver;
+fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
 for (const c of codes)
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
 
@@ -79,13 +86,14 @@ if (!nCss || html.includes('href="css/') || !html.includes(`v/${ver}/js/boot.js`
 // the icons keep their address, so each deploy asks for them with its version: browsers and the service worker
 // can't keep showing an old logo
 html = html.replace(/(href|src)="icons\/([^"?]+)"/g, `$1="icons/$2?v=${ver}"`);
+if (CFG.title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${CFG.title}</title>`);
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
 // 3. The installable app (PWA, docs/pwa.md): manifest, icons and the service worker at the site root. sw.js gets this
 // deploy's version and the files to keep for offline play (the active language is added by the page, js/boot.js).
 fs.writeFileSync(
   path.join(out, 'manifest.webmanifest'),
-  rd('manifest.webmanifest')
+  rd(MANIFEST)
     .toString()
     .replace(/"src": "icons\/([^"?]+)"/g, `"src": "icons/$1?v=${ver}"`)
 );
@@ -94,8 +102,8 @@ fs.mkdirSync(path.join(out, 'data', 'letterdrop'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'data', 'letterdrop')))
   fs.copyFileSync(path.join(root, 'data', 'letterdrop', f), path.join(out, 'data', 'letterdrop', f));
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
-for (const f of fs.readdirSync(path.join(root, 'icons')))
-  fs.copyFileSync(path.join(root, 'icons', f), path.join(out, 'icons', f));
+for (const f of fs.readdirSync(path.join(root, ICONS)))
+  fs.copyFileSync(path.join(root, ICONS, f), path.join(out, 'icons', f));
 const pre = files
   .concat(['languages/index.json', 'languages/meta.json', 'product.json'])
   .map(f => `v/${ver}/${f.split(path.sep).join('/')}`);

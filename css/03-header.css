@@ -41,6 +41,13 @@
   letter-spacing: -0.02em;
   line-height: 1;
 }
+.brand .plogo {
+  /* a product's own logo (js/ui/header.js), the size of the leaf mark */
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
 .brand svg {
   flex: none;
   width: 30px;
@@ -472,6 +479,10 @@
   }
   .brand h1 {
     font-size: 21px;
+  }
+  .brand .plogo {
+    width: 26px;
+    height: 26px;
   }
   .brand svg {
     width: 26px;

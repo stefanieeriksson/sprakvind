@@ -37,6 +37,11 @@ function paint() {
   hdrFitSoon();
 }
 
+// a product with its own logo (products/<id>.json: logo; HP's gull) shows it in the header instead of the leaf
+if (window.PAL_PRODUCT && window.PAL_PRODUCT.logo) {
+  const lg = document.querySelector('#wlogo svg');
+  if (lg) lg.outerHTML = `<img class="plogo" src="${esc(window.PAL_PRODUCT.logo)}" alt="">`;
+}
 // ---------- the games ----------
 // phones (narrower than 760 px) skip the games marked phone: false (the Witness), unless Test mode is on
 const PHONE = matchMedia('(max-width:760px)'),
