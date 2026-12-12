@@ -99,7 +99,8 @@
   "nature",
   "travel",
   "time",
-  "country"
+  "country",
+  "tools"
  ],
  "exclude": [
   [
@@ -5598,6 +5599,419 @@
       "tod": "afternoon",
       "n": 1
      }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "name": "Le dépanneur",
+   "en": "Fix-it service (handyman)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "le marteau",
+    "le tournevis",
+    "la clé à molette",
+    "la scie",
+    "la hache",
+    "la vis",
+    "le crochet",
+    "la chaîne",
+    "l’aimant",
+    "le cadenas",
+    "l’échelle",
+    "la boîte à outils",
+    "la ventouse",
+    "la tapette à souris",
+    "l’extincteur",
+    "la brique"
+   ],
+   "fix": {
+    "rooms": [
+     "la cuisine",
+     "la salle de bains",
+     "la chambre",
+     "le salon",
+     "le jardin"
+    ],
+    "things": [
+     "le frigo",
+     "le robinet",
+     "la douche",
+     "les toilettes",
+     "l’évier",
+     "la prise",
+     "la porte",
+     "la fenêtre",
+     "le lit",
+     "la chaise",
+     "la table",
+     "la lampe",
+     "la télévision",
+     "la baignoire",
+     "le canapé",
+     "le cadre",
+     "la clôture"
+    ],
+    "when": [
+     {
+      "k": "aujourd’hui",
+      "t": "Vous pouvez venir aujourd’hui ?",
+      "en": "Can you come today?"
+     },
+     {
+      "k": "demain matin",
+      "t": "Vous pouvez venir demain matin ?",
+      "en": "Can you come tomorrow morning?"
+     },
+     {
+      "k": "demain après-midi",
+      "t": "Vous pouvez venir demain après-midi ?",
+      "en": "Can you come tomorrow afternoon?"
+     },
+     {
+      "k": "lundi",
+      "t": "Vous pouvez venir lundi ?",
+      "en": "Can you come on Monday?"
+     },
+     {
+      "k": "samedi",
+      "t": "Vous pouvez venir samedi ?",
+      "en": "Can you come on Saturday?"
+     }
+    ]
+   },
+   "orders": [
+    {
+     "t": "Le robinet de la cuisine fuit.",
+     "en": "The kitchen tap is leaking.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le robinet"
+    },
+    {
+     "t": "Le robinet de la salle de bains fuit.",
+     "en": "The bathroom tap is leaking.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "le robinet"
+    },
+    {
+     "t": "Les toilettes de la salle de bains sont bouchées.",
+     "en": "The toilet in the bathroom is blocked.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "les toilettes"
+    },
+    {
+     "t": "L’évier de la cuisine est bouché.",
+     "en": "The kitchen sink is blocked.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "l’évier"
+    },
+    {
+     "t": "Le frigo de la cuisine fait un bruit bizarre.",
+     "en": "The fridge in the kitchen is making a strange noise.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le frigo"
+    },
+    {
+     "t": "La lampe du salon ne tient plus.",
+     "en": "The lamp in the living room has come loose.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Le lit de la chambre bouge : il manque une vis.",
+     "en": "The bed in the bedroom wobbles: a screw is missing.",
+     "items": [
+      {
+       "w": "la vis",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le lit"
+    },
+    {
+     "t": "Une chaise de la cuisine est cassée.",
+     "en": "One of the kitchen chairs is broken.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1,
+       "alt": [
+        "le tournevis"
+       ]
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "la chaise"
+    },
+    {
+     "t": "On ne peut pas fermer à clé la porte du jardin.",
+     "en": "The garden door can’t be locked.",
+     "items": [
+      {
+       "w": "le cadenas",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la porte"
+    },
+    {
+     "t": "Je n’arrive pas à la fenêtre de la chambre : elle est très haute.",
+     "en": "I can’t reach the bedroom window: it’s very high.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la fenêtre"
+    },
+    {
+     "t": "Il y a une souris derrière le frigo, dans la cuisine !",
+     "en": "There’s a mouse behind the fridge, in the kitchen!",
+     "items": [
+      {
+       "w": "la tapette à souris",
+       "q": 1
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "le frigo"
+    },
+    {
+     "t": "Il sort de la fumée de la télévision du salon !",
+     "en": "Smoke is coming out of the TV in the living room!",
+     "items": [
+      {
+       "w": "l’extincteur",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "la télévision"
+    },
+    {
+     "t": "La clôture du jardin est cassée.",
+     "en": "The garden fence is broken.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "Il y a une grosse branche sur la clôture du jardin.",
+     "en": "There’s a big branch on the garden fence.",
+     "items": [
+      {
+       "w": "la scie",
+       "q": 1,
+       "alt": [
+        "la hache"
+       ]
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "La douche de la salle de bains n’arrête pas de goutter.",
+     "en": "The shower in the bathroom won’t stop dripping.",
+     "items": [
+      {
+       "w": "la clé à molette",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la douche"
+    },
+    {
+     "t": "Je veux accrocher un tableau dans le salon.",
+     "en": "I want to hang a picture in the living room.",
+     "items": [
+      {
+       "w": "le crochet",
+       "q": 1,
+       "alt": [
+        "le marteau"
+       ]
+      }
+     ],
+     "room": "le salon",
+     "thing": "le cadre"
+    },
+    {
+     "t": "La prise de la chambre ne tient plus.",
+     "en": "The socket in the bedroom has come loose.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la prise"
+    },
+    {
+     "t": "La table du salon bouge beaucoup.",
+     "en": "The table in the living room wobbles a lot.",
+     "items": [
+      {
+       "w": "le tournevis",
+       "q": 1,
+       "alt": [
+        "la vis"
+       ]
+      }
+     ],
+     "room": "le salon",
+     "thing": "la table"
+    },
+    {
+     "t": "J’ai fait tomber une clé derrière le canapé du salon.",
+     "en": "I dropped a key behind the sofa in the living room.",
+     "items": [
+      {
+       "w": "l’aimant",
+       "q": 1
+      }
+     ],
+     "room": "le salon",
+     "thing": "le canapé"
+    },
+    {
+     "t": "La baignoire de la salle de bains ne se vide pas.",
+     "en": "The bath in the bathroom won’t empty.",
+     "items": [
+      {
+       "w": "la ventouse",
+       "q": 1
+      }
+     ],
+     "room": "la salle de bains",
+     "thing": "la baignoire"
+    },
+    {
+     "t": "Le chien ouvre la porte du jardin et s’enfuit.",
+     "en": "The dog opens the garden door and runs away.",
+     "items": [
+      {
+       "w": "la chaîne",
+       "q": 1,
+       "alt": [
+        "le cadenas"
+       ]
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la porte"
+    },
+    {
+     "t": "La lampe de la chambre est très haute, je n’y arrive pas.",
+     "en": "The lamp in the bedroom is very high, I can’t reach it.",
+     "items": [
+      {
+       "w": "l’échelle",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "la lampe"
+    },
+    {
+     "t": "Je veux accrocher un tableau dans la chambre. Il me faut un marteau et un crochet.",
+     "en": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "items": [
+      {
+       "w": "le marteau",
+       "q": 1
+      },
+      {
+       "w": "le crochet",
+       "q": 1
+      }
+     ],
+     "room": "la chambre",
+     "thing": "le cadre"
+    },
+    {
+     "t": "Je veux construire un petit mur à côté de la clôture du jardin.",
+     "en": "I want to build a small wall next to the garden fence.",
+     "items": [
+      {
+       "w": "la brique",
+       "q": 1
+      }
+     ],
+     "room": "le jardin",
+     "thing": "la clôture"
+    },
+    {
+     "t": "La porte de la cuisine est cassée et je n’ai pas d’outils.",
+     "en": "The kitchen door is broken and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "la boîte à outils",
+       "q": 1,
+       "alt": [
+        "le tournevis",
+        "le marteau"
+       ]
+      }
+     ],
+     "room": "la cuisine",
+     "thing": "la porte"
     }
    ]
   }

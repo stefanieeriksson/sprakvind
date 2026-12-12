@@ -76,7 +76,8 @@
   "nature",
   "travel",
   "time",
-  "country"
+  "country",
+  "tools"
  ],
  "exclude": [
   [
@@ -7117,6 +7118,419 @@
       "tod": "morning",
       "n": 2
      }
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "name": "The Handyman",
+   "en": "Fixaren (hantverkare)",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🧰",
+   "aw": [
+    "#c0662a",
+    "#fdf0e4"
+   ],
+   "shelf": [
+    "a hammer",
+    "a screwdriver",
+    "a spanner",
+    "a saw",
+    "an axe",
+    "a screw",
+    "a hook",
+    "a chain",
+    "a magnet",
+    "a padlock",
+    "a ladder",
+    "a toolbox",
+    "a plunger",
+    "a mousetrap",
+    "a fire extinguisher",
+    "a brick"
+   ],
+   "fix": {
+    "rooms": [
+     "a kitchen",
+     "a bathroom",
+     "a bedroom",
+     "a living room",
+     "a garden"
+    ],
+    "things": [
+     "a fridge",
+     "a tap",
+     "a shower",
+     "a toilet",
+     "a sink",
+     "a socket",
+     "a door",
+     "a window",
+     "a bed",
+     "a chair",
+     "a table",
+     "a lamp",
+     "a TV",
+     "a bath",
+     "a sofa",
+     "a picture",
+     "a fence"
+    ],
+    "when": [
+     {
+      "k": "today",
+      "t": "Can you come today?",
+      "en": "Kan du komma i dag?"
+     },
+     {
+      "k": "tomorrow morning",
+      "t": "Can you come tomorrow morning?",
+      "en": "Kan du komma i morgon förmiddag?"
+     },
+     {
+      "k": "tomorrow afternoon",
+      "t": "Can you come tomorrow afternoon?",
+      "en": "Kan du komma i morgon eftermiddag?"
+     },
+     {
+      "k": "on Monday",
+      "t": "Can you come on Monday?",
+      "en": "Kan du komma på måndag?"
+     },
+     {
+      "k": "on Saturday",
+      "t": "Can you come on Saturday?",
+      "en": "Kan du komma på lördag?"
+     }
+    ]
+   },
+   "orders": [
+    {
+     "t": "The kitchen tap is dripping.",
+     "en": "Kranen i köket droppar.",
+     "items": [
+      {
+       "w": "a spanner",
+       "q": 1
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a tap"
+    },
+    {
+     "t": "The bathroom tap is dripping.",
+     "en": "Kranen i badrummet droppar.",
+     "items": [
+      {
+       "w": "a spanner",
+       "q": 1
+      }
+     ],
+     "room": "a bathroom",
+     "thing": "a tap"
+    },
+    {
+     "t": "The toilet in the bathroom is blocked.",
+     "en": "Toaletten i badrummet är stopp.",
+     "items": [
+      {
+       "w": "a plunger",
+       "q": 1
+      }
+     ],
+     "room": "a bathroom",
+     "thing": "a toilet"
+    },
+    {
+     "t": "The kitchen sink is blocked.",
+     "en": "Diskhon i köket är stopp.",
+     "items": [
+      {
+       "w": "a plunger",
+       "q": 1
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a sink"
+    },
+    {
+     "t": "The fridge in the kitchen is making a strange noise.",
+     "en": "Kylskåpet i köket låter konstigt.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a fridge"
+    },
+    {
+     "t": "The lamp in the living room is loose.",
+     "en": "Lampan i vardagsrummet sitter löst.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1
+      }
+     ],
+     "room": "a living room",
+     "thing": "a lamp"
+    },
+    {
+     "t": "The bed in the bedroom wobbles: a screw is missing.",
+     "en": "Sängen i sovrummet vickar: det fattas en skruv.",
+     "items": [
+      {
+       "w": "a screw",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a bed"
+    },
+    {
+     "t": "One of the kitchen chairs is broken.",
+     "en": "En av stolarna i köket är trasig.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1,
+       "alt": [
+        "a screwdriver"
+       ]
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a chair"
+    },
+    {
+     "t": "I can’t lock the garden door.",
+     "en": "Jag kan inte låsa dörren i trädgården.",
+     "items": [
+      {
+       "w": "a padlock",
+       "q": 1
+      }
+     ],
+     "room": "a garden",
+     "thing": "a door"
+    },
+    {
+     "t": "I can’t reach the bedroom window: it’s very high.",
+     "en": "Jag når inte fönstret i sovrummet: det sitter väldigt högt.",
+     "items": [
+      {
+       "w": "a ladder",
+       "q": 1
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a window"
+    },
+    {
+     "t": "There’s a mouse behind the fridge in the kitchen!",
+     "en": "Det finns en mus bakom kylskåpet i köket!",
+     "items": [
+      {
+       "w": "a mousetrap",
+       "q": 1
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a fridge"
+    },
+    {
+     "t": "Smoke is coming out of the TV in the living room!",
+     "en": "Det kommer rök ur tv:n i vardagsrummet!",
+     "items": [
+      {
+       "w": "a fire extinguisher",
+       "q": 1
+      }
+     ],
+     "room": "a living room",
+     "thing": "a TV"
+    },
+    {
+     "t": "The garden fence is broken.",
+     "en": "Staketet i trädgården är trasigt.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1
+      }
+     ],
+     "room": "a garden",
+     "thing": "a fence"
+    },
+    {
+     "t": "There’s a big branch on top of the garden fence.",
+     "en": "Det ligger en stor gren på staketet i trädgården.",
+     "items": [
+      {
+       "w": "a saw",
+       "q": 1,
+       "alt": [
+        "an axe"
+       ]
+      }
+     ],
+     "room": "a garden",
+     "thing": "a fence"
+    },
+    {
+     "t": "The shower in the bathroom won’t stop dripping.",
+     "en": "Duschen i badrummet slutar inte droppa.",
+     "items": [
+      {
+       "w": "a spanner",
+       "q": 1
+      }
+     ],
+     "room": "a bathroom",
+     "thing": "a shower"
+    },
+    {
+     "t": "I want to hang a picture in the living room.",
+     "en": "Jag vill hänga upp en tavla i vardagsrummet.",
+     "items": [
+      {
+       "w": "a hook",
+       "q": 1,
+       "alt": [
+        "a hammer"
+       ]
+      }
+     ],
+     "room": "a living room",
+     "thing": "a picture"
+    },
+    {
+     "t": "The socket in the bedroom is loose.",
+     "en": "Eluttaget i sovrummet sitter löst.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a socket"
+    },
+    {
+     "t": "The table in the living room wobbles a lot.",
+     "en": "Bordet i vardagsrummet vickar mycket.",
+     "items": [
+      {
+       "w": "a screwdriver",
+       "q": 1,
+       "alt": [
+        "a screw"
+       ]
+      }
+     ],
+     "room": "a living room",
+     "thing": "a table"
+    },
+    {
+     "t": "I’ve dropped a key behind the sofa in the living room.",
+     "en": "Jag har tappat en nyckel bakom soffan i vardagsrummet.",
+     "items": [
+      {
+       "w": "a magnet",
+       "q": 1
+      }
+     ],
+     "room": "a living room",
+     "thing": "a sofa"
+    },
+    {
+     "t": "The bath in the bathroom won’t empty.",
+     "en": "Badkaret i badrummet töms inte.",
+     "items": [
+      {
+       "w": "a plunger",
+       "q": 1
+      }
+     ],
+     "room": "a bathroom",
+     "thing": "a bath"
+    },
+    {
+     "t": "The dog opens the garden door and runs off.",
+     "en": "Hunden öppnar dörren i trädgården och springer iväg.",
+     "items": [
+      {
+       "w": "a chain",
+       "q": 1,
+       "alt": [
+        "a padlock"
+       ]
+      }
+     ],
+     "room": "a garden",
+     "thing": "a door"
+    },
+    {
+     "t": "The lamp in the bedroom is very high and I can’t reach it.",
+     "en": "Lampan i sovrummet sitter väldigt högt och jag når inte.",
+     "items": [
+      {
+       "w": "a ladder",
+       "q": 1
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a lamp"
+    },
+    {
+     "t": "I want to hang a picture in the bedroom. I need a hammer and a hook.",
+     "en": "Jag vill hänga upp en tavla i sovrummet. Jag behöver en hammare och en krok.",
+     "items": [
+      {
+       "w": "a hammer",
+       "q": 1
+      },
+      {
+       "w": "a hook",
+       "q": 1
+      }
+     ],
+     "room": "a bedroom",
+     "thing": "a picture"
+    },
+    {
+     "t": "I want to build a small wall next to the garden fence.",
+     "en": "Jag vill bygga en liten mur vid staketet i trädgården.",
+     "items": [
+      {
+       "w": "a brick",
+       "q": 1
+      }
+     ],
+     "room": "a garden",
+     "thing": "a fence"
+    },
+    {
+     "t": "The kitchen door is broken and I haven’t got any tools.",
+     "en": "Dörren i köket är trasig och jag har inga verktyg.",
+     "items": [
+      {
+       "w": "a toolbox",
+       "q": 1,
+       "alt": [
+        "a screwdriver",
+        "a hammer"
+       ]
+      }
+     ],
+     "room": "a kitchen",
+     "thing": "a door"
     }
    ]
   }
