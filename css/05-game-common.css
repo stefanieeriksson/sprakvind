@@ -893,3 +893,7 @@ html[lang='sv'] #pw:empty::before {
     justify-content: center;
   }
 }
+/* the result card moves on like Next (js/app/wiring.js) */
+#stage:has(#nx) .res {
+  cursor: pointer;
+}

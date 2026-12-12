@@ -259,3 +259,13 @@ $('#reset').onclick = e => {
   save();
   toast('Progress reset');
 };
+// after an answer, a click or tap on the result card does what Next does (every activity; Dec 2026). Not on the
+// card's own buttons (the speaker …), not while selecting its text, and not on the placeholder before an answer.
+$('#stage').addEventListener('click', e => {
+  const r = e.target.closest('.res');
+  if (!r || r.closest('.hid') || e.target.closest('button, a, input, select, textarea, [data-say]')) return;
+  const sel = window.getSelection && window.getSelection();
+  if (sel && !sel.isCollapsed && r.contains(sel.anchorNode)) return;
+  const nx = $('#stage #nx');
+  if (nx && !nx.disabled && nx.offsetParent !== null) nx.click();
+});
