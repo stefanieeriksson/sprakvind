@@ -97,7 +97,8 @@ function fixBind(s) {
     mkServeUp();
   };
 }
-// serving: where, what (and when) must match too; the room and the thing count toward their words
+// serving: where, what (and when) must match too; the room and the thing count toward their words. The tools are
+// picked on the shelf by tapping (no counts, Dec 2026); about 3 in 10 jobs need two tools, the job's text says so.
 function fixCheck(s, timeout) {
   const f = s.fx,
     o = f.o,

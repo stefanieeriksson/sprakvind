@@ -7059,19 +7059,19 @@
     "el martillo",
     "el destornillador",
     "la llave inglesa",
+    "el taladro",
     "la sierra",
-    "el hacha",
-    "el tornillo",
-    "el gancho",
-    "la cadena",
-    "el imán",
-    "el candado",
+    "la cinta métrica",
+    "el pincel",
     "la escalera de mano",
     "la caja de herramientas",
     "el desatascador",
+    "el tornillo",
+    "el gancho",
+    "el candado",
+    "el imán",
     "la ratonera",
-    "el extintor",
-    "el pincel"
+    "el extintor"
    ],
    "fix": {
     "rooms": [
@@ -7103,7 +7103,10 @@
      "la bañera",
      "el sofá",
      "el cuadro",
-     "la valla"
+     "la valla",
+     "la lavadora",
+     "el horno",
+     "el radiador"
     ],
     "when": [
      {
@@ -7188,7 +7191,26 @@
      "el balcón": "@balcony",
      "el sótano": "@basement",
      "el desván": "@attic",
-     "el despacho": "@office"
+     "el despacho": "@office",
+     "el martillo": "@hammer",
+     "el destornillador": "@screwdriver",
+     "la llave inglesa": "@spanner",
+     "el taladro": "@drill",
+     "la sierra": "@saw",
+     "la cinta métrica": "@tape",
+     "el pincel": "@brush",
+     "la escalera de mano": "@ladder",
+     "la caja de herramientas": "@toolbox",
+     "el desatascador": "@plunger",
+     "el tornillo": "@screw",
+     "el gancho": "@hook",
+     "el candado": "@padlock",
+     "el imán": "@magnet",
+     "la ratonera": "@mousetrap",
+     "el extintor": "@ext",
+     "la lavadora": "@washer",
+     "el horno": "@oven",
+     "el radiador": "@radiator"
     }
    },
    "orders": [
@@ -7318,10 +7340,7 @@
      "items": [
       {
        "w": "el candado",
-       "q": 1,
-       "alt": [
-        "la cadena"
-       ]
+       "q": 1
       }
      ],
      "room": "el jardín",
@@ -7384,10 +7403,7 @@
      "items": [
       {
        "w": "la sierra",
-       "q": 1,
-       "alt": [
-        "el hacha"
-       ]
+       "q": 1
       }
      ],
      "room": "el jardín",
@@ -7479,15 +7495,12 @@
      "thing": "la bañera"
     },
     {
-     "t": "El perro abre la puerta del jardín y se escapa. ¿Puede ponerle una cadena?",
-     "en": "The dog opens the garden door and runs off. Can you put a chain on it?",
+     "t": "El perro abre la puerta del jardín y se escapa. ¿Puede ponerle un candado?",
+     "en": "The dog opens the garden door and runs off. Can you put a padlock on it?",
      "items": [
       {
-       "w": "la cadena",
-       "q": 1,
-       "alt": [
-        "el candado"
-       ]
+       "w": "el candado",
+       "q": 1
       }
      ],
      "room": "el jardín",
@@ -7647,10 +7660,7 @@
      "items": [
       {
        "w": "la sierra",
-       "q": 1,
-       "alt": [
-        "el hacha"
-       ]
+       "q": 1
       }
      ],
      "room": "el dormitorio",
@@ -7716,10 +7726,7 @@
      "items": [
       {
        "w": "el candado",
-       "q": 1,
-       "alt": [
-        "la cadena"
-       ]
+       "q": 1
       }
      ],
      "room": "el jardín",
@@ -7774,10 +7781,7 @@
      "items": [
       {
        "w": "el candado",
-       "q": 1,
-       "alt": [
-        "la cadena"
-       ]
+       "q": 1
       }
      ],
      "room": "el garaje",
@@ -7908,10 +7912,7 @@
      "items": [
       {
        "w": "la sierra",
-       "q": 1,
-       "alt": [
-        "el hacha"
-       ]
+       "q": 1
       }
      ],
      "room": "el balcón",
@@ -7977,10 +7978,7 @@
      "items": [
       {
        "w": "el candado",
-       "q": 1,
-       "alt": [
-        "la cadena"
-       ]
+       "q": 1
       }
      ],
      "room": "el sótano",
@@ -8260,6 +8258,1202 @@
      ],
      "room": "el despacho",
      "thing": "la puerta"
+    },
+    {
+     "t": "Quiero un horno nuevo en la cocina, pero el viejo sigue conectado. Hay que soltar el tubo de atrás.",
+     "en": "I want a new oven in the kitchen, but the old one is still connected. The pipe at the back has to be undone.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el horno"
+    },
+    {
+     "t": "¡El horno de la cocina está ardiendo! ¡Me olvidé de la pizza!",
+     "en": "The oven in the kitchen is on fire! I forgot the pizza!",
+     "items": [
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el horno"
+    },
+    {
+     "t": "El horno nuevo no cabe en la cocina. Primero tengo que medir el hueco y luego hay que serrar un trozo de la balda.",
+     "en": "The new oven doesn’t fit in the kitchen. First I need to measure the gap, then a bit of the shelf has to be sawn off.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el horno"
+    },
+    {
+     "t": "Vive un ratón detrás del horno de la cocina. Sale cada vez que hago un pastel.",
+     "en": "A mouse lives behind the oven in the kitchen. It comes out every time I bake.",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el horno"
+    },
+    {
+     "t": "El fregadero de la cocina está atascado y el tubo de debajo está flojo. Hay que desatascarlo y apretar el tubo.",
+     "en": "The kitchen sink is blocked and the pipe underneath is loose. It needs unblocking, and the pipe needs tightening.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      },
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el fregadero"
+    },
+    {
+     "t": "Quiero poner una lavadora en la cocina. Tengo que medir el espacio y conectar el agua.",
+     "en": "I want to put a washing machine in the kitchen. I need to measure the space and connect the water.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "Quiero una balda pequeña junto a la ventana de la cocina. Tengo que hacer agujeros y atornillarla.",
+     "en": "I want a little shelf by the kitchen window. I need to drill holes and screw it on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Quiero sacar la lavadora vieja del baño. Primero hay que desconectar el tubo del agua.",
+     "en": "I want to take the old washing machine out of the bathroom. The water pipe has to be disconnected first.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "El agua de la lavadora del baño no se va. Hay algo atascado en el tubo.",
+     "en": "The water in the washing machine in the bathroom won’t drain. Something is stuck in the pipe.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "Quiero una lavadora más grande en el baño. ¿Cabrá? Necesito saber cuánto espacio hay.",
+     "en": "I want a bigger washing machine in the bathroom. Will it fit? I need to know how much space there is.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "Quiero un váter nuevo en el baño. Primero hay que soltar el viejo del tubo del agua.",
+     "en": "I want a new toilet in the bathroom. The old one has to be undone from the water pipe first.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "el váter"
+    },
+    {
+     "t": "El fregadero de la cocina se ha separado de la pared. Hay que hacer agujeros nuevos y volver a atornillarlo.",
+     "en": "The sink in the kitchen has come away from the wall. New holes have to be drilled, and it has to be screwed back on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "la cocina",
+     "thing": "el fregadero"
+    },
+    {
+     "t": "Quiero colgar una cortina de ducha en el baño. Necesito agujeros en la pared y dos ganchos.",
+     "en": "I want to hang a shower curtain in the bathroom. I need holes in the wall and two hooks.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la ducha"
+    },
+    {
+     "t": "El váter del baño hace un ruido raro toda la noche. No tengo ni idea de qué le pasa.",
+     "en": "The toilet in the bathroom makes a strange noise all night. I have no idea what’s wrong.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "el váter"
+    },
+    {
+     "t": "El panel lateral de la bañera del baño se ha soltado. Necesita tornillos nuevos bien apretados.",
+     "en": "The side panel of the bath in the bathroom has come off. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "la bañera"
+    },
+    {
+     "t": "El grifo del baño se mueve. Falta un tornillo y hay que apretar los otros.",
+     "en": "The tap in the bathroom wobbles. A screw is missing, and the others need tightening.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el baño",
+     "thing": "el grifo"
+    },
+    {
+     "t": "Quiero pintar el radiador del dormitorio de blanco. Se ha puesto un poco amarillo.",
+     "en": "I want to paint the radiator in the bedroom white. It has gone a bit yellow.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el radiador"
+    },
+    {
+     "t": "Por la noche algo rasca detrás del radiador del dormitorio. Creo que es un ratón.",
+     "en": "Something scratches behind the radiator in the bedroom at night. I think it’s a mouse.",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el radiador"
+    },
+    {
+     "t": "La cama del dormitorio es demasiado alta. Tengo que medir las patas y serrarlas más cortas.",
+     "en": "The bed in the bedroom is too high. I need to measure the legs and saw them shorter.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la cama"
+    },
+    {
+     "t": "Quiero una lámpara nueva en el techo del dormitorio. El techo es alto y la lámpara vieja está atornillada.",
+     "en": "I want a new lamp on the bedroom ceiling. The ceiling is high, and the old lamp is screwed on.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero colgar cortinas en la ventana del dormitorio. Necesito agujeros en la pared y ganchos.",
+     "en": "I want to hang curtains at the bedroom window. I need holes in the wall and hooks.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la ventana"
+    },
+    {
+     "t": "La televisión del dormitorio ha dejado de funcionar. No tengo ni idea de por qué.",
+     "en": "The TV in the bedroom has stopped working. I have no idea why.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "la televisión"
+    },
+    {
+     "t": "Quiero quitar el enchufe viejo de la pared del dormitorio. Está sujeto con dos tornillos.",
+     "en": "I want to take the old socket off the wall in the bedroom. It’s held on with two screws.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "Quiero tres cuadros en línea recta en el dormitorio. Primero tengo que medir y luego clavar los clavos.",
+     "en": "I want three pictures in a straight line in the bedroom. I have to measure first and then knock in the nails.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "el martillo",
+       "q": 1
+      }
+     ],
+     "room": "el dormitorio",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Quiero la televisión en la pared del salón. Hay que taladrar y atornillarla.",
+     "en": "I want the TV on the wall in the living room. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la televisión"
+    },
+    {
+     "t": "Quiero comprar una tapa para el radiador del salón. Necesito saber cuánto mide de ancho.",
+     "en": "I want to buy a cover for the radiator in the living room. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el radiador"
+    },
+    {
+     "t": "Se me ha caído una caja entera de alfileres detrás del sofá del salón. Algo que atraiga el metal sería más rápido.",
+     "en": "I’ve dropped a whole box of pins behind the sofa in the living room. Something that picks up metal would be quicker.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el sofá"
+    },
+    {
+     "t": "Quiero pintar el marco de la ventana grande del salón. La parte de arriba está muy alta.",
+     "en": "I want to paint the big window frame in the living room. The top is very high up.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la ventana"
+    },
+    {
+     "t": "¡Sale humo de la lámpara del techo del salón! ¡Está demasiado alta para llegar!",
+     "en": "Smoke is coming from the lamp on the ceiling in the living room! It’s too high to reach!",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero colgar un cuadro muy pesado en el salón. Necesita un gancho fuerte en un agujero taladrado.",
+     "en": "I want to hang a very heavy picture in the living room. It needs a strong hook in a drilled hole.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Quiero un sofá nuevo para el salón. Primero necesito saber cuánto mide el viejo.",
+     "en": "I want a new sofa for the living room. First I need to know how long the old one is.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el sofá"
+    },
+    {
+     "t": "Quiero un enchufe nuevo al lado del sofá del salón. Hay que hacer un agujero y atornillar el enchufe.",
+     "en": "I want a new socket next to the sofa in the living room. A hole has to be drilled and the socket screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el salón",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "Quiero que la valla del jardín sea más baja. Tengo que medirla y serrar un trozo.",
+     "en": "I want the fence in the garden to be lower. I need to measure it and saw a piece off.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "El árbol junto a la valla del jardín es demasiado alto. Alguien tiene que subir y serrar la copa.",
+     "en": "The tree by the fence in the garden is too tall. Someone has to climb up and saw off the top.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "Quiero un candado en la puerta del jardín. Primero hay que hacer agujeros para ponerlo.",
+     "en": "I want a padlock on the garden door. Holes have to be drilled for it first.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el candado",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la puerta"
+    },
+    {
+     "t": "Quiero convertir la mesa vieja del jardín en un banco. Hay que serrar las patas y clavar una tabla.",
+     "en": "I want to turn the old table in the garden into a bench. The legs have to be sawn off and a board nailed on.",
+     "items": [
+      {
+       "w": "la sierra",
+       "q": 1
+      },
+      {
+       "w": "el martillo",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero un grifo fuera, en el jardín. Hay que conectarlo al tubo del agua.",
+     "en": "I want a tap outside in the garden. It has to be connected to the water pipe.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "el grifo"
+    },
+    {
+     "t": "Una silla del jardín se ha desmontado. Necesita tornillos nuevos bien apretados.",
+     "en": "A chair in the garden has fallen apart. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero colgar una lámpara en la pared de la casa, en el jardín. Necesito un agujero en la pared y un gancho.",
+     "en": "I want to hang a lamp on the house wall in the garden. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "La valla del jardín está rota y fea. Primero hay que clavar las tablas y luego darle un color nuevo.",
+     "en": "The fence in the garden is broken and ugly. First the boards need nailing, then a new colour.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      },
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el jardín",
+     "thing": "la valla"
+    },
+    {
+     "t": "Quiero poner la lavadora en el garaje. Hay que conectar el agua.",
+     "en": "I want to put the washing machine in the garage. The water has to be connected.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "La puerta del garaje roza el suelo. Tengo que medir cuánto y luego hay que serrar un poco por abajo.",
+     "en": "The garage door scrapes on the floor. I have to measure how much, then a bit has to be sawn off the bottom.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la puerta"
+    },
+    {
+     "t": "¡Salen chispas y humo del enchufe del garaje!",
+     "en": "Sparks and smoke are coming out of the socket in the garage!",
+     "items": [
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "La ventana del garaje está rota. Quiero taparla con una tabla. Con unos clavos aguantará.",
+     "en": "The window in the garage is broken. I want to cover it with a board. A few nails will hold it.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Quiero un radiador pequeño en la pared del garaje. Hay que taladrar y atornillarlo.",
+     "en": "I want a small radiator on the wall in the garage. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "el radiador"
+    },
+    {
+     "t": "Se me han caído unos clavos detrás de la nevera del garaje. Son demasiado pequeños para cogerlos con la mano.",
+     "en": "I’ve dropped some nails behind the fridge in the garage. They’re too small to pick up by hand.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la nevera"
+    },
+    {
+     "t": "Quiero convertir la mesa vieja del garaje en un banco de trabajo. Hay que hacer agujeros y atornillar unas tablas.",
+     "en": "I want to turn the old table in the garage into a workbench. Holes have to be drilled and boards screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero una lámpara larga en el centro del techo del garaje. Tengo que medir dónde está el centro y hacer los agujeros.",
+     "en": "I want a long lamp in the middle of the garage ceiling. I need to measure where the middle is and drill the holes.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "el taladro",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "La puerta grande del garaje se ha quedado atascada a media altura. No llego arriba y no sé qué le pasa.",
+     "en": "The big garage door is stuck halfway up. I can’t reach the top, and I don’t know what’s wrong.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1
+      },
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el garaje",
+     "thing": "la puerta"
+    },
+    {
+     "t": "La mesa del balcón es demasiado grande. Mediré el balcón y luego hay que serrar la mesa.",
+     "en": "The table on the balcony is too big. I’ll measure the balcony, then the table has to be sawn smaller.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la mesa"
+    },
+    {
+     "t": "La lámpara encima de la puerta del balcón está rota. Está muy alta y atornillada.",
+     "en": "The lamp above the balcony door is broken. It’s high up, and it’s screwed on.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Nos vamos de vacaciones. Quiero cerrar con candado la puerta del balcón desde fuera.",
+     "en": "We’re going on holiday. I want to lock the balcony door from the outside.",
+     "items": [
+      {
+       "w": "el candado",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la puerta"
+    },
+    {
+     "t": "La valla del balcón se mueve. Hay que apretar las tuercas.",
+     "en": "The fence on the balcony wobbles. The nuts need tightening.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la valla"
+    },
+    {
+     "t": "Quiero pintar la valla del balcón de verde, como un jardincito.",
+     "en": "I want to paint the fence on the balcony green, like a little garden.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la valla"
+    },
+    {
+     "t": "La ventana encima de la puerta del balcón se ha quedado abierta y está muy alta.",
+     "en": "The window above the balcony door is stuck open, and it’s very high up.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Se ha soltado una pata de la mesa del balcón. Necesita tornillos nuevos bien apretados.",
+     "en": "A leg has come off the table on the balcony. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero colgar un farol en la pared del balcón. Necesito un agujero en la pared y un gancho.",
+     "en": "I want to hang a lantern on the balcony wall. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el balcón",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "La lavadora del sótano pierde agua. La manguera de atrás está floja.",
+     "en": "The washing machine in the basement is leaking. The hose at the back is loose.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "La lavadora del sótano está llena de agua. El desagüe está atascado y la manguera está floja.",
+     "en": "The washing machine in the basement is full of water. The drain is blocked and the hose is loose.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      },
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "El radiador del sótano gotea por abajo. Se ha aflojado una tuerca.",
+     "en": "The radiator in the basement is leaking at the bottom. A nut has come loose.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "el radiador"
+    },
+    {
+     "t": "Hay una ducha vieja en el sótano. El agua no se va y la alcachofa está floja.",
+     "en": "There’s an old shower in the basement. The water won’t drain, and the shower head is loose.",
+     "items": [
+      {
+       "w": "el desatascador",
+       "q": 1
+      },
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la ducha"
+    },
+    {
+     "t": "¡El enchufe del sótano está echando humo! ¡Huele a plástico quemado!",
+     "en": "The socket in the basement is smoking! I can smell burning plastic!",
+     "items": [
+      {
+       "w": "el extintor",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "Quiero una mesa de ping-pong en el sótano. ¿Hay sitio suficiente? Tengo que medir.",
+     "en": "I want a table tennis table in the basement. Is there enough room? I need to measure.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero una nevera más grande en el sótano. Necesito saber cuánto espacio hay.",
+     "en": "I want a bigger fridge in the basement. I need to know how much space there is.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la nevera"
+    },
+    {
+     "t": "¡Hay un nido de ratones detrás de la lavadora del sótano!",
+     "en": "There’s a mouse nest behind the washing machine in the basement!",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "la lavadora"
+    },
+    {
+     "t": "Quiero colgar un cuadro viejo de la familia en el sótano. Un clavo va en la pared y el cuadro cuelga de un gancho.",
+     "en": "I want to hang an old family picture in the basement. A nail goes in the wall, and the picture hangs on a hook.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el sótano",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Quiero pintar el radiador viejo del desván de azul.",
+     "en": "I want to paint the old radiator in the attic blue.",
+     "items": [
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "el radiador"
+    },
+    {
+     "t": "La ventana del tejado del desván no cierra. Está muy alta y la manilla está suelta.",
+     "en": "The roof window in the attic won’t close. It’s high up, and the handle is loose.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la ventana"
+    },
+    {
+     "t": "Quiero colgar una lámpara de la viga grande del desván. Está muy alta.",
+     "en": "I want to hang a lamp from the big beam in the attic. It’s very high up.",
+     "items": [
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero montar la cama nueva en el desván. Ha llegado en una caja grande y no tengo herramientas.",
+     "en": "I want to put together the new bed in the attic. It came in a big box, and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "la caja de herramientas",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la cama"
+    },
+    {
+     "t": "Estaba colgando un cuadro en el desván y se me cayeron todos los clavos al suelo. Algo que atraiga el metal me ayudaría.",
+     "en": "I was hanging a picture in the attic and dropped all the nails on the floor. Something that picks up metal would help.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Hay una bañera vieja en el desván que queremos quitar. Todavía está conectada al agua y no sé cómo se desmonta.",
+     "en": "There’s an old bath in the attic that we want to take out. It’s still connected to the water, and I don’t know how it comes apart.",
+     "items": [
+      {
+       "w": "la llave inglesa",
+       "q": 1
+      },
+      {
+       "w": "la caja de herramientas",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la bañera"
+    },
+    {
+     "t": "Vive un ratón arriba, junto a la ventana del desván. Hay que poner una trampa allí arriba, y está muy alto.",
+     "en": "A mouse lives up by the window in the attic. A trap has to go up there, and it’s very high.",
+     "items": [
+      {
+       "w": "la ratonera",
+       "q": 1
+      },
+      {
+       "w": "la escalera de mano",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la ventana"
+    },
+    {
+     "t": "La mecedora vieja del desván está rota y fea. Hay que clavarla y darle un color nuevo.",
+     "en": "The old rocking chair in the attic is broken and ugly. It needs nailing together and a new colour.",
+     "items": [
+      {
+       "w": "el martillo",
+       "q": 1
+      },
+      {
+       "w": "el pincel",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero cerrar con candado la puerta del desván. Mis hijos suben y juegan con todo.",
+     "en": "I want to lock the attic door. My children go up there and play with everything.",
+     "items": [
+      {
+       "w": "el candado",
+       "q": 1
+      }
+     ],
+     "room": "el desván",
+     "thing": "la puerta"
+    },
+    {
+     "t": "El radiador del despacho hace gorgoteos. Tiene aire, y hay que abrir un tornillito del lado.",
+     "en": "The radiator in the office gurgles. There’s air in it, and a little screw on the side has to be opened.",
+     "items": [
+      {
+       "w": "el destornillador",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "el radiador"
+    },
+    {
+     "t": "Quiero colgar un cuadro grande en el despacho, justo en el centro. Primero mido y luego taladro.",
+     "en": "I want to hang a big picture in the office, exactly in the middle. I’ll measure first, then drill.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "el taladro",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "el cuadro"
+    },
+    {
+     "t": "Quiero una balda debajo de la mesa del despacho. Hay que taladrar y atornillarla.",
+     "en": "I want a shelf under the table in the office. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la mesa"
+    },
+    {
+     "t": "Quiero colgar una lámpara encima de la mesa del despacho. Necesito un agujero en el techo y un gancho.",
+     "en": "I want to hang a lamp over the table in the office. I need a hole in the ceiling and a hook.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el gancho",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la lámpara"
+    },
+    {
+     "t": "Quiero un enchufe nuevo debajo de la mesa del despacho. Tengo que medir dónde va y hacer un agujero.",
+     "en": "I want a new socket under the table in the office. I need to measure where it goes and drill a hole.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "el taladro",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "el enchufe"
+    },
+    {
+     "t": "Se me han caído todos los clips debajo de la silla del despacho. Algo que atraiga el metal sería perfecto.",
+     "en": "I’ve dropped all my paper clips under the chair in the office. Something that picks up metal would be perfect.",
+     "items": [
+      {
+       "w": "el imán",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la silla"
+    },
+    {
+     "t": "Quiero un estor nuevo para la ventana del despacho. Necesito saber cuánto mide de ancho.",
+     "en": "I want new blinds for the office window. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la ventana"
+    },
+    {
+     "t": "La puerta nueva del despacho es demasiado alta. Tengo que medirla y serrar un poco.",
+     "en": "The new office door is too tall. I need to measure it and saw a bit off.",
+     "items": [
+      {
+       "w": "la cinta métrica",
+       "q": 1
+      },
+      {
+       "w": "la sierra",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la puerta"
+    },
+    {
+     "t": "Quiero una televisión en la pared del despacho para las reuniones. Hay que taladrar y atornillarla.",
+     "en": "I want a TV on the wall in the office for meetings. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "el taladro",
+       "q": 1
+      },
+      {
+       "w": "el tornillo",
+       "q": 1
+      }
+     ],
+     "room": "el despacho",
+     "thing": "la televisión"
     }
    ]
   },

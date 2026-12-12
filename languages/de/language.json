@@ -7471,19 +7471,19 @@
     "der Hammer",
     "der Schraubenzieher",
     "der Schraubenschlüssel",
+    "die Bohrmaschine",
     "die Säge",
-    "die Axt",
-    "die Schraube",
-    "der Haken",
-    "die Kette",
-    "der Magnet",
-    "das Vorhängeschloss",
+    "das Maßband",
+    "der Pinsel",
     "die Leiter",
     "der Werkzeugkasten",
     "die Saugglocke",
+    "die Schraube",
+    "der Haken",
+    "das Vorhängeschloss",
+    "der Magnet",
     "die Mausefalle",
-    "der Feuerlöscher",
-    "der Pinsel"
+    "der Feuerlöscher"
    ],
    "fix": {
     "rooms": [
@@ -7515,7 +7515,10 @@
      "die Badewanne",
      "das Sofa",
      "das Bild",
-     "der Zaun"
+     "der Zaun",
+     "die Waschmaschine",
+     "der Backofen",
+     "der Heizkörper"
     ],
     "when": [
      {
@@ -7600,7 +7603,26 @@
      "der Balkon": "@balcony",
      "der Keller": "@basement",
      "der Dachboden": "@attic",
-     "das Büro": "@office"
+     "das Büro": "@office",
+     "der Hammer": "@hammer",
+     "der Schraubenzieher": "@screwdriver",
+     "der Schraubenschlüssel": "@spanner",
+     "die Bohrmaschine": "@drill",
+     "die Säge": "@saw",
+     "das Maßband": "@tape",
+     "der Pinsel": "@brush",
+     "die Leiter": "@ladder",
+     "der Werkzeugkasten": "@toolbox",
+     "die Saugglocke": "@plunger",
+     "die Schraube": "@screw",
+     "der Haken": "@hook",
+     "das Vorhängeschloss": "@padlock",
+     "der Magnet": "@magnet",
+     "die Mausefalle": "@mousetrap",
+     "der Feuerlöscher": "@ext",
+     "die Waschmaschine": "@washer",
+     "der Backofen": "@oven",
+     "der Heizkörper": "@radiator"
     }
    },
    "orders": [
@@ -7730,10 +7752,7 @@
      "items": [
       {
        "w": "das Vorhängeschloss",
-       "q": 1,
-       "alt": [
-        "die Kette"
-       ]
+       "q": 1
       }
      ],
      "room": "der Garten",
@@ -7796,10 +7815,7 @@
      "items": [
       {
        "w": "die Säge",
-       "q": 1,
-       "alt": [
-        "die Axt"
-       ]
+       "q": 1
       }
      ],
      "room": "der Garten",
@@ -7891,15 +7907,12 @@
      "thing": "die Badewanne"
     },
     {
-     "t": "Der Hund macht die Tür im Garten auf und läuft weg. Können Sie eine Kette anbringen?",
-     "en": "The dog opens the garden door and runs off. Can you put a chain on it?",
+     "t": "Der Hund macht die Tür im Garten auf und läuft weg. Können Sie ein Vorhängeschloss anbringen?",
+     "en": "The dog opens the garden door and runs off. Can you put a padlock on it?",
      "items": [
       {
-       "w": "die Kette",
-       "q": 1,
-       "alt": [
-        "das Vorhängeschloss"
-       ]
+       "w": "das Vorhängeschloss",
+       "q": 1
       }
      ],
      "room": "der Garten",
@@ -8059,10 +8072,7 @@
      "items": [
       {
        "w": "die Säge",
-       "q": 1,
-       "alt": [
-        "die Axt"
-       ]
+       "q": 1
       }
      ],
      "room": "das Schlafzimmer",
@@ -8128,10 +8138,7 @@
      "items": [
       {
        "w": "das Vorhängeschloss",
-       "q": 1,
-       "alt": [
-        "die Kette"
-       ]
+       "q": 1
       }
      ],
      "room": "der Garten",
@@ -8186,10 +8193,7 @@
      "items": [
       {
        "w": "das Vorhängeschloss",
-       "q": 1,
-       "alt": [
-        "die Kette"
-       ]
+       "q": 1
       }
      ],
      "room": "die Garage",
@@ -8320,10 +8324,7 @@
      "items": [
       {
        "w": "die Säge",
-       "q": 1,
-       "alt": [
-        "die Axt"
-       ]
+       "q": 1
       }
      ],
      "room": "der Balkon",
@@ -8389,10 +8390,7 @@
      "items": [
       {
        "w": "das Vorhängeschloss",
-       "q": 1,
-       "alt": [
-        "die Kette"
-       ]
+       "q": 1
       }
      ],
      "room": "der Keller",
@@ -8672,6 +8670,1202 @@
      ],
      "room": "das Büro",
      "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte einen neuen Backofen in der Küche, aber der alte ist noch angeschlossen. Das Rohr hinten muss gelöst werden.",
+     "en": "I want a new oven in the kitchen, but the old one is still connected. The pipe at the back has to be undone.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Backofen"
+    },
+    {
+     "t": "Der Backofen in der Küche brennt! Ich habe die Pizza vergessen!",
+     "en": "The oven in the kitchen is on fire! I forgot the pizza!",
+     "items": [
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Backofen"
+    },
+    {
+     "t": "Der neue Backofen passt nicht in die Küche. Zuerst muss ich die Lücke messen, dann muss ein Stück vom Regal abgesägt werden.",
+     "en": "The new oven doesn’t fit in the kitchen. First I need to measure the gap, then a bit of the shelf has to be sawn off.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Backofen"
+    },
+    {
+     "t": "Hinter dem Backofen in der Küche wohnt eine Maus. Sie kommt jedes Mal raus, wenn ich backe.",
+     "en": "A mouse lives behind the oven in the kitchen. It comes out every time I bake.",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "der Backofen"
+    },
+    {
+     "t": "Die Spüle in der Küche ist verstopft und das Rohr darunter ist locker. Sie muss frei gemacht und das Rohr festgezogen werden.",
+     "en": "The kitchen sink is blocked and the pipe underneath is loose. It needs unblocking, and the pipe needs tightening.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Spüle"
+    },
+    {
+     "t": "Ich möchte eine Waschmaschine in die Küche stellen. Ich muss den Platz ausmessen und das Wasser anschließen.",
+     "en": "I want to put a washing machine in the kitchen. I need to measure the space and connect the water.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Ich möchte ein kleines Regal neben dem Küchenfenster. Ich muss Löcher bohren und es festschrauben.",
+     "en": "I want a little shelf by the kitchen window. I need to drill holes and screw it on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Ich möchte die alte Waschmaschine aus dem Badezimmer holen. Zuerst muss das Wasserrohr abgeschraubt werden.",
+     "en": "I want to take the old washing machine out of the bathroom. The water pipe has to be disconnected first.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Das Wasser in der Waschmaschine im Badezimmer läuft nicht ab. Im Rohr steckt etwas fest.",
+     "en": "The water in the washing machine in the bathroom won’t drain. Something is stuck in the pipe.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Ich möchte eine größere Waschmaschine im Badezimmer. Passt sie? Ich muss wissen, wie viel Platz da ist.",
+     "en": "I want a bigger washing machine in the bathroom. Will it fit? I need to know how much space there is.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Ich möchte eine neue Toilette im Badezimmer. Die alte muss zuerst vom Wasserrohr abgeschraubt werden.",
+     "en": "I want a new toilet in the bathroom. The old one has to be undone from the water pipe first.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Toilette"
+    },
+    {
+     "t": "Die Spüle in der Küche hat sich von der Wand gelöst. Es müssen neue Löcher gebohrt werden, und sie muss wieder festgeschraubt werden.",
+     "en": "The sink in the kitchen has come away from the wall. New holes have to be drilled, and it has to be screwed back on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "die Küche",
+     "thing": "die Spüle"
+    },
+    {
+     "t": "Ich möchte im Badezimmer einen Duschvorhang aufhängen. Ich brauche Löcher in der Wand und zwei Haken.",
+     "en": "I want to hang a shower curtain in the bathroom. I need holes in the wall and two hooks.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Dusche"
+    },
+    {
+     "t": "Die Toilette im Badezimmer macht die ganze Nacht ein komisches Geräusch. Ich habe keine Ahnung, was los ist.",
+     "en": "The toilet in the bathroom makes a strange noise all night. I have no idea what’s wrong.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Toilette"
+    },
+    {
+     "t": "Die Verkleidung der Badewanne im Badezimmer ist abgefallen. Sie braucht neue Schrauben, fest angezogen.",
+     "en": "The side panel of the bath in the bathroom has come off. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "die Badewanne"
+    },
+    {
+     "t": "Der Wasserhahn im Badezimmer wackelt. Eine Schraube fehlt, und die anderen müssen festgezogen werden.",
+     "en": "The tap in the bathroom wobbles. A screw is missing, and the others need tightening.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "das Badezimmer",
+     "thing": "der Wasserhahn"
+    },
+    {
+     "t": "Ich möchte den Heizkörper im Schlafzimmer weiß streichen. Er ist etwas gelb geworden.",
+     "en": "I want to paint the radiator in the bedroom white. It has gone a bit yellow.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Nachts kratzt etwas hinter dem Heizkörper im Schlafzimmer. Ich glaube, es ist eine Maus.",
+     "en": "Something scratches behind the radiator in the bedroom at night. I think it’s a mouse.",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Das Bett im Schlafzimmer ist zu hoch. Ich muss die Beine messen und kürzer sägen.",
+     "en": "The bed in the bedroom is too high. I need to measure the legs and saw them shorter.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Bett"
+    },
+    {
+     "t": "Ich möchte eine neue Lampe an der Decke im Schlafzimmer. Die Decke ist hoch, und die alte Lampe ist festgeschraubt.",
+     "en": "I want a new lamp on the bedroom ceiling. The ceiling is high, and the old lamp is screwed on.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte am Schlafzimmerfenster Vorhänge aufhängen. Ich brauche Löcher in der Wand und Haken.",
+     "en": "I want to hang curtains at the bedroom window. I need holes in the wall and hooks.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Der Fernseher im Schlafzimmer geht nicht mehr. Ich habe keine Ahnung, warum.",
+     "en": "The TV in the bedroom has stopped working. I have no idea why.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "der Fernseher"
+    },
+    {
+     "t": "Ich möchte die alte Steckdose im Schlafzimmer von der Wand abnehmen. Sie ist mit zwei Schrauben befestigt.",
+     "en": "I want to take the old socket off the wall in the bedroom. It’s held on with two screws.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Ich möchte drei Bilder in einer geraden Linie im Schlafzimmer. Ich muss zuerst messen und dann die Nägel einschlagen.",
+     "en": "I want three pictures in a straight line in the bedroom. I have to measure first and then knock in the nails.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "der Hammer",
+       "q": 1
+      }
+     ],
+     "room": "das Schlafzimmer",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Ich möchte den Fernseher im Wohnzimmer an die Wand hängen. Dafür muss gebohrt und geschraubt werden.",
+     "en": "I want the TV on the wall in the living room. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "der Fernseher"
+    },
+    {
+     "t": "Ich möchte eine Verkleidung für den Heizkörper im Wohnzimmer kaufen. Ich muss wissen, wie breit er ist.",
+     "en": "I want to buy a cover for the radiator in the living room. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Mir ist eine ganze Schachtel Stecknadeln hinter das Sofa im Wohnzimmer gefallen. Etwas, das Metall anzieht, wäre schneller.",
+     "en": "I’ve dropped a whole box of pins behind the sofa in the living room. Something that picks up metal would be quicker.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Sofa"
+    },
+    {
+     "t": "Ich möchte den Rahmen vom großen Fenster im Wohnzimmer streichen. Oben ist es sehr hoch.",
+     "en": "I want to paint the big window frame in the living room. The top is very high up.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Aus der Lampe an der Decke im Wohnzimmer kommt Rauch! Sie hängt zu hoch, ich komme nicht dran!",
+     "en": "Smoke is coming from the lamp on the ceiling in the living room! It’s too high to reach!",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte im Wohnzimmer ein sehr schweres Bild aufhängen. Es braucht einen starken Haken in einem gebohrten Loch.",
+     "en": "I want to hang a very heavy picture in the living room. It needs a strong hook in a drilled hole.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Ich möchte ein neues Sofa fürs Wohnzimmer. Zuerst muss ich wissen, wie lang das alte ist.",
+     "en": "I want a new sofa for the living room. First I need to know how long the old one is.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "das Sofa"
+    },
+    {
+     "t": "Ich möchte eine neue Steckdose neben dem Sofa im Wohnzimmer. Es muss ein Loch gebohrt und die Steckdose festgeschraubt werden.",
+     "en": "I want a new socket next to the sofa in the living room. A hole has to be drilled and the socket screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Wohnzimmer",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Der Zaun im Garten soll niedriger werden. Ich muss ihn messen und ein Stück absägen.",
+     "en": "I want the fence in the garden to be lower. I need to measure it and saw a piece off.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Der Baum am Zaun im Garten ist zu hoch. Jemand muss hinaufsteigen und die Spitze absägen.",
+     "en": "The tree by the fence in the garden is too tall. Someone has to climb up and saw off the top.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Ich möchte ein Vorhängeschloss an der Gartentür. Dafür müssen zuerst Löcher gebohrt werden.",
+     "en": "I want a padlock on the garden door. Holes have to be drilled for it first.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte aus dem alten Tisch im Garten eine Bank machen. Die Beine müssen abgesägt und ein Brett angenagelt werden.",
+     "en": "I want to turn the old table in the garden into a bench. The legs have to be sawn off and a board nailed on.",
+     "items": [
+      {
+       "w": "die Säge",
+       "q": 1
+      },
+      {
+       "w": "der Hammer",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte draußen im Garten einen Wasserhahn. Er muss ans Wasserrohr angeschlossen werden.",
+     "en": "I want a tap outside in the garden. It has to be connected to the water pipe.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Wasserhahn"
+    },
+    {
+     "t": "Ein Stuhl im Garten ist auseinandergefallen. Er braucht neue Schrauben, fest angezogen.",
+     "en": "A chair in the garden has fallen apart. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte im Garten eine Lampe an die Hauswand hängen. Ich brauche ein Loch in der Wand und einen Haken.",
+     "en": "I want to hang a lamp on the house wall in the garden. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Der Zaun im Garten ist kaputt und hässlich. Zuerst müssen die Bretter angenagelt werden, dann bekommt er eine neue Farbe.",
+     "en": "The fence in the garden is broken and ugly. First the boards need nailing, then a new colour.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      },
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Garten",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Ich möchte die Waschmaschine in die Garage stellen. Das Wasser muss angeschlossen werden.",
+     "en": "I want to put the washing machine in the garage. The water has to be connected.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Die Garagentür schleift am Boden. Ich muss messen, wie viel, dann muss unten ein Stück abgesägt werden.",
+     "en": "The garage door scrapes on the floor. I have to measure how much, then a bit has to be sawn off the bottom.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Aus der Steckdose in der Garage kommen Funken und Rauch!",
+     "en": "Sparks and smoke are coming out of the socket in the garage!",
+     "items": [
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Das Fenster in der Garage ist kaputt. Ich möchte es mit einem Brett zumachen. Ein paar Nägel halten das.",
+     "en": "The window in the garage is broken. I want to cover it with a board. A few nails will hold it.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Ich möchte einen kleinen Heizkörper an der Wand in der Garage. Dafür muss gebohrt und geschraubt werden.",
+     "en": "I want a small radiator on the wall in the garage. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Mir sind ein paar Nägel hinter den Kühlschrank in der Garage gefallen. Sie sind zu klein, um sie mit der Hand aufzuheben.",
+     "en": "I’ve dropped some nails behind the fridge in the garage. They’re too small to pick up by hand.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Ich möchte aus dem alten Tisch in der Garage eine Werkbank machen. Dafür müssen Löcher gebohrt und Bretter angeschraubt werden.",
+     "en": "I want to turn the old table in the garage into a workbench. Holes have to be drilled and boards screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte eine lange Lampe genau in der Mitte der Garagendecke. Ich muss die Mitte ausmessen und die Löcher bohren.",
+     "en": "I want a long lamp in the middle of the garage ceiling. I need to measure where the middle is and drill the holes.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Das große Garagentor klemmt auf halber Höhe. Ich komme nicht nach oben, und ich weiß nicht, was los ist.",
+     "en": "The big garage door is stuck halfway up. I can’t reach the top, and I don’t know what’s wrong.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1
+      },
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "die Garage",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Der Tisch auf dem Balkon ist zu groß. Ich messe den Balkon, dann muss der Tisch kleiner gesägt werden.",
+     "en": "The table on the balcony is too big. I’ll measure the balcony, then the table has to be sawn smaller.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Die Lampe über der Balkontür ist kaputt. Sie hängt hoch und ist festgeschraubt.",
+     "en": "The lamp above the balcony door is broken. It’s high up, and it’s screwed on.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Wir fahren in den Urlaub. Ich möchte die Balkontür von außen abschließen.",
+     "en": "We’re going on holiday. I want to lock the balcony door from the outside.",
+     "items": [
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Der Zaun auf dem Balkon wackelt. Die Muttern müssen festgezogen werden.",
+     "en": "The fence on the balcony wobbles. The nuts need tightening.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Ich möchte den Zaun auf dem Balkon grün streichen, wie einen kleinen Garten.",
+     "en": "I want to paint the fence on the balcony green, like a little garden.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Zaun"
+    },
+    {
+     "t": "Das Fenster über der Balkontür klemmt offen, und es ist sehr hoch.",
+     "en": "The window above the balcony door is stuck open, and it’s very high up.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Am Tisch auf dem Balkon ist ein Bein abgegangen. Er braucht neue Schrauben, fest angezogen.",
+     "en": "A leg has come off the table on the balcony. It needs new screws, screwed in tight.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte eine Laterne an die Wand auf dem Balkon hängen. Ich brauche ein Loch in der Wand und einen Haken.",
+     "en": "I want to hang a lantern on the balcony wall. I need a hole in the wall and a hook.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "der Balkon",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Die Waschmaschine im Keller ist undicht. Der Schlauch hinten ist locker.",
+     "en": "The washing machine in the basement is leaking. The hose at the back is loose.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Die Waschmaschine im Keller ist voller Wasser. Der Abfluss ist verstopft und der Schlauch ist locker.",
+     "en": "The washing machine in the basement is full of water. The drain is blocked and the hose is loose.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Der Heizkörper im Keller tropft unten. Eine Mutter hat sich gelöst.",
+     "en": "The radiator in the basement is leaking at the bottom. A nut has come loose.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Im Keller gibt es eine alte Dusche. Das Wasser läuft nicht ab, und der Duschkopf ist locker.",
+     "en": "There’s an old shower in the basement. The water won’t drain, and the shower head is loose.",
+     "items": [
+      {
+       "w": "die Saugglocke",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Dusche"
+    },
+    {
+     "t": "Die Steckdose im Keller qualmt! Es riecht nach verbranntem Plastik!",
+     "en": "The socket in the basement is smoking! I can smell burning plastic!",
+     "items": [
+      {
+       "w": "der Feuerlöscher",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Ich möchte eine Tischtennisplatte im Keller. Ist genug Platz? Ich muss messen.",
+     "en": "I want a table tennis table in the basement. Is there enough room? I need to measure.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte einen größeren Kühlschrank im Keller. Ich muss wissen, wie viel Platz da ist.",
+     "en": "I want a bigger fridge in the basement. I need to know how much space there is.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "der Kühlschrank"
+    },
+    {
+     "t": "Hinter der Waschmaschine im Keller ist ein Mäusenest!",
+     "en": "There’s a mouse nest behind the washing machine in the basement!",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "die Waschmaschine"
+    },
+    {
+     "t": "Ich möchte im Keller ein altes Familienbild aufhängen. Ein Nagel kommt in die Wand, und das Bild hängt an einem Haken.",
+     "en": "I want to hang an old family picture in the basement. A nail goes in the wall, and the picture hangs on a hook.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "der Keller",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Ich möchte den alten Heizkörper auf dem Dachboden blau streichen.",
+     "en": "I want to paint the old radiator in the attic blue.",
+     "items": [
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Das Dachfenster auf dem Dachboden geht nicht zu. Es ist hoch oben, und der Griff ist locker.",
+     "en": "The roof window in the attic won’t close. It’s high up, and the handle is loose.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Ich möchte eine Lampe an den großen Balken auf dem Dachboden hängen. Er ist sehr hoch.",
+     "en": "I want to hang a lamp from the big beam in the attic. It’s very high up.",
+     "items": [
+      {
+       "w": "die Leiter",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte das neue Bett auf dem Dachboden aufbauen. Es kam in einem großen Karton, und ich habe kein Werkzeug.",
+     "en": "I want to put together the new bed in the attic. It came in a big box, and I haven’t got any tools.",
+     "items": [
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Bett"
+    },
+    {
+     "t": "Ich wollte auf dem Dachboden ein Bild aufhängen, und mir sind alle Nägel auf den Boden gefallen. Etwas, das Metall anzieht, würde helfen.",
+     "en": "I was hanging a picture in the attic and dropped all the nails on the floor. Something that picks up metal would help.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Auf dem Dachboden steht eine alte Badewanne, die raus soll. Sie ist noch ans Wasser angeschlossen, und ich weiß nicht, wie man sie abbaut.",
+     "en": "There’s an old bath in the attic that we want to take out. It’s still connected to the water, and I don’t know how it comes apart.",
+     "items": [
+      {
+       "w": "der Schraubenschlüssel",
+       "q": 1
+      },
+      {
+       "w": "der Werkzeugkasten",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "die Badewanne"
+    },
+    {
+     "t": "Oben am Fenster auf dem Dachboden wohnt eine Maus. Da oben muss eine Falle hin, und es ist sehr hoch.",
+     "en": "A mouse lives up by the window in the attic. A trap has to go up there, and it’s very high.",
+     "items": [
+      {
+       "w": "die Mausefalle",
+       "q": 1
+      },
+      {
+       "w": "die Leiter",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Der alte Schaukelstuhl auf dem Dachboden ist kaputt und hässlich. Er muss zusammengenagelt werden und eine neue Farbe bekommen.",
+     "en": "The old rocking chair in the attic is broken and ugly. It needs nailing together and a new colour.",
+     "items": [
+      {
+       "w": "der Hammer",
+       "q": 1
+      },
+      {
+       "w": "der Pinsel",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte die Tür zum Dachboden abschließen. Meine Kinder gehen hoch und spielen mit allem.",
+     "en": "I want to lock the attic door. My children go up there and play with everything.",
+     "items": [
+      {
+       "w": "das Vorhängeschloss",
+       "q": 1
+      }
+     ],
+     "room": "der Dachboden",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Der Heizkörper im Büro gluckert. Da ist Luft drin, und eine kleine Schraube an der Seite muss aufgedreht werden.",
+     "en": "The radiator in the office gurgles. There’s air in it, and a little screw on the side has to be opened.",
+     "items": [
+      {
+       "w": "der Schraubenzieher",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Heizkörper"
+    },
+    {
+     "t": "Ich möchte ein großes Bild im Büro aufhängen, genau in der Mitte. Erst messe ich, dann bohre ich.",
+     "en": "I want to hang a big picture in the office, exactly in the middle. I’ll measure first, then drill.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "das Bild"
+    },
+    {
+     "t": "Ich möchte ein Brett unter dem Tisch im Büro anbringen. Dafür muss gebohrt und geschraubt werden.",
+     "en": "I want a shelf under the table in the office. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Tisch"
+    },
+    {
+     "t": "Ich möchte eine Lampe über dem Tisch im Büro aufhängen. Ich brauche ein Loch in der Decke und einen Haken.",
+     "en": "I want to hang a lamp over the table in the office. I need a hole in the ceiling and a hook.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "der Haken",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Lampe"
+    },
+    {
+     "t": "Ich möchte eine neue Steckdose unter dem Tisch im Büro. Ich muss messen, wo sie hinkommt, und ein Loch bohren.",
+     "en": "I want a new socket under the table in the office. I need to measure where it goes and drill a hole.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Steckdose"
+    },
+    {
+     "t": "Mir sind alle Büroklammern unter den Stuhl im Büro gefallen. Etwas, das Metall anzieht, wäre perfekt.",
+     "en": "I’ve dropped all my paper clips under the chair in the office. Something that picks up metal would be perfect.",
+     "items": [
+      {
+       "w": "der Magnet",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Stuhl"
+    },
+    {
+     "t": "Ich möchte ein neues Rollo für das Fenster im Büro. Ich muss wissen, wie breit es ist.",
+     "en": "I want new blinds for the office window. I need to know how wide it is.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "das Fenster"
+    },
+    {
+     "t": "Die neue Bürotür ist zu hoch. Ich muss sie messen und ein Stück absägen.",
+     "en": "The new office door is too tall. I need to measure it and saw a bit off.",
+     "items": [
+      {
+       "w": "das Maßband",
+       "q": 1
+      },
+      {
+       "w": "die Säge",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "die Tür"
+    },
+    {
+     "t": "Ich möchte für Besprechungen einen Fernseher an der Wand im Büro. Dafür muss gebohrt und geschraubt werden.",
+     "en": "I want a TV on the wall in the office for meetings. It has to be drilled and screwed on.",
+     "items": [
+      {
+       "w": "die Bohrmaschine",
+       "q": 1
+      },
+      {
+       "w": "die Schraube",
+       "q": 1
+      }
+     ],
+     "room": "das Büro",
+     "thing": "der Fernseher"
     }
    ]
   },
