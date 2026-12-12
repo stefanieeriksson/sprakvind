@@ -7,6 +7,13 @@
   command = "node tools/build-dist.js dist"
   publish = "dist"
 
+# No automatic production deploys (Dec 2026, each costs 15 credits): a push or a merge to main (merge commits never
+# carry [skip netlify]) is cancelled here, on every project built from this repo (Språkvind, HP). Stefanie deploys
+# by hand from Netlify. A build hook is never cancelled by this, so a hook also works as a deploy button.
+# PR deploy previews still build (free).
+[context.production]
+  ignore = "exit 0"
+
 # Files under v/<version>/ never change at that address (a change makes a new version folder), so browsers
 # may keep them for a year. Everything else (index.html, the activity addresses) gets Netlify's default,
 # "public, max-age=0, must-revalidate": re-checked on every visit, so a new deploy is seen at once.

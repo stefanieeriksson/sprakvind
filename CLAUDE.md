@@ -48,10 +48,11 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
    `palabritas` or the shape of the saved state without a migration.
 4. Code style: Prettier (`.prettierrc.json`); see Conventions in ARCHITECTURE.md.
 5. Claude never deploys or publishes anything: no Netlify deploys, no artifact publishes (unless she asks).
-   When `main` has new finished work, tell her it is ready to deploy. Netlify deploys cost credits (each
-   production deploy uses 15 of the free plan's 300 a month), so while Netlify's automatic builds are on,
-   every commit pushed to `main` must contain `[skip netlify]` in its message. Batch work into as few
-   pushes as possible.
+   When `main` has new finished work, tell her it is ready to deploy. Netlify production deploys cost credits
+   (15 each). Since Dec 2026 `netlify.toml` cancels every automatic production build (`[context.production]
+   ignore`), so pushes and PR merges never deploy, on either project (Språkvind, HP); she deploys by hand from
+   Netlify. Keep `[skip netlify]` in commit messages anyway (belt and braces), never remove the ignore rule, and
+   batch work into as few pushes as possible.
 6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
    is done and the checks pass.
 7. Accuracy of language content matters more than quantity: write it, then do a

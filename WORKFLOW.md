@@ -70,10 +70,10 @@ Claude to revert the change on `main` and then deploy again.
 `sprakvind.netlify.app` is a second home for the game, built by Netlify from
 `main` (Netlify runs `node tools/build-dist.js`: one file per language and long-cached versioned files; see
 ARCHITECTURE.md → The web copy build). **Stefanie deploys it herself, by hand, from Netlify** (each production
-deploy costs credits). Claude never deploys it: every commit to `main` carries
-`[skip netlify]`, and when a change is worth putting on the web copy Claude says
-it is ready to deploy. `[skip netlify]` stays in every commit message for as long as
-Netlify's automatic builds are switched on. Progress there is saved in the visitor's browser only, and Google
+deploy costs credits). Claude never deploys it, and when a change is worth putting on the web copy Claude says
+it is ready to deploy. Nothing deploys by itself: `netlify.toml` cancels every automatic production build
+(`[context.production] ignore`, Dec 2026), so pushes and PR merges cost nothing, on both projects (Språkvind and
+HP, hpsv.netlify.app). Commits still carry `[skip netlify]`, belt and braces. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
 
 Netlify's free plan builds a private repo only from commits by its one linked
