@@ -1234,3 +1234,16 @@
 .mkshelf.fx {
   grid-auto-rows: calc(var(--mkrow) * 0.74);
 }
+/* the restaurant (games/market-resto.js): its note card reuses the job card's look; sauces are colour dots */
+.rdot {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--d);
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.18);
+  vertical-align: middle;
+}
+.rsnote .fxl {
+  width: 64px;
+}

@@ -30,6 +30,7 @@ function shopGroups(sh, out) {
       if (+q >= 2 && LANG.script !== 'kana') add(C.find(c => c.o === 'num' && c.en === String(+q)));
     };
   (sh.groups || []).forEach(g => out.add(g));
+  if (sh.resto) restoCards(sh).forEach(add); // the restaurant's menu
   if (sh.kind === 'items' || !sh.kind) {
     for (const o of shopOrders(sh.id)) {
       const its = o.items || [],

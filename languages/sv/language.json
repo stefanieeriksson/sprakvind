@@ -56,6 +56,7 @@
   "opron",
   "verb",
   "cafe",
+  "resto",
   "num",
   "gente",
   "adv",
@@ -7166,6 +7167,475 @@
      "thing": "en dörr"
     }
    ]
+  },
+  {
+   "id": "resto",
+   "name": "Restaurangen",
+   "en": "Restaurant",
+   "kind": "items",
+   "cat": "service",
+   "icon": "🍽️",
+   "aw": [
+    "#8e2b2b",
+    "#fbe9e4"
+   ],
+   "orders": [],
+   "resto": {
+    "menu": {
+     "main": [
+      {
+       "k": "pizza",
+       "w": "en pizza",
+       "o": "en pizza",
+       "g": "a pizza",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "mushroom",
+        "olive",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "hamburger",
+       "w": "en hamburgare",
+       "o": "en hamburgare",
+       "g": "a hamburger",
+       "mods": [
+        "onion",
+        "cheese",
+        "tomato",
+        "egg",
+        "ketchup",
+        "mayo",
+        "mustard"
+       ]
+      },
+      {
+       "k": "pasta",
+       "w": "pasta",
+       "o": "pasta",
+       "g": "pasta",
+       "mods": [
+        "cheese",
+        "mushroom",
+        "garlic",
+        "ham",
+        "chilli"
+       ]
+      },
+      {
+       "k": "fish",
+       "w": "fisk",
+       "o": "fisk",
+       "g": "fish",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "chicken",
+       "w": "kyckling",
+       "o": "kyckling",
+       "g": "chicken",
+       "mods": [
+        "lemon",
+        "garlic",
+        "sauce",
+        "hotsauce",
+        "mayo"
+       ]
+      },
+      {
+       "k": "soup",
+       "w": "en soppa",
+       "o": "en soppa",
+       "g": "a soup",
+       "mods": [
+        "cheese",
+        "onion",
+        "egg"
+       ]
+      },
+      {
+       "k": "paella",
+       "w": "en paella",
+       "o": "en paella",
+       "g": "a paella",
+       "mods": [
+        "lemon",
+        "garlic",
+        "garlicsauce"
+       ]
+      },
+      {
+       "k": "taco",
+       "w": "en taco",
+       "o": "tacos",
+       "g": "some tacos",
+       "mods": [
+        "onion",
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "burrito",
+       "w": "en burrito",
+       "o": "en burrito",
+       "g": "a burrito",
+       "mods": [
+        "cheese",
+        "chilli",
+        "avocado",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "kebab",
+       "w": "en kebab",
+       "o": "en kebab",
+       "g": "a kebab",
+       "mods": [
+        "onion",
+        "tomato",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      },
+      {
+       "k": "prawns",
+       "w": "en räka",
+       "o": "räkor",
+       "g": "some prawns",
+       "mods": [
+        "garlic",
+        "lemon",
+        "garlicsauce",
+        "hotsauce"
+       ]
+      }
+     ],
+     "side": [
+      {
+       "k": "chips",
+       "w": "pommes frites",
+       "o": "pommes frites",
+       "g": "chips"
+      },
+      {
+       "k": "rice",
+       "w": "ris",
+       "o": "ris",
+       "g": "rice"
+      },
+      {
+       "k": "salad",
+       "w": "en sallad",
+       "o": "en sallad",
+       "g": "a salad"
+      },
+      {
+       "k": "bread",
+       "w": "ett bröd",
+       "o": "bröd",
+       "g": "some bread"
+      },
+      {
+       "k": "sweetcorn",
+       "w": "majs",
+       "o": "majs",
+       "g": "sweetcorn"
+      },
+      {
+       "k": "olives",
+       "w": "en oliv",
+       "o": "oliver",
+       "g": "some olives"
+      }
+     ],
+     "dessert": [
+      {
+       "k": "ice cream",
+       "w": "en glass",
+       "o": "en glass",
+       "g": "an ice cream"
+      },
+      {
+       "k": "cake",
+       "w": "en tårta",
+       "o": "en bit tårta",
+       "g": "a piece of cake"
+      },
+      {
+       "k": "flan",
+       "w": "en crème caramel",
+       "o": "en crème caramel",
+       "g": "a crème caramel"
+      },
+      {
+       "k": "pie",
+       "w": "en paj",
+       "o": "en bit paj",
+       "g": "a piece of pie"
+      },
+      {
+       "k": "waffle",
+       "w": "en våffla",
+       "o": "en våffla",
+       "g": "a waffle"
+      },
+      {
+       "k": "biscuit",
+       "w": "en kaka",
+       "o": "kakor",
+       "g": "some biscuits"
+      },
+      {
+       "k": "muffin",
+       "w": "en muffin",
+       "o": "en muffin",
+       "g": "a muffin"
+      }
+     ],
+     "drink": [
+      {
+       "k": "water",
+       "w": "vatten",
+       "o": "vatten",
+       "g": "water"
+      },
+      {
+       "k": "juice",
+       "w": "en juice",
+       "o": "en juice",
+       "g": "a juice"
+      },
+      {
+       "k": "coffee",
+       "w": "en kaffe",
+       "o": "en kaffe",
+       "g": "a coffee"
+      },
+      {
+       "k": "tea",
+       "w": "ett te",
+       "o": "ett te",
+       "g": "a tea"
+      },
+      {
+       "k": "milk",
+       "w": "mjölk",
+       "o": "ett glas mjölk",
+       "g": "a glass of milk"
+      },
+      {
+       "k": "fizzy",
+       "w": "en läsk",
+       "o": "en läsk",
+       "g": "a fizzy drink"
+      }
+     ]
+    },
+    "mods": [
+     {
+      "k": "onion",
+      "w": "en lök",
+      "e": "🧅",
+      "no": "utan lök",
+      "ex": "med extra lök",
+      "gno": "without onion",
+      "gex": "with extra onion"
+     },
+     {
+      "k": "cheese",
+      "w": "ost",
+      "e": "🧀",
+      "no": "utan ost",
+      "ex": "med extra ost",
+      "gno": "without cheese",
+      "gex": "with extra cheese"
+     },
+     {
+      "k": "tomato",
+      "w": "en tomat",
+      "e": "🍅",
+      "no": "utan tomat",
+      "ex": "med extra tomat",
+      "gno": "without tomato",
+      "gex": "with extra tomato"
+     },
+     {
+      "k": "garlic",
+      "w": "vitlök",
+      "e": "🧄",
+      "no": "utan vitlök",
+      "ex": "med extra vitlök",
+      "gno": "without garlic",
+      "gex": "with extra garlic"
+     },
+     {
+      "k": "mushroom",
+      "w": "en svamp",
+      "e": "🍄",
+      "no": "utan svamp",
+      "ex": "med extra svamp",
+      "gno": "without mushrooms",
+      "gex": "with extra mushrooms"
+     },
+     {
+      "k": "olive",
+      "w": "en oliv",
+      "e": "🫒",
+      "no": "utan oliver",
+      "ex": "med extra oliver",
+      "gno": "without olives",
+      "gex": "with extra olives"
+     },
+     {
+      "k": "ham",
+      "w": "skinka",
+      "e": "🥓",
+      "no": "utan skinka",
+      "ex": "med extra skinka",
+      "gno": "without ham",
+      "gex": "with extra ham"
+     },
+     {
+      "k": "egg",
+      "w": "ett ägg",
+      "e": "🥚",
+      "no": "utan ägg",
+      "ex": "med ett extra ägg",
+      "gno": "without egg",
+      "gex": "with an extra egg"
+     },
+     {
+      "k": "chilli",
+      "w": "en chilifrukt",
+      "e": "🌶️",
+      "no": "utan chili",
+      "ex": "med extra chili",
+      "gno": "without chilli",
+      "gex": "with extra chilli"
+     },
+     {
+      "k": "avocado",
+      "w": "en avokado",
+      "e": "🥑",
+      "no": "utan avokado",
+      "ex": "med extra avokado",
+      "gno": "without avocado",
+      "gex": "with extra avocado"
+     },
+     {
+      "k": "lemon",
+      "w": "en citron",
+      "e": "🍋",
+      "no": "utan citron",
+      "ex": "med extra citron",
+      "gno": "without lemon",
+      "gex": "with extra lemon"
+     },
+     {
+      "k": "ketchup",
+      "w": "ketchup",
+      "dot": "#d32f2f",
+      "no": "utan ketchup",
+      "ex": "med extra ketchup",
+      "gno": "without ketchup",
+      "gex": "with extra ketchup",
+      "sd": "med ketchupen vid sidan",
+      "gsd": "with the ketchup on the side"
+     },
+     {
+      "k": "mayo",
+      "w": "majonnäs",
+      "dot": "#fbf6e4",
+      "no": "utan majonnäs",
+      "ex": "med extra majonnäs",
+      "gno": "without mayonnaise",
+      "gex": "with extra mayonnaise",
+      "sd": "med majonnäsen vid sidan",
+      "gsd": "with the mayonnaise on the side"
+     },
+     {
+      "k": "mustard",
+      "w": "senap",
+      "dot": "#e0b000",
+      "no": "utan senap",
+      "ex": "med extra senap",
+      "gno": "without mustard",
+      "gex": "with extra mustard",
+      "sd": "med senapen vid sidan",
+      "gsd": "with the mustard on the side"
+     },
+     {
+      "k": "sauce",
+      "w": "sås",
+      "dot": "#7a4a26",
+      "no": "utan sås",
+      "ex": "med extra sås",
+      "gno": "without sauce",
+      "gex": "with extra sauce",
+      "sd": "med såsen vid sidan",
+      "gsd": "with the sauce on the side"
+     },
+     {
+      "k": "hotsauce",
+      "w": "stark sås",
+      "dot": "#ef6c00",
+      "no": "utan stark sås",
+      "ex": "med extra stark sås",
+      "gno": "without hot sauce",
+      "gex": "with extra hot sauce",
+      "sd": "med den starka såsen vid sidan",
+      "gsd": "with the hot sauce on the side"
+     },
+     {
+      "k": "garlicsauce",
+      "w": "vitlökssås",
+      "dot": "#e2d29c",
+      "no": "utan vitlökssås",
+      "ex": "med extra vitlökssås",
+      "gno": "without garlic sauce",
+      "gex": "with extra garlic sauce",
+      "sd": "med vitlökssåsen vid sidan",
+      "gsd": "with the garlic sauce on the side"
+     }
+    ],
+    "say": {
+     "open": [
+      [
+       "Till mig ",
+       ", tack.",
+       "For me, ",
+       ", please."
+      ],
+      [
+       "Hej. Jag skulle vilja ha ",
+       ", tack.",
+       "Hi. I’d like ",
+       ", please."
+      ],
+      [
+       "Jag tar ",
+       ", tack.",
+       "Can I have ",
+       ", please?"
+      ]
+     ],
+     "and": " och ",
+     "gand": " and "
+    }
+   }
   }
  ],
  "pet": {

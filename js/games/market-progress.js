@@ -26,7 +26,8 @@ const MK_PATH = [
   'reservas',
   'billetes',
   'farmacia',
-  'fix' // Dec 2026: the fix-it service (games/market-fix.js)
+  'fix', // Dec 2026: the fix-it service (games/market-fix.js)
+  'resto' // Dec 2026: the restaurant (games/market-resto.js)
 ];
 const MK_SIZES = [4, 7, 12, 20, 0]; // 0 = Surprise
 const MK_WAIT = 2 * DAY;

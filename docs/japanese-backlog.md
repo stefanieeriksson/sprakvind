@@ -18,3 +18,4 @@ when something skips Japanese, add a line here; when it's done, remove it.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
 - Household shop: the new things (broom, bucket …) only have one simple order each.
 - The fix-it service (la ferretería): not in Japanese yet.
+- The restaurant: not in Japanese yet (it needs its own order frames: counters, ください).

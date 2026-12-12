@@ -34,6 +34,7 @@ addEventListener('error', e => {
     'games/market.js',
     'games/market-services.js',
     'games/market-fix.js',
+    'games/market-resto.js',
     'games/market-progress.js',
     'games/pet-witness-common.js',
     'games/pet-pictures.js',

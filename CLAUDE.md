@@ -12,7 +12,7 @@ no build step while working (Netlify runs tools/build-dist.js for the web copy: 
 versioned files): `index.html` (shell), `js/` (45 classic scripts loaded in order
 by `js/boot.js`), `css/` (25 files), `languages/` (one folder per language, one JSON file per word pack).
 Modes: Study Hall, Run, The Casino, Trains (sentences, games/sentences.js), El Mercado (shops and services; the pet & farm
-shop, the exotic animal shop, the toys & sports shop and the fix-it service since Dec 2026), Pocket pet,
+shop, the exotic animal shop, the toys & sports shop, the fix-it service and the restaurant since Dec 2026), Pocket pet,
 The witness, Garden. (El kiosco was removed in Dec 2026 in its own PR, "Remove El kiosco", so it can be brought back;
 pet clothes are bought in the Pet's Dress up, like room colours.)
 
