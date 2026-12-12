@@ -502,7 +502,7 @@ function mktNext() {
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : s.shop === 'mix' || fx ? shelfSort(s.shop, shelf) : mix(shelf);
-  // Harder sentences (games/market-harder.js): small talk before the order, or a thing they don't want after it
+  // Harder sentences (games/market-harder.js): small talk or a thing they don't want, before or after the order
   const hx = hardExtra(s.sh, lines, shelf);
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;

@@ -1,10 +1,11 @@
 // games/market-harder.js: "Harder sentences" for the goods shops: some customers say one more thing that doesn't change the order.
 //
 // Her rules (Dec 2026): with the option on (Advanced options; the same setting as the ticket office's), about 4 in 10
-// customers say one extra sentence: half small talk (before the order), half a decoy (after it), a thing on the shelf
+// customers say one extra sentence: half small talk, half a decoy, a thing on the shelf
 // that is NOT in the order ("I already have bananas at home"), so you must leave it out. Works on generated and
 // hand-written orders alike, in every language with a list below (ja too: it needs no counters). A decoy is a shelf
-// item with a plural (any item in ja); without one the customer makes small talk instead.
+// item with a plural (any item in ja); without one the customer makes small talk instead. Either one comes before or
+// after the order (half and half); a decoy frame marked 1 (es "… no, gracias") only after.
 const HARD_SHARE = 0.4;
 // small talk: [sentence, translation] (the translation is English, Swedish for en)
 const HARD_TALK = {
@@ -74,7 +75,7 @@ const HARD_DECOY = {
   es: [
     ['Ya tengo {x} en casa.', 'I already have {x} at home.'],
     ['No necesito {x}.', 'I don’t need any {x}.'],
-    ['{X} no, gracias.', 'No {x}, thanks.']
+    ['{X} no, gracias.', 'No {x}, thanks.', 1]
   ],
   de: [
     ['{X} habe ich schon zu Hause.', 'I already have {x} at home.'],
@@ -129,12 +130,16 @@ function hardExtra(sh, lines, shelf) {
     const ds = (shelf || []).filter(c => c && !lines.some(l => l.c === c) && hardPl(c, L));
     if (ds.length) {
       const c = pick(ds),
-        [f, g] = pick(HARD_DECOY[L]);
-      return { t: hardFill(f, hardPl(c, L), L), en: hardFill(g, hardGl(c, L), 'en'), after: true };
+        [f, g, end] = pick(HARD_DECOY[L]);
+      return {
+        t: hardFill(f, hardPl(c, L), L),
+        en: hardFill(g, hardGl(c, L), 'en'),
+        after: !!end || Math.random() < 0.5
+      };
     }
   }
   const [t, en] = pick(HARD_TALK[L]);
-  return { t, en, after: false };
+  return { t, en, after: Math.random() < 0.5 };
 }
 // the option, shown for the goods shops and the mixed market (the ticket office has its own row, same setting)
 function hardCtl() {
