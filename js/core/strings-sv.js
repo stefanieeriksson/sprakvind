@@ -1,5 +1,14 @@
 // core/strings-sv.js: The game's own text in Swedish, keyed by the English text ("#" a number, "*" any text). See core/i18n.js.
 window.SV_STRINGS = {
+  Library: 'Bibliotek', // the left panel's heading (ui/sidebar.js)
+  // the HP gull (games/gull.js)
+  'The gull': 'Måsen',
+  Gull: 'Måsen',
+  'Win it back': 'Ta tillbaka',
+  '{n} won back': '{n} ord tillbaka',
+  'Stolen words': 'Stulna ord',
+  'Nothing stolen right now.': 'Inget stulet just nu.',
+  'The gull steals your words. Win them back.': 'Måsen snor dina ord. Ta tillbaka dem.',
   'Test mode: every pet item and room colour is free to try':
     'Testläge: alla saker och rumsfärger till djuret är gratis att prova',
   'Test mode off: only what you bought stays': 'Testläget av: bara det du har köpt finns kvar',

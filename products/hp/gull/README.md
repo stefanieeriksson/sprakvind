@@ -1,7 +1,11 @@
-# The HP gull (content, not built)
+# The HP gull
 
 HP's companion: the gull from the syv repo (copied; the two evolve separately). Dry, a bit smug, Gothenburg
-humour plus some general Swedish. Lines live in `lines.json`, one list per event, Swedish only.
+humour plus some general Swedish. Its lines are the `gull` section of HP's language file
+(`products/hp/languages/sv-hp/language.json`), one list per event, Swedish only. Code: `js/games/gull.js` (the
+activity) and `js/games/gull-art.js` (the drawing).
+
+**Built (Dec 2026):** the gull, its greetings, getting more irritated after days away, and stealing words (1).
 
 ## Three activities
 

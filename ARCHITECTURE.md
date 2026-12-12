@@ -82,6 +82,9 @@ js/
                         moves on every 7–10 trains in Endless.
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
+    gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
+                        away (at most 5), you win them back. Lines: the language file's "gull" section. S.gl per language.
+    gull-art.js         gullSVG(): the gull drawn in SVG (copied from the syv repo, evolves separately).
   ui/                   Shared pieces of screen.
     flags.js            Flags as small SVGs (ticket office).
     header.js           Header metrics (paint), game tabs (tabs), the list of tabs (MODES, from GAMES), and hdrFit,
@@ -114,7 +117,7 @@ js/
 css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
-  15-garden  17-settings-footer  26-sentences  28-letterdrop  18-header-black  19-keyboard
+  15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
