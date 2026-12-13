@@ -467,6 +467,38 @@
   text-anchor: middle;
 }
 
+.dvmenu.dvamb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.dvamb .dvpeople {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.dvbody {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+.dvbp {
+  fill: #f5d0b0;
+  cursor: pointer;
+}
+.dvbp.sel {
+  fill: #e8636b;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dvbp:hover {
+    fill: #f7b9a6;
+  }
+  .dvbp.sel:hover {
+    fill: #e8636b;
+  }
+}
+
 /* phones: the order card first, then the map */
 @media (max-width: 759px) {
   .dvw {

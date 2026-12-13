@@ -4,7 +4,8 @@
 // route finder (games/delivery.js) can turn there. A place is a rectangle (x, y, w, h; optional a = turned by a degrees
 // around its centre) on one street (st): the car stops on that street, at the point nearest the place's centre.
 // Kinds: h = a house (n = its number), r = a restaurant (cu = its cuisine), s = a shop (shop = the Market shop id it
-// is like; its sign shows one of that shop's drawings), base = where the car starts. One fixed town per map: every
+// is like; its sign shows one of that shop's drawings), hosp = the hospital (the ambulance drives there; not tapped),
+// base = where the car starts. One fixed town per map: every
 // building stays what it is in every job, and each job uses the buildings it needs (docs/delivery.md).
 // Houses: odd numbers on the north and west sides, even on the south and east, as in a real town.
 // deco: things that are only drawn (park, river, beach, sea, station, trees).
@@ -60,6 +61,7 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'rio', x: 34, y: 244, w: 54, h: 36 },
+      { id: 'hosp', k: 'hosp', st: 'luna', x: 246, y: 204, w: 58, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'mayor', x: 170, y: 124, w: 58, h: 44 },
       { id: 'r-cn', k: 'r', cu: 'cn', st: 'sol', x: 164, y: 34, w: 58, h: 42 },
       { id: 'r-mx', k: 'r', cu: 'mx', st: 'luna', x: 260, y: 34, w: 58, h: 42 },
@@ -87,14 +89,14 @@ const DLV_MAPS = [
     ],
     deco: [
       { k: 'river', d: 'M398 0C410 30 440 52 480 66V0Z' },
-      { k: 'park', x: 166, y: 196, w: 126, h: 84 },
-      { k: 'pond', x: 236, y: 226, w: 40, h: 24 },
+      { k: 'park', x: 166, y: 196, w: 72, h: 84 },
+      { k: 'pond', x: 182, y: 212, w: 40, h: 22 },
       ...[
         [50, 110],
         [244, 98],
         [60, 328],
-        [194, 236],
-        [208, 262]
+        [182, 256],
+        [220, 264]
       ].map(([x, y]) => ({ k: 'tree', x, y }))
     ]
   },
@@ -151,6 +153,7 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'mar', x: 176, y: 262, w: 46, h: 30 },
+      { id: 'hosp', k: 'hosp', st: 'real', x: 392, y: 164, w: 62, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'real', x: 154, y: 88, w: 58, h: 44 },
       { id: 'r-cn', k: 'r', cu: 'cn', st: 'nueva', x: 234, y: 28, w: 58, h: 42 },
       { id: 'r-us', k: 'r', cu: 'us', st: 'real', x: 408, y: 88, w: 58, h: 44 },
@@ -180,8 +183,7 @@ const DLV_MAPS = [
       ...[
         [46, 222],
         [190, 40],
-        [392, 224],
-        [448, 216]
+        [382, 232]
       ].map(([x, y]) => ({ k: 'tree', x, y }))
     ]
   }

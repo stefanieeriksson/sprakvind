@@ -78,18 +78,10 @@ function dvtPlace(L, T, p, form) {
 }
 // capital letters at the start and after . ? ! (also after ¿ ¡)
 const dvtCaps = t => t.replace(/(^|[.?!]\s+)([¿¡]?)(\p{Ll})/gu, (m, a, b, c) => a + b + c.toUpperCase());
-function dvtOrder(map, prevH) {
-  const L = dvL(),
-    T = L.taxi,
-    pick = a => a[Math.floor(Math.random() * a.length)],
-    spots = map.places.filter(p => p.k !== 'base'),
-    from = pick(spots.filter(p => p.id !== prevH)),
-    ns = Math.random() < 0.6 ? 1 : 2,
-    stops = spots
-      .filter(p => p.id !== from.id)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, ns),
-    np = Math.random() < 0.6 ? 1 : 2,
+// np people to find (all different), and the group of 5 they wait in: each other person differs from one of them in
+// one thing (who, what they wear, or its colour). Also used by the ambulance (games/delivery-amb.js).
+function dvtWho(np) {
+  const pick = a => a[Math.floor(Math.random() * a.length)],
     who = [];
   while (who.length < np) {
     const kind = pick(DVT_KINDS),
@@ -97,7 +89,6 @@ function dvtOrder(map, prevH) {
       x = dvtPerson(kind, wear);
     if (!who.some(y => dvtSame(x, y))) who.push(x);
   }
-  // the others waiting there: each differs from a passenger in one thing (who, what, or the colour)
   const group = who.slice();
   for (let tries = 0; group.length < 5 && tries < 200; tries++) {
     const t = pick(who),
@@ -111,6 +102,23 @@ function dvtOrder(map, prevH) {
     group.push(x);
   }
   group.sort(() => Math.random() - 0.5);
+  return { who, group };
+}
+// the places a passenger or patient can be at: restaurants, shops and houses
+const dvtSpots = map => map.places.filter(p => p.k === 'r' || p.k === 's' || p.k === 'h');
+function dvtOrder(map, prevH) {
+  const L = dvL(),
+    T = L.taxi,
+    pick = a => a[Math.floor(Math.random() * a.length)],
+    spots = dvtSpots(map),
+    from = pick(spots.filter(p => p.id !== prevH)),
+    ns = Math.random() < 0.6 ? 1 : 2,
+    stops = spots
+      .filter(p => p.id !== from.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, ns),
+    np = Math.random() < 0.6 ? 1 : 2,
+    { who, group } = dvtWho(np);
   const n = T.n[np - 1],
     ne = DVT_EN.n[np - 1],
     ws = who.map(x => dvtSay(T, x)),
