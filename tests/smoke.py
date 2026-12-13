@@ -388,7 +388,13 @@ def trains_suite(r, pg):
         r.ev("S.tpp=false;S.trp={};inProg=null")
     r.ev("setLang('fr')"); pg.wait_for_timeout(400)
     r.tab('trn'); pg.wait_for_timeout(200)
-    r.check(r.ev("document.querySelector('.trmd [data-v=\"q\"]').disabled"), 'fr trains: Question mode should wait (no questions yet)')
+    r.check(not r.ev("document.querySelector('.trmd [data-v=\"q\"]').disabled"), 'fr trains: Question mode should be open (starter packs have questions)')
+    r.ev("setLang('ja')"); pg.wait_for_timeout(400)
+    r.ev("S.tdo=true;S.setup.cards=Object.assign({},S.setup.cards,{t:''});trnGo({t:'m',n:4,md:'q',d:'x'})"); pg.wait_for_timeout(150)
+    r.check(r.ev("inProg==='trn' && sb.qm && sb.cur.all.length>sb.cur.toks.length"), 'ja trains: a Question game with extras did not start')
+    r.ev(play); r.key('Enter', 120)
+    r.check(r.ev("!!document.querySelector('#sntres .res.good')"), 'ja trains: the right answer was not accepted')
+    r.ev("S.tdo=false;inProg=null")
     r.ev("setLang('es')")
 
 
