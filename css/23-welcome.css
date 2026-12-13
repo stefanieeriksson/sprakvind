@@ -105,9 +105,10 @@
 }
 /* folded: a slim card that hugs its content (button, sprout, the panel's name written downwards) */
 /* the panel sits close to the page edge, open or folded, so the game gets the room; folded, it is a slim strip */
-/* the game sits close to the header and the page edges (about half the old .band spacing) */
+/* the game sits close to the header and the page edges (about half the old .band spacing); the gap under the header
+   matches the one at the page's left edge, so the header doesn't look like it has a thick bottom (Dec 2026) */
 .main {
-  padding-top: clamp(10px, 1.5vw, 20px);
+  padding-top: clamp(8px, 0.8vw, 12px);
   padding-bottom: clamp(12px, 1.5vw, 20px);
 }
 @media (min-width: 761px) {

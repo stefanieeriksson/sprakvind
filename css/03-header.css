@@ -328,11 +328,11 @@
 }
 /* hi: the game tabs become icon squares; the name and a one-line description show in a tooltip */
 .top.hi .tabs {
-  gap: 3px;
+  gap: 7px;
 }
 .top.hi .tabs button {
   min-width: 0;
-  padding: 3px 2px; /* the same width as before the bigger icons, so the header keeps its labels as long */
+  padding: 3px 0; /* with the gap, the same width as before the bigger icons, so the header keeps its labels as long */
   gap: 0;
   border-radius: 12px;
 }
@@ -389,10 +389,10 @@
   height: 40px;
 }
 .top.hx .tabs {
-  gap: 2px;
+  gap: 5px;
 }
 .top.hx .tabs button {
-  padding: 3px 1px;
+  padding: 3px 0;
 }
 .top.hx .stat:not(.ch),
 .top.hx .chbtn {
