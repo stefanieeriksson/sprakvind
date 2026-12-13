@@ -3,7 +3,8 @@
 // 64 × 64 SVG, the same outline (FXO in games/market-fix-art.js), single objects on no background. A drawing is found
 // by the item's emoji (GOODS_EMO), so the language files don't change, the shelf keeps its emoji sort (SHELF_ORDER in
 // games/market.js) and the word cards elsewhere keep their emoji. Items with no drawing yet show their emoji.
-// Done: the Café, pets & farm, fruit & veg, household. Next: the stationer's. The TV is the fix-it service's (FIX_ART).
+// Done: the Café, pets & farm, fruit & veg, household, the stationer's. The TV is the fix-it service's (FIX_ART); the
+// stationer's paintbrush is an artist's brush, while the fix-it service keeps its decorating brush for the same word.
 // Pairs that are easy to mix up are drawn apart on purpose: coffee (tall mug, dark) / tea (low cup, amber, tea-bag
 // tag), muffin (paper case, dome, berries) / cake (a layered slice), sandwich (a cut triangle with filling) / bread
 // (a whole scored loaf); hen (brown, small comb, an egg) / rooster (big comb, crowing, tall green tail) / chick (yellow, in
@@ -12,7 +13,8 @@
 // tangerine (flat, two leaves, a loose segment), pepper (a green bell pepper) / chilli (thin, red, curved), lettuce (loose,
 // frilly) / cabbage (a tight round head), pea (an open pod) / edamame (closed fuzzy pods), potato / sweet potato (long,
 // purple-red), onion (brown) / garlic (white cloves), melon (whole, netted) / watermelon (a red slice), fork (four tines) / spoon (a bowl) / knife (a blade, wooden
-// handle), glass (no lid) / jar (red lid, label), basket (woven, brown) / bucket (smooth, blue), needle / safety pin.
+// handle), glass (no lid) / jar (red lid, label), basket (woven, brown) / bucket (smooth, blue), needle / safety pin, pen (blue, clip) / pencil
+// (yellow, sharpened, rubber), notebook (spiral, lined page) / book (red hardback), bookmark (ribbon) / label (a tag).
 const GOODS_ART = {
   // ---- the Café ----
   coffee: `<path d="M24 10c-2 3 2 4 0 7M32 8c-2 3 2 4 0 7M40 10c-2 3 2 4 0 7" fill="none" stroke="#b9a99a" stroke-width="2" stroke-linecap="round"/><path d="M44 28h4a7 7 0 0 1 0 14h-4" fill="none" ${FXO}/><path d="M16 22h28v24a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#fff" ${FXO}/><ellipse cx="30" cy="22" rx="14" ry="3.5" fill="#6b3e26" ${FXO}/><path d="M20 34h20" stroke="#e8636b" stroke-width="3" stroke-linecap="round"/><path d="M10 56h40" stroke="#4a3b35" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -129,7 +131,25 @@ const GOODS_ART = {
   'safety pin': `<g transform="rotate(-35 32 32)"><path d="M10 26H48M13 38H44" stroke="#4a3b35" stroke-width="4.8" stroke-linecap="round"/><path d="M10 26H48M13 38H44" stroke="#dfe4ea" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="32" r="6" fill="none" stroke="#4a3b35" stroke-width="4.8"/><circle cx="10" cy="32" r="6" fill="none" stroke="#dfe4ea" stroke-width="2.2"/><path d="M44 22h10c3 0 5 2 5 5v8c0 3-2 5-5 5H44z" fill="#f2c14e" ${FXO}/></g>`,
   jar: `<rect x="17" y="6" width="30" height="9" rx="2.5" fill="#d64037" ${FXO}/><path d="M17 10h30" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><path d="M20 15h24v3c4 1 6 4 6 8v26c0 3-3 6-6 6H20c-3 0-6-3-6-6V26c0-4 2-7 6-8z" fill="#e9f6fd" ${FXO}/><path d="M18 26l1 24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="22" y="30" width="22" height="15" rx="2" fill="#fff6dc" ${FXO}/><path d="M26 36h14M26 40h9" stroke="#c98a4f" stroke-width="1.8" stroke-linecap="round"/>`,
   'frying pan': `<path d="M42 26l18-14" stroke="#4a3b35" stroke-width="8" stroke-linecap="round"/><path d="M42 26l18-14" stroke="#8a5a3c" stroke-width="4.6" stroke-linecap="round"/><circle cx="26" cy="36" r="21" fill="#3a3f4b" ${FXO}/><circle cx="26" cy="36" r="16" fill="#555c6b"/><path d="M15 30c2-4 5-7 9-8" fill="none" stroke="#8d96a6" stroke-width="2.6" stroke-linecap="round"/>`,
-  flower: `<path d="M32 36v24" stroke="#4f8f3f" stroke-width="3.2" stroke-linecap="round"/><path d="M32 52c-6-8-14-8-18-4 6 4 12 6 18 4zM32 46c6-8 14-8 18-4-6 4-12 6-18 4z" fill="#7cc46a" ${FXO}/><g fill="#f6a6c1" ${FXO}><circle cx="32" cy="12" r="8"/><circle cx="44.4" cy="21" r="8"/><circle cx="39.6" cy="35.5" r="8"/><circle cx="24.4" cy="35.5" r="8"/><circle cx="19.6" cy="21" r="8"/></g><circle cx="32" cy="25" r="6" fill="#ffd34d" ${FXO}/>`
+  flower: `<path d="M32 36v24" stroke="#4f8f3f" stroke-width="3.2" stroke-linecap="round"/><path d="M32 52c-6-8-14-8-18-4 6 4 12 6 18 4zM32 46c6-8 14-8 18-4-6 4-12 6-18 4z" fill="#7cc46a" ${FXO}/><g fill="#f6a6c1" ${FXO}><circle cx="32" cy="12" r="8"/><circle cx="44.4" cy="21" r="8"/><circle cx="39.6" cy="35.5" r="8"/><circle cx="24.4" cy="35.5" r="8"/><circle cx="19.6" cy="21" r="8"/></g><circle cx="32" cy="25" r="6" fill="#ffd34d" ${FXO}/>`,
+  // ---- the stationer's ----
+  book: `<rect x="13" y="5" width="39" height="47" rx="3" fill="#d64037" ${FXO}/><path d="M17 52h35v7H19a4 4 0 0 1-4-4v-3z" fill="#fff6ea" ${FXO}/><path d="M20 55h30" stroke="#e3d6c2" stroke-width="1.4"/><rect x="13" y="5" width="8" height="47" rx="3" fill="#a5302a" ${FXO}/><rect x="27" y="14" width="19" height="11" rx="1.5" fill="#ffd34d" ${FXO}/><path d="M30 19.5h13" stroke="#c99436" stroke-width="2" stroke-linecap="round"/><path d="M28 34h17M28 39h12" stroke="#f28c8f" stroke-width="2" stroke-linecap="round"/>`,
+  notebook: `<rect x="13" y="9" width="40" height="50" rx="3" fill="#fff" ${FXO}/><path d="M13 22h40M13 29h40M13 36h40M13 43h40M13 50h40" stroke="#9fd0ef" stroke-width="1.6"/><path d="M22 12v46" stroke="#f28c8f" stroke-width="1.8"/><g fill="none" stroke="#4a3b35" stroke-width="2.4" stroke-linecap="round"><path d="M18 13V7a2 2 0 0 1 4 0v6"/><path d="M26 13V7a2 2 0 0 1 4 0v6"/><path d="M34 13V7a2 2 0 0 1 4 0v6"/><path d="M42 13V7a2 2 0 0 1 4 0v6"/></g><g fill="#4a3b35"><circle cx="20" cy="14" r="1.5"/><circle cx="28" cy="14" r="1.5"/><circle cx="36" cy="14" r="1.5"/><circle cx="44" cy="14" r="1.5"/></g>`,
+  pencil: `<g transform="rotate(-45 32 32)"><rect x="2" y="27" width="9" height="10" rx="3" fill="#f6a6c1" ${FXO}/><rect x="10" y="26.5" width="7" height="11" fill="#c7ccd3" ${FXO}/><path d="M12.5 26.5v11M14.5 26.5v11" stroke="#8d9aa4" stroke-width="1"/><rect x="17" y="26.5" width="31" height="11" fill="#ffd34d" ${FXO}/><path d="M17 32h31" stroke="#e2a83a" stroke-width="1.6"/><path d="M48 26.5L60 32l-12 5.5z" fill="#f3d29b" ${FXO}/><path d="M56 30.2L60 32l-4 1.8z" fill="#4a3b35"/></g>`,
+  pen: `<g transform="rotate(-45 32 32)"><rect x="3" y="28" width="6" height="8" rx="2" fill="#2f6fae" ${FXO}/><rect x="8" y="26" width="36" height="12" rx="5" fill="#3d93c7" ${FXO}/><path d="M12 24h20v4H12z" fill="#c7ccd3" ${FXO}/><path d="M35 26v12M38 26v12M41 26v12" stroke="#2f6fae" stroke-width="1.6"/><path d="M44 27.5l11 3v3l-11 3z" fill="#c7ccd3" ${FXO}/><path d="M55 30.5l4 1.5-4 1.5z" fill="#2f6fae" ${FXO}/><path d="M12 31h18" stroke="#9fd0ef" stroke-width="2" stroke-linecap="round"/></g>`,
+  ruler: `<g transform="rotate(-30 32 32)"><rect x="1" y="23" width="62" height="18" rx="2" fill="#ffd966" ${FXO}/><path d="M7 23v8M13 23v5M19 23v8M25 23v5M31 23v8M37 23v5M43 23v8M49 23v5M55 23v8" stroke="#4a3b35" stroke-width="1.6"/><path d="M5 37h54" stroke="#fff3c2" stroke-width="2" stroke-linecap="round"/></g>`,
+  backpack: `<path d="M25 13c0-7 14-7 14 0" fill="none" stroke="#4a3b35" stroke-width="6" stroke-linecap="round"/><path d="M25 13c0-7 14-7 14 0" fill="none" stroke="#2f8a7e" stroke-width="2.8" stroke-linecap="round"/><rect x="7" y="28" width="7" height="22" rx="3.5" fill="#2f8a7e" ${FXO}/><rect x="50" y="28" width="7" height="22" rx="3.5" fill="#2f8a7e" ${FXO}/><rect x="12" y="12" width="40" height="47" rx="12" fill="#3fb3a3" ${FXO}/><path d="M12 28c0-9 8-16 20-16s20 7 20 16c-6 3-34 3-40 0z" fill="#2f8a7e" ${FXO}/><rect x="29" y="27" width="6" height="8" rx="1.5" fill="#ffd34d" ${FXO}/><rect x="19" y="39" width="26" height="15" rx="5" fill="#2f8a7e" ${FXO}/><path d="M22 44h20" stroke="#9fe0d6" stroke-width="2" stroke-linecap="round"/>`,
+  binder: `<path d="M40 4l14 6v50l-14-4z" fill="#4c7fd1" ${FXO}/><rect x="16" y="4" width="24" height="52" rx="2" fill="#5b93e6" ${FXO}/><rect x="20" y="10" width="16" height="18" rx="1.5" fill="#fff" ${FXO}/><path d="M23 15h10M23 19h10M23 23h7" stroke="#9aa6b4" stroke-width="1.6" stroke-linecap="round"/><circle cx="28" cy="43" r="5" fill="#2f5aa6" ${FXO}/><circle cx="28" cy="43" r="2.4" fill="#fff6dc"/>`,
+  envelope: `<rect x="6" y="16" width="52" height="34" rx="3" fill="#fff6ea" ${FXO}/><path d="M6 48l20-16M58 48L38 32" fill="none" stroke="#d8c8ae" stroke-width="1.8"/><path d="M7 18l25 18 25-18" fill="none" ${FXO}/><circle cx="32" cy="36" r="5" fill="#d64037" ${FXO}/><path d="M30 35.5l2 2 3-3.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  map: `<path d="M5 14l17-6 20 6 17-6v42l-17 6-20-6-17 6z" fill="#bfe3f7" ${FXO}/><path d="M22 8v42l20 6V14z" fill="#a9d8f2"/><path d="M8 20c6-2 10 2 12 6 1 4-3 8-8 7-4 0-5-6-4-13zM44 38c4-4 10-4 12 0s-2 10-8 10-6-6-4-10zM26 18c5 0 9 4 8 9s-6 7-9 4-4-13 1-13z" fill="#8fd17a" ${FXO}/><path d="M12 42c6-4 10-10 18-10s12 6 16-6" fill="none" stroke="#e8463e" stroke-width="2.2" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M44 22l4 4M48 22l-4 4" stroke="#e8463e" stroke-width="2.6" stroke-linecap="round"/><path d="M22 8v42M42 14v42" stroke="#4a3b35" stroke-width="1.6"/><path d="M5 14l17-6 20 6 17-6v42l-17 6-20-6-17 6z" fill="none" ${FXO}/>`,
+  newspaper: `<path d="M14 8h40v46a4 4 0 0 1-4 4H14z" fill="#e3e6ea" ${FXO}/><path d="M8 12h40v42a4 4 0 0 0 4 4H12a4 4 0 0 1-4-4z" fill="#fff" ${FXO}/><rect x="12" y="16" width="32" height="6" rx="1" fill="#4a3b35"/><rect x="12" y="26" width="15" height="12" rx="1" fill="#9fd0ef" ${FXO}/><path d="M31 27h13M31 31h13M31 35h13M12 43h32M12 47h32M12 51h24" stroke="#9aa6b4" stroke-width="1.8" stroke-linecap="round"/>`,
+  calendar: `<rect x="8" y="12" width="48" height="46" rx="4" fill="#fff" ${FXO}/><path d="M8 16a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v9H8z" fill="#e8463e" ${FXO}/><rect x="18" y="5" width="5" height="12" rx="2.5" fill="#a9b0b9" ${FXO}/><rect x="41" y="5" width="5" height="12" rx="2.5" fill="#a9b0b9" ${FXO}/><g fill="#c7ccd3"><rect x="13" y="30" width="6" height="5" rx="1"/><rect x="22" y="30" width="6" height="5" rx="1"/><rect x="31" y="30" width="6" height="5" rx="1"/><rect x="40" y="30" width="6" height="5" rx="1"/><rect x="13" y="38" width="6" height="5" rx="1"/><rect x="22" y="38" width="6" height="5" rx="1"/><rect x="40" y="38" width="6" height="5" rx="1"/><rect x="13" y="46" width="6" height="5" rx="1"/><rect x="22" y="46" width="6" height="5" rx="1"/><rect x="31" y="46" width="6" height="5" rx="1"/><rect x="40" y="46" width="6" height="5" rx="1"/><rect x="49" y="30" width="3" height="5" rx="1"/><rect x="49" y="38" width="3" height="5" rx="1"/></g><rect x="31" y="38" width="6" height="5" rx="1" fill="#e8463e"/><circle cx="34" cy="40.5" r="5.5" fill="none" stroke="#e8463e" stroke-width="1.8"/>`,
+  'drawing pin': `<g transform="rotate(20 32 32)"><path d="M32 38v20" stroke="#4a3b35" stroke-width="4.4" stroke-linecap="round"/><path d="M32 38v19" stroke="#dfe4ea" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="34" rx="20" ry="8" fill="#b8302a" ${FXO}/><ellipse cx="32" cy="30" rx="20" ry="8" fill="#e8463e" ${FXO}/><ellipse cx="32" cy="29" rx="7" ry="2.8" fill="#f27b6b"/><path d="M18 28c2-2 5-3 8-3.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>`,
+  paintbrush: `<g transform="rotate(-45 32 32)"><path d="M2 32c0-2 2-3 4-3l28-1.5v9L6 35c-2 0-4-1-4-3z" fill="#c8302e" ${FXO}/><rect x="34" y="26.5" width="9" height="11" rx="1" fill="#c7ccd3" ${FXO}/><path d="M37 26.5v11" stroke="#8d9aa4" stroke-width="1.2"/><path d="M43 27c6 0 12 2 18 5-6 3-12 5-18 5z" fill="#d9a35b" ${FXO}/><path d="M52 29c3 1 6 2 9 3-3 1-6 2-9 3z" fill="#3d6fd1"/><path d="M43 27c6 0 12 2 18 5-6 3-12 5-18 5z" fill="none" ${FXO}/></g><circle cx="52" cy="54" r="4" fill="#3d6fd1" ${FXO}/>`,
+  bookmark: `<path d="M32 6c2-4 8-4 10 0" fill="none" stroke="#e8636b" stroke-width="2" stroke-linecap="round"/><path d="M42 6l4 10" stroke="#e8636b" stroke-width="2" stroke-linecap="round"/><path d="M43 15l6 0-1 8h-4z" fill="#ffd34d" ${FXO}/><path d="M22 8h20v50l-10-8-10 8z" fill="#8a6ad1" ${FXO}/><path d="M32 18l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#ffd34d" ${FXO}/><path d="M26 40h12M26 44h12" stroke="#b9a6ea" stroke-width="1.8" stroke-linecap="round"/>`,
+  label: `<path d="M14 26c-8-6-10-16-4-20" fill="none" stroke="#a8743e" stroke-width="2" stroke-linecap="round"/><g transform="rotate(30 32 32)"><path d="M6 32l11-13h40v26H17z" fill="#ffd966" ${FXO}/><circle cx="16" cy="32" r="3" fill="#fff6dc" ${FXO}/><path d="M26 27h24M26 32h24M26 37h16" stroke="#c99a3a" stroke-width="1.8" stroke-linecap="round"/></g>`,
+  eraser: `<g transform="rotate(-20 32 32)"><path d="M8 25a3 3 0 0 1 3-3h22v20H11a3 3 0 0 1-3-3z" fill="#fff" ${FXO}/><path d="M11 24c-1 4-1 12 0 16" fill="none" stroke="#e3e8ee" stroke-width="2" stroke-linecap="round"/><rect x="30" y="20" width="26" height="24" rx="1.5" fill="#3d6fd1" ${FXO}/><path d="M30 28h26" stroke="#fff" stroke-width="2.6"/><path d="M30 36h26" stroke="#4a3b35" stroke-width="2.6"/></g>`,
+  scissors: `<g transform="translate(33 32) scale(.8) rotate(-35) translate(-32 -32)"><path d="M18 25l12 6M18 39l12-6" stroke="#4a3b35" stroke-width="7.4" stroke-linecap="round"/><path d="M26 28L61 19c2 0 2 3 0 4L30 35z" fill="#dfe4ea" ${FXO}/><path d="M26 36L61 45c2 0 2-3 0-4L30 29z" fill="#c7ccd3" ${FXO}/><circle cx="12" cy="21" r="8" fill="none" stroke="#4a3b35" stroke-width="7.4"/><circle cx="12" cy="43" r="8" fill="none" stroke="#4a3b35" stroke-width="7.4"/><circle cx="12" cy="21" r="8" fill="none" stroke="#e8636b" stroke-width="3.6"/><circle cx="12" cy="43" r="8" fill="none" stroke="#e8636b" stroke-width="3.6"/><path d="M18 25l12 6M18 39l12-6" stroke="#e8636b" stroke-width="3.6" stroke-linecap="round"/><circle cx="30" cy="32" r="2.2" fill="#8d9aa4" ${FXO}/></g>`
 };
 // emoji (without the variation selector) → drawing
 const GOODS_EMO = {
@@ -240,11 +260,30 @@ const GOODS_EMO = {
   '🧷': 'safety pin',
   '🫙': 'jar',
   '🍳': 'frying pan',
-  '🌸': 'flower'
+  '🌸': 'flower',
+  '📕': 'book',
+  '📓': 'notebook',
+  '✏': 'pencil',
+  '🖊': 'pen',
+  '📏': 'ruler',
+  '🎒': 'backpack',
+  '📁': 'binder',
+  '✉': 'envelope',
+  '🗺': 'map',
+  '📰': 'newspaper',
+  '📅': 'calendar',
+  '📌': 'drawing pin',
+  '🖌': 'paintbrush',
+  '🔖': 'bookmark',
+  '🏷': 'label',
+  '✂': 'scissors'
 };
 // a language whose word for an emoji is a different thing (de 🥖 = das Brötchen, a roll, not a baguette sandwich;
-// ja 🍊 みかん a mandarin, 🥬 キャベツ a cabbage, 🫛 えだまめ edamame)
-const GOODS_LANG = { de: { '🥖': 'roll' }, ja: { '🍊': 'tangerine', '🥬': 'cabbage', '🫛': 'edamame' } };
+// ja 🍊 みかん a mandarin, 🥬 キャベツ a cabbage, 🫛 えだまめ edamame, 🧽 けしゴム an eraser)
+const GOODS_LANG = {
+  de: { '🥖': 'roll' },
+  ja: { '🍊': 'tangerine', '🥬': 'cabbage', '🫛': 'edamame', '🧽': 'eraser' }
+};
 // a goods item's picture on the shelf and the counter: its drawing, or its emoji
 const goodsPic = c => {
   const e = String((c && c.e) || '').replace(/\uFE0F/g, ''),
