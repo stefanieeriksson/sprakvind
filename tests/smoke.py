@@ -356,6 +356,17 @@ def testmode_suite(r, pg):
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['food:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('courier') && dvOpen('courier','ciudad')"), 'delivery: Food done on every map did not open the courier everywhere')
     r.check(r.ev("(()=>{const o=dvOrder(dvMap('ciudad'),null,dvJob('courier'));return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
+    # Taxi (after the courier): a right answer on 6 generated orders; the passengers are in the group
+    r.ev("DLV_MAPS.forEach(m=>S.dlv.done['courier:'+m.id]={4:1,7:1,12:1,20:1})")
+    r.check(r.ev("dvJobOpen('taxi')"), 'delivery: the courier done on every map did not open the taxi')
+    r.ev("inProg=null;dlvGo({t:'ciudad',n:4,j:'taxi'})")
+    r.check(r.ev("(()=>{let ok=0;for(let i=0;i<6;i++){const o=dvtOrder(dvMap(i%2?'pueblo':'ciudad'),null);if(o.group.length===5&&o.who.every(id=>o.group.some(x=>x.id===id))&&o.group.filter(x=>o.who.some(id=>dvtSame(x,o.group.find(y=>y.id===id)))).length===o.who.length&&/[.?]$/.test(o.t))ok++}return ok})()") == 6, 'delivery taxi: an order was malformed or a look-alike matched a passenger')
+    r.ev("(()=>{const c=dv.cur,o=c.o;c.from=o.from;c.stops=o.stops.slice();c.who=o.who.slice();dv.job.upd(dv)})()")
+    pg.click('#dvdrive')
+    for _ in range(60):
+        if r.ev("dv.phase==='res'"): break
+        pg.wait_for_timeout(100)
+    r.check(r.ev("dv.right===1"), 'delivery taxi: the right answer was not accepted')
     r.ev("S.petTest=false;tabs();start()")
 
 

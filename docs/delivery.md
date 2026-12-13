@@ -26,10 +26,11 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 
 ## What is built (Test mode)
 
-- Two jobs on two maps: The village and The town by the sea (each: 4–5 restaurants, 4 shops, houses with numbers).
+- Three jobs on two maps: The village and The town by the sea (each: 4–5 restaurants, 4 shops, houses with numbers).
   - **Food delivery:** a restaurant named by its cuisine (the map shows flags) → 1–2 dishes (1–3 of each) → an address.
   - **Package courier:** a shop named in the order (its sign shows one of the Market's drawings for that shop; the
     chemist's a green cross) → 1–2 things → an address.
+- **Taxi:** see "The jobs" below. Jobs open in order: Food → Courier → Taxi.
 - Spanish only. Address = street + house number in words (1–30). Slots: pick-up, the things (the place's 4 open
   below), Deliver to; then Drive. The result lists each slot ✓ / ✗ with the right answer and the English.
 - Progress per job and map: in Food the maps open one by one (a perfect shift of 4, 7, 12 and 20 on a map opens the
@@ -59,6 +60,7 @@ Each language's Delivery material is in its `languages/<code>/language.json`, un
 | `cframes` | Courier orders, like `frames` (`{C}` = the shop); a third item `"many"` = only when more than one thing comes (es "llévalo todo") |
 | `and` | The word between the last two things: es `" y "` |
 | `words` | Words said in every order that should count (exact `w` from a pack): es `["la calle"]` |
+| `taxi` | The taxi's part: `people` (`man`, `woman`, `boy`, `girl`: `w` the word, `s` as said, `g` its gender), `wear` (`glasses`, `beard`, `moustache`, `coat`, `tshirt`, `hat`, `cap`, `scarf`, `dress`: `w`, `s` with `{c}` for the colour, `g` the gender the colour agrees with), `cols` (`red`, `blue`, `green`, `yellow`: `w` the word as in the Colours pack, plus a form per gender), `rest` (a restaurant as a place, `{c}` the cuisine), `addr` (an address, `{S}` `{N}`), `at` / `to` (`{x}` a place: es `"en {x}"`, `"a {x}"`), `fix` (pairs to replace after: es `["a el ", "al "]`), `n` (one passenger / two: `be`, `go`, `me`, `who` with `{a}` `{b}`), `seq` (one stop / two: `{a}` `{b}`), `frames` (`{be}` `{P}` `{who}` `{go}` `{D}` `{me}`; the English with `{p}` `{d}`; the English for people, places and `n` is in games/delivery-taxi.js) |
 
 Every frame must take `{I}`, `{C}`, `{S}` and `{N}` in a form that is right for every dish, shop and street: the things
 are written once (`s`, `p`), so all frames use them in the same case. House numbers 1–30 come from the Numbers pack.
@@ -67,8 +69,9 @@ are written once (`s`, `p`), so all frames use them in the same case. House numb
 
 - **Food delivery** (built): restaurant by cuisine/flag → dishes → one address.
 - **Package courier** (built): goods from a shop → one address; later several parcels to different houses.
-- **Taxi:** a pick-up place → the right people from a small crowd (described by clothes, hair, age; gente pack,
-  colours, maybe Witness' descriptions) → 1–3 stops in order (first, then, last: the linking-words pack).
+- **Taxi** (built): a pick-up place (restaurant, shop or address) → the right 1–2 people from a group of 5 drawn
+  people (a man, woman, boy or girl with one thing: glasses, beard, moustache, or a coloured coat, T-shirt, hat, cap,
+  scarf or dress; the others differ in one thing) → 1–2 stops in order ("first … then …"). Later: 3 stops.
 - **School bus:** a sorting puzzle. Kids wait at a stop; the school's message says who goes where ("the boy in the
   green cap goes to the music school"); tap each kid, then their school. Clothes and colours.
 - **Ambulance:** a dispatcher call ("A man has hurt his leg in the park"): WHERE, WHO (from the people there), WHAT

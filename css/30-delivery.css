@@ -411,6 +411,62 @@
   margin-top: 12px;
 }
 
+.dvpeople {
+  grid-template-columns: repeat(5, 1fr);
+}
+.dvman {
+  border-radius: 12px;
+  border: 1.5px solid #e4ddd3;
+  background: #fff;
+  cursor: pointer;
+  padding: 2px;
+}
+.dvman[aria-pressed='true'] {
+  border-color: #4c7fd1;
+  background: #eaf1fc;
+  box-shadow: 0 0 0 2px #b9cdee;
+}
+.dvtsvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dvtmini {
+  display: inline-block;
+  width: 24px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #d8d1c7;
+}
+.dvstop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+}
+.dvstop b {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #4c7fd1;
+  color: #fff;
+  font-size: 0.72rem;
+}
+.dvpin circle {
+  fill: #4c7fd1;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.dvpin text {
+  font:
+    800 10px Manrope,
+    sans-serif;
+  fill: #fff;
+  text-anchor: middle;
+}
+
 /* phones: the order card first, then the map */
 @media (max-width: 759px) {
   .dvw {
