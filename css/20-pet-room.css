@@ -1169,3 +1169,22 @@
     margin: 0 0 8px;
   }
 }
+/* the goodbye choice: the picked one is lamp yellow with a yellow ring; the other stays plain and a little quieter */
+.pbyech label {
+  border: 3px solid transparent;
+  opacity: 0.8;
+}
+.pbyech label:has(input:checked) {
+  border-color: var(--p-pt-pa, #f6c453);
+  background: var(--p-pt-pal, #fff4d6);
+  opacity: 1;
+}
+.pbyech input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.pbyech label:has(input:focus-visible) {
+  outline: 3px solid var(--p-pt-text, #f7f1e3);
+  outline-offset: 2px;
+}
