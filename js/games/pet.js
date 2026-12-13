@@ -1269,10 +1269,10 @@ game('pet', {
   name: 'Pocket pet',
   short: 'Pet',
   // the tile: your own pet, young, with its mood, on the night room's navy (no clothes: they hide the ears at this size).
-  // Drawn at 'small' for now; it follows the real age once the first stage has its new look.
+  // At its real age (a newborn in its basket for the first days).
   art: () => {
     const p = petState();
-    return `<rect width="64" height="64" fill="#2b3f70"/><svg x="2" y="4" width="60" height="60" viewBox="24 24 72 72">${petArt({ ...p, wear: {}, days: 7 }, petMood(p), '')}</svg>`;
+    return `<rect width="64" height="64" fill="#2b3f70"/><svg x="2" y="4" width="60" height="60" viewBox="24 27 72 72">${petArt({ ...p, wear: {} }, petMood(p), '')}</svg>`;
   },
   icon: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
   tip: ln => `Look after your pet: tell it what to do, in ${ln}`,

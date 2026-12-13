@@ -122,7 +122,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   30. The colour is picked once (Change colour only in test mode); a new pet starts with a random colour, name (PNAMES)
   and pronoun. Advanced options → "Swap <name> for a new pet": a goodbye screen (it waves), progress stays, its things
   are handed down or not; old pets are kept in S.room.past for a photo wall (not built yet). The Pet's header icon is
-  your own pet (no clothes), drawn young for now.
+  your own pet at its real age (no clothes).
 - Language pack progression (core/progression.js, rules in its header; Dec 2026): a language starts with 11 starter
   packs; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
   Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
