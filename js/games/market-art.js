@@ -3,7 +3,8 @@
 // 64 × 64 SVG, the same outline (FXO in games/market-fix-art.js), single objects on no background. A drawing is found
 // by the item's emoji (GOODS_EMO), so the language files don't change, the shelf keeps its emoji sort (SHELF_ORDER in
 // games/market.js) and the word cards elsewhere keep their emoji. Items with no drawing yet show their emoji.
-// Done: the Café, pets & farm, fruit & veg, household, the stationer's. The TV is the fix-it service's (FIX_ART); the
+// The style: docs/market-art.md. Every shop is drawn (Dec 2026); more drawings in market-art-shops.js and -wild.js.
+// Here: the Café, pets & farm, fruit & veg, household, the stationer's. The TV is the fix-it service's (FIX_ART); the
 // stationer's paintbrush is an artist's brush, while the fix-it service keeps its decorating brush for the same word.
 // Pairs that are easy to mix up are drawn apart on purpose: coffee (tall mug, dark) / tea (low cup, amber, tea-bag
 // tag), muffin (paper case, dome, berries) / cake (a layered slice), sandwich (a cut triangle with filling) / bread
@@ -287,7 +288,7 @@ const GOODS_LANG = {
 // a goods item's picture on the shelf and the counter: its drawing, or its emoji
 const goodsPic = c => {
   const e = String((c && c.e) || '').replace(/\uFE0F/g, ''),
-    k = c && ((GOODS_LANG[LANG.code] || {})[e] || GOODS_EMO[e]);
+    k = c && ((GOODS_PACK[c.o] || {})[e] || (GOODS_LANG[LANG.code] || {})[e] || GOODS_EMO[e]);
   return k && GOODS_ART[k]
     ? `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${GOODS_ART[k]}</svg>`
     : (c && c.e) || '';

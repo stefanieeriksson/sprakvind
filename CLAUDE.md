@@ -24,7 +24,8 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
   `node tools/check.js` (commit it). Start-up loads only the active language; others load when picked.
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
   No code changes needed; memory hooks are optional.
-- Shop/service data format: `docs/shops-schema.md`.
+- Shop/service data format: `docs/shops-schema.md`. Market pictures (every shelf is drawn, no emoji): the style and
+  how to add one are in `docs/market-art.md`; a new shop item gets a drawing.
 - When a feature skips a language (often Japanese), add a line to `docs/language-gaps.md` (from 12 Dec 2026).
 
 ## Naming

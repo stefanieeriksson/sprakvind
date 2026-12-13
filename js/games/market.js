@@ -18,14 +18,15 @@ SUI.mkt = cfg => {
             ? 'Tickets abroad: country, transport, when, how many'
             : `${pl(its.length, 'item')}${s.sz ? ' · sizes and colours' : ''}`;
     const em =
-      s.kind !== 'items'
+      shopIcons(s) ||
+      (s.kind !== 'items'
         ? s.kind === 'book'
           ? '📅 🍽️ ✂️ 🩺'
           : '🎟️ 🌍 🚆 ✈️ ⛴️'
         : its
             .slice(0, 5)
             .map(c => c.e)
-            .join('');
+            .join(''));
     return `<button class="shopc" data-v="${s.id}" aria-pressed="${s.id === cfg.t}" style="--a1:${s.aw[0]};--a2:${s.aw[1]}" aria-label="${esc(s.es)}, ${esc(s.en)}${f ? ', ' + STN[st] : ''}"><span class="saw" aria-hidden="true"></span><span class="ssg"><b lang="${LANG.code}">${esc(s.es)}</b><small>${esc(s.en)}</small></span><span class="sem" aria-hidden="true">${em}</span><span class="smeta">${meta}${pk ? ' · <em>+10% patience</em>' : ''}</span></button>`;
   };
   // promotions (games/market-progress.js): only the shops you work at, in the order you earn them (all with
@@ -538,7 +539,7 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}"${fx ? ' aria-pressed="false"' : ''} aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : rs ? c.e : goodsPic(c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}"${fx ? ' aria-pressed="false"' : ''} aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : rs ? restoPic(c) : goodsPic(c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
     `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}${fx ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();
   fbSlot(
@@ -655,7 +656,7 @@ function drawTray() {
     ? s.tray
         .map(
           t =>
-            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${sv && (sv.fx || sv.rs) ? t.c.e : goodsPic(t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
+            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${sv && sv.rs ? restoPic(t.c) : sv && sv.fx ? t.c.e : goodsPic(t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
             `<span class="qty" aria-label="How many: ${t.q}"><b>${t.q}</b></span>` +
             `<span class="sw" role="group" aria-label="Size and colour">${s.sh.sz ? `<span class="szg" role="group" aria-label="Size">${['big', 'small'].map(k => `<button class="szb" data-sz="${k}" aria-pressed="${t.size === k}">${k === 'big' ? 'Big' : 'Small'}</button>`).join('')}</span>` : ''}${t.c.col.map(k => `<button class="swb" data-col="${k}" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-pressed="${t.col === k}" aria-label="${esc((COLS[k] || {}).en || k)}" title="${esc((COLS[k] || {}).en || k)}"></button>`).join('')}</span>` +
             `<button class="tlx" aria-label="Take it off the counter">×</button></li>`

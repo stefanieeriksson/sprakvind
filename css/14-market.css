@@ -163,6 +163,21 @@
   white-space: nowrap;
   overflow: hidden;
 }
+.sem .semsvg {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin-right: 3px;
+  vertical-align: middle;
+}
+.sem .flag {
+  width: 27px;
+  height: 18px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: middle;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
 .smeta {
   margin-top: auto;
   padding: 0 12px;
@@ -1222,7 +1237,8 @@
   font-size: 26px;
   line-height: 1.1;
 }
-.fxsvg {
+.fxsvg,
+.fxe .gdsvg {
   display: block;
   width: 36px;
   height: 36px;
