@@ -76,6 +76,19 @@ it is ready to deploy. Nothing deploys by itself: `netlify.toml` cancels every a
 HP, hpsv.netlify.app). Commits still carry `[skip netlify]`, belt and braces. Progress there is saved in the visitor's browser only, and Google
 Analytics runs only there (see ARCHITECTURE.md → Analytics).
 
+### Looking at a change first, for free (the `preview` branch)
+
+Branch deploys cost no credits, so there is a preview copy at **https://preview--sprakvind.netlify.app**, built from
+the `preview` branch (turned on in Netlify, Dec 2026: Branch deploys → individual branches → `preview`, Språkvind
+project only).
+
+1. Ask Claude to "update preview". Claude pushes the current `main` (or a `try/` branch) to `preview`:
+   `git push origin main:preview --force` (the branch only ever mirrors other work, so overwriting it is fine).
+2. Netlify builds it by itself in a minute or two; it shows in the Deploys list as a branch deploy.
+3. If it looks right, deploy `main` to production by hand as usual. If not, fix it on `main` and update preview again.
+
+Progress on the preview copy is kept in that browser only and separate from the real site (a different address).
+
 Netlify's free plan builds a private repo only from commits by its one linked
 contributor, and it does not count Claude's commits as the owner's. That is why
 the repo is public: public repos build from any contributor. If it is made

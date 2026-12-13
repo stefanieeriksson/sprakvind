@@ -57,6 +57,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
    ignore`), so pushes and PR merges never deploy, on either project (Språkvind, HP); she deploys by hand from
    Netlify. Keep `[skip netlify]` in commit messages anyway (belt and braces), never remove the ignore rule, and
    batch work into as few pushes as possible.
+   Free preview: when she asks to "update preview", `git push origin main:preview --force` (or a `try/` branch);
+   Netlify builds preview--sprakvind.netlify.app as a branch deploy (no credits). See WORKFLOW.md.
 6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
    is done and the checks pass.
 7. Accuracy of language content matters more than quantity: write it, then do a
