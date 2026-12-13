@@ -87,6 +87,8 @@ lowest "practice" numbers for that language.
   absurd twist is welcome too (a cat's wedding). Always natural everyday
   language at A1–A2 level, with exact grammar (colour, size and number agree with the noun; Japanese: correct
   counters, same style as the existing Japanese orders).
+- Vary how they start: no more than about 1 in 10 orders in a batch may open the same way ("Pas de…", "No … today"),
+  so players can't spot the trick from the first words. Mix where the decoy comes: before the order, after it, or inside it.
 - Write new jokes for each language: don't reuse or translate the stories from other languages' orders (a learner
   of two languages would meet them twice). Read the language's existing orders first, so you don't repeat those either.
 - 1 item per order, at most 2. Spread the orders over the shop's items, starting with items that no order asks for yet.
