@@ -29,5 +29,5 @@ remove it.
 - Toys & sports shop: no kite (たこ is the octopus in Wild animals) and no video game; only one simple order per
   item ("〜を ひとつ ください。"), no real hand-written orders.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
-- Delivery (Test mode, first draft, 13 Dec 2026): Spanish only. Other languages need their part in `DLV_LANG`
-  (js/games/delivery-maps.js): street names, cuisines, menus and order frames.
+- Delivery (Test mode, 13 Dec 2026): Spanish only. Other languages need a `"delivery"` block in their language file
+  (docs/delivery.md, "The language part"; Gemini recipe "Delivery" in docs/gemini-tasks.md).

@@ -21,6 +21,9 @@ Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 ```
 Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
+```
+Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
+```
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
@@ -125,3 +128,32 @@ and the ticket office's `hard` versions).
 
 **PR:** branch `lang/<code>-levels`. In the description: how many Basic, Chatty and Decoy per shop, and any you were
 unsure about.
+
+## Recipe: Delivery
+
+**Why:** Delivery (a game in Test mode) has the player drive orders around a town: food from restaurants and goods
+from shops to an address. Each language needs its own material: street names, menus, shop goods and the order frames
+the game builds orders from. Spanish has it; the other languages don't yet.
+
+**Inputs:** a language (`de`, `fr`, `sv`; Japanese later).
+
+**Do:**
+- Read "The language part" in `docs/delivery.md` (the format) and the `"delivery"` block in
+  `languages/es/language.json` (the complete example). Add a `"delivery"` block to `languages/<code>/language.json`,
+  right after `"shops"`, with every key the Spanish one has.
+- Street names: ones that sound real in the language's country, one per road id (es: Mayor, del Sol, de la Luna…).
+- Restaurants and shops: the same cuisines and shops as Spanish. Menus and goods: 4 per restaurant or shop, from
+  words already in that language's packs, with a `"e"` emoji (the picture comes from it). Use the same things as
+  Spanish where the language has the word; otherwise pick another fitting word that is already in a pack. Never add
+  words to packs.
+- Frames: 6 food frames and 5 courier frames (at least 2 courier frames without "many"), natural everyday language at
+  A1–A2 level: how people really phone in an order or ask a courier. Write them for the language; don't translate the
+  Spanish ones word for word. Check that every frame is grammatical with every dish, shop, street and number 1–30
+  (cases, articles, prepositions, contractions). Use named forms (`{C:<name>}`) where frames need different forms.
+- The English in each frame and item must match the text.
+- Add a line for Delivery to `docs/language-gaps.md` if something is left out (and update the Delivery line there).
+- Do a separate review pass for natural, correct language before you commit.
+
+**PR:** branch `lang/<code>-delivery`. In the description: the street names, the menus and goods, all frames with a
+filled-in example each, and anything that needs app work (for example a form the format can't express).
+

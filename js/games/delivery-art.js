@@ -219,7 +219,7 @@ function dvMapSVG(map, look, mini) {
         : '') +
       `</g>`;
   }
-  if (lang) for (const r of map.roads) s += L.lab(lang.street(lang.streets[r.id]), ...r.lab);
+  if (lang) for (const r of map.roads) s += L.lab(dvStreet(lang, r.id), ...r.lab);
   if (!mini) s += `<g id="dvcar">${L.car}</g>`;
   if (L.frame) s += L.frame;
   return mini
@@ -230,8 +230,8 @@ function dvMapSVG(map, look, mini) {
 function dvPlaceName(p) {
   const L = dvL();
   if (!L) return p.id;
-  if (p.k === 'r') return 'restaurante ' + L.cu[p.cu][0];
-  if (p.k === 's') return L.shops[p.shop][0];
-  if (p.k === 'h') return L.street(L.streets[p.st]) + ', ' + p.n;
+  if (p.k === 'r') return L.restName.replace('{c}', dvForm(L.cu[p.cu][0]));
+  if (p.k === 's') return dvForm(L.shops[p.shop][0]);
+  if (p.k === 'h') return dvStreet(L, p.st) + ', ' + p.n;
   return '';
 }

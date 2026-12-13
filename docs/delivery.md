@@ -36,9 +36,32 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
   next); Food done on every map opens the courier, with every map open. "Open all maps" / "Open all jobs".
 - Words that count: the dishes and goods, the numbers, `la calle`, `la farmacia`.
 - Phones: the order card comes first; the map is wider than the screen and scrolls sideways in its box.
-- Code: games/delivery.js (jobs: DV_JOBS), games/delivery-maps.js (maps and DLV_LANG), games/delivery-art.js (the
+- Code: games/delivery.js (jobs: DV_JOBS), games/delivery-maps.js (maps), the language part in each language file (below), games/delivery-art.js (the
   looks), css/30-delivery.css. Saved: S.dlv (per language: done['job:map'], open, openJ), the look in
   S.hide.dlv.look, the job in S.setup.dlv.j.
+
+## The language part (`delivery` in language.json)
+
+Each language's Delivery material is in its `languages/<code>/language.json`, under `"delivery"`
+(`languages/es/language.json` is the complete example). A language without it has no Delivery orders yet.
+
+| Key | What |
+|---|---|
+| `streets` | A street name for every road id on the maps: `mayor`, `sol`, `luna`, `rio`, `real`, `est`, `nueva`, `mar`, `larga` |
+| `street` | How a street is written on its sign and in orders, `{n}` = the name: es `"calle {n}"`; a language whose street names already hold the word for street (sv `Storgatan`, de `Hauptstraße`) uses `"{n}"` |
+| `restName` | A restaurant's name in the answers, `{c}` = the cuisine's first form: es `"restaurante {c}"` |
+| `num` | How many of a thing: `["", "<one>", "<two>", "<three>"]` (2 and 3 as in the Numbers pack) |
+| `cu` | The cuisines `it`, `mx`, `cn`, `es`, `us`: `[form, English]`, or `[{"<form name>": form, …}, English]` when frames need different forms (German cases) |
+| `menu` | Per cuisine, 4 dishes: `{"w", "s", "p", "es", "ep"}`: `w` the word exactly as in a pack (it counts and gives the picture), `s` one as ordered ("una pizza"), `p` more than one without the number ("pizzas"; `null` = only one at a time), `es` / `ep` the English |
+| `shops` | The shops `fruta`, `ropa`, `toys`, `ciudad`, `farmacia`: like `cu` |
+| `goods` | Per shop, 4 things, like `menu` |
+| `frames` | Food orders: `[text, English]`. In the text: `{I}` the food, `{C}` the cuisine (or `{C:<form name>}`), `{S}` the street, `{N}` the house number in words. In the English: `{i}`, `{c}`, `{s}`, `{n}` (digits) |
+| `cframes` | Courier orders, like `frames` (`{C}` = the shop); a third item `"many"` = only when more than one thing comes (es "llévalo todo") |
+| `and` | The word between the last two things: es `" y "` |
+| `words` | Words said in every order that should count (exact `w` from a pack): es `["la calle"]` |
+
+Every frame must take `{I}`, `{C}`, `{S}` and `{N}` in a form that is right for every dish, shop and street: the things
+are written once (`s`, `p`), so all frames use them in the same case. House numbers 1–30 come from the Numbers pack.
 
 ## The jobs (planned)
 
@@ -64,5 +87,5 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 - **Driving instructor:** the directions-only job.
 - More maps (5 in all): a travel hub (airport, platform, car park, petrol station), the countryside (farm, animals,
   nature), an old town or coast.
-- Other languages (their part of DLV_LANG), then Gemini hand-written orders (a task recipe in docs/gemini-tasks.md).
+- Other languages: the "Delivery" recipe in docs/gemini-tasks.md (Gemini writes the language part).
 - Decoys and small talk in orders, like the Market's "Harder sentences".

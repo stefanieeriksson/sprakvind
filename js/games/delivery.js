@@ -1,7 +1,7 @@
 // games/delivery.js: Delivery ("dlv", Test mode): hear an order, tap where to pick it up, what, and the house on a map; the car drives it there.
 //
 // Rules (Dec 2026, the owner's design; docs/delivery.md has the whole plan and the ideas backlog):
-// - Jobs × maps (games/delivery-maps.js), Spanish only so far. Jobs built: Food delivery (restaurants, by cuisine:
+// - Jobs × maps (games/delivery-maps.js), the language's material is in its language file ("delivery"). Jobs built: Food delivery (restaurants, by cuisine:
 //   the map shows flags; dishes) and Package courier (shops, by name: the sign shows what they sell; goods).
 // - An order (generated from the job's frames in delivery-maps.js) names the place to pick up, 1–2 things (1–3 of
 //   each) and an address (street + house number). You tap the place, its things (tap again for one more, × takes one
@@ -180,11 +180,11 @@ function dvOrder(map, prevH, job) {
       ' and '
     ),
     N = dvNumW(h.n) || String(h.n),
-    st = L.street(L.streets[h.st]),
+    st = dvStreet(L, h.st),
     [nm, nme] = job.name(L, r),
     many = dishes.reduce((t, x) => t + x.q, 0) > 1,
     [f, fe] = dvPick(job.frames(L).filter(x => many || x[2] !== 'many')),
-    t = f.replace('{I}', I).replace('{C}', nm).replace('{S}', st).replace('{N}', N),
+    t = dvFill(f, nm).replace('{I}', I).replace('{S}', st).replace('{N}', N),
     en = fe.replace('{i}', Ie).replace('{c}', nme).replace('{s}', st).replace('{n}', h.n);
   return {
     t: t.charAt(0).toUpperCase() + t.slice(1),
@@ -194,7 +194,7 @@ function dvOrder(map, prevH, job) {
     dishes: dishes.map(({ d, q }) => ({ w: d.w, q })),
     // words that count: the things (right when the things are right), the place's name when it is a word (la
     // farmacia), then the numbers and the street (right when the address is right)
-    what: [...dishes.map(({ d }) => d.w), ...(job.k === 's' ? [nm] : [])],
+    what: [...dishes.map(({ d }) => d.w), ...(job.k === 's' ? [dvForm(nm)] : [])],
     where: [...dishes.filter(x => x.q > 1).map(x => dvNumW(x.q)), dvNumW(h.n), ...L.words].filter(Boolean)
   };
 }
@@ -279,7 +279,7 @@ function dvSetupBind(cfg) {
 let dv = null,
   dvTimer = null;
 function dlvGo(cfg) {
-  if (!dvL()) return toast('Delivery is in Spanish only for now');
+  if (!dvL()) return toast('Delivery has no orders in this language yet');
   const job = dvJob(cfg.j),
     map = dvMap(cfg.t);
   if (!dvOpen(job.id, map.id)) return toast('That map is still locked');
@@ -407,7 +407,7 @@ function dvUpd() {
             .join('')
         : `<em>${r ? s.job.tapWhat : 'Pick the ' + s.job.from.toLowerCase() + ' first'}</em>`
     }</span></div>` +
-    `<div class="dvslot${h ? ' on' : ''}"><span class="dvsl">Deliver to</span><span class="dvsv">${h ? `<span class="dvaddr" lang="${LANG.code}">${esc(L.street(L.streets[h.st]))}, <b>${h.n}</b></span>` : '<em>Tap the house on the map</em>'}</span></div>`;
+    `<div class="dvslot${h ? ' on' : ''}"><span class="dvsl">Deliver to</span><span class="dvsv">${h ? `<span class="dvaddr" lang="${LANG.code}">${esc(dvStreet(L, h.st))}, <b>${h.n}</b></span>` : '<em>Tap the house on the map</em>'}</span></div>`;
   $('#dvmenu').innerHTML = r
     ? s.job
         .menu(L, r)
@@ -630,7 +630,8 @@ game('dlv', {
   view: 'delivery',
   play: 'delivery',
   params: (p, a) => {
-    p.game_parameters = 'map=' + (a.t || '') + ';job=' + (a.j || 'food');
+    p.sub_game = a.j || 'food'; // the job, as the Market sends its shop
+    p.game_parameters = 'map=' + (a.t || '');
     p.question_count = a.n;
   }
 });

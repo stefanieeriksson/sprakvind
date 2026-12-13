@@ -30,7 +30,7 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.
-  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders, Order levels); add new ones there.
+  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders, Order levels, Delivery); add new ones there.
   Gemini never sets `"sell"`. When she says "Gemini added words to pack X (or made pack Y), check it for readiness and
   then make the pictures": review the content (accuracy, theme, `x`/`q`), run check.js and `--update-ids`, agree with
   her which words to sell, then set `"sell": 1`, draw them (docs/market-art.md) and run `tools/make-order-gloss.py`.
@@ -142,7 +142,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   Smoke tests set S.apk (progression_suite tests the locks).
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out get a tab only
   with it on (MODES in ui/header.js): Letter drop (games/letterdrop.js,
-  the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js). Smoke: testmode_suite.
+  the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js) and Delivery (games/delivery*.js;
+  plan, decisions and backlog in docs/delivery.md; each language's material in its language file, "delivery").
+  Smoke: testmode_suite.
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
