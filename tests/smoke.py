@@ -366,7 +366,7 @@ def trains_suite(r, pg):
         r.check(r.ev("sb.right") == 4 and r.ev("!!document.querySelector('.sntend')"), f'{code} trains: the question game did not end with 4 right')
         # the extra words never repeat a word of the answer, and stay within the counts
         bad = r.ev("""(()=>{const bad=[];for(const d of ['m','h','x'])for(const qm of [false,true])for(const c of C.filter(c=>c.q).slice(0,120)){
-            const toks=sntToks(c.x[0]).map(t=>t.replace(/[.!?]+$/,'').replace(/^[¿¡]/,'').toLowerCase()),ex=trExtras(toks,d,qm,c);
+            const toks=sntToks(c.x[0]).map(t=>t.replace(/\s*[.!?]+$/,'').replace(/^[¿¡]/,'').toLowerCase()),ex=trExtras(toks,d,qm,c);
             if(d==='x'?ex.length<3||ex.length>7:ex.length>Math.ceil(toks.length/2))bad.push([d,c.x[0],ex]);
             if(ex.some(e=>toks.includes(e.toLowerCase())))bad.push(['repeats',c.x[0],ex]);}return bad.slice(0,4)})()""")
         r.check(not bad, f'{code} trains: extra words out of range or repeating the answer: {bad}')
@@ -390,6 +390,16 @@ def trains_suite(r, pg):
     r.ev("setLang('fr')"); pg.wait_for_timeout(400)
     r.tab('trn'); pg.wait_for_timeout(200)
     r.check(not r.ev("document.querySelector('.trmd [data-v=\"q\"]').disabled"), 'fr trains: Question mode should be open (starter packs have questions)')
+    # French puts a space before ! ? : (bug report 13 Dec 2026): punctuation is never a carriage of its own (it was an empty one)
+    bad = r.ev("C.filter(c=>c.x&&c.x[0]).map(c=>c.x[0]).filter(t=>sntToks(t).some(w=>!/[\\p{L}\\p{N}]/u.test(w))||sntTiles(t).some(w=>!/[\\p{L}\\p{N}]/u.test(w))).slice(0,4)")
+    r.check(not bad, f'fr trains: carriages with no word: {bad}')
+    r.check(r.ev("sntTiles('Le perroquet parle !').join('|')") == 'Le|perroquet|parle', 'fr trains: "parle !" should be one carriage')
+    r.ev("S.tdo=true;S.setup.cards=Object.assign({},S.setup.cards,{t:''});trnGo({t:'m',n:4,md:'tr',d:'e'})"); pg.wait_for_timeout(150)
+    for _ in range(4):
+        r.ev(play); r.key('Enter', 120)
+        r.check(r.ev("!!document.querySelector('#sntres .res.good')"), f'fr trains: the right order was not accepted: {r.ev("sb.cur.c.x[0]")}')
+        r.key('Enter', 150)
+    r.ev("S.tdo=false;inProg=null")
     r.ev("setLang('ja')"); pg.wait_for_timeout(400)
     r.ev("S.tdo=true;S.setup.cards=Object.assign({},S.setup.cards,{t:''});trnGo({t:'m',n:4,md:'q',d:'x'})"); pg.wait_for_timeout(150)
     r.check(r.ev("inProg==='trn' && sb.qm && sb.cur.all.length>sb.cur.toks.length"), 'ja trains: a Question game with extras did not start')

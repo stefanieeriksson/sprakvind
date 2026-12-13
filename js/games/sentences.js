@@ -39,7 +39,7 @@ function sntTiles(t) {
   const raw = sntToks(t);
   if (!raw.length) return [];
   raw[0] = raw[0].replace(/^[¿¡]+/, '');
-  raw[raw.length - 1] = raw[raw.length - 1].replace(/[.!?。！？…]+$/, '');
+  raw[raw.length - 1] = raw[raw.length - 1].replace(SNTEND, '');
   return raw;
 }
 function sntOrders(c, toks) {
@@ -85,11 +85,32 @@ const SNTLEN = {
 };
 const SNTLEN_JA = { s: [2, 3], m: [3, 4], l: [4, 9] };
 const SNTM = ['trn'];
-const sntToks = t =>
-  String(t || '')
+// the words of a sentence, one per carriage. Punctuation standing alone (French "facile !", "noir :", "« Tu") is never
+// a carriage of its own (it was an empty one: bug report 13 Dec 2026): an opening mark joins the next word, the rest the
+// word before.
+const SNTPUN = /^[^\p{L}\p{N}]+$/u,
+  SNTOPEN = /^[«¿¡„‚“‘(\[]+$/;
+// the end mark of a sentence, with the space French puts before it ("facile !")
+const SNTEND = /\s*[.!?。！？…]+$/;
+function sntToks(t) {
+  const out = [];
+  let open = '';
+  for (const w of String(t || '')
     .trim()
     .split(/\s+/)
-    .filter(Boolean);
+    .filter(Boolean)) {
+    if (!SNTPUN.test(w)) {
+      out.push(open + w);
+      open = '';
+    } else if (out.length && !SNTOPEN.test(w)) out[out.length - 1] += ' ' + w;
+    else open += w + ' ';
+  }
+  if (open) out.length ? (out[out.length - 1] += ' ' + open.trim()) : out.push(open.trim());
+  return out;
+}
+// the first letter of a word, after any opening mark ("« Tu"), in lower or upper case
+const sntCase = (t, up) =>
+  t.replace(/\p{L}/u, ch => (up ? ch.toLocaleUpperCase(LANG.code) : ch.toLocaleLowerCase(LANG.code)));
 // the Library's picked packs (shared by the Study Hall, the Casino and Run), if any
 const sntPicked = () =>
   tIds(((S.setup || {}).cards || {}).t).filter(id => FAM.some(f => f.id === id) && packOpen(id));
@@ -242,11 +263,11 @@ function sntNext() {
   const c = s.q[s.i],
     raw = sntToks(c.x[0]),
     lead = (raw[0].match(/^[¿¡]+/) || [''])[0],
-    end = (raw[raw.length - 1].match(/[.!?。！？…]+$/) || [''])[0],
+    end = (raw[raw.length - 1].match(SNTEND) || [''])[0],
     toks = raw.slice();
   // the tiles: no opening ¿ ¡, no capital on the first word, no end mark (the sentence shows them when placed)
   toks[0] = toks[0].slice(lead.length);
-  if (LANG.script !== 'kana') toks[0] = toks[0].charAt(0).toLocaleLowerCase(LANG.code) + toks[0].slice(1);
+  if (LANG.script !== 'kana') toks[0] = sntCase(toks[0]);
   toks[toks.length - 1] = toks[toks.length - 1].slice(0, toks[toks.length - 1].length - end.length);
   // the extra words for this level (games/trains-tricky.js); the tiles are the sentence's words, then the extras
   const all = toks.concat(trExtras(toks, s.cfg.d, s.qm, c));
@@ -300,8 +321,7 @@ function sntDraw() {
     full = xtra ? cu.done : cu.picked.length === cu.toks.length, // with extras the end mark would give the length away
     look = (t, j) => {
       // how the word looks in the sentence: a capital (and ¿ ¡) on the first, the end mark after the last
-      if (j === 0)
-        t = cu.lead + (LANG.script === 'kana' ? t : t.charAt(0).toLocaleUpperCase(LANG.code) + t.slice(1));
+      if (j === 0) t = cu.lead + (LANG.script === 'kana' ? t : sntCase(t, true));
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };

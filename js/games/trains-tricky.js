@@ -297,7 +297,11 @@ function trExtras(toks, d, qm, c) {
         .slice(0, 400)
     )
       .slice(0, 30)
-      .flatMap(o => sntToks(o.x[0]).map(t => t.replace(/[.!?。！？…¿¡]+/g, '')));
+      .flatMap(o =>
+        sntToks(o.x[0]).map(t =>
+          t.replace(/[.!?。！？…¿¡]+/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+        )
+      );
   if (d === 'm') strays().forEach(take);
   else if (d === 'h') forms().forEach(take);
   else {
