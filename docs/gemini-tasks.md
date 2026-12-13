@@ -7,6 +7,20 @@ then the recipe here.
 **Prompt shape** (Stefanie): `Do the "<recipe>" task in docs/gemini-tasks.md. Language: <code>. Packs / shops: <list>.`
 If no packs or shops are given, the recipe says how to pick them.
 
+Examples to copy into Antigravity:
+
+```
+Do the "Trains questions" task in docs/gemini-tasks.md. Language: ja. Packs: link, feel, opron.
+```
+```
+Do the "Market orders" task in docs/gemini-tasks.md. Language: fr. Shops: fruta, ropa, casa.
+```
+```
+Do the "Market orders" task in docs/gemini-tasks.md. Language: ja.
+```
+(The last one picks its own shops.) Add a line of purpose when it helps, for example "Japanese players see the same
+few orders in the Café".
+
 Run one task at a time: start the next one after the previous PR is merged. Several open PRs that edit the same file
 (language.json, docs/language-gaps.md) clash when they're merged.
 
