@@ -30,6 +30,8 @@ phrases `"h"`).
 | P12 | `housing` | Money & housing | B2 | 38 |
 | P13 | `culture` | Culture & media | B2 | 39 |
 | P14 | `prep` | Prepositions | A2 | 40 |
+| P15 | `adj3` | Adjectives 3 | B1 | 47 |
+| P16 | `adv3` | Adverbs 3 | B1 | 43 |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
@@ -123,6 +125,23 @@ a line to `docs/language-gaps.md`. The example sentences matter most here: a pre
 sentence, so every `x` and `q` should show the word in a typical use.
 
 in, on, under, above, below, behind, in front of, next to, between, among, opposite, around, inside, outside, near, far from, with, without, for, from, to, at, by, through, across, along, past, towards, into, out of, during, before, after, until, since, against, about, instead of, except, like.
+
+## P15: Adjectives 3 (B1)
+
+Pack id `adj3`, icon `adj`. The next step after Adjectives (A1) and Adjectives 2 (A2): textures, tastes, states and
+judgements, the words that make descriptions precise. Feelings & character already has the personality adjectives
+(kind, shy, brave, honest…). Comes after Adjectives 2 in order: "Needs app work: `adj3` after `adj2` in PREQ".
+
+loud, sharp, smooth, rough, sour, bitter, salty, spicy, raw, ripe, rotten, fragile, steep, shallow, huge, tiny, crowded, tidy, messy, broken, sticky, slippery, delicious, disgusting, wise, normal, rare, common, complicated, necessary, obvious, similar, whole, alive, awake, asleep, familiar, available, ancient, perfect, terrible, excellent, cosy, careful, loose, tight, valuable.
+
+## P16: Adverbs 3 (B1)
+
+Pack id `adv3`, icon `adv`. After Adverbs (A1) and Adverbs 2 (A2): degree (nearly, slightly, completely), attitude
+(hopefully, honestly, definitely), time (lately, nowadays, so far) and manner, plus common adverb phrases (on purpose,
+by heart, little by little). Linking words and Opinions & arguments have the sentence connectors (however, actually,
+obviously…). Comes after Adverbs 2 in order: "Needs app work: `adv3` after `adv2` in PREQ".
+
+eventually, lately, nowadays, gradually, hardly, nearly, extremely, completely, slightly, mainly, mostly, simply, clearly, definitely, possibly, hopefully, honestly, seriously, ahead, backwards, forwards, anywhere, elsewhere, regularly, enough, on purpose, by chance, by heart, little by little, on foot, aloud, quietly, loudly, easily, properly, by accident, at first, in time, so far, at the moment, all the time, from time to time, sooner or later.
 
 ## X01: Additions to Nature & weather (A2)
 
