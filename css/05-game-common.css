@@ -1000,3 +1000,18 @@ html[lang='sv'] #pw:empty::before {
 #stage:has(#nx) .res {
   cursor: pointer;
 }
+/* start-screen titles: the Market's sign font (Lilita One) everywhere but the Arcade (pixel) and the Witness (typewriter),
+   which keep their own (her call, 13 Dec 2026); the Garden and the Market already had it. #stage wins over each game's file. */
+#stage .su-planner h3,
+#stage .su-hall h3,
+#stage .su-table h3,
+#stage .peth h3,
+#stage h3.snttl {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 40px);
+  letter-spacing: 0.005em;
+}
+#stage h3.snttl {
+  margin: 0 0 12px;
+}
