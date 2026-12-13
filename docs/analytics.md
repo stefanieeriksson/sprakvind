@@ -109,7 +109,8 @@ want it as a conversion.
   **GA4 Measurement ID**.
 
 **Two products, one container (Dec 2026).** Both tags use `{{GA4 Measurement ID}}`, a lookup table on Page Hostname:
-the main game's addresses → `G-HJMHB4XBBB`, HP's (`hpsv.netlify.app`) → `G-FNWN412069` (its own GA4 property).
+the main game's addresses → `G-HJMHB4XBBB`, HP's (`hpsv.netlify.app`) → `G-FNWN412069` (its own GA4 property),
+the website's (`sprakvind-site.netlify.app`, repo sprakvind-site) → `G-L34JGJE99V`.
 A new address goes in that table AND in `ANALYTICS_HOSTS` (js/core/analytics.js) and index.html.
 
 Import in GTM: Admin → Import Container → choose the file → existing workspace → **Merge** → **Overwrite conflicting tags,
