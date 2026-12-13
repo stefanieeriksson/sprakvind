@@ -1929,8 +1929,10 @@ window.SV_STRINGS = {
   'No questions in these packs yet': 'Inga frågor i de här paketen än',
   'New level: *!': 'Ny nivå: *!',
   '*. Pick it under How tricky?': '*. Välj den under Hur svårt?',
-  'Play any shop or service. Your promotions are still saved and work the same.':
-    'Spela vilken butik eller tjänst som helst. Dina befordringar sparas ändå och fungerar likadant.',
+  'Play any shop or service. Shifts don’t count toward promotion while it’s on; switch it off and you carry on where you were.':
+    'Spela vilken butik eller tjänst som helst. Passen räknas inte mot befordran medan den är på; stäng av den så fortsätter du där du var.',
+  'Open all markets is on, so this shift didn’t count toward promotion.':
+    'Öppna alla marknader är på, så det här passet räknades inte mot befordran.',
   'Harder promotion': 'Svårare befordran',
   'To be promoted, every word pack your newest shop uses must also be Solid.':
     'För att bli befordrad måste också varje ordpaket som din nyaste butik använder vara Säker.',

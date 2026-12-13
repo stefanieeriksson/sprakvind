@@ -888,7 +888,7 @@ function mktEnd() {
   st.innerHTML =
     (promo ? mkBadge(promo) : '') +
     `<div class="mkend"><div class="mkendh" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><span class="mkaw" aria-hidden="true"></span><b lang="${LANG.code}">${esc(s.sh.es)}</b><span>Shift report · ${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}</span></div>
- <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>
+ <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : ''}
  <dl class="rstats mkst"><div><dt>Tips</dt><dd>+${s.tips} chips${bonus ? ' · +1 bonus' : ''}</dd></div><div><dt>Shop</dt><dd lang="${LANG.code}">${esc(s.sh.es)}</dd></div><div><dt>Patience bonus</dt><dd>${patMul(s.shop) > 1 ? '+10%' : '–'}</dd></div></dl>
  ${
    s.missW.length

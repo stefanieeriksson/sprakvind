@@ -8,7 +8,8 @@
 // - "Harder promotion" (Settings, S.mhard): also every word pack the newest shop uses (the packs the left panel
 //   shows for it, shopGroups) must be Solid. Losing Solid later never takes a promotion away.
 // - A promotion also unlocks the new shop's word packs (promoPacks in core/progression.js).
-// - "Open all markets" (Settings, S.mopen) lets you play any shop; progress is still saved and works the same.
+// - "Open all markets" (Settings, S.mopen) lets you play any shop; while it is on, shifts don't count toward
+//   promotion (her choice, 13 Dec 2026: the progress isn't shown then). Switch it off and you carry on where you were.
 // - Phones stop at the Mixed market until the services work there (phoneServOff).
 // - Progress is per language (S.mk is in PERL).
 const MK_PATH = [
@@ -76,7 +77,7 @@ function mkPromote() {
 }
 // after a shift: remember a perfect one (by size, in any shop), then try a promotion
 function mkAfterShift(s) {
-  if (!s || !s.n) return null;
+  if (!s || !s.n || S.mopen) return null; // Open all markets: nothing counts
   if (s.right === s.n) {
     const p = mkP();
     (p.done[s.shop] = p.done[s.shop] || {})[s.sn ? 0 : s.n] = 1;

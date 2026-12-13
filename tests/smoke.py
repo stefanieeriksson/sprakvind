@@ -305,6 +305,8 @@ def progression_suite(r, pg):
     r.check(not r.ev("!!(document.getElementById('unl')||{}).open"), 'progression: the same Solid earned a second pick')
     r.ev("promoPacks('farmacia')")
     r.check(r.ev("!!pg().un.body"), 'progression: a promotion to the pharmacy should unlock Body & health')
+    # Market: with Open all markets on, a perfect shift doesn't count toward promotion; with it off, it does
+    r.check(r.ev("(()=>{const m=S.mopen,p=mkP(),was=JSON.stringify(p.done);S.mopen=true;mkAfterShift({n:7,right:7,shop:'zz'});const on=!p.done.zz;S.mopen=false;mkAfterShift({n:7,right:7,shop:'zz'});const off=!!(p.done.zz&&p.done.zz[7]);p.done=JSON.parse(was);S.mopen=m;return on&&off})()"), 'market: a shift counted while Open all markets was on (or not when off)')
     r.ev("S.apk=true;paint()")
     r.check(r.ev("openFAM().length===FAM.length"), 'progression: Enable all language packs should open every pack')
 

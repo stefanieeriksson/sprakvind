@@ -165,7 +165,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
   shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"
-  (Settings) shows all. Phones stop at the Mixed market. Progress is per language in S.mk.p. Smoke tests set S.mopen.
+  (Settings) shows all, and while it is on shifts don't count toward promotion (13 Dec 2026, her choice; Delivery's
+  Unlock all maps / jobs work the same). Phones stop at the Mixed market. Progress is per language in S.mk.p. Smoke tests set S.mopen.
 - Market orders (goods shops, not services): most are generated (games/market-orders.js: frames, colour forms and
   rules per language; es, de, fr, sv, en; not ja), the hand-written ones in the language files still come up (40%).
   After adding shop items run `python3 tools/make-order-gloss.py` (the translation tables). Customer levels (13 Dec 2026,
