@@ -4,8 +4,8 @@ Ready-made tasks for Gemini (Antigravity), so Stefanie's prompts can stay short:
 inputs (a language and/or packs or shops). Gemini follows `GEMINI.md` first (the lane, git, the language-file rules),
 then the recipe here.
 
-**Prompt shape** (Stefanie): `Do the "<recipe>" task in docs/gemini-tasks.md. Language: <code>. Packs / shops: <list>.`
-If no packs or shops are given, the recipe says how to pick them.
+**Prompt shape** (Stefanie): `Do the "<recipe>" task in docs/gemini-tasks.md. Language: <code>. Packs / shops: <list>.
+Count: <n>.` Packs / shops and Count are optional: without them, the recipe says how to pick them and how many.
 
 Examples to copy into Antigravity:
 
@@ -13,7 +13,7 @@ Examples to copy into Antigravity:
 Do the "Trains questions" task in docs/gemini-tasks.md. Language: ja. Packs: link, feel, opron.
 ```
 ```
-Do the "Market orders" task in docs/gemini-tasks.md. Language: fr. Shops: fruta, ropa, casa.
+Do the "Market orders" task in docs/gemini-tasks.md. Language: fr. Shops: fruta, ropa, casa. Count: 12.
 ```
 ```
 Do the "Market orders" task in docs/gemini-tasks.md. Language: ja.
@@ -30,8 +30,9 @@ Run one task at a time: start the next one after the previous PR is merged. Seve
 sentence (`x`). A word without a question (`q`) never comes up in Question mode, and a sentence that can also be said in
 another right word order is marked wrong unless that order is listed in `xa`.
 
-**Inputs:** a language, and the packs to do (`languages/<code>/packs/<pack>.json`). If no packs are given, do the
-packs that have the fewest questions, about 120–150 words in all.
+**Inputs:** a language, the packs to do (`languages/<code>/packs/<pack>.json`), and optionally a Count = about how many
+words to do in all (default 120–150). Given packs are done whole. If no packs are given, pick the packs with the fewest
+questions until you reach the Count.
 
 **Do:**
 - Add `"q": ["question", "its translation"]` to every word whose `x` sentence can be the answer, word for word. The
@@ -60,13 +61,13 @@ also get generated orders, but Japanese has only hand-written ones. A shift puts
 order only comes up when all its items are on that shelf: orders with 1 item (at most 2) fit far more often.
 `node tools/market-coverage.js` shows how many orders fit, per language and shop.
 
-**Inputs:** a language, and the shops to do (shop ids: `cafe`, `fruta`, `ropa`, `ani`, `casa`, `ciudad`, `muebles`,
+**Inputs:** a language, optionally a Count = new orders per shop (default 8–10), and the shops to do (shop ids: `cafe`, `fruta`, `ropa`, `ani`, `casa`, `ciudad`, `muebles`,
 `oficina`, `wild`, `toys`). If no shops are given, run `node tools/market-coverage.js` and take the 3 shops with the
 lowest "practice" numbers for that language.
 
 **Do:**
 - Run `node tools/market-coverage.js` before you start, and again at the end.
-- Add about 8–10 new orders per shop, in the format in `docs/shops-schema.md` ("Item shops"): `t`, `en`, `items`
+- Add the Count of new orders per shop (default 8–10), in the format in `docs/shops-schema.md` ("Item shops"): `t`, `en`, `items`
   (`w`, `q`, optional `col`, `size`, `alt`), optional `words`.
 - Make them fun: a bit longer, a bit silly, a customer with a strange reason or a small story, but natural everyday
   language at A1–A2 level, with exact grammar (colour, size and number agree with the noun; Japanese: correct
