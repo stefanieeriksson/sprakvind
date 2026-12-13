@@ -38,6 +38,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 
 ## Rules
 
+0. **Don't lie** (her rule, 13 Dec 2026). Never say something is done, pushed, merged or on `main` without checking it
+   first: `git fetch` and look at `origin/main` on GitHub. Always show push output; never hide it. If you don't
+   know, say so.
 1. Keep the split: a game's code goes in its own `js/games/` file, shared code in
    `js/core/` or `js/ui/`, styles in the matching `css/` file. Start every new
    file with a one-line `// path: what it holds` comment and add it to
