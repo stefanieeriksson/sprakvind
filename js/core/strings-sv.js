@@ -1285,6 +1285,24 @@ window.SV_STRINGS = {
   'Saffron highlight': 'Saffransgul markering',
   'Pack panel': 'Ordpaketspanelen',
   'Status colours': 'Statusfärger',
+  'Answer tiles': 'Svarsrutor',
+  'Tile 1 (circle)': 'Ruta 1 (cirkel)',
+  'Tile 2 (triangle)': 'Ruta 2 (triangel)',
+  'Tile 3 (hexagon)': 'Ruta 3 (sexhörning)',
+  'Tile 4 (star)': 'Ruta 4 (stjärna)',
+  'Text and shapes on the tiles': 'Text och former på rutorna',
+  'Tiles: Copper': 'Svarsrutor: Koppar',
+  'Tiles: Sorbet': 'Svarsrutor: Sorbet',
+  'Tiles: Fruit bowl': 'Svarsrutor: Fruktskål',
+  'Tiles: Dusty pastels': 'Svarsrutor: Pudertoner',
+  'Answer tiles close to today but a little brighter: raspberry, blue, copper orange and teal, white text.':
+    'Svarsrutor nära dagens men lite klarare: hallon, blått, kopparorange och blågrönt, vit text.',
+  'Light answer tiles: pink, periwinkle, apricot and mint, dark text.':
+    'Ljusa svarsrutor: rosa, blåviolett, aprikos och mint, mörk text.',
+  'Bright answer tiles: watermelon, sky blue, mango and lime green, dark text.':
+    'Klara svarsrutor: vattenmelon, himmelsblått, mango och limegrönt, mörk text.',
+  'Soft, greyed answer tiles: dusty rose, lavender blue, peach and sage, dark text.':
+    'Mjuka, gråtonade svarsrutor: puderrosa, lavendelblått, persika och salvia, mörk text.',
   'Page behind the activities only': 'Bara sidan bakom aktiviteterna',
   'Key hints on the page': 'Tangenttips på sidan',
   'Panel background': 'Panelens bakgrund',

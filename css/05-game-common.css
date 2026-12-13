@@ -458,7 +458,7 @@ html[lang='sv'] #pw:empty::before {
   margin: 14px 0;
 }
 .opts.tiles .tile {
-  --tc: #a3336b;
+  --tc: var(--p-at-1, #a3336b);
   position: relative;
   display: flex;
   align-items: center;
@@ -470,7 +470,7 @@ html[lang='sv'] #pw:empty::before {
   border: 0;
   border-radius: 16px;
   background: var(--tc);
-  color: #fff;
+  color: var(--p-at-tx, #fff);
   font-weight: 700;
   line-height: 1.25;
   text-align: left;
@@ -482,13 +482,13 @@ html[lang='sv'] #pw:empty::before {
     transform 0.12s;
 }
 .opts.tiles .t1 {
-  --tc: #3a4ca6;
+  --tc: var(--p-at-2, #3a4ca6);
 }
 .opts.tiles .t2 {
-  --tc: #a0500c;
+  --tc: var(--p-at-3, #a0500c);
 }
 .opts.tiles .t3 {
-  --tc: #14705f;
+  --tc: var(--p-at-4, #14705f);
 }
 .tile .tx {
   display: block;
@@ -509,7 +509,7 @@ html[lang='sv'] #pw:empty::before {
   top: 13px;
   width: 18px;
   height: 18px;
-  fill: #fff;
+  fill: var(--p-at-tx, #fff);
   opacity: 0.92;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -528,7 +528,7 @@ html[lang='sv'] #pw:empty::before {
 .opts.tiles .tile.ok,
 .opts.tiles .tile.bad {
   background: var(--tc);
-  color: #fff;
+  color: var(--p-at-tx, #fff);
   opacity: 1;
 }
 .opts.tiles .tile.ok {
@@ -546,7 +546,7 @@ html[lang='sv'] #pw:empty::before {
 }
 .opts.tiles .tile.bad {
   background: color-mix(in srgb, var(--tc) 30%, transparent);
-  color: rgba(255, 255, 255, 0.3);
+  color: color-mix(in srgb, var(--p-at-tx, #fff) 30%, transparent);
 }
 .opts.tiles .tile.bad .shp,
 .opts.tiles .tile.bad kbd.kt {

@@ -20,6 +20,11 @@ const PALS = [
   ['Status colours', 's-shaky', 'Shaky', '#f08a2b'],
   ['Status colours', 's-get', 'Getting there', '#a8b94e'],
   ['Status colours', 's-solid', 'Solid', '#1fa64a'],
+  ['Answer tiles', 'at-1', 'Tile 1 (circle)', '#a3336b'],
+  ['Answer tiles', 'at-2', 'Tile 2 (triangle)', '#3a4ca6'],
+  ['Answer tiles', 'at-3', 'Tile 3 (hexagon)', '#a0500c'],
+  ['Answer tiles', 'at-4', 'Tile 4 (star)', '#14705f'],
+  ['Answer tiles', 'at-tx', 'Text and shapes on the tiles', '#ffffff'],
   ['Pack panel', 'g-pnl', 'Panel background', '#f8f6f3'],
   ['Pack panel', 'g-pnll', 'Panel border', '#f8f6f3'],
   ['Pack panel', 'g-pnlh', 'Heading', '#b5452a', 'g-acc'],
@@ -667,6 +672,30 @@ Object.assign(PPRE, {
       'tr-bar': '#1d2a4f',
       'tr-bars': '#c9d1e8'
     }
+  }
+});
+// presets for the answer tiles only (Dec 2026; Arcade, Casino, Pet and the Study Hall share them): none darker than
+// the default tiles, no brown; the light ones use dark text
+Object.assign(PPRE, {
+  atcopper: {
+    n: 'Tiles: Copper',
+    d: 'Answer tiles close to today but a little brighter: raspberry, blue, copper orange and teal, white text.',
+    c: { 'at-1': '#b2457c', 'at-2': '#4a63c4', 'at-3': '#b85f2a', 'at-4': '#1b836d' }
+  },
+  atsorbet: {
+    n: 'Tiles: Sorbet',
+    d: 'Light answer tiles: pink, periwinkle, apricot and mint, dark text.',
+    c: { 'at-1': '#f6b8cf', 'at-2': '#bccbf6', 'at-3': '#fcc79a', 'at-4': '#ade3d1', 'at-tx': '#2b2233' }
+  },
+  atfruit: {
+    n: 'Tiles: Fruit bowl',
+    d: 'Bright answer tiles: watermelon, sky blue, mango and lime green, dark text.',
+    c: { 'at-1': '#ef7fa0', 'at-2': '#6aa9ec', 'at-3': '#f4a548', 'at-4': '#6cc78f', 'at-tx': '#1f1a2b' }
+  },
+  atdusty: {
+    n: 'Tiles: Dusty pastels',
+    d: 'Soft, greyed answer tiles: dusty rose, lavender blue, peach and sage, dark text.',
+    c: { 'at-1': '#d692ab', 'at-2': '#97a8db', 'at-3': '#e8a576', 'at-4': '#8fc1b0', 'at-tx': '#2a2230' }
   }
 });
 // presets for the page, the pack panel and the Market only (everything else stays Original v2)
