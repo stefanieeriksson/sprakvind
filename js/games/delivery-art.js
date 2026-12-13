@@ -43,6 +43,38 @@ function dvFlag(cu, x, y, w, h, line) {
   }
   return f + o;
 }
+// a shop's awning colour (restaurants: red)
+const DV_SHOPCOL = {
+  fruta: '#7cc46a',
+  ropa: '#9b7fd1',
+  toys: '#4c7fd1',
+  ciudad: '#ff9f45',
+  farmacia: '#5aa469'
+};
+const dvAw = p => (p.k === 's' ? DV_SHOPCOL[p.shop] || '#9aa3ad' : '#e8636b');
+// what a building shows on its sign, in the box x, y, w, h: a restaurant its flag, a shop one of its Market drawings
+// (SHOP_ICONS in games/market-art-shops.js), the chemist's a green cross
+function dvBadge(p, x, y, w, h, line) {
+  if (p.k !== 's') return dvFlag(p.cu, x, y, w, h, line);
+  const z = Math.min(w, h) * (line ? 1.3 : 1.05),
+    cx = x + w / 2,
+    cy = y + h / 2,
+    bg = line
+      ? `<rect x="${cx - z / 2}" y="${cy - z / 2}" width="${z}" height="${z}" rx="4" fill="#fff" stroke="${line}" stroke-width="1"/>`
+      : '';
+  if (p.shop === 'farmacia')
+    return (
+      bg +
+      `<path d="M${cx - z * 0.12} ${cy - z * 0.36}h${z * 0.24}v${z * 0.24}h${z * 0.24}v${z * 0.24}h${-z * 0.24}v${z * 0.24}h${-z * 0.24}v${-z * 0.24}h${-z * 0.24}v${-z * 0.24}h${z * 0.24}z" fill="#3a9a52"/>`
+    );
+  const k = ((typeof SHOP_ICONS !== 'undefined' && SHOP_ICONS[p.shop]) || [])[0];
+  return (
+    bg +
+    (k && GOODS_ART[k]
+      ? `<svg x="${cx - z / 2}" y="${cy - z / 2}" width="${z}" height="${z}" viewBox="0 0 64 64">${GOODS_ART[k]}</svg>`
+      : '')
+  );
+}
 // the look's colours and pieces
 const DVL = {
   town: {
@@ -76,8 +108,8 @@ const DVL = {
         aw = 10;
       let st = '';
       for (let i = 0; i < 6; i++)
-        st += `<rect x="${x + (i * w) / 6}" y="${y}" width="${w / 6}" height="${aw}" fill="${i % 2 ? '#fff' : '#e8636b'}"/>`;
-      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff8ea" ${DVO}/>${st}<rect x="${x}" y="${y}" width="${w}" height="${aw}" fill="none" ${DVO}/><g>${dvFlag(p.cu, x + w / 2 - 13, y + aw + 5, 26, 17, '#4a3b35')}</g><rect x="${x + w / 2 - 5}" y="${y + h - 9}" width="10" height="9" fill="#b5773f" stroke="#4a3b35" stroke-width="1.2"/>`;
+        st += `<rect x="${x + (i * w) / 6}" y="${y}" width="${w / 6}" height="${aw}" fill="${i % 2 ? '#fff' : dvAw(p)}"/>`;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff8ea" ${DVO}/>${st}<rect x="${x}" y="${y}" width="${w}" height="${aw}" fill="none" ${DVO}/><g>${dvBadge(p, x + w / 2 - 13, y + aw + 5, 26, 17, '#4a3b35')}</g><rect x="${x + w / 2 - 5}" y="${y + h - 9}" width="10" height="9" fill="#b5773f" stroke="#4a3b35" stroke-width="1.2"/>`;
     },
     base: p => {
       const { x, y, w, h } = p;
@@ -106,7 +138,7 @@ const DVL = {
     rest: p => {
       const cx = p.x + p.w / 2,
         cy = p.y + p.h / 2;
-      return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#efe2c4" stroke="#8a7a5c" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="14" fill="#fffdf6" stroke="#8a5a32" stroke-width="1.4"/><clipPath id="dvc-${p.id}"><circle cx="${cx}" cy="${cy}" r="11"/></clipPath><g clip-path="url(#dvc-${p.id})">${dvFlag(p.cu, cx - 15, cy - 10, 30, 20)}</g>`;
+      return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#efe2c4" stroke="#8a7a5c" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="14" fill="#fffdf6" stroke="#8a5a32" stroke-width="1.4"/><clipPath id="dvc-${p.id}"><circle cx="${cx}" cy="${cy}" r="11"/></clipPath><g clip-path="url(#dvc-${p.id})">${dvBadge(p, cx - 15, cy - 10, 30, 20)}</g>`;
     },
     base: p =>
       `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#e3d3b2" stroke="#8a7a5c" stroke-width="1.2"/><path d="M${p.x + 6} ${p.y + p.h - 6}l${p.w - 12} ${-(p.h - 12)}M${p.x + 6} ${p.y + 6}l${p.w - 12} ${p.h - 12}" stroke="#8a7a5c" stroke-width="1"/>`,
@@ -135,7 +167,7 @@ const DVL = {
     rest: p => {
       const cx = p.x + p.w / 2,
         cy = p.y + p.h / 2 + 4;
-      return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2" fill="#2c374b" stroke="#4a5a75" stroke-width="1"/><path d="M${cx} ${cy + 8}c-7-8-13-12-13-19a13 13 0 0 1 26 0c0 7-6 11-13 19z" fill="#ff9f45"/><clipPath id="dvc-${p.id}"><circle cx="${cx}" cy="${cy - 11}" r="9"/></clipPath><g clip-path="url(#dvc-${p.id})">${dvFlag(p.cu, cx - 13, cy - 20, 26, 18)}</g>`;
+      return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2" fill="#2c374b" stroke="#4a5a75" stroke-width="1"/><path d="M${cx} ${cy + 8}c-7-8-13-12-13-19a13 13 0 0 1 26 0c0 7-6 11-13 19z" fill="${p.k === 's' ? '#5aa469' : '#ff9f45'}"/><clipPath id="dvc-${p.id}"><circle cx="${cx}" cy="${cy - 11}" r="9"/></clipPath><g clip-path="url(#dvc-${p.id})">${dvBadge(p, cx - 13, cy - 20, 26, 18)}</g>`;
     },
     base: p =>
       `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2" fill="#2c374b" stroke="#3fd0ff" stroke-width="1.2"/><path d="M${p.x + p.w / 2 - 8} ${p.y + p.h / 2 + 2}l8-7 8 7v7h-16z" fill="#3fd0ff"/>`,
@@ -171,7 +203,7 @@ function dvMapSVG(map, look, mini) {
   for (const p of map.places) {
     const cx = p.x + p.w / 2,
       cy = p.y + p.h / 2,
-      body = (p.k === 'h' ? L.house(p) : p.k === 'r' ? L.rest(p) : L.base(p)).replace(
+      body = (p.k === 'h' ? L.house(p) : p.k === 'r' || p.k === 's' ? L.rest(p) : L.base(p)).replace(
         /dvc-/g,
         'dvc-' + uid + '-'
       ),
@@ -183,7 +215,7 @@ function dvMapSVG(map, look, mini) {
       `<rect class="dvsel" x="${p.x - pad}" y="${p.y - pad - (p.k === 'h' && look === 'town' ? 2 : 0)}" width="${p.w + 2 * pad}" height="${p.h + 2 * pad + (p.k === 'h' && look === 'town' ? 2 : 0)}" rx="7" fill="none" stroke="${L.sel}" stroke-width="3"/>` +
       body +
       (tap
-        ? `<rect class="dvhit" x="${p.x - pad}" y="${p.y - pad}" width="${p.w + 2 * pad}" height="${p.h + 2 * pad}" fill="transparent"/>`
+        ? `<rect class="dvhit" x="${p.x - 8}" y="${p.y - 8}" width="${p.w + 16}" height="${p.h + 16}" fill="transparent"/>`
         : '') +
       `</g>`;
   }
@@ -199,6 +231,7 @@ function dvPlaceName(p) {
   const L = dvL();
   if (!L) return p.id;
   if (p.k === 'r') return 'restaurante ' + L.cu[p.cu][0];
+  if (p.k === 's') return L.shops[p.shop][0];
   if (p.k === 'h') return L.street(L.streets[p.st]) + ', ' + p.n;
   return '';
 }

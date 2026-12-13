@@ -24,21 +24,26 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 - **Test mode only** for the first draft, with its own tab. **Three looks** (drawing only), picked before the shift
   under Advanced options: Illustrated town, Paper map, Satnav. (Toy town was tried and dropped.)
 
-## What the first draft has (try/delivery)
+## What is built (Test mode)
 
-- Food delivery on two maps: The village (4 restaurants) and The town by the sea (5 restaurants, a diagonal street).
-- Spanish only. An order names the restaurant by cuisine (the map shows flags), 1–2 dishes (1–3 of each) and an
-  address (street + house number in words, 1–30). Slots: Restaurant, Food (its 4-dish menu opens), Deliver to; then
-  Drive. The result lists each slot ✓ / ✗ with the right answer and the English.
-- Words that count: the dishes, the numbers, `la calle`.
-- Code: games/delivery.js, games/delivery-maps.js (maps and DLV_LANG), games/delivery-art.js (the looks),
-  css/30-delivery.css. Saved: S.dlv (per language), the look in S.hide.dlv.look.
+- Two jobs on two maps: The village and The town by the sea (each: 4–5 restaurants, 4 shops, houses with numbers).
+  - **Food delivery:** a restaurant named by its cuisine (the map shows flags) → 1–2 dishes (1–3 of each) → an address.
+  - **Package courier:** a shop named in the order (its sign shows one of the Market's drawings for that shop; the
+    chemist's a green cross) → 1–2 things → an address.
+- Spanish only. Address = street + house number in words (1–30). Slots: pick-up, the things (the place's 4 open
+  below), Deliver to; then Drive. The result lists each slot ✓ / ✗ with the right answer and the English.
+- Progress per job and map: in Food the maps open one by one (a perfect shift of 4, 7, 12 and 20 on a map opens the
+  next); Food done on every map opens the courier, with every map open. "Open all maps" / "Open all jobs".
+- Words that count: the dishes and goods, the numbers, `la calle`, `la farmacia`.
+- Phones: the order card comes first; the map is wider than the screen and scrolls sideways in its box.
+- Code: games/delivery.js (jobs: DV_JOBS), games/delivery-maps.js (maps and DLV_LANG), games/delivery-art.js (the
+  looks), css/30-delivery.css. Saved: S.dlv (per language: done['job:map'], open, openJ), the look in
+  S.hide.dlv.look, the job in S.setup.dlv.j.
 
 ## The jobs (planned)
 
-- **Food delivery** (in the draft): restaurant by cuisine/flag → dishes → one address.
-- **Package courier:** pick up goods at shops (by kind of shop), deliver to houses; later several parcels to
-  different houses.
+- **Food delivery** (built): restaurant by cuisine/flag → dishes → one address.
+- **Package courier** (built): goods from a shop → one address; later several parcels to different houses.
 - **Taxi:** a pick-up place → the right people from a small crowd (described by clothes, hair, age; gente pack,
   colours, maybe Witness' descriptions) → 1–3 stops in order (first, then, last: the linking-words pack).
 - **School bus:** a sorting puzzle. Kids wait at a stop; the school's message says who goes where ("the boy in the

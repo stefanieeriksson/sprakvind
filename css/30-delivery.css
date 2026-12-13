@@ -21,15 +21,25 @@
 .dvjob {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1.5px dashed #c9c2b8;
-  color: #8a8178;
-  font-size: 0.85rem;
+  border: 1.5px solid #d8d1c7;
+  background: #fff;
+  color: #5b5249;
+  font:
+    600 0.85rem Manrope,
+    sans-serif;
+  cursor: pointer;
 }
-.dvjob.on {
-  border: 1.5px solid #4c7fd1;
+.dvjob[aria-pressed='true'] {
+  border-color: #4c7fd1;
   background: #eaf1fc;
   color: #24467f;
-  font-weight: 700;
+  font-weight: 800;
+}
+.dvjob:disabled {
+  border-style: dashed;
+  background: none;
+  color: #8a8178;
+  cursor: default;
 }
 .dvjob small {
   font-size: 0.7rem;
@@ -78,6 +88,12 @@
 }
 .dvmn .mkticks {
   margin: 0;
+}
+.dvalls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
 }
 .dvall {
   display: inline-flex;
@@ -261,6 +277,7 @@
   width: 30px;
   height: 20px;
   display: block;
+  overflow: visible; /* a shop's sign is a little taller than a flag */
 }
 .dvdc {
   display: inline-flex;
@@ -412,7 +429,18 @@
     grid-template-columns: 70px 1fr;
     min-height: 34px;
   }
-  /* the map is drawn at about 0.7 × here: bigger numbers and street names */
+  /* the map is wider than the screen here (it scrolls sideways in its box), so buildings are big enough to tap */
+  .dvmapw {
+    overflow-x: auto;
+    margin: 0 -10px;
+    padding: 0 10px 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dvmapw .dvmap {
+    width: 620px;
+    max-width: none;
+  }
+  /* bigger numbers and street names */
   .dvmap text.dvno,
   .dvmap[data-look] text.dvno {
     font-size: 12px;

@@ -87,8 +87,8 @@ js/
     letterdrop.js       Letter drop ("drop", Test mode): the daily puzzle, a 7×7 grid with gravity where words vanish;
                         letter groups with points and Colour lab colours (LDCAT, ld-* slots), bombs, kept for the day;
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
-    delivery.js         Delivery ("dlv", Test mode, first draft): orders, the map taps, the route finder, the car,
-                        shifts of 4/7/12/20 and the map unlocks (S.dlv per language). Plan and backlog: docs/delivery.md.
+    delivery.js         Delivery ("dlv", Test mode): the jobs (DV_JOBS: Food, Courier), orders, the map taps, the route
+                        finder, the car, shifts of 4/7/12/20, map and job unlocks (S.dlv per language). docs/delivery.md.
     delivery-maps.js    Delivery's maps (roads, places, house numbers) and each language's order material (DLV_LANG).
     delivery-art.js     Delivery's map drawn in four looks (town, paper, satnav, toy): dvMapSVG().
     sentences.js        Trains ("trn"): the station start screen; order shuffled
