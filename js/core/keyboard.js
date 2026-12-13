@@ -122,6 +122,12 @@ function keyQ() {
     }
     return false;
   }
+  if (mode === 'dlv') {
+    // Delivery: hear the order again
+    if (!dv || !dv.cur || !inProg) return false;
+    say(dv.cur.o.t);
+    return true;
+  }
   if (mode === 'mkt') {
     const b = stageEl.querySelector('.mkbub [data-say]');
     if (b) {

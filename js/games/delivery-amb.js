@@ -116,7 +116,7 @@ Object.assign(
     upd: s => {
       const c = s.cur,
         o = c.o,
-        from = c.from && dvtPl(s, c.from),
+        from = c.from && dvPl(s, c.from),
         A = dvaL(),
         man = c.who[0] && o.group.find(x => x.id === c.who[0]);
       document
@@ -129,7 +129,7 @@ Object.assign(
       const m = $('#dvmenu');
       m.className = 'dvmenu dvamb';
       m.innerHTML = from
-        ? `<div class="dvpeople">${o.group.map(x => `<button type="button" class="dvman" data-man="${x.id}" aria-pressed="${c.who.includes(x.id)}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}</button>`).join('')}</div>${dvaBody(c.part)}`
+        ? `<div class="dvpeople">${o.group.map(x => `<button type="button" class="dvman" data-man="${x.id}" lang="${LANG.code}" aria-pressed="${c.who.includes(x.id)}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}</button>`).join('')}</div>${dvaBody(c.part)}`
         : '';
       m.onclick = e => {
         if (s.phase !== 'pick') return;
@@ -150,18 +150,12 @@ Object.assign(
         okP = c.from === o.from,
         okW = c.who.length === 1 && c.who[0] === o.who[0],
         okB = c.part === o.part,
-        name = id => (id ? esc(dvPlaceName(dvtPl(s, id))) : 'none'),
-        said = ids =>
-          ids
-            .map(id =>
-              esc(
-                dvtSay(
-                  T,
-                  o.group.find(x => x.id === id)
-                )[0]
-              )
-            )
-            .join(', ') || 'nobody';
+        name = id => dvPlaceName(dvPl(s, id)),
+        who = id =>
+          dvtSay(
+            T,
+            o.group.find(x => x.id === id)
+          )[0];
       recW(o.placeWords, okP);
       recW(o.whoWords, okW);
       recW([o.partW], okB);
@@ -169,9 +163,9 @@ Object.assign(
         ok: okP && okW && okB,
         happy: 'At the hospital in time! The patient is in good hands.',
         rows: [
-          [okP, 'Where', name(c.from), name(o.from)],
-          [okW, 'Who', said(c.who), said(o.who)],
-          [okB, 'What hurts', c.part ? esc(A.parts[c.part]) : 'nothing', esc(A.parts[o.part])]
+          ['Where', dvOne(c.from ? name(c.from) : null, name(o.from))],
+          ['Who', dvOne(c.who[0] ? who(c.who[0]) : null, who(o.who[0]))],
+          ['What hurts', dvOne(c.part ? A.parts[c.part] : null, A.parts[o.part])]
         ],
         good: [o.from],
         bad: c.from ? [c.from] : []

@@ -6,6 +6,7 @@ Run it before every publish:
     python3 tests/smoke.py --quick    # Spanish only, a short round of each game
     python3 tests/smoke.py --update-ids   # after ADDING words: re-snapshot card ids
     python3 tests/smoke.py --only trains  # the checks, then just the Trains suite
+    python3 tests/smoke.py --only delivery  # the checks, then just Delivery (Test mode)
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
@@ -339,7 +340,18 @@ def testmode_suite(r, pg):
         pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
-    # Delivery (Spanish, first draft): a shift of 4, all right; the car drives; the perfect shift is recorded
+    delivery_suite(r, pg)
+    r.ev("S.petTest=false;tabs();start()")
+
+
+def delivery_suite(r, pg):
+    """Delivery (Test mode; games/delivery*.js): the maps, a shift per job, unlocks, and orders in every language."""
+    r.ev("setLang('es')"); pg.wait_for_timeout(300)
+    r.ev("S.petTest=true;tabs()")
+    # the maps: every place can reach every other by road, and no two buildings overlap
+    r.check(r.ev("""(()=>{let bad=0;for(const m of DLV_MAPS){dvGraph(m);for(const a of m.places)for(const c of m.places){const w=dvWay(m,a.stop,c.stop);if(a!==c&&(!w.length||dvK(...w[0])!==a.stop))bad++}}return bad})()""") == 0, 'delivery: a place on a map cannot be reached by road')
+    r.check(r.ev("""(()=>{const o=[];for(const m of DLV_MAPS){const ps=m.places.filter(p=>!p.a);for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],c=ps[j];if(a.x<c.x+c.w+2&&c.x<a.x+a.w+2&&a.y<c.y+c.h+2&&c.y<a.y+a.h+2)o.push(m.id+':'+a.id+'/'+c.id)}}return o.join(', ')})()""") == '', 'delivery: two buildings overlap on a map')
+    # a shift of 4, all right; the car drives; the perfect shift is recorded
     r.ev("inProg=null;S.dlv={};S.setup.dlv={t:'pueblo',n:4,j:'food'}")
     r.tab('dlv')
     pg.click('#sgo'); pg.wait_for_timeout(300)
@@ -355,7 +367,7 @@ def testmode_suite(r, pg):
     # every map done in Food opens the courier, with every map open; a courier order picks up at a shop
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['food:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('courier') && dvOpen('courier','ciudad')"), 'delivery: Food done on every map did not open the courier everywhere')
-    r.check(r.ev("(()=>{const o=dvOrder(dvMap('ciudad'),null,dvJob('courier'));return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
+    r.check(r.ev("(()=>{const o=dvJob('courier').order(dvMap('ciudad'),null);return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
     # Taxi (after the courier): a right answer on 6 generated orders; the passengers are in the group
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['courier:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('taxi')"), 'delivery: the courier done on every map did not open the taxi')
@@ -388,7 +400,17 @@ def testmode_suite(r, pg):
         if r.ev("dv.phase==='res'"): break
         pg.wait_for_timeout(100)
     r.check(r.ev("dv.right===1 && dv.car===dvMap('pueblo').places.find(p=>p.id==='hosp').stop"), 'delivery ambulance: the right answer was not accepted or it did not end at the hospital')
-    r.ev("S.petTest=false;tabs();start()")
+    # every language: the maps and jobs it offers make orders with no gaps (Japanese has none yet); leave the shift
+    # first, or changing language asks "Leave this shift?"
+    r.ev("inProg=null;start()")
+    for code in LANGS:
+        r.ev(f"setLang('{code}')"); pg.wait_for_timeout(800)
+        res = r.ev("""(()=>{if(!dvL())return {none:1};const bad=[];let n=0;for(const j of dvJobs())for(const m of dvMaps())for(let i=0;i<4;i++){const o=j.order(m,null);n++;if(/undefined|\\{|\\}/.test(o.t+o.en))bad.push(j.id+'@'+m.id+': '+o.t+' || '+o.en)}return {n,bad:bad.slice(0,2)}})()""")
+        if res.get('none'):
+            r.check(code == 'ja', f'delivery {code}: no Delivery material')
+        else:
+            r.check(res['n'] > 0 and not res['bad'], f'delivery {code}: orders with gaps: {res}')
+    r.ev("setLang('es')"); pg.wait_for_timeout(300)
 
 
 def trains_suite(r, pg):
@@ -778,7 +800,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market')
+    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery')
     a = ap.parse_args()
     t0 = time.time()
     fails = []
@@ -899,6 +921,8 @@ def main():
                 for code in ('es', 'fr'): ticket_suite(r, code, code == 'es')
             if a.only == 'trains':
                 trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')
+            if a.only == 'delivery':
+                delivery_suite(r, pg); print(f'delivery: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
             for code in ([] if a.only else ['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)

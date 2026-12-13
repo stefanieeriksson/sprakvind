@@ -5,7 +5,7 @@
   font:
     600 0.7rem Manrope,
     sans-serif;
-  background: #ffe9a8;
+  background: var(--p-dv-badge, #ffe9a8);
   color: #6b4b00;
   padding: 2px 8px;
   border-radius: 999px;
@@ -21,8 +21,8 @@
 .dvjob {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1.5px solid #d8d1c7;
-  background: #fff;
+  border: 1.5px solid var(--p-dv-line2, #d8d1c7);
+  background: var(--p-dv-card, #fff);
   color: #5b5249;
   font:
     600 0.85rem Manrope,
@@ -30,8 +30,8 @@
   cursor: pointer;
 }
 .dvjob[aria-pressed='true'] {
-  border-color: #4c7fd1;
-  background: #eaf1fc;
+  border-color: var(--p-dv-sel, #4c7fd1);
+  background: var(--p-dv-selbg, #eaf1fc);
   color: #24467f;
   font-weight: 800;
 }
@@ -55,13 +55,13 @@
   gap: 6px;
   padding: 8px;
   border-radius: 12px;
-  border: 2px solid #e4ddd3;
-  background: #fff;
+  border: 2px solid var(--p-dv-line, #e4ddd3);
+  background: var(--p-dv-card, #fff);
   text-align: left;
   cursor: pointer;
 }
 .dvmc[aria-pressed='true'] {
-  border-color: #4c7fd1;
+  border-color: var(--p-dv-sel, #4c7fd1);
   box-shadow: 0 0 0 3px #d6e4fa;
 }
 .dvmc:disabled {
@@ -83,7 +83,7 @@
   flex-wrap: wrap;
 }
 .dvmn small {
-  color: #7a7066;
+  color: var(--p-dv-mute, #7a7066);
   font-size: 0.75rem;
 }
 .dvmn .mkticks {
@@ -194,8 +194,8 @@
 }
 
 .dvcard {
-  background: #fff;
-  border: 1px solid #e4ddd3;
+  background: var(--p-dv-card, #fff);
+  border: 1px solid var(--p-dv-line, #e4ddd3);
   border-radius: 14px;
   padding: 12px 14px;
   display: flex;
@@ -211,7 +211,7 @@
   font:
     700 0.8rem Manrope,
     sans-serif;
-  color: #7a7066;
+  color: var(--p-dv-mute, #7a7066);
   white-space: nowrap;
 }
 .dvbar {
@@ -221,7 +221,7 @@
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  background: #f6f3ee;
+  background: var(--p-dv-bub, #f6f3ee);
   border-radius: 12px;
   padding: 10px 12px;
 }
@@ -250,18 +250,18 @@
   min-height: 40px;
   padding: 4px 8px;
   border-radius: 10px;
-  border: 1.5px dashed #d8d1c7;
+  border: 1.5px dashed var(--p-dv-line2, #d8d1c7);
 }
 .dvslot.on {
   border-style: solid;
   border-color: #b9cdee;
-  background: #f3f7fd;
+  background: var(--p-dv-selbg, #f3f7fd);
 }
 .dvsl {
   font:
     700 0.75rem Manrope,
     sans-serif;
-  color: #7a7066;
+  color: var(--p-dv-mute, #7a7066);
 }
 .dvsv {
   display: flex;
@@ -283,8 +283,8 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: #fff;
-  border: 1px solid #d8d1c7;
+  background: var(--p-dv-card, #fff);
+  border: 1px solid var(--p-dv-line2, #d8d1c7);
   border-radius: 999px;
   padding: 1px 4px 1px 2px;
 }
@@ -321,14 +321,14 @@
   position: relative;
   aspect-ratio: 1;
   border-radius: 12px;
-  border: 1.5px solid #e4ddd3;
-  background: #fff;
+  border: 1.5px solid var(--p-dv-line, #e4ddd3);
+  background: var(--p-dv-card, #fff);
   cursor: pointer;
   padding: 4px;
 }
 .dvdish[aria-pressed='true'] {
-  border-color: #4c7fd1;
-  background: #f3f7fd;
+  border-color: var(--p-dv-sel, #4c7fd1);
+  background: var(--p-dv-selbg, #f3f7fd);
 }
 .dvdish .dvpic,
 .dvdish .dvpic svg {
@@ -343,7 +343,7 @@
   min-width: 22px;
   height: 22px;
   border-radius: 999px;
-  background: #4c7fd1;
+  background: var(--p-dv-sel, #4c7fd1);
   color: #fff;
   font-size: 0.8rem;
   display: grid;
@@ -352,17 +352,6 @@
 .dvgo button {
   width: 100%;
 }
-.dvres .dvrt {
-  margin: 0 0 6px;
-  font-weight: 800;
-}
-.dvrt.good {
-  color: #2f7d47;
-}
-.dvrt.bad {
-  color: #b23a32;
-}
-.dvrl,
 .dvlog {
   list-style: none;
   margin: 0;
@@ -372,30 +361,16 @@
   gap: 4px;
   font-size: 0.88rem;
 }
-.dvrl li {
-  display: flex;
-  gap: 6px;
-}
-.dvrm {
-  font-weight: 800;
-}
-.dvrl li.good .dvrm,
 .dvlog li.good > span:first-child {
   color: #2f9e55;
 }
-.dvrl li.bad .dvrm,
 .dvlog li.bad > span:first-child {
   color: #d64037;
-}
-.dvrl ins {
-  text-decoration: none;
-  font-weight: 700;
-  color: #2f7d47;
 }
 .dven {
   margin: 6px 0 0;
   font-size: 0.82rem;
-  color: #7a7066;
+  color: var(--p-dv-mute, #7a7066);
   font-style: italic;
 }
 .dvend .big {
@@ -416,14 +391,14 @@
 }
 .dvman {
   border-radius: 12px;
-  border: 1.5px solid #e4ddd3;
-  background: #fff;
+  border: 1.5px solid var(--p-dv-line, #e4ddd3);
+  background: var(--p-dv-card, #fff);
   cursor: pointer;
   padding: 2px;
 }
 .dvman[aria-pressed='true'] {
-  border-color: #4c7fd1;
-  background: #eaf1fc;
+  border-color: var(--p-dv-sel, #4c7fd1);
+  background: var(--p-dv-selbg, #eaf1fc);
   box-shadow: 0 0 0 2px #b9cdee;
 }
 .dvtsvg {
@@ -435,8 +410,8 @@
   display: inline-block;
   width: 24px;
   border-radius: 6px;
-  background: #fff;
-  border: 1px solid #d8d1c7;
+  background: var(--p-dv-card, #fff);
+  border: 1px solid var(--p-dv-line2, #d8d1c7);
 }
 .dvstop {
   display: inline-flex;
@@ -450,12 +425,12 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #4c7fd1;
+  background: var(--p-dv-sel, #4c7fd1);
   color: #fff;
   font-size: 0.72rem;
 }
 .dvpin circle {
-  fill: #4c7fd1;
+  fill: var(--p-dv-sel, #4c7fd1);
   stroke: #fff;
   stroke-width: 2;
 }
@@ -488,14 +463,14 @@
   cursor: pointer;
 }
 .dvbp.sel {
-  fill: #e8636b;
+  fill: var(--p-dv-hurt, #e8636b);
 }
 @media (hover: hover) and (pointer: fine) {
   .dvbp:hover {
     fill: #f7b9a6;
   }
   .dvbp.sel:hover {
-    fill: #e8636b;
+    fill: var(--p-dv-hurt, #e8636b);
   }
 }
 
@@ -503,7 +478,7 @@
   position: relative;
 }
 .dvman.act {
-  border-color: #e0a100;
+  border-color: var(--p-dv-act, #e0a100);
   background: #fff6d6;
   box-shadow: 0 0 0 2px #ffe08a;
 }
@@ -513,8 +488,8 @@
   top: -6px;
   width: 26px;
   height: 19px;
-  background: #fff;
-  border: 1px solid #d8d1c7;
+  background: var(--p-dv-card, #fff);
+  border: 1px solid var(--p-dv-line2, #d8d1c7);
   border-radius: 5px;
 }
 .dvbkids {

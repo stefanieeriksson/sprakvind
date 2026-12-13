@@ -40,8 +40,12 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 - Progress per job and map: in Food the maps open one by one (a perfect shift of 4, 7, 12 and 20 on a map opens the
   next); Food done on every map opens the courier, with every map open. "Open all maps" / "Open all jobs".
 - Words that count: the dishes and goods, the numbers, `la calle`, `la farmacia`.
+- Keys: Q hears the order again, Enter drives, then the next order. The result card shows each part as the Market's
+  chips. Colour lab: a Delivery group (dv-* slots) for the panel and start screen; the map drawings keep their own colours.
+- Tests: `python3 tests/smoke.py --only delivery` (about a minute). Swedish interface text in strings-sv.js ("Föraren").
 - Phones: the order card comes first; the map is wider than the screen and scrolls sideways in its box.
-- Code: games/delivery.js (jobs: DV_JOBS), games/delivery-maps.js (maps), the language part in each language file (below), games/delivery-art.js (the
+- Code: games/delivery.js (the engine; jobs list DV_JOBS), games/delivery-goods.js (Food, Courier), -taxi.js, -bus.js,
+  -amb.js (each job's hooks: order, cur, tap, upd, stops, check), games/delivery-maps.js (maps), the language part in each language file (below), games/delivery-art.js (the
   looks), css/30-delivery.css. Saved: S.dlv (per language: done['job:map'], open, openJ), the look in
   S.hide.dlv.look, the job in S.setup.dlv.j.
 
