@@ -179,6 +179,12 @@ function due(c) {
   const x = S.b[c.id];
   return !x || x.d <= Date.now();
 }
+// what the player sees as "to review" (her rule, 13 Dec 2026): a word right at least 3 times (box 4+) whose review date
+// has passed. New and still-shaky words never count. due() above still decides what the Study Hall picks.
+function toReview(c) {
+  const x = S.b[c.id];
+  return !!x && x.b >= 4 && x.d <= Date.now();
+}
 function rank() {
   const w = { need: 0, shaky: 1, getting: 2, solid: 3 };
   return openFAM().sort((a, b) => w[status(a.id)] - w[status(b.id)] || b.ex - a.ex);

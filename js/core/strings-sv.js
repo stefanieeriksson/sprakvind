@@ -1072,6 +1072,10 @@ window.SV_STRINGS = {
     'Inga paket passar. Välj en annan status eller visa alla.',
   '*: *, * of * *, * due. *': '*: *, * av * *, * att öva. *',
   '* words · * due': '* ord · * att öva',
+  '* words · * to review': '* ord · * att repetera',
+  '* to review': '* att repetera',
+  'to review': 'att repetera',
+  '*: * of * words solid, * to review': '*: * av * ord säkra, * att repetera',
   'Pick it for this set': 'Välj det för den här omgången',
   'Pick it for the Study Hall, the Casino and the Arcade': 'Välj det för Läsesalen, Kasinot och Arkaden',
   'Your pick for the Study Hall, the Casino and the Arcade. This activity uses its own words.':

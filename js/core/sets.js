@@ -267,14 +267,14 @@ function tdata() {
       sv: o.es,
       st: status(o.id),
       n: cs.length,
-      due: cs.filter(due).length,
+      due: cs.filter(toReview).length, // shown as "to review"; due() still picks the words
       sol: cs.filter(c => box(c.id).b >= 3).length,
       ex: o.ex,
       reg: o.ic
     };
   });
 }
-const dueAll = () => openC().filter(due).length;
+const reviewAll = () => openC().filter(toReview).length; // "to review" (core/state.js toReview)
 // rough play time for a start bar: minutes for n questions at sec seconds each, or a range "lo–hi"
 const minsOf = (n, sec) => Math.max(1, Math.round((n * sec) / 60));
 const minsRange = (n, slo, shi) => {
