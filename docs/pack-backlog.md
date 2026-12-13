@@ -29,6 +29,7 @@ phrases `"h"`).
 | P11 | `career` | Work & career | B2 | 40 |
 | P12 | `housing` | Money & housing | B2 | 38 |
 | P13 | `culture` | Culture & media | B2 | 39 |
+| P14 | `prep` | Prepositions | A2 | 40 |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
@@ -110,6 +111,18 @@ rent, landlord, tenant, deposit, lease, mortgage, loan, bank account, savings, t
 Pack id `culture`, icon for now `idea`. Art, books, film, music and news: the words for going to an exhibition or talking about a series.
 
 culture, art, artist, exhibition, gallery, painting, sculpture, performance, play, actor, audience, stage, novel, author, poem, poet, review, critic, headline, article, journalist, magazine, radio, to broadcast, channel, series, episode, documentary, film director, to publish, to record, composer, orchestra, premiere, applause, popular, bestseller, podcast, subtitles.
+
+## P14: Prepositions (A2)
+
+Pack id `prep`, icon for now `link`. A trial: we'll see how it plays and decide what to do with it. Small words for
+place, direction and time. They rarely match one to one (Swedish *på* can be on, at or in), so each word's meaning
+gets a short hint in brackets, as in Linking words: "on (on top of)", "at (a place)". German adds the case: "mit
+(+ dative)". Japanese has no prepositions: make a place-words pack instead (上 above, 下 under, 前 in front of,
+後ろ behind, 隣 next to, 中 inside, 外 outside, 間 between…, plus the particles に, で, へ, から, まで where they fit) and add
+a line to `docs/language-gaps.md`. The example sentences matter most here: a preposition only makes sense in a
+sentence, so every `x` and `q` should show the word in a typical use.
+
+in, on, under, above, below, behind, in front of, next to, between, among, opposite, around, inside, outside, near, far from, with, without, for, from, to, at, by, through, across, along, past, towards, into, out of, during, before, after, until, since, against, about, instead of, except, like.
 
 ## X01: Additions to Nature & weather (A2)
 

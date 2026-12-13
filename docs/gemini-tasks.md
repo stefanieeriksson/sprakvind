@@ -188,7 +188,8 @@ doesn't have the pack yet, one at a time, one PR each, English first if it's mis
 - Japanese: the same style as the other Japanese packs (mostly kana, spaces between words).
 
 **Every word:** `x` and `q` (and `xa` where another order is natural), as in the Trains questions recipe; oddly specific,
-fun example sentences welcome. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
+fun example sentences welcome. Write each language's own sentences and questions: don't translate the English pack's
+(or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
 `python3 tests/smoke.py --update-ids`.
 
 **X01 and other additions:** append the words at the end of the named pack (never reorder or remove words).
