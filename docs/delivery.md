@@ -13,6 +13,10 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
   the next map. "Open all maps" (and later "Open all jobs") lets a player play anything; progress still counts.
 - **A timer**, as in the Market. It doesn't need to be fast.
 - **Maps are their own places** (not the Market's town), and should look like real maps.
+- **One fixed town per map** (13 Dec 2026, her choice): every building stays what it is in every job; each job uses
+  only the buildings it needs (Food: restaurants + houses; Courier: shops + houses; Taxi: anything; Ambulance: houses,
+  park, beach → hospital; School bus: bus stops + schools), and the rest are scenery or places people mention. Each new
+  job adds its buildings to every map (some houses become shops, a school, a hospital, bus stops).
 - **Orders are generated** from frames per language (like games/market-orders.js). Gemini can add hand-written orders
   later if the concept works.
 - **The car drives itself** along the roads; the player's job is the language.
