@@ -1226,7 +1226,7 @@ function palPaint() {
         .map(row)
         .join('')}</details>`;
     }).join('') +
-    `<details class="palar palio"${PST.folds._io ? ' open' : ''} data-ar="_io"><summary>Export or import</summary><p class="palhint">Export shows this palette as text: copy it to keep it or to send it. To import, paste one here.</p>` +
+    `<details class="palar palio"${PST.folds._io ? ' open' : ''} data-ar="_io"><summary>Export or import</summary><p class="palhint">Export shows this palette as text: copy it to keep it or to send it. To import, paste one here (or a list of them, to add them all at once).</p>` +
     `<textarea id="palio" rows="5" spellcheck="false" aria-label="Palette as text"></textarea><div class="palrow"><button type="button" data-pa="export">Export</button><button type="button" data-pa="copy">Copy</button><button type="button" data-pa="import">Import</button></div></details>` +
     `</div>`;
 }
@@ -1363,31 +1363,39 @@ function palDo(k) {
     }
     return;
   } else if (k === 'import') {
+    // one palette, or a list of them ([{...}, {...}]) saved all at once
     let o = null;
     try {
       o = JSON.parse($('#palio').value);
     } catch (e) {}
-    const c = o && o.colors && typeof o.colors === 'object' ? o.colors : null;
-    if (!c) {
+    const list = (Array.isArray(o) ? o : [o]).filter(p => p && p.colors && typeof p.colors === 'object');
+    if (!list.length) {
       toast(tr('That isn’t a palette: paste the text from Export'));
       return;
     }
-    const v = {};
-    for (const [id, h] of Object.entries(c)) {
-      const x = palHex(h);
-      if (PSL[id] && x) v[id] = x;
+    let m = '';
+    for (const p of list) {
+      const v = {};
+      for (const [id, h] of Object.entries(p.colors)) {
+        const x = palHex(h);
+        if (PSL[id] && x) v[id] = x;
+      }
+      let n =
+        String(p.name || 'Imported')
+          .trim()
+          .slice(0, 40) || 'Imported';
+      if (n === 'Original' || n === 'Default' || Object.values(PPRE).some(q => q.n === n)) n += ' (copy)';
+      m = n;
+      let i = 2;
+      while (PST.saved[m]) m = n + ' ' + i++;
+      PST.saved[m] = v;
     }
-    let n =
-      String(o.name || 'Imported')
-        .trim()
-        .slice(0, 40) || 'Imported';
-    if (n === 'Original' || n === 'Default' || Object.values(PPRE).some(p => p.n === n)) n += ' (copy)';
-    let m = n,
-      i = 2;
-    while (PST.saved[m]) m = n + ' ' + i++;
-    PST.saved[m] = v;
     PST.act = 's:' + m;
-    toast(tr('Imported as *').replace('*', m));
+    toast(
+      list.length > 1
+        ? tr('Imported # palettes').replace('#', list.length)
+        : tr('Imported as *').replace('*', m)
+    );
   }
   palSave();
   palApply();

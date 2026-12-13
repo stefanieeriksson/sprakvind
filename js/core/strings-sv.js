@@ -1748,8 +1748,8 @@ window.SV_STRINGS = {
   'Changes to a preset: save them as a new palette.':
     'Ändringar i en färdig palett: spara dem som en ny palett.',
   'Export or import': 'Exportera eller importera',
-  'Export shows this palette as text: copy it to keep it or to send it. To import, paste one here.':
-    'Exportera visar paletten som text: kopiera den för att spara eller skicka den. Klistra in en här för att importera.',
+  'Export shows this palette as text: copy it to keep it or to send it. To import, paste one here (or a list of them, to add them all at once).':
+    'Exportera visar paletten som text: kopiera den för att spara eller skicka den. Klistra in en här för att importera (eller en lista med flera, så läggs alla till på en gång).',
   'Palette as text': 'Paletten som text',
   Export: 'Exportera',
   Copy: 'Kopiera',
@@ -1770,6 +1770,7 @@ window.SV_STRINGS = {
   'That isn’t a palette: paste the text from Export':
     'Det där är ingen palett: klistra in texten från Exportera',
   'Imported as *': 'Importerad som *',
+  'Imported # palettes': 'Importerade # paletter',
   // Sync across devices (core/sync.js)
   'Sync across devices': 'Synka mellan enheter',
   'This device syncs with the code': 'Den här enheten synkar med koden',
