@@ -826,8 +826,9 @@ const PAW =
   '<g style="fill:var(--pa)"><ellipse cx="24" cy="30" rx="9" ry="7.5"/><ellipse cx="14" cy="21" rx="3.6" ry="4.6" transform="rotate(-18 14 21)"/>' +
   '<ellipse cx="20.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(-6 20.5 14.5)"/><ellipse cx="27.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(6 27.5 14.5)"/>' +
   '<ellipse cx="34" cy="21" rx="3.6" ry="4.6" transform="rotate(18 34 21)"/></g></svg>';
-const petGoBar = () =>
-  `<div class="gofoot pgo"><span class="gico pgico" aria-hidden="true">${PAW}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`;
+// first = before the pet exists: "Adopt only" makes it without starting a visit (Dec 2026)
+const petGoBar = first =>
+  `<div class="gofoot pgo"><span class="gico pgico" aria-hidden="true">${PAW}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div>${first ? '<button type="button" class="go padopt" id="padopt">Just adopt</button>' : ''}<button class="pri go" id="sgo"></button></div>`;
 // about 15–25 seconds a round
 function petBarSync(cfg, nm, first) {
   const n = cfg.n,
@@ -854,27 +855,28 @@ const PETSIZES = [
 const PNAMES = [
   'Mochi',
   'Bean',
-  'Pip',
   'Luna',
-  'Nugget',
-  'Ziggy',
-  'Momo',
-  'Biscuit',
-  'Kiwi',
-  'Tofu',
-  'Pebble',
-  'Noodle',
+  'Juniper',
   'Sunny',
   'Fizz',
-  'Coco',
-  'Juniper',
-  'Waffles',
-  'Pickle',
-  'Bubbles',
-  'Pixel'
+  'Kiwi',
+  'Pixel',
+  'Zuzu',
+  'Pimo',
+  'Tibbo',
+  'Nimi',
+  'Wobi',
+  'Bloop',
+  'Fipsy',
+  'Ruru',
+  'Zibbi',
+  'Luppi',
+  'Tuki',
+  'Mipo'
 ];
 const pick1 = a => a[Math.floor(Math.random() * a.length)];
 SUI.pet = cfg => {
+  petIconUp();
   const p = petState(),
     mood = petMood(p),
     made = !!p.kind;
@@ -896,15 +898,27 @@ SUI.pet = cfg => {
   <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || cfg.pn)}" placeholder="${esc(cfg.pn)}">
   <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g === 'he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g === 'she'}"><b>she</b></button></div>
   <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
-  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
+  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar(true)}`,
       upd: cfg => {
         const nm = ($('#pname') && $('#pname').value.trim()) || cfg.pn;
         $('#sgo').textContent = `Meet ${nm}` + (cfg.n ? ` · ${cfg.n} rounds` : '');
+        $('#padopt').textContent = `Just adopt ${nm}`;
         petBarSync(cfg, nm, true);
         document.querySelectorAll('.pkind svg').forEach((s, i) => {
           const q = Object.assign({}, p, { kind: PKINDS[i][0], col: cfg.col, days: 7, wear: {} });
           s.innerHTML = petArt(q, 'ok', '');
         });
+      },
+      // the pet without a visit: it waits in its basket on the Pet page (its first visit day comes with the first visit)
+      bind: () => {
+        $('#padopt').onclick = () => {
+          const q = petMake(cfg);
+          track('pet_adopted', { game: 'pet', item: q.kind, item_type: 'adopt_only' });
+          save();
+          tabs();
+          toast(`Welcome, ${q.name}!`);
+          start();
+        };
       }
     };
   }
@@ -944,7 +958,7 @@ SUI.pet = cfg => {
    return nd
      ? `<p class="hh plvn">🔒 Higher levels need more word packs: ${esc(packNames(nd))}. Unlock them with your picks.</p>`
      : '';
- })()}<p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
+ })()}
  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}<div class="pswap"><button type="button" class="pswapb" id="pswap">Swap ${esc(petName())} for a new pet</button></div></details></div></div>${petGoBar()}`,
     upd: cfg => {
       $('#sgo').textContent =
@@ -979,6 +993,7 @@ SUI.pet = cfg => {
             document.querySelectorAll('[data-pcol]').forEach(x => x.setAttribute('aria-pressed', x === b));
             save();
             redraw();
+            petIconUp();
           })
       );
       decoBind(redraw);
@@ -994,6 +1009,7 @@ function petBye() {
     st = $('#stage');
   look('pet');
   stageEl.style.minHeight = '';
+  track('pet_goodbye_opened', { game: 'pet', item: p.kind, score: p.days || 0 });
   st.innerHTML = `<div class="pbye"><div class="pgv">${petSvg(p, 'happy', 'wave', 'pbyeart')}</div>
  <h3>Say goodbye to ${nm}?</h3>
  <p class="pbyesay"><span>Thank you for looking after me!</span> <span>I’m off on an adventure.</span> <span>Good luck with your ${esc(LANG.name)}!</span></p>
@@ -1007,6 +1023,12 @@ function petBye() {
   $('#pbyego').onclick = () => {
     const keep = (document.querySelector('[name=pbyek]:checked') || {}).value !== 'fresh',
       r = roomS();
+    track('pet_said_goodbye', {
+      game: 'pet',
+      item: p.kind,
+      item_type: keep ? 'hand_down' : 'start_fresh',
+      score: p.days || 0
+    });
     r.past = (Array.isArray(r.past) ? r.past : [])
       .concat([{ name: p.name, kind: p.kind, col: p.col, he: p.he ? 1 : 0, days: p.days || 0 }])
       .slice(-12);
@@ -1020,7 +1042,13 @@ function petBye() {
   };
   $('#pbyego').focus({ preventScroll: true });
 }
-function petGo(cfg) {
+// the Pet's header icon is the pet itself: redraw it whenever the pet changes (made, swapped, recoloured, a visit)
+function petIconUp() {
+  const g = document.querySelector('#tabs [data-m="pet"] .gi');
+  if (g) g.innerHTML = gameSVG('pet');
+}
+// the set-up's name, pronoun, kind and colour onto the pet (kind and colour only the first time)
+function petMake(cfg) {
   const p = petState(),
     inp = $('#pname');
   const nm = inp ? inp.value.trim().slice(0, 16) : '';
@@ -1031,6 +1059,13 @@ function petGo(cfg) {
     p.kind = cfg.kind || 'kitty';
     p.col = cfg.col || 'coral';
   }
+  petIconUp();
+  return p;
+}
+function petGo(cfg) {
+  const isNew = !petState().kind,
+    p = petMake(cfg);
+  if (isNew) track('pet_adopted', { game: 'pet', item: p.kind, item_type: 'visit' });
   const before = pstage(p.days)[1],
     t = today();
   if (p.lastDay !== t) {

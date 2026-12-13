@@ -31,6 +31,9 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `settings_changed` | A switch or the read-aloud choice changed | `setting` (sound, keyboard_hints, level_labels, romaji, test_mode, read_aloud, open_all_markets, harder_promotion, enable_all_packs), `setting_value` |
 | `store_purchase` | Something bought with chips | `item`, `item_type` (pet_item, room_colour, room_set), `cost`, `chips_before` |
 | `pet_item_equipped` | A pet item put on or off, or a room colour picked | `item` (e.g. `head:hat`, `walls:Sage`, `…:none`), `item_type` |
+| `pet_adopted` | A pet was made (Pocket pet set-up) | `game: pet`, `item` (its kind: kitty, bear…), `item_type`: `visit` ("Meet …", a visit starts) / `adopt_only` ("Just adopt") |
+| `pet_goodbye_opened` | "Swap … for a new pet" opened the goodbye screen | `game: pet`, `item` (its kind), `score` (the pet's age in visit days) |
+| `pet_said_goodbye` | The player said goodbye to the pet (a new one comes next) | `game: pet`, `item` (its kind), `item_type`: `hand_down` / `start_fresh`, `score` (its age in visit days) |
 | `charity_mode_reached` | The Casino's daily cap (50 chips) reached: play for charity starts (once a day) | `game: casino`, `chips_won_today` |
 | `welcome_step` | A choice on the welcome screen | `step` (e.g. `lang:de`, `pet`, `cards`) |
 | `progress_exported` / `progress_imported` | "Move your progress": downloaded / loaded | – |
