@@ -18,14 +18,15 @@ SUI.mkt = cfg => {
             ? 'Tickets abroad: country, transport, when, how many'
             : `${pl(its.length, 'item')}${s.sz ? ' · sizes and colours' : ''}`;
     const em =
-      s.kind !== 'items'
+      shopIcons(s) ||
+      (s.kind !== 'items'
         ? s.kind === 'book'
           ? '📅 🍽️ ✂️ 🩺'
           : '🎟️ 🌍 🚆 ✈️ ⛴️'
         : its
             .slice(0, 5)
             .map(c => c.e)
-            .join('');
+            .join(''));
     return `<button class="shopc" data-v="${s.id}" aria-pressed="${s.id === cfg.t}" style="--a1:${s.aw[0]};--a2:${s.aw[1]}" aria-label="${esc(s.es)}, ${esc(s.en)}${f ? ', ' + STN[st] : ''}"><span class="saw" aria-hidden="true"></span><span class="ssg"><b lang="${LANG.code}">${esc(s.es)}</b><small>${esc(s.en)}</small></span><span class="sem" aria-hidden="true">${em}</span><span class="smeta">${meta}${pk ? ' · <em>+10% patience</em>' : ''}</span></button>`;
   };
   // promotions (games/market-progress.js): only the shops you work at, in the order you earn them (all with

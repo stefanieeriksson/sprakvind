@@ -26,6 +26,9 @@ key (`'wall clock'`, `drumstick`). The code finds it like this, so the language 
   drawing has another name (`fish` → `'fish dish'`).
 - **The fix-it service:** `"@key"` in the shop's `fix.e`, looked up in `FIX_ART`.
 
+The small pictures on each shop's card on the start screen are picked by hand in `SHOP_ICONS`
+(games/market-art-shops.js): the five drawings that show the shop best.
+
 An item with no drawing falls back to its emoji. That still works, but it is now a gap to fill.
 
 ## The style

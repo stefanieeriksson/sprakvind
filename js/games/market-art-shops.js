@@ -231,3 +231,34 @@ const RESTO_ART = {
   fizzy: 'fizzy drink',
   egg: 'fried egg'
 };
+// the small pictures on each shop's card on the Market start screen: the drawings that show the shop best ("@" =
+// the fix-it service's FIX_ART); the ticket office shows the flags of its first countries
+const SHOP_ICONS = {
+  cafe: ['coffee', 'croissant', 'muffin', 'cake', 'juice'],
+  fruta: ['apple', 'banana', 'strawberry', 'carrot', 'broccoli'],
+  ropa: ['t-shirt', 'dress', 'sun hat', 'trainer', 'handbag'],
+  ani: ['dog', 'cat', 'rabbit', 'cow', 'hen'],
+  wild: ['lion', 'elephant', 'giraffe', 'panda', 'penguin'],
+  toys: ['kite', 'dice', 'rocket', 'basketball', 'trophy'],
+  casa: ['light bulb', 'key', 'broom', 'bucket', 'frying pan'],
+  ciudad: ['book', 'pencil', 'ruler', 'scissors', 'backpack'],
+  muebles: ['sofa', 'armchair', 'lamp', 'bookcase', 'plant'],
+  oficina: ['laptop', 'stapler', 'paper clip', 'calculator', 'printer'],
+  mix: ['coffee', 'apple', 't-shirt', 'dog', 'kite'],
+  farmacia: ['tablet', 'plaster', 'thermometer', 'sun cream', 'face mask'],
+  reservas: ['calendar', 'plate', 'scissors', 'wall clock'],
+  fix: ['@hammer', '@screwdriver', '@spanner', '@drill', '@ladder'],
+  resto: ['pizza', 'hamburger', 'pasta', 'ice cream', 'fizzy drink']
+};
+const shopIcons = s => {
+  if (s.kind === 'ticket')
+    return (s.countries || [])
+      .slice(0, 5)
+      .map(c => flagSvg(c.v))
+      .join('');
+  return (SHOP_ICONS[s.id] || [])
+    .map(k => (k[0] === '@' ? FIX_ART[k.slice(1)] : GOODS_ART[k]))
+    .filter(Boolean)
+    .map(a => `<svg viewBox="0 0 64 64" class="semsvg" aria-hidden="true">${a}</svg>`)
+    .join('');
+};
