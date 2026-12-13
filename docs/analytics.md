@@ -92,9 +92,9 @@ GA4 sends with `sendBeacon` / keep-alive by default, so `game_abandoned` usually
 
 Admin → Custom definitions:
 
-- **Custom dimensions (event scope):** `game`, `sub_game`, `difficulty`, `word_packs`, `game_parameters`,
-  `question_count`, `exit_reason`, `from_language`, `item`, `item_type`, `setting`, `setting_value`, `custom_language`, `step`, `message`,
-  `source`. (`language` too, if it isn't already registered.)
+- **Custom dimensions (event scope):** `activity`, `lang` (name it "Learning language", not "Language"), `sub_game`,
+  `difficulty`, `word_packs`, `game_parameters`, `question_count`, `exit_reason`, `from_language`, `item`,
+  `item_type`, `setting`, `setting_value`, `custom_language`, `step`, `message`, `source`. Not `language`: see below.
 - **Custom metrics (event scope):** `questions_answered`, `percent_correct`, `chips_earned_own`,
   `chips_earned_charity`, `replay_added`, `duration_seconds` (unit: seconds), `replay_words`, `cost`,
   `chips_before`, `chips_won_today`, `score`.
@@ -116,3 +116,9 @@ A new address goes in that table AND in `ANALYTICS_HOSTS` (js/core/analytics.js)
 Import in GTM: Admin → Import Container → choose the file → existing workspace → **Merge** → **Overwrite conflicting tags,
 triggers and variables**. In GA4 the dataLayer key `game` is sent as the parameter **`activity`** (variable
 "DLV – activity" reads the key `game`); every other parameter has the same name as its key. `transport_type` is not sent.
+
+**`language` reaches GA4 as `lang` (13 Dec 2026).** GA4 already collects a parameter called `language` (the
+browser's language, its built-in Language dimension), so a custom dimension for our `language` never showed up. The
+dataLayer key stays `language`; the tag sends it as `lang` (value `{{DLV – language}}`), registered in GA4 as
+"Learning language". For now the tag sends it under both names; once `lang` is confirmed in GA4, the owner removes
+the `language` row in GTM, and it comes out of `sprakvind-container.json` too.

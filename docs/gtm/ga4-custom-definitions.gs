@@ -7,7 +7,8 @@ const PROPERTY_ID = '568177609'; // Språkvind's GA4 property
 const DIMENSIONS = [
   ['activity', 'Activity', 'Which activity (study_hall, casino, run, market, pet, witness)'],
   ['sub_game', 'Sub game', 'Market: the shop or service'],
-  ['language', 'Language', 'Language code being learned'],
+  // `lang`, not `language`: GA4 already collects `language` (the browser's), so a custom one never shows up
+  ['lang', 'Learning language', 'Language code being learned'],
   ['difficulty', 'Difficulty', 'Witness easy/medium/hard, Pet level_1..level_4'],
   ['word_packs', 'Word packs', 'Pack ids joined with +, smart_mix or surprise'],
   ['game_parameters', 'Game parameters', 'Activity settings, e.g. shop=fruta;hard=on'],
