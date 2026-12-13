@@ -305,10 +305,10 @@ function dlvGo(cfg) {
 }
 function dvNext() {
   const s = dv,
-    prev = s.cur ? s.cur.o.h : null,
-    o = dvOrder(s.map, prev, s.job);
-  s.cur = { o, r: null, h: null, dishes: {}, done: false };
-  s.lim = 45000 + 8000 * o.dishes.length;
+    prev = s.cur ? s.cur.o.h || null : null,
+    o = s.job.order ? s.job.order(s.map, prev) : dvOrder(s.map, prev, s.job);
+  s.cur = Object.assign({ o, r: null, h: null, dishes: {}, done: false }, s.job.cur ? s.job.cur() : {});
+  s.lim = 45000 + 8000 * (o.parts || o.dishes.length);
   s.left = s.lim;
   s.last = null;
   s.phase = 'pick';
@@ -348,6 +348,10 @@ function dvTap(id) {
   if (!s || s.phase !== 'pick') return;
   const p = s.map.places.find(x => x.id === id);
   if (!p) return;
+  if (s.job.tap) {
+    s.job.tap(s, p); // a job with its own taps (games/delivery-taxi.js)
+    return dvUpd();
+  }
   if (p.k === 'r' || p.k === 's') {
     if (p.k !== s.job.k)
       return toast(
@@ -386,6 +390,7 @@ const dvDishPic = w => {
     : `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${GOODS_ART[k]}</svg>`;
 };
 function dvUpd() {
+  if (dv.job.upd) return dv.job.upd(dv);
   const s = dv,
     c = s.cur,
     L = dvL(),
@@ -465,11 +470,18 @@ function dvDrive(timeout) {
   if (s.phase !== 'pick') return;
   s.phase = 'drive';
   $('#dvdrive').disabled = true;
-  const r = c.r && s.map.places.find(p => p.id === c.r),
-    h = c.h && s.map.places.find(p => p.id === c.h);
+  // the stops in order: the pick-up, then where it goes (a job can have more: games/delivery-taxi.js)
+  const ids = s.job.stops ? s.job.stops(c) : [c.r, c.h],
+    stops = ids.map(id => id && s.map.places.find(p => p.id === id));
   if (timeout) toast('Time’s up: off you go with what you picked');
-  if (!r || !h) return dvCheck(timeout);
-  const way = [...dvWay(s.map, s.car, r.stop), ...dvWay(s.map, r.stop, h.stop).slice(1)],
+  if (!stops.length || stops.some(x => !x)) return dvCheck(timeout);
+  const way = [];
+  let at = s.car;
+  for (const x of stops) {
+    way.push(...dvWay(s.map, at, x.stop).slice(way.length ? 1 : 0));
+    at = x.stop;
+  }
+  const h = stops[stops.length - 1],
     L = DVL[dvLook()];
   $('#dvroute').innerHTML =
     `<polyline points="${dvPts(way)}" fill="none" stroke="${L.route[0]}" stroke-width="${L.route[1]}" stroke-linecap="round" stroke-linejoin="round"${L.route[2] ? ` stroke-dasharray="${L.route[2]}"` : ''}/>`;
@@ -505,6 +517,7 @@ function dvDrive(timeout) {
   requestAnimationFrame(step);
 }
 function dvCheck(timeout) {
+  if (dv.job.check) return dvDone(dv.job.check(dv, timeout), timeout);
   const s = dv,
     c = s.cur,
     o = c.o,
@@ -544,6 +557,28 @@ function dvCheck(timeout) {
     `</ul><p class="dven">${esc(o.en)}</p>`;
   $('#dvord').classList.remove('dvhid');
   dvShowRes(html, s.k + 1 >= s.n ? 'End shift' : 'Next order');
+}
+// a job's own check gives {ok, rows: [[good, label, got, right]], ok ids, bad ids}; the rest is shared
+function dvDone(r, timeout) {
+  const s = dv,
+    o = s.cur.o;
+  s.ans++;
+  if (r.ok) s.right++;
+  s.log.push({ o, ok: r.ok });
+  s.phase = 'res';
+  document.querySelectorAll('#stage .dvp[data-p]').forEach(g => {
+    const id = g.dataset.p;
+    g.classList.remove('sel');
+    g.classList.toggle('ok', r.good.includes(id));
+    g.classList.toggle('bad', r.bad.includes(id) && !r.good.includes(id));
+  });
+  const line = ([good, lab, got, right]) =>
+    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `${got} → <ins>${right}</ins>`}</span></li>`;
+  $('#dvord').classList.remove('dvhid');
+  dvShowRes(
+    `<p class="dvrt ${r.ok ? 'good' : 'bad'}">${r.ok ? r.happy || 'Delivered! The customer is happy.' : timeout ? 'Too slow, and not quite right.' : 'Not quite right.'}</p><ul class="dvrl">${r.rows.map(line).join('')}</ul><p class="dven">${esc(o.en)}</p>`,
+    s.k + 1 >= s.n ? 'End shift' : 'Next order'
+  );
 }
 function dvShowRes(html, btn) {
   const r = $('#dvres');
