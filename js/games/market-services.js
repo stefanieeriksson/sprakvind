@@ -55,9 +55,7 @@ const TMEAL = [
   ['noegg', 'No egg']
 ];
 const tkMore = sh => !!(sh && sh.kind === 'ticket' && (sh.more || []).length);
-const tkHard = sh =>
-  !!(sh && sh.kind === 'ticket' && sh.orders.concat(sh.more || []).some(o => o && o.hard && o.hard.t));
-const tkOn = (sh, k) => hideOf('mkt', k) === 'on' && (k === 'more' ? tkMore(sh) : tkHard(sh));
+const tkOn = (sh, k) => hideOf('mkt', k) === 'on' && k === 'more' && tkMore(sh);
 const sameSet = (a, b) => {
   a = (a || []).map(String);
   b = (b || []).map(String);
@@ -180,7 +178,7 @@ function formNext(cu) {
     s = sv,
     sh = s.sh,
     xm = tkOn(sh, 'more'),
-    hard = tkOn(sh, 'hard');
+    lv = lvPick(s.cfg); // customer levels: a Chatty / Decoy traveller says an order's hard version of that level
   const all = sh.orders
     .filter(o => o && o.t && o.f && !formBad(sh.kind, o.f, sh))
     .concat(xm ? sh.more.filter(o => o && o.t && o.f && !formBad(sh.kind, o.f, sh, 1)) : []);
@@ -188,11 +186,14 @@ function formNext(cu) {
     toast('This desk has no orders in this language file');
     return mktEnd();
   }
-  const fresh = all.filter(o => !s.used.has(o.t)),
-    pool = fresh.length ? fresh : all,
+  const hasLv = o => lv !== 'basic' && o.hard && o.hard.t && hardLv(o.hard) === lv,
+    lvAll = all.filter(hasLv),
+    from = lvAll.length ? lvAll : all,
+    fresh = from.filter(o => !s.used.has(o.t)),
+    pool = fresh.length ? fresh : from,
     o = pool[Math.floor(Math.random() * pool.length)];
   s.used.add(o.t);
-  const hd = hard && o.hard && o.hard.t ? o.hard : null,
+  const hd = hasLv(o) ? o.hard : null,
     keys = Object.keys(o.f)
       .filter(k => k !== 'venue' && k !== 'x' && k !== 'meal')
       .concat(xm ? ['x', 'meal'] : []),

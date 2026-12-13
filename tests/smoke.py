@@ -466,11 +466,11 @@ def ticket_suite(r, code, full):
     pg.click(f'#stage .shopc[data-v="{sid}"]'); pg.wait_for_timeout(80)
     ui = r.ev("""(()=>{const t=document.querySelector('#stage .tkctl');return t?{shown:!t.hidden,off:[...t.querySelectorAll('button')].filter(b=>b.disabled).length}:null})()""")
     if r.check(ui is not None and ui['shown'], f'{code}: ticket office options are not shown'):
-        r.check(ui['off'] == (0 if full else 4), f'{code}: ticket office toggles should be {"enabled" if full else "disabled"}: {ui}')
+        r.check(ui['off'] == (0 if full else 2), f'{code}: ticket office toggles should be {"enabled" if full else "disabled"}: {ui}')
     for more in ('off', 'on'):
         for hard in ('off', 'on'):
-            res = r.ev(f"""(()=>{{S.hide=S.hide||{{}};S.hide.mkt=Object.assign({{}},S.hide.mkt,{{more:'{more}',hard:'{hard}'}});
-              const sh=SHOPS.find(s=>s.kind==='ticket');const n=14;mktGo({{t:sh.id,n}});let ok=0,served=0,xs=0,meals=0,hd=0,rows=0,keys=0;
+            res = r.ev(f"""(()=>{{S.hide=S.hide||{{}};S.hide.mkt=Object.assign({{}},S.hide.mkt,{{more:'{more}'}});
+              const sh=SHOPS.find(s=>s.kind==='ticket');const n=14;mktGo({{t:sh.id,n,ch:'{hard}',dc:'off'}});let ok=0,served=0,xs=0,meals=0,hd=0,rows=0,keys=0;
               for(let i=0;i<n;i++){{const o=sv.fo;if(!o)break;
                 if(sv.fkeys.includes('x'))keys++;if(document.querySelector('#stage .bkopts[data-f=x][data-multi]')&&document.querySelector('#stage .bkopts[data-f=meal]'))rows++;
                 if((o.f.x||[]).length)xs++;if(o.f.meal)meals++;if(o.hard&&sv.txt===o.hard.t)hd++;
@@ -489,17 +489,32 @@ def ticket_suite(r, code, full):
             r.check(res['keys'] == (res['served'] if on else 0) and res['rows'] == (res['served'] if on else 0),
                     f'{tag}: extras and meal rows should {"" if on else "not "}be on the form: {res}')
             r.check(res['wrong'] == res['tried'], f'{tag}: a wrong set of extras was accepted: {res}')
-            r.check((res['hd'] == res['served']) if (hard == 'on' and full) else res['hd'] == 0, f'{tag}: hard sentences {"not " if hard == "on" else ""}used: {res}')
+            r.check((0 < res['hd'] < res['served']) if (hard == 'on' and full) else res['hd'] == 0, f'{tag}: chatty travellers (about 1 in 3) {"not " if hard == "on" else ""}seen: {res}')
             if not on:
                 r.check(res['xs'] == 0 and res['meals'] == 0, f'{tag}: orders with extras showed up without More options: {res}')
     r.ev("S.hide.mkt=Object.assign({},S.hide.mkt,{more:'off',hard:'off'});save()")
     # one real shift through the UI with both options on
     if full:
-        r.ev("S.hide.mkt=Object.assign({},S.hide.mkt,{more:'on',hard:'on'})")
+        r.ev("S.hide.mkt=Object.assign({},S.hide.mkt,{more:'on'})")
         r.tab('cards'); r.tab('mkt'); pg.click(f'#stage .shopc[data-v="{sid}"]'); pg.wait_for_timeout(80)
         r.play('mkt', steps=25)
         r.ev("mktStop();inProg=null;S.hide.mkt=Object.assign({},S.hide.mkt,{more:'off',hard:'off'});save()")
     r.tab('cards')
+
+
+def levels_suite(r, code):
+    # Market customer levels (games/market-harder.js): Basic only = no extra sentences; Chatty / Decoy add some
+    r.ev(f"setLang('{code}')"); r.pg.wait_for_timeout(400)
+    for ch, dc in (('off', 'off'), ('on', 'off'), ('off', 'on'), ('on', 'on')):
+        res = r.ev(f"""(()=>{{let extra=0,lvd=0,n=0,dec=0;for(let k=0;k<3;k++){{mktGo({{t:'cafe',n:20,ch:'{ch}',dc:'{dc}'}});
+          for(let i=0;i<20;i++){{const t=sv.txt||'',o=sv.od&&sv.od.o;n++;if(o&&o.lv)lvd++;
+            if(o&&t!==o.t)extra++;sv.i++;if(sv.i<sv.n)mktNext()}}mktStop();inProg=null}}return {{n,extra,lvd}}}})()""")
+        tag = f'{code} market levels chatty={ch} decoy={dc}'
+        print(f'  {tag}:', res)
+        if ch == 'off' and dc == 'off':
+            r.check(res['extra'] == 0 and res['lvd'] == 0, f'{tag}: Basic-only customers said more than the order: {res}')
+        else:
+            r.check(0 < res['extra'] + res['lvd'] < res['n'], f'{tag}: no Chatty/Decoy customers, or only those: {res}')
 
 
 def welcome_suite(r, pg):
@@ -714,7 +729,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', help='run just one suite after the checks: trains')
+    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market')
     a = ap.parse_args()
     t0 = time.time()
     fails = []
@@ -830,6 +845,9 @@ def main():
             if r.ev("document.querySelector('#setp').open"):
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
 
+            if a.only == 'market':
+                for code in ('es', 'sv', 'ja'): levels_suite(r, code)
+                for code in ('es', 'fr'): ticket_suite(r, code, code == 'es')
             if a.only == 'trains':
                 trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
