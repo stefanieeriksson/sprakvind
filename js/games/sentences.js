@@ -108,7 +108,7 @@ function sntSetup(cfg) {
        `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
    )
    .join('')}</div></div>
- <div><h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Survival: play until you lose all three lives' : `${v} trains`}"><b>${v < 0 ? '∞' : v}</b>${v < 0 ? `<span>${l}</span>` : ''}</button>`).join('')}</div></div></div>
+ <div><h4 id="snz">How many questions?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Survival: play until you lose all three lives' : `${v} questions`}"><b>${v < 0 ? '∞' : v}</b>${v < 0 ? `<span>${l}</span>` : ''}</button>`).join('')}</div></div></div>
  <h4 id="sntd">How tricky?</h4><div class="seg sntix trlv" role="group" aria-labelledby="sntd" data-k="d">${TRLV.map(
    ([v, l, d], i) =>
      `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : d}" title="${i > open ? 'Locked' : d}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`
@@ -119,11 +119,11 @@ function sntSetup(cfg) {
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Survival');
       $('#dsum').textContent =
         n > 0
-          ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
+          ? `${n} questions, about ${minsRange(n, 20, 35)} minutes`
           : 'Survival, as long as your lives last';
       $('#sinfo').textContent =
         n > 0
-          ? 'A chip for every 3 sentences right.'
+          ? 'A chip for every 3 right.'
           : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.';
     }
   };
@@ -329,29 +329,96 @@ function sntCheck() {
   };
   $('#nx').focus();
 }
+// The end screen. Dec 2026: four looks on trial (SNTENDLK), switched with the small row under the buttons (also a
+// "Show unlock" preview); she picks one and the others go. Every look shows the score, chips, the level line (what this
+// game did toward the next How tricky? level, games/trains-tricky.js) and, when one opened, the unlock banner.
+const SNTENDLK = [
+  ['a', 'Departure board'],
+  ['b', 'Ticket'],
+  ['c', 'Station'],
+  ['d', 'Tiles']
+];
+let sntLk = 'a',
+  sntUpDemo = false;
 function sntEnd() {
   const s = sb;
   inProg = null;
   stageEl.style.minHeight = '';
   delete stageEl.dataset.tod;
   const earned = chipsEarned(Math.floor(s.right / 3)),
-    up = trAfter(s); // a perfect game may open the next How tricky? level
-  // Endless: the most trains right in one game (per language, like Run's best)
+    r = trAfter(s); // a perfect game may tick a size or open the next How tricky? level
+  // Survival: the most trains right in one game (per language, like Run's best)
   const best = s.endless && s.right > (S.bests.trn || 0);
   if (best) {
     S.bests.trn = s.right;
     save();
   }
   look(s.m);
+  s.endv = { earned, r, best };
   $('#stage').innerHTML =
-    `<div class="sntend">${up !== null ? `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>New level: ${TRLV[up][1]}!</b><span>${esc(TRLV[up][2])}. Pick it under How tricky?</span></div></div>` : ''}<h3>${s.endless ? 'Out of lives' : 'All trains have left'}</h3><div class="big"><b>${s.endless ? `${s.right} trains` : `${s.right} of ${s.n}`}</b><span>right first time · ${pct(s)}%</span></div>` +
-    `<dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div>${s.endless ? `<div><dt>Best</dt><dd>${best ? 'New best!' : S.bests.trn || 0}</dd></div><div><dt>Got to</dt><dd>${SNTTOD[s.tod][1]}</dd></div>` : ''}</dl>` +
-    (s.miss.length
-      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
-      : '') +
-    `</div>` +
-    endBtns(s);
+    `<div id="sntendv">${sntEndHTML(s)}</div>` +
+    endBtns(s) +
+    `<div class="selook" role="group" aria-label="Preview the end screen">Look ${SNTENDLK.map(([k, l]) => `<button type="button" data-lk="${k}" aria-pressed="${sntLk === k}" title="${l}">${k.toUpperCase()}</button>`).join('')}<button type="button" data-lk="up" aria-pressed="${sntUpDemo}">Show unlock</button></div>`;
+  $('#stage .selook').onclick = e => {
+    const b = e.target.closest('[data-lk]');
+    if (!b) return;
+    if (b.dataset.lk === 'up') sntUpDemo = !sntUpDemo;
+    else sntLk = b.dataset.lk;
+    $('#stage .selook')
+      .querySelectorAll('[data-lk]')
+      .forEach(x =>
+        x.setAttribute('aria-pressed', x.dataset.lk === 'up' ? sntUpDemo : x.dataset.lk === sntLk)
+      );
+    $('#sntendv').innerHTML = sntEndHTML(s);
+  };
   bindEnd(s);
+}
+function sntEndHTML(s) {
+  const { earned, best } = s.endv,
+    r =
+      sntUpDemo && s.endv.r.up === null
+        ? { up: Math.min(trTop(s.pk) + 1, TRLV.length - 1), tick: 0 }
+        : s.endv.r,
+    perfect = !s.endless && s.right === s.n,
+    p = pct(s),
+    lv = TRLV[trLv(s.cfg.d)],
+    title = s.endless ? 'Out of lives' : perfect ? 'Perfect run!' : 'All trains have left',
+    kicker = `${s.qm ? 'Question' : 'Translate'} · ${lv[1]}`,
+    digits = t => [...String(t)].map(ch => `<i>${esc(ch)}</i>`).join(''),
+    score = s.endless
+      ? `<b class="sesn">${digits(s.right)}</b><span>trains right</span>`
+      : `<b class="sesn">${digits(s.right)}<em>/</em>${digits(s.n)}</b><span>right first time</span>`,
+    stats = [
+      ['Chips', `+${earned}`, 'chips'],
+      ['Right', `${p}%`, 'pct'],
+      ...(s.endless
+        ? [
+            ['Best', best ? 'New best!' : String(S.bests.trn || 0), 'best'],
+            ['Got to', SNTTOD[s.tod][1], 'tod']
+          ]
+        : [])
+    ],
+    up =
+      r.up !== null
+        ? `<div class="seup" role="status"><span class="seburst" aria-hidden="true"></span><span class="sestar" aria-hidden="true">★</span><div><small>New level unlocked</small><b>${TRLV[r.up][1]}</b><span>${esc(TRLV[r.up][2])}.</span></div></div>`
+        : '',
+    lvl = `<div class="selv"><h5><span>How tricky?</span> ${lv[1]}</h5><p>${esc(trEndMsg(s, r))}</p>${S.tdo ? '' : trTickList(s.pk, r.tick)}</div>`,
+    miss = s.miss.length
+      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
+      : '';
+  return (
+    `<div class="sntend lk-${sntLk}${perfect ? ' perfect' : ''}">` +
+    (sntLk === 'c'
+      ? `<div class="seart">${sntHero(s.endless ? [String(s.right), 'trains'] : [String(s.right), 'of', String(s.n)])}</div>`
+      : '') +
+    `<div class="seh"><p class="sek">${kicker}</p><h3>${title}</h3><div class="ses">${score}</div>` +
+    `<div class="sering" style="--p:${p}" aria-hidden="true"><b>${p}%</b></div></div>` +
+    `<dl class="sest">${stats.map(([t, v, k]) => `<div class="st-${k}"><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
+    up +
+    lvl +
+    `</div>` +
+    miss
+  );
 }
 
 // ---------- this game in the list of activities (core/games.js) ----------
