@@ -29,9 +29,7 @@ remove it.
 - Toys & sports shop: no kite (たこ is the octopus in Wild animals) and no video game; only one simple order per
   item ("〜を ひとつ ください。"), no real hand-written orders.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
-- Delivery (Test mode, 13 Dec 2026): no `"delivery"` block yet for Japanese. fr, sv and en have the first two maps
-  and Food, Courier and Taxi only (no streets for the three newer maps, no `bus` or `amb`; en has its Swedish `gloss`
-  for the top and the taxi only): Gemini recipe "Delivery: complete" in docs/gemini-tasks.md.
+- Delivery (Test mode, 13 Dec 2026): no `"delivery"` block yet for Japanese (es, de, fr, sv and en are complete).
 - Prepositions pack (`prep`, P14, 13 Dec 2026): Japanese has no prepositions, so `languages/ja/packs/prep.json` is a
   "Place words" (`ばしょの ことば`) pack (spatial nouns like `うえ`, `した`, `まえ`, `うしろ`, `となり`, `なか`, `そと`,
   `あいだ` plus relational expressions like `ために`, `について`, `によると`); core particles (`に`, `で`, `へ`, `から`,
