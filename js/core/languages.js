@@ -158,6 +158,74 @@ function buildLang(p) {
     : /(?!)/;
 }
 // a language file that came from outside: check it before it is used
+// Delivery's language part ("delivery", docs/delivery.md): every key, every road, cuisine and shop, pack words, frames
+const DV_ROADS = ['mayor', 'sol', 'luna', 'rio', 'real', 'est', 'nueva', 'mar', 'larga'],
+  DV_CU = ['it', 'mx', 'cn', 'es', 'us'],
+  DV_SHOPS = ['fruta', 'ropa', 'toys', 'ciudad', 'farmacia'];
+function checkDelivery(p, E) {
+  const d = p.delivery,
+    W = new Set(
+      Object.values(p.words || {})
+        .flat()
+        .map(w => w && w.w)
+    ),
+    bad = m => E.push('delivery: ' + m),
+    str = v => typeof v === 'string' && v.length > 0;
+  if (!d || typeof d !== 'object') return bad('should be an object (docs/delivery.md).');
+  for (const r of DV_ROADS) if (!str((d.streets || {})[r])) bad(`"streets" needs a name for "${r}".`);
+  if (!str(d.street) || !d.street.includes('{n}')) bad('"street" is a text with {n} (the name).');
+  if (!str(d.restName) || !d.restName.includes('{c}')) bad('"restName" is a text with {c} (the cuisine).');
+  if (!(Array.isArray(d.num) && d.num.length === 4 && d.num.slice(1).every(str)))
+    bad('"num" is ["", one, two, three].');
+  if (typeof d.and !== 'string') bad('"and" is the word between the last two things, e.g. " y ".');
+  for (const w of d.words || []) if (!W.has(w)) bad(`"words": “${w}” is not in the packs.`);
+  // the forms a frame asks for ({C:<name>}) must exist in every cuisine / shop
+  const forms = fs => [
+    ...new Set(fs.flatMap(f => [...String((f || [])[0] || '').matchAll(/\{C:([^}]+)\}/g)].map(m => m[1])))
+  ];
+  const names = (key, ids, fs, items) => {
+    const need = forms(fs);
+    for (const id of ids) {
+      const v = (d[key] || {})[id];
+      if (!(
+        Array.isArray(v) &&
+        v.length === 2 &&
+        str(v[1]) &&
+        (str(v[0]) || (v[0] && typeof v[0] === 'object'))
+      ))
+        bad(`"${key}" needs "${id}": [form, English].`);
+      else
+        for (const n of need)
+          if (!(v[0] && typeof v[0] === 'object' && str(v[0][n])))
+            bad(`"${key}.${id}" needs the form "${n}" (a frame uses {C:${n}}).`);
+      const it = (d[items] || {})[id];
+      if (!(Array.isArray(it) && it.length === 4)) bad(`"${items}.${id}" needs 4 things.`);
+      else
+        it.forEach(x => {
+          if (!x || !W.has(x.w)) bad(`"${items}.${id}": “${(x && x.w) || '?'}” is not a word in the packs.`);
+          else if (!str(x.s) || !str(x.es) || !(x.p === null || str(x.p)) || !(x.p === null || str(x.ep)))
+            bad(`"${items}.${id}": “${x.w}” needs "s", "es", and "p" / "ep" (or "p": null).`);
+        });
+    }
+  };
+  const frames = (key, min) => {
+    const fs = d[key];
+    if (!(Array.isArray(fs) && fs.length >= min)) return (bad(`"${key}" needs at least ${min} frames.`), []);
+    fs.forEach((f, i) => {
+      const [t, en] = f || [];
+      if (!str(t) || !str(en)) return bad(`"${key}" ${i + 1}: [text, English].`);
+      for (const k of ['{I}', '{S}', '{N}'])
+        if (!t.includes(k)) bad(`"${key}" ${i + 1}: the text needs ${k}.`);
+      if (!/\{C(:[^}]+)?\}/.test(t)) bad(`"${key}" ${i + 1}: the text needs {C} (or {C:<form>}).`);
+      for (const k of ['{i}', '{c}', '{s}', '{n}'])
+        if (!en.includes(k)) bad(`"${key}" ${i + 1}: the English needs ${k}.`);
+      if (f[2] !== undefined && f[2] !== 'many') bad(`"${key}" ${i + 1}: the third item can only be "many".`);
+    });
+    return fs;
+  };
+  names('cu', DV_CU, frames('frames', 1), 'menu');
+  names('shops', DV_SHOPS, frames('cframes', 1), 'goods');
+}
 function checkPack(p) {
   const E = [];
   const ok = (c, m) => {
@@ -308,5 +376,6 @@ function checkPack(p) {
           }
       });
   }
+  if (p.delivery !== undefined) checkDelivery(p, E);
   return E.slice(0, 8);
 }

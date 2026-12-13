@@ -18,6 +18,7 @@ const grab = (file, start, end) => {
 let code = 'const esc=t=>String(t);\n';
 code += grab('js/core/languages.js', 'const LFMT =', '\n');
 code += grab('js/ui/flags.js', 'const FLAGS = {');
+code += grab('js/core/languages.js', 'const DV_ROADS =', 'function checkPack(p) {');
 code += grab('js/core/languages.js', 'function checkPack(p) {');
 code += grab('js/games/market-services.js', 'const FDAYS =', '\nconst fLab ');
 code += grab('js/games/witness.js', 'const WCOL =', '\nconst wcount =');
