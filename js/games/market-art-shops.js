@@ -232,7 +232,7 @@ const RESTO_ART = {
   egg: 'fried egg'
 };
 // the small pictures on each shop's card on the Market start screen: the drawings that show the shop best ("@" =
-// the fix-it service's FIX_ART); the ticket office shows Japan, then its first countries with India for Portugal
+// the fix-it service's FIX_ART); the ticket office shows the flags she picked
 const SHOP_ICONS = {
   cafe: ['coffee', 'croissant', 'muffin', 'cake', 'juice'],
   fruta: ['apple', 'banana', 'strawberry', 'carrot', 'broccoli'],
@@ -252,14 +252,10 @@ const SHOP_ICONS = {
 };
 const shopIcons = s => {
   if (s.kind === 'ticket') {
-    // her picks: Japan first, in France's place, and India in Portugal's (where the language sells them)
+    // her order: Italy, Japan, Germany, India, Sweden (those the language sells), then its first other countries
     const vs = (s.countries || []).map(c => c.v),
-      jp = vs.includes('jp');
-    return [...(jp ? ['jp'] : []), ...vs.filter(v => v !== 'jp' && v !== 'in' && !(jp && v === 'fr'))]
-      .map(v => (v === 'pt' && vs.includes('in') ? 'in' : v))
-      .slice(0, 5)
-      .map(flagSvg)
-      .join('');
+      pick = ['it', 'jp', 'de', 'in', 'se'].filter(v => vs.includes(v));
+    return [...pick, ...vs.filter(v => !pick.includes(v) && v !== 'pt')].slice(0, 5).map(flagSvg).join('');
   }
   return (SHOP_ICONS[s.id] || [])
     .map(k => (k[0] === '@' ? FIX_ART[k.slice(1)] : GOODS_ART[k]))
