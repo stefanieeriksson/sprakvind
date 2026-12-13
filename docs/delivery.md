@@ -10,7 +10,9 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
   since the player already knows them. Order of the jobs, easiest first: Food delivery → Package courier → Taxi →
   School bus → Ambulance.
 - **Shifts like the Market and Trains:** 4, 7, 12 and maybe 20 orders. A perfect shift of each size on a map opens
-  the next map. "Open all maps" (and later "Open all jobs") lets a player play anything; progress still counts.
+  the next map. "Unlock all maps" and "Unlock all jobs" (Settings → Delivery, also on the start screen;
+  one setting for every language) let a player play anything; while one is on, shifts don't count toward unlocking
+  (her choice, 13 Dec 2026, as in Trains).
 - **A timer**, as in the Market. It doesn't need to be fast.
 - **Maps are their own places** (not the Market's town), and should look like real maps.
 - **One fixed town per map** (13 Dec 2026, her choice): every building stays what it is in every job; each job uses
@@ -38,7 +40,7 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 - Spanish only. Address = street + house number in words (1–30). Slots: pick-up, the things (the place's 4 open
   below), Deliver to; then Drive. The result lists each slot ✓ / ✗ with the right answer and the English.
 - Progress per job and map: in Food the maps open one by one (a perfect shift of 4, 7, 12 and 20 on a map opens the
-  next); Food done on every map opens the courier, with every map open. "Open all maps" / "Open all jobs".
+  next); Food done on every map opens the courier, with every map open. "Unlock all maps" / "Unlock all jobs" (nothing counts while on).
 - Words that count: the dishes and goods, the numbers, `la calle`, `la farmacia`.
 - Keys: Q hears the order again, Enter drives, then the next order. The result card shows each part as the Market's
   chips. Colour lab: a Delivery group (dv-* slots) for the panel and start screen; the map drawings keep their own colours.

@@ -150,6 +150,17 @@ $('#apkb').onclick = () => {
   prefSync();
   unlockRefresh();
 };
+// Delivery unlocks (games/delivery.js; S.dvo maps, S.dvj jobs; the start screen has the same two as checkboxes)
+for (const [id, k] of [
+  ['#dvmb', 'dvo'],
+  ['#dvjb', 'dvj']
+])
+  $(id).onclick = () => {
+    S[k] = !S[k];
+    save();
+    prefSync();
+    if (mode === 'dlv' && !inProg) start();
+  };
 // Market promotions (games/market-progress.js)
 $('#mopb').onclick = () => {
   S.mopen = !S.mopen;

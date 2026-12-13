@@ -1677,6 +1677,16 @@ window.SV_STRINGS = {
   Colours: 'Färger',
   Thing: 'Sak',
   // Delivery (games/delivery*.js, Test mode)
+  'Unlock all maps': 'Lås upp alla kartor',
+  'Play any map in any job you have. Shifts don’t count toward unlocking while it’s on; switch it off and you carry on where you were.':
+    'Spela vilken karta som helst i de jobb du har. Passen räknas inte mot upplåsning medan den är på; stäng av den så fortsätter du där du var.',
+  'Unlock all jobs': 'Lås upp alla jobb',
+  'Play any job. Shifts don’t count toward unlocking while it’s on; switch it off and you carry on where you were.':
+    'Spela vilket jobb som helst. Passen räknas inte mot upplåsning medan den är på; stäng av den så fortsätter du där du var.',
+  '(while one is on, shifts don’t count toward unlocking)':
+    '(medan en av dem är på räknas passen inte mot upplåsning)',
+  '* is on, so this shift didn’t count toward unlocking.':
+    '* är på, så det här passet räknades inte mot upplåsning.',
   'drive, then next order': 'kör, sedan nästa beställning',
   'Order card and tiles': 'Beställningskortet och rutorna',
   'Card and tile edges': 'Kortets och rutornas kanter',
@@ -1714,9 +1724,6 @@ window.SV_STRINGS = {
   'A perfect shift of #, #, # and # on the map before opens it':
     'Ett perfekt pass med #, #, # och # på kartan innan öppnar den',
   'Opens with the job': 'Öppnas med jobbet',
-  'Open all maps': 'Öppna alla kartor',
-  'Open all jobs': 'Öppna alla jobb',
-  '(progress still counts)': '(framstegen räknas ändå)',
   'How many orders?': 'Hur många beställningar?',
   XS: 'XS',
   '# orders': '# beställningar',

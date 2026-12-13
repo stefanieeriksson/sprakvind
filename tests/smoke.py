@@ -352,7 +352,7 @@ def delivery_suite(r, pg):
     r.check(r.ev("""(()=>{let bad=0;for(const m of DLV_MAPS){dvGraph(m);for(const a of m.places)for(const c of m.places){const w=dvWay(m,a.stop,c.stop);if(a!==c&&(!w.length||dvK(...w[0])!==a.stop))bad++}}return bad})()""") == 0, 'delivery: a place on a map cannot be reached by road')
     r.check(r.ev("""(()=>{const o=[];for(const m of DLV_MAPS){const ps=m.places.filter(p=>!p.a);for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],c=ps[j];if(a.x<c.x+c.w+2&&c.x<a.x+a.w+2&&a.y<c.y+c.h+2&&c.y<a.y+a.h+2)o.push(m.id+':'+a.id+'/'+c.id)}}return o.join(', ')})()""") == '', 'delivery: two buildings overlap on a map')
     # a shift of 4, all right; the car drives; the perfect shift is recorded
-    r.ev("inProg=null;S.dlv={};S.setup.dlv={t:'pueblo',n:4,j:'food'}")
+    r.ev("inProg=null;S.dlv={};S.dvo=false;S.dvj=false;S.setup.dlv={t:'pueblo',n:4,j:'food'}")
     r.tab('dlv')
     pg.click('#sgo'); pg.wait_for_timeout(300)
     for _ in range(4):
@@ -364,6 +364,9 @@ def delivery_suite(r, pg):
         pg.click('#dvdrive'); pg.wait_for_timeout(100)
     r.check(r.ev("!!document.querySelector('.dvend') && S.dlv.done['food:pueblo'] && S.dlv.done['food:pueblo'][4]===1"), f'delivery: a perfect shift of 4 was not recorded, got {r.ev("JSON.stringify(S.dlv)")}')
     r.check(r.ev("!dvOpen('food','ciudad') && !dvJobOpen('courier')"), 'delivery: the second map or the courier opened after one shift')
+    # with Unlock all maps on (Settings → Delivery), a perfect shift doesn't count
+    r.ev("S.dvo=true;inProg=null;dlvGo({t:'ciudad',n:7,j:'food'});dv.right=7;dvEnd();S.dvo=false")
+    r.check(r.ev("!S.dlv.done['food:ciudad'] && /didn’t count/.test(document.querySelector('#stage').textContent)"), 'delivery: a shift counted while Unlock all maps was on')
     # every map done in Food opens the courier, with every map open; a courier order picks up at a shop
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['food:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('courier') && dvOpen('courier','ciudad')"), 'delivery: Food done on every map did not open the courier everywhere')

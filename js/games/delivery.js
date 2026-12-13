@@ -11,7 +11,8 @@
 // - Shifts of 4, 7, 12 or 20 orders. Progress per job and map (S.dlv.done['food:pueblo'][size], per language).
 //   In the first job the maps open one by one: a perfect shift (every order right) of each size opens the next map.
 //   A job is done when every map has all four; that opens the next job, where every map is open from the start.
-//   "Open all maps" and "Open all jobs" on the set-up screen open everything; progress still counts.
+//   "Unlock all maps" and "Unlock all jobs" (Settings → Delivery, and on the set-up screen; S.dvo, S.dvj, for every
+//   language) open everything; while one is on, shifts don't count toward unlocking (as in Trains).
 // - Looks (Advanced options on the set-up screen: Illustrated town, Paper map, Satnav; S.hide.dlv.look) only change the
 //   drawing. The player picks one before the shift.
 const DV_SIZES = [4, 7, 12, 20];
@@ -65,6 +66,15 @@ const dvS = () => {
       d['food:' + k] = Object.assign({}, d['food:' + k], d[k]);
       delete d[k];
     }
+  // the unlocks were per language at first; now one setting for every language (S.dvo, S.dvj), like the Market's
+  for (const [k, g] of [
+    ['open', 'dvo'],
+    ['openJ', 'dvj']
+  ])
+    if (k in S.dlv) {
+      if (S.dlv[k]) S[g] = true;
+      delete S.dlv[k];
+    }
   return S.dlv;
 };
 const dvMap = id => dvMaps().find(m => m.id === id) || dvMaps()[0];
@@ -73,7 +83,7 @@ const dvJobDone = j => dvMaps().every(m => dvAll(j, m.id));
 const dvJobOpen = j => {
   const i = dvJobs().findIndex(x => x.id === j);
   if (i < 0) return false;
-  return i === 0 || !!dvS().openJ || dvJobDone(dvJobs()[i - 1].id);
+  return i === 0 || !!S.dvj || dvJobDone(dvJobs()[i - 1].id);
 };
 // a map is open in a job: every map in a later job; one by one in the first
 const dvOpen = (j, id) => {
@@ -81,7 +91,7 @@ const dvOpen = (j, id) => {
     i = ms.findIndex(m => m.id === id);
   if (i < 0) return false;
   if (!dvJobOpen(j)) return false;
-  return i <= 0 || !!dvS().open || dvJobs()[0].id !== j || dvAll(j, ms[i - 1].id);
+  return i <= 0 || !!S.dvo || dvJobs()[0].id !== j || dvAll(j, ms[i - 1].id);
 };
 const dvLastOpen = j =>
   dvMaps()
@@ -204,7 +214,7 @@ SUI.dlv = cfg => {
  <h4 id="dvmh">Map</h4><div class="dvmaps" role="group" aria-labelledby="dvmh" data-k="t">${dvMaps()
    .map(m => dvMini(cfg.j, m, cfg.t))
    .join('')}</div>
- <p class="hh dvalls"><label class="dvall"><input type="checkbox" id="dvopen"${dvS().open ? ' checked' : ''}> Open all maps</label><label class="dvall"><input type="checkbox" id="dvopenj"${dvS().openJ ? ' checked' : ''}> Open all jobs</label><span>(progress still counts)</span></p>
+ <p class="hh dvalls"><label class="dvall"><input type="checkbox" id="dvopen"${S.dvo ? ' checked' : ''}> Unlock all maps</label><label class="dvall"><input type="checkbox" id="dvopenj"${S.dvj ? ' checked' : ''}> Unlock all jobs</label><span>(while one is on, shifts don’t count toward unlocking)</span></p>
  <h4 id="dvnh">How many orders?</h4><div class="seg" role="group" aria-labelledby="dvnh" data-k="n">${DV_SIZES.map(n => `<button data-v="${n}" aria-pressed="${n === cfg.n}"><b>${n}</b><span>${n === 4 ? 'XS' : n === 7 ? 'Short' : n === 12 ? 'Medium' : 'Long'}</span></button>`).join('')}</div>
  <details class="mkadv"><summary>Advanced options</summary>${hideCtl('dlv')}</details>
  <div class="gofoot"><div class="pinfo"><b id="dsum">${esc(dvMap(cfg.t).en)}</b><span id="sinfo">${sum(cfg)}</span></div><button class="pri go" id="sgo"${L ? '' : ' disabled'}>Start shift</button></div>`,
@@ -231,13 +241,14 @@ function dvSetupBind(cfg) {
     keep();
   };
   [
-    ['#dvopen', 'open'],
-    ['#dvopenj', 'openJ']
+    ['#dvopen', 'dvo'],
+    ['#dvopenj', 'dvj']
   ].forEach(([sel, k]) => {
     const x = $(sel);
     if (x)
       x.onchange = () => {
-        dvS()[k] = x.checked;
+        S[k] = x.checked; // the same two as in Settings → Delivery
+        prefSync();
         keep();
       };
   });
@@ -501,7 +512,9 @@ function dvEnd() {
       maps: dvMaps().filter(m => dvOpen(j, m.id)).length,
       jobs: dvJobs().filter(x => dvJobOpen(x.id)).length
     };
-  if (perfect) {
+  // with Unlock all maps or Unlock all jobs on, nothing counts toward unlocking (like Trains' Open all difficulties)
+  const free = !!(S.dvo || S.dvj);
+  if (perfect && !free) {
     (dvS().done[key] = dvS().done[key] || {})[s.n] = 1;
     save();
   }
@@ -516,7 +529,7 @@ function dvEnd() {
     `<div class="dvend"><h3>Shift done</h3><div class="big"><b>${s.right}</b><span>of ${s.n} orders right${perfect ? ': a perfect shift!' : ''}</span></div>` +
     (njob ? promo('New job!', `You can now play ${esc(njob.en)} on every map.`) : '') +
     (nm ? promo('New map!', `${esc(nm.en)} is open now.`) : '') +
-    `<div class="mkprog"><h5><span>${esc(s.job.en)}</span> · <span>${esc(s.map.en)}</span></h5><p>Perfect shifts here:</p>${dvTicks(dvS().done[key] || {})}</div>` +
+    `<div class="mkprog"><h5><span>${esc(s.job.en)}</span> · <span>${esc(s.map.en)}</span></h5><p>Perfect shifts here:</p>${dvTicks(dvS().done[key] || {})}${free ? `<p class="hh">${S.dvj ? 'Unlock all jobs' : 'Unlock all maps'} is on, so this shift didn’t count toward unlocking.</p>` : ''}</div>` +
     `<ul class="dvlog">${s.log.map(x => `<li class="${x.ok ? 'good' : 'bad'}"><span aria-hidden="true">${x.ok ? '✓' : '✗'}</span> <span lang="${LANG.code}">${esc(x.o.t)}</span></li>`).join('')}</ul>` +
     `</div><div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
   bindEnd(s);

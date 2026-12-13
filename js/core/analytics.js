@@ -259,6 +259,8 @@ function roundOver(name, extra) {
     lvlb: 'level_labels',
     apkb: 'enable_all_packs',
     mopb: 'open_all_markets',
+    dvmb: 'delivery_unlock_maps',
+    dvjb: 'delivery_unlock_jobs',
     mhdb: 'harder_promotion',
     rmjb: 'romaji',
     ptmb: 'test_mode'

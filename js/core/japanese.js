@@ -584,7 +584,9 @@ function prefSync() {
       ['mopb', 'mopen'],
       ['mhdb', 'mhard'],
       ['trob', 'tdo'],
-      ['trpb', 'tpp']
+      ['trpb', 'tpp'],
+      ['dvmb', 'dvo'],
+      ['dvjb', 'dvj']
     ]) {
       const x = document.getElementById(id);
       if (x) x.setAttribute('aria-checked', !!(S && S[k]));
