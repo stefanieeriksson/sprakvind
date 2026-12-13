@@ -167,8 +167,8 @@ function dvWay(map, a, b) {
 
 // ---------- orders ----------
 const dvPick = a => a[Math.floor(Math.random() * a.length)];
-// words of the language being learned, marked so the page translator (core/i18n.js) leaves them alone
-const dvLg = h => `<span lang="${LANG.code}">${h}</span>`;
+// a place on the shift's map, by id
+const dvPl = (s, id) => s.map.places.find(p => p.id === id);
 // the translation side's own words (English; the English pack's translations are Swedish, so it gives "gloss" in its
 // language file: docs/delivery.md). Taxi, school bus and ambulance glosses: their own files.
 const dvGloss = () => Object.assign({ num: ['', 'one', 'two', 'three'], and: ' and ' }, (dvL() || {}).gloss);
@@ -176,49 +176,6 @@ const dvNumW = n => {
   const c = C.find(x => x.o === 'num' && x.en === String(n));
   return c ? c.es : '';
 };
-function dvOrder(map, prevH, job) {
-  const L = dvL(),
-    r = dvPick(map.places.filter(p => p.k === job.k)),
-    h = dvPick(map.places.filter(p => p.k === 'h' && p.id !== prevH)),
-    nd = Math.random() < 0.6 ? 1 : 2,
-    dishes = job
-      .menu(L, r)
-      .slice()
-      .sort(() => Math.random() - 0.5)
-      .slice(0, nd)
-      .map(d => {
-        const x = Math.random();
-        return { d, q: d.p ? (x < 0.7 ? 1 : x < 0.92 ? 2 : 3) : 1 };
-      }),
-    join = (xs, and) => (xs.length > 1 ? xs.slice(0, -1).join(', ') + and + xs[xs.length - 1] : xs[0]),
-    I = join(
-      dishes.map(({ d, q }) => (q === 1 ? d.s : L.num[q] + ' ' + d.p)),
-      L.and
-    ),
-    G = dvGloss(),
-    Ie = join(
-      dishes.map(({ d, q }) => (q === 1 ? d.es : G.num[q] + ' ' + d.ep)),
-      G.and
-    ),
-    N = dvNumW(h.n) || String(h.n),
-    st = dvStreet(L, h.st),
-    [nm, nme] = job.name(L, r),
-    many = dishes.reduce((t, x) => t + x.q, 0) > 1,
-    [f, fe] = dvPick(job.frames(L).filter(x => many || x[2] !== 'many')),
-    t = dvFill(f, nm).replace('{I}', I).replace('{S}', st).replace('{N}', N),
-    en = fe.replace('{i}', Ie).replace('{c}', nme).replace('{s}', st).replace('{n}', h.n);
-  return {
-    t: t.charAt(0).toUpperCase() + t.slice(1),
-    en,
-    r: r.id,
-    h: h.id,
-    dishes: dishes.map(({ d, q }) => ({ w: d.w, q })),
-    // words that count: the things (right when the things are right), the place's name when it is a word (la
-    // farmacia), then the numbers and the street (right when the address is right)
-    what: [...dishes.map(({ d }) => d.w), ...(job.k === 's' ? [dvForm(nm)] : [])],
-    where: [...dishes.filter(x => x.q > 1).map(x => dvNumW(x.q)), dvNumW(h.n), ...L.words].filter(Boolean)
-  };
-}
 
 // ---------- the set-up screen ----------
 const dvTicks = d =>
@@ -329,7 +286,7 @@ function dlvGo(cfg) {
 function dvNext() {
   const s = dv,
     prev = s.cur ? s.cur.o.h || null : null,
-    o = s.job.order ? s.job.order(s.map, prev) : dvOrder(s.map, prev, s.job);
+    o = s.job.order(s.map, prev);
   s.cur = Object.assign({ o, r: null, h: null, dishes: {}, done: false }, s.job.cur ? s.job.cur() : {});
   s.lim = 45000 + 8000 * (o.parts || o.dishes.length);
   s.left = s.lim;
@@ -359,6 +316,7 @@ function dvDraw() {
     const g = e.target.closest('.dvp[data-p]');
     if (g && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
+      e.stopPropagation(); // the place, not the game's Enter (Drive): core/keyboard.js
       dvTap(g.dataset.p);
     }
   });
@@ -371,37 +329,9 @@ function dvTap(id) {
   if (!s || s.phase !== 'pick') return;
   const p = s.map.places.find(x => x.id === id);
   if (!p) return;
-  if (s.job.tap) {
-    s.job.tap(s, p); // a job with its own taps (games/delivery-taxi.js)
-    return dvUpd();
-  }
-  if (p.k === 'r' || p.k === 's') {
-    if (p.k !== s.job.k)
-      return toast(
-        s.job.k === 'r'
-          ? 'That’s a shop: food comes from the restaurants'
-          : 'That’s a restaurant: parcels come from the shops'
-      );
-    if (s.cur.r !== id) s.cur.dishes = {};
-    s.cur.r = id;
-  } else if (p.k === 'h') s.cur.h = id;
+  s.job.tap(s, p); // each job has its own taps (games/delivery-goods.js, -taxi.js, -bus.js, -amb.js)
   dvUpd();
 }
-// a dish's picture: the shop drawing (goodsPic), else the restaurant's drawing of it (found by the word's emoji)
-const DV_DISH_ART = {
-  '🍝': 'pasta',
-  '🌮': 'taco',
-  '🌯': 'burrito',
-  '🥤': 'fizzy',
-  '🍮': 'flan',
-  '🍚': 'rice',
-  '🍗': 'drumstick',
-  '🍤': 'prawns',
-  '🥘': 'paella',
-  '🥧': 'pie',
-  '🍟': 'chips',
-  '🧇': 'waffle'
-};
 const dvDishPic = w => {
   const c = C.find(x => x.es === w);
   if (!c) return '';
@@ -413,53 +343,7 @@ const dvDishPic = w => {
     : `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${GOODS_ART[k]}</svg>`;
 };
 function dvUpd() {
-  if (dv.job.upd) return dv.job.upd(dv);
-  const s = dv,
-    c = s.cur,
-    L = dvL(),
-    r = c.r && s.map.places.find(p => p.id === c.r),
-    h = c.h && s.map.places.find(p => p.id === c.h),
-    n = Object.values(c.dishes).reduce((a, b) => a + b, 0);
-  document
-    .querySelectorAll('#stage .dvp[data-p]')
-    .forEach(g => g.classList.toggle('sel', g.dataset.p === c.r || g.dataset.p === c.h));
-  $('#dvslots').innerHTML =
-    `<div class="dvslot${r ? ' on' : ''}"><span class="dvsl">${s.job.from}</span><span class="dvsv">${r ? `<svg viewBox="0 0 30 20" class="dvflag" lang="${LANG.code}" aria-label="${esc(dvPlaceName(r))}">${dvBadge(r, 0, 0, 30, 20, '#4a3b35')}</svg>` : `<em>${s.job.tapFrom}</em>`}</span></div>` +
-    `<div class="dvslot${n ? ' on' : ''}"><span class="dvsl">${s.job.what}</span><span class="dvsv">${
-      n
-        ? Object.entries(c.dishes)
-            .map(
-              ([w, q]) =>
-                `<span class="dvdc"><span class="dvpic">${dvDishPic(w)}</span><b>${q}</b><button type="button" class="dvx" data-x="${esc(w)}" aria-label="One less">×</button></span>`
-            )
-            .join('')
-        : `<em>${r ? s.job.tapWhat : 'Pick the ' + s.job.from.toLowerCase() + ' first'}</em>`
-    }</span></div>` +
-    `<div class="dvslot${h ? ' on' : ''}"><span class="dvsl">Deliver to</span><span class="dvsv">${h ? `<span class="dvaddr" lang="${LANG.code}">${esc(dvStreet(L, h.st))}, <b>${h.n}</b></span>` : '<em>Tap the house on the map</em>'}</span></div>`;
-  $('#dvmenu').innerHTML = r
-    ? s.job
-        .menu(L, r)
-        .map(
-          d =>
-            `<button type="button" class="dvdish" data-w="${esc(d.w)}" lang="${LANG.code}" aria-label="${esc(d.w)}"${c.dishes[d.w] ? ' aria-pressed="true"' : ''}><span class="dvpic">${dvDishPic(d.w)}</span>${c.dishes[d.w] ? `<b class="dvq">${c.dishes[d.w]}</b>` : ''}</button>`
-        )
-        .join('')
-    : '';
-  $('#dvmenu').onclick = e => {
-    const b = e.target.closest('[data-w]');
-    if (!b || s.phase !== 'pick') return;
-    const w = b.dataset.w;
-    c.dishes[w] = Math.min(6, (c.dishes[w] || 0) + 1);
-    dvUpd();
-  };
-  $('#dvslots').onclick = e => {
-    const b = e.target.closest('[data-x]');
-    if (!b || s.phase !== 'pick') return;
-    const w = b.dataset.x;
-    if (!--c.dishes[w]) delete c.dishes[w];
-    dvUpd();
-  };
-  $('#dvdrive').disabled = !(r && n && h);
+  dv.job.upd(dv); // the job draws its slots and panel
 }
 function dvBar() {
   const s = dv,
@@ -494,7 +378,7 @@ function dvDrive(timeout) {
   s.phase = 'drive';
   $('#dvdrive').disabled = true;
   // the stops in order: the pick-up, then where it goes (a job can have more: games/delivery-taxi.js)
-  const ids = s.job.stops ? s.job.stops(c) : [c.r, c.h],
+  const ids = s.job.stops(c),
     stops = ids.map(id => id && s.map.places.find(p => p.id === id));
   if (timeout) toast('Time’s up: off you go with what you picked');
   if (!stops.length || stops.some(x => !x)) return dvCheck(timeout);
@@ -540,48 +424,33 @@ function dvDrive(timeout) {
   requestAnimationFrame(step);
 }
 function dvCheck(timeout) {
-  if (dv.job.check) return dvDone(dv.job.check(dv, timeout), timeout);
-  const s = dv,
-    c = s.cur,
-    o = c.o,
-    L = dvL(),
-    pl = id => s.map.places.find(p => p.id === id),
-    okR = c.r === o.r,
-    want = Object.fromEntries(o.dishes.map(d => [d.w, d.q])),
-    okD =
-      okR &&
-      Object.keys(want).length === Object.keys(c.dishes).length &&
-      Object.keys(want).every(w => c.dishes[w] === want[w]),
-    okH = c.h === o.h,
-    ok = okR && okD && okH;
-  s.ans++;
-  if (ok) s.right++;
-  s.log.push({ o, ok });
-  recW(o.what, okD);
-  recW(o.where, okH);
-  s.phase = 'res';
-  document.querySelectorAll('#stage .dvp[data-p]').forEach(g => {
-    const id = g.dataset.p;
-    g.classList.remove('sel');
-    g.classList.toggle('ok', id === o.r || id === o.h);
-    g.classList.toggle('bad', (id === c.r && !okR) || (id === c.h && !okH));
-  });
-  const dishTxt = d =>
-    Object.entries(d)
-      .map(([w, q]) => `${q} × ${esc(w)}`)
-      .join(', ') || '';
-  const line = (good, lab, got, right) =>
-    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `<span>${got}</span> → <ins>${right}</ins>`}</span></li>`;
-  const html =
-    `<p class="dvrt ${ok ? 'good' : 'bad'}">${ok ? 'Delivered! The customer is happy.' : timeout ? 'Too slow, and not quite right.' : 'Not quite right.'}</p><ul class="dvrl">` +
-    line(okR, s.job.from, c.r ? dvLg(esc(dvPlaceName(pl(c.r)))) : 'none', dvLg(esc(dvPlaceName(pl(o.r))))) +
-    line(okD, s.job.what, dishTxt(c.dishes) ? dvLg(dishTxt(c.dishes)) : 'nothing', dvLg(dishTxt(want))) +
-    line(okH, 'Address', c.h ? dvLg(esc(dvPlaceName(pl(c.h)))) : 'none', dvLg(esc(dvPlaceName(pl(o.h))))) +
-    `</ul><p class="dven">${esc(o.en)}</p>`;
-  $('#dvord').classList.remove('dvhid');
-  dvShowRes(html, s.k + 1 >= s.n ? 'End shift' : 'Next order');
+  dvDone(dv.job.check(dv, timeout), timeout);
 }
-// a job's own check gives {ok, rows: [[good, label, got, right]], ok ids, bad ids}; the rest is shared
+// the answer, part by part, as the Market shows it (vChips in ui/answers.js): a row per part, each a list of chips
+// {k: 'ok' | 'bad' | 'miss' | 'extra', a: what you picked, b: the right one}, in the language being learned
+const dvOne = (got, right) =>
+  got == null
+    ? [{ k: 'miss', b: right }]
+    : got === right
+      ? [{ k: 'ok', a: right }]
+      : [{ k: 'bad', a: got, b: right }];
+// a set (people): who is right, who wasn't asked for, who is missing
+const dvSet = (got, want, say) => [
+  ...got.map(x => (want.includes(x) ? { k: 'ok', a: say(x) } : { k: 'extra', a: say(x) })),
+  ...want.filter(x => !got.includes(x)).map(x => ({ k: 'miss', b: say(x) }))
+];
+// a list in order (stops): place by place
+const dvSeq = (got, want, say) =>
+  Array.from({ length: Math.max(got.length, want.length) }, (_, i) =>
+    i >= want.length
+      ? { k: 'extra', a: say(got[i]) }
+      : i >= got.length
+        ? { k: 'miss', b: say(want[i]) }
+        : got[i] === want[i]
+          ? { k: 'ok', a: say(got[i]) }
+          : { k: 'bad', a: say(got[i]), b: say(want[i]) }
+  );
+// a job's check gives {ok, happy, rows: [[label, chips]], good: place ids, bad: place ids}; the rest is shared
 function dvDone(r, timeout) {
   const s = dv,
     o = s.cur.o;
@@ -595,11 +464,13 @@ function dvDone(r, timeout) {
     g.classList.toggle('ok', r.good.includes(id));
     g.classList.toggle('bad', r.bad.includes(id) && !r.good.includes(id));
   });
-  const line = ([good, lab, got, right]) =>
-    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `<span>${got}</span> → <ins>${right}</ins>`}</span></li>`;
   $('#dvord').classList.remove('dvhid');
   dvShowRes(
-    `<p class="dvrt ${r.ok ? 'good' : 'bad'}">${r.ok ? r.happy || 'Delivered! The customer is happy.' : timeout ? 'Too slow, and not quite right.' : 'Not quite right.'}</p><ul class="dvrl">${r.rows.map(line).join('')}</ul><p class="dven">${esc(o.en)}</p>`,
+    res(
+      r.ok ? 'good' : 'bad',
+      r.ok ? r.happy : timeout ? 'Too slow, and not quite right.' : 'Not quite right.',
+      (r.ok ? '' : r.rows.map(([lab, xs]) => vChips(xs, lab)).join('')) + `<p class="dven">${esc(o.en)}</p>`
+    ),
     s.k + 1 >= s.n ? 'End shift' : 'Next order'
   );
 }
@@ -677,6 +548,10 @@ game('dlv', {
     ['look', 'town', DV_LOOKS, 'Look']
   ],
   optsNote: 'The look only changes how the map is drawn.',
+  keys: [
+    ['Q', 'hear the order'],
+    ['↵', 'drive, then next order']
+  ],
   leave: 'Leave this shift?',
   state: () => dv,
   track: 'delivery',

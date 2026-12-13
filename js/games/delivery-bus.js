@@ -93,20 +93,20 @@ Object.assign(
     upd: s => {
       const c = s.cur,
         o = c.o,
-        from = c.from && dvtPl(s, c.from),
+        from = c.from && dvPl(s, c.from),
         kids = Object.keys(c.as);
       document.querySelectorAll('#stage .dvp[data-p]').forEach(g => {
         g.classList.toggle('sel', g.dataset.p === c.from || Object.values(c.as).includes(g.dataset.p));
       });
       $('#dvslots').innerHTML =
         `<div class="dvslot${from ? ' on' : ''}"><span class="dvsl">Pick up at</span><span class="dvsv">${from ? `<span lang="${LANG.code}">${esc(dvPlaceName(from))}</span>` : '<em>Tap the bus stop on the map</em>'}</span></div>` +
-        `<div class="dvslot${kids.length ? ' on' : ''}"><span class="dvsl">Children</span><span class="dvsv dvbkids">${kids.length ? kids.map(id => `<span class="dvbk"><span class="dvtmini">${dvtDraw(o.group.find(x => x.id === id))}</span><span lang="${LANG.code}">${esc(dvPlaceName(dvtPl(s, c.as[id])))}</span></span>`).join('') : `<em>${from ? 'Tap a child below, then their school on the map' : 'Then each child and their school'}</em>`}</span></div>`;
+        `<div class="dvslot${kids.length ? ' on' : ''}"><span class="dvsl">Children</span><span class="dvsv dvbkids">${kids.length ? kids.map(id => `<span class="dvbk"><span class="dvtmini">${dvtDraw(o.group.find(x => x.id === id))}</span><span lang="${LANG.code}">${esc(dvPlaceName(dvPl(s, c.as[id])))}</span></span>`).join('') : `<em>${from ? 'Tap a child below, then their school on the map' : 'Then each child and their school'}</em>`}</span></div>`;
       const m = $('#dvmenu');
       m.className = 'dvmenu dvpeople';
       m.innerHTML = from
         ? o.group
             .map(x => {
-              const sch = c.as[x.id] && dvtPl(s, c.as[x.id]);
+              const sch = c.as[x.id] && dvPl(s, c.as[x.id]);
               return `<button type="button" class="dvman${c.act === x.id ? ' act' : ''}" data-man="${x.id}" lang="${LANG.code}" aria-pressed="${!!sch || c.act === x.id}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}${sch ? `<svg viewBox="0 0 30 22" class="dvbsign" aria-hidden="true">${dvSchoolSign(sch.type, 15, 11)}</svg>` : ''}</button>`;
             })
             .join('')
@@ -129,21 +129,14 @@ Object.assign(
         T = dvtL(),
         okP = c.from === o.from,
         okK = Object.keys(c.as).length === o.who.length && o.who.every(id => c.as[id] === o.as[id]),
-        name = id => (id ? dvLg(esc(dvPlaceName(dvtPl(s, id)))) : 'none'),
-        list = as =>
-          Object.entries(as)
-            .map(
-              ([id, sch]) =>
-                `${dvLg(
-                  esc(
-                    dvtSay(
-                      T,
-                      o.group.find(x => x.id === id)
-                    )[0]
-                  )
-                )} → ${name(sch)}`
-            )
-            .join('; ') || 'nobody';
+        name = id => dvPlaceName(dvPl(s, id)),
+        kid = (id, sch) =>
+          dvtSay(
+            T,
+            o.group.find(x => x.id === id)
+          )[0] +
+          ' → ' +
+          name(sch);
       recW(o.stopWords, okP);
       recW(o.whoWords, okK);
       recW(o.schWords, okK);
@@ -151,8 +144,20 @@ Object.assign(
         ok: okP && okK,
         happy: 'Everyone’s at school on time!',
         rows: [
-          [okP, 'Pick up at', name(c.from), name(o.from)],
-          [okK, 'Children', list(c.as), list(o.as)]
+          ['Pick up at', dvOne(c.from ? name(c.from) : null, name(o.from))],
+          [
+            'Children',
+            [
+              ...Object.entries(c.as).map(([id, sch]) =>
+                !o.as[id]
+                  ? { k: 'extra', a: kid(id, sch) }
+                  : o.as[id] === sch
+                    ? { k: 'ok', a: kid(id, sch) }
+                    : { k: 'bad', a: kid(id, sch), b: kid(id, o.as[id]) }
+              ),
+              ...o.who.filter(id => !c.as[id]).map(id => ({ k: 'miss', b: kid(id, o.as[id]) }))
+            ]
+          ]
         ],
         good: [o.from, ...Object.values(o.as)],
         bad: [c.from, ...Object.values(c.as)].filter(Boolean)

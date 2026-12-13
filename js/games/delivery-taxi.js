@@ -225,7 +225,6 @@ function dvtDraw(x) {
     s += `<path d="M15 21.5h14v4H15z" fill="${col}" ${O}/><path d="M25 25l1 9h-4l-1-9z" fill="${col}" ${O}/>`;
   return `<svg viewBox="0 0 44 70" class="dvtsvg" aria-hidden="true"><g${kid ? ' transform="translate(5 14) scale(.8)"' : ''}>${s}</g></svg>`;
 }
-const dvtPl = (s, id) => s.map.places.find(p => p.id === id);
 Object.assign(
   DV_JOBS.find(j => j.id === 'taxi'),
   {
@@ -247,7 +246,7 @@ Object.assign(
     upd: s => {
       const c = s.cur,
         o = c.o,
-        from = c.from && dvtPl(s, c.from),
+        from = c.from && dvPl(s, c.from),
         name = p => esc(dvPlaceName(p));
       document.querySelectorAll('#stage .dvp[data-p]').forEach(g => {
         g.classList.toggle('sel', g.dataset.p === c.from || c.stops.includes(g.dataset.p));
@@ -261,7 +260,7 @@ Object.assign(
       }
       pins.innerHTML = [c.from, ...c.stops]
         .map((id, i) => {
-          const p = id && dvtPl(s, id);
+          const p = id && dvPl(s, id);
           if (!p) return '';
           return `<g class="dvpin"><circle cx="${p.x + p.w}" cy="${p.y}" r="9"/><text x="${p.x + p.w}" y="${p.y + 3.5}">${i ? i : 'P'}</text></g>`;
         })
@@ -269,7 +268,7 @@ Object.assign(
       $('#dvslots').innerHTML =
         `<div class="dvslot${from ? ' on' : ''}"><span class="dvsl">Pick up at</span><span class="dvsv">${from ? `<span lang="${LANG.code}">${name(from)}</span>` : '<em>Tap where they are</em>'}</span></div>` +
         `<div class="dvslot${c.who.length ? ' on' : ''}"><span class="dvsl">Who</span><span class="dvsv">${c.who.length ? c.who.map(id => `<span class="dvtmini">${dvtDraw(o.group.find(x => x.id === id))}</span>`).join('') : `<em>${from ? 'Tap the passengers below' : 'Pick up first'}</em>`}</span></div>` +
-        `<div class="dvslot${c.stops.length ? ' on' : ''}"><span class="dvsl">Stops</span><span class="dvsv">${c.stops.length ? c.stops.map((id, i) => `<span class="dvstop" lang="${LANG.code}"><b>${i + 1}</b> ${name(dvtPl(s, id))}</span>`).join('') : `<em>${from ? 'Tap the stops in order' : 'Then tap the stops'}</em>`}</span></div>`;
+        `<div class="dvslot${c.stops.length ? ' on' : ''}"><span class="dvsl">Stops</span><span class="dvsv">${c.stops.length ? c.stops.map((id, i) => `<span class="dvstop" lang="${LANG.code}"><b>${i + 1}</b> ${name(dvPl(s, id))}</span>`).join('') : `<em>${from ? 'Tap the stops in order' : 'Then tap the stops'}</em>`}</span></div>`;
       $('#dvmenu').className = 'dvmenu dvpeople';
       $('#dvmenu').innerHTML = from
         ? o.group
@@ -291,35 +290,25 @@ Object.assign(
     check: s => {
       const c = s.cur,
         o = c.o,
+        T = dvtL(),
         okP = c.from === o.from,
         okW = c.who.length === o.who.length && o.who.every(id => c.who.includes(id)),
         okS = c.stops.join() === o.stops.join(),
-        name = id => (id ? dvLg(esc(dvPlaceName(dvtPl(s, id)))) : 'none'),
-        T = dvtL();
+        name = id => dvPlaceName(dvPl(s, id)),
+        who = id =>
+          dvtSay(
+            T,
+            o.group.find(x => x.id === id)
+          )[0];
       recW(o.whoWords, okW);
       recW(o.placeWords, okP && okS);
-      const said = ids =>
-        ids.length
-          ? dvLg(
-              ids
-                .map(id =>
-                  esc(
-                    dvtSay(
-                      T,
-                      o.group.find(x => x.id === id)
-                    )[0]
-                  )
-                )
-                .join(', ')
-            )
-          : 'nobody';
       return {
         ok: okP && okW && okS,
         happy: 'Dropped off! The passengers are happy.',
         rows: [
-          [okP, 'Pick up at', name(c.from), name(o.from)],
-          [okW, 'Who', said(c.who), said(o.who)],
-          [okS, 'Stops', c.stops.map(name).join(' → ') || 'none', o.stops.map(name).join(' → ')]
+          ['Pick up at', dvOne(c.from ? name(c.from) : null, name(o.from))],
+          ['Who', dvSet(c.who, o.who, who)],
+          ['Stops', dvSeq(c.stops, o.stops, name)]
         ],
         good: [o.from, ...o.stops],
         bad: [c.from, ...c.stops].filter(Boolean)

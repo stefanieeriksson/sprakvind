@@ -367,7 +367,7 @@ def delivery_suite(r, pg):
     # every map done in Food opens the courier, with every map open; a courier order picks up at a shop
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['food:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('courier') && dvOpen('courier','ciudad')"), 'delivery: Food done on every map did not open the courier everywhere')
-    r.check(r.ev("(()=>{const o=dvOrder(dvMap('ciudad'),null,dvJob('courier'));return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
+    r.check(r.ev("(()=>{const o=dvJob('courier').order(dvMap('ciudad'),null);return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
     # Taxi (after the courier): a right answer on 6 generated orders; the passengers are in the group
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['courier:'+m.id]={4:1,7:1,12:1,20:1})")
     r.check(r.ev("dvJobOpen('taxi')"), 'delivery: the courier done on every map did not open the taxi')
@@ -405,7 +405,7 @@ def delivery_suite(r, pg):
     r.ev("inProg=null;start()")
     for code in LANGS:
         r.ev(f"setLang('{code}')"); pg.wait_for_timeout(800)
-        res = r.ev("""(()=>{if(!dvL())return {none:1};const bad=[];let n=0;for(const j of dvJobs())for(const m of dvMaps())for(let i=0;i<4;i++){const o=j.order?j.order(m,null):dvOrder(m,null,j);n++;if(/undefined|\\{|\\}/.test(o.t+o.en))bad.push(j.id+'@'+m.id+': '+o.t+' || '+o.en)}return {n,bad:bad.slice(0,2)}})()""")
+        res = r.ev("""(()=>{if(!dvL())return {none:1};const bad=[];let n=0;for(const j of dvJobs())for(const m of dvMaps())for(let i=0;i<4;i++){const o=j.order(m,null);n++;if(/undefined|\\{|\\}/.test(o.t+o.en))bad.push(j.id+'@'+m.id+': '+o.t+' || '+o.en)}return {n,bad:bad.slice(0,2)}})()""")
         if res.get('none'):
             r.check(code == 'ja', f'delivery {code}: no Delivery material')
         else:
