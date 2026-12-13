@@ -25,6 +25,7 @@ const DV_JOBS = [
     what: 'Food',
     menu: (L, p) => L.menu[p.cu],
     name: (L, p) => L.cu[p.cu],
+    has: L => !!L.frames,
     frames: L => L.frames,
     tapFrom: 'Tap a restaurant on the map',
     tapWhat: 'Tap the dishes below'
@@ -37,16 +38,24 @@ const DV_JOBS = [
     what: 'Goods',
     menu: (L, p) => L.goods[p.shop],
     name: (L, p) => L.shops[p.shop],
+    has: L => !!(L.cframes && L.goods),
     frames: L => L.cframes,
     tapFrom: 'Tap a shop on the map',
     tapWhat: 'Tap the things below'
   },
-  { id: 'taxi', en: 'Taxi' },
-  { id: 'bus', en: 'School bus' },
-  { id: 'amb', en: 'Ambulance' }
+  { id: 'taxi', en: 'Taxi', has: L => !!L.taxi },
+  { id: 'bus', en: 'School bus', has: L => !!(L.bus && L.taxi) },
+  { id: 'amb', en: 'Ambulance', has: L => !!(L.amb && L.taxi) }
 ];
-const dvJob = id => DV_JOBS.find(j => j.id === id && j.k) || DV_JOBS[0];
-const dvJobs = () => DV_JOBS.filter(j => j.k);
+const dvJob = id => dvJobs().find(j => j.id === id) || dvJobs()[0] || DV_JOBS[0];
+// the jobs this language can play: built, with their material in the language file
+const dvJobs = () => DV_JOBS.filter(j => j.k && dvL() && j.has(dvL()));
+// the maps this language can play: every street on them has a name in the language file
+const dvMaps = () => {
+  const L = dvL(),
+    ok = DLV_MAPS.filter(m => L && m.roads.every(r => L.streets && L.streets[r.id]));
+  return ok.length ? ok : DLV_MAPS.slice(0, 1);
+};
 const dvS = () => {
   if (!S.dlv || typeof S.dlv !== 'object') S.dlv = {};
   const d = (S.dlv.done = S.dlv.done || {}); // done['job:map'][size] = 1 after a perfect shift
@@ -58,20 +67,26 @@ const dvS = () => {
     }
   return S.dlv;
 };
-const dvMap = id => DLV_MAPS.find(m => m.id === id) || DLV_MAPS[0];
+const dvMap = id => dvMaps().find(m => m.id === id) || dvMaps()[0];
 const dvAll = (j, m) => DV_SIZES.every(n => (dvS().done[j + ':' + m] || {})[n]);
-const dvJobDone = j => DLV_MAPS.every(m => dvAll(j, m.id));
+const dvJobDone = j => dvMaps().every(m => dvAll(j, m.id));
 const dvJobOpen = j => {
   const i = dvJobs().findIndex(x => x.id === j);
-  return i <= 0 || !!dvS().openJ || dvJobDone(dvJobs()[i - 1].id);
+  if (i < 0) return false;
+  return i === 0 || !!dvS().openJ || dvJobDone(dvJobs()[i - 1].id);
 };
 // a map is open in a job: every map in a later job; one by one in the first
 const dvOpen = (j, id) => {
-  const i = DLV_MAPS.findIndex(m => m.id === id);
+  const ms = dvMaps(),
+    i = ms.findIndex(m => m.id === id);
+  if (i < 0) return false;
   if (!dvJobOpen(j)) return false;
-  return i <= 0 || !!dvS().open || dvJobs()[0].id !== j || dvAll(j, DLV_MAPS[i - 1].id);
+  return i <= 0 || !!dvS().open || dvJobs()[0].id !== j || dvAll(j, ms[i - 1].id);
 };
-const dvLastOpen = j => DLV_MAPS.filter(m => dvOpen(j, m.id)).pop() || DLV_MAPS[0];
+const dvLastOpen = j =>
+  dvMaps()
+    .filter(m => dvOpen(j, m.id))
+    .pop() || dvMaps()[0];
 const dvLook = () => (DVL[hideOf('dlv', 'look')] ? hideOf('dlv', 'look') : 'town');
 
 // ---------- the roads: a graph of points, and the shortest way between two places ----------
@@ -152,6 +167,9 @@ function dvWay(map, a, b) {
 
 // ---------- orders ----------
 const dvPick = a => a[Math.floor(Math.random() * a.length)];
+// the translation side's own words (English; the English pack's translations are Swedish, so it gives "gloss" in its
+// language file: docs/delivery.md). Taxi, school bus and ambulance glosses: their own files.
+const dvGloss = () => Object.assign({ num: ['', 'one', 'two', 'three'], and: ' and ' }, (dvL() || {}).gloss);
 const dvNumW = n => {
   const c = C.find(x => x.o === 'num' && x.en === String(n));
   return c ? c.es : '';
@@ -175,9 +193,10 @@ function dvOrder(map, prevH, job) {
       dishes.map(({ d, q }) => (q === 1 ? d.s : L.num[q] + ' ' + d.p)),
       L.and
     ),
+    G = dvGloss(),
     Ie = join(
-      dishes.map(({ d, q }) => (q === 1 ? d.es : ['', '', 'two', 'three'][q] + ' ' + d.ep)),
-      ' and '
+      dishes.map(({ d, q }) => (q === 1 ? d.es : G.num[q] + ' ' + d.ep)),
+      G.and
     ),
     N = dvNumW(h.n) || String(h.n),
     st = dvStreet(L, h.st),
@@ -209,21 +228,23 @@ function dvMini(j, m, cur) {
 }
 const dvJobsHTML = j =>
   DV_JOBS.map(x => {
-    const built = !!x.k,
+    const built = dvJobs().includes(x), // built, and this language has its material
       open = built && dvJobOpen(x.id);
     return `<button type="button" class="dvjob" data-j="${x.id}" aria-pressed="${x.id === j}"${open ? '' : ' disabled'}>${x.en}${!built ? ' <small>later</small>' : !open ? ' <small>locked</small>' : dvJobDone(x.id) ? ' <small>✓</small>' : ''}</button>`;
   }).join('');
 SUI.dlv = cfg => {
   if (S.hide && S.hide.dlv && S.hide.dlv.look && !DVL[S.hide.dlv.look]) delete S.hide.dlv.look; // a dropped look (toy)
-  if (!dvJobOpen(cfg.j)) cfg.j = dvJobs()[0].id;
+  if (!dvJobOpen(cfg.j)) cfg.j = (dvJobs()[0] || DV_JOBS[0]).id;
   if (!dvOpen(cfg.j, cfg.t)) cfg.t = dvLastOpen(cfg.j).id;
   const L = dvL(),
     nxj = dvJobs().find(x => !dvJobOpen(x.id)),
     sum = c => dvJob(c.j).en + ' · ' + c.n + ' orders';
   return {
-    html: `<div class="dvh"><div><h3>Delivery <small class="dvtest">test mode · draft</small></h3><p>${L ? `Drive for a living in ${esc(LANG.name)}. Each order says where to pick it up (a restaurant shows its flag, a shop what it sells), what, and an address: tap them on the map, then drive. Be quick: orders don’t wait for ever.` : `Delivery has ${esc(LANG.name)} orders soon. For now it is in Spanish only.`}</p></div></div>
+    html: `<div class="dvh"><div><h3>Delivery <small class="dvtest">test mode · draft</small></h3><p>${L ? `Drive for a living in ${esc(LANG.name)}. Each order says where to pick it up (a restaurant shows its flag, a shop what it sells), what, and an address: tap them on the map, then drive. Be quick: orders don’t wait for ever.` : `Delivery has no ${esc(LANG.name)} orders yet.`}</p></div></div>
  <h4 id="dvjh">Job</h4><div class="dvjobs" role="group" aria-labelledby="dvjh">${dvJobsHTML(cfg.j)}</div>${nxj ? `<p class="hh">${esc(nxj.en)} opens when every map has a perfect shift of 4, 7, 12 and 20 in ${esc(dvJobs()[dvJobs().indexOf(nxj) - 1].en)}.</p>` : ''}
- <h4 id="dvmh">Map</h4><div class="dvmaps" role="group" aria-labelledby="dvmh" data-k="t">${DLV_MAPS.map(m => dvMini(cfg.j, m, cfg.t)).join('')}</div>
+ <h4 id="dvmh">Map</h4><div class="dvmaps" role="group" aria-labelledby="dvmh" data-k="t">${dvMaps()
+   .map(m => dvMini(cfg.j, m, cfg.t))
+   .join('')}</div>
  <p class="hh dvalls"><label class="dvall"><input type="checkbox" id="dvopen"${dvS().open ? ' checked' : ''}> Open all maps</label><label class="dvall"><input type="checkbox" id="dvopenj"${dvS().openJ ? ' checked' : ''}> Open all jobs</label><span>(progress still counts)</span></p>
  <h4 id="dvnh">How many orders?</h4><div class="seg" role="group" aria-labelledby="dvnh" data-k="n">${DV_SIZES.map(n => `<button data-v="${n}" aria-pressed="${n === cfg.n}"><b>${n}</b><span>${n === 4 ? 'XS' : n === 7 ? 'Short' : n === 12 ? 'Medium' : 'Long'}</span></button>`).join('')}</div>
  <details class="mkadv"><summary>Advanced options</summary>${hideCtl('dlv')}</details>
@@ -604,7 +625,7 @@ function dvEnd() {
     key = j + ':' + s.t,
     perfect = s.right === s.n,
     before = {
-      maps: DLV_MAPS.filter(m => dvOpen(j, m.id)).length,
+      maps: dvMaps().filter(m => dvOpen(j, m.id)).length,
       jobs: dvJobs().filter(x => dvJobOpen(x.id)).length
     };
   if (perfect) {
@@ -612,8 +633,8 @@ function dvEnd() {
     save();
   }
   const nm =
-      DLV_MAPS.filter(m => dvOpen(j, m.id)).length > before.maps &&
-      DLV_MAPS.find((m, i) => i === before.maps),
+      dvMaps().filter(m => dvOpen(j, m.id)).length > before.maps &&
+      dvMaps().find((m, i) => i === before.maps),
     njob = dvJobs().filter(x => dvJobOpen(x.id)).length > before.jobs && dvJobs()[before.jobs],
     promo = (t, x) =>
       `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>${t}</b><span>${x}</span></div></div>`;
@@ -644,8 +665,8 @@ game('dlv', {
   look: 'dlv',
   go: 'dlvGo',
   sizes: [DV_SIZES, 4],
-  topic: t => (DLV_MAPS.some(m => m.id === t) ? t : DLV_MAPS[0].id), // locks are checked with the job (SUI.dlv)
-  extra: d => ({ j: dvJobs().some(x => x.id === d.j) ? d.j : dvJobs()[0].id }),
+  topic: t => (dvMaps().some(m => m.id === t) ? t : dvMaps()[0].id), // locks are checked with the job (SUI.dlv)
+  extra: d => ({ j: dvJobs().some(x => x.id === d.j) ? d.j : (dvJobs()[0] || DV_JOBS[0]).id }),
   opts: [
     [
       'order',

@@ -24,6 +24,9 @@ Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 ```
+```
+Do the "Delivery: complete" task in docs/gemini-tasks.md. Language: de.
+```
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
@@ -158,4 +161,29 @@ the game builds orders from. Spanish has it; the other languages don't yet.
 
 **PR:** branch `lang/<code>-delivery`. In the description: the street names, the menus and goods, all frames with a
 filled-in example each, and anything that needs app work (for example a form the format can't express).
+
+## Recipe: Delivery: complete
+
+**Why:** Delivery grew after the first language blocks were written: three more maps (17 new streets), the School
+bus and the Ambulance. A language only offers the maps and jobs it has material for, so until its block is complete
+its players see two maps and three jobs.
+
+**Inputs:** a language that has a `"delivery"` block (`de`, `fr`, `sv`, `en`).
+
+**Do:**
+- Compare its `"delivery"` block in `languages/<code>/language.json` with Spanish's (`languages/es/language.json`)
+  and the format in `docs/delivery.md` ("The language part"). Add what is missing; don't change what is there unless
+  it is wrong.
+- `streets`: a name for every road id listed in `docs/delivery.md`, natural for the language's country, fitting each
+  map (the Spanish names say what each street is about: church, fountain, mill, cathedral, lake…).
+- `bus` and `amb`: as in Spanish, written for the language (not word for word). Children use the taxi's `people`
+  and `wear`; if `people[...].w` isn't a definite form, add `d` with one ("the girl", "das Mädchen").
+- Where the translation side of this language isn't English (the English pack's is Swedish): give every `gloss` the
+  format lists (`gloss` at the top, and `gloss` in `taxi`, `bus` and `amb`), in that language. `languages/en/language.json`
+  has the top and taxi ones as an example.
+- Check every frame with every person, colour, place and number 1–30, then a separate review pass. Update the Delivery
+  line in `docs/language-gaps.md`.
+
+**PR:** branch `lang/<code>-delivery-2`. In the description: the new street names, every new frame with a filled-in
+example, and anything that needs app work.
 

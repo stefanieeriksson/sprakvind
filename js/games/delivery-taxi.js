@@ -29,9 +29,34 @@ const DVT_EN = {
     { be: 'I’m', go: 'I’m going', me: 'me', who: 'I’m {a}.' },
     { be: 'we’re', go: 'we’re going', me: 'us', who: 'there are two of us: {a} and {b}.' }
   ],
-  seq: ['{a}', 'first {a}, then {b}']
+  seq: ['{a}', 'first {a}, then {b}'],
+  def: { man: 'the man', woman: 'the woman', boy: 'the boy', girl: 'the girl' },
+  rest: 'the {c} restaurant',
+  shop: 'the {x}',
+  addr: '{s}, number {n}',
+  at: 'at {x}',
+  to: 'to {x}'
 };
 const dvtL = () => (dvL() || {}).taxi || null;
+// the translation side: DVT_EN, or the language file's "taxi" → "gloss" where the translations aren't English (the
+// English pack's are Swedish). people/def/wear are merged key by key; wear may be {s, g} and cols {gender: form}.
+const dvtG = () => {
+  const g = (dvtL() || {}).gloss || {},
+    o = Object.assign({}, DVT_EN, g);
+  for (const k of ['kind', 'def', 'wear'])
+    o[k] = Object.assign({}, DVT_EN[k], g[k === 'kind' ? 'people' : k]);
+  o.cols = g.cols || {};
+  return o;
+};
+// a person on the translation side ("a man in a red coat"); def = with the definite form ("the man …")
+function dvtGloss(x, def) {
+  const G = dvtG(),
+    w = G.wear[x.wear],
+    ws = typeof w === 'string' ? w : w.s,
+    cf = G.cols[x.col],
+    c = !x.col ? '' : !cf ? x.col : typeof cf === 'string' ? cf : cf[w.g] || cf[''] || Object.values(cf)[0];
+  return (def ? G.def : G.kind)[x.kind] + ' ' + ws.replace('{c}', c);
+}
 const dvtOk = (kind, wear) => !DVT_ONLY[wear] || DVT_ONLY[wear].includes(kind);
 const dvtColoured = w => !['glasses', 'beard', 'moustache'].includes(w);
 // a person: {id, kind, wear, col, skin, hair, top}
@@ -53,28 +78,26 @@ function dvtSay(T, x) {
   const k = T.people[x.kind],
     w = T.wear[x.wear],
     c = x.col ? T.cols[x.col][w.g] || T.cols[x.col].w : '';
-  return [
-    k.s + ' ' + w.s.replace('{c}', c),
-    DVT_EN.kind[x.kind] + ' ' + DVT_EN.wear[x.wear].replace('{c}', x.col || '')
-  ];
+  return [k.s + ' ' + w.s.replace('{c}', c), dvtGloss(x)];
 }
 // a place in an order: where you are (at) or where you go (to); [language, English]
 function dvtPlace(L, T, p, form) {
+  const G = dvtG();
   let x, e;
   if (p.k === 'r') {
     x = T.rest.replace('{c}', dvForm(L.cu[p.cu][0]));
-    e = 'the ' + L.cu[p.cu][1] + ' restaurant';
+    e = G.rest.replace('{c}', L.cu[p.cu][1]);
   } else if (p.k === 's') {
     x = dvForm(L.shops[p.shop][0]);
-    e = 'the ' + L.shops[p.shop][1];
+    e = G.shop.replace('{x}', L.shops[p.shop][1]);
   } else {
     const st = dvStreet(L, p.st);
     x = T.addr.replace('{S}', st).replace('{N}', dvNumW(p.n) || String(p.n));
-    e = st + ', number ' + p.n;
+    e = G.addr.replace('{s}', st).replace('{n}', p.n);
   }
   let t = T[form].replace('{x}', x);
   for (const [a, b] of T.fix || []) t = t.split(a).join(b);
-  return [t, (form === 'at' ? 'at ' : 'to ') + e];
+  return [t, G[form].replace('{x}', e)];
 }
 // capital letters at the start and after . ? ! (also after ¿ ¡)
 const dvtCaps = t => t.replace(/(^|[.?!]\s+)([¿¡]?)(\p{Ll})/gu, (m, a, b, c) => a + b + c.toUpperCase());
@@ -120,12 +143,14 @@ function dvtOrder(map, prevH) {
     np = Math.random() < 0.6 ? 1 : 2,
     { who, group } = dvtWho(np);
   const n = T.n[np - 1],
-    ne = DVT_EN.n[np - 1],
+    ne = dvtG().n[np - 1],
     ws = who.map(x => dvtSay(T, x)),
     P = dvtPlace(L, T, from, 'at'),
     Ds = stops.map(p => dvtPlace(L, T, p, 'to')),
     D = T.seq[ns - 1].replace('{a}', Ds[0][0]).replace('{b}', (Ds[1] || [])[0]),
-    De = DVT_EN.seq[ns - 1].replace('{a}', Ds[0][1]).replace('{b}', (Ds[1] || [])[1]),
+    De = dvtG()
+      .seq[ns - 1].replace('{a}', Ds[0][1])
+      .replace('{b}', (Ds[1] || [])[1]),
     W = n.who.replace('{a}', ws[0][0]).replace('{b}', (ws[1] || [])[0]),
     We = ne.who.replace('{a}', ws[0][1]).replace('{b}', (ws[1] || [])[1]),
     [f, fe] = pick(T.frames),

@@ -11,6 +11,12 @@
 // - The language's material: "delivery" → "bus" (schools, the stop, frames) plus the Taxi's people.
 const DVB_KIDS = ['boy', 'girl'];
 const dvbL = () => (dvL() || {}).bus || null;
+// the translation side: English, or the language file's "bus" → "gloss" (the English pack's is Swedish)
+const dvbG = () =>
+  Object.assign(
+    { go: '{k} is going {to}.', stop: 'the bus stop on {s}', school: 'the {x}' },
+    (dvbL() || {}).gloss
+  );
 function dvbOrder(map, prevH) {
   const L = dvL(),
     T = L.taxi,
@@ -25,19 +31,18 @@ function dvbOrder(map, prevH) {
       const p = schools.find(x => x.id === id);
       let t = L.taxi.to.replace('{x}', dvForm(B.schools[p.type][0]));
       for (const [a, b] of T.fix || []) t = t.split(a).join(b);
-      return [t, 'to the ' + B.schools[p.type][1]];
+      return [t, dvtG().to.replace('{x}', dvbG().school.replace('{x}', B.schools[p.type][1]))];
     },
     // a child as the order says it: the definite form ("la niña con …", "the girl in …")
     kid = x => {
-      const [, e] = dvtSay(T, x),
-        w = T.wear[x.wear],
+      const w = T.wear[x.wear],
         c = x.col ? T.cols[x.col][w.g] || T.cols[x.col].w : '';
-      return [T.people[x.kind].w + ' ' + w.s.replace('{c}', c), e.replace(/^an? /, 'the ')];
+      return [(T.people[x.kind].d || T.people[x.kind].w) + ' ' + w.s.replace('{c}', c), dvtGloss(x, true)];
     },
     lines = who.map(x => {
       const [k, ke] = kid(x),
         [t, te] = to(as[x.id]);
-      return [B.go.replace('{k}', k).replace('{to}', t), ke + ' is going ' + te + '.'];
+      return [B.go.replace('{k}', k).replace('{to}', t), dvbG().go.replace('{k}', ke).replace('{to}', te)];
     }),
     stTxt = B.stop.replace('{S}', dvStreet(L, stop.st)),
     P = T.at.replace('{x}', stTxt),
@@ -46,7 +51,7 @@ function dvbOrder(map, prevH) {
     t: dvtCaps(f.replace('{P}', P).replace('{L}', lines.map(x => x[0]).join(' '))),
     en: dvtCaps(
       fe
-        .replace('{p}', 'at the bus stop on ' + dvStreet(L, stop.st))
+        .replace('{p}', dvtG().at.replace('{x}', dvbG().stop.replace('{s}', dvStreet(L, stop.st))))
         .replace('{l}', lines.map(x => x[1]).join(' '))
     ),
     from: stop.id,
