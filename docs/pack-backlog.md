@@ -15,10 +15,10 @@ A pack with verbs among nouns: the pack's `t` is `n`, and each verb gets its own
 phrases `"h"`).
 
 "Merged" is the date (yyyy-mm-dd) the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
-when merging the last language's PR. "Partial" is only for work we know was left unfinished: what's done or
+when merging the last language's PR. "Known gaps" is only for work we know was left unfinished: what's done or
 what's missing (blank = nothing known to be missing). Clear it when it's finished.
 
-| Code | Pack id | Name | Level | Words | Merged | Partial |
+| Code | Pack id | Name | Level | Words | Merged | Known gaps |
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |  |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 38 |  |  |
