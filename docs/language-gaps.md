@@ -5,20 +5,9 @@ feature for a few languages first and leave the rest for later; Japanese most of
 counters, no articles, kana). When something skips a language, add a line under that language; when it's done,
 remove it.
 
-## Every language
-
-- Trains Question mode (`q` in the packs) and other right word orders (`xa`): every pack in es, de and sv; only the
-  11 starter packs in fr, en (Svenska → English) and ja. Other packs there have no questions (they don't come up in
-  Question mode) and accept only the sentence's own order (plus the automatic "and" swap at the end).
-
 ## French
 
-- Trains: questions and word orders only in the starter packs.
 - Ticket office "more options" and "harder sentences" (parked).
-
-## Svenska → English (en)
-
-- Trains: questions and word orders only in the starter packs.
 
 ## Swedish (sv)
 
@@ -31,7 +20,8 @@ remove it.
 - Market generated orders (games/market-orders.js): none for ja (it needs counters), so ja shops only have
   hand-written orders, and new shop items are often on the shelf without any order asking for them.
 - Ticket office "more options" and "harder sentences" (parked).
-- Trains: questions and word orders only in the starter packs.
+- Trains Question mode (`q`) and other right word orders (`xa`): only the 11 starter packs; other packs have no
+  questions (they don't come up in Question mode) and accept only the sentence's own order.
 - Trains How tricky?: no wrong forms (Hard, Expert) and no stray-word list (Medium): words carry their particles, so
   the extras are words from other sentences (games/trains-tricky.js).
 - Trains: few long sentences (Japanese uses SNTLEN_JA, shorter lengths).

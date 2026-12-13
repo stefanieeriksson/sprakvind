@@ -17,8 +17,8 @@
 // next time every 7–10 trains, round and round.
 // (Dec 2026: a Snake look was tried next to this one and dropped.)
 // Mode (Dec 2026, in the start bar): Translate (as above) or Question: a question in the language (its "q" in the pack,
-// [question, meaning]) and you answer it with the words given; the word's example sentence is the answer (every es, de,
-// sv pack; the starter packs in fr, en, ja; docs/language-gaps.md). How tricky? (Easy, Medium, Hard, Expert: extra word carriages) and
+// [question, meaning]) and you answer it with the words given; the word's example sentence is the answer (every pack in
+// es, de, fr, sv, en; the starter packs in ja; docs/language-gaps.md). How tricky? (Easy, Medium, Hard, Expert: extra word carriages) and
 // how the levels unlock are in games/trains-tricky.js.
 const SNTMODE = [
   ['tr', 'Translate'],

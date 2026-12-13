@@ -134,7 +134,7 @@ docs/adding-word-packs.md  How to add a word pack or words (written so a Claude 
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
-docs/language-gaps.md   What some languages still lack (Japanese most often; Trains questions beyond the starter packs only in es, de, sv).
+docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. Trains questions only in its starter packs).
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`
