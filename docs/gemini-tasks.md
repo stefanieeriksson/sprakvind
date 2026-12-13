@@ -74,6 +74,8 @@ lowest "practice" numbers for that language.
   absurd twist is welcome too (a cat's wedding). Always natural everyday
   language at A1–A2 level, with exact grammar (colour, size and number agree with the noun; Japanese: correct
   counters, same style as the existing Japanese orders).
+- Write new jokes for each language: don't reuse or translate the stories from other languages' orders (a learner
+  of two languages would meet them twice). Read the language's existing orders first, so you don't repeat those either.
 - 1 item per order, at most 2. Spread the orders over the shop's items, starting with items that no order asks for yet.
 - Items must be words already sold in that shop (in a shop pack with `"sell": 1`, or in the shop's `shelf`). Never add
   items and never touch `"sell"`.
