@@ -167,6 +167,8 @@ function dvWay(map, a, b) {
 
 // ---------- orders ----------
 const dvPick = a => a[Math.floor(Math.random() * a.length)];
+// words of the language being learned, marked so the page translator (core/i18n.js) leaves them alone
+const dvLg = h => `<span lang="${LANG.code}">${h}</span>`;
 // the translation side's own words (English; the English pack's translations are Swedish, so it gives "gloss" in its
 // language file: docs/delivery.md). Taxi, school bus and ambulance glosses: their own files.
 const dvGloss = () => Object.assign({ num: ['', 'one', 'two', 'three'], and: ' and ' }, (dvL() || {}).gloss);
@@ -238,7 +240,7 @@ SUI.dlv = cfg => {
   if (!dvOpen(cfg.j, cfg.t)) cfg.t = dvLastOpen(cfg.j).id;
   const L = dvL(),
     nxj = dvJobs().find(x => !dvJobOpen(x.id)),
-    sum = c => dvJob(c.j).en + ' · ' + c.n + ' orders';
+    sum = c => `<span>${esc(dvJob(c.j).en)}</span> · <span>${c.n} orders</span>`;
   return {
     html: `<div class="dvh"><div><h3>Delivery <small class="dvtest">test mode · draft</small></h3><p>${L ? `Drive for a living in ${esc(LANG.name)}. Each order says where to pick it up (a restaurant shows its flag, a shop what it sells), what, and an address: tap them on the map, then drive. Be quick: orders don’t wait for ever.` : `Delivery has no ${esc(LANG.name)} orders yet.`}</p></div></div>
  <h4 id="dvjh">Job</h4><div class="dvjobs" role="group" aria-labelledby="dvjh">${dvJobsHTML(cfg.j)}</div>${nxj ? `<p class="hh">${esc(nxj.en)} opens when every map has a perfect shift of 4, 7, 12 and 20 in ${esc(dvJobs()[dvJobs().indexOf(nxj) - 1].en)}.</p>` : ''}
@@ -251,7 +253,7 @@ SUI.dlv = cfg => {
  <div class="gofoot"><div class="pinfo"><b id="dsum">${esc(dvMap(cfg.t).en)}</b><span id="sinfo">${sum(cfg)}</span></div><button class="pri go" id="sgo"${L ? '' : ' disabled'}>Start shift</button></div>`,
     upd: c => {
       $('#dsum').textContent = dvMap(c.t).en;
-      $('#sinfo').textContent = sum(c);
+      $('#sinfo').innerHTML = sum(c);
     },
     bind: () => dvSetupBind(cfg)
   };
@@ -342,7 +344,7 @@ function dvDraw() {
     o = s.cur.o,
     lk = dvLook();
   $('#stage').innerHTML =
-    `<div class="dvw" data-look="${lk}"><div class="dvmapw">${dvMapSVG(s.map, lk)}</div>` +
+    `<div class="dvw" data-look="${lk}"><div class="dvmapw" role="group" aria-label="The map">${dvMapSVG(s.map, lk)}</div>` +
     `<div class="dvcard"><div class="dvtop"><span class="dvk">Order ${s.k + 1} of ${s.n}</span><span class="mkbar dvbar"><i id="dvpat"></i></span></div>` +
     `<div class="dvbub">${dvEar() ? `<button type="button" class="earc" data-say="${esc(o.t)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again</small></span></button><p class="dvord dvhid" lang="${LANG.code}" id="dvord">${esc(o.t)}</p>` : `<p class="dvord" lang="${LANG.code}" id="dvord">${esc(o.t)}</p>${spk(o.t)}`}</div>` +
     `<div class="dvslots" id="dvslots"></div><div class="dvmenu" id="dvmenu"></div>` +
@@ -422,13 +424,13 @@ function dvUpd() {
     .querySelectorAll('#stage .dvp[data-p]')
     .forEach(g => g.classList.toggle('sel', g.dataset.p === c.r || g.dataset.p === c.h));
   $('#dvslots').innerHTML =
-    `<div class="dvslot${r ? ' on' : ''}"><span class="dvsl">${s.job.from}</span><span class="dvsv">${r ? `<svg viewBox="0 0 30 20" class="dvflag" aria-label="${esc(dvPlaceName(r))}">${dvBadge(r, 0, 0, 30, 20, '#4a3b35')}</svg>` : `<em>${s.job.tapFrom}</em>`}</span></div>` +
+    `<div class="dvslot${r ? ' on' : ''}"><span class="dvsl">${s.job.from}</span><span class="dvsv">${r ? `<svg viewBox="0 0 30 20" class="dvflag" lang="${LANG.code}" aria-label="${esc(dvPlaceName(r))}">${dvBadge(r, 0, 0, 30, 20, '#4a3b35')}</svg>` : `<em>${s.job.tapFrom}</em>`}</span></div>` +
     `<div class="dvslot${n ? ' on' : ''}"><span class="dvsl">${s.job.what}</span><span class="dvsv">${
       n
         ? Object.entries(c.dishes)
             .map(
               ([w, q]) =>
-                `<span class="dvdc"><span class="dvpic">${dvDishPic(w)}</span><b>${q}</b><button type="button" class="dvx" data-x="${esc(w)}" aria-label="One ${esc(w)} less">×</button></span>`
+                `<span class="dvdc"><span class="dvpic">${dvDishPic(w)}</span><b>${q}</b><button type="button" class="dvx" data-x="${esc(w)}" aria-label="One less">×</button></span>`
             )
             .join('')
         : `<em>${r ? s.job.tapWhat : 'Pick the ' + s.job.from.toLowerCase() + ' first'}</em>`
@@ -439,7 +441,7 @@ function dvUpd() {
         .menu(L, r)
         .map(
           d =>
-            `<button type="button" class="dvdish" data-w="${esc(d.w)}" aria-label="${esc(d.w)}"${c.dishes[d.w] ? ' aria-pressed="true"' : ''}><span class="dvpic">${dvDishPic(d.w)}</span>${c.dishes[d.w] ? `<b class="dvq">${c.dishes[d.w]}</b>` : ''}</button>`
+            `<button type="button" class="dvdish" data-w="${esc(d.w)}" lang="${LANG.code}" aria-label="${esc(d.w)}"${c.dishes[d.w] ? ' aria-pressed="true"' : ''}><span class="dvpic">${dvDishPic(d.w)}</span>${c.dishes[d.w] ? `<b class="dvq">${c.dishes[d.w]}</b>` : ''}</button>`
         )
         .join('')
     : '';
@@ -567,14 +569,14 @@ function dvCheck(timeout) {
   const dishTxt = d =>
     Object.entries(d)
       .map(([w, q]) => `${q} × ${esc(w)}`)
-      .join(', ') || 'nothing';
+      .join(', ') || '';
   const line = (good, lab, got, right) =>
-    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `${got} → <ins>${right}</ins>`}</span></li>`;
+    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `<span>${got}</span> → <ins>${right}</ins>`}</span></li>`;
   const html =
     `<p class="dvrt ${ok ? 'good' : 'bad'}">${ok ? 'Delivered! The customer is happy.' : timeout ? 'Too slow, and not quite right.' : 'Not quite right.'}</p><ul class="dvrl">` +
-    line(okR, s.job.from, c.r ? esc(dvPlaceName(pl(c.r))) : 'none', esc(dvPlaceName(pl(o.r)))) +
-    line(okD, s.job.what, dishTxt(c.dishes), dishTxt(want)) +
-    line(okH, 'Address', c.h ? esc(dvPlaceName(pl(c.h))) : 'none', esc(dvPlaceName(pl(o.h)))) +
+    line(okR, s.job.from, c.r ? dvLg(esc(dvPlaceName(pl(c.r)))) : 'none', dvLg(esc(dvPlaceName(pl(o.r))))) +
+    line(okD, s.job.what, dishTxt(c.dishes) ? dvLg(dishTxt(c.dishes)) : 'nothing', dvLg(dishTxt(want))) +
+    line(okH, 'Address', c.h ? dvLg(esc(dvPlaceName(pl(c.h)))) : 'none', dvLg(esc(dvPlaceName(pl(o.h))))) +
     `</ul><p class="dven">${esc(o.en)}</p>`;
   $('#dvord').classList.remove('dvhid');
   dvShowRes(html, s.k + 1 >= s.n ? 'End shift' : 'Next order');
@@ -594,7 +596,7 @@ function dvDone(r, timeout) {
     g.classList.toggle('bad', r.bad.includes(id) && !r.good.includes(id));
   });
   const line = ([good, lab, got, right]) =>
-    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `${got} → <ins>${right}</ins>`}</span></li>`;
+    `<li class="${good ? 'good' : 'bad'}"><span class="dvrm" aria-hidden="true">${good ? '✓' : '✗'}</span><span><b>${lab}</b> ${good ? right : `<span>${got}</span> → <ins>${right}</ins>`}</span></li>`;
   $('#dvord').classList.remove('dvhid');
   dvShowRes(
     `<p class="dvrt ${r.ok ? 'good' : 'bad'}">${r.ok ? r.happy || 'Delivered! The customer is happy.' : timeout ? 'Too slow, and not quite right.' : 'Not quite right.'}</p><ul class="dvrl">${r.rows.map(line).join('')}</ul><p class="dven">${esc(o.en)}</p>`,
@@ -641,14 +643,9 @@ function dvEnd() {
   look('dlv');
   $('#stage').innerHTML =
     `<div class="dvend"><h3>Shift done</h3><div class="big"><b>${s.right}</b><span>of ${s.n} orders right${perfect ? ': a perfect shift!' : ''}</span></div>` +
-    (njob
-      ? promo(
-          'New job!',
-          `You’ve been promoted: you can now work as ${esc(njob.en.toLowerCase())}, on every map.`
-        )
-      : '') +
-    (nm ? promo('New map!', `You can now deliver in ${esc(nm.en)}.`) : '') +
-    `<div class="mkprog"><h5>${esc(s.job.en)} · ${esc(s.map.en)}</h5><p>Perfect shifts here:</p>${dvTicks(dvS().done[key] || {})}</div>` +
+    (njob ? promo('New job!', `You can now play ${esc(njob.en)} on every map.`) : '') +
+    (nm ? promo('New map!', `${esc(nm.en)} is open now.`) : '') +
+    `<div class="mkprog"><h5><span>${esc(s.job.en)}</span> · <span>${esc(s.map.en)}</span></h5><p>Perfect shifts here:</p>${dvTicks(dvS().done[key] || {})}</div>` +
     `<ul class="dvlog">${s.log.map(x => `<li class="${x.ok ? 'good' : 'bad'}"><span aria-hidden="true">${x.ok ? '✓' : '✗'}</span> <span lang="${LANG.code}">${esc(x.o.t)}</span></li>`).join('')}</ul>` +
     `</div><div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
   bindEnd(s);

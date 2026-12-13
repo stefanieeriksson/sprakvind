@@ -293,7 +293,7 @@ function dvMapSVG(map, look, mini) {
   if (L.frame) s += L.frame;
   return mini
     ? `<svg class="dvmap mini" viewBox="0 0 480 360" aria-hidden="true">${s}</svg>`
-    : `<svg class="dvmap" data-look="${look}" viewBox="0 0 480 360" role="group" aria-label="The map: tap a restaurant, then a house">${s}</svg>`;
+    : `<svg class="dvmap" data-look="${look}" viewBox="0 0 480 360" lang="${LANG.code}">${s}</svg>`;
 }
 // a place's name for screen readers (and the answer list)
 function dvPlaceName(p) {

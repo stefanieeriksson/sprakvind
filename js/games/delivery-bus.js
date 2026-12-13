@@ -107,7 +107,7 @@ Object.assign(
         ? o.group
             .map(x => {
               const sch = c.as[x.id] && dvtPl(s, c.as[x.id]);
-              return `<button type="button" class="dvman${c.act === x.id ? ' act' : ''}" data-man="${x.id}" aria-pressed="${!!sch || c.act === x.id}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}${sch ? `<svg viewBox="0 0 30 22" class="dvbsign" aria-hidden="true">${dvSchoolSign(sch.type, 15, 11)}</svg>` : ''}</button>`;
+              return `<button type="button" class="dvman${c.act === x.id ? ' act' : ''}" data-man="${x.id}" lang="${LANG.code}" aria-pressed="${!!sch || c.act === x.id}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}${sch ? `<svg viewBox="0 0 30 22" class="dvbsign" aria-hidden="true">${dvSchoolSign(sch.type, 15, 11)}</svg>` : ''}</button>`;
             })
             .join('')
         : '';
@@ -129,16 +129,18 @@ Object.assign(
         T = dvtL(),
         okP = c.from === o.from,
         okK = Object.keys(c.as).length === o.who.length && o.who.every(id => c.as[id] === o.as[id]),
-        name = id => (id ? esc(dvPlaceName(dvtPl(s, id))) : 'none'),
+        name = id => (id ? dvLg(esc(dvPlaceName(dvtPl(s, id)))) : 'none'),
         list = as =>
           Object.entries(as)
             .map(
               ([id, sch]) =>
-                `${esc(
-                  dvtSay(
-                    T,
-                    o.group.find(x => x.id === id)
-                  )[0]
+                `${dvLg(
+                  esc(
+                    dvtSay(
+                      T,
+                      o.group.find(x => x.id === id)
+                    )[0]
+                  )
                 )} → ${name(sch)}`
             )
             .join('; ') || 'nobody';

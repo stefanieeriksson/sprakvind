@@ -275,7 +275,7 @@ Object.assign(
         ? o.group
             .map(
               x =>
-                `<button type="button" class="dvman" data-man="${x.id}" aria-pressed="${c.who.includes(x.id)}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}</button>`
+                `<button type="button" class="dvman" data-man="${x.id}" lang="${LANG.code}" aria-pressed="${c.who.includes(x.id)}" aria-label="${esc(dvtSay(dvtL(), x)[0])}">${dvtDraw(x)}</button>`
             )
             .join('')
         : '';
@@ -294,21 +294,25 @@ Object.assign(
         okP = c.from === o.from,
         okW = c.who.length === o.who.length && o.who.every(id => c.who.includes(id)),
         okS = c.stops.join() === o.stops.join(),
-        name = id => (id ? esc(dvPlaceName(dvtPl(s, id))) : 'none'),
+        name = id => (id ? dvLg(esc(dvPlaceName(dvtPl(s, id)))) : 'none'),
         T = dvtL();
       recW(o.whoWords, okW);
       recW(o.placeWords, okP && okS);
       const said = ids =>
-        ids
-          .map(id =>
-            esc(
-              dvtSay(
-                T,
-                o.group.find(x => x.id === id)
-              )[0]
+        ids.length
+          ? dvLg(
+              ids
+                .map(id =>
+                  esc(
+                    dvtSay(
+                      T,
+                      o.group.find(x => x.id === id)
+                    )[0]
+                  )
+                )
+                .join(', ')
             )
-          )
-          .join(', ') || 'nobody';
+          : 'nobody';
       return {
         ok: okP && okW && okS,
         happy: 'Dropped off! The passengers are happy.',
