@@ -5,11 +5,6 @@ feature for a few languages first and leave the rest for later; Japanese most of
 counters, no articles, kana). When something skips a language, add a line under that language; when it's done,
 remove it.
 
-## Every language
-
-- Customer levels (13 Dec 2026): the existing hand-written orders aren't labelled yet (`"lv"`), so they all count
-  as Basic until a language is labelled (Gemini task: docs/gemini-tasks.md, "Order levels").
-
 ## French
 
 - Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
