@@ -4,7 +4,8 @@
 // route finder (games/delivery.js) can turn there. A place is a rectangle (x, y, w, h; optional a = turned by a degrees
 // around its centre) on one street (st): the car stops on that street, at the point nearest the place's centre.
 // Kinds: h = a house (n = its number), r = a restaurant (cu = its cuisine), s = a shop (shop = the Market shop id it
-// is like; its sign shows one of that shop's drawings), hosp = the hospital (the ambulance drives there; not tapped),
+// is like; its sign shows one of that shop's drawings), hosp = the hospital (the ambulance drives there; not tapped), sch = a school (type: colegio = primary school,
+// musica = music school, piscina = swimming pool), stop = a bus stop (one per street it is on),
 // base = where the car starts. One fixed town per map: every
 // building stays what it is in every job, and each job uses the buildings it needs (docs/delivery.md).
 // Houses: odd numbers on the north and west sides, even on the south and east, as in a real town.
@@ -61,6 +62,11 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'rio', x: 34, y: 244, w: 54, h: 36 },
+      { id: 'sch-colegio', k: 'sch', type: 'colegio', st: 'sol', x: 164, y: 80, w: 50, h: 36 },
+      { id: 'sch-musica', k: 'sch', type: 'musica', st: 'luna', x: 264, y: 80, w: 50, h: 36 },
+      { id: 'sch-piscina', k: 'sch', type: 'piscina', st: 'rio', x: 74, y: 304, w: 50, h: 36 },
+      { id: 'stop-mayor', k: 'stop', st: 'mayor', x: 442, y: 150, w: 16, h: 16 },
+      { id: 'stop-rio', k: 'stop', st: 'rio', x: 374, y: 314, w: 16, h: 16 },
       { id: 'hosp', k: 'hosp', st: 'luna', x: 246, y: 204, w: 58, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'mayor', x: 170, y: 124, w: 58, h: 44 },
       { id: 'r-cn', k: 'r', cu: 'cn', st: 'sol', x: 164, y: 34, w: 58, h: 42 },
@@ -153,13 +159,17 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'mar', x: 176, y: 262, w: 46, h: 30 },
+      { id: 'sch-colegio', k: 'sch', type: 'colegio', st: 'real', x: 28, y: 94, w: 50, h: 34 },
+      { id: 'sch-musica', k: 'sch', type: 'musica', st: 'nueva', x: 312, y: 26, w: 50, h: 34 },
+      { id: 'sch-piscina', k: 'sch', type: 'piscina', st: 'mar', x: 28, y: 254, w: 50, h: 34 },
+      { id: 'stop-est', k: 'stop', st: 'est', x: 154, y: 60, w: 16, h: 16 },
+      { id: 'stop-real', k: 'stop', st: 'real', x: 458, y: 154, w: 16, h: 16 },
       { id: 'hosp', k: 'hosp', st: 'real', x: 392, y: 164, w: 62, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'real', x: 154, y: 88, w: 58, h: 44 },
       { id: 'r-cn', k: 'r', cu: 'cn', st: 'nueva', x: 234, y: 28, w: 58, h: 42 },
       { id: 'r-us', k: 'r', cu: 'us', st: 'real', x: 408, y: 88, w: 58, h: 44 },
       { id: 'r-mx', k: 'r', cu: 'mx', st: 'mar', x: 340, y: 248, w: 58, h: 42 },
       { id: 'r-es', k: 'r', cu: 'es', st: 'larga', x: 150, y: 204, w: 54, h: 36, a: 45 },
-      { id: 'h-real-3', k: 'h', st: 'real', n: 3, x: 30, y: 100, w: 34, h: 28 },
       { id: 'h-real-9', k: 'h', st: 'real', n: 9, x: 84, y: 100, w: 34, h: 28 },
       { id: 's-farmacia', k: 's', shop: 'farmacia', st: 'real', x: 218, y: 88, w: 58, h: 40 },
       { id: 'h-real-21', k: 'h', st: 'real', n: 21, x: 314, y: 102, w: 34, h: 28 },
@@ -167,12 +177,10 @@ const DLV_MAPS = [
       { id: 'h-real-4', k: 'h', st: 'real', n: 4, x: 30, y: 152, w: 34, h: 28 },
       { id: 'h-real-18', k: 'h', st: 'real', n: 18, x: 212, y: 152, w: 34, h: 28 },
       { id: 'h-nueva-1', k: 'h', st: 'nueva', n: 11, x: 256, y: 196, w: 34, h: 28 },
-      { id: 'h-nueva-2', k: 'h', st: 'nueva', n: 2, x: 312, y: 30, w: 34, h: 28 },
       { id: 'h-nueva-6', k: 'h', st: 'nueva', n: 6, x: 312, y: 66, w: 34, h: 28 },
       { id: 's-ciudad', k: 's', shop: 'ciudad', st: 'nueva', x: 312, y: 178, w: 58, h: 40 },
       { id: 's-ropa', k: 's', shop: 'ropa', st: 'est', x: 72, y: 166, w: 58, h: 40 },
       { id: 'h-est-13', k: 'h', st: 'est', n: 13, x: 94, y: 220, w: 34, h: 28 },
-      { id: 'h-mar-5', k: 'h', st: 'mar', n: 5, x: 30, y: 258, w: 34, h: 28 },
       { id: 'h-mar-17', k: 'h', st: 'mar', n: 17, x: 84, y: 258, w: 34, h: 28 },
       { id: 's-fruta', k: 's', shop: 'fruta', st: 'mar', x: 406, y: 248, w: 58, h: 42 }
     ],
@@ -235,6 +243,11 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'fuente', x: 40, y: 192, w: 54, h: 34 },
+      { id: 'sch-colegio', k: 'sch', type: 'colegio', st: 'campo', x: 214, y: 134, w: 48, h: 34 },
+      { id: 'sch-musica', k: 'sch', type: 'musica', st: 'iglesia', x: 136, y: 150, w: 48, h: 34 },
+      { id: 'sch-piscina', k: 'sch', type: 'piscina', st: 'fuente', x: 4, y: 254, w: 50, h: 36 },
+      { id: 'stop-fuente', k: 'stop', st: 'fuente', x: 444, y: 210, w: 16, h: 16 },
+      { id: 'stop-molino', k: 'stop', st: 'molino', x: 380, y: 124, w: 16, h: 16 },
       { id: 'hosp', k: 'hosp', st: 'fuente', x: 128, y: 252, w: 58, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'campo', x: 30, y: 104, w: 58, h: 42 },
       { id: 'r-cn', k: 'r', cu: 'cn', st: 'campo', x: 312, y: 30, w: 58, h: 42 },
@@ -246,11 +259,9 @@ const DLV_MAPS = [
       { id: 'h-campo-1', k: 'h', st: 'campo', n: 1, x: 24, y: 48, w: 34, h: 28 },
       { id: 'h-campo-3', k: 'h', st: 'campo', n: 3, x: 74, y: 48, w: 34, h: 28 },
       { id: 'h-campo-9', k: 'h', st: 'campo', n: 9, x: 262, y: 78, w: 34, h: 28 },
-      { id: 'h-campo-10', k: 'h', st: 'campo', n: 10, x: 214, y: 134, w: 34, h: 28 },
-      { id: 'h-campo-12', k: 'h', st: 'campo', n: 12, x: 262, y: 134, w: 34, h: 28 },
+      { id: 'h-campo-12', k: 'h', st: 'campo', n: 12, x: 270, y: 134, w: 34, h: 28 },
       { id: 'h-campo-15', k: 'h', st: 'campo', n: 15, x: 392, y: 48, w: 34, h: 28 },
       { id: 'h-campo-17', k: 'h', st: 'campo', n: 17, x: 436, y: 48, w: 34, h: 28 },
-      { id: 'h-iglesia-5', k: 'h', st: 'iglesia', n: 5, x: 154, y: 150, w: 34, h: 28 },
       { id: 'h-iglesia-7', k: 'h', st: 'iglesia', n: 7, x: 154, y: 196, w: 34, h: 28 },
       { id: 'h-fuente-2', k: 'h', st: 'fuente', n: 2, x: 74, y: 254, w: 34, h: 28 },
       { id: 'h-fuente-4', k: 'h', st: 'fuente', n: 4, x: 214, y: 254, w: 34, h: 28 },
@@ -344,6 +355,11 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'muralla', x: 80, y: 200, w: 54, h: 34 },
+      { id: 'sch-colegio', k: 'sch', type: 'colegio', st: 'torre', x: 174, y: 4, w: 50, h: 36 },
+      { id: 'sch-musica', k: 'sch', type: 'musica', st: 'cate', x: 158, y: 244, w: 50, h: 36 },
+      { id: 'sch-piscina', k: 'sch', type: 'piscina', st: 'muralla', x: 4, y: 312, w: 50, h: 36 },
+      { id: 'stop-jardin', k: 'stop', st: 'jardin', x: 366, y: 270, w: 16, h: 16 },
+      { id: 'stop-castillo', k: 'stop', st: 'castillo', x: 4, y: 144, w: 16, h: 16 },
       { id: 'hosp', k: 'hosp', st: 'muralla', x: 76, y: 144, w: 62, h: 46 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'castillo', x: 166, y: 72, w: 56, h: 42 },
       { id: 'r-mx', k: 'r', cu: 'mx', st: 'rosas', x: 316, y: 142, w: 58, h: 42 },
@@ -444,6 +460,11 @@ const DLV_MAPS = [
     ],
     places: [
       { id: 'base', k: 'base', st: 'pinos', x: 30, y: 258, w: 54, h: 32 },
+      { id: 'sch-colegio', k: 'sch', type: 'colegio', st: 'lago', x: 54, y: 80, w: 50, h: 36 },
+      { id: 'sch-musica', k: 'sch', type: 'musica', st: 'lago', x: 374, y: 216, w: 50, h: 36 },
+      { id: 'sch-piscina', k: 'sch', type: 'piscina', st: 'pinos', x: 194, y: 318, w: 50, h: 36 },
+      { id: 'stop-este', k: 'stop', st: 'este', x: 438, y: 140, w: 16, h: 16 },
+      { id: 'stop-pinos', k: 'stop', st: 'pinos', x: 4, y: 274, w: 16, h: 16 },
       { id: 'hosp', k: 'hosp', st: 'oeste', x: 24, y: 184, w: 62, h: 44 },
       { id: 'r-us', k: 'r', cu: 'us', st: 'lago', x: 150, y: 34, w: 58, h: 42 },
       { id: 'r-it', k: 'r', cu: 'it', st: 'este', x: 376, y: 116, w: 58, h: 42 },

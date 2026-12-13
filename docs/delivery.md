@@ -26,13 +26,14 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 
 ## What is built (Test mode)
 
-- Four jobs on five maps, opened in this order in the first job: The village, The town by the sea, The countryside
+- Five jobs on five maps, opened in this order in the first job: The village, The town by the sea, The countryside
   (fields, a winding road), The old town (a square with a fountain and a ring road), By the lake (roads round a lake).
-  Each has 4–5 restaurants, 3–4 shops, a hospital, the garage and houses with numbers.
+  Each has 4–5 restaurants, 3–4 shops, 3 schools, 2 bus stops, a hospital, the garage and houses with numbers.
   - **Food delivery:** a restaurant named by its cuisine (the map shows flags) → 1–2 dishes (1–3 of each) → an address.
   - **Package courier:** a shop named in the order (its sign shows one of the Market's drawings for that shop; the
     chemist's a green cross) → 1–2 things → an address.
-- **Taxi** and **Ambulance:** see "The jobs" below. Jobs open in order: Food → Courier → Taxi → Ambulance. Each
+- **Taxi** and **Ambulance:** see "The jobs" below. Jobs open in order: Food → Courier → Taxi → School bus →
+  Ambulance. Each
   map has a hospital (the ambulance's destination; not tapped).
 - Spanish only. Address = street + house number in words (1–30). Slots: pick-up, the things (the place's 4 open
   below), Deliver to; then Drive. The result lists each slot ✓ / ✗ with the right answer and the English.
@@ -63,6 +64,7 @@ Each language's Delivery material is in its `languages/<code>/language.json`, un
 | `cframes` | Courier orders, like `frames` (`{C}` = the shop); a third item `"many"` = only when more than one thing comes (es "llévalo todo") |
 | `and` | The word between the last two things: es `" y "` |
 | `words` | Words said in every order that should count (exact `w` from a pack): es `["la calle"]` |
+| `bus` | The school bus's part: `schools` (`colegio`, `musica`, `piscina`: like `shops`), `stop` (a bus stop, `{S}` its street: es `"la parada de la {S}"`), `go` (one line per child: `{k}` the child, definite: es `"{k} va {to}."`), `frames` (`{P}` at the stop, `{L}` the lines; the English `{p}` `{l}`), `words`. Children and places use `taxi` (`people[...].w` is the definite form) |
 | `amb` | The ambulance's part: `parts` (`head`, `neck`, `shoulder`, `arm`, `hand`, `belly`, `leg`, `knee`, `foot`: as said, with article: es `"la cabeza"`), `frames` (`{P}` the place where they are, `{T}` the place to come to, `{W}` the patient, `{B}` the part; the English `{p}` `{t}` `{w}` `{b}` `{his}` `{he}`). People and places come from `taxi` |
 | `taxi` | The taxi's part: `people` (`man`, `woman`, `boy`, `girl`: `w` the word, `s` as said, `g` its gender), `wear` (`glasses`, `beard`, `moustache`, `coat`, `tshirt`, `hat`, `cap`, `scarf`, `dress`: `w`, `s` with `{c}` for the colour, `g` the gender the colour agrees with), `cols` (`red`, `blue`, `green`, `yellow`: `w` the word as in the Colours pack, plus a form per gender), `rest` (a restaurant as a place, `{c}` the cuisine), `addr` (an address, `{S}` `{N}`), `at` / `to` (`{x}` a place: es `"en {x}"`, `"a {x}"`), `fix` (pairs to replace after: es `["a el ", "al "]`), `n` (one passenger / two: `be`, `go`, `me`, `who` with `{a}` `{b}`), `seq` (one stop / two: `{a}` `{b}`), `frames` (`{be}` `{P}` `{who}` `{go}` `{D}` `{me}`; the English with `{p}` `{d}`; the English for people, places and `n` is in games/delivery-taxi.js) |
 
@@ -76,8 +78,10 @@ are written once (`s`, `p`), so all frames use them in the same case. House numb
 - **Taxi** (built): a pick-up place (restaurant, shop or address) → the right 1–2 people from a group of 5 drawn
   people (a man, woman, boy or girl with one thing: glasses, beard, moustache, or a coloured coat, T-shirt, hat, cap,
   scarf or dress; the others differ in one thing) → 1–2 stops in order ("first … then …"). Later: 3 stops.
-- **School bus:** a sorting puzzle. Kids wait at a stop; the school's message says who goes where ("the boy in the
-  green cap goes to the music school"); tap each kid, then their school. Clothes and colours.
+- **School bus** (built): a sorting puzzle. The order names a bus stop and says which child goes to which school
+  (2–3 children, as in the Taxi but children only): "La niña con un vestido rojo va a la piscina." Tap the stop, then
+  each child (in a group of 5) and their school on the map; the bus drives the round. Each map has three schools
+  (primary school, music school, swimming pool; signs: blackboard, note, waves) and two bus stops on different streets.
 - **Ambulance** (built): a call names WHERE (restaurant, shop or address), WHO (one person in a group of 5, as in
   the Taxi) and WHAT HURTS (head, neck, shoulder, arm, hand, tummy, leg, knee, foot: tap it on a drawn body); the
   ambulance drives there and on to the hospital (one per map). Light tone, nothing shown. Body pack. Later maybe:

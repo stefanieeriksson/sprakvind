@@ -79,12 +79,12 @@ function dvtPlace(L, T, p, form) {
 // capital letters at the start and after . ? ! (also after ¿ ¡)
 const dvtCaps = t => t.replace(/(^|[.?!]\s+)([¿¡]?)(\p{Ll})/gu, (m, a, b, c) => a + b + c.toUpperCase());
 // np people to find (all different), and the group of 5 they wait in: each other person differs from one of them in
-// one thing (who, what they wear, or its colour). Also used by the ambulance (games/delivery-amb.js).
-function dvtWho(np) {
+// one thing (who, what they wear, or its colour). Also used by the ambulance and the school bus (children only).
+function dvtWho(np, kinds = DVT_KINDS) {
   const pick = a => a[Math.floor(Math.random() * a.length)],
     who = [];
   while (who.length < np) {
-    const kind = pick(DVT_KINDS),
+    const kind = pick(kinds),
       wear = pick(DVT_WEAR.filter(w => dvtOk(kind, w))),
       x = dvtPerson(kind, wear);
     if (!who.some(y => dvtSame(x, y))) who.push(x);
@@ -94,7 +94,7 @@ function dvtWho(np) {
     const t = pick(who),
       r = Math.random();
     let x;
-    if (r < 0.35) x = dvtPerson(pick(DVT_KINDS.filter(k => k !== t.kind && dvtOk(k, t.wear))), t.wear, t.col);
+    if (r < 0.35) x = dvtPerson(pick(kinds.filter(k => k !== t.kind && dvtOk(k, t.wear))), t.wear, t.col);
     else if (r < 0.65 && t.col)
       x = dvtPerson(t.kind, t.wear, pick(Object.keys(DVT_COLS).filter(c => c !== t.col)));
     else x = dvtPerson(t.kind, pick(DVT_WEAR.filter(w => w !== t.wear && dvtOk(t.kind, w))));
@@ -212,6 +212,7 @@ Object.assign(
     cur: () => ({ from: null, stops: [], who: [] }),
     tap: (s, p) => {
       const c = s.cur;
+      if (!['r', 's', 'h'].includes(p.k)) return; // schools and bus stops are the school bus's
       if (c.from === p.id) c.from = null;
       else if (c.stops.includes(p.id)) c.stops = c.stops.filter(x => x !== p.id);
       else if (!c.from) c.from = p.id;
