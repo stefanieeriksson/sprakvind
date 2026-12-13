@@ -10,6 +10,8 @@ remove it.
 - Trains Question mode (`q` in the packs, games/sentences.js): only the 11 starter packs of es, de and sv have
   questions. All other packs in those languages, and every pack in fr, en (Svenska → English) and ja, have none yet;
   Question mode is greyed out where a language has none.
+- Trains other right word orders (`xa`: a time or place phrase moved): only in the es, de and sv starter packs (96
+  sentences). Elsewhere only the sentence's own order counts (plus the automatic "and" swap at the end).
 
 ## French
 

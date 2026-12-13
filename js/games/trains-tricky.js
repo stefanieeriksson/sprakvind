@@ -50,31 +50,63 @@ function trTracks(pk) {
 }
 const trTop = pk => Math.min(...trTracks(pk).map(t => Math.min(t.at, TRLV.length - 1)));
 const trOpen = pk => (S.tdo ? TRLV.length - 1 : trTop(pk));
-// after a game: tick its size for every track at the level played; all four ticks open the next level
+// after a game: tick its size for every track at the level played; all four ticks open the next level.
+// Returns {up: the level just opened or null, tick: the size just ticked off (new) or 0}.
 function trAfter(s) {
-  if (S.tdo || s.endless || s.right !== s.n || !TR_SIZES.includes(s.n)) return null;
+  const no = { up: null, tick: 0 };
+  if (S.tdo || s.endless || s.right !== s.n || !TR_SIZES.includes(s.n)) return no;
   const lv = trLv(s.cfg.d),
     before = trTop(s.pk);
-  if (lv >= TRLV.length - 1) return null;
+  if (lv >= TRLV.length - 1) return no;
+  let tick = 0;
   for (const t of trTracks(s.pk)) {
     if (t.at !== lv) continue;
     const d = (t.d[lv] = t.d[lv] || {});
+    if (!d[s.n]) tick = s.n;
     d[s.n] = 1;
     if (TR_SIZES.every(n => d[n])) t.at = lv + 1;
   }
   save();
   const now = trTop(s.pk);
-  return now > before ? now : null;
+  return { up: now > before ? now : null, tick };
 }
+// where the ticks stand: the top level, whether a size is ticked (for every lowest track), the packs at that level
+function trTicks(pk) {
+  const top = trTop(pk),
+    tr = trTracks(pk),
+    low = tr.filter(t => Math.min(t.at, TRLV.length - 1) === top);
+  return {
+    top,
+    has: n => low.every(t => (t.d[top] || {})[n]),
+    names: S.tpp && pk.length ? pk.filter((id, i) => tr[i].at === top) : []
+  };
+}
+// the end screen's line about levels (always shown: unlocks are rare, so it says what this game did for them)
+function trEndMsg(s, r) {
+  const lv = trLv(s.cfg.d),
+    { top, has } = trTicks(s.pk),
+    left = TR_SIZES.filter(n => !has(n)).length;
+  if (S.tdo) return 'Open all difficulties is on, so this game didn’t count toward unlocking.';
+  if (r.up !== null) return `${TRLV[r.up][1]} is open. Pick it under How tricky? next time.`;
+  if (top >= TRLV.length - 1) return 'Every level is open. Expert is the top of the line.';
+  if (s.endless) return 'Survival doesn’t count toward unlocking: play 4, 7, 12 or 20 trains.';
+  if (lv < top) return `Unlocks count at your top level, ${TRLV[top][1]}. This game was ${TRLV[lv][1]}.`;
+  if (r.tick) return `${r.tick} ticked off. ${left} more to open ${TRLV[top + 1][1]}.`;
+  if (s.right === s.n) return `You already have ${s.n}. ${left} more to open ${TRLV[top + 1][1]}.`;
+  return `A perfect game ticks off its size. ${left} more to open ${TRLV[top + 1][1]}.`;
+}
+// the ticks as chips (the Market's .mkticks); the one just ticked pops
+const trTickList = (pk, tick) => {
+  const { top, has } = trTicks(pk);
+  if (top >= TRLV.length - 1) return '';
+  return `<ul class="mkticks">${TR_SIZES.map(n => `<li class="${has(n) ? 'ok' : ''}${n === tick ? ' new' : ''}"><span aria-hidden="true">${has(n) ? '✓' : ''}</span>${n}</li>`).join('')}</ul>`;
+};
 // the start screen's "next level" box: the ticks toward it (the lowest pack's, with per-pack unlocks)
 function trNextHTML(pk) {
   if (S.tdo)
     return `<p class="hh trnote">Open all difficulties is on (Settings): every level is open, and perfect games don’t count toward unlocking.</p>`;
-  const top = trTop(pk);
+  const { top, has, names } = trTicks(pk);
   if (top >= TRLV.length - 1) return '';
-  const low = trTracks(pk).filter(t => Math.min(t.at, TRLV.length - 1) === top),
-    has = n => low.every(t => (t.d[top] || {})[n]),
-    names = S.tpp && pk.length ? pk.filter((id, i) => trTracks(pk)[i].at === top) : [];
   return (
     `<div class="trprog" role="group" aria-label="Your next level"><h5>Next level: ${TRLV[top + 1][1]}</h5>` +
     `<p>One perfect game (every train right first time) of each size at <b>${TRLV[top][1]}</b>${names.length ? ` with ${esc(packNames(names))}` : ''}:</p>` +
