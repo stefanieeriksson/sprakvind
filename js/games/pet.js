@@ -2,7 +2,7 @@
 
 // ================= Pocket pet =================
 // One pet for the whole account: a round little creature you pick (kind and colour) and name. It speaks whichever
-// language you practise, grows a day older on each day you visit (egg, hatchling, baby, small, half-grown, grown-up),
+// language you practise, grows a day older on each day you visit (newborn in a basket, baby, small, half-grown, grown-up),
 // and its four meters slowly drift down between visits. It never dies: at worst it sulks until you come back.
 const PETM = ['food', 'energy', 'fun', 'clean'],
   PETL = { food: 'Food', energy: 'Energy', fun: 'Fun', clean: 'Clean' };
@@ -39,7 +39,7 @@ const clash = (a, b) =>
 const PLV = [
   [1, 'Easy', 0],
   [2, 'Medium', 0],
-  [3, 'Hard', 3],
+  [3, 'Hard', 4],
   [4, 'Expert', 7]
 ];
 const vLv = k => {
@@ -118,9 +118,8 @@ const PCOLS = [
   ['cocoa', 24]
 ];
 const PSTAGES = [
-  [0, 'egg', 'Egg'],
-  [1, 'hatch', 'Hatchling'],
-  [3, 'baby', 'Baby'],
+  [0, 'new', 'Newborn'], // in its basket (13 Dec 2026: replaced the egg and the hatchling), the first three visit days
+  [4, 'baby', 'Baby'],
   [7, 'small', 'Small'],
   [14, 'half', 'Half-grown'],
   [30, 'adult', 'Grown-up']
@@ -248,14 +247,15 @@ function petArt(p, face, act) {
   const body = cocoa ? 'hsl(24 38% 52%)' : `hsl(${hue} 72% 70%)`,
     dark = cocoa ? 'hsl(24 40% 34%)' : `hsl(${hue} 50% 44%)`,
     belly = cocoa ? 'hsl(30 48% 80%)' : `hsl(${hue} 85% 90%)`;
-  const W = p.wear || {},
-    EGG = 'M60 30C78 30 85 60 85 72C85 87 74 95 60 95C46 95 35 87 35 72C35 60 42 30 60 30Z';
+  const W = p.wear || {};
   let g = '';
-  if (st === 'egg')
+  // a newborn: the baby drawing, peeking over the rim of a little basket with its paws on the edge (no clothes yet)
+  if (st === 'new')
     return (
-      g +
-      '<ellipse cx="60" cy="98" rx="24" ry="3.6" fill="rgba(0,0,0,.12)"/>' +
-      `<g class="pegg"><path d="${EGG}" fill="#fbf3e4" stroke="${dark}" stroke-width="1.6"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="${body}"/><ellipse cx="68" cy="76" rx="6" ry="4.5" fill="${body}"/><ellipse cx="55" cy="84" rx="4" ry="3" fill="${body}"/><path d="M46 44c3-6 8-9 13-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`
+      '<ellipse cx="60" cy="100" rx="27" ry="3.4" fill="rgba(0,0,0,.14)"/>' +
+      petArt(Object.assign({}, p, { days: 4, wear: {} }), face, act) +
+      '<path d="M33 86h54l-5 14H38z" fill="#c99a68" stroke="#8a5f38" stroke-width="1.4" stroke-linejoin="round"/><path d="M37 91h46M39 96h42" stroke="#a8764a" stroke-width="1.3"/><rect x="31" y="83" width="58" height="5" rx="2.5" fill="#d9ab78" stroke="#8a5f38" stroke-width="1.2"/>' +
+      `<ellipse cx="50" cy="83.5" rx="5" ry="3.2" fill="${body}" stroke="${dark}" stroke-width="1.2"/><ellipse cx="70" cy="83.5" rx="5" ry="3.2" fill="${body}" stroke="${dark}" stroke-width="1.2"/>`
     );
   const S0 = { hatch: [16, 14], baby: [19, 17], small: [23, 21], half: [27, 25], adult: [31, 28] }[st],
     rx = S0[0],
@@ -309,15 +309,20 @@ function petArt(p, face, act) {
         (W.socks
           ? `<path d="M${f1(60 - rx * 0.45 - 5 * sc)} ${f1(cy + ry - 2)}h${f1(10 * sc)}M${f1(60 + rx * 0.45 - 5 * sc)} ${f1(cy + ry - 2)}h${f1(10 * sc)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`
           : '');
+  const wave =
+    act === 'wave'
+      ? `<g class="pwave" style="transform-origin:${f1(60 + rx - 3)}px ${f1(cy + 2)}px"><path d="M${f1(60 + rx - 3)} ${f1(cy + 2)}q${f1(9 * sc)}-${f1(2 * sc)} ${f1(9 * sc)}-${f1(13 * sc)}" stroke="${dark}" stroke-width="${f1(3.4 * sc)}" fill="none" stroke-linecap="round"/><circle cx="${f1(60 + rx + 6 * sc)}" cy="${f1(cy - 12 * sc)}" r="${f1(3.4 * sc)}" fill="${body}" stroke="${dark}" stroke-width="1.2"/></g>`
+      : '';
   const arms = ['small', 'half', 'adult'].includes(st)
-    ? `<path d="M${f1(60 - rx + 2)} ${f1(cy + 3)}q-${f1(7 * sc)} ${f1(4 * sc)}-${f1(6 * sc)} ${f1(10 * sc)}M${f1(60 + rx - 2)} ${f1(cy + 3)}q${f1(7 * sc)} ${f1(4 * sc)} ${f1(6 * sc)} ${f1(10 * sc)}" stroke="${dark}" stroke-width="${f1(3.2 * sc)}" fill="none" stroke-linecap="round"/>`
+    ? `<path d="M${f1(60 - rx + 2)} ${f1(cy + 3)}q-${f1(7 * sc)} ${f1(4 * sc)}-${f1(6 * sc)} ${f1(10 * sc)}${wave ? '' : `M${f1(60 + rx - 2)} ${f1(cy + 3)}q${f1(7 * sc)} ${f1(4 * sc)} ${f1(6 * sc)} ${f1(10 * sc)}`}" stroke="${dark}" stroke-width="${f1(3.2 * sc)}" fill="none" stroke-linecap="round"/>`
     : '';
   g +=
     tail +
     feet +
     ears +
     `<ellipse cx="60" cy="${f1(cy)}" rx="${rx}" ry="${ry}" fill="${body}" stroke="${dark}" stroke-width="1.6"/><ellipse cx="60" cy="${f1(cy + ry * 0.35)}" rx="${f1(rx * 0.58)}" ry="${f1(ry * 0.46)}" fill="${belly}"/>` +
-    arms;
+    arms +
+    wave;
   const shell =
     st !== 'hatch'
       ? ''
@@ -821,8 +826,9 @@ const PAW =
   '<g style="fill:var(--pa)"><ellipse cx="24" cy="30" rx="9" ry="7.5"/><ellipse cx="14" cy="21" rx="3.6" ry="4.6" transform="rotate(-18 14 21)"/>' +
   '<ellipse cx="20.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(-6 20.5 14.5)"/><ellipse cx="27.5" cy="14.5" rx="3.6" ry="4.8" transform="rotate(6 27.5 14.5)"/>' +
   '<ellipse cx="34" cy="21" rx="3.6" ry="4.6" transform="rotate(18 34 21)"/></g></svg>';
-const petGoBar = () =>
-  `<div class="gofoot pgo"><span class="gico pgico" aria-hidden="true">${PAW}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`;
+// first = before the pet exists: "Adopt only" makes it without starting a visit (Dec 2026)
+const petGoBar = first =>
+  `<div class="gofoot pgo"><span class="gico pgico" aria-hidden="true">${PAW}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div>${first ? '<button type="button" class="go padopt" id="padopt">Just adopt</button>' : ''}<button class="pri go" id="sgo"></button></div>`;
 // about 15–25 seconds a round
 function petBarSync(cfg, nm, first) {
   const n = cfg.n,
@@ -832,7 +838,7 @@ function petBarSync(cfg, nm, first) {
   b.textContent = n
     ? `${n} rounds with ${nm}, about ${minsRange(n, 15, 25)} minutes`
     : `4 to 10 rounds with ${nm}, ${minsOf(4, 15)} to ${minsOf(10, 25)} minutes`;
-  if (first) sm.textContent = `${nm} hatches on this first visit.`;
+  if (first) sm.textContent = `${nm} arrives in its basket on this first visit.`;
   else {
     const L = +cfg.t || 1;
     sm.textContent = `${PLV[L - 1][1]}: ${pl(petPool(L).length, 'verb')} to understand.`;
@@ -845,52 +851,90 @@ const PETSIZES = [
   [10, 'Large'],
   [0, 'Surprise me']
 ];
+// a new pet's start (Dec 2026): a random colour, name and pronoun, all changeable before you meet it
+const PNAMES = [
+  'Mochi',
+  'Bean',
+  'Luna',
+  'Juniper',
+  'Sunny',
+  'Fizz',
+  'Kiwi',
+  'Pixel',
+  'Zuzu',
+  'Pimo',
+  'Tibbo',
+  'Nimi',
+  'Wobi',
+  'Bloop',
+  'Fipsy',
+  'Ruru',
+  'Zibbi',
+  'Luppi',
+  'Tuki',
+  'Mipo'
+];
+const pick1 = a => a[Math.floor(Math.random() * a.length)];
 SUI.pet = cfg => {
+  petIconUp();
   const p = petState(),
     mood = petMood(p),
     made = !!p.kind;
-  cfg.g = cfg.g || (p.he ? 'he' : 'she');
+  cfg.g = cfg.g || (made ? (p.he ? 'he' : 'she') : pick1(['he', 'she']));
   cfg.t = String(petLvFit(cfg.t, p));
   PWISH = +cfg.t >= 3;
   if (!made) {
     cfg.kind = cfg.kind || 'kitty';
-    cfg.col = cfg.col || 'coral';
+    cfg.col = cfg.col || pick1(PCOLS)[0];
+    cfg.pn = cfg.pn || pick1(PNAMES);
     const prev = k => {
       const q = Object.assign({}, p, { kind: k, col: cfg.col, days: 7, wear: {} });
       return `<svg viewBox="0 0 120 112" aria-hidden="true">${petArt(q, 'ok', '')}</svg>`;
     };
     return {
-      html: `<div class="peth"><div><h3>Pocket pet</h3><p>Choose a little creature to look after. It hatches on your first visit and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in ${esc(LANG.name)}.</p></div></div>
+      html: `<div class="peth"><div><h3>Pocket pet</h3><p>Choose a little creature to look after. It arrives as a newborn in a little basket and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in ${esc(LANG.name)}.</p></div></div>
   <div class="pmake"><div class="pkinds" role="group" aria-label="Kind of creature" data-k="kind">${PKINDS.map(([k, l, d]) => `<button class="pkind" data-v="${k}" aria-pressed="${cfg.kind === k}" aria-label="${l}: ${d}">${prev(k)}<b>${l}</b><small>${d}</small></button>`).join('')}</div>
   <div class="pform"><h4 id="pcl">Colour</h4><div class="pcols" role="group" aria-labelledby="pcl" data-k="col">${PCOLS.map(([k, h]) => `<button class="pcol" data-v="${k}" aria-pressed="${cfg.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div>
-  <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || '')}" placeholder="Pixel">
+  <label class="pnl" for="pname">Name</label><input id="pname" class="pname" maxlength="16" autocomplete="off" value="${esc(p.name || cfg.pn)}" placeholder="${esc(cfg.pn)}">
   <h4 id="pg">Pronoun</h4><div class="seg pseg2" role="group" aria-labelledby="pg" data-k="g"><button data-v="he" aria-pressed="${cfg.g === 'he'}"><b>he</b></button><button data-v="she" aria-pressed="${cfg.g === 'she'}"><b>she</b></button></div>
   <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
-  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
+  <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar(true)}`,
       upd: cfg => {
-        const nm = ($('#pname') && $('#pname').value.trim()) || 'Pixel';
+        const nm = ($('#pname') && $('#pname').value.trim()) || cfg.pn;
         $('#sgo').textContent = `Meet ${nm}` + (cfg.n ? ` · ${cfg.n} rounds` : '');
+        $('#padopt').textContent = `Just adopt ${nm}`;
         petBarSync(cfg, nm, true);
         document.querySelectorAll('.pkind svg').forEach((s, i) => {
           const q = Object.assign({}, p, { kind: PKINDS[i][0], col: cfg.col, days: 7, wear: {} });
           s.innerHTML = petArt(q, 'ok', '');
         });
+      },
+      // the pet without a visit: it waits in its basket on the Pet page (its first visit day comes with the first visit)
+      bind: () => {
+        $('#padopt').onclick = () => {
+          const q = petMake(cfg);
+          track('pet_adopted', { game: 'pet', item: q.kind, item_type: 'adopt_only' });
+          save();
+          tabs();
+          toast(`Welcome, ${q.name}!`);
+          start();
+        };
       }
     };
   }
   const st = pstage(p.days),
     nx = pnext(p.days),
-    inShell = st[1] === 'hatch';
+    inShell = false;
   const ln = (PACK.pet && PACK.pet.say) || 'Hi!';
   const dress = dressHTML(p, inShell);
   return {
     html: `<div class="peth"><div><h3>Pocket pet</h3><p>${esc(petName())} tells you how ${p.he ? 'he' : 'she'} feels in ${esc(LANG.name)}: hungry, tired, bored, dirty… You pick what to do about it. Its meters drift down slowly between visits.</p></div></div>
- <div class="pset">${roomHTML(dressView(p), mood === 'sulk' ? 'sulk' : st[1] === 'egg' ? 'ok' : 'happy', '', '', true)}
- <div class="pform"><p class="pmsg">${st[1] === 'egg' ? `${esc(petName())} is still an egg. It hatches on your visit today.` : mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
+ <div class="pset">${roomHTML(dressView(p), mood === 'sulk' ? 'sulk' : 'happy', '', '', true)}
+ <div class="pform"><p class="pmsg">${mood === 'sulk' ? `${esc(petName())} is sulking a bit. A visit will cheer ${p.he ? 'him' : 'her'} up.` : `<span lang="${LANG.code}">${esc(ln)}</span> ${esc(petName())} is ${mood === 'happy' ? 'doing great' : 'fine, but could use some care'}.`}<small>${st[2]}${nx ? ` · ${nx[2].toLowerCase()} on day ${nx[0]}` : ' · all grown up'}</small></p>
  ${S.petTest ? '<p class="ptest">Test mode: every item and room colour is free to try. Switch it off in Settings.</p>' : ''}
- <details class="pdress"><summary>Dress up</summary>${st[1] === 'egg' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up once hatched.</p></div>` : dress}</details>
+ <details class="pdress"><summary>Dress up</summary>${st[1] === 'new' ? `<div class="pdin"><p class="muted pdnone">${esc(petName())} can dress up from day 4, as a baby.</p></div>` : dress}</details>
  <details class="pdeco"><summary>Decorate the room</summary>${decoHTML()}</details>
- <details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k, h]) => `<button class="pcol" data-pcol="${k}" aria-pressed="${p.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>
+ ${S.petTest ? `<details class="pchg"><summary>Change colour</summary><div class="pcols" role="group" aria-label="Colour">${PCOLS.map(([k, h]) => `<button class="pcol" data-pcol="${k}" aria-pressed="${p.col === k}" aria-label="${k}" title="${k}" style="--pc:${k === 'cocoa' ? 'hsl(24 38% 52%)' : `hsl(${h} 72% 70%)`}"></button>`).join('')}</div></details>` : '' /* colour is picked once; test mode can change it */}
  <h4 id="pz">How long a visit?</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${PETSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '4 to 10'} rounds"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div>
  <h4 id="plv">How tricky?</h4><div class="seg plvseg" role="group" aria-labelledby="plv" data-k="t">${PLV.map(
    ([L, l, d]) => {
@@ -902,7 +946,7 @@ SUI.pet = cfg => {
        why = !has
          ? 'Coming soon for this language'
          : !open
-           ? `Opens on day ${d}, when ${esc(petName())} is ${d === 3 ? 'a baby' : 'small'}`
+           ? `Opens on day ${d}, when ${esc(petName())} is ${d === 4 ? 'a baby' : 'small'}`
            : nd.length
              ? 'Needs the word packs: ' + esc(packNames(nd))
              : n + ' things to do';
@@ -914,8 +958,8 @@ SUI.pet = cfg => {
    return nd
      ? `<p class="hh plvn">🔒 Higher levels need more word packs: ${esc(packNames(nd))}. Unlock them with your picks.</p>`
      : '';
- })()}<p class="hh plvh">More verbs on each level. Levels 3 and 4 add a fifth meter, <b>Wishes</b>: little requests like a story or a photo.</p>
- <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}</details></div></div>${petGoBar()}`,
+ })()}
+ <details class="mkadv petadv"><summary>Advanced options</summary>${hideCtl('pet')}<div class="pswap"><button type="button" class="pswapb" id="pswap">Swap ${esc(petName())} for a new pet</button></div></details></div></div>${petGoBar()}`,
     upd: cfg => {
       $('#sgo').textContent =
         `Visit ${petName()}` +
@@ -949,23 +993,79 @@ SUI.pet = cfg => {
             document.querySelectorAll('[data-pcol]').forEach(x => x.setAttribute('aria-pressed', x === b));
             save();
             redraw();
+            petIconUp();
           })
       );
       decoBind(redraw);
+      $('#pswap').onclick = petBye;
     }
   };
 };
-function petGo(cfg) {
+// saying goodbye to the pet (Advanced options → Swap): it waves; progress stays; its things go to the new pet or not.
+// A photo of it is kept (S.room.past, shared and synced with the room) for a wall of old pets later.
+function petBye() {
+  const p = petState(),
+    nm = esc(petName()),
+    st = $('#stage');
+  look('pet');
+  stageEl.style.minHeight = '';
+  track('pet_goodbye_opened', { game: 'pet', item: p.kind, score: p.days || 0 });
+  st.innerHTML = `<div class="pbye"><div class="pgv">${petSvg(p, 'happy', 'wave', 'pbyeart')}</div>
+ <h3>Say goodbye to ${nm}?</h3>
+ <p class="pbyesay"><span>Thank you for looking after me!</span> <span>I’m off on an adventure.</span> <span>Good luck with your ${esc(LANG.name)}!</span></p>
+ <p class="pbyenote">Your words, chips, streak and progress stay exactly as they are. Only the pet changes, and Hard and Expert open again as your new pet grows.</p>
+ <div class="pbyech" role="radiogroup" aria-label="${nm}’s things">
+  <label><input type="radio" name="pbyek" value="keep" checked><span><b>Hand down ${nm}’s things</b><small>The new pet gets the clothes and the room as they are.</small></span></label>
+  <label><input type="radio" name="pbyek" value="fresh"><span><b>Start fresh</b><small>A plain room and nothing worn. Everything you bought stays in the wardrobe.</small></span></label>
+ </div>
+ <div class="btns"><button type="button" class="pri" id="pbyego">Say goodbye</button><button type="button" id="pbyeno">Keep ${nm}</button></div></div>`;
+  $('#pbyeno').onclick = () => start();
+  $('#pbyego').onclick = () => {
+    const keep = (document.querySelector('[name=pbyek]:checked') || {}).value !== 'fresh',
+      r = roomS();
+    track('pet_said_goodbye', {
+      game: 'pet',
+      item: p.kind,
+      item_type: keep ? 'hand_down' : 'start_fresh',
+      score: p.days || 0
+    });
+    r.past = (Array.isArray(r.past) ? r.past : [])
+      .concat([{ name: p.name, kind: p.kind, col: p.col, he: p.he ? 1 : 0, days: p.days || 0 }])
+      .slice(-12);
+    if (!keep) r.pick = {};
+    const wear = keep ? Object.assign({}, p.wear) : {};
+    S.pet = null;
+    petState().wear = wear;
+    save();
+    toast(`Goodbye, ${p.name}!`);
+    start();
+  };
+  $('#pbyego').focus({ preventScroll: true });
+}
+// the Pet's header icon is the pet itself: redraw it whenever the pet changes (made, swapped, recoloured, a visit)
+function petIconUp() {
+  const g = document.querySelector('#tabs [data-m="pet"] .gi');
+  if (g) g.innerHTML = gameSVG('pet');
+}
+// the set-up's name, pronoun, kind and colour onto the pet (kind and colour only the first time)
+function petMake(cfg) {
   const p = petState(),
     inp = $('#pname');
   const nm = inp ? inp.value.trim().slice(0, 16) : '';
   if (nm) p.name = nm;
-  else if (!p.name) p.name = 'Pixel';
+  else if (!p.name) p.name = cfg.pn || 'Pixel';
   p.he = cfg.g === 'he' ? 1 : 0;
   if (!p.kind) {
     p.kind = cfg.kind || 'kitty';
     p.col = cfg.col || 'coral';
   }
+  petIconUp();
+  return p;
+}
+function petGo(cfg) {
+  const isNew = !petState().kind,
+    p = petMake(cfg);
+  if (isNew) track('pet_adopted', { game: 'pet', item: p.kind, item_type: 'visit' });
   const before = pstage(p.days)[1],
     t = today();
   if (p.lastDay !== t) {
@@ -1003,7 +1103,7 @@ function petGo(cfg) {
   if (before !== after[1]) return petGrow(before, after, () => petNext());
   petNext();
 }
-// the moment it hatches or grows into its next stage
+// the moment it grows into its next stage
 function petGrow(from, to, then) {
   const p = petState();
   look('pet');
@@ -1011,9 +1111,9 @@ function petGrow(from, to, then) {
   stageEl.style.minHeight = '';
   const q = Object.assign({}, p, { days: PSTAGES.find(x => x[1] === from)[0] });
   st.innerHTML =
-    `<div class="pgrow"><div class="pgv"><svg class="pcrit old ${from === 'egg' ? 'wob' : ''}" viewBox="0 0 120 112" aria-hidden="true">${petArt(q, 'ok', '')}</svg><svg class="pcrit new" viewBox="0 0 120 112" aria-hidden="true">${petArt(p, 'happy', '')}</svg></div>` +
-    `<h3>${from === 'egg' ? `${esc(petName())} hatched!` : `${esc(petName())} grew: ${to[2].toLowerCase()} now`}</h3><p>${from === 'egg' ? 'Say hello. Look after it every day and it grows: baby on day 3, small on day 7, half-grown on day 14 and grown-up on day 30.' : 'Every day you visit counts.'}</p><div class="btns"><button class="pri" id="pgo">Start the visit</button></div></div>`;
-  toast(from === 'egg' ? `${petName()} hatched!` : `${petName()} grew!`);
+    `<div class="pgrow"><div class="pgv"><svg class="pcrit old" viewBox="0 0 120 112" aria-hidden="true">${petArt(q, 'ok', '')}</svg><svg class="pcrit new" viewBox="0 0 120 112" aria-hidden="true">${petArt(p, 'happy', '')}</svg></div>` +
+    `<h3>${esc(petName())} grew: ${to[2].toLowerCase()} now</h3><p>${from === 'new' ? `Out of the basket! ${esc(petName())} can dress up now. Small on day 7, half-grown on day 14 and grown-up on day 30.` : 'Every day you visit counts.'}</p><div class="btns"><button class="pri" id="pgo">Start the visit</button></div></div>`;
+  toast(`${petName()} grew!`);
   $('#pgo').onclick = then;
   $('#pgo').focus({ preventScroll: true });
 }
@@ -1204,10 +1304,10 @@ game('pet', {
   name: 'Pocket pet',
   short: 'Pet',
   // the tile: your own pet, young, with its mood, on the night room's navy (no clothes: they hide the ears at this size).
-  // Drawn at 'small' for now; it follows the real age once the first stage has its new look.
+  // At its real age (a newborn in its basket for the first days).
   art: () => {
     const p = petState();
-    return `<rect width="64" height="64" fill="#2b3f70"/><svg x="2" y="4" width="60" height="60" viewBox="24 24 72 72">${petArt({ ...p, wear: {}, days: 7 }, petMood(p), '')}</svg>`;
+    return `<rect width="64" height="64" fill="#2b3f70"/><svg x="2" y="4" width="60" height="60" viewBox="24 27 72 72">${petArt({ ...p, wear: {} }, petMood(p), '')}</svg>`;
   },
   icon: '<path d="M7.3 8.4C6.5 6.7 6.8 4.9 8.2 4.5c1.3-.3 2.3.8 2.6 1.9M16.7 8.4c.8-1.7.5-3.5-.9-3.9-1.3-.3-2.3.8-2.6 1.9" fill="#fff6fb"/><path d="M12 6.2c-4.6 0-7.6 3.3-7.6 7.3S7.6 20 12 20s7.6-2.5 7.6-6.5-3-7.3-7.6-7.3z" fill="#fff6fb"/><circle cx="9.3" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="14.7" cy="12.7" r="1.35" fill="currentColor" stroke="none"/><circle cx="9.7" cy="12.2" r=".4" fill="#fff" stroke="none"/><circle cx="15.1" cy="12.2" r=".4" fill="#fff" stroke="none"/><ellipse cx="7.6" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><ellipse cx="16.4" cy="15.1" rx="1.2" ry=".75" fill="#ff8fb3" stroke="none"/><path d="M10.9 15.3c.6.6 1.6.6 2.2 0"/>',
   tip: ln => `Look after your pet: tell it what to do, in ${ln}`,

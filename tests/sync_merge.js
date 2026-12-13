@@ -169,9 +169,9 @@ ok('languages on one side only are kept; set-ups never travel', () => {
   const st = run('syncState()');
   assert.ok(st.L.es && st.L.de);
   assert.ok(!('setup' in st.L.es) && !('setup' in st.L.de));
-  assert.ok(st.L.de.cl && st.L.es.cl); // every language travels with a ledger
+  assert.ok(st.L['*'] && st.L['*'].cl && !('chips' in st.L.es)); // the chips travel once, in the shared part
   const m = run('syncMerge')(st, { L: { fr: { b: { y: { b: 3 } }, chips: 15, cl: { b: 15, d: {} } } } });
-  assert.deepEqual(Object.keys(m.L).sort(), ['de', 'es', 'fr']);
+  assert.deepEqual(Object.keys(m.L).sort(), ['*', 'de', 'es', 'fr']);
 });
 
 ok('merging is stable: merging the result again changes nothing', () => {
@@ -216,6 +216,18 @@ ok('last played moves when the progress changes (a room colour too), not for set
   assert.ok(run('S.at') > 0);
   run(`S.at = 0; syTouch();`);
   assert.equal(run('S.at'), 0); // nothing new since the last check
+});
+
+ok('the pet and the chips are shared by every language (13 Dec 2026)', () => {
+  run(
+    `S = fresh(); S.lang = 'es'; S.L = {es: {chips: 30, pet: {name: 'Mochi', kind: 'bunny', t: 1}}, de: {chips: 5}}; unstash('es');`
+  );
+  assert.equal(run('S.pet.name'), 'Mochi');
+  run(`earn(4); stash(); unstash('de');`);
+  assert.equal(run('S.pet.name'), 'Mochi'); // another language: the same pet
+  assert.equal(run('S.chips'), 34); // and the same chips
+  run(`stash();`);
+  assert.ok(!('pet' in run('S.L.de')) && !('chips' in run('S.L.es')));
 });
 
 console.log('sync_merge: ok (' + n + ' checks)');

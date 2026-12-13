@@ -674,8 +674,32 @@ window.SV_STRINGS = {
   '* unlocked': '* upplåst',
   '* · day *': '* · dag *',
   'Kind of creature': 'Sorts varelse',
-  'Choose a little creature to look after. It hatches on your first visit and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in *.':
-    'Välj en liten varelse att ta hand om. Den kläcks vid ditt första besök och växer dag för dag: säg till den vad den ska göra när den säger att den är hungrig, trött eller uttråkad, på *.',
+  'Choose a little creature to look after. It arrives as a newborn in a little basket and grows up day by day: tell it what to do when it says it’s hungry, tired or bored, in *.':
+    'Välj en liten varelse att ta hand om. Den kommer som nyfödd i en liten korg och växer dag för dag: säg till den vad den ska göra när den säger att den är hungrig, trött eller uttråkad, på *.',
+  Newborn: 'Nyfödd',
+  '* can dress up from day 4, as a baby.': '* kan klä ut sig från dag 4, som bebis.',
+  'Out of the basket! * can dress up now. Small on day 7, half-grown on day 14 and grown-up on day 30.':
+    'Ur korgen! * kan klä ut sig nu. Liten på dag 7, halvvuxen på dag 14 och vuxen på dag 30.',
+  'Swap * for a new pet': 'Byt ut * mot ett nytt husdjur',
+  'Say goodbye to *?': 'Säga hej då till *?',
+  'Thank you for looking after me!': 'Tack för att du tog hand om mig!',
+  'I’m off on an adventure.': 'Nu ger jag mig ut på äventyr.',
+  'Good luck with your *!': 'Lycka till med din *!',
+  'Your words, chips, streak and progress stay exactly as they are. Only the pet changes, and Hard and Expert open again as your new pet grows.':
+    'Dina ord, marker, din svit och dina framsteg är precis som förut. Bara husdjuret byts, och Svår och Expert öppnas igen när ditt nya husdjur växer.',
+  '*’s things': '*s saker',
+  'Hand down *’s things': 'Ge *s saker vidare',
+  'The new pet gets the clothes and the room as they are.':
+    'Det nya husdjuret får kläderna och rummet som de är.',
+  'Start fresh': 'Börja om',
+  'A plain room and nothing worn. Everything you bought stays in the wardrobe.':
+    'Ett enkelt rum och inga kläder på. Allt du har köpt finns kvar i garderoben.',
+  'Say goodbye': 'Säg hej då',
+  'Keep *': 'Behåll *',
+  'Goodbye, *!': 'Hej då, *!',
+  'Just adopt': 'Adoptera bara',
+  'Just adopt *': 'Adoptera bara *',
+  'Welcome, *!': 'Välkommen, *!',
   Colour: 'Färg',
   Name: 'Namn',
   Pronoun: 'Pronomen',
@@ -821,7 +845,7 @@ window.SV_STRINGS = {
   '* cards, about * minutes': '* kort, ungefär * minuter',
   '# rounds with *, about * minutes': '# rundor med *, ungefär * minuter',
   '4 to 10 rounds with *, # to # minutes': '4 till 10 rundor med *, # till # minuter',
-  '* hatches on this first visit.': '* kläcks vid det här första besöket.',
+  '* arrives in its basket on this first visit.': '* kommer i sin korg vid det här första besöket.',
   '*: # verbs to understand.': '*: # verb att förstå.',
   '*: # verb to understand.': '*: # verb att förstå.',
   '7 to 20 cards, 2 to 7 minutes': '7 till 20 kort, 2 till 7 minuter',
@@ -1108,8 +1132,8 @@ window.SV_STRINGS = {
   One: 'Ett',
   Many: 'Flera',
   Language: 'Språk',
-  'Each language keeps its own progress. Chips and your streak are shared.':
-    'Varje språk har sina egna framsteg. Marker och din svit är gemensamma.',
+  'Each language keeps its own progress and streak. Chips and your pet are shared.':
+    'Varje språk har sina egna framsteg och sin egen svit. Marker och ditt husdjur är gemensamma.',
   Advanced: 'Avancerat',
   'Load language file…': 'Ladda in språkfil…',
   'Download this language file': 'Ladda ner den här språkfilen',

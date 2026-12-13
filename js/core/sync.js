@@ -2,7 +2,8 @@
 //
 // How it works (Dec 2026). The server is the sprakvind-sync repo: one blob per code with a version number. It knows
 // nothing about the game, so all the rules live here.
-// - Only the per-language parts (S.L) travel, without their set-ups. Settings, the active language, loaded language
+// - Only the per-language parts (S.L) travel, without their set-ups. S.L['*'] holds what every language shares (chips,
+//   the pet, its room and wardrobe; core/state.js PSH) and merges with the same rules. Settings, the active language, loaded language
 //   files and everything else outside S.L stay on each device.
 // - One call does both directions (POST <syncUrl>/v1/links/<code>/sync): the version this device last saw, plus its
 //   state if it changed since the last send. If another device saved in between, the server answers with its copy
@@ -246,7 +247,7 @@ function syncState() {
   const L = {};
   for (const [k, o] of Object.entries(S.L || {})) {
     if (!syObj(o)) continue;
-    chipLedger(o);
+    if (!isLangKey(k) || o.chips !== undefined) chipLedger(o); // the shared part ('*') holds the chips
     const c = {};
     for (const [x, v] of Object.entries(o)) if (!SY_KEEP.includes(x) && v !== undefined) c[x] = v;
     L[k] = c;

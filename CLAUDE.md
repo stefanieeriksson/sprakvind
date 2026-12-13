@@ -115,8 +115,14 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   choice (Smart mix, Surprise, packs, One/Many) is shared by the Study Hall, the
   Casino and Run (`shareT` in js/core/sets.js); set sizes stay per game. Read
   aloud defaults to Word (`palReadAloud`).
-- Per language (PERL in core/state.js, Dec 2026): word progress, set-ups, bests, Market promotions AND the chips, Casino day,
-  charity, the pet (room, wardrobe) and the streak. Old saves were moved over once (the active language kept them; S.plv).
+- Per language (PERL in core/state.js, Dec 2026): word progress, set-ups, bests, Market promotions, Casino day, charity and
+  the streak. Shared by every language (13 Dec 2026, her choice): ONE pet with its room and wardrobe, and ONE chip pot
+  (PSH, kept in S.L['*'] so sync carries them).
+- Pocket pet (Dec 2026): stages Newborn (in a basket, visit days 1–3), Baby from day 4, Small 7, Half-grown 14, Grown-up
+  30. The colour is picked once (Change colour only in test mode); a new pet starts with a random colour, name (PNAMES)
+  and pronoun. Advanced options → "Swap <name> for a new pet": a goodbye screen (it waves), progress stays, its things
+  are handed down or not; old pets are kept in S.room.past for a photo wall (not built yet). The Pet's header icon is
+  your own pet at its real age (no clothes).
 - Language pack progression (core/progression.js, rules in its header; Dec 2026): a language starts with 11 starter
   packs; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
   Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
