@@ -65,8 +65,17 @@ function shopGroups(sh, out) {
 // the choice that decides the words: the set-up screen while it is open, else the round being played (or just ended), else the last one started
 const liveCfg = m =>
   setCfg && setCfg.m === m && !inProg && stageEl && stageEl.querySelector('.setup') ? setCfg.cfg : null;
+// All · In play: Market, Pet and Witness open on "In play" (the packs they use; her call, 13 Dec 2026), the others on
+// "All". A choice made on one screen is kept for that screen (S.miniPlayM by activity).
+const MINI_PLAY = ['mkt', 'pet', 'wit'];
+const miniPlayOf = () =>
+  (S.miniPlayM && S.miniPlayM[mode]) || (MINI_PLAY.includes(mode) ? 'play' : S.miniPlay || 'all');
 function inPlay() {
   if (mode === 'col') return 'off';
+  if (mode === 'trn') {
+    const pk = sntPicked(); // Trains uses the Library pick, or every unlocked pack without one
+    return pk.length ? new Set(pk) : null;
+  }
   const out = new Set();
   if (['cards', 'bet', 'run'].includes(mode)) {
     if (curShift && curShift.m === mode) return curShift.g;
@@ -118,7 +127,7 @@ const miniKey = ip =>
   '|' +
   (mode === 'mkt' ? hideOf('mkt', 'more') : '') +
   '|' +
-  (S.miniPlay || 'all') +
+  miniPlayOf() +
   '|' +
   (ip === 'off' ? 'off' : ip ? [...ip].sort().join(',') : 'all') +
   '|' +
@@ -137,7 +146,7 @@ function paintMini() {
     pids = pk ? tIds(pickCfg.cfg.t) : gp ? tIds(sharedT()) : [];
   {
     const ip = inPlay(),
-      on = (S.miniPlay || 'all') === 'play';
+      on = miniPlayOf() === 'play';
     miniSig = miniKey(ip);
     document.querySelectorAll('.mplay button').forEach(b => {
       b.setAttribute('aria-pressed', (b.dataset.mp === 'play') === on);
@@ -175,7 +184,7 @@ function paintMini() {
       : 'Pick what to play: click a pack.'
     : gp
       ? ['mkt', 'pet', 'wit'].includes(mode)
-        ? 'Your pick for the Study Hall, the Casino and the Arcade. This activity uses its own words.'
+        ? 'The packs this activity uses. Your pick is for the Study Hall, the Casino and the Arcade.'
         : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.'
       : cr
         ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'

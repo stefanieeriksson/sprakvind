@@ -317,6 +317,7 @@ document.querySelector('.mplay').addEventListener('click', e => {
   const b = e.target.closest('[data-mp]');
   if (!b || b.disabled) return;
   S.miniPlay = b.dataset.mp;
+  S.miniPlayM = Object.assign({}, S.miniPlayM, { [mode]: b.dataset.mp }); // remembered per activity (ui/sidebar.js)
   save();
   paintMini();
 });

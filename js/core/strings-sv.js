@@ -1851,6 +1851,8 @@ window.SV_STRINGS = {
   'Switch off the games you never play and their icons leave the top bar. Nothing is lost: switch them back on any time.':
     'Stäng av spelen du aldrig spelar så försvinner deras ikoner från raden högst upp. Inget går förlorat: slå på dem igen när du vill.',
   'Keep at least one game in the header': 'Behåll minst ett spel i menyraden',
+  'The packs this activity uses. Your pick is for the Study Hall, the Casino and the Arcade.':
+    'Paketen som den här aktiviteten använder. Ditt val gäller Läsesalen, Kasinot och Arkaden.',
   'Imported # palettes': 'Importerade # paletter',
   // Sync across devices (core/sync.js)
   'Sync across devices': 'Synka mellan enheter',
