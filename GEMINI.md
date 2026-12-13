@@ -4,7 +4,7 @@ Språkvind is a web game for learning vocabulary in Spanish, German, French, Swe
 Swedish speakers). The owner (Stefanie) uses you for **language content** only. Claude does the app code in
 another chat. Keep to your lane, and keep PRs small.
 
-**Ready-made tasks** (Trains questions, Market orders, Order levels): `docs/gemini-tasks.md`. When a prompt names a recipe there,
+**Ready-made tasks** (Trains questions, Market orders, Order levels, Delivery, New pack from `docs/pack-backlog.md`): `docs/gemini-tasks.md`. When a prompt names a recipe there,
 follow it with the inputs given.
 
 ## Your lane (a GitHub check enforces it)
