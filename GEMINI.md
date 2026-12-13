@@ -31,17 +31,17 @@ another chat. Keep to your lane, and keep PRs small.
 - **Who plays:** beginners to intermediate learners. Choose everyday words that a learner actually meets, not rare
   or technical ones.
 - **Packs are themes:** a new word must clearly belong to its pack's theme and must not overlap with another pack.
-- **Pictures depend on the word type** (the pack's `t`): things you can see (nouns) get an emoji in `e` and show as
-  a picture; verbs, adjectives, adverbs and abstract words often can't be pictured, and that's fine. Don't force an
+- **Pictures depend on the word type** (the pack's `t`): things you can see (nouns) get an emoji in `e` (you only pick
+  the emoji; drawings are app work); verbs, adjectives, adverbs and abstract words often can't be pictured, and that's fine. Don't force an
   emoji that doesn't fit.
 - **Example sentences (`x`) are reused**: Trains builds its sentence puzzles and questions from them. Keep them short
   and natural, but they don't have to be boring: a bit of fun or a small surprise is welcome ("The cat is reading
   the newspaper.").
 - **Shop packs feed the Market.** A pack whose id is a shop's id (`cafe`, `fruta`, `ropa`, `ani`, `wild`, `casa`,
   `ciudad`) or is listed in a shop's `groups` in `language.json` (`toys` and `sport` for the toys & sports shop) is a
-  shop pack. Its words with `"sell": 1` are items on that shop's shelf. A new sellable word must be something you can
-  buy and that can be drawn, and it needs app work: a drawing and the order tables. Put it on the "Needs app work"
-  list. Furniture, office supplies, the chemist's, the fix-it service and the restaurant list their items in
+  shop pack. Its words with `"sell": 1` are items on that shop's shelf. **Don't add `"sell": 1` unless the task asks for
+  shop items.** A sellable word must be something you can buy and that can be drawn, and it needs app work: a
+  drawing and the order tables. Put it on the "Needs app work" list. Furniture, office supplies, the chemist's, the fix-it service and the restaurant list their items in
   `language.json` instead (`shelf`, `fix`, `resto`; see `docs/shops-schema.md`).
 - **The task's purpose comes first:** when Stefanie says why she wants the words (for example "new Fruit & veg shop
   items"), choose for that purpose.
