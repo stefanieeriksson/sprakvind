@@ -1059,3 +1059,100 @@
   font-size: 15px;
   padding: 6px 0;
 }
+/* Advanced options: one row per setting, the label on the left and its buttons on the right (Dec 2026) */
+.petadv .hctl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 10px 16px;
+}
+.petadv .hctl .hh {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .petadv .hctl {
+    grid-template-columns: minmax(0, 1fr); /* phones: each label above its buttons */
+    gap: 6px;
+  }
+  .petadv .hctl .hseg {
+    margin-bottom: 6px;
+  }
+}
+.pswap {
+  margin: 14px 0 4px;
+}
+.pswapb {
+  font-weight: 700;
+}
+/* saying goodbye: the pet waves; the note and the choice of what happens to its things */
+.pbye {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 0 4px;
+}
+.pbye .pgv .pcrit {
+  position: static;
+}
+.pbye h3 {
+  margin: 6px 0 8px;
+}
+.pbyesay {
+  margin: 0 0 12px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--p-pt-pal, #fff4d6);
+  color: var(--p-pt-pk, #1f2433);
+  font-weight: 700;
+}
+.pbyenote {
+  margin: 0 0 14px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.pbyech {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 16px;
+  text-align: left;
+}
+.pbyech label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--p-pt-pb, #fff);
+  color: var(--p-pt-pk, #1f2433);
+  cursor: pointer;
+}
+.pbyech input {
+  margin-top: 3px;
+  accent-color: var(--p-pt-pad, #b8871f);
+}
+.pbyech small {
+  display: block;
+  color: var(--p-pt-pkm, #4f566e);
+}
+.pwave {
+  animation: pwave 0.9s ease-in-out infinite alternate;
+}
+@keyframes pwave {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwave {
+    animation: none;
+  }
+}

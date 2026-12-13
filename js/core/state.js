@@ -7,7 +7,7 @@ const DAY = 864e5,
 const fresh = () => ({
   b: {}, // word boxes by card id: {b: box 1–5 (Leitner), d: when it is due again}
   stats: {}, // per-game stats
-  chips: 10, // the chip balance (per language, see PERL)
+  chips: 10, // the chip balance (shared by every language since 13 Dec 2026: PSH)
   streak: 0, // days in a row played
   last: '', // the last day played (today() format)
   inv: {}, // old boost inventory: no longer read (boosts were removed)
@@ -24,8 +24,8 @@ const fresh = () => ({
   plv: 1 // chips, charity, pet and streak are per language (saves without it are moved over once, in load())
 });
 // per language: word boxes, stats, set-up choices, best runs and high scores, family bonuses. Everything else is shared.
-// Since Dec 2026 also the chips, today's Casino (cap, charity pick), the charity history, the pet with its room and
-// wardrobe, and the streak: each language has its own (a friend plays German, her son English on the same device).
+// Since Dec 2026 also today's Casino (cap, charity pick), the charity history and the streak. The chips and the pet with
+// its room and wardrobe were per language for a few days; since 13 Dec 2026 they are shared again (PSH below).
 // pg: which word packs are unlocked (core/progression.js). ld: the daily Letter drop points (games/letterdrop.js).
 // gl: the HP gull (games/gull.js): last visit, stolen words, words won back.
 // mv: which word moves between packs this language's progress has had (core/moves.js).
@@ -56,16 +56,27 @@ const PERL = [
 ];
 // the per-language keys that are not objects, with what a language starts with
 const PERLDEF = { chips: 10, streak: 0, last: '', pet: null, cas: null, cl: null, at: 0 };
+// Shared by every language since 13 Dec 2026 (her choice): one pet with its room and wardrobe, and one chip pot. They
+// live in S.L['*'] (PSHK), so sync carries and merges them like a language's parts (same rules, the ledger for chips).
+// A save from before: the first unstash takes the active language's pet and chips (the others' copies are dropped).
+const PSHK = '*',
+  PSH = ['chips', 'cl', 'pet', 'room', 'wardrobe'];
+const isLangKey = k => k !== PSHK;
 function stash() {
   S.L = S.L && typeof S.L === 'object' ? S.L : {};
-  const o = {};
-  for (const k of PERL) if (S[k] !== undefined) o[k] = S[k];
+  const o = {},
+    sh = {},
+    old = S.L[PSHK] || {};
+  for (const k of PERL) if (S[k] !== undefined) (PSH.includes(k) ? sh : o)[k] = S[k];
+  sh.at = Math.max(+old.at || 0, +S.at || 0);
   S.L[S.lang || LANG0()] = o;
+  S.L[PSHK] = sh;
 }
 function unstash(k) {
-  const o = (S.L || {})[k] || {};
+  const o = (S.L || {})[k] || {},
+    sh = (S.L || {})[PSHK];
   for (const k2 of PERL) {
-    const v = o[k2];
+    const v = sh && PSH.includes(k2) ? sh[k2] : o[k2];
     if (k2 in PERLDEF) S[k2] = v !== undefined && v !== null ? v : PERLDEF[k2];
     else S[k2] = v && typeof v === 'object' ? v : {};
   }

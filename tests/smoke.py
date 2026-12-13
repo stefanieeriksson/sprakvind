@@ -223,8 +223,9 @@ def lang_suite(r, code, quick):
         if r.ev(f"!!document.querySelector('#stage {sel}')"):
             pg.click(f'#stage {sel}'); pg.wait_for_timeout(80)
     # Pet: buy a piece of clothing in Dress up (the kiosk is gone)
-    if r.ev("hasPet() && petState().kind && pstage(petState().days)[1] !== 'egg'"):
-        r.ev("S.chips=Math.max(S.chips,500);S.petTest=false;paint()")
+    if r.ev("hasPet() && !!petState().kind"):
+        # a newborn (days 1-3, in its basket) can't dress up yet: make it a week old
+        r.ev("petState().days=Math.max(petState().days||0,7);S.chips=Math.max(S.chips,500);S.petTest=false;paint()")
         r.tab('pet')
         before = r.ev('S.chips')
         k = r.ev("(()=>{const b=document.querySelector('#stage .pdsw .lk');if(!b)return '';const k=b.dataset.pi;b.click();return k})()")
@@ -412,14 +413,14 @@ def pet_levels(r, code, full):
     sizes = r.ev('[1,2,3,4].map(L=>petPool(L).length)')
     if full:
         r.check(sizes == [9, 18, 27, 40], f'{code}: pet verbs per level should be 9/18/27/40, got {sizes}')
-    for days, want in ((0, [1, 2]), (3, [1, 2, 3]), (7, [1, 2, 3, 4])):
+    for days, want in ((0, [1, 2]), (4, [1, 2, 3]), (7, [1, 2, 3, 4])):
         r.ev(f'S.pet.days={days};save()'); r.tab('cards'); r.tab('pet')
         got = r.ev("[...document.querySelectorAll('#stage .plvseg button')].filter(b=>!b.disabled).map(b=>+b.dataset.v)")
         exp = want if full else [1]
         r.check(got == exp, f'{code}: pet levels open on day {days} should be {exp}, got {got}')
         locked = r.ev("[...document.querySelectorAll('#stage .plvseg button:disabled')].map(b=>b.textContent)")
         if full and days == 0:
-            r.check(all('day 3' in t or 'day 7' in t for t in locked) and len(locked) == 2, f'{code}: locked pet levels should say which day: {locked}')
+            r.check(all('day 4' in t or 'day 7' in t for t in locked) and len(locked) == 2, f'{code}: locked pet levels should say which day: {locked}')
         if not full:
             r.check(all('coming soon' in t.lower() for t in locked), f'{code}: missing pet levels should say coming soon: {locked}')
     if full:
