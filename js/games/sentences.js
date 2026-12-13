@@ -25,6 +25,41 @@ const SNTMODE = [
   ['q', 'Question']
 ];
 const sntHasQ = () => C.some(c => c.q);
+// Other right word orders (Dec 2026): the word's "xa" (the same words in another order, e.g. a time phrase moved:
+// "Vi äter glass på sommaren." for "På sommaren äter vi glass."), and two words joined by "and" at the end swapped
+// ("små och gröna" / "gröna och små"). Compared without capitals, as tiles.
+const SNTAND = {
+  es: ['y', 'e', 'o'],
+  de: ['und', 'oder'],
+  sv: ['och', 'eller'],
+  fr: ['et', 'ou'],
+  en: ['and', 'or']
+};
+function sntTiles(t) {
+  const raw = sntToks(t);
+  if (!raw.length) return [];
+  raw[0] = raw[0].replace(/^[¿¡]+/, '');
+  raw[raw.length - 1] = raw[raw.length - 1].replace(/[.!?。！？…]+$/, '');
+  return raw;
+}
+function sntOrders(c, toks) {
+  const low = a => a.map(t => t.toLocaleLowerCase(LANG.code)).join('\u0001'),
+    out = new Set([low(toks)]);
+  for (const a of c.xa || []) out.add(low(sntTiles(a)));
+  const n = toks.length,
+    plain = t => /^[\p{L}\p{N}’'-]+$/u.test(t);
+  if (
+    n >= 3 &&
+    (SNTAND[LANG.code] || []).includes(toks[n - 2].toLocaleLowerCase(LANG.code)) &&
+    plain(toks[n - 3]) &&
+    plain(toks[n - 1])
+  ) {
+    const s = toks.slice();
+    [s[n - 3], s[n - 1]] = [s[n - 1], s[n - 3]];
+    out.add(low(s));
+  }
+  return out;
+}
 const SNTSIZES = [
   [4, 'Quick'],
   [7, 'Small'],
@@ -218,7 +253,7 @@ function sntNext() {
   }
   const trOn = hideOf('trn', 'tr') === 'on',
     ask = s.qm ? c.q : c.x; // what's shown and read aloud: the question, or the sentence to rebuild
-  s.cur = { c, toks, all, order, picked: [], lead, end, ask };
+  s.cur = { c, toks, all, order, picked: [], lead, end, ask, ok: sntOrders(c, toks) };
   $('#stage').innerHTML =
     progHTML(
       s,
@@ -271,7 +306,7 @@ function sntDraw() {
       ? cu.picked
           .map(
             (k, j) =>
-              `<button type="button" class="stile${cu.done ? (cu.all[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.all[k], j))}</button>`
+              `<button type="button" class="stile${cu.done ? (cu.right || cu.all[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.all[k], j))}</button>`
           )
           .join('')
       : '') + SNT_ENGINE;
@@ -300,7 +335,8 @@ function sntCheck() {
     cu = s.cur;
   const xtra = cu.all.length > cu.toks.length;
   if (cu.done || (xtra ? !cu.picked.length : cu.picked.length !== cu.toks.length)) return;
-  const ok = cu.picked.map(k => cu.all[k]).join('\u0001') === cu.toks.join('\u0001');
+  const ok = cu.ok.has(cu.picked.map(k => cu.all[k].toLocaleLowerCase(LANG.code)).join('\u0001'));
+  cu.right = ok;
   cu.done = true;
   beep(ok);
   if (!ok) s.miss.push(cu.c);
