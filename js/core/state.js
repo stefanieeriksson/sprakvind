@@ -49,6 +49,7 @@ const PERL = [
   'last',
   'pg',
   'ld',
+  'dlv', // Delivery's perfect shifts per map (games/delivery.js)
   'mv',
   'gl',
   'cl',

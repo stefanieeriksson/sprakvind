@@ -339,6 +339,19 @@ def testmode_suite(r, pg):
         pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
+    # Delivery (Spanish, first draft): a shift of 4, all right; the car drives; the perfect shift is recorded
+    r.ev("inProg=null;S.dlv={};S.setup.dlv={t:'pueblo',n:4}")
+    r.tab('dlv')
+    pg.click('#sgo'); pg.wait_for_timeout(300)
+    for _ in range(4):
+        r.ev("(()=>{const o=dv.cur.o;dvTap(o.r);o.dishes.forEach(d=>{for(let i=0;i<d.q;i++)document.querySelector(`.dvdish[data-w=\"${d.w}\"]`).click()});dvTap(o.h)})()")
+        pg.click('#dvdrive')
+        for _ in range(60):
+            if r.ev("dv.phase==='res'"): break
+            pg.wait_for_timeout(100)
+        pg.click('#dvdrive'); pg.wait_for_timeout(100)
+    r.check(r.ev("!!document.querySelector('.dvend') && S.dlv.done.pueblo && S.dlv.done.pueblo[4]===1"), f'delivery: a perfect shift of 4 was not recorded, got {r.ev("JSON.stringify(S.dlv)")}')
+    r.check(r.ev("!dvOpen('ciudad')"), 'delivery: the second map opened after one shift')
     r.ev("S.petTest=false;tabs();start()")
 
 
