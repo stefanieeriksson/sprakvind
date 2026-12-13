@@ -3,7 +3,7 @@
 New word packs to make, each with a code. A Gemini prompt names a code (recipe "New pack" in `docs/gemini-tasks.md`)
 and Gemini builds the pack from it: **English first** (`languages/en`, the pack for Swedish speakers: meanings in
 Swedish), where Gemini also adds the **5 best extra words** it can think of; then the other languages follow the
-English pack, one language at a time, one PR per language.
+English pack, one language at a time, one PR per language, all six from one prompt.
 
 The words below are in English and are a starting list, not a word-for-word order: drop any that sound unnatural, are
 too rare, or are already in another pack of the language (the lists were checked against the Spanish packs on

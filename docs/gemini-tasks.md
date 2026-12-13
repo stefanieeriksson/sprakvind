@@ -22,7 +22,7 @@ Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 ```
-Do the "New pack" task in docs/gemini-tasks.md. Code: P01. Language: en.
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
 ```
 ```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
@@ -168,9 +168,9 @@ filled-in example each, and anything that needs app work (for example a form the
 **Why:** new word packs from the backlog in `docs/pack-backlog.md` (each has a code, a pack id, a level, a concept and
 a starting list of English words). The same pack exists in every language with the same id.
 
-**Inputs:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and a Language. **English first:**
-start with `en`; the other languages follow only after the English PR is merged. Language `all` = every language that
-doesn't have the pack yet, one at a time, one PR each, English first if it's missing.
+**Input:** only a Code from the backlog (P01…, or X01 for additions to an existing pack). Do **all six languages, one
+after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
+Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
 **Do (English, `en`):**
 - Read `docs/adding-word-packs.md` (the files, every field, the steps) and the code's entry in `docs/pack-backlog.md`.
@@ -182,7 +182,7 @@ doesn't have the pack yet, one at a time, one PR each, English first if it's mis
   its neighbours). Add the id to `"packs"` in `languages/en/language.json`, after the last pack of the same level.
 
 **Do (any other language):**
-- Follow the English pack on `main`: the same id, level and icon, and the same words in the same order, in the
+- Follow the English pack you just made (from your `en` branch, or `main` if it's merged): the same id, level and icon, and the same words in the same order, in the
   language's own natural form. When a word has no good everyday equivalent, use the closest natural word or leave it
   out, and list it in the PR. Don't add words that aren't in the English pack.
 - Japanese: the same style as the other Japanese packs (mostly kana, spaces between words).
