@@ -186,6 +186,299 @@ const DLV_MAPS = [
         [382, 232]
       ].map(([x, y]) => ({ k: 'tree', x, y }))
     ]
+  },
+  {
+    id: 'campo',
+    en: 'The countryside',
+    roads: [
+      {
+        id: 'campo',
+        p: [
+          [20, 90],
+          [120, 90],
+          [200, 120],
+          [300, 120],
+          [380, 90],
+          [460, 90]
+        ],
+        lab: [250, 120, 0]
+      },
+      {
+        id: 'iglesia',
+        p: [
+          [200, 120],
+          [200, 240],
+          [200, 340]
+        ],
+        lab: [200, 300, 90]
+      },
+      {
+        id: 'fuente',
+        p: [
+          [20, 240],
+          [200, 240],
+          [320, 240],
+          [460, 240]
+        ],
+        lab: [100, 240, 0]
+      },
+      {
+        id: 'molino',
+        p: [
+          [380, 90],
+          [350, 165],
+          [320, 240],
+          [320, 340]
+        ],
+        lab: [320, 300, 90]
+      }
+    ],
+    places: [
+      { id: 'base', k: 'base', st: 'fuente', x: 40, y: 192, w: 54, h: 34 },
+      { id: 'hosp', k: 'hosp', st: 'fuente', x: 128, y: 252, w: 58, h: 46 },
+      { id: 'r-it', k: 'r', cu: 'it', st: 'campo', x: 30, y: 104, w: 58, h: 42 },
+      { id: 'r-cn', k: 'r', cu: 'cn', st: 'campo', x: 312, y: 30, w: 58, h: 42 },
+      { id: 'r-mx', k: 'r', cu: 'mx', st: 'campo', x: 400, y: 104, w: 58, h: 42 },
+      { id: 'r-es', k: 'r', cu: 'es', st: 'fuente', x: 340, y: 252, w: 58, h: 42 },
+      { id: 's-fruta', k: 's', shop: 'fruta', st: 'campo', x: 202, y: 60, w: 54, h: 40 },
+      { id: 's-ropa', k: 's', shop: 'ropa', st: 'iglesia', x: 214, y: 176, w: 58, h: 40 },
+      { id: 's-farmacia', k: 's', shop: 'farmacia', st: 'fuente', x: 382, y: 186, w: 58, h: 40 },
+      { id: 'h-campo-1', k: 'h', st: 'campo', n: 1, x: 24, y: 48, w: 34, h: 28 },
+      { id: 'h-campo-3', k: 'h', st: 'campo', n: 3, x: 74, y: 48, w: 34, h: 28 },
+      { id: 'h-campo-9', k: 'h', st: 'campo', n: 9, x: 262, y: 78, w: 34, h: 28 },
+      { id: 'h-campo-10', k: 'h', st: 'campo', n: 10, x: 214, y: 134, w: 34, h: 28 },
+      { id: 'h-campo-12', k: 'h', st: 'campo', n: 12, x: 262, y: 134, w: 34, h: 28 },
+      { id: 'h-campo-15', k: 'h', st: 'campo', n: 15, x: 392, y: 48, w: 34, h: 28 },
+      { id: 'h-campo-17', k: 'h', st: 'campo', n: 17, x: 436, y: 48, w: 34, h: 28 },
+      { id: 'h-iglesia-5', k: 'h', st: 'iglesia', n: 5, x: 154, y: 150, w: 34, h: 28 },
+      { id: 'h-iglesia-7', k: 'h', st: 'iglesia', n: 7, x: 154, y: 196, w: 34, h: 28 },
+      { id: 'h-fuente-2', k: 'h', st: 'fuente', n: 2, x: 74, y: 254, w: 34, h: 28 },
+      { id: 'h-fuente-4', k: 'h', st: 'fuente', n: 4, x: 214, y: 254, w: 34, h: 28 },
+      { id: 'h-fuente-6', k: 'h', st: 'fuente', n: 6, x: 262, y: 254, w: 34, h: 28 },
+      { id: 'h-fuente-8', k: 'h', st: 'fuente', n: 8, x: 412, y: 254, w: 34, h: 28 }
+    ],
+    deco: [
+      { k: 'field', x: 20, y: 152, w: 104, h: 34 },
+      { k: 'field', x: 20, y: 306, w: 168, h: 46 },
+      { k: 'field', x: 336, y: 304, w: 136, h: 48 },
+      { k: 'pond', x: 236, y: 300, w: 60, h: 34 },
+      ...[
+        [120, 52],
+        [176, 60],
+        [300, 200],
+        [456, 140],
+        [150, 322],
+        [222, 336],
+        [362, 140]
+      ].map(([x, y]) => ({ k: 'tree', x, y }))
+    ]
+  },
+  {
+    id: 'casco',
+    en: 'The old town',
+    roads: [
+      {
+        id: 'castillo',
+        p: [
+          [20, 130],
+          [60, 130],
+          [180, 130]
+        ],
+        lab: [110, 130, 0]
+      },
+      {
+        id: 'rosas',
+        p: [
+          [300, 130],
+          [460, 130]
+        ],
+        lab: [400, 130, 0]
+      },
+      {
+        id: 'torre',
+        p: [
+          [240, 20],
+          [240, 130]
+        ],
+        lab: [240, 52, 90]
+      },
+      {
+        id: 'cate',
+        p: [
+          [180, 130],
+          [240, 130],
+          [300, 130],
+          [300, 230],
+          [240, 230],
+          [180, 230],
+          [180, 130]
+        ],
+        lab: [300, 180, 90]
+      },
+      {
+        id: 'olivo',
+        p: [
+          [240, 230],
+          [240, 300],
+          [240, 340]
+        ],
+        lab: [240, 268, 90]
+      },
+      {
+        id: 'muralla',
+        p: [
+          [60, 130],
+          [60, 300],
+          [240, 300]
+        ],
+        lab: [60, 236, 90]
+      },
+      {
+        id: 'jardin',
+        p: [
+          [240, 300],
+          [460, 300]
+        ],
+        lab: [410, 300, 0]
+      }
+    ],
+    places: [
+      { id: 'base', k: 'base', st: 'muralla', x: 80, y: 200, w: 54, h: 34 },
+      { id: 'hosp', k: 'hosp', st: 'muralla', x: 76, y: 144, w: 62, h: 46 },
+      { id: 'r-it', k: 'r', cu: 'it', st: 'castillo', x: 166, y: 72, w: 56, h: 42 },
+      { id: 'r-mx', k: 'r', cu: 'mx', st: 'rosas', x: 316, y: 142, w: 58, h: 42 },
+      { id: 'r-es', k: 'r', cu: 'es', st: 'cate', x: 316, y: 194, w: 56, h: 40 },
+      { id: 'r-cn', k: 'r', cu: 'cn', st: 'muralla', x: 168, y: 312, w: 54, h: 40 },
+      { id: 's-ciudad', k: 's', shop: 'ciudad', st: 'torre', x: 256, y: 72, w: 58, h: 40 },
+      { id: 's-toys', k: 's', shop: 'toys', st: 'jardin', x: 360, y: 312, w: 58, h: 40 },
+      { id: 's-farmacia', k: 's', shop: 'farmacia', st: 'muralla', x: 96, y: 250, w: 58, h: 36 },
+      { id: 'h-castillo-3', k: 'h', st: 'castillo', n: 3, x: 24, y: 88, w: 34, h: 28 },
+      { id: 'h-castillo-7', k: 'h', st: 'castillo', n: 7, x: 74, y: 88, w: 34, h: 28 },
+      { id: 'h-castillo-9', k: 'h', st: 'castillo', n: 9, x: 122, y: 88, w: 34, h: 28 },
+      { id: 'h-rosas-1', k: 'h', st: 'rosas', n: 1, x: 330, y: 88, w: 34, h: 28 },
+      { id: 'h-rosas-3', k: 'h', st: 'rosas', n: 3, x: 380, y: 88, w: 34, h: 28 },
+      { id: 'h-rosas-5', k: 'h', st: 'rosas', n: 5, x: 430, y: 88, w: 34, h: 28 },
+      { id: 'h-rosas-2', k: 'h', st: 'rosas', n: 2, x: 390, y: 144, w: 34, h: 28 },
+      { id: 'h-rosas-4', k: 'h', st: 'rosas', n: 4, x: 436, y: 144, w: 34, h: 28 },
+      { id: 'h-jardin-1', k: 'h', st: 'jardin', n: 1, x: 256, y: 256, w: 34, h: 28 },
+      { id: 'h-jardin-3', k: 'h', st: 'jardin', n: 3, x: 306, y: 256, w: 34, h: 28 },
+      { id: 'h-jardin-2', k: 'h', st: 'jardin', n: 2, x: 262, y: 312, w: 34, h: 28 },
+      { id: 'h-jardin-4', k: 'h', st: 'jardin', n: 4, x: 310, y: 312, w: 34, h: 28 },
+      { id: 'h-jardin-6', k: 'h', st: 'jardin', n: 6, x: 428, y: 312, w: 34, h: 28 },
+      { id: 'h-muralla-2', k: 'h', st: 'muralla', n: 12, x: 76, y: 312, w: 34, h: 28 },
+      { id: 'h-muralla-4', k: 'h', st: 'muralla', n: 14, x: 124, y: 312, w: 34, h: 28 }
+    ],
+    deco: [
+      { k: 'square', x: 194, y: 144, w: 92, h: 72 },
+      { k: 'park', x: 392, y: 186, w: 76, h: 96 },
+      ...[
+        [40, 180],
+        [30, 270],
+        [150, 196],
+        [352, 268],
+        [412, 214],
+        [446, 250]
+      ].map(([x, y]) => ({ k: 'tree', x, y }))
+    ]
+  },
+  {
+    id: 'lago',
+    en: 'By the lake',
+    roads: [
+      {
+        id: 'lago',
+        p: [
+          [120, 90],
+          [240, 90],
+          [360, 90],
+          [360, 170],
+          [360, 250],
+          [240, 250],
+          [120, 250],
+          [120, 170],
+          [120, 90]
+        ],
+        lab: [300, 90, 0]
+      },
+      {
+        id: 'norte',
+        p: [
+          [240, 20],
+          [240, 90]
+        ],
+        lab: [240, 50, 90]
+      },
+      {
+        id: 'oeste',
+        p: [
+          [20, 170],
+          [120, 170]
+        ],
+        lab: [66, 170, 0]
+      },
+      {
+        id: 'este',
+        p: [
+          [360, 170],
+          [460, 170]
+        ],
+        lab: [414, 170, 0]
+      },
+      {
+        id: 'sur',
+        p: [
+          [240, 250],
+          [240, 305]
+        ],
+        lab: [240, 278, 90]
+      },
+      {
+        id: 'pinos',
+        p: [
+          [20, 305],
+          [240, 305],
+          [460, 305]
+        ],
+        lab: [150, 305, 0]
+      }
+    ],
+    places: [
+      { id: 'base', k: 'base', st: 'pinos', x: 30, y: 258, w: 54, h: 32 },
+      { id: 'hosp', k: 'hosp', st: 'oeste', x: 24, y: 184, w: 62, h: 44 },
+      { id: 'r-us', k: 'r', cu: 'us', st: 'lago', x: 150, y: 34, w: 58, h: 42 },
+      { id: 'r-it', k: 'r', cu: 'it', st: 'este', x: 376, y: 116, w: 58, h: 42 },
+      { id: 'r-es', k: 'r', cu: 'es', st: 'lago', x: 284, y: 105, w: 56, h: 34 },
+      { id: 'r-cn', k: 'r', cu: 'cn', st: 'pinos', x: 380, y: 318, w: 58, h: 40 },
+      { id: 's-fruta', k: 's', shop: 'fruta', st: 'norte', x: 256, y: 36, w: 58, h: 42 },
+      { id: 's-ropa', k: 's', shop: 'ropa', st: 'pinos', x: 40, y: 318, w: 58, h: 40 },
+      { id: 's-toys', k: 's', shop: 'toys', st: 'pinos', x: 262, y: 318, w: 58, h: 40 },
+      { id: 'h-lago-1', k: 'h', st: 'lago', n: 1, x: 40, y: 48, w: 34, h: 28 },
+      { id: 'h-lago-3', k: 'h', st: 'lago', n: 3, x: 86, y: 48, w: 34, h: 28 },
+      { id: 'h-lago-5', k: 'h', st: 'lago', n: 5, x: 330, y: 48, w: 34, h: 28 },
+      { id: 'h-lago-7', k: 'h', st: 'lago', n: 7, x: 380, y: 48, w: 34, h: 28 },
+      { id: 'h-oeste-1', k: 'h', st: 'oeste', n: 11, x: 24, y: 124, w: 34, h: 28 },
+      { id: 'h-oeste-3', k: 'h', st: 'oeste', n: 13, x: 72, y: 124, w: 34, h: 28 },
+      { id: 'h-este-2', k: 'h', st: 'este', n: 2, x: 380, y: 184, w: 34, h: 28 },
+      { id: 'h-este-4', k: 'h', st: 'este', n: 4, x: 426, y: 184, w: 34, h: 28 },
+      { id: 'h-sur-1', k: 'h', st: 'sur', n: 21, x: 190, y: 264, w: 34, h: 28 },
+      { id: 'h-sur-3', k: 'h', st: 'sur', n: 23, x: 256, y: 262, w: 34, h: 28 },
+      { id: 'h-pinos-2', k: 'h', st: 'pinos', n: 2, x: 110, y: 320, w: 34, h: 28 },
+      { id: 'h-pinos-4', k: 'h', st: 'pinos', n: 4, x: 156, y: 320, w: 34, h: 28 },
+      { id: 'h-pinos-6', k: 'h', st: 'pinos', n: 6, x: 334, y: 320, w: 34, h: 28 },
+      { id: 'h-lago-12', k: 'h', st: 'lago', n: 12, x: 140, y: 262, w: 34, h: 28 }
+    ],
+    deco: [
+      { k: 'pond', x: 170, y: 125, w: 140, h: 90 },
+      ...[
+        [150, 112],
+        [150, 226],
+        [334, 226],
+        [440, 120],
+        [96, 282],
+        [306, 288],
+        [456, 276]
+      ].map(([x, y]) => ({ k: 'tree', x, y }))
+    ]
   }
 ];
 

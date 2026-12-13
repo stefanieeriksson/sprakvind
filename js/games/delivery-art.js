@@ -196,7 +196,27 @@ function dvMapSVG(map, look, mini) {
   let s = `<rect width="480" height="360" fill="${L.ground}"/>`;
   for (const d of map.deco) {
     if (d.k === 'park') s += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="10" ${L.park}/>`;
-    else if (d.k === 'pond')
+    else if (d.k === 'field') {
+      // a field: a flat colour with rows
+      const [f, l] =
+        look === 'nav'
+          ? ['#2a3a2c', '#35503a']
+          : look === 'paper'
+            ? ['#ece0b4', '#c9b98a']
+            : ['#f2d675', '#d9b54a'];
+      s += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="4" fill="${f}"/>`;
+      for (let yy = d.y + 6; yy < d.y + d.h - 2; yy += 7)
+        s += `<path d="M${d.x + 4} ${yy}h${d.w - 8}" stroke="${l}" stroke-width="1.6"/>`;
+    } else if (d.k === 'square') {
+      // the town square: paving and a fountain
+      const [f, w] =
+        look === 'nav'
+          ? ['#2a3346', '#173550']
+          : look === 'paper'
+            ? ['#efe5cf', '#bfd9e6']
+            : ['#ede3cc', '#7fc8ef'];
+      s += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="6" fill="${f}"/><circle cx="${d.x + d.w / 2}" cy="${d.y + d.h / 2}" r="16" fill="${w}" stroke="${look === 'town' ? '#4a3b35' : f}" stroke-width="2"/><circle cx="${d.x + d.w / 2}" cy="${d.y + d.h / 2}" r="4" fill="#fff"/>`;
+    } else if (d.k === 'pond')
       s += `<ellipse cx="${d.x + d.w / 2}" cy="${d.y + d.h / 2}" rx="${d.w / 2}" ry="${d.h / 2}" ${L.water}/>`;
     else if (d.k === 'river' || d.k === 'sea') s += `<path d="${d.d}" ${L.water}/>`;
     else if (d.k === 'beach') s += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" ${L.beach}/>`;
