@@ -76,6 +76,7 @@ function panelPick(v) {
   }
   shareT(t);
   paintMini();
+  if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' "Today's cargo")
 }
 function setPickMany(on) {
   const P = pickActive() ? pickCfg : null;

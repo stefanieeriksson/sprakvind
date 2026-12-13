@@ -126,6 +126,11 @@ function sntHero(words) {
   }).join('');
   return `<svg class="snhero" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="snsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs><rect width="800" height="230" fill="url(#snsky)"/><circle cx="690" cy="58" r="44" fill="#ffe7a3" opacity=".6"/><circle cx="690" cy="58" r="30" fill="#ffd166"/><g class="cloud" fill="#fff"><ellipse cx="120" cy="50" rx="44" ry="15"/><ellipse cx="150" cy="40" rx="28" ry="14"/></g><g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="420" cy="34" rx="36" ry="12"/><ellipse cx="444" cy="27" rx="22" ry="11"/></g><path d="M0 150c90-60 190-70 300-34s200 20 300-20 160-20 200 0v134H0z" fill="#b7e0a8"/><path d="M0 182c120-34 240-40 380-18s260 10 420-10v76H0z" fill="#8fcf86"/><g fill="#5fae5a" stroke="#3c7d3a" stroke-width="2"><circle cx="90" cy="150" r="16"/><circle cx="240" cy="142" r="12"/><circle cx="330" cy="152" r="14"/></g><g stroke="#2b2233" stroke-width="3" stroke-linejoin="round"><path d="M612 196V120h160v76z" fill="#fff4e0"/><path d="M600 122l92-36 92 36z" fill="#e5413b"/><rect x="636" y="140" width="30" height="30" rx="3" fill="#bfe6ff"/><rect x="718" y="140" width="30" height="56" rx="3" fill="#c98b5a"/><circle cx="692" cy="108" r="11" fill="#fff"/><path d="M692 101v7l5 3" fill="none" stroke-width="2.5"/></g><text class="snsign" x="692" y="134" text-anchor="middle">${esc(LANG.native || LANG.name)}</text><path d="M0 198h800" stroke="#9e9a92" stroke-width="10"/><path d="M0 214h800" stroke="#8a6b4a" stroke-width="4"/><path d="${Array.from({ length: 40 }, (_, i) => `M${i * 20 + 4} 218h10`).join('')}" stroke="#a5876a" stroke-width="6"/><g class="herotrain">${cars}<g transform="translate(${front} 132) scale(1.05)">${SNT_ENGINE_G}</g><g class="puffs" fill="#fff"><circle class="puff" cx="${front + 70}" cy="122" r="9"/><circle class="puff p2" cx="${front + 64}" cy="112" r="7"/><circle class="puff p3" cx="${front + 72}" cy="104" r="5"/></g></g></svg>`;
 }
+// the start screen's "Today's cargo" line: the Library pick, or all unlocked packs (kept up to date by onPick)
+const sntFrom = pk =>
+  pk.length
+    ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.`
+    : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.';
 function sntSetup(cfg) {
   const pk = sntPicked(),
     hasQ = sntHasQ(),
@@ -134,7 +139,7 @@ function sntSetup(cfg) {
   if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
+    html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${sntFrom(pk)}</p></div></div>
  <div class="sntrow"><div><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
@@ -431,6 +436,10 @@ function sntEndHTML(s) {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('trn', {
+  onPick: () => {
+    const e = $('#stage .snfrom');
+    if (e) e.innerHTML = sntFrom(sntPicked());
+  },
   tab: 50,
   name: 'Trains',
   short: 'Trains',
