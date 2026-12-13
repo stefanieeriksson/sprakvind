@@ -201,7 +201,7 @@ Object.assign(GOODS_EMO, {
   '🎿': 'ski'
 });
 // the furniture shop's lamp has the light bulb's emoji: give it a lamp (goodsPic checks this by the card's pack)
-const GOODS_PACK = { furn: { '💡': 'lamp' } };
+const GOODS_PACK = { furn: { '💡': 'lamp' }, cafe: { '🍳': 'spanish omelette' } }; // the café's 🍳 is a tortilla, not a pan
 // the restaurant (by the dish's key, games/market-resto.js; the café's drawings serve its other dishes and drinks)
 const PRAWN = `<path d="M40 14l8-7 3 9z" fill="#e8636b" ${FXO}/><path d="M40 14c-14-4-26 6-26 18 0 8 6 14 14 14 4 0 6-2 6-5 0-3-3-4-6-4-4 0-6-2-6-5 0-6 8-10 16-8z" fill="#f78c5a" ${FXO}/><path d="M33 15c-1 3 0 5 2 6M25 19c0 3 1 5 4 6M19 27c1 3 3 4 6 4" fill="none" stroke="#fff0e0" stroke-width="1.6"/><circle cx="23" cy="39" r="1.4" fill="#4a3b35"/>`;
 Object.assign(GOODS_ART, {

@@ -1,0 +1,452 @@
+/* css/30-delivery.css: Delivery (games/delivery.js, Test mode): set-up maps, the map and order card, the result, the end screen */
+
+/* ---------- set-up ---------- */
+.dvh h3 small.dvtest {
+  font:
+    600 0.7rem Manrope,
+    sans-serif;
+  background: #ffe9a8;
+  color: #6b4b00;
+  padding: 2px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.dvjobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.dvjob {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #d8d1c7;
+  background: #fff;
+  color: #5b5249;
+  font:
+    600 0.85rem Manrope,
+    sans-serif;
+  cursor: pointer;
+}
+.dvjob[aria-pressed='true'] {
+  border-color: #4c7fd1;
+  background: #eaf1fc;
+  color: #24467f;
+  font-weight: 800;
+}
+.dvjob:disabled {
+  border-style: dashed;
+  background: none;
+  color: #8a8178;
+  cursor: default;
+}
+.dvjob small {
+  font-size: 0.7rem;
+}
+.dvmaps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.dvmc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 2px solid #e4ddd3;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.dvmc[aria-pressed='true'] {
+  border-color: #4c7fd1;
+  box-shadow: 0 0 0 3px #d6e4fa;
+}
+.dvmc:disabled {
+  cursor: default;
+  filter: grayscale(0.85);
+  opacity: 0.6;
+}
+.dvmp .dvmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.dvmn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dvmn small {
+  color: #7a7066;
+  font-size: 0.75rem;
+}
+.dvmn .mkticks {
+  margin: 0;
+}
+.dvalls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+}
+.dvall {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ---------- a shift: the map on the left, the order card on the right ---------- */
+.dvw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.dvmapw {
+  position: relative;
+}
+.dvmap {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dvmap text.dvlab {
+  font:
+    700 9px Manrope,
+    sans-serif;
+  fill: #3d3a3a;
+  text-anchor: middle;
+}
+.dvmap text.dvno {
+  font:
+    800 9.5px Manrope,
+    sans-serif;
+  fill: #3d3a3a;
+  text-anchor: middle;
+}
+.dvmap[data-look='paper'] text.dvlab {
+  font:
+    italic 600 10px Georgia,
+    'Times New Roman',
+    serif;
+  fill: #6b5636;
+  paint-order: stroke;
+  stroke: #fffdf6;
+  stroke-width: 3px;
+}
+.dvmap[data-look='paper'] text.dvno {
+  font:
+    600 10px Georgia,
+    serif;
+  fill: #5b4a32;
+}
+.dvmap[data-look='nav'] text.dvlab {
+  fill: #d7deea;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #1f2738;
+  stroke-width: 3px;
+}
+.dvmap[data-look='nav'] text.dvno {
+  fill: #d7deea;
+  font-weight: 600;
+}
+.dvmap.mini text {
+  pointer-events: none;
+}
+.dvp[data-p] {
+  cursor: pointer;
+  outline: none;
+}
+.dvsel {
+  display: none;
+}
+.dvp.sel .dvsel,
+.dvp.ok .dvsel,
+.dvp.bad .dvsel,
+.dvp[data-p]:focus-visible .dvsel {
+  display: block;
+}
+.dvp.ok .dvsel {
+  stroke: #2f9e55;
+  stroke-width: 4;
+}
+.dvp.bad .dvsel {
+  stroke: #d64037;
+  stroke-width: 4;
+  stroke-dasharray: 6 4;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dvp[data-p]:hover .dvsel {
+    display: block;
+    opacity: 0.5;
+  }
+}
+
+.dvcard {
+  background: #fff;
+  border: 1px solid #e4ddd3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dvtop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dvk {
+  font:
+    700 0.8rem Manrope,
+    sans-serif;
+  color: #7a7066;
+  white-space: nowrap;
+}
+.dvbar {
+  flex: 1;
+}
+.dvbub {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: #f6f3ee;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.dvord {
+  margin: 0;
+  flex: 1;
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+.dvord.dvhid {
+  display: none;
+}
+.dvbub .earc {
+  flex: 1;
+}
+.dvslots {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dvslot {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1.5px dashed #d8d1c7;
+}
+.dvslot.on {
+  border-style: solid;
+  border-color: #b9cdee;
+  background: #f3f7fd;
+}
+.dvsl {
+  font:
+    700 0.75rem Manrope,
+    sans-serif;
+  color: #7a7066;
+}
+.dvsv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.dvsv em {
+  color: #9a9086;
+  font-size: 0.85rem;
+}
+.dvflag {
+  width: 30px;
+  height: 20px;
+  display: block;
+  overflow: visible; /* a shop's sign is a little taller than a flag */
+}
+.dvdc {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fff;
+  border: 1px solid #d8d1c7;
+  border-radius: 999px;
+  padding: 1px 4px 1px 2px;
+}
+.dvdc .dvpic,
+.dvdc .dvpic svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+.dvdc b {
+  font-size: 0.85rem;
+}
+.dvx {
+  border: 0;
+  background: none;
+  font-size: 1rem;
+  line-height: 1;
+  color: #8a8178;
+  cursor: pointer;
+  padding: 0 3px;
+}
+.dvaddr b {
+  font-size: 1.05rem;
+}
+.dvmenu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.dvmenu:empty {
+  display: none;
+}
+.dvdish {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1.5px solid #e4ddd3;
+  background: #fff;
+  cursor: pointer;
+  padding: 4px;
+}
+.dvdish[aria-pressed='true'] {
+  border-color: #4c7fd1;
+  background: #f3f7fd;
+}
+.dvdish .dvpic,
+.dvdish .dvpic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dvq {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #4c7fd1;
+  color: #fff;
+  font-size: 0.8rem;
+  display: grid;
+  place-items: center;
+}
+.dvgo button {
+  width: 100%;
+}
+.dvres .dvrt {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+.dvrt.good {
+  color: #2f7d47;
+}
+.dvrt.bad {
+  color: #b23a32;
+}
+.dvrl,
+.dvlog {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+.dvrl li {
+  display: flex;
+  gap: 6px;
+}
+.dvrm {
+  font-weight: 800;
+}
+.dvrl li.good .dvrm,
+.dvlog li.good > span:first-child {
+  color: #2f9e55;
+}
+.dvrl li.bad .dvrm,
+.dvlog li.bad > span:first-child {
+  color: #d64037;
+}
+.dvrl ins {
+  text-decoration: none;
+  font-weight: 700;
+  color: #2f7d47;
+}
+.dven {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #7a7066;
+  font-style: italic;
+}
+.dvend .big {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+.dvend .big b {
+  font-size: 2.4rem;
+}
+.dvend .dvlog {
+  margin-top: 12px;
+}
+
+/* phones: the order card first, then the map */
+@media (max-width: 759px) {
+  .dvw {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .dvcard {
+    order: -1;
+    padding: 10px;
+    gap: 8px;
+  }
+  .dvord {
+    font-size: 0.95rem;
+  }
+  .dvslot {
+    grid-template-columns: 70px 1fr;
+    min-height: 34px;
+  }
+  /* the map is wider than the screen here (it scrolls sideways in its box), so buildings are big enough to tap */
+  .dvmapw {
+    overflow-x: auto;
+    margin: 0 -10px;
+    padding: 0 10px 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dvmapw .dvmap {
+    width: 620px;
+    max-width: none;
+  }
+  /* bigger numbers and street names */
+  .dvmap text.dvno,
+  .dvmap[data-look] text.dvno {
+    font-size: 12px;
+  }
+  .dvmap text.dvlab,
+  .dvmap[data-look] text.dvlab {
+    font-size: 10.5px;
+  }
+}

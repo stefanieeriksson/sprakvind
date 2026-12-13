@@ -339,6 +339,23 @@ def testmode_suite(r, pg):
         pg.wait_for_timeout(250)
     pg.wait_for_timeout(1500)
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
+    # Delivery (Spanish, first draft): a shift of 4, all right; the car drives; the perfect shift is recorded
+    r.ev("inProg=null;S.dlv={};S.setup.dlv={t:'pueblo',n:4,j:'food'}")
+    r.tab('dlv')
+    pg.click('#sgo'); pg.wait_for_timeout(300)
+    for _ in range(4):
+        r.ev("(()=>{const o=dv.cur.o;dvTap(o.r);o.dishes.forEach(d=>{for(let i=0;i<d.q;i++)document.querySelector(`.dvdish[data-w=\"${d.w}\"]`).click()});dvTap(o.h)})()")
+        pg.click('#dvdrive')
+        for _ in range(60):
+            if r.ev("dv.phase==='res'"): break
+            pg.wait_for_timeout(100)
+        pg.click('#dvdrive'); pg.wait_for_timeout(100)
+    r.check(r.ev("!!document.querySelector('.dvend') && S.dlv.done['food:pueblo'] && S.dlv.done['food:pueblo'][4]===1"), f'delivery: a perfect shift of 4 was not recorded, got {r.ev("JSON.stringify(S.dlv)")}')
+    r.check(r.ev("!dvOpen('food','ciudad') && !dvJobOpen('courier')"), 'delivery: the second map or the courier opened after one shift')
+    # every map done in Food opens the courier, with every map open; a courier order picks up at a shop
+    r.ev("DLV_MAPS.forEach(m=>S.dlv.done['food:'+m.id]={4:1,7:1,12:1,20:1})")
+    r.check(r.ev("dvJobOpen('courier') && dvOpen('courier','ciudad')"), 'delivery: Food done on every map did not open the courier everywhere')
+    r.check(r.ev("(()=>{const o=dvOrder(dvMap('ciudad'),null,dvJob('courier'));return o.r.startsWith('s-')&&o.t.length>20})()"), 'delivery: a courier order did not come from a shop')
     r.ev("S.petTest=false;tabs();start()")
 
 

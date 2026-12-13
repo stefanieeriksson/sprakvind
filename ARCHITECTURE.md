@@ -88,6 +88,10 @@ js/
     letterdrop.js       Letter drop ("drop", Test mode): the daily puzzle, a 7×7 grid with gravity where words vanish;
                         letter groups with points and Colour lab colours (LDCAT, ld-* slots), bombs, kept for the day;
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
+    delivery.js         Delivery ("dlv", Test mode): the jobs (DV_JOBS: Food, Courier), orders, the map taps, the route
+                        finder, the car, shifts of 4/7/12/20, map and job unlocks (S.dlv per language). docs/delivery.md.
+    delivery-maps.js    Delivery's maps (roads, places, house numbers) and each language's order material (DLV_LANG).
+    delivery-art.js     Delivery's map drawn in four looks (town, paper, satnav, toy): dvMapSVG().
     sentences.js        Trains ("trn"): the station start screen; order shuffled
                         word tiles into a pack's example sentence (the Library's pick when there is one).
                         4/7/12/20 trains or Endless (3 lives); the scene's time of day (SNTTOD, stage data-tod)
@@ -132,8 +136,9 @@ js/
 css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
-  15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  18-header-black  19-keyboard
+  15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
+docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
