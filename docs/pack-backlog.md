@@ -34,7 +34,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P12 | `housing` | Money & housing | B2 | 38 |  |  |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
-| P15 | `adj3` | Adjectives 3 | B1 | 47 |  |  |
+| P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 |  |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 
