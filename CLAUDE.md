@@ -40,8 +40,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 
 0. **Don't lie** (her rule, 13 Dec 2026). Never say something is done, pushed, merged or on `main` without checking it
    first: `git fetch` and look at `origin/main` on GitHub. Always show push output; never hide it. If you don't
-   know, say so. Why: she deploys when told something is on `main`, and each deploy costs 15 Netlify credits, so a
-   wrong "it's on main" wastes a deploy.
+   know, say so. Why: she deploys when told something is on `main`, and each deploy costs 15 Netlify credits (her plan: 80
+   deploys a month for 20 USD, so 0.25 USD a deploy), so a wrong "it's on main" wastes a deploy and her money.
 1. Keep the split: a game's code goes in its own `js/games/` file, shared code in
    `js/core/` or `js/ui/`, styles in the matching `css/` file. Start every new
    file with a one-line `// path: what it holds` comment and add it to
