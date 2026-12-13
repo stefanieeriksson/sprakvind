@@ -151,6 +151,8 @@ tests/
   sync_merge.js         The sync merge rules and the chip ledger, in Node (run by smoke.py).
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
 .github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).
+.github/workflows/lane.yml   Fails a lang/ PR (Gemini's language work) that changes files outside languages/.
+GEMINI.md               Instructions for Gemini (Antigravity): language content only, on lang/ branches with PRs.
 .prettierrc.json        Formatting settings (see Conventions).
 ```
 
