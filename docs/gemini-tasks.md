@@ -22,6 +22,9 @@ Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 ```
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01. Language: en.
+```
+```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 ```
 ```
@@ -187,3 +190,35 @@ its players see two maps and three jobs.
 **PR:** branch `lang/<code>-delivery-2`. In the description: the new street names, every new frame with a filled-in
 example, and anything that needs app work.
 
+## Recipe: New pack
+
+**Why:** new word packs from the backlog in `docs/pack-backlog.md` (each has a code, a pack id, a level, a concept and
+a starting list of English words). The same pack exists in every language with the same id.
+
+**Inputs:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and a Language. **English first:**
+start with `en`; the other languages follow only after the English PR is merged. Language `all` = every language that
+doesn't have the pack yet, one at a time, one PR each, English first if it's missing.
+
+**Do (English, `en`):**
+- Read `docs/adding-word-packs.md` (the files, every field, the steps) and the code's entry in `docs/pack-backlog.md`.
+- Make `languages/en/packs/<id>.json` from the backlog words: keep the ones that are natural and useful at the level,
+  drop any already in another `en` pack (search first), and **add the 5 best extra words** you can think of that fit
+  the concept and aren't in any pack. List the 5 in the PR.
+- `en` is the pack for Swedish speakers: the meanings, the pack's name and the example translations are in Swedish.
+- Copy the pack fields from a similar pack (`lv` from the backlog, `ic` = the backlog's icon, a `hue` that differs from
+  its neighbours). Add the id to `"packs"` in `languages/en/language.json`, after the last pack of the same level.
+
+**Do (any other language):**
+- Follow the English pack on `main`: the same id, level and icon, and the same words in the same order, in the
+  language's own natural form. When a word has no good everyday equivalent, use the closest natural word or leave it
+  out, and list it in the PR. Don't add words that aren't in the English pack.
+- Japanese: the same style as the other Japanese packs (mostly kana, spaces between words).
+
+**Every word:** `x` and `q` (and `xa` where another order is natural), as in the Trains questions recipe; oddly specific,
+fun example sentences welcome. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
+`python3 tests/smoke.py --update-ids`.
+
+**X01 and other additions:** append the words at the end of the named pack (never reorder or remove words).
+
+**PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
+words (English), anything left out and why. "Needs app work": a pack icon for the new id.
