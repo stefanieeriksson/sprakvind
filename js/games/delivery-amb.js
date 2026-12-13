@@ -100,6 +100,7 @@ Object.assign(
     order: (map, prevH) => dvaOrder(map, prevH),
     cur: () => ({ from: null, who: [], part: null }),
     tap: (s, p) => {
+      if (!['r', 's', 'h'].includes(p.k)) return; // schools and bus stops are the school bus's
       s.cur.from = s.cur.from === p.id ? null : p.id;
     },
     stops: c => (c.from ? [c.from, 'hosp'] : [null]),

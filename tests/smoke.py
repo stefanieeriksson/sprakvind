@@ -367,9 +367,20 @@ def testmode_suite(r, pg):
         if r.ev("dv.phase==='res'"): break
         pg.wait_for_timeout(100)
     r.check(r.ev("dv.right===1"), 'delivery taxi: the right answer was not accepted')
-    # Ambulance (after the taxi): the right place, patient and body part; the ambulance ends at the hospital
+    # School bus (after the taxi): the right stop and every child at the right school, on every map
     r.ev("DLV_MAPS.forEach(m=>S.dlv.done['taxi:'+m.id]={4:1,7:1,12:1,20:1})")
-    r.check(r.ev("dvJobOpen('amb')"), 'delivery: the taxi done on every map did not open the ambulance')
+    r.check(r.ev("dvJobOpen('bus') && !dvJobOpen('amb')"), 'delivery: the taxi done on every map did not open the school bus (only)')
+    r.check(r.ev("DLV_MAPS.every(m=>m.places.filter(p=>p.k==='sch').length===3&&m.places.filter(p=>p.k==='stop').length===2)"), 'delivery: a map lacks its 3 schools or 2 bus stops')
+    r.ev("inProg=null;dlvGo({t:'lago',n:4,j:'bus'})")
+    r.ev("(()=>{const c=dv.cur,o=c.o;c.from=o.from;c.as=Object.assign({},o.as);dv.job.upd(dv)})()")
+    pg.click('#dvdrive')
+    for _ in range(60):
+        if r.ev("dv.phase==='res'"): break
+        pg.wait_for_timeout(100)
+    r.check(r.ev("dv.right===1"), 'delivery school bus: the right answer was not accepted')
+    # Ambulance (after the school bus): the right place, patient and body part; the ambulance ends at the hospital
+    r.ev("DLV_MAPS.forEach(m=>S.dlv.done['bus:'+m.id]={4:1,7:1,12:1,20:1})")
+    r.check(r.ev("dvJobOpen('amb')"), 'delivery: the school bus done on every map did not open the ambulance')
     r.ev("inProg=null;dlvGo({t:'pueblo',n:4,j:'amb'})")
     r.ev("(()=>{const c=dv.cur,o=c.o;c.from=o.from;c.who=o.who.slice();c.part=o.part;dv.job.upd(dv)})()")
     pg.click('#dvdrive')

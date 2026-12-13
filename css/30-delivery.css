@@ -499,6 +499,34 @@
   }
 }
 
+.dvman {
+  position: relative;
+}
+.dvman.act {
+  border-color: #e0a100;
+  background: #fff6d6;
+  box-shadow: 0 0 0 2px #ffe08a;
+}
+.dvbsign {
+  position: absolute;
+  right: -4px;
+  top: -6px;
+  width: 26px;
+  height: 19px;
+  background: #fff;
+  border: 1px solid #d8d1c7;
+  border-radius: 5px;
+}
+.dvbkids {
+  gap: 4px 10px;
+}
+.dvbk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
 /* phones: the order card first, then the map */
 @media (max-width: 759px) {
   .dvw {

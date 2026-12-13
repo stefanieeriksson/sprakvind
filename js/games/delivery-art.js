@@ -88,6 +88,33 @@ function dvHosp(p, look) {
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#2c374b" stroke="#ff6b6b" stroke-width="1.2"/>${c(10, '#ff6b6b')}`;
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" ${DVO}/><rect x="${x}" y="${y}" width="${w}" height="9" rx="3" fill="#cfeaf7" ${DVO}/><rect x="${cx - 13}" y="${cy - 11}" width="26" height="24" rx="4" fill="#fff" stroke="#4a3b35" stroke-width="1.2"/>${c(9, '#d64037')}<rect x="${x + 5}" y="${y + h - 13}" width="8" height="8" fill="#cfeaf7" stroke="#4a3b35" stroke-width="1"/><rect x="${x + w - 13}" y="${y + h - 13}" width="8" height="8" fill="#cfeaf7" stroke="#4a3b35" stroke-width="1"/>`;
 }
+// a school's sign: colegio a blackboard, musica a note, piscina waves (drawn in a box around cx, cy)
+function dvSchoolSign(type, cx, cy) {
+  if (type === 'colegio')
+    return `<rect x="${cx - 11}" y="${cy - 8}" width="22" height="15" rx="1.5" fill="#2f6b4f" stroke="#8a5a32" stroke-width="2"/><path d="M${cx - 7} ${cy - 3}h8M${cx - 7} ${cy + 1}h12" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`;
+  if (type === 'musica')
+    return `<path d="M${cx - 2} ${cy + 5}V${cy - 9}l9 -2v12" fill="none" stroke="#3d3a3a" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="${cx - 5}" cy="${cy + 6}" rx="3.6" ry="2.7" fill="#3d3a3a"/><ellipse cx="${cx + 4}" cy="${cy + 4}" rx="3.6" ry="2.7" fill="#3d3a3a"/>`;
+  return `<rect x="${cx - 11}" y="${cy - 8}" width="22" height="15" rx="3" fill="#5fb4e8"/><path d="M${cx - 9} ${cy - 2}q2.5-2.5 5 0t5 0 5 0M${cx - 9} ${cy + 3}q2.5-2.5 5 0t5 0 5 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+// a school: a long low building with a sign; the roof colour tells the kinds apart a little too
+function dvSchool(p, look) {
+  const { x, y, w, h } = p,
+    cx = x + w / 2,
+    cy = y + h / 2 + 3,
+    roof = { colegio: '#d9a35b', musica: '#9b7fd1', piscina: '#4c7fd1' }[p.type];
+  if (look === 'paper')
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#efe2c4" stroke="#8a7a5c" stroke-width="1.2"/><circle cx="${cx}" cy="${cy - 2}" r="13" fill="#fffdf6" stroke="#8a5a32" stroke-width="1.4"/>${dvSchoolSign(p.type, cx, cy - 2)}`;
+  if (look === 'nav')
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#2c374b" stroke="#ffd34d" stroke-width="1.2"/><circle cx="${cx}" cy="${cy - 2}" r="12" fill="#fff8ea"/>${dvSchoolSign(p.type, cx, cy - 2)}`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff8ea" ${DVO}/><rect x="${x}" y="${y}" width="${w}" height="8" rx="3" fill="${roof}" ${DVO}/><rect x="${cx - 14}" y="${cy - 11}" width="28" height="21" rx="4" fill="#fff" stroke="#4a3b35" stroke-width="1.2"/>${dvSchoolSign(p.type, cx, cy - 1)}`;
+}
+// a bus stop: a post with a small yellow sign showing a bus
+function dvStopArt(p, look) {
+  const { x, y, w } = p,
+    cx = x + w / 2,
+    line = look === 'nav' ? '#fff' : '#4a3b35';
+  return `<path d="M${cx} ${y + 6}v10" stroke="${line}" stroke-width="2"/><rect x="${x}" y="${y - 2}" width="${w}" height="12" rx="3" fill="#ffd34d" stroke="${line}" stroke-width="1.4"/><rect x="${x + 3}" y="${y + 1}" width="${w - 6}" height="5" rx="1.5" fill="${line}"/><circle cx="${x + 5}" cy="${y + 7}" r="1.4" fill="${line}"/><circle cx="${x + w - 5}" cy="${y + 7}" r="1.4" fill="${line}"/>`;
+}
 // the look's colours and pieces
 const DVL = {
   town: {
@@ -243,7 +270,11 @@ function dvMapSVG(map, look, mini) {
             ? L.rest(p)
             : p.k === 'hosp'
               ? dvHosp(p, look)
-              : L.base(p)
+              : p.k === 'sch'
+                ? dvSchool(p, look)
+                : p.k === 'stop'
+                  ? dvStopArt(p, look)
+                  : L.base(p)
       ).replace(/dvc-/g, 'dvc-' + uid + '-'),
       pad = 5,
       tr = p.a ? ` transform="rotate(${p.a} ${cx} ${cy})"` : '',
@@ -270,6 +301,8 @@ function dvPlaceName(p) {
   if (!L) return p.id;
   if (p.k === 'r') return L.restName.replace('{c}', dvForm(L.cu[p.cu][0]));
   if (p.k === 's') return dvForm(L.shops[p.shop][0]);
+  if (p.k === 'sch') return L.bus ? dvForm(L.bus.schools[p.type][0]) : p.type;
+  if (p.k === 'stop') return L.bus ? L.bus.stop.replace('{S}', dvStreet(L, p.st)) : p.st;
   if (p.k === 'h') return dvStreet(L, p.st) + ', ' + p.n;
   return '';
 }
