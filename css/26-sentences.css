@@ -593,6 +593,15 @@
   width: 44px;
   height: auto;
 }
+/* How long a train? and How many trains? side by side on tablets and laptops */
+@media (min-width: 761px) {
+  .stage[data-look='trn'] .sntrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    max-width: 900px;
+  }
+}
 /* How tricky? (games/trains-tricky.js): four tickets; a locked one is greyed with a padlock */
 .stage[data-look='trn'] .sntix[data-k='d'] {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -604,7 +613,7 @@
 /* the next level: ticks for one perfect game of each size (the tick chips are the Market's .mkticks) */
 .trprog {
   max-width: 640px;
-  margin: 12px 0 4px;
+  margin: 22px 0 30px;
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--p-tr-tk, #f4f4f7);

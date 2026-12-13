@@ -30,7 +30,7 @@ const SNTSIZES = [
   [7, 'Small'],
   [12, 'Medium'],
   [20, 'Large'],
-  [-1, 'Endless']
+  [-1, 'Survival']
 ];
 const SNTTOD = [
   ['dawn', 'Sunrise'],
@@ -100,15 +100,15 @@ function sntSetup(cfg) {
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
     html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
- <h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
+ <div class="sntrow"><div><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
    .map(
      ([v, [, , l, d]]) =>
        `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
    )
-   .join('')}</div>
- <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Endless: play until you lose all three lives' : `${l}: ${v} sentences`}"><b>${v < 0 ? '∞' : v}</b><span>${l}</span></button>`).join('')}</div>
+   .join('')}</div></div>
+ <div><h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Survival: play until you lose all three lives' : `${v} trains`}"><b>${v < 0 ? '∞' : v}</b>${v < 0 ? `<span>${l}</span>` : ''}</button>`).join('')}</div></div></div>
  <h4 id="sntd">How tricky?</h4><div class="seg sntix trlv" role="group" aria-labelledby="sntd" data-k="d">${TRLV.map(
    ([v, l, d], i) =>
      `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : d}" title="${i > open ? 'Locked' : d}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`
@@ -116,16 +116,15 @@ function sntSetup(cfg) {
  ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.map(([v, l]) => `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`).join('')}</div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
-      $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Endless');
+      $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Survival');
       $('#dsum').textContent =
         n > 0
           ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
-          : 'Endless, as long as your lives last';
+          : 'Survival, as long as your lives last';
       $('#sinfo').textContent =
-        (cfg.md === 'q' ? 'Answer each question with the words given. ' : '') +
-        (n > 0
+        n > 0
           ? 'A chip for every 3 sentences right.'
-          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.');
+          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.';
     }
   };
 }
@@ -224,7 +223,7 @@ function sntNext() {
     progHTML(
       s,
       s.endless
-        ? `Trains · Endless · <span class="sntod">${SNTTOD[s.tod][1]}</span> <span class="sntlv" role="img" aria-label="${s.lives} of 3 lives">${'♥'.repeat(s.lives)}<i>${'♥'.repeat(3 - s.lives)}</i></span>`
+        ? `Trains · Survival · <span class="sntod">${SNTTOD[s.tod][1]}</span> <span class="sntlv" role="img" aria-label="${s.lives} of 3 lives">${'♥'.repeat(s.lives)}<i>${'♥'.repeat(3 - s.lives)}</i></span>`
         : 'Trains',
       'Train'
     ) +
