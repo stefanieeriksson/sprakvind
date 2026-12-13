@@ -1,4 +1,4 @@
-// games/delivery-maps.js: Delivery's maps (roads, buildings, house numbers) and each language's order material (Spanish only for now).
+// games/delivery-maps.js: Delivery's maps (roads, buildings, house numbers) (each language's order material is in its language file, "delivery").
 //
 // A map is drawn in a 480 × 360 box. Roads are polylines; where two roads cross they share the exact point, so the
 // route finder (games/delivery.js) can turn there. A place is a rectangle (x, y, w, h; optional a = turned by a degrees

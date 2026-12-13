@@ -19,6 +19,15 @@ const DVA_PARTS_EN = {
   foot: 'foot'
 };
 const dvaL = () => (dvL() || {}).amb || null;
+// the translation side: English, or the language file's "amb" → "gloss" (parts, his/her, he/she: [male, female])
+const dvaG = () => {
+  const g = (dvaL() || {}).gloss || {};
+  return {
+    parts: Object.assign({}, DVA_PARTS_EN, g.parts),
+    his: g.his || ['his', 'her'],
+    he: g.he || ['he', 'she']
+  };
+};
 function dvaOrder(map, prevH) {
   const L = dvL(),
     T = L.taxi,
@@ -38,9 +47,9 @@ function dvaOrder(map, prevH) {
       .replace('{p}', P[1])
       .replace('{t}', P2[1])
       .replace('{w}', W[1])
-      .replace('{b}', DVA_PARTS_EN[part])
-      .replace(/\{his\}/g, he ? 'his' : 'her')
-      .replace(/\{he\}/g, he ? 'he' : 'she');
+      .replace('{b}', dvaG().parts[part])
+      .replace(/\{his\}/g, dvaG().his[he ? 0 : 1])
+      .replace(/\{he\}/g, dvaG().he[he ? 0 : 1]);
   return {
     t: dvtCaps(t),
     en: dvtCaps(en),
