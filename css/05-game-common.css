@@ -596,6 +596,15 @@ html[lang='sv'] #pw:empty::before {
   opacity: 0.28;
   text-decoration: none;
 }
+/* faded tiles (not picked, or ruled out) blend into the page, so light text stays readable there whatever the tile text */
+.opts.tiles.done .tile:not(.ok):not(.bad),
+.opts.tiles .tile.out {
+  color: #fff;
+}
+.opts.tiles.done .tile:not(.ok):not(.bad) .shp,
+.opts.tiles .tile.out .shp {
+  fill: #fff;
+}
 .tile.out .tx {
   text-decoration: line-through;
   text-decoration-thickness: 2px;
