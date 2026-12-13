@@ -38,6 +38,7 @@ const PERL = [
   'hs',
   'perks',
   'mk',
+  'trp', // Trains' How tricky? unlocks (games/trains-tricky.js)
   'chips',
   'cas',
   'chr',

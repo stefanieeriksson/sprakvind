@@ -593,6 +593,73 @@
   width: 44px;
   height: auto;
 }
+/* How tricky? (games/trains-tricky.js): four tickets; a locked one is greyed with a padlock */
+.stage[data-look='trn'] .sntix[data-k='d'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stage[data-look='trn'] .sntix button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* the next level: ticks for one perfect game of each size (the tick chips are the Market's .mkticks) */
+.trprog {
+  max-width: 640px;
+  margin: 12px 0 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--p-tr-tk, #f4f4f7);
+  border-left: 6px solid var(--p-tr-sel, #c2382f);
+}
+.trprog h5 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--p-tr-sel, #c2382f);
+}
+.trprog p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.trnote {
+  max-width: 640px;
+}
+/* Mode in the start bar: two small switches on the dark bar */
+.trgo .trmd {
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, auto);
+  background: rgba(255, 255, 255, 0.12);
+}
+.trgo .trmd button {
+  min-height: 38px;
+  padding: 4px 14px;
+  color: var(--p-tr-bart, #fff);
+  font-weight: 700;
+}
+.trgo .trmd button[aria-pressed='true'] {
+  background: var(--p-tr-bart, #fff);
+  color: var(--p-tr-bar, #2b2233);
+}
+.trgo .trmd button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 760px) {
+  .trgo .trmd {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+/* Question mode: the question in big letters above its translation */
+.sntqq {
+  flex-wrap: wrap;
+}
+.sntask {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.sntqq .sntt {
+  flex-basis: 100%;
+  font-size: 16px;
+}
 @media (prefers-reduced-motion: reduce) {
   .snhero .herotrain,
   .snhero .cloud,

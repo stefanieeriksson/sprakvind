@@ -16,6 +16,15 @@
 // the stage as data-tod): a set of 4–20 keeps one, picked at random; Endless starts at sunrise and moves on to the
 // next time every 7–10 trains, round and round.
 // (Dec 2026: a Snake look was tried next to this one and dropped.)
+// Mode (Dec 2026, in the start bar): Translate (as above) or Question: a question in the language (its "q" in the pack,
+// [question, meaning]) and you answer it with the words given; the word's example sentence is the answer (es, de, sv
+// starter packs so far; docs/language-gaps.md). How tricky? (Easy, Medium, Hard, Expert: extra word carriages) and
+// how the levels unlock are in games/trains-tricky.js.
+const SNTMODE = [
+  ['tr', 'Translate'],
+  ['q', 'Question']
+];
+const sntHasQ = () => C.some(c => c.q);
 const SNTSIZES = [
   [4, 'Quick'],
   [7, 'Small'],
@@ -50,7 +59,7 @@ const sntToks = t =>
 const sntPicked = () =>
   tIds(((S.setup || {}).cards || {}).t).filter(id => FAM.some(f => f.id === id) && packOpen(id));
 // the sentences to build: one per word, no repeats; the ones not seen lately first, in a random order
-function sntPool(len) {
+function sntPool(len, qm) {
   const [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2),
     pk = sntPicked(),
     from = pk.length ? C.filter(c => pk.includes(c.o)) : openC(),
@@ -59,7 +68,7 @@ function sntPool(len) {
   for (const c of mix(from.slice())) {
     const t = (c.x || [])[0],
       n = sntToks(t).length;
-    if (!t || !c.x[1] || n < lo || n > hi || seen.has(t)) continue;
+    if (!t || !c.x[1] || n < lo || n > hi || seen.has(t) || (qm && !c.q)) continue;
     seen.add(t);
     out.push(c);
   }
@@ -84,7 +93,11 @@ function sntHero(words) {
 }
 function sntSetup(cfg) {
   const pk = sntPicked(),
-    sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
+    hasQ = sntHasQ(),
+    open = trOpen(pk);
+  if (!hasQ) cfg.md = 'tr';
+  if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
+  const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
     html: `<div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><h3>Trains</h3><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${pk.length ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.` : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.'}</p></div></div>
  <h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
@@ -96,7 +109,11 @@ function sntSetup(cfg) {
    )
    .join('')}</div>
  <h4 id="snz">How many trains?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Endless: play until you lose all three lives' : `${l}: ${v} sentences`}"><b>${v < 0 ? '∞' : v}</b><span>${l}</span></button>`).join('')}</div>
- ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
+ <h4 id="sntd">How tricky?</h4><div class="seg sntix trlv" role="group" aria-labelledby="sntd" data-k="d">${TRLV.map(
+   ([v, l, d], i) =>
+     `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : d}" title="${i > open ? 'Locked' : d}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`
+ ).join('')}</div>${trNextHTML(pk)}
+ ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.map(([v, l]) => `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`).join('')}</div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Endless');
@@ -105,9 +122,10 @@ function sntSetup(cfg) {
           ? `${n} sentences, about ${minsRange(n, 20, 35)} minutes`
           : 'Endless, as long as your lives last';
       $('#sinfo').textContent =
-        n > 0
+        (cfg.md === 'q' ? 'Answer each question with the words given. ' : '') +
+        (n > 0
           ? 'A chip for every 3 sentences right.'
-          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.';
+          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.');
     }
   };
 }
@@ -123,8 +141,11 @@ function trnGo(cfg) {
 function sntGo(cfg, m) {
   const endless = cfg.n === -1,
     n = endless ? 20 : cfg.n;
-  const pool = sntPool(cfg.t);
-  if (!pool.length) return toast('No sentences in your packs yet');
+  const qm = cfg.md === 'q' && sntHasQ(),
+    pk = sntPicked();
+  if (trLv(cfg.d) > trOpen(pk)) cfg.d = TRLV[trOpen(pk)][0];
+  const pool = sntPool(cfg.t, qm);
+  if (!pool.length) return toast(qm ? 'No questions in these packs yet' : 'No sentences in your packs yet');
   const q = fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
   sntSeen(q);
   sb = {
@@ -137,7 +158,9 @@ function sntGo(cfg, m) {
     ans: 0,
     right: 0,
     miss: [],
-    pick: sntPicked().length > 0,
+    pick: pk.length > 0,
+    pk,
+    qm,
     endless
   };
   if (endless) Object.assign(sb, { lives: 3, tod: 0, todIn: sntTodIn() });
@@ -157,7 +180,7 @@ function sntSeen(q) {
 function sntTopUp(s) {
   if (s.i < s.q.length - 3) return;
   const last = new Set(s.q.slice(-30).map(c => c.x[0])),
-    pool = sntPool(s.cfg.t),
+    pool = sntPool(s.cfg.t, s.qm),
     b = pool.filter(c => !last.has(c.x[0])).slice(0, 20);
   const add = b.length ? b : fillSet(pool, 10);
   sntSeen(add);
@@ -186,14 +209,17 @@ function sntNext() {
   toks[0] = toks[0].slice(lead.length);
   if (LANG.script !== 'kana') toks[0] = toks[0].charAt(0).toLocaleLowerCase(LANG.code) + toks[0].slice(1);
   toks[toks.length - 1] = toks[toks.length - 1].slice(0, toks[toks.length - 1].length - end.length);
+  // the extra words for this level (games/trains-tricky.js); the tiles are the sentence's words, then the extras
+  const all = toks.concat(trExtras(toks, s.cfg.d, s.qm, c));
   // shuffle until the order differs from the sentence (when it can)
-  let order = toks.map((t, k) => k);
+  let order = all.map((t, k) => k);
   for (let k = 0; k < 12; k++) {
     order = mix(order.slice());
-    if (order.some((o, j) => toks[o] !== toks[j])) break;
+    if (order.some((o, j) => all[o] !== toks[j])) break;
   }
-  const trOn = hideOf('trn', 'tr') === 'on';
-  s.cur = { c, toks, order, picked: [], lead, end };
+  const trOn = hideOf('trn', 'tr') === 'on',
+    ask = s.qm ? c.q : c.x; // what's shown and read aloud: the question, or the sentence to rebuild
+  s.cur = { c, toks, all, order, picked: [], lead, end, ask };
   $('#stage').innerHTML =
     progHTML(
       s,
@@ -202,7 +228,7 @@ function sntNext() {
         : 'Trains',
       'Train'
     ) +
-    `<div class="sntq">${spk(c.x[0], true, 'Q')}<p class="sntt">${trOn ? esc(c.x[1]) : '<em>Listen, then build the sentence.</em>'}</p></div>` +
+    `<div class="sntq${s.qm ? ' sntqq' : ''}">${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>` +
     `<div class="sntscene">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
     `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div></div>` +
     `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
@@ -225,13 +251,14 @@ function sntNext() {
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
-  if (hideOf('trn', 'say') === 'on') say(c.x[0]);
+  if (hideOf('trn', 'say') === 'on') say(ask[0]);
 }
 function sntDraw() {
   const s = sb,
     cu = s.cur,
     L = LANG.code;
-  const full = cu.picked.length === cu.toks.length,
+  const xtra = cu.all.length > cu.toks.length,
+    full = xtra ? cu.done : cu.picked.length === cu.toks.length, // with extras the end mark would give the length away
     look = (t, j) => {
       // how the word looks in the sentence: a capital (and ¿ ¡) on the first, the end mark after the last
       if (j === 0)
@@ -245,7 +272,7 @@ function sntDraw() {
       ? cu.picked
           .map(
             (k, j) =>
-              `<button type="button" class="stile${cu.done ? (cu.toks[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.toks[k], j))}</button>`
+              `<button type="button" class="stile${cu.done ? (cu.all[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.all[k], j))}</button>`
           )
           .join('')
       : '') + SNT_ENGINE;
@@ -253,11 +280,11 @@ function sntDraw() {
   $('#sntbank').innerHTML = cu.order
     .map(
       (k, n) =>
-        `<button type="button" class="stile" data-tk="${k}" data-n="${n + 1}" aria-keyshortcuts="${n + 1}" lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}><kbd class="snk" aria-hidden="true">${n + 1}</kbd>${esc(cu.toks[k])}</button>`
+        `<button type="button" class="stile" data-tk="${k}"${n < 9 ? ` data-n="${n + 1}" aria-keyshortcuts="${n + 1}"` : ''} lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${n < 9 ? `<kbd class="snk" aria-hidden="true">${n + 1}</kbd>` : ''}${esc(cu.all[k])}</button>`
     )
     .join('');
   const ck = $('#sntck');
-  if (ck) ck.disabled = cu.done || cu.picked.length !== cu.toks.length;
+  if (ck) ck.disabled = cu.done || (xtra ? !cu.picked.length : cu.picked.length !== cu.toks.length);
 }
 // half a right answer: the second half moves the word up like a right answer anywhere else (record in core/state.js)
 function sntHalf(c) {
@@ -272,8 +299,9 @@ function sntHalf(c) {
 function sntCheck() {
   const s = sb,
     cu = s.cur;
-  if (cu.done || cu.picked.length !== cu.toks.length) return;
-  const ok = cu.picked.map(k => cu.toks[k]).join('\u0001') === cu.toks.join('\u0001');
+  const xtra = cu.all.length > cu.toks.length;
+  if (cu.done || (xtra ? !cu.picked.length : cu.picked.length !== cu.toks.length)) return;
+  const ok = cu.picked.map(k => cu.all[k]).join('\u0001') === cu.toks.join('\u0001');
   cu.done = true;
   beep(ok);
   if (!ok) s.miss.push(cu.c);
@@ -282,7 +310,7 @@ function sntCheck() {
   scored(s, ok);
   sntDraw();
   $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off; a wrong order jolts
-  $('#stage .sntt').innerHTML = esc(cu.c.x[1]);
+  $('#stage .sntt').innerHTML = esc(cu.ask[1]);
   const over = s.endless ? s.lives <= 0 : s.i + 1 >= s.n;
   $('#stage .act .na').innerHTML = B('nx', over ? (s.endless ? 'Game over' : 'See results') : 'Next', 1);
   if (s.endless) {
@@ -307,7 +335,8 @@ function sntEnd() {
   inProg = null;
   stageEl.style.minHeight = '';
   delete stageEl.dataset.tod;
-  const earned = chipsEarned(Math.floor(s.right / 3));
+  const earned = chipsEarned(Math.floor(s.right / 3)),
+    up = trAfter(s); // a perfect game may open the next How tricky? level
   // Endless: the most trains right in one game (per language, like Run's best)
   const best = s.endless && s.right > (S.bests.trn || 0);
   if (best) {
@@ -316,7 +345,7 @@ function sntEnd() {
   }
   look(s.m);
   $('#stage').innerHTML =
-    `<div class="sntend"><h3>${s.endless ? 'Out of lives' : 'All trains have left'}</h3><div class="big"><b>${s.endless ? `${s.right} trains` : `${s.right} of ${s.n}`}</b><span>right first time · ${pct(s)}%</span></div>` +
+    `<div class="sntend">${up !== null ? `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>New level: ${TRLV[up][1]}!</b><span>${esc(TRLV[up][2])}. Pick it under How tricky?</span></div></div>` : ''}<h3>${s.endless ? 'Out of lives' : 'All trains have left'}</h3><div class="big"><b>${s.endless ? `${s.right} trains` : `${s.right} of ${s.n}`}</b><span>right first time · ${pct(s)}%</span></div>` +
     `<dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div>${s.endless ? `<div><dt>Best</dt><dd>${best ? 'New best!' : S.bests.trn || 0}</dd></div><div><dt>Got to</dt><dd>${SNTTOD[s.tod][1]}</dd></div>` : ''}</dl>` +
     (s.miss.length
       ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
@@ -337,6 +366,7 @@ game('trn', {
   go: 'trnGo',
   sizes: [[4, 7, 12, 20, -1], 7],
   topic: t => (['s', 'm', 'l'].includes(t) ? t : 'm'),
+  extra: d => ({ md: d.md === 'q' ? 'q' : 'tr', d: TRLV.some(l => l[0] === d.d) ? d.d : 'e' }),
   opts: [
     [
       'say',
@@ -372,6 +402,13 @@ game('trn', {
   params: (p, a) => {
     p.question_count = a.n === -1 || a.endless ? 'survival' : a.n;
     p.game_parameters =
-      'audio=' + (trkHide('trn', 'say') || 'on') + ';translation=' + (trkHide('trn', 'tr') || 'on');
+      'audio=' +
+      (trkHide('trn', 'say') || 'on') +
+      ';translation=' +
+      (trkHide('trn', 'tr') || 'on') +
+      ';mode=' +
+      (a.md === 'q' || a.qm ? 'question' : 'translate') +
+      ';tricky=' +
+      (a.d || (a.cfg && a.cfg.d) || 'e');
   }
 });

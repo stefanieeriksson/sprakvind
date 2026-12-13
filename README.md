@@ -20,7 +20,7 @@ concepts, Linking words, Workplace, Feelings & character, Body & health,
 Nature & weather, Travel & transport, Time & calendar, Countries.
 
 Some features are built for the other languages first and come to Japanese later; what Japanese is still
-missing is listed in `docs/japanese-backlog.md` (kept from 12 Dec 2026 on).
+missing (and what other languages still lack) is listed in `docs/language-gaps.md` (kept from 12 Dec 2026 on).
 
 ## Games
 

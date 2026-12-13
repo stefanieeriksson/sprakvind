@@ -163,6 +163,17 @@ $('#mhdb').onclick = () => {
   prefSync();
   if (mode === 'mkt' && !inProg) start();
 };
+// Trains' How tricky? unlocks (games/trains-tricky.js)
+for (const [id, k] of [
+  ['trob', 'tdo'],
+  ['trpb', 'tpp']
+])
+  $('#' + id).onclick = () => {
+    S[k] = !S[k];
+    save();
+    prefSync();
+    if (mode === 'trn' && !inProg) start();
+  };
 $('#ptmb').onclick = () => {
   S.petTest = !S.petTest;
   if (!S.petTest) petTidy();

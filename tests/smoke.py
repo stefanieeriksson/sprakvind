@@ -5,6 +5,7 @@ Run it before every publish:
     python3 tests/smoke.py            # full run, all languages (a few minutes)
     python3 tests/smoke.py --quick    # Spanish only, a short round of each game
     python3 tests/smoke.py --update-ids   # after ADDING words: re-snapshot card ids
+    python3 tests/smoke.py --only trains  # the checks, then just the Trains suite
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
@@ -340,6 +341,57 @@ def testmode_suite(r, pg):
     r.ev("S.petTest=false;tabs();start()")
 
 
+def trains_suite(r, pg):
+    """Trains: Question mode, How tricky? extra words and the level unlocks (games/trains-tricky.js)."""
+    play = ("sb.cur.toks.forEach(t=>{const b=[...document.querySelectorAll('#sntbank [data-tk]:not([disabled])')]"
+            ".find(x=>sb.cur.all[+x.dataset.tk]===t);b.click()})")
+    for code in ['es', 'de', 'sv']:
+        r.ev(f"setLang('{code}')"); pg.wait_for_timeout(400)
+        # no Library pick (an earlier suite may leave packs picked that have no questions)
+        r.ev("S.tdo=false;S.tpp=false;S.trp={};inProg=null;S.setup.trn={t:'m',n:4,md:'q',d:'x'};S.setup.cards=Object.assign({},S.setup.cards,{t:''})")
+        r.tab('trn'); pg.wait_for_timeout(200)
+        r.check(r.ev("[...document.querySelectorAll('.trlv button')].filter(b=>b.disabled).length") == 3, f'{code} trains: Medium, Hard and Expert should start locked')
+        r.check(r.ev("document.querySelector('.trlv [aria-pressed=\"true\"]').dataset.v") == 'e', f'{code} trains: a locked saved level should fall back to Easy')
+        # Question mode, Expert (open all): the question shows, extras come along, the right answer is accepted
+        r.ev("S.tdo=true;trnGo({t:'m',n:4,md:'q',d:'x'})"); pg.wait_for_timeout(150)
+        r.check(r.ev("inProg==='trn' && sb.qm && sb.i===0"), f'{code} trains: the Question game did not start')
+        for _ in range(4):
+            r.check(r.ev("sb.qm && !!sb.cur.c.q && document.querySelector('.sntask').textContent===sb.cur.c.q[0]"), f'{code} trains: the question is not shown')
+            n = r.ev("sb.cur.all.length-sb.cur.toks.length")
+            r.check(3 <= n <= 7, f'{code} trains: Expert gave {n} extra words')
+            r.ev(play); r.key('Enter', 120)
+            r.check(r.ev("!!document.querySelector('#sntres .res.good')"), f'{code} trains: the right answer was not accepted with extras')
+            r.key('Enter', 150)
+        r.check(r.ev("sb.right") == 4 and r.ev("!!document.querySelector('.sntend')"), f'{code} trains: the question game did not end with 4 right')
+        # the extra words never repeat a word of the answer, and stay within the counts
+        bad = r.ev("""(()=>{const bad=[];for(const d of ['m','h','x'])for(const qm of [false,true])for(const c of C.filter(c=>c.q).slice(0,120)){
+            const toks=sntToks(c.x[0]).map(t=>t.replace(/[.!?]+$/,'').replace(/^[¿¡]/,'').toLowerCase()),ex=trExtras(toks,d,qm,c);
+            if(d==='x'?ex.length<3||ex.length>7:ex.length>Math.ceil(toks.length/2))bad.push([d,c.x[0],ex]);
+            if(ex.some(e=>toks.includes(e.toLowerCase())))bad.push(['repeats',c.x[0],ex]);}return bad.slice(0,4)})()""")
+        r.check(not bad, f'{code} trains: extra words out of range or repeating the answer: {bad}')
+        # unlocks: one perfect game of 4, 7, 12, 20 at the top level opens the next; Open all doesn't count
+        r.ev("S.tdo=false;S.trp={}")
+        for n in [4, 7, 12]:
+            r.ev(f"trAfter({{right:{n},n:{n},cfg:{{d:'e'}},pk:[]}})")
+        r.check(r.ev("trTop([])") == 0, f'{code} trains: Medium opened before all four sizes')
+        r.ev("trAfter({right:19,n:20,cfg:{d:'e'},pk:[]})")
+        r.check(r.ev("trTop([])") == 0, f'{code} trains: an imperfect game counted')
+        r.ev("trAfter({right:20,n:20,cfg:{d:'e'},pk:[]})")
+        r.check(r.ev("trTop([])") == 1, f'{code} trains: four perfect sizes did not open Medium')
+        r.ev("S.tdo=true;[4,7,12,20].forEach(n=>trAfter({right:n,n,cfg:{d:'m'},pk:[]}));S.tdo=false")
+        r.check(r.ev("trTop([])") == 1, f'{code} trains: games with Open all difficulties on counted')
+        r.ev("[4,7,12,20].forEach(n=>trAfter({right:n,n,cfg:{d:'e'},pk:[]}))")
+        r.check(r.ev("trTop([])") == 1, f'{code} trains: perfect Easy games counted toward Hard')
+        # per word pack: picked packs get their own ticks; with no pick the overall levels apply
+        r.ev("S.tpp=true;[4,7,12,20].forEach(n=>trAfter({right:n,n,cfg:{d:'e'},pk:['ani','col']}))")
+        r.check(r.ev("[trTop(['ani']),trTop(['ani','num']),trTop([])]") == [1, 0, 1], f'{code} trains: per-pack levels wrong: {r.ev("[trTop(['ani']),trTop(['ani','num']),trTop([])]")}')
+        r.ev("S.tpp=false;S.trp={};inProg=null")
+    r.ev("setLang('fr')"); pg.wait_for_timeout(400)
+    r.tab('trn'); pg.wait_for_timeout(200)
+    r.check(r.ev("document.querySelector('.trmd [data-v=\"q\"]').disabled"), 'fr trains: Question mode should wait (no questions yet)')
+    r.ev("setLang('es')")
+
+
 def pet_levels(r, code, full):
     """Pocket pet "How tricky?": which levels are open on which day, and how many verbs each level uses."""
     pg = r.pg
@@ -645,6 +697,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
+    ap.add_argument('--only', default='', help='run just one suite after the checks: trains')
     a = ap.parse_args()
     t0 = time.time()
     fails = []
@@ -760,17 +813,20 @@ def main():
             if r.ev("document.querySelector('#setp').open"):
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
 
+            if a.only == 'trains':
+                trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
-            for code in (['es'] if a.quick else LANGS):
+            for code in ([] if a.only else ['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)
                 print(f'{code}: played ({time.time() - t0:.0f}s)')
             # 5. this update: pack picker, pet difficulty, ticket office options
-            picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
-            progression_suite(r, pg); print(f'progression: done ({time.time() - t0:.0f}s)')
-            testmode_suite(r, pg); print(f'test mode games: done ({time.time() - t0:.0f}s)')
-            for code in (['es', 'fr'] if a.quick else LANGS):
+            if not a.only: picker_suite(r); print(f'picker: done ({time.time() - t0:.0f}s)')
+            if not a.only: progression_suite(r, pg); print(f'progression: done ({time.time() - t0:.0f}s)')
+            if not a.only: testmode_suite(r, pg); print(f'test mode games: done ({time.time() - t0:.0f}s)')
+            if not a.only: trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')
+            for code in ([] if a.only else ['es', 'fr'] if a.quick else LANGS):
                 pet_levels(r, code, True)  # every language has all four pet levels
-            for code in ['es', 'de', 'fr']:
+            for code in ([] if a.only else ['es', 'de', 'fr']):
                 ticket_suite(r, code, code in ('es', 'de'))
             print(f'pet levels and ticket office: done ({time.time() - t0:.0f}s)')
             r.ev("setLang('es')")

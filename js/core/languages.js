@@ -95,6 +95,7 @@ function buildLang(p) {
         en: w.en,
         e: w.e || '',
         x: Array.isArray(w.x) ? w.x : ['', ''],
+        q: Array.isArray(w.q) && w.q.length === 2 && w.q[0] ? w.q : null, // Trains' Question mode: [question, meaning]
         hk: w.hk || '', // memory hook: optional (the Garden shows it when there is one)
         nt: w.nt || ''
       };
@@ -198,6 +199,8 @@ function checkPack(p) {
           E.push(`Group ${g.id}, word ${i + 1}: needs "w" and "en".`);
         else if (w.x && !(Array.isArray(w.x) && w.x.length === 2))
           E.push(`${w.w}: "x" should be [sentence, English].`);
+        else if (w.q && !(Array.isArray(w.q) && w.q.length === 2 && w.x))
+          E.push(`${w.w}: "q" should be [question, English], and needs "x" (its answer).`);
         else if (
           w.t !== undefined &&
           !(typeof w.t === 'string' && w.t.length === 1 && 'nvadpxkch'.includes(w.t))

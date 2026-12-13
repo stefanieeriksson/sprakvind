@@ -63,7 +63,7 @@ the 7 days in the language's usual order, `a` = the short form shown on the tile
 The rooms and things are shown as their pictures (`e`); the word under each follows the shelf-label setting.
 Each order: `t`, `en`, `items` (the tools; `alt` = other tools that also do the job), `room` and `thing` (words from
 the packs). The room is always said in the sentence. "Ask when" (Advanced options) adds a `when` sentence to the order
-and a WHEN row. Code: js/games/market-fix.js. Not in Japanese yet (docs/japanese-backlog.md).
+and a WHEN row. Code: js/games/market-fix.js. Not in Japanese yet (docs/language-gaps.md).
 
 ## A shop with two packs (`groups`)
 
