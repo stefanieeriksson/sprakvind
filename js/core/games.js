@@ -8,6 +8,8 @@
 //   show       () => true when the tab is shown at all (the pet before a pet exists, …). test: true = Test mode only.
 //   phone      false = not on phones (unless Test mode is on).
 //   icon       the tab icon: SVG markup for a 24×24 viewBox (text or function). tip: (language name) => one line.
+//   art        the full-colour tile that replaces icon where it is set (Dec 2026): SVG markup for a 64×64 viewBox,
+//              its own background included (text or function). gameSVG(id) gives art, or icon when there is none.
 //   tabClass   () => extra class on the tab.
 //   look       the stage's data-look while it is open (text or function).
 //   open       () => … for an activity without a set-up screen (the Garden).
@@ -36,6 +38,12 @@ const gameIn = m => (gameOf(m).products || ['startgrind']).includes(PRODUCT);
 const gv = (x, ...a) => (typeof x === 'function' ? x(...a) : x);
 const isRound = m => !!gameOf(m).go;
 const gameIcon = m => gv(gameOf(m).icon) || '';
+const gameSVG = m => {
+  const a = gv(gameOf(m).art);
+  return a
+    ? `<svg class="gart" viewBox="0 0 64 64">${a}</svg>`
+    : `<svg viewBox="0 0 24 24">${gameIcon(m)}</svg>`;
+};
 // Study Hall, Casino and Run: the same analytics parameters (from their word set)
 function wordParams(p, a, m) {
   p.word_packs = a.shift ? 'market_practice' : a.st ? 'surprise' : a.t ? String(a.t) : 'smart_mix';

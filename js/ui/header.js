@@ -47,12 +47,17 @@ if (window.PAL_PRODUCT && window.PAL_PRODUCT.logo) {
 const PHONE = matchMedia('(max-width:760px)'),
   phoneOff = m => gameOf(m).phone === false && PHONE.matches && !S.petTest;
 // the tabs, from GAMES (core/games.js): [id, name, short name], in header order
-const MODES = () =>
+// every game that could have a tab here; MODES leaves out the ones hidden in Settings → Games in the header (S.hg)
+const tabGames = () =>
   Object.values(GAMES)
     .filter(
       g => g.tab != null && gameIn(g.id) && (!g.show || g.show()) && (!g.test || S.petTest) && !phoneOff(g.id)
     )
-    .sort((a, b) => a.tab - b.tab)
+    .sort((a, b) => a.tab - b.tab);
+const hgHidden = () => (Array.isArray(S.hg) ? S.hg : []);
+const MODES = () =>
+  tabGames()
+    .filter(g => !hgHidden().includes(g.id))
     .map(g => [g.id, gv(g.name), gv(g.short)]);
 const modeOn = m => MODES().some(x => x[0] === m);
 let mode = 'cards'; // the open activity: cards (Study Hall), bet (Casino), run, mkt, pet, wit, col (Garden)
@@ -73,7 +78,7 @@ function tabs() {
   document.body.dataset.m = mode || '';
   $('#tabs').innerHTML = MODES()
     .map(([k, v, s]) => {
-      return `<button role="tab" class="g-${k}${gv(gameOf(k).tabClass) || ''}" aria-selected="${k === mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(k)}</svg></span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`;
+      return `<button role="tab" class="g-${k}${gv(gameOf(k).tabClass) || ''}" aria-selected="${k === mode}" aria-controls="stage" aria-label="${v}" data-m="${k}" data-tip="${esc(v)}" data-tipd="${esc(TABD(k))}"><span class="gi" aria-hidden="true">${gameSVG(k)}</span><span class="ll" aria-hidden="true">${v}</span><span class="sl" aria-hidden="true">${s}</span></button>`;
     })
     .join('');
   noteMode();

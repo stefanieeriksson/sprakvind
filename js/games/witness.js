@@ -1103,11 +1103,12 @@ function witEnd() {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('wit', {
-  tab: 70,
+  tab: 60,
   show: () => hasWit(),
   phone: false, // phones: only with Test mode on
   name: 'Witness',
   short: 'Witness',
+  art: '<rect width="64" height="64" fill="#8a6238"/><rect x="5" y="5" width="54" height="54" rx="6" fill="#e9dcb5"/><g transform="translate(5 5) scale(.84375)"><circle cx="32" cy="35" r="9.5" fill="none" stroke="#2b2416" stroke-width="2.6"/><path d="M15 62c2-10 10-14 17-14s15 4 17 14" fill="none" stroke="#2b2416" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="32" cy="27" rx="20" ry="4.2" fill="#2b2416"/><path d="M19 27c0-11 4-16 13-16s13 5 13 16z" fill="#2b2416"/><path d="M19.7 23.5h24.6" stroke="#c9a24a" stroke-width="3"/></g>',
   icon: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.5 14.5 20 20"/><path d="M8.5 12.5c.5-1.5 1.5-2.2 2-2.2s1.5.7 2 2.2M10.5 8.3v.1"/>',
   tip: ln => `Read a witness statement in ${ln}, then draw the person`,
   look: 'noir',

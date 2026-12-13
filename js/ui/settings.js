@@ -178,6 +178,32 @@ $('#lpick').addEventListener('click', e => {
 });
 // ---------- settings drawer (gear, top left): a modal dialog, so focus stays inside; Esc or a click outside closes it ----------
 let setOpener = null;
+// Games in the header: one switch per game that could have a tab (S.hg lists the hidden ones; at least one stays)
+function hgUI() {
+  const box = $('#hglist');
+  if (!box) return;
+  box.innerHTML = tabGames()
+    .map(g => {
+      const on = !hgHidden().includes(g.id);
+      return `<div class="xrow"><span class="xlab" id="hgl-${g.id}">${esc(gv(g.name))}</span><button type="button" class="xsw" data-hg="${g.id}" role="switch" aria-checked="${on}" aria-labelledby="hgl-${g.id}"><i></i></button></div>`;
+    })
+    .join('');
+}
+$('#hglist').addEventListener('click', e => {
+  const b = e.target.closest('[data-hg]');
+  if (!b) return;
+  const id = b.dataset.hg,
+    hid = hgHidden().filter(x => x !== id);
+  if (b.getAttribute('aria-checked') === 'true') {
+    if (MODES().length <= 1) return toast(tr('Keep at least one game in the header'));
+    hid.push(id);
+  }
+  S.hg = hid;
+  save();
+  hgUI();
+  tabs();
+  if (!modeOn(mode) && !inProg) switchTo(MODES()[0][0]); // the open game was hidden: go to the first one left
+});
 function openSettings(sec, opener) {
   const d = $('#setp');
   setOpener = opener || $('#gear');
@@ -185,6 +211,7 @@ function openSettings(sec, opener) {
   voicesPanel();
   voiceNote();
   syncUI();
+  hgUI();
   if (!d.open) {
     if (d.showModal) d.showModal();
     else d.setAttribute('open', '');

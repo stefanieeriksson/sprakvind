@@ -801,9 +801,23 @@ document.addEventListener('click', e => {
 // ---------- this game in the list of activities (core/games.js) ----------
 game('run', {
   products: ['startgrind', 'hp'],
-  tab: 30,
+  tab: 20,
   name: 'Arcade',
   short: 'Arcade',
+  art: (() => {
+    const M = ['..rrr.', '.rrrrr', '..sss.', '..ss..', '.bbbb.', 's.bb.s', '..bb..', '.l..l.', 'l....l'],
+      C = { r: '#e0473a', s: '#ffccaa', b: '#1d2b53', l: '#1d2b53' };
+    let o = '<rect width="64" height="64" fill="#29adff"/><path d="M9 8h6v3h3v3H6v-3h3z" fill="#fff"/>';
+    o +=
+      '<rect y="50" width="64" height="14" fill="#ffec27"/><rect y="50" width="64" height="3" fill="#ab5236"/>';
+    M.forEach((row, j) =>
+      [...row].forEach((c, i) => {
+        if (c !== '.')
+          o += `<rect x="${22 + i * 4}" y="${12 + j * 4}" width="4.2" height="4.2" fill="${C[c]}"/>`;
+      })
+    );
+    return `<g shape-rendering="crispEdges">${o}</g>`;
+  })(),
   icon: () => {
     return `<g transform="translate(4.8 3.6) scale(1.2)" shape-rendering="crispEdges">${SPR.a.svg}</g>`;
   },

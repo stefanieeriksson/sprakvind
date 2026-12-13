@@ -170,6 +170,10 @@ game('col', {
   tab: 80,
   name: 'Garden',
   short: 'Garden',
+  art: () =>
+    S.colv === 'creatures'
+      ? ''
+      : '<rect width="64" height="64" fill="#4a6640"/><path d="M32 38V22" stroke="#e2f5c4" stroke-width="3" stroke-linecap="round"/><path d="M32 27c-2-7-9-9-14-8 1 6 7 9 14 8zM32 24c2-7 9-9 14-8-1 6-7 9-14 8z" fill="#e2f5c4"/><path d="M21 38h22l-3 16H24z" fill="#c8673d"/><rect x="19" y="35" width="26" height="5" rx="1.5" fill="#e07f52"/>',
   icon: () =>
     S.colv === 'creatures'
       ? '<path d="M12 3.5c-4.2 0-6.8 5-6.8 9.6 0 4.4 3 7.4 6.8 7.4s6.8-3 6.8-7.4c0-4.6-2.6-9.6-6.8-9.6z"/><circle cx="9.8" cy="11.5" r="1.1" fill="currentColor"/><circle cx="14.2" cy="11.5" r="1.1" fill="currentColor"/><path d="M10.5 15c1 .8 2 .8 3 0"/>'

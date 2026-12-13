@@ -1821,6 +1821,10 @@ window.SV_STRINGS = {
   'That isn’t a palette: paste the text from Export':
     'Det där är ingen palett: klistra in texten från Exportera',
   'Imported as *': 'Importerad som *',
+  'Games in the header': 'Spel i menyraden',
+  'Switch off the games you never play and their icons leave the top bar. Nothing is lost: switch them back on any time.':
+    'Stäng av spelen du aldrig spelar så försvinner deras ikoner från raden högst upp. Inget går förlorat: slå på dem igen när du vill.',
+  'Keep at least one game in the header': 'Behåll minst ett spel i menyraden',
   'Imported # palettes': 'Importerade # paletter',
   // Sync across devices (core/sync.js)
   'Sync across devices': 'Synka mellan enheter',

@@ -434,6 +434,7 @@ game('trn', {
   tab: 50,
   name: 'Trains',
   short: 'Trains',
+  art: '<rect width="64" height="64" fill="#7cc7ff"/><rect y="48" width="64" height="16" fill="#7cc47a"/><path d="M26 48l-6 16M38 48l6 16" stroke="#5a3d22" stroke-width="2.5"/><rect x="18" y="14" width="28" height="32" rx="9" fill="#e0473a" stroke="#1c1830" stroke-width="2"/><rect x="23" y="19" width="18" height="11" rx="3" fill="#bfe6ff" stroke="#1c1830" stroke-width="1.6"/><circle cx="25" cy="38" r="3" fill="#ffd23f"/><circle cx="39" cy="38" r="3" fill="#ffd23f"/>',
   icon: '<path d="M2 16.2h20" stroke="#5a3d22" stroke-width="1.6"/><path d="M3.2 15.4V9.6h4.6v5.8z" fill="#ffd23f" stroke="#1c1830" stroke-width="1.2"/><path d="M8.6 15.4V9.6h4.6v5.8z" fill="#8fd0ff" stroke="#1c1830" stroke-width="1.2"/><path d="M14 15.4V7.2h3.2v3.2h2.6c.9 0 1.4.6 1.4 1.4v3.6z" fill="#e5413b" stroke="#1c1830" stroke-width="1.2" stroke-linejoin="round"/><path d="M18.6 10.4V7.6h1.6v2.8z" fill="#1c1830"/><circle cx="19.9" cy="4.6" r="1.4" fill="#fff" stroke="none"/><circle cx="18.2" cy="3.4" r="1" fill="#fff" stroke="none" opacity=".8"/><g fill="#1c1830" stroke="#c9ccd3" stroke-width=".9"><circle cx="5.5" cy="17" r="1.3"/><circle cx="10.9" cy="17" r="1.3"/><circle cx="15.6" cy="17" r="1.3"/><circle cx="19.2" cy="17" r="1.3"/></g>',
   tip: ln => `Couple the word carriages into a sentence in ${ln}`,
   look: 'trn',

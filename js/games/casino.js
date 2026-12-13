@@ -478,9 +478,20 @@ document.addEventListener('click', e => {
 // ---------- this game in the list of activities (core/games.js) ----------
 game('bet', {
   products: ['startgrind', 'hp'],
-  tab: 40,
+  tab: 30,
   name: 'Casino',
   short: 'Casino',
+  art: (() => {
+    let o =
+      '<rect width="64" height="64" fill="#1b7d80"/><circle cx="32" cy="33" r="19" fill="rgba(0,0,0,.25)"/>';
+    o += '<circle cx="32" cy="31" r="19" fill="#c2407e"/>';
+    for (let i = 0; i < 8; i++)
+      o += `<rect x="29.5" y="12" width="4.9" height="4.6" rx="1" fill="#f7efe4" transform="rotate(${i * 45} 32 31)"/>`;
+    return (
+      o +
+      '<circle cx="32" cy="31" r="11.8" fill="none" stroke="#f7efe4" stroke-width="1.6" stroke-dasharray="3 2.4" opacity=".85"/>'
+    );
+  })(),
   icon: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.9"/><path d="M12 3.4v3.4M12 17.2v3.4M3.4 12h3.4M17.2 12h3.4"/>',
   tip: 'Bet chips on how sure you are of each word',
   look: 'table',

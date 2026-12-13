@@ -684,3 +684,19 @@
     height: 38px;
   }
 }
+/* full-colour game tiles (games' art, Dec 2026): the drawing fills the square, background included */
+#tabs .gi > svg.gart,
+.pnb .gi > svg.gart,
+.welj .wji > svg.gart {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  fill: #000;
+  stroke: none;
+  stroke-width: 1;
+}
+.welj .wji:has(> svg.gart) {
+  overflow: hidden;
+  background: none;
+  box-shadow: none;
+}

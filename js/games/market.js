@@ -868,7 +868,7 @@ function mktEnd() {
        ]
          .map(
            ([m, n]) =>
-             `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24">${gameIcon(m)}</svg></span></button>`
+             `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true">${gameSVG(m)}</span></button>`
          )
          .join('')}</div>`
      : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
@@ -880,9 +880,20 @@ function mktEnd() {
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('mkt', {
-  tab: 60,
+  tab: 40,
   name: () => UIX.market,
   short: () => UIX.marketShort,
+  art: (() => {
+    let o = '<rect width="64" height="64" fill="#fff3dd"/>';
+    for (let i = 0; i < 6; i++) {
+      const c = i % 2 ? '#fff3dd' : '#d9452f';
+      o += `<rect x="${4 + i * 9.4}" y="6" width="9.4" height="12" fill="${c}"/><circle cx="${8.7 + i * 9.4}" cy="18" r="4.7" fill="${c}"/>`;
+    }
+    return (
+      o +
+      '<g fill="none" stroke="#8a3a17" stroke-linecap="round" stroke-linejoin="round"><path d="M18 33h28l-3 18H21z" stroke-width="3"/><path d="M24 33l4-7M40 33l-4-7" stroke-width="3"/><path d="M27 38v8M32 38v8M37 38v8" stroke-width="2.4"/></g>'
+    );
+  })(),
   icon: '<path d="M4 9.5h16l-1.3 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9.5 11 4M15.5 9.5 13 4M9 13.5v3M12 13.5v3M15 13.5v3"/>',
   tip: ln => `Work a shift: serve customers who order in ${ln}`,
   look: 'market',

@@ -315,9 +315,10 @@ function reviewNext(s, k) {
 // ---------- this game in the list of activities (core/games.js) ----------
 game('cards', {
   products: ['startgrind', 'hp'],
-  tab: 20,
+  tab: 70,
   name: 'Study Hall',
   short: 'Study',
+  art: '<rect width="64" height="64" fill="#5a3820"/><circle cx="54" cy="6" r="22" fill="#ffce7a" opacity=".25"/><path d="M10 22c7-3 15-3 22 2 7-5 15-5 22-2v24c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#fff4dc" stroke="#ffd27a" stroke-width="1.5"/><path d="M32 24v24" stroke="#c9a26a" stroke-width="1.5"/>',
   icon: '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
   tip: 'Flashcards: flip new words, type the ones you know',
   look: 'hall',
