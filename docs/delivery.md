@@ -17,8 +17,8 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
   later if the concept works.
 - **The car drives itself** along the roads; the player's job is the language.
 - **Phones:** a small fixed map to start with; see how it feels.
-- **Test mode only** for the first draft, with its own tab, and **four looks** to switch between (drawing only):
-  Illustrated town, Paper map, Satnav, Toy town.
+- **Test mode only** for the first draft, with its own tab. **Three looks** (drawing only), picked before the shift
+  under Advanced options: Illustrated town, Paper map, Satnav. (Toy town was tried and dropped.)
 
 ## What the first draft has (try/delivery)
 

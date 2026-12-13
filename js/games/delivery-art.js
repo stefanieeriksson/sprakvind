@@ -1,4 +1,4 @@
-// games/delivery-art.js: Delivery's map drawn in four looks (town, paper, satnav, toy); only the drawing changes, not the game.
+// games/delivery-art.js: Delivery's map drawn in three looks (town, paper, satnav); only the drawing changes, not the game.
 //
 // dvMapSVG(map, look) gives the whole map as SVG (480 × 360), with every place in a <g class="dvp" data-p="…"> the game
 // listens to, a hidden ring (.dvsel) that the game's classes show (sel, ok, bad), an empty route layer under the buildings (#dvroute) and
@@ -6,9 +6,8 @@
 const DV_LOOKS = [
   ['town', 'Illustrated town'],
   ['paper', 'Paper map'],
-  ['nav', 'Satnav'],
-  ['toy', 'Toy town']
-];
+  ['nav', 'Satnav']
+]; // a fourth, Toy town, was tried in the first draft and dropped (13 Dec 2026, her choice)
 const DVO = 'stroke="#4a3b35" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
 const dvHash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const dvPts = p => p.map(([x, y]) => x + ',' + y).join(' ');
@@ -143,38 +142,6 @@ const DVL = {
     station: p =>
       `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="2" fill="#2c374b" stroke="#4a5a75" stroke-width="1"/><path d="M${p.x + 8} ${p.y + p.h - 10}h${p.w - 16}M${p.x + 8} ${p.y + p.h - 18}h${p.w - 16}" stroke="#6b7a94" stroke-width="1.4"/>`,
     car: '<path d="M-9 -8 12 0-9 8-4 0z" fill="#3fd0ff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
-  },
-  toy: {
-    ground: '#8fd16f',
-    road: [['#4b4f58', 22]],
-    dash: ['#ffd34d', 2.5, '10 8'],
-    park: 'fill="#6fbf5a"',
-    water: 'fill="#5fb4e8"',
-    beach: 'fill="#ffe08a"',
-    route: ['#fff', 4, '2 7'],
-    sel: '#fff',
-    lab: (t, x, y, a) => {
-      const w = t.length * 5.4 + 12;
-      return `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w / 2}" y="-7" width="${w}" height="14" rx="7" fill="#fff"/><text class="dvlab" y="3.5">${esc(t)}</text></g>`;
-    },
-    tree: (x, y) =>
-      `<ellipse cx="${x + 3}" cy="${y + 11}" rx="8" ry="3" fill="#5aa469"/><rect x="${x - 1.5}" y="${y + 2}" width="3" height="9" fill="#8a5a32"/><circle cx="${x}" cy="${y}" r="8" fill="#3f9a4f"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="2.5" fill="#7cc46a"/>`,
-    house: p => {
-      const k = dvHash(p.id) % 5,
-        top = ['#e8636b', '#4c7fd1', '#ffd34d', '#9b7fd1', '#ff9f45'][k],
-        side = ['#b84a50', '#3a62a3', '#d9ad2f', '#7a62a8', '#cc7a33'][k],
-        { x, y, w, h } = p;
-      return `<rect x="${x + 4}" y="${y + 4}" width="${w}" height="${h}" rx="4" fill="${side}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${top}"/><rect x="${x}" y="${y}" width="${w}" height="${h * 0.4}" rx="4" fill="${side}"/><circle cx="${x + w / 2}" cy="${y + h * 0.66}" r="7.5" fill="#fff"/><text class="dvno" x="${x + w / 2}" y="${y + h * 0.66 + 3.5}">${p.n}</text>`;
-    },
-    rest: p => {
-      const { x, y, w, h } = p;
-      return `<rect x="${x + 4}" y="${y + 4}" width="${w}" height="${h}" rx="5" fill="#cfd3dc"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fff8ea"/><rect x="${x}" y="${y}" width="${w}" height="9" rx="4" fill="#e8636b"/><rect x="${x + w / 2 - 14}" y="${y + 14}" width="28" height="19" rx="3" fill="#fff"/>${dvFlag(p.cu, x + w / 2 - 12, y + 15.5, 24, 16)}`;
-    },
-    base: p =>
-      `<rect x="${p.x + 4}" y="${p.y + 4}" width="${p.w}" height="${p.h}" rx="5" fill="#7b8494"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5" fill="#c8ccd4"/><rect x="${p.x + 8}" y="${p.y + 10}" width="${p.w - 16}" height="${p.h - 14}" rx="3" fill="#5b6472"/>`,
-    station: p =>
-      `<rect x="${p.x + 4}" y="${p.y + 4}" width="${p.w}" height="${p.h}" rx="5" fill="#b84a50"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5" fill="#e8636b"/><circle cx="${p.x + p.w / 2}" cy="${p.y + p.h / 2}" r="10" fill="#fff"/><path d="M${p.x + p.w / 2} ${p.y + p.h / 2 - 6}v6h4" stroke="#3d3a3a" stroke-width="2" fill="none" stroke-linecap="round"/>`,
-    car: '<rect x="-12" y="-8" width="24" height="16" rx="6" fill="#e8636b"/><rect x="0" y="-6" width="8" height="12" rx="3" fill="#cfeaf7"/><circle cx="-7" cy="-9" r="3" fill="#3d3a3a"/><circle cx="7" cy="-9" r="3" fill="#3d3a3a"/><circle cx="-7" cy="9" r="3" fill="#3d3a3a"/><circle cx="7" cy="9" r="3" fill="#3d3a3a"/>'
   }
 };
 function dvMapSVG(map, look, mini) {
@@ -213,7 +180,7 @@ function dvMapSVG(map, look, mini) {
       tap = p.k !== 'base' && !mini;
     s +=
       `<g class="dvp dv-${p.k}"${tap ? ` data-p="${p.id}" role="button" tabindex="0" aria-label="${esc(dvPlaceName(p))}"` : ''}${tr}>` +
-      `<rect class="dvsel" x="${p.x - pad}" y="${p.y - pad - (p.k === 'h' && look === 'town' ? 2 : 0)}" width="${p.w + 2 * pad + (look === 'toy' ? 4 : 0)}" height="${p.h + 2 * pad + (p.k === 'h' && look === 'town' ? 2 : 0) + (look === 'toy' ? 4 : 0)}" rx="7" fill="none" stroke="${L.sel}" stroke-width="3"/>` +
+      `<rect class="dvsel" x="${p.x - pad}" y="${p.y - pad - (p.k === 'h' && look === 'town' ? 2 : 0)}" width="${p.w + 2 * pad}" height="${p.h + 2 * pad + (p.k === 'h' && look === 'town' ? 2 : 0)}" rx="7" fill="none" stroke="${L.sel}" stroke-width="3"/>` +
       body +
       (tap
         ? `<rect class="dvhit" x="${p.x - pad}" y="${p.y - pad}" width="${p.w + 2 * pad}" height="${p.h + 2 * pad}" fill="transparent"/>`

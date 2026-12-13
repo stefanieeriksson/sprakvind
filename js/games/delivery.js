@@ -9,7 +9,8 @@
 // - The car drives itself along the roads (shortest way) from where it is to the restaurant, then to the house.
 // - Shifts of 4, 7, 12 or 20 orders. A perfect shift (every order right) of each size on a map opens the next map.
 //   "Open all maps" on the set-up screen opens them all; progress still counts. Progress is per language (S.dlv).
-// - Looks (Show: Illustrated town, Paper map, Satnav, Toy town; S.hide.dlv.look) only change the drawing.
+// - Looks (Advanced options on the set-up screen: Illustrated town, Paper map, Satnav; S.hide.dlv.look) only change the
+//   drawing. The player picks one before the shift.
 const DV_SIZES = [4, 7, 12, 20];
 const DV_JOBS = [
   ['food', 'Food delivery', true],
@@ -161,6 +162,7 @@ function dvMini(m, open, cur) {
   return `<button class="dvmc" data-v="${m.id}" aria-pressed="${m.id === cur}"${open ? '' : ' disabled'} aria-label="${esc(m.en)}${open ? '' : ', locked'}"><span class="dvmp" aria-hidden="true">${dvMapSVG(m, dvLook(), true)}</span><span class="dvmn"><b>${esc(m.en)}</b>${open ? `<ul class="mkticks">${DV_SIZES.map(n => `<li class="${d[n] ? 'ok' : ''}"><span aria-hidden="true">${d[n] ? '✓' : ''}</span>${n}</li>`).join('')}</ul>` : '<small>A perfect shift of 4, 7, 12 and 20 on the map before opens it</small>'}</span></button>`;
 }
 SUI.dlv = cfg => {
+  if (S.hide && S.hide.dlv && S.hide.dlv.look && !DVL[S.hide.dlv.look]) delete S.hide.dlv.look; // a dropped look (toy)
   const L = dvL(),
     sel = () =>
       document.querySelectorAll('.dvmc').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === cfg.t));
@@ -170,7 +172,7 @@ SUI.dlv = cfg => {
  <h4 id="dvmh">Map</h4><div class="dvmaps" role="group" aria-labelledby="dvmh" data-k="t">${DLV_MAPS.map(m => dvMini(m, dvOpen(m.id), cfg.t)).join('')}</div>
  <p class="hh"><label class="dvall"><input type="checkbox" id="dvopen"${dvS().open ? ' checked' : ''}> Open all maps (progress still counts)</label></p>
  <h4 id="dvnh">How many orders?</h4><div class="seg" role="group" aria-labelledby="dvnh" data-k="n">${DV_SIZES.map(n => `<button data-v="${n}" aria-pressed="${n === cfg.n}"><b>${n}</b><span>${n === 4 ? 'XS' : n === 7 ? 'Short' : n === 12 ? 'Medium' : 'Long'}</span></button>`).join('')}</div>
- ${hideCtl('dlv')}
+ <details class="mkadv"><summary>Advanced options</summary>${hideCtl('dlv')}</details>
  <div class="gofoot"><div class="pinfo"><b id="dsum">${esc(dvMap(cfg.t).en)}</b><span id="sinfo">Food delivery · ${cfg.n} orders</span></div><button class="pri go" id="sgo"${L ? '' : ' disabled'}>Start shift</button></div>`,
     upd: c => {
       sel();
@@ -249,7 +251,7 @@ function dvDraw() {
     o = s.cur.o,
     lk = dvLook();
   $('#stage').innerHTML =
-    `<div class="dvw" data-look="${lk}"><div class="dvmapw">${dvMapSVG(s.map, lk)}<div class="dvlooks" role="group" aria-label="Look">${DV_LOOKS.map(([k, n]) => `<button type="button" data-lk="${k}" aria-pressed="${k === lk}">${n}</button>`).join('')}</div></div>` +
+    `<div class="dvw" data-look="${lk}"><div class="dvmapw">${dvMapSVG(s.map, lk)}</div>` +
     `<div class="dvcard"><div class="dvtop"><span class="dvk">Order ${s.k + 1} of ${s.n}</span><span class="mkbar dvbar"><i id="dvpat"></i></span></div>` +
     `<div class="dvbub">${dvEar() ? `<button type="button" class="earc" data-say="${esc(o.t)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again</small></span></button><p class="dvord dvhid" lang="${LANG.code}" id="dvord">${esc(o.t)}</p>` : `<p class="dvord" lang="${LANG.code}" id="dvord">${esc(o.t)}</p>${spk(o.t)}`}</div>` +
     `<div class="dvslots" id="dvslots"></div><div class="dvmenu" id="dvmenu"></div>` +
@@ -267,21 +269,6 @@ function dvDraw() {
       dvTap(g.dataset.p);
     }
   });
-  $('#stage .dvlooks').onclick = e => {
-    const b = e.target.closest('[data-lk]');
-    if (!b || s.phase === 'drive') return;
-    S.hide = S.hide || {};
-    S.hide.dlv = Object.assign({}, S.hide.dlv, { look: b.dataset.lk });
-    save();
-    const keep = {
-      phase: s.phase,
-      res: $('#dvres').innerHTML,
-      hidden: $('#dvres').hidden,
-      btn: $('#dvdrive').textContent
-    };
-    dvDraw();
-    if (keep.phase === 'res') dvShowRes(keep.res, keep.btn);
-  };
   $('#dvdrive').onclick = () => (s.phase === 'res' ? dvAfter() : dvDrive(false));
   dvUpd();
   dvBar();
@@ -401,7 +388,6 @@ function dvDrive(timeout) {
   if (s.phase !== 'pick') return;
   s.phase = 'drive';
   $('#dvdrive').disabled = true;
-  document.querySelectorAll('#stage .dvlooks button').forEach(b => (b.disabled = true));
   const r = c.r && s.map.places.find(p => p.id === c.r),
     h = c.h && s.map.places.find(p => p.id === c.h);
   if (timeout) toast('Time’s up: off you go with what you picked');
@@ -556,7 +542,7 @@ game('dlv', {
     ],
     ['look', 'town', DV_LOOKS, 'Look']
   ],
-  optsNote: 'The look only changes how the map is drawn (you can switch it during a shift too).',
+  optsNote: 'The look only changes how the map is drawn.',
   leave: 'Leave this shift?',
   state: () => dv,
   track: 'delivery',
