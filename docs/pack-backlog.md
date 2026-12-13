@@ -14,25 +14,28 @@ The level is the pack's `lv`. Each pack reuses an existing icon (`ic`) until Cla
 A pack with verbs among nouns: the pack's `t` is `n`, and each verb gets its own `"t": "v"` (adjectives `"a"`,
 phrases `"h"`).
 
-| Code | Pack id | Name | Level | Words |
-|---|---|---|---|---|
-| P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |
-| P02 | `hobby` | Free time & hobbies | A2 | 38 |
-| P03 | `money` | Shopping & money | A2 | 38 |
-| P04 | `routine` | Daily routine | A2 | 36 |
-| P05 | `enviro` | Climate & environment | B1 | 38 |
-| P06 | `tech` | Technology & internet | B1 | 40 |
-| P07 | `relat` | Relationships | B1 | 38 |
-| P08 | `care` | Health & care | B1 | 40 |
-| P09 | `society` | Society & community | B2 | 38 |
-| P10 | `opinion` | Opinions & arguments | B2 | 38 |
-| P11 | `career` | Work & career | B2 | 40 |
-| P12 | `housing` | Money & housing | B2 | 38 |
-| P13 | `culture` | Culture & media | B2 | 39 |
-| P14 | `prep` | Prepositions | A2 | 40 |
-| P15 | `adj3` | Adjectives 3 | B1 | 47 |
-| P16 | `adv3` | Adverbs 3 | B1 | 43 |
-| X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |
+"Merged" is the date the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
+when merging the last language's PR.
+
+| Code | Pack id | Name | Level | Words | Merged |
+|---|---|---|---|---|---|
+| P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |  |
+| P02 | `hobby` | Free time & hobbies | A2 | 38 |  |
+| P03 | `money` | Shopping & money | A2 | 38 |  |
+| P04 | `routine` | Daily routine | A2 | 36 |  |
+| P05 | `enviro` | Climate & environment | B1 | 38 |  |
+| P06 | `tech` | Technology & internet | B1 | 40 |  |
+| P07 | `relat` | Relationships | B1 | 38 |  |
+| P08 | `care` | Health & care | B1 | 40 |  |
+| P09 | `society` | Society & community | B2 | 38 |  |
+| P10 | `opinion` | Opinions & arguments | B2 | 38 |  |
+| P11 | `career` | Work & career | B2 | 40 |  |
+| P12 | `housing` | Money & housing | B2 | 38 |  |
+| P13 | `culture` | Culture & media | B2 | 39 |  |
+| P14 | `prep` | Prepositions | A2 | 40 | 13 Dec 2026 |
+| P15 | `adj3` | Adjectives 3 | B1 | 47 |  |
+| P16 | `adv3` | Adverbs 3 | B1 | 43 |  |
+| X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
 
