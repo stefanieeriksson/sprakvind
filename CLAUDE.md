@@ -137,7 +137,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   where more orders would help). She likes hand-written orders: longer ones and a bit silly are welcome (55 added
   12 Dec 2026, all six languages). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
-- Trains (Dec 2026): Mode Translate / Question (questions in every es, de, sv pack, starter packs only in fr, en, ja; docs/language-gaps.md) and How
+- Trains (Dec 2026): Mode Translate / Question (questions in every pack of es, de, fr, sv, en; ja starter packs only; docs/language-gaps.md) and How
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
   12, 20 at your top level; "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings. Smoke: `python3 tests/smoke.py --only trains`.
