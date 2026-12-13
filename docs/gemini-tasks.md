@@ -69,7 +69,9 @@ lowest "practice" numbers for that language.
 - Run `node tools/market-coverage.js` before you start, and again at the end.
 - Add the Count of new orders per shop (default 8–10), in the format in `docs/shops-schema.md` ("Item shops"): `t`, `en`, `items`
   (`w`, `q`, optional `col`, `size`, `alt`), optional `words`.
-- Make them fun: a bit longer, a bit silly, a customer with a strange reason or a small story, but natural everyday
+- Make them fun: a bit longer, a bit silly, a customer with a strange reason or a small story. Stefanie loves
+  oddly specific, inane details ("It's Thursday, and you have to eat pancakes on Thursdays."); now and then an
+  absurd twist is welcome too (a cat's wedding). Always natural everyday
   language at A1–A2 level, with exact grammar (colour, size and number agree with the noun; Japanese: correct
   counters, same style as the existing Japanese orders).
 - 1 item per order, at most 2. Spread the orders over the shop's items, starting with items that no order asks for yet.

@@ -152,7 +152,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   it never navigates to the Garden. Only on the Garden page does a row open that pack there.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
-  where more orders would help). She likes hand-written orders: longer ones and a bit silly are welcome (55 added
+  where more orders would help). She likes hand-written orders: longer ones, a bit silly, with oddly specific inane details, are welcome (55 added
   12 Dec 2026, all six languages). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Trains (Dec 2026): Mode Translate / Question (questions in every pack of every language, ja since 13 Dec 2026 via Gemini) and How
