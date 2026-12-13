@@ -11,8 +11,7 @@ const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 function paint() {
   const OF = openFAM(),
     sol = OF.filter(o => status(o.id) === 'solid').length;
-  const bv = runHS().best,
-    du = openC().filter(due).length;
+  const bv = runHS().best; // no Due count in the header (her call, 13 Dec 2026: hundreds due on day one is too much)
   const st = (k, icon, v, lab, full) =>
     `<div class="stat ${k}" role="listitem" data-tip="${full}" aria-label="${full}"><span class="si ${k}" aria-hidden="true">${icon}</span><span aria-hidden="true"><b>${esc(v)}</b><small>${lab}</small></span></div>`;
   $('#stats').innerHTML =
@@ -31,8 +30,7 @@ function paint() {
       'Solid',
       `${sol} of ${OF.length} families solid`
     ) +
-    st('du', `<svg viewBox="0 0 24 24">${SIC.du}</svg>`, du, 'Due', `${pl(du, 'word')} due`) +
-    st('tr', `<svg viewBox="0 0 24 24">${SIC.tr}</svg>`, bv, 'Best run', `Best run: ${bv} points`);
+    st('tr', `<svg viewBox="0 0 24 24">${SIC.tr}</svg>`, bv, 'Arcade best', `Arcade best: ${bv} points`);
   paintMini();
   hdrFitSoon();
 }

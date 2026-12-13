@@ -997,6 +997,8 @@ window.SV_STRINGS = {
   '* of * families solid': '* av * familjer säkra',
   'Best run': 'Bästa lopp',
   'Best run: * points': 'Bästa lopp: * poäng',
+  'Arcade best': 'Arkadens bästa',
+  'Arcade best: * points': 'Arkadens bästa: * poäng',
   Garden: 'Trädgård',
   Pet: 'Djur',
   Study: 'Plugga',
