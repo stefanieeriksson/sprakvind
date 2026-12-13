@@ -347,12 +347,14 @@ def trains_suite(r, pg):
             ".find(x=>sb.cur.all[+x.dataset.tk]===t);b.click()})")
     for code in ['es', 'de', 'sv']:
         r.ev(f"setLang('{code}')"); pg.wait_for_timeout(400)
-        r.ev("S.tdo=false;S.tpp=false;S.trp={};inProg=null;S.setup.trn={t:'m',n:4,md:'q',d:'x'}")
+        # no Library pick (an earlier suite may leave packs picked that have no questions)
+        r.ev("S.tdo=false;S.tpp=false;S.trp={};inProg=null;S.setup.trn={t:'m',n:4,md:'q',d:'x'};S.setup.cards=Object.assign({},S.setup.cards,{t:''})")
         r.tab('trn'); pg.wait_for_timeout(200)
         r.check(r.ev("[...document.querySelectorAll('.trlv button')].filter(b=>b.disabled).length") == 3, f'{code} trains: Medium, Hard and Expert should start locked')
         r.check(r.ev("document.querySelector('.trlv [aria-pressed=\"true\"]').dataset.v") == 'e', f'{code} trains: a locked saved level should fall back to Easy')
         # Question mode, Expert (open all): the question shows, extras come along, the right answer is accepted
         r.ev("S.tdo=true;trnGo({t:'m',n:4,md:'q',d:'x'})"); pg.wait_for_timeout(150)
+        r.check(r.ev("inProg==='trn' && sb.qm && sb.i===0"), f'{code} trains: the Question game did not start')
         for _ in range(4):
             r.check(r.ev("sb.qm && !!sb.cur.c.q && document.querySelector('.sntask').textContent===sb.cur.c.q[0]"), f'{code} trains: the question is not shown')
             n = r.ev("sb.cur.all.length-sb.cur.toks.length")
