@@ -1,8 +1,8 @@
 /* 06-casino.css: The Casino: table, bets, hot table, payout slip, reels. */
 /* A · the table: the stage becomes a felt table, topics are cards dealt on it, sizes are poker chips */
 :root {
-  --felt: light-dark(var(--p-cs-felt, #0f5e63), #0b3a3d);
-  --rail: light-dark(var(--p-cs-rail, #0a4a4e), #06282a);
+  --felt: light-dark(var(--p-cs-felt, #004046), #0b3a3d);
+  --rail: light-dark(var(--p-cs-rail, #003237), #06282a);
   --fmute: light-dark(var(--p-cs-fmute, #bfe1dd), #a3c9c5);
   --tcard: light-dark(var(--p-cs-card, #fbfdfc), #15403f);
   /* the Casino's selection colour: magenta */
@@ -354,7 +354,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   background: var(
     --p-cs-bar,
-    light-dark(var(--p-cs-rail, #0a4a4e), #06282a)
+    light-dark(var(--p-cs-rail, #003237), #06282a)
   ); /* solid, like every start bar */
 }
 .deal {

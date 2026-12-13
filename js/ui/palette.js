@@ -20,11 +20,11 @@ const PALS = [
   ['Status colours', 's-shaky', 'Shaky', '#f08a2b'],
   ['Status colours', 's-get', 'Getting there', '#a8b94e'],
   ['Status colours', 's-solid', 'Solid', '#1fa64a'],
-  ['Answer tiles', 'at-1', 'Tile 1 (circle)', '#a3336b'],
-  ['Answer tiles', 'at-2', 'Tile 2 (triangle)', '#3a4ca6'],
-  ['Answer tiles', 'at-3', 'Tile 3 (hexagon)', '#a0500c'],
-  ['Answer tiles', 'at-4', 'Tile 4 (star)', '#14705f'],
-  ['Answer tiles', 'at-tx', 'Text and shapes on the tiles', '#ffffff'],
+  ['Answer tiles', 'at-1', 'Tile 1 (circle)', '#d494ed'],
+  ['Answer tiles', 'at-2', 'Tile 2 (triangle)', '#56aaf8'],
+  ['Answer tiles', 'at-3', 'Tile 3 (hexagon)', '#f1b960'],
+  ['Answer tiles', 'at-4', 'Tile 4 (star)', '#9ac55e'],
+  ['Answer tiles', 'at-tx', 'Text and shapes on the tiles', '#2a2230'],
   ['Pack panel', 'g-pnl', 'Panel background', '#f8f6f3'],
   ['Pack panel', 'g-pnll', 'Panel border', '#f8f6f3'],
   ['Pack panel', 'g-pnlh', 'Heading', '#b5452a', 'g-acc'],
@@ -90,9 +90,9 @@ const PALS = [
   ['Run', 'rn-title', 'Title', '#ffec27'],
   ['Run', 'rn-pg', 'Page background here', '#fffaf3', 'g-bg'],
   ['Run', 'rn-pnl', 'Pack panel here', '#fdf4ea', 'g-pnl'],
-  ['Casino', 'cs-felt', 'Felt', '#0f5e63'],
-  ['Casino', 'cs-rail', 'Rail', '#0a4a4e', '', { a93: 0.93 }],
-  ['Casino', 'cs-bar', 'Start bar', '#0a4a4e', 'cs-rail', { a93: 0.93 }],
+  ['Casino', 'cs-felt', 'Felt', '#004046'],
+  ['Casino', 'cs-rail', 'Rail', '#003237', '', { a93: 0.93 }],
+  ['Casino', 'cs-bar', 'Start bar', '#003237', 'cs-rail', { a93: 0.93 }],
   ['Casino', 'cs-text', 'Text on the felt', '#f1faf8'],
   ['Casino', 'cs-fmute', 'Muted text on the felt', '#bfe1dd'],
   ['Casino', 'cs-card', 'Cards on the table', '#fbfdfc'],
@@ -222,13 +222,13 @@ const PSL = Object.fromEntries(PALS.map(s => [s.id, s])),
 // presets: only the slots they change; everything else stays Original. The black header is the same in all of them.
 const PPRE = {
   v3: {
-    n: 'Original v3',
-    d: 'A near-black page, a light pack panel and a white Market with purple accents. The same as Default for now.',
+    n: 'Default v1',
+    d: 'The look until 13 Dec 2026: a near-black page, a light pack panel, a white Market with purple accents, magenta, blue, brown and teal answer tiles with white text, and a lighter Casino felt.',
     c: {}
   },
   v2: {
     n: 'Original v2',
-    d: 'The look before Original v3: the cream page, pack panel and terracotta Market.',
+    d: 'The look before Default v1: the cream page, pack panel and terracotta Market.',
     c: {
       'g-page': '#fffaf3',
       'g-pagetxt': '#75604f',
@@ -1098,6 +1098,19 @@ Object.assign(PPRE, {
     }
   }
 });
+// Default v2 (13 Dec 2026, her pick) baked in the balanced answer tiles (dark text) and the deep teal Casino felt.
+// Default v1 holds the colours they replaced, and every other preset keeps them where it didn't set its own.
+// Next time: name the old look "Default v2" (key v4), and add the replaced colours the same way.
+const PV1 = {
+  'at-1': '#a3336b',
+  'at-2': '#3a4ca6',
+  'at-3': '#a0500c',
+  'at-4': '#14705f',
+  'at-tx': '#ffffff',
+  'cs-felt': '#0f5e63',
+  'cs-rail': '#0a4a4e'
+};
+for (const p of Object.values(PPRE)) p.c = { ...PV1, ...p.c };
 const PKEY = 'sprakvind-palettes';
 let PST = null,
   palT = 0;
@@ -1214,7 +1227,7 @@ function palPaint() {
       .map(([k, p]) => opt('p:' + k, p.n))
       .join('')}</optgroup>` +
     `${saved.length ? `<optgroup label="Saved">${saved.map(n => opt('s:' + n, n)).join('')}</optgroup>` : ''}</select></label>` +
-    `<p class="palds">${a === 'o' ? 'The game as it is today (for now the same as Original v3).' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
+    `<p class="palds">${a === 'o' ? 'The game as it is today (Default v2, 13 Dec 2026).' : a.startsWith('p:') ? esc(PPRE[a.slice(2)].d) : 'Saved in this browser.'}</p>` +
     `<p class="palst"${dirty ? '' : ' hidden'}><b>Unsaved changes</b><button type="button" data-pa="revert">Undo changes</button></p>` +
     `<div class="palrow"><input type="text" id="palnm" maxlength="40" placeholder="Name" aria-label="Palette name" value="${sv ? esc(a.slice(2)) : ''}"><button type="button" data-pa="saveas">Save as new</button></div>` +
     `<div class="palrow">${sv ? `<button type="button" data-pa="save"${dirty ? '' : ' disabled'}>Save</button><button type="button" data-pa="rename">Rename</button><button type="button" data-pa="del">Delete</button>` : '<span class="palhint">Changes to a preset: save them as a new palette.</span>'}</div>` +

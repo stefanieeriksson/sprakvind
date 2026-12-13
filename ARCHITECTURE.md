@@ -286,8 +286,11 @@ Original values, is `PALS` in js/ui/palette.js. To make a palette exported from 
 slot's fallback colour in css/ with the exported value (and its Original in `PALS`), then check with tests/screens.py.
 Keep the old look viewable as a preset in `PPRE` (as "Original v1" was kept when Original v2, Dec 2026, baked in
 WIP's Garden and Kiosk, and "Original v2" was kept when Original v3 baked in her WIP v5: near-black page, light pack
-panel, white Market with purple accents; the fruit-stall picture uses the Market title colour). The baked look is listed as "Default" in the lab; when it changes,
-fill the "Original v3" preset (empty while it equals Default) with the old values. Status colours (Need, Shaky, Getting
+panel, white Market with purple accents; the fruit-stall picture uses the Market title colour). The baked look is listed as "Default" in the lab.
+From 13 Dec 2026 old defaults are numbered "Default v1", "Default v2"… (her choice): Default v2 baked in the balanced
+answer tiles and the deep teal Casino felt, and "Default v1" (preset key v3, the former Original v3) holds what they
+replaced, via `PV1` in palette.js, which also gives every other preset those old values. Next time add a "Default v2"
+preset and a `PV2` the same way. Status colours (Need, Shaky, Getting
 there, Solid) are one set used everywhere, the pack panel included; don't add per-area status slots. Give the other presets the old values of the baked slots they didn't set, so they keep
 their look. The game has one look (light) in both OS modes (`color-scheme: light` in 01-base.css), so `light-dark()` always
 takes its first value; new colours need no dark value.

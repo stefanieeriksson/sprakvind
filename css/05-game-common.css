@@ -458,7 +458,7 @@ html[lang='sv'] #pw:empty::before {
   margin: 14px 0;
 }
 .opts.tiles .tile {
-  --tc: var(--p-at-1, #a3336b);
+  --tc: var(--p-at-1, #d494ed);
   position: relative;
   display: flex;
   align-items: center;
@@ -470,7 +470,7 @@ html[lang='sv'] #pw:empty::before {
   border: 0;
   border-radius: 16px;
   background: var(--tc);
-  color: var(--p-at-tx, #fff);
+  color: var(--p-at-tx, #2a2230);
   font-weight: 700;
   line-height: 1.25;
   text-align: left;
@@ -482,13 +482,13 @@ html[lang='sv'] #pw:empty::before {
     transform 0.12s;
 }
 .opts.tiles .t1 {
-  --tc: var(--p-at-2, #3a4ca6);
+  --tc: var(--p-at-2, #56aaf8);
 }
 .opts.tiles .t2 {
-  --tc: var(--p-at-3, #a0500c);
+  --tc: var(--p-at-3, #f1b960);
 }
 .opts.tiles .t3 {
-  --tc: var(--p-at-4, #14705f);
+  --tc: var(--p-at-4, #9ac55e);
 }
 .tile .tx {
   display: block;
@@ -509,7 +509,7 @@ html[lang='sv'] #pw:empty::before {
   top: 13px;
   width: 18px;
   height: 18px;
-  fill: var(--p-at-tx, #fff);
+  fill: var(--p-at-tx, #2a2230);
   opacity: 0.92;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -528,7 +528,7 @@ html[lang='sv'] #pw:empty::before {
 .opts.tiles .tile.ok,
 .opts.tiles .tile.bad {
   background: var(--tc);
-  color: var(--p-at-tx, #fff);
+  color: var(--p-at-tx, #2a2230);
   opacity: 1;
 }
 .opts.tiles .tile.ok {
@@ -546,7 +546,14 @@ html[lang='sv'] #pw:empty::before {
 }
 .opts.tiles .tile.bad {
   background: color-mix(in srgb, var(--tc) 30%, transparent);
-  color: color-mix(in srgb, var(--p-at-tx, #fff) 30%, transparent);
+  color: color-mix(
+    in srgb,
+    var(--tc) 80%,
+    transparent
+  ); /* faded tile: its own colour as text, readable on dark and light */
+}
+.opts.tiles .tile.bad .shp {
+  fill: var(--tc);
 }
 .opts.tiles .tile.bad .shp,
 .opts.tiles .tile.bad kbd.kt {

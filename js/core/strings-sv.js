@@ -1557,7 +1557,7 @@ window.SV_STRINGS = {
   'The game as it is today: the original colours with the darker Garden and the pink Kiosk.':
     'Spelet som det är i dag: originalfärgerna med den mörkare trädgården och den rosa kiosken.',
   'Original v2': 'Original v2',
-  'Original v3': 'Original v3',
+  'Default v1': 'Standard v1',
   Market: 'Marknaden',
   'Next promotion': 'Nästa befordran',
   'Your next promotion': 'Din nästa befordran',
@@ -1750,12 +1750,14 @@ window.SV_STRINGS = {
   'To be promoted, every word pack your newest shop uses must also be Solid.':
     'För att bli befordrad måste också varje ordpaket som din nyaste butik använder vara Säker.',
   Default: 'Standard',
-  'The game as it is today (for now the same as Original v3).':
-    'Spelet som det ser ut i dag (än så länge samma som Original v3).',
+  'The game as it is today (Default v2, 13 Dec 2026).':
+    'Spelet som det ser ut i dag (Standard v2, 13 dec 2026).',
+  'The look until 13 Dec 2026: a near-black page, a light pack panel, a white Market with purple accents, magenta, blue, brown and teal answer tiles with white text, and a lighter Casino felt.':
+    'Utseendet fram till 13 dec 2026: en nästan svart sida, en ljus ordpaketspanel, en vit marknad med lila detaljer, magentafärgade, blå, bruna och blågröna svarsrutor med vit text och ett ljusare kasinobord.',
   'A near-black page, a light pack panel and a white Market with purple accents. The same as Default for now.':
     'En nästan svart sida, en ljus ordpaketspanel och en vit marknad med lila detaljer. Än så länge samma som Standard.',
-  'The look before Original v3: the cream page, pack panel and terracotta Market.':
-    'Utseendet före Original v3: den krämfärgade sidan, ordpaketspanelen och den terrakottafärgade marknaden.',
+  'The look before Default v1: the cream page, pack panel and terracotta Market.':
+    'Utseendet före Standard v1: den krämfärgade sidan, ordpaketspanelen och den terrakottafärgade marknaden.',
   'The game as it is today: a near-black page, a light pack panel and a white Market with purple accents.':
     'Spelet som det ser ut i dag: en nästan svart sida, en ljus ordpaketspanel och en vit marknad med lila detaljer.',
   'Original v1': 'Original v1',
