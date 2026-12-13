@@ -81,7 +81,7 @@ A player who switches to another tab mid-round and comes back sends `game_abando
 2. **Triggers → New → Custom Event**: Event name `.*`, tick "Use regex matching". "This trigger fires on: Some Custom
    Events" where `Event` does not match RegEx `^gtm\.|^virtual_page_view$`.
 3. **Tags → New → Google Analytics: GA4 Event**: your Measurement ID, Event Name `{{Event}}`, and under Event
-   Parameters one row per variable from step 1 (name = the key, value = `{{key}}`). Parameters that are undefined
+   Parameters one row per variable from step 1 (name = the key, value = `{{key}}`; except `game` → `activity` and `language` → `lang`, see the end). Parameters that are undefined
    are simply not sent. Trigger: the one from step 2.
 4. Preview (Tag Assistant) on sprakvind.tech (sprakvind.netlify.app doesn't load GTM any more), play a round, check the events, then Submit / Publish.
 
@@ -120,5 +120,4 @@ triggers and variables**. In GA4 the dataLayer key `game` is sent as the paramet
 **`language` reaches GA4 as `lang` (13 Dec 2026).** GA4 already collects a parameter called `language` (the
 browser's language, its built-in Language dimension), so a custom dimension for our `language` never showed up. The
 dataLayer key stays `language`; the tag sends it as `lang` (value `{{DLV – language}}`), registered in GA4 as
-"Learning language". For now the tag sends it under both names; once `lang` is confirmed in GA4, the owner removes
-the `language` row in GTM, and it comes out of `sprakvind-container.json` too.
+"Learning language". The tag no longer sends `language` (the owner renamed the row in GTM, 13 Dec 2026).
