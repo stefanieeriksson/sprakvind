@@ -75,6 +75,19 @@ function dvBadge(p, x, y, w, h, line) {
       : '')
   );
 }
+// the hospital: a wide white building with a red cross (every look, in its own colours)
+function dvHosp(p, look) {
+  const { x, y, w, h } = p,
+    cx = x + w / 2,
+    cy = y + h / 2 + 2,
+    c = (z, col) =>
+      `<path d="M${cx - z / 3} ${cy - z}h${(2 * z) / 3}v${(2 * z) / 3}h${(2 * z) / 3}v${(2 * z) / 3}h${(-2 * z) / 3}v${(2 * z) / 3}h${(-2 * z) / 3}v${(-2 * z) / 3}h${(-2 * z) / 3}v${(-2 * z) / 3}h${(2 * z) / 3}z" fill="${col}"/>`;
+  if (look === 'paper')
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f6efe0" stroke="#8a7a5c" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="13" fill="#fffdf6" stroke="#b23a32" stroke-width="1.4"/>${c(9, '#d64037')}`;
+  if (look === 'nav')
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#2c374b" stroke="#ff6b6b" stroke-width="1.2"/>${c(10, '#ff6b6b')}`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" ${DVO}/><rect x="${x}" y="${y}" width="${w}" height="9" rx="3" fill="#cfeaf7" ${DVO}/><rect x="${cx - 13}" y="${cy - 11}" width="26" height="24" rx="4" fill="#fff" stroke="#4a3b35" stroke-width="1.2"/>${c(9, '#d64037')}<rect x="${x + 5}" y="${y + h - 13}" width="8" height="8" fill="#cfeaf7" stroke="#4a3b35" stroke-width="1"/><rect x="${x + w - 13}" y="${y + h - 13}" width="8" height="8" fill="#cfeaf7" stroke="#4a3b35" stroke-width="1"/>`;
+}
 // the look's colours and pieces
 const DVL = {
   town: {
@@ -203,13 +216,18 @@ function dvMapSVG(map, look, mini) {
   for (const p of map.places) {
     const cx = p.x + p.w / 2,
       cy = p.y + p.h / 2,
-      body = (p.k === 'h' ? L.house(p) : p.k === 'r' || p.k === 's' ? L.rest(p) : L.base(p)).replace(
-        /dvc-/g,
-        'dvc-' + uid + '-'
-      ),
+      body = (
+        p.k === 'h'
+          ? L.house(p)
+          : p.k === 'r' || p.k === 's'
+            ? L.rest(p)
+            : p.k === 'hosp'
+              ? dvHosp(p, look)
+              : L.base(p)
+      ).replace(/dvc-/g, 'dvc-' + uid + '-'),
       pad = 5,
       tr = p.a ? ` transform="rotate(${p.a} ${cx} ${cy})"` : '',
-      tap = p.k !== 'base' && !mini;
+      tap = p.k !== 'base' && p.k !== 'hosp' && !mini;
     s +=
       `<g class="dvp dv-${p.k}"${tap ? ` data-p="${p.id}" role="button" tabindex="0" aria-label="${esc(dvPlaceName(p))}"` : ''}${tr}>` +
       `<rect class="dvsel" x="${p.x - pad}" y="${p.y - pad - (p.k === 'h' && look === 'town' ? 2 : 0)}" width="${p.w + 2 * pad}" height="${p.h + 2 * pad + (p.k === 'h' && look === 'town' ? 2 : 0)}" rx="7" fill="none" stroke="${L.sel}" stroke-width="3"/>` +

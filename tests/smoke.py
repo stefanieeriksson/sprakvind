@@ -367,6 +367,16 @@ def testmode_suite(r, pg):
         if r.ev("dv.phase==='res'"): break
         pg.wait_for_timeout(100)
     r.check(r.ev("dv.right===1"), 'delivery taxi: the right answer was not accepted')
+    # Ambulance (after the taxi): the right place, patient and body part; the ambulance ends at the hospital
+    r.ev("DLV_MAPS.forEach(m=>S.dlv.done['taxi:'+m.id]={4:1,7:1,12:1,20:1})")
+    r.check(r.ev("dvJobOpen('amb')"), 'delivery: the taxi done on every map did not open the ambulance')
+    r.ev("inProg=null;dlvGo({t:'pueblo',n:4,j:'amb'})")
+    r.ev("(()=>{const c=dv.cur,o=c.o;c.from=o.from;c.who=o.who.slice();c.part=o.part;dv.job.upd(dv)})()")
+    pg.click('#dvdrive')
+    for _ in range(60):
+        if r.ev("dv.phase==='res'"): break
+        pg.wait_for_timeout(100)
+    r.check(r.ev("dv.right===1 && dv.car===dvMap('pueblo').places.find(p=>p.id==='hosp').stop"), 'delivery ambulance: the right answer was not accepted or it did not end at the hospital')
     r.ev("S.petTest=false;tabs();start()")
 
 
