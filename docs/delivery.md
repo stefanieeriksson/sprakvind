@@ -26,7 +26,9 @@ the answer on a map. Brainstormed with the owner on 13 Dec 2026. Name: **Deliver
 
 ## What is built (Test mode)
 
-- Four jobs on two maps: The village and The town by the sea (each: 4–5 restaurants, 4 shops, houses with numbers).
+- Four jobs on five maps, opened in this order in the first job: The village, The town by the sea, The countryside
+  (fields, a winding road), The old town (a square with a fountain and a ring road), By the lake (roads round a lake).
+  Each has 4–5 restaurants, 3–4 shops, a hospital, the garage and houses with numbers.
   - **Food delivery:** a restaurant named by its cuisine (the map shows flags) → 1–2 dishes (1–3 of each) → an address.
   - **Package courier:** a shop named in the order (its sign shows one of the Market's drawings for that shop; the
     chemist's a green cross) → 1–2 things → an address.
@@ -49,7 +51,7 @@ Each language's Delivery material is in its `languages/<code>/language.json`, un
 
 | Key | What |
 |---|---|
-| `streets` | A street name for every road id on the maps: `mayor`, `sol`, `luna`, `rio`, `real`, `est`, `nueva`, `mar`, `larga` |
+| `streets` | A street name for every road id on the maps: `mayor`, `sol`, `luna`, `rio` (The village); `real`, `est`, `nueva`, `mar`, `larga` (The town by the sea); `campo`, `iglesia`, `fuente`, `molino` (The countryside); `castillo`, `rosas`, `torre`, `cate`, `olivo`, `muralla`, `jardin` (The old town); `lago`, `norte`, `oeste`, `este`, `sur`, `pinos` (By the lake). The Spanish names say what each is about (es `de la Catedral`, `de los Pinos`) |
 | `street` | How a street is written on its sign and in orders, `{n}` = the name: es `"calle {n}"`; a language whose street names already hold the word for street (sv `Storgatan`, de `Hauptstraße`) uses `"{n}"` |
 | `restName` | A restaurant's name in the answers, `{c}` = the cuisine's first form: es `"restaurante {c}"` |
 | `num` | How many of a thing: `["", "<one>", "<two>", "<three>"]` (2 and 3 as in the Numbers pack) |
@@ -91,7 +93,6 @@ are written once (`s`, `p`), so all frames use them in the same case. House numb
 - **Postal worker:** pure addresses and numbers.
 - **Tour bus:** tourists ask for sights (travel pack: guided tour…).
 - **Driving instructor:** the directions-only job.
-- More maps (5 in all): a travel hub (airport, platform, car park, petrol station), the countryside (farm, animals,
-  nature), an old town or coast.
+- More maps: a travel hub (airport, platform, car park, petrol station).
 - Other languages: the "Delivery" recipe in docs/gemini-tasks.md (Gemini writes the language part).
 - Decoys and small talk in orders, like the Market's "Harder sentences".
