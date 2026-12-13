@@ -14,7 +14,7 @@ The level is the pack's `lv`. Each pack reuses an existing icon (`ic`) until Cla
 A pack with verbs among nouns: the pack's `t` is `n`, and each verb gets its own `"t": "v"` (adjectives `"a"`,
 phrases `"h"`).
 
-"Merged" is the date the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
+"Merged" is the date (yyyy-mm-dd) the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
 when merging the last language's PR.
 
 | Code | Pack id | Name | Level | Words | Merged |
@@ -32,7 +32,7 @@ when merging the last language's PR.
 | P11 | `career` | Work & career | B2 | 40 |  |
 | P12 | `housing` | Money & housing | B2 | 38 |  |
 | P13 | `culture` | Culture & media | B2 | 39 |  |
-| P14 | `prep` | Prepositions | A2 | 40 | 13 Dec 2026 |
+| P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |
