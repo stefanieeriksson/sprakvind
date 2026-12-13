@@ -138,7 +138,7 @@ docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/market-art.md      The Market's drawing style (every shelf picture) and how to add a drawing.
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
-docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. Trains questions only in its starter packs).
+docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`
