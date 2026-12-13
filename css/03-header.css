@@ -332,9 +332,15 @@
 }
 .top.hi .tabs button {
   min-width: 0;
-  padding: 6px;
+  padding: 3px 2px; /* the same width as before the bigger icons, so the header keeps its labels as long */
   gap: 0;
-  border-radius: 11px;
+  border-radius: 12px;
+}
+/* icon-only tabs fill most of the header's height (laptops and tablets, Dec 2026) */
+.top.hi .tabs .gi {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
 }
 .top.hi .tabs .ll,
 .top.hi .tabs .sl {
@@ -379,14 +385,14 @@
   height: 24px;
 }
 .top.hx .tabs .gi {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
 }
 .top.hx .tabs {
   gap: 2px;
 }
 .top.hx .tabs button {
-  padding: 5px;
+  padding: 3px 1px;
 }
 .top.hx .stat:not(.ch),
 .top.hx .chbtn {
