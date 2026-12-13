@@ -30,6 +30,7 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.
+  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders); add new ones there.
   Gemini never sets `"sell"`. When she says "Gemini added words to pack X (or made pack Y), check it for readiness and
   then make the pictures": review the content (accuracy, theme, `x`/`q`), run check.js and `--update-ids`, agree with
   her which words to sell, then set `"sell": 1`, draw them (docs/market-art.md) and run `tools/make-order-gloss.py`.
