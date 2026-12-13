@@ -69,6 +69,7 @@
   "verb2",
   "verb3",
   "adj2",
+  "adj3",
   "adv2",
   "work",
   "link",
@@ -78,6 +79,8 @@
   "travel",
   "time",
   "country",
+  "prep",
+  "money",
   "tools"
  ],
  "exclude": [
@@ -11951,7 +11954,24 @@
    "est": "Station Road",
    "nueva": "New Street",
    "mar": "Beach Road",
-   "larga": "Long Lane"
+   "larga": "Long Lane",
+   "campo": "Meadow Lane",
+   "iglesia": "Church Street",
+   "fuente": "Fountain Road",
+   "molino": "Mill Lane",
+   "castillo": "Castle Street",
+   "rosas": "Rose Lane",
+   "torre": "Tower Street",
+   "cate": "Cathedral Street",
+   "olivo": "Olive Lane",
+   "muralla": "Wall Lane",
+   "jardin": "Garden Street",
+   "lago": "Lake Road",
+   "norte": "North Street",
+   "oeste": "West Street",
+   "este": "East Street",
+   "sur": "South Street",
+   "pinos": "Pine Road"
   },
   "street": "{n}",
   "restName": "the {c} restaurant",
@@ -12366,22 +12386,26 @@
     "man": {
      "w": "a man",
      "s": "a man",
-     "g": "n"
+     "g": "n",
+     "d": "the man"
     },
     "woman": {
      "w": "a woman",
      "s": "a woman",
-     "g": "n"
+     "g": "n",
+     "d": "the woman"
     },
     "boy": {
      "w": "a boy",
      "s": "a boy",
-     "g": "n"
+     "g": "n",
+     "d": "the boy"
     },
     "girl": {
      "w": "a girl",
      "s": "a girl",
-     "g": "n"
+     "g": "n",
+     "d": "the girl"
     }
    },
    "wear": {
@@ -12550,6 +12574,98 @@
     "tre"
    ],
    "and": " och "
+  },
+  "bus": {
+   "schools": {
+    "colegio": [
+     "the primary school",
+     "grundskolan"
+    ],
+    "musica": [
+     "the music school",
+     "musikskolan"
+    ],
+    "piscina": [
+     "the swimming pool",
+     "simhallen"
+    ]
+   },
+   "stop": "the bus stop on {S}",
+   "go": "{k} is going {to}.",
+   "frames": [
+    [
+     "Good morning! Today you pick up the children {P}. {L}",
+     "God morgon! I dag hämtar du barnen {p}. {l}"
+    ],
+    [
+     "Hi, it’s the head teacher. The children are waiting {P}. {L}",
+     "Hej, det är rektorn. Barnen väntar {p}. {l}"
+    ],
+    [
+     "Today’s route starts {P}. {L}",
+     "Dagens tur börjar {p}. {l}"
+    ]
+   ],
+   "words": [
+    "a bus stop"
+   ],
+   "gloss": {
+    "go": "{k} ska {to}.",
+    "stop": "busshållplatsen vid {s}",
+    "school": "{x}"
+   }
+  },
+  "amb": {
+   "parts": {
+    "head": "head",
+    "neck": "neck",
+    "shoulder": "shoulder",
+    "arm": "arm",
+    "hand": "hand",
+    "belly": "tummy",
+    "leg": "leg",
+    "knee": "knee",
+    "foot": "foot"
+   },
+   "frames": [
+    [
+     "Hello, I need an ambulance {P}. Someone has a really sore {B}. It’s {W}.",
+     "Hej, jag behöver en ambulans {p}. Någon har väldigt ont i {b}. Det är {w}."
+    ],
+    [
+     "Help! Someone has fallen and hurt their {B} {P}. Look for {W}.",
+     "Hjälp! Någon har ramlat och har ont i {b} {p}. Leta efter {w}."
+    ],
+    [
+     "Please come quickly {T}! Someone here says their {B} really hurts. It’s {W}.",
+     "Snälla, kom fort {t}! Någon här säger att det gör jätteont i {b}. Det är {w}."
+    ],
+    [
+     "We need help {P}. Someone has a sore {B}. You’ll see {W}.",
+     "Vi behöver hjälp {p}. Någon har ont i {b}. Du ser {w}."
+    ]
+   ],
+   "gloss": {
+    "parts": {
+     "head": "huvudet",
+     "neck": "halsen",
+     "shoulder": "axeln",
+     "arm": "armen",
+     "hand": "handen",
+     "belly": "magen",
+     "leg": "benet",
+     "knee": "knät",
+     "foot": "foten"
+    },
+    "his": [
+     "hans",
+     "hennes"
+    ],
+    "he": [
+     "han",
+     "hon"
+    ]
+   }
   }
  },
  "pet": {

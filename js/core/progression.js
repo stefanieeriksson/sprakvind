@@ -5,7 +5,7 @@
 //   the Library (left panel), the Garden or the header counts. Their words still count when another activity uses them.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
-//   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs).
+//   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2).
 //   Losing Solid takes nothing away; getting it back earns nothing.
 // - A Market promotion unlocks the packs the new shop uses (shopGroups). A pick already spent on one is not given back.
 // - "Enable all language packs" (Settings, S.apk): every pack is open while it is on and progress counts as usual.
@@ -17,7 +17,7 @@
 //   pk: picks waiting}. A save from before starts with the starter packs plus the packs of the Market shops it had earned.
 // - A language with none of the starter packs (a custom language file) has every pack open.
 const PSTART = ['cafe', 'num', 'col', 'adj', 'adv', 'gente', 'ani', 'ciudad', 'fruta', 'verb', 'pron'];
-const PREQ = { verb2: 'verb', verb3: 'verb2', adj2: 'adj', adv2: 'adv' };
+const PREQ = { verb2: 'verb', verb3: 'verb2', adj2: 'adj', adv2: 'adv', adj3: 'adj2', adv3: 'adv2' };
 const progOn = () => FAM.some(f => PSTART.includes(f.id));
 function pg() {
   let g = S.pg;
