@@ -52,6 +52,7 @@ per file, how the page loads, and recipes for common changes.
 | `tests/smoke.py` | Plays every game in every language in a headless browser |
 | `docs/adding-word-packs.md` | **How to add a word pack or words** (no programming) |
 | `docs/shops-schema.md` | Format of the shop and service content in a language file |
+| `docs/market-art.md` | The Market's drawing style, for new shelf pictures |
 | `ARCHITECTURE.md` | The map of the code |
 | `WORKFLOW.md` | How we work: when to commit to `main`, when to use a PR |
 | `CLAUDE.md` | Notes for any Claude working on the project |

@@ -10,6 +10,17 @@
 const restoOn = sh => !!(sh && sh.resto);
 const RCOURSE = ['main', 'side', 'dessert', 'drink'];
 const restoMod = (sh, k) => (sh.resto.mods || []).find(m => m.k === k);
+// a dish's or a change's drawing by its key (RESTO_ART in games/market-art-shops.js), or ''
+const restoArt = k => {
+  const a = GOODS_ART[RESTO_ART[k] || k];
+  return a ? `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${a}</svg>` : '';
+};
+// a menu card's picture: its dish's drawing, or its emoji
+const restoPic = c => {
+  const sh = SHOPS.find(restoOn),
+    d = sh && RCOURSE.flatMap(k => sh.resto.menu[k] || []).find(d => (wcard(d.w) || {}).id === c.id);
+  return (d && restoArt(d.k)) || c.e;
+};
 // the menu's words (for the shop card and promotions)
 const restoCards = sh =>
   RCOURSE.flatMap(k => sh.resto.menu[k] || [])
@@ -125,7 +136,7 @@ function restoPanel(s) {
         c = wcard(m.w),
         lab = shelfLab(c || {}),
         name = esc(core((c || {}).es || m.w));
-      return `<button type="button" class="fxb${lab ? '' : ' nolab'}" data-v="${esc(k)}" aria-pressed="false" aria-label="${lab ? name : 'Unlabelled picture'}"><span class="fxe" aria-hidden="true">${m.dot ? `<i class="rdot" style="--d:${m.dot}"></i>` : m.e}</span>${lab ? `<span class="fxn" lang="${LANG.code}">${name}</span>` : ''}</button>`;
+      return `<button type="button" class="fxb${lab ? '' : ' nolab'}" data-v="${esc(k)}" aria-pressed="false" aria-label="${lab ? name : 'Unlabelled picture'}"><span class="fxe" aria-hidden="true">${m.dot ? `<i class="rdot" style="--d:${m.dot}"></i>` : restoArt(m.k) || m.e}</span>${lab ? `<span class="fxn" lang="${LANG.code}">${name}</span>` : ''}</button>`;
     },
     row = (k, lab, keys) =>
       `<div class="fxr" role="group" aria-label="${lab}"><span class="fxl">${lab}</span><span class="fxo" data-rs="${k}">${keys.map(tile).join('')}</span></div>`;

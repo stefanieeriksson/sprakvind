@@ -73,7 +73,10 @@ js/
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.
-    market-art.js     Drawn pictures for the goods shops' shelves, found by the item's emoji (the Café first).
+    market-art.js     Drawn pictures for the goods shops' shelves, found by the item's emoji; goodsPic(). The drawing
+                      style and how to add one: docs/market-art.md.
+    market-art-shops.js More drawings: furniture, office, chemist's, clothes, toys & sports, the restaurant (RESTO_ART).
+    market-art-wild.js  More drawings: the exotic animal shop.
     market-resto.js   The restaurant: the shift's menu (4 per course), orders with changes, the note card.
     market-harder.js  Harder sentences in the goods shops: small talk or a decoy (a thing they don't want), 4 in 10.
                         office's More options (extras TXTRA, meals TMEAL) and Harder sentences.
@@ -133,6 +136,7 @@ css/                    25 files, loaded in this order (the order matters: later
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
+docs/market-art.md      The Market's drawing style (every shelf picture) and how to add a drawing.
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. Trains questions only in its starter packs).
 tools/
