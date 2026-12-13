@@ -25,7 +25,7 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
   No code changes needed; memory hooks are optional.
 - Shop/service data format: `docs/shops-schema.md`.
-- When a feature skips Japanese, add a line to `docs/japanese-backlog.md` (from 12 Dec 2026).
+- When a feature skips a language (often Japanese), add a line to `docs/language-gaps.md` (from 12 Dec 2026).
 
 ## Naming
 
@@ -135,6 +135,10 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   where more orders would help). She likes hand-written orders: longer ones and a bit silly are welcome (55 added
   12 Dec 2026, all six languages). "Next customer" sits in the speech bubble
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
+- Trains (Dec 2026): Mode Translate / Question (questions only in es, de, sv starter packs; docs/language-gaps.md) and How
+  tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
+  12, 20 at your top level; "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
+  in Settings. Smoke: `python3 tests/smoke.py --only trains`.
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
   shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"

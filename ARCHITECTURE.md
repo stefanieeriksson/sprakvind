@@ -87,7 +87,10 @@ js/
     sentences.js        Trains ("trn"): the station start screen; order shuffled
                         word tiles into a pack's example sentence (the Library's pick when there is one).
                         4/7/12/20 trains or Endless (3 lives); the scene's time of day (SNTTOD, stage data-tod)
-                        moves on every 7–10 trains in Endless.
+                        moves on every 7–10 trains in Endless. Mode in the start bar: Translate or Question (the
+                        word's "q" question, its sentence the answer).
+    trains-tricky.js    Trains' How tricky? (Easy/Medium/Hard/Expert): extra word carriages (stray words TR_STRAY, wrong
+                        forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
@@ -131,6 +134,7 @@ docs/adding-word-packs.md  How to add a word pack or words (written so a Claude 
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
+docs/language-gaps.md   What some languages still lack (Japanese most often; Trains questions only in es, de, sv so far).
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`

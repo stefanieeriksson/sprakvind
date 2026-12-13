@@ -1702,6 +1702,31 @@ window.SV_STRINGS = {
   'Employee of the month!': 'Månadens anställd!',
   'You’ve been promoted: you now also work at': 'Du har blivit befordrad: nu jobbar du också på',
   'Open all markets': 'Öppna alla marknader',
+  'Open all difficulties': 'Öppna alla svårighetsgrader',
+  'Play any How tricky? level. Perfect games don’t count toward unlocking while it’s on; switch it off and you carry on where you were.':
+    'Spela vilken nivå av Hur svårt? som helst. Perfekta spel räknas inte mot nästa nivå medan den är på; stäng av den så fortsätter du där du var.',
+  'Unlock per word pack': 'Lås upp per ordpaket',
+  'Each word pack has its own levels. With packs picked in the Library you play at the lowest of their levels; with no pick, the overall levels apply.':
+    'Varje ordpaket har sina egna nivåer. Med paket valda i biblioteket spelar du på den lägsta av deras nivåer; utan val gäller de allmänna nivåerna.',
+  Translate: 'Översätt',
+  Mode: 'Läge',
+  'Only the words you need': 'Bara orden du behöver',
+  'Extra words that don’t belong': 'Extra ord som inte hör dit',
+  'Extra words in the wrong form': 'Extra ord i fel form',
+  '3–7 extra words of both kinds': '3–7 extra ord av båda sorterna',
+  '*: locked': '*: låst',
+  Locked: 'Låst',
+  'Next level: *': 'Nästa nivå: *',
+  'One perfect game (every train right first time) of each size at':
+    'Ett perfekt spel (varje tåg rätt på första försöket) av varje storlek på',
+  'Open all difficulties is on (Settings): every level is open, and perfect games don’t count toward unlocking.':
+    'Öppna alla svårighetsgrader är på (Inställningar): alla nivåer är öppna, och perfekta spel räknas inte mot nästa nivå.',
+  'Question mode is coming later for *': 'Frågeläget kommer senare för *',
+  'Answer each question with the words given.': 'Svara på varje fråga med orden du får.',
+  'Answer with the words below.': 'Svara med orden nedan.',
+  'No questions in these packs yet': 'Inga frågor i de här paketen än',
+  'New level: *!': 'Ny nivå: *!',
+  '*. Pick it under How tricky?': '*. Välj den under Hur svårt?',
   'Play any shop or service. Your promotions are still saved and work the same.':
     'Spela vilken butik eller tjänst som helst. Dina befordringar sparas ändå och fungerar likadant.',
   'Harder promotion': 'Svårare befordran',

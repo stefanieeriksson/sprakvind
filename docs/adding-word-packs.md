@@ -87,6 +87,7 @@ in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
 | `w` | yes | The word as it is learned. Nouns include their article where the language has one: "la manzana", "der Apfel", "le pain", "ett äpple". German nouns are capitalised. Japanese is written in kana. |
 | `en` | yes | Its meaning (in Swedish for `en`). If two words in the game share a meaning, add a hint in brackets: "to be (who or what)". |
 | `x` | yes | An example pair: `["sentence in the language", "its translation"]`. Short, everyday, A1–B1 level. |
+| `q` | no | Trains' Question mode: `["a question in the language", "its translation"]` whose answer is the word's `x` sentence, word for word (e.g. `["¿Qué come la vaca?", "What does the cow eat?"]` for "La vaca come hierba."). Leave it out when the sentence is itself a question or a greeting. |
 | `hk` | no | A memory hook: a funny sound-alike sentence with the meaning in square brackets, e.g. `"A MANSION built entirely of [apple]s."` The Garden shows it when present. Optional. |
 | `nt` | no | A short note (irregular forms, a false friend, usage). |
 | `g` | nouns | Gender: Spanish/French `m`/`f`; German `m`/`f`/`n`; Swedish `c` (en-words) or `n` (ett-words); `pl` for plural-only words. Japanese and English have none. |
