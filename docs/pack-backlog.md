@@ -22,7 +22,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |  |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 38 |  |  |
-| P03 | `money` | Shopping & money | A2 | 38 |  |  |
+| P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
 | P04 | `routine` | Daily routine | A2 | 36 |  |  |
 | P05 | `enviro` | Climate & environment | B1 | 38 |  |  |
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
