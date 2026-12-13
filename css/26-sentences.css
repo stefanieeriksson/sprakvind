@@ -674,7 +674,7 @@
   }
 }
 
-/* ---------- the end screen (games/sentences.js sntEndHTML): four looks on trial, .lk-a … .lk-d ---------- */
+/* ---------- the end screen (games/sentences.js sntEndHTML): the Station look (.lk-c) ---------- */
 .sntend {
   --se-y: var(--p-tr-tkb, #ffd23f);
   --se-r: var(--p-tr-sel, #c2382f);
@@ -853,165 +853,6 @@
     transform: none;
   }
 }
-@keyframes sestamp {
-  0% {
-    opacity: 0;
-    transform: scale(2.4) rotate(-12deg);
-  }
-  100% {
-    opacity: 0.92;
-    transform: scale(1) rotate(-12deg);
-  }
-}
-@keyframes seflap {
-  0% {
-    transform: rotateX(90deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-
-/* A: the departure board: dark, yellow letters, split-flap digits */
-.lk-a {
-  padding: 22px 26px 24px;
-  border-radius: 18px;
-  background: #1b2232;
-  color: #eef0f5;
-  box-shadow: 0 16px 30px -18px rgba(10, 15, 30, 0.9);
-}
-.lk-a .sek {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--se-y);
-  color: #1b2232;
-}
-.lk-a h3 {
-  margin-top: 8px;
-  color: var(--se-y);
-  font-size: 26px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.lk-a .sesn {
-  gap: 6px;
-}
-.lk-a .sesn i {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  min-width: 52px;
-  padding: 8px 6px;
-  border-radius: 8px;
-  background: #0d121c;
-  color: var(--se-y);
-  box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.06);
-  animation: seflap 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-.lk-a .sesn i:nth-child(2) {
-  animation-delay: 0.08s;
-}
-.lk-a .sesn i:nth-child(n + 3) {
-  animation-delay: 0.16s;
-}
-.lk-a .sesn i::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 2px;
-  background: #1b2232;
-}
-.lk-a .sesn em {
-  color: #6c7690;
-  font-size: 40px;
-}
-.lk-a .sest {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0 24px;
-}
-.lk-a .sest div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 8px 0;
-  border-bottom: 1px dashed #3a4560;
-}
-.lk-a .sest dd {
-  color: var(--se-y);
-  font-variant-numeric: tabular-nums;
-}
-.lk-a .selv {
-  background: #26304a;
-  border-left: 6px solid var(--se-y);
-}
-.lk-a .selv h5 {
-  color: var(--se-y);
-}
-.lk-a .selv .mkticks li {
-  background: #1b2232;
-  color: #eef0f5;
-}
-
-/* B: a big train ticket, the score stamped in red */
-.lk-b {
-  padding: 30px 30px 22px;
-  border-radius: 16px;
-  color: var(--se-ink);
-  background:
-    linear-gradient(var(--se-y), var(--se-y)) top / 100% 12px no-repeat,
-    radial-gradient(circle at 0 40%, transparent 13px, var(--p-tr-tk, #f6f5f9) 13.5px) left / 51% 100%
-      no-repeat,
-    radial-gradient(circle at 100% 40%, transparent 13px, var(--p-tr-tk, #f6f5f9) 13.5px) right / 51% 100%
-      no-repeat;
-  box-shadow: 0 10px 24px -14px rgba(30, 60, 110, 0.5);
-}
-.lk-b .seh {
-  position: relative;
-  padding-right: 150px;
-}
-.lk-b .sek {
-  color: var(--se-r);
-}
-.lk-b h3 {
-  font-size: 26px;
-}
-.lk-b .sering {
-  position: absolute;
-  right: 6px;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 124px;
-  height: 124px;
-  border: 5px double var(--se-r);
-  border-radius: 50%;
-  color: var(--se-r);
-  font-size: 30px;
-  font-weight: 900;
-  animation: sestamp 0.5s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-.lk-b .sest {
-  gap: 0;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 3px dashed color-mix(in srgb, var(--se-ink) 25%, transparent);
-}
-.lk-b .sest div {
-  padding: 0 22px;
-  border-left: 1px solid color-mix(in srgb, var(--se-ink) 15%, transparent);
-}
-.lk-b .sest div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.lk-b .selv {
-  border: 2px dashed color-mix(in srgb, var(--se-r) 45%, transparent);
-  background: #fff;
-}
 
 /* C: back at the station: the train carries the score in, a round score medal under it */
 .lk-c {
@@ -1100,115 +941,16 @@
     radial-gradient(circle, #8fd0ff 3px, transparent 3.5px) 70% 50% / 80px 66px;
 }
 
-/* D: bold coloured tiles */
-.lk-d {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-}
-.lk-d .seh {
-  grid-row: span 2;
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: var(--se-y);
-  color: var(--se-ink);
-}
-.lk-d .sesn {
-  font-size: 72px;
-}
-.lk-d .sest {
-  display: contents;
-}
-.lk-d .sest div {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: #ffb3a6;
-}
-.lk-d .sest div:nth-child(2) {
-  background: #8fd0ff;
-}
-.lk-d .sest div:nth-child(3) {
-  background: #9be3a6;
-}
-.lk-d .sest div:nth-child(4) {
-  background: #d9b8ff;
-}
-.lk-d .sest dd {
-  font-size: 34px;
-}
-.lk-d .sest:not(:has(div:nth-child(3))) div {
-  grid-row: span 2;
-}
-.lk-d .selv,
-.lk-d .seup {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-.lk-d .selv {
-  background: #2b2233;
-  color: #fff;
-}
-.lk-d .selv .mkticks li {
-  color: var(--se-ink);
-}
 @media (max-width: 760px) {
   .sesn {
     font-size: 44px;
   }
-  .lk-a .sesn i {
-    min-width: 40px;
-  }
-  .lk-b .seh {
-    padding-right: 0;
-  }
-  .lk-b .sering {
-    position: static;
-    width: 96px;
-    height: 96px;
-    margin-top: 12px;
-    font-size: 24px;
-  }
-  .lk-d {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .lk-d .seh {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-  .lk-d .sesn {
-    font-size: 56px;
-  }
-}
-/* the trial's look switcher, under the buttons */
-.selook {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 22px;
-  font-size: 12px;
-  color: var(--mute);
-}
-.selook button {
-  min-height: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-}
-.selook button[aria-pressed='true'] {
-  background: var(--se-ink, #2b2233);
-  color: #fff;
 }
 @media (prefers-reduced-motion: reduce) {
   .seup,
   .seburst,
   .sestar,
   .mkticks li.new,
-  .lk-a .sesn i,
-  .lk-b .sering,
   .lk-c .sering {
     animation: none;
   }

@@ -1738,11 +1738,6 @@ window.SV_STRINGS = {
   'You already have #. # more to open *.': 'Du har redan #. # kvar för att öppna *.',
   'A perfect game ticks off its size. # more to open *.':
     'Ett perfekt spel bockar av sin storlek. # kvar för att öppna *.',
-  'Preview the end screen': 'Förhandsvisa slutskärmen',
-  Look: 'Utseende',
-  'Show unlock': 'Visa upplåsning',
-  'Departure board': 'Avgångstavla',
-  Station: 'Station',
   'Translate · Easy': 'Översätt · Lätt',
   'Translate · Medium': 'Översätt · Mellan',
   'Translate · Hard': 'Översätt · Svår',
