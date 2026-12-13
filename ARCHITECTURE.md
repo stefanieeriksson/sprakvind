@@ -78,8 +78,9 @@ js/
     market-art-shops.js More drawings: furniture, office, chemist's, clothes, toys & sports, the restaurant (RESTO_ART).
     market-art-wild.js  More drawings: the exotic animal shop.
     market-resto.js   The restaurant: the shift's menu (4 per course), orders with changes, the note card.
-    market-harder.js  Harder sentences in the goods shops: small talk or a decoy (a thing they don't want), 4 in 10.
-                        office's More options (extras TXTRA, meals TMEAL) and Harder sentences.
+    market-harder.js  Customer levels Basic / Chatty / Decoy (start-screen switches, per language): goods shops, the mixed
+                        market, the ticket office; the generated small talk and decoy sentences.
+                        office's More options (extras TXTRA, meals TMEAL) and its Chatty / Decoy versions.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
@@ -158,7 +159,7 @@ tests/
 .github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).
 .github/workflows/lane.yml   Fails a lang/ PR (Gemini's language work) that changes files outside languages/.
 GEMINI.md               Instructions for Gemini (Antigravity): language content only, on lang/ branches with PRs.
-docs/gemini-tasks.md    Gemini task recipes (Trains questions, Market orders), so prompts only give language and packs.
+docs/gemini-tasks.md    Gemini task recipes (Trains questions, Market orders, Order levels), so prompts only give language and packs.
 .prettierrc.json        Formatting settings (see Conventions).
 ```
 

@@ -92,6 +92,13 @@ within one half, so they come up in it. Since Dec 2026: the toys & sports shop.
   accepted (pharmacy: "algo para la tos" → syrup, but throat sweets are fine too).
 - `words[]`: other words in the sentence that should count toward their levels (symptoms, rooms, people…). The items,
   colours, sizes and numbers (q ≥ 2) are recorded automatically; don't repeat them here.
+- **Level** (`"lv"`, 13 Dec 2026; games/market-harder.js): leave it out for **Basic** (the order and nothing more:
+  "Dos plátanos, por favor."; a greeting, "por favor", "quiero" don't count; some Basic orders have 2–3 items, for
+  variety). `"chatty"`: small talk, a reason or a little story that can't be mistaken for the order ("Vad kallt det
+  är i dag!"; the same number or colour as in the order is fine). `"decoy"`: the talk mentions something they don't
+  want, mostly another shelf item ("I'm allergic to…", "not X, Y", "my husband bought X yesterday"), sometimes a
+  different number ("my lunch break is five minutes. Two sandwiches, please."). Players add Chatty and/or Decoy
+  customers on the start screen; Basic always comes.
 - 1–3 items per order; ≥ 20 orders per shop, natural A1–A2 phrasing, grammar exact (agreement of colour + size with the
   noun and number, the language's word order). Every order must be checkable from its text alone: if you say
   "a big blue sofa", put `col` and `size`; if the text doesn't say a colour, don't set one.
@@ -182,11 +189,11 @@ content they are greyed out with a tooltip.
 - Grading with More options on: the extras must be exactly the set the customer asked for (none if
   they asked for none), and the meal exactly the one they named (none if they named none). The other
   details are graded as before (only the keys in `f`).
-- `hard` (any order in `orders` or `more`): the same order said the hard way: chit-chat, reasons and
-  irrelevant words inside and around the sentence, sometimes a red herring ("my husband wants to fly,
-  but…"). It must keep every detail of `f` and add no conflicting one; only `f` is graded. When
-  Harder sentences is on, `hard.t` is shown (and read aloud) and `hard.en` in the feedback. Write one
-  for every order.
+- `hard` (any order in `orders` or `more`): the same order said with more around it. It must keep every detail of
+  `f` and add no conflicting one; only `f` is graded. `"lv"`: `"chatty"` (chit-chat, reasons, irrelevant words; the
+  default) or `"decoy"` (a red herring: "my husband wants to fly, but…", "not Italy, we were there last year"). A
+  Chatty or Decoy traveller (the customer levels, games/market-harder.js) is shown `hard.t` (read aloud) and
+  `hard.en` in the feedback. Write one for every order.
 - ≥ 25 `more` orders; cover every extra and every meal at least once. New words (extras, meals) go at
   the END of the right `words` group (`travel`, `cafe`, `adj`, `ani`, `cosas`).
 

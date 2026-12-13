@@ -243,6 +243,11 @@ function checkPack(p) {
           !(o.hard && typeof o.hard.t === 'string' && o.hard.t && typeof o.hard.en === 'string' && o.hard.en)
         )
           E.push(`Shop ${s.id}: the order “${o.t}”: "hard" needs "t" and "en".`);
+        // customer levels (games/market-harder.js): none = basic
+        if (o.lv !== undefined && !['chatty', 'decoy'].includes(o.lv))
+          E.push(`Shop ${s.id}: the order “${o.t}”: "lv" is "chatty" or "decoy" (leave it out for basic).`);
+        if (o.hard && o.hard.lv !== undefined && !['chatty', 'decoy'].includes(o.hard.lv))
+          E.push(`Shop ${s.id}: the order “${o.t}”: "hard.lv" is "chatty" or "decoy".`);
         for (const it of o.items || [])
           for (const w of [it.w].concat(it.alt || []))
             if (!W.has(w)) E.push(`Shop ${s.id}: the order “${o.t}” uses “${w}”, which is not in the words.`);

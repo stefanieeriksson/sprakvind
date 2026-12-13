@@ -13,12 +13,15 @@ Examples to copy into Antigravity:
 Do the "Trains questions" task in docs/gemini-tasks.md. Language: ja. Packs: link, feel, opron.
 ```
 ```
-Do the "Market orders" task in docs/gemini-tasks.md. Language: fr. Shops: fruta, ropa, casa. Count: 12.
+Do the "Market orders" task in docs/gemini-tasks.md. Language: fr. Shops: fruta, ropa, casa. Level: decoy. Count: 12.
 ```
 ```
-Do the "Market orders" task in docs/gemini-tasks.md. Language: ja.
+Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 ```
-(The last one picks its own shops.) Add a line of purpose when it helps, for example "Japanese players see the same
+```
+Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
+```
+(Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
 Run one task at a time: start the next one after the previous PR is merged. Several open PRs that edit the same file
@@ -61,7 +64,8 @@ also get generated orders, but Japanese has only hand-written ones. A shift puts
 order only comes up when all its items are on that shelf: orders with 1 item (at most 2) fit far more often.
 `node tools/market-coverage.js` shows how many orders fit, per language and shop.
 
-**Inputs:** a language, optionally a Count = new orders per shop (default 8–10), and the shops to do (shop ids: `cafe`, `fruta`, `ropa`, `ani`, `casa`, `ciudad`, `muebles`,
+**Inputs:** a language, a Level (`basic`, `chatty` or `decoy`; see "Order levels" below; default `chatty`), optionally a
+Count = new orders per shop (default 8–10), and the shops to do (shop ids: `cafe`, `fruta`, `ropa`, `ani`, `casa`, `ciudad`, `muebles`,
 `oficina`, `wild`, `toys`). If no shops are given, run `node tools/market-coverage.js` and take the 3 shops with the
 lowest "practice" numbers for that language.
 
@@ -69,9 +73,19 @@ lowest "practice" numbers for that language.
 - Run `node tools/market-coverage.js` before you start, and again at the end.
 - Add the Count of new orders per shop (default 8–10), in the format in `docs/shops-schema.md` ("Item shops"): `t`, `en`, `items`
   (`w`, `q`, optional `col`, `size`, `alt`), optional `words`.
-- Make them fun: a bit longer, a bit silly, a customer with a strange reason or a small story, but natural everyday
+- Write them at the Level asked for, and mark it: `"lv": "chatty"` or `"lv": "decoy"`; leave `lv` out for basic.
+  - **basic:** just the order (a greeting, "please", "I'd like" are fine), plain and short; for beginners. Give about a
+    third of them 2–3 items, so Basic has some variety.
+  - **chatty** and **decoy:** the fun ones, below. Decoys: mostly another shelf item they don't want, with varied
+    excuses so there's no pattern ("I'm allergic to…", "my kids don't like…", "not X, Y", "X is never good this time
+    of year", "my husband bought X yesterday"); now and then a different number instead.
+- Chatty and decoy orders: make them fun: a bit longer, a bit silly, a customer with a strange reason or a small story. Stefanie loves
+  oddly specific, inane details ("It's Thursday, and you have to eat pancakes on Thursdays."); now and then an
+  absurd twist is welcome too (a cat's wedding). Always natural everyday
   language at A1–A2 level, with exact grammar (colour, size and number agree with the noun; Japanese: correct
   counters, same style as the existing Japanese orders).
+- Write new jokes for each language: don't reuse or translate the stories from other languages' orders (a learner
+  of two languages would meet them twice). Read the language's existing orders first, so you don't repeat those either.
 - 1 item per order, at most 2. Spread the orders over the shop's items, starting with items that no order asks for yet.
 - Items must be words already sold in that shop (in a shop pack with `"sell": 1`, or in the shop's `shelf`). Never add
   items and never touch `"sell"`.
@@ -81,3 +95,33 @@ lowest "practice" numbers for that language.
 - Do a separate review pass for natural, correct language before you commit.
 
 **PR:** branch `lang/<code>-orders-<n>`. In the description: orders added per shop, and the coverage before and after.
+
+## Recipe: Order levels
+
+**Why:** Market customers come in three levels, and players pick on the start screen which they want (per language):
+Basic always comes; Chatty and Decoy can be added. A hand-written order says its level with `"lv"`; without it, it
+counts as Basic, so unlabelled chatty orders show up for beginners who only want Basic.
+
+**The levels** (the test is what is said beyond the order, not how many sentences):
+- **Basic** (no `lv`): only the order. A greeting, "please", "thanks", "I'd like", "Do you have…?" don't count.
+  "Två bananer, tack." / "Vi vill flyga till Japan på fredag. Två biljetter tur och retur, tack." (all of it is the
+  order).
+- **Chatty** (`"lv": "chatty"`): small talk, a reason or a story that can't be mistaken for the order. "Vad kallt det är
+  i dag! En soppa och ett te, tack." The same number or colour as in the order is fine ("Jag har tre prov i dag…
+  Tre kaffe, tack.").
+- **Decoy** (`"lv": "decoy"`): the talk mentions something that could be served by mistake: another item of that
+  shop ("En soppa och en sallad, tack. Och sedan tårta hemma."), or a different number ("Min lunchrast är bara fem
+  minuter lång. Två smörgåsar, tack.").
+
+**Inputs:** a language, and optionally the shops (default: every shop with `orders` in `languages/<code>/language.json`,
+and the ticket office's `hard` versions).
+
+**Do:**
+- Read every hand-written order and set `lv` (or leave it out for Basic). Change nothing else: not the text, the items
+  or the order of the list.
+- The ticket office: every `hard` version is Chatty or Decoy; set `"lv": "decoy"` inside `hard` when it has a red
+  herring ("my husband wants to fly, but…"), otherwise leave it (Chatty is the default there).
+- When unsure between Chatty and Decoy, ask: could a learner serve the wrong thing because of this sentence? Yes: Decoy.
+
+**PR:** branch `lang/<code>-levels`. In the description: how many Basic, Chatty and Decoy per shop, and any you were
+unsure about.
