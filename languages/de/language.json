@@ -12855,6 +12855,636 @@
    }
   }
  ],
+ "delivery": {
+  "streets": {
+   "mayor": "Hauptstraße",
+   "sol": "Sonnenstraße",
+   "luna": "Mondstraße",
+   "rio": "Uferstraße",
+   "real": "Königstraße",
+   "est": "Bahnhofstraße",
+   "nueva": "Neustraße",
+   "mar": "Strandstraße",
+   "larga": "Langenstraße"
+  },
+  "street": "{n}",
+  "restName": "das {c} Restaurant",
+  "num": [
+   "",
+   "eins",
+   "zwei",
+   "drei"
+  ],
+  "cu": {
+   "it": [
+    {
+     "nom": "italienische",
+     "dat": "italienischen"
+    },
+    "Italian"
+   ],
+   "mx": [
+    {
+     "nom": "mexikanische",
+     "dat": "mexikanischen"
+    },
+    "Mexican"
+   ],
+   "cn": [
+    {
+     "nom": "chinesische",
+     "dat": "chinesischen"
+    },
+    "Chinese"
+   ],
+   "es": [
+    {
+     "nom": "spanische",
+     "dat": "spanischen"
+    },
+    "Spanish"
+   ],
+   "us": [
+    {
+     "nom": "amerikanische",
+     "dat": "amerikanischen"
+    },
+    "American"
+   ]
+  },
+  "menu": {
+   "it": [
+    {
+     "w": "die Pizza",
+     "s": "eine Pizza",
+     "p": "Pizzas",
+     "es": "a pizza",
+     "ep": "pizzas"
+    },
+    {
+     "w": "die Nudeln",
+     "s": "eine Portion Nudeln",
+     "p": "Portionen Nudeln",
+     "es": "a portion of pasta",
+     "ep": "portions of pasta"
+    },
+    {
+     "w": "der Salat",
+     "s": "einen Salat",
+     "p": "Salate",
+     "es": "a salad",
+     "ep": "salads"
+    },
+    {
+     "w": "das Eis",
+     "s": "ein Eis",
+     "p": "Eis",
+     "es": "an ice cream",
+     "ep": "ice creams"
+    }
+   ],
+   "mx": [
+    {
+     "w": "der Taco",
+     "s": "einen Taco",
+     "p": "Tacos",
+     "es": "a taco",
+     "ep": "tacos"
+    },
+    {
+     "w": "der Burrito",
+     "s": "einen Burrito",
+     "p": "Burritos",
+     "es": "a burrito",
+     "ep": "burritos"
+    },
+    {
+     "w": "die Limonade",
+     "s": "eine Limonade",
+     "p": "Limonaden",
+     "es": "a fizzy drink",
+     "ep": "fizzy drinks"
+    },
+    {
+     "w": "der Karamellpudding",
+     "s": "einen Karamellpudding",
+     "p": "Karamellpuddings",
+     "es": "a crème caramel",
+     "ep": "crème caramels"
+    }
+   ],
+   "cn": [
+    {
+     "w": "der Reis",
+     "s": "eine Portion Reis",
+     "p": "Portionen Reis",
+     "es": "a portion of rice",
+     "ep": "portions of rice"
+    },
+    {
+     "w": "die Suppe",
+     "s": "eine Suppe",
+     "p": "Suppen",
+     "es": "a soup",
+     "ep": "soups"
+    },
+    {
+     "w": "das Hähnchen",
+     "s": "eine Portion Hähnchen",
+     "p": "Portionen Hähnchen",
+     "es": "a portion of chicken",
+     "ep": "portions of chicken"
+    },
+    {
+     "w": "die Garnele",
+     "s": "eine Portion Garnelen",
+     "p": "Portionen Garnelen",
+     "es": "a portion of prawns",
+     "ep": "portions of prawns"
+    }
+   ],
+   "es": [
+    {
+     "w": "die Paella",
+     "s": "eine Paella",
+     "p": "Paellas",
+     "es": "a paella",
+     "ep": "paellas"
+    },
+    {
+     "w": "die Olive",
+     "s": "eine Portion Oliven",
+     "p": "Portionen Oliven",
+     "es": "a portion of olives",
+     "ep": "portions of olives"
+    },
+    {
+     "w": "das Brötchen",
+     "s": "ein Brötchen",
+     "p": "Brötchen",
+     "es": "a bread roll",
+     "ep": "bread rolls"
+    },
+    {
+     "w": "der Apfelkuchen",
+     "s": "einen Apfelkuchen",
+     "p": "Apfelkuchen",
+     "es": "an apple pie",
+     "ep": "apple pies"
+    }
+   ],
+   "us": [
+    {
+     "w": "der Hamburger",
+     "s": "einen Hamburger",
+     "p": "Hamburger",
+     "es": "a hamburger",
+     "ep": "hamburgers"
+    },
+    {
+     "w": "die Pommes",
+     "s": "eine Portion Pommes",
+     "p": "Portionen Pommes",
+     "es": "a portion of chips",
+     "ep": "portions of chips"
+    },
+    {
+     "w": "die Limonade",
+     "s": "eine Limonade",
+     "p": "Limonaden",
+     "es": "a fizzy drink",
+     "ep": "fizzy drinks"
+    },
+    {
+     "w": "die Waffel",
+     "s": "eine Waffel",
+     "p": "Waffeln",
+     "es": "a waffle",
+     "ep": "waffles"
+    }
+   ]
+  },
+  "shops": {
+   "fruta": [
+    {
+     "nom": "der Obstladen",
+     "aus": "aus dem Obstladen",
+     "in": "im Obstladen"
+    },
+    "greengrocer’s"
+   ],
+   "ropa": [
+    {
+     "nom": "der Kleiderladen",
+     "aus": "aus dem Kleiderladen",
+     "in": "im Kleiderladen"
+    },
+    "clothes shop"
+   ],
+   "toys": [
+    {
+     "nom": "der Spielzeugladen",
+     "aus": "aus dem Spielzeugladen",
+     "in": "im Spielzeugladen"
+    },
+    "toy shop"
+   ],
+   "ciudad": [
+    {
+     "nom": "der Schreibwarenladen",
+     "aus": "aus dem Schreibwarenladen",
+     "in": "im Schreibwarenladen"
+    },
+    "stationer’s"
+   ],
+   "farmacia": [
+    {
+     "nom": "die Apotheke",
+     "aus": "aus der Apotheke",
+     "in": "in der Apotheke"
+    },
+    "chemist’s"
+   ]
+  },
+  "goods": {
+   "fruta": [
+    {
+     "w": "die Ananas",
+     "s": "eine Ananas",
+     "p": "Ananas",
+     "es": "a pineapple",
+     "ep": "pineapples"
+    },
+    {
+     "w": "die Wassermelone",
+     "s": "eine Wassermelone",
+     "p": "Wassermelonen",
+     "es": "a watermelon",
+     "ep": "watermelons"
+    },
+    {
+     "w": "die Melone",
+     "s": "eine Melone",
+     "p": "Melonen",
+     "es": "a melon",
+     "ep": "melons"
+    },
+    {
+     "w": "die Kokosnuss",
+     "s": "eine Kokosnuss",
+     "p": "Kokosnüsse",
+     "es": "a coconut",
+     "ep": "coconuts"
+    }
+   ],
+   "ropa": [
+    {
+     "w": "das Kleid",
+     "s": "ein Kleid",
+     "p": "Kleider",
+     "es": "a dress",
+     "ep": "dresses"
+    },
+    {
+     "w": "der Mantel",
+     "s": "einen Mantel",
+     "p": "Mäntel",
+     "es": "a coat",
+     "ep": "coats"
+    },
+    {
+     "w": "der Schal",
+     "s": "einen Schal",
+     "p": "Schals",
+     "es": "a scarf",
+     "ep": "scarves"
+    },
+    {
+     "w": "der Regenschirm",
+     "s": "einen Regenschirm",
+     "p": "Regenschirme",
+     "es": "an umbrella",
+     "ep": "umbrellas"
+    }
+   ],
+   "toys": [
+    {
+     "w": "der Drachen",
+     "s": "einen Drachen",
+     "p": "Drachen",
+     "es": "a kite",
+     "ep": "kites"
+    },
+    {
+     "w": "das Puzzle",
+     "s": "ein Puzzle",
+     "p": "Puzzles",
+     "es": "a jigsaw puzzle",
+     "ep": "jigsaw puzzles"
+    },
+    {
+     "w": "der Roller",
+     "s": "einen Roller",
+     "p": "Roller",
+     "es": "a scooter",
+     "ep": "scooters"
+    },
+    {
+     "w": "die Piñata",
+     "s": "eine Piñata",
+     "p": "Piñatas",
+     "es": "a piñata",
+     "ep": "piñatas"
+    }
+   ],
+   "ciudad": [
+    {
+     "w": "das Heft",
+     "s": "ein Heft",
+     "p": "Hefte",
+     "es": "a notebook",
+     "ep": "notebooks"
+    },
+    {
+     "w": "der Rucksack",
+     "s": "einen Rucksack",
+     "p": "Rucksäcke",
+     "es": "a backpack",
+     "ep": "backpacks"
+    },
+    {
+     "w": "der Kalender",
+     "s": "einen Kalender",
+     "p": "Kalender",
+     "es": "a calendar",
+     "ep": "calendars"
+    },
+    {
+     "w": "die Schere",
+     "s": "eine Schere",
+     "p": "Scheren",
+     "es": "a pair of scissors",
+     "ep": "pairs of scissors"
+    }
+   ],
+   "farmacia": [
+    {
+     "w": "das Fieberthermometer",
+     "s": "ein Fieberthermometer",
+     "p": "Fieberthermometer",
+     "es": "a thermometer",
+     "ep": "thermometers"
+    },
+    {
+     "w": "der Hustensaft",
+     "s": "eine Flasche Hustensaft",
+     "p": "Flaschen Hustensaft",
+     "es": "a bottle of cough syrup",
+     "ep": "bottles of cough syrup"
+    },
+    {
+     "w": "die Maske",
+     "s": "eine Packung Masken",
+     "p": "Packungen Masken",
+     "es": "a pack of face masks",
+     "ep": "packs of face masks"
+    },
+    {
+     "w": "die Sonnencreme",
+     "s": "eine Flasche Sonnencreme",
+     "p": "Flaschen Sonnencreme",
+     "es": "a bottle of sun cream",
+     "ep": "bottles of sun cream"
+    }
+   ]
+  },
+  "cframes": [
+   [
+    "Hallo, können Sie {I} {C:in} abholen? Bitte in die {S} {N} bringen.",
+    "Hi, can you pick up {i} at the {c}? Please bring it to {s}, number {n}."
+   ],
+   [
+    "Ein Paket {C:aus}: Bitte liefern Sie {I} in die {S} {N}.",
+    "A parcel from the {c}: please deliver {i} to {s}, number {n}."
+   ],
+   [
+    "Können Sie {I} {C:aus} in die {S} {N} bringen?",
+    "Can you take {i} from the {c} to {s}, number {n}?"
+   ],
+   [
+    "Holen Sie bitte {I} {C:in} ab und bringen Sie alles in die {S} {N}.",
+    "Please pick up {i} at the {c} and take it all to {s}, number {n}.",
+    "many"
+   ],
+   [
+    "Guten Morgen! Ich habe {I} {C:in} gekauft. Können Sie mir alles in die {S} {N} bringen?",
+    "Good morning! I’ve bought {i} at the {c}. Can you bring it all to {s}, number {n}?",
+    "many"
+   ]
+  ],
+  "and": " und ",
+  "frames": [
+   [
+    "Hallo, ich möchte {I} vom {C:dat} Restaurant bestellen. Ich wohne in der {S} {N}.",
+    "Hi, I’d like to order {i} from the {c} restaurant. I live at {s}, number {n}."
+   ],
+   [
+    "Guten Abend! Können Sie mir {I} vom {C:dat} Restaurant bringen? Die Adresse ist {S} {N}.",
+    "Good evening! Can you bring me {i} from the {c} restaurant? The address is {s}, number {n}."
+   ],
+   [
+    "Eine Bestellung aus dem {C:dat} Restaurant: Bitte bringen Sie {I} in die {S} {N}.",
+    "An order from the {c} restaurant: please bring {i} to {s}, number {n}."
+   ],
+   [
+    "Ich hätte gern {I} vom {C:dat} Restaurant, bitte. Ich bin in der {S} {N}.",
+    "I’d like {i} from the {c} restaurant, please. I’m at {s}, number {n}."
+   ],
+   [
+    "Ich habe Hunger! Liefern Sie mir bitte {I} aus dem {C:dat} Restaurant in die {S} {N}.",
+    "I’m hungry! Please deliver {i} from the {c} restaurant to {s}, number {n}."
+   ],
+   [
+    "Ich wohne in der {S} {N} und möchte {I} vom {C:dat} Restaurant bestellen.",
+    "I live at {s}, number {n}, and I’d like to order {i} from the {c} restaurant."
+   ]
+  ],
+  "words": [
+   "die Straße"
+  ],
+  "taxi": {
+   "people": {
+    "man": {
+     "w": "der Mann",
+     "s": "ein Mann",
+     "g": "m"
+    },
+    "woman": {
+     "w": "die Frau",
+     "s": "eine Frau",
+     "g": "f"
+    },
+    "boy": {
+     "w": "der Junge",
+     "s": "ein Junge",
+     "g": "m"
+    },
+    "girl": {
+     "w": "das Mädchen",
+     "s": "ein Mädchen",
+     "g": "n"
+    }
+   },
+   "wear": {
+    "glasses": {
+     "w": "die Brille",
+     "s": "mit Brille"
+    },
+    "beard": {
+     "w": "der Bart",
+     "s": "mit Bart"
+    },
+    "moustache": {
+     "w": "der Schnurrbart",
+     "s": "mit Schnurrbart"
+    },
+    "coat": {
+     "w": "der Mantel",
+     "s": "in einem {c} Mantel",
+     "g": "m"
+    },
+    "tshirt": {
+     "w": "das T-Shirt",
+     "s": "in einem {c} T-Shirt",
+     "g": "n"
+    },
+    "hat": {
+     "w": "der Hut",
+     "s": "mit einem {c} Hut",
+     "g": "m"
+    },
+    "cap": {
+     "w": "die Kappe",
+     "s": "mit einer {c} Kappe",
+     "g": "f"
+    },
+    "scarf": {
+     "w": "der Schal",
+     "s": "mit einem {c} Schal",
+     "g": "m"
+    },
+    "dress": {
+     "w": "das Kleid",
+     "s": "in einem {c} Kleid",
+     "g": "n"
+    }
+   },
+   "cols": {
+    "red": {
+     "w": "rot",
+     "m": "roten",
+     "f": "roten",
+     "n": "roten"
+    },
+    "blue": {
+     "w": "blau",
+     "m": "blauen",
+     "f": "blauen",
+     "n": "blauen"
+    },
+    "green": {
+     "w": "grün",
+     "m": "grünen",
+     "f": "grünen",
+     "n": "grünen"
+    },
+    "yellow": {
+     "w": "gelb",
+     "m": "gelben",
+     "f": "gelben",
+     "n": "gelben"
+    }
+   },
+   "rest": "das {c} Restaurant",
+   "addr": "die {S} {N}",
+   "at": "bei {x}",
+   "to": "zu {x}",
+   "fix": [
+    [
+     "bei der ",
+     "beim "
+    ],
+    [
+     "zu der ",
+     "zum "
+    ],
+    [
+     "bei das ",
+     "beim "
+    ],
+    [
+     "zu das ",
+     "zum "
+    ],
+    [
+     "e Restaurant",
+     "en Restaurant"
+    ],
+    [
+     "bei die Apotheke",
+     "bei der Apotheke"
+    ],
+    [
+     "zu die Apotheke",
+     "zur Apotheke"
+    ],
+    [
+     "bei die ",
+     "in der "
+    ],
+    [
+     "zu die ",
+     "in die "
+    ]
+   ],
+   "n": [
+    {
+     "be": "ich bin",
+     "go": "ich fahre",
+     "me": "mich",
+     "who": "ich bin {a}."
+    },
+    {
+     "be": "wir sind",
+     "go": "wir fahren",
+     "me": "uns",
+     "who": "wir sind zu zweit: {a} und {b}."
+    }
+   ],
+   "seq": [
+    "{a}",
+    "zuerst {a} und dann {b}"
+   ],
+   "frames": [
+    [
+     "Hallo, {be} {P}. {who} {go} {D}, bitte.",
+     "Hi, {be} {p}. {who} {go} {d}, please."
+    ],
+    [
+     "Guten Tag, ich brauche ein Taxi. {be} {P}. {who} {go} {D}.",
+     "Good afternoon, I need a taxi. {be} {p}. {who} {go} {d}."
+    ],
+    [
+     "Können Sie {me} {P} abholen? {who} {go} {D}.",
+     "Can you pick {me} up {p}? {who} {go} {d}."
+    ],
+    [
+     "Ich brauche ein Taxi {P}. {who} {go} {D}, danke.",
+     "I need a taxi {p}. {who} {go} {d}, thanks."
+    ]
+   ]
+  }
+ },
  "pet": {
   "verbs": {
    "eat": {
