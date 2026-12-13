@@ -118,7 +118,8 @@ a digit, the id gets a `_`, e.g. `verb2_3`). So:
 
 ## 5. Quality
 
-Accuracy matters more than quantity. Write the words, then do a separate review pass: spelling, articles and
+Accuracy matters more than quantity. Example sentences should not be textbook-boring: oddly specific, inane
+details are welcome ("The cat reads the newspaper every Tuesday."), as long as they stay natural and at the learner's level. Write the words, then do a separate review pass: spelling, articles and
 gender, plural, the example sentence's grammar, and that the translation matches. Replace anything doubtful. Don't
 reuse a word that already exists in another pack of the same language (search the language's packs for it first).
 

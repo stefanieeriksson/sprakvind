@@ -41,8 +41,9 @@ follow it with the inputs given.
   (the format and the rules for a good question are in `docs/adding-word-packs.md`). If the sentence can also be
   said in another correct word order, add it in `xa`.
 - **Example sentences (`x`) are reused**: Trains builds its sentence puzzles and questions from them. Keep them short
-  and natural, but they don't have to be boring: a bit of fun or a small surprise is welcome ("The cat is reading
-  the newspaper.").
+  and natural, but they shouldn't be the same boring sentences as every textbook. Stefanie loves oddly specific, inane
+  details ("The cat reads the newspaper every Tuesday.", "Granddad is patient when we play chess."); they're easier to
+  remember and make learners read the whole sentence. Keep them natural and at the learner's level.
 - **Shop packs feed the Market.** A pack whose id is a shop's id (`cafe`, `fruta`, `ropa`, `ani`, `wild`, `casa`,
   `ciudad`) or is listed in a shop's `groups` in `language.json` (`toys` and `sport` for the toys & sports shop) is a
   shop pack. Its words with `"sell": 1` are items on that shop's shelf. **Never add `"sell": 1` and never change it.**
