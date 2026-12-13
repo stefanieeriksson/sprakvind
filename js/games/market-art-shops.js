@@ -232,7 +232,7 @@ const RESTO_ART = {
   egg: 'fried egg'
 };
 // the small pictures on each shop's card on the Market start screen: the drawings that show the shop best ("@" =
-// the fix-it service's FIX_ART); the ticket office shows the flags of its first countries
+// the fix-it service's FIX_ART); the ticket office shows the flags of its first countries, India for Portugal
 const SHOP_ICONS = {
   cafe: ['coffee', 'croissant', 'muffin', 'cake', 'juice'],
   fruta: ['apple', 'banana', 'strawberry', 'carrot', 'broccoli'],
@@ -253,8 +253,11 @@ const SHOP_ICONS = {
 const shopIcons = s => {
   if (s.kind === 'ticket')
     return (s.countries || [])
+      .map(c => c.v)
+      .filter(v => v !== 'in')
+      .map(v => (v === 'pt' ? 'in' : v)) // her pick: India in Portugal's place
       .slice(0, 5)
-      .map(c => flagSvg(c.v))
+      .map(flagSvg)
       .join('');
   return (SHOP_ICONS[s.id] || [])
     .map(k => (k[0] === '@' ? FIX_ART[k.slice(1)] : GOODS_ART[k]))
