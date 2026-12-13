@@ -50,7 +50,7 @@ SUI.mkt = cfg => {
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
- <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div><details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
+ <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div>${lvCtl(cfg)}<details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
    ['rand', 'Random'],
    ['weak', 'Need most practice']
  ]
@@ -69,7 +69,7 @@ SUI.mkt = cfg => {
    )
    .join(
      ''
-   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}${hardCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -100,8 +100,23 @@ SUI.mkt = cfg => {
             )
             .join('');
       }
-      const hgc = $('#stage .hgctl');
-      if (hgc) hgc.hidden = !(goodsShop(s) || s.id === 'mix');
+      // customer levels (games/market-harder.js): the ticket office only offers the levels it has content for
+      const lvc = $('#stage .lvctl');
+      if (lvc) {
+        lvc.hidden = !lvShop(s);
+        const tip = `No such tickets in ${LANG.name} yet.`;
+        [
+          ['ch', 'chatty'],
+          ['dc', 'decoy']
+        ].forEach(([k, lv]) => {
+          const ok = s.kind !== 'ticket' || tkLvHas(s, lv);
+          lvc.querySelectorAll(`[data-k="${k}"] button`).forEach(b => {
+            b.disabled = !ok;
+            b.title = ok ? '' : tip;
+            if (!ok) b.setAttribute('aria-pressed', String(b.dataset.v === 'off'));
+          });
+        });
+      }
       const fxc = $('#stage .fxctl');
       if (fxc) fxc.hidden = !s.fix;
       const so = $('#stage .soctl');
@@ -142,7 +157,7 @@ function tkCtl() {
           `<button type="button" data-hv="${v}" aria-pressed="${has ? hideOf('mkt', k) === v : v === 'off'}"${has ? '' : ` disabled title="${esc(tip)}"`}>${t}</button>`
       )
       .join('')}</span>`;
-  return `<div class="hctl tkctl" data-hm="mkt" hidden>${seg('more', 'More options', tkMore(sh))}${seg('hard', 'Harder sentences', tkHard(sh))}<p class="hh">More options: travellers may also ask for extras (a bike, a window seat, first class…) and a meal; fill those in too, and leave them empty when nobody asks. Harder sentences: they chat, give reasons and add words that don’t matter; only the real details count.</p></div>`;
+  return `<div class="hctl tkctl" data-hm="mkt" hidden>${seg('more', 'More options', tkMore(sh))}<p class="hh">More options: travellers may also ask for extras (a bike, a window seat, first class…) and a meal; fill those in too, and leave them empty when nobody asks.</p></div>`;
 }
 
 // ---------- El Mercado: a shift behind the counter ----------
@@ -326,8 +341,8 @@ function pickShelf(shop, pk, tg) {
   }
   return shelfSort(shop, [...best]);
 }
-function mkOrder(shop, k, grumpy, used, shelf, things) {
-  const all = shopOrders(shop)
+function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
+  let all = shopOrders(shop)
     .map(o => ({
       o,
       lines: (o.items || []).map(it => ({
@@ -346,7 +361,20 @@ function mkOrder(shop, k, grumpy, used, shelf, things) {
   // goods shops (not services): most orders are generated from the shelf (games/market-orders.js), so every item
   // can be asked for; the hand-written ones still come up, and fill in for languages without a generator
   const sh = SHOPS.find(x => x.id === shop) || {};
-  if (sh.cat !== 'service' && genLang() && (!all.length || Math.random() < GEN_SHARE)) {
+  // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
+  // the time (always without a generator); otherwise, and for Basic customers, a Basic order
+  let gen = sh.cat !== 'service' && genLang();
+  if (lvShop(sh)) {
+    const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
+    if (own.length && (!gen || Math.random() < 0.5)) {
+      all = own;
+      gen = false;
+    } else {
+      const base = all.filter(x => ordLv(x.o) === 'basic');
+      if (base.length || gen) all = base;
+    }
+  }
+  if (gen && (!all.length || Math.random() < GEN_SHARE)) {
     const pool = shelf ? [...shelf] : shopItems(shop);
     for (let i = 0; i < 6; i++) {
       const g = genOrder(pool, n);
@@ -479,9 +507,10 @@ function mktNext() {
   look('market');
   if (s.sh.kind !== 'items') return formNext(customer());
   const cu = customer(),
+    lv = lvShop(s.sh) ? lvPick(s.cfg) : 'basic',
     od = restoOn(s.sh)
       ? restoOrder(s)
-      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset);
+      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
@@ -511,8 +540,8 @@ function mktNext() {
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : s.shop === 'mix' || fx ? shelfSort(s.shop, shelf) : mix(shelf);
-  // Harder sentences (games/market-harder.js): small talk or a thing they don't want, before or after the order
-  const hx = hardExtra(s.sh, lines, shelf);
+  // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
+  const hx = ordLv(od.o) === 'basic' ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
     ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
@@ -531,7 +560,8 @@ function mktNext() {
     fo: null,
     fx,
     rs,
-    ow: (od.o.words || []).slice()
+    ow: (od.o.words || []).slice(),
+    od // the order said (its level: games/market-harder.js)
   });
   const lab = shelfLab;
   st.innerHTML =
@@ -905,7 +935,10 @@ game('mkt', {
   extra: d => ({
     pk: d.pk === 'weak' ? 'weak' : 'rand',
     so: d.so === 'row' ? 'row' : 'col',
-    tg: typeof d.tg === 'string' ? d.tg : 'both' // a two-pack shop: one half, or both
+    tg: typeof d.tg === 'string' ? d.tg : 'both', // a two-pack shop: one half, or both
+    // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
+    ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
+    dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off'
   }),
   opts: [
     [
@@ -930,7 +963,7 @@ game('mkt', {
   ],
   optsNote:
     'Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.',
-  hide: { more: 'off', hard: 'off', when: 'off' }, // the ticket office's own options (games/market-services.js); when: the fix-it service (games/market-fix.js)
+  hide: { more: 'off', when: 'off' }, // the ticket office's own options (games/market-services.js); when: the fix-it service (games/market-fix.js)
   keys: [
     ['Q', 'hear the order'],
     ['↵', 'serve, then next customer']
@@ -949,9 +982,9 @@ game('mkt', {
         'order_text=' + (trkHide('mkt', 'order') || 'on')
       ];
     if (sh.fix) gp.push('when=' + (trkHide('mkt', 'when') || 'off'));
-    if (goodsShop(sh) || sh.id === 'mix') gp.push('hard=' + (trkHide('mkt', 'hard') || 'off'));
-    if (sh.kind === 'ticket')
-      gp.push('more=' + (trkHide('mkt', 'more') || 'off'), 'hard=' + (trkHide('mkt', 'hard') || 'off'));
+    if (sh.kind === 'ticket') gp.push('more=' + (trkHide('mkt', 'more') || 'off'));
+    if (lvShop(sh))
+      gp.push('chatty=' + (a.ch === 'on' ? 'on' : 'off'), 'decoy=' + (a.dc === 'on' ? 'on' : 'off'));
     p.sub_game = a.t;
     p.question_count = a.n || 'surprise';
     p.game_parameters = gp.join(';');

@@ -30,7 +30,7 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.
-  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders); add new ones there.
+  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders, Order levels); add new ones there.
   Gemini never sets `"sell"`. When she says "Gemini added words to pack X (or made pack Y), check it for readiness and
   then make the pictures": review the content (accuracy, theme, `x`/`q`), run check.js and `--update-ids`, agree with
   her which words to sell, then set `"sell": 1`, draw them (docs/market-art.md) and run `tools/make-order-gloss.py`.
@@ -165,8 +165,11 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   (Settings) shows all. Phones stop at the Mixed market. Progress is per language in S.mk.p. Smoke tests set S.mopen.
 - Market orders (goods shops, not services): most are generated (games/market-orders.js: frames, colour forms and
   rules per language; es, de, fr, sv, en; not ja), the hand-written ones in the language files still come up (40%).
-  After adding shop items run `python3 tools/make-order-gloss.py` (the translation tables). "Harder sentences" (same
-  setting as the ticket office's) adds small talk or a decoy to 4 in 10 goods-shop orders (games/market-harder.js, ja too).
+  After adding shop items run `python3 tools/make-order-gloss.py` (the translation tables). Customer levels (13 Dec 2026,
+  her design; games/market-harder.js, rules in its header; replaced "Harder sentences"): Basic always; start-screen
+  switches per language add Chatty and/or Decoy (one on: 35% of customers, both: 65%); orders carry `"lv"` (none = basic;
+  docs/shops-schema.md). Goods shops, the mixed market and the ticket office (its `hard` versions, More options stays its
+  own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey
@@ -212,7 +215,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 ## Parked ideas (only when she asks)
 
 - Charity milestone badges shown in the pet's room.
-- Ticket office "more options" and "harder sentences" for fr, sv and ja
+- Ticket office "more options" and Chatty / Decoy versions (`hard`) for fr, sv and ja
   (es and de have them).
 - Past-tense verbs and other "more difficult" content.
 - Unlocking packs through garden progress or chips.

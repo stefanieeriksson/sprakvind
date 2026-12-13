@@ -5,13 +5,18 @@ feature for a few languages first and leave the rest for later; Japanese most of
 counters, no articles, kana). When something skips a language, add a line under that language; when it's done,
 remove it.
 
+## Every language
+
+- Customer levels (13 Dec 2026): the existing hand-written orders aren't labelled yet (`"lv"`), so they all count
+  as Basic until a language is labelled (Gemini task: docs/gemini-tasks.md, "Order levels").
+
 ## French
 
-- Ticket office "more options" and "harder sentences" (parked).
+- Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
 
 ## Swedish (sv)
 
-- Ticket office "more options" and "harder sentences" (parked).
+- Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
 
 ## Japanese
 
@@ -19,7 +24,7 @@ remove it.
 
 - Market generated orders (games/market-orders.js): none for ja (it needs counters), so ja shops only have
   hand-written orders, and new shop items are often on the shelf without any order asking for them.
-- Ticket office "more options" and "harder sentences" (parked).
+- Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
 - Trains How tricky?: no wrong forms (Hard, Expert) and no stray-word list (Medium): words carry their particles, so
   the extras are words from other sentences (games/trains-tricky.js).
 - Trains: few long sentences (Japanese uses SNTLEN_JA, shorter lengths).

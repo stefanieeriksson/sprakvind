@@ -556,7 +556,11 @@ window.SV_STRINGS = {
   'Not ready for * yet: only Spanish and German have these orders so far.':
     'Inte klart för * än: bara spanska och tyska har de här beställningarna hittills.',
   'More options': 'Fler val',
-  'Harder sentences': 'Svårare meningar',
+  Chatty: 'Pratig',
+  Decoy: 'Lockbete',
+  'No such tickets in * yet.': 'Inga sådana biljetter på * än.',
+  'Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.':
+    'Enkla kunder kommer alltid. Pratig: småprat och förklaringar. Lockbete: de nämner saker de inte vill ha. En på: ungefär 1 av 3 kunder, båda: ungefär 2 av 3. Bara beställningen räknas.',
   'This shop has no orders in this language file':
     'Den här butiken har inga beställningar i den här språkfilen',
   'Listen to the order again': 'Lyssna på beställningen igen',
@@ -1253,8 +1257,8 @@ window.SV_STRINGS = {
     'Jobba ett pass bakom disken. Kunderna beställer på *. Läs (eller lyssna), lägg rätt saker på disken och servera innan tålamodet tar slut. Nöjda kunder lämnar ibland dricks i marker.',
   'Customers say what’s wrong; you pick what helps from the shelf.':
     'Kunderna berättar vad som är fel, och du väljer det som hjälper från hyllan.',
-  'More options: travellers may also ask for extras (a bike, a window seat, first class…) and a meal; fill those in too, and leave them empty when nobody asks. Harder sentences: they chat, give reasons and add words that don’t matter; only the real details count.':
-    'Fler val: resenärer kan också be om tillval (en cykel, fönsterplats, första klass…) och en måltid. Fyll i dem också, och lämna dem tomma när ingen ber om dem. Svårare meningar: de pratar, förklarar och lägger till ord som inte spelar någon roll. Bara de verkliga detaljerna räknas.',
+  'More options: travellers may also ask for extras (a bike, a window seat, first class…) and a meal; fill those in too, and leave them empty when nobody asks.':
+    'Fler val: resenärer kan också be om tillval (en cykel, fönsterplats, första klass…) och en måltid. Fyll i dem också, och lämna dem tomma när ingen ber om dem.',
   '*: a new colour costs * chips, then switch freely. Prices run from 300 (walls) down to 40 (food bowl). A whole look costs the sum of its colours; ones you already own count at 60%. You have *.':
     '*: en ny färg kostar * marker, sedan byter du fritt. Priserna går från 300 (väggar) ner till 40 (matskål). En hel stil kostar summan av sina färger, och dem du redan har räknas till 60 %. Du har *.',
   'Someone saw it all. Read (or listen to) the statement in *, then draw the person. Easy cases ask about who they are, their mood and any animal; Medium adds hair and face, what’s on their head and top, and what they carry; Hard uses everything, plus where they were seen. Only what the witness mentions counts.':
@@ -1488,8 +1492,6 @@ window.SV_STRINGS = {
   'The job:': 'Jobbet:',
   'You picked:': 'Du valde:',
   '(or *)': '(eller *)',
-  'On: about 4 in 10 customers say one more thing: small talk, or something they don’t want. Only the order counts.':
-    'På: ungefär 4 av 10 kunder säger en sak till: småprat, eller något de inte vill ha. Bara beställningen räknas.',
   'On: customers also say which day to come; pick it (the days are short forms, in order).':
     'På: kunderna säger också vilken dag du ska komma; välj den (dagarna är förkortade, i ordning).',
   'Customers say what’s broken and where: pick the room, the thing and the tools that fix it.':
