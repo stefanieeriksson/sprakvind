@@ -251,12 +251,8 @@ const SHOP_ICONS = {
   resto: ['pizza', 'hamburger', 'pasta', 'ice cream', 'fizzy drink']
 };
 const shopIcons = s => {
-  if (s.kind === 'ticket') {
-    // her order: Italy, Japan, Germany, India, Sweden (those the language sells), then its first other countries
-    const vs = (s.countries || []).map(c => c.v),
-      pick = ['it', 'jp', 'de', 'in', 'se'].filter(v => vs.includes(v));
-    return [...pick, ...vs.filter(v => !pick.includes(v) && v !== 'pt')].slice(0, 5).map(flagSvg).join('');
-  }
+  // her pick: the same five flags in every language
+  if (s.kind === 'ticket') return ['it', 'jp', 'de', 'in', 'se'].map(flagSvg).join('');
   return (SHOP_ICONS[s.id] || [])
     .map(k => (k[0] === '@' ? FIX_ART[k.slice(1)] : GOODS_ART[k]))
     .filter(Boolean)
