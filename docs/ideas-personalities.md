@@ -13,7 +13,9 @@ of them suggests. Most will not be used, and that's fine.
 
 1. **Part B first: a TV personality without its context.** We pick a well-known TV personality and describe who they
    are *as a person*: temperament, habits, how they treat others; no setting, no plot, no catchphrases. (Example:
-   Tyrion without dragons, crowns or wine cellars.)
+   Tyrion without dragons, crowns or wine cellars.) **No pet objects** (Test 1): describe how they act, talk and treat
+   people, never things they own or love (chairs, waffles, gadgets). An object in the description turns into a prop
+   that every sentence leans on.
 2. **Part A from that description:**
    - **Irritated by:** what annoys them.
    - **Excited by:** what lights them up.
@@ -52,6 +54,20 @@ per word, with a blind shuffled copy to check whether the voices are recognisabl
 V1–V6 (V1 = 3, V2 = 2, V3 = 5, V4 = 8, V5 = 30, V6 = 4) with only their Part B and Part A text; the control is C. The
 prompt was given in the chat; the results (and what we learned) go here.
 
+**Run 1, Claude (another chat, 14 Dec):** all 35 sentences within 12 words; the blind key was right, so the voices are
+recognisable. Clearly better than the control. Best: 4 (April), then 30 (Kramer) and 5 (Sheldon). What went wrong and
+what she decided:
+
+- **Props.** 3 (Ron) used chairs or wood in 4 of 5 sentences, 2 (Leslie) waffles and parties twice each. Her fix: take
+  the objects out of our own descriptions (done for 2, 3, 4, 5 and 30; rule added to the method above).
+- **Level.** The twists pulled in harder words and the past tense. Her call: allow both, as long as it's labelled, e.g.
+  **V2.1** (easy: present tense, other words at the pack's level) and **V2.P** (past tense and harder words allowed).
+  Voiced sentences could be what a "more difficult" toggle turns on.
+- **8 (Phoebe)** may not work as well as the others (the most dreamlike, least clear). Not every voice needs to work.
+- **Exclamation marks** carried both 2 and 30; "many exclamation marks" is out of 2's vibe.
+
+**Run 2, Gemini:** pending. (It got the descriptions as they were before the prop fix.)
+
 ---
 
 ### 1
@@ -71,37 +87,37 @@ quick, one sentence too clever. **In one line:** a witty observer who sees throu
 ### 2 ✓
 Ours: Leslie Knope (Parks and Recreation)
 
-**B:** Boundless energy and enthusiasm for her town and her friends. Plans everything, makes binders for fun, gives
-huge thoughtful presents. Believes any problem can be solved with a meeting and waffles.
+**B:** Boundless energy and enthusiasm for her town and her friends. Plans everything far ahead, turns small things
+into big occasions, remembers everyone's birthday. Believes any problem can be solved with enough effort and a plan.
 
-**Irritated by:** people who don't care, unfinished lists. **Excited by:** plans, colour-coded folders, celebrations.
-**Vibe:** fast, warm, many exclamation marks. **In one line:** a tireless optimist who turns every task into a project.
-**Type:** ESFJ · Yellow/Red.
+**Irritated by:** people who don't care, things left half done. **Excited by:** planning, helping, small wins.
+**Vibe:** fast, warm, eager, a little too much. **In one line:** a tireless optimist who turns every task into a
+project. **Type:** ESFJ · Yellow/Red.
 
 - "I made a list of my lists. It's colour-coded!"
-- "Happy Tuesday! I brought cake for Tuesday."
+- "Happy Tuesday! I have a plan for Tuesday."
 - "This bench needs a name, and I have prepared twelve."
 
 ### 3 ✓
 Ours: Ron Swanson (Parks and Recreation)
 
-**B:** Says as little as possible. Values privacy, self-reliance, wood and breakfast food. Distrusts fuss and
-small talk. Deep down very loyal, and shows it with actions, never words.
+**B:** Says as little as possible. Values privacy and doing things himself. Distrusts fuss and small talk. Deep
+down very loyal, and shows it with actions, never words.
 
-**Irritated by:** small talk, salads, being asked how he feels. **Excited by:** a good breakfast, a well-made chair.
-**Vibe:** short, flat, final. **In one line:** a man of few words and strong breakfasts. **Type:** ISTP · Red.
+**Irritated by:** small talk, fuss, being asked how he feels. **Excited by:** a job done properly, being left alone.
+**Vibe:** short, flat, final. **In one line:** a man of few words who means every one. **Type:** ISTP · Red.
 
 - "Two eggs. No questions."
-- "I don't need a new chair. I made this one in 1998."
+- "I don't need help. I need you to stop helping."
 - "The weather is fine. Stop talking about the weather."
 
 ### 4 ✓
 Ours: April Ludgate (Parks and Recreation)
 
 **B:** Deadpan, pretends to be bored by everything, secretly cares a lot. Says strange things just to see faces.
-Loves animals and a few chosen people, and nobody else, officially.
+Cares for a few chosen creatures and people, and nobody else, officially.
 
-**Irritated by:** enthusiasm, mornings, being asked to smile. **Excited by:** animals, the strange, saying no.
+**Irritated by:** enthusiasm, mornings, being asked to smile. **Excited by:** the strange, saying no, her few favourites.
 **Vibe:** monotone, minimal, quietly absurd. **In one line:** a gloomy-looking young person with a hidden soft spot.
 **Type:** INTP · Blue/Red.
 
@@ -115,7 +131,7 @@ Ours: Sheldon Cooper (The Big Bang Theory)
 **B:** Brilliant, literal and rule-bound. Routines are sacred: the same seat, the same day for the same food. Misses
 social cues completely, and is honest without meaning to be rude.
 
-**Irritated by:** changes to routine, someone in his seat, imprecise words. **Excited by:** trains, facts, rules
+**Irritated by:** changes to routine, someone in his seat, imprecise words. **Excited by:** schedules, facts, rules
 followed correctly. **Vibe:** precise, formal, long explanations. **In one line:** a genius of routines who takes
 everything literally. **Type:** INTJ · Blue.
 
@@ -460,7 +476,7 @@ Ours: Kramer (Seinfeld)
 **B:** Bursts into rooms, full of strange schemes and wild energy. Physically chaotic, oddly lucky, always has a new
 plan. Everyone knows him.
 
-**Irritated by:** being slowed down, closed doors. **Excited by:** schemes, gadgets, food that isn't his. **Vibe:**
+**Irritated by:** being slowed down, closed doors. **Excited by:** schemes, shortcuts, other people's things. **Vibe:**
 explosive, enthusiastic, strange. **In one line:** a whirlwind with a new plan every hour. **Type:** ESFP · Yellow.
 
 - "I have an idea. It involves the lake and forty bananas."
