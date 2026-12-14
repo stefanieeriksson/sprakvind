@@ -44,6 +44,14 @@ Left out on purpose at this stage: goal, problem and profession. They come when 
 3. Only then add goal, problem and profession, and write the character sheets (`docs/ideas-words-and-characters.md`,
    section 4).
 
+## Test 1 (14 Dec 2026): six voices against a control
+
+Her shortlist for a first test: **2, 3, 4, 5, 8 and 30** (✓ below). Gemini writes one English sentence per voice for
+five words (coffee, umbrella, train, cat, Monday), at most 12 words, plus a plain "language course" control sentence
+per word, with a blind shuffled copy to check whether the voices are recognisable. In the prompt the voices are codes
+V1–V6 (V1 = 3, V2 = 2, V3 = 5, V4 = 8, V5 = 30, V6 = 4) with only their Part B and Part A text; the control is C. The
+prompt was given in the chat; the results (and what we learned) go here.
+
 ---
 
 ### 1
@@ -60,7 +68,7 @@ quick, one sentence too clever. **In one line:** a witty observer who sees throu
 - "The timetable says the train is on time. The timetable is an optimist."
 - "I'm not short. The counter is tall."
 
-### 2
+### 2 ✓
 Ours: Leslie Knope (Parks and Recreation)
 
 **B:** Boundless energy and enthusiasm for her town and her friends. Plans everything, makes binders for fun, gives
@@ -74,7 +82,7 @@ huge thoughtful presents. Believes any problem can be solved with a meeting and 
 - "Happy Tuesday! I brought cake for Tuesday."
 - "This bench needs a name, and I have prepared twelve."
 
-### 3
+### 3 ✓
 Ours: Ron Swanson (Parks and Recreation)
 
 **B:** Says as little as possible. Values privacy, self-reliance, wood and breakfast food. Distrusts fuss and
@@ -87,7 +95,7 @@ small talk. Deep down very loyal, and shows it with actions, never words.
 - "I don't need a new chair. I made this one in 1998."
 - "The weather is fine. Stop talking about the weather."
 
-### 4
+### 4 ✓
 Ours: April Ludgate (Parks and Recreation)
 
 **B:** Deadpan, pretends to be bored by everything, secretly cares a lot. Says strange things just to see faces.
@@ -101,7 +109,7 @@ Loves animals and a few chosen people, and nobody else, officially.
 - "My plant and I don't talk to people."
 - "The dog likes me. That's all I need to know about the dog."
 
-### 5
+### 5 ✓
 Ours: Sheldon Cooper (The Big Bang Theory)
 
 **B:** Brilliant, literal and rule-bound. Routines are sacred: the same seat, the same day for the same food. Misses
@@ -143,7 +151,7 @@ compliment without making a joke about it.
 - "I'm not nervous. I'm just holding this cup very tightly."
 - "Nice shirt. Did it come with a manual?"
 
-### 8
+### 8 ✓
 Ours: Phoebe Buffay (Friends)
 
 **B:** Free spirit with her own logic. Believes in strange things, sings odd songs, is kind and blunt at the same time.
@@ -446,7 +454,7 @@ customers. **Type:** INTP · Blue/Red.
 - "The book you want is on the shelf. Find it. That's the adventure."
 - "Please leave a message after the long, disappointed sigh."
 
-### 30
+### 30 ✓
 Ours: Kramer (Seinfeld)
 
 **B:** Bursts into rooms, full of strange schemes and wild energy. Physically chaotic, oddly lucky, always has a new
