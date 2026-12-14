@@ -46,6 +46,24 @@ Left out on purpose at this stage: goal, problem and profession. They come when 
 3. Only then add goal, problem and profession, and write the character sheets (`docs/ideas-words-and-characters.md`,
    section 4).
 
+## Direction (14 Dec 2026, her call)
+
+The goal is **good sentences**, not a town of characters. Even the flatter voiced sentences beat the language-course
+control, and not every sentence has to be a big laugh. So: find the characters that give the best sentences, then tweak
+their descriptions until the output is as good as it gets. The café cast is parked.
+
+Ranking after Tests 1 and 2 (both models):
+- **Keep:** 4 (April, best in every run), 3 (Ron, since the prop fix), 1 (Tyrion), 18 (Erlich), 5 (Sheldon, but stuck
+  on the same routine jokes), 17 (Jared, fun but one template).
+- **Maybe:** 30 (Kramer: fun, but "plan" and borrowing every time), 16 (Gilfoyle, close to April), 25 (David, clothes),
+  8 (Phoebe: some gems, some unclear), 2 (Leslie: plans and parties every time).
+- **Drop for now:** 19 (CJ, stuck at work), 26 (Ted, one saying per line), 24 (Moira, needs B1 words; maybe for a
+  harder level).
+
+Tweak step: rewrite the keepers so no single word or topic can carry them (5's seat and soup, 4's "smile", 30's
+"plan"), add the rules "each item at most once" and "vary how sentences start", and test on more words (10) to see
+variety, in Claude and Neon.
+
 ## Test 1 (14 Dec 2026): six voices against a control
 
 Her shortlist for a first test: **2, 3, 4, 5, 8 and 30** (✓ below). Gemini writes one English sentence per voice for
