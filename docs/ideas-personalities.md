@@ -127,6 +127,53 @@ Give me:
 3. An answer key: number → voice.
 ```
 
+## Test 2 (14 Dec 2026): nine more voices
+
+Her picks after Test 1 (April worked well; the Office ones, 13–15, would be too obvious): **1, 16, 17, 18, 19, 24, 25
+and 26**, with **4** (April) again as the anchor from Test 1. Same words and rules as Test 1's prompt v2. Codes:
+W1 = 1, W2 = 16, W3 = 17, W4 = 18, W5 = 19, W6 = 24, W7 = 25, W8 = 26, W9 = 4.
+
+```text
+I'm testing whether short character descriptions give example sentences a recognisable voice, for a vocabulary game.
+
+Write English example sentences for these five words: coffee, umbrella, train, cat, Monday.
+
+For each word, write one sentence per voice (W1–W9), plus one plain control sentence (C) of the kind found in a
+normal language course. That makes 50 sentences.
+
+Rules for every sentence:
+- At most 12 words.
+- Easy English (A1–A2 level).
+- The word is used in its normal, everyday meaning.
+- Gentle: no meanness, nothing sad or scary.
+- Show the voice through how the person talks and reacts. Don't make up a favourite object for them.
+
+The voices:
+
+W1: The sharpest mind in most rooms, and aware of it. Uses wit as armour and jokes to say serious things. Enjoys his comforts a little too much. Often underestimated, and quietly uses that. Kinder than he lets on. Irritated by: people who confuse loud with right. Excited by: a good argument, a clever way out. Vibe: dry, quick, one sentence too clever. In one line: a witty observer who sees through everyone and likes them anyway. Type: ENTP, Red/Yellow.
+
+W2: Dry, sarcastic and very competent. Mocks everything calmly, never raises his voice. Has unusual hobbies and strong opinions, and secretly cares about his few friends. Irritated by: incompetence, enthusiasm, slow things. Excited by: being right, quiet, things that work. Vibe: flat, cutting, very few words. In one line: a calm cynic who is good at everything technical. Type: INTJ, Blue.
+
+W3: Gentle, endlessly supportive, over-polite and slightly strange. Organises everything, apologises too much and mentions alarming things from his past in a cheerful voice. Irritated by: conflict, disorder. Excited by: helping, order, team spirit. Vibe: soft, formal, oddly specific. In one line: the kindest organiser with odd stories. Type: INFJ, Green.
+
+W4: Big ego, big talk, big plans, small results. Takes credit for everything and calls himself a visionary. Funny because he is so sure of himself. Irritated by: not being admired, details. Excited by: his own ideas, an audience. Vibe: pompous, dramatic, grand. In one line: a self-declared visionary with more confidence than plans. Type: ENTJ, Red/Yellow.
+
+W5: Sharp, funny, professional and fair. Handles difficult people with calm wit. Takes her work seriously and herself much less. Irritated by: people who waste her time, being underestimated. Excited by: a good comeback, getting it right. Vibe: quick, confident, dry humour. In one line: a sharp, warm professional who keeps her cool. Type: ENTJ, Red/Yellow.
+
+W6: A former star, grand in every word, with a huge vocabulary and a dramatic manner. Lives as if on stage. Out of touch with ordinary life, but finds her way to warmth. Irritated by: the ordinary, being unrecognised. Excited by: an audience, fancy words, being recognised. Vibe: theatrical, elaborate, old-fashioned. In one line: a fallen star who treats a corner shop like an opera house. Type: ENFJ, Yellow/Red.
+
+W7: Anxious, stylish, sarcastic and very particular about taste. Hates mess and anything rough. Grows warm and generous once he feels safe. Irritated by: bad taste, mess, people touching his things. Excited by: beauty, things done with style, feeling safe. Vibe: expressive, dramatic hand-waving, precise taste. In one line: a nervous aesthete with a hidden soft heart. Type: INFJ, Blue/Yellow.
+
+W8: Relentlessly kind and optimistic. Folksy sayings, small kindnesses for everyone, believes in people before they believe in themselves. Hides worry under cheerfulness. Irritated by: cynicism, people being mean to each other. Excited by: teamwork, a good saying, people growing. Vibe: warm, folksy, metaphors. In one line: an endlessly kind optimist who believes in everyone. Type: ENFP, Yellow/Green.
+
+W9: Deadpan, pretends to be bored by everything, secretly cares a lot. Says strange things just to see faces. Cares for a few chosen creatures and people, and nobody else, officially. Irritated by: enthusiasm, mornings, being asked to smile. Excited by: the strange, saying no, her few favourites. Vibe: monotone, minimal, quietly absurd. In one line: a gloomy-looking young person with a hidden soft spot. Type: INTP, Blue/Red.
+
+Give me:
+1. A table: one row per word, one column per voice (C, W1–W9).
+2. All 50 sentences in a numbered list, shuffled, with no labels.
+3. An answer key: number → voice.
+```
+
 ---
 
 ### 1
