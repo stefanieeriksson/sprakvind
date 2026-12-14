@@ -66,7 +66,13 @@ what she decided:
 - **8 (Phoebe)** may not work as well as the others (the most dreamlike, least clear). Not every voice needs to work.
 - **Exclamation marks** carried both 2 and 30; "many exclamation marks" is out of 2's vibe.
 
-**Run 2, Gemini (v1):** pending.
+**Run 2, Gemini (v1):** blind key right; one sentence has 13 words (it counted 12). Same pattern as run 1, only
+stronger: 3 (Ron) made or fixed things in 4 of 5 plus porridge and breakfast; 2 (Leslie) waffles twice, folders, three
+birthdays or parties; 4 (April) had an animal in all 5 (hamster, duck, goat, dog, cat), funny but a prop. A little
+wilder and a little harder (wobbly, porridge, workshop, hamster). Gems: "My coffee is cold. Like my heart. The hamster
+disagrees." (4), "My umbrella opens by itself when someone nearby is sad." (8). Notable: **both AIs wrote the same
+jokes for 5** (soup on Monday, the cat in his seat, the train a minute late), so a description can fix the joke, not
+just the voice.
 
 **Run 3, Claude (v2, no props):** within 12 words, blind key right. Better than run 1: 3 (Ron) now shows loyalty through
 actions ("Here. Take my umbrella. No, don't thank me."), and 4 (April) is still the best. New lesson: **the AI takes the
