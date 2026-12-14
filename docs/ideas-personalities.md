@@ -169,10 +169,10 @@ It didn't wave back. Typical."). Same weak spots: W5 at work, W8 one saying per 
 "Excuse me, Mr Cat, sorry, may I please sit there?" (W3), "This Monday I change the world. Or Tuesday. Probably
 Wednesday." (W4). Gemini is still to run (run 1 was a Claude chat).
 
-**Run 3, "Neon" (her label):** shuffled list and key only, 5 per voice, all within 12 words. Flatter and more generic
+**Run 3, Gemini 4 Neon (Antigravity):** shuffled list and key only, 5 per voice, all within 12 words. Flatter and more generic
 than Claude, with stiff English ("let us move"). Strongest tic yet: W3 is "Sorry, I … ! [odd past]" in all 5 (lived on
 a train, a boat trip, Peru, at sea). W6 used the stage in 4 of 5 (from "lives as if on stage"), W7 clean clothes and
-seats in 4. Overlaps with Claude's runs: W3 "lived on a train", the cat that "ignores everyone… I respect", W8's "fresh
+seats in 4. Overlaps with Claude's runs, so **across two models the description fixes the joke**: W3 "lived on a train", the cat that "ignores everyone… I respect", W8's "fresh
 page". Good: "I drink cold coffee because hot coffee tries too hard." and "I bought a black umbrella so the clouds know
 my mood." (W9), "Good coffee makes me wise, and bad coffee makes me honest." (W1).
 
