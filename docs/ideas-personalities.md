@@ -68,6 +68,14 @@ what she decided:
 
 **Run 2, Gemini (v1):** pending.
 
+**Run 3, Claude (v2, no props):** within 12 words, blind key right. Better than run 1: 3 (Ron) now shows loyalty through
+actions ("Here. Take my umbrella. No, don't thank me."), and 4 (April) is still the best. New lesson: **the AI takes the
+listed items literally**, so every concrete word in a description becomes a theme: 5 got soup and his seat again (from
+"the same seat, the same food"), 30 took other people's things twice, 8's "signs from the universe" turned into luck
+in 3 of 5, 2's "big occasions" into party, picnic and cake, 4 echoed "smile". Exclamation marks still carry 2 and 30
+(4–5 of 5 each). Past tense in about 10 of 35. Next fix to try: a prompt rule that each item in a description is used
+at most once across a voice's sentences.
+
 **Runs:** each prompt goes to both AIs, so four results: v1 (descriptions with props, given in the chat) and v2 (no
 props, below), each in Claude and Gemini.
 
