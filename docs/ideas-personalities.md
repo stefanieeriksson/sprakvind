@@ -66,12 +66,12 @@ what she decided:
 - **8 (Phoebe)** may not work as well as the others (the most dreamlike, least clear). Not every voice needs to work.
 - **Exclamation marks** carried both 2 and 30; "many exclamation marks" is out of 2's vibe.
 
-**Run 2, Gemini (v1):** blind key right; one sentence has 13 words (it counted 12). Same pattern as run 1, only
+**Run 2, Claude via Antigravity (v1; we first thought it was Gemini):** blind key right; one sentence has 13 words (it counted 12). Same pattern as run 1, only
 stronger: 3 (Ron) made or fixed things in 4 of 5 plus porridge and breakfast; 2 (Leslie) waffles twice, folders, three
 birthdays or parties; 4 (April) had an animal in all 5 (hamster, duck, goat, dog, cat), funny but a prop. A little
 wilder and a little harder (wobbly, porridge, workshop, hamster). Gems: "My coffee is cold. Like my heart. The hamster
-disagrees." (4), "My umbrella opens by itself when someone nearby is sad." (8). Notable: **both AIs wrote the same
-jokes for 5** (soup on Monday, the cat in his seat, the train a minute late), so a description can fix the joke, not
+disagrees." (4), "My umbrella opens by itself when someone nearby is sad." (8). Notable: **Claude wrote the same
+jokes for 5 in both places** (soup on Monday, the cat in his seat, the train a minute late), so a description can fix the joke, not
 just the voice.
 
 **Run 3, Claude (v2, no props):** within 12 words, blind key right. Better than run 1: 3 (Ron) now shows loyalty through
@@ -82,12 +82,13 @@ in 3 of 5, 2's "big occasions" into party, picnic and cake, 4 echoed "smile". Ex
 (4–5 of 5 each). Past tense in about 10 of 35. Next fix to try: a prompt rule that each item in a description is used
 at most once across a voice's sentences.
 
-**Run 4, Claude again (v2, via Antigravity, which had switched itself to Claude):** blind key right, one sentence of
+**Run 4, Claude via Antigravity (v2):** blind key right, one sentence of
 13 words. About six lines word for word the same as run 3 ("Coffee. Black. I'll make it myself.", "Train's late. I'll
 walk.", "Where is my soup?"). Lesson: **the same model repeats its own jokes from run to run**, so for many sentences
 per voice, give it the ones it has already written (or ask for many at once and pick). New good lines: "Fed your cat.
 No need to say thanks." (3), "Monday is just Sunday wearing a different hat." (8). 30 still borrows in 3 of 5.
-Gemini v2 is still to run.
+**No Gemini results yet:** all runs so far are Claude (runs 1 and 3 in a Claude chat, 2 and 4 via Antigravity,
+which had switched itself to Claude). Gemini still has to do v1 and v2.
 
 **Runs:** each prompt goes to both AIs, so four results: v1 (descriptions with props, given in the chat) and v2 (no
 props, below), each in Claude and Gemini.
@@ -161,12 +162,12 @@ New lesson: **tics**. Each voice repeats one move: W9 starts 4 of 5 with "I don'
 saying, W6 "darling", W3 "if that's okay". Fine in five sentences, tiring in fifty; a rule to try: vary how sentences
 start, and use a catchphrase-like move at most once in five. Close pairs: W2/W9 (flat, dry), W4/W6 (grand).
 
-**Run 2, Claude again (via Antigravity):** blind key right. Many lines the same as run 1 ("The cat ignores everyone and
+**Run 2, Claude via Antigravity:** blind key right. Many lines the same as run 1 ("The cat ignores everyone and
 gets fed first. I respect that.", "fresh page", "Details later"), and 4's lines repeat Test 1's ("I waved at a train.
 It didn't wave back. Typical."). Same weak spots: W5 at work, W8 one saying per line, W6 "darling". New good lines:
 "Coffee is just bean soup. I'll have three." and "I don't own an umbrella. I just walk between the drops." (W9),
 "Excuse me, Mr Cat, sorry, may I please sit there?" (W3), "This Monday I change the world. Or Tuesday. Probably
-Wednesday." (W4). Gemini is still to run.
+Wednesday." (W4). Gemini is still to run (run 1 was a Claude chat).
 
 ```text
 I'm testing whether short character descriptions give example sentences a recognisable voice, for a vocabulary game.
