@@ -218,6 +218,10 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 
 ## Parked ideas (only when she asks)
 
+- Richer words (more sentences, confused/synonyms/opposites, definitions), sentence tags, a house voice and a cast of
+  characters at a station café, plus an optional assessment: the discussion so far is in
+  `docs/ideas-words-and-characters.md` (14 Dec 2026); pick it up from its "Next steps".
+
 - Charity milestone badges shown in the pet's room.
 - Ticket office "more options" and Chatty / Decoy versions (`hard`) for fr, sv and ja
   (es and de have them).
