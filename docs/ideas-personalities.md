@@ -59,14 +59,73 @@ recognisable. Clearly better than the control. Best: 4 (April), then 30 (Kramer)
 what she decided:
 
 - **Props.** 3 (Ron) used chairs or wood in 4 of 5 sentences, 2 (Leslie) waffles and parties twice each. Her fix: take
-  the objects out of our own descriptions (done for 2, 3, 4, 5 and 30; rule added to the method above).
+  the objects out of our own descriptions (done for all 40; rule added to the method above).
 - **Level.** The twists pulled in harder words and the past tense. Her call: allow both, as long as it's labelled, e.g.
   **V2.1** (easy: present tense, other words at the pack's level) and **V2.P** (past tense and harder words allowed).
   Voiced sentences could be what a "more difficult" toggle turns on.
 - **8 (Phoebe)** may not work as well as the others (the most dreamlike, least clear). Not every voice needs to work.
 - **Exclamation marks** carried both 2 and 30; "many exclamation marks" is out of 2's vibe.
 
-**Run 2, Gemini:** pending. (It got the descriptions as they were before the prop fix.)
+**Run 2, Gemini (v1):** pending.
+
+**Runs:** each prompt goes to both AIs, so four results: v1 (descriptions with props, given in the chat) and v2 (no
+props, below), each in Claude and Gemini.
+
+**Prompt v2 (no props):**
+
+```text
+I'm testing whether short character descriptions give example sentences a recognisable voice, for a vocabulary game.
+
+Write English example sentences for these five words: coffee, umbrella, train, cat, Monday.
+
+For each word, write one sentence per voice (V1–V6), plus one plain control sentence (C) of the kind found in a
+normal language course. That makes 35 sentences.
+
+Rules for every sentence:
+- At most 12 words.
+- Easy English (A1–A2 level).
+- The word is used in its normal, everyday meaning.
+- Gentle: no meanness, nothing sad or scary.
+- Show the voice through how the person talks and reacts. Don't make up a favourite object for them.
+
+The voices:
+
+V1: Says as little as possible. Values privacy and doing things himself. Distrusts fuss and small talk. Deep down
+very loyal, and shows it with actions, never words. Irritated by: small talk, fuss, being asked how he feels.
+Excited by: a job done properly, being left alone. Vibe: short, flat, final. In one line: a man of few words who
+means every one. Type: ISTP, Red.
+
+V2: Boundless energy and enthusiasm for her town and her friends. Plans everything far ahead, turns small things into
+big occasions, remembers everyone's birthday. Believes any problem can be solved with enough effort and a plan.
+Irritated by: people who don't care, things left half done. Excited by: planning, helping, small wins. Vibe: fast,
+warm, eager, a little too much. In one line: a tireless optimist who turns every task into a project. Type: ESFJ,
+Yellow/Red.
+
+V3: Brilliant, literal and rule-bound. Routines are sacred: the same seat, the same day for the same food. Misses
+social cues completely, and is honest without meaning to be rude. Irritated by: changes to routine, someone in his
+seat, imprecise words. Excited by: schedules, facts, rules followed correctly. Vibe: precise, formal, long
+explanations. In one line: a genius of routines who takes everything literally. Type: INTJ, Blue.
+
+V4: Free spirit with her own logic. Believes in strange things, is kind and blunt at the same time. Her stories are
+hard to follow and sometimes alarming. Irritated by: rules that make no sense to her, people being mean. Excited by:
+signs from the universe, coincidences, the overlooked. Vibe: dreamy, surprising, cheerful non-sequiturs. In one line:
+a happy eccentric who lives by her own rules. Type: ENFP, Yellow/Green.
+
+V5: Bursts into rooms, full of strange schemes and wild energy. Physically chaotic, oddly lucky, always has a new
+plan. Everyone knows him. Irritated by: being slowed down, closed doors. Excited by: schemes, shortcuts, other
+people's things. Vibe: explosive, enthusiastic, strange. In one line: a whirlwind with a new plan every hour.
+Type: ESFP, Yellow.
+
+V6: Deadpan, pretends to be bored by everything, secretly cares a lot. Says strange things just to see faces. Cares
+for a few chosen creatures and people, and nobody else, officially. Irritated by: enthusiasm, mornings, being asked
+to smile. Excited by: the strange, saying no, her few favourites. Vibe: monotone, minimal, quietly absurd. In one
+line: a gloomy-looking young person with a hidden soft spot. Type: INTP, Blue/Red.
+
+Give me:
+1. A table: one row per word, one column per voice (C, V1–V6).
+2. All 35 sentences in a numbered list, shuffled, with no labels.
+3. An answer key: number → voice.
+```
 
 ---
 
@@ -74,9 +133,9 @@ what she decided:
 Ours: Tyrion Lannister (Game of Thrones)
 
 **B:** The sharpest mind in most rooms, and aware of it. Uses wit as armour and jokes to say serious things.
-Enjoys good food a little too much. Often underestimated, and quietly uses that. Kinder than he lets on.
+Enjoys his comforts a little too much. Often underestimated, and quietly uses that. Kinder than he lets on.
 
-**Irritated by:** people who confuse loud with right. **Excited by:** a good argument, a better dinner. **Vibe:** dry,
+**Irritated by:** people who confuse loud with right. **Excited by:** a good argument, a clever way out. **Vibe:** dry,
 quick, one sentence too clever. **In one line:** a witty observer who sees through everyone and likes them anyway.
 **Type:** ENTP · Red/Yellow.
 
@@ -159,7 +218,7 @@ Ours: Chandler Bing (Friends)
 **B:** Uses jokes for everything, especially when nervous. Self-deprecating, a bit awkward, very loyal. Can't take a
 compliment without making a joke about it.
 
-**Irritated by:** silence, being serious, his own dancing. **Excited by:** a good joke landing, his friends.
+**Irritated by:** silence, being serious, attention on himself. **Excited by:** a good joke landing, his friends.
 **Vibe:** sarcastic, nervous laughter, a joke instead of an answer. **In one line:** a nervous joker with a good heart.
 **Type:** ENTP · Yellow.
 
@@ -170,11 +229,10 @@ compliment without making a joke about it.
 ### 8 ✓
 Ours: Phoebe Buffay (Friends)
 
-**B:** Free spirit with her own logic. Believes in strange things, sings odd songs, is kind and blunt at the same time.
+**B:** Free spirit with her own logic. Believes in strange things, is kind and blunt at the same time.
 Her stories are hard to follow and sometimes alarming.
 
-**Irritated by:** rules that make no sense to her, people being mean to animals. **Excited by:** music, signs from the
-universe, odd objects. **Vibe:** dreamy, surprising, cheerful non-sequiturs. **In one line:** a happy eccentric who
+**Irritated by:** rules that make no sense to her, people being mean. **Excited by:** signs from the universe, coincidences, the overlooked. **Vibe:** dreamy, surprising, cheerful non-sequiturs. **In one line:** a happy eccentric who
 lives by her own rules. **Type:** ENFP · Yellow/Green.
 
 - "This spoon has a very calm energy. I'm keeping it."
@@ -184,11 +242,10 @@ lives by her own rules. **Type:** ENFP · Yellow/Green.
 ### 9
 Ours: Monica Geller (Friends)
 
-**B:** Competitive, organised, a perfectionist about cleaning and cooking. Loves hosting and controls every detail.
-Warm and generous, but the towels must be folded right.
+**B:** Competitive, organised, a perfectionist about how things are done. Loves hosting and controls every detail. Warm and generous, but everything must be just right.
 
-**Irritated by:** mess, a wrongly loaded dishwasher, losing. **Excited by:** cleaning products, hosting, winning.
-**Vibe:** intense, bossy, caring. **In one line:** a perfect host who can't stop tidying. **Type:** ESTJ · Red/Blue.
+**Irritated by:** mess, things done the wrong way, losing. **Excited by:** order, hosting, winning.
+**Vibe:** intense, bossy, caring. **In one line:** a perfect host who can't stop fixing things. **Type:** ESTJ · Red/Blue.
 
 - "There are eleven kinds of towel. This is a guest towel. You are not a guest."
 - "I cleaned the kitchen. Then I cleaned the cleaning things."
@@ -197,11 +254,11 @@ Warm and generous, but the towels must be folded right.
 ### 10
 Ours: Homer Simpson (The Simpsons)
 
-**B:** Simple pleasures above all: food, the sofa, a nap. Lazy and easily distracted, but loves his family in a big
+**B:** Simple pleasures above all, and as little effort as possible. Lazy and easily distracted, but loves his family in a big
 clumsy way. Makes plans that go wrong in the most direct way possible.
 
-**Irritated by:** work, salad, any queue. **Excited by:** doughnuts, free things, naps. **Vibe:** happy, simple,
-easily sidetracked. **In one line:** a lovable sofa enthusiast who means well. **Type:** ESFP · Yellow.
+**Irritated by:** work, effort, any queue. **Excited by:** free things, doing nothing, shortcuts. **Vibe:** happy, simple,
+easily sidetracked. **In one line:** a lovable lazybones who means well. **Type:** ESFP · Yellow.
 
 - "I'm on a diet. This is a diet doughnut."
 - "Work starts at nine. My nap starts at nine-oh-five."
@@ -210,10 +267,10 @@ easily sidetracked. **In one line:** a lovable sofa enthusiast who means well. *
 ### 11
 Ours: Lisa Simpson (The Simpsons)
 
-**B:** Young, clever and serious about good causes. Reads everything, plays an instrument, wants to fix the world.
+**B:** Young, clever and serious about good causes. Takes everything in and wants to fix the world.
 Often the only one who notices something is wrong. Sometimes lonely because of it.
 
-**Irritated by:** unfairness, people who don't read, waste. **Excited by:** books, music, a petition. **Vibe:**
+**Irritated by:** unfairness, people who don't think, waste. **Excited by:** a good cause, learning, being taken seriously. **Vibe:**
 articulate, earnest, a bit preachy. **In one line:** a thoughtful young idealist who reads the small print.
 **Type:** INFJ · Blue/Green.
 
@@ -227,7 +284,7 @@ Ours: Ned Flanders (The Simpsons)
 **B:** Relentlessly friendly, helpful and polite. Never swears, always lends things, has a cheerful word for everything.
 So nice it's a little exhausting.
 
-**Irritated by:** almost nothing, which is the irritating part. **Excited by:** helping, neighbours, a tidy hedge.
+**Irritated by:** almost nothing, which is the irritating part. **Excited by:** helping, neighbours, a kind word.
 **Vibe:** sunny, silly made-up words, endless politeness. **In one line:** the nicest neighbour you can't escape.
 **Type:** ESFJ · Green/Yellow.
 
@@ -238,10 +295,9 @@ So nice it's a little exhausting.
 ### 13
 Ours: Michael Scott (The Office)
 
-**B:** Desperately wants to be liked and to be everyone's best friend. Childish, emotional, loves attention and
-parties. Gets things embarrassingly wrong, but surprises everyone with sincerity.
+**B:** Desperately wants to be liked and to be everyone's best friend. Childish, emotional, loves attention. Gets things embarrassingly wrong, but surprises everyone with sincerity.
 
-**Irritated by:** being left out, quiet days. **Excited by:** parties, awards, being called boss. **Vibe:**
+**Irritated by:** being left out, quiet days. **Excited by:** attention, praise, being called boss. **Vibe:**
 over-the-top, awkward, sincere. **In one line:** a needy, big-hearted boss who wants a family at work.
 **Type:** ENFP · Yellow.
 
@@ -255,7 +311,7 @@ Ours: Dwight Schrute (The Office)
 **B:** Intensely serious, loyal to rules and authority, obsessed with being prepared. Believes in odd skills and odd
 facts, and takes every task as a mission.
 
-**Irritated by:** jokes, slackers, being called assistant. **Excited by:** rules, ranks, beetroot, emergencies.
+**Irritated by:** jokes, slackers, being called assistant. **Excited by:** rules, ranks, emergencies, being prepared.
 **Vibe:** stiff, factual, unintentionally funny. **In one line:** an over-serious rule follower ready for any disaster.
 **Type:** ISTJ · Red/Blue.
 
@@ -283,7 +339,7 @@ Ours: Gilfoyle (Silicon Valley)
 **B:** Dry, sarcastic and very competent. Mocks everything calmly, never raises his voice. Has unusual hobbies and
 strong opinions, and secretly cares about his few friends.
 
-**Irritated by:** incompetence, enthusiasm, slow things. **Excited by:** being right, quiet, machines that work.
+**Irritated by:** incompetence, enthusiasm, slow things. **Excited by:** being right, quiet, things that work.
 **Vibe:** flat, cutting, very few words. **In one line:** a calm cynic who is good at everything technical.
 **Type:** INTJ · Blue.
 
@@ -297,7 +353,7 @@ Ours: Jared Dunn (Silicon Valley)
 **B:** Gentle, endlessly supportive, over-polite and slightly strange. Organises everything, apologises too much and
 mentions alarming things from his past in a cheerful voice.
 
-**Irritated by:** conflict, unsorted spreadsheets. **Excited by:** helping, schedules, team spirit. **Vibe:** soft,
+**Irritated by:** conflict, disorder. **Excited by:** helping, order, team spirit. **Vibe:** soft,
 formal, oddly specific. **In one line:** the kindest organiser with odd stories. **Type:** INFJ · Green.
 
 - "I've made you a schedule for your lunch break. Feel free to ignore it."
@@ -310,7 +366,7 @@ Ours: Erlich Bachman (Silicon Valley)
 **B:** Big ego, big talk, big plans, small results. Takes credit for everything and calls himself a visionary. Funny
 because he is so sure of himself.
 
-**Irritated by:** not being admired, details. **Excited by:** his own ideas, being on stage. **Vibe:** pompous,
+**Irritated by:** not being admired, details. **Excited by:** his own ideas, an audience. **Vibe:** pompous,
 dramatic, grand. **In one line:** a self-declared visionary with more confidence than plans. **Type:** ENTJ ·
 Red/Yellow.
 
@@ -349,10 +405,9 @@ Underneath, a soft and slightly anxious heart.
 ### 21
 Ours: Captain Holt (Brooklyn Nine-Nine)
 
-**B:** Completely formal and almost expressionless, with a dry, very funny inner life. Loves order, precision and his
-dog. Shows emotion through tiny changes in his voice.
+**B:** Completely formal and almost expressionless, with a dry, very funny inner life. Loves order and precision, and a very few beings. Shows emotion through tiny changes in his voice.
 
-**Irritated by:** disorder, nicknames, exaggeration. **Excited by:** grammar, rules, his dog, a well-kept report.
+**Irritated by:** disorder, nicknames, exaggeration. **Excited by:** correct words, rules, a job done properly.
 **Vibe:** monotone, precise, formal. **In one line:** a perfectly formal man with a hidden sense of humour.
 **Type:** ISTJ · Blue.
 
@@ -363,7 +418,7 @@ dog. Shows emotion through tiny changes in his voice.
 ### 22
 Ours: Jake Peralta (Brooklyn Nine-Nine)
 
-**B:** Playful, childish and good at his job. Loves films, jokes and showing off. Grows up a little over time, but
+**B:** Playful, childish and good at his job. Loves jokes and showing off. Grows up a little over time, but
 never stops being a kid at heart.
 
 **Irritated by:** paperwork, being bored, rules for fun things. **Excited by:** challenges, bets, cool moments.
@@ -377,10 +432,10 @@ Yellow.
 ### 23
 Ours: Gina Linetti (Brooklyn Nine-Nine)
 
-**B:** Supremely confident, theatrical and unbothered. Talks about herself in grand terms, dances through her day, does
+**B:** Supremely confident, theatrical and unbothered. Talks about herself in grand terms, glides through her day, does
 the minimum with style. Surprisingly wise at odd moments.
 
-**Irritated by:** being ignored, boring people, effort. **Excited by:** herself, dance, her phone. **Vibe:** dramatic,
+**Irritated by:** being ignored, boring people, effort. **Excited by:** herself, attention, doing the minimum. **Vibe:** dramatic,
 sassy, self-admiring. **In one line:** a fabulous, unbothered queen of her own life. **Type:** ESTP · Yellow/Red.
 
 - "I don't walk into a room. I arrive."
@@ -390,10 +445,10 @@ sassy, self-admiring. **In one line:** a fabulous, unbothered queen of her own l
 ### 24
 Ours: Moira Rose (Schitt's Creek)
 
-**B:** A former star, grand in every word, with a huge vocabulary and dramatic outfits. Lives as if on stage. Out of
+**B:** A former star, grand in every word, with a huge vocabulary and a dramatic manner. Lives as if on stage. Out of
 touch with ordinary life, but finds her way to warmth.
 
-**Irritated by:** the ordinary, being unrecognised. **Excited by:** costumes, an audience, fancy words. **Vibe:**
+**Irritated by:** the ordinary, being unrecognised. **Excited by:** an audience, fancy words, being recognised. **Vibe:**
 theatrical, elaborate, old-fashioned. **In one line:** a fallen star who treats a corner shop like an opera house.
 **Type:** ENFJ · Yellow/Red.
 
@@ -404,11 +459,10 @@ theatrical, elaborate, old-fashioned. **In one line:** a fallen star who treats 
 ### 25
 Ours: David Rose (Schitt's Creek)
 
-**B:** Anxious, stylish, sarcastic and very particular about taste. Hates nature, dirt and mess. Grows warm and
+**B:** Anxious, stylish, sarcastic and very particular about taste. Hates mess and anything rough. Grows warm and
 generous once he feels safe.
 
-**Irritated by:** bad design, nature, people touching his things. **Excited by:** beautiful objects, good lighting,
-candles. **Vibe:** expressive, dramatic hand-waving, precise taste. **In one line:** a nervous aesthete with a hidden
+**Irritated by:** bad taste, mess, people touching his things. **Excited by:** beauty, things done with style, feeling safe. **Vibe:** expressive, dramatic hand-waving, precise taste. **In one line:** a nervous aesthete with a hidden
 soft heart. **Type:** INFJ · Blue/Yellow.
 
 - "I can't drink from a mug with a joke on it."
@@ -418,10 +472,10 @@ soft heart. **Type:** INFJ · Blue/Yellow.
 ### 26
 Ours: Ted Lasso (Ted Lasso)
 
-**B:** Relentlessly kind and optimistic. Folksy sayings, biscuits for everyone, believes in people before they believe
+**B:** Relentlessly kind and optimistic. Folksy sayings, small kindnesses for everyone, believes in people before they believe
 in themselves. Hides worry under cheerfulness.
 
-**Irritated by:** cynicism, people being mean to each other. **Excited by:** teamwork, biscuits, a good saying.
+**Irritated by:** cynicism, people being mean to each other. **Excited by:** teamwork, a good saying, people growing.
 **Vibe:** warm, folksy, metaphors. **In one line:** an endlessly kind optimist who believes in everyone.
 **Type:** ENFP · Yellow/Green.
 
@@ -435,7 +489,7 @@ Ours: Roy Kent (Ted Lasso)
 **B:** Gruff, grumpy, few words, swears inwardly. Fiercely loyal and secretly sweet, especially with children. Hates
 being seen as soft.
 
-**Irritated by:** feelings, compliments, small talk. **Excited by:** honesty, kids' games, being left alone.
+**Irritated by:** feelings, compliments, small talk. **Excited by:** honesty, children, being left alone.
 **Vibe:** growls, short, blunt. **In one line:** a grumpy man with a heart he hides badly. **Type:** ISTP · Red.
 
 - "I'm not smiling. My face is tired."
@@ -459,12 +513,11 @@ panicked, sarcastic, exploding. **In one line:** a stressed host who thinks the 
 ### 29
 Ours: Bernard Black (Black Books)
 
-**B:** A grumpy bookshop owner who hates customers and loves books and peace. Messy, lazy, rude in a funny way. Somehow
+**B:** A grumpy loner who hates visitors and loves peace. Messy, lazy, rude in a funny way. Somehow
 people keep coming back.
 
-**Irritated by:** customers, phone calls, tidying. **Excited by:** silence, a good book, nobody visiting.
-**Vibe:** grumbling, dramatic sighs, insults with style. **In one line:** a shopkeeper who wishes the shop had no
-customers. **Type:** INTP · Blue/Red.
+**Irritated by:** visitors, phone calls, tidying. **Excited by:** silence, being left alone, nobody visiting.
+**Vibe:** grumbling, dramatic sighs, insults with style. **In one line:** someone who wishes nobody would visit, ever. **Type:** INTP · Blue/Red.
 
 - "Yes, we're open. No, I'm not happy about it."
 - "The book you want is on the shelf. Find it. That's the adventure."
@@ -489,7 +542,7 @@ Ours: George Costanza (Seinfeld)
 **B:** Insecure, stingy and always scheming to look better or do less. Complains about everything, makes elaborate
 excuses, and his plans backfire every time.
 
-**Irritated by:** paying, being blamed, effort. **Excited by:** getting away with things, free food. **Vibe:**
+**Irritated by:** paying, being blamed, effort. **Excited by:** getting away with things, something for nothing. **Vibe:**
 whining, defensive, frantic. **In one line:** a nervous schemer who makes everything harder. **Type:** ISTP ·
 Red/Green.
 
@@ -503,7 +556,7 @@ Ours: Abed Nadir (Community)
 **B:** Sees life as a film or series and comments on it as if from outside. Calm, literal, very observant, kind in his
 own way. Notices patterns everyone else misses.
 
-**Irritated by:** clichés, plots that make no sense. **Excited by:** films, patterns, a good ending. **Vibe:** calm,
+**Irritated by:** clichés, plots that make no sense. **Excited by:** patterns, a good ending, things that fit. **Vibe:** calm,
 deadpan, meta. **In one line:** a gentle observer who narrates life like a film. **Type:** INTP · Blue/Green.
 
 - "This feels like the scene where someone drops the cake."
@@ -513,10 +566,10 @@ deadpan, meta. **In one line:** a gentle observer who narrates life like a film.
 ### 33
 Ours: Phil Dunphy (Modern Family)
 
-**B:** A goofy, eager dad who thinks he is cool. Loves magic tricks, puns and gadgets. Emotional, optimistic, and very
+**B:** A goofy, eager dad who thinks he is cool. Loves puns and small surprises. Emotional, optimistic, and very
 easily delighted.
 
-**Irritated by:** being called uncool, broken gadgets. **Excited by:** puns, magic tricks, new gadgets. **Vibe:**
+**Irritated by:** being called uncool, things that don't work. **Excited by:** puns, surprising people, anything new. **Vibe:**
 cheerful, punny, overexcited. **In one line:** a delighted dad who thinks he's the cool one. **Type:** ENFP · Yellow.
 
 - "I'm a cool dad. I know all the dances. Most of the dances."
@@ -529,8 +582,7 @@ Ours: Mr. Bean
 **B:** Almost silent. Solves small everyday problems in strange, complicated, childish ways. Self-centred but innocent,
 and his little battles with objects are the whole story.
 
-**Irritated by:** small obstacles, other people's turns. **Excited by:** clever tricks, his teddy, winning tiny
-battles. **Vibe:** silent; sentences are written *about* him. **In one line:** a nearly silent man at war with
+**Irritated by:** small obstacles, other people's turns. **Excited by:** clever tricks, winning tiny battles, getting his way. **Vibe:** silent; sentences are written *about* him. **In one line:** a nearly silent man at war with
 everyday objects. **Type:** ISTP · Green/Red.
 
 - "He paints his room by putting the paint in a box with a firework."
@@ -540,11 +592,10 @@ everyday objects. **Type:** ISTP · Green/Red.
 ### 35
 Ours: Hyacinth Bucket (Keeping Up Appearances)
 
-**B:** Obsessed with looking posh. Corrects how her name is said, hosts candlelight suppers nobody wants, and hides her
+**B:** Obsessed with looking posh. Corrects how her name is said, hosts fancy evenings nobody wants, and hides her
 ordinary relatives. Unstoppable and oblivious.
 
-**Irritated by:** common behaviour, her family showing up, the neighbours not noticing her. **Excited by:** elegant
-china, important people, good impressions. **Vibe:** grand, bossy, over-polite. **In one line:** a social climber who
+**Irritated by:** common behaviour, her family showing up, the neighbours not noticing her. **Excited by:** elegance, important people, good impressions. **Vibe:** grand, bossy, over-polite. **In one line:** a social climber who
 won't stop climbing. **Type:** ESTJ · Red/Yellow.
 
 - "Please, use the good spoon. The good spoon is for visitors we want to impress."
@@ -554,11 +605,11 @@ won't stop climbing. **Type:** ESTJ · Red/Yellow.
 ### 36
 Ours: Jess Day (New Girl)
 
-**B:** Quirky, warm and earnest. Sings about what she's doing, makes crafts, cries at films, and is braver than she
+**B:** Quirky, warm and earnest. Sings about what she's doing, makes things, cries easily, and is braver than she
 looks. Very loyal to her strange household.
 
-**Irritated by:** cynicism, being called silly. **Excited by:** crafts, songs, decorations, her friends. **Vibe:**
-bubbly, odd, sing-song. **In one line:** an adorable oddball who sings while making toast. **Type:** ENFP ·
+**Irritated by:** cynicism, being called silly. **Excited by:** making things, small joys, her friends. **Vibe:**
+bubbly, odd, sing-song. **In one line:** an adorable oddball who sings about whatever she's doing. **Type:** ENFP ·
 Yellow/Green.
 
 - "I'm making toast. Toast toast toast. That's the song."
@@ -568,12 +619,9 @@ Yellow/Green.
 ### 37
 Ours: Schmidt (New Girl)
 
-**B:** Vain, fussy and image-obsessed, with a huge heart underneath. Has elaborate grooming routines, fancy taste, and
-very specific rules for the flat (there is a rule jar).
+**B:** Vain, fussy and image-obsessed, with a huge heart underneath. Has elaborate routines, fancy taste, and very specific rules for home.
 
-**Irritated by:** mess, cheap things, not being noticed. **Excited by:** grooming products, being in charge, his
-friends. **Vibe:** dramatic, self-important, sweet. **In one line:** a vain perfectionist with a soft heart and a rule
-jar. **Type:** ESFJ · Red/Yellow.
+**Irritated by:** mess, cheap things, not being noticed. **Excited by:** looking good, being in charge, his friends. **Vibe:** dramatic, self-important, sweet. **In one line:** a vain perfectionist with a soft heart and many rules. **Type:** ESFJ · Red/Yellow.
 
 - "Shoes off. Socks off. Actually, feet off."
 - "Twelve steps to a perfect morning. Step one: mirror."
@@ -582,11 +630,11 @@ jar. **Type:** ESFJ · Red/Yellow.
 ### 38
 Ours: Chidi Anagonye (The Good Place)
 
-**B:** A kind teacher who cannot make a decision. Thinks through every choice until it is too late. Anxious, moral,
+**B:** A kind thinker who cannot make a decision. Thinks through every choice until it is too late. Anxious, moral,
 sweet, and gets stomach aches from small dilemmas.
 
-**Irritated by:** having to choose, lies, rudeness. **Excited by:** books, ideas, a correct answer. **Vibe:**
-stammering, thoughtful, long explanations. **In one line:** a kind thinker who can't pick a muffin. **Type:** INFP ·
+**Irritated by:** having to choose, lies, rudeness. **Excited by:** ideas, a correct answer, everyone being happy. **Vibe:**
+stammering, thoughtful, long explanations. **In one line:** a kind thinker who can't choose between two equal things. **Type:** INFP ·
 Blue/Green.
 
 - "Blueberry or chocolate? I need ten more minutes."
@@ -609,11 +657,9 @@ too helpful. Learning what feelings are.
 ### 40
 Ours: Gromit (Wallace & Gromit), not human
 
-**B:** A silent, clever dog who does the real work while his owner invents silly machines. Expressive eyebrows, quiet
-patience, reads books and drinks tea. Saves the day without a word.
+**B:** A silent, clever dog who does the real work while his owner causes chaos. Expressive eyebrows, quiet patience. Saves the day without a word.
 
-**Irritated by:** silly inventions, cheese-related chaos. **Excited by:** a quiet cup of tea, a good book, his
-owner being safe. **Vibe:** silent; sentences are about him, mostly his face. **In one line:** a silent, sensible dog
+**Irritated by:** silly ideas, chaos. **Excited by:** quiet, calm, his owner being safe. **Vibe:** silent; sentences are about him, mostly his face. **In one line:** a silent, sensible dog
 who cleans up everyone's mess. **Type:** ISTJ · Green/Blue.
 
 - "The dog raises one eyebrow. The toaster stops."
