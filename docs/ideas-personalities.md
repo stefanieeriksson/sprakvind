@@ -90,6 +90,13 @@ No need to say thanks." (3), "Monday is just Sunday wearing a different hat." (8
 **No Gemini results yet:** all runs so far are Claude (runs 1 and 3 in a Claude chat, 2 and 4 via Antigravity,
 which had switched itself to Claude). Gemini still has to do v1 and v2.
 
+**Run 5, Gemini 4 Neon (v2):** blind key right, all within 12 words. Easier English than Claude (good for A1) but
+flatter. Many of the same jokes as Claude: "That cat looked at me twice" (word for word), the umbrella that "chose
+me", soup day, Sheldon's seat, a purple Monday. Description words come back literally: "plan" in 4 of 5 for both 2 and
+30, "smile" twice for 4, "rule" for 5. Exclamation marks in all 5 for 2 and 30. Good: "I open my umbrella on sunny
+days just to watch people." (4), "Monday feels like a purple day, so I wore two hats." (8), "Actually, an umbrella
+only works well when the wind is low." (5), "I fixed your umbrella. You can leave now." (3).
+
 **Runs:** each prompt goes to both AIs, so four results: v1 (descriptions with props, given in the chat) and v2 (no
 props, below), each in Claude and Gemini.
 
