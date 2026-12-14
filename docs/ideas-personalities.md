@@ -141,6 +141,13 @@ Her picks after Test 1 (April worked well; the Office ones, 13–15, would be to
 and 26**, with **4** (April) again as the anchor from Test 1. Same words and rules as Test 1's prompt v2. Codes:
 W1 = 1, W2 = 16, W3 = 17, W4 = 18, W5 = 19, W6 = 24, W7 = 25, W8 = 26, W9 = 4.
 
+**Run 1, Claude:** within 12 words, blind key right. Strongest: W1 (1), W4 (18), W9 (4, April again), then W3 (17) and
+W2 (16). Weaker: W5 (19) ended up at a desk with reports and emails every time (her "work" leaked in, and it's the
+least funny); W8 (26) is one folksy saying per line, nice but samey; W6 (24) needs words above A2 (symphony, terribly).
+New lesson: **tics**. Each voice repeats one move: W9 starts 4 of 5 with "I don't", W8 says "friend" twice and always a
+saying, W6 "darling", W3 "if that's okay". Fine in five sentences, tiring in fifty; a rule to try: vary how sentences
+start, and use a catchphrase-like move at most once in five. Close pairs: W2/W9 (flat, dry), W4/W6 (grand).
+
 ```text
 I'm testing whether short character descriptions give example sentences a recognisable voice, for a vocabulary game.
 
