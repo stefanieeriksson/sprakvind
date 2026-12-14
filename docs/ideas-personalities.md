@@ -82,6 +82,13 @@ in 3 of 5, 2's "big occasions" into party, picnic and cake, 4 echoed "smile". Ex
 (4–5 of 5 each). Past tense in about 10 of 35. Next fix to try: a prompt rule that each item in a description is used
 at most once across a voice's sentences.
 
+**Run 4, Claude again (v2, via Antigravity, which had switched itself to Claude):** blind key right, one sentence of
+13 words. About six lines word for word the same as run 3 ("Coffee. Black. I'll make it myself.", "Train's late. I'll
+walk.", "Where is my soup?"). Lesson: **the same model repeats its own jokes from run to run**, so for many sentences
+per voice, give it the ones it has already written (or ask for many at once and pick). New good lines: "Fed your cat.
+No need to say thanks." (3), "Monday is just Sunday wearing a different hat." (8). 30 still borrows in 3 of 5.
+Gemini v2 is still to run.
+
 **Runs:** each prompt goes to both AIs, so four results: v1 (descriptions with props, given in the chat) and v2 (no
 props, below), each in Claude and Gemini.
 
@@ -153,6 +160,13 @@ least funny); W8 (26) is one folksy saying per line, nice but samey; W6 (24) nee
 New lesson: **tics**. Each voice repeats one move: W9 starts 4 of 5 with "I don't", W8 says "friend" twice and always a
 saying, W6 "darling", W3 "if that's okay". Fine in five sentences, tiring in fifty; a rule to try: vary how sentences
 start, and use a catchphrase-like move at most once in five. Close pairs: W2/W9 (flat, dry), W4/W6 (grand).
+
+**Run 2, Claude again (via Antigravity):** blind key right. Many lines the same as run 1 ("The cat ignores everyone and
+gets fed first. I respect that.", "fresh page", "Details later"), and 4's lines repeat Test 1's ("I waved at a train.
+It didn't wave back. Typical."). Same weak spots: W5 at work, W8 one saying per line, W6 "darling". New good lines:
+"Coffee is just bean soup. I'll have three." and "I don't own an umbrella. I just walk between the drops." (W9),
+"Excuse me, Mr Cat, sorry, may I please sit there?" (W3), "This Monday I change the world. Or Tuesday. Probably
+Wednesday." (W4). Gemini is still to run.
 
 ```text
 I'm testing whether short character descriptions give example sentences a recognisable voice, for a vocabulary game.
