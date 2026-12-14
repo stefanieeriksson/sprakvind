@@ -200,6 +200,9 @@ mixing #1's speed with #4's "see how far you've come".
 
 ## Next steps (when the discussion resumes)
 
+0. The 40 personality embryos to shortlist from are in `docs/ideas-personalities.md` (Part B, then Part A,
+   three sample lines each).
+
 1. Settle the cast for the station café: who stays, who joins (station staff?), names (same or local), the town's name,
    and whether it is the same town as Delivery's maps.
 2. Write the character sheets: goals and problems first, voice last.
