@@ -54,6 +54,8 @@ addEventListener('error', e => {
     'games/trains-tricky.js',
     'games/sentences.js',
     'games/letterdrop.js',
+    'games/signs-art.js',
+    'games/signs.js',
     'games/delivery-maps.js',
     'games/delivery-art.js',
     'games/delivery.js',
@@ -165,6 +167,7 @@ addEventListener('error', e => {
   };
   // a language's first-round questions (games/first-round.js), fetched when a round starts
   window.palLoadFirst = c => get(ROOT + c + '/first-round.json');
+  window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {

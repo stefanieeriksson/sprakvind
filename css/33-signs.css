@@ -1,0 +1,958 @@
+/* css/33-signs.css: Signs (games/signs.js, Test mode): a night road, two-tone road signs, the party door. */
+.stage[data-look='sgn'] {
+  --sgbg: #16313f;
+  --sgin: #cfe0e6;
+  --gap: var(--sgbg);
+  border-color: var(--sgbg);
+  background: var(--sgbg);
+  color: #fff;
+}
+.stage[data-look='sgn'] h3,
+.stage[data-look='sgn'] h4 {
+  color: #fff;
+}
+#stage .sgh h3 {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(28px, 3.4vw, 36px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+#stage .sgh h3 small {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #16313f;
+  font:
+    700 13px Manrope,
+    sans-serif;
+  vertical-align: middle;
+}
+.sgh p {
+  max-width: 58ch;
+  color: var(--sgin);
+}
+.stage[data-look='sgn'] .hctl,
+.stage[data-look='sgn'] .hh {
+  color: var(--sgin);
+}
+
+/* ---------- one sign: a solid plate with a white line inside its edge ---------- */
+.sgart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sgs1,
+.sgplate {
+  display: block;
+  color: var(--c);
+  background: var(--c);
+  border-radius: 16%;
+  box-shadow:
+    inset 0 0 0 0.22em var(--c),
+    inset 0 0 0 0.4em #fff;
+}
+.sgs1 {
+  width: 64px;
+  padding: 10px;
+  font-size: 10px;
+}
+
+/* ---------- start screen ---------- */
+.sgkinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.sgk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px 15px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: #1d3e4e;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.sgk[aria-pressed='true'] {
+  border-color: #ffc83d;
+  background: #24495b;
+  box-shadow: 0 0 0 2px #ffc83d;
+}
+.sgk b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.sgk > span:last-child {
+  color: var(--sgin);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.sgkp {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 66px;
+  margin-bottom: 10px;
+}
+.sgkp .sgs1 {
+  width: 56px;
+  padding: 9px;
+}
+.sgkp .sgg {
+  width: 48px;
+  height: auto;
+}
+.sgfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sgfs button {
+  min-height: 40px;
+  margin: 0;
+  padding: 7px 15px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.sgfs button[aria-pressed='true'] {
+  border-color: #ffc83d;
+  background: #ffc83d;
+  color: #16313f;
+}
+.sgwallw {
+  margin-top: 18px;
+  padding: 14px 16px 10px;
+  border-radius: 16px;
+  background: #102632;
+}
+.sgwall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 12px 8px;
+}
+.sgw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.sgw b {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.sgw small {
+  margin-top: -4px;
+  color: var(--sgin);
+  font-size: 13px;
+}
+.sgwg .sgg {
+  width: 62px;
+  height: auto;
+}
+.sgw.pop .sgs1,
+.sgw.pop .sgg {
+  animation: sgpop 0.35s ease-out;
+}
+.sgnote,
+.sgwait {
+  margin: 10px 0 0;
+  color: var(--sgin);
+  font-size: 14px;
+}
+.sgwait {
+  grid-column: 1 / -1;
+  margin: 12px 0;
+}
+.sggo {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0e1f29;
+}
+.sggo .pinfo b {
+  color: #fff;
+}
+.sggo .pinfo span {
+  color: var(--sgin);
+}
+.sggico svg {
+  width: 56px;
+  height: auto;
+}
+.stage[data-look='sgn'] button.pri {
+  border-color: #ffc83d;
+  background: #ffc83d;
+  color: #16313f;
+  font-weight: 800;
+}
+
+/* ---------- a round ---------- */
+.sg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 560px;
+}
+.sgtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  color: var(--sgin);
+  font-size: 14.5px;
+}
+.sgtop b {
+  color: #fff;
+}
+.sgrun {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #16313f;
+  font-weight: 800;
+}
+/* the sign over the road: its two legs stand by the road, outside the four signs */
+.sggan {
+  display: grid;
+  place-items: center;
+  margin: 10px 0 0;
+  padding-bottom: 22px;
+}
+.sgleg {
+  position: absolute;
+  top: 80px;
+  bottom: 26px;
+  left: calc(50% - 376px);
+  width: 9px;
+  background: #2f4f5f;
+}
+.sgleg.r {
+  right: calc(50% - 376px);
+  left: auto;
+}
+.sgboard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 776px);
+  min-height: 88px;
+  margin: 0;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 14px;
+  background: #15549a;
+  box-shadow:
+    inset 0 0 0 4px #15549a,
+    inset 0 0 0 7px #fff;
+  color: #fff;
+  font-size: clamp(19px, 2.1vw, 25px);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.sgboard.big {
+  font-size: clamp(32px, 4.4vw, 46px);
+  line-height: 1.1;
+}
+.sgboard .spk {
+  flex: none;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: none;
+  color: #fff;
+}
+.sgboard.ear {
+  min-width: 0;
+  cursor: pointer;
+}
+.sgboard.ear svg {
+  fill: #fff;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+}
+.sgboard mark {
+  padding: 0 0.22em;
+  border-radius: 0.25em;
+  background: #ffc83d;
+  color: #16313f;
+}
+/* the four signs on their poles */
+.sgs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 150px));
+  justify-content: center;
+  gap: 0 clamp(16px, 3vw, 38px);
+  margin-top: 8px;
+}
+.sgp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  animation: sgup 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+  animation-delay: calc(var(--d) * 55ms);
+}
+.sgplate {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 15%;
+  font-size: 16px;
+  transition:
+    transform 0.18s ease-out,
+    filter 0.18s;
+}
+.sgpole {
+  width: 9px;
+  height: 30px;
+  background: #8fa6b1;
+}
+.sgp:focus-visible,
+.sgguest:focus-visible {
+  outline: 3px solid #ffc83d;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sgp:not(:disabled):hover .sgplate {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+  .sgk:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .sgk[aria-pressed='true']:hover {
+    border-color: #ffc83d;
+  }
+  .sgw:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .sgfs button:hover {
+    border-color: #ffc83d;
+  }
+  .sgguest:not(:disabled):hover .sgg {
+    transform: translateY(-4px);
+  }
+}
+.sgp:disabled,
+.sgguest:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.sgp.ok .sgplate {
+  animation: sgpop 0.4s ease-out;
+}
+.sgp.bad .sgplate {
+  transform: rotate(9deg) translateY(6px);
+  transform-origin: 50% 100%;
+}
+.sgp.off .sgplate {
+  filter: grayscale(0.75) brightness(0.55);
+}
+.sgp.ok::after,
+.sgp.bad::after {
+  position: absolute;
+  z-index: 2;
+  top: -11px;
+  right: -11px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 3px solid var(--sgbg);
+  border-radius: 50%;
+  background: #fff;
+  color: #1d7a3c;
+  content: '✓';
+  font-size: 18px;
+  font-weight: 800;
+}
+.sgp.bad::after {
+  color: #c62f2e;
+  content: '✗';
+}
+.sgp .kb,
+.sgguest .kb {
+  position: absolute;
+  z-index: 2;
+  top: 9%;
+  left: 7%;
+}
+/* the answer card; its room is kept, so nothing jumps */
+.sgres {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 160px;
+  padding: 10px 0 12px;
+}
+.stage[data-look='sgn'] .sgcard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 13px 18px;
+  color: #2b1d16;
+  animation: sgrise 0.22s ease-out;
+}
+.sgct {
+  min-width: 0;
+}
+.sgct .spk {
+  border-color: #8d7f74;
+  background: none;
+  color: #2b1d16;
+}
+.sgct p {
+  margin: 5px 0 0;
+}
+.sgcard #nx {
+  flex: none;
+  margin: 0;
+}
+.sgl1 {
+  font-size: 19px;
+}
+.sgl1 b {
+  font-weight: 800;
+}
+.sgdash {
+  margin-right: 0.35em;
+  opacity: 0.6;
+}
+.sgl2 {
+  line-height: 1.4;
+}
+.sgl2 small {
+  display: block;
+  font-size: 14px;
+  color: #5d4f46;
+}
+.sgwhy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+.sgwhy .sgs1 {
+  flex: none;
+  width: 34px;
+  padding: 5px;
+  font-size: 5px;
+}
+/* the road at the bottom: how far you've come */
+.sgroad {
+  position: relative;
+  height: 54px;
+  margin: 0 calc(-1 * var(--sp)) calc(-1 * var(--sp));
+  border-radius: 0 0 20px 20px;
+  background: #0e1f29;
+}
+.sglane {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  left: 24px;
+  height: 4px;
+  margin-top: -2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 22px, transparent 22px 40px);
+}
+.sgcar {
+  position: absolute;
+  top: 6px;
+  left: calc(18px + (100% - 150px) * var(--k));
+  width: 64px;
+  transition: left 0.9s cubic-bezier(0.4, 0.05, 0.3, 1);
+}
+.sgcar svg {
+  display: block;
+}
+.sgflag {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  bottom: 0;
+  width: 18px;
+  background: conic-gradient(#fff 25%, #0e1f29 0 50%, #fff 0 75%, #0e1f29 0) 0 0 / 18px 18px;
+}
+
+/* ---------- the door ---------- */
+.sgparty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  grid-template-areas: 'call door' 'queue door';
+  gap: 4px 22px;
+  margin-top: 10px;
+}
+.sgcall {
+  grid-area: call;
+}
+.sgcall .sgboard {
+  width: 100%;
+  background: #7b2f63;
+  box-shadow:
+    inset 0 0 0 4px #7b2f63,
+    inset 0 0 0 7px #fff;
+}
+/* the voice comes from the door */
+.sgcall {
+  position: relative;
+}
+.sgcall::after {
+  position: absolute;
+  top: 34px;
+  right: -15px;
+  border: 10px solid transparent;
+  border-right: 0;
+  border-left: 16px solid #fff;
+  content: '';
+}
+.sgdoor {
+  position: relative;
+  display: flex;
+  grid-area: door;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sglamp {
+  position: absolute;
+  bottom: 262px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #ffc83d;
+}
+.sgframe {
+  position: relative;
+  display: block;
+  width: 140px;
+  height: 248px;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-bottom: 0;
+  border-radius: 70px 70px 0 0;
+  perspective: 700px;
+  background: #ffc83d;
+}
+.sgleaf {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 84% 56%, #fff 0 6px, transparent 6.5px),
+    linear-gradient(#fff, #fff) 50% 30% / 64% 4px no-repeat,
+    linear-gradient(#fff, #fff) 50% 72% / 64% 4px no-repeat,
+    #7b2f63;
+  transform-origin: 0 50%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sgdoor.open .sgleaf {
+  transform: rotateY(-100deg);
+}
+.sgq {
+  display: flex;
+  grid-area: queue;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 8px;
+  min-height: 206px;
+  border-bottom: 5px solid #3b5c6c;
+}
+.sgguest {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 132px;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 2px 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  animation: sgwalk 0.45s ease-out backwards;
+  animation-delay: calc(var(--d) * 70ms);
+}
+.sgg {
+  display: block;
+  width: 100%;
+  max-width: 112px;
+  height: auto;
+  margin-bottom: -5px;
+  transition: transform 0.18s ease-out;
+}
+.sgname {
+  padding: 2px 10px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sgguest {
+  flex-direction: column;
+}
+.sgname {
+  order: -1;
+}
+.sgguest[aria-pressed='true'] .sgg {
+  transform: translateY(-12px);
+}
+.sgguest[aria-pressed='true'] .sgname {
+  border-color: #ffc83d;
+  background: #ffc83d;
+  color: #16313f;
+}
+.sgin {
+  display: none;
+}
+.sgguest.stays:not(.wrong) {
+  opacity: 0.55;
+}
+.sgguest.stays .sgg,
+.sgguest.goes .sgg {
+  transform: none;
+}
+.sgguest.goes {
+  animation: sggo 0.95s cubic-bezier(0.45, 0, 0.6, 1) var(--w) forwards;
+}
+.sgguest.goes .sgname {
+  opacity: 0;
+  transition: opacity 0.3s var(--w);
+}
+.sgtag {
+  position: absolute;
+  top: 46px;
+  padding: 3px 10px;
+  border: 2px solid #c62f2e;
+  border-radius: 8px;
+  background: #fff;
+  color: #a12322;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sgopen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: min(100%, 860px);
+  margin: 0 auto;
+}
+.sgopen p {
+  margin: 0;
+  color: var(--sgin);
+}
+
+/* ---------- the end ---------- */
+.sgend {
+  align-items: center;
+  min-height: 0;
+  padding: 6px 0 10px;
+  text-align: center;
+}
+.sgboard.fin {
+  width: auto;
+  min-width: min(100%, 360px);
+  background: #0f7a5e;
+  box-shadow:
+    inset 0 0 0 4px #0f7a5e,
+    inset 0 0 0 7px #fff;
+}
+.sgstats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 34px;
+  margin: 22px 0 4px;
+}
+.sgstats b {
+  display: block;
+  font-size: 27px;
+  font-weight: 800;
+}
+.sgstats span {
+  color: var(--sgin);
+  font-size: 14px;
+}
+.sgfast {
+  margin: 12px 0 0;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #ffc83d;
+  color: #16313f;
+  font-weight: 800;
+}
+.sgend h4 {
+  margin: 24px 0 10px;
+}
+.sgend .sgwall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+}
+.sgend .sgw {
+  min-width: 84px;
+}
+.sgdoors {
+  width: min(100%, 620px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.sgdoors li {
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.sgdoors small {
+  display: block;
+  color: var(--sgin);
+  font-size: 14px;
+}
+.sgdoors mark {
+  border-radius: 4px;
+  background: #ffc83d;
+  color: #16313f;
+}
+.sgend .spk,
+.sgdoors .spk {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: none;
+  color: #fff;
+}
+
+@keyframes sgup {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+@keyframes sgpop {
+  45% {
+    transform: scale(1.1) rotate(-2deg);
+  }
+}
+@keyframes sgrise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes sgwalk {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+@keyframes sggo {
+  25% {
+    transform: translate(calc(var(--x) * 0.25), calc(var(--y) * 0.25 - 12px)) rotate(-3deg);
+  }
+  50% {
+    transform: translate(calc(var(--x) * 0.5), calc(var(--y) * 0.5)) rotate(3deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.92), calc(var(--y) * 0.92 - 6px)) scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.62);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sgp,
+  .sgguest,
+  .sgguest.goes,
+  .sgcard,
+  .sgw.pop .sgs1,
+  .sgw.pop .sgg,
+  .sgp.ok .sgplate {
+    animation: none;
+  }
+  .sgcar,
+  .sgleaf,
+  .sgplate,
+  .sgg {
+    transition: none;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .sgkinds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .sgk {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 14px;
+    padding: 10px 14px;
+  }
+  .sgkp {
+    grid-row: span 2;
+    align-items: center;
+    width: 116px;
+    height: 46px;
+    margin: 0;
+    gap: 4px;
+  }
+  .sgkp .sgs1 {
+    width: 36px;
+    padding: 6px;
+    font-size: 6px;
+  }
+  .sgkp .sgg {
+    width: 34px;
+  }
+  .sgk b {
+    align-self: end;
+  }
+  .sgwall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sgwall .sgs1 {
+    width: 56px;
+    padding: 9px;
+  }
+  .sgw b {
+    font-size: 13px;
+  }
+  .sg {
+    min-height: calc(100svh - 110px);
+  }
+  .sg.sgend {
+    min-height: 0;
+  }
+  .sggan {
+    padding-bottom: 12px;
+  }
+  .sgleg {
+    display: none;
+  }
+  .sgboard {
+    min-height: 78px;
+    padding: 12px 18px;
+  }
+  .sgs {
+    grid-template-columns: repeat(2, minmax(0, 128px));
+    gap: 4px 34px;
+  }
+  .sgpole {
+    height: 15px;
+  }
+  .sgres {
+    min-height: 190px;
+  }
+  .stage[data-look='sgn'] .sgcard,
+  .sgopen {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sgopen p {
+    text-align: center;
+  }
+  .sgcard #nx,
+  .sgopen button {
+    width: 100%;
+  }
+  .sgroad {
+    height: 46px;
+  }
+  .sgcar {
+    top: 5px;
+    width: 54px;
+  }
+  .sgparty {
+    grid-template-areas: 'call call' 'queue door';
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 12px;
+  }
+  .sgcall::after {
+    top: auto;
+    right: 34px;
+    bottom: -14px;
+    border: 9px solid transparent;
+    border-top: 14px solid #fff;
+    border-bottom: 0;
+  }
+  .sgframe {
+    width: 82px;
+    height: 158px;
+    border-width: 4px;
+    border-radius: 41px 41px 0 0;
+  }
+  .sglamp {
+    display: none;
+  }
+  .sgq {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px 4px;
+    min-height: 0;
+  }
+  .sgguest {
+    flex: 0 0 31%;
+    padding-top: 2px;
+  }
+  .sgg {
+    max-width: 72px;
+  }
+  .sgname {
+    padding: 1px 6px;
+    font-size: 13px;
+  }
+  .sgguest[aria-pressed='true'] .sgg {
+    transform: translateY(-6px);
+  }
+  .sgtag {
+    top: 30px;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+}
