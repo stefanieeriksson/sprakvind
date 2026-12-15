@@ -18,6 +18,7 @@ languages/
                         MADE by tools/check.js (it rewrites it when it is out of date; commit the change).
   <code>/language.json  One per language: meta, ui, shops, pet and witness lines, colours, sizes…; "packs" lists the
                         word pack ids in display order. THE SOURCE.
+  <code>/first-round.json  The first round's questions, if the language has them ("firstRound": true in language.json).
   <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
                         How to add one: docs/adding-word-packs.md.
 products/                The products (docs/products-design.md): one engine, one product per deployment.
@@ -65,6 +66,9 @@ js/
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
+    first-round.js      The first round (Test mode, docs/first-round.md): 7 questions on the Casino's table (betGo hands over
+                        when the set has `first`), which question comes next, the category (FR_CATS), the score card.
+                        Started from the welcome screen; questions in languages/<code>/first-round.json, fetched then.
     run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}. A random power-up
                         every 5 right in a row, a new world every 10 questions (RWORLDS), the optional ghost runner.
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
@@ -146,7 +150,7 @@ css/                    25 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
@@ -165,6 +169,7 @@ tests/
   smoke.py              Plays every game in every language in a headless browser. Run before merging to main.
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
+  first_round.js        The first round's category and next-question rules, in Node (run by smoke.py).
   sync_merge.js         The sync merge rules and the chip ledger, in Node (run by smoke.py).
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
 .github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).

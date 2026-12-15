@@ -195,10 +195,49 @@ function potLose() {
     ch.style.opacity = '0';
   });
 }
-const casHead = s =>
-  `<div class="chd">${progHTML(s, s.replay ? RPLAB : setLabel(s))}<div class="bal" id="bal">${balHTML()}</div></div>`;
+const casHead = (s, lab) =>
+  `<div class="chd">${progHTML(s, lab || (s.replay ? RPLAB : setLabel(s)))}<div class="bal" id="bal">${balHTML()}</div></div>`;
+// out of chips: the house gives one, so there is always something to bet (also the first round, games/first-round.js)
+function houseSpot(s) {
+  earn(1 - S.chips);
+  s.bstart--;
+  paint();
+  return 'Out of chips: the house spots you one.';
+}
+// the bet row: the question, the three chips and the pot (lim() = the most you can bet)
+const betRow = (note, lim) =>
+  `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
+  <div class="bchips" role="group" aria-label="Your bet">${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]} · wins +${WINS[b]}</span></button>`).join('')}</div>
+  <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
+// the result card's title: what the answer did to your chips (pay: casPay's answer)
+function payTitle(ok, pay, stake) {
+  const chn = charOf(cas().ch),
+    win = pay.win || 0;
+  return ok
+    ? chn && !pay.w && !pay.pend
+      ? `Correct · +${win} for ${chn.n}`
+      : pay.pend
+        ? `Correct · +${pay.w} for you, +${pay.pend} past today’s cap`
+        : `Correct · the table pays +${win}`
+    : pay.fromPot
+      ? pay.lost
+        ? `Not quite · ${pay.lost} out of today’s pot for ${chn.n}`
+        : `Not quite · the pot is empty, nothing lost`
+      : `Not quite · the house takes ${stake}`;
+}
+// the daily cap was just reached: pick a charity, once the chips have landed
+function pickSoon(ok) {
+  if (needPick())
+    setTimeout(
+      () => {
+        if (needPick()) openPick();
+      },
+      ok && !RM() ? 1900 : 300
+    );
+}
 function betGo(s) {
   bs = s;
+  if (s.first) return frGo(s); // the first round (games/first-round.js)
   s.blog = [];
   s.bstart = S.chips;
   s.streak = 0;
@@ -226,10 +265,7 @@ function betNext() {
     lim = () => (s.replay || forCharity() ? Infinity : S.chips);
   let note = s.replay ? 'Practice: bet for fun, no chips move.' : '';
   if (!s.replay && !fc && S.chips < 1) {
-    earn(1 - S.chips);
-    s.bstart--;
-    note = 'Out of chips: the house spots you one.';
-    paint();
+    note = houseSpot(s);
   }
   const flw = wordLv(c) === 'solid',
     canDbl = s.hot && !flw && lim() >= 2;
@@ -239,9 +275,7 @@ function betNext() {
     (s.hot
       ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
-    `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
-  <div class="bchips" role="group" aria-label="Your bet">${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]} · wins +${WINS[b]}</span></button>`).join('')}</div>
-  <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
+    betRow(note, lim);
   let bet = 0,
     mult = 1;
   options(
@@ -292,20 +326,13 @@ function betNext() {
       hotLook(s);
       fbHold(potT(ok, win));
       ok ? potWin(win) : potLose();
-      const chn = charOf(cas().ch),
-        hd = ok
-          ? chn && !pay.w && !pay.pend
-            ? `Correct · +${win} for ${chn.n}`
-            : pay.pend
-              ? `Correct · +${pay.w} for you, +${pay.pend} past today’s cap`
-              : `Correct · the table pays +${win}`
-          : pay.fromPot
-            ? pay.lost
-              ? `Not quite · ${pay.lost} out of today’s pot for ${chn.n}`
-              : `Not quite · the pot is empty, nothing lost`
-            : `Not quite · the house takes ${stake}`;
       fill(
-        res(ok ? 'good' : 'bad', hd, ok ? exp2(c) : theAns(c), mult > 1 ? 'Double or nothing' : ''),
+        res(
+          ok ? 'good' : 'bad',
+          payTitle(ok, pay, stake),
+          ok ? exp2(c) : theAns(c),
+          mult > 1 ? 'Double or nothing' : ''
+        ),
         rlBtn(base) + B('nx', 'Next', 1)
       );
       rlBind(s, base, c.dir);
@@ -315,13 +342,7 @@ function betNext() {
       };
       paint();
       save();
-      if (needPick())
-        setTimeout(
-          () => {
-            if (needPick()) openPick();
-          },
-          ok && !RM() ? 1900 : 300
-        );
+      pickSoon(ok);
     },
     null,
     true
@@ -475,6 +496,17 @@ document.addEventListener('click', e => {
   if (nx && !stageEl.classList.contains('fbwait')) nx.click();
 });
 
+const BETKEYS = [
+  ['1–3', 'bet'],
+  ['D', 'double'],
+  ['1 2 | 3 4', 'answer: left column | right column'],
+  ['↵', 'next'],
+  ['H', 'hear only'],
+  ['L', 'replay list'],
+  ['Q', 'hear word'],
+  ['A', 'hear sentence']
+];
+
 // ---------- this game in the list of activities (core/games.js) ----------
 game('bet', {
   products: ['startgrind', 'hp'],
@@ -500,20 +532,12 @@ game('bet', {
   sizeMap: { 10: 12 },
   opts: [OPT_WORD],
   optsNote: NOTE_WORD,
-  keys: [
-    ['1–3', 'bet'],
-    ['D', 'double'],
-    ['1 2 | 3 4', 'answer: left column | right column'],
-    ['↵', 'next'],
-    ['H', 'hear only'],
-    ['L', 'replay list'],
-    ['Q', 'hear word'],
-    ['A', 'hear sentence']
-  ],
+  keys: () => (frOn() ? frKeys() : BETKEYS),
   leave: 'Leave the table?',
+  leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),
   state: () => bs,
   track: 'casino',
   view: 'casino',
   play: 'casino',
-  params: (p, a) => wordParams(p, a, 'bet')
+  params: (p, a) => (a.first ? frParams(p, a) : wordParams(p, a, 'bet'))
 });

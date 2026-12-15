@@ -70,8 +70,14 @@ const ICONS = CFG.icons || 'icons',
 const CFGOUT = Object.assign({}, CFG);
 if (CFG.logo) CFGOUT.logo = 'icons/' + path.basename(CFG.logo) + '?v=' + ver;
 fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
-for (const c of codes)
+for (const c of codes) {
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
+  // the first round's questions stay a file of their own, fetched when a round starts (games/first-round.js)
+  const fr = path.join(root, LROOT, c, 'first-round.json');
+  if (!fs.existsSync(fr)) continue;
+  fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
+  fs.copyFileSync(fr, path.join(vdir, 'languages', c, 'first-round.json'));
+}
 
 let html = rd('index.html').toString();
 const before = html;

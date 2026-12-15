@@ -131,6 +131,12 @@ const SHP = [
   '<path d="m10 1.8 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>'
 ];
 const SHN = ['Circle', 'Triangle', 'Hexagon', 'Star'];
+// six answers (the first round): two more shapes; their colours are .six .t4 / .t5 in css/05-game-common.css
+const SHP6 = SHP.concat(
+    '<rect x="3.2" y="3.2" width="13.6" height="13.6" rx="1.2"/>',
+    '<path d="M7.3 2.2h5.4v5.1h5.1v5.4h-5.1v5.1H7.3v-5.1H2.2V7.3h5.1z"/>'
+  ),
+  SHN6 = SHN.concat('Square', 'Cross');
 function fitTiles(bx) {
   if (!bx) return;
   for (const b of bx.querySelectorAll('.tile')) {
@@ -172,7 +178,7 @@ function options(c, onDone, hide, hidden) {
   const L = c.dir === 'p' ? ` lang="${LANG.code}"` : '';
   st.insertAdjacentHTML(
     'beforeend',
-    `<div class="opts tiles${hidden ? ' slot hid' : ''}" role="group" aria-label="Answer options">${opts.map((a, i) => `<button class="tile t${i}" data-a="${esc(a)}" aria-label="${SHN[i]}: ${esc(a)}"><svg class="shp" viewBox="0 0 20 20" aria-hidden="true">${SHP[i]}</svg><span class="tx"${L}>${esc(String(a).replace(/(^|\s)(\S{1,5}) (\S{1,3})$/, '$1$2 $3'))}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>`
+    `<div class="opts tiles${opts.length === 6 ? ' six' : ''}${hidden ? ' slot hid' : ''}" role="group" aria-label="Answer options">${opts.map((a, i) => `<button class="tile t${i}" data-a="${esc(a)}" aria-label="${SHN6[i]}: ${esc(a)}"><svg class="shp" viewBox="0 0 20 20" aria-hidden="true">${SHP6[i]}</svg><span class="tx"${L}>${esc(String(a).replace(/(^|\s)(\S{1,5}) (\S{1,3})$/, '$1$2 $3'))}</span><span class="mk" aria-hidden="true"></span></button>`).join('')}</div>`
   );
   const bx = st.querySelector('.opts');
   fitTiles(bx);
@@ -196,6 +202,6 @@ function options(c, onDone, hide, hidden) {
       }
     }
     [...bx.children].forEach(x => (x.disabled = true));
-    onDone(ok);
+    onDone(ok, b.dataset.a);
   };
 }

@@ -91,6 +91,7 @@ function welHTML() {
         `<button type="button" class="welj wj-${m}" data-wm="${m}"><span class="wji" aria-hidden="true">${gameSVG(m)}</span><span><b${m === 'mkt' ? ` lang="${esc(LANG.code)}"` : ''}>${esc(l)}</b><small>${esc(d)}</small></span></button>`
     )
     .join('')}</div></section>
+ ${frHas() ? `<section class="welsec"><button type="button" class="welj" id="welfr"><span class="wji" aria-hidden="true">${gameSVG('bet')}</span><span><b>First round</b><small>7 questions at the Casino (Test mode)</small></span></button></section>` : ''}
  <details class="welhow"><summary>How it works</summary><ul>
   <li><span class="whi wh-plant">${ic('plant')}</span><span><b>Your words grow in a garden.</b> Every new word is a seed. Get it right a few times and it sprouts, grows and flowers.</span></li>
   <li><span class="whi wh-chip">${ic('chip')}</span><span><b>Earn chips as you play.</b> Spend them on helpers, and on hats, scarves and more to dress up your pet.</span></li>
@@ -154,6 +155,7 @@ const welTrack = c => {
   d.addEventListener('click', e => {
     if (e.target === d) return closeWelcome();
     if (e.target.closest('#welx')) return closeWelcome();
+    if (e.target.closest('#welfr')) return frOpen();
     const l = e.target.closest('[data-wl]');
     if (l) {
       const k = l.dataset.wl;

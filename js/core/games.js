@@ -21,8 +21,8 @@
 //   topic      (saved t) => a valid t for its set-up; extra (saved set-up) => more saved fields (the Market's shelf).
 //   opts       [[key, default, [[value, label], …], label], …]: the options row under the set-up (S.hide[id]);
 //              optsNote: the line under it (text or function).
-//   keys       the keyboard legend during a round: [[key, what], …].
-//   leave      the leave dialog's question; leaveNote: its line (text).
+//   keys       the keyboard legend during a round: [[key, what], …] (or a function).
+//   leave      the leave dialog's question; leaveNote: its line (text or function).
 //   state      () => the running round (for analytics). track/view/play: its analytics names (never rename them).
 //   params     (p, a) => fills p, the round's analytics parameters, from a (the start function's argument).
 //   products   the products it belongs to (docs/products-design.md): ['startgrind', 'hp']. Leave it out for

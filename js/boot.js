@@ -32,6 +32,7 @@ addEventListener('error', e => {
     'games/study-hall.js',
     'core/economy.js',
     'games/casino.js',
+    'games/first-round.js',
     'games/run.js',
     'games/market-orders.js',
     'games/market.js',
@@ -160,6 +161,8 @@ addEventListener('error', e => {
     } catch (e) {}
     return k && codes.includes(k) ? k : null;
   };
+  // a language's first-round questions (games/first-round.js), fetched when a round starts
+  window.palLoadFirst = c => get(ROOT + c + '/first-round.json');
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {
