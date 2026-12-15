@@ -93,7 +93,7 @@ const sgMark = t => esc(t).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
 const sgLangAttr = () => ` lang="${sgBase()}"`;
 
 // ---------- the road: your progress, with a little car ----------
-const SG_CAR = `<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M4 26V18c0-3 2-5 5-5h5l7-8c1-2 3-2 5-2h14c3 0 5 1 7 3l7 7 4 1c3 1 4 3 4 6v6z" fill="#ffc83d" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><path d="M19 13l5-6h8v6zM36 7h6l6 6H36z" fill="#16313f"/><circle cx="17" cy="26" r="6" fill="#16313f" stroke="#fff" stroke-width="2.500"/><circle cx="48" cy="26" r="6" fill="#16313f" stroke="#fff" stroke-width="2.500"/></svg>`;
+const SG_CAR = `<svg viewBox="0 0 64 34" aria-hidden="true"><path d="M4 26V18c0-3 2-5 5-5h5l7-8c1-2 3-2 5-2h14c3 0 5 1 7 3l7 7 4 1c3 1 4 3 4 6v6z" fill="#ffc83d" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><path d="M19 13l5-6h8v6zM36 7h6l6 6H36z" fill="#23252b"/><circle cx="17" cy="26" r="6" fill="#23252b" stroke="#fff" stroke-width="2.500"/><circle cx="48" cy="26" r="6" fill="#23252b" stroke="#fff" stroke-width="2.500"/></svg>`;
 const sgRoad = s =>
   `<div class="sgroad" role="progressbar" aria-label="Progress through the round" aria-valuemin="0" aria-valuemax="${s.n}" aria-valuenow="${s.i}"><span class="sglane"></span><span class="sgcar" id="sgcar" style="--k:${s.i / s.n}">${SG_CAR}</span><span class="sgflag" aria-hidden="true"></span></div>`;
 function sgDrive(s) {
@@ -374,7 +374,7 @@ function sgPick(b) {
   // words: the word in a sentence. Questions: the answer they got. The sign they picked by mistake says what it means.
   const wrong = ok
     ? ''
-    : `<p class="sgwhy">${sgSign(b.dataset.id, '#5b6b75')}<span>That one is <b${sgLangAttr()}>${esc(d.words[b.dataset.id].w)}</b> (${esc(d.words[b.dataset.id].en)}).</span></p>`;
+    : `<p class="sgwhy">${sgSign(b.dataset.id, '#63666f')}<span>That one is <b${sgLangAttr()}>${esc(d.words[b.dataset.id].w)}</b> (${esc(d.words[b.dataset.id].en)}).</span></p>`;
   if (s.v === 'words') {
     sgShow(esc(text), text);
     $('#sgres').innerHTML = sgCard(

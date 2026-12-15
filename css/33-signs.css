@@ -1,7 +1,7 @@
-/* css/33-signs.css: Signs (games/signs.js, Test mode): a night road, two-tone road signs, the party door. */
+/* css/33-signs.css: Signs (games/signs.js, Test mode): an asphalt road, two-tone road signs, the party door. */
 .stage[data-look='sgn'] {
-  --sgbg: #16313f;
-  --sgin: #cfe0e6;
+  --sgbg: #383a42;
+  --sgin: #d6d8de;
   --gap: var(--sgbg);
   border-color: var(--sgbg);
   background: var(--sgbg);
@@ -22,7 +22,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
   font:
     700 13px Manrope,
     sans-serif;
@@ -73,14 +73,14 @@
   padding: 14px 16px 15px;
   border: 2px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  background: #1d3e4e;
+  background: #464953;
   color: #fff;
   text-align: left;
   cursor: pointer;
 }
 .sgk[aria-pressed='true'] {
   border-color: #ffc83d;
-  background: #24495b;
+  background: #52555f;
   box-shadow: 0 0 0 2px #ffc83d;
 }
 .sgk b {
@@ -126,13 +126,13 @@
 .sgfs button[aria-pressed='true'] {
   border-color: #ffc83d;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
 }
 .sgwallw {
   margin-top: 18px;
   padding: 14px 16px 10px;
   border-radius: 16px;
-  background: #102632;
+  background: #2a2c32;
 }
 .sgwall {
   display: grid;
@@ -185,7 +185,7 @@
 }
 .sggo {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0e1f29;
+  background: #1f2126;
 }
 .sggo .pinfo b {
   color: #fff;
@@ -200,7 +200,7 @@
 .stage[data-look='sgn'] button.pri {
   border-color: #ffc83d;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
   font-weight: 800;
 }
 
@@ -227,7 +227,7 @@
   padding: 3px 11px;
   border-radius: 999px;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
   font-weight: 800;
 }
 /* the sign over the road: its two legs stand by the road, outside the four signs */
@@ -243,7 +243,7 @@
   bottom: 26px;
   left: calc(50% - 376px);
   width: 9px;
-  background: #2f4f5f;
+  background: #5d616c;
 }
 .sgleg.r {
   right: calc(50% - 376px);
@@ -296,7 +296,7 @@
   padding: 0 0.22em;
   border-radius: 0.25em;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
 }
 /* the four signs on their poles */
 .sgs {
@@ -335,7 +335,7 @@
 .sgpole {
   width: 9px;
   height: 30px;
-  background: #8fa6b1;
+  background: #a3a7b1;
 }
 .sgp:focus-visible,
 .sgguest:focus-visible {
@@ -478,7 +478,7 @@
   height: 54px;
   margin: 0 calc(-1 * var(--sp)) calc(-1 * var(--sp));
   border-radius: 0 0 20px 20px;
-  background: #0e1f29;
+  background: #1f2126;
 }
 .sglane {
   position: absolute;
@@ -505,7 +505,7 @@
   right: 22px;
   bottom: 0;
   width: 18px;
-  background: conic-gradient(#fff 25%, #0e1f29 0 50%, #fff 0 75%, #0e1f29 0) 0 0 / 18px 18px;
+  background: conic-gradient(#fff 25%, #1f2126 0 50%, #fff 0 75%, #1f2126 0) 0 0 / 18px 18px;
 }
 
 /* ---------- the door ---------- */
@@ -590,7 +590,7 @@
   justify-content: space-evenly;
   gap: 8px;
   min-height: 206px;
-  border-bottom: 5px solid #3b5c6c;
+  border-bottom: 5px solid #6b6f7a;
 }
 .sgguest {
   position: relative;
@@ -641,7 +641,7 @@
 .sgguest[aria-pressed='true'] .sgname {
   border-color: #ffc83d;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
 }
 .sgin {
   display: none;
@@ -721,7 +721,7 @@
   padding: 5px 16px;
   border-radius: 999px;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
   font-weight: 800;
 }
 .sgend h4 {
@@ -755,7 +755,7 @@
 .sgdoors mark {
   border-radius: 4px;
   background: #ffc83d;
-  color: #16313f;
+  color: #23252b;
 }
 .sgend .spk,
 .sgdoors .spk {
