@@ -7,6 +7,7 @@ function focusSync() {
   if (on === focOn) return;
   focOn = on;
   document.documentElement.classList.toggle('focus', on);
+  if (on) window.scrollTo({ top: 0, behavior: 'instant' }); // a round starts at the top, however far down Start was
   const b = document.getElementById('wlogo');
   if (b) {
     b.title = tr(on ? 'Leave this round' : 'Welcome screen');
