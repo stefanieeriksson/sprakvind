@@ -64,7 +64,8 @@ follow it with the inputs given.
 3. **Accuracy matters more than quantity.** Write the content, then do a separate review pass: spelling, articles
    and gender, plurals, grammar, and that the translation matches. Replace anything doubtful, and skip a word rather
    than guess. Use natural, everyday language that a learner would actually meet.
-4. Don't add a word that already exists in another pack of the same language (search first).
+4. Don't add a word that already exists in another pack of the same language (search first). Only the small-words
+   packs (`small`, `twist`) may overlap, and a word that is only in one of those may still get a card in another pack.
 5. `languages/en/` is the English pack **for Swedish speakers**: fields that hold English in the other languages hold
    Swedish there.
 6. When a task skips a language (often Japanese), add a line to `docs/language-gaps.md`.

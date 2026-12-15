@@ -35,3 +35,5 @@ remove it.
   "Place words" (`ばしょの ことば`) pack (spatial nouns like `うえ`, `した`, `まえ`, `うしろ`, `となり`, `なか`, `そと`,
   `あいだ` plus relational expressions like `ために`, `について`, `によると`); core particles (`に`, `で`, `へ`, `から`,
   `まで`, `と`) were already in `opron`.
+- Small words (`small`, `twist`, 15 Dec 2026): sv, de and ja only; none yet for es, fr and en. The `more` field (definition,
+  synonyms, opposites, gap sentence, clue) is Swedish only, in `feel`, `adj`, `verb2` and `adv2`.
