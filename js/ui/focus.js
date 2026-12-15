@@ -47,3 +47,8 @@ function focusLeave() {
       });
     }).observe(st, { childList: true, subtree: true });
 }
+// phones: Next goes back to the top, so the new question shows (the answer card sits further down the screen)
+document.addEventListener('click', e => {
+  if (PHONE.matches && e.target.closest && e.target.closest('#nx'))
+    window.scrollTo({ top: 0, behavior: 'instant' });
+});
