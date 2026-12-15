@@ -140,9 +140,49 @@ function checkFirst(c) {
   });
   return E;
 }
+// Signs (<code>/signs.json, docs/signs.md): the 30 words, questions for the 8 question words, the 7 guests and the door
+const signArt = fs.readFileSync(path.join(dir, 'js/games/signs-art.js'), 'utf8'),
+  SIGN = new Function(signArt + '\nreturn {art: Object.keys(SG_ART), guests: Object.keys(SG_GUEST)};')();
+function checkSigns(c) {
+  const f = path.join(dir, `${ROOT[c]}/${c}/signs.json`),
+    E = [];
+  if (!fs.existsSync(f)) return E;
+  let d;
+  try {
+    d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch (e) {
+    return ['signs.json is not valid JSON.'];
+  }
+  if (d.format !== 'sprakvind-signs/1') E.push('signs.json: "format" should be "sprakvind-signs/1".');
+  for (const id of SIGN.art) {
+    const w = (d.words || {})[id];
+    if (!w || !w.w || !w.en || !Array.isArray(w.x) || w.x.length !== 2)
+      E.push(`signs.json: the sign "${id}" needs "w", "en" and "x".`);
+  }
+  (d.questions || []).forEach((q, i) => {
+    if (!SIGN.art.slice(0, 8).includes(q.s))
+      E.push(`signs.json, question ${i + 1}: "s" is not a question word.`);
+    if (!q.en || !q.a || !q.aen || !q.k || !String(q.q).includes(q.k))
+      E.push(`signs.json, question ${i + 1}: needs "q" with "k" in it, "en", "a" and "aen".`);
+  });
+  for (const id of SIGN.art.slice(0, 8))
+    if (!(d.questions || []).some(q => q.s === id)) E.push(`signs.json: no question for "${id}".`);
+  for (const g of SIGN.guests)
+    if (!((d.guests || {})[g] || {}).w) E.push(`signs.json: the guest "${g}" needs "w".`);
+  (d.door || []).forEach((x, i) => {
+    const has = k => new RegExp(`\\{${k}\\d?\\}`, 'i').test(x.t);
+    if (![1, 2, 3].includes(x.lv) || !/^(\*?(-[abc]+)?|[abc]+)$/.test(x.in))
+      E.push(`signs.json, door ${i + 1}: "lv" should be 1 to 3 and "in" like "a", "ab", "*" or "*-a".`);
+    else if ([...x.in.replace(/[*-]/g, '')].some(k => !has(k)))
+      E.push(`signs.json, door ${i + 1}: "in" names a guest the sentence doesn't.`);
+  });
+  for (const lv of [1, 2, 3])
+    if (!(d.door || []).some(x => x.lv === lv)) E.push(`signs.json: no door sentences at level ${lv}.`);
+  return E;
+}
 const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN);
 for (const c of codes) {
-  const E = layout[c].concat(checkPack(BUILTIN[c]), checkFirst(c));
+  const E = layout[c].concat(checkPack(BUILTIN[c]), checkFirst(c), checkSigns(c));
   if (E.length) bad++;
   console.log(label(c), E.length ? E : 'ok');
 }

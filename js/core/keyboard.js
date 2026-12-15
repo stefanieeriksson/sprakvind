@@ -47,6 +47,7 @@ function keySpace() {
   return false;
 }
 function keyDigit(k) {
+  if (mode === 'sgn') return sgKey(k); // Signs: the sign or the guest with that number
   if (mode === 'drop') {
     // Letter drop: the number of the column
     const b = stageEl.querySelector(`.ldcol[data-c="${k - 1}"]`);
@@ -122,6 +123,12 @@ function keyQ() {
     }
     return false;
   }
+  if (mode === 'sgn') {
+    // Signs: hear the word or the sentence again
+    if (!sg || !sg.cur || !inProg) return false;
+    say(sg.cur.text);
+    return true;
+  }
   if (mode === 'dlv') {
     // Delivery: hear the order again
     if (!dv || !dv.cur || !inProg) return false;
@@ -148,6 +155,11 @@ function keyQ() {
 function keyA() {
   if (frOn()) return keyQ(); // the first round: the question is the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
+  if (mode === 'sgn') {
+    const b = stageEl.querySelector('.sgcard [data-say]');
+    if (b) say(b.dataset.say);
+    return !!b;
+  }
   if (mode === 'pet') {
     const v = stageEl.dataset.saya;
     if (answered() && v) {
@@ -261,6 +273,7 @@ function deco() {
     ts.forEach((b, i) => badge(b, String(tileKey(ts.length, i)), 'kt'));
   });
   stageEl.querySelectorAll('.bchip').forEach(b => badge(b, b.dataset.b, 'kc'));
+  stageEl.querySelectorAll('.sgp, .sgguest').forEach(b => badge(b, b.dataset.n, 'kt'));
   badge(stageEl.querySelector('#dbl'), 'D');
   badge(stageEl.querySelector('#rlb'), 'L');
   badge(stageEl.querySelector('#sgo'), '↵');

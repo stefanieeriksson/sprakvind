@@ -7,6 +7,7 @@ Run only the suite for the part you changed:
     python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
     python3 tests/smoke.py --only market  # the checks, then just the Market
     python3 tests/smoke.py --only first   # the checks, then just the first round (Test mode)
+    python3 tests/smoke.py --only signs   # the checks, then just Signs (Test mode)
     python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
 
 LOCKED: the full run (no --only) and --quick stop at once, except on GitHub, which runs them on every PR and every push
@@ -349,7 +350,35 @@ def testmode_suite(r, pg):
     delivery_suite(r, pg)
     preview_suite(r, pg)
     first_round_suite(r, pg)
+    signs_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
+
+
+def signs_suite(r, pg):
+    """Signs (games/signs.js, Test mode): a round of each kind in each language that has it, nothing recorded."""
+    r.ev("inProg=null;S.petTest=true;setLang('fr').then(()=>0)")
+    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"sgn\"]')"), 'signs: the tab shows for a language without signs')
+    for c in ('es', 'de', 'sv'):
+        r.ev(f"setLang('{c}').then(()=>0)")
+        r.tab('sgn')
+        pg.wait_for_function("window.__ev('document.querySelectorAll(\".sgw\").length')", timeout=10000)
+        was = r.ev("JSON.stringify([S.b,S.chips])")
+        for v in ('words', 'questions', 'door'):
+            r.ev(f"document.querySelector('.sgk[data-v={v}]').click();document.querySelector('.sgfs [data-v=\"7\"]').click()")
+            pg.click('#sgo'); pg.wait_for_timeout(150)
+            for i in range(7):
+                if v == 'door':
+                    r.ev("sg.cur.in.forEach(g=>document.querySelector(`.sgguest[data-g=${g}]`).click())")
+                    pg.click('#sgopen')
+                else:
+                    n = r.ev("document.querySelectorAll('.sgp').length")
+                    r.check(n == 4, f'signs {c} {v}: {n} signs, not 4')
+                    r.ev("document.querySelector(`.sgp[data-id=${sg.cur.id}]`).click()")
+                r.check(r.ev("sg.right") == i + 1, f'signs {c} {v}: the right answer was not accepted')
+                r.key('Enter', 40)
+            r.check(r.ev("inProg===null && !!document.querySelector('.sgend')"), f'signs {c} {v}: no end screen after 7')
+            pg.click('#endx'); pg.wait_for_timeout(80)
+        r.check(r.ev("JSON.stringify([S.b,S.chips])") == was, f'signs {c}: word progress or chips changed')
 
 
 def first_round_suite(r, pg):
@@ -949,7 +978,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first'], help='run just one suite after the checks')
+    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs'], help='run just one suite after the checks')
     ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks the full run and --quick: only after her OK in the chat')
     a = ap.parse_args()
     if a.update_ids and not a.only:
@@ -1087,6 +1116,8 @@ def main():
                 preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
             if a.only == 'first':
                 first_round_suite(r, pg); print(f'first round: done ({time.time() - t0:.0f}s)')
+            if a.only == 'signs':
+                signs_suite(r, pg); print(f'signs: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
             for code in ([] if a.only else ['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)
