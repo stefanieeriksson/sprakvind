@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Smoke test for Palabritas: plays every game in every language in a headless browser.
 
-Run it before every publish:
-    python3 tests/smoke.py            # full run, all languages (a few minutes)
-    python3 tests/smoke.py --quick    # Spanish only, a short round of each game
-    python3 tests/smoke.py --update-ids   # after ADDING words: re-snapshot card ids
+Run only the suite for the part you changed:
     python3 tests/smoke.py --only trains  # the checks, then just the Trains suite
     python3 tests/smoke.py --only delivery  # the checks, then just Delivery (Test mode)
     python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
+    python3 tests/smoke.py --only market  # the checks, then just the Market
+    python3 tests/smoke.py --only first   # the checks, then just the first round (Test mode)
+    python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
+
+LOCKED: the full run (no --only) and --quick stop at once, except on GitHub, which runs them on every PR and every push
+to main. Stefanie's rule (top of CLAUDE.md): they need her OK in the chat first. Only then add --stefanie-said-ok.
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
@@ -946,8 +949,16 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery, preview, first')
+    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first'], help='run just one suite after the checks')
+    ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks the full run and --quick: only after her OK in the chat')
     a = ap.parse_args()
+    if a.update_ids and not a.only:
+        a.only = 'ids'  # record the card ids, play nothing
+    if not a.only and not a.stefanie_said_ok and os.environ.get('GITHUB_ACTIONS') != 'true':
+        sys.exit('STOP: this is a larger test, and running it without asking is rogue (CLAUDE.md). Nothing was run.\n'
+                 'Test only what you changed: node tools/check.js, plus --only trains | market | delivery | preview | first if one fits.\n'
+                 'No suite for that part? Then check.js is enough: GitHub runs the full test by itself after the push.\n'
+                 'Really need more? Ask Stefanie in the chat, say what and why, and wait. After her OK: --stefanie-said-ok.')
     t0 = time.time()
     fails = []
 

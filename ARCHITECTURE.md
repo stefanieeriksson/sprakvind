@@ -375,8 +375,8 @@ comment saying what it styles. Later files override earlier ones, so a rule in
 | `node tools/check.js` | Every language and pack is valid | 1 s |
 | `node tests/load_order.js` | No script uses a later script while loading (needs `npm install --no-save acorn`) | 1 s |
 | `node tests/sync_merge.js` | Sync merge rules and the chip ledger | 1 s |
-| `python3 tests/smoke.py --quick` | Spanish only, every game once | ~20 s |
-| `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above | ~100 s |
+| `python3 tests/smoke.py --quick` | Spanish only, every game once. Locked: needs Stefanie's OK | ~20 s |
+| `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above. Locked: GitHub runs it | ~100 s |
 | `python3 tests/screens.py` | Screenshots for comparing before/after a refactor | a few minutes |
 
 The smoke test needs Python Playwright with Chromium.

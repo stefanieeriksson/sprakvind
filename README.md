@@ -74,10 +74,9 @@ progress is then kept in the browser only.
 
 ```
 node tools/check.js              # language files are valid (1 s)
-python3 tests/smoke.py --quick   # Spanish, every game once (~20 s)
-python3 tests/smoke.py           # every game, every language (~100 s); GitHub runs this on every PR and push to main
+python3 tests/smoke.py --only market   # just one part: trains, market, delivery, preview or first
 ```
 
 The smoke test needs Python Playwright with Chromium (`pip install playwright`,
-`playwright install chromium`). For the load-order check it runs too:
+`playwright install chromium`). The full test is locked on purpose: GitHub runs it on every PR and push to `main`. For the load-order check it runs too:
 `npm install --no-save acorn`.

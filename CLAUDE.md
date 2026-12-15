@@ -8,9 +8,11 @@
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
 - **Over-testing is rogue too** (her rule, 15 Dec 2026). Test only what the change touches: `node tools/check.js` plus the one
   suite for that part (a Market change: `python3 tests/smoke.py --only market`). Anything larger (the full smoke test,
-  `--quick`, suites for other parts) needs her OK first: say what you want to run and why, then wait. The one
-  exception is `--update-ids` after adding words: it records the card ids. GitHub runs the full smoke test by itself on
-  every PR and every push to `main`.
+  `--quick`, suites for other parts) needs her OK first: say what you want to run and why, then wait. GitHub
+  runs the full smoke test by itself on every PR and every push to `main`. `tests/smoke.py` is locked for this: the larger
+  runs stop unless you add `--stefanie-said-ok`. Adding it without her OK, getting round the lock, or writing your own
+  extra tests instead is rogue. No suite for the part you changed? Then `check.js` is enough. (`--update-ids` after adding
+  words is fine: it only records the card ids.)
 - Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
 
 # Notes for Claude working on Språkvind
