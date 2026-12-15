@@ -345,7 +345,75 @@ def testmode_suite(r, pg):
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
     delivery_suite(r, pg)
     preview_suite(r, pg)
+    first_round_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
+
+
+def first_round_suite(r, pg):
+    """The first round (games/first-round.js, Test mode): the button, 7 questions, the score card, nothing recorded."""
+    r.ev("S.petTest=false;setLang('sv').then(()=>0)")
+    r.ev("openWelcome(false)")
+    r.check(not r.ev("!!document.querySelector('#welfr')"), 'first round: the button shows with Test mode off')
+    r.ev("S.petTest=true;welRender()")
+    r.check(r.ev("!!document.querySelector('#welfr')"), 'first round: no button for Swedish in Test mode')
+    r.ev("setLang('ja').then(()=>welRender())")
+    r.check(not r.ev("!!document.querySelector('#welfr')"), 'first round: the button shows for a language without questions')
+    for c in ('de', 'es', 'fr', 'en'):
+        r.ev(f"setLang('{c}').then(()=>welRender())")
+        r.check(r.ev("!!document.querySelector('#welfr')"), f'first round: no button for {c}')
+    pg.wait_for_timeout(100)
+    r.check('Första rundan' in r.ev("document.querySelector('#welfr').textContent"), 'first round: the button is not in Swedish in the English course')
+    r.ev("setLang('sv').then(()=>welRender())")
+    words = "JSON.stringify([S.b,S.streak,S.last])"
+    r.ev("S.chips<20&&earn(20)")
+    r.ev("localStorage.removeItem(FR_KEY);frSeenAll=null")
+    was = r.ev(words)
+    pg.click('#welfr')
+    pg.wait_for_function("window.__ev('!!document.querySelector(\".frq\")')", timeout=10000)
+    for size in ((1366, 900), (390, 844)):
+        pg.set_viewport_size({'width': size[0], 'height': size[1]})
+        if size[0] == 390: pg.click('#same')
+        pg.wait_for_timeout(200)
+        for i in range(7):
+            r.close_dialogs()
+            r.check(r.ev("inProg==='bet' && bs.i") == i, f'first round: not at question {i + 1}')
+            r.check(r.ev("!!document.querySelector('.opts.slot.hid') && !!document.querySelector('.frask')"), 'first round: the answers show before the bet')
+            r.key('1', 80)
+            step = r.ev("bs.log.length?frStep(bs.log[bs.log.length-1]):0")
+            n = r.ev("document.querySelectorAll('.opts .tile').length")
+            r.check(n == (4 if step in (1, 2) else 6), f'first round: {n} answers at step {step}')
+            r.check(r.ev("[...document.querySelectorAll('.opts .tile')].every(b=>{const t=b.querySelector('.tx');return t.scrollHeight<=b.clientHeight&&t.scrollWidth<=t.clientWidth+1})"),
+                    f'first round: an answer does not fit its tile at {size[0]} px')
+            r.check(r.ev("(()=>{scrollTo(60,scrollY);const x=scrollX;scrollTo(0,scrollY);return x===0})()"), f'first round: sideways scroll at {size[0]} px')
+            if n == 6:
+                cols = r.ev("new Set([...document.querySelectorAll('.opts .tile')].map(b=>b.offsetLeft)).size")
+                r.check(cols == (1 if size[0] == 390 else 2), f'first round: {cols} answer columns at {size[0]} px')
+            r.key(str(n), 80)  # the last answer's own key (5 and 6 are new)
+            r.check(r.ev("bs.log.length") == i + 1 and r.ev("!!document.querySelector('.fb[data-done]')"), 'first round: the key did not answer')
+            r.check(not r.ev("!!document.querySelector('#rlb')"), 'first round: there is a replay list button')
+            r.close_dialogs()
+            r.key('Enter', 120)
+        r.close_dialogs()
+        r.check(r.ev("inProg===null && document.querySelectorAll('.frt tbody tr').length===7 && document.querySelectorAll('.frcats .on').length===1"),
+                f'first round: no score card after 7 questions at {size[0]} px')
+        r.check(r.ev("(()=>{scrollTo(60,scrollY);const x=scrollX;scrollTo(0,scrollY);return x===0})()"), f'first round: the score card scrolls sideways at {size[0]} px')
+    pg.set_viewport_size({'width': 1366, 'height': 900})
+    r.check(r.ev("Object.keys(JSON.parse(localStorage.getItem('sprakvind-first-round')).sv).length") == 14, 'first round: a question came back in the second round')
+    r.check(r.ev(words) == was, 'first round: something was recorded on words or the streak')
+    pg.click('#endx'); pg.wait_for_timeout(100)
+    r.check(r.ev("mode==='bet' && !!document.querySelector('#sgo')"), 'first round: Exit did not go to the Casino start screen')
+    # the normal Casino is the same afterwards: four tiles, its own keys and replay list
+    pg.click('#stage [data-k="n"] button'); pg.click('#sgo')
+    pg.wait_for_function("window.__ev('!!document.querySelector(\".bchips\")')", timeout=10000)
+    r.close_dialogs(); r.key('1', 80); r.key('1', 80)
+    r.check(r.ev("document.querySelectorAll('.opts.tiles:not(.six) .tile').length===4 && !!document.querySelector('#rlb')"), 'casino: changed after a first round')
+    # the English course is for Swedish speakers: every text of the score card is Swedish, in every category
+    r.ev("inProg=null;setLang('en').then(()=>0)")
+    left = r.ev("""FR_CATS.flatMap(c=>[c.n,c.d,c.mkt,c.cas]).concat(FR_STEPS,Object.values(FR_READ),['Step','Picked','Reading','Time','Score card',
+      'What the game would set','Casino and Arcade','Small words to train','None: every answer was right.','Play as a new player','First round · English'])
+      .filter(t=>tr(t)===t)""")
+    r.check(not left, f'first round: not in Swedish in the English course: {left}')
+    r.ev("inProg=null;S.petTest=false;setLang('es').then(()=>{tabs();start()})")
 
 
 def preview_suite(r, pg):
@@ -760,6 +828,17 @@ def events_suite(r, pg):
         ex = last('game_exited')
         r.check(ex and ex.get('game') == 'market' and ex.get('exit_reason') == 'activity', f'events: game_exited (activity): {ex}')
         r.ev("typeof mktStop==='function'&&mktStop()")
+        # the first round (Test mode): the Casino, with first_round as the sub-game
+        r.ev("setLang('sv').then(()=>{S.petTest=true;return frOpen()})"); pg.wait_for_timeout(200)
+        st = last('game_start')
+        r.check(st and st.get('game') == 'casino' and st.get('sub_game') == 'first_round' and st.get('question_count') == 7 and not st.get('word_packs'),
+                f'events: first round game_start: {st}')
+        r.ev("focusLeave()"); pg.wait_for_timeout(150)
+        r.check('chips' in r.ev("document.querySelector('#lvp').textContent"), 'first round: the leave question has the wrong text')
+        pg.click('#lvgo'); pg.wait_for_timeout(200)
+        ex = last('game_exited')
+        r.check(ex and ex.get('game') == 'casino' and ex.get('sub_game') == 'first_round', f'events: first round game_exited: {ex}')
+        r.ev("S.petTest=false;setLang('es').then(()=>0)")
         # Run: abandoned once on pagehide, then left by switching language
         r.tab('run')
         pg.click('#sgo'); pg.wait_for_timeout(400)
@@ -837,7 +916,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery, preview')
+    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery, preview, first')
     a = ap.parse_args()
     t0 = time.time()
     fails = []
@@ -856,6 +935,11 @@ def main():
     print(sm.stdout.strip())
     if sm.returncode != 0:
         fails.append('tests/sync_merge.js reported problems:\n' + sm.stdout + sm.stderr)
+
+    fr = subprocess.run(['node', os.path.join(ROOT, 'tests', 'first_round.js')], capture_output=True, text=True)
+    print(fr.stdout.strip())
+    if fr.returncode != 0:
+        fails.append('tests/first_round.js reported problems:\n' + fr.stdout + fr.stderr)
 
     from playwright.sync_api import sync_playwright
     tmp, split = prepare(a.dir)
@@ -962,6 +1046,8 @@ def main():
                 delivery_suite(r, pg); print(f'delivery: done ({time.time() - t0:.0f}s)')
             if a.only == 'preview':
                 preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
+            if a.only == 'first':
+                first_round_suite(r, pg); print(f'first round: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
             for code in ([] if a.only else ['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)

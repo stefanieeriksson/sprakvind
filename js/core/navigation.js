@@ -86,7 +86,7 @@ function askLeave(m, yes, no) {
   const g = gameOf(m);
   $('#lvh').textContent = g.leave || 'Leave this set?';
   $('#lvp').textContent =
-    (g.leaveNote ||
+    (gv(g.leaveNote) ||
       ((bs && bs.replay && m === 'bet') || (run && run.s && run.s.replay && m === 'run')
         ? 'This replay is practice: nothing to lose.'
         : 'Your answers so far still count toward your words.')) +

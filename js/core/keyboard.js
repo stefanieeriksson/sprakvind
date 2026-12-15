@@ -93,7 +93,7 @@ function tileKey(n, i) {
   return n === 4 ? [1, 3, 2, 4][i] : i + 1;
 }
 function keyL() {
-  if (mode !== 'bet' && mode !== 'run') return false;
+  if ((mode !== 'bet' && mode !== 'run') || frOn()) return false;
   const b = $('#rlb');
   if (kvis(b)) {
     b.click();
@@ -146,6 +146,7 @@ function keyQ() {
   return true;
 }
 function keyA() {
+  if (frOn()) return keyQ(); // the first round: the question is the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
   if (mode === 'pet') {
     const v = stageEl.dataset.saya;
@@ -298,7 +299,7 @@ function legend() {
               .replace(/^./, c => c.toLowerCase())
           ]
         ]
-      : gameOf(mode).keys || [];
+      : gv(gameOf(mode).keys) || [];
   if (LANG.script === 'kana') L = L.concat([['R', 'romaji']]);
   const h =
     '<span class="kl">Keyboard</span>' + L.map(([k, t]) => `<span><kbd>${k}</kbd> ${t}</span>`).join('');

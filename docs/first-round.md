@@ -1,6 +1,13 @@
 # First round (build plan)
 
-Agreed with Stefanie 15 Dec 2026. Status: **not built**. Test mode only for now.
+Agreed with Stefanie 15 Dec 2026. Status: **built on `try/first-round`**, not on `main`. Test mode only for now.
+
+Her answers while building (15 Dec 2026): the table glows after 3 right in a row, but no double or nothing. Six answers are
+one column on phones, 2 columns of 3 on tablets and laptops. Analytics: a Casino round with `sub_game` `first_round`.
+
+Five languages: sv, de, es, fr and en. The English course is for Swedish speakers, so there the button, the score card and
+the category names are in Swedish (js/core/strings-sv.js). A language shows the button when its `language.json` has
+`"firstRound": true`, next to its `first-round.json`.
 
 ## What it is for
 
@@ -19,7 +26,7 @@ Four categories:
 
 ## Scope now
 
-**In:** a "First round" button on the welcome screen, the 7 questions in the Casino, the score card. Languages sv, de, es.
+**In:** a "First round" button on the welcome screen, the 7 questions in the Casino, the score card. Languages sv, de, es, fr, en.
 
 **Not in (don't build):** changing any setting, the Market, Trains, Arcade, real players seeing it, a small words pack,
 signals in normal play, a new welcome screen.
@@ -93,11 +100,10 @@ it ever does, fast and right is a plus; slow is never a minus.
   `languages/<code>/first-round/<set>.json`). Another chat reads them and makes the final set per language.
 - The game reads only the final file: `languages/<code>/first-round.json`, the same format. Load it when the round starts,
   not at start-up. A language without it doesn't show the button.
-- The final files don't exist yet. While building, use one of the Swedish sets from an open PR (#107 or #108) as a
-  stand-in on the branch, and don't merge it to `main` as the final file.
+- The final files are on `main` (15 Dec 2026, 779 questions).
 - `tools/build-dist.js` must copy the final files to the web copy, and `tools/check.js` should check them: the counts of
   answers per step, exactly one `right`, known `r` values, unique ids, `key` found in `say`.
-- **Never show Stefanie a German or Spanish question** in a chat, PR or commit message: she tests them by playing.
+- **Never show Stefanie a German, Spanish, French or English question** in a chat, PR or commit message: she tests them by playing.
 
 ## How to build it
 

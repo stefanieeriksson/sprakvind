@@ -95,9 +95,54 @@ for (const c of codes) {
   }
   BUILTIN[c] = out;
 }
+// the first round's questions (<code>/first-round.json, docs/first-round-recipe.md): counts, one right answer, known
+// readings, unique ids, and key words that are really in the sentence. It names ids only, never a question.
+const FIRST_R = ['right', 'trap', 'refused', 'added', 'part', 'literal', 'lost'];
+function checkFirst(c) {
+  const f = path.join(dir, `${ROOT[c]}/${c}/first-round.json`),
+    on = !!BUILTIN[c].firstRound,
+    E = [];
+  if (!fs.existsSync(f))
+    return on ? ['language.json has "firstRound", but first-round.json does not exist.'] : [];
+  if (!on)
+    E.push(
+      'first-round.json: add "firstRound": true to language.json, or the game does not show the button.'
+    );
+  let d;
+  try {
+    d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch (e) {
+    return E.concat('first-round.json is not valid JSON.');
+  }
+  if (d.format !== 'sprakvind-first-round/1')
+    E.push('first-round.json: "format" should be "sprakvind-first-round/1".');
+  if (d.lang !== c) E.push(`first-round.json: "lang" should be "${c}".`);
+  const qs = Array.isArray(d.questions) ? d.questions : [],
+    ids = new Set();
+  for (let st = 0; st <= 5; st++)
+    if (!qs.some(q => q.step === st)) E.push(`first-round.json: no questions for step ${st}.`);
+  qs.forEach((q, i) => {
+    const bad = t => E.push(`first-round.json, ${q.id || 'question ' + (i + 1)}: ${t}`),
+      as = Array.isArray(q.answers) ? q.answers : [],
+      want = q.step === 1 || q.step === 2 ? 4 : 6;
+    if (!q.id) bad('needs an "id".');
+    else if (ids.has(q.id)) bad('this id is used twice.');
+    ids.add(q.id);
+    if (![0, 1, 2, 3, 4, 5].includes(q.step)) bad('"step" should be 0 to 5.');
+    for (const k of ['say', 'en', 'ask', 'why']) if (!q[k] || typeof q[k] !== 'string') bad(`needs "${k}".`);
+    if (as.length !== want) bad(`needs ${want} answers, has ${as.length}.`);
+    if (as.filter(a => a.r === 'right').length !== 1) bad('needs exactly one "right" answer.');
+    if (as.some(a => !a.t || !FIRST_R.includes(a.r)))
+      bad('an answer has no text, or an "r" the game does not know.');
+    if (new Set(as.map(a => a.t)).size !== as.length) bad('two answers have the same text.');
+    if (!Array.isArray(q.key) || !q.key.length) bad('needs "key".');
+    else if (q.key.some(k => !String(q.say).includes(k))) bad('a "key" is not in "say".');
+  });
+  return E;
+}
 const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN);
 for (const c of codes) {
-  const E = layout[c].concat(checkPack(BUILTIN[c]));
+  const E = layout[c].concat(checkPack(BUILTIN[c]), checkFirst(c));
   if (E.length) bad++;
   console.log(label(c), E.length ? E : 'ok');
 }
