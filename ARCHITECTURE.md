@@ -273,6 +273,7 @@ language's card ids on its first run).
 **Add a shop or a service.** Add an entry to `shops` in each language file, following
 `docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
 ticket office) in games/market-services.js; their styles are in css/14-market.css.
+- `js/games/market-vary.js`: hand-written orders with another colour or number each time (found by the generator's grammar; `"keep": 1` = never).
 - `js/games/market-orders.js`: generated Market orders for the goods shops (frames, colour forms, number words, translations).
 - `js/games/market-progress.js`: Market promotions (path, rules, start-screen status, locked next shop, promotion badge).
 

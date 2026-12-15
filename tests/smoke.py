@@ -610,6 +610,30 @@ def ticket_suite(r, code, full):
     r.tab('cards')
 
 
+def counter_suite(r, code):
+    """The counter: 6 then back to none, lit tiles, the answer on it; the services' tiles; orders that vary."""
+    r.ev(f"setLang('{code}')"); r.pg.wait_for_timeout(400)
+    go = lambda sh: r.ev(f"inProg=null;switchTo('mkt');S.mopen=true;mktGo({{t:'{sh}',n:7,ch:'off',dc:'off'}})")
+    go('ropa')
+    got = r.ev("(()=>{const o=[],b=document.querySelector('#stage .mki[data-id]');for(let i=0;i<7;i++){b.click();o.push([(sv.tray[0]||{q:0}).q,b.getAttribute('aria-pressed')].join())}return o})()")
+    r.check(got == ['1,true', '2,true', '3,true', '4,true', '5,true', '6,true', '0,false'], f'{code} counter: tapping 7 times gave {got}')
+    rows = r.ev("""(()=>{const s=sv,c=s.shelf.filter(x=>x.col.length>1),n=s.shelf.filter(x=>!c.slice(0,2).includes(x)),L=(c,q,col)=>({c,q,col,size:null,alts:[]});
+      s.lines=[L(c[0],2,c[0].col[0]),L(c[1],3,c[1].col[0]),L(n[0],1,null)];
+      s.tray=[L(c[0],2,c[0].col[0]),L(c[1],1,c[1].col[1]),L(n[1],1,null)];drawTray();mkServe(false);
+      return [...document.querySelectorAll('#tray .tl')].map(x=>x.className.slice(3)+x.querySelectorAll('.trx').length)})()""")
+    r.check(rows == ['tr-ok0', 'tr-part2', 'tr-bad0', 'tr-miss0'], f'{code} counter: the answer rows are {rows}')
+    for sh in ('farmacia', 'fix', 'resto'):
+        go(sh)
+        st = r.ev("(()=>{const i=sv.lines[0].c.id,q=k=>[...document.querySelectorAll('.mki[data-id]')].find(x=>(x.dataset.id===i)===k);q(true).click();q(false).click();const n=sv.tray.length;mkServe(false);return [n,q(true).dataset.r,document.querySelector('.mki[data-r=bad]')!==null||sv.lines.length>1]})()")
+        r.check(st == [2, 'ok', True], f'{code} {sh}: picked tiles after serving: {st}')
+    # written orders: a changed order still names only colours the thing has, and its sentence says what it asks for
+    bad = r.ev("""(()=>{const bad=[];let n=0;for(const s of SHOPS.filter(goodsShop))for(const o of s.orders){const ls=o.items.map(it=>({c:itemOf(it.w),q:+it.q||1,col:it.col&&COLS[it.col]?it.col:null,size:null,alts:[]}));
+      if(!ls.every(l=>l.c))continue;const L=LANG.script==='kana'?'ja':LANG.code;for(let i=0;i<4;i++){const v=mkVary({o,lines:ls});v.lines.forEach((l,j)=>{if(l.col===ls[j].col&&l.q===ls[j].q)return;n++;
+      if(!l.c.col.includes(l.col)&&l.col!==ls[j].col||!v.o.t.toLowerCase().includes(varyNP(L,l,l.q,l.col).toLowerCase())||v.o.en===o.en||(ls[j].q===1)!==(l.q===1))bad.push(v.o.t)})}}return n<50?['only '+n+' changed']:bad.slice(0,3)})()""")
+    r.check(bad == [], f'{code} orders that vary: {bad}')
+    r.ev("inProg=null;sv.open=false")
+
+
 def levels_suite(r, code):
     # Market customer levels (games/market-harder.js): Basic only = no extra sentences; Chatty / Decoy add some
     r.ev(f"setLang('{code}')"); r.pg.wait_for_timeout(400)
@@ -954,6 +978,7 @@ def main():
                 pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
 
             if a.only == 'market':
+                for code in LANGS: counter_suite(r, code)
                 for code in ('es', 'sv', 'ja'): levels_suite(r, code)
                 for code in ('es', 'fr'): ticket_suite(r, code, code == 'es')
             if a.only == 'trains':

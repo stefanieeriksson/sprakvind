@@ -180,6 +180,12 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   switches per language add Chatty and/or Decoy (one on: 35% of customers, both: 65%); orders carry `"lv"` (none = basic;
   docs/shops-schema.md). Goods shops, the mixed market and the ticket office (its `hard` versions, More options stays its
   own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
+- Market counter (15 Dec 2026, her design): goods shops have a counter with amounts (tap again = one more, after 6 back to
+  none); the services (`mkPick`: pharmacy, fix-it, restaurant) have no counter and no amounts, tap to pick / put back.
+  On the counter or picked = the tile is lit, the same in every shop. The answer shows there: counter rows (`mkShow`:
+  right, partly right with wrong → right, not asked for, missing) or tiles (`mkMark`); the chips in the answer stay for
+  now. Written orders vary their colour and number (games/market-vary.js; `"keep": 1` = exactly as written).
+  Fix-it: one board of same-size tiles, WHERE / WHAT / HOW.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

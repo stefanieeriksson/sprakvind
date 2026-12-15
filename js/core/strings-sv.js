@@ -1484,7 +1484,7 @@ window.SV_STRINGS = {
   'On the side': 'Vid sidan',
   'The changes:': 'Ändringarna:',
   none: 'inga',
-  'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.':
+  'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: pick the dishes and mark without, extra or on the side.':
     'Kunderna beställer en måltid (en huvudrätt, ett tillbehör, en efterrätt, en dryck) och ändrar ibland: ställ fram rätterna och markera utan, extra eller vid sidan.',
   Where: 'Var',
   What: 'Vad',
@@ -2073,5 +2073,13 @@ window.SV_STRINGS = {
   'Clear marks': 'Rensa markeringar',
   'Clear them all?': 'Rensa alla?',
   'Loading the language…': 'Laddar språket …',
-  'The language could not be loaded': 'Språket kunde inte laddas'
+  'The language could not be loaded': 'Språket kunde inte laddas',
+  // the Market: the answer on the counter and the tiles (games/market.js mkShow, mkMark)
+  How: 'Hur',
+  Wrong: 'Fel',
+  Missing: 'Saknas',
+  'Partly right': 'Delvis rätt',
+  'Not asked for': 'Inte beställt',
+  'no colour': 'ingen färg',
+  'The shelf: tap to pick': 'Hyllan: tryck för att välja'
 };

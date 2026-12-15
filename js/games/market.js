@@ -130,7 +130,7 @@ SUI.mkt = cfg => {
             : s.id === 'farmacia'
               ? 'Customers say what’s wrong; you pick what helps from the shelf.'
               : s.resto
-                ? 'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.'
+                ? 'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: pick the dishes and mark without, extra or on the side.'
                 : s.fix
                   ? `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${hideOf('mkt', 'when') === 'on' ? ', and when to come' : ''}.`
                   : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
@@ -399,7 +399,7 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   const pick = cs[Math.floor(Math.random() * Math.min(4, cs.length))];
   used.add(pick.o.t);
   used.last = pick.o.t;
-  return pick;
+  return sh.cat === 'service' ? pick : mkVary(pick); // another colour or number (games/market-vary.js)
 }
 const shelfLab = c => {
   const v = hideOf('mkt', 'labels');
@@ -437,6 +437,9 @@ function shopCol(sh) {
   }
   return { c, t: '#ffffff' };
 }
+// two ways to serve: the goods shops count things on the counter; the services (pharmacy, fix-it, restaurant) have no
+// counter and no amounts: tap a thing to pick it, tap again to put it back, and the lit tiles are the answer
+const mkPick = s => s.sh.cat === 'service';
 let sv = null, // the running Market shift: {sh (shop), q (customers), i, …}
   mkTimer = null;
 function mktGo(cfg) {
@@ -569,8 +572,8 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}"${fx ? ' aria-pressed="false"' : ''} aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : rs ? restoPic(c) : goodsPic(c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
-    `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}${fx ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
+    `<div class="mkwork${fx ? ' fxw' : rs ? '' : mkPick(s) ? ' solo' : ''}">${fx ? '<span class="fxl fxhow" aria-hidden="true">How</span>' : ''}<div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="${mkPick(s) ? 'The shelf: tap to pick' : 'The shelf: click to put on the counter'}">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-pressed="false" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : rs ? restoPic(c) : goodsPic(c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: mkPick(s) ? 0 : Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mktray"${mkPick(s) && !fx && !rs ? ' hidden' : ''}>${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}${mkPick(s) ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();
   fbSlot(
     res(
@@ -588,20 +591,12 @@ function mktNext() {
     if (!b || !s.open) return;
     const c = cardBy(b.dataset.id),
       t = s.tray.find(x => x.c === c);
-    // the fix-it service: tap a tool to pick it, tap again to put it back (no counts); picked tools light up
-    if (s.fx) {
-      s.tray = t ? s.tray.filter(x => x !== t) : s.tray.concat([{ c, q: 1, col: null, size: null }]);
-      st.querySelectorAll('.mkshelf .mki[data-id]').forEach(x =>
-        x.setAttribute(
-          'aria-pressed',
-          s.tray.some(y => y.c.id === x.dataset.id)
-        )
-      );
-      return drawTray();
-    }
     if (t) {
-      if (t.q < 6) t.q++;
-    } else {
+      // a service: put it back. The counter: one more; after 6 (the most anyone orders) it starts again at none
+      if (mkPick(s) || t.q >= 6) s.tray = s.tray.filter(x => x !== t);
+      else t.q++;
+    } else if (mkPick(s)) s.tray.push({ c, q: 1, col: null, size: null });
+    else {
       if (s.tray.length >= 4) return toast('The counter is full: clear something first');
       s.tray.push({ c, q: 1, col: null, size: null });
     }
@@ -667,9 +662,9 @@ function mkServeUp() {
   if (b && sv) b.disabled = !sv.open || !mkCan(sv);
 }
 // the counter, piece by piece: each order line right, wrong (what it should have been) or missing; things on the
-// counter that weren't asked for. The fix-it service and the restaurant name things without a count.
+// counter that weren't asked for. The services name things without a count.
 function mkChips(s, per) {
-  const nm = l => (s.fx || s.rs ? core(l.c.es) : lineShort(l)),
+  const nm = l => (mkPick(s) ? core(l.c.es) : lineShort(l)),
     used = new Set(per.map(p => p.t).filter(Boolean));
   return per
     .map(p =>
@@ -682,11 +677,19 @@ function drawTray() {
     el = $('#tray');
   if (!el) return;
   const lab = shelfLab;
+  // what is picked, or on the counter, is lit on the shelf
+  document.querySelectorAll('#stage .mkshelf .mki[data-id]').forEach(x =>
+    x.setAttribute(
+      'aria-pressed',
+      s.tray.some(t => t.c.id === x.dataset.id)
+    )
+  );
+  if (mkPick(s)) return mkServeUp();
   el.innerHTML = s.tray.length
     ? s.tray
         .map(
           t =>
-            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${sv && sv.rs ? restoPic(t.c) : sv && sv.fx ? t.c.e : goodsPic(t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
+            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${goodsPic(t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
             `<span class="qty" aria-label="How many: ${t.q}"><b>${t.q}</b></span>` +
             `<span class="sw" role="group" aria-label="Size and colour">${s.sh.sz ? `<span class="szg" role="group" aria-label="Size">${['big', 'small'].map(k => `<button class="szb" data-sz="${k}" aria-pressed="${t.size === k}">${k === 'big' ? 'Big' : 'Small'}</button>`).join('')}</span>` : ''}${t.c.col.map(k => `<button class="swb" data-col="${k}" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-pressed="${t.col === k}" aria-label="${esc((COLS[k] || {}).en || k)}" title="${esc((COLS[k] || {}).en || k)}"></button>`).join('')}</span>` +
             `<button class="tlx" aria-label="Take it off the counter">×</button></li>`
@@ -694,6 +697,76 @@ function drawTray() {
         .join('')
     : '';
   mkServeUp();
+}
+// the answer, where you gave it. The counter, row by row: right; the right thing with a wrong number, size or colour
+// (struck out → what it should have been); not asked for (whatever its number or colour); missing, last.
+// A service has no counter: its tiles are marked instead (mkMark).
+function mkShow(s, per) {
+  if (mkPick(s)) {
+    const got = s.tray.map(t => t.c.id),
+      right = per.filter(p => p.t).map(p => p.t.c.id);
+    $('#stage')
+      .querySelectorAll('.mkshelf .mki[data-id]')
+      .forEach(x =>
+        mkMark(
+          x,
+          got.includes(x.dataset.id),
+          right.includes(x.dataset.id) || per.some(p => !p.t && p.l.c.id === x.dataset.id)
+        )
+      );
+    return;
+  }
+  const el = $('#tray');
+  if (!el) return;
+  const dot = k =>
+      k
+        ? `<i class="trc" role="img" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-label="${esc((COLS[k] || {}).en || k)}" title="${esc((COLS[k] || {}).en || k)}"></i>`
+        : '<i class="trc none" role="img" aria-label="no colour"></i>',
+    fix = (a, b) =>
+      `<span class="trx"><s>${a}</s><span class="vto" aria-label="should be">→</span><b>${b}</b></span>`,
+    num = q => `<b class="trq">${q}</b>`,
+    row = (k, c, bits, note) =>
+      `<li class="tl tr-${k}"><span class="tle" aria-hidden="true">${goodsPic(c)}</span><span class="tln"><span lang="${LANG.code}">${esc(core(c.es))}</span>${note ? `<small>${note}</small>` : ''}</span><span class="trd">${bits}</span><span class="trs" role="img" aria-label="${{ ok: 'Right', part: 'Partly right', bad: 'Wrong', miss: 'Missing' }[k]}">${{ ok: '✓', part: '!', bad: '✗', miss: '+' }[k]}</span></li>`;
+  el.innerHTML =
+    s.tray
+      .map(t => {
+        const p = per.find(x => x.t === t);
+        if (!p) return row('bad', t.c, num(t.q) + (t.col ? dot(t.col) : ''), 'Not asked for');
+        const l = p.l,
+          bits =
+            (t.q === l.q ? num(t.q) : fix(t.q, l.q)) +
+            (l.size
+              ? t.size === l.size
+                ? `<b>${esc(szName(l.size))}</b>`
+                : fix(t.size ? esc(szName(t.size)) : '?', esc(szName(l.size)))
+              : '') +
+            (l.col ? (t.col === l.col ? dot(l.col) : fix(dot(t.col), dot(l.col))) : '');
+        return row(p.ok ? 'ok' : 'part', t.c, bits, '');
+      })
+      .join('') +
+    per
+      .filter(p => !p.t)
+      .map(p =>
+        row(
+          'miss',
+          p.l.c,
+          num(p.l.q) + (p.l.size ? `<b>${esc(szName(p.l.size))}</b>` : '') + (p.l.col ? dot(p.l.col) : ''),
+          'Missing'
+        )
+      )
+      .join('');
+  const clr = $('#clr');
+  if (clr) clr.hidden = true;
+}
+// a tile after serving: picked and right, picked and wrong, or missing (wanted, not picked)
+function mkMark(x, got, want) {
+  if (!got && !want) return;
+  const k = got && want ? 'ok' : got ? 'bad' : 'miss';
+  x.dataset.r = k;
+  x.insertAdjacentHTML(
+    'beforeend',
+    `<span class="mkbd" role="img" aria-label="${{ ok: 'Right', bad: 'Wrong', miss: 'Missing' }[k]}">${{ ok: '✓', bad: '✗', miss: '+' }[k]}</span>`
+  );
 }
 function mkBar() {
   const s = sv,
@@ -734,8 +807,9 @@ function mkServe(timeout) {
       return {
         l,
         t,
-        ok: !!t && t.q === l.q && (!l.col || t.col === l.col) && (!l.size || t.size === l.size),
-        qok: !!t && t.q === l.q,
+        ok:
+          !!t && (mkPick(s) || t.q === l.q) && (!l.col || t.col === l.col) && (!l.size || t.size === l.size),
+        qok: !!t && (mkPick(s) || t.q === l.q),
         cok: !!t && (!l.col || t.col === l.col)
       };
     });
@@ -743,7 +817,7 @@ function mkServe(timeout) {
   const ok = !timeout && per.every(p => p.ok) && s.tray.length === s.lines.length && (!fxr || fxr.ok);
   per.forEach(p => {
     record(p.l.c, !timeout && !!p.t);
-    if (p.l.q > 1 && LANG.script !== 'kana') {
+    if (p.l.q > 1 && !mkPick(s) && LANG.script !== 'kana') {
       const nc = C.find(c => c.o === 'num' && c.en === String(p.l.q));
       if (nc) record(nc, !timeout && p.qok);
     }
@@ -792,6 +866,7 @@ function mkServe(timeout) {
   const lng = s.txt,
     en = s.ten;
   const chips = mkChips(s, per).concat(fxr ? fxr.chips : []);
+  mkShow(s, per);
   const av = $('#stage .mkcust');
   if (av) av.classList.add(ok ? 'happy' : 'cross');
   fill(
@@ -817,13 +892,15 @@ function mkServe(timeout) {
     mktNext();
   };
 }
-// tablets and phones: the answer covers the shelf (the counter stays in view, so you see what you served);
+// tablets and phones: the answer covers the shelf (the counter stays in view, so you see what you served); a service's
+// answer is on the shelf itself, so there only phones cover it;
 // on phones "Next customer" goes just above it (not inside), so there is little to scroll
 function mkCover() {
   const st = $('#stage'),
     fb = st && st.querySelector('.fb'),
     sh = st && st.querySelector('.mkshelf');
   if (!fb || !sh || !matchMedia('(max-width: 1000px), (pointer: coarse)').matches) return;
+  if (mkPick(sv) && !PHONE.matches) return;
   fb.classList.add('mkcover');
   sh.appendChild(fb);
   const act = st.querySelector('.act'),

@@ -4,7 +4,8 @@
 // things (WHAT: the pool of fixable things; each shift shows the same 5 rooms and 7 things, fixSet), when (WHEN, an option: Advanced
 // options → "Ask when"; the customer also asks for a day and you pick it). Each order has "room" and "thing" (words)
 // and its tools in "items" (alt = other tools that also do the job). The shelf shows all 16 tools (4 × 4), always in
-// the same places (SHELF_ORDER.fix in games/market.js). Right needs the tools AND where AND what (AND when).
+// the same places (the shelf list's order). One board of same-size tiles, 8 across: WHERE, WHAT, then HOW (the tools) on
+// two rows (15 Dec 2026, her wish). Right needs the tools AND where AND what (AND when).
 const fixOn = sh => !!(sh && sh.fix);
 const fixAskWhen = () => hideOf('mkt', 'when') === 'on';
 // the options row (Advanced options), shown only for the fix-it service
@@ -105,6 +106,15 @@ function fixCheck(s, timeout) {
     okR = f.room === o.room,
     okT = f.thing === o.thing,
     okW = !f.wh || f.when === f.wh.k;
+  // the answer on the tiles (mkMark in games/market.js)
+  document.querySelectorAll('#stage .mkfix .fxb').forEach(x => {
+    const k = x.closest('[data-fx]').dataset.fx;
+    mkMark(
+      x,
+      f[k] === x.dataset.v,
+      { room: o.room, thing: o.thing, when: f.wh && f.wh.k }[k] === x.dataset.v
+    );
+  });
   const rc = wcard(o.room),
     tc = wcard(o.thing);
   if (rc) record(rc, !timeout && okR);

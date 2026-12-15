@@ -172,6 +172,11 @@ function restoCheck(s, timeout) {
     m = r.o.mods,
     same = (set, arr) => set.size === arr.length && arr.every(k => set.has(k)),
     ok = same(r.no, m.no) && same(r.ex, m.ex) && same(r.sdp, m.sd);
+  // the answer on the tiles (mkMark in games/market.js)
+  document.querySelectorAll('#stage .rsnote .fxb').forEach(x => {
+    const k = x.closest('[data-rs]').dataset.rs;
+    mkMark(x, r[k].has(x.dataset.v), m[k === 'sdp' ? 'sd' : k].includes(x.dataset.v));
+  });
   const asked = [];
   for (const [t, set] of [
     ['no', r.no],
