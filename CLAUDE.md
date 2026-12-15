@@ -199,6 +199,13 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey
   dashed "missing" last. Tapping the result card goes to the next customer / question (app/wiring.js). Services are
   listed restaurant first, then the fix-it service.
+- Market counter (15 Dec 2026, her design): what is on the counter is lit on the shelf with its number; a tap after 6 (the
+  most anyone orders) makes it 0. After serving, the counter itself shows the answer in the goods shops, the mixed
+  market and the pharmacy (`mkGrade`/`mkAnswer` in games/market.js): green right, amber right thing but wrong number /
+  colour / size (only that part struck out → the right one), red not asked for, dashed grey missing. The result card
+  below stays as it was for now. Written orders vary their colour and number (games/market-vary.js).
+- Kinds of shops describe themselves (15 Dec 2026): `shopType(id, {...})` (games/market-types.js). Don't check for a
+  service by name in market.js.
 - Fix-it service (games/market-fix.js, -fix-art.js; her choices, Dec 2026): 10 rooms, 20 things, 16 tools; each shift
   shows a fixed 5 rooms (WHERE) and 7 things (WHAT), like a goods shelf; tools are picked by tapping (no counts); about
   30% of jobs need two tools, and the job's text always makes that clear (plus a hint at the tool); 160 jobs, every

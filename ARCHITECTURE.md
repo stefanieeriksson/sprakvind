@@ -74,6 +74,9 @@ js/
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
                         12-item shelf per shift (pickShelf, SHELF_ORDER by emoji; "Which items": random / need most
                         practice); orders must fit it. Shop colour on buttons/progress bar during a shift (shopCol).
+    market-types.js   The kinds of places (goods shop, mixed market, pharmacy; the services at the end of their own files):
+                        each describes itself once with shopType(id, {...}), read by market.js. The fields are in its header.
+    market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.
@@ -278,7 +281,9 @@ language's card ids on its first run).
 
 **Add a shop or a service.** Add an entry to `shops` in each language file, following
 `docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
-ticket office) in games/market-services.js; their styles are in css/14-market.css.
+ticket office) in games/market-services.js; their styles are in css/14-market.css. A new kind of place (its own
+panel, rules or screen) is one `shopType(id, {...})` in its own js/games/ file (fields: games/market-types.js); nothing
+in market.js needs to know its name.
 - `js/games/market-orders.js`: generated Market orders for the goods shops (frames, colour forms, number words, translations).
 - `js/games/market-progress.js`: Market promotions (path, rules, start-screen status, locked next shop, promotion badge).
 

@@ -197,3 +197,29 @@ function restoCheck(s, timeout) {
   }
   return { ok, chips };
 }
+
+// ---------- the restaurant in the list of shop types (games/market-types.js) ----------
+shopType('resto', {
+  is: restoOn,
+  sort: 1,
+  intro: () =>
+    'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.',
+  options: ['order'],
+  items: restoCards,
+  // the shift's menu: 4 dishes per course
+  setUp: s => {
+    s.rshelf = restoShelf(s.sh);
+    s.shelf = s.rshelf.map(x => x.c);
+  },
+  order: restoOrder,
+  begin: (s, od) => {
+    s.rs = restoStart(s, od);
+    return { secs: 8 * restoN(od.o) };
+  },
+  small: true,
+  pic: (s, c) => restoPic(c),
+  panel: restoPanel,
+  bind: restoBind,
+  picked: s => !!s.rs && s.rs.no.size + s.rs.ex.size + s.rs.sdp.size > 0,
+  check: restoCheck
+});

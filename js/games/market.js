@@ -5,28 +5,22 @@
 SUI.mkt = cfg => {
   const shop = s => {
     const its = shopItems(s.id),
+      T = typeOf(s),
       f = s.f ? fam(s.f) : null,
       st = f ? status(f.id) : '',
       pk = s.id === 'mix' ? perkOn('adv') : f && perkOn(f.id);
     const meta = f
       ? `<i class="sdot ${st}" aria-hidden="true"></i>${STN[st]} · ${pl(its.length, 'item')}`
-      : s.id === 'mix'
-        ? 'Everything from all the shops'
-        : s.kind === 'book'
-          ? 'A booking card: day, time, people'
-          : s.kind === 'ticket'
-            ? 'Tickets abroad: country, transport, when, how many'
-            : `${pl(its.length, 'item')}${s.sz ? ' · sizes and colours' : ''}`;
+      : T.meta
+        ? T.meta(s, its)
+        : `${pl(its.length, 'item')}${s.sz ? ' · sizes and colours' : ''}`;
     const em =
       shopIcons(s) ||
-      (s.kind !== 'items'
-        ? s.kind === 'book'
-          ? '📅 🍽️ ✂️ 🩺'
-          : '🎟️ 🌍 🚆 ✈️ ⛴️'
-        : its
-            .slice(0, 5)
-            .map(c => c.e)
-            .join(''));
+      T.emoji ||
+      its
+        .slice(0, 5)
+        .map(c => c.e)
+        .join('');
     return `<button class="shopc" data-v="${s.id}" aria-pressed="${s.id === cfg.t}" style="--a1:${s.aw[0]};--a2:${s.aw[1]}" aria-label="${esc(s.es)}, ${esc(s.en)}${f ? ', ' + STN[st] : ''}"><span class="saw" aria-hidden="true"></span><span class="ssg"><b lang="${LANG.code}">${esc(s.es)}</b><small>${esc(s.en)}</small></span><span class="sem" aria-hidden="true">${em}</span><span class="smeta">${meta}${pk ? ' · <em>+10% patience</em>' : ''}</span></button>`;
   };
   // promotions (games/market-progress.js): only the shops you work at, in the order you earn them (all with
@@ -36,7 +30,7 @@ SUI.mkt = cfg => {
     mine = SHOPS.filter(s => mkOpen(s.id)).sort((a, b) => (S.mopen ? 0 : pIx(a) - pIx(b))),
     shopsA = mine.filter(s => s.cat !== 'service'),
     // services: the restaurant first, then the fix-it service, then the rest (her order, Dec 2026)
-    sIx = s => (['resto', 'fix'].includes(s.id) ? ['resto', 'fix'].indexOf(s.id) : 9),
+    sIx = s => typeOf(s).sort || 9,
     servA = phoneServOff() ? [] : mine.filter(s => s.cat === 'service').sort((a, b) => sIx(a) - sIx(b));
   if (!mkOpen(cfg.t)) cfg.t = mkCur();
   const locked = h =>
@@ -81,11 +75,13 @@ SUI.mkt = cfg => {
  <button class="pri go" id="sgo"></button></div>`,
     bind: () => mkBindNext($('#stage')),
     upd: cfg => {
-      const s = SHOPS.find(x => x.id === cfg.t) || SHOPS[0];
+      const s = SHOPS.find(x => x.id === cfg.t) || SHOPS[0],
+        T = typeOf(s),
+        uses = k => (T.options || []).includes(k);
       const tk = $('#stage .tkctl');
-      if (tk) tk.hidden = s.kind !== 'ticket';
+      if (tk) tk.hidden = !uses('ticket');
       const pk = $('#stage .pkctl');
-      if (pk) pk.hidden = !goodsShop(s);
+      if (pk) pk.hidden = !uses('pick');
       // a two-pack shop (toys & sports): its halves, or both
       const tgc = $('#stage .tgctl');
       if (tgc) {
@@ -103,13 +99,13 @@ SUI.mkt = cfg => {
       // customer levels (games/market-harder.js): the ticket office only offers the levels it has content for
       const lvc = $('#stage .lvctl');
       if (lvc) {
-        lvc.hidden = !lvShop(s);
+        lvc.hidden = !uses('levels');
         const tip = `No such tickets in ${LANG.name} yet.`;
         [
           ['ch', 'chatty'],
           ['dc', 'decoy']
         ].forEach(([k, lv]) => {
-          const ok = s.kind !== 'ticket' || tkLvHas(s, lv);
+          const ok = !T.hasLevel || T.hasLevel(s, lv);
           lvc.querySelectorAll(`[data-k="${k}"] button`).forEach(b => {
             b.disabled = !ok;
             b.title = ok ? '' : tip;
@@ -118,22 +114,12 @@ SUI.mkt = cfg => {
         });
       }
       const fxc = $('#stage .fxctl');
-      if (fxc) fxc.hidden = !s.fix;
+      if (fxc) fxc.hidden = !uses('when');
       const so = $('#stage .soctl');
-      if (so) so.hidden = !(goodsShop(s) || s.id === 'mix' || s.resto);
+      if (so) so.hidden = !uses('order');
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
       $('#sinfo').innerHTML =
-        (s.kind === 'book'
-          ? 'Customers book a table, a haircut or a doctor’s appointment: fill in the day, the time and how many people.'
-          : s.kind === 'ticket'
-            ? 'Travellers ask for tickets abroad: pick the country (by its flag), how they travel, one-way or return, when and how many.'
-            : s.id === 'farmacia'
-              ? 'Customers say what’s wrong; you pick what helps from the shelf.'
-              : s.resto
-                ? 'Customers order a meal (a main, a side, a dessert, a drink) and sometimes change it: put the dishes on the counter and mark without, extra or on the side.'
-                : s.fix
-                  ? `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${hideOf('mkt', 'when') === 'on' ? ', and when to come' : ''}.`
-                  : `Customers want 1 to 3 things: numbers${s.sz ? ', sizes' : ''} and colours included.`) +
+        (T.intro ? T.intro(s, cfg) : '') +
         (cfg.n ? '' : ' 7 to 20 customers.') +
         (s.kind === 'items' && hideOf('mkt', 'labels') === 'auto'
           ? ' Shelf labels show until you know a word well.'
@@ -166,15 +152,11 @@ function tkCtl() {
 // A shop with "groups" (two packs: the toys & sports shop) sells both, or one half (tg: a pack id; words marked
 // "both" show in either half).
 const shopItems = (id, tg) => {
-  if (id === 'mix')
-    return C.filter(c => c.s && SHOPS.some(s => s.f === c.o || (s.groups || []).includes(c.o)));
-  const sh = SHOPS.find(s => s.id === id);
-  if (sh && sh.kind !== 'items') return [];
-  if (sh && sh.resto) return restoCards(sh); // the restaurant's menu (games/market-resto.js)
-  // (the fix-it service's tools are drawn: fix.e gives a picture to words with no emoji, like the drill)
-  if (sh && sh.shelf)
-    return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && (c.e || (sh.fix && (sh.fix.e || {})[c.es]))));
-  if (sh && sh.groups) {
+  const sh = SHOPS.find(s => s.id === id) || { id },
+    T = typeOf(sh);
+  if (T.items) return T.items(sh, tg);
+  if (sh.shelf) return uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && c.e));
+  if (sh.groups) {
     const half = sh.groups.includes(tg) ? tg : null;
     return C.filter(c => c.s && sh.groups.includes(c.o) && (!half || c.o === half || c.both));
   }
@@ -211,7 +193,7 @@ const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
 // goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
 // phones show the goods shops and the mixed market; the services (pharmacy, booking desk, tickets) need test mode there
 const phoneServOff = () => typeof PHONE !== 'undefined' && PHONE.matches && !S.petTest;
-const goodsShop = sh => !!sh && sh.kind === 'items' && sh.cat !== 'service' && sh.id !== 'mix';
+const goodsShop = sh => !!sh && goodsIs(sh);
 
 /* SHELF_ORDER: where things sit on a goods shop's shelf, so players find them in the same spot every time.
    Keyed by the item's emoji (language-independent; the variation selector U+FE0F is ignored). Within a shop:
@@ -257,7 +239,7 @@ const byEmo = (a, b) => (emo(a.e) < emo(b.e) ? -1 : emo(a.e) > emo(b.e) ? 1 : 0)
 function shelfSort(shop, cs) {
   // the fix-it service: the order of its shelf list (tools first, then the rest; the tools have no emoji to sort by)
   const fsh = SHOPS.find(x => x.id === shop);
-  if (fsh && fsh.fix && Array.isArray(fsh.shelf))
+  if (fsh && typeOf(fsh).listOrder && Array.isArray(fsh.shelf))
     return cs.slice().sort((a, b) => fsh.shelf.indexOf(a.es) - fsh.shelf.indexOf(b.es));
   if (shop === 'mix') {
     const src = c => {
@@ -363,7 +345,7 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   const sh = SHOPS.find(x => x.id === shop) || {};
   // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
   // the time (always without a generator); otherwise, and for Basic customers, a Basic order
-  let gen = sh.cat !== 'service' && genLang();
+  let gen = typeOf(sh).generated && genLang();
   if (lvShop(sh)) {
     const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
     if (own.length && (!gen || Math.random() < 0.5)) {
@@ -399,7 +381,7 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   const pick = cs[Math.floor(Math.random() * Math.min(4, cs.length))];
   used.add(pick.o.t);
   used.last = pick.o.t;
-  return pick;
+  return typeOf(sh).generated ? mkVary(pick) : pick; // another colour or number (games/market-vary.js)
 }
 const shelfLab = c => {
   const v = hideOf('mkt', 'labels');
@@ -463,15 +445,10 @@ function mktGo(cfg) {
     key: 'm',
     t: sh.id,
     used: new Set(),
-    shelf: goodsShop(sh) ? pickShelf(sh.id, cfg.pk, cfg.tg) : null // the fixed 12 for this shift (goods shops)
+    shelf: null // a fixed shelf for the whole shift, when the type has one (setUp)
   };
-  // the restaurant: the shift's menu, 4 dishes per course (games/market-resto.js)
-  if (restoOn(sh)) {
-    sv.rshelf = restoShelf(sh);
-    sv.shelf = sv.rshelf.map(x => x.c);
-  }
-  // the fix-it service: the shift's 5 rooms (WHERE) and 7 things (WHAT), fixed like a goods shelf (games/market-fix.js)
-  if (fixOn(sh)) sv.fxset = fixSet(sh);
+  const T = typeOf(sh);
+  if (T.setUp) T.setUp(sv);
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -505,21 +482,23 @@ function mktNext() {
     s = sv;
   if (s.i >= s.n) return mktEnd();
   look('market');
-  if (s.sh.kind !== 'items') return formNext(customer());
+  const T = typeOf(s.sh);
+  if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = lvShop(s.sh) ? lvPick(s.cfg) : 'basic',
-    od = restoOn(s.sh)
-      ? restoOrder(s)
+    lv = T.levels ? lvPick(s.cfg) : 'basic',
+    od = T.order
+      ? T.order(s)
       : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
   }
-  const fx = fixOn(s.sh) ? fixStart(s, od.o) : null; // the fix-it service: where, what (when): games/market-fix.js
-  const rs = restoOn(s.sh) ? restoStart(s, od) : null; // the restaurant: without / extra / on the side
+  // the type's own state for this customer (s.fx: the fix-it service, s.rs: the restaurant)
+  s.fx = s.rs = null;
+  const add = (T.begin && T.begin(s, od)) || {};
   const lines = od.lines;
-  let txt = od.o.t + (fx && fx.wh ? ' ' + fx.wh.t : ''),
-    ten = (od.o.en || '') + (fx && fx.wh ? ' ' + fx.wh.en : ''),
+  let txt = od.o.t + (add.t ? ' ' + add.t : ''),
+    ten = (od.o.en || '') + (add.en ? ' ' + add.en : ''),
     items = shopItems(s.shop),
     ordEar = hideOf('mkt', 'order') === 'off' && canSpeak();
   let lim = Math.round(
@@ -528,18 +507,18 @@ function mktNext() {
       6 * lines.filter(l => l.col).length +
       5 * lines.filter(l => l.size).length +
       3 * lines.filter(l => l.q > 1).length +
-      (rs ? 8 * restoN(od.o) : 0)) *
+      (add.secs || 0)) *
       1000 *
       patMul(s.shop)
   );
   let shelf = s.shelf
     ? s.shelf.slice()
-    : items.length <= (fx ? 16 : 12)
+    : items.length <= (T.tiles || 12)
       ? items.slice()
       : mix(items.filter(c => !lines.some(l => l.c === c)))
           .slice(0, 12 - lines.length)
           .concat(lines.map(l => l.c));
-  shelf = s.shelf ? shelf : s.shop === 'mix' || fx ? shelfSort(s.shop, shelf) : mix(shelf);
+  shelf = s.shelf ? shelf : T.sorted ? shelfSort(s.shop, shelf) : mix(shelf);
   // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
   const hx = ordLv(od.o) === 'basic' ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
@@ -558,8 +537,6 @@ function mktNext() {
     tray: [],
     cu,
     fo: null,
-    fx,
-    rs,
     ow: (od.o.words || []).slice(),
     od // the order said (its level: games/market-harder.js)
   });
@@ -569,8 +546,8 @@ function mktNext() {
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
     `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
-    `<div class="mkwork"><div class="mkshelf${fx || rs ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}"${fx ? ' aria-pressed="false"' : ''} aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${fx && (s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : rs ? restoPic(c) : goodsPic(c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
-    `<div class="mktray">${fx ? fixPanel(s) : ''}${rs ? restoPanel(s) : ''}${fx ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
+    `<div class="mkwork"><div class="mkshelf${T.small ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-pressed="false" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${mkPic(s, c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
+    `<div class="mktray">${T.panel ? T.panel(s) : ''}${T.picks ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();
   fbSlot(
     res(
@@ -588,21 +565,12 @@ function mktNext() {
     if (!b || !s.open) return;
     const c = cardBy(b.dataset.id),
       t = s.tray.find(x => x.c === c);
-    // the fix-it service: tap a tool to pick it, tap again to put it back (no counts); picked tools light up
-    if (s.fx) {
-      s.tray = t ? s.tray.filter(x => x !== t) : s.tray.concat([{ c, q: 1, col: null, size: null }]);
-      st.querySelectorAll('.mkshelf .mki[data-id]').forEach(x =>
-        x.setAttribute(
-          'aria-pressed',
-          s.tray.some(y => y.c.id === x.dataset.id)
-        )
-      );
-      return drawTray();
-    }
-    if (t) {
-      if (t.q < 6) t.q++;
-    } else {
-      if (s.tray.length >= 4) return toast('The counter is full: clear something first');
+    // a place without amounts: tap to pick, tap again to put back. The counter: every tap is one more, and after the
+    // most anyone orders it starts again at none
+    if (t && (T.picks || t.q >= MK_MAX)) s.tray = s.tray.filter(x => x !== t);
+    else if (t) t.q++;
+    else {
+      if (!T.picks && s.tray.length >= 4) return toast('The counter is full: clear something first');
       s.tray.push({ c, q: 1, col: null, size: null });
     }
     drawTray();
@@ -632,8 +600,7 @@ function mktNext() {
       drawTray();
     };
   $('#serve').onclick = () => mkServe(false);
-  if (fx) fixBind(s);
-  if (rs) restoBind(s);
+  if (T.bind) T.bind(s);
   // tapping the customer moves things on: it serves, and after the answer it brings the next customer (the
   // buttons stay too); tapping the speech bubble says the order again
   const av = st.querySelector('.mkcust .mkav'),
@@ -655,38 +622,76 @@ function mktNext() {
 }
 // Serve stays greyed out until something is picked (Dec 2026, every shop and service): an item on the counter, a tile
 // (fix-it, restaurant) or a field of a form. Running out of patience still serves.
-const mkCan = s =>
-  !!s &&
-  (s.fo
-    ? Object.values(s.form || {}).some(v => v !== undefined && !(Array.isArray(v) && !v.length))
-    : s.tray.length > 0 ||
-      !!(s.fx && (s.fx.room || s.fx.thing || s.fx.when)) ||
-      !!(s.rs && s.rs.no.size + s.rs.ex.size + s.rs.sdp.size > 0));
+const mkCan = s => {
+  const T = s ? typeOf(s.sh) : {};
+  return !!s && ((!s.fo && s.tray.length > 0) || !!(T.picked && T.picked(s)));
+};
 function mkServeUp() {
   const b = $('#serve');
   if (b && sv) b.disabled = !sv.open || !mkCan(sv);
 }
-// the counter, piece by piece: each order line right, wrong (what it should have been) or missing; things on the
-// counter that weren't asked for. The fix-it service and the restaurant name things without a count.
-function mkChips(s, per) {
-  const nm = l => (s.fx || s.rs ? core(l.c.es) : lineShort(l)),
-    used = new Set(per.map(p => p.t).filter(Boolean));
-  return per
-    .map(p =>
-      p.ok ? { k: 'ok', a: nm(p.t) } : p.t ? { k: 'bad', a: nm(p.t), b: nm(p.l) } : { k: 'miss', b: nm(p.l) }
-    )
-    .concat(s.tray.filter(t => !used.has(t)).map(t => ({ k: 'extra', a: nm(t) })));
+// the most of one thing anyone orders (the generator's rule too: GEN_Q in games/market-orders.js)
+const MK_MAX = 6;
+// a thing's picture, on the shelf and on the counter
+const mkPic = (s, c) => {
+  const T = typeOf(s.sh);
+  return T.pic ? T.pic(s, c) : goodsPic(c);
+};
+/* One answer, worked out once: what was served against what was asked for, in the order it lies on the counter, then
+   what is missing. Read by the counter (mkAnswer), the result card (mkChips), scoring and the word levels.
+   {k, t: the thing served, l: the order's line}, k being
+     ok     right
+     part   the right thing, but its number, colour or size is wrong (q, col, size: true = that part is right)
+     extra  not asked for (whatever its number or colour)
+     miss   asked for, not served */
+function mkGrade(s) {
+  const of = new Map(),
+    miss = [];
+  for (const l of s.lines) {
+    const t = s.tray.find(x => !of.has(x) && (x.c === l.c || l.alts.includes(x.c)));
+    if (t) of.set(t, l);
+    else miss.push({ k: 'miss', l });
+  }
+  return s.tray
+    .map(t => {
+      const l = of.get(t);
+      if (!l) return { k: 'extra', t };
+      const q = t.q === l.q,
+        col = !l.col || t.col === l.col,
+        size = !l.size || t.size === l.size;
+      return { k: q && col && size ? 'ok' : 'part', t, l, q, col, size };
+    })
+    .concat(miss);
+}
+// the result card's chips; a place without amounts (and the restaurant) names things without a count
+function mkChips(s, grade) {
+  const nm = l => (typeOf(s.sh).answers ? lineShort(l) : core(l.c.es));
+  return grade.map(g =>
+    g.k === 'miss'
+      ? { k: 'miss', b: nm(g.l) }
+      : g.k === 'part'
+        ? { k: 'bad', a: nm(g.t), b: nm(g.l) }
+        : { k: g.k, a: nm(g.t) }
+  );
 }
 function drawTray() {
   const s = sv,
     el = $('#tray');
   if (!el) return;
-  const lab = shelfLab;
+  const lab = shelfLab,
+    T = typeOf(s.sh);
+  // what is picked is lit on the shelf, with how many (her wish, 15 Dec 2026)
+  document.querySelectorAll('#stage .mkshelf .mki[data-id]').forEach(x => {
+    const t = s.tray.find(y => y.c.id === x.dataset.id);
+    x.setAttribute('aria-pressed', !!t);
+    if (t && !T.picks) x.dataset.n = t.q;
+    else delete x.dataset.n;
+  });
   el.innerHTML = s.tray.length
     ? s.tray
         .map(
           t =>
-            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${sv && sv.rs ? restoPic(t.c) : sv && sv.fx ? t.c.e : goodsPic(t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
+            `<li class="tl" data-id="${t.c.id}"><span class="tle" aria-hidden="true">${mkPic(s, t.c)}</span><span class="tln" lang="${LANG.code}">${lab(t.c) ? esc(core(t.c.es)) : ''}</span>` +
             `<span class="qty" aria-label="How many: ${t.q}"><b>${t.q}</b></span>` +
             `<span class="sw" role="group" aria-label="Size and colour">${s.sh.sz ? `<span class="szg" role="group" aria-label="Size">${['big', 'small'].map(k => `<button class="szb" data-sz="${k}" aria-pressed="${t.size === k}">${k === 'big' ? 'Big' : 'Small'}</button>`).join('')}</span>` : ''}${t.c.col.map(k => `<button class="swb" data-col="${k}" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-pressed="${t.col === k}" aria-label="${esc((COLS[k] || {}).en || k)}" title="${esc((COLS[k] || {}).en || k)}"></button>`).join('')}</span>` +
             `<button class="tlx" aria-label="Take it off the counter">×</button></li>`
@@ -694,6 +699,51 @@ function drawTray() {
         .join('')
     : '';
   mkServeUp();
+}
+// the answer on the counter, row by row (her design, 15 Dec 2026): right (green), the right thing with a wrong number,
+// size or colour (amber, only that part struck out → what it should be), not asked for (red), and missing (grey, last)
+function mkAnswer(s, grade) {
+  const el = $('#tray');
+  if (!el) return;
+  const cn = k => esc((COLS[k] || {}).en || k),
+    dot = k =>
+      k
+        ? `<i class="tad" role="img" style="--sw:${(COLS[k] || {}).hex || '#888'}" aria-label="${cn(k)}" title="${cn(k)}"></i>`
+        : '<i class="tad none" role="img" aria-label="no colour" title="no colour"></i>',
+    num = q => `<b>${q}</b>`,
+    size = k => (k ? `<b lang="${LANG.code}">${esc(szName(k))}</b>` : '<b>–</b>'),
+    bit = (ok, got, want) =>
+      ok
+        ? `<span class="tab">${want}</span>`
+        : `<span class="tab no"><s>${got}</s><span class="vto" aria-label="should be">→</span>${want}</span>`,
+    row = (g, c, bits, note) => {
+      const [sign, say] = {
+        ok: ['✓', 'Right'],
+        part: ['!', 'Partly right'],
+        extra: ['✗', 'Wrong'],
+        miss: ['+', 'Missing']
+      }[g.k];
+      return `<li class="ta ta-${g.k}"><span class="tle" aria-hidden="true">${mkPic(s, c)}</span><span class="tln"><span lang="${LANG.code}">${esc(core(c.es))}</span>${note ? `<small>${note}</small>` : ''}</span><span class="tabs">${bits}</span><i class="tas" role="img" aria-label="${say}">${sign}</i></li>`;
+    };
+  el.innerHTML = grade
+    .map(g => {
+      const { t, l } = g;
+      if (g.k === 'extra')
+        return row(g, t.c, bit(1, '', num(t.q)) + (t.col ? bit(1, '', dot(t.col)) : ''), 'not asked for');
+      const was = t || l, // a missing thing shows what they wanted
+        all = g.k === 'miss';
+      return row(
+        g,
+        was.c,
+        bit(all || g.q, num(was.q), num(l.q)) +
+          (l.size ? bit(all || g.size, size(was.size), size(l.size)) : '') +
+          (l.col ? bit(all || g.col, dot(was.col), dot(l.col)) : ''),
+        all ? 'missing' : ''
+      );
+    })
+    .join('');
+  const clr = $('#clr');
+  if (clr) clr.hidden = true;
 }
 function mkBar() {
   const s = sv,
@@ -725,38 +775,30 @@ function mkTick() {
 function mkServe(timeout) {
   const s = sv;
   if (!s || !s.open) return;
-  if (s.fo) return formServe(timeout);
+  const T = typeOf(s.sh);
+  if (T.serve) return T.serve(timeout);
   s.open = false;
-  const used = new Set(),
-    per = s.lines.map(l => {
-      const t = s.tray.find(x => !used.has(x) && (x.c === l.c || l.alts.includes(x.c)));
-      if (t) used.add(t);
-      return {
-        l,
-        t,
-        ok: !!t && t.q === l.q && (!l.col || t.col === l.col) && (!l.size || t.size === l.size),
-        qok: !!t && t.q === l.q,
-        cok: !!t && (!l.col || t.col === l.col)
-      };
-    });
-  const fxr = s.fx ? fixCheck(s, timeout) : s.rs ? restoCheck(s, timeout) : null;
-  const ok = !timeout && per.every(p => p.ok) && s.tray.length === s.lines.length && (!fxr || fxr.ok);
-  per.forEach(p => {
-    record(p.l.c, !timeout && !!p.t);
-    if (p.l.q > 1 && LANG.script !== 'kana') {
-      const nc = C.find(c => c.o === 'num' && c.en === String(p.l.q));
-      if (nc) record(nc, !timeout && p.qok);
+  const grade = mkGrade(s),
+    asked = grade.filter(g => g.l), // the order's own lines, served or missing
+    fxr = T.check ? T.check(s, timeout) : null;
+  const ok = !timeout && grade.every(g => g.k === 'ok') && (!fxr || fxr.ok);
+  asked.forEach(g => {
+    const l = g.l;
+    record(l.c, !timeout && !!g.t);
+    if (l.q > 1 && LANG.script !== 'kana') {
+      const nc = C.find(c => c.o === 'num' && c.en === String(l.q));
+      if (nc) record(nc, !timeout && !!g.q);
     }
-    if (p.l.col) {
-      const cc = C.find(c => c.o === 'col' && c.es === (COLS[p.l.col] || {}).w);
-      if (cc) record(cc, !timeout && p.t && p.t.col === p.l.col);
+    if (l.col) {
+      const cc = C.find(c => c.o === 'col' && c.es === (COLS[l.col] || {}).w);
+      if (cc) record(cc, !timeout && !!g.t && g.col);
     }
-    if (p.l.size) {
-      const zc = sizeCard(p.l.size);
-      if (zc) record(zc, !timeout && !!p.t && p.t.size === p.l.size);
+    if (l.size) {
+      const zc = sizeCard(l.size);
+      if (zc) record(zc, !timeout && !!g.t && g.size);
     }
   });
-  const seen = new Set(per.map(p => p.l.c));
+  const seen = new Set(asked.map(g => g.l.c));
   recW(
     (s.ow || []).filter(w => {
       const c = wcard(w);
@@ -765,8 +807,8 @@ function mkServe(timeout) {
     ok
   );
   if (!ok)
-    per.forEach(p => {
-      if (!p.ok && !s.missW.includes(p.l.c)) s.missW.push(p.l.c);
+    asked.forEach(g => {
+      if (g.k !== 'ok' && !s.missW.includes(g.l.c)) s.missW.push(g.l.c);
     });
   scored(s, ok);
   let tip = 0;
@@ -791,7 +833,8 @@ function mkServe(timeout) {
   }
   const lng = s.txt,
     en = s.ten;
-  const chips = mkChips(s, per).concat(fxr ? fxr.chips : []);
+  const chips = mkChips(s, grade).concat(fxr ? fxr.chips : []);
+  if (T.answers) mkAnswer(s, grade);
   const av = $('#stage .mkcust');
   if (av) av.classList.add(ok ? 'happy' : 'cross');
   fill(
@@ -987,8 +1030,8 @@ game('mkt', {
         'labels=' + (trkHide('mkt', 'labels') || 'auto'),
         'order_text=' + (trkHide('mkt', 'order') || 'on')
       ];
-    if (sh.fix) gp.push('when=' + (trkHide('mkt', 'when') || 'off'));
-    if (sh.kind === 'ticket') gp.push('more=' + (trkHide('mkt', 'more') || 'off'));
+    const T = typeOf(sh);
+    if (T.params) gp.push(...T.params());
     if (lvShop(sh))
       gp.push('chatty=' + (a.ch === 'on' ? 'on' : 'off'), 'decoy=' + (a.dc === 'on' ? 'on' : 'off'));
     p.sub_game = a.t;

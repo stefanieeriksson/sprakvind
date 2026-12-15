@@ -121,3 +121,30 @@ function fixCheck(s, timeout) {
     chips: [ch(o.room, f.room, nm), ch(o.thing, f.thing, nm)].concat(f.wh ? [ch(f.wh.k, f.when, x => x)] : [])
   };
 }
+
+// ---------- the fix-it service in the list of shop types (games/market-types.js) ----------
+shopType('fix', {
+  is: fixOn,
+  sort: 2,
+  intro: () =>
+    `Customers say what’s broken and where: pick the room, the thing and the tools that fix it${fixAskWhen() ? ', and when to come' : ''}.`,
+  options: ['when'],
+  params: () => ['when=' + (trkHide('mkt', 'when') || 'off')],
+  // (the tools are drawn: fix.e gives a picture to words with no emoji, like the drill)
+  items: sh => uniq(sh.shelf.map(w => itemOf(w)).filter(c => c && (c.e || (sh.fix.e || {})[c.es]))),
+  setUp: s => (s.fxset = fixSet(s.sh)), // the shift's 5 rooms (WHERE) and 7 things (WHAT)
+  begin: (s, od) => {
+    s.fx = fixStart(s, od.o);
+    return s.fx.wh; // the day they ask for, said after the order
+  },
+  tiles: 16,
+  sorted: true,
+  listOrder: true,
+  small: true,
+  picks: true,
+  pic: (s, c) => ((s.sh.fix.e || {})[c.es] ? fixPic(s.sh.fix.e[c.es]) : goodsPic(c)),
+  panel: fixPanel,
+  bind: fixBind,
+  picked: s => !!(s.fx && (s.fx.room || s.fx.thing || s.fx.when)),
+  check: fixCheck
+});
