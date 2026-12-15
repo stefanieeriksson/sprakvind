@@ -176,10 +176,13 @@ function practiseShift(m, cards) {
   toGame();
 }
 function newSet(m, cfg) {
+  // the Casino's other kinds of question (games/casino-sense.js): only words that have them
+  const k = m === 'bet' ? wkOf(cfg.t) : 'orig',
+    wk = k === 'orig' ? '' : k;
   let t = cfg.t,
     st = false;
   if (t === '*') {
-    const ts = topics();
+    const ts = topics().filter(f => !wk || wkCards(f.id, wk).length);
     t = ts[Math.floor(Math.random() * ts.length)].id;
     st = true;
   }
@@ -192,9 +195,10 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(t ? C.filter(c => ids.includes(c.o)) : openC()), n);
+    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? C.filter(c => ids.includes(c.o)) : openC()), n);
   return {
     m,
+    wk,
     cfg,
     t,
     n: q.length,
@@ -226,7 +230,8 @@ const setLabel = s =>
     ? 'From your shift'
     : (s.t ? (s.st ? 'Surprise family: ' : '') + esc(tName(s.t)) : 'Smart mix') +
       (s.sn ? ' · surprise size' : '') +
-      (s.endless ? ' · Survival' : '');
+      (s.endless ? ' · Survival' : '') +
+      (s.wk ? ' · ' + WKN[s.wk] : '');
 const pct = s => (s.ans ? Math.round((100 * s.right) / s.ans) : 0);
 function progHTML(s, label, word) {
   if (stageEl) stageEl.classList.remove('rq', 'rqoff');

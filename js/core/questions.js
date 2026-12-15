@@ -132,7 +132,7 @@ const hearBtn = q =>
     ? `<button type="button" class="hob" data-hear role="switch" aria-checked="${hearOn()}" aria-keyshortcuts="H" ${q.dir !== 'r' ? 'disabled title="This question is in English, so there is nothing to hide"' : `title="Hear only: hide the word and just listen (H)"`}>${EARI}<span>Hear only</span></button>`
     : '';
 function toggleHear() {
-  if (!['bet', 'run'].includes(mode) || frOn()) return false;
+  if (!['bet', 'run'].includes(mode) || frOn() || wkOn()) return false;
   const on = !hearOn();
   S.hide = S.hide || {};
   S.hide[mode] = Object.assign({}, S.hide[mode], { word: on ? 'off' : 'on' });

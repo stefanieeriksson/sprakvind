@@ -103,6 +103,7 @@ function buildLang(p) {
       if (w.f1) c.yo = w.f1;
       if (w.r) c.r = w.r;
       if (Array.isArray(w.alt)) c.alt = w.alt;
+      if (w.more && typeof w.more === 'object') c.more = w.more; // definition, synonyms… (games/casino-sense.js)
       if (Array.isArray(w.wo)) c.wo = w.wo; // hand-picked wrong options (HP; the gull uses them)
       if (c.t === 'n') {
         c.g = w.g || '';
