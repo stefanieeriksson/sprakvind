@@ -955,10 +955,7 @@ def main():
     if a.update_ids and not a.only:
         a.only = 'ids'  # record the card ids, play nothing
     if not a.only and not a.stefanie_said_ok and os.environ.get('GITHUB_ACTIONS') != 'true':
-        sys.exit('STOP: this is a larger test, and running it without asking is rogue (CLAUDE.md). Nothing was run.\n'
-                 'Test only what you changed: node tools/check.js, plus --only trains | market | delivery | preview | first if one fits.\n'
-                 'No suite for that part? Then check.js is enough: GitHub runs the full test by itself after the push.\n'
-                 'Really need more? Ask Stefanie in the chat, say what and why, and wait. After her OK: --stefanie-said-ok.')
+        sys.exit('STOP: test only what is necessary. Bigger tests need OK from Stefanie first (--stefanie-said-ok).')
     t0 = time.time()
     fails = []
 
