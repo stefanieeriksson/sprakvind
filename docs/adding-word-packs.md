@@ -100,7 +100,7 @@ in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
 | `t` | no | This word's type when it differs from the pack's `t`. |
 | `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
 | `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words". The game doesn't use them yet. |
-| `more` | no | Definition, synonyms, opposites and more, all in the language itself. See "The `more` field". The game doesn't use it yet. |
+| `more` | no | Definition, synonyms, opposites and more, all in the language itself. See "The `more` field". The Casino uses it in Test mode (js/games/casino-sense.js). |
 | `sell`, `col`, `plOnly`, `r` | no | Used by the Market and by pronouns. Leave them out in new packs unless you copy a pattern from an existing pack on purpose. |
 
 Copy the conventions of the existing packs in the same language: articles, capitals, kana, accents and the style of
@@ -135,7 +135,8 @@ In Swedish on every word in `feel`, `adj`, `verb2` and `adv2` (Dec 2026). Everyt
 | `clue` | A hint at the word without naming it. |
 
 `syn`, `near`, `opp`, `look` and `close` are lists with the nearest first; leave a key out when there is nothing good.
-A word is in only one of them. When it goes with one meaning only, write `["tung", "om vikt"]`.
+A word is in only one of them. The game makes its wrong answers from these lists, so a clue or a definition must not
+fit a word in `opp`, `look` or `gap`, and a word that could stand in for this one belongs in `syn` or `near`. When it goes with one meaning only, write `["tung", "om vikt"]`.
 
 ## 4. Adding words to an existing pack
 

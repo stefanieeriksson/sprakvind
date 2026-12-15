@@ -32,6 +32,7 @@ addEventListener('error', e => {
     'games/study-hall.js',
     'core/economy.js',
     'games/casino.js',
+    'games/casino-sense.js',
     'games/first-round.js',
     'games/run.js',
     'games/market-orders.js',

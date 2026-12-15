@@ -66,6 +66,9 @@ js/
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
+    casino-sense.js     The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition,
+                        clue, mix, from a word's `more` field. One row on the start screen (S.hide.bet.kind, s.wk); a
+                        language gets it with a line in WKASK. Chips count, word progress doesn't; no replay list.
     first-round.js      The first round (Test mode, docs/first-round.md): 7 questions on the Casino's table (betGo hands over
                         when the set has `first`), which question comes next, the category (FR_CATS), the score card.
                         Started from the welcome screen; questions in languages/<code>/first-round.json, fetched then.

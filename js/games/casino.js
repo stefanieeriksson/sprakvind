@@ -46,7 +46,7 @@ SUI.bet = (cfg, D) => {
   return {
     html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
- <h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
+ ${wkRow()}<h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
  ${hideCtl('bet')}<div class="gofoot tfoot"><span class="gico cgico" aria-hidden="true">${chipStackSvg()}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
     upd: cfg => {
       $('#sgo').textContent = cfg.n ? `Deal ${cfg.n} questions` : 'Deal a surprise round';
@@ -57,9 +57,16 @@ SUI.bet = (cfg, D) => {
         : `7 to 20 questions, ${minsOf(7, 20)} to ${minsOf(20, 31)} minutes`;
       let t = '';
       if (cfg.t === '*') t = 'A random family, spun on the reels when the round starts.';
-      else if (repeats(cfg)) t = 'Some words come back to fill the round.';
+      else if (wkOf(cfg.t) !== 'orig' ? n > wkCards(cfg.t, wkOf(cfg.t)).length : repeats(cfg))
+        t = 'Some words come back to fill the round.';
       if (!n) t += (t ? ' <!---->' : '') + 'The reels decide the length.';
       $('#sinfo').innerHTML = t;
+      wkSync(cfg);
+    },
+    // the kind of question changes what the start bar says
+    bind: () => {
+      const row = $('.wkseg');
+      if (row) row.addEventListener('click', () => pickCfg && pickCfg.ui.upd(pickCfg.cfg));
     }
   };
 };
@@ -258,7 +265,7 @@ function betNext() {
     return;
   }
   const base = s.q[s.i],
-    c = ask(base, s.dirs && s.dirs[s.i]);
+    c = s.wk ? wkAsk(s, base) : ask(base, s.dirs && s.dirs[s.i]);
   look('table');
   hotLook(s);
   const fc = forCharity(),
@@ -271,7 +278,7 @@ function betNext() {
     canDbl = s.hot && !flw && lim() >= 2;
   st.innerHTML =
     casHead(s) +
-    head(c) +
+    (s.wk ? wkHead(c) : head(c)) +
     (s.hot
       ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
@@ -280,7 +287,7 @@ function betNext() {
     mult = 1;
   options(
     c,
-    ok => {
+    (ok, t) => {
       if (s.replay) {
         s.rr.push({ c: base, ok });
         beep(ok);
@@ -310,7 +317,7 @@ function betNext() {
       s.cg += pay.cg || 0;
       s.pg += pay.pend || 0;
       s.blog.push({ c, bet, mult, ok, win });
-      record(c, ok);
+      if (!s.wk) record(c, ok);
       scored(s, ok);
       if (ok) {
         s.streak++;
@@ -330,12 +337,12 @@ function betNext() {
         res(
           ok ? 'good' : 'bad',
           payTitle(ok, pay, stake),
-          ok ? exp2(c) : theAns(c),
+          s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
           mult > 1 ? 'Double or nothing' : ''
         ),
-        rlBtn(base) + B('nx', 'Next', 1)
+        (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
       );
-      rlBind(s, base, c.dir);
+      if (!s.wk) rlBind(s, base, c.dir);
       $('#nx').onclick = () => {
         s.i++;
         betNext();
@@ -349,9 +356,14 @@ function betNext() {
   );
   actRow();
   fbSlot(
-    res('bad', 'Not quite · the house takes 6', theAns(c), s.hot ? 'Double or nothing' : ''),
+    res(
+      'bad',
+      'Not quite · the house takes 6',
+      s.wk ? wkBody(c, '') : theAns(c),
+      s.hot ? 'Double or nothing' : ''
+    ),
     '',
-    RLGHOST + B('x', 'Next', 1)
+    (s.wk ? '' : RLGHOST) + B('x', 'Next', 1)
   );
   const chips = st.querySelector('.bchips'),
     dbl = $('#dbl');
@@ -531,8 +543,9 @@ game('bet', {
   words: true,
   sizeMap: { 10: 12 },
   opts: [OPT_WORD],
+  hide: { kind: 'orig' }, // the kind of question (games/casino-sense.js)
   optsNote: NOTE_WORD,
-  keys: () => (frOn() ? frKeys() : BETKEYS),
+  keys: () => (frOn() ? frKeys() : wkOn() ? WKKEYS : BETKEYS),
   leave: 'Leave the table?',
   leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),
   state: () => bs,

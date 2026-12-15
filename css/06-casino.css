@@ -1729,3 +1729,37 @@ dialog#chpick .chnr {
     border-top: 2px solid var(--ab);
   }
 }
+/* the other kinds of question (Test mode, games/casino-sense.js) */
+.wkseg {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+}
+.wkseg button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wknote {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.wkq {
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.stage[data-look='table'] .wkask {
+  color: #fff;
+  font-size: 16px;
+}
+.wkq .wkof {
+  font-size: 0.8em;
+  font-weight: 500;
+}
+.wkgap {
+  display: inline-block;
+  width: 4.2em;
+  border-bottom: 3px solid currentColor;
+}
