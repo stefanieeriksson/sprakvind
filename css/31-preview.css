@@ -303,6 +303,29 @@ body[data-m='pvw'] .ovw {
   border-color: rgba(255, 255, 255, 0.5);
   color: #fff;
 }
+/* New pictures: old, new and richer side by side, as big as on the shelf */
+.pvp3 {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) repeat(3, 116px);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px 10px 0;
+}
+.pvp3 figure {
+  margin: 0;
+  text-align: center;
+}
+.pvp3 svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+}
+.pvp3 figcaption {
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 700;
+}
 @media (max-width: 760px) {
   .pvpg,
   .pvpg.nonote {
@@ -361,5 +384,17 @@ body[data-m='pvw'] .ovw {
   }
   .pvgo button {
     flex: 1;
+  }
+  .pvp3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding-right: 6px;
+  }
+  .pvp3 .pvn {
+    grid-column: 1 / -1;
+  }
+  .pvp3 svg {
+    width: 64px;
+    height: 64px;
   }
 }

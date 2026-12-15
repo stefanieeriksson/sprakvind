@@ -11,6 +11,9 @@
 // Services: the pharmacy by remedy, the fix-it service by tool, thing and room (a job shows under all three, with one
 // shared mark), the restaurant by dish and change (its phrases; whole orders are built by the game), the booking desk
 // by venue, the ticket office by country.
+// "New pictures" (in the market list): the pictures redrawn after her review of 15 Dec 2026, three versions side by side:
+// the old one, the new one (in the game) and a richer one. The old and the richer ones are in data/preview-art.json
+// (loaded when it is opened; a "fix:" key is a FIX_ART drawing), the new one is the game's own drawing.
 // The file: format "sprakvind-review/1"; what to do with it: docs/gemini-tasks.md, "Preview feedback".
 
 const PVKEY = 'sprakvind-preview';
@@ -327,6 +330,49 @@ function pvTemplates(L, p, sh) {
   return out;
 }
 
+// ---------- New pictures: {old: {key: svg}, rich: {key: svg}}, loaded once ----------
+const PVPICS = '*pics';
+let pvArt = null;
+async function pvArtLoad() {
+  const r = await fetch(new URL('data/preview-art.json', document.baseURI));
+  if (!r.ok) throw new Error('preview-art ' + r.status);
+  pvArt = await r.json();
+}
+// one row per redrawn picture, with its word in the language looked at (or the drawing's own name)
+function pvPicRows(L) {
+  const rows = pvShops(packOf(L)).flatMap(s => pvData(L, s.id).groups.flatMap(g => g.rows));
+  return Object.keys(pvArt.old).map(k => {
+    const fix = k.startsWith('fix:'),
+      n = fix ? k.slice(4) : k,
+      at = (fix ? 'FIX_ART' : 'GOODS_ART') + ' (',
+      r = rows.find(x => x.rec.picture.drawing === n && x.rec.picture.in.startsWith(at));
+    return {
+      w: r ? r.w : '',
+      en: r ? r.en : n,
+      key: `pic|${k}`,
+      pics: [
+        ['Old', pvArt.old[k]],
+        ['New, in the game', (fix ? FIX_ART : GOODS_ART)[n]],
+        ['Richer', pvArt.rich[k]]
+      ],
+      rec: {
+        kind: 'picture',
+        language: L,
+        market: r ? r.rec.market : '',
+        word: r ? r.w : '',
+        translation: r ? r.en : '',
+        drawing: n,
+        file: fix ? 'js/games/market-fix-art.js' : 'js/games/market-art*.js',
+        at: `${fix ? 'FIX_ART' : 'GOODS_ART'}['${n}']; the old and the richer one: data/preview-art.json`
+      }
+    };
+  });
+}
+const pvPicRow = (r, L, TL) =>
+  `<section class="pvw pvpic"><div class="pvr"><div class="pvp3"><span class="pvn">${r.w ? `<b lang="${L}">${esc(r.w)}</b>` : ''}<small lang="${TL}">${esc(r.en)}</small></span>${r.pics
+    .map(([n, a]) => `<figure>${pvSvg(a)}<figcaption>${n}</figcaption></figure>`)
+    .join('')}</div>${pvChecks(r, r.w || r.en)}</div></section>`;
+
 // ---------- the page ----------
 const pvMark = k => PV.m[k] || {};
 const pvOn = k => !!(pvMark(k).c || pvMark(k).r);
@@ -374,7 +420,17 @@ function pvDraw() {
     });
     return;
   }
-  const D = pvData(L, PV.shop),
+  const pics = PV.shop === PVPICS;
+  if (pics && !pvArt) {
+    stageEl.innerHTML = '<p class="pvwait" role="status">Loading the pictures…</p>';
+    pvArtLoad().then(pvDraw, () => {
+      toast('The pictures could not be loaded');
+      PV.shop = 'cafe';
+      pvDraw();
+    });
+    return;
+  }
+  const D = pics ? { p: packOf(L), sh: { id: PVPICS }, groups: [], tpls: [] } : pvData(L, PV.shop),
     TL = D.p.meta.base === 'sv' ? 'sv' : 'en',
     tog = (k, n, cls) =>
       `<button type="button" class="pvtg ${cls || k}" data-tg="${k}" aria-pressed="${!!PV[k]}">${n}</button>`;
@@ -407,10 +463,18 @@ function pvDraw() {
         s =>
           `<button type="button" class="pvm" data-shop="${esc(s.id)}" aria-pressed="${s.id === D.sh.id}" lang="${TL}">${esc(s.en || s.name)}</button>`
       )
-      .join('')}</div>` +
+      .join(
+        ''
+      )}<button type="button" class="pvm" data-shop="${PVPICS}" aria-pressed="${pics}">New pictures</button></div>` +
     `<div class="pvtgs" role="group" aria-label="Show">${PVLV.map(([k, n]) => tog(k, n)).join('')}${tog('tpl', 'Templates')}${tog('notes', 'Note column')}</div>` +
     `<div class="pvcols"><span></span><span class="pvcnote">Note</span><span>Change</span><span>Redo</span></div>` +
-    `<div class="pvlist">${PV.tpl ? tplRow : ''}${D.groups
+    `<div class="pvlist">${
+      pics
+        ? pvPicRows(L)
+            .map(r => pvPicRow(r, L, TL))
+            .join('')
+        : ''
+    }${PV.tpl ? tplRow : ''}${D.groups
       .map(g => (g.title ? `<h4>${g.title}</h4>` : '') + g.rows.map(r => pvRow(r, L, TL, oid(g, r))).join(''))
       .join('')}</div>` +
     `<div class="gofoot pvgo"><div class="pinfo"><b id="pvsum"></b><span id="pvsub"></span></div><button type="button" id="pvclr">Clear marks</button><button type="button" class="pri" id="pvexp">Export</button></div></div>`;
@@ -435,11 +499,12 @@ function pvSync() {
   stageEl.querySelectorAll('.pvw').forEach(s => {
     const n = (pvKeys.get(s.dataset.o) || []).filter(pvOn).length,
       b = s.querySelector('.pvmk');
+    if (!b) return; // New pictures: nothing folded
     b.hidden = !n;
     b.textContent = n ? n + ' marked' : '';
   });
   const on = Object.values(PV.m).filter(m => m.c || m.r),
-    words = on.filter(m => m.rec.kind === 'word').length,
+    words = on.filter(m => ['word', 'picture'].includes(m.rec.kind)).length,
     ls = [...new Set(on.map(m => m.rec.language))];
   $('#pvsum').textContent = on.length
     ? `${pl(words, 'word')} and ${pl(on.length - words, 'sentence')} marked`
@@ -507,7 +572,8 @@ function pvClick(e) {
     PV.shop = b.dataset.shop;
     const bar = b.parentNode.scrollLeft;
     again(`[data-shop="${PV.shop}"]`);
-    stageEl.querySelector('.pvms').scrollLeft = bar;
+    const ms = stageEl.querySelector('.pvms'); // not there while the pictures load
+    if (ms) ms.scrollLeft = bar;
   } else if (b.dataset.tg) {
     PV[b.dataset.tg] = !PV[b.dataset.tg];
     again(`[data-tg="${b.dataset.tg}"]`);

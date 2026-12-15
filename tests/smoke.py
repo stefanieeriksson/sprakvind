@@ -427,6 +427,11 @@ def preview_suite(r, pg):
       for(const o of (s.orders||[]).concat(s.more||[]))for(const t of [o.t,o.hard&&o.hard.t])if(t&&!have.has(t))bad.push(L+' '+s.id+': '+t);
       if(!rs.length)bad.push(L+' '+s.id+': empty');for(const x of rs)if(!x.pic)bad.push(L+' '+s.id+': no picture: '+x.w)}}return bad.slice(0,5)})()""")
     r.check(bad == [], f'preview: missing {bad}')
+    # New pictures: every redrawn picture has its three versions, and the game draws the new one
+    pg.click('[data-shop="*pics"]'); pg.wait_for_selector('.pvpic')
+    n = r.ev("[pvPicRows('es').length,document.querySelectorAll('.pvpic figure svg').length,pvPicRows('es').filter(x=>x.pics.some(p=>!p[1])||new Set(x.pics.map(p=>p[1])).size<3).length]")
+    r.check(n[0] > 0 and n[1] == 3 * n[0] and n[2] == 0, f'preview: new pictures {n}')
+    pg.click('[data-shop="cafe"]')
     # the same things as on the game's own shelves
     diff = r.ev("SHOPS.filter(s=>goodsShop(s)||s.id==='farmacia').filter(s=>shopItems(s.id).map(c=>c.es).sort().join()!==pvData('es',s.id).groups[0].rows.map(x=>x.w).sort().join()).map(s=>s.id)")
     r.check(diff == [], f'preview: not the same items as the shelf in {diff}')

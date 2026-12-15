@@ -241,7 +241,8 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
 
 **Input:** that file. Each entry in `items`:
 - `kind`: `sentence` (an order, or a dish's or a change's phrase), `word` (its picture, the word and its translation) or
-  `template` (a sentence the game builds itself, with blanks like `{x}`).
+  `template` (a sentence the game builds itself, with blanks like `{x}`), or `picture` (from "New pictures": a redrawn
+  picture's old, new and richer versions; the note says which one she means).
 - `change: true`: keep it, but fix it. `redo: true`: replace it with a new one. Both: redo.
 - `note`: what she wants. Without a note, find what is wrong (language, translation, level, or a sentence that doesn't
   match `serve`, what the game expects) and say in the PR what you found. If nothing is wrong, say so; don't change it.

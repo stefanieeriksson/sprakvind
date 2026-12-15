@@ -2120,5 +2120,11 @@ window.SV_STRINGS = {
   'Mostly the fun, twisty ones': 'Mest de roliga och kluriga',
   'Small words to train': 'Små ord att träna på',
   'None: every answer was right.': 'Inga: alla svar var rätt.',
-  'Play as a new player': 'Spela som ny spelare'
+  'Play as a new player': 'Spela som ny spelare',
+  'New pictures': 'Nya bilder',
+  Old: 'Gammal',
+  'New, in the game': 'Ny, i spelet',
+  Richer: 'Mer detaljerad',
+  'Loading the pictures…': 'Laddar bilderna …',
+  'The pictures could not be loaded': 'Bilderna kunde inte laddas'
 };

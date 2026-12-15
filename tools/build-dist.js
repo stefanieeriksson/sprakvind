@@ -107,6 +107,8 @@ fs.writeFileSync(
 fs.mkdirSync(path.join(out, 'data', 'letterdrop'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'data', 'letterdrop')))
   fs.copyFileSync(path.join(root, 'data', 'letterdrop', f), path.join(out, 'data', 'letterdrop', f));
+// Preview's other versions of the pictures (games/preview.js, "New pictures")
+fs.copyFileSync(path.join(root, 'data', 'preview-art.json'), path.join(out, 'data', 'preview-art.json'));
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 for (const f of fs.readdirSync(path.join(root, ICONS)))
   fs.copyFileSync(path.join(root, ICONS, f), path.join(out, 'icons', f));

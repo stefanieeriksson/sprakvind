@@ -111,6 +111,7 @@ js/
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
+                        "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
