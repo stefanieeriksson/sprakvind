@@ -18,7 +18,7 @@ when `main` has something new, Claude says it's ready and Stefanie deploys it.
 ## Day to day (Stefanie + her Claude chat)
 
 1. Ask for a change in the chat.
-2. Claude edits, and tests only what is necessary.
+2. Claude edits, and tests only what is necessary. A PR with a green check is merged without testing it again.
 3. Claude commits straight to `main`, with a plain-English message and
    `[skip netlify]`, e.g. `Pet items priced 45–260 [skip netlify]`, and says it's ready to deploy.
 

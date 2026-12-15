@@ -6,7 +6,11 @@
 - Her OK covers what was agreed and nothing more. Anything extra: ask again.
 - Background coding (agents, forks, subagents, scheduled jobs) without her OK is just as forbidden.
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
-- **Test only what is necessary.** Anything more without her OK is rogue.
+- **Test only what is necessary.** Anything more without her OK is rogue. In practice:
+  - A green check on GitHub is enough. "Merge" means merge: no test runs, no trial merge, no playing it through first.
+  - Never test the same thing twice, and never test what she says is already tested.
+  - After a change: `node tools/check.js`, plus at most one short check of what you changed. Colours, texts and docs: no tests.
+  - It costs her tokens (16 Dec 2026: a session re-tested two green PRs when she had only said "merge").
 - Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
 
 # Notes for Claude working on Språkvind
