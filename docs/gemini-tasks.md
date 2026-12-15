@@ -31,6 +31,9 @@ Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 Do the "Delivery: complete" task in docs/gemini-tasks.md. Language: de.
 ```
 ```
+Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
+```
+```
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
@@ -226,6 +229,10 @@ fun example sentences welcome. Write each language's own sentences and questions
 
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
+
+## Recipe: First round questions
+
+In its own file: `docs/first-round-recipe.md`. Input: a language.
 
 ## Recipe: Preview feedback
 
