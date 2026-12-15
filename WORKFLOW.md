@@ -18,7 +18,7 @@ when `main` has something new, Claude says it's ready and Stefanie deploys it.
 ## Day to day (Stefanie + her Claude chat)
 
 1. Ask for a change in the chat.
-2. Claude edits and tests (`node tools/check.js`, `python3 tests/smoke.py`).
+2. Claude edits, and tests only what the change touches (the rule at the top of CLAUDE.md).
 3. Claude commits straight to `main`, with a plain-English message and
    `[skip netlify]`, e.g. `Pet items priced 45–260 [skip netlify]`, and says it's ready to deploy.
 
@@ -43,7 +43,8 @@ goes on a branch.*
 ## What every change must keep true
 
 - `node tools/check.js` prints `ok` for every language.
-- `python3 tests/smoke.py` passes (every game, every language, card ids unchanged).
+- The full smoke test passes (every game, every language, card ids unchanged). GitHub runs it on every PR and every push to
+  `main`; Claude doesn't run it without Stefanie's OK.
 - **Never reorder or delete existing words in a language.** Saved progress is
   keyed by each word's position in its group. Add new words at the *end* of a
   group, then run `python3 tests/smoke.py --update-ids`. (Fixing a typo or

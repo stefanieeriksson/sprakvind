@@ -8,8 +8,9 @@
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
 - **Over-testing is rogue too** (her rule, 15 Dec 2026). Test only what the change touches: `node tools/check.js` plus the one
   suite for that part (a Market change: `python3 tests/smoke.py --only market`). Anything larger (the full smoke test,
-  `--quick`, suites for other parts) needs her OK first: say what you want to run and why, then wait. This wins over the
-  testing rules further down, rule 2 included.
+  `--quick`, suites for other parts) needs her OK first: say what you want to run and why, then wait. The one
+  exception is `--update-ids` after adding words: it records the card ids. GitHub runs the full smoke test by itself on
+  every PR and every push to `main`.
 - Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
 
 # Notes for Claude working on Språkvind
@@ -68,9 +69,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
    `js/core/` or `js/ui/`, styles in the matching `css/` file. Start every new
    file with a one-line `// path: what it holds` comment and add it to
    ARCHITECTURE.md. A new script goes in `SCRIPTS` in `js/boot.js`.
-2. Before anything goes to `main`: `node tools/check.js` and `python3 tests/smoke.py`
-   must both pass (and the GitHub check on a PR) (the smoke test also runs `tests/load_order.js`; install
-   acorn with `npm install --no-save acorn` so it isn't skipped).
+2. Before anything goes to `main`: `node tools/check.js` and the one suite for the part you changed must pass (see the top
+   of this file). A change to docs only needs no tests. `tests/load_order.js` needs acorn (`npm install --no-save acorn`).
 3. Saved progress uses card ids built from group id + word index (groups whose
    id ends in a digit get an `_`). Never reorder or remove existing words;
    append new ones at the end of their group, then run
@@ -95,12 +95,11 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 
 ## How the owner likes to work
 
-- **Test only what a change touches** (Dec 2026, her rule): a change to one shop doesn't need every activity in every
-  language. Check the changed thing (a quick script or the relevant smoke suite); we're in build-and-test mode and catch
-  the rest as we go. `node tools/check.js` always.
+- **Test only what a change touches**: the rule is at the top of this file. We're in build-and-test mode and catch the rest
+  as we go.
 - **Ask before any background job.** Never start a background agent, fork or subagent without asking her first and
-  getting a yes. Once she has said OK, do small changes yourself, straight to `main`, with only `node tools/check.js` and
-  `python3 tests/smoke.py --quick`. Only real features get a `try/` branch and PR. Don't over-test (colours: no tests).
+  getting a yes. Once she has said OK, do small changes yourself, straight to `main`. Only real features get a `try/`
+  branch and PR. Colours: no tests.
   She watches her weekly token use closely: keep work and replies lean.
 - She checks changes herself on the web copy after she deploys. Keep replies short and plain;
   no recaps of steps.
@@ -123,8 +122,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
   changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
 - Small visual tweaks: once she has said OK, do them directly (no background job), run
-  `python3 tests/smoke.py --quick` plus `node tools/check.js`, commit. Use the
-  full suite for real features. Batch related tweaks into one push.
+  `node tools/check.js`, commit. Batch related tweaks into one push.
 - Games describe themselves once (Dec 2026): `game(id, {...})` at the end of their own file, read by everything else
   (core/games.js lists the fields). Don't add per-game lists elsewhere.
 - Simple changes: once she has said OK, commit straight to `main`, no `try/` branch or PR. Bigger

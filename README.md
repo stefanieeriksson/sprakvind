@@ -75,7 +75,7 @@ progress is then kept in the browser only.
 ```
 node tools/check.js              # language files are valid (1 s)
 python3 tests/smoke.py --quick   # Spanish, every game once (~20 s)
-python3 tests/smoke.py           # every game, every language (~100 s)
+python3 tests/smoke.py           # every game, every language (~100 s); GitHub runs this on every PR and push to main
 ```
 
 The smoke test needs Python Playwright with Chromium (`pip install playwright`,

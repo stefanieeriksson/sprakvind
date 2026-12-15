@@ -170,7 +170,7 @@ tools/
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
-  smoke.py              Plays every game in every language in a headless browser. Run before merging to main.
+  smoke.py              Plays every game in every language in a headless browser. GitHub runs it; locally, only the suite you need (--only).
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
   first_round.js        The first round's category and next-question rules, in Node (run by smoke.py).
@@ -234,7 +234,7 @@ build only changes how the web copy is served:
   never a stale mix. A file of an old version that's gone is a real 404 (a player who keeps an old page open past
   a deploy sees "could not be loaded… reload the page" when picking another language).
 - boot.js finds the folder from its own address (`BASE`), so nothing else needs to know the version.
-- CI builds dist/ and runs `python3 tests/smoke.py --quick --dir dist` on it. Try it locally the same way.
+- CI builds dist/ and runs `python3 tests/smoke.py --quick --dir dist` on it.
 
 ## How data flows
 
@@ -272,12 +272,11 @@ languages/es/ ──► buildLang() ─► cards C (id, word, translation, group
 `languages/<code>/packs/<id>.json` (copy docs/pack-template.json or a pack of the same language), its id added to
 `"packs"` in `languages/<code>/language.json`; new words only at the END of a pack. Then
 `node tools/check.js`, `python3 tests/smoke.py --update-ids` (it refuses if any existing id is gone; new ids are
-appended to the snapshot), then the full smoke test. No code changes. Memory hooks (`hk`) are optional.
+appended to the snapshot). No code changes. Memory hooks (`hk`) are optional.
 
 **Add a language.** Copy a language folder to `languages/<code>/` and translate it (language.json and every pack).
 Add the code to `languages/index.json`. Run `node tools/check.js`, then
-`python3 tests/smoke.py` (it plays every language in index.json and records the new
-language's card ids on its first run).
+`python3 tests/smoke.py --update-ids` (it records the new language's card ids).
 
 **Add a shop or a service.** Add an entry to `shops` in each language file, following
 `docs/shops-schema.md`. Shops with shelves run in games/market.js; forms (booking desk,
