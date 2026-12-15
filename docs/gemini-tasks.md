@@ -30,6 +30,9 @@ Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 ```
 Do the "Delivery: complete" task in docs/gemini-tasks.md. Language: de.
 ```
+```
+Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
+```
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
@@ -223,3 +226,27 @@ fun example sentences welcome. Write each language's own sentences and questions
 
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
+
+## Recipe: Preview feedback
+
+**Why:** Stefanie checks the Market's words, pictures and sentences in the game (Preview, in Test mode), marks what is
+wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-review/1`). This recipe is for Claude too.
+
+**Input:** that file. Each entry in `items`:
+- `kind`: `sentence` (an order, or a dish's or a change's phrase), `word` (its picture, the word and its translation) or
+  `template` (a sentence the game builds itself, with blanks like `{x}`).
+- `change: true`: keep it, but fix it. `redo: true`: replace it with a new one. Both: redo.
+- `note`: what she wants. Without a note, find what is wrong (language, translation, level, or a sentence that doesn't
+  match `serve`, what the game expects) and say in the PR what you found. If nothing is wrong, say so; don't change it.
+- `file` and `at`: where it is. Find it by its text: `at` is only its place when the file was made.
+
+**Do:**
+- A sentence: change its text and translation together, keep its level (`lv`) and keep `items` / `f` / `room` / `thing`
+  true to the text (docs/shops-schema.md). A redone order is a new one for the same thing, by the Market orders recipe.
+- A word: fix the spelling, article or translation in place. Never reorder, remove or swap a word for another one
+  (saved progress is keyed by its position); if she wants another word, ask.
+- **Gemini:** only entries whose `file` is under `languages/`. Pictures and templates (files under `js/`) are app work:
+  list them, with her notes, under "Needs app work".
+- Do a separate review pass, then run `node tools/check.js`.
+
+**PR:** branch `lang/<code>-review-<date>`. In the description: every entry, with the old and the new text.

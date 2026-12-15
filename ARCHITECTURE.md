@@ -53,7 +53,7 @@ js/
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
     japanese.js         Kana <-> romaji, romaji under Japanese text, romaji typing.
     economy.js          Chips: Casino payouts, the daily cap (CAP), playing for charity.
-    audio.js            Speech: the browser's voice, else Claude's voice; beeps.
+    audio.js            Speech: the browser's voice, else Claude's voice; beeps (the sound engine sleeps 5 s after a sound: battery).
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
     sync.js             Sync across devices with a code, no login (Settings → Sync across devices; rules in its
                         header). The server is the sprakvind-sync repo (Cloud Run + Firestore), set as "syncUrl" in
@@ -104,6 +104,9 @@ js/
                         word's "q" question, its sentence the answer).
     trains-tricky.js    Trains' How tricky? (Easy/Medium/Hard/Expert): extra word carriages (stray words TR_STRAY, wrong
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
+    preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
+                        any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
+                        as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
     garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
@@ -135,13 +138,14 @@ js/
                         the last activity S.lm is kept by noteMode/lastMode in header.js.
     focus.js            Focus mode (always on): during a round, class "focus" on <html> hides the side pane
                         and the header's tabs and metrics; the logo then asks to leave (focusLeave) and goes back to the set-up screen.
+    idle.js             Battery: pauses endless animations after 40 s untouched, starts them again at any touch.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
     start.js            Start: load progress, apply the language, first paint, then the account's state.
 css/                    25 files, loaded in this order (the order matters: later rules win).
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
-  15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  18-header-black  19-keyboard
+  15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.

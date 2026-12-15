@@ -7,6 +7,7 @@ Run it before every publish:
     python3 tests/smoke.py --update-ids   # after ADDING words: re-snapshot card ids
     python3 tests/smoke.py --only trains  # the checks, then just the Trains suite
     python3 tests/smoke.py --only delivery  # the checks, then just Delivery (Test mode)
+    python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
@@ -343,7 +344,38 @@ def testmode_suite(r, pg):
     pg.wait_for_timeout(1500)
     r.check(r.ev("ld && ld.i>=8 && ld.score>=8 && LDW.set.size>1000"), f'letter drop: letters did not drop or score, got {r.ev("ld&&[ld.i,ld.score]")}')
     delivery_suite(r, pg)
+    preview_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
+
+
+def preview_suite(r, pg):
+    """Preview (Test mode; games/preview.js): every order and shelf item shows, marks last, the export has only the marked."""
+    r.ev("setLang('es')"); pg.wait_for_timeout(300)
+    r.ev("inProg=null;S.petTest=true;sessionStorage.removeItem(PVKEY);tabs()")
+    r.tab('pvw')
+    # every language, every market: all the file's orders are listed, every word has a picture
+    bad = r.ev("""(async()=>{const bad=[];for(const L of pvLangs()){await ensureLang(L);for(const s of pvShops(packOf(L))){
+      const rs=pvData(L,s.id).groups.flatMap(g=>g.rows),have=new Set(rs.flatMap(x=>x.ents.map(e=>e.t)));
+      for(const o of (s.orders||[]).concat(s.more||[]))for(const t of [o.t,o.hard&&o.hard.t])if(t&&!have.has(t))bad.push(L+' '+s.id+': '+t);
+      if(!rs.length)bad.push(L+' '+s.id+': empty');for(const x of rs)if(!x.pic)bad.push(L+' '+s.id+': no picture: '+x.w)}}return bad.slice(0,5)})()""")
+    r.check(bad == [], f'preview: missing {bad}')
+    # the same things as on the game's own shelves
+    diff = r.ev("SHOPS.filter(s=>goodsShop(s)||s.id==='farmacia').filter(s=>shopItems(s.id).map(c=>c.es).sort().join()!==pvData('es',s.id).groups[0].rows.map(x=>x.w).sort().join()).map(s=>s.id)")
+    r.check(diff == [], f'preview: not the same items as the shelf in {diff}')
+    # mark a word (Redo) and, by its note, a sentence; filter it out, look at another language: both are exported
+    row = pg.locator('.pvw:not(.pvtpl)').nth(0)
+    row.locator('.pvb').click()
+    row.locator('.pvr .pvck').nth(1).click()
+    row.locator('.pvs .pvnote').nth(0).fill('too stiff')
+    pg.click('[data-tg="basic"]'); pg.click('[data-tg="notes"]')
+    pg.select_option('#pvlang', 'de'); pg.wait_for_timeout(300)
+    r.check(r.ev("S.lang") == 'es', 'preview: picking a language there changed the language being played')
+    r.ev("window.__dl=dlFile;dlFile=(n,t)=>{window.__out=[n,t]}")
+    pg.click('#pvexp')
+    out = json.loads(r.ev("(dlFile=window.__dl,window.__out[1])"))
+    got = [(i['kind'], i['change'], i['redo'], i.get('note')) for i in out['items']]
+    r.check(out['format'] == 'sprakvind-review/1' and got == [('sentence', True, False, 'too stiff'), ('word', False, True, None)], f'preview: the export is wrong: {got}')
+    r.ev("sessionStorage.removeItem(PVKEY);PV.m={};PV.basic=PV.notes=true;PV.lang='es'")
 
 
 def delivery_suite(r, pg):
@@ -805,7 +837,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery')
+    ap.add_argument('--only', default='', help='run just one suite after the checks: trains, market, delivery, preview')
     a = ap.parse_args()
     t0 = time.time()
     fails = []
@@ -928,6 +960,8 @@ def main():
                 trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')
             if a.only == 'delivery':
                 delivery_suite(r, pg); print(f'delivery: done ({time.time() - t0:.0f}s)')
+            if a.only == 'preview':
+                preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language
             for code in ([] if a.only else ['es'] if a.quick else LANGS):
                 lang_suite(r, code, a.quick)

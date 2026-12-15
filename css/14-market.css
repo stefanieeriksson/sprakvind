@@ -407,8 +407,8 @@
 .mkbar i {
   display: block;
   height: 100%;
+  /* no transition: the steps (5 a second) are too small to see, and a transition redraws 60 times a second */
   background: var(--p-mk-pat1, #2f9a46);
-  transition: width 0.2s linear;
 }
 .mkbar.mid i {
   background: var(--p-mk-pat2, #f0a12b);

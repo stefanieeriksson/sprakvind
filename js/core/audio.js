@@ -116,7 +116,16 @@ async function say(t) {
 }
 
 // ---------- sound, toast, reset ----------
-let ac = null;
+let ac = null,
+  acT = 0;
+// a running context keeps the device's sound hardware awake (battery), so it sleeps 5 s after the last sound;
+// the longest clink (casino.js) is over well before that, and audioCtx() wakes it
+const acSleep = () => {
+  clearTimeout(acT);
+  acT = setTimeout(() => {
+    if (ac && ac.state === 'running') ac.suspend().catch(() => {});
+  }, 5000);
+};
 // the shared Web Audio context for beeps and chip clinks. iPad/iPhone start it suspended and mute it with the
 // silent switch, so it is unlocked on the first tap/key (audioUnlock) and asks for the "playback" audio session.
 function audioCtx() {
@@ -130,6 +139,7 @@ function audioCtx() {
     ac = new AC();
   }
   if (ac.state === 'suspended' || ac.state === 'interrupted') ac.resume().catch(() => {});
+  acSleep();
   return ac;
 }
 // first user gesture: start the context and play one silent sample; older iOS also needs a silent <audio>
@@ -154,8 +164,14 @@ function audioUnlock() {
       if (p && p.catch) p.catch(() => {});
     }
   } catch (e) {}
-  if (a.state === 'running')
+  // unlocked once it has run: then stop listening, so later taps don't wake it
+  const off = () => {
+    if (a.state !== 'running') return;
+    a.onstatechange = null;
     for (const t of ['touchend', 'pointerup', 'keydown']) document.removeEventListener(t, audioUnlock, true);
+  };
+  a.onstatechange = off;
+  off();
 }
 for (const t of ['touchend', 'pointerup', 'keydown']) document.addEventListener(t, audioUnlock, true);
 function beep(ok) {

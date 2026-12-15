@@ -146,6 +146,12 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js) and Delivery (games/delivery*.js;
   plan, decisions and backlog in docs/delivery.md; each language's material in its language file, "delivery").
   Smoke: testmode_suite.
+- Preview (Test mode, games/preview.js; her design, 15 Dec 2026): her tool for checking the Market's words, pictures and
+  sentences. She marks Change / Redo (with notes) and exports a JSON file (`sprakvind-review/1`). When she hands one over:
+  docs/gemini-tasks.md, "Preview feedback". It doesn't need to work well on phones (her call). A new kind of shop or
+  service, or new generated sentences, must be added to its `pvData` / `pvTemplates`.
+- Battery (15 Dec 2026): endless decorations pause after 40 s untouched (ui/idle.js, her choice), the sound engine sleeps
+  after 5 s, game timers stop when no round runs. Don't put a CSS transition on something a timer moves all the time.
 - No boosts any more (removed Dec 2026, in its own commit on the try/focus-mode-kiosk PR, so it can be
   reverted): chips buy pet items and room colours. Every Run counts for the best, whatever packs.
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.

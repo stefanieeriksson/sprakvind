@@ -705,6 +705,12 @@ function mkBar() {
 }
 function mkTick() {
   const s = sv;
+  if (inProg !== 'mkt') {
+    // no shift: stop the timer (mktGo starts it again)
+    clearInterval(mkTimer);
+    mkTimer = null;
+    return;
+  }
   if (!s || !s.open) return;
   if (mode !== 'mkt' || parked || document.hidden) {
     s.last = null;

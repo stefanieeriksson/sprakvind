@@ -1,0 +1,365 @@
+/* css/31-preview.css: Preview (games/preview.js, Test mode): the filters, the foldable words, the Change / Redo / Note columns, the export bar */
+/* a full-width list: no Library beside it (like a round in focus mode) */
+body[data-m='pvw'] .main {
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-m='pvw'] .ovw {
+  display: none;
+}
+@media (min-width: 761px) {
+  body[data-m='pvw'] .main {
+    padding-left: max(1.2vw, 12px);
+  }
+}
+.pvpg {
+  --pvcols: minmax(0, 1fr) minmax(160px, 260px) 64px 64px;
+}
+.pvpg.nonote {
+  --pvcols: minmax(0, 1fr) 64px 64px;
+}
+.pvpg.nonote :is(.pvnote, .pvcnote) {
+  display: none;
+}
+.pvh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+#stage .pvh h3 {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 40px);
+}
+.pvlg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.pvlg select {
+  font: inherit;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+/* the markets: one at a time */
+.pvms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pvm,
+.pvtg {
+  background: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.pvm[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+/* what shows: each on or off, in its pill's colour */
+.pvtgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.pvtg {
+  --c: #5b4a7d;
+  border: 2px solid var(--c);
+  border-radius: 999px;
+  color: var(--c);
+}
+.pvtg.notes {
+  --c: #5c5048;
+  margin-left: auto;
+}
+.pvtg[aria-pressed='true'] {
+  background: var(--c);
+  color: #fff;
+}
+.basic {
+  --c: #1f7a3d;
+}
+.chatty {
+  --c: #ad5700;
+}
+.decoy {
+  --c: #b3245a;
+}
+.pvpill {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 20px;
+}
+/* the column names stay in view under the header */
+.pvcols {
+  position: sticky;
+  top: var(--hh, 64px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: var(--pvcols);
+  margin: 0 calc(-1 * var(--sp));
+  padding: 8px calc(var(--sp) + 1px) 6px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pvcols span:nth-last-child(-n + 2) {
+  text-align: center;
+}
+.pvlist h4 {
+  margin: 20px 0 2px;
+  font-size: 17px;
+}
+.pvw {
+  border-bottom: 1px solid var(--line);
+}
+.pvr,
+.pvs {
+  display: grid;
+  grid-template-columns: var(--pvcols);
+  align-items: center;
+}
+#stage .pvb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 6px 12px 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.pvtpl .pvb {
+  grid-column: 1 / -1;
+}
+.pvic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 32px;
+  line-height: 1;
+}
+.pvic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pvic svg.flag {
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.pvn {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.pvn b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.pvn small {
+  color: var(--mute);
+  font-size: 14px;
+}
+.pvcn {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+.pvno {
+  color: var(--mute);
+  font-size: 13px;
+  font-style: normal;
+}
+.pvmk {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.pvmk[hidden] {
+  display: none;
+}
+.pvw .chev {
+  flex: none;
+}
+.pvw.open .chev {
+  transform: rotate(-135deg);
+}
+/* the sentences */
+.pvl {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.pvs {
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+.pvtx {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding-right: 14px;
+}
+.pvtx .pvpill {
+  justify-self: start;
+  margin-top: 2px;
+}
+.pvtx p {
+  margin: 0;
+}
+.pvt {
+  font-weight: 700;
+}
+.pven {
+  color: var(--mute);
+  font-size: 14.5px;
+}
+.pvin {
+  font-size: 13px;
+  color: var(--mute);
+}
+.pvin::before {
+  content: '→ ';
+}
+.pvnone,
+.pvwait {
+  padding: 10px 0;
+  color: var(--mute);
+}
+/* the marks: far right Redo, beside it Change; the whole cell can be tapped */
+.pvck {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 48px;
+  cursor: pointer;
+}
+.pvck input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.pvnote {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+/* the export bar (shape in 05-game-common.css .gofoot) */
+.pvgo {
+  z-index: 4;
+  background: var(--ink);
+  color: #fff;
+}
+.pvgo .pinfo {
+  flex: 1;
+}
+.pvgo :is(b, span) {
+  color: #fff;
+}
+.pvgo button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#pvclr {
+  background: none;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .pvpg,
+  .pvpg.nonote {
+    --pvcols: minmax(0, 1fr) 54px 54px;
+  }
+  .pvcnote {
+    display: none;
+  }
+  /* the markets in one row that scrolls sideways */
+  .pvms {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--sp));
+    padding: 4px var(--sp);
+  }
+  .pvm {
+    flex: none;
+  }
+  .pvtg {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .pvtg.notes {
+    margin-left: 0;
+  }
+  /* the note on its own line under the word or sentence */
+  .pvnote {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 2px 0 10px;
+    font-size: 16px; /* smaller makes iPhones zoom in */
+  }
+  .pvtx {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-right: 8px;
+  }
+  #stage .pvb {
+    gap: 8px;
+    padding-right: 4px;
+  }
+  .pvic {
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+  }
+  .pvn b {
+    font-size: 16px;
+  }
+  .pvcn .pvpill,
+  .pvmk {
+    padding: 1px 7px;
+  }
+  .pvgo .pinfo {
+    flex: 1 1 100%;
+  }
+  .pvgo button {
+    flex: 1;
+  }
+}

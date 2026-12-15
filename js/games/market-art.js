@@ -288,10 +288,15 @@ const GOODS_LANG = {
   ja: { '🍊': 'tangerine', '🥬': 'cabbage', '🫛': 'edamame', '🧽': 'eraser' }
 };
 // a goods item's picture on the shelf and the counter: its drawing, or its emoji
-const goodsPic = c => {
+// (goodsKey: the drawing's name in GOODS_ART for a language, or '')
+const goodsKey = (c, L) => {
   const e = String((c && c.e) || '').replace(/\uFE0F/g, ''),
-    k = c && ((GOODS_PACK[c.o] || {})[e] || (GOODS_LANG[LANG.code] || {})[e] || GOODS_EMO[e]);
-  return k && GOODS_ART[k]
+    k = c && ((GOODS_PACK[c.o] || {})[e] || (GOODS_LANG[L] || {})[e] || GOODS_EMO[e]);
+  return k && GOODS_ART[k] ? k : '';
+};
+const goodsPic = c => {
+  const k = goodsKey(c, LANG.code);
+  return k
     ? `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${GOODS_ART[k]}</svg>`
     : (c && c.e) || '';
 };

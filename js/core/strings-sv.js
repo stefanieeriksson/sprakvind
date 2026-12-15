@@ -2037,5 +2037,41 @@ window.SV_STRINGS = {
   'On iPhone and iPad, Safari deletes saved progress after 7 days of use without a visit. Add Språkvind to your home screen (Share → Add to Home Screen), or create a code to keep it safe.':
     'På iPhone och iPad raderar Safari sparade framsteg efter 7 dagars användning utan besök. Lägg Språkvind på hemskärmen (Dela → Lägg till på hemskärmen), eller skapa en kod så att de är kvar.',
   'Progress reset. Syncing stopped on this device.':
-    'Framstegen är nollställda. Synkningen är avstängd på den här enheten.'
+    'Framstegen är nollställda. Synkningen är avstängd på den här enheten.',
+  // Preview (games/preview.js, Test mode)
+  Preview: 'Förhandsgranska',
+  'Check the Market’s words, pictures and sentences, and mark what to fix':
+    'Granska Marknadens ord, bilder och meningar, och markera det som ska rättas',
+  Basic: 'Enkel',
+  Templates: 'Mallar',
+  'Sentences the game builds itself': 'Meningar som spelet bygger själv',
+  'Note column': 'Kolumn för kommentarer',
+  Note: 'Kommentar',
+  'Note: *': 'Kommentar: *',
+  Change: 'Ändra',
+  'Change: *': 'Ändra: *',
+  Redo: 'Gör om',
+  'Redo: *': 'Gör om: *',
+  Mains: 'Huvudrätter',
+  Sides: 'Tillbehör',
+  Desserts: 'Efterrätter',
+  Drinks: 'Drycker',
+  Changes: 'Ändringar',
+  Tools: 'Verktyg',
+  Things: 'Saker',
+  Rooms: 'Rum',
+  'No sentences': 'Inga meningar',
+  'No sentences here with these filters.': 'Inga meningar här med de här filtren.',
+  '# marked': '# markerade',
+  'Nothing marked yet': 'Inget markerat än',
+  'Tick Change or Redo on a word or a sentence.': 'Kryssa i Ändra eller Gör om på ett ord eller en mening.',
+  '# word and # sentence marked': '# ord och # mening markerade',
+  '# words and # sentence marked': '# ord och # mening markerade',
+  '# word and # sentences marked': '# ord och # meningar markerade',
+  '# words and # sentences marked': '# ord och # meningar markerade',
+  'In *. Filtered-out ones are exported too.': 'På *. Även de som är bortfiltrerade exporteras.',
+  'Clear marks': 'Rensa markeringar',
+  'Clear them all?': 'Rensa alla?',
+  'Loading the language…': 'Laddar språket …',
+  'The language could not be loaded': 'Språket kunde inte laddas'
 };

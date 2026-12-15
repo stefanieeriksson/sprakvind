@@ -366,6 +366,12 @@ function dvBar() {
 }
 function dvTick() {
   const s = dv;
+  if (inProg !== 'dlv') {
+    // no shift: stop the timer (dlvGo starts it again)
+    clearInterval(dvTimer);
+    dvTimer = null;
+    return;
+  }
   if (!s || !s.open || inProg !== 'dlv' || s.phase !== 'pick') return;
   if (mode !== 'dlv' || parked || document.hidden) {
     s.last = null;

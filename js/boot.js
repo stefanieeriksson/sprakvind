@@ -58,6 +58,7 @@ addEventListener('error', e => {
     'games/delivery-taxi.js',
     'games/delivery-bus.js',
     'games/delivery-amb.js',
+    'games/preview.js',
     'ui/art.js',
     'games/garden.js',
     'games/gull-art.js',
@@ -73,6 +74,7 @@ addEventListener('error', e => {
     'ui/settings.js',
     'ui/welcome.js',
     'ui/focus.js',
+    'ui/idle.js',
     'app/start.js',
     'core/keyboard.js',
     'core/analytics.js'
