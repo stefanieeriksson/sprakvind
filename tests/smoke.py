@@ -625,6 +625,31 @@ def levels_suite(r, code):
             r.check(0 < res['extra'] + res['lvd'] < res['n'], f'{tag}: no Chatty/Decoy customers, or only those: {res}')
 
 
+def counter_suite(r, code):
+    """The Market's counter: lit tiles with a number, none after 6, the answer row by row; written orders that vary."""
+    r.ev(f"setLang('{code}')"); r.pg.wait_for_timeout(400)
+    res = r.ev("""(()=>{mktGo({t:'ropa',n:4});const tile=document.querySelector('#stage .mki[data-id]'),seq=[];
+      for(let i=0;i<7;i++){tile.click();seq.push(tile.dataset.n||'-')}const none=sv.tray.length===0&&tile.getAttribute('aria-pressed')==='false';
+      const g=sv.shelf.filter(c=>c.col&&c.col.length>1).slice(0,2),o=sv.shelf.filter(c=>!g.includes(c)),L=(c,q,col)=>({c,q,col,size:null,alts:[]});
+      sv.lines=[L(g[0],2,g[0].col[0]),L(g[1],3,g[1].col[0]),L(o[0],1,null)];
+      sv.tray=[{c:g[0],q:2,col:g[0].col[0],size:null},{c:g[1],q:3,col:g[1].col[1],size:null},{c:o[1],q:1,col:null,size:null}];
+      const ks=mkGrade(sv).map(x=>x.k).join(' ');mkServe(false);
+      const rows=[...document.querySelectorAll('#tray li')].map(x=>x.className.replace('ta ta-','')).join(' ');mktStop();inProg=null;
+      return {seq:seq.join(''),none,ks,rows,right:sv.right}})()""")
+    want = 'ok part extra miss'
+    r.check(res == {'seq': '123456-', 'none': True, 'ks': want, 'rows': want, 'right': 0}, f'{code} market counter: {res}')
+    # written orders: the new text, colours and numbers always belong together, and only change where they may
+    v = r.ev("""(()=>{let n=0,col=0,num=0;const bad=[];for(const sh of SHOPS.filter(goodsShop))for(const o of sh.orders){
+      const lines=(o.items||[]).map(i=>({c:itemOf(i.w),q:+i.q||1,col:i.col||null,size:i.size||null,alts:[]}));if(!lines.every(l=>l.c))continue;
+      for(let k=0;k<4;k++){const x=mkVary({o,lines});n++;if(x.o===o){if(x.lines.some((l,i)=>l.q!==lines[i].q||l.col!==lines[i].col))bad.push(o.t);continue}
+        x.lines.forEach((l,i)=>{const a=lines[i];if(l.col!==a.col)col++;if(l.q!==a.q)num++;
+          if((a.col===null)!==(l.col===null)||(l.col&&!l.c.col.includes(l.col))||(a.q===1)!==(l.q===1)||l.q>6)bad.push(x.o.t);
+          if((l.col!==a.col||l.q!==a.q)&&!varyNPs(varyLang(),l,l.q,l.col).some(p=>varyAt(varyLang(),x.o.t,p)||x.o.t.toLowerCase().includes(p.toLowerCase())))bad.push(x.o.t)})}}
+      const k={...SHOPS.find(goodsShop).orders[0],keep:1},kept=mkVary({o:k,lines:[]}).o===k;return {n,col,num,kept,bad:bad.slice(0,3)}})()""")
+    print(f'  {code} written orders that vary:', v)
+    r.check(v['bad'] == [] and v['kept'] and v['col'] > 0 and (v['num'] > 0) == (code != 'ja'), f'{code} market written orders: {v}')
+
+
 def welcome_suite(r, pg):
     """The welcome screen, the last activity on return, and the garden panel folding away."""
     W = "document.querySelector('#welc')"
@@ -955,6 +980,7 @@ def main():
 
             if a.only == 'market':
                 for code in ('es', 'sv', 'ja'): levels_suite(r, code)
+                for code in LANGS: counter_suite(r, code)
                 for code in ('es', 'fr'): ticket_suite(r, code, code == 'es')
             if a.only == 'trains':
                 trains_suite(r, pg); print(f'trains: done ({time.time() - t0:.0f}s)')

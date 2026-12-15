@@ -397,3 +397,31 @@ function formServe(timeout) {
     mktNext();
   };
 }
+
+// ---------- the two desks in the list of shop types (games/market-types.js): a form instead of a shelf ----------
+const DESK = {
+  items: () => [],
+  next: formNext,
+  serve: formServe,
+  picked: s => Object.values(s.form || {}).some(v => v !== undefined && !(Array.isArray(v) && !v.length))
+};
+shopType('book', {
+  ...DESK,
+  is: sh => sh.kind === 'book',
+  meta: () => 'A booking card: day, time, people',
+  emoji: '📅 🍽️ ✂️ 🩺',
+  intro: () =>
+    'Customers book a table, a haircut or a doctor’s appointment: fill in the day, the time and how many people.'
+});
+shopType('ticket', {
+  ...DESK,
+  is: sh => sh.kind === 'ticket',
+  meta: () => 'Tickets abroad: country, transport, when, how many',
+  emoji: '🎟️ 🌍 🚆 ✈️ ⛴️',
+  intro: () =>
+    'Travellers ask for tickets abroad: pick the country (by its flag), how they travel, one-way or return, when and how many.',
+  options: ['levels', 'ticket'],
+  hasLevel: (sh, lv) => tkLvHas(sh, lv),
+  levels: true,
+  params: () => ['more=' + (trkHide('mkt', 'more') || 'off')]
+});

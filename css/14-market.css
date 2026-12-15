@@ -1323,3 +1323,146 @@
 .rsnote .fxl {
   width: 64px;
 }
+/* goods shelves and the pharmacy: the picture fills its tile, so it grows with the shelf (with a word under it: what is
+   left); the lower tiles of the fix-it service and the restaurant keep their size */
+.mkshelf:not(.fx) .mke {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.mkshelf:not(.fx) .mke .gdsvg {
+  width: min(100%, max(58px, calc(var(--mkrow) - 27px)));
+  height: auto;
+  aspect-ratio: 1;
+}
+.mkshelf:not(.fx) .mki.nolab .mke .gdsvg {
+  width: min(100%, calc(var(--mkrow) - 12px));
+}
+/* what is on the counter is lit on the shelf, with how many */
+.mki {
+  position: relative;
+}
+.mki[data-n]::after {
+  content: attr(data-n);
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--shopc, #c0662a);
+  color: var(--shopt, #ffffff);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: center;
+}
+/* the answer on the counter (mkAnswer): green right, amber partly right, red not asked for, dashed grey missing */
+.ta {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto 24px;
+  gap: 2px 8px;
+  align-items: center;
+  margin-top: 5px;
+  padding: 4px 8px 4px 6px;
+  border: 1.5px solid #a8dcb7;
+  border-radius: 10px;
+  background: #effaf2;
+  color: #11702e;
+}
+.ta .tle,
+.ta .tln {
+  grid-area: auto;
+}
+.ta .tln {
+  line-height: 1.15;
+}
+.ta .tln small {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.ta .tabs,
+.ta .tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ta .tabs {
+  gap: 12px;
+  font-size: 17px;
+}
+.ta .tab b {
+  font-weight: 800;
+}
+.ta .tab.no s {
+  display: inline-flex;
+  position: relative;
+  text-decoration: none;
+  opacity: 0.75;
+}
+.ta .tab.no s::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  border-top: 2px solid #9c2b23;
+  transform: rotate(-20deg);
+}
+.ta .tab.no > b {
+  color: #11702e;
+}
+.tad {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid rgba(0, 0, 0, 0.25);
+}
+.tad.none {
+  background: none;
+  border-style: dashed;
+}
+.tas {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #178a3b;
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+}
+.ta-part {
+  border-color: #ecc46a;
+  background: #fff8e6;
+  color: #7a5200;
+}
+.ta-part .tas {
+  background: #b87900;
+}
+.ta-extra {
+  border-color: #f1b7b1;
+  background: #fff2f0;
+  color: #9c2b23;
+}
+.ta-extra .tas {
+  background: #d64037;
+}
+.ta-miss {
+  border-style: dashed;
+  border-color: #b9c3cb;
+  background: #f5f7f8;
+  color: #46525c;
+}
+.ta-miss .tas {
+  background: #8d9aa4;
+}

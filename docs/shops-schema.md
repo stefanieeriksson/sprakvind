@@ -99,6 +99,10 @@ within one half, so they come up in it. Since Dec 2026: the toys & sports shop.
   want, mostly another shelf item ("I'm allergic to…", "not X, Y", "my husband bought X yesterday"), sometimes a
   different number ("my lunch break is five minutes. Two sandwiches, please."). Players add Chatty and/or Decoy
   customers on the start screen; Basic always comes.
+- **Colours and numbers vary** (15 Dec 2026; games/market-vary.js): each time a written goods order comes up, its colour
+  can be any the item has and a number from 2 to 6 can be another one, in the text and the translation. Write the item
+  the plain way (number, colour and noun together) so the game finds it. It leaves the order alone when the rest names
+  a colour or a number, or says "each", "both", "a pair"…; add `"keep": 1` to an order that must stay exactly as written.
 - 1–3 items per order; ≥ 20 orders per shop, natural A1–A2 phrasing, grammar exact (agreement of colour + size with the
   noun and number, the language's word order). Every order must be checkable from its text alone: if you say
   "a big blue sofa", put `col` and `size`; if the text doesn't say a colour, don't set one.

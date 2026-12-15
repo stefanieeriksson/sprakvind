@@ -19,6 +19,7 @@ remove it.
 
 - Market generated orders (games/market-orders.js): none for ja (it needs counters), so ja shops only have
   hand-written orders, and new shop items are often on the shelf without any order asking for them.
+- Market hand-written orders vary their colours but not their numbers (games/market-vary.js): numbers need counters.
 - Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
 - Trains How tricky?: no wrong forms (Hard, Expert) and no stray-word list (Medium): words carry their particles, so
   the extras are words from other sentences (games/trains-tricky.js).

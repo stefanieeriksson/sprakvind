@@ -150,7 +150,7 @@ const hardFill = (f, x, L, A) => {
   return L === 'fr' ? s.replace(/\bde ([aeiouyhéèêâîôûœ])/gi, 'd’$1') : s;
 };
 // the shops with customer levels, and an order's level
-const lvShop = sh => !!sh && (goodsShop(sh) || sh.id === 'mix' || sh.kind === 'ticket');
+const lvShop = sh => !!typeOf(sh).levels;
 const ordLv = o => (o && (o.lv === 'chatty' || o.lv === 'decoy') ? o.lv : 'basic');
 const hardLv = h => (h && h.lv === 'decoy' ? 'decoy' : 'chatty'); // a ticket's hard version: chatty unless marked
 // this customer's level
