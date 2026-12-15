@@ -6,6 +6,10 @@
 - Her OK covers what was agreed and nothing more. Anything extra: ask again.
 - Background coding (agents, forks, subagents, scheduled jobs) without her OK is just as forbidden.
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
+- **Over-testing is rogue too** (her rule, 15 Dec 2026). Test only what the change touches: `node tools/check.js` plus the one
+  suite for that part (a Market change: `python3 tests/smoke.py --only market`). Anything larger (the full smoke test,
+  `--quick`, suites for other parts) needs her OK first: say what you want to run and why, then wait. This wins over the
+  testing rules further down, rule 2 included.
 - Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
 
 # Notes for Claude working on Språkvind
