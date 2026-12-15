@@ -92,10 +92,6 @@ within one half, so they come up in it. Since Dec 2026: the toys & sports shop.
   accepted (pharmacy: "algo para la tos" → syrup, but throat sweets are fine too).
 - `words[]`: other words in the sentence that should count toward their levels (symptoms, rooms, people…). The items,
   colours, sizes and numbers (q ≥ 2) are recorded automatically; don't repeat them here.
-- **Colours and numbers change by themselves** (15 Dec 2026, goods shops; games/market-vary.js): a written order for
-  "dos manzanas rojas" comes up with any colour the item has and any number from 2 to 6, when the phrase stands there as
-  number + thing + colour. An order that only makes sense as written (a joke about the colour or the number) gets
-  `"keep": 1`. Japanese: colours only.
 - **Level** (`"lv"`, 13 Dec 2026; games/market-harder.js): leave it out for **Basic** (the order and nothing more:
   "Dos plátanos, por favor."; a greeting, "por favor", "quiero" don't count; some Basic orders have 2–3 items, for
   variety). `"chatty"`: small talk, a reason or a little story that can't be mistaken for the order ("Vad kallt det

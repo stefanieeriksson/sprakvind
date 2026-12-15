@@ -34,5 +34,3 @@ remove it.
   "Place words" (`ばしょの ことば`) pack (spatial nouns like `うえ`, `した`, `まえ`, `うしろ`, `となり`, `なか`, `そと`,
   `あいだ` plus relational expressions like `ために`, `について`, `によると`); core particles (`に`, `で`, `へ`, `から`,
   `まで`, `と`) were already in `opron`.
-- Market orders that vary (15 Dec 2026, games/market-vary.js): Japanese varies the colours only; numbers need counters
-  (いっぽん, にほん…), so they stay as written.
