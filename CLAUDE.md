@@ -240,6 +240,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   characters at a station café, plus an optional assessment: the discussion so far is in
   `docs/ideas-words-and-characters.md` (14 Dec 2026); pick it up from its "Next steps".
 
+- New pet content and more pet sentences (pack the bag, look what I found, outings, hidden meanings): `docs/ideas-pet.md`
+  (15 Dec 2026).
 - Charity milestone badges shown in the pet's room.
 - Ticket office "more options" and Chatty / Decoy versions (`hard`) for fr, sv and ja
   (es and de have them).
