@@ -71,19 +71,23 @@ For somebody who knows nothing. It should feel like "oh, I might know that one!"
 
 ### Step 3: a clear no (20)
 
-- 2 or 3 things are mentioned. At least one is refused with a plain "no" word (not, no, neither, without).
-- At most 16 words, in one to three short sentences, with only very common words.
-- Examples: es "Hoy no quiero leche. Quiero pan y café." de "Komm doch am Dienstag. Am Montag kann ich nicht, und
-  Freitag passt mir leider auch nicht."
+- **Exactly 3 things** of the same kind are mentioned (three drinks, three days, three people). One or two are wanted, the
+  rest are refused with a plain "no" word (not, no, neither, without).
+- At most 18 words, in one to three short sentences, with only very common words.
+- Example: de "Komm doch am Dienstag. Am Montag kann ich nicht, und Freitag passt mir leider auch nicht."
 - 6 answers: see "Answers for steps 3 and 4".
 
 ### Step 4: a hidden no (20)
 
-- 3 things are mentioned. At least one is refused **without a "no" word**: the reason says it (it's cold, I already have
-  one, it was sold out, too expensive, my brother ate it).
+- **Exactly 3 things** of the same kind are mentioned. At least one is refused **without a "no" word**: the reason says it
+  (it's cold, I already have one, it was sold out, too expensive, my brother ate it).
+- **Never announce the choice.** No "so I bought the green one", "I'll have the soup", "only Friday works", "the pears
+  are fine, though". Then the player can fish out the answer without understanding the refusals. Say something about
+  each of the three things, in the same tone, so that only somebody who understands all of it knows which is left.
 - 10 to 22 words, common words.
-- Examples: es "Para mí, un té. El café me quita el sueño, y agua ya tengo." de "Das rote Sofa war leider schon weg. Das
-  blaue steht jetzt bei mir, weil mir das grüne zu teuer war."
+- Examples: es "El café está frío, el agua es para el perro y el té huele muy bien." de "Das rote Sofa war leider schon
+  weg. Das blaue steht jetzt bei mir, weil mir das grüne zu teuer war."
+- Not like this: "The blue jacket was too small and the black one cost too much, so I bought the green one."
 - 6 answers: see below.
 
 ### Step 5: meant, but not said (20)
@@ -96,29 +100,40 @@ For somebody who knows nothing. It should feel like "oh, I might know that one!"
   säng." (They're pretty sure you ate it.) sv "Soffan ni gav oss passar perfekt. I garaget, bakom cyklarna, där ingen
   ser den." (They can't stand it.) de "Eure Party klingt wirklich toll. Wenn ich nur nicht so früh aufstehen müsste!
   Erzählt mir danach, wie es war." (They're not coming.)
+- **Not always the grumpy answer.** In about 7 of the 20, what is meant is kinder or happier than what is said: a
+  complaint that is really affection, somebody who pretends not to care. Example: sv "Farfar klagar på katten varje dag.
+  I går fick katten laxen och farfar åt knäckebröd." (He adores the cat.)
+- In every question, at least two wrong answers have the same mood as the right one, so nobody can pick it by its tone.
 - 6 answers: 1 `right`, at least 2 `literal` (what you'd believe if you took the words at face value, or caught only one
   of the facts), the rest `literal` or `lost`.
 
 ## Answers for steps 3 and 4
 
-6 answers:
+Always the same 6 answers: **each of the three things alone, and each pair.** With tea, coffee and water: Tea, Coffee,
+Water, Tea and coffee, Tea and water, Coffee and water. Every thing is then in exactly three answers, so nothing in the
+list gives the right one away.
 
-- 1 `right`.
-- At least 1 `refused`: only something they said no to.
-- At least 2 `added`: what they want **plus** something they refused ("Tea and water" when they only want tea). This is
-  the most useful wrong answer of all: it's what fishing looks like.
-- At most 1 `part`: only half of what they want, when they want two things.
-- At most 1 `lost`: something nobody mentioned.
+| | They want tea | They want tea and coffee |
+|---|---|---|
+| Tea | `right` | `part` |
+| Coffee | `refused` | `part` |
+| Water | `refused` | `refused` |
+| Tea and coffee | `added` | `right` |
+| Tea and water | `added` | `added` |
+| Coffee and water | `refused` | `added` |
 
-In about 5 of the 20 questions the right answer must itself be two things ("Bread and coffee"), and now and then
-"Nothing" or "None of them". Otherwise players learn that the short answer is always right.
+`added` is the most useful wrong answer of all: what they want **plus** something they refused. It's what fishing looks
+like.
+
+- In 6 to 8 of the 20 questions in each step, the right answer is a pair.
+- The question must not give away whether it is one thing or two: "What do they want?", not "Which one do they want?".
 
 ## Rules for all questions
 
 1. **Exactly one right answer.** Nobody who speaks the language well may be able to argue for another one.
 2. **The question doesn't give it away.** Nobody should be able to answer without understanding the sentence.
 3. **No pattern.** What they want comes first in about a third of the sentences, in the middle in a third, and last in a
-   third. The right answer isn't usually the longest or the shortest. Wrong answers don't look alike in a way that gives
+   third. Count this per step: last is the easy habit. The right answer isn't usually the longest or the shortest. Wrong answers don't look alike in a way that gives
    them away (not three answers that start with "Good").
 4. **Loanwords prove nothing.** Pizza, café, taxi and words that are nearly the same in English may be in a sentence, but
    the right answer must never depend only on them.
@@ -149,20 +164,20 @@ One new file, named after the set: `languages/<code>/first-round/<set>.json`, fo
       "id": "es-4-01",
       "step": 4,
       "form": "sentence",
-      "topic": "food",
-      "say": "Para mí, un té. El café me quita el sueño, y agua ya tengo.",
-      "en": "Tea for me. Coffee keeps me awake, and I already have water.",
-      "ask": "What do they want?",
+      "topic": "drinks",
+      "say": "El café está frío, el agua es para el perro y el té huele muy bien.",
+      "en": "The coffee is cold, the water is for the dog and the tea smells very good.",
+      "ask": "What would you drink here?",
       "answers": [
         { "t": "Tea", "r": "right" },
         { "t": "Coffee", "r": "refused" },
         { "t": "Water", "r": "refused" },
-        { "t": "Tea and water", "r": "added" },
         { "t": "Tea and coffee", "r": "added" },
-        { "t": "Juice", "r": "lost" }
+        { "t": "Tea and water", "r": "added" },
+        { "t": "Coffee and water", "r": "refused" }
       ],
-      "key": ["ya tengo", "me quita el sueño"],
-      "why": "“Agua ya tengo” means they already have water, so they only want the tea."
+      "key": ["está frío", "es para el perro"],
+      "why": "The coffee has gone cold and the water is the dog’s, so that leaves the tea."
     }
   ]
 }
@@ -184,6 +199,7 @@ One new file, named after the set: `languages/<code>/first-round/<set>.json`, fo
 1. Write one step at a time.
 2. Then do a separate review of all 110. For each question:
    - Read only `say` and the answers, pick one, and check it against `right`.
+   - Cover `say` and look only at the question and the answers. If you can still guess the right one, rewrite it.
    - Try to argue for each wrong answer. If you can, rewrite the question.
    - Check that each `r` is true: was it really refused, or never mentioned?
    - Check spelling, grammar, and that a native speaker would say it like that.
