@@ -1,3 +1,13 @@
+**STOP: no coding before Stefanie has said OK (her rule, 15 Dec 2026). This wins over everything else in this repo.**
+
+- Starting to code needs her clear OK in the chat for that piece of work. That includes editing files, commits, pushes
+  and branches, however small the change is.
+- An idea, a question, a wish list or "can we…" is not an OK. Discuss it, ask your questions, then wait for her OK.
+- Her OK covers what was agreed and nothing more. Anything extra: ask again.
+- Background coding (agents, forks, subagents, scheduled jobs) without her OK is just as forbidden.
+- Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
+- Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
+
 # Notes for Claude working on Språkvind
 
 Read `WORKFLOW.md` first: `main` is finished, tested work, ready for the owner to deploy.
@@ -85,7 +95,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   language. Check the changed thing (a quick script or the relevant smoke suite); we're in build-and-test mode and catch
   the rest as we go. `node tools/check.js` always.
 - **Ask before any background job.** Never start a background agent, fork or subagent without asking her first and
-  getting a yes. Do small changes yourself, straight to `main`, with only `node tools/check.js` and
+  getting a yes. Once she has said OK, do small changes yourself, straight to `main`, with only `node tools/check.js` and
   `python3 tests/smoke.py --quick`. Only real features get a `try/` branch and PR. Don't over-test (colours: no tests).
   She watches her weekly token use closely: keep work and replies lean.
 - She checks changes herself on the web copy after she deploys. Keep replies short and plain;
@@ -108,12 +118,12 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Colour lab (test mode, laptops; js/ui/palette.js): she tries colours there and may hand over an exported
   palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
   changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
-- Small visual tweaks: do them directly (no background job), run
+- Small visual tweaks: once she has said OK, do them directly (no background job), run
   `python3 tests/smoke.py --quick` plus `node tools/check.js`, commit. Use the
   full suite for real features. Batch related tweaks into one push.
 - Games describe themselves once (Dec 2026): `game(id, {...})` at the end of their own file, read by everything else
   (core/games.js lists the fields). Don't add per-game lists elsewhere.
-- Simple changes: commit straight to `main`, no `try/` branch or PR. Bigger
+- Simple changes: once she has said OK, commit straight to `main`, no `try/` branch or PR. Bigger
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
   to find them), and don't view screenshots unless a visual bug needs it.
