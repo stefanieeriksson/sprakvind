@@ -1,3 +1,5 @@
+**STOP, every AI working here: ANY coding before Stefanie has said it is OK is considered rogue. Background coding is also considered rogue. Ask first, then wait for her OK.**
+
 # Språkvind
 
 *Formerly Palabritas.* The visible name is **Språkvind**; technical names (repo, web addresses, file names) use **sprakvind**. Saved progress still uses the old internal keys (`palabritas`), so nobody loses anything.
