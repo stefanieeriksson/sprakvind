@@ -108,7 +108,7 @@ the meanings. When unsure, open two existing packs of that language and match th
 
 ### Small words (`small`, `twist`)
 
-Two packs with the most common little words, in sv, de and ja (Dec 2026): they help a learner go from fishing for words
+Two packs with the most common little words, in sv, de, es and ja (Dec 2026): they help a learner go from fishing for words
 to following. The words are written in the form you hear (`gör`, not `göra`). Groups (`grp`):
 
 - `small`: `who` (I, you…), `does` (is, has, wants…), `yesno`, `asks` (question words), `glue` (and, that, if…; in
