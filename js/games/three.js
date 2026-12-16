@@ -377,7 +377,7 @@ const thFace = (t, G) => {
 };
 // plain: Word Hunt, where the meaning must not be read out with the word
 const thBlock = (t, G, plain) =>
-  `<button type="button" class="tht${t.w.s ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}"${plain ? ` aria-label="${esc(t.w.w)}"` : ''} style="${thVars(G[t.g].c)}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
+  `<button type="button" class="tht${t.w.s && t.f !== 'en' ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}"${plain ? ` aria-label="${esc(t.f === 'en' ? t.w.en : t.w.w)}"` : ''} style="${thVars(G[t.g].c)}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
 const thEl = t => stageEl.querySelector(`.tht[data-t="${t.id}"]`);
 // put every block where it belongs; from = blocks that start above the board (how many rows up)
 function thPlace(s, from) {
@@ -444,7 +444,15 @@ SUI.thr = cfg => {
    'hg',
    [4, 5, 6, 7, 8].map(n => [n, n]),
    cfg.hg
- )}</div><p class="thnote" id="hugn"></p></div>
+ )}</div><p class="thnote" id="hugn"></p>
+ <h4 id="huth">On top</h4><div class="thpills" role="group" aria-labelledby="huth" data-k="ht">${pills(
+   'ht',
+   [
+     ['meaning', 'The meaning'],
+     ['word', 'The word']
+   ],
+   cfg.ht
+ )}</div><p class="thnote" id="hutn"></p></div>
  <div data-hm="board"><h4 id="huzh">How many words?</h4><div class="thpills" role="group" aria-labelledby="huzh" data-k="hz">${pills(
    'hz',
    HU_SIZES.map(([n, w, h]) => [n, `${n} <small>${w} × ${h}</small>`]),
@@ -497,7 +505,9 @@ SUI.thr = cfg => {
       if (hunt) show('hm', c.hm === 'survival' ? 'survival' : 'board');
       $('#thname').textContent = hunt ? 'Word Hunt' : 'Three in a row';
       $('#thwhat').textContent = hunt
-        ? 'The meaning stands above the board. Find the word and click it.'
+        ? c.ht === 'word'
+          ? 'The word stands above the board. Find what it means and click it.'
+          : 'The meaning stands above the board. Find the word and click it.'
         : 'Every block is a word. Drag one onto its neighbour so that three of the same group line up. Click or tap a block to see what it means.';
       const on = thChosen(),
         names = on
@@ -531,6 +541,10 @@ SUI.thr = cfg => {
           : max < 4
             ? `Your pick has ${pl(max, 'tile group')}, so you play with all of it.`
             : `${g} of ${all || '…'}: the game picks which, and shows them beside the board.`;
+        $('#hutn').textContent =
+          c.ht === 'word'
+            ? 'The blocks show the meanings. Easier, good for new words. It has its own best scores.'
+            : 'The blocks show the words. You have to know them.';
         $('#huxn').textContent =
           c.hx === 'on'
             ? all > g
@@ -990,6 +1004,7 @@ game('thr', {
       hz: huSize(d.hz)[0],
       hx: d.hx === 'off' ? 'off' : 'on',
       hd: d.hd === 'on' ? 'on' : 'off',
+      ht: d.ht === 'word' ? 'word' : 'meaning',
       v: thSlice(d.v)[0],
       g: of([4, 5, 6, 7, 8], d.g, 6),
       e: thEnd(d.e)[0],
@@ -1011,7 +1026,7 @@ game('thr', {
   params: (p, a) => {
     if (a.act === 'hunt') {
       p.sub_game = 'hunt_' + a.hm;
-      p.game_parameters = `groups=${a.hg},words=${a.hz},join=${a.hx},duplicates=${a.hd},colours=${thP('col')},show=${thP('show')}`;
+      p.game_parameters = `groups=${a.hg},top=${a.ht},words=${a.hz},join=${a.hx},duplicates=${a.hd},colours=${thP('col')},show=${thP('show')}`;
       return;
     }
     p.sub_game = a.v;

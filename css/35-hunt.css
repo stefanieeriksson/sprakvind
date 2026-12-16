@@ -202,6 +202,12 @@
 .hub .thboard[data-show='both'] .tht.has:not(.pr) .thw.xl {
   font-size: calc(1.4cqw * var(--z));
 }
+/* the meanings on the blocks (On top: the word) */
+.hub .thw.en {
+  font-style: normal;
+  font-weight: 800;
+  overflow-wrap: break-word;
+}
 /* the right word after a miss: it stays lit until you click */
 .tht.lit .then {
   box-shadow: inset 0 0 0 5px #fff;

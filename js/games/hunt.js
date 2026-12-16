@@ -11,6 +11,8 @@
 //   are there twice, so you can choose which one to click.
 // - "New groups join" (Survival): a group that has been matched HU_LAST times gets no new blocks; when its last block is
 //   gone, a new group takes its place and its colour.
+// - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
+//   keeps its own bests).
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 const HU_MODES = [
@@ -43,7 +45,9 @@ const huKey = c =>
     sgBase(),
     c.hm,
     c.hm === 'survival' ? (c.hx === 'on' ? 'join' : c.hg) + (c.hd === 'on' ? '-twice' : '') : c.hz
-  ].join('-');
+  ]
+    .concat(c.ht === 'word' ? 'word' : [])
+    .join('-');
 const HU_HEART =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500 4.200 12.800a4.900 4.900 0 0 1 7-6.900l.8.800.8-.800a4.900 4.900 0 0 1 7 6.900z"/></svg>';
 
@@ -61,13 +65,14 @@ function huGroups(n, need) {
   return { now: all.slice(0, n), wait: all.slice(n) };
 }
 const huDress = (x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w });
-const huBlock = (w, g) => ({ id: ++thId, g, w, f: 'w', bomb: false });
+// face: what stands on the blocks, the word ('w') or its meaning ('en')
+const huBlock = (w, g, face) => ({ id: ++thId, g, w, f: face, bomb: false });
 // Tempo and Casual: every word once, and again only when there are too few to fill the board
 function huFill(s) {
   const all = s.G.flatMap((g, i) => g.w.map(w => [w, i])),
     list = [];
   while (list.length < s.W * s.H) list.push(...frShuffle(all));
-  return frShuffle(list.slice(0, s.W * s.H)).map(([w, g]) => huBlock(w, g));
+  return frShuffle(list.slice(0, s.W * s.H)).map(([w, g]) => huBlock(w, g, s.face));
 }
 // Survival: one new block for board b; ban = groups it may not be
 function huDeal(s, b, ban = []) {
@@ -94,7 +99,7 @@ function huDeal(s, b, ban = []) {
   else if (once.length) hit = pick(once);
   else if (again.length) hit = pick(again);
   else hit = pick(from.flatMap(i => s.G[i].w.map(w => [w, i]))); // a very small pick: more than twice then
-  return huBlock(...hit);
+  return huBlock(...hit, s.face);
 }
 // a full Survival board without a match in it
 function huStart(s) {
@@ -122,6 +127,7 @@ function huGo(cfg) {
       cfg: Object.assign({}, cfg),
       c,
       hunt: true,
+      face: cfg.ht === 'word' ? 'en' : 'w',
       surv,
       W,
       H,
@@ -262,12 +268,13 @@ function huNext(s) {
   const btn = (d, t, lab, off) =>
     `<button type="button" data-hunt="${d}" aria-label="${lab}" title="${lab}"${off ? ' disabled' : ''}>${t}</button>`;
   huTop(
-    `<div class="huq"><span>${s.surv ? '' : btn(-1, '‹', 'The word before', s.q.length < 2)}</span><b>${esc(s.ask.en)}</b><span>${
+    `<div class="huq"><span>${s.surv ? '' : btn(-1, '‹', 'The word before', s.q.length < 2)}</span><b${s.face === 'en' ? ` lang="${sgBase()}">${esc(s.ask.w)}` : `>${esc(s.ask.en)}`}</b><span>${
       s.surv
         ? btn('skip', `Skip <small>${s.skips}</small>`, `Another word: ${s.skips} left`, !s.skips)
         : btn(1, '›', 'The next word', s.q.length < 2)
     }</span></div>`
   );
+  if (s.face === 'en') thSay(s.ask); // the word is the question, so it can be heard right away
 }
 // the arrows (Tempo, Casual) and Skip (Survival): another question, and nothing is lost
 function huTurn(s, d) {
@@ -289,7 +296,7 @@ async function huAgain(s) {
   stageEl.querySelector('.thtiles').innerHTML = '';
   const cells = frShuffle(Array.from({ length: s.W * s.H }, (_, i) => i)).slice(0, s.stack.length),
     b = Array(s.W * s.H).fill(null);
-  s.stack.forEach((t, k) => (b[cells[k]] = huBlock(t.w, t.g)));
+  s.stack.forEach((t, k) => (b[cells[k]] = huBlock(t.w, t.g, s.face)));
   s.b = b;
   s.laid = s.stack.length;
   s.q = frShuffle(s.stack.map(t => t.w));
@@ -366,7 +373,7 @@ function huAnswer(s, i) {
     s.right++;
     if (s.round === 1) s.first++;
     huRecord(s, t.w, true);
-    thSay(t.w);
+    if (s.face === 'w') thSay(t.w);
     if (s.surv) return huFall(s, i);
     // another word with the same meaning: that one is done, and the asked one still has to come
     s.q.splice(t.w === s.ask ? s.k : s.q.indexOf(t.w), 1);
@@ -401,7 +408,7 @@ function huAnswer(s, i) {
   }
   if (s.surv) s.lives--;
   huHud(s);
-  thSay(s.ask);
+  if (s.face === 'w') thSay(s.ask);
   el.classList.add('show', 'lit');
   huTop(
     `<b lang="${sgBase()}">${esc(s.ask.w)}</b><span>means</span><b>${esc(s.ask.en)}</b><em>Click to go on</em>`

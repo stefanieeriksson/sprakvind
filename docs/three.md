@@ -43,6 +43,8 @@ start screen. The meaning stands above the board, one at a time, and you click t
   at most. Every match gives a life (her choice, to try it out).
 - **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the board has 56
   blocks, 8 groups have about 50 to 65 words); on, up to 6 words are there twice, so you choose which one to click.
+- **On top** (all three): the meaning, with the words on the blocks; or the word, with the meanings on the blocks. The second is
+  easier and keeps its own bests. Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
 - The asked words count for word progress, but not in the stack's rounds. No chips.
