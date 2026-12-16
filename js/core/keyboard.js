@@ -11,6 +11,7 @@ const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[ari
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
 function keyEnter() {
+  if (mode === 'thr' && huKeys('Enter')) return true; // Word Hunt: go on after a miss
   const go = stageEl.querySelector('#sgo');
   if (kvis(go)) {
     go.click();
@@ -109,6 +110,7 @@ function keyD() {
   return true;
 }
 function keyQ() {
+  if (mode === 'thr') return huKeys('q');
   if (SNTM.includes(mode)) {
     // Sentence builder: hear the sentence again
     if (!sb || !sb.cur || !inProg) return false;
@@ -155,6 +157,7 @@ function keyQ() {
 function keyA() {
   if (frOn()) return keyQ(); // the first round: the question is the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
+  if (mode === 'thr') return huKeys('a');
   if (mode === 'sgn') {
     const b = stageEl.querySelector('.sgcard [data-say]');
     if (b) say(b.dataset.say);
@@ -213,7 +216,8 @@ document.addEventListener('keydown', e => {
   }
   if (!isRound(mode) || !stageEl.firstChild) return;
   const k = e.key,
-    ours = /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
+    arrow = mode === 'thr' && /^Arrow(Left|Right)$/.test(k), // Word Hunt: the word before / the next one
+    ours = arrow || /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
   if (e.repeat) {
     if (k !== ' ') e.preventDefault();
@@ -241,6 +245,7 @@ document.addEventListener('keydown', e => {
   else if (k === ' ') done = mode === 'cards' && keySpace();
   else if (/^[1-9]$/.test(k)) done = keyDigit(+k);
   else if (k === 'd' || k === 'D') done = mode === 'bet' && keyD();
+  else if (arrow) done = huKeys(k);
   else if (k === 'q' || k === 'Q') done = keyQ();
   else if (k === 'a' || k === 'A') done = keyA();
   else if (k === 'r' || k === 'R') done = keyR();

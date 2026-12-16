@@ -10,94 +10,16 @@
 .stage[data-look='thr'] h4 {
   color: var(--thin);
 }
-#stage .thh h3,
 #stage .thend h3 {
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(30px, 3.8vw, 42px);
   font-weight: 400;
   letter-spacing: 0.01em;
 }
-#stage .thh h3 small {
-  margin-left: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #fff;
-  color: #1d1e24;
-  font:
-    700 13px Manrope,
-    sans-serif;
-  vertical-align: middle;
-}
 
-/* ---------- start screen ---------- */
-.thh {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-}
-.thh p,
+/* ---------- start screen: its page is in css/36-three-start.css ---------- */
 .thend p {
   color: #fff;
-}
-.thh p {
-  max-width: 46ch;
-}
-.thdemo {
-  display: grid;
-  grid-template-columns: repeat(3, 92px);
-  gap: 6px;
-  padding: 10px;
-  border-radius: 18px;
-  background: #0e0f12;
-}
-.thdemo span {
-  display: grid;
-  height: 46px;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--c);
-  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-}
-.thcards {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
-.thcards button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  margin: 0;
-  padding: 14px 16px;
-  border: 3px solid transparent;
-  border-radius: 16px;
-  background: #2d2f38;
-  color: var(--thin);
-  text-align: left;
-}
-.thcards b {
-  font-size: 17px;
-  font-weight: 800;
-}
-.thcards span {
-  color: #c3c6d0;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-.thcards button[aria-pressed='true'] {
-  border-color: var(--thin);
-  background: #414452;
-}
-.thcols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
 }
 .thpills {
   display: flex;
@@ -175,8 +97,6 @@
 }
 .thboard {
   position: relative;
-  justify-self: end;
-  width: min(100%, calc((100svh - 128px) * 1.5));
   padding: 10px;
   border-radius: 22px;
   background: #0e0f12;
@@ -628,12 +548,6 @@
   .tht:hover .thb {
     filter: brightness(1.1);
   }
-  .thcards button:hover {
-    border-color: rgba(255, 255, 255, 0.45);
-  }
-  .thcards button[aria-pressed='true']:hover {
-    border-color: var(--thin);
-  }
 }
 @keyframes thturn {
   from {
@@ -707,10 +621,6 @@
   .th {
     grid-template-columns: minmax(0, 1fr);
   }
-  .thboard {
-    justify-self: center;
-    width: 100%;
-  }
   .thside {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -724,14 +634,7 @@
   .thscore {
     grid-column: 1 / -1;
   }
-  .thgs {
-    grid-row: 3 / span 4;
-    align-content: start;
-  }
-  .thcols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .thcards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .thfold {
+    align-self: start;
   }
 }
