@@ -15,6 +15,8 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
   first and you win. In the other two a stuck board is mixed again.
 - During play: colours on/off, word / symbol / both, and the look (candy, enamel, flat). Kept on the device
   (`sprakvind-three` in localStorage, with the best scores).
+- The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`); a palette replaces your own
+  colours. Words turn dark on a light colour. The clock waits while you pick.
 - No chips and no word progress.
 
 ## How hard is it?

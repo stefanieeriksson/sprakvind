@@ -17,17 +17,15 @@ const TH_LANGS = ['sv', 'es']; // the languages with a three.json
 const thHas = () => TH_LANGS.includes(sgBase()) && !PHONE.matches;
 const TW = 8,
   TH = 7;
-const TH_HUE = {
-  pink: '#d93a80',
-  blue: '#2470cf',
-  green: '#16864a',
-  orange: '#d25a0c',
-  purple: '#7c48d6',
-  gold: '#9c7108',
-  teal: '#0b8390',
-  red: '#cf3030',
-  grey: '#5f6b80'
-};
+// the palettes: a colour for every slot, in this order
+const TH_SLOTS = ['pink', 'blue', 'green', 'orange', 'purple', 'gold', 'teal', 'red', 'grey'];
+const TH_PALS = [
+  ['classic', 'Classic', '#d93a80 #2470cf #16864a #d25a0c #7c48d6 #9c7108 #0b8390 #cf3030 #5f6b80'],
+  ['neon', 'Neon', '#ff4fa3 #3da9ff #3ddc6b #ff8a2a #a974ff #ffe14a #22e0d6 #ff4b4b #b8c0d0'],
+  ['pastel', 'Pastel', '#ffb3d4 #a9cdfb #b2e5b0 #ffc794 #d3bdfb #f6e89a #9fe3df #ff9f97 #cfd3dc'],
+  ['deep', 'Deep', '#a81e5f #1b4e9b #12633a #b04a08 #56309e #7d5c05 #075f6b #961f1f #464f60'],
+  ['retro', 'Retro', '#d4738a #3f6c8f #6b8f3c #e0803a #7d5a86 #e3b341 #3f9c8f #b8402f #8b8678']
+];
 // the slices: [id, name, what it says on the start screen, the word's field, {group: [name, colour]}]
 const TH_SLICES = [
   [
@@ -155,6 +153,50 @@ document.addEventListener('click', e => {
   thDress();
 });
 
+// ---------- the colours: a palette, and your own colour for a group (the squares beside the board) ----------
+const thPal = () => TH_PALS.find(x => x[0] === thStore().pal) || TH_PALS[0];
+// key: the slice and its group ('aspect.time'; word pairs: 'pair.0'…), slot: its colour in the palettes
+const thCol = (key, slot) => {
+  const own = (thStore().own || {})[key];
+  return /^#[0-9a-f]{6}$/i.test(own) ? own : thPal()[2].split(' ')[TH_SLOTS.indexOf(slot)];
+};
+// a block's colour, with dark words on a light one
+const thInk = c => {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const v = parseInt(c.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? ['#17181d', 0] : ['#ffffff', 0.45];
+};
+const thVars = c => `--c:${c};--t:${thInk(c)[0]};--sh:${thInk(c)[1]}`;
+const thPals = () =>
+  `<div class="thpals" role="group" aria-label="Palettes">${TH_PALS.map(
+    ([id, n, cs]) =>
+      `<button type="button" data-thpal="${id}" title="${n}" aria-label="${n}">${cs
+        .split(' ')
+        .slice(0, 8)
+        .map(c => `<i style="background:${c}"></i>`)
+        .join('')}</button>`
+  ).join('')}</div>`;
+// give the board and its list the colours that are picked now
+function thPaint(s) {
+  const own = Object.keys(thStore().own || {}).length;
+  s.G.forEach((g, i) => {
+    g.c = thCol(g.key, g.slot);
+    const x = stageEl.querySelector(`[data-thcol="${i}"]`);
+    if (x && x.value !== g.c) x.value = g.c;
+  });
+  s.b.forEach(t => {
+    const e = t && thEl(t);
+    if (e)
+      thVars(s.G[t.g].c)
+        .split(';')
+        .forEach(v => e.style.setProperty(...v.split(':')));
+  });
+  stageEl
+    .querySelectorAll('[data-thpal]')
+    .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
+}
 // ---------- the words ----------
 const THD = {};
 async function thLoad() {
@@ -163,20 +205,21 @@ async function thLoad() {
   return THD[c];
 }
 const thWords = () => (THD[sgBase()] || { words: [] }).words;
-// the groups of a game: {n: name, c: colour, w: its words}
+// the groups of a game: {n: name, key and slot: see thCol, c: colour, w: its words}
+const thGroup = (key, slot, d) => Object.assign({ key, slot, c: thCol(key, slot) }, d);
 function thGroups(cfg) {
   const all = thWords(),
     sym = thP('show') === 'sym';
   if (cfg.v === 'pair') {
     const ws = frShuffle(all.filter(w => !sym || w.s));
-    return ws.slice(0, cfg.g).map((w, i) => ({ n: w.w, c: TH_HUE[TH_PAIRCOL[i]], w: [w], pair: true }));
+    return ws
+      .slice(0, cfg.g)
+      .map((w, i) => thGroup('pair.' + i, TH_PAIRCOL[i], { n: w.w, w: [w], pair: true }));
   }
   const [, , , f, G] = thSlice(cfg.v),
-    gs = frShuffle(Object.keys(G)).map(k => ({
-      n: G[k][0],
-      c: TH_HUE[G[k][1]],
-      w: all.filter(w => w[f] === k)
-    }));
+    gs = frShuffle(Object.keys(G)).map(k =>
+      thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], w: all.filter(w => w[f] === k) })
+    );
   // symbols only: the groups that have symbols come first
   if (sym) gs.sort((a, b) => b.w.some(w => w.s) - a.w.some(w => w.s));
   return gs.slice(0, cfg.g);
@@ -283,7 +326,7 @@ const thFace = (t, G) => {
   return G[t.g].pair ? word : word + sym;
 };
 const thBlock = (t, G) =>
-  `<button type="button" class="tht${t.w.s ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}" style="--c:${G[t.g].c}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
+  `<button type="button" class="tht${t.w.s ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}" style="${thVars(G[t.g].c)}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
 const thEl = t => stageEl.querySelector(`.tht[data-t="${t.id}"]`);
 // put every block where it belongs; from = blocks that start above the board (how many rows up)
 function thPlace(s, from) {
@@ -380,7 +423,7 @@ SUI.thr = cfg => {
           demo.innerHTML = pick
             .map(
               ([a, w]) =>
-                `<span style="--c:${TH_HUE[TH_SLICES[0][4][a][1]]}" lang="${sgBase()}">${esc(w.w)}</span>`
+                `<span style="${thVars(thCol('aspect.' + a, TH_SLICES[0][4][a][1]))};color:var(--t)" lang="${sgBase()}">${esc(w.w)}</span>`
             )
             .join('');
         };
@@ -425,9 +468,10 @@ function thrGo(cfg) {
   $('#stage').innerHTML =
     `<div class="th"><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter picks a block, an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="thpts">0</b><span>points</span></div><div><b id="thcnt"></b><span id="thcl"></span></div></div><div class="thbar"><i id="thbari"></i></div>` +
-    `<ul class="thgs">${G.map(g => `<li style="--c:${g.c}"><i></i><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></li>`).join('')}</ul>${thSwitches()}<button type="button" class="thhint" id="thhint">Show me a move</button></aside></div>`;
+    `<div class="thgs"><ul>${G.map((g, i) => `<li><label title="Pick a colour"><input type="color" data-thcol="${i}" value="${g.c}"><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></label></li>`).join('')}</ul>${thPals()}</div>${thSwitches()}<button type="button" class="thhint" id="thhint">Show me a move</button></aside></div>`;
   thDress();
   thPlace(s, Array(TW).fill(TH + 1));
+  thPaint(s);
   thHud(s);
   thPlay(s);
   if (c.e === 'time') thClock(s);
@@ -455,7 +499,7 @@ function thClock(s) {
     const now = performance.now(),
       d = Math.min(500, now - was);
     was = now;
-    if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
+    if (s.busy || s.hold || document.hidden || document.querySelector('dialog[open]')) return;
     s.left -= d;
     thHud(s);
     if (s.left <= 0) {
@@ -468,6 +512,10 @@ function thClock(s) {
 function thPlay(s) {
   const box = stageEl.querySelector('.thtiles');
   let down = null;
+  // picking a colour stops the clock until you touch the board again
+  stageEl.querySelector('.thgs').onclick = () => (s.hold = true);
+  box.addEventListener('pointerdown', () => (s.hold = false));
+  box.addEventListener('keydown', () => (s.hold = false));
   box.onpointerdown = e => {
     const b = e.target.closest('.tht');
     if (b) down = { i: Number(b.dataset.i), x: e.clientX, y: e.clientY, used: false };
@@ -699,6 +747,20 @@ async function thOver(s, won) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   bindEnd(s);
 }
+
+// the colour pickers and the palettes beside the board
+document.addEventListener('input', e => {
+  const x = e.target;
+  if (!x.dataset || x.dataset.thcol == null || !tr3) return;
+  thPut({ own: Object.assign({}, thStore().own, { [tr3.G[x.dataset.thcol].key]: x.value }) });
+  thPaint(tr3);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-thpal]');
+  if (!b || !tr3) return;
+  thPut({ pal: b.dataset.thpal, own: {} }); // a palette replaces your own colours
+  thPaint(tr3);
+});
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('thr', {
