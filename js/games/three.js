@@ -602,6 +602,14 @@ function thPick(s, i) {
   stageEl.querySelectorAll('.tht.on').forEach(x => x.classList.remove('on'));
   if (i >= 0) thEl(s.b[i]).classList.add('on');
 }
+// "Read aloud on a question" (Settings) counts here too: the word, or one of its example sentences
+function thSay(w) {
+  if (autoSay === 'none') return;
+  const es = w.w.replace(/[¿?]/g, ''),
+    xs =
+      autoSay === 'sentence' ? C.filter(c => c.es === es && (!w.g || !c.grp || c.grp === w.g) && c.x[0]) : [];
+  say(xs.length ? mix(xs)[0].x[0] : es.replace(/\s*…\s*/g, ' '));
+}
 // turn a block over to its translation; one at a time, and the same block again (or -1) turns it back
 function thFlip(s, i) {
   const t = i >= 0 ? s.b[i] : null,
@@ -615,6 +623,7 @@ function thFlip(s, i) {
   const e = thEl(t);
   e.classList.remove('back');
   e.classList.add('flip');
+  thSay(t.w);
 }
 async function thTry(s, i, j) {
   if (s.busy || !thLive(s)) return;

@@ -12,7 +12,7 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 - 4 to 8 groups (by function has 7, parts of speech 6); the game draws which and lists them beside the board.
 - 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
 - A tap turns a block over to its translation, one at a time; turn it back before you drag (her choice, so that a look
-  never costs a move).
+  never costs a move). "Read aloud on a question" in Settings reads the word or a sentence.
 - The translations flash on a match.
 - It ends after a number of moves, when the time is up, or when you're stuck. Until stuck: reach your number of matches
   first and you win. In the other two a stuck board is mixed again.
