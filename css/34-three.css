@@ -1,7 +1,7 @@
-/* css/34-three.css: Three in a row (games/three.js, Test mode): sunny page, dark board, word blocks in three looks. */
+/* css/34-three.css: Three in a row (games/three.js, Test mode): mint page, dark board, word blocks in three looks. */
 .stage[data-look='thr'] {
-  --thbg: #ffd256;
-  --thin: #3a2410;
+  --thbg: #c4efd9;
+  --thin: #2b1a36;
   border-color: var(--thbg);
   background: var(--thbg);
   color: var(--thin);
@@ -81,7 +81,7 @@
   font-weight: 800;
 }
 .thcards span {
-  color: #6d5640;
+  color: #5d5168;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
@@ -125,7 +125,7 @@
 }
 .thnote {
   margin: 8px 0 0;
-  color: #5b4128;
+  color: #463a52;
   font-size: 14px;
 }
 .thgo {
@@ -148,9 +148,9 @@
   background: #d93a80;
 }
 .stage[data-look='thr'] button.pri {
-  border-color: #ffd256;
-  background: #ffd256;
-  color: #2b1a36;
+  border-color: #c92c70;
+  background: #c92c70;
+  color: #fff;
   font-weight: 800;
 }
 .stage[data-look='thr'] .endb {
@@ -297,7 +297,7 @@
 }
 .tht.on .thb,
 .tht:focus-visible .thb {
-  outline: 4px solid #ffd256;
+  outline: 4px solid #fff;
   outline-offset: -2px;
 }
 .tht:focus-visible {
@@ -339,7 +339,7 @@
   height: 8px;
   border-radius: 50%;
   background: #ff8a1f;
-  box-shadow: 0 0 0 3px #ffd256;
+  box-shadow: 0 0 0 3px #fff;
   content: '';
 }
 .tht.bomb .thbomb {
@@ -409,7 +409,7 @@
   margin: 10px 0 16px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(58, 36, 16, 0.18);
+  background: rgba(43, 26, 54, 0.18);
 }
 .thbar i {
   display: block;
@@ -489,7 +489,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: #ffd256;
+  color: #fff;
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: 8cqw;
   opacity: 0;
@@ -551,7 +551,7 @@
   font-weight: 800;
 }
 .thlist span {
-  color: #6d5640;
+  color: #5d5168;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -559,7 +559,7 @@
     filter: brightness(1.1);
   }
   .thcards button:hover {
-    border-color: rgba(58, 36, 16, 0.45);
+    border-color: rgba(43, 26, 54, 0.45);
   }
   .thcards button[aria-pressed='true']:hover {
     border-color: var(--thin);
