@@ -9,7 +9,12 @@
 - **Test only what is necessary.** Anything more without her OK is rogue. In practice:
   - A green check on GitHub is enough. "Merge" means merge: no test runs, no trial merge, no playing it through first.
   - Never test the same thing twice, and never test what she says is already tested.
-  - After a change: `node tools/check.js`, plus at most one short check of what you changed. Colours, texts and docs: no tests.
+  - **The play-through (tests/smoke.py) never runs without her permission. Literally never.** Not parts of it either.
+  - **Word files** (`node tools/check.js`): only when a word file changed. Period.
+  - **Start-up order** (tests/load_order.js): GitHub does it, on a commit to `main` or when a PR is merged, and only when code
+    changed. Design, layout, colours and language files don't need it. Don't run it in the chat.
+  - Never play a game that wasn't changed. Never play more than one language, unless the structure of the languages changed.
+  - After a change: at most one short look at what you changed. Colours, texts and docs: nothing.
   - It costs her tokens (16 Dec 2026: a session re-tested two green PRs when she had only said "merge").
 - Why: on 15 Dec 2026 a session coded and pushed a big Market change she had not agreed to. She calls that going rogue.
 
@@ -69,7 +74,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
    `js/core/` or `js/ui/`, styles in the matching `css/` file. Start every new
    file with a one-line `// path: what it holds` comment and add it to
    ARCHITECTURE.md. A new script goes in `SCRIPTS` in `js/boot.js`.
-2. Before anything goes to `main`: `node tools/check.js`.
+2. Word files changed? `node tools/check.js` before it goes to `main`. Nothing else is required (see the top of this file).
 3. Saved progress uses card ids built from group id + word index (groups whose
    id ends in a digit get an `_`). Never reorder or remove existing words;
    append new ones at the end of their group, then run
@@ -118,8 +123,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Colour lab (test mode, laptops; js/ui/palette.js): she tries colours there and may hand over an exported
   palette (format sprakvind-palette/1) to bake in; see the recipe in ARCHITECTURE.md. Keep it working when
   changing CSS colours: write new colours as `var(--p-<slot>,<colour>)` where a slot exists.
-- Small visual tweaks: once she has said OK, do them directly (no background job), run
-  `node tools/check.js`, commit. Batch related tweaks into one push.
+- Small visual tweaks: once she has said OK, do them directly (no background job),
+  commit. Batch related tweaks into one push.
 - Games describe themselves once (Dec 2026): `game(id, {...})` at the end of their own file, read by everything else
   (core/games.js lists the fields). Don't add per-game lists elsewhere.
 - Simple changes: once she has said OK, commit straight to `main`, no `try/` branch or PR. Bigger
@@ -177,7 +182,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Trains (Dec 2026): Mode Translate / Question (questions in every pack of every language, ja since 13 Dec 2026 via Gemini) and How
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
   12, 20 at your top level; "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
-  in Settings. Smoke: `python3 tests/smoke.py --only trains`.
+  in Settings.
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
   shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"

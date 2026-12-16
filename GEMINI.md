@@ -78,8 +78,8 @@ npm install --no-save acorn           # once
 python3 tests/smoke.py --update-ids   # only if you added words: records the new card ids
 ```
 
-If `--update-ids` can't run where you are, say so in the PR description. Don't run the full smoke test: GitHub runs
-it on the PR.
+If `--update-ids` can't run where you are, say so in the PR description. Don't run the smoke test: it never
+runs without Stefanie's permission.
 
 In the PR description, list what you changed (language, pack, how many words, questions or orders), anything you
 skipped and why, and the "Needs app work" list if there is one.

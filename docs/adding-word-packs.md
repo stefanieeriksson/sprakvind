@@ -169,7 +169,7 @@ python3 tests/smoke.py --update-ids       # records the new card ids (appends to
 ```
 
 The smoke test needs Python Playwright with Chromium (`pip install playwright` then `playwright install chromium`).
-The same checks run automatically on every pull request (GitHub Actions, `.github/workflows/check.yml`).
+GitHub runs `tools/check.js` by itself when word files reach `main` (`.github/workflows/words.yml`).
 
 ## 7. The English pack for Swedish speakers (`languages/en`)
 
