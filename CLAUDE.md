@@ -6,10 +6,11 @@
 - Her OK covers what was agreed and nothing more. Anything extra: ask again.
 - Background coding (agents, forks, subagents, scheduled jobs) without her OK is just as forbidden.
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
+- **Writing a test for a Test mode feature is a rogue activity** (her rule, 16 Dec 2026). We are still working out how it
+  should behave, so a test only breaks when she changes her mind, and it wastes her tokens. That goes for tests/smoke.py and
+  any other automatic test. Tests come when a feature has left Test mode.
 - **Test only what is necessary.** Anything more without her OK is rogue. In practice:
   - A green check on GitHub is enough. "Merge" means merge: no test runs, no trial merge, no playing it through first.
-  - No automatic tests (tests/smoke.py) for a feature that is still being brainstormed or is in Test mode; write them once it
-    has become something (her rule, 16 Dec 2026: the tests for Three in a row only ever found mistakes in themselves).
   - Never test the same thing twice, and never test what she says is already tested.
   - After a change: `node tools/check.js`, plus at most one short check of what you changed. Colours, texts and docs: no tests.
   - It costs her tokens (16 Dec 2026: a session re-tested two green PRs when she had only said "merge").
