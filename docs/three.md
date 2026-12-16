@@ -51,6 +51,11 @@ start screen. The meaning stands above the board, one at a time, and you click t
   it, with the word lit up (a switch, on at first). Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
+- **Rounds** (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more; the number stands
+  beside the board and on the end screen.
+- The end screen has "Replay same words" and "New words" (her wish, 16 Dec 2026). The same words lie on other places; in
+  Survival the groups, the first board's words and, as far as it fits, what falls in are the same. Your tries with the same words are
+  listed there, to see if you get better; they are gone when you leave or take new words.
 - Keys: Enter = go on after a miss (like a click), Q = hear the word, A = hear its sentence (with the meaning on top: only after a miss, or it would give the answer away).
 - The asked words count for word progress, but not in the stack's rounds. No chips.
 - Words that mean the same are both right (`HU_SAME`).

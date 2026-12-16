@@ -13,6 +13,8 @@
 //   gone, a new group takes its place and its colour.
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
 //   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
+// - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
+// - After a game: the same words again (on other places; your tries with them are listed), or new words.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 const HU_MODES = [
@@ -71,6 +73,7 @@ const huDress = (x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w });
 const huBlock = (w, g, face) => ({ id: ++thId, g, w, f: face, bomb: false });
 // Tempo and Casual: every word once, and again only when there are too few to fill the board
 function huFill(s) {
+  if (s.same) return frShuffle(s.same.start).map(x => huBlock(x.w, x.g, s.face));
   const all = s.G.flatMap((g, i) => g.w.map(w => [w, i])),
     list = [];
   while (list.length < s.W * s.H) list.push(...frShuffle(all));
@@ -80,6 +83,14 @@ function huFill(s) {
 function huDeal(s, b, ban = []) {
   const on = new Map();
   b.forEach(t => t && on.set(t.w, (on.get(t.w) || 0) + 1));
+  // the same words again: what fell in last time comes in the same order, as far as it fits the board
+  for (let k = 0; k < s.script.length; k++) {
+    const x = s.script[k],
+      g = s.G.findIndex(y => y.n === x.n);
+    if (g < 0 || g === s.ret || ban.includes(g) || (on.get(x.w) || 0) > (s.c.hd === 'on' ? 1 : 0)) continue;
+    s.script.splice(k, 1);
+    return huBlock(x.w, g, s.face);
+  }
   const gs = s.G.map((_, i) => i).filter(i => i !== s.ret && !ban.includes(i)),
     from = gs.length ? gs : s.G.map((_, i) => i).filter(i => !ban.includes(i)),
     twice = [...on.values()].filter(n => n > 1).length,
@@ -106,6 +117,14 @@ function huDeal(s, b, ban = []) {
 }
 // a full Survival board without a match in it
 function huStart(s) {
+  if (s.same) {
+    const lay = xs => xs.map(x => huBlock(x.w, x.g, s.face));
+    for (let k = 0; k < 400; k++) {
+      const x = lay(frShuffle(s.same.start));
+      if (!thRuns(x, s.W, s.H).length) return x;
+    }
+    return lay(s.same.start); // hardly ever: as it lay last time
+  }
   const b = [];
   for (let i = 0; i < s.W * s.H; i++) {
     const ban = [];
@@ -117,14 +136,17 @@ function huStart(s) {
 }
 
 // ---------- a game ----------
+let huRep = null; // the game to play again with the same words (set by the end screen's button)
 function huGo(cfg) {
+  const same = huRep;
+  huRep = null;
   const hm = huMode(cfg.hm)[0],
     surv = hm === 'survival',
     max = Math.min(TH_SLOTS.length, thAll('dna'));
   if (surv && max < 4) return toast('Pick more groups in the Library first.');
   const [n, W, H] = huSize(cfg.hz),
     c = Object.assign({}, cfg, { hm, hz: n, hg: Math.min(Number(cfg.hg), max) }),
-    gr = huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
+    gr = same ? same.gr : huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',
       cfg: Object.assign({}, cfg),
@@ -136,7 +158,12 @@ function huGo(cfg) {
       W,
       H,
       G: gr.now.map(huDress),
-      wait: gr.wait,
+      wait: gr.wait.slice(),
+      gr,
+      same,
+      script: same ? same.dealt.slice() : [], // Survival: what fell in last time
+      dealt: [], // … and this time
+      tries: same ? same.tries : [],
       b: [],
       q: [], // Tempo and Casual: the words still to find
       k: 0, // … and which of them is asked now
@@ -164,6 +191,7 @@ function huGo(cfg) {
   s.b = surv ? huStart(s) : huFill(s);
   s.q = surv ? [] : frShuffle(s.b.map(t => t.w));
   s.total = s.b.length;
+  s.start = s.b.map(t => ({ w: t.w, g: t.g }));
   inProg = 'thr';
   look('thr');
   stageEl.style.minHeight = '';
@@ -172,7 +200,7 @@ function huGo(cfg) {
   $('#stage').innerHTML =
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
-    `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div><div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
+    `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
     `${thLegend(s.G)}${thFold()}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
@@ -217,6 +245,7 @@ function huHud(s) {
   if (s.c.hm === 'tempo') set('#hua', huTime(s.ms));
   else set('#hua', s.first);
   set('#hual', s.c.hm === 'tempo' ? 'time' : 'right first time');
+  set('#hur', s.round);
   set('#hub', left);
   set('#hubl', left === 1 ? 'word left' : 'words left');
   const of = s.round === 1 ? s.total : s.laid || 1;
@@ -334,7 +363,7 @@ async function huAgain(s) {
   s.ask = null;
   if (!s.stack.length) return huOver(s);
   s.busy = true;
-  huTop(`<b>${pl(s.stack.length, 'word')} to go again</b>`);
+  huTop(`<b>Round ${s.round + 1}: ${pl(s.stack.length, 'word')} to go again</b>`);
   await thWait(800);
   if (!thLive(s)) return;
   stageEl.querySelector('.thtiles').innerHTML = '';
@@ -483,7 +512,9 @@ function huDrop(s) {
     for (let y = 0; y < s.H; y++) nb[(s.H - 1 - y) * s.W + x] = col[y] || null;
   }
   nb.forEach((t, i) => {
-    if (!t) nb[i] = huDeal(s, nb);
+    if (t) return;
+    nb[i] = huDeal(s, nb);
+    s.dealt.push({ w: nb[i].w, n: s.G[nb[i].g].n });
   });
   s.b = nb;
   return up;
@@ -558,6 +589,30 @@ function huJoin(s) {
 }
 
 // ---------- the end ----------
+// your tries with the same words, the latest one lit
+function huTries(s) {
+  const ts = s.tries;
+  if (ts.length < 2) return '';
+  const cols = s.surv
+      ? [
+          ['Points', t => t.pts.toLocaleString(LOC())],
+          ['Words found', t => t.right],
+          ['Matches', t => t.match]
+        ]
+      : [
+          ['Right first time', t => `${t.first} of ${t.total}`],
+          ['Rounds', t => t.round],
+          ...(s.c.hm === 'tempo' ? [['Time', t => huTime(t.ms)]] : [])
+        ],
+    from = Math.max(0, ts.length - 6);
+  return `<h4>Your tries with these words</h4><table class="hutries"><thead><tr><th>Try</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${ts
+    .slice(from)
+    .map(
+      (t, i) =>
+        `<tr${t === ts[ts.length - 1] ? ' class="now"' : ''}><td>${from + i + 1}</td>${cols.map(c => `<td>${c[1](t)}</td>`).join('')}</tr>`
+    )
+    .join('')}</tbody></table>`;
+}
 async function huOver(s) {
   s.busy = true;
   await thWait(300);
@@ -572,6 +627,8 @@ async function huOver(s) {
     best[k] = val;
     thPut({ hunt: best });
   }
+  const { first, total, round, ms, pts, right, match } = s;
+  s.tries = s.tries.concat({ first, total, round, ms, pts, right, match });
   inProg = null;
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
@@ -584,12 +641,20 @@ async function huOver(s) {
           stat(s.right, 'words found') +
           stat(s.match, 'matches')
         : (hm === 'tempo' ? stat(huTime(s.ms), 'time') : '') +
-          stat(`${s.first} of ${s.total}`, 'right first time')
-    }</div>` +
+          stat(`${s.first} of ${s.total}`, 'right first time') +
+          stat(s.round, s.round === 1 ? 'round' : 'rounds')
+    }</div>${huTries(s)}` +
     (ws.length
       ? `<h4>The words you missed</h4><div class="thlist">${ws.map(w => `<button type="button" data-say="${esc(thBare(w))}"><b lang="${sgBase()}">${esc(w.w)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>`
       : '') +
-    `</div><div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
+    `</div><div class="btns endb"><button class="pri" id="same">Replay same words</button><button id="hunew">New words</button><button id="endx">Exit</button></div>`;
   window.scrollTo({ top: 0, behavior: 'instant' });
   bindEnd(s);
+  const again = $('#same').onclick;
+  $('#hunew').onclick = again;
+  $('#same').onclick = () => {
+    huRep = s;
+    s.same = null; // no chain of old games
+    again();
+  };
 }

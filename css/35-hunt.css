@@ -201,6 +201,37 @@
 .hub .thscore {
   margin-bottom: 12px;
 }
+.hurnd {
+  text-align: center;
+}
+/* the end: your tries with the same words */
+.hutries {
+  margin: 10px auto 24px;
+  border-collapse: collapse;
+  color: #c3c6d0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.hutries th,
+.hutries td {
+  padding: 6px 18px;
+  text-align: center;
+}
+.hutries th {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hutries .now td {
+  background: #2d2f38;
+  color: #fff;
+  font-weight: 800;
+}
+.hutries .now td:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.hutries .now td:last-child {
+  border-radius: 0 10px 10px 0;
+}
 .hub .thbar {
   margin-top: 0;
 }
