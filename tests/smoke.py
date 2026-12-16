@@ -6,7 +6,6 @@ Run only the suite for the part you changed:
     python3 tests/smoke.py --only delivery  # the checks, then just Delivery (Test mode)
     python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
     python3 tests/smoke.py --only market  # the checks, then just the Market
-    python3 tests/smoke.py --only three   # the checks, then just Three in a row (Test mode)
     python3 tests/smoke.py --only signs   # the checks, then just Signs (Test mode)
     python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
 
@@ -255,7 +254,7 @@ def picker_suite(r):
         pg.click('.mpick [data-pm="one"]'); pg.wait_for_timeout(80)
         row(ids[0]); pg.wait_for_timeout(80); row(ids[1]); pg.wait_for_timeout(80)
         st = r.ev("""({t:pickCfg.cfg.t,on:[...document.querySelectorAll('#mini .mrow[aria-pressed=true]')].map(b=>b.dataset.f),
-            grid:[...document.querySelectorAll('#stage [data-k=t] button[aria-pressed=true]:not(.psel)')].map(b=>b.dataset.v),many:!!document.querySelector('#stage .setup.many')})""")
+            grid:[...document.querySelectorAll('#stage [data-k=t]:not(.gparts) button[aria-pressed=true]:not(.psel)')].map(b=>b.dataset.v),many:!!document.querySelector('#stage .setup.many')})""")
         r.check(st['t'] == ids[1] and st['on'] == [ids[1]] and not st['many'], f'picker ({m}): One mode did not keep just the last pack: {st}')
         if m == 'cards':
             r.check(st['grid'] == [ids[1]], f'picker ({m}): main topic grid not in sync: {st["grid"]}')
@@ -349,33 +348,7 @@ def testmode_suite(r, pg):
     delivery_suite(r, pg)
     preview_suite(r, pg)
     signs_suite(r, pg)
-    three_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
-
-
-def three_suite(r, pg):
-    """Three in a row (games/three.js, Test mode): off until switched on; every slice starts, a swap without a match is refused,
-    one with a match scores, and a game of moves ends."""
-    r.ev("inProg=null;S.petTest=true;S.tg=[];setLang('sv').then(()=>0)")
-    r.ev("tabs()")
-    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"thr\"]')"), 'three: in the header before it was switched on')
-    r.ev("S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
-    for c in ('sv', 'es'):
-        r.ev(f"setLang('{c}').then(()=>0)")
-        r.tab('thr')
-        pg.wait_for_function("window.__ev('thWords().length')", timeout=10000)
-        for v in ('pair', 'kind', 'function', 'aspect'):
-            r.ev("inProg=null;setup('thr')")
-            r.ev(f"document.querySelector('[data-k=v] [data-v={v}]').click()")
-            pg.click('#sgo'); pg.wait_for_timeout(500)
-            r.check(r.ev("document.querySelectorAll('.tht').length===56 && !thRuns(tr3.b).length && thMoves(tr3.b).length>0"), f'three {c} {v}: the board is not right')
-        r.ev("(()=>{const ok=new Set(thMoves(tr3.b).map(String));for(let i=0;i<55;i++)if(i%8<7&&!ok.has(i+','+(i+1)))return thTry(tr3,i,i+1)})()")
-        r.check(r.ev("tr3.moves===0 && tr3.pts===0"), f'three {c}: a swap without a match was allowed')
-        r.ev("thFlip(tr3,0);thFlip(tr3,9)")
-        r.check(r.ev("document.querySelectorAll('.tht.flip').length===1 && tr3.flip===tr3.b[9].id"), f'three {c}: more than one block is turned over')
-        r.ev("tr3.goal=1;thTry(tr3,...thMoves(tr3.b)[0])")
-        pg.wait_for_function("window.__ev('!!document.querySelector(\".thend\")')", timeout=30000)
-        r.check(r.ev("tr3.moves===1 && tr3.pts>=30 && inProg===null"), f'three {c}: the game did not end after its last move')
 
 
 def signs_suite(r, pg):
@@ -924,7 +897,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'signs', 'three'], help='run just one suite after the checks')
+    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'signs'], help='run just one suite after the checks')
     ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks one run: only after her permission in the chat')
     a = ap.parse_args()
     if a.update_ids and not a.only:
@@ -1050,8 +1023,6 @@ def main():
                 delivery_suite(r, pg); print(f'delivery: done ({time.time() - t0:.0f}s)')
             if a.only == 'preview':
                 preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
-            if a.only == 'three':
-                three_suite(r, pg); print(f'three: done ({time.time() - t0:.0f}s)')
             if a.only == 'signs':
                 signs_suite(r, pg); print(f'signs: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language

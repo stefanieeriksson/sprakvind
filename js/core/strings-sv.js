@@ -1622,6 +1622,10 @@ window.SV_STRINGS = {
   'Unlock *': 'Lås upp *',
   'Unlocked: *': 'Upplåst: *',
   'Word packs': 'Ordpaket',
+  DNA: 'DNA',
+  'Hide the groups': 'Dölj grupperna',
+  'Show the # groups': 'Visa de # grupperna',
+  'All of it': 'Allt',
   'Enable all language packs': 'Aktivera alla språkpaket',
   'Play every word pack. What you learn still counts, and your unlocked packs and picks are kept for when you turn it off.':
     'Spela alla ordpaket. Det du lär dig räknas ändå, och dina upplåsta paket och val sparas tills du stänger av det.',

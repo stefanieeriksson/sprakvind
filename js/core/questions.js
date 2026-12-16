@@ -32,6 +32,7 @@ function pool(c, dir) {
   const okx = x =>
     x.t === c.t && x.id !== c.id && x.es !== c.es && !EXS.has(c.es + '|' + x.es) && x.en !== c.en;
   let xs = mix(C.filter(x => x.o === c.o && okx(x)));
+  if (c.grp) xs = xs.filter(x => x.grp === c.grp).concat(xs.filter(x => x.grp !== c.grp)); // its own group first
   if (xs.length < 4) xs = xs.concat(mix(C.filter(x => x.o !== c.o && okx(x))));
   if (c.t === 'x') {
     const n = +c.en,

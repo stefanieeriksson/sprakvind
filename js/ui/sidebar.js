@@ -74,14 +74,14 @@ function inPlay() {
   if (mode === 'col') return 'off';
   if (mode === 'trn') {
     const pk = sntPicked(); // Trains uses the Library pick, or every unlocked pack without one
-    return pk.length ? new Set(pk) : null;
+    return pk.length ? new Set(pk.map(tPack)) : null;
   }
   const out = new Set();
   if (['cards', 'bet', 'run'].includes(mode)) {
     if (curShift && curShift.m === mode) return curShift.g;
     const t = pickCfg && pickCfg.m === mode ? pickCfg.cfg.t : setupOf(mode).t;
     if (!t || t === '*') return null;
-    tIds(t).forEach(x => out.add(x));
+    tIds(t).forEach(x => out.add(tPack(x)));
     return out;
   }
   const lc = liveCfg(mode);
@@ -132,9 +132,43 @@ const miniKey = ip =>
   (ip === 'off' ? 'off' : ip ? [...ip].sort().join(',') : 'all') +
   '|' +
   (pickActive() ? 'pick:' + pickCfg.cfg.t + (pickMany(mode) ? '+m' : '') : '');
+// the DNA packs opened or closed by hand (this visit); without that, a pack is open when some of its groups are picked
+const miniOpen = {};
+function miniExp(id) {
+  const b = () => document.querySelector(`#mini [data-exp="${id}"]`);
+  miniOpen[id] = b().getAttribute('aria-expanded') !== 'true';
+  paintMini();
+  b().focus();
+}
 function syncMini() {
   if (miniKey(inPlay()) !== miniSig) paintMini();
 }
+// the DNA packs first, under their own heading, in the order of the language file: [pack] or [null, heading]
+function dnaFirst(fs) {
+  const d = FAM.filter(f => f.dna && fs.some(x => x.id === f.id)),
+    rest = fs.filter(f => !f.dna),
+    row = f => [f];
+  if (!d.length) return rest.map(row);
+  return [[null, 'DNA']].concat(d.map(row), rest.length ? [[null, 'Word packs']] : [], rest.map(row));
+}
+// the groups inside a pack, each with its own level
+const partRows = (f, gp, pids) =>
+  `<ul class="mparts">${f.parts
+    .map(x => {
+      const id = f.id + ':' + x.id,
+        cs = C.filter(inT([id])),
+        st = status(id),
+        cnt = { need: 0, shaky: 0, getting: 0, solid: 0 },
+        on = gp && pids.includes(id);
+      cs.forEach(c => cnt[wordLv(c)]++);
+      const bar = ['solid', 'getting', 'shaky', 'need']
+        .map(l =>
+          cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / cs.length).toFixed(1)}%"></i>` : ''
+        )
+        .join('');
+      return `<li><button class="mrow mpart${on ? ' sel' : ''}" data-f="${id}"${gp ? ` aria-pressed="${on}"` : ''}><span class="mn"><b>${esc(x.en)}</b><small>${esc(x.why || '')}</small></span><span class="mbar" aria-hidden="true">${bar}</span><span class="mst ${st}">${STN[st]}</span></button></li>`;
+    })
+    .join('')}</ul>`;
 // the overview beside the game: one row per family, a bar of its stages and how many are to review (toReview)
 function paintMini() {
   const el = $('#mini');
@@ -205,18 +239,22 @@ function paintMini() {
   el.innerHTML =
     (typeof unlockRowHTML === 'function' ? unlockRowHTML(true) : '') +
     (shown.length ? '' : '<li class="mnone">No packs match. Pick another status or show all.</li>') +
-    shown
-      .map(f => {
+    dnaFirst(shown)
+      .map(([f, hd]) => {
+        if (hd) return `<li class="mhd">${hd}</li>`;
         const cs = C.filter(c => c.o === f.id),
           n = cs.length,
           cnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
         cs.forEach(c => cnt[wordLv(c)]++);
         const du = cs.filter(toReview).length,
           st = status(f.id);
-        const sel = gp && pids.includes(f.id);
+        const sel = gp && pids.includes(f.id),
+          some = gp && !sel && pids.some(x => tPack(x) === f.id),
+          ps = f.parts,
+          op = ps.length && (f.id in miniOpen ? miniOpen[f.id] : some);
         return (
-          `<li><button class="mrow${sel ? ' sel' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and the Arcade' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${du ? ` · ${du} to review` : ''}</small></span>` +
-          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button></li>`
+          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and the Arcade' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${ps.length ? ` · ${ps.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${ps.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
+          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, gp, pids) : ''}` : ''}</li>`
         );
       })
       .join('');

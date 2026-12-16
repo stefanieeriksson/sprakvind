@@ -50,8 +50,7 @@ const wkCan = (c, k) => {
 };
 // the words a set can come from (t: the shared pack choice)
 const wkCards = (t, k) => {
-  const ids = tIds(t);
-  return (t && t !== '*' ? C.filter(c => ids.includes(c.o)) : openC()).filter(c => wkCan(c, k));
+  return (t && t !== '*' ? C.filter(inT(tIds(t))) : openC()).filter(c => wkCan(c, k));
 };
 // the kind in force for a pack choice: the one picked, or Original when these packs have none of it
 const wkOf = t => {
@@ -132,7 +131,7 @@ function wkWrong(c, k, right) {
       ? []
       : mix(c.more.gap.slice(2))
           .map(wkCard)
-          .filter(x => x && x.t === c.t && !['small', 'twist'].includes(x.o) && !wkAlike(c, x));
+          .filter(x => x && x.t === c.t && !fam(x.o).dna && !wkAlike(c, x));
   return uniq(
     own.concat(
       gap.map(x => x.es),

@@ -64,7 +64,7 @@
 }
 .thcards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 .thcards button {
@@ -289,9 +289,9 @@
   width: auto;
   height: auto;
   padding: 2px 5px;
-  background: #fff;
-  box-shadow: inset 0 0 0 4px var(--c);
-  color: #1d1e24;
+  background: #0e0f12; /* black like the board, light words (her choice) */
+  box-shadow: inset 0 0 0 3px var(--c);
+  color: #fff;
   font-size: 1.85cqw;
   font-weight: 800;
   line-height: 1.1;
@@ -315,7 +315,7 @@
   animation: thturn 0.2s ease-out forwards;
 }
 .thboard[data-col='off'] .tht.flip .then {
-  box-shadow: inset 0 0 0 4px #5a5f6d; /* not its colour: that would give the group away */
+  box-shadow: inset 0 0 0 3px #5a5f6d; /* not its colour: that would give the group away */
 }
 .tht.on {
   z-index: 2;

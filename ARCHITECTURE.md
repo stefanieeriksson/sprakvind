@@ -172,6 +172,7 @@ docs/shops-schema.md    The format of shops and services in a language file (tic
 docs/market-art.md      The Market's drawing style (every shelf picture) and how to add a drawing.
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
+docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
 docs/three.md           Three in a row (Test mode): the rules, the word file, what the numbers are based on.
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/

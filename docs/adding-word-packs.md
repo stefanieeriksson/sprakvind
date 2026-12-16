@@ -66,7 +66,8 @@ Typographic quotes (’ “ ”) are fine *inside* the text.
 | `ic` | yes | The icon (see below). |
 | `hue` | yes | The icon tile's colour as a hue, 0–360 (0 red, 30 orange, 55 yellow, 120 green, 180 teal, 205 blue, 265 purple, 320 pink). Pick one that differs from packs listed next to it. |
 | `lv` | no | CEFR level shown as a badge: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`. Leave it out for A1. |
-| `overlap` | no | `true` only on the two small-words packs (`small`, `twist`): their words may also be in other packs (see 5). |
+| `overlap` | no | `true` only on the small-words packs (the DNA packs, `small`, `twist`): their words may also be in other packs (see 5). |
+| `parts` | no | Groups inside the pack: `[{"id": "often", "en": "How often", "why": "from always to never"}]`. Every word then needs a `grp`. See docs/dna.md. |
 | `perk` | **no, leave it out** | The bonus text for completing a pack. Perks are built into the code for the original packs only. |
 
 ### Icons (`ic`)
@@ -99,7 +100,7 @@ in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
 | `alt` | no | Other spellings that count as right when typing: `["vale", "va"]`. |
 | `t` | no | This word's type when it differs from the pack's `t`. |
 | `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
-| `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words". The game doesn't use them yet. |
+| `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words" and docs/dna.md. The game uses `grp` when the pack has `parts`; `ch` isn't used yet. |
 | `more` | no | Definition, synonyms, opposites and more, all in the language itself. See "The `more` field". The Casino uses it in Test mode (js/games/casino-sense.js). |
 | `sell`, `col`, `plOnly`, `r` | no | Used by the Market and by pronouns. Leave them out in new packs unless you copy a pattern from an existing pack on purpose. |
 
@@ -108,7 +109,8 @@ the meanings. When unsure, open two existing packs of that language and match th
 
 ### Small words (`small`, `twist`)
 
-Two packs with the most common little words, in sv, de, es and ja (Dec 2026): they help a learner go from fishing for words
+**Swedish and Spanish have the four DNA packs instead (docs/dna.md, 16 Dec 2026).** This is how de and ja still work:
+two packs with the most common little words (Dec 2026): they help a learner go from fishing for words
 to following. The words are written in the form you hear (`gör`, not `göra`). Groups (`grp`):
 
 - `small`: `who` (I, you…), `does` (is, has, wants…), `yesno`, `asks` (question words), `glue` (and, that, if…; in
@@ -157,7 +159,7 @@ Accuracy matters more than quantity. Example sentences should not be textbook-bo
 details are welcome ("The cat reads the newspaper every Tuesday."), as long as they stay natural and at the learner's level. Write the words, then do a separate review pass: spelling, articles and
 gender, plural, the example sentence's grammar, and that the translation matches. Replace anything doubtful. Don't
 reuse a word that already exists in another pack of the same language (search the language's packs for it first).
-The only exception is the two small-words packs (`small`, `twist`), which overlap with other packs on purpose.
+The only exception is the small-words packs (the DNA packs, `small`, `twist`), which overlap with other packs on purpose.
 
 ## 6. Checks
 

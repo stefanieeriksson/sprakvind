@@ -112,13 +112,12 @@ function sntToks(t) {
 const sntCase = (t, up) =>
   t.replace(/\p{L}/u, ch => (up ? ch.toLocaleUpperCase(LANG.code) : ch.toLocaleLowerCase(LANG.code)));
 // the Library's picked packs (shared by the Study Hall, the Casino and Run), if any
-const sntPicked = () =>
-  tIds(((S.setup || {}).cards || {}).t).filter(id => FAM.some(f => f.id === id) && packOpen(id));
+const sntPicked = () => tIds(((S.setup || {}).cards || {}).t).filter(tOk);
 // the sentences to build: one per word, no repeats; the ones not seen lately first, in a random order
 function sntPool(len, qm) {
   const [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2),
     pk = sntPicked(),
-    from = pk.length ? C.filter(c => pk.includes(c.o)) : openC(),
+    from = pk.length ? C.filter(inT(pk)) : openC(),
     seen = new Set(),
     out = [];
   for (const c of mix(from.slice())) {
