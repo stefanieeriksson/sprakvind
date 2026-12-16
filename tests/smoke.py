@@ -7,7 +7,6 @@ Run only the suite for the part you changed:
     python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
     python3 tests/smoke.py --only market  # the checks, then just the Market
     python3 tests/smoke.py --only first   # the checks, then just the first round (Test mode)
-    python3 tests/smoke.py --only three   # the checks, then just Three in a row (Test mode)
     python3 tests/smoke.py --only signs   # the checks, then just Signs (Test mode)
     python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
 
@@ -352,49 +351,7 @@ def testmode_suite(r, pg):
     preview_suite(r, pg)
     first_round_suite(r, pg)
     signs_suite(r, pg)
-    three_suite(r, pg)
-    dna_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
-
-
-def dna_suite(r, pg):
-    """The DNA packs (docs/dna.md): open from the start, and a set can be one or more groups inside a pack."""
-    for c in ('sv', 'es'):
-        r.ev(f"inProg=null;S.apk=0;setLang('{c}').then(()=>0)")
-        r.check(r.ev("FAM.filter(f=>f.dna).length===4 && FAM.filter(f=>f.dna).every(f=>packOpen(f.id))"), f'dna {c}: the four packs should be open')
-        r.ev("setPickMany(false);switchTo('cards');setup('cards');panelPick('');miniOpen.dptm=true;paintMini()")
-        r.ev('document.querySelector(`#mini [data-f="dptm:often"]`).click()')
-        r.check(r.ev("newSet('cards',setupOf('cards')).q.every(c=>c.grp==='often')"), f'dna {c}: one group picked, but other words came too')
-        r.ev('document.querySelector(`#gparts [data-v="dptm:when"]`).click()')
-        r.check(r.ev("setupOf('bet').t") == 'dptm:often+dptm:when', f'dna {c}: a second group should join the first')
-        r.ev("document.querySelector('#gparts [data-v=dptm]').click()")
-        r.check(r.ev("setupOf('bet').t") == 'dptm', f'dna {c}: “All of it” should pick the whole pack')
-        r.ev("panelPick('');S.apk=true")
-
-
-def three_suite(r, pg):
-    """Three in a row (games/three.js, Test mode): off until switched on; every slice starts, a swap without a match is refused,
-    one with a match scores, and a game of moves ends."""
-    r.ev("inProg=null;S.petTest=true;S.tg=[];setLang('sv').then(()=>0)")
-    r.ev("tabs()")
-    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"thr\"]')"), 'three: in the header before it was switched on')
-    r.ev("S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
-    for c in ('sv', 'es'):
-        r.ev(f"setLang('{c}').then(()=>0)")
-        r.tab('thr')
-        pg.wait_for_function("window.__ev('thWords().length')", timeout=10000)
-        for v in ('pair', 'kind', 'function', 'aspect', 'dna'):
-            r.ev("inProg=null;setup('thr')")
-            r.ev(f"document.querySelector('[data-k=v] [data-v={v}]').click()")
-            pg.click('#sgo'); pg.wait_for_timeout(500)
-            r.check(r.ev("document.querySelectorAll('.tht').length===56 && !thRuns(tr3.b).length && thMoves(tr3.b).length>0"), f'three {c} {v}: the board is not right')
-        r.ev("(()=>{const ok=new Set(thMoves(tr3.b).map(String));for(let i=0;i<55;i++)if(i%8<7&&!ok.has(i+','+(i+1)))return thTry(tr3,i,i+1)})()")
-        r.check(r.ev("tr3.moves===0 && tr3.pts===0"), f'three {c}: a swap without a match was allowed')
-        r.ev("thFlip(tr3,0);thFlip(tr3,9)")
-        r.check(r.ev("document.querySelectorAll('.tht.flip').length===1 && tr3.flip===tr3.b[9].id"), f'three {c}: more than one block is turned over')
-        r.ev("tr3.goal=1;thTry(tr3,...thMoves(tr3.b)[0])")
-        pg.wait_for_function("window.__ev('!!document.querySelector(\".thend\")')", timeout=30000)
-        r.check(r.ev("tr3.moves===1 && tr3.pts>=30 && inProg===null"), f'three {c}: the game did not end after its last move')
 
 
 def signs_suite(r, pg):
@@ -1021,7 +978,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs', 'three', 'dna'], help='run just one suite after the checks')
+    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs'], help='run just one suite after the checks')
     ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks the full run and --quick: only after her OK in the chat')
     a = ap.parse_args()
     if a.update_ids and not a.only:
@@ -1159,10 +1116,6 @@ def main():
                 preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
             if a.only == 'first':
                 first_round_suite(r, pg); print(f'first round: done ({time.time() - t0:.0f}s)')
-            if a.only == 'dna':
-                dna_suite(r, pg); print(f'dna: done ({time.time() - t0:.0f}s)')
-            if a.only == 'three':
-                three_suite(r, pg); print(f'three: done ({time.time() - t0:.0f}s)')
             if a.only == 'signs':
                 signs_suite(r, pg); print(f'signs: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language

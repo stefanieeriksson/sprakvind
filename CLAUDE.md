@@ -8,6 +8,8 @@
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
 - **Test only what is necessary.** Anything more without her OK is rogue. In practice:
   - A green check on GitHub is enough. "Merge" means merge: no test runs, no trial merge, no playing it through first.
+  - No automatic tests (tests/smoke.py) for a feature that is still being brainstormed or is in Test mode; write them once it
+    has become something (her rule, 16 Dec 2026: the tests for Three in a row only ever found mistakes in themselves).
   - Never test the same thing twice, and never test what she says is already tested.
   - After a change: `node tools/check.js`, plus at most one short check of what you changed. Colours, texts and docs: no tests.
   - It costs her tokens (16 Dec 2026: a session re-tested two green PRs when she had only said "merge").
@@ -152,7 +154,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   Smoke tests set S.apk (progression_suite tests the locks).
 - DNA (16 Dec 2026, her design; docs/dna.md): the small words in four packs (Who & What, Action, Place, Time & Measure, Plot
   Twist) with groups inside (`parts` / `grp`); sv and es so far, replacing Basic and Twist. Always open. A set can be one or more
-  groups (`dptm:often`). Groups differ per language on purpose. Smoke: `--only dna`.
+  groups (`dptm:often`). Groups differ per language on purpose.
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):
   Signs (docs/signs.md), Three in a row (docs/three.md), Letter drop (games/letterdrop.js,
