@@ -38,7 +38,8 @@ start screen. The meaning stands above the board, one at a time, and you click t
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
-  again, until it stays empty. Arrows on both sides of the question go to another one, as often as you like (Casual too). The
+  again, until it stays empty. The arrows before the question (and the left / right keys) go to another one, as often as you like (Casual too).
+  The stack keeps its size, ends where the board ends and scrolls; its blocks show the word | what it means. The
   score is the time; best time per board size (16, 30 or 56 words).
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
 - **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
@@ -50,6 +51,7 @@ start screen. The meaning stands above the board, one at a time, and you click t
   it, with the word lit up (a switch, on at first). Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
+- Keys: Q = hear the word, A = hear its sentence (with the meaning on top: only after a miss, or it would give the answer away).
 - The asked words count for word progress, but not in the stack's rounds. No chips.
 - Words that mean the same are both right (`HU_SAME`).
 

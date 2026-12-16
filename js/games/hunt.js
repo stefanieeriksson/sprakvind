@@ -173,7 +173,7 @@ function huGo(cfg) {
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div><div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${surv ? '' : '<div class="hustack" id="hustack" aria-label="The stack: the words you missed"></div>'}${thFold()}</aside></div>`;
+    `${thLegend(s.G)}${thFold()}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
   thPaint(s);
@@ -228,7 +228,7 @@ function huStack(s) {
   el.innerHTML =
     `<b>${s.stack.length ? `Coming back: ${s.stack.length}` : 'The stack is empty'}</b>` +
     (s.stack.length
-      ? `<div>${s.stack.map(t => `<span style="${thVars(s.G[t.g].c)}" lang="${sgBase()}">${esc(t.w.w)}</span>`).join('')}</div>`
+      ? `<div tabindex="0">${s.stack.map(t => `<span style="${thVars(s.G[t.g].c)}"><em lang="${sgBase()}">${esc(t.w.w)}</em><i>${esc(t.w.en)}</i></span>`).join('')}</div>`
       : '<small>The words you miss land here and come back when the board is empty.</small>');
   const box = el.querySelector('div');
   if (box) box.scrollTop = box.scrollHeight;
@@ -304,6 +304,31 @@ function huTurn(s, d) {
   } else s.k += Number(d);
   huNext(s);
 }
+// keys: left / right = the arrows (right also goes on after a miss), Q = hear the word, A = hear its sentence
+function huKeys(k) {
+  const s = tr3;
+  if (!s || !s.hunt || !inProg || !thLive(s)) return false;
+  s.hold = false;
+  if (k === 'ArrowRight' && s.next) {
+    const go = s.next;
+    s.next = null;
+    go();
+    return true;
+  }
+  if (k === 'ArrowLeft' || k === 'ArrowRight') {
+    if (!s.surv && !s.next) huTurn(s, k === 'ArrowRight' ? 1 : -1);
+    return !s.surv;
+  }
+  if (!s.ask) return false;
+  // the meaning is the question: hearing the word would give the answer away
+  if (s.face === 'w' && !s.next) {
+    toast(k === 'a' ? 'The sentence comes after you answer' : 'You’ll hear the word after you answer', true);
+    return true;
+  }
+  const c = k === 'a' && huCard(s.ask);
+  say(c && c.x[0] ? c.x[0] : thBare(s.ask).replace(/\s*…\s*/g, ' '));
+  return true;
+}
 // the board is empty: lay the stack out again, or stop
 async function huAgain(s) {
   s.ask = null;
@@ -359,7 +384,8 @@ function huPlay(s) {
   box.onkeydown = e => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key],
       i = at(e);
-    if (!d || i < 0) return;
+    // left and right change the question, unless you walk the board with Tab
+    if (!d || i < 0 || (d[0] && !tabNav && !s.surv)) return;
     e.preventDefault();
     e.stopPropagation();
     // the next block that way, over any holes

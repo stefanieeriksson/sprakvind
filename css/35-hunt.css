@@ -209,43 +209,83 @@
   color: #c3c6d0;
   font-weight: 500;
 }
+/* the holding cell: its size never changes with what is in it, and it ends where the board ends */
+.th:has(.hustack) {
+  --side: 276px;
+}
 .hustack {
-  margin: 0 0 14px;
-  padding: 11px 12px;
+  position: relative;
+  min-height: 150px;
+  margin-top: 14px;
   border: 2px dashed #414452;
   border-radius: 14px;
 }
+.hustack > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 11px 10px;
+}
 .hustack b {
-  display: block;
   font-size: 14.5px;
 }
 .hustack small {
-  display: block;
   margin-top: 3px;
   color: #c3c6d0;
   font-size: 13px;
   line-height: 1.35;
 }
-.hustack div {
-  display: flex;
-  max-height: 190px;
-  flex-direction: column;
-  margin-top: 9px;
+.hustack > div > div {
+  min-height: 0;
+  flex: 1;
+  margin-top: 8px;
   overflow-y: auto;
+  scrollbar-color: #6b6f80 transparent;
+  scrollbar-width: thin;
 }
 .hustack span {
-  flex: none;
-  padding: 5px 10px 9px;
+  display: flex;
+  align-items: center;
+  padding: 6px 11px 11px;
   border-radius: 8px;
   background: var(--c);
   box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.3);
   color: var(--t);
-  font-size: 14px;
-  font-weight: 800;
-  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.25;
 }
 .hustack span + span {
-  margin-top: 2px;
+  margin-top: 3px;
+}
+/* the word | what it means */
+.hustack em,
+.hustack i {
+  font-style: normal;
+  overflow-wrap: break-word;
+}
+.hustack em {
+  max-width: 58%;
+  flex: none;
+  font-weight: 800;
+}
+.hustack i {
+  min-width: 0;
+  flex: 1;
+  margin-left: 9px;
+  padding-left: 9px;
+  border-left: 2px solid currentColor;
+  font-weight: 600;
+}
+@media (min-width: 961px) {
+  .hub .thside {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+  .hustack {
+    flex: 1 0 150px;
+  }
 }
 .thfold {
   padding: 0 12px;
@@ -270,6 +310,10 @@
   margin-bottom: 14px;
 }
 @media (max-width: 960px) {
+  .hustack {
+    height: 200px;
+    grid-column: 1 / -1;
+  }
   .th {
     grid-template-columns: minmax(0, 1fr);
   }

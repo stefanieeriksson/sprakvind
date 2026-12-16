@@ -1083,11 +1083,17 @@ game('thr', {
       stuck: of(TH_ENDS[2][2], d.stuck, TH_ENDS[2][3])
     };
   },
-  keys: [
-    ['← ↑ ↓ →', 'move, or swap the one you picked up'],
-    ['space', 'pick a block up'],
-    ['↵', 'show what it means']
-  ],
+  keys: () =>
+    tr3 && tr3.hunt
+      ? (tr3.surv ? [] : [['← →', 'the word before, the next one']]).concat([
+          ['Q', 'hear the word'],
+          ['A', 'hear the sentence']
+        ])
+      : [
+          ['← ↑ ↓ →', 'move, or swap the one you picked up'],
+          ['space', 'pick a block up'],
+          ['↵', 'show what it means']
+        ],
   leave: 'Leave this game?',
   state: () => tr3,
   track: 'three',
