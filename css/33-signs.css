@@ -215,13 +215,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 28px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 38px;
   color: var(--sgin);
   font-size: 14.5px;
 }
 .sgtop b {
   color: #fff;
+}
+/* sign colours: by aspect or by function (start screen and during a round) */
+.sgways {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #1f2126;
+}
+.sgways[hidden] {
+  display: none;
+}
+.sgways button {
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--sgin);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sgways button[aria-pressed='true'] {
+  background: #fff;
+  color: #23252b;
+}
+.sgwh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 18px;
+}
+.sgwh h4 {
+  margin: 0;
 }
 .sgrun {
   padding: 3px 11px;
@@ -873,6 +911,23 @@
   }
   .sgleg {
     display: none;
+  }
+  /* one line: the number, the colour switch, the streak */
+  .sgtop {
+    flex-wrap: nowrap;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .sg:not(.door) .sglab {
+    display: none;
+  }
+  .sgtop .sgways button {
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+  .sgrun {
+    padding: 3px 8px;
+    font-size: 13px;
   }
   .sgboard {
     min-height: 78px;

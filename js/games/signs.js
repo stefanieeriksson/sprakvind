@@ -55,8 +55,47 @@ const SG_NEAR = {
   also: ['neither', 'yes'],
   neither: ['also', 'no']
 };
-// sign colours: mixed for every question, so it's the picture that counts and not the colour
-const SG_COL = ['#c43d74', '#185fa5', '#c93a39', '#534ab7', '#0f7a5e', '#c4501f', '#a06208', '#4a7b17'];
+// what a sign's colour means, her two ways (16 Dec 2026), switched on the start screen and during a round:
+// - aspect:   what the word is about; a question word has the colour of its answers (cuándo, siempre, ahora…)
+// - function: what the word does to the sentence: yes, partly, no, a question, pointing
+const SG_WAYS = {
+  aspect: [
+    ['#c43d74', ['who', 'everyone', 'someone', 'other', 'noone']], // people
+    ['#185fa5', ['when', 'always', 'sometimes', 'never', 'now', 'before', 'after']], // time
+    ['#0f7a5e', ['where', 'here', 'there']], // places
+    ['#c4501f', ['much', 'all', 'almost', 'some', 'none']], // amounts
+    ['#6a4fc0', ['what', 'how', 'why', 'which']], // the other questions
+    ['#8a5a14', ['yes', 'no', 'also', 'neither', 'with', 'without']] // yes, no and company
+  ],
+  function: [
+    ['#2f7d32', ['yes', 'all', 'everyone', 'always', 'with', 'also']], // yes
+    ['#a87400', ['almost', 'some', 'sometimes', 'someone']], // partly
+    ['#c62f2e', ['no', 'none', 'noone', 'never', 'without', 'neither']], // no
+    ['#185fa5', ['who', 'what', 'when', 'where', 'how', 'why', 'which', 'much']], // a question
+    ['#6b7080', ['now', 'before', 'after', 'here', 'there', 'other']] // pointing
+  ]
+};
+const sgWay = () => (sgPast().way === 'function' ? 'function' : 'aspect');
+const sgCol = id => SG_WAYS[sgWay()].find(x => x[1].includes(id))[0];
+const sgWays = () =>
+  `<span class="sgways" role="group" aria-label="Sign colours">${[
+    ['aspect', 'By aspect'],
+    ['function', 'By function']
+  ]
+    .map(([w, n]) => `<button type="button" data-sgway="${w}" aria-pressed="${w === sgWay()}">${n}</button>`)
+    .join('')}</span>`;
+// the switch repaints the signs that are up; the question stays
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sgway]');
+  if (!b) return;
+  try {
+    localStorage.setItem(SG_KEY, JSON.stringify(Object.assign(sgPast(), { way: b.dataset.sgway })));
+  } catch (err) {}
+  stageEl
+    .querySelectorAll('[data-sgway]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.sgway === sgWay()));
+  stageEl.querySelectorAll('[data-sign]').forEach(x => x.style.setProperty('--c', sgCol(x.dataset.sign)));
+});
 
 // ---------- the content ----------
 const SGD_ALL = {}; // signs.json per language, once fetched
@@ -66,7 +105,7 @@ async function sgLoad() {
   if (!SGD_ALL[c]) SGD_ALL[c] = await window.palLoadSigns(c);
   return SGD_ALL[c];
 }
-// the last round of each kind, per language: {es: {words: {avg, right, n}}}
+// the last round of each kind, per language: {es: {words: {avg, right, n}}}, and the colours chosen (way)
 const SG_KEY = 'sprakvind-signs';
 const sgPast = () => {
   try {
@@ -103,7 +142,7 @@ function sgDrive(s) {
   c.parentNode.setAttribute('aria-valuenow', s.i + 1);
 }
 const sgTop = s =>
-  `<div class="sgtop"><span>${esc(s.lab)} · <b>${s.i + 1}</b> of ${s.n}</span><span class="sgrun" id="sgrun"${s.run > 1 ? '' : ' hidden'}>${s.run} in a row</span></div>`;
+  `<div class="sgtop"><span><span class="sglab">${esc(s.lab)} · </span><b>${s.i + 1}</b> of ${s.n}</span>${s.v === 'door' ? '' : sgWays()}<span class="sgrun" id="sgrun"${s.run > 1 ? '' : ' hidden'}>${s.run} in a row</span></div>`;
 
 // ---------- the start screen ----------
 // a round's small picture on the toggle
@@ -111,13 +150,11 @@ const SG_PIC = {
   words: () => ['where', 'never', 'some'],
   questions: () => ['who', 'when', 'why']
 };
-const sgSign = (id, col) => `<span class="sgs1" style="--c:${col}">${sgArt(id)}</span>`;
+const sgSign = id => `<span class="sgs1" data-sign="${id}" style="--c:${sgCol(id)}">${sgArt(id)}</span>`;
 const sgPicOf = v =>
   v === 'door'
     ? `<span class="sgkp">${['dog', 'wit', 'rob'].map(sgGuest).join('')}</span>`
-    : `<span class="sgkp">${SG_PIC[v]()
-        .map((id, i) => sgSign(id, SG_COL[(v === 'words' ? [3, 1, 0] : [5, 4, 2])[i]]))
-        .join('')}</span>`;
+    : `<span class="sgkp">${SG_PIC[v]().map(sgSign).join('')}</span>`;
 const sgIds = cfg =>
   cfg.v === 'questions'
     ? SG_FAMS[0][2]
@@ -138,7 +175,7 @@ function sgWall(cfg) {
   return sgIds(cfg)
     .map(
       id =>
-        `<button type="button" class="sgw" data-say="${esc(d.words[id].w)}" title="${esc(d.words[id].en)}">${sgSign(id, SG_COL[SG_ALL.indexOf(id) % SG_COL.length])}<b${sgLangAttr()}>${esc(d.words[id].w)}</b></button>`
+        `<button type="button" class="sgw" data-say="${esc(d.words[id].w)}" title="${esc(d.words[id].en)}">${sgSign(id)}<b${sgLangAttr()}>${esc(d.words[id].w)}</b></button>`
     )
     .join('');
 }
@@ -153,11 +190,12 @@ SUI.sgn = cfg => {
  <h4 id="sgkh">What kind of round?</h4><div class="sgkinds" role="group" aria-labelledby="sgkh" data-k="v">${SG_KINDS.map(([v, n, t]) => `<button type="button" class="sgk" data-v="${v}" aria-pressed="${v === cfg.v}">${sgPicOf(v)}<b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <div id="sgfams"><h4 id="sgfh">Which signs?</h4><div class="sgfs" role="group" aria-labelledby="sgfh" data-k="t"><button type="button" data-v="" aria-pressed="${!cfg.t}">All ${SG_ALL.length}</button>${SG_FAMS.map(([id, n]) => `<button type="button" data-v="${id}" aria-pressed="${id === cfg.t}">${esc(n)}</button>`).join('')}</div></div>
  <h4 id="sgnh">How many?</h4><div class="sgfs" role="group" aria-labelledby="sgnh" data-k="n">${[7, 12, 20].map(n => `<button type="button" data-v="${n}" aria-pressed="${n === cfg.n}">${n}</button>`).join('')}</div>
- ${hideCtl('sgn')}<h4 id="sgwh"></h4><div class="sgwallw"><div class="sgwall" id="sgwall"></div><p class="sgnote" id="sgnote"></p></div><div class="gofoot sggo"><span class="gico sggico" aria-hidden="true">${SG_CAR}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
+ ${hideCtl('sgn')}<div class="sgwh"><h4 id="sgwh"></h4>${sgWays()}</div><div class="sgwallw"><div class="sgwall" id="sgwall"></div><p class="sgnote" id="sgnote"></p></div><div class="gofoot sggo"><span class="gico sggico" aria-hidden="true">${SG_CAR}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       const w = $('#sgwall');
       if (!w) return;
       $('#sgfams').hidden = c.v !== 'words';
+      stageEl.querySelector('.sgways').hidden = c.v === 'door';
       w.className = 'sgwall ' + c.v;
       w.innerHTML = sgWall(c);
       $('#sgnote').textContent = note[c.v];
@@ -260,12 +298,11 @@ function sgNext() {
     fam = sgFam(id)[2],
     near = (SG_NEAR[id] || []).slice(0, 2),
     rest = frShuffle(fam.filter(x => x !== id && !near.includes(x))),
-    opts = frShuffle([id, ...near, ...rest].slice(0, 4)),
-    cols = frShuffle(SG_COL);
+    opts = frShuffle([id, ...near, ...rest].slice(0, 4));
   s.cur = { id, q, text: s.v === 'words' ? d.words[id].w : q.q };
   $('#stage').innerHTML =
     `<div class="sg ${s.v}">${sgTop(s)}<div class="sggan"><span class="sgleg"></span><span class="sgleg r"></span>${sgBoard(s.cur.text, s.v === 'words')}</div>` +
-    `<div class="sgs" role="group" aria-label="Which sign is it?">${opts.map((o, i) => `<button type="button" class="sgp" data-id="${o}" data-n="${i + 1}" style="--c:${cols[i]};--d:${i}" aria-label="Sign ${i + 1}: ${esc(SG_ALT[o])}"><span class="sgplate">${sgArt(o)}</span><span class="sgpole"></span></button>`).join('')}</div>` +
+    `<div class="sgs" role="group" aria-label="Which sign is it?">${opts.map((o, i) => `<button type="button" class="sgp" data-id="${o}" data-sign="${o}" data-n="${i + 1}" style="--c:${sgCol(o)};--d:${i}" aria-label="Sign ${i + 1}: ${esc(SG_ALT[o])}"><span class="sgplate">${sgArt(o)}</span><span class="sgpole"></span></button>`).join('')}</div>` +
     `<div class="sgres" id="sgres" role="status"></div>${sgRoad(s)}</div>`;
   stageEl.querySelector('.sgs').onclick = e => {
     const b = e.target.closest('.sgp');
@@ -374,7 +411,7 @@ function sgPick(b) {
   // words: the word in a sentence. Questions: the answer they got. The sign they picked by mistake says what it means.
   const wrong = ok
     ? ''
-    : `<p class="sgwhy">${sgSign(b.dataset.id, '#63666f')}<span>That one is <b${sgLangAttr()}>${esc(d.words[b.dataset.id].w)}</b> (${esc(d.words[b.dataset.id].en)}).</span></p>`;
+    : `<p class="sgwhy">${sgSign(b.dataset.id)}<span>That one is <b${sgLangAttr()}>${esc(d.words[b.dataset.id].w)}</b> (${esc(d.words[b.dataset.id].en)}).</span></p>`;
   if (s.v === 'words') {
     sgShow(esc(text), text);
     $('#sgres').innerHTML = sgCard(
@@ -540,7 +577,7 @@ function sgEnd() {
     `<div class="sgstats">${stat(`${s.right} of ${s.n}`, 'right')}${stat(s.best, 'most in a row')}${avg ? stat(sgSecs(avg) + ' s', 'for a right answer') : ''}</div>` +
     (faster ? `<p class="sgfast">${sgSecs(faster)} s faster than last time.</p>` : '') +
     (ids.length
-      ? `<h4>Signs to look at again</h4><div class="sgwall">${ids.map(id => `<button type="button" class="sgw" data-say="${esc(d.words[id].w)}">${sgSign(id, SG_COL[SG_ALL.indexOf(id) % SG_COL.length])}<b${sgLangAttr()}>${esc(d.words[id].w)}</b><small>${esc(d.words[id].en)}</small></button>`).join('')}</div>`
+      ? `<h4>Signs to look at again</h4><div class="sgwall">${ids.map(id => `<button type="button" class="sgw" data-say="${esc(d.words[id].w)}">${sgSign(id)}<b${sgLangAttr()}>${esc(d.words[id].w)}</b><small>${esc(d.words[id].en)}</small></button>`).join('')}</div>`
       : '') +
     (doors.length
       ? `<h4>Trouble at the door</h4><ul class="sgdoors">${doors.map(x => `<li><span${sgLangAttr()}>${sgMark(x.t)}</span>${spk(sgPlain(x.t), 0)}<small>${esc(sgPlain(x.en))}</small></li>`).join('')}</ul>`

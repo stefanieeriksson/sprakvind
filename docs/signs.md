@@ -16,7 +16,9 @@ Code: `js/games/signs.js`, drawings `js/games/signs-art.js`, styles `css/33-sign
 | **The door** | someone calls out who gets in to the party | the guests, then Open the door. Anyone not mentioned waits outside |
 
 - The wrong signs are the easiest to mix up (`SG_NEAR`), then others of the same family.
-- Sign colours are mixed for every question, so the picture counts, not the colour.
+- Sign colours mean something (her design, 16 Dec 2026), in one of two ways (`SG_WAYS`): **by aspect**, what the word is about
+  (a question word has the colour of its answers), or **by function**, what it does to the sentence (yes, partly, no, a
+  question, pointing). The toggle is on the start screen and during a round. A new sign needs a place in both.
 - The door has three levels: 3, 4 and 5 guests, and trickier sentences. Two right in a row go up, a miss goes down.
 - *Show the word: Off (listen only)* works in all three.
 - The end shows how many were right, the most in a row and the average time for a right answer. Speed is only mentioned
