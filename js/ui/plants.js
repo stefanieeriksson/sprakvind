@@ -1,7 +1,7 @@
 // ui/plants.js: Four other ways to draw the garden's plants, to choose from (the switch at the top right of the Garden).
 
 // species: a real plant per pack; strange: a made-up jungle; blooms: one big flower from above;
-// grow: the same flowers, small at first and bigger with every stage. orig: ui/art.js.
+// grow: the same flowers, small at first and bigger with every box. orig: ui/art.js.
 // All are drawn in a 100 x 116 box, scaled to the 60 x 70 one that every plant picture uses.
 // Stages: shaky = sprout, getting = young, solid = in flower; w = wilting (paler, hanging).
 const PLANT_STYLES = [
@@ -1157,8 +1157,9 @@ function plantOfBlooms(c0, lv, w, grow) {
           ));
   }
   const k1 =
-    (grow ? { shaky: 0.66, getting: 0.76, solid: 1.06 } : { shaky: 1.32, getting: 1.08, solid: 1 })[lv] *
-    (w ? 0.94 : 1);
+    (grow
+      ? { shaky: 0.66, getting: 0.76, solid: box(c0.id).b >= 5 ? 1.18 : 0.98 }
+      : { shaky: 1.32, getting: 1.08, solid: 1 })[lv] * (w ? 0.94 : 1);
   return (
     pAt(50, w ? 55 : 56, turn, `${k1.toFixed(2)} ${(w ? k1 * 0.9 : k1).toFixed(2)}`, d) +
     (w && lv !== 'shaky'

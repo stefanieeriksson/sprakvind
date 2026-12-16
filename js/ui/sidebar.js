@@ -3,7 +3,7 @@
 // "All · In play": the overview can show only the packs the current activity can draw words from
 let curShift = null,
   miniSig = '';
-// the status chips above the list (this visit only): Need / Shaky / Getting there / Solid, OR-ed together
+// the status chips above the list (this visit only): Need / Emerging / Getting there / Solid, OR-ed together
 const miniSt = new Set();
 function wordGroups(obj, out) {
   const walk = v => {

@@ -19,7 +19,7 @@ line that says what binds it ("from always to never").
 - Always open from the start, and first in the Library under the heading DNA, which folds (open at first, then as it was left: `S.dnaShut`).
 - A pack opens to its groups in the Library. A set (Study Hall, Casino, Arcade, Trains) can be a whole pack or one or more
   groups; the start screens show the groups of a picked pack too. "One" means one pack and any number of its groups.
-- Every group has its own level (Need, Shaky, Getting there, Solid), counted from its words: nothing extra is saved.
+- Every group has its own level (Need, Emerging, Getting there, Solid), counted from its words: nothing extra is saved.
 - No unlocking of groups ("not right now").
 - Three in a row: By aspect matches the groups (docs/three.md).
 - Wrong answers come from the word's own group first. Pairs that could both be right are in `"exclude"` in `language.json`.

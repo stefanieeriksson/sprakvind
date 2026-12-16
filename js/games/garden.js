@@ -3,8 +3,8 @@
 // ---------- the collection: the page's progress overview ----------
 // Garden: each family is a bed; each word a plant: seed → sprout → young plant → in flower. A plant wilts when its word is due.
 // Creatures: each word a creature: egg → hatchling → youngster → fully grown. A creature falls asleep when its word is due.
-// Only what you have started is here (her rule, 16 Dec 2026): no seeds, and a pack shows when at least one of its words has
-// been met. On laptops and tablets the left panel steers it: the packs picked there (the same pick as the games') and the
+// Only what you have collected is here (her rules, 16 Dec 2026): a word gets its plant when it is right once (box 2), and a
+// pack shows when it has at least one plant. In a bed the best words come first; the beds are sorted by GD_SORTS. On laptops and tablets the left panel steers it: the packs picked there (the same pick as the games') and the
 // status chips above its list; nothing picked = every pack you have started. Phones have no panel: there the garden has
 // its own row of pack levels.
 // filters on the garden strip (this visit only): stages are OR-ed, 'due for review' is AND-ed with them; pk: the pack levels
@@ -23,7 +23,46 @@ const gdWords = f => {
   const ids = gdPick().filter(x => tPack(x) === f.id);
   return C.filter(ids.length ? inT(ids) : c => c.o === f.id);
 };
-const gdStarted = f => gdWords(f).filter(c => S.b[c.id]);
+const gdStarted = f =>
+  gdWords(f)
+    .filter(c => wordLv(c) !== 'need')
+    .sort((a, b) => box(b.id).b - box(a.id).b || wilt(a) - wilt(b)); // then the pack's own order
+// the order of the beds (this device remembers it): recent = the pack you last answered a word of, right or wrong, in any
+// game; progress = the highest level first, then how far its words are; library = as in the left panel
+const GD_SORTS = [
+  ['recent', 'Recent'],
+  ['progress', 'Progress'],
+  ['library', 'Library order']
+];
+const GD_SORT_KEY = 'sprakvind-garden-sort';
+let gdSortPick = null;
+function gdSort() {
+  if (gdSortPick === null)
+    try {
+      gdSortPick = localStorage.getItem(GD_SORT_KEY) || '';
+    } catch (e) {
+      gdSortPick = '';
+    }
+  return (GD_SORTS.find(x => x[0] === gdSortPick) || GD_SORTS[0])[0];
+}
+function gdSorted(fs) {
+  const by = gdSort();
+  let val;
+  if (by === 'library') {
+    const ids = rank().map(f => f.id);
+    val = f => (f.dna ? 1e3 - FAM.findIndex(x => x.id === f.id) : -ids.indexOf(f.id));
+  } else if (by === 'progress')
+    val = f => {
+      const ws = gdWords(f),
+        lv = ['need', 'shaky', 'getting', 'solid'].indexOf(status(f.id));
+      return lv + ws.reduce((n, c) => n + box(c.id).b - 1, 0) / (4 * ws.length + 1);
+    };
+  else val = f => Math.max(...gdWords(f).map(c => (S.b[c.id] && S.b[c.id].t) || 0));
+  return fs
+    .map(f => [val(f), f])
+    .sort((a, b) => b[0] - a[0])
+    .map(x => x[1]);
+}
 // the packs in the garden; every = without the level filter
 function gdFams(every) {
   const ids = gdPick(),
@@ -43,9 +82,9 @@ function colStart() {
     K = cr ? 'creatures' : 'garden',
     ids = gdPick(),
     lv = gdLevels(),
-    fs = gdFams(),
+    fs = gdSorted(gdFams()),
     ws = fs.flatMap(gdStarted),
-    any = openC().some(c => S.b[c.id]);
+    any = openC().some(c => wordLv(c) !== 'need');
   // another pick in the left panel: its beds open again
   const sig = ids.join('+') + '|' + [...lv].join();
   if (sig !== GF.was) GF.shut = {};
@@ -73,11 +112,14 @@ function colStart() {
       ? `<p class="gpick">Your pick in the Library: <b>${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` + ${names.length - 4}` : ''}</b> <button type="button" class="linkb" data-gall>Show all my plants</button></p>`
       : '';
   const body = !any
-    ? '<div class="gempty"><p><b>Nothing is growing here yet.</b> Every word you practise gets a plant.</p><button type="button" class="pri" data-ggo>Go to the Study Hall</button></div>'
+    ? '<div class="gempty"><p><b>Nothing is growing here yet.</b> Every word you get right gets a plant.</p><button type="button" class="pri" data-ggo>Go to the Study Hall</button></div>'
     : packs +
       pick +
       (fs.length
         ? `<div class="csum" role="group" aria-label="Filter the ${cr ? 'collection' : 'garden'}: pick one or more stages, and/or due for review">${leg}<button type="button" class="ltired" data-gfd aria-pressed="${GF.due}" title="Show only words due for review"><b>${tired}</b> ${cr ? 'asleep: due for review' : 'wilting: due for review'}</button><button type="button" class="gfall"${gfOn() ? '' : ' hidden'}>Show all</button></div>` +
+          (fs.length > 1
+            ? `<div class="gsort"><span>Sort</span><div class="gart" role="group" aria-label="Sort the packs">${GD_SORTS.map(([v, n]) => `<button type="button" data-gsort="${v}" aria-pressed="${v === gdSort()}">${n}</button>`).join('')}</div></div>`
+            : '') +
           `<p class="gfnone"${gfOn() && !ws.some(gfm) ? '' : ' hidden'}>No plants match these filters. <button type="button" class="linkb gfall">Show all</button></p>`
         : `<p class="gfnone">${ids.length && !all.length ? 'Nothing is growing in the packs you picked yet.' : 'No packs match. Pick another status or show all.'}${ids.length ? '' : ' <button type="button" class="linkb" data-gall>Show all my plants</button>'}</p>`) +
       `<div class="beds" data-art="${cr ? 'orig' : plantStyle()}">${fs.map(bedHTML).join('')}</div>`;
@@ -99,6 +141,13 @@ function gdClick(e) {
   if (d.gart) {
     setPlantStyle(d.gart);
     return gdAgain(`[data-gart="${d.gart}"]`);
+  }
+  if (d.gsort) {
+    gdSortPick = d.gsort;
+    try {
+      localStorage.setItem(GD_SORT_KEY, d.gsort);
+    } catch (e) {}
+    return gdAgain(`[data-gsort="${d.gsort}"]`);
   }
   if (d.gpk) {
     GF.pk.has(d.gpk) ? GF.pk.delete(d.gpk) : GF.pk.add(d.gpk);

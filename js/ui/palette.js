@@ -17,7 +17,7 @@ const PALS = [
   ['Everywhere', 'g-coral', 'Focus ring', '#e0473a'],
   ['Everywhere', 'g-amber', 'Saffron highlight', '#f2a93b'],
   ['Status colours', 's-need', 'Need', '#e4d9cf'],
-  ['Status colours', 's-shaky', 'Shaky', '#f08a2b'],
+  ['Status colours', 's-shaky', 'Emerging', '#f08a2b'],
   ['Status colours', 's-get', 'Getting there', '#a8b94e'],
   ['Status colours', 's-solid', 'Solid', '#1fa64a'],
   ['Answer tiles', 'at-1', 'Tile 1 (circle)', '#d494ed'],
