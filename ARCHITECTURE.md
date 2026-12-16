@@ -181,13 +181,15 @@ tools/
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
-  smoke.py              Plays every game in every language in a headless browser. GitHub runs it; locally, only the suite you need (--only).
+  smoke.py              Plays the games in a headless browser. Never runs without Stefanie's permission.
   card_ids/<code>.txt   Snapshot of every card id. Saved progress depends on these never changing.
   load_order.js         Checks that no script uses something from a later script while loading.
-  first_round.js        The first round's category and next-question rules, in Node (run by smoke.py).
-  sync_merge.js         The sync merge rules and the chip ledger, in Node (run by smoke.py).
+  first_round.js        The first round's category and next-question rules, in Node (nothing runs it).
+  sync_merge.js         The sync merge rules and the chip ledger, in Node (nothing runs it).
   screens.py            Screenshots every screen, light and dark; compares two versions pixel by pixel.
-.github/workflows/check.yml  Runs check.js, load_order.js and the smoke test on every PR and push to main (free).
+.github/workflows/check.yml  Does the web copy build? On every PR and push to main.
+.github/workflows/words.yml  check.js, on main, only when word files changed.
+.github/workflows/startup.yml  load_order.js, on main, only when code changed.
 .github/workflows/lane.yml   Fails a lang/ PR (Gemini's language work) that changes files outside languages/.
 GEMINI.md               Instructions for Gemini (Antigravity): language content only, on lang/ branches with PRs.
 docs/pack-backlog.md    New word packs to make (codes, levels, concepts, English starting words), for Gemini's New pack recipe.
@@ -245,7 +247,7 @@ build only changes how the web copy is served:
   never a stale mix. A file of an old version that's gone is a real 404 (a player who keeps an old page open past
   a deploy sees "could not be loaded… reload the page" when picking another language).
 - boot.js finds the folder from its own address (`BASE`), so nothing else needs to know the version.
-- CI builds dist/ and runs `python3 tests/smoke.py --quick --dir dist` on it.
+- GitHub builds dist/ on every PR and push to main, to see that it builds.
 
 ## How data flows
 
@@ -315,7 +317,7 @@ as soon as it has verbs (with lines) for every level up to it.
 3. Add it to `SCRIPTS` in js/boot.js, after `core/sets.js` and before `app/wiring.js`.
 4. Game-specific key handling (beyond the legend), if any, in `core/keyboard.js`.
 5. Styles in a new `css/29-quiz.css`, linked at the end of the list in index.html.
-6. Add a round of it to tests/smoke.py. Run `node tests/load_order.js`.
+6. No tests (see the top of CLAUDE.md).
 
 **Change prices or payouts.** Casino daily cap and payouts: `CAP`, `WINS` in
 core/economy.js. Pet items: `PITEMS`
@@ -383,11 +385,11 @@ comment saying what it styles. Later files override earlier ones, so a rule in
 
 | Command | What | Time |
 |---|---|---|
-| `node tools/check.js` | Every language and pack is valid | 1 s |
+| `node tools/check.js` | Every language and pack is valid. Only when word files changed | 1 s |
 | `node tests/load_order.js` | No script uses a later script while loading (needs `npm install --no-save acorn`) | 1 s |
 | `node tests/sync_merge.js` | Sync merge rules and the chip ledger | 1 s |
-| `python3 tests/smoke.py --quick` | Spanish only, every game once. Locked: needs Stefanie's OK | ~20 s |
-| `python3 tests/smoke.py` | Every game in every language, card ids unchanged, both checks above. Locked: GitHub runs it | ~100 s |
+| `python3 tests/smoke.py --quick` | Spanish only, every game once. Never without Stefanie's permission | ~20 s |
+| `python3 tests/smoke.py` | Every game in every language. Never without Stefanie's permission | ~100 s |
 | `python3 tests/screens.py` | Screenshots for comparing before/after a refactor | a few minutes |
 
 The smoke test needs Python Playwright with Chromium.

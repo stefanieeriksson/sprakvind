@@ -49,9 +49,9 @@ per file, how the page loads, and recipes for common changes.
 | `languages/<code>/` | One folder per language: `language.json` (shops, pet and witness lines…) and `packs/<id>.json` (one word pack each). **Edit these** |
 | `js/` | The game's code: `core/` (engine), `games/` (one file per game), `ui/`, `app/` |
 | `css/` | Styles, one file per area, loaded in numbered order |
-| `tools/check.js` | Validates every language and pack: `node tools/check.js` (also runs on every PR) |
+| `tools/check.js` | Validates every language and pack: `node tools/check.js` (only when word files change) |
 | `tools/serve.sh` | Serves the game locally |
-| `tests/smoke.py` | Plays every game in every language in a headless browser |
+| `tests/smoke.py` | Plays the games in a headless browser. Never runs without Stefanie's permission |
 | `docs/adding-word-packs.md` | **How to add a word pack or words** (no programming) |
 | `docs/shops-schema.md` | Format of the shop and service content in a language file |
 | `docs/market-art.md` | The Market's drawing style, for new shelf pictures |
@@ -73,10 +73,8 @@ progress is then kept in the browser only.
 ## Testing
 
 ```
-node tools/check.js              # language files are valid (1 s)
-python3 tests/smoke.py --only market   # just one part: trains, market, delivery, preview or first
+node tools/check.js              # language files are valid (1 s); only when word files changed
 ```
 
-The smoke test needs Python Playwright with Chromium (`pip install playwright`,
-`playwright install chromium`). The full test is locked on purpose: GitHub runs it on every PR and push to `main`. For the load-order check it runs too:
-`npm install --no-save acorn`.
+GitHub checks the word files when they change, the start-up order when code changes, and that the web copy builds.
+When each one may run: the top of CLAUDE.md.

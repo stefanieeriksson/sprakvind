@@ -42,7 +42,7 @@ goes on a branch.*
 
 ## What every change must keep true
 
-- `node tools/check.js` prints `ok` for every language.
+- When word files change: `node tools/check.js` prints `ok` for every language.
 - **Never reorder or delete existing words in a language.** Saved progress is
   keyed by each word's position in its group. Add new words at the *end* of a
   group, then run `python3 tests/smoke.py --update-ids`. (Fixing a typo or

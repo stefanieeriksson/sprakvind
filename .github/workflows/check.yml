@@ -1,6 +1,5 @@
-# .github/workflows/check.yml: runs the language check, the load-order check and the smoke test on every pull
-# request and every push to main. Free for a public repo. It only reads the repo (no deploys, no pushes), so it
-# never triggers Netlify; Netlify deploys on its own from pushes to main.
+# .github/workflows/check.yml: does the web copy build (what Netlify runs)? On every pull request and every push to main.
+# It only reads the repo (no deploys, no pushes). The word files and the start-up order have their own files: words.yml, startup.yml.
 name: check
 on:
   pull_request:
@@ -13,7 +12,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    # pinned: Playwright's --with-deps knows the package names of this Ubuntu (it failed on ubuntu-latest)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -21,10 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Language files
-        run: node tools/check.js
-      - name: Load order
-        run: npm install --no-save acorn && node tests/load_order.js
       # The play-through (tests/smoke.py) must never be put back here: it never runs without Stefanie's permission.
       - name: Web copy build (what Netlify runs)
         run: node tools/build-dist.js dist

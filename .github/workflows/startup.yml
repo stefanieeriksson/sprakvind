@@ -1,0 +1,23 @@
+# .github/workflows/startup.yml: do the scripts load in the right order? Only when code changed (not design, layout, colours,
+# texts or language files).
+# Stefanie's rule, 16 Dec 2026. It runs when a commit lands on main or a PR is merged, never on a PR itself, so nothing is
+# checked twice. Don't add other triggers or other tests.
+name: start-up order
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/**'
+      - '!js/core/strings-sv.js'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save acorn && node tests/load_order.js
