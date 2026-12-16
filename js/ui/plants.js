@@ -1,13 +1,15 @@
-// ui/plants.js: Three other ways to draw the garden's plants, to choose from (the switch at the top right of the Garden).
+// ui/plants.js: Four other ways to draw the garden's plants, to choose from (the switch at the top right of the Garden).
 
-// species: a real plant per pack; strange: a made-up jungle; blooms: one big flower from above. orig: ui/art.js.
+// species: a real plant per pack; strange: a made-up jungle; blooms: one big flower from above;
+// grow: the same flowers, small at first and bigger with every stage. orig: ui/art.js.
 // All are drawn in a 100 x 116 box, scaled to the 60 x 70 one that every plant picture uses.
 // Stages: shaky = sprout, getting = young, solid = in flower; w = wilting (paler, hanging).
 const PLANT_STYLES = [
   ['orig', 'Original'],
   ['species', 'Real plants'],
   ['strange', 'Strange plants'],
-  ['blooms', 'Big blooms']
+  ['blooms', 'Big blooms'],
+  ['grow', 'Growing blooms']
 ];
 const PLANT_KEY = 'sprakvind-plants'; // this device only
 let plantPick = null;
@@ -1103,7 +1105,7 @@ const petalHue = h => {
   const x = (h + 720) % 360;
   return x > 62 && x < 178 ? (300 + (x - 62) * 0.9) % 360 : x;
 };
-function plantOfBlooms(c0, lv, w) {
+function plantOfBlooms(c0, lv, w, grow) {
   const r = rng(seedId(c0) + 'bl'),
     c = pCol(w),
     B = BLOOMS[Math.floor(r() * BLOOMS.length)],
@@ -1154,9 +1156,11 @@ function plantOfBlooms(c0, lv, w) {
             )
           ));
   }
-  const k1 = { shaky: 1.32, getting: 1.08, solid: w ? 0.94 : 1 }[lv];
+  const k1 =
+    (grow ? { shaky: 0.66, getting: 0.76, solid: 1.06 } : { shaky: 1.32, getting: 1.08, solid: 1 })[lv] *
+    (w ? 0.94 : 1);
   return (
-    pAt(50, w ? 55 : 56, turn, `${k1} ${w ? k1 * 0.9 : k1}`, d) +
+    pAt(50, w ? 55 : 56, turn, `${k1.toFixed(2)} ${(w ? k1 * 0.9 : k1).toFixed(2)}`, d) +
     (w && lv !== 'shaky'
       ? pAt(27, 107, 72, 0.5, pP(PETAL[B.p](28, 12), c(h, 80, 50))) +
         pAt(70, 110, -62, 0.42, pP(PETAL[B.p](28, 12), c(h, 80, 56)))
@@ -1165,9 +1169,11 @@ function plantOfBlooms(c0, lv, w) {
 }
 // the drawing in the picked style, or null for the original one
 function plantOther(c, lv, w) {
-  const f = { species: plantOfSpecies, strange: plantOfStrange, blooms: plantOfBlooms }[plantStyle()];
+  const f = { species: plantOfSpecies, strange: plantOfStrange, blooms: plantOfBlooms, grow: plantOfBlooms }[
+    plantStyle()
+  ];
   if (!f || lv === 'need') return null;
-  const d = f(c, lv, !!w),
-    near = lv === 'shaky' && plantStyle() !== 'blooms'; // a sprout is drawn from closer by
+  const d = f(c, lv, !!w, plantStyle() === 'grow'),
+    near = lv === 'shaky' && f !== plantOfBlooms; // a sprout is drawn from closer by
   return `<g transform="scale(.6)">${near ? `<g transform="translate(50 111) scale(1.34) translate(-50 -111)">${d}</g>` : d}${w ? pDrop : ''}</g>`;
 }
