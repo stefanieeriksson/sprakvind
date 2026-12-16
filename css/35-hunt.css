@@ -82,25 +82,25 @@
   color: #1d1e24;
   font-weight: 800;
 }
-/* the question: big, with the arrows or Skip beside it */
+/* the question: big, left-aligned after the arrows or Skip, so nothing moves when the word changes length */
 .hub {
   --head: 214px;
 }
 .huask {
   min-height: 76px;
+  justify-content: flex-start;
+  text-align: left;
 }
 .huq {
-  display: grid;
+  display: flex;
   width: 100%;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
-.huq > span:first-child {
-  text-align: right;
-}
-.huq > span:last-child {
-  text-align: left;
+.huq > span {
+  display: flex;
+  flex: none;
+  gap: 8px;
 }
 .huq > b {
   font-size: clamp(32px, 4vw, 52px);

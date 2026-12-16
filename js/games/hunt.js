@@ -287,11 +287,11 @@ function huNext(s) {
   const btn = (d, t, lab, off) =>
     `<button type="button" data-hunt="${d}" aria-label="${lab}" title="${lab}"${off ? ' disabled' : ''}>${t}</button>`;
   huTop(
-    `<div class="huq"><span>${s.surv ? '' : btn(-1, '‹', 'The word before', s.q.length < 2)}</span><b${s.face === 'en' ? ` lang="${sgBase()}">${esc(s.ask.w)}` : `>${esc(s.ask.en)}`}</b><span>${
+    `<div class="huq"><span>${
       s.surv
         ? btn('skip', `Skip <small>${s.skips}</small>`, `Another word: ${s.skips} left`, !s.skips)
-        : btn(1, '›', 'The next word', s.q.length < 2)
-    }</span></div>${s.sent ? `<p class="husent" lang="${sgBase()}">${huSentence(s.ask)}</p>` : ''}`
+        : btn(-1, '‹', 'The word before', s.q.length < 2) + btn(1, '›', 'The next word', s.q.length < 2)
+    }</span><b${s.face === 'en' ? ` lang="${sgBase()}">${esc(s.ask.w)}` : `>${esc(s.ask.en)}`}</b></div>${s.sent ? `<p class="husent" lang="${sgBase()}">${huSentence(s.ask)}</p>` : ''}`
   );
   if (s.face === 'en') thSay(s.ask); // the word is the question, so it can be heard right away
 }
