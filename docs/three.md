@@ -21,6 +21,8 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 - The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`, the first one is hers); a palette
   replaces your own colours. Groups that are nearly the same share a colour across the slices (`TH_SLOTS`), so that a word
   keeps its colour where it can; your own pick counts for the slice you are in. Words turn dark on a light colour. The clock waits while you pick.
+- The start page (`css/36-three-start.css`) is made of the game's own blocks, in three looks to choose from with a switch at its
+  bottom (Blocks, Flood, Wall), until she has picked one.
 - The words: the DNA packs and groups picked in the Library (the same pick as the Study Hall), or all of them when nothing is
   picked. The number of tile groups is what the pick has, 8 at most (the palettes have 8 colours). Below 4 it can't start: the
   blocks would match by themselves.

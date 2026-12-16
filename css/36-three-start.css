@@ -1,0 +1,533 @@
+/* css/36-three-start.css: the start page of Three in a row and Word Hunt (games/three.js): the page is made of the game's own
+   blocks. Three looks to choose from, with the switch at its bottom (#hp[data-pg]): blocks, flood, wall. */
+
+.hp {
+  container-type: inline-size;
+}
+.hp > [hidden],
+.hp button[hidden],
+.hp details[hidden],
+.hpmore div[hidden] {
+  display: none;
+}
+
+/* ---------- the top: which game, its name in blocks ---------- */
+.hphero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 8px 0 30px;
+}
+.hpin {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.thact {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 30px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #0e0f12;
+}
+#stage .thact button {
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #c3c6d0;
+  font-size: 16px;
+  font-weight: 700;
+}
+#stage .thact button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
+}
+#stage .hptitle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.18em 0.42em;
+  margin: 0;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(30px, 7.4cqi, 92px);
+  font-weight: 400;
+  line-height: 1;
+}
+.hp[data-act='three'] .hptitle {
+  font-size: clamp(26px, 5.4cqi, 72px);
+}
+.hptitle span {
+  display: inline-flex;
+  gap: 0.07em;
+}
+.hptitle i {
+  display: grid;
+  width: 1.16em;
+  height: 1.28em;
+  place-items: center;
+  padding-bottom: 0.1em;
+  border-radius: 0.2em;
+  background: var(--c);
+  box-shadow:
+    inset 0 0 0 0.03em rgba(255, 255, 255, 0.28),
+    inset 0 -0.11em 0 rgba(0, 0, 0, 0.32),
+    inset 0 0.06em 0 rgba(255, 255, 255, 0.25);
+  color: var(--t);
+  font-style: normal;
+  animation: hpdrop 0.55s calc(var(--n) * 50ms) cubic-bezier(0.3, 1.45, 0.55, 1) backwards;
+}
+@keyframes hpdrop {
+  from {
+    opacity: 0;
+    transform: translateY(-1.8em) rotate(-9deg);
+  }
+}
+#stage .hphero p {
+  max-width: none;
+  margin: 20px 0 0;
+  color: #fff;
+  font-size: clamp(16px, 1.9cqi, 21px);
+  font-weight: 600;
+}
+.thdemo,
+.hpwall {
+  display: none;
+}
+
+/* ---------- the big blocks: how to play, or what to match by ---------- */
+.hpbig {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.hpbig.five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#stage .hpbig button {
+  position: relative;
+  display: flex;
+  min-height: 196px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  padding: 18px 20px 24px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--c);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.26),
+    inset 0 -12px 0 rgba(0, 0, 0, 0.3),
+    inset 0 6px 0 rgba(255, 255, 255, 0.22);
+  color: var(--t);
+  text-align: left;
+  transition: transform 0.18s ease-out;
+}
+.hpbig b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(24px, 3cqi, 36px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.five b {
+  font-size: clamp(19px, 2.1cqi, 27px);
+}
+.hpbig button > span:last-child {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hpart {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  align-items: center;
+}
+.hpart svg {
+  width: min(100%, 190px);
+  fill: currentColor;
+}
+/* the picked one is pressed down, like a key, and ringed */
+#stage .hpbig button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 4px #1d1e24,
+    0 0 0 9px #fff,
+    inset 0 0 0 3px rgba(255, 255, 255, 0.26),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.3);
+  transform: translateY(5px);
+}
+/* real words that belong together, as small blocks */
+.hpex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hpex i {
+  padding: 4px 9px 7px;
+  border-radius: 8px;
+  background: #0e0f12;
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ---------- the smaller choices, in pictures ---------- */
+.hprow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px 40px;
+  margin-top: 26px;
+}
+#stage .hprow h4,
+#stage .hpmore h4 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.hpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#stage .hpo button {
+  display: flex;
+  min-width: 62px;
+  min-height: 96px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px 9px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--quiet, #2d2f38);
+  color: #fff;
+}
+#stage .hpo button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
+}
+.hpo b {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.hpo svg {
+  margin: auto;
+  fill: currentColor;
+}
+.hpsq {
+  display: grid;
+  grid-template-columns: repeat(2, 13px);
+  gap: 3px;
+  margin: auto;
+}
+.hpsq i {
+  width: 13px;
+  height: 11px;
+  border-radius: 3px;
+}
+.hptop span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: auto;
+}
+.hptop em {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 19px;
+  font-style: normal;
+  line-height: 1;
+}
+.hptop i {
+  padding: 2px 9px 5px;
+  border-radius: 7px;
+  background: #e6679f;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.28);
+  color: #17181d;
+  font-size: 13.5px;
+  font-style: normal;
+  font-weight: 800;
+}
+.hprow .thpills button {
+  min-height: 46px;
+  background: var(--quiet, #2d2f38);
+}
+.hprow .thpills button[aria-pressed='true'] {
+  background: #fff;
+}
+#stage .hpnote {
+  max-width: none;
+  margin: 12px 0 0;
+  color: var(--soft, #c3c6d0);
+  font-size: 14.5px;
+  text-align: center;
+}
+.hpnote:empty {
+  display: none;
+}
+.hpmore {
+  max-width: 900px;
+  margin: 18px auto 0;
+  border-radius: 18px;
+  background: var(--quiet, #26282f);
+}
+.hpmore summary {
+  padding: 13px 20px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.hpmore > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 6px 20px 20px;
+}
+.hpmore > div > div {
+  flex: 1 1 220px;
+}
+.hpmore .thpills button {
+  background: #0e0f12;
+}
+.hpmore .thpills button[aria-pressed='true'] {
+  background: #fff;
+}
+.hpmore .thnote {
+  color: var(--soft, #c3c6d0);
+}
+#stage .hpwords button,
+#stage .hppages button {
+  min-height: 34px;
+  margin: 0 0 0 8px;
+  padding: 3px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--quiet, #2d2f38);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hppages {
+  margin-top: 26px;
+  color: var(--soft, #c3c6d0);
+  font-size: 14px;
+  text-align: center;
+}
+#stage .hppages button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
+}
+/* Start is a block too */
+.stage[data-look='thr'] .thgo button.pri {
+  min-height: 60px;
+  padding: 4px 48px 11px;
+  border: 0;
+  border-radius: 17px;
+  background: #e6679f;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
+    inset 0 -8px 0 rgba(0, 0, 0, 0.3);
+  color: #17181d;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.stage[data-look='thr'] .thgo button.pri:disabled {
+  background: #414452;
+  color: #c3c6d0;
+}
+
+/* ---------- Flood: the whole page takes the colour of what you pick ---------- */
+.stage[data-look='thr'] {
+  transition: background-color 0.35s;
+}
+.stage[data-look='thr']:has(.hp[data-pg='flood']) {
+  --thbg: #b3261e;
+}
+.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='survival']) {
+  --thbg: #cf2a67;
+}
+.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='tempo']) {
+  --thbg: #3338e0;
+}
+.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='casual']) {
+  --thbg: #17734a;
+}
+.hp[data-pg='flood'] {
+  --quiet: rgba(0, 0, 0, 0.26);
+  --soft: #fff;
+}
+[data-pg='flood'] .hphero {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: start;
+  gap: 30px;
+  padding: 8px 14px 34px 0;
+}
+[data-pg='flood'] .hpin {
+  justify-items: start;
+  text-align: left;
+}
+#stage [data-pg='flood'] .hptitle {
+  justify-content: flex-start;
+  gap: 0 0.24em;
+  font-size: clamp(52px, 13cqi, 190px);
+  line-height: 0.86;
+}
+#stage [data-pg='flood'][data-act='three'] .hptitle {
+  font-size: clamp(44px, 10.5cqi, 150px);
+}
+[data-pg='flood'] .hptitle span {
+  gap: 0;
+}
+[data-pg='flood'] .hptitle i,
+[data-pg='wall'] .hptitle i {
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  animation: none;
+}
+/* a real little board, tilted */
+[data-pg='flood'] .thdemo,
+.thdemo span {
+  display: grid;
+}
+[data-pg='flood'] .thdemo {
+  grid-template-columns: repeat(3, clamp(74px, 9cqi, 128px));
+  gap: 7px;
+  padding: 12px;
+  border-radius: 24px;
+  background: #0e0f12;
+  transform: rotate(7deg);
+}
+.thdemo span,
+.hpwall span {
+  place-items: center;
+  border-radius: 12px;
+  background: var(--c);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
+    inset 0 -7px 0 rgba(0, 0, 0, 0.32);
+  color: var(--t);
+  font-weight: 800;
+}
+.thdemo span {
+  height: clamp(54px, 6.6cqi, 92px);
+  padding-bottom: 5px;
+  font-size: clamp(14px, 1.7cqi, 22px);
+}
+#stage [data-pg='flood'] .hpbig button {
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: none;
+  color: #fff;
+}
+#stage [data-pg='flood'] .hpbig button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--thbg);
+  transform: none;
+}
+
+/* ---------- Wall: the name on a wall of words ---------- */
+[data-pg='wall'] .hphero {
+  min-height: clamp(330px, 34cqi, 460px);
+  align-content: center;
+  margin-bottom: 26px;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #0e0f12;
+}
+[data-pg='wall'] .hpwall {
+  position: absolute;
+  inset: -90px -120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 7px;
+  transform: rotate(-8deg);
+}
+.hpwall span {
+  display: grid;
+  min-width: 96px;
+  height: 58px;
+  flex: 1 0 auto;
+  padding: 0 18px 6px;
+  font-size: 19px;
+}
+[data-pg='wall'] .hpin {
+  padding: 24px 44px 30px;
+  border-radius: 28px;
+  background: #0e0f12;
+}
+[data-pg='wall'] .thact {
+  margin-bottom: 20px;
+  background: #2d2f38;
+}
+#stage [data-pg='wall'] .hptitle {
+  font-size: clamp(46px, 9.5cqi, 130px);
+  line-height: 0.92;
+}
+[data-pg='wall'] .hptitle span {
+  gap: 0;
+}
+#stage [data-pg='wall'] .hpbig button {
+  min-height: 150px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #stage .hpbig button:hover {
+    transform: translateY(-4px);
+  }
+  #stage .hpbig button[aria-pressed='true']:hover {
+    transform: translateY(5px);
+  }
+  #stage [data-pg='flood'] .hpbig button[aria-pressed='true']:hover {
+    transform: none;
+  }
+}
+@container (max-width: 900px) {
+  .hpbig.five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #stage .hpbig button {
+    min-height: 168px;
+    padding: 15px 16px 22px;
+  }
+}
+@container (max-width: 620px) {
+  .hpbig,
+  .hpbig.five {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #stage .hpbig button {
+    min-height: 0;
+  }
+  [data-pg='flood'] .hphero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hptitle i {
+    animation: none;
+  }
+  .stage[data-look='thr'] {
+    transition: none;
+  }
+}
