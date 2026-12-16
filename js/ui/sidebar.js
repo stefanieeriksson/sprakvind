@@ -136,7 +136,10 @@ const miniKey = ip =>
 const miniOpen = {};
 function miniExp(id) {
   const b = () => document.querySelector(`#mini [data-exp="${id}"]`);
-  miniOpen[id] = b().getAttribute('aria-expanded') !== 'true';
+  if (id === 'dna') {
+    S.dnaShut = S.dnaShut ? 0 : 1; // the whole DNA part: open at first, then as it was left
+    save();
+  } else miniOpen[id] = b().getAttribute('aria-expanded') !== 'true';
   paintMini();
   b().focus();
 }
@@ -149,7 +152,11 @@ function dnaFirst(fs) {
     rest = fs.filter(f => !f.dna),
     row = f => [f];
   if (!d.length) return rest.map(row);
-  return [[null, 'DNA']].concat(d.map(row), rest.length ? [[null, 'Word packs']] : [], rest.map(row));
+  return [[null, 'DNA']].concat(
+    S.dnaShut ? [] : d.map(row),
+    rest.length ? [[null, 'Word packs']] : [],
+    rest.map(row)
+  );
 }
 // the groups inside a pack, each with its own level
 const partRows = (f, gp, pids) =>
@@ -166,7 +173,7 @@ const partRows = (f, gp, pids) =>
           cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / cs.length).toFixed(1)}%"></i>` : ''
         )
         .join('');
-      return `<li><button class="mrow mpart${on ? ' sel' : ''}" data-f="${id}"${gp ? ` aria-pressed="${on}"` : ''}><span class="mn"><b>${esc(x.en)}</b><small>${esc(x.why || '')}</small></span><span class="mbar" aria-hidden="true">${bar}</span><span class="mst ${st}">${STN[st]}</span></button></li>`;
+      return `<li><button class="mrow mpart${on ? ' sel' : ''}" data-f="${id}"${gp ? ` aria-pressed="${on}"` : ''}><span class="mn"><b>${esc(x.en)}</b><small>${cs.length} words${x.why ? ' · ' + esc(x.why) : ''}</small></span><span class="mbar" aria-hidden="true">${bar}</span><span class="mst ${st}">${STN[st]}</span></button></li>`;
     })
     .join('')}</ul>`;
 // the overview beside the game: one row per family, a bar of its stages and how many are to review (toReview)
@@ -241,6 +248,8 @@ function paintMini() {
     (shown.length ? '' : '<li class="mnone">No packs match. Pick another status or show all.</li>') +
     dnaFirst(shown)
       .map(([f, hd]) => {
+        if (hd === 'DNA')
+          return `<li><button type="button" class="mexp mdna" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA</button></li>`;
         if (hd) return `<li class="mhd">${hd}</li>`;
         const cs = C.filter(c => c.o === f.id),
           n = cs.length,

@@ -16,7 +16,7 @@ line that says what binds it ("from always to never").
 
 ## In the game
 
-- Always open from the start, and first in the Library under the heading DNA.
+- Always open from the start, and first in the Library under the heading DNA, which folds (open at first, then as it was left: `S.dnaShut`).
 - A pack opens to its groups in the Library. A set (Study Hall, Casino, Arcade, Trains) can be a whole pack or one or more
   groups; the start screens show the groups of a picked pack too. "One" means one pack and any number of its groups.
 - Every group has its own level (Need, Shaky, Getting there, Solid), counted from its words: nothing extra is saved.
