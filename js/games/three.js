@@ -290,7 +290,7 @@ function thTile(G, near = []) {
   return { id: ++thId, g, w, f, bomb: false };
 }
 // every line of three or more: [{at: [indexes], g}]
-function thRuns(b) {
+function thRuns(b, W = TW, H = TH) {
   const out = [],
     scan = (n, m, ix) => {
       for (let i = 0; i < n; i++)
@@ -301,8 +301,8 @@ function thRuns(b) {
             out.push({ g: t.g, at: Array.from({ length: k - j }, (_, d) => ix(i, j + d)) });
         }
     };
-  scan(TH, TW, (y, x) => y * TW + x);
-  scan(TW, TH, (x, y) => y * TW + x);
+  scan(H, W, (y, x) => y * W + x);
+  scan(W, H, (x, y) => y * W + x);
   return out;
 }
 const thSwap = (b, i, j) => {
@@ -453,11 +453,11 @@ SUI.thr = cfg => {
    ],
    cfg.ht
  )}</div><p class="thnote" id="hutn"></p></div>
- <div data-hm="board"><h4 id="huzh">How many words?</h4><div class="thpills" role="group" aria-labelledby="huzh" data-k="hz">${pills(
+ <div><h4 id="huzh">How many words?</h4><div class="thpills" role="group" aria-labelledby="huzh" data-k="hz">${pills(
    'hz',
    HU_SIZES.map(([n, w, h]) => [n, `${n} <small>${w} × ${h}</small>`]),
    cfg.hz
- )}</div></div>
+ )}</div>
  <div data-hm="survival"><h4 id="huxh">New groups join</h4><div class="thpills" role="group" aria-labelledby="huxh" data-k="hx">${pills(
    'hx',
    [
@@ -473,7 +473,7 @@ SUI.thr = cfg => {
      ['on', 'On']
    ],
    cfg.hd
- )}</div><p class="thnote" id="hudn"></p></div></div></div>
+ )}</div><p class="thnote" id="hudn"></p></div></div></div></div>
  <div data-act="three"> <h4 id="thvh">Match by</h4><div class="thcards" role="group" aria-labelledby="thvh" data-k="v">${TH_SLICES.map(([v, n, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cfg.v}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <div class="thcols"><div><h4 id="thgh">How many tile groups?</h4><div class="thpills" role="group" aria-labelledby="thgh" data-k="g">${pills(
    'g',
@@ -540,7 +540,7 @@ SUI.thr = cfg => {
           ? short
           : max < 4
             ? `Your pick has ${pl(max, 'tile group')}, so you play with all of it.`
-            : `${g} of ${all || '…'}: the game picks which, and shows them beside the board.`;
+            : `${g} of ${all || '…'}: the game picks which, and shows them beside the board.${c.hm === 'survival' && c.hz < 56 && g > 5 ? ' On a small board, fewer groups give more matches.' : ''}`;
         $('#hutn').textContent =
           c.ht === 'word'
             ? 'The blocks show the meanings. Easier, good for new words. It has its own best scores.'
@@ -554,14 +554,16 @@ SUI.thr = cfg => {
         $('#hudn').textContent =
           c.hd === 'on'
             ? 'A few words are on the board twice. Either one is right, so you can choose the one that makes a match.'
-            : g < 8
+            : g < 8 && c.hz === 56
               ? 'Every word is there once, as far as the words go. The board has 56 blocks, so with fewer than 8 tile groups some come twice.'
               : 'Every word is there once, as far as the words go.';
         const k = huMode(c.hm),
           [n] = huSize(c.hz),
           best = (thStore().hunt || {})[huKey(Object.assign({}, c, { hg: g, hz: n }))];
         $('#dsum').textContent =
-          c.hm === 'survival' ? `Word Hunt: Survival, ${g} tile groups` : `Word Hunt: ${k[1]}, ${n} words`;
+          c.hm === 'survival'
+            ? `Word Hunt: Survival, ${g} tile groups, ${n} words`
+            : `Word Hunt: ${k[1]}, ${n} words`;
         $('#sinfo').textContent = best
           ? `Your best: ${c.hm === 'survival' ? best.toLocaleString(LOC()) + ' points' : huTime(best)}`
           : 'Counts for your word progress. No chips.';

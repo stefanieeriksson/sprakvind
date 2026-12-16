@@ -5,7 +5,7 @@
 //   next one is already up. When the board is empty, the stack is laid out again, until the stack stays empty. Your time is
 //   the score. The arrows beside the question go to another one, as often as you like.
 // - Casual: the same without a clock; after a miss the right word stays lit until you click.
-// - Survival: 3 lives and 7 skips, always 8 x 7. A right word goes and its column falls; three of the same group in a line is a match:
+// - Survival: 3 lives and 7 skips. A right word goes and its column falls; three of the same group in a line is a match:
 //   points and a life (5 at most). A miss costs a life.
 // - Duplicates (Survival, off at first): off, every word is on the board once, as long as there are enough words; on, a few
 //   are there twice, so you can choose which one to click.
@@ -29,7 +29,7 @@ const HU_LIVES = 3,
   HU_MAX = 5,
   HU_LAST = 3,
   HU_SKIPS = 7,
-  HU_TWICE = 6; // Survival: at most this many words are on the board twice
+  HU_TWICE = 6; // Survival: at most this many words are on the 8 x 7 board twice (fewer on a small one)
 // words that mean the same: either one is right
 const HU_SAME = { sv: [['förmodligen', 'nog']], es: [['quizás', 'a lo mejor']] };
 const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[0];
@@ -44,8 +44,10 @@ const huKey = c =>
   [
     sgBase(),
     c.hm,
-    c.hm === 'survival' ? (c.hx === 'on' ? 'join' : c.hg) + (c.hd === 'on' ? '-twice' : '') : c.hz
+    c.hz,
+    c.hm === 'survival' ? (c.hx === 'on' ? 'join' : c.hg) + (c.hd === 'on' ? '-twice' : '') : ''
   ]
+    .filter(Boolean)
     .concat(c.ht === 'word' ? 'word' : [])
     .join('-');
 const HU_HEART =
@@ -95,7 +97,8 @@ function huDeal(s, b, ban = []) {
   const once = words(0),
     again = words(1);
   let hit;
-  if (s.c.hd === 'on' && again.length && twice < HU_TWICE && Math.random() < 0.15) hit = pick(again);
+  if (s.c.hd === 'on' && again.length && twice < (HU_TWICE * s.W * s.H) / 56 && Math.random() < 0.15)
+    hit = pick(again);
   else if (once.length) hit = pick(once);
   else if (again.length) hit = pick(again);
   else hit = pick(from.flatMap(i => s.G[i].w.map(w => [w, i]))); // a very small pick: more than twice then
@@ -119,9 +122,9 @@ function huGo(cfg) {
     surv = hm === 'survival',
     max = Math.min(TH_SLOTS.length, thAll('dna'));
   if (surv && max < 4) return toast('Pick more groups in the Library first.');
-  const [n, W, H] = surv ? HU_SIZES[2] : huSize(cfg.hz),
+  const [n, W, H] = huSize(cfg.hz),
     c = Object.assign({}, cfg, { hm, hz: n, hg: Math.min(Number(cfg.hg), max) }),
-    gr = huGroups(c.hg, surv && cfg.hd !== 'on' ? 62 : 0), // 56 blocks and a few to fall in
+    gr = huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',
       cfg: Object.assign({}, cfg),
@@ -455,7 +458,7 @@ async function huFall(s, i) {
   huPlace(s, huDrop(s));
   await thWait(330);
   let chain = 0;
-  for (let rs = thRuns(s.b); rs.length; rs = thRuns(s.b)) {
+  for (let rs = thRuns(s.b, s.W, s.H); rs.length; rs = thRuns(s.b, s.W, s.H)) {
     if (!thLive(s)) return;
     chain++;
     const gone = new Set(rs.flatMap(r => r.at)),

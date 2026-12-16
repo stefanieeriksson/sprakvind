@@ -39,10 +39,10 @@ start screen. The meaning stands above the board, one at a time, and you click t
   again, until it stays empty. Arrows on both sides of the question go to another one, as often as you like (Casual too). The
   score is the time; best time per board size (16, 30 or 56 words).
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
-- **Survival**: 3 lives and 7 skips per game, always 8 x 7. The column falls, three of a group (colour) in a line is a match: points and a life, 5
+- **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).
-- **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the board has 56
-  blocks, 8 groups have about 50 to 65 words); on, up to 6 words are there twice, so you choose which one to click.
+- **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the big board has 56
+  blocks, 8 groups have about 50 to 65 words); on, a few words are there twice (6 at most), so you choose which one to click.
 - **On top** (all three): the meaning, with the words on the blocks; or the word, with the meanings on the blocks. The second is
   easier and keeps its own bests. Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
