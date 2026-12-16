@@ -1,0 +1,667 @@
+/* css/34-three.css: Three in a row (games/three.js, Test mode): sunny page, dark board, word blocks in three looks. */
+.stage[data-look='thr'] {
+  --thbg: #ffd256;
+  --thin: #3a2410;
+  border-color: var(--thbg);
+  background: var(--thbg);
+  color: var(--thin);
+}
+.stage[data-look='thr'] h3,
+.stage[data-look='thr'] h4 {
+  color: var(--thin);
+}
+#stage .thh h3,
+#stage .thend h3 {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(30px, 3.8vw, 42px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+#stage .thh h3 small {
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--thin);
+  color: #fff;
+  font:
+    700 13px Manrope,
+    sans-serif;
+  vertical-align: middle;
+}
+
+/* ---------- start screen ---------- */
+.thh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+.thh p {
+  max-width: 46ch;
+}
+.thdemo {
+  display: grid;
+  grid-template-columns: repeat(3, 92px);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #2b1a36;
+}
+.thdemo span {
+  display: grid;
+  height: 46px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--c);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.thcards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.thcards button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--thin);
+  text-align: left;
+}
+.thcards b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.thcards span {
+  color: #6d5640;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.thcards button[aria-pressed='true'] {
+  border-color: var(--thin);
+  background: #fff;
+}
+.thcols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.thpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.thpills[hidden],
+.thpills [hidden] {
+  display: none;
+}
+.thpills.sub {
+  margin-top: 10px;
+}
+.thpills button {
+  min-width: 48px;
+  min-height: 42px;
+  margin: 0;
+  padding: 7px 17px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--thin);
+  font-size: 15px;
+  font-weight: 700;
+}
+.thpills button[aria-pressed='true'] {
+  background: var(--thin);
+  color: #fff;
+}
+.thnote {
+  margin: 8px 0 0;
+  color: #5b4128;
+  font-size: 14px;
+}
+.thgo {
+  background: #2b1a36;
+}
+.thgo .pinfo b {
+  color: #fff;
+}
+.thgo .pinfo span {
+  color: #d9cbe0;
+}
+.thgo .gico {
+  display: flex;
+  gap: 4px;
+}
+.thgo .gico i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: #d93a80;
+}
+.stage[data-look='thr'] button.pri {
+  border-color: #ffd256;
+  background: #ffd256;
+  color: #2b1a36;
+  font-weight: 800;
+}
+.stage[data-look='thr'] .endb {
+  justify-content: center;
+}
+.stage[data-look='thr'] .endb button.pri {
+  border-color: #2b1a36;
+  background: #2b1a36;
+  color: #fff;
+}
+
+/* ---------- a game: the board and its side ---------- */
+.th {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  justify-content: center;
+  gap: 22px;
+}
+.thboard {
+  position: relative;
+  justify-self: end;
+  width: min(100%, calc((100svh - 128px) * 1.5));
+  padding: 10px;
+  border-radius: 22px;
+  background: #2b1a36;
+  container-type: inline-size;
+}
+.thtiles {
+  position: relative;
+  aspect-ratio: 10.48 / 7;
+  overflow: hidden;
+  border-radius: 13px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tht {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 14.2857%;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  background: none;
+  color: #fff;
+  transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+  transition: transform 0.3s cubic-bezier(0.35, 0.1, 0.35, 1.12);
+  cursor: grab;
+}
+.thb,
+.then {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: var(--k);
+  text-align: center;
+}
+.tht {
+  --k: var(--c);
+}
+.thboard[data-col='off'] .tht:not(.show, .pop) {
+  --k: #71627f;
+}
+.thw {
+  max-width: 100%;
+  padding: 0 3px;
+  font-size: 2.35cqw;
+  font-weight: 800;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+.thw.l {
+  font-size: 1.95cqw;
+}
+.thw.xl {
+  font-size: 1.62cqw;
+}
+.thw.en {
+  font-style: italic;
+  font-weight: 700;
+}
+.ths {
+  display: none;
+  flex: none;
+  width: 4.7cqw;
+  color: var(--k);
+}
+.ths.only {
+  display: block;
+  width: 6.6cqw;
+}
+.thboard[data-show='both'] .tht:not(.pr) .thb {
+  flex-direction: column;
+  gap: 1px;
+}
+.thboard[data-show='both'] .tht:not(.pr) .ths {
+  display: block;
+}
+.thboard[data-show='both'] .tht.has:not(.pr) .thw {
+  font-size: 1.75cqw;
+}
+.thboard[data-show='both'] .tht.has:not(.pr) .thw.xl {
+  font-size: 1.4cqw;
+}
+.thboard[data-show='sym'] .tht.has:not(.pr) .ths {
+  display: block;
+  width: 6.6cqw;
+}
+.thboard[data-show='sym'] .tht.has:not(.pr) .thw {
+  display: none;
+}
+/* the translation: the block turns over */
+.then {
+  position: absolute;
+  inset: 3px;
+  width: auto;
+  height: auto;
+  padding: 2px 5px;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px var(--c);
+  color: #2b1a36;
+  font-size: 1.85cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  opacity: 0;
+}
+.tht.show {
+  z-index: 3;
+}
+.tht.show .then {
+  animation: thturn 0.26s 0.16s ease-out forwards;
+}
+.tht.show .thb {
+  animation: thlift 0.26s ease-out;
+}
+.tht.on {
+  z-index: 2;
+}
+.tht.on .thb,
+.tht:focus-visible .thb {
+  outline: 4px solid #ffd256;
+  outline-offset: -2px;
+}
+.tht:focus-visible {
+  outline: none;
+}
+.tht.on .thb {
+  transform: scale(1.06);
+}
+.tht.hint .thb {
+  animation: thhint 0.5s ease-in-out 3;
+}
+.tht.nope .thb {
+  animation: thnope 0.28s ease-in-out;
+}
+.tht.pop .thb,
+.tht.pop .then {
+  animation: thpop 0.22s ease-in forwards;
+}
+.tht.pop.show .thb {
+  visibility: hidden;
+}
+/* a bomb: a fuse and a ring */
+.thbomb {
+  display: none;
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 2.9cqw;
+  height: 2.9cqw;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b6b6b 0 18%, #17121c 22%);
+}
+.thbomb::after {
+  position: absolute;
+  top: -7px;
+  left: 55%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff8a1f;
+  box-shadow: 0 0 0 3px #ffd256;
+  content: '';
+}
+.tht.bomb .thbomb {
+  display: block;
+}
+.tht.boom .thbomb {
+  animation: thboom 0.25s ease-out forwards;
+}
+
+/* ---------- the three looks ---------- */
+.thboard[data-skin='candy'] .thb {
+  position: relative;
+  border-radius: 2.1cqw;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.32) 0 38%, transparent 62%),
+    linear-gradient(transparent 55%, rgba(0, 0, 0, 0.2)), var(--k);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 5px rgba(0, 0, 0, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.thboard[data-skin='candy'] .then {
+  border-radius: 2.1cqw;
+}
+.thboard[data-skin='enamel'] .thb {
+  border-radius: 9px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
+    inset 0 -7px 0 rgba(0, 0, 0, 0.32),
+    inset 0 4px 0 rgba(255, 255, 255, 0.25);
+  padding-bottom: 5px;
+}
+.thboard[data-skin='enamel'] .then {
+  border-radius: 9px;
+}
+.thboard[data-skin='flat'] .thb,
+.thboard[data-skin='flat'] .then {
+  border-radius: 5px;
+}
+
+/* ---------- the side ---------- */
+.thside {
+  align-self: start;
+}
+.thscore {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.thscore b {
+  display: block;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.thscore div:last-child {
+  text-align: right;
+}
+.thscore span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.thbar {
+  height: 10px;
+  margin: 10px 0 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(58, 36, 16, 0.18);
+}
+.thbar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #d93a80;
+}
+.thgs {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  list-style: none;
+}
+.thgs li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.thgs i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 5px;
+  background: var(--c);
+}
+.thsw {
+  margin-bottom: 10px;
+}
+.thsw > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.thsw > div {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #fff;
+}
+.thsw button {
+  flex: 1;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--thin);
+  font-size: 14px;
+  font-weight: 700;
+}
+.thsw button[aria-pressed='true'] {
+  background: var(--thin);
+  color: #fff;
+}
+.thhint {
+  width: 100%;
+  min-height: 40px;
+  margin: 4px 0 0;
+  border: 2px solid var(--thin);
+  border-radius: 999px;
+  background: none;
+  color: var(--thin);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.thsay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffd256;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 8cqw;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-text-stroke: 10px #2b1a36;
+  paint-order: stroke fill;
+}
+.thsay.go {
+  animation: thsay 0.95s ease-out;
+}
+
+/* ---------- the end ---------- */
+.thend {
+  padding: 10px 0 14px;
+  text-align: center;
+}
+.thend p {
+  margin: 6px 0 0;
+}
+.thstats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 42px;
+  margin: 20px 0 22px;
+}
+.thstats b {
+  display: block;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+.thstats span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.thlist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 900px;
+  margin: 10px auto 0;
+}
+.thlist button {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 38px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--thin);
+  font-size: 15px;
+}
+.thlist b {
+  font-weight: 800;
+}
+.thlist span {
+  color: #6d5640;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tht:hover .thb {
+    filter: brightness(1.1);
+  }
+  .thcards button:hover {
+    border-color: rgba(58, 36, 16, 0.45);
+  }
+  .thcards button[aria-pressed='true']:hover {
+    border-color: var(--thin);
+  }
+}
+@keyframes thturn {
+  from {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes thlift {
+  50% {
+    transform: scale(1.1);
+  }
+}
+@keyframes thpop {
+  40% {
+    transform: scale(1.14);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+@keyframes thnope {
+  45% {
+    transform: translate(calc(var(--nx) * 26%), calc(var(--ny) * 26%));
+  }
+}
+@keyframes thhint {
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.35);
+  }
+}
+@keyframes thboom {
+  to {
+    opacity: 0;
+    transform: scale(9);
+  }
+}
+@keyframes thsay {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  25%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tht {
+    transition-duration: 0.01s;
+  }
+  .thsay.go,
+  .tht.hint .thb,
+  .tht.boom .thbomb {
+    animation-duration: 0.6s;
+    animation-iteration-count: 1;
+  }
+}
+/* tablets held upright: the side goes under the board */
+@media (max-width: 960px) {
+  .th {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .thboard {
+    justify-self: center;
+    width: 100%;
+  }
+  .thside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    width: 100%;
+  }
+  .thbar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .thscore {
+    grid-column: 1 / -1;
+  }
+  .thgs {
+    grid-row: 3 / span 4;
+    align-content: start;
+  }
+  .thcols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .thcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

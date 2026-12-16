@@ -52,7 +52,13 @@ const tabGames = () =>
       g => g.tab != null && gameIn(g.id) && (!g.show || g.show()) && (!g.test || S.petTest) && !phoneOff(g.id)
     )
     .sort((a, b) => a.tab - b.tab);
-const hgHidden = () => (Array.isArray(S.hg) ? S.hg : []);
+// games still being tried out (Test mode) start switched off: S.tg lists the ones switched on (16 Dec 2026, her choice)
+const hgHidden = () =>
+  (Array.isArray(S.hg) ? S.hg : []).concat(
+    Object.values(GAMES)
+      .filter(g => g.test && !(S.tg || []).includes(g.id))
+      .map(g => g.id)
+  );
 const MODES = () =>
   tabGames()
     .filter(g => !hgHidden().includes(g.id))

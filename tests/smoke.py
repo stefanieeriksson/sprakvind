@@ -7,6 +7,7 @@ Run only the suite for the part you changed:
     python3 tests/smoke.py --only preview  # the checks, then just Preview (Test mode)
     python3 tests/smoke.py --only market  # the checks, then just the Market
     python3 tests/smoke.py --only first   # the checks, then just the first round (Test mode)
+    python3 tests/smoke.py --only three   # the checks, then just Three in a row (Test mode)
     python3 tests/smoke.py --only signs   # the checks, then just Signs (Test mode)
     python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
 
@@ -321,7 +322,7 @@ def testmode_suite(r, pg):
     r.ev("setLang('es')"); pg.wait_for_timeout(300)
     r.ev("S.petTest=false;tabs()")
     r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"drop\"]')"), 'test mode: the Letter drop tab shows with Test mode off')
-    r.ev("S.petTest=true;tabs()")
+    r.ev("S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
     r.tab('trn')
     pg.click('#sgo'); pg.wait_for_timeout(300)
     for _ in range(3):
@@ -351,12 +352,35 @@ def testmode_suite(r, pg):
     preview_suite(r, pg)
     first_round_suite(r, pg)
     signs_suite(r, pg)
+    three_suite(r, pg)
     r.ev("S.petTest=false;tabs();start()")
+
+
+def three_suite(r, pg):
+    """Three in a row (games/three.js, Test mode): off until switched on; every slice starts, a swap without a match is refused,
+    one with a match scores, and a game of moves ends."""
+    r.ev("inProg=null;S.petTest=true;S.tg=[];setLang('sv').then(()=>0)")
+    r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"thr\"]')"), 'three: in the header before it was switched on')
+    r.ev("S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
+    for c in ('sv', 'es'):
+        r.ev(f"setLang('{c}').then(()=>0)")
+        r.tab('thr')
+        pg.wait_for_function("window.__ev('thWords().length')", timeout=10000)
+        for v in ('pair', 'kind', 'function', 'aspect'):
+            r.ev("inProg=null;setup('thr')")
+            r.ev(f"document.querySelector('[data-k=v] [data-v={v}]').click()")
+            pg.click('#sgo'); pg.wait_for_timeout(500)
+            r.check(r.ev("document.querySelectorAll('.tht').length===56 && !thRuns(tr3.b).length && thMoves(tr3.b).length>0"), f'three {c} {v}: the board is not right')
+        r.ev("(()=>{const ok=new Set(thMoves(tr3.b).map(String));for(let i=0;i<55;i++)if(i%8<7&&!ok.has(i+','+(i+1)))return thTry(tr3,i,i+1)})()")
+        r.check(r.ev("tr3.moves===0 && tr3.pts===0"), f'three {c}: a swap without a match was allowed')
+        r.ev("tr3.goal=1;thTry(tr3,...thMoves(tr3.b)[0])")
+        pg.wait_for_function("window.__ev('!!document.querySelector(\".thend\")')", timeout=30000)
+        r.check(r.ev("tr3.moves===1 && tr3.pts>=30 && inProg===null"), f'three {c}: the game did not end after its last move')
 
 
 def signs_suite(r, pg):
     """Signs (games/signs.js, Test mode): a round of each kind in each language that has it, nothing recorded."""
-    r.ev("inProg=null;S.petTest=true;setLang('fr').then(()=>0)")
+    r.ev("inProg=null;S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];setLang('fr').then(()=>0)")
     r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"sgn\"]')"), 'signs: the tab shows for a language without signs')
     for c in ('es', 'de', 'sv'):
         r.ev(f"setLang('{c}').then(()=>0)")
@@ -386,7 +410,7 @@ def first_round_suite(r, pg):
     r.ev("S.petTest=false;setLang('sv').then(()=>0)")
     r.ev("openWelcome(false)")
     r.check(not r.ev("!!document.querySelector('#welfr')"), 'first round: the button shows with Test mode off')
-    r.ev("S.petTest=true;welRender()")
+    r.ev("S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];welRender()")
     r.check(r.ev("!!document.querySelector('#welfr')"), 'first round: no button for Swedish in Test mode')
     r.ev("setLang('ja').then(()=>welRender())")
     r.check(not r.ev("!!document.querySelector('#welfr')"), 'first round: the button shows for a language without questions')
@@ -451,7 +475,7 @@ def first_round_suite(r, pg):
 def preview_suite(r, pg):
     """Preview (Test mode; games/preview.js): every order and shelf item shows, marks last, the export has only the marked."""
     r.ev("setLang('es')"); pg.wait_for_timeout(300)
-    r.ev("inProg=null;S.petTest=true;sessionStorage.removeItem(PVKEY);tabs()")
+    r.ev("inProg=null;S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];sessionStorage.removeItem(PVKEY);tabs()")
     r.tab('pvw')
     # every language, every market: all the file's orders are listed, every word has a picture
     bad = r.ev("""(async()=>{const bad=[];for(const L of pvLangs()){await ensureLang(L);for(const s of pvShops(packOf(L))){
@@ -486,7 +510,7 @@ def preview_suite(r, pg):
 def delivery_suite(r, pg):
     """Delivery (Test mode; games/delivery*.js): the maps, a shift per job, unlocks, and orders in every language."""
     r.ev("setLang('es')"); pg.wait_for_timeout(300)
-    r.ev("S.petTest=true;tabs()")
+    r.ev("S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
     # the maps: every place can reach every other by road, and no two buildings overlap
     r.check(r.ev("""(()=>{let bad=0;for(const m of DLV_MAPS){dvGraph(m);for(const a of m.places)for(const c of m.places){const w=dvWay(m,a.stop,c.stop);if(a!==c&&(!w.length||dvK(...w[0])!==a.stop))bad++}}return bad})()""") == 0, 'delivery: a place on a map cannot be reached by road')
     r.check(r.ev("""(()=>{const o=[];for(const m of DLV_MAPS){const ps=m.places.filter(p=>!p.a);for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],c=ps[j];if(a.x<c.x+c.w+2&&c.x<a.x+a.w+2&&a.y<c.y+c.h+2&&c.y<a.y+a.h+2)o.push(m.id+':'+a.id+'/'+c.id)}}return o.join(', ')})()""") == '', 'delivery: two buildings overlap on a map')
@@ -891,7 +915,7 @@ def events_suite(r, pg):
         r.check(ex and ex.get('game') == 'market' and ex.get('exit_reason') == 'activity', f'events: game_exited (activity): {ex}')
         r.ev("typeof mktStop==='function'&&mktStop()")
         # the first round (Test mode): the Casino, with first_round as the sub-game
-        r.ev("setLang('sv').then(()=>{S.petTest=true;return frOpen()})"); pg.wait_for_timeout(200)
+        r.ev("setLang('sv').then(()=>{S.petTest=true;S.tg=['drop','dlv','pvw','sgn','thr'];return frOpen()})"); pg.wait_for_timeout(200)
         st = last('game_start')
         r.check(st and st.get('game') == 'casino' and st.get('sub_game') == 'first_round' and st.get('question_count') == 7 and not st.get('word_packs'),
                 f'events: first round game_start: {st}')
@@ -978,7 +1002,7 @@ def main():
     ap.add_argument('--accept-word-changes', action='store_true', help='with --update-ids: accept deliberate typo fixes in existing words')
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
-    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs'], help='run just one suite after the checks')
+    ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs', 'three'], help='run just one suite after the checks')
     ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks the full run and --quick: only after her OK in the chat')
     a = ap.parse_args()
     if a.update_ids and not a.only:
@@ -1116,6 +1140,8 @@ def main():
                 preview_suite(r, pg); print(f'preview: done ({time.time() - t0:.0f}s)')
             if a.only == 'first':
                 first_round_suite(r, pg); print(f'first round: done ({time.time() - t0:.0f}s)')
+            if a.only == 'three':
+                three_suite(r, pg); print(f'three: done ({time.time() - t0:.0f}s)')
             if a.only == 'signs':
                 signs_suite(r, pg); print(f'signs: done ({time.time() - t0:.0f}s)')
             # 4. every game in every language

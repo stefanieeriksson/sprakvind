@@ -1633,8 +1633,8 @@ window.SV_STRINGS = {
   '. New word pack: *.': '. Nytt ordpaket: *.',
   '. New word packs: *.': '. Nya ordpaket: *.',
   'Test mode': 'Testläge',
-  'Games still being tried out (their icons show at the top), the Colour lab, and every pet item and room colour free. Switch it off and only what you bought stays.':
-    'Spel som fortfarande testas (deras ikoner syns högst upp), färglabbet och alla saker och rumsfärger till djuret gratis. Stäng av, så finns bara det du har köpt kvar.',
+  'Games still being tried out (switch them on under Games in the header), the Colour lab, and every pet item and room colour free. Switch it off and only what you bought stays.':
+    'Spel som fortfarande testas (slå på dem under Spel i menyraden), färglabbet och alla saker och rumsfärger till djuret gratis. Stäng av, så finns bara det du har köpt kvar.',
   'Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.':
     'Tre liv, kombinationer och en power-up var femte rätt i rad: en sköld, dubbla poäng eller ett extra liv. En ny värld var tionde fråga. Var 50:e poäng ger en marker. Varje lopp räknas till topplistan, vilken nivå du än väljer.',
   'Shield on': 'Sköld på',
@@ -1672,8 +1672,8 @@ window.SV_STRINGS = {
   'To look at again': 'Att titta på igen',
   'Your sentence': 'Din mening',
   'Words to place': 'Ord att placera',
-  'Test mode on: new games at the top, and every pet item and room colour free':
-    'Testläget på: nya spel högst upp, och alla saker och rumsfärger till djuret gratis',
+  'Test mode on: new games to switch on under Games in the header, and every pet item and room colour free':
+    'Testläget på: nya spel att slå på under Spel i menyraden, och alla saker och rumsfärger till djuret gratis',
   'check, then next': 'kontrollera, sedan nästa',
   'How many?': 'Hur många?',
   'Well done! # of # right first time.': 'Bra jobbat! # av # rätt på första försöket.',

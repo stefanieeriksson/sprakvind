@@ -1,0 +1,35 @@
+# Three in a row
+
+Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design, 16 Dec 2026. Code: `js/games/three.js`,
+`css/34-three.css`. Switch it on: Settings → Test mode, then Games in the header.
+
+## The rules
+
+- 8 x 7 blocks, every block a word. Swap two neighbours (tap both, drag, or the keyboard); three or more of the same
+  **group** in a line go. A swap that makes no match isn't allowed and costs nothing.
+- One slice per game: by aspect, by function, by kind of word, or word pairs (a word, its translation and its symbol).
+- 4 to 8 groups (by function has 7, by kind 6); the game draws which and lists them beside the board.
+- 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
+- The translations flash on a match.
+- It ends after a number of moves, when the time is up, or when you're stuck. Until stuck: reach your number of matches
+  first and you win. In the other two a stuck board is mixed again.
+- During play: colours on/off, word / symbol / both, and the look (candy, enamel, flat). Kept on the device
+  (`sprakvind-three` in localStorage, with the best scores).
+- No chips and no word progress.
+
+## How hard is it?
+
+60 games per number of groups with random moves (16 Dec 2026), playing until stuck:
+
+| Groups | 20 matches | 40 matches | 60 matches |
+|---|---|---|---|
+| 4 or 5 | 100% win | 100% | 100% |
+| 6 | 98% | 92% | 90% |
+| 7 | 90% | 67% | 45% |
+| 8 | 53% | 17% | 8% |
+
+## The words: `languages/<code>/three.json`
+
+`{"w": word, "en": translation, "a": aspect, "f": function, "k": kind, "s": sign}`. A word that doesn't fit a slice has no
+key for it and stays out of that slice. `s` is a drawing in `js/games/signs-art.js`; a word without one always shows as a
+word. `node tools/check.js` checks the file. A new language: add the file and put its code in `TH_LANGS`.

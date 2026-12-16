@@ -143,6 +143,37 @@ function checkFirst(c) {
 // Signs (<code>/signs.json, docs/signs.md): the 30 words, questions for the 8 question words, the 7 guests and the door
 const signArt = fs.readFileSync(path.join(dir, 'js/games/signs-art.js'), 'utf8'),
   SIGN = new Function(signArt + '\nreturn {art: Object.keys(SG_ART), guests: Object.keys(SG_GUEST)};')();
+// Three in a row (<code>/three.json, docs/three.md): every word once, its groups known, its sign drawn
+const THREE = {
+  a: ['ppl', 'time', 'place', 'amt', 'ask', 'yn', 'do', 'join'],
+  f: ['yes', 'part', 'no', 'ask', 'point', 'do', 'join'],
+  k: ['pron', 'verb', 'askw', 'adv', 'join', 'prep']
+};
+function checkThree(c) {
+  const f = path.join(dir, `${ROOT[c]}/${c}/three.json`),
+    E = [];
+  if (!fs.existsSync(f)) return E;
+  let d;
+  try {
+    d = JSON.parse(fs.readFileSync(f, 'utf8'));
+  } catch (e) {
+    return ['three.json is not valid JSON.'];
+  }
+  if (d.format !== 'sprakvind-three/1') E.push('three.json: "format" should be "sprakvind-three/1".');
+  const ws = d.words || [];
+  ws.forEach((w, i) => {
+    if (!w.w || !w.en) E.push(`three.json, word ${i + 1}: needs "w" and "en".`);
+    for (const k of ['w', 'en'])
+      if (ws.findIndex(x => x[k] === w[k]) !== i) E.push(`three.json: "${w[k]}" is there twice.`);
+    for (const k in THREE)
+      if (w[k] && !THREE[k].includes(w[k])) E.push(`three.json, "${w.w}": "${k}" can't be "${w[k]}".`);
+    if (w.s && !SIGN.art.includes(w.s)) E.push(`three.json, "${w.w}": there is no sign "${w.s}".`);
+  });
+  for (const k in THREE)
+    for (const g of THREE[k])
+      if (ws.filter(w => w[k] === g).length < 3) E.push(`three.json: "${k}": "${g}" needs at least 3 words.`);
+  return E;
+}
 function checkSigns(c) {
   const f = path.join(dir, `${ROOT[c]}/${c}/signs.json`),
     E = [];
@@ -182,7 +213,7 @@ function checkSigns(c) {
 }
 const checkPack = new Function('BUILTIN', code + '\nreturn checkPack;')(BUILTIN);
 for (const c of codes) {
-  const E = layout[c].concat(checkPack(BUILTIN[c]), checkFirst(c), checkSigns(c));
+  const E = layout[c].concat(checkPack(BUILTIN[c]), checkFirst(c), checkSigns(c), checkThree(c));
   if (E.length) bad++;
   console.log(label(c), E.length ? E : 'ok');
 }

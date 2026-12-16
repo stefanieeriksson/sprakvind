@@ -84,18 +84,6 @@ const sgWays = () =>
   ]
     .map(([w, n]) => `<button type="button" data-sgway="${w}" aria-pressed="${w === sgWay()}">${n}</button>`)
     .join('')}</span>`;
-// the switch repaints the signs that are up; the question stays
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-sgway]');
-  if (!b) return;
-  try {
-    localStorage.setItem(SG_KEY, JSON.stringify(Object.assign(sgPast(), { way: b.dataset.sgway })));
-  } catch (err) {}
-  stageEl
-    .querySelectorAll('[data-sgway]')
-    .forEach(x => x.setAttribute('aria-pressed', x.dataset.sgway === sgWay()));
-  stageEl.querySelectorAll('[data-sign]').forEach(x => x.style.setProperty('--c', sgCol(x.dataset.sign)));
-});
 
 // ---------- the content ----------
 const SGD_ALL = {}; // signs.json per language, once fetched
@@ -591,6 +579,19 @@ function sgKey(k) {
   if (b && !b.disabled) b.click();
   return !!b;
 }
+
+// the switch repaints the signs that are up; the question stays
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sgway]');
+  if (!b) return;
+  try {
+    localStorage.setItem(SG_KEY, JSON.stringify(Object.assign(sgPast(), { way: b.dataset.sgway })));
+  } catch (err) {}
+  stageEl
+    .querySelectorAll('[data-sgway]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.sgway === sgWay()));
+  stageEl.querySelectorAll('[data-sign]').forEach(x => x.style.setProperty('--c', sgCol(x.dataset.sign)));
+});
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('sgn', {
