@@ -269,7 +269,7 @@ function scored(s, ok) {
   }
 }
 const bests = () => (S.bests && typeof S.bests === 'object' ? S.bests : (S.bests = {}));
-const STN = { need: 'Need', shaky: 'Shaky', getting: 'Getting there', solid: 'Solid' };
+const STN = { need: 'Need', shaky: 'Emerging', getting: 'Getting there', solid: 'Solid' };
 const lookOf = m => gv(gameOf(m).look);
 const LAMP = `<svg class="lamp" viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="94" rx="36" ry="4.5" fill="rgba(0,0,0,.35)"/><path d="M36 93h48c0-4-2.5-6.5-6-6.5H42c-3.5 0-6 2.5-6 6.5z" fill="#c38d2a"/><path d="M42 87h36" stroke="#f1cd72" stroke-width="1.4" stroke-linecap="round"/><rect x="57" y="44" width="6" height="44" rx="3" fill="#d8a640"/><rect x="58.2" y="46" width="1.6" height="40" rx=".8" fill="#f5d98c"/><path d="M12 45c0-16 21-27 48-27s48 11 48 27z" fill="#1f5a43"/><path d="M20 39c4-11 19-17 37-17.5" stroke="rgba(255,255,255,.28)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M11 45.5h98" stroke="#d8a640" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="60" cy="48.5" rx="42" ry="3.4" fill="#ffe6a3"/><path d="M78 47v13" stroke="#d8a640" stroke-width="1.2"/><circle cx="78" cy="62" r="2.2" fill="#d8a640"/></svg>`;
 let stageEl = null;

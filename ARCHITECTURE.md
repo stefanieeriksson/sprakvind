@@ -123,7 +123,7 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
-    garden.js           The garden ("col"): a bed per pack you have started (one word met is enough), started words only.
+    garden.js           The garden ("col"): a bed per pack with at least one plant (a word right once), best words first; sort switch.
                         Laptops: the left panel's pick and status chips steer it; phones: its own row of pack levels.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
@@ -341,7 +341,7 @@ panel, white Market with purple accents; the fruit-stall picture uses the Market
 From 13 Dec 2026 old defaults are numbered "Default v1", "Default v2"… (her choice): Default v2 baked in the balanced
 answer tiles and the deep teal Casino felt, and "Default v1" (preset key v3, the former Original v3) holds what they
 replaced, via `PV1` in palette.js, which also gives every other preset those old values. Next time add a "Default v2"
-preset and a `PV2` the same way. Status colours (Need, Shaky, Getting
+preset and a `PV2` the same way. Status colours (Need, Emerging, Getting
 there, Solid) are one set used everywhere, the pack panel included; don't add per-area status slots. Give the other presets the old values of the baked slots they didn't set, so they keep
 their look. The game has one look (light) in both OS modes (`color-scheme: light` in 01-base.css), so `light-dark()` always
 takes its first value; new colours need no dark value.

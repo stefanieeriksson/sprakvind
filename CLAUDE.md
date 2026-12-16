@@ -224,8 +224,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   scenes, things and tools single objects): new rooms/things/tools get a drawing too. Shelf order: tools first.
 - Restaurant (games/market-resto.js): 4 × 4 menu, one column per course; 60% full meals, the rest 1–3 courses; 0–2
   changes (without / extra / on the side, on the side only for sauces); sauces are colour dots, the brown one "sauce".
-- Pack levels (status() in core/state.js, Dec 2026): Getting there at 30% of a pack's words right twice (was 50%),
-  Shaky from a quarter seen or one right twice, Solid stays at 80%.
+- Word boxes and pack levels (core/state.js; her rules, 16 Dec 2026): right = one box up, wrong = one box down and due at
+  once; a word has a plant from box 2 (right once). Emerging (was Shaky; `shaky` in the code) at 15% of a pack in box 2+,
+  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 75% in box 3+. Packs never fade with time. Names should encourage.
 - She works in this chat: no background tasks or agents (she said so, 12 Dec 2026). Push to `main` with
   `git pull --rebase` (no merge commits).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the

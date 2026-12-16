@@ -6,7 +6,7 @@
 // Run: level select in an arcade cabinet
 SUI.run = (cfg, D) => {
   const meter = d => {
-    // the pack's status as 4 steps: Need 1, Shaky 2, Getting there 3, Solid 4 (lit in the status colour)
+    // the pack's status as 4 steps: Need 1, Emerging 2, Getting there 3, Solid 4 (lit in the status colour)
     const k = { need: 1, shaky: 2, getting: 3, solid: 4 }[d.st] || 1;
     return `<span class="meter st-${d.st}" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span>`;
   };
