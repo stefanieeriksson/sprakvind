@@ -12,7 +12,7 @@
 // - "New groups join" (Survival): a group that has been matched HU_LAST times gets no new blocks; when its last block is
 //   gone, a new group takes its place and its colour.
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
-//   keeps its own bests).
+//   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 const HU_MODES = [
@@ -131,6 +131,7 @@ function huGo(cfg) {
       c,
       hunt: true,
       face: cfg.ht === 'word' ? 'en' : 'w',
+      sent: cfg.ht === 'word' && cfg.hs !== 'off',
       surv,
       W,
       H,
@@ -169,7 +170,7 @@ function huGo(cfg) {
   const ratio = ((W * 1.31) / H).toFixed(3),
     wide = W === 4 ? 880 : 4000; // 16 blocks would get too big on a tall screen
   $('#stage').innerHTML =
-    `<div class="th hub" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
+    `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div><div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
     `${thLegend(s.G)}${surv ? '' : '<div class="hustack" id="hustack" aria-label="The stack: the words you missed"></div>'}${thFold()}</aside></div>`;
@@ -251,6 +252,21 @@ const huTop = html => {
   const el = $('#thtop');
   if (el) el.innerHTML = html;
 };
+// the word's example sentence, with the word itself marked ("både … och": both halves)
+function huSentence(w) {
+  const c = huCard(w),
+    t = c && c.x[0];
+  if (!t) return '';
+  const ps = thBare(w)
+      .split(/\s*…\s*/)
+      .filter(Boolean)
+      .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+    re = new RegExp(`(?<!\\p{L})(${ps.join('|')})(?!\\p{L})`, 'giu');
+  return t
+    .split(re)
+    .map((x, i) => (i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)))
+    .join('');
+}
 function huNext(s) {
   if (!thLive(s)) return;
   if (s.surv) {
@@ -275,7 +291,7 @@ function huNext(s) {
       s.surv
         ? btn('skip', `Skip <small>${s.skips}</small>`, `Another word: ${s.skips} left`, !s.skips)
         : btn(1, '›', 'The next word', s.q.length < 2)
-    }</span></div>`
+    }</span></div>${s.sent ? `<p class="husent" lang="${sgBase()}">${huSentence(s.ask)}</p>` : ''}`
   );
   if (s.face === 'en') thSay(s.ask); // the word is the question, so it can be heard right away
 }

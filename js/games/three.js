@@ -452,7 +452,15 @@ SUI.thr = cfg => {
      ['word', 'The word']
    ],
    cfg.ht
- )}</div><p class="thnote" id="hutn"></p></div>
+ )}</div><p class="thnote" id="hutn"></p>
+ <div id="husrow"><h4 id="hush">Sentence under the word</h4><div class="thpills" role="group" aria-labelledby="hush" data-k="hs">${pills(
+   'hs',
+   [
+     ['on', 'On'],
+     ['off', 'Off']
+   ],
+   cfg.hs
+ )}</div></div></div>
  <div><h4 id="huzh">How many words?</h4><div class="thpills" role="group" aria-labelledby="huzh" data-k="hz">${pills(
    'hz',
    HU_SIZES.map(([n, w, h]) => [n, `${n} <small>${w} × ${h}</small>`]),
@@ -541,9 +549,10 @@ SUI.thr = cfg => {
           : max < 4
             ? `Your pick has ${pl(max, 'tile group')}, so you play with all of it.`
             : `${g} of ${all || '…'}: the game picks which, and shows them beside the board.${c.hm === 'survival' && c.hz < 56 && g > 5 ? ' On a small board, fewer groups give more matches.' : ''}`;
+        $('#husrow').hidden = c.ht !== 'word';
         $('#hutn').textContent =
           c.ht === 'word'
-            ? 'The blocks show the meanings. Easier, good for new words. It has its own best scores.'
+            ? 'The blocks show the meanings. More to read, so try a small board. It has its own best scores.'
             : 'The blocks show the words. You have to know them.';
         $('#huxn').textContent =
           c.hx === 'on'
@@ -1007,6 +1016,7 @@ game('thr', {
       hx: d.hx === 'off' ? 'off' : 'on',
       hd: d.hd === 'on' ? 'on' : 'off',
       ht: d.ht === 'word' ? 'word' : 'meaning',
+      hs: d.hs === 'off' ? 'off' : 'on',
       v: thSlice(d.v)[0],
       g: of([4, 5, 6, 7, 8], d.g, 6),
       e: thEnd(d.e)[0],

@@ -44,7 +44,8 @@ start screen. The meaning stands above the board, one at a time, and you click t
 - **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the big board has 56
   blocks, 8 groups have about 50 to 65 words); on, a few words are there twice (6 at most), so you choose which one to click.
 - **On top** (all three): the meaning, with the words on the blocks; or the word, with the meanings on the blocks. The second is
-  easier and keeps its own bests. Symbols only show on words.
+  a lot of reading (she tried it: best on a small board) and keeps its own bests; the word's example sentence can stand under
+  it, with the word lit up (a switch, on at first). Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
 - The asked words count for word progress, but not in the stack's rounds. No chips.
