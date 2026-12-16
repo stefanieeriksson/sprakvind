@@ -1086,6 +1086,7 @@ game('thr', {
   keys: () =>
     tr3 && tr3.hunt
       ? (tr3.surv ? [] : [['← →', 'the word before, the next one']]).concat([
+          ['↵', 'go on after a miss'],
           ['Q', 'hear the word'],
           ['A', 'hear the sentence']
         ])

@@ -51,7 +51,7 @@ start screen. The meaning stands above the board, one at a time, and you click t
   it, with the word lit up (a switch, on at first). Symbols only show on words.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
-- Keys: Q = hear the word, A = hear its sentence (with the meaning on top: only after a miss, or it would give the answer away).
+- Keys: Enter = go on after a miss (like a click), Q = hear the word, A = hear its sentence (with the meaning on top: only after a miss, or it would give the answer away).
 - The asked words count for word progress, but not in the stack's rounds. No chips.
 - Words that mean the same are both right (`HU_SAME`).
 

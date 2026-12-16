@@ -11,6 +11,7 @@ const kvis = el => !!el && !el.disabled && !el.closest('.hid,.ghost,[inert],[ari
 const kbtns = sel => [...stageEl.querySelectorAll(sel)].filter(kvis);
 const answered = () => !!stageEl.querySelector('.fb[data-done]') || !!stageEl.querySelector('#icard.flip');
 function keyEnter() {
+  if (mode === 'thr' && huKeys('Enter')) return true; // Word Hunt: go on after a miss
   const go = stageEl.querySelector('#sgo');
   if (kvis(go)) {
     go.click();

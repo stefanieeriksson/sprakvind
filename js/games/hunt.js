@@ -304,12 +304,12 @@ function huTurn(s, d) {
   } else s.k += Number(d);
   huNext(s);
 }
-// keys: left / right = the arrows (right also goes on after a miss), Q = hear the word, A = hear its sentence
+// keys: left / right = the arrows, Enter (and right) = go on after a miss, Q = hear the word, A = hear its sentence
 function huKeys(k) {
   const s = tr3;
   if (!s || !s.hunt || !inProg || !thLive(s)) return false;
   s.hold = false;
-  if (k === 'ArrowRight' && s.next) {
+  if ((k === 'Enter' || k === 'ArrowRight') && s.next) {
     const go = s.next;
     s.next = null;
     go();
@@ -319,7 +319,7 @@ function huKeys(k) {
     if (!s.surv && !s.next) huTurn(s, k === 'ArrowRight' ? 1 : -1);
     return !s.surv;
   }
-  if (!s.ask) return false;
+  if (k === 'Enter' || !s.ask) return false;
   // the meaning is the question: hearing the word would give the answer away
   if (s.face === 'w' && !s.next) {
     toast(k === 'a' ? 'The sentence comes after you answer' : 'You’ll hear the word after you answer', true);
@@ -456,7 +456,7 @@ function huAnswer(s, i) {
   if (s.face === 'w') thSay(s.ask);
   el.classList.add('show', 'lit');
   huTop(
-    `<b lang="${sgBase()}">${esc(s.ask.w)}</b><span>means</span><b>${esc(s.ask.en)}</b><em>Click to go on</em>`
+    `<b lang="${sgBase()}">${esc(s.ask.w)}</b><span>means</span><b>${esc(s.ask.en)}</b><em>Click or press Enter to go on</em>`
   );
   s.next = () => {
     if (!thLive(s)) return;
