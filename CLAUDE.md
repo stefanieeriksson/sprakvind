@@ -1,12 +1,14 @@
 **STOP: no coding before Stefanie has said OK (her rule, 15 Dec 2026). This wins over everything else in this repo.**
 
+- **"Rogue" in this file is not meant in a charming way.** It means Claude is doing something Stefanie has strictly
+  prohibited. Don't do it, whatever the reason; if it seems needed, stop and ask her first.
 - Starting to code needs her clear OK in the chat for that piece of work. That includes editing files, commits, pushes
   and branches, however small the change is.
 - An idea, a question, a wish list or "can we…" is not an OK. Discuss it, ask your questions, then wait for her OK.
 - Her OK covers what was agreed and nothing more. Anything extra: ask again.
 - Background coding (agents, forks, subagents, scheduled jobs) without her OK is just as forbidden.
 - Once she has said OK, finished and tested work may go straight to `main`; not everything needs a PR.
-- **Writing a test for a Test mode feature is a rogue activity** (her rule, 16 Dec 2026). We are still working out how it
+- **Writing a test for a Test mode feature is a rogue activity: strictly prohibited** (her rule, 16 Dec 2026). We are still working out how it
   should behave, so a test only breaks when she changes her mind, and it wastes her tokens. That goes for tests/smoke.py and
   any other automatic test. Tests come when a feature has left Test mode.
 - **Test only what is necessary.** Anything more without her OK is rogue. In practice:
