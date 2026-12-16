@@ -1,6 +1,6 @@
-// ui/art.js: Drawn plants, creatures and people, the same for a word every time (seeded by the word).
+// ui/art.js: Drawn creatures and people, the same for a word every time (seeded by the word); the plants are in ui/plants.js.
 
-// ---------- drawn plants and creatures: one per word, the same every time (seeded by the word) ----------
+// ---------- drawn creatures: one per word, the same every time (seeded by the word) ----------
 function rng(str) {
   let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) {
@@ -15,68 +15,6 @@ function rng(str) {
   };
 }
 const f1 = n => Math.round(n * 10) / 10;
-const LEAF = 'M0 0C4-5.5 11-5.5 15 0C11 5.5 4 5.5 0 0Z';
-function plantArt(c, lv, w) {
-  const o = plantOther(c, lv, w); // another look (ui/plants.js)
-  if (o) return o;
-  const r = rng(seedId(c)),
-    h = fam(c.o).hue;
-  const lh = (100 + r() * 50) | 0,
-    leaf = `hsl(${lh} ${w ? 22 : 52}% ${w ? 46 : 33}%)`,
-    leafL = `hsl(${lh} ${w ? 25 : 58}% ${w ? 60 : 46}%)`;
-  const ph = (h + (r() * 60 - 30) + 360) % 360,
-    pet = `hsl(${ph | 0} ${w ? 28 : 80}% ${w ? 72 : 62}%)`,
-    petD = `hsl(${ph | 0} ${w ? 25 : 70}% ${w ? 60 : 46}%)`;
-  const cen = r() < 0.55 ? (w ? '#c9b38a' : '#f4c13c') : `hsl(${((ph + 170) % 360) | 0} 65% ${w ? 60 : 40}%)`;
-  const soil = `<ellipse cx="30" cy="64.5" rx="19" ry="4.5" fill="#5e3a22"/><ellipse cx="30" cy="62.8" rx="14.5" ry="3" fill="#86573a"/>`;
-  if (lv === 'need')
-    return (
-      soil +
-      `<ellipse cx="30" cy="60" rx="4.4" ry="3.2" fill="#d9b47a" stroke="#8a6a3a" stroke-width=".8"/><path d="M27.8 59.6q2.2-1.5 4.4 0" fill="none" stroke="#8a6a3a" stroke-width=".7"/><path d="M41 63v-13" stroke="#b08a5a" stroke-width="1.4" stroke-linecap="round"/><rect x="37.5" y="47" width="8" height="5.5" rx="1" fill="#f3e6cc" stroke="#b08a5a" stroke-width=".6"/>`
-    );
-  const H = lv === 'shaky' ? 15 : lv === 'getting' ? 30 : 37,
-    b = r() * 10 - 5,
-    tx = 30 + b * 0.5,
-    ty = 62 - H;
-  const pt = k => [30 + (tx - 30) * k + b * Math.sin(Math.PI * k) * 0.6, 62 - H * k];
-  let g = `<path d="M30 62Q${f1(30 + b)} ${f1(62 - H / 2)} ${f1(tx)} ${f1(ty)}" fill="none" stroke="${leaf}" stroke-width="${lv === 'shaky' ? 1.8 : 2.3}" stroke-linecap="round"/>`;
-  const lf = (k, side, s) => {
-    const [x, y] = pt(k),
-      a = w ? (side > 0 ? 40 : 140) : side > 0 ? -28 : 208;
-    return `<path d="${LEAF}" transform="translate(${f1(x)} ${f1(y)}) rotate(${a}) scale(${s})" fill="${side > 0 ? leaf : leafL}"/>`;
-  };
-  if (lv === 'shaky') {
-    const [x, y] = pt(1);
-    g += `<path d="${LEAF}" transform="translate(${f1(x)} ${f1(y)}) rotate(${w ? 30 : -35}) scale(.62)" fill="${leafL}"/><path d="${LEAF}" transform="translate(${f1(x)} ${f1(y)}) rotate(${w ? 150 : 215}) scale(.62)" fill="${leaf}"/>`;
-  } else {
-    const n = lv === 'getting' ? 3 : 4;
-    for (let i = 0; i < n; i++) g += lf(0.22 + i * 0.19, i % 2 ? 1 : -1, 0.75 + r() * 0.25 - i * 0.06);
-    const [x, y] = pt(1);
-    if (lv === 'getting')
-      g += `<path d="M0 2C-4.5-1-3.5-8 0-11C3.5-8 4.5-1 0 2Z" transform="translate(${f1(x)} ${f1(y)}) rotate(${w ? 80 : b * 2})" fill="${pet}" stroke="${petD}" stroke-width=".7"/>`;
-    else {
-      const k = (r() * 3) | 0,
-        np = 5 + ((r() * 4) | 0),
-        R = 8 + r() * 2.5;
-      let fl = '';
-      if (k === 0)
-        for (let i = 0; i < np; i++)
-          fl += `<ellipse cx="0" cy="${f1(-R * 0.62)}" rx="${f1(R * 0.28)}" ry="${f1(R * 0.55)}" transform="rotate(${f1((360 * i) / np)})" fill="${pet}" stroke="${petD}" stroke-width=".5"/>`;
-      else if (k === 1)
-        for (let i = 0; i < 5; i++)
-          fl += `<circle cx="0" cy="${f1(-R * 0.5)}" r="${f1(R * 0.46)}" transform="rotate(${72 * i})" fill="${pet}" stroke="${petD}" stroke-width=".5"/>`;
-      else
-        fl = `<path d="M${f1(-R * 0.8)} ${f1(-R * 0.2)}C${f1(-R * 0.9)} ${f1(-R * 1.5)} ${f1(-R * 0.3)} ${f1(-R * 1.3)} 0 ${f1(-R * 0.8)}C${f1(R * 0.3)} ${f1(-R * 1.3)} ${f1(R * 0.9)} ${f1(-R * 1.5)} ${f1(R * 0.8)} ${f1(-R * 0.2)}C${f1(R * 0.6)} ${f1(R * 0.7)} ${f1(-R * 0.6)} ${f1(R * 0.7)} ${f1(-R * 0.8)} ${f1(-R * 0.2)}Z" fill="${pet}" stroke="${petD}" stroke-width=".7"/><path d="M0 ${f1(-R * 0.8)}V${f1(R * 0.3)}" stroke="${petD}" stroke-width=".6"/>`;
-      g += `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${w ? 95 : b * 1.5})">${fl}${k < 2 ? `<circle r="${f1(R * 0.32)}" fill="${cen}"/>` : ''}</g>`;
-    }
-  }
-  return (
-    soil +
-    (w
-      ? `<g transform="rotate(14 30 62)">${g}</g><path d="M47 30c0 2.4-1.6 4-3.4 4s-3.4-1.6-3.4-4c0-2 3.4-6 3.4-6s3.4 4 3.4 6z" fill="none" stroke="#5aa0e6" stroke-width="1.3"/>`
-      : g)
-  );
-}
 function eyes(x1, x2, y, s, mood) {
   if (mood === 'sleepy')
     return `<path d="M${x1 - s} ${y}q${s} ${s * 0.9} ${2 * s} 0M${x2 - s} ${y}q${s} ${s * 0.9} ${2 * s} 0" fill="none" stroke="#2a1d16" stroke-width="1.3" stroke-linecap="round"/>`;

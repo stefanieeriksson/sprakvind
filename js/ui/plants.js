@@ -1,15 +1,12 @@
-// ui/plants.js: Four other ways to draw the garden's plants, to choose from (the switch at the top right of the Garden).
+// ui/plants.js: The garden's plants, in two looks to choose from (the switch at the top right of the Garden).
 
-// species: a real plant per pack; strange: a made-up jungle; blooms: one big flower from above;
-// grow: the same flowers, small at first and bigger with every box. orig: ui/art.js.
-// All are drawn in a 100 x 116 box, scaled to the 60 x 70 one that every plant picture uses.
+// grow: one flower seen from above; plants: a real plant per pack. In both a word's plant is small at first and bigger with
+// every box (her idea, 16 Dec 2026). Drawn in a 100 x 116 box, scaled to the 60 x 70 one that every plant picture uses;
+// seeded by the word, so a word always has the same plant.
 // Stages: shaky = sprout, getting = young, solid = in flower; w = wilting (paler, hanging).
 const PLANT_STYLES = [
-  ['orig', 'Original'],
-  ['species', 'Real plants'],
-  ['strange', 'Strange plants'],
-  ['blooms', 'Big blooms'],
-  ['grow', 'Growing blooms']
+  ['grow', 'Growing blooms'],
+  ['plants', 'Growing plants']
 ];
 const PLANT_KEY = 'sprakvind-plants'; // this device only
 let plantPick = null;
@@ -662,312 +659,7 @@ const PLANT_OWN = {
   }
 };
 
-// ---------- strange plants ----------
-const pSpiral = (x, y, R, d, turns = 1.7) => {
-  const ps = [];
-  for (let i = 0; i <= 26; i++) {
-    const k = i / 26,
-      a = Math.PI / 2 + Math.PI + d * k * turns * 2 * Math.PI,
-      q = R * (1 - k * 0.86);
-    ps.push(`${f1(x - d * R + d * R + Math.cos(a) * q)} ${f1(y + R + Math.sin(a) * q)}`);
-  }
-  return 'M' + ps.join('L');
-};
-const STRANGE = [
-  // a snapping mouth
-  (c, a, b, lv, w, g) => {
-    const teeth = (n, up) =>
-        Array.from({ length: n }, (_, i) =>
-          pP(`M${-20 + i * 8} 0l4 ${up ? 8 : -8}l4 ${up ? -8 : 8}z`, c(50, 40, 97))
-        ).join(''),
-      jaw =
-        pP('M-25 0C-25-24-12-30 2-30C18-30 27-18 25 0Z', c(a, 72, 46)) +
-        pE(-9, -18, 4.5, 3.5, c(b, 80, 62)) +
-        pE(6, -21, 5.5, 4, c(b, 80, 62)) +
-        pE(16, -11, 3.5, 3, c(b, 80, 62)),
-      low = pP('M-25 0C-24 17-12 23 1 23C16 23 25 15 25 0Z', c(a, 70, 37)),
-      s = lv === 'shaky' ? 0.66 : lv === 'getting' ? 0.86 : 1.06,
-      y = lv === 'shaky' ? 80 : lv === 'getting' ? 58 : 46;
-    const mouth =
-      lv === 'solid'
-        ? pAt(
-            2,
-            4,
-            17,
-            1,
-            pP('M-24-1H24C22 14 12 17 0 17C-13 17-22 13-24-1Z', c(350, 60, 24)) +
-              low.replace('M-25 0C-24 17', 'M-25 4C-24 20') +
-              pAt(0, 4, 0, 1, teeth(5, false))
-          ) +
-          pP('M-2 8C6 4 18 8 30 4C38 2 40 10 34 13C22 18 8 18-2 14Z', c(350, 80, 66)) +
-          pAt(0, -1, -17, 1, jaw + teeth(5, true))
-        : low + jaw + teeth(5, true) + pL('M-25 0H25', c(a, 70, 24), 2);
-    return (
-      pL(
-        w ? `M50 105C40 80 44 ${y} 58 ${y - 4}Q70 ${y - 4} 70 ${y + 14}` : `M50 105C38 88 62 76 50 ${y + 12}`,
-        g,
-        lv === 'shaky' ? 6 : 7
-      ) +
-      pAt(50, 100, w ? 30 : -24, 0.9, pLeaf.spike(c(b + 60, 45, 36), c(90, 45, 60))) +
-      pAt(50, 100, w ? 150 : 204, 0.8, pLeaf.spike(c(b + 70, 45, 42), c(90, 45, 60))) +
-      pAt(w ? 68 : 50, w ? y + 22 : y, w ? 74 : -6, w ? s * 0.84 : s, mouth)
-    );
-  },
-  // spotted mushrooms
-  (c, a, b, lv, w) => {
-    const m = (x, y, s, k) =>
-      pL(`M${x} 105Q${x + k} ${(105 + y) / 2} ${x} ${y}`, c(42, 45, 88), 11 * s) +
-      pL(
-        `M${x - 3 * s} 102Q${x + k - 3 * s} ${(105 + y) / 2} ${x - 3 * s} ${y + 4}`,
-        c(36, 35, 74),
-        2.4 * s
-      ) +
-      pAt(
-        x,
-        y,
-        w ? k * 3 : k,
-        w ? `${f1(s * 78) / 100} ${f1(s * 112) / 100}` : s,
-        pE(0, 1, 27, 7, c(b, 45, 80)) +
-          [-18, -9, 0, 9, 18].map(i => pL(`M${i * 0.5} -2L${i} 6`, c(b, 40, 60), 1.2)).join('') +
-          pP('M-31 0C-31-26-14-37 0-37C14-37 31-26 31 0C18-7-18-7-31 0Z', c(a, 78, 50)) +
-          pP(
-            'M-22-14C-19-24-12-29-5-30',
-            'none',
-            ` stroke="${c(a, 85, 74)}" stroke-width="4" stroke-linecap="round"`
-          ) +
-          pE(4, -24, 6.5, 5, c(50, 50, 96)) +
-          pE(-13, -11, 5, 4.4, c(50, 50, 96)) +
-          pE(17, -13, 5.5, 5, c(50, 50, 96)) +
-          pE(3, -10, 3, 2.6, c(50, 50, 96))
-      );
-    if (lv === 'shaky') return m(56, 84, 0.66, 3) + m(34, 96, 0.36, -3);
-    if (lv === 'getting') return m(30, 84, 0.56, -5) + m(57, 66, 0.92, 4);
-    return m(24, 80, 0.6, -6) + m(78, 74, 0.62, 7) + m(50, 52, 1.16, 2);
-  },
-  // curls
-  (c, a, b, lv, w) => {
-    const curl = (x, y, R, d, h) =>
-      pL(`M50 105Q${f1(50 + (x - 50) * 0.2)} ${f1((105 + y) / 2)} ${f1(x)} ${f1(y)}`, c(h, 62, 40), 6) +
-      pL(pSpiral(x, y, R, d), c(h, 66, 48), 6) +
-      pL(pSpiral(x, y, R, d), c(h + 18, 80, 68), 1.8) +
-      pC(x, y + R, R * 0.26, c(b, 88, 60));
-    const xs =
-      lv === 'shaky'
-        ? [[52, 70, 12, 1]]
-        : lv === 'getting'
-          ? [
-              [62, 44, 15, 1],
-              [34, 62, 12, -1]
-            ]
-          : [
-              [50, 12, 19, 1],
-              [78, 42, 15, 1],
-              [22, 44, 15, -1],
-              [34, 76, 9, -1],
-              [68, 78, 9, 1]
-            ];
-    return `<g transform="${w ? 'translate(50 105) rotate(20) scale(1 .76) translate(-50 -105)' : ''}">${xs.map(([x, y, R, d], i) => curl(x, y, R, d, a + i * 16)).join('')}${pAt(50, 103, w ? 20 : -20, 0.7, pLeaf.oval(c(a + 30, 50, 38), c(a, 50, 62)))}${pAt(50, 103, w ? 160 : 200, 0.7, pLeaf.oval(c(a + 40, 50, 44), c(a, 50, 62)))}</g>`;
-  },
-  // an eye that opens
-  (c, a, b, lv, w, g) => {
-    const y = lv === 'shaky' ? 82 : lv === 'getting' ? 58 : 45,
-      s = lv === 'shaky' ? 0.62 : lv === 'getting' ? 0.92 : 1.1,
-      lid = open =>
-        pP(`M-19 0A19 19 0 0 1 19 0Q0 ${f1(-19 * open + 9 * (1 - open))} -19 0Z`, c(a, 62, 44)) +
-        pL(`M-19 0Q0 ${f1(-19 * open + 9 * (1 - open))} 19 0`, c(a, 60, 26), 2),
-      ball =
-        pC(0, 0, 19, c(45, 40, 97)) +
-        pC(1, 1, 10.5, c(b, 82, 46)) +
-        pC(1, 1, 7.5, c(b, 88, 60)) +
-        pC(1, 1, 5, '#17181d') +
-        pC(-2.4, -3, 2.6, '#fff') +
-        lid(w ? 0.25 : lv === 'solid' ? 0.86 : lv === 'getting' ? 0.35 : 0.6),
-      pet =
-        lv === 'solid'
-          ? pRing(12, pP('M0-16C-8-22-5-33 0-40C5-33 8-22 0-16Z', c(a + 8, 78, 52)), 15) +
-            pRing(12, pP('M0-16C-6-21-4-29 0-34C4-29 6-21 0-16Z', c(a + 30, 88, 64)))
-          : lv === 'getting'
-            ? pRing(9, pP('M0-15C-6-19-4-26 0-31C4-26 6-19 0-15Z', c(a + 8, 72, 50)))
-            : '';
-    return (
-      pL(
-        w ? `M50 105C42 84 44 ${y} 56 ${y - 2}Q68 ${y} 68 ${y + 16}` : `M50 105C60 90 42 78 50 ${y + 14}`,
-        g,
-        6.4
-      ) +
-      pAt(50, 99, w ? 34 : -26, 0.95, pLeaf.heart(c(150, 40, 34), c(130, 40, 56))) +
-      pAt(50, 99, w ? 146 : 206, 0.85, pLeaf.heart(c(158, 40, 40), c(130, 40, 56))) +
-      pAt(w ? 68 : 50, w ? y + 22 : y, w ? 24 : 0, w ? s * 0.84 : s, pet + ball)
-    );
-  },
-  // lanterns
-  (c, a, b, lv, w, g) => {
-    const lamp = (x, y, s) =>
-      pAt(
-        x,
-        y,
-        0,
-        s,
-        pL('M0-9V0', g, 2.4) +
-          (w ? '' : pC(0, 15, 23, `hsl(${Math.round((a + 720) % 360)} 95% 62%)`, ' opacity=".24"')) +
-          pP('M0-1C-15 0-17 14-13 22C-9 30 9 30 13 22C17 14 15 0 0-1Z', c(a, 86, 54)) +
-          pP('M0-1C-6 2-7 20-4 28H4C7 20 6 2 0-1Z', c(a + 14, 94, 72)) +
-          pP('M-9 0Q0-7 9 0L5 4H-5Z', c(b, 50, 30)) +
-          pL('M0 29V36M-5 28L-7 33M5 28L7 33', c(b, 70, 46), 2.2)
-      );
-    if (lv === 'shaky')
-      return (
-        pL(w ? 'M50 105C44 84 54 74 66 80' : 'M50 105C44 82 50 62 66 64', g, 5) +
-        lamp(66, w ? 84 : 70, 0.66) +
-        pAt(49, 94, w ? 150 : 205, 0.8, pLeaf.oval(c(140, 42, 38), c(120, 42, 58)))
-      );
-    const big = lv === 'solid';
-    return (
-      pL(
-        w
-          ? 'M50 105C40 70 50 42 78 58M47 78C34 62 24 64 20 72'
-          : big
-            ? 'M50 105C38 66 40 12 78 14M45 70C30 40 22 42 16 48M43 44C52 32 56 40 58 44'
-            : 'M50 105C42 72 46 38 72 40M45 78C36 62 28 62 24 66',
-        g,
-        5
-      ) +
-      pAt(48, 96, w ? 32 : -18, 0.9, pLeaf.oval(c(140, 42, 38), c(120, 42, 58))) +
-      pAt(48, 94, w ? 148 : 200, 0.75, pLeaf.oval(c(148, 42, 44), c(120, 42, 58))) +
-      (w
-        ? lamp(78, 66, 0.8) + lamp(20, 79, 0.62)
-        : big
-          ? lamp(79, 23, 1.15) + lamp(17, 56, 0.92) + lamp(58, 54, 0.82)
-          : lamp(73, 49, 0.9) + lamp(24, 74, 0.6))
-    );
-  },
-  // waving arms
-  (c, a, b, lv, w) => {
-    const n = lv === 'shaky' ? 3 : lv === 'getting' ? 6 : 9,
-      L = lv === 'shaky' ? 26 : lv === 'getting' ? 46 : 62,
-      y0 = lv === 'shaky' ? 94 : 86,
-      arms = Array.from({ length: n }, (_, i) => {
-        const k = n === 1 ? 0 : (i / (n - 1)) * 2 - 1,
-          l = L * (1 - Math.abs(k) * 0.28) * (i % 2 ? 0.86 : 1),
-          an = k * (lv === 'solid' ? 74 : 60);
-        return w
-          ? pL(
-              `M50 ${y0}C${f1(50 + k * 22)} ${f1(y0 - l * 0.8)} ${f1(50 + k * 44)} ${f1(y0 - l * 0.5)} ${f1(50 + k * 43)} ${f1(y0 + 8 - Math.abs(1 - Math.abs(k)) * l * 0.5)}`,
-              c(a + i * 7, 68, 46 + (i % 2) * 9),
-              6.5
-            ) + pC(50 + k * 43, y0 + 8 - Math.abs(1 - Math.abs(k)) * l * 0.5, 5.4, c(b, 85, 60))
-          : pAt(
-              50,
-              y0,
-              an,
-              1,
-              pL(
-                `M0 0C-10 ${f1(-l * 0.35)} 10 ${f1(-l * 0.62)} 0 ${f1(-l)}`,
-                c(a + i * 7, 70, 44 + (i % 2) * 10),
-                7
-              ) +
-                pC(0, -l, lv === 'shaky' ? 5.4 : 7, c(b, 86, 56)) +
-                pC(-2, -l - 2, 2.2, c(b, 95, 82))
-            );
-      }).join('');
-    return (
-      arms +
-      pP(
-        `M${lv === 'shaky' ? 39 : 33} 106C${lv === 'shaky' ? 38 : 33} 90 41 ${y0 - 6} 50 ${y0 - 6}C59 ${y0 - 6} ${lv === 'shaky' ? 62 : 67} 90 ${lv === 'shaky' ? 61 : 67} 106Z`,
-        c(a - 16, 58, 36)
-      ) +
-      pL(`M44 ${y0 + 3}Q42 98 41 103M56 ${y0 + 3}Q58 98 59 103`, c(a, 60, 56), 2.4)
-    );
-  },
-  // jugs with a lid
-  (c, a, b, lv, w) => {
-    const jug = (x, y, s, d, open) =>
-      pAt(
-        x,
-        y,
-        w ? d * 26 : d * 7,
-        `${d * s * (w ? 0.8 : 1)} ${s * (w ? 0.8 : 1)}`,
-        pP('M-11-46C-15-20-19-6-8 0C0 4 9 3 12-5C17-18 12-34 13-46Z', c(a, 62, 46)) +
-          pL('M-7-38C-9-20-12-10-6-4M0-40C-1-22-2-10 1-2M7-40C8-24 9-14 7-5', c(a - 24, 70, 34), 2.2) +
-          pE(1, -46, 14, 5.4, c(b, 75, 48)) +
-          pE(1, -46, 10, 3.2, c(a, 60, 16)) +
-          (open
-            ? pAt(
-                -10,
-                -48,
-                w ? 14 : -26,
-                1,
-                pP('M0 0C4-16 24-20 32-8C26 2 10 4 0 0Z', c(b, 78, 56)) +
-                  pE(13, -7, 3, 2, c(a, 80, 70)) +
-                  pE(21, -7, 2.4, 1.7, c(a, 80, 70))
-              )
-            : pP('M-13-46C-11-60 12-61 15-46Z', c(b, 78, 56)))
-      );
-    if (lv === 'shaky') return jug(50, 105, 0.66, 1, false);
-    if (lv === 'getting') return jug(34, 105, 0.68, -1, false) + jug(58, 105, 1.06, 1, false);
-    return (
-      jug(25, 105, 0.95, -1, true) +
-      jug(77, 105, 0.88, 1, true) +
-      jug(50, 106, 1.5, 1, true) +
-      (w ? '' : pC(64, 18, 3.4, c(b, 90, 76)) + pC(72, 10, 2.2, c(b, 90, 80)) + pC(40, 14, 2.6, c(b, 90, 80)))
-    );
-  },
-  // a prickly ball
-  (c, a, b, lv, w, g) => {
-    const ball = (x, y, R, n) =>
-      pAt(
-        x,
-        y,
-        8,
-        w ? '.94 .84' : 1,
-        pRing(
-          n,
-          pL(`M0 ${-R * 0.8}V${f1(-R * (w ? 1.16 : 1.44))}`, c(a, 60, 34), 3) +
-            pC(0, -R * (w ? 1.2 : 1.5), R * 0.15 + 0.6, c(b, 90, 58))
-        ) +
-          pC(0, 0, R, c(a, 70, 46)) +
-          pC(-R * 0.18, -R * 0.2, R * 0.72, c(a + 12, 78, 57)) +
-          [
-            [-0.35, -0.4],
-            [0.3, -0.45],
-            [0.1, 0.05],
-            [-0.4, 0.2],
-            [0.45, 0.2],
-            [0, 0.55]
-          ]
-            .map(([i, j]) => pC(i * R, j * R, R * 0.12, c(b, 88, 66)))
-            .join('')
-      );
-    if (lv === 'shaky') return pL(`M50 105V${w ? 92 : 88}`, g, 6) + ball(w ? 56 : 50, w ? 88 : 80, 13, 9);
-    const big = lv === 'solid';
-    return (
-      pL(w ? 'M50 105C42 76 46 52 66 60' : `M50 105Q44 80 50 ${big ? 46 : 60}`, g, 6.4) +
-      pAt(49, 98, w ? 32 : -22, 1, pLeaf.fern(c(128, 42, 40), g)) +
-      pAt(49, 98, w ? 148 : 202, 0.95, pLeaf.fern(c(136, 42, 46), g)) +
-      (w
-        ? ball(68, big ? 66 : 70, big ? 19 : 15, 12)
-        : big
-          ? pL('M49 82Q68 82 78 72M49 84Q30 84 22 74', g, 4) +
-            ball(80, 68, 9.5, 9) +
-            ball(20, 70, 8.5, 9) +
-            ball(50, 39, 23, 15)
-          : ball(50, 54, 18, 12))
-    );
-  }
-];
-function plantOfStrange(c0, lv, w) {
-  const r = rng(seedId(c0) + 'st'),
-    a = r() * 360,
-    b = a + 110 + r() * 130,
-    k = Math.floor(r() * STRANGE.length),
-    c = pCol(w);
-  return (
-    pSoil +
-    `<g transform="translate(50 0) scale(${r() < 0.5 ? -1 : 1} 1) translate(-50 0)">${STRANGE[k](c, a, b, lv, w, c(a + 80 + r() * 60, 42, 36))}</g>`
-  );
-}
-
-// ---------- big blooms ----------
+// ---------- blooms ----------
 // a petal pointing up from 0,0: its length L and width B
 const PETAL = [
   (L, B) =>
@@ -1105,7 +797,7 @@ const petalHue = h => {
   const x = (h + 720) % 360;
   return x > 62 && x < 178 ? (300 + (x - 62) * 0.9) % 360 : x;
 };
-function plantOfBlooms(c0, lv, w, grow) {
+function plantOfBlooms(c0, lv, w) {
   const r = rng(seedId(c0) + 'bl'),
     c = pCol(w),
     B = BLOOMS[Math.floor(r() * BLOOMS.length)],
@@ -1156,10 +848,7 @@ function plantOfBlooms(c0, lv, w, grow) {
             )
           ));
   }
-  const k1 =
-    (grow
-      ? { shaky: 0.66, getting: 0.76, solid: box(c0.id).b >= 5 ? 1.18 : 0.98 }
-      : { shaky: 1.32, getting: 1.08, solid: 1 })[lv] * (w ? 0.94 : 1);
+  const k1 = { shaky: 0.66, getting: 0.76, solid: box(c0.id).b >= 5 ? 1.18 : 0.98 }[lv] * (w ? 0.94 : 1);
   return (
     pAt(50, w ? 55 : 56, turn, `${k1.toFixed(2)} ${(w ? k1 * 0.9 : k1).toFixed(2)}`, d) +
     (w && lv !== 'shaky'
@@ -1168,13 +857,12 @@ function plantOfBlooms(c0, lv, w, grow) {
       : '')
   );
 }
-// the drawing in the picked style, or null for the original one
-function plantOther(c, lv, w) {
-  const f = { species: plantOfSpecies, strange: plantOfStrange, blooms: plantOfBlooms, grow: plantOfBlooms }[
-    plantStyle()
-  ];
-  if (!f || lv === 'need') return null;
-  const d = f(c, lv, !!w, plantStyle() === 'grow'),
-    near = lv === 'shaky' && f !== plantOfBlooms; // a sprout is drawn from closer by
-  return `<g transform="scale(.6)">${near ? `<g transform="translate(50 111) scale(1.34) translate(-50 -111)">${d}</g>` : d}${w ? pDrop : ''}</g>`;
+// the drawing of a word's plant, in the picked look
+function plantArt(c, lv, w) {
+  if (lv === 'need') return '';
+  const drop = w ? pDrop : '';
+  if (plantStyle() === 'grow') return `<g transform="scale(.6)">${plantOfBlooms(c, lv, !!w)}${drop}</g>`;
+  // a real plant grows up from the ground
+  const k = { shaky: 1, getting: 0.9, solid: box(c.id).b >= 5 ? 1.16 : 0.98 }[lv];
+  return `<g transform="scale(.6)"><g transform="translate(50 111) scale(${k}) translate(-50 -111)">${plantOfSpecies(c, lv, !!w)}</g>${drop}</g>`;
 }
