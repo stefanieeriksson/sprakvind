@@ -155,9 +155,9 @@ function huGo(cfg) {
   look('thr');
   stageEl.style.minHeight = '';
   const ratio = ((W * 1.31) / H).toFixed(3),
-    wide = W === 4 ? 600 : W === 6 ? 820 : 4000;
+    wide = W === 4 ? 880 : 4000; // 16 blocks would get too big on a tall screen
   $('#stage').innerHTML =
-    `<div class="th hub" style="--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain" style="--r:${ratio};--wide:${wide}px"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
+    `<div class="th hub" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div><div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
     `${thLegend(s.G)}${surv ? '' : '<div class="hustack" id="hustack" aria-label="The stack: the words you missed"></div>'}${thFold()}</aside></div>`;

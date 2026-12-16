@@ -78,9 +78,13 @@
 }
 
 /* ---------- the space above the board ---------- */
-.thmain {
-  justify-self: end;
-  width: min(100%, var(--wide, 4000px), calc((100svh - 196px) * var(--r, 1.497)));
+/* the board is as big as the window's height (or width) allows, and it stands in the middle together with its side, so a
+   small board doesn't end up in a corner; --r: the board's width / height, --wide: its widest */
+.th {
+  --side: 236px;
+  grid-template-columns:
+    min(100% - var(--side) - 22px, var(--wide, 4000px), calc((100svh - 196px) * var(--r, 1.497)))
+    var(--side);
 }
 .thtop {
   display: flex;
@@ -248,6 +252,9 @@
   margin-bottom: 14px;
 }
 @media (max-width: 960px) {
+  .th {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .thmain {
     justify-self: center;
     width: min(100%, var(--wide, 4000px));
