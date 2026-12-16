@@ -1,7 +1,7 @@
-/* css/34-three.css: Three in a row (games/three.js, Test mode): mint page, dark board, word blocks in three looks. */
+/* css/34-three.css: Three in a row (games/three.js, Test mode): near-black page, black board, word blocks in three looks. */
 .stage[data-look='thr'] {
-  --thbg: #c4efd9;
-  --thin: #2b1a36;
+  --thbg: #1d1e24;
+  --thin: #fff;
   border-color: var(--thbg);
   background: var(--thbg);
   color: var(--thin);
@@ -21,8 +21,8 @@
   margin-left: 6px;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--thin);
-  color: #fff;
+  background: #fff;
+  color: #1d1e24;
   font:
     700 13px Manrope,
     sans-serif;
@@ -36,6 +36,10 @@
   align-items: center;
   gap: 24px;
 }
+.thh p,
+.thend p {
+  color: #fff;
+}
 .thh p {
   max-width: 46ch;
 }
@@ -45,7 +49,7 @@
   gap: 6px;
   padding: 10px;
   border-radius: 18px;
-  background: #2b1a36;
+  background: #0e0f12;
 }
 .thdemo span {
   display: grid;
@@ -72,7 +76,7 @@
   padding: 14px 16px;
   border: 3px solid transparent;
   border-radius: 16px;
-  background: #fff;
+  background: #2d2f38;
   color: var(--thin);
   text-align: left;
 }
@@ -81,14 +85,14 @@
   font-weight: 800;
 }
 .thcards span {
-  color: #5d5168;
+  color: #c3c6d0;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
 }
 .thcards button[aria-pressed='true'] {
   border-color: var(--thin);
-  background: #fff;
+  background: #414452;
 }
 .thcols {
   display: grid;
@@ -114,28 +118,28 @@
   padding: 7px 17px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: #2d2f38;
   color: var(--thin);
   font-size: 15px;
   font-weight: 700;
 }
 .thpills button[aria-pressed='true'] {
-  background: var(--thin);
-  color: #fff;
+  background: #fff;
+  color: #1d1e24;
 }
 .thnote {
   margin: 8px 0 0;
-  color: #463a52;
+  color: #c3c6d0;
   font-size: 14px;
 }
 .thgo {
-  background: #2b1a36;
+  background: #0e0f12;
 }
 .thgo .pinfo b {
   color: #fff;
 }
 .thgo .pinfo span {
-  color: #d9cbe0;
+  color: #c3c6d0;
 }
 .thgo .gico {
   display: flex;
@@ -157,8 +161,8 @@
   justify-content: center;
 }
 .stage[data-look='thr'] .endb button.pri {
-  border-color: #2b1a36;
-  background: #2b1a36;
+  border-color: #c92c70;
+  background: #c92c70;
   color: #fff;
 }
 
@@ -175,7 +179,7 @@
   width: min(100%, calc((100svh - 128px) * 1.5));
   padding: 10px;
   border-radius: 22px;
-  background: #2b1a36;
+  background: #0e0f12;
   container-type: inline-size;
 }
 .thtiles {
@@ -218,7 +222,7 @@
   --k: var(--c);
 }
 .thboard[data-col='off'] .tht:not(.show, .pop) {
-  --k: #71627f;
+  --k: #5a5f6d;
 }
 .thw {
   max-width: 100%;
@@ -277,7 +281,7 @@
   padding: 2px 5px;
   background: #fff;
   box-shadow: inset 0 0 0 4px var(--c);
-  color: #2b1a36;
+  color: #1d1e24;
   font-size: 1.85cqw;
   font-weight: 800;
   line-height: 1.1;
@@ -409,7 +413,7 @@
   margin: 10px 0 16px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(43, 26, 54, 0.18);
+  background: rgba(255, 255, 255, 0.16);
 }
 .thbar i {
   display: block;
@@ -424,7 +428,7 @@
   margin: 0 0 16px;
   padding: 12px 14px;
   border-radius: 14px;
-  background: #fff;
+  background: #2d2f38;
   list-style: none;
 }
 .thgs li {
@@ -454,7 +458,7 @@
   display: flex;
   padding: 3px;
   border-radius: 999px;
-  background: #fff;
+  background: #2d2f38;
 }
 .thsw button {
   flex: 1;
@@ -469,8 +473,8 @@
   font-weight: 700;
 }
 .thsw button[aria-pressed='true'] {
-  background: var(--thin);
-  color: #fff;
+  background: #fff;
+  color: #1d1e24;
 }
 .thhint {
   width: 100%;
@@ -494,7 +498,7 @@
   font-size: 8cqw;
   opacity: 0;
   pointer-events: none;
-  -webkit-text-stroke: 10px #2b1a36;
+  -webkit-text-stroke: 10px #0e0f12;
   paint-order: stroke fill;
 }
 .thsay.go {
@@ -543,7 +547,7 @@
   padding: 6px 14px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
+  background: #2d2f38;
   color: var(--thin);
   font-size: 15px;
 }
@@ -551,7 +555,7 @@
   font-weight: 800;
 }
 .thlist span {
-  color: #5d5168;
+  color: #c3c6d0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -559,7 +563,7 @@
     filter: brightness(1.1);
   }
   .thcards button:hover {
-    border-color: rgba(43, 26, 54, 0.45);
+    border-color: rgba(255, 255, 255, 0.45);
   }
   .thcards button[aria-pressed='true']:hover {
     border-color: var(--thin);
