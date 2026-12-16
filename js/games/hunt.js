@@ -6,8 +6,9 @@
 //   the score.
 // - Casual: the same without a clock; after a miss the right word stays lit until you click.
 // - Survival: 3 lives, always 8 x 7. A right word goes and its column falls; three of the same group in a line is a match:
-//   points and a life (5 at most). A miss costs a life. A word is on the board twice at most (if the words allow it), and
-//   only a few of them are.
+//   points and a life (5 at most). A miss costs a life.
+// - Duplicates (Survival, off at first): off, every word is on the board once, as long as there are enough words; on, a few
+//   are there twice, so you can choose which one to click.
 // - "New groups join" (Survival): a group that has been matched HU_LAST times gets no new blocks; when its last block is
 //   gone, a new group takes its place and its colour.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
@@ -36,15 +37,26 @@ const huTime = ms => {
   const n = Math.floor(ms / 1000);
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 };
-const huKey = c => [sgBase(), c.hm, c.hm === 'survival' ? (c.hx === 'on' ? 'join' : c.hg) : c.hz].join('-');
+const huKey = c =>
+  [
+    sgBase(),
+    c.hm,
+    c.hm === 'survival' ? (c.hx === 'on' ? 'join' : c.hg) + (c.hd === 'on' ? '-twice' : '') : c.hz
+  ].join('-');
 const HU_HEART =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500 4.200 12.800a4.900 4.900 0 0 1 7-6.900l.8.800.8-.800a4.900 4.900 0 0 1 7 6.900z"/></svg>';
 
 // ---------- the words on the board ----------
 // the groups in play and the ones waiting: by aspect, from the Library pick (or everything)
-function huGroups(n) {
-  const gs = thAspects().map((x, i) => ({ n: x.n, w: x.w, i })),
-    all = frShuffle(gs);
+// need: how many words they should have together; of a dozen draws, the first that has them, or else the one with the most
+function huGroups(n, need) {
+  const gs = thAspects(),
+    sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0);
+  let all = frShuffle(gs);
+  for (let k = 0; k < 12 && sum(all) < need; k++) {
+    const next = frShuffle(gs);
+    if (sum(next) > sum(all)) all = next;
+  }
   return { now: all.slice(0, n), wait: all.slice(n) };
 }
 const huDress = (x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w });
@@ -77,7 +89,7 @@ function huDeal(s, b, ban = []) {
   const once = words(0),
     again = words(1);
   let hit;
-  if (again.length && twice < HU_TWICE && Math.random() < 0.15) hit = pick(again);
+  if (s.c.hd === 'on' && again.length && twice < HU_TWICE && Math.random() < 0.15) hit = pick(again);
   else if (once.length) hit = pick(once);
   else if (again.length) hit = pick(again);
   else hit = pick(from.flatMap(i => s.G[i].w.map(w => [w, i]))); // a very small pick: more than twice then
@@ -103,7 +115,7 @@ function huGo(cfg) {
   if (surv && max < 4) return toast('Pick more groups in the Library first.');
   const [n, W, H] = surv ? HU_SIZES[2] : huSize(cfg.hz),
     c = Object.assign({}, cfg, { hm, hz: n, hg: Math.min(Number(cfg.hg), max) }),
-    gr = huGroups(c.hg),
+    gr = huGroups(c.hg, surv && cfg.hd !== 'on' ? 62 : 0), // 56 blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',
       cfg: Object.assign({}, cfg),

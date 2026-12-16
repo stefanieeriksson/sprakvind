@@ -457,7 +457,15 @@ SUI.thr = cfg => {
      ['off', 'Off']
    ],
    cfg.hx
- )}</div><p class="thnote" id="huxn"></p></div></div></div>
+ )}</div><p class="thnote" id="huxn"></p>
+ <h4 id="hudh">Duplicates</h4><div class="thpills" role="group" aria-labelledby="hudh" data-k="hd">${pills(
+   'hd',
+   [
+     ['off', 'Off'],
+     ['on', 'On']
+   ],
+   cfg.hd
+ )}</div><p class="thnote" id="hudn"></p></div></div></div>
  <div data-act="three"> <h4 id="thvh">Match by</h4><div class="thcards" role="group" aria-labelledby="thvh" data-k="v">${TH_SLICES.map(([v, n, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cfg.v}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <div class="thcols"><div><h4 id="thgh">How many tile groups?</h4><div class="thpills" role="group" aria-labelledby="thgh" data-k="g">${pills(
    'g',
@@ -529,6 +537,12 @@ SUI.thr = cfg => {
               ? 'A group you have matched a few times gets no new blocks. When its last one is gone, a new group joins.'
               : 'Every group you picked is already in play, so there is no new one to join. Pick more, or fewer tile groups.'
             : 'The same groups all the way.';
+        $('#hudn').textContent =
+          c.hd === 'on'
+            ? 'A few words are on the board twice. Either one is right, so you can choose the one that makes a match.'
+            : g < 8
+              ? 'Every word is there once, as far as the words go. The board has 56 blocks, so with fewer than 8 tile groups some come twice.'
+              : 'Every word is there once, as far as the words go.';
         const k = huMode(c.hm),
           [n] = huSize(c.hz),
           best = (thStore().hunt || {})[huKey(Object.assign({}, c, { hg: g, hz: n }))];
@@ -975,6 +989,7 @@ game('thr', {
       hg: of([4, 5, 6, 7, 8], d.hg, 8),
       hz: huSize(d.hz)[0],
       hx: d.hx === 'off' ? 'off' : 'on',
+      hd: d.hd === 'on' ? 'on' : 'off',
       v: thSlice(d.v)[0],
       g: of([4, 5, 6, 7, 8], d.g, 6),
       e: thEnd(d.e)[0],
@@ -996,7 +1011,7 @@ game('thr', {
   params: (p, a) => {
     if (a.act === 'hunt') {
       p.sub_game = 'hunt_' + a.hm;
-      p.game_parameters = `groups=${a.hg},words=${a.hz},join=${a.hx},colours=${thP('col')},show=${thP('show')}`;
+      p.game_parameters = `groups=${a.hg},words=${a.hz},join=${a.hx},duplicates=${a.hd},colours=${thP('col')},show=${thP('show')}`;
       return;
     }
     p.sub_game = a.v;

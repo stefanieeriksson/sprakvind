@@ -39,7 +39,9 @@ start screen. The meaning stands above the board, one at a time, and you click t
   again, until it stays empty. The score is the time; best time per board size (16, 30 or 56 words).
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
 - **Survival**: 3 lives, always 8 x 7. The column falls, three of a group (colour) in a line is a match: points and a life, 5
-  at most. Every match gives a life (her choice, to try it out). A word is on the board twice at most, and only a few are.
+  at most. Every match gives a life (her choice, to try it out).
+- **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the board has 56
+  blocks, 8 groups have about 50 to 65 words); on, up to 6 words are there twice, so you choose which one to click.
 - **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
   coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
 - The asked words count for word progress, but not in the stack's rounds. No chips.
