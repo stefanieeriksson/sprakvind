@@ -150,8 +150,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
   packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
-- Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out get a tab only
-  with it on (MODES in ui/header.js): Letter drop (games/letterdrop.js,
+- Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
+  switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):
+  Signs (docs/signs.md), Three in a row (docs/three.md), Letter drop (games/letterdrop.js,
   the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js) and Delivery (games/delivery*.js;
   plan, decisions and backlog in docs/delivery.md; each language's material in its language file, "delivery").
   Smoke: testmode_suite.

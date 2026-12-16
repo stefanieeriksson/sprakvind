@@ -57,6 +57,7 @@ addEventListener('error', e => {
     'games/letterdrop.js',
     'games/signs-art.js',
     'games/signs.js',
+    'games/three.js',
     'games/delivery-maps.js',
     'games/delivery-art.js',
     'games/delivery.js',
@@ -168,6 +169,7 @@ addEventListener('error', e => {
   };
   // a language's first-round questions (games/first-round.js), fetched when a round starts
   window.palLoadFirst = c => get(ROOT + c + '/first-round.json');
+  window.palLoadThree = c => get(ROOT + c + '/three.json'); // Three in a row (games/three.js), the same way
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   const loading = {};
   let startLangs = [];

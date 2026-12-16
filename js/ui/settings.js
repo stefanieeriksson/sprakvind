@@ -178,14 +178,15 @@ $('#lpick').addEventListener('click', e => {
 });
 // ---------- settings drawer (gear, top left): a modal dialog, so focus stays inside; Esc or a click outside closes it ----------
 let setOpener = null;
-// Games in the header: one switch per game that could have a tab (S.hg lists the hidden ones; at least one stays)
+// Games in the header: one switch per game that could have a tab (S.hg lists the hidden ones; at least one
+// stays). The ones in Test mode are in the list too, only with Test mode on: S.tg lists the ones switched on.
 function hgUI() {
   const box = $('#hglist');
   if (!box) return;
   box.innerHTML = tabGames()
     .map(g => {
       const on = !hgHidden().includes(g.id);
-      return `<div class="xrow"><span class="xlab" id="hgl-${g.id}">${esc(gv(g.name))}</span><button type="button" class="xsw" data-hg="${g.id}" role="switch" aria-checked="${on}" aria-labelledby="hgl-${g.id}"><i></i></button></div>`;
+      return `<div class="xrow"><span class="xlab" id="hgl-${g.id}">${esc(gv(g.name))}${g.test ? ' <small class="hgtest">test</small>' : ''}</span><button type="button" class="xsw" data-hg="${g.id}" role="switch" aria-checked="${on}" aria-labelledby="hgl-${g.id}"><i></i></button></div>`;
     })
     .join('');
 }
@@ -193,12 +194,13 @@ $('#hglist').addEventListener('click', e => {
   const b = e.target.closest('[data-hg]');
   if (!b) return;
   const id = b.dataset.hg,
-    hid = hgHidden().filter(x => x !== id);
-  if (b.getAttribute('aria-checked') === 'true') {
-    if (MODES().length <= 1) return toast(tr('Keep at least one game in the header'));
-    hid.push(id);
-  }
-  S.hg = hid;
+    off = b.getAttribute('aria-checked') === 'true',
+    test = !!gameOf(id).test,
+    list = (Array.isArray(test ? S.tg : S.hg) ? (test ? S.tg : S.hg) : []).filter(x => x !== id);
+  if (off && MODES().length <= 1) return toast(tr('Keep at least one game in the header'));
+  if (off !== test) list.push(id); // S.hg gets the ones switched off, S.tg the ones switched on
+  if (test) S.tg = list;
+  else S.hg = list;
   save();
   hgUI();
   tabs();
