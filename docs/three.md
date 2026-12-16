@@ -21,7 +21,29 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 - The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`, the first one is hers); a palette
   replaces your own colours. Groups that are nearly the same share a colour across the slices (`TH_SLOTS`), so that a word
   keeps its colour where it can; your own pick counts for the slice you are in. Words turn dark on a light colour. The clock waits while you pick.
+- The words: the DNA packs and groups picked in the Library (the same pick as the Study Hall), or all of them when nothing is
+  picked. The number of tile groups is what the pick has, 8 at most (the palettes have 8 colours). Below 4 it can't start: the
+  blocks would match by themselves.
+- The palettes, colours on/off, word / symbol and the look sit in a fold, "Styling", at the bottom. The groups with their
+  colour pickers stay visible.
+- The words you match show above the board.
 - No chips and no word progress.
+
+## Word Hunt
+
+The other game on this board (16 Dec 2026, her design; `js/games/hunt.js`, `css/35-hunt.css`), picked at the top of the same
+start screen. The meaning stands above the board, one at a time, and you click the word. DNA words only, to start with.
+
+- **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
+  clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
+  again, until it stays empty. The score is the time; best time per board size (16, 30 or 56 words).
+- **Casual**: the same without a clock. After a miss the right word stays lit until you click.
+- **Survival**: 3 lives, always 8 x 7. The column falls, three of a group (colour) in a line is a match: points and a life, 5
+  at most. Every match gives a life (her choice, to try it out). A word is on the board twice at most, and only a few are.
+- **New groups join** (Survival, on/off): when a group is gone from the board, a new one takes its place. New blocks keep
+  coming in, so a group would hardly ever run out; that's why a group that has been matched 3 times gets no new blocks.
+- The asked words count for word progress, but not in the stack's rounds. No chips.
+- Words that mean the same are both right (`HU_SAME`).
 
 ## How hard is it?
 

@@ -226,7 +226,9 @@ function paintMini() {
     : gp
       ? ['mkt', 'pet', 'wit'].includes(mode)
         ? 'The packs this activity uses. Your pick is for the Study Hall, the Casino and the Arcade.'
-        : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.'
+        : mode === 'thr'
+          ? 'Pick DNA packs or groups to play with those. Nothing picked: all of them.'
+          : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.'
       : cr
         ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'
         : 'Every word is a plant: seed, sprout, young plant, in flower.';

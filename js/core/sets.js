@@ -91,7 +91,11 @@ function setPickMany(on) {
   }
   if (P) P.cfg.t = t;
   shareT(t);
-  if (!P) return paintMini();
+  if (!P) {
+    paintMini();
+    if (!inProg) gv(gameOf(mode).onPick);
+    return;
+  }
   pickSync();
   P.ui.upd(P.cfg);
 }

@@ -175,8 +175,6 @@
 }
 .thboard {
   position: relative;
-  justify-self: end;
-  width: min(100%, calc((100svh - 128px) * 1.5));
   padding: 10px;
   border-radius: 22px;
   background: #0e0f12;
@@ -707,10 +705,6 @@
   .th {
     grid-template-columns: minmax(0, 1fr);
   }
-  .thboard {
-    justify-self: center;
-    width: 100%;
-  }
   .thside {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -724,9 +718,8 @@
   .thscore {
     grid-column: 1 / -1;
   }
-  .thgs {
-    grid-row: 3 / span 4;
-    align-content: start;
+  .thfold {
+    align-self: start;
   }
   .thcols {
     grid-template-columns: minmax(0, 1fr);
