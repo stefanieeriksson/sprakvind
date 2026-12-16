@@ -11,7 +11,7 @@ const SIZES = [
 // set sizes when a game doesn't name its own (its sizes field in core/games.js)
 const SIZEDEF = [[7, 12, 20, 0], 12];
 const short = o => o.en;
-const oName = id => fam(id).en;
+const oName = id => (partOf(id) || fam(tPack(id))).en;
 const topics = () => openFAM(); // locked packs are never in Surprise (core/progression.js)
 // a set-up topic: '' = Smart mix, '*' = Surprise me, 'verb' = one pack, 'verb+verb2' = several packs (One · Many)
 const PICKM = ['cards', 'bet', 'run'];
@@ -22,8 +22,26 @@ const tName = t => {
     ? oName(ids[0])
     : ids.length === 2
       ? ids.map(oName).join(' + ')
-      : ids.length + ' packs';
+      : ids.length + (ids.every(partOf) ? ' groups' : ids.some(partOf) ? ' picks' : ' packs');
 };
+// can this pick be played: the pack is there and open, and so is the group
+const tOk = id =>
+  FAM.some(f => f.id === tPack(id)) && packOpen(tPack(id)) && (!String(id).includes(':') || !!partOf(id));
+// the choice after a click on v. "One" means one pack, and any number of groups inside it; "Many": any mix
+function tPick(t, v, many) {
+  if (v === '' || v === '*') return v;
+  const ids = tIds(t),
+    p = tPack(v),
+    rest = many ? ids.filter(x => tPack(x) !== p) : [];
+  let own = ids.filter(x => tPack(x) === p);
+  if (v === p) own = many && own.includes(p) ? [] : [p];
+  else {
+    own = own.filter(x => x !== p);
+    own = own.includes(v) ? own.filter(x => x !== v) : own.concat(v);
+    if (!own.length ? !many : own.length === fam(p).parts.length) own = [p]; // none or all of them: the whole pack
+  }
+  return rest.concat(own).join('+');
+}
 const pickMany = m => !!(S.pickMany && S.pickMany[m]);
 // the pack choice (Smart mix, Surprise, one pack or several) is shared by the Study Hall, the Casino and Run: the last pick anywhere is preselected everywhere
 function shareT(t) {
@@ -47,14 +65,7 @@ function pickTopic(v) {
   const P = pickCfg;
   if (!P) return;
   const { m, cfg } = P;
-  if (v === '' || v === '*' || !pickMany(m)) cfg.t = v;
-  else {
-    const ids = tIds(cfg.t);
-    const i = ids.indexOf(v);
-    if (i >= 0) ids.splice(i, 1);
-    else ids.push(v);
-    cfg.t = ids.join('+');
-  }
+  cfg.t = tPick(cfg.t, v, pickMany(m));
   shareT(cfg.t);
   pickSync();
   P.ui.upd(cfg);
@@ -65,16 +76,7 @@ const panelPicks = () => mode !== 'col';
 const sharedT = () => setupOf('cards').t;
 function panelPick(v) {
   if (pickActive()) return pickTopic(v);
-  let t = sharedT();
-  if (!pickMany('cards')) t = v;
-  else {
-    const ids = tIds(t),
-      i = ids.indexOf(v);
-    if (i >= 0) ids.splice(i, 1);
-    else ids.push(v);
-    t = ids.join('+');
-  }
-  shareT(t);
+  shareT(tPick(sharedT(), v, pickMany('cards')));
   paintMini();
   if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' "Today's cargo")
 }
@@ -85,7 +87,7 @@ function setPickMany(on) {
   let t = P ? P.cfg.t : sharedT();
   if (!on) {
     const ids = tIds(t);
-    if (ids.length > 1) t = ids[0];
+    if (ids.length > 1) t = ids.filter(x => tPack(x) === tPack(ids[0])).join('+'); // one pack: its groups may stay
   }
   if (P) P.cfg.t = t;
   shareT(t);
@@ -100,11 +102,29 @@ function pickSync() {
     many = pickMany(P.m),
     box = stageEl.querySelector('.setup');
   if (box) box.classList.toggle('many', many);
+  partsRow(ids);
   stageEl.querySelectorAll('[data-k="t"] button[data-v]').forEach(b => {
     const v = b.dataset.v;
     b.setAttribute('aria-pressed', v === P.cfg.t || (v !== '' && v !== '*' && ids.includes(v)));
   });
   paintMini();
+}
+// the groups inside the picked packs, under the packs on a start screen (phones have no side panel to open a pack in)
+function partsRow(ids) {
+  const el = stageEl.querySelector('#gparts');
+  if (!el) return;
+  const ps = [...new Set(ids.map(tPack))].filter(p => (fam(p).parts || []).length);
+  el.hidden = !ps.length;
+  el.innerHTML = ps
+    .map(p => {
+      const f = fam(p),
+        bs = f.parts.map(
+          x =>
+            `<button type="button" data-v="${p}:${x.id}" title="${esc(x.why || '')}"><i class="sdot ${status(p + ':' + x.id)}" aria-hidden="true"></i>${esc(x.en)}</button>`
+        );
+      return `<div class="gpr"><b>${esc(f.en)}</b><div role="group" aria-label="${esc(f.en)}"><button type="button" data-v="${p}">All of it</button>${bs.join('')}</div></div>`;
+    })
+    .join('');
 }
 function setupOf(m) {
   S.setup = S.setup || {};
@@ -112,10 +132,7 @@ function setupOf(m) {
     g = gameOf(m);
   let t = typeof d.t === 'string' ? d.t : '';
   if (g.topic) t = g.topic(t);
-  else if (t && t !== '*')
-    t = tIds(t)
-      .filter(id => FAM.some(o => o.id === id) && packOpen(id))
-      .join('+');
+  else if (t && t !== '*') t = tIds(t).filter(tOk).join('+');
   const [ok, df] = g.sizes || SIZEDEF;
   let n = d.n;
   if (g.sizeMap && n in g.sizeMap) n = g.sizeMap[n];
@@ -195,7 +212,7 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? C.filter(c => ids.includes(c.o)) : openC()), n);
+    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? C.filter(inT(ids)) : openC()), n);
   return {
     m,
     wk,
@@ -218,7 +235,7 @@ function newSet(m, cfg) {
 function topUp(s) {
   if (!s.endless || s.i < s.q.length - 3) return;
   const ids = tIds(s.t),
-    b = fillSet(orderCards(s.t ? C.filter(c => ids.includes(c.o)) : openC()), 20);
+    b = fillSet(orderCards(s.t ? C.filter(inT(ids)) : openC()), 20);
   if (!b.length) return;
   const last = s.q[s.q.length - 1];
   if (b.length > 1 && last && b[0].id === last.id) [b[0], b[1]] = [b[1], b[0]];
@@ -263,7 +280,9 @@ function look(v) {
 // level labels (A1/A2/B1) are no longer shown in the game (Dec 2026); the language files keep them
 const lvB = () => '';
 function tdata() {
-  return openFAM().map(o => {
+  const fs = openFAM();
+  // the DNA packs first, as in the Library
+  return [...fs.filter(f => f.dna), ...fs.filter(f => !f.dna)].map(o => {
     const cs = C.filter(c => c.o === o.id);
     return {
       id: o.id,
@@ -286,10 +305,7 @@ const minsRange = (n, slo, shi) => {
   const lo = minsOf(n, slo);
   return lo + '–' + Math.max(lo + 1, minsOf(n, shi));
 };
-const tcount = t => {
-  const ids = tIds(t);
-  return C.filter(c => ids.includes(c.o)).length;
-};
+const tcount = t => C.filter(inT(tIds(t))).length;
 const repeats = cfg => cfg.t && cfg.t !== '*' && (cfg.n ? cfg.n > tcount(cfg.t) : tcount(cfg.t) < 20);
 const repNote = cfg => {
   const k = tcount(cfg.t);
@@ -382,6 +398,11 @@ function setup(m) {
   stageEl.style.removeProperty('--shopc');
   stageEl.style.removeProperty('--shopt');
   st.innerHTML = `<div class="setup su-${lookOf(m) === 'run-arc' ? 'arcade' : lookOf(m)}${m === 'cards' ? ' su-planner' : ''}">${ui.html}</div>`;
+  if (pickCfg)
+    st.querySelector('[data-k="t"]').insertAdjacentHTML(
+      'afterend',
+      '<div class="gparts" id="gparts" data-k="t" hidden></div>'
+    );
   st.querySelectorAll('[data-hk]').forEach(
     g =>
       (g.onclick = e => {
@@ -403,6 +424,7 @@ function setup(m) {
         const b = e.target.closest('button[data-v]');
         if (!b || !g.contains(b) || b.disabled) return;
         const k = g.dataset.k;
+        if (b.id === 'pselr') return; // stands for the packs picked in the side panel
         if (k === 't' && pickCfg) return pickTopic(b.dataset.v);
         cfg[k] = k === 'n' ? +b.dataset.v : b.dataset.v;
         g.querySelectorAll('button[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));

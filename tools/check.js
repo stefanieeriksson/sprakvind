@@ -169,6 +169,23 @@ function checkThree(c) {
       if (w[k] && !THREE[k].includes(w[k])) E.push(`three.json, "${w.w}": "${k}" can't be "${w[k]}".`);
     if (w.s && !SIGN.art.includes(w.s)) E.push(`three.json, "${w.w}": there is no sign "${w.s}".`);
   });
+  // by aspect: the same groups as in the DNA packs, and every word in the group it has there
+  const gs = d.groups || {},
+    at = {},
+    L = JSON.parse(fs.readFileSync(path.join(dir, `${ROOT[c]}/${c}/language.json`), 'utf8'));
+  for (const id of L.packs || []) {
+    const p = JSON.parse(fs.readFileSync(path.join(dir, `${ROOT[c]}/${c}/packs/${id}.json`), 'utf8'));
+    if (!p.dna) continue;
+    for (const x of p.parts || [])
+      if (gs[x.id] !== x.en)
+        E.push(`three.json: "groups" should have "${x.id}": "${x.en}" (from the pack ${id}).`);
+    for (const w of p.words) (at[w.w] = at[w.w] || []).push(w.grp);
+  }
+  ws.forEach(w => {
+    const k = String(w.w).replace(/[¿?]/g, '');
+    if (!(at[k] || []).includes(w.g))
+      E.push(`three.json, "${w.w}": "g" should be its group in the DNA packs.`);
+  });
   for (const k in THREE)
     for (const g of THREE[k])
       if (ws.filter(w => w[k] === g).length < 3) E.push(`three.json: "${k}": "${g}" needs at least 3 words.`);

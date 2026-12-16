@@ -3,6 +3,7 @@
 // Rules (Dec 2026, the owner's design):
 // - A language starts with the starter packs (PSTART). The others are locked: they are not in Smart mix, Surprise,
 //   the Library (left panel), the Garden or the header counts. Their words still count when another activity uses them.
+// - The DNA packs (the small words, "dna" in the pack file) are open from the start too.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
 //   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2).
@@ -30,6 +31,7 @@ function pg() {
     } catch (e) {}
   }
   g.un = g.un || {};
+  for (const f of FAM) if (f.dna) g.un[f.id] = 1; // the DNA packs are always open (her rule, 16 Dec 2026)
   g.sol = g.sol || {};
   g.pk = +g.pk || 0;
   return g;

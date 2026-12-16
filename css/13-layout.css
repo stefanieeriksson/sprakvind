@@ -555,6 +555,96 @@ html[lang='sv'] .rx .yo::before {
 .mbar .need {
   background: var(--s-need);
 }
+/* the DNA packs: a heading above them, and a pack that opens to its groups */
+.mhd {
+  padding: 6px 6px 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--p-pn-sub, var(--ink));
+}
+.mexp {
+  width: 100%;
+  min-height: 30px;
+  margin: 0;
+  padding: 3px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+.mexp::before {
+  display: inline-block;
+  width: 16px;
+  content: '▸';
+}
+.mexp[aria-expanded='true']::before {
+  transform: rotate(90deg) translate(1px, 3px);
+}
+.mparts {
+  margin: 0 0 8px;
+  padding: 0 0 0 14px;
+  list-style: none;
+}
+.mpart {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'nm st' 'br br';
+  padding: 7px 8px;
+}
+.mpart .mbar {
+  height: 5px;
+}
+.mlist.picking .mrow.some {
+  box-shadow: inset 3px 0 0 var(--p-pn-selb, #2f3413);
+}
+/* the same groups on a start screen, under the packs */
+.gparts {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: #221c16;
+}
+.gparts[hidden] {
+  display: none;
+}
+.gpr + .gpr {
+  margin-top: 12px;
+}
+.gpr > b {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14.5px;
+}
+.gpr > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#stage .gparts button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 13px;
+  border: 1.5px solid #cfc6ba;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: none;
+  color: #221c16;
+  font:
+    600 14px Manrope,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#stage .gparts button[aria-pressed='true'] {
+  border-color: #221c16;
+  background: #221c16;
+  color: #fff;
+}
 /* the list picks packs on a set-up screen */
 .mlist.picking .mrow {
   position: relative;

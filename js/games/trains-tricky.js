@@ -41,7 +41,7 @@ const trP = () => {
 function trTracks(pk) {
   const p = trP();
   if (!(S.tpp && pk.length)) return [p];
-  return pk.map(id => {
+  return [...new Set(pk.map(tPack))].map(id => {
     const t = (p.pk[id] = p.pk[id] && typeof p.pk[id] === 'object' ? p.pk[id] : {});
     t.at = +t.at || 0;
     t.d = t.d && typeof t.d === 'object' ? t.d : {};

@@ -82,7 +82,9 @@ function buildLang(p) {
     ex: +g.ex || 3,
     ic: g.ic || g.id,
     hue: +g.hue || (String(g.id).length * 47) % 360,
-    perk: g.perk || ''
+    perk: g.perk || '',
+    dna: !!g.dna, // a DNA pack (the small words, docs/dna.md): open from the start, first in the Library
+    parts: (Array.isArray(g.parts) ? g.parts : []).filter(x => x && x.id && x.en) // its groups: [{id, en, why}]
   }));
   C = [];
   for (const f of FAM)
@@ -100,6 +102,7 @@ function buildLang(p) {
         hk: w.hk || '', // memory hook: optional (the Garden shows it when there is one)
         nt: w.nt || ''
       };
+      if (w.grp && f.parts.some(x => x.id === w.grp)) c.grp = w.grp; // its group inside the pack
       if (w.f1) c.yo = w.f1;
       if (w.r) c.r = w.r;
       if (Array.isArray(w.alt)) c.alt = w.alt;
@@ -262,6 +265,22 @@ function checkPack(p) {
       if (!Array.isArray(ws) || !ws.length) {
         E.push(`Group ${g.id} has no words.`);
         continue;
+      }
+      if (g.parts !== undefined) {
+        const ids = (Array.isArray(g.parts) ? g.parts : []).map(x => x && x.id);
+        ok(
+          ids.length && ids.every(x => /^[a-z]+$/.test(x || '')) && new Set(ids).size === ids.length,
+          `Group ${g.id}: "parts" should be a list of {id, en, why}, each id once and in small letters.`
+        );
+        ws.forEach(w =>
+          ok(w && ids.includes(w.grp), `${w && w.w}: "grp" is not one of the parts of ${g.id}.`)
+        );
+        ids.forEach(x =>
+          ok(
+            ws.some(w => w && w.grp === x),
+            `Group ${g.id}: no word is in the part ${x}.`
+          )
+        );
       }
       ws.forEach((w, i) => {
         n++;

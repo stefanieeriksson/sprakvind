@@ -106,11 +106,13 @@ $('#tabs').addEventListener('click', e => {
   toGame();
 });
 $('#mini').addEventListener('click', e => {
+  const x = e.target.closest('[data-exp]');
+  if (x) return miniExp(x.dataset.exp); // a DNA pack opens to its groups
   const b = e.target.closest('[data-f]');
   if (!b) return;
   const f = b.dataset.f;
   if (panelPicks()) return panelPick(f); // the panel picks packs; it never opens the Garden
-  colStart(f); // on the Garden page itself, a row opens that pack there
+  colStart(tPack(f)); // on the Garden page itself, a row opens that pack there
 });
 document.querySelector('.mpick').addEventListener('click', e => {
   const b = e.target.closest('[data-pm]');

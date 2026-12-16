@@ -7,7 +7,8 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 
 - 8 x 7 blocks, every block a word. Drag a block onto its neighbour (or space + an arrow key); three or more of the same
   **group** in a line go. A swap that makes no match isn't allowed and costs nothing.
-- One slice per game: by aspect, by function, by part of speech, or word pairs (a word, its translation and its symbol).
+- One slice per game: by aspect (the groups inside the DNA packs, docs/dna.md; the game draws from all of them and hands
+  out the colours anew), by aspect v1 (the eight bigger groups of the first version, only its own 105 words, to compare), by function, by part of speech, or word pairs (a word, its translation and its symbol).
 - 4 to 8 groups (by function has 7, parts of speech 6); the game draws which and lists them beside the board.
 - 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
 - A tap turns a block over to its translation, one at a time; turn it back before you drag (her choice, so that a look
@@ -35,6 +36,6 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 
 ## The words: `languages/<code>/three.json`
 
-`{"w": word, "en": translation, "a": aspect, "f": function, "k": kind, "s": sign}`. A word that doesn't fit a slice has no
+`"groups"` names the groups of the DNA packs. A word: `{"w": word, "en": translation, "g": its group, "a": aspect v1, "f": function, "k": kind, "s": sign}`. A word that doesn't fit a slice has no
 key for it and stays out of that slice. `s` is a drawing in `js/games/signs-art.js`; a word without one always shows as a
 word. `node tools/check.js` checks the file. A new language: add the file and put its code in `TH_LANGS`.

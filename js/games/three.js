@@ -3,14 +3,15 @@
 // Her design (16 Dec 2026):
 // - Every block is a word. Swap two neighbours; three or more of the same GROUP in a line disappear, the rest fall and
 //   new ones drop in. A swap that makes no match isn't allowed (the blocks go back, nothing is lost).
-// - One slice per game (TH_SLICES): by aspect, by function, by part of speech, or word pairs (a word matches its own
+// - One slice per game (TH_SLICES): by aspect (the groups inside the DNA packs), by aspect v1 (the eight bigger groups of
+//   the first version, kept to compare), by function, by part of speech, or word pairs (a word matches its own
 //   translation and symbol). You pick how many groups are in play; the game draws which.
 // - 4 in a line leaves a bomb (when it goes, the 8 around it go too), 5 clears its whole row and column.
 // - A match flashes the translations before the blocks go.
 // - The end: a number of moves or a timer (for points; a stuck board is mixed again), or until you're stuck: reach your
 //   number of matches first and you win, no more moves and you lose.
 // - Switches that work in the middle of a game (thP, kept on the device): colours on/off, word / symbol / both, the look.
-// Words: languages/<code>/three.json ({w, en, a: aspect, f: function, k: kind, s: sign}), fetched when the screen opens.
+// Words: languages/<code>/three.json ({w, en, g: group (by aspect), a: aspect v1, f: function, k: kind, s: sign}), fetched when the screen opens.
 // Symbols: SG_ART (games/signs-art.js); a word without one shows as a word. No chips, no word progress.
 
 const TH_LANGS = ['sv', 'es']; // the languages with a three.json
@@ -30,10 +31,11 @@ const TH_PALS = [
 ];
 // the slices: [id, name, what it says on the start screen, the word's field, {group: [name, colour]}]
 const TH_SLICES = [
+  ['dna', 'By aspect', 'The groups inside the DNA packs', 'g', null], // its groups: "groups" in three.json
   [
     'aspect',
-    'By aspect',
-    'What the word is about',
+    'By aspect v1',
+    'The eight bigger groups from before',
     'a',
     {
       ppl: ['People', 'ppl'],
@@ -78,7 +80,9 @@ const TH_SLICES = [
   ['pair', 'Word pairs', 'A word and its own translation', '', null]
 ];
 const thSlice = v => TH_SLICES.find(x => x[0] === v) || TH_SLICES[0];
-const thMax = v => (v === 'pair' ? 8 : Object.keys(thSlice(v)[4]).length);
+// how many groups there are to draw from, and how many can be in play
+const thAll = v => (v === 'dna' ? Object.keys((THD[sgBase()] || {}).groups || {}).length : thMax(v));
+const thMax = v => (thSlice(v)[4] ? Object.keys(thSlice(v)[4]).length : 8);
 // how it ends: [id, name, the choices, the one to start with, what a choice is called]
 const TH_ENDS = [
   ['moves', 'Moves', [20, 30, 50], 30, n => n + ' moves'],
@@ -217,13 +221,16 @@ function thGroups(cfg) {
       .slice(0, cfg.g)
       .map((w, i) => thGroup('pair.' + i, TH_SLOTS[i], { n: w.w, w: [w], pair: true }));
   }
-  const [, , , f, G] = thSlice(cfg.v),
+  const [, , , f, G0] = thSlice(cfg.v),
+    G = G0 || Object.fromEntries(Object.entries(THD[sgBase()].groups).map(([k, n]) => [k, [n, 'ppl']])),
     gs = frShuffle(Object.keys(G)).map(k =>
       thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], w: all.filter(w => w[f] === k) })
     );
   // symbols only: the groups that have symbols come first
   if (sym) gs.sort((a, b) => b.w.some(w => w.s) - a.w.some(w => w.s));
-  return gs.slice(0, cfg.g);
+  const out = gs.slice(0, cfg.g);
+  // by aspect: more groups than colours, so every game hands them out anew
+  return G0 ? out : out.map((x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w }));
 }
 
 // ---------- the board: pure rules, no drawing ----------
@@ -401,7 +408,7 @@ SUI.thr = cfg => {
       $('#thgn').textContent =
         c.v === 'pair'
           ? `${g} words. Each matches its own translation, and its symbol when it has one.`
-          : `${g} of ${max}: the game picks which, and shows them beside the board. More groups is harder.`;
+          : `${g} of ${thAll(c.v) || '…'}: the game picks which, and shows them beside the board. More groups is harder.`;
       $('#thuntil').textContent =
         c.e === 'stuck'
           ? 'Reach that many matches before there are no moves left, and you win. With 4 or 5 groups you never get stuck; 7 is a fight and 8 is hard.'
@@ -424,11 +431,16 @@ SUI.thr = cfg => {
           demo.innerHTML = pick
             .map(
               ([a, w]) =>
-                `<span style="${thVars(thCol('aspect.' + a, TH_SLICES[0][4][a][1]))};color:var(--t)" lang="${sgBase()}">${esc(w.w)}</span>`
+                `<span style="${thVars(thCol('aspect.' + a, thSlice('aspect')[4][a][1]))};color:var(--t)" lang="${sgBase()}">${esc(w.w)}</span>`
             )
             .join('');
         };
-      thLoad().then(draw, () => toast('The words could not be loaded. Try again.', true));
+      const ready = () => {
+        draw();
+        const b = demo.isConnected && stageEl.querySelector('[data-k="v"] [aria-pressed="true"]');
+        if (b) b.click(); // the number of groups is known now
+      };
+      thLoad().then(ready, () => toast('The words could not be loaded. Try again.', true));
     }
   };
 };

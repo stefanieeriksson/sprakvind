@@ -142,6 +142,17 @@ const esc = t =>
 const allO = () => FAM,
   allC = () => C;
 const fam = id => FAM.find(f => f.id === id) || { id: '', en: '', es: '', hue: 20 };
+// a pick is a whole pack ("dptm") or one group of words inside it ("dptm:often"); see docs/dna.md
+const tPack = id => String(id).split(':')[0];
+const partOf = id => {
+  const [p, g] = String(id).split(':');
+  return (g && (fam(p).parts || []).find(x => x.id === g)) || null;
+};
+// is a word in one of these picks?
+const inT = ids => {
+  const s = new Set(ids);
+  return c => s.has(c.o) || (!!c.grp && s.has(c.o + ':' + c.grp));
+};
 const cardBy = id => C.find(c => c.id === id);
 const byEs = es => C.find(c => c.es === es);
 const box = id => S.b[id] || { b: 1, d: 0 };
@@ -152,7 +163,7 @@ const today = () => {
 // a family's level: share of its words in box 3 or higher (right at least twice): Solid ≥80%, Getting there ≥30% (was 50%
 // until Dec 2026: Need and Shaky lasted too long), Shaky = a quarter of the words seen or one right twice
 function status(oid) {
-  const cs = C.filter(c => c.o === oid);
+  const cs = C.filter(inT([oid])); // a pack, or a group inside one
   if (!cs.length) return 'need';
   const seen = cs.filter(c => S.b[c.id]),
     hi = cs.filter(c => box(c.id).b >= 3).length;

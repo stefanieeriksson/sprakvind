@@ -30,7 +30,7 @@ SUI.cards = (cfg, D) => {
       // laptops and tablets: the packs are picked in the left panel; this row stands for them (phones keep the list)
       const ids = tIds(cfg.t),
         r = $('#pselr'),
-        names = ids.map(id => (FAM.find(f => f.id === id) || {}).en || id);
+        names = ids.map(oName);
       if (r) {
         r.dataset.v = ids.length ? cfg.t : '#none';
         r.classList.toggle('none', !ids.length);
