@@ -10,8 +10,8 @@ Run only the suite for the part you changed:
     python3 tests/smoke.py --only signs   # the checks, then just Signs (Test mode)
     python3 tests/smoke.py --update-ids   # after ADDING words: records the new card ids, plays nothing
 
-LOCKED: the full run (no --only) and --quick stop at once, except on GitHub, which runs them on every PR and every push
-to main. Stefanie's rule (top of CLAUDE.md): they need her OK in the chat first. Only then add --stefanie-said-ok.
+LOCKED: nothing here runs without Stefanie's permission in the chat, for that one run: not the full run, not --quick, not
+--only, not on GitHub. Her rule, 16 Dec 2026: "literally never". Only --update-ids works without it: it plays nothing.
 
 What it checks
 - the language checker (tools/check.js) passes for every language;
@@ -979,12 +979,12 @@ def main():
     ap.add_argument('--dir', default=ROOT, help='site folder to test (default: the repo)')
     ap.add_argument('--chrome', default='')
     ap.add_argument('--only', default='', choices=['trains', 'market', 'delivery', 'preview', 'first', 'signs'], help='run just one suite after the checks')
-    ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks the full run and --quick: only after her OK in the chat')
+    ap.add_argument('--stefanie-said-ok', action='store_true', help='unlocks one run: only after her permission in the chat')
     a = ap.parse_args()
     if a.update_ids and not a.only:
         a.only = 'ids'  # record the card ids, play nothing
-    if not a.only and not a.stefanie_said_ok and os.environ.get('GITHUB_ACTIONS') != 'true':
-        sys.exit('STOP: test only what is necessary. Bigger tests need OK from Stefanie first (--stefanie-said-ok).')
+    if a.only != 'ids' and not a.stefanie_said_ok:
+        sys.exit('STOP: this never runs without permission from Stefanie, in the chat, for this one run (--stefanie-said-ok).')
     t0 = time.time()
     fails = []
 
