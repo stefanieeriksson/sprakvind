@@ -3,7 +3,7 @@
 // Her design (16 Dec 2026):
 // - Every block is a word. Swap two neighbours; three or more of the same GROUP in a line disappear, the rest fall and
 //   new ones drop in. A swap that makes no match isn't allowed (the blocks go back, nothing is lost).
-// - One slice per game (TH_SLICES): by aspect, by function, by kind of word, or word pairs (a word matches its own
+// - One slice per game (TH_SLICES): by aspect, by function, by part of speech, or word pairs (a word matches its own
 //   translation and symbol). You pick how many groups are in play; the game draws which.
 // - 4 in a line leaves a bomb (when it goes, the 8 around it go too), 5 clears its whole row and column.
 // - A match flashes the translations before the blocks go.
@@ -17,14 +17,16 @@ const TH_LANGS = ['sv', 'es']; // the languages with a three.json
 const thHas = () => TH_LANGS.includes(sgBase()) && !PHONE.matches;
 const TW = 8,
   TH = 7;
-// the palettes: a colour for every slot, in this order
-const TH_SLOTS = ['pink', 'blue', 'green', 'orange', 'purple', 'gold', 'teal', 'red', 'grey'];
+// the palettes (hers first, 16 Dec 2026, then a more even version of it): a colour for every slot, in this order. The slots
+// are the aspect groups; the other slices borrow them, so that a word keeps its colour wherever it can: Doing = Verbs,
+// Questions = Question words, Joining = Joining words, and everyone in People is a pronoun.
+const TH_SLOTS = ['ppl', 'time', 'place', 'amt', 'ask', 'yn', 'do', 'join'];
 const TH_PALS = [
-  ['classic', 'Classic', '#d93a80 #2470cf #16864a #d25a0c #7c48d6 #9c7108 #0b8390 #cf3030 #5f6b80'],
-  ['neon', 'Neon', '#ff4fa3 #3da9ff #3ddc6b #ff8a2a #a974ff #ffe14a #22e0d6 #ff4b4b #b8c0d0'],
-  ['pastel', 'Pastel', '#ffb3d4 #a9cdfb #b2e5b0 #ffc794 #d3bdfb #f6e89a #9fe3df #ff9f97 #cfd3dc'],
-  ['deep', 'Deep', '#a81e5f #1b4e9b #12633a #b04a08 #56309e #7d5c05 #075f6b #961f1f #464f60'],
-  ['retro', 'Retro', '#d4738a #3f6c8f #6b8f3c #e0803a #7d5a86 #e3b341 #3f9c8f #b8402f #8b8678']
+  ['original', 'Original', '#e6679f #97221a #f5c070 #79e5fa #866ac3 #393ff5 #7db674 #d2d0d0'],
+  ['balanced', 'Balanced', '#e8679f #b8433a #f3bf66 #86d9ee #8d6dcb #4a68e4 #79b86d #d3d1d2'],
+  ['reef', 'Reef', '#ff7e6b #1f5673 #f0dba6 #4fd0cb #6f5bd6 #f9bd3c #2f8a66 #c3d2de'],
+  ['berry', 'Berry', '#d8407f #6a3385 #ffb48c #93cbf3 #b99ff2 #cdd94f #4c9a68 #efe5d6'],
+  ['retro', 'Retro', '#e0744a #215f69 #e6b845 #8fd0c6 #85456f #3f6fc8 #8ca64c #e5dccb']
 ];
 // the slices: [id, name, what it says on the start screen, the word's field, {group: [name, colour]}]
 const TH_SLICES = [
@@ -34,14 +36,14 @@ const TH_SLICES = [
     'What the word is about',
     'a',
     {
-      ppl: ['People', 'pink'],
-      time: ['Time', 'blue'],
-      place: ['Places', 'green'],
-      amt: ['Amounts', 'orange'],
-      ask: ['Questions', 'purple'],
-      yn: ['Yes, no, with', 'gold'],
-      do: ['Doing', 'teal'],
-      join: ['Joining', 'red']
+      ppl: ['People', 'ppl'],
+      time: ['Time', 'time'],
+      place: ['Places', 'place'],
+      amt: ['Amounts', 'amt'],
+      ask: ['Questions', 'ask'],
+      yn: ['Yes, no, with', 'yn'],
+      do: ['Doing', 'do'],
+      join: ['Joining', 'join']
     }
   ],
   [
@@ -50,32 +52,31 @@ const TH_SLICES = [
     'What it does to a sentence',
     'f',
     {
-      yes: ['Yes, all', 'green'],
-      part: ['Partly', 'gold'],
-      no: ['No, none', 'red'],
-      ask: ['Question', 'blue'],
-      point: ['Pointing', 'grey'],
-      do: ['Doing', 'teal'],
-      join: ['Joining', 'purple']
+      yes: ['Yes, all', 'yn'],
+      part: ['Partly', 'amt'],
+      no: ['No, none', 'time'],
+      ask: ['Question', 'ask'],
+      point: ['Pointing', 'ppl'],
+      do: ['Doing', 'do'],
+      join: ['Joining', 'join']
     }
   ],
   [
     'kind',
-    'By kind of word',
+    'Parts of speech',
     'The grammar box it lives in',
     'k',
     {
-      pron: ['Pronouns', 'pink'],
-      verb: ['Verbs', 'teal'],
-      askw: ['Question words', 'purple'],
-      adv: ['Adverbs', 'blue'],
-      join: ['Joining words', 'red'],
-      prep: ['Prepositions', 'green']
+      pron: ['Pronouns', 'ppl'],
+      verb: ['Verbs', 'do'],
+      askw: ['Question words', 'ask'],
+      adv: ['Adverbs', 'time'],
+      join: ['Joining words', 'join'],
+      prep: ['Prepositions', 'place']
     }
   ],
   ['pair', 'Word pairs', 'A word and its own translation', '', null]
 ];
-const TH_PAIRCOL = ['blue', 'orange', 'green', 'pink', 'purple', 'gold', 'teal', 'red'];
 const thSlice = v => TH_SLICES.find(x => x[0] === v) || TH_SLICES[0];
 const thMax = v => (v === 'pair' ? 8 : Object.keys(thSlice(v)[4]).length);
 // how it ends: [id, name, the choices, the one to start with, what a choice is called]
@@ -122,8 +123,8 @@ const TH_SW = [
     'skin',
     'Look',
     [
-      ['candy', 'Candy'],
       ['enamel', 'Enamel'],
+      ['candy', 'Candy'],
       ['flat', 'Flat']
     ]
   ]
@@ -166,7 +167,7 @@ const thInk = c => {
     const v = parseInt(c.slice(i, i + 2), 16) / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? ['#17181d', 0] : ['#ffffff', 0.45];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.25 ? ['#17181d', 0] : ['#ffffff', 0.45];
 };
 const thVars = c => `--c:${c};--t:${thInk(c)[0]};--sh:${thInk(c)[1]}`;
 const thPals = () =>
@@ -214,7 +215,7 @@ function thGroups(cfg) {
     const ws = frShuffle(all.filter(w => !sym || w.s));
     return ws
       .slice(0, cfg.g)
-      .map((w, i) => thGroup('pair.' + i, TH_PAIRCOL[i], { n: w.w, w: [w], pair: true }));
+      .map((w, i) => thGroup('pair.' + i, TH_SLOTS[i], { n: w.w, w: [w], pair: true }));
   }
   const [, , , f, G] = thSlice(cfg.v),
     gs = frShuffle(Object.keys(G)).map(k =>
@@ -364,7 +365,7 @@ SUI.thr = cfg => {
         )
         .join('');
   return {
-    html: `<div class="thh"><div><h3>Three in a row <small>test mode</small></h3><p>Every block is a word. Swap two neighbours so that three of the same group line up.</p></div><div class="thdemo" aria-hidden="true"></div></div>
+    html: `<div class="thh"><div><h3>Three in a row <small>test mode</small></h3><p>Every block is a word. Drag one onto its neighbour so that three of the same group line up. Click or tap a block to see what it means.</p></div><div class="thdemo" aria-hidden="true"></div></div>
  <h4 id="thvh">Match by</h4><div class="thcards" role="group" aria-labelledby="thvh" data-k="v">${TH_SLICES.map(([v, n, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cfg.v}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
  <div class="thcols"><div><h4 id="thgh">How many groups?</h4><div class="thpills" role="group" aria-labelledby="thgh" data-k="g">${pills(
    'g',
@@ -460,13 +461,14 @@ function thrGo(cfg) {
       ans: 0,
       seen: new Map(), // the words matched, for the end screen
       pick: -1,
+      flip: 0, // the block that is turned over (its id)
       busy: false
     });
   inProg = 'thr';
   look('thr');
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
-    `<div class="th"><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter picks a block, an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div>` +
+    `<div class="th"><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter shows what a block means, Space picks it up and an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="thpts">0</b><span>points</span></div><div><b id="thcnt"></b><span id="thcl"></span></div></div><div class="thbar"><i id="thbari"></i></div>` +
     `<div class="thgs"><ul>${G.map((g, i) => `<li><label title="Pick a colour"><input type="color" data-thcol="${i}" value="${g.c}"><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></label></li>`).join('')}</ul>${thPals()}</div>${thSwitches()}<button type="button" class="thhint" id="thhint">Show me a move</button></aside></div>`;
   thDress();
@@ -528,6 +530,7 @@ function thPlay(s) {
       far = box.clientWidth / TW / 3.2;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < far) return;
     down.used = true;
+    if (s.flip) return thFlip(s, -1); // turn the open block back first, then drag
     const x = down.i % TW,
       y = Math.floor(down.i / TW),
       nx = Math.abs(dx) > Math.abs(dy) ? x + Math.sign(dx) : x,
@@ -536,11 +539,12 @@ function thPlay(s) {
     if (nx >= 0 && ny >= 0 && nx < TW && ny < TH) thTry(s, down.i, ny * TW + nx);
   };
   box.onpointerup = box.onpointercancel = () => setTimeout(() => (down = null), 0);
-  // …or tap one and then the other
+  // …a tap turns it over: what it means
   box.onclick = e => {
     const b = e.target.closest('.tht');
-    if (!b || (down && down.used)) return;
-    thTap(s, Number(b.dataset.i));
+    if (!b || s.busy || (down && down.used)) return;
+    thPick(s, -1);
+    thFlip(s, Number(b.dataset.i));
   };
   box.onkeydown = e => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key],
@@ -549,7 +553,11 @@ function thPlay(s) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       e.stopPropagation();
-      return thTap(s, Number(b.dataset.i));
+      if (s.busy) return;
+      const at = Number(b.dataset.i);
+      if (e.key === 'Enter') return thFlip(s, at);
+      thFlip(s, -1);
+      return thPick(s, s.pick === at ? -1 : at);
     }
     if (!d) return;
     e.preventDefault();
@@ -563,8 +571,10 @@ function thPlay(s) {
       thTry(s, i, y * TW + x);
     } else if (s.b[y * TW + x]) thEl(s.b[y * TW + x]).focus();
   };
+  box.onkeyup = e => e.key === ' ' && e.preventDefault(); // or the space bar clicks the block as well
   $('#thhint').onclick = () => {
     if (s.busy) return;
+    thFlip(s, -1);
     const m = mix(thMoves(s.b))[0];
     if (!m) return;
     m.forEach(i => {
@@ -580,17 +590,23 @@ function thPick(s, i) {
   stageEl.querySelectorAll('.tht.on').forEach(x => x.classList.remove('on'));
   if (i >= 0) thEl(s.b[i]).classList.add('on');
 }
-function thTap(s, i) {
-  if (s.busy) return;
-  const p = s.pick,
-    near = p >= 0 && Math.abs((p % TW) - (i % TW)) + Math.abs(Math.floor(p / TW) - Math.floor(i / TW)) === 1;
-  if (p === i) return thPick(s, -1);
-  if (!near) return thPick(s, i);
-  thPick(s, -1);
-  thTry(s, p, i);
+// turn a block over to its translation; one at a time, and the same block again (or -1) turns it back
+function thFlip(s, i) {
+  const t = i >= 0 ? s.b[i] : null,
+    was = s.flip;
+  s.flip = t && t.id !== was ? t.id : 0;
+  stageEl.querySelectorAll('.tht.flip, .tht.back').forEach(x => {
+    x.classList.toggle('back', x.classList.contains('flip'));
+    x.classList.remove('flip');
+  });
+  if (!s.flip) return;
+  const e = thEl(t);
+  e.classList.remove('back');
+  e.classList.add('flip');
 }
 async function thTry(s, i, j) {
   if (s.busy || !thLive(s)) return;
+  thFlip(s, -1);
   const nb = thSwap(s.b, i, j),
     runs = s.b[i].g === s.b[j].g ? [] : thRuns(nb);
   if (!runs.length) {
@@ -769,6 +785,7 @@ game('thr', {
   show: () => thHas(),
   name: 'Three in a row',
   short: 'Three',
+  art: '<rect width="64" height="64" fill="#1d1e24"/><rect x="4.5" y="21" width="17" height="23" rx="4" fill="#a8456f"/><rect x="4.5" y="21" width="17" height="19.500" rx="4" fill="#e6679f"/><path d="M8.5 23.500h9" stroke="#ffc4dc" stroke-width="2" stroke-linecap="round"/><rect x="23.5" y="21" width="17" height="23" rx="4" fill="#a8456f"/><rect x="23.5" y="21" width="17" height="19.500" rx="4" fill="#e6679f"/><path d="M27.5 23.500h9" stroke="#ffc4dc" stroke-width="2" stroke-linecap="round"/><rect x="42.5" y="21" width="17" height="23" rx="4" fill="#a8456f"/><rect x="42.5" y="21" width="17" height="19.500" rx="4" fill="#e6679f"/><path d="M46.5 23.500h9" stroke="#ffc4dc" stroke-width="2" stroke-linecap="round"/><path d="M50 5.500c1 5.500 2.500 7 8 8-5.500 1-7 2.500-8 8-1-5.500-2.500-7-8-8 5.500-1 7-2.500 8-8z" fill="#fff"/><path d="M15 46.500c.6 3.400 1.600 4.400 5 5-3.400.6-4.400 1.600-5 5-.6-3.400-1.600-4.400-5-5 3.400-.6 4.400-1.600 5-5z" fill="#79e5fa"/>',
   icon: '<rect x="2" y="2" width="5.600" height="5.600" rx="1.400"/><rect x="9.2" y="2" width="5.600" height="5.600" rx="1.400"/><rect x="16.4" y="2" width="5.600" height="5.600" rx="1.400"/><rect x="2" y="9.2" width="5.600" height="5.600" rx="1.400" fill="currentColor"/><rect x="9.2" y="9.2" width="5.600" height="5.600" rx="1.400" fill="currentColor"/><rect x="16.4" y="9.2" width="5.600" height="5.600" rx="1.400" fill="currentColor"/><rect x="2" y="16.4" width="5.600" height="5.600" rx="1.400"/><rect x="9.2" y="16.4" width="5.600" height="5.600" rx="1.400"/><rect x="16.4" y="16.4" width="5.600" height="5.600" rx="1.400"/>',
   tip: 'Match 3 with the small words',
   look: 'thr',
@@ -787,8 +804,9 @@ game('thr', {
     };
   },
   keys: [
-    ['← ↑ ↓ →', 'move, or swap the one you picked'],
-    ['↵', 'pick a block']
+    ['← ↑ ↓ →', 'move, or swap the one you picked up'],
+    ['space', 'pick a block up'],
+    ['↵', 'show what it means']
   ],
   leave: 'Leave this game?',
   state: () => tr3,

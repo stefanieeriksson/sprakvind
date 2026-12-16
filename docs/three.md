@@ -5,18 +5,21 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 
 ## The rules
 
-- 8 x 7 blocks, every block a word. Swap two neighbours (tap both, drag, or the keyboard); three or more of the same
+- 8 x 7 blocks, every block a word. Drag a block onto its neighbour (or space + an arrow key); three or more of the same
   **group** in a line go. A swap that makes no match isn't allowed and costs nothing.
-- One slice per game: by aspect, by function, by kind of word, or word pairs (a word, its translation and its symbol).
-- 4 to 8 groups (by function has 7, by kind 6); the game draws which and lists them beside the board.
+- One slice per game: by aspect, by function, by part of speech, or word pairs (a word, its translation and its symbol).
+- 4 to 8 groups (by function has 7, parts of speech 6); the game draws which and lists them beside the board.
 - 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
+- A tap turns a block over to its translation, one at a time; turn it back before you drag (her choice, so that a look
+  never costs a move).
 - The translations flash on a match.
 - It ends after a number of moves, when the time is up, or when you're stuck. Until stuck: reach your number of matches
   first and you win. In the other two a stuck board is mixed again.
-- During play: colours on/off, word / symbol / both, and the look (candy, enamel, flat). Kept on the device
+- During play: colours on/off, word / symbol / both, and the look (enamel, candy, flat). Kept on the device
   (`sprakvind-three` in localStorage, with the best scores).
-- The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`); a palette replaces your own
-  colours. Words turn dark on a light colour. The clock waits while you pick.
+- The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`, the first one is hers); a palette
+  replaces your own colours. Groups that are nearly the same share a colour across the slices (`TH_SLOTS`), so that a word
+  keeps its colour where it can; your own pick counts for the slice you are in. Words turn dark on a light colour. The clock waits while you pick.
 - No chips and no word progress.
 
 ## How hard is it?

@@ -149,7 +149,7 @@
   width: 18px;
   height: 18px;
   border-radius: 5px;
-  background: #d93a80;
+  background: #e6679f;
 }
 .stage[data-look='thr'] button.pri {
   border-color: #c92c70;
@@ -306,6 +306,17 @@
 .tht.show .thb {
   animation: thlift 0.26s ease-out;
 }
+/* turned over by a tap: what it means; a second tap turns it back */
+.tht.flip {
+  z-index: 2;
+}
+.tht.flip .then,
+.tht.back .thb {
+  animation: thturn 0.2s ease-out forwards;
+}
+.thboard[data-col='off'] .tht.flip .then {
+  box-shadow: inset 0 0 0 4px #5a5f6d; /* not its colour: that would give the group away */
+}
 .tht.on {
   z-index: 2;
 }
@@ -430,7 +441,7 @@
   width: 0;
   height: 100%;
   border-radius: inherit;
-  background: #d93a80;
+  background: #e6679f;
 }
 .thgs {
   margin: 0 0 14px;

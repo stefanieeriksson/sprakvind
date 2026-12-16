@@ -360,6 +360,7 @@ def three_suite(r, pg):
     """Three in a row (games/three.js, Test mode): off until switched on; every slice starts, a swap without a match is refused,
     one with a match scores, and a game of moves ends."""
     r.ev("inProg=null;S.petTest=true;S.tg=[];setLang('sv').then(()=>0)")
+    r.ev("tabs()")
     r.check(not r.ev("!!document.querySelector('#tabs [data-m=\"thr\"]')"), 'three: in the header before it was switched on')
     r.ev("S.tg=['drop','dlv','pvw','sgn','thr'];tabs()")
     for c in ('sv', 'es'):
@@ -373,6 +374,8 @@ def three_suite(r, pg):
             r.check(r.ev("document.querySelectorAll('.tht').length===56 && !thRuns(tr3.b).length && thMoves(tr3.b).length>0"), f'three {c} {v}: the board is not right')
         r.ev("(()=>{const ok=new Set(thMoves(tr3.b).map(String));for(let i=0;i<55;i++)if(i%8<7&&!ok.has(i+','+(i+1)))return thTry(tr3,i,i+1)})()")
         r.check(r.ev("tr3.moves===0 && tr3.pts===0"), f'three {c}: a swap without a match was allowed')
+        r.ev("thFlip(tr3,0);thFlip(tr3,9)")
+        r.check(r.ev("document.querySelectorAll('.tht.flip').length===1 && tr3.flip===tr3.b[9].id"), f'three {c}: more than one block is turned over')
         r.ev("tr3.goal=1;thTry(tr3,...thMoves(tr3.b)[0])")
         pg.wait_for_function("window.__ev('!!document.querySelector(\".thend\")')", timeout=30000)
         r.check(r.ev("tr3.moves===1 && tr3.pts>=30 && inProg===null"), f'three {c}: the game did not end after its last move')
