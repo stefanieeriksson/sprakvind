@@ -381,6 +381,7 @@ window.SV_STRINGS = {
   'Real plants': 'Riktiga växter',
   'Strange plants': 'Konstiga växter',
   'Big blooms': 'Stora blommor',
+  'Growing blooms': 'Växande blommor',
   'Your pick in the Library:': 'Ditt val i Biblioteket:',
   'Show all my plants': 'Visa alla mina växter',
   'Nothing is growing here yet.': 'Här växer inget än.',

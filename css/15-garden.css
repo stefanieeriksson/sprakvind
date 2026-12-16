@@ -440,34 +440,9 @@
   background: #6fb6ff;
   box-shadow: 0 0 0 3px rgba(111, 182, 255, 0.25);
 }
-/* the new plant pictures (ui/plants.js) are shown bigger than the original ones */
-.beds:not([data-art='orig']) .bplants {
-  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
-  gap: 10px 6px;
-  padding: 12px 14px 20px;
-}
-.beds:not([data-art='orig']) .plt {
-  height: auto;
-  gap: 5px;
-}
+/* the new plant pictures (ui/plants.js) take the same room as the original ones; a wide leaf may stick out a little */
 .beds:not([data-art='orig']) .plt svg {
-  width: 112px;
-  height: 130px;
   overflow: visible;
-}
-.beds:not([data-art='orig']) .plt span {
-  font-size: 15px;
-  font-weight: 700;
-}
-@media (max-width: 760px) {
-  .beds:not([data-art='orig']) .bplants {
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    padding: 10px 8px 16px;
-  }
-  .beds:not([data-art='orig']) .plt svg {
-    width: 90px;
-    height: 105px;
-  }
 }
 /* one word up close */
 dialog.wd {
