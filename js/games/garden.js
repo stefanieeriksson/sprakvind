@@ -122,7 +122,7 @@ function colStart() {
             : '') +
           `<p class="gfnone"${gfOn() && !ws.some(gfm) ? '' : ' hidden'}>No plants match these filters. <button type="button" class="linkb gfall">Show all</button></p>`
         : `<p class="gfnone">${ids.length && !all.length ? 'Nothing is growing in the packs you picked yet.' : 'No packs match. Pick another status or show all.'}${ids.length ? '' : ' <button type="button" class="linkb" data-gall>Show all my plants</button>'}</p>`) +
-      `<div class="beds" data-art="${cr ? 'orig' : plantStyle()}">${fs.map(bedHTML).join('')}</div>`;
+      `<div class="beds">${fs.map(bedHTML).join('')}</div>`;
   st.innerHTML =
     `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>${styles}</div>` +
     `${body}</div>`;

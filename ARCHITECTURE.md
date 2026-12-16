@@ -137,8 +137,8 @@ js/
     answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question);
                         fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
                         (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
-    art.js              Drawn plants, creatures, people (seeded by the word).
-    plants.js           Four other looks for the garden's plants (real, strange, big blooms, growing blooms), picked with the
+    art.js              Drawn creatures and people (seeded by the word).
+    plants.js           The garden's plants, in two looks (Growing blooms, Growing plants), picked with the
                         switch at the top right of the Garden; kept on the device.
     sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen:
                         on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
