@@ -36,9 +36,10 @@ start screen. The meaning stands above the board, one at a time, and you click t
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
-  again, until it stays empty. The score is the time; best time per board size (16, 30 or 56 words).
+  again, until it stays empty. Arrows on both sides of the question go to another one, as often as you like (Casual too). The
+  score is the time; best time per board size (16, 30 or 56 words).
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
-- **Survival**: 3 lives, always 8 x 7. The column falls, three of a group (colour) in a line is a match: points and a life, 5
+- **Survival**: 3 lives and 7 skips per game, always 8 x 7. The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).
 - **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the board has 56
   blocks, 8 groups have about 50 to 65 words); on, up to 6 words are there twice, so you choose which one to click.
@@ -52,11 +53,11 @@ start screen. The meaning stands above the board, one at a time, and you click t
 60 games per number of groups with random moves (16 Dec 2026), playing until stuck:
 
 | Groups | 20 matches | 40 matches | 60 matches |
-|---|---|---|---|
-| 4 or 5 | 100% win | 100% | 100% |
-| 6 | 98% | 92% | 90% |
-| 7 | 90% | 67% | 45% |
-| 8 | 53% | 17% | 8% |
+| ------ | ---------- | ---------- | ---------- |
+| 4 or 5 | 100% win   | 100%       | 100%       |
+| 6      | 98%        | 92%        | 90%        |
+| 7      | 90%        | 67%        | 45%        |
+| 8      | 53%        | 17%        | 8%         |
 
 ## The words: `languages/<code>/three.json`
 

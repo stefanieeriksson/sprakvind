@@ -3,9 +3,9 @@
 // Her design (16 Dec 2026): the meaning stands above the board, one at a time, and you click the word.
 // - Tempo: a right word disappears and leaves a hole. A missed word flashes, goes to the stack beside the board, and the
 //   next one is already up. When the board is empty, the stack is laid out again, until the stack stays empty. Your time is
-//   the score.
+//   the score. The arrows beside the question go to another one, as often as you like.
 // - Casual: the same without a clock; after a miss the right word stays lit until you click.
-// - Survival: 3 lives, always 8 x 7. A right word goes and its column falls; three of the same group in a line is a match:
+// - Survival: 3 lives and 7 skips, always 8 x 7. A right word goes and its column falls; three of the same group in a line is a match:
 //   points and a life (5 at most). A miss costs a life.
 // - Duplicates (Survival, off at first): off, every word is on the board once, as long as there are enough words; on, a few
 //   are there twice, so you can choose which one to click.
@@ -26,6 +26,7 @@ const HU_SIZES = [
 const HU_LIVES = 3,
   HU_MAX = 5,
   HU_LAST = 3,
+  HU_SKIPS = 7,
   HU_TWICE = 6; // Survival: at most this many words are on the board twice
 // words that mean the same: either one is right
 const HU_SAME = { sv: [['förmodligen', 'nog']], es: [['quizás', 'a lo mejor']] };
@@ -127,7 +128,9 @@ function huGo(cfg) {
       G: gr.now.map(huDress),
       wait: gr.wait,
       b: [],
-      q: [], // Tempo and Casual: the words still to ask
+      q: [], // Tempo and Casual: the words still to find
+      k: 0, // … and which of them is asked now
+      skips: HU_SKIPS, // Survival
       ask: null,
       last: [], // Survival: the latest questions
       stack: [],
@@ -253,9 +256,27 @@ function huNext(s) {
     s.last = s.last.concat(s.ask.w).slice(-4);
   } else {
     if (!s.q.length) return huAgain(s);
-    s.ask = s.q.pop();
+    s.k = (s.k + s.q.length) % s.q.length;
+    s.ask = s.q[s.k];
   }
-  huTop(`<span>Find</span><b>${esc(s.ask.en)}</b>`);
+  const btn = (d, t, lab, off) =>
+    `<button type="button" data-hunt="${d}" aria-label="${lab}" title="${lab}"${off ? ' disabled' : ''}>${t}</button>`;
+  huTop(
+    `<div class="huq"><span>${s.surv ? '' : btn(-1, '‹', 'The word before', s.q.length < 2)}</span><b>${esc(s.ask.en)}</b><span>${
+      s.surv
+        ? btn('skip', `Skip <small>${s.skips}</small>`, `Another word: ${s.skips} left`, !s.skips)
+        : btn(1, '›', 'The next word', s.q.length < 2)
+    }</span></div>`
+  );
+}
+// the arrows (Tempo, Casual) and Skip (Survival): another question, and nothing is lost
+function huTurn(s, d) {
+  if (s.busy || !s.ask) return;
+  if (d === 'skip') {
+    if (!s.skips) return;
+    s.skips--;
+  } else s.k += Number(d);
+  huNext(s);
 }
 // the board is empty: lay the stack out again, or stop
 async function huAgain(s) {
@@ -304,6 +325,8 @@ function huPlay(s) {
       s.next = null;
       return go();
     }
+    const turn = e.target.closest('[data-hunt]');
+    if (turn) return huTurn(s, turn.dataset.hunt);
     const i = at(e);
     if (i >= 0 && !s.busy && s.ask) huAnswer(s, i);
   };
@@ -346,10 +369,8 @@ function huAnswer(s, i) {
     thSay(t.w);
     if (s.surv) return huFall(s, i);
     // another word with the same meaning: that one is done, and the asked one still has to come
-    if (t.w !== s.ask) {
-      s.q.splice(s.q.indexOf(t.w), 1);
-      s.q.splice(Math.floor(Math.random() * (s.q.length + 1)), 0, s.ask);
-    }
+    s.q.splice(t.w === s.ask ? s.k : s.q.indexOf(t.w), 1);
+    if (t.w !== s.ask) s.k = s.q.indexOf(s.ask) + 1;
     s.b[i] = null;
     huGone(thEl(t));
     huHud(s);
@@ -369,6 +390,7 @@ function huAnswer(s, i) {
   huRecord(s, s.ask, false);
   if (!s.surv) {
     s.b[k] = null;
+    s.q.splice(s.k, 1);
     s.stack.push(r);
   }
   if (s.c.hm === 'tempo') {

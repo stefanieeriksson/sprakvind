@@ -83,7 +83,7 @@
 .th {
   --side: 236px;
   grid-template-columns:
-    min(100% - var(--side) - 22px, var(--wide, 4000px), calc((100svh - 196px) * var(--r, 1.497)))
+    min(100% - var(--side) - 22px, var(--wide, 4000px), calc((100svh - var(--head, 196px)) * var(--r, 1.497)))
     var(--side);
 }
 .thtop {
@@ -117,6 +117,54 @@
   font:
     800 15px Manrope,
     sans-serif;
+}
+/* the question: big, with the arrows or Skip beside it */
+.hub {
+  --head: 214px;
+}
+.huask {
+  min-height: 76px;
+}
+.huq {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.huq > span:first-child {
+  text-align: right;
+}
+.huq > span:last-child {
+  text-align: left;
+}
+.huq > b {
+  font-size: clamp(32px, 4vw, 52px);
+}
+#stage .huq button {
+  min-width: 52px;
+  min-height: 46px;
+  margin: 0;
+  padding: 2px 16px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: #2d2f38;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+#stage .huq button[data-hunt='-1'],
+#stage .huq button[data-hunt='1'] {
+  font-size: 32px;
+  line-height: 1;
+}
+#stage .huq button:disabled {
+  opacity: 0.35;
+}
+.huq small {
+  margin-left: 5px;
+  color: #c3c6d0;
+  font-size: 15px;
 }
 .huask em {
   flex-basis: 100%;
