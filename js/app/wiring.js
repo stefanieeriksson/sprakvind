@@ -110,13 +110,11 @@ $('#mini').addEventListener('click', e => {
   if (x) return miniExp(x.dataset.exp); // a DNA pack opens to its groups
   const b = e.target.closest('[data-f]');
   if (!b) return;
-  const f = b.dataset.f;
-  if (panelPicks()) return panelPick(f); // the panel picks packs; it never opens the Garden
-  colStart(tPack(f)); // on the Garden page itself, a row opens that pack there
+  panelPick(b.dataset.f); // the panel picks packs; on the Garden page that is also what the Garden shows
 });
 document.querySelector('.mpick').addEventListener('click', e => {
   const b = e.target.closest('[data-pm]');
-  if (b && panelPicks()) setPickMany(b.dataset.pm === 'many');
+  if (b) setPickMany(b.dataset.pm === 'many');
 });
 {
   let kh = false;

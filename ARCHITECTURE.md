@@ -123,7 +123,8 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
-    garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
+    garden.js           The garden ("col"): a bed per pack you have started (one word met is enough), started words only.
+                        Laptops: the left panel's pick and status chips steer it; phones: its own row of pack levels.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
                         away (at most 5), you win them back. Lines: the language file's "gull" section. S.gl per language.
@@ -137,10 +138,12 @@ js/
                         fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
                         (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
     art.js              Drawn plants, creatures, people (seeded by the word).
-    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen but
-                        the Garden: on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
+    plants.js           Three other looks for the garden's plants (real plants, strange plants, big blooms), picked with the
+                        switch at the top right of the Garden; kept on the device.
+    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen:
+                        on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
                         (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
-                        which Market, Pet and Witness ignore. It never opens the Garden; on the Garden page a row opens that pack.
+                        which Market, Pet and Witness ignore; the Garden shows what is picked there.
     toast.js            The small pop-up message.
     unlock.js           The "Pick a new word pack" picker (unlockOffer, styles in css/12-sets-dialogs.css) and the
                         waiting row at the top of the Library and the Garden (unlockRowHTML).

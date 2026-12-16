@@ -13,9 +13,74 @@
 }
 .colh {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 0;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.colh > div:first-child {
+  flex: 1 1 320px;
+}
+/* the look of the plants (top right), and on phones the levels of the packs */
+.gart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.gart button,
+.gpk button {
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.gart button[aria-pressed='true'],
+.gpk button[aria-pressed='true'] {
+  background: #fff;
+  color: #1e2a17;
+}
+.gpk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+.gpk span {
+  flex-basis: 100%;
+  color: var(--mute);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.gpk button {
+  background: rgba(0, 0, 0, 0.28);
+}
+.gpick {
+  margin: 16px 0 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.gpick b {
+  color: var(--ink);
+}
+.gempty {
+  margin: 22px 0 8px;
+}
+.gempty p {
+  margin: 0 0 14px;
+  color: var(--mute);
+  font-size: 16px;
+}
+.gempty b {
+  color: var(--ink);
 }
 .colh h3 {
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
@@ -141,10 +206,11 @@
   cursor: pointer;
 }
 .gfnone {
-  margin: 4px 2px 14px;
+  margin: 14px 2px;
   color: var(--mute);
 }
-.gfnone .linkb {
+.gfnone .linkb,
+.gpick .linkb {
   font: inherit;
   font-weight: 700;
   background: none;
@@ -373,6 +439,35 @@
   border-radius: 50%;
   background: #6fb6ff;
   box-shadow: 0 0 0 3px rgba(111, 182, 255, 0.25);
+}
+/* the new plant pictures (ui/plants.js) are shown bigger than the original ones */
+.beds:not([data-art='orig']) .bplants {
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 10px 6px;
+  padding: 12px 14px 20px;
+}
+.beds:not([data-art='orig']) .plt {
+  height: auto;
+  gap: 5px;
+}
+.beds:not([data-art='orig']) .plt svg {
+  width: 112px;
+  height: 130px;
+  overflow: visible;
+}
+.beds:not([data-art='orig']) .plt span {
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .beds:not([data-art='orig']) .bplants {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    padding: 10px 8px 16px;
+  }
+  .beds:not([data-art='orig']) .plt svg {
+    width: 90px;
+    height: 105px;
+  }
 }
 /* one word up close */
 dialog.wd {

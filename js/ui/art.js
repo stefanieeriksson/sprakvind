@@ -17,6 +17,8 @@ function rng(str) {
 const f1 = n => Math.round(n * 10) / 10;
 const LEAF = 'M0 0C4-5.5 11-5.5 15 0C11 5.5 4 5.5 0 0Z';
 function plantArt(c, lv, w) {
+  const o = plantOther(c, lv, w); // another look (ui/plants.js)
+  if (o) return o;
   const r = rng(seedId(c)),
     h = fam(c.o).hue;
   const lh = (100 + r() * 50) | 0,

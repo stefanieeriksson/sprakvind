@@ -67,6 +67,7 @@ addEventListener('error', e => {
     'games/delivery-amb.js',
     'games/preview.js',
     'ui/art.js',
+    'ui/plants.js',
     'games/garden.js',
     'games/gull-art.js',
     'games/gull.js',

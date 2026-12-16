@@ -181,7 +181,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Phones have the Garden again (Dec 2026, for pack picks). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
   Surprise me, Selected packs (picked in the left panel, removable chips there); phones keep the family list.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
-  it never navigates to the Garden. Only on the Garden page does a row open that pack there.
+  it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
+  or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help). She likes hand-written orders: longer ones, a bit silly, with oddly specific inane details, are welcome (55 added

@@ -159,21 +159,21 @@ function dnaFirst(fs) {
   );
 }
 // the groups inside a pack, each with its own level
-const partRows = (f, gp, pids) =>
+const partRows = (f, pids) =>
   `<ul class="mparts">${f.parts
     .map(x => {
       const id = f.id + ':' + x.id,
         cs = C.filter(inT([id])),
         st = status(id),
         cnt = { need: 0, shaky: 0, getting: 0, solid: 0 },
-        on = gp && pids.includes(id);
+        on = pids.includes(id);
       cs.forEach(c => cnt[wordLv(c)]++);
       const bar = ['solid', 'getting', 'shaky', 'need']
         .map(l =>
           cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / cs.length).toFixed(1)}%"></i>` : ''
         )
         .join('');
-      return `<li><button class="mrow mpart${on ? ' sel' : ''}" data-f="${id}"${gp ? ` aria-pressed="${on}"` : ''}><span class="mn"><b>${esc(x.en)}</b><small>${cs.length} words${x.why ? ' · ' + esc(x.why) : ''}</small></span><span class="mbar" aria-hidden="true">${bar}</span><span class="mst ${st}">${STN[st]}</span></button></li>`;
+      return `<li><button class="mrow mpart${on ? ' sel' : ''}" data-f="${id}" aria-pressed="${on}"><span class="mn"><b>${esc(x.en)}</b><small>${cs.length} words${x.why ? ' · ' + esc(x.why) : ''}</small></span><span class="mbar" aria-hidden="true">${bar}</span><span class="mst ${st}">${STN[st]}</span></button></li>`;
     })
     .join('')}</ul>`;
 // the overview beside the game: one row per family, a bar of its stages and how many are to review (toReview)
@@ -183,8 +183,7 @@ function paintMini() {
   if (window.palSync) window.palSync(); // the Colour lab (ui/palette.js, loaded later)
 
   const pk = pickActive(),
-    gp = panelPicks(),
-    pids = pk ? tIds(pickCfg.cfg.t) : gp ? tIds(sharedT()) : [];
+    pids = tIds(pk ? pickCfg.cfg.t : sharedT());
   {
     const ip = inPlay(),
       on = miniPlayOf() === 'play';
@@ -206,15 +205,15 @@ function paintMini() {
   {
     const mp = document.querySelector('.mplay'),
       mk = document.querySelector('.mpick');
-    if (mp) mp.hidden = pk;
+    if (mp) mp.hidden = pk || mode === 'col';
     if (mk) {
-      mk.hidden = !gp;
+      mk.hidden = false;
       mk.querySelectorAll('[data-pm]').forEach(b =>
         b.setAttribute('aria-pressed', (b.dataset.pm === 'many') === pickMany('cards'))
       );
     }
   }
-  el.classList.toggle('picking', gp);
+  el.classList.add('picking');
   const cr = S.colv === 'creatures',
     K = cr ? 'creatures' : 'garden';
   $('#minih').textContent = 'Library'; // the left panel (her name for it, Dec 2026)
@@ -223,13 +222,11 @@ function paintMini() {
     ? pickMany(mode)
       ? 'Pick what to play: click as many packs as you like.'
       : 'Pick what to play: click a pack.'
-    : gp
-      ? ['mkt', 'pet', 'wit'].includes(mode)
+    : mode === 'col'
+      ? 'Click a pack to see only its plants. It is also your pick for the Study Hall, the Casino and the Arcade.'
+      : ['mkt', 'pet', 'wit'].includes(mode)
         ? 'The packs this activity uses. Your pick is for the Study Hall, the Casino and the Arcade.'
-        : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.'
-      : cr
-        ? 'Every word is a creature: egg, hatchling, youngster, fully grown.'
-        : 'Every word is a plant: seed, sprout, young plant, in flower.';
+        : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.';
   const fams = rank().filter(f => !window.__mini || window.__mini.has(f.id)),
     scnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
   fams.forEach(f => scnt[status(f.id)]++);
@@ -257,13 +254,13 @@ function paintMini() {
         cs.forEach(c => cnt[wordLv(c)]++);
         const du = cs.filter(toReview).length,
           st = status(f.id);
-        const sel = gp && pids.includes(f.id),
-          some = gp && !sel && pids.some(x => tPack(x) === f.id),
+        const sel = pids.includes(f.id),
+          some = !sel && pids.some(x => tPack(x) === f.id),
           ps = f.parts,
           op = ps.length && (f.id in miniOpen ? miniOpen[f.id] : some);
         return (
-          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}"${gp ? ` aria-pressed="${sel}"` : ''} aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : gp ? 'Pick it for the Study Hall, the Casino and the Arcade' : `Open in the ${cr ? 'creature collection' : 'garden'}`}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${ps.length ? ` · ${ps.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${ps.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
-          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, gp, pids) : ''}` : ''}</li>`
+          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${ps.length ? ` · ${ps.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${ps.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
+          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, pids) : ''}` : ''}</li>`
         );
       })
       .join('');
@@ -276,4 +273,5 @@ document.addEventListener('click', e => {
   else if (miniSt.has(l)) miniSt.delete(l);
   else miniSt.add(l);
   paintMini();
+  if (mode === 'col' && !inProg) colStart(); // the chips steer the garden too
 });
