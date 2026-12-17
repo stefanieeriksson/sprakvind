@@ -5,7 +5,7 @@
 // - Right: the three join and go to the safe place, where every person has a fixed spot, so the whole verb stands there at
 //   the end. A star beside it: right on the first try. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
-// - The arrows (and the keys ← →) go to another sentence and read it aloud, as often as you like. A selected word is read aloud.
+// - The arrows (and the keys ← →) go to another sentence, as often as you like, without a sound. A selected word is read aloud.
 // - "Adjust display" under the game: the colours, the shape of the pieces, and the safe place on the left or the right (kept on the device).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
@@ -294,8 +294,6 @@ function vbTurn(s, d) {
   if (d > 0) s.deck.push(s.deck.shift());
   else s.deck.unshift(s.deck.pop());
   vbAsk(s);
-  s.last = s.rows[s.deck[0]].w.join(' '); // her wish: an arrow reads the sentence it goes to
-  vbSay(s);
 }
 // the keys ← →; after a miss → goes on
 function vbArrow(k) {

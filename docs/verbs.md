@@ -12,9 +12,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   start, so *está* is there once for each person that shares it. Click one in each column, in any order; the third one checks.
 - Right: the words leave the columns, and the sentence goes to its person's fixed spot in the safe place. At the end the whole verb
   stands there. Wrong: the right words are shown, they stay, and the question goes to the back. No holding cell, no refill.
-- Player texts say "correct", not "right" (her word). Hearing a sentence with the arrows gives its answer away; that's fine, it counts
-  all the same (her call).
-- The arrows ‹ › (keys ← →) go to another sentence and read it aloud. A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
+- Player texts say "correct", not "right" (her word). A gives the answer away; that's fine, it counts all the same (her call).
+- The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
 - "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
   shape of the pieces (Round, Jigsaw, Arrow, Joint, until she has picked one), and the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
