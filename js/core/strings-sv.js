@@ -1199,7 +1199,6 @@ window.SV_STRINGS = {
     'Spelar du på en annan enhet? Ladda ner dina framsteg här och ladda in dem där. Att ladda in ersätter framstegen på den här enheten.',
   'Download my progress': 'Ladda ner mina framsteg',
   'Load progress file…': 'Ladda in framstegsfil…',
-  Progress: 'Framsteg',
   'Clears every language’s words, chips and streak. Language files you loaded stay.':
     'Rensar alla språks ord, marker och svit. Språkfiler du har laddat in finns kvar.',
   Leave: 'Lämna',

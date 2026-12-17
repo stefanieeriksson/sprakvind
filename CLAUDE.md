@@ -161,7 +161,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   packs; locked packs in play are grey in the Library; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
 - DNA (16 Dec 2026, her design; docs/dna.md): the small words in four packs (Who & What, Action, Place, Time & Measure, Plot
-  Twist) with groups inside (`parts` / `grp`); sv and es so far, replacing Basic and Twist. A set can be one or more
+  Twist) with groups inside (`parts` / `grp`), in all six languages, replacing Basic and Twist. A set can be one or more
   groups (`dptm:often`). Groups differ per language on purpose.
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):

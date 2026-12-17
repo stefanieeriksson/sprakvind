@@ -66,7 +66,7 @@ Typographic quotes (’ “ ”) are fine *inside* the text.
 | `ic` | yes | The icon (see below). |
 | `hue` | yes | The icon tile's colour as a hue, 0–360 (0 red, 30 orange, 55 yellow, 120 green, 180 teal, 205 blue, 265 purple, 320 pink). Pick one that differs from packs listed next to it. |
 | `lv` | no | CEFR level shown as a badge: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`. Leave it out for A1. |
-| `overlap` | no | `true` only on the small-words packs (the DNA packs, `small`, `twist`): their words may also be in other packs (see 5). |
+| `overlap` | no | `true` only on the small-words packs (the DNA packs): their words may also be in other packs (see 5). |
 | `parts` | no | Groups inside the pack: `[{"id": "often", "en": "How often", "why": "from always to never"}]`. Every word then needs a `grp`. See docs/dna.md. |
 | `perk` | **no, leave it out** | The bonus text for completing a pack. Perks are built into the code for the original packs only. |
 
@@ -159,7 +159,7 @@ Accuracy matters more than quantity. Example sentences should not be textbook-bo
 details are welcome ("The cat reads the newspaper every Tuesday."), as long as they stay natural and at the learner's level. Write the words, then do a separate review pass: spelling, articles and
 gender, plural, the example sentence's grammar, and that the translation matches. Replace anything doubtful. Don't
 reuse a word that already exists in another pack of the same language (search the language's packs for it first).
-The only exception is the small-words packs (the DNA packs, `small`, `twist`), which overlap with other packs on purpose.
+The only exception is the small-words packs (the DNA packs), which overlap with other packs on purpose.
 
 ## 6. Checks
 
