@@ -360,7 +360,7 @@
 }
 .vb {
   --pmin: 38px;
-  --ph: clamp(var(--pmin), calc((100vh - 200px) / (var(--rows, 9) + 1) - 8px), 64px);
+  --ph: clamp(var(--pmin), calc((100vh - 226px) / (var(--rows, 9) + 1) - 8px), 64px);
   display: grid;
   max-width: 1320px;
   grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
@@ -481,9 +481,21 @@
 .vbsafe li {
   height: var(--ph);
 }
-/* the knob follows across the gap, so it fills the hole */
-.stage:not([data-vbshape='arrow'], [data-vbshape='joint']) .vb li .vbp::after {
-  transform: translateX(3px);
+/* an even, thin gap all the way round a joint: every piece has an edge in the colour behind it, over the next one */
+.vb li,
+.vbdemo {
+  --gc: var(--vd);
+}
+.vbdemo .vbstrip {
+  gap: 4px;
+}
+.vball li {
+  --gc: var(--vf);
+}
+#stage .vb li .vbp:not(.k2),
+#stage .vbdemo .vbp:not(.k2) {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) drop-shadow(0 -3px 0 var(--gc))
+    drop-shadow(0 3px 0 var(--gc)) drop-shadow(1px 0 0 var(--gc));
 }
 /* an empty spot: who it is waiting for */
 .vbhole {
@@ -514,7 +526,7 @@
   display: grid;
   width: 100%;
   grid-template-columns: 2.7fr 3.1fr 4.2fr;
-  gap: 5px; /* a little air, so that you see they are pieces */
+  gap: 4px;
 }
 #stage .vb li .vbp {
   padding-right: 6px;
@@ -533,6 +545,16 @@
   }
 }
 
+/* the question and the sentence you are building: a box of their own, apart from the words to choose from */
+.vbplay .vbhead {
+  margin-bottom: 18px;
+  padding: 10px 18px 16px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 11%);
+}
+.vbcols {
+  padding: 0 18px;
+}
 /* the question, with the arrows to another one */
 .vbask {
   display: flex;
@@ -548,7 +570,7 @@
   padding: 0 0 4px;
   border: 0;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--vf), var(--vt) 12%);
+  background: color-mix(in srgb, var(--vf), var(--vt) 24%);
   color: var(--vt);
   font-size: 32px;
   line-height: 1;
