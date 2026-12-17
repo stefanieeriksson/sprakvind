@@ -27,6 +27,14 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   sentences are left; down one for a wrong verb on the first try; each form once a round. The word file may have forms the
   DNA packs don't. No chips for now.
 
+## Themes, to try out (17 Dec 2026)
+
+Buttons on the start page and under a round: Original, Time travel, Fantasy, Haunted house, Undercover alien. They are there to find
+out what works, not a choice that has to stay. Same game in all of them: only the pictures, letters, colours and a few names change
+(`VB_THEMES` in `js/games/verbs-art.js`, boxes in `css/38-verbs-themes.css`). The verbs are places in a drawn picture; a round has the
+theme's room behind it. Places with a padlock or boards are only drawn: nothing unlocks yet. Colours picked in "Adjust display" are
+kept for each theme.
+
 ## The words: `languages/<code>/verbs.json`
 
 - `given` (Swedish): the verb is the same for every person, so it already stands in the middle and only who and the last word are
