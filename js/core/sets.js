@@ -476,22 +476,53 @@ function setup(m) {
   ui.upd(cfg);
   if (pickCfg) pickSync();
 }
-// every end screen: Play again (the same set and settings), the game's own extra (the replay list, the Study Hall's
+// "Play it now" on an end screen: the packs that have just opened ("pack:group"), while that one round is being made. The
+// player's own pick in the left panel stays as it is.
+let playNew = null;
+function playWith(ids, f) {
+  playNew = ids;
+  try {
+    return f();
+  } finally {
+    playNew = null;
+  }
+}
+// what starts a round of the same game with packs that have just opened, or null when this game can't choose its packs.
+// Casino and Run: only the new ones. Trains and Word Hunt / Three in a row say it themselves (withNew, core/games.js).
+function newRound(s, ids) {
+  const g = gameOf(s.m);
+  if (g.withNew) return g.withNew(s, ids);
+  if (!g.words || s.m === 'cards') return null;
+  const cfg = { t: ids.join('+'), n: againN(s) };
+  if (!newSet(s.m, cfg).n) return null;
+  return () => {
+    const s2 = newSet(s.m, cfg);
+    Object.assign(s2, { sn: s.sn, key: s.key, cfg: s.cfg || {}, solo: true });
+    GO[s.m](s2);
+  };
+}
+const againN = s => (s.shift ? setupOf(s.m).n : s.endless ? -1 : s.n);
+// every end screen: Play again (the same set and settings, or what was picked in the left panel since), the game's own extra (the replay list, the Study Hall's
 // missed cards) when there is one, and Exit (back to this activity's start screen, where a new set is chosen)
 function endBtns(s, extra) {
   return `<div class="btns endb"><button class="pri" id="same">Play again</button>${(extra || '').replace(/ class="pri"/g, '')}<button id="endx">Exit</button></div>`;
 }
 function bindEnd(s) {
-  progCheck(); // a first Solid pack earns a pick, offered once the end screen is up (core/progression.js)
+  // a first Solid pack earns a pick, offered once the end screen is up (core/progression.js); never after the Study Hall
+  if (s.m !== 'cards') progCheck(s);
+  if (s.pickAt === undefined) s.pickAt = sharedT(); // the left panel's pick when the round ended
   $('#same').onclick = () => {
     RL = null;
     if (!gameOf(s.m).words) return window[gameOf(s.m).go](s.cfg);
-    if (s.shift) return GO[s.m](shiftSet(s.m, s.q0));
-    const s2 = newSet(s.m, { t: s.t, n: s.endless ? -1 : s.n });
-    s2.st = s.st;
-    s2.sn = s.sn;
-    s2.key = s.key;
-    s2.cfg = s.cfg;
+    // another pick in the left panel since, or a round with only a new pack: the panel decides (her rule, 17 Dec 2026)
+    const t = sharedT(),
+      other = s.solo || t !== s.pickAt;
+    if (s.shift && !other) return GO[s.m](shiftSet(s.m, s.q0));
+    const s2 = newSet(s.m, { t: other ? t : s.t, n: againN(s) });
+    if (!s2.n) return toast('No words in this family yet');
+    if (!other) s2.st = s.st;
+    if (!s.shift) Object.assign(s2, { sn: s.sn, key: s.key });
+    s2.cfg = other ? Object.assign({}, s.cfg, { t }) : s.cfg;
     GO[s.m](s2);
   };
   $('#endx').onclick = () => {

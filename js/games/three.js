@@ -238,10 +238,13 @@ function thWords() {
 // the words of a game: the DNA packs and groups picked in the Library, or all of them when none is picked
 function thChosen() {
   const ids = tIds(sharedT()).filter(id => tOk(id) && fam(tPack(id)).dna);
+  if (ids.length && playNew) ids.push(...playNew); // "Play it now": the new ones join the others
   return ids.length
     ? new Set(ids.flatMap(id => (partOf(id) ? [partOf(id).id] : fam(id).parts.map(x => x.id))))
     : null;
 }
+// "Play it now" on an end screen: the groups that must be in this game
+const thNew = () => (playNew || []).map(id => partOf(id).id);
 const thPool = () => {
   const on = thChosen(),
     open = new Set(dnaFams().flatMap(f => openParts(f).map(x => x.id))); // the groups that are open (core/progression.js)
@@ -250,7 +253,7 @@ const thPool = () => {
 // every group by aspect that has enough words
 const thAspects = () =>
   Object.entries(thNames())
-    .map(([k, n]) => ({ n, w: thPool().filter(w => w.g === k) }))
+    .map(([k, n]) => ({ k, n, w: thPool().filter(w => w.g === k) }))
     .filter(x => x.w.length >= 3);
 // the groups of a game: {n: name, key and slot: see thCol, c: colour, w: its words}
 const thGroup = (key, slot, d) => Object.assign({ key, slot, c: thCol(key, slot) }, d);
@@ -267,10 +270,13 @@ function thGroups(cfg) {
   const [, , , f, G0] = thSlice(cfg.v),
     G = G0 || Object.fromEntries(Object.entries(thNames()).map(([k, n]) => [k, [n, 'ppl']])),
     gs = frShuffle(Object.keys(G))
-      .map(k => thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], w: all.filter(w => w[f] === k) }))
+      .map(k => thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], k, w: all.filter(w => w[f] === k) }))
       .filter(x => x.w.length >= 3);
   // symbols only: the groups that have symbols come first
   if (sym) gs.sort((a, b) => b.w.some(w => w.s) - a.w.some(w => w.s));
+  // a new pack is always in; with the board full, one of the others stays out
+  const must = thNew();
+  if (cfg.v === 'dna' && must.length) gs.sort((a, b) => must.includes(b.k) - must.includes(a.k));
   const out = gs.slice(0, cfg.g);
   // by aspect: more groups than colours, so every game hands them out anew
   return G0 ? out : out.map((x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w }));
@@ -1069,6 +1075,12 @@ game('thr', {
   look: 'thr',
   go: 'thrGo',
   onPick: () => thAgain(), // a pick in the Library
+  // with the groups of the pick, a random one left out when there is no room
+  withNew: (s, ids) => {
+    const has = id => thWords().filter(w => w.g === partOf(id).id).length >= 3;
+    if ((!s.hunt && s.c.v !== 'dna') || !ids.some(has)) return null;
+    return () => playWith(ids, () => thrGo(s.cfg));
+  },
   sizes: [[30], 30],
   topic: () => '',
   extra: d => {

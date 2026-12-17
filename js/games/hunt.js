@@ -88,10 +88,15 @@ const HU_HEART =
 // need: how many words they should have together; of a dozen draws, the first that has them, or else the one with the most
 function huGroups(n, need) {
   const gs = thAspects(),
-    sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0);
-  let all = frShuffle(gs);
+    sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0),
+    must = thNew(), // a new pack ("Play it now") is always in
+    deal = () => {
+      const a = frShuffle(gs);
+      return a.filter(x => must.includes(x.k)).concat(a.filter(x => !must.includes(x.k)));
+    };
+  let all = deal();
   for (let k = 0; k < 12 && sum(all) < need; k++) {
-    const next = frShuffle(gs);
+    const next = deal();
     if (sum(next) > sum(all)) all = next;
   }
   return { now: all.slice(0, n), wait: all.slice(n) };

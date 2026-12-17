@@ -12,6 +12,8 @@
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
 //   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2).
+//   The Study Hall never opens anything, not on its end screen and not when it is left (her rule, 17 Dec 2026): its words
+//   count, so a group or pack that got Solid there opens the next one at the end of the next other activity.
 //   Losing Solid takes nothing away; getting it back earns nothing.
 // - A Market promotion unlocks the packs the new shop uses (shopGroups). A pick already spent on one is not given back.
 // - "Enable all language packs" (Settings, S.apk): every pack is open while it is on and progress counts as usual.
@@ -163,20 +165,34 @@ function promoPacks(shopId) {
   }
   return got;
 }
-// the new groups of small words, told on the end screen (or in a toast when a round was left)
-function dnaTell(ids) {
-  const names = ids.map(id => partOf(id).en),
-    eb = stageEl && stageEl.querySelector('.endb');
-  if (!eb) return toast('New small words: ' + names.join(', '));
-  const p = document.createElement('p');
-  p.className = 'dnanew';
-  p.innerHTML = `<span>New small words</span> ${names.map(n => `<b>${esc(n)}</b>`).join(' ')}`;
-  eb.before(p);
+// word packs that have just opened, told at the top of the end screen, where every unlock goes (as "Employee of the month"
+// in the Market), or in a toast when a round was left. s: the round that ended
+function dnaTell(ids, s) {
+  const names = ids.map(id => partOf(id).en).join(', '),
+    one = ids.length === 1,
+    title = (one ? 'New word pack: ' : 'New word packs: ') + names;
+  if (!s || !stageEl || !stageEl.querySelector('.endb')) return toast(title);
+  const ws = ids.map(id => C.filter(inT([id]))),
+    some = ws.flatMap(cs => cs.slice(0, one ? 6 : 3).map(c => c.es)),
+    n = ws.reduce((k, cs) => k + cs.length, 0),
+    go = newRound(s, ids),
+    d = document.createElement('div');
+  d.className = 'mkpromo newpk';
+  d.setAttribute('role', 'status');
+  d.innerHTML = `<span class="mkpst" aria-hidden="true">${rico(fam(tPack(ids[0])).ic)}</span><div><b>${esc(title)}</b><span><span>${pl(n, 'word')}:</span> <i lang="${LANG.code}">${esc(some.join(', '))}${some.length < n ? ' …' : ''}</i></span></div>${go ? `<button type="button">${one ? 'Play it now' : 'Play them now'}</button>` : ''}`;
+  if (go)
+    d.querySelector('button').onclick = () => {
+      RL = null;
+      go();
+    };
+  const up = stageEl.querySelector('.mkpromo, .seup'); // a promotion or a new Trains level stays first
+  if (up) up.after(d);
+  else stageEl.prepend(d);
 }
 // after an activity: new groups of small words; a first Solid in an unlocked pack earns a pick, and so does the last DNA
 // group; then offer the picker (with the override off)
 let progT = 0;
-function progCheck() {
+function progCheck(s) {
   if (!progOn()) return;
   const g = pg();
   let n = 0;
@@ -198,7 +214,7 @@ function progCheck() {
     save();
     paint();
   }
-  if (got.length && !S.apk) dnaTell(got);
+  if (got.length && !S.apk) dnaTell(got, s);
   clearTimeout(progT);
   // the picker opens by itself only when this activity earned a pick; otherwise the Library / Garden row waits
   if (n && !S.apk && picksWaiting() && typeof unlockOffer === 'function')

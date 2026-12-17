@@ -12,6 +12,8 @@
 //              its own background included (text or function). gameSVG(id) gives art, or icon when there is none.
 //   tabClass   () => extra class on the tab.
 //   onPick     () => … when the Library pick changes while its start screen is open (Trains' "Today's cargo").
+//   withNew    (s, ids) => what starts a round like s with packs that have just opened (the end screen's "Play it now"), or
+//              null. Leave it out when the game can't choose its packs; word sets (words) have it by themselves.
 //   look       the stage's data-look while it is open (text or function).
 //   open       () => … for an activity without a set-up screen (the Garden).
 //   go         the name of its start function ('trnGo'), called by name so the analytics wrapper sees it.
