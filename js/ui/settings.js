@@ -186,7 +186,7 @@ function hgUI() {
   box.innerHTML = tabGames()
     .map(g => {
       const on = !hgHidden().includes(g.id);
-      return `<div class="xrow"><span class="xlab" id="hgl-${g.id}">${esc(gv(g.name))}${g.test ? ' <small class="hgtest">test</small>' : ''}</span><button type="button" class="xsw" data-hg="${g.id}" role="switch" aria-checked="${on}" aria-labelledby="hgl-${g.id}"><i></i></button></div>`;
+      return `<div class="xrow"><span class="xlab" id="hgl-${g.id}">${esc(gv(g.name))}${g.test ? ' <small class="hgtest">${esc(g.tag || 'test')}</small>' : ''}</span><button type="button" class="xsw" data-hg="${g.id}" role="switch" aria-checked="${on}" aria-labelledby="hgl-${g.id}"><i></i></button></div>`;
     })
     .join('');
 }

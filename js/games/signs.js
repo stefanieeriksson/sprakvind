@@ -596,7 +596,8 @@ document.addEventListener('click', e => {
 // ---------- this game in the list of activities (core/games.js) ----------
 game('sgn', {
   tab: 92,
-  test: true, // still being tried out: only with Test mode on
+  test: true, // only with Test mode on
+  tag: 'WIP',
   show: () => sgHas(),
   name: 'Signs',
   short: 'Signs',

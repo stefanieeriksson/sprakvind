@@ -427,7 +427,8 @@ function ldEnd() {
 // ---------- this game in the list of activities (core/games.js) ----------
 game('drop', {
   tab: 90,
-  test: true, // still being tried out: only with Test mode on
+  test: true, // only with Test mode on
+  tag: 'WIP',
   name: 'Letter drop',
   short: 'Daily',
   icon: '<rect x="4" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="14" width="5" height="5" rx="1"/><rect x="15" y="14" width="5" height="5" rx="1"/><rect x="9.5" y="8.5" width="5" height="5" rx="1"/><path d="M12 2.5v3.5M10.3 4.5 12 6.2l1.7-1.7"/>',

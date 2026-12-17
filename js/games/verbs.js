@@ -16,6 +16,7 @@
 // The words: languages/<code>/verbs.json, fetched when the screen opens. Styles: css/37-verbs.css.
 
 const VB_LANGS = ['es', 'de', 'sv', 'ja']; // the languages with a verbs.json
+let vb = null; // the round that is being played
 const VB_EARLY = 4;
 const VB_COLS = ['Who', 'Verb', '?']; // "?": it has no good name yet
 // the English around it: [I, you / we / they, he / she]
@@ -414,7 +415,6 @@ SUI.vrb = cfg => {
 };
 
 // ---------- a round ----------
-let vb = null;
 const vbLive = s => vb === s && inProg === 'vrb' && !!stageEl.querySelector('.vbplay');
 const vbWait = ms => new Promise(r => setTimeout(r, ms));
 const vbCalm = matchMedia('(prefers-reduced-motion: reduce)');
