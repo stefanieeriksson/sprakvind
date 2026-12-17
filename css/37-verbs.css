@@ -82,116 +82,6 @@
   border-radius: 50%;
   background: var(--pc);
 }
-/* three other shapes for the pieces ("Adjust display"; on the stage: data-vbshape): the body reaches --pk past its right edge, and the next
-   piece has the same cut out on its left */
-.stage[data-vbshape='arrow'] .vbp,
-.stage[data-vbshape='joint'] .vbp {
-  --pk: calc(var(--ph) * 0.26);
-}
-.stage[data-vbshape='arrow'] .vbp::after,
-.stage[data-vbshape='joint'] .vbp::after {
-  content: none;
-}
-.stage[data-vbshape='arrow'] .vbp::before,
-.stage[data-vbshape='joint'] .vbp::before {
-  right: calc(-1 * var(--pk));
-  -webkit-mask: none;
-  mask: none;
-}
-.stage[data-vbshape='arrow'] .vbp.k2::before,
-.stage[data-vbshape='joint'] .vbp.k2::before {
-  right: 0;
-}
-/* arrow: a point that fits a corner */
-.stage[data-vbshape='arrow'] .vbp.k0::before {
-  clip-path: polygon(0 0, calc(100% - var(--pk)) 0, 100% 50%, calc(100% - var(--pk)) 100%, 0 100%);
-}
-.stage[data-vbshape='arrow'] .vbp.k1::before {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--pk)) 0,
-    100% 50%,
-    calc(100% - var(--pk)) 100%,
-    0 100%,
-    var(--pk) 50%
-  );
-}
-.stage[data-vbshape='arrow'] .vbp.k2::before {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--pk) 50%);
-}
-.stage[data-vbshape='arrow'] .vbp.k1::before {
-  border-radius: 0;
-}
-.stage[data-vbshape='arrow'] .vbp.k2::before {
-  border-radius: 0 10px 10px 0;
-}
-/* joint: a joiner's dovetail, wider at its end */
-.stage[data-vbshape='joint'] .vbp::before {
-  border-radius: 4px;
-}
-.stage[data-vbshape='joint'] .vbp.k0::before {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--pk)) 0,
-    calc(100% - var(--pk)) 36%,
-    100% 24%,
-    100% 76%,
-    calc(100% - var(--pk)) 64%,
-    calc(100% - var(--pk)) 100%,
-    0 100%
-  );
-}
-.stage[data-vbshape='joint'] .vbp.k1::before {
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--pk)) 0,
-    calc(100% - var(--pk)) 36%,
-    100% 24%,
-    100% 76%,
-    calc(100% - var(--pk)) 64%,
-    calc(100% - var(--pk)) 100%,
-    0 100%,
-    0 64%,
-    var(--pk) 76%,
-    var(--pk) 24%,
-    0 36%
-  );
-}
-.stage[data-vbshape='joint'] .vbp.k2::before {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 64%, var(--pk) 76%, var(--pk) 24%, 0 36%);
-}
-/* jigsaw: a round knob on a neck */
-.stage[data-vbshape='jigsaw'] .vbp.k0::after,
-.stage[data-vbshape='jigsaw'] .vbp.k1::after {
-  top: calc(50% - var(--ph) * 0.17);
-  right: auto;
-  left: calc(100% - 5px);
-  width: calc(var(--ph) * 0.4 + 4px);
-  height: calc(var(--ph) * 0.34);
-  border-radius: 0;
-  background:
-    radial-gradient(
-      circle calc(var(--ph) * 0.17) at calc(var(--ph) * 0.2 + 4px) 50%,
-      var(--pc) 96%,
-      transparent
-    ),
-    linear-gradient(var(--pc) 0 0) 0 50% / calc(var(--ph) * 0.12 + 4px) calc(var(--ph) * 0.17) no-repeat;
-}
-.stage[data-vbshape='jigsaw'] .vbp.k1::before,
-.stage[data-vbshape='jigsaw'] .vbp.k2::before {
-  --m:
-    radial-gradient(circle calc(var(--ph) * 0.19) at calc(var(--ph) * 0.2) 50%, transparent 96%, #000),
-    linear-gradient(#000 0 0) 0 0 / 100% calc(50% - var(--ph) * 0.1) no-repeat,
-    linear-gradient(#000 0 0) 0 100% / 100% calc(50% - var(--ph) * 0.1) no-repeat,
-    linear-gradient(#000 0 0) calc(var(--ph) * 0.1) 0 / 100% 100% no-repeat;
-  -webkit-mask: var(--m);
-  mask: var(--m);
-  -webkit-mask-composite: source-in, source-over, source-over, source-over;
-  mask-composite: intersect, add, add, add;
-}
-#stage[data-vbshape='jigsaw'] .vbp:not(.k0) {
-  padding-left: calc(var(--ph) * 0.4 + 8px);
-}
 .vbp b {
   overflow: hidden;
   font-weight: inherit;
@@ -483,6 +373,7 @@
 }
 /* an even, thin gap all the way round a joint: every piece has an edge in the colour behind it, over the next one */
 .vb li,
+.vbtray,
 .vbdemo {
   --gc: var(--vd);
 }
@@ -492,6 +383,7 @@
 .vball li {
   --gc: var(--vf);
 }
+#stage .vbtray.joined .vbp,
 #stage .vb li .vbp:not(.k2),
 #stage .vbdemo .vbp:not(.k2) {
   filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) drop-shadow(0 -3px 0 var(--gc))

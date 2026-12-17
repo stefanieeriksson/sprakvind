@@ -6,7 +6,7 @@
 //   the end. A star beside it: right on the first try. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
 // - The arrows (and the keys ← →) go to another sentence, as often as you like, without a sound. A selected word is read aloud.
-// - "Adjust display" under the game: the colours, the shape of the pieces, and the safe place on the left or the right (kept on the device).
+// - "Adjust display" under the game: the colours, and the safe place on the left or the right (kept on the device).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
 //   verb on the first try; each form moves once a round at most. No chips.
@@ -20,7 +20,9 @@ const VB_EN = {
   be: ['am', 'are', 'is'],
   was: ['was', 'were', 'was'],
   have: ['have', 'have', 'has'],
-  get: ['am getting', 'are getting', 'is getting']
+  make: ['make', 'make', 'makes'],
+  do: ['do', 'do', 'does'],
+  take: ['take', 'take', 'takes']
 };
 const VBD = {};
 const vbD = () => VBD[sgBase()];
@@ -38,9 +40,9 @@ function vbRows(v) {
   const d = vbD(),
     rest = frShuffle(d.rest[v.rest]);
   return d.persons.map((p, i) => {
-    const [r, en, be] = rest[i],
+    const [r, en, own] = rest[i], // own: another English verb for this one (Pause machen = take a break)
       g = p.g === '*' ? (Math.random() < 0.5 ? 'm' : 'f') : p.g, // cansado or cansada: I and you can be either
-      say = VB_EN[be ? 'be' : v.say][p.k];
+      say = VB_EN[own || v.say][p.k];
     return {
       who: i,
       w: [p.w, v.forms[i], Array.isArray(r) ? r['mfp'.indexOf(g)] : r],
@@ -81,16 +83,7 @@ const vbCol = i => {
   return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
 };
 const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
-// how the pieces look (css/37-verbs.css), four to choose from until she has picked one
-const VB_SHAPES = [
-  ['round', 'Round'],
-  ['jigsaw', 'Jigsaw'],
-  ['arrow', 'Arrow'],
-  ['joint', 'Joint']
-];
-const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || VB_SHAPES[0])[0];
 function vbDress() {
-  stageEl.dataset.vbshape = vbShape();
   VB_COLOURS.forEach(([, p], i) => {
     const c = vbCol(i);
     stageEl.style.setProperty(p, c);
@@ -102,15 +95,12 @@ function vbDress() {
   if (box) box.dataset.side = vbSide();
   stageEl
     .querySelectorAll('[data-vbset]')
-    .forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.v === (b.dataset.vbset === 'side' ? vbSide() : vbShape()))
-    );
+    .forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vbSide()));
 }
 const vbPick = (name, k, list) =>
   `<div role="group" aria-label="${name}"><span>${name}</span>${list.map(([v, n]) => `<button type="button" data-vbset="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
 const vbAdjust = () =>
   `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
-  vbPick('Pieces', 'shape', VB_SHAPES) +
   vbPick('Safe place', 'side', [
     ['left', 'Left'],
     ['right', 'Right']
@@ -385,14 +375,16 @@ async function vbHome(s, at) {
   if (!fast && tray.animate) {
     const [a, b, c] = ps.map(p => p.getBoundingClientRect()),
       ease = 'cubic-bezier(0.3, 1.5, 0.5, 1)',
+      gap = 5, // the thin gap stays all the way to the safe place (and shrinks to 4 with the trip)
       slide = (p, x) =>
         p.animate([{ transform: 'none' }, { transform: `translateX(${x}px)` }], {
           duration: 230,
           easing: ease,
           fill: 'forwards'
         });
-    slide(ps[0], b.left - a.right);
-    await slide(ps[2], b.right - c.left).finished;
+    tray.classList.add('joined');
+    slide(ps[0], b.left - a.right - gap);
+    await slide(ps[2], b.right - c.left + gap).finished;
     await vbWait(170);
     if (!vbLive(s)) return;
     const x0 = ps[0].getBoundingClientRect(),
@@ -411,7 +403,7 @@ async function vbHome(s, at) {
       { duration: 420, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' }
     ).finished;
     if (!vbLive(s)) return;
-    tray.classList.remove('fly');
+    tray.classList.remove('fly', 'joined');
   }
   li.innerHTML = vbRow(s.rows[at]);
   li.classList.add('in');

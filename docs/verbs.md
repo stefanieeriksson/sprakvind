@@ -7,7 +7,7 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 
 ## The rules
 
-- Four verbs on the start page, and you pick one: *estoy, estaba, soy, tengo*; *bin, war, habe, werde*. No word packs needed.
+- Four verbs on the start page, and you pick one: *estoy, estaba, soy, tengo*; *bin, war, habe, mache*. No word packs needed.
 - The English sentence stands on top. Three columns: who, the verb, the rest. All persons and all forms are there from the
   start, so *está* is there once for each person that shares it. Click one in each column, in any order; the third one checks.
 - Right: the words leave the columns, and the sentence goes to its person's fixed spot in the safe place. At the end the whole verb
@@ -15,8 +15,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - Player texts say "correct", not "right" (her word). A gives the answer away; that's fine, it counts all the same (her call).
 - The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
-- "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
-  shape of the pieces (Round, Jigsaw, Arrow, Joint, until she has picked one), and the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
+- "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), and
+  the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
   finished when it isn't.
@@ -29,7 +29,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).
-- `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item `"be"` = "I am hungry" with a verb that is *to have*.
+- `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item names another English
+  verb from `VB_EN` ("be": *tengo hambre* = I am hungry; "take": *ich mache Pause* = I take a break).
   Every entry must fit every person of every verb that uses the list, and no two may have the same English.
 - A new language: add the file and put its code in `VB_LANGS`.
 
