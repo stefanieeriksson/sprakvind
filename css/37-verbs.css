@@ -1,0 +1,756 @@
+/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on a near-black field.
+   A part of the sentence keeps its colour everywhere: who, the verb, the rest (VB_COLOURS in verbs.js). No green or teal
+   fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
+.stage[data-look='vrb'] {
+  --vf: var(--vbg, #1f2130); /* the field; "Adjust display" can change it */
+  --vt: var(--vbgt, #fff);
+  --vd: color-mix(in srgb, var(--vf) 50%, #000); /* darker: the safe place, the start bar */
+}
+.stage[data-look='vrb'] {
+  border-color: var(--vf);
+  background: var(--vf);
+  color: var(--vt);
+}
+
+/* ---------- the pieces ---------- */
+#stage .vbp {
+  --pc: var(--vc1, #fff);
+  --pt: var(--vc1t, #17181d);
+  --ph: 44px;
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ph);
+  align-items: center;
+  margin: 0;
+  padding: 2px 16px 4px calc(var(--ph) * 0.34 + 8px);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--pt);
+  font-size: min(calc(var(--ph) * 0.42), 23px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000));
+}
+#stage .vbp.k0 {
+  --pc: var(--vc0, #af4b8f);
+  --pt: var(--vc0t, #17181d);
+  z-index: 2;
+  padding-left: 16px;
+}
+#stage .vbp.k1 {
+  z-index: 1;
+}
+#stage .vbp.re {
+  --pc: var(--vc2, #3e51e5);
+  --pt: var(--vc2t, #17181d);
+}
+/* the body: bigger than the piece on the sides that join, and cut to its shape by --cp (vbClip in games/verbs.js; --hi and --lo are
+   VB_HI and VB_LO there). All shapes have the same number of points, so one flows into another */
+.vbp {
+  --hi: 0.4;
+  --lo: 0.26;
+}
+.vbp::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--ph) * -1 * var(--hi)) 0 calc(var(--ph) * -1 * var(--lo));
+  background: var(--pc);
+  clip-path: var(--cp, none);
+  transition: clip-path 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.vbp.k0::before {
+  left: 0;
+  border-radius: 10px 0 0 10px;
+}
+.vbp.k2::before {
+  right: 0;
+  border-radius: 0 10px 10px 0;
+}
+.vbp b {
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+}
+.vbstrip {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+/* ---------- the start screen ---------- */
+#stage .vbttl {
+  margin: 0;
+  color: var(--vt);
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(44px, 5.4vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+}
+#stage .vbttl .dvtest {
+  color: var(--vt);
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.vbhero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin-bottom: 30px;
+}
+#stage .vbhero p {
+  max-width: 44ch;
+  margin: 14px 0 0;
+  color: var(--vt);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.vbdemo {
+  display: grid;
+  gap: 16px;
+  min-height: 190px;
+  align-content: center;
+  justify-items: start;
+  padding: 24px 28px;
+  border-radius: 26px;
+  background: var(--vd);
+  color: #fff;
+}
+.vbdemo em {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-style: normal;
+  line-height: 1.1;
+}
+#stage .vbdemo .vbp {
+  --ph: clamp(40px, 3.6vw, 56px);
+}
+#stage .vbdemo .k0 {
+  animation: vbjoinl 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+#stage .vbdemo .k2 {
+  animation: vbjoinr 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes vbjoinl {
+  from {
+    transform: translateX(-26px);
+  }
+}
+@keyframes vbjoinr {
+  from {
+    transform: translateX(26px);
+  }
+}
+#stage .vbset h4 {
+  margin: 0 0 12px;
+  color: var(--vt);
+  font-size: 17px;
+}
+.vbcards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#stage .vbcards button {
+  --cf: #3d4fa8;
+  position: relative;
+  display: flex;
+  min-height: 184px;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--cf);
+  color: #fff;
+  text-align: left;
+  transition: transform 0.18s ease-out;
+}
+#stage .vbcards [data-v='2'] {
+  --cf: #2a3677;
+}
+#stage .vbcards [data-v='3'] {
+  --cf: #b3274f;
+}
+#stage .vbcards [data-v='4'] {
+  --cf: #6a3d9a;
+}
+#stage .vbcards button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 4px var(--vf),
+    0 0 0 8px #fff;
+}
+.vbcards b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.vbwhen {
+  margin: 6px 0 auto;
+  padding: 2px 11px 3px;
+  border-radius: 999px;
+  background: #fff;
+  color: #17181d;
+  font-size: 13px;
+  font-weight: 800;
+}
+.vbcards strong {
+  margin-top: 16px;
+  font-size: 16px;
+}
+.vbcards strong i {
+  margin-left: 4px;
+  font-weight: 600;
+}
+.vbcards button > span:last-child {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.vbgo {
+  background: var(--vd);
+  color: #fff;
+}
+.vbgo .pinfo b,
+.vbgo .pinfo span {
+  color: #fff;
+}
+.vbgo .pinfo i {
+  font-style: normal;
+}
+.stage[data-look='vrb'] button.pri {
+  border-color: var(--vc2, #3e51e5);
+  background: var(--vc2, #3e51e5);
+  color: var(--vc2t, #fff);
+  font-weight: 800;
+}
+
+/* ---------- a round: the safe place beside the three columns; its rows stand level with the columns' rows ---------- */
+.stage[data-look='vrb']:has(.vbplay) {
+  padding-block: 18px 10px;
+}
+.vb {
+  --pmin: 38px;
+  --ph: clamp(var(--pmin), calc((100vh - 226px) / (var(--rows, 9) + 1) - 8px), 64px);
+  display: grid;
+  max-width: 1320px;
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(20px, 3vw, 44px);
+  margin: 0 auto;
+}
+.vb[data-side='right'] {
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+}
+@media (pointer: coarse) {
+  .vb {
+    --pmin: 46px;
+  }
+}
+#stage .vb .vbp {
+  --ph: inherit;
+}
+.vbsafe,
+.vbplay {
+  display: grid;
+  min-width: 0;
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
+}
+.vbsafe {
+  grid-column: 1;
+  padding: 0 18px 16px;
+  border-radius: 22px;
+  background: var(--vd);
+  color: #fff;
+}
+.vbplay {
+  grid-column: 2;
+}
+.vb[data-side='right'] .vbsafe {
+  grid-column: 2;
+}
+.vb[data-side='right'] .vbplay {
+  grid-column: 1;
+}
+.vbhead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+.vbsafe .vbhead {
+  padding: 10px 0 14px;
+}
+/* which verb it is */
+#stage .vbsafe .vbhead p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(34px, 3.6vw, 50px);
+  line-height: 1.05;
+}
+#stage .vbsafe .vbhead p b {
+  font-weight: 400;
+}
+#vbfirst {
+  color: #ffc35c;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+#stage .vbsafe h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.vbsafe ol,
+.vball {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* the stars stand left of the rows: one for every sentence that was right on the first try */
+.vbsafe ol,
+.vball {
+  padding-left: 32px;
+}
+.vb li {
+  position: relative;
+}
+.vb li::before {
+  content: '★';
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 28px;
+  color: #ffc35c;
+  font-size: 24px;
+  line-height: 1;
+  opacity: 0;
+  text-align: center;
+  transform: translateY(-54%) scale(0.2) rotate(-70deg);
+}
+.vb li.star::before {
+  opacity: 1;
+  transform: translateY(-54%);
+  transition:
+    transform 0.45s 0.15s cubic-bezier(0.3, 1.8, 0.5, 1),
+    opacity 0.15s 0.15s;
+}
+.vbsafe li {
+  height: var(--ph);
+}
+/* an even, thin gap all the way round a joint: every piece has an edge in the colour behind it, over the next one */
+.vb li,
+.vbtray,
+.vbdemo {
+  --gc: var(--vd);
+}
+.vbdemo .vbstrip {
+  gap: 4px;
+}
+.vball li {
+  --gc: var(--vf);
+}
+#stage .vbtray.joined .vbp,
+#stage .vb li .vbp:not(.k2),
+#stage .vbdemo .vbp:not(.k2) {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) url(#gap-vd);
+}
+#stage .vball li .vbp:not(.k2) {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) url(#gap-vf);
+}
+.vbgap {
+  position: absolute;
+}
+/* an empty spot: who it is waiting for */
+.vbhole {
+  display: flex;
+  height: var(--ph);
+  align-items: center;
+  padding: 0 14px 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--vd), #fff 13%);
+  color: #c3c6d0;
+  font-size: min(calc(var(--ph) * 0.38), 21px);
+  font-weight: 700;
+}
+#stage .vb li button {
+  display: block;
+  width: 100%;
+  height: var(--ph);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+/* the columns of the table line up, so the endings stand under each other */
+.vb li .vbstrip {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 2.7fr 3.1fr 4.2fr;
+  gap: 4px;
+}
+/* Japanese: the verb comes last */
+.vb.last li .vbstrip {
+  grid-template-columns: 3.6fr 3.6fr 2.8fr;
+}
+.vb.last :is(.vbtray, .vbcols) {
+  grid-template-columns: 1.35fr 1.35fr 1fr;
+}
+#stage .vb li .vbp {
+  padding-right: 6px;
+  font-size: min(calc(var(--ph) * 0.38), 21px);
+}
+/* a long one gets smaller letters there */
+#stage .vb li .vbp.long {
+  font-size: min(calc(var(--ph) * 0.32), 17px);
+}
+.vbsafe li.in {
+  animation: vbland 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes vbland {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* the question and the sentence you are building: a box of their own, apart from the words to choose from */
+.vbplay .vbhead {
+  margin-bottom: 18px;
+  padding: 10px 18px 16px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 11%);
+}
+.vbcols {
+  padding: 0 18px;
+}
+/* the question, with the arrows to another one */
+.vbask {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+}
+#stage .vbturn {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 24%);
+  color: var(--vt);
+  font-size: 32px;
+  line-height: 1;
+}
+#stage .vbturn:disabled {
+  opacity: 0.35;
+}
+#stage .vbq {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 0 8px;
+  color: var(--vt);
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(26px, 2.9vw, 40px);
+  line-height: 1.08;
+}
+.vbtray,
+.vbcols {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1.5fr;
+  gap: 8px clamp(22px, 2.6vw, 34px);
+}
+.vbtray.fly {
+  position: relative;
+  z-index: 5;
+}
+.vbsock {
+  position: relative;
+  height: var(--ph);
+  border-radius: 10px;
+}
+.vbsock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px dashed color-mix(in srgb, var(--vf), var(--vt) 55%);
+  border-radius: 10px;
+}
+/* an empty place says what goes there */
+.vbsock:not(:has(.vbp))::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--vf), var(--vt) 72%);
+  font-size: 15px;
+  font-weight: 600;
+}
+.vbsock:has(.vbp)::before {
+  border-color: transparent;
+}
+#stage .vbsock .vbp,
+#stage .vbcols .vbp {
+  width: 100%;
+  cursor: pointer;
+}
+#stage .vbsock .vbp {
+  animation: vbland 0.24s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#stage #vbon {
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 24px;
+  border-radius: 999px;
+}
+.vbcols > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+#stage .vbcols .vbp {
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.2s;
+}
+/* picked: it is up in the sentence, its place stays */
+#stage .vbcols .vbp.up {
+  opacity: 0.26;
+  filter: none;
+}
+#stage .vbcols .vbp.gone {
+  visibility: hidden;
+}
+#stage .vbp.in {
+  cursor: pointer;
+}
+/* a verb that is given: the same one for everybody, so it is only there to be seen */
+#stage .vbcols .given .vbp {
+  opacity: 0.3;
+  filter: none;
+  cursor: default;
+}
+/* a miss: what was wrong, and the right three */
+#stage .miss .vbsock.no .vbp {
+  --pc: #ff5147;
+  --pt: #2b0503;
+  animation: vbshake 0.4s;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+@keyframes vbshake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+#stage .miss .vbcols .vbp {
+  opacity: 0.26;
+  filter: none;
+}
+#stage .miss .vbcols .vbp.yes {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 9px rgba(255, 255, 255, 0.95));
+}
+
+/* ---------- "Adjust display", under the game ---------- */
+.vbadj {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--vf), var(--vt) 72%);
+  font-size: 14px;
+}
+.vbadj summary {
+  width: max-content;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.vbadj > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 44px;
+  padding: 6px 0 10px;
+}
+.vbadj > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.vbadj label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.vbadj input {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 25%);
+  cursor: pointer;
+}
+#stage .vbadj button {
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 12%);
+  color: var(--vt);
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .vbadj button[aria-pressed='true'] {
+  background: var(--vt);
+  color: var(--vf);
+}
+
+/* Fun: who has which shape */
+.vbed p {
+  margin: 4px 0 10px;
+}
+.vbed > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-bottom: 14px;
+}
+#stage .vbed button:not([data-vbreset]) {
+  --ph: 38px;
+  min-height: 0;
+  padding: 6px 18px 8px 6px;
+  border-radius: 12px;
+  background: none;
+}
+#stage .vbed button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--vf), var(--vt) 30%);
+}
+#stage .vbed .vbp {
+  --ph: 38px;
+}
+#stage .vbed [data-vbform] .vbp {
+  --pc: var(--vc2, #3e51e5);
+  --pt: var(--vc2t, #fff);
+}
+
+/* ---------- the end ---------- */
+.vbdone {
+  --ph: clamp(38px, 5.6vh, 48px);
+  display: block;
+  max-width: 900px;
+}
+#stage .vbfin h3 {
+  margin: 0;
+  color: var(--vt);
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+}
+#stage .vbfin p {
+  margin: 6px 0 20px;
+  color: var(--vt);
+  font-size: 18px;
+}
+.vball li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.vball li > span {
+  font-size: 16px;
+}
+.stage[data-look='vrb'] .endb {
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #stage .vbcols .vbp:not(.up, .gone):hover {
+    transform: translateY(-2px);
+  }
+  #stage .miss .vbcols .vbp:hover {
+    transform: none;
+  }
+  #stage .vbcards button:hover {
+    transform: translateY(-3px);
+  }
+}
+#stage .vbp:focus-visible,
+#stage .vb li button:focus-visible,
+#stage .vbcards button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+#stage .vbcards button:focus-visible {
+  outline-color: #fff;
+  outline-offset: 10px;
+}
+/* tablets held upright: the safe place goes under the columns */
+@media (max-width: 860px) {
+  #stage .vb:not(.vbdone) {
+    --ph: 46px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  #stage .vb .vbsafe,
+  #stage .vb .vbplay {
+    grid-row: auto;
+    grid-column: 1;
+    grid-template-rows: auto auto;
+  }
+  .vbplay {
+    order: -1;
+  }
+  .vbhero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vbcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage .vbp,
+  .vbsafe li.in {
+    animation: none;
+  }
+}

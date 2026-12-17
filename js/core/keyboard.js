@@ -111,6 +111,7 @@ function keyD() {
 }
 function keyQ() {
   if (mode === 'thr') return huKeys('q');
+  if (mode === 'vrb') return vbKeyQ(); // Verbs: what was heard last
   if (SNTM.includes(mode)) {
     // Sentence builder: hear the sentence again
     if (!sb || !sb.cur || !inProg) return false;
@@ -158,6 +159,7 @@ function keyA() {
   if (frOn()) return keyQ(); // the first round: the question is the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
   if (mode === 'thr') return huKeys('a');
+  if (mode === 'vrb') return vbKeyA(); // Verbs: the whole sentence
   if (mode === 'sgn') {
     const b = stageEl.querySelector('.sgcard [data-say]');
     if (b) say(b.dataset.say);
@@ -199,8 +201,10 @@ document.addEventListener(
 );
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-  const t = e.target;
-  if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) {
+  const t = e.target,
+    colour = t && t.matches && t.matches('input[type=color]'); // keeps the focus after a pick: only Enter and Space are its own
+  if (colour && (e.key === 'Enter' || e.key === ' ')) return;
+  if (!colour && t && t.closest && t.closest('input,textarea,select,[contenteditable]')) {
     if (e.key === 'Escape' && t.id === 'ty') {
       e.preventDefault();
       t.blur();
@@ -216,7 +220,7 @@ document.addEventListener('keydown', e => {
   }
   if (!isRound(mode) || !stageEl.firstChild) return;
   const k = e.key,
-    arrow = mode === 'thr' && /^Arrow(Left|Right)$/.test(k), // Word Hunt: the word before / the next one
+    arrow = (mode === 'thr' || mode === 'vrb') && /^Arrow(Left|Right)$/.test(k), // Word Hunt, Verbs: the one before / the next one
     ours = arrow || /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
   if (e.repeat) {
@@ -245,7 +249,7 @@ document.addEventListener('keydown', e => {
   else if (k === ' ') done = mode === 'cards' && keySpace();
   else if (/^[1-9]$/.test(k)) done = keyDigit(+k);
   else if (k === 'd' || k === 'D') done = mode === 'bet' && keyD();
-  else if (arrow) done = huKeys(k);
+  else if (arrow) done = mode === 'vrb' ? vbArrow(k) : huKeys(k);
   else if (k === 'q' || k === 'Q') done = keyQ();
   else if (k === 'a' || k === 'A') done = keyA();
   else if (k === 'r' || k === 'R') done = keyR();

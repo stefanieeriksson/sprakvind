@@ -59,6 +59,7 @@ addEventListener('error', e => {
     'games/signs.js',
     'games/three.js',
     'games/hunt.js',
+    'games/verbs.js',
     'games/delivery-maps.js',
     'games/delivery-art.js',
     'games/delivery.js',
@@ -173,6 +174,7 @@ addEventListener('error', e => {
   window.palLoadFirst = c => get(ROOT + c + '/first-round.json');
   window.palLoadThree = c => get(ROOT + c + '/three.json'); // Three in a row (games/three.js), the same way
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
+  window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {

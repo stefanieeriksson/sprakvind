@@ -102,6 +102,8 @@ js/
                         toggle: words, questions, the door. Content in languages/<code>/signs.json, fetched when its screen opens.
     three.js            Three in a row ("thr", Test mode, docs/three.md): match 3 with the small words, 8 x 7 blocks. Content in
                         languages/<code>/three.json, fetched when its screen opens; the symbols come from signs-art.js.
+    verbs.js            Verbs ("vrb", Test mode, docs/verbs.md): one verb, a sentence for every person, put together from three
+                        columns. Content in languages/<code>/verbs.json (es, de, sv, ja), fetched when its screen opens.
     hunt.js             Word Hunt (Test mode, docs/three.md): find the word that fits the meaning, on Three in a row's board and
                         start screen. Survival, Tempo, Casual.
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
@@ -167,7 +169,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
@@ -178,6 +180,7 @@ docs/market-art.md      The Market's drawing style (every shelf picture) and how
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
+docs/verbs.md           Verbs (Test mode): the rules, the word file, what's decided.
 docs/three.md           Three in a row (Test mode): the rules, the word file, what the numbers are based on.
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/

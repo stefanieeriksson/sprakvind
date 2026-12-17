@@ -168,7 +168,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   groups (`dptm:often`). Groups differ per language on purpose.
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):
-  Signs (docs/signs.md), Three in a row (docs/three.md), Letter drop (games/letterdrop.js,
+  Signs (docs/signs.md), Three in a row (docs/three.md), Verbs (docs/verbs.md), Letter drop (games/letterdrop.js,
   the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js) and Delivery (games/delivery*.js;
   plan, decisions and backlog in docs/delivery.md; each language's material in its language file, "delivery").
   Smoke: testmode_suite.
@@ -250,6 +250,7 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   /play-<game>. netlify.toml serves index.html for those paths.
   Events go to the GTM dataLayer with fixed flat keys she set up in GTM (docs/analytics.md): never rename a key or
   an event; a new event or key gets added to `TRACK_KEYS` and to docs/analytics.md, and she is told.
+- The Casino's green is never used as a background anywhere else (her rule, 17 Dec 2026).
 - Taste so far: she disliked the original orange pet screen and a lavender
   version; she chose "cosy night room" (navy, white cards, lamp-yellow accent).
   Don't describe her choices with words she didn't use (e.g. "calmer").
