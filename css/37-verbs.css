@@ -2,19 +2,20 @@
    A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. No green or teal
    fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
 .stage[data-look='vrb'] {
-  --vf: #1d1e24; /* the field, the same as in css/34-three.css */
-  --vd: #0e0f12; /* the same, darker: the safe place, the start bar */
+  --vf: var(--vbg, #1d1e24); /* the field, the same as in css/34-three.css; "Adjust display" can change it */
+  --vt: var(--vbgt, #fff);
+  --vd: color-mix(in srgb, var(--vf) 50%, #000); /* darker: the safe place, the start bar */
 }
 .stage[data-look='vrb'] {
   border-color: var(--vf);
   background: var(--vf);
-  color: #fff;
+  color: var(--vt);
 }
 
 /* ---------- the pieces ---------- */
 #stage .vbp {
-  --pc: #fff;
-  --pt: var(--vd);
+  --pc: var(--vc1, #fff);
+  --pt: var(--vc1t, #17181d);
   --ph: 44px;
   position: relative;
   z-index: 0;
@@ -29,16 +30,16 @@
   border-radius: 0;
   background: none;
   color: var(--pt);
-  font-size: calc(var(--ph) * 0.42);
+  font-size: min(calc(var(--ph) * 0.42), 23px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.35;
   text-align: left;
   white-space: nowrap;
   filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000));
 }
 #stage .vbp.k0 {
-  --pc: #ffd65c;
-  --pt: #33270a;
+  --pc: var(--vc0, #ffd65c);
+  --pt: var(--vc0t, #17181d);
   z-index: 2;
   padding-left: 16px;
 }
@@ -46,8 +47,8 @@
   z-index: 1;
 }
 #stage .vbp.k2 {
-  --pc: #ffc9dd;
-  --pt: #451028;
+  --pc: var(--vc2, #ffc9dd);
+  --pt: var(--vc2t, #17181d);
 }
 /* the body, with a notch on the left for the piece before it */
 .vbp::before {
@@ -94,14 +95,14 @@
 /* ---------- the start screen ---------- */
 #stage .vbttl {
   margin: 0;
-  color: #fff;
+  color: var(--vt);
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(44px, 5.4vw, 68px);
   font-weight: 400;
   line-height: 1;
 }
 #stage .vbttl .dvtest {
-  color: #c3c6d0;
+  color: var(--vt);
   font-family: Manrope, system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -117,7 +118,7 @@
 #stage .vbhero p {
   max-width: 44ch;
   margin: 14px 0 0;
-  color: #fff;
+  color: var(--vt);
   font-size: 17px;
   line-height: 1.5;
 }
@@ -159,7 +160,7 @@
 }
 #stage .vbset h4 {
   margin: 0 0 12px;
-  color: #fff;
+  color: var(--vt);
   font-size: 17px;
 }
 .vbcards {
@@ -236,11 +237,6 @@
 .vbgo .pinfo i {
   font-style: normal;
 }
-#stage .vbgo .vbp {
-  --ph: 24px;
-  width: 19px;
-  padding: 0;
-}
 .stage[data-look='vrb'] button.pri {
   border-color: #ffd65c;
   background: #ffd65c;
@@ -248,39 +244,84 @@
   font-weight: 800;
 }
 
-/* ---------- a round: the safe place on the left, the question and the three columns on the right ---------- */
+/* ---------- a round: the safe place beside the three columns; its rows stand level with the columns' rows ---------- */
+.stage[data-look='vrb']:has(.vbplay) {
+  padding-block: 18px 10px;
+}
 .vb {
-  --ph: clamp(32px, calc((100vh - 316px) / var(--rows, 9) - 8px), 50px);
+  --pmin: 38px;
+  --ph: clamp(var(--pmin), calc((100vh - 200px) / (var(--rows, 9) + 1) - 8px), 64px);
   display: grid;
-  max-width: 1240px;
+  max-width: 1320px;
   grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
-  gap: clamp(20px, 3vw, 44px);
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(20px, 3vw, 44px);
   margin: 0 auto;
+}
+.vb[data-side='right'] {
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
+}
+@media (pointer: coarse) {
+  .vb {
+    --pmin: 46px;
+  }
 }
 #stage .vb .vbp {
   --ph: inherit;
 }
+.vbsafe,
+.vbplay {
+  display: grid;
+  min-width: 0;
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
+}
 .vbsafe {
-  align-self: stretch;
-  padding: 16px 18px 18px;
+  grid-column: 1;
+  padding: 0 18px 16px;
   border-radius: 22px;
   background: var(--vd);
+  color: #fff;
+}
+.vbplay {
+  grid-column: 2;
+}
+.vb[data-side='right'] .vbsafe {
+  grid-column: 2;
+}
+.vb[data-side='right'] .vbplay {
+  grid-column: 1;
+}
+.vbhead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+.vbsafe .vbhead {
+  padding: 10px 0 14px;
+}
+/* which verb it is */
+#stage .vbsafe .vbhead p {
+  margin: 0;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(34px, 3.6vw, 50px);
+  line-height: 1.05;
 }
 #stage .vbsafe h4 {
   display: flex;
   justify-content: space-between;
-  margin: 0 0 12px;
+  margin: 0;
   color: #fff;
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-}
-.vbsafe h4 span {
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 700;
 }
 .vbsafe ol,
 .vball {
   display: grid;
+  align-content: start;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -296,9 +337,9 @@
   align-items: center;
   padding: 0 14px 2px;
   border-radius: 10px;
-  background: #2d2f38;
+  background: color-mix(in srgb, var(--vd), #fff 13%);
   color: #c3c6d0;
-  font-size: calc(var(--ph) * 0.38);
+  font-size: min(calc(var(--ph) * 0.38), 21px);
   font-weight: 700;
 }
 #stage .vb li button {
@@ -321,7 +362,7 @@
 }
 #stage .vb li .vbp {
   padding-right: 6px;
-  font-size: calc(var(--ph) * 0.38);
+  font-size: min(calc(var(--ph) * 0.38), 21px);
 }
 .vbsafe li.in {
   animation: vbland 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -332,18 +373,37 @@
   }
 }
 
-.vbplay {
+/* the question, with the arrows to another one */
+.vbask {
   display: flex;
-  min-width: 0;
-  flex-direction: column;
+  min-height: 48px;
+  align-items: center;
+  gap: 8px;
+}
+#stage .vbturn {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 12%);
+  color: var(--vt);
+  font-size: 32px;
+  line-height: 1;
+}
+#stage .vbturn:disabled {
+  opacity: 0.35;
 }
 #stage .vbq {
-  min-height: 1.15em;
-  margin: 2px 0 14px;
-  color: #fff;
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 0 8px;
+  color: var(--vt);
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: clamp(28px, 3.1vw, 42px);
-  line-height: 1.12;
+  font-size: clamp(26px, 2.9vw, 40px);
+  line-height: 1.08;
 }
 .vbtray,
 .vbcols {
@@ -364,8 +424,19 @@
   content: '';
   position: absolute;
   inset: 0;
-  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border: 2px dashed color-mix(in srgb, var(--vf), var(--vt) 55%);
   border-radius: 10px;
+}
+/* an empty place says what goes there */
+.vbsock:not(:has(.vbp))::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--vf), var(--vt) 72%);
+  font-size: 15px;
+  font-weight: 600;
 }
 .vbsock:has(.vbp)::before {
   border-color: transparent;
@@ -378,21 +449,10 @@
 #stage .vbsock .vbp {
   animation: vbland 0.24s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.vbmsg {
-  display: flex;
-  min-height: 52px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 17px;
-}
-.vbmsg b {
-  font-size: 20px;
-}
-#stage .vbmsg button {
-  min-height: 42px;
+#stage #vbon {
+  min-height: 44px;
   margin: 0;
-  padding: 6px 22px;
+  padding: 6px 24px;
   border-radius: 999px;
 }
 .vbcols > div {
@@ -444,6 +504,63 @@
   filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 9px rgba(255, 255, 255, 0.95));
 }
 
+/* ---------- "Adjust display", under the game ---------- */
+.vbadj {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  color: color-mix(in srgb, var(--vf), var(--vt) 72%);
+  font-size: 14px;
+}
+.vbadj summary {
+  width: max-content;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.vbadj > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 44px;
+  padding: 6px 0 10px;
+}
+.vbadj > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.vbadj label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.vbadj input {
+  width: 44px;
+  height: 36px;
+  padding: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 25%);
+  cursor: pointer;
+}
+#stage .vbadj button {
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 12%);
+  color: var(--vt);
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .vbadj button[aria-pressed='true'] {
+  background: var(--vt);
+  color: var(--vf);
+}
+
 /* ---------- the end ---------- */
 .vbdone {
   --ph: clamp(38px, 5.6vh, 48px);
@@ -452,14 +569,14 @@
 }
 #stage .vbfin h3 {
   margin: 0;
-  color: #fff;
+  color: var(--vt);
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 400;
 }
 #stage .vbfin p {
   margin: 6px 0 20px;
-  color: #fff;
+  color: var(--vt);
   font-size: 18px;
 }
 .vball li {
@@ -497,10 +614,17 @@
   outline-offset: 10px;
 }
 /* tablets held upright: the safe place goes under the columns */
-@media (max-width: 940px) {
-  .vb:not(.vbdone) {
-    --ph: 40px;
+@media (max-width: 860px) {
+  #stage .vb:not(.vbdone) {
+    --ph: 46px;
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  #stage .vb .vbsafe,
+  #stage .vb .vbplay {
+    grid-row: auto;
+    grid-column: 1;
+    grid-template-rows: auto auto;
   }
   .vbplay {
     order: -1;

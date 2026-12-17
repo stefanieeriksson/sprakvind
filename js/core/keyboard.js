@@ -217,7 +217,7 @@ document.addEventListener('keydown', e => {
   }
   if (!isRound(mode) || !stageEl.firstChild) return;
   const k = e.key,
-    arrow = mode === 'thr' && /^Arrow(Left|Right)$/.test(k), // Word Hunt: the word before / the next one
+    arrow = (mode === 'thr' || mode === 'vrb') && /^Arrow(Left|Right)$/.test(k), // Word Hunt, Verbs: the one before / the next one
     ours = arrow || /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
   if (e.repeat) {
@@ -246,7 +246,7 @@ document.addEventListener('keydown', e => {
   else if (k === ' ') done = mode === 'cards' && keySpace();
   else if (/^[1-9]$/.test(k)) done = keyDigit(+k);
   else if (k === 'd' || k === 'D') done = mode === 'bet' && keyD();
-  else if (arrow) done = huKeys(k);
+  else if (arrow) done = mode === 'vrb' ? vbArrow(k) : huKeys(k);
   else if (k === 'q' || k === 'Q') done = keyQ();
   else if (k === 'a' || k === 'A') done = keyA();
   else if (k === 'r' || k === 'R') done = keyR();

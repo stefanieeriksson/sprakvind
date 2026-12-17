@@ -5,6 +5,8 @@
 // - Right: the three join and go to the safe place, where every person has a fixed spot, so the whole verb stands there at
 //   the end. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
+// - The arrows (and the keys ← →) go to another sentence, as often as you like. A selected word is read aloud.
+// - "Adjust display" under the game: the colours, and the safe place on the left or the right (kept on the device).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
 //   verb on the first try; each form moves once a round at most. No chips.
@@ -12,7 +14,7 @@
 
 const VB_LANGS = ['es', 'de']; // the languages with a verbs.json
 const VB_EARLY = 4;
-const VB_COLS = ['Who', 'The verb', 'The rest'];
+const VB_COLS = ['Who', 'Verb', 'Rest'];
 // the English around it: [I, you / we / they, he / she]
 const VB_EN = {
   be: ['am', 'are', 'is'],
@@ -52,7 +54,80 @@ function vbRows(v) {
 const vbPiece = (w, k, more = '') => `<span class="vbp k${k}${more}"${vbLa()}><b>${esc(w)}</b></span>`;
 const vbStrip = ws => `<span class="vbstrip">${ws.map((w, k) => vbPiece(w, k)).join('')}</span>`;
 
+// ---------- the display: colours and the side of the safe place ----------
+// [what it is called, the custom property, its colour]; the words on a piece turn light or dark by themselves
+const VB_COLOURS = [
+  ['Who', '--vc0', '#ffd65c'],
+  ['Verb', '--vc1', '#ffffff'],
+  ['Rest', '--vc2', '#ffc9dd'],
+  ['Background', '--vbg', '#1d1e24']
+];
+const VB_KEY = 'sprakvind-verbs';
+const vbStore = () => {
+  try {
+    return JSON.parse(localStorage.getItem(VB_KEY) || '{}') || {};
+  } catch (e) {
+    return {};
+  }
+};
+const vbPut = x => {
+  try {
+    localStorage.setItem(VB_KEY, JSON.stringify(Object.assign(vbStore(), x)));
+  } catch (e) {}
+};
+const vbCol = i => {
+  const c = (vbStore().col || [])[i];
+  return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
+};
+const vbSide = () => (vbStore().side === 'right' ? 'right' : 'left');
+function vbDress() {
+  VB_COLOURS.forEach(([, p], i) => {
+    const c = vbCol(i);
+    stageEl.style.setProperty(p, c);
+    stageEl.style.setProperty(p + 't', thInk(c)[0]); // dark words on a light colour (games/three.js)
+    const x = stageEl.querySelector(`[data-vbcol="${i}"]`);
+    if (x && x.value !== c) x.value = c;
+  });
+  const box = stageEl.querySelector('.vb');
+  if (box) box.dataset.side = vbSide();
+  stageEl
+    .querySelectorAll('[data-vbside]')
+    .forEach(b => b.setAttribute('aria-pressed', b.dataset.vbside === vbSide()));
+}
+const vbAdjust = () =>
+  `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
+  `<div role="group" aria-label="Safe place"><span>Safe place</span>${[
+    ['left', 'Left'],
+    ['right', 'Right']
+  ]
+    .map(
+      ([v, n]) => `<button type="button" data-vbside="${v}" aria-pressed="${v === vbSide()}">${n}</button>`
+    )
+    .join('')}</div></div></details>`;
+document.addEventListener('input', e => {
+  const x = e.target;
+  if (!x.dataset || x.dataset.vbcol == null) return;
+  const col = VB_COLOURS.map((_, i) => vbCol(i));
+  col[x.dataset.vbcol] = x.value;
+  vbPut({ col });
+  vbDress();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-vbside], [data-vbreset]');
+  if (!b) return;
+  vbPut(b.dataset.vbside ? { side: b.dataset.vbside } : { col: [] });
+  vbDress();
+});
+document.addEventListener(
+  'toggle',
+  e => e.target.classList && e.target.classList.contains('vbadj') && vbPut({ fold: e.target.open ? 1 : 0 }),
+  true
+);
+
 // ---------- the start screen ----------
+// the game's V: two legs that meet, in the colours of who and the rest
+const VB_V =
+  '<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M52 14 32 53" stroke="#a8506f"/><path d="M12 14 32 53" stroke="#b08a24"/><path d="M52 11 32 50" stroke="#ff94b8"/><path d="M12 11 32 50" stroke="#ffd65c"/></g><path d="M11 10 16 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
 SUI.vrb = cfg => {
   if (!vbD())
     return {
@@ -82,13 +157,14 @@ SUI.vrb = cfg => {
        `<button type="button" data-v="${i + 1}" aria-pressed="${String(i + 1) === cfg.t}"><b${vbLa()}>${esc(v.name)}</b><span class="vbwhen">${v.when}</span><strong>${esc(v.en)} <i${vbLa()}>${esc(v.of)}</i></strong><span>${esc(v.what)}</span></button>`
    )
    .join('')}</div></div>
- <div class="gofoot vbgo"><span class="gico" aria-hidden="true"><span class="vbstrip"><i class="vbp k0"></i><i class="vbp k1"></i><i class="vbp k2"></i></span></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
+ <div class="gofoot vbgo"><span class="gico" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46">${VB_V}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       const box = stageEl.querySelector('.vbset'),
         v = vbVerb(c.t),
         x = ex[Number(c.t) - 1];
       if (!box || !$('#vbdemo')) return;
       box.dataset.v = c.t;
+      vbDress();
       $('#vbden').textContent = x.en;
       $('#vbdemo').innerHTML = vbStrip(x.w);
       $('#dsum').innerHTML = `<i${vbLa()}>${esc(v.name)}</i>, ${v.forms.length} sentences, about 2 minutes`;
@@ -137,9 +213,11 @@ function vrbGo(cfg) {
   look('vrb');
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
-    `<div class="vb" data-v="${cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><h4 id="vbsh">Safe place <span id="vbn"></span></h4><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
-    `<section class="vbplay"><p class="vbq" id="vbq" aria-live="polite"></p><div class="vbtray" id="vbtray" aria-label="Your sentence">${[0, 1, 2].map(k => `<span class="vbsock k${k}"></span>`).join('')}</div>` +
-    `<div class="vbmsg" id="vbmsg" aria-live="polite"></div><div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${VB_COLS[k]}">${c.map((x, i) => `<button type="button" class="vbp k${k}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${esc(x.w)}</b></button>`).join('')}</div>`).join('')}</div></section></div>`;
+    `<div class="vb" data-v="${cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><p${vbLa()}>${esc(v.name)}</p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
+    `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
+    `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${VB_COLS.map((n, k) => `<span class="vbsock k${k}" data-n="${n}"></span>`).join('')}</div></div>` +
+    `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${VB_COLS[k]}">${c.map((x, i) => `<button type="button" class="vbp k${k}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${esc(x.w)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}</div>`;
+  vbDress();
   stageEl.querySelector('.vbplay').onclick = e => vbClick(s, e);
   stageEl.querySelector('.vbsafe').onclick = e => {
     const b = e.target.closest('[data-say]');
@@ -159,7 +237,8 @@ function vbAsk(s) {
   });
   $('#vbq').textContent = r.en;
   $('#vbn').textContent = `${s.i} of ${s.n}`;
-  $('#vbmsg').innerHTML = s.ans ? '' : '<span>Click one word in each column.</span>';
+  $('#vbmsg').innerHTML = '';
+  stageEl.querySelectorAll('.vbturn').forEach(b => (b.disabled = s.deck.length < 2));
   vbTray(s);
 }
 function vbTray(s) {
@@ -176,6 +255,8 @@ function vbTray(s) {
 function vbClick(s, e) {
   if (!vbLive(s) || s.busy) return;
   if (s.wait) return vbOn(s);
+  const turn = e.target.closest('[data-turn]');
+  if (turn) return vbTurn(s, Number(turn.dataset.turn));
   const back = e.target.closest('[data-back]'),
     b = e.target.closest('.vbcols [data-c]');
   if (!back && !b) return;
@@ -193,7 +274,26 @@ function vbClick(s, e) {
     vbBtn(k, i).setAttribute('aria-pressed', 'true');
   }
   vbTray(s);
-  if (!s.pick.includes(-1)) vbCheck(s);
+  if (!s.pick.includes(-1)) return vbCheck(s); // the whole sentence is read then
+  if (s.pick[k] >= 0 && autoSay !== 'none') say(s.cols[k][i].w);
+}
+// another sentence: the one before (-1) or the next one; the words picked so far go back
+function vbTurn(s, d) {
+  if (s.deck.length < 2) return;
+  if (d > 0) s.deck.push(s.deck.shift());
+  else s.deck.unshift(s.deck.pop());
+  vbAsk(s);
+}
+// the keys ← →; after a miss → goes on
+function vbArrow(k) {
+  const s = vb;
+  if (!s || !vbLive(s) || s.busy) return false;
+  if (s.wait) {
+    if (k === 'ArrowRight') vbOn(s);
+    return true;
+  }
+  vbTurn(s, k === 'ArrowRight' ? 1 : -1);
+  return true;
 }
 // the verb's card moves a box (see the top of this file); returns whether record() has already made the sound
 function vbRecord(s, form, ok) {
@@ -242,7 +342,7 @@ function vbMiss(s, r, good) {
     vbBtn(k, i).classList.add('yes');
   });
   $('#vbmsg').innerHTML =
-    `<span>It’s <b${vbLa()}>${esc(r.w.join(' '))}</b></span><button type="button" class="pri" id="vbon">Go on</button>`;
+    `<button type="button" class="pri" id="vbon" aria-label="It’s ${esc(r.w.join(' '))}. Go on">Go on</button>`;
   vbSay(s);
   s.deck.push(s.deck.shift());
   s.wait = true;
@@ -322,6 +422,7 @@ function vbEnd(s) {
     `<div class="vb vbdone" data-v="${s.cfg.t}"><div class="vbfin"><h3><span${vbLa()}>${esc(s.v.name)}</span>, the whole verb</h3><p>${all ? 'Every sentence right first time!' : `<b>${s.right} of ${s.n}</b> right first time`}</p></div>` +
     `<ol class="vball">${s.rows.map(r => `<li class="in">${vbRow(r)}<span>${esc(r.en)}</span></li>`).join('')}</ol></div>` +
     `<div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
+  vbDress();
   window.scrollTo({ top: 0, behavior: 'instant' });
   bindEnd(s);
 }
@@ -333,14 +434,15 @@ game('vrb', {
   show: () => VB_LANGS.includes(sgBase()) && !PHONE.matches,
   name: 'Verbs',
   short: 'Verbs',
-  art: '<rect width="64" height="64" fill="#1d1e24"/><path d="M7 22h12a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z" fill="#ffd65c"/><path d="M26 22h11a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H26a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#fff"/><path d="M44 22h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H44a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#ffc9dd"/>',
-  icon: '<path d="M3 7.500h7v3a2 2 0 1 1 0 3v3H3zM14 7.500h7v9h-7"/>',
+  art: '<rect width="64" height="64" fill="#1d1e24"/>' + VB_V,
+  icon: '<path d="M4 4.500 12 20 20 4.500" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>',
   tip: 'One verb, everyone who can use it',
   look: 'vrb',
   go: 'vrbGo',
   sizes: [[9], 9],
   topic: t => (['1', '2', '3', '4'].includes(t) ? t : '1'),
   keys: [
+    ['← →', 'the sentence before, the next one'],
     ['↵', 'go on after a miss'],
     ['Q', 'hear the last sentence']
   ],

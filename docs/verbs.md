@@ -12,6 +12,9 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   start, so *está* is there once for each person that shares it. Click one in each column, in any order; the third one checks.
 - Right: the words leave the columns, and the sentence goes to its person's fixed spot in the safe place. At the end the whole verb
   stands there. Wrong: the right words are shown, they stay, and the question goes to the back. No holding cell, no refill.
+- The arrows ‹ › (keys ← →) go to another sentence. A selected word is read aloud, and the whole sentence after the third one.
+- "Adjust display" (a fold under the game): the colours of who, verb, rest and the background, and the safe place on the left or
+  the right, to try both. Kept on the device. The safe place's rows stand level with the rows of the who column.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
   finished when it isn't.
 - Word progress: only the verb, only forms with a card in the DNA packs. Up one box for right on the first try while 4 or more
