@@ -1,6 +1,6 @@
 # Verbs
 
-One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish, German and Swedish). Stefanie's
+One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish, German, Swedish and Japanese). Stefanie's
 design, 17 Dec 2026. Code: `js/games/verbs.js`, `css/37-verbs.css`. Switch it on: Settings → Test mode, then Games in the header.
 
 Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes that are hard to keep apart one by one.
@@ -32,7 +32,9 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - `given` (Swedish): the verb is the same for every person, so it already stands in the middle and only who and the last word are
   picked. One adjective comes twice a round, for one person and for several (*trött, trötta*). No word progress (her call).
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
-- A person's `s` is its shape in Fun; the ones who share the verb's form share the shape (él, ella, usted).
+- A person's `s` is its shape in Fun: every person its own, and the same one for the same person in every language (*yo, ich, jag,
+  わたしは* = wave). Under "Adjust display" the shapes can be moved around (to find the setup she likes; kept on the device).
+- `verbLast` (Japanese): the given verb stands last. `(わたしは)` in brackets = people leave it out; the sentence is read without it.
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).
 - `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item names another English

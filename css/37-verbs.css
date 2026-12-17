@@ -46,14 +46,14 @@
 #stage .vbp.k1 {
   z-index: 1;
 }
-#stage .vbp.k2 {
+#stage .vbp.re {
   --pc: var(--vc2, #3e51e5);
   --pt: var(--vc2t, #17181d);
 }
 /* the body: bigger than the piece on the sides that join, and cut to its shape by --cp (vbClip in games/verbs.js; --hi and --lo are
    VB_HI and VB_LO there). All shapes have the same number of points, so one flows into another */
 .vbp {
-  --hi: 0.36;
+  --hi: 0.4;
   --lo: 0.26;
 }
 .vbp::before {
@@ -377,8 +377,13 @@
 #stage .vbtray.joined .vbp,
 #stage .vb li .vbp:not(.k2),
 #stage .vbdemo .vbp:not(.k2) {
-  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) drop-shadow(0 -3px 0 var(--gc))
-    drop-shadow(0 3px 0 var(--gc)) drop-shadow(1px 0 0 var(--gc));
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) url(#gap-vd);
+}
+#stage .vball li .vbp:not(.k2) {
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000)) url(#gap-vf);
+}
+.vbgap {
+  position: absolute;
 }
 /* an empty spot: who it is waiting for */
 .vbhole {
@@ -410,6 +415,13 @@
   width: 100%;
   grid-template-columns: 2.7fr 3.1fr 4.2fr;
   gap: 4px;
+}
+/* Japanese: the verb comes last */
+.vb.last li .vbstrip {
+  grid-template-columns: 3.6fr 3.6fr 2.8fr;
+}
+.vb.last :is(.vbtray, .vbcols) {
+  grid-template-columns: 1.35fr 1.35fr 1fr;
 }
 #stage .vb li .vbp {
   padding-right: 6px;
@@ -630,6 +642,35 @@
 #stage .vbadj button[aria-pressed='true'] {
   background: var(--vt);
   color: var(--vf);
+}
+
+/* Fun: who has which shape */
+.vbed p {
+  margin: 4px 0 10px;
+}
+.vbed > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-bottom: 14px;
+}
+#stage .vbed button:not([data-vbreset]) {
+  --ph: 38px;
+  min-height: 0;
+  padding: 6px 18px 8px 6px;
+  border-radius: 12px;
+  background: none;
+}
+#stage .vbed button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--vf), var(--vt) 30%);
+}
+#stage .vbed .vbp {
+  --ph: 38px;
+}
+#stage .vbed [data-vbform] .vbp {
+  --pc: var(--vc2, #3e51e5);
+  --pt: var(--vc2t, #fff);
 }
 
 /* ---------- the end ---------- */

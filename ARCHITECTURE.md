@@ -103,7 +103,7 @@ js/
     three.js            Three in a row ("thr", Test mode, docs/three.md): match 3 with the small words, 8 x 7 blocks. Content in
                         languages/<code>/three.json, fetched when its screen opens; the symbols come from signs-art.js.
     verbs.js            Verbs ("vrb", Test mode, docs/verbs.md): one verb, a sentence for every person, put together from three
-                        columns. Content in languages/<code>/verbs.json (es, de, sv), fetched when its screen opens.
+                        columns. Content in languages/<code>/verbs.json (es, de, sv, ja), fetched when its screen opens.
     hunt.js             Word Hunt (Test mode, docs/three.md): find the word that fits the meaning, on Three in a row's board and
                         start screen. Survival, Tempo, Casual.
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
