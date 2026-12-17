@@ -304,7 +304,14 @@ function thAspects() {
     .map(([k, n]) => ({ k, n, w: by.get(k) || [] }))
     .filter(x => x.w.length >= 3);
 }
-const thPool = () => thAspects().flatMap(x => x.w);
+// Nothing picked: the DNA groups come first, the other packs only fill up what is left (her rule, 17 Dec 2026)
+const thIsDna = x => x.k.includes(':');
+const thFirst = gs => (thChosen() ? gs : gs.sort((a, b) => thIsDna(b) - thIsDna(a)));
+const thPool = () => {
+  const gs = thAspects(),
+    dna = gs.filter(thIsDna).flatMap(x => x.w);
+  return !thChosen() && dna.length >= TH_MOST ? dna : gs.flatMap(x => x.w);
+};
 // the groups of a game: {n: name, i: the number of its colour, c: that colour, w: its words}
 const thGroup = (i, d) => Object.assign({ i, c: thCol(i) }, d);
 function thGroups(cfg) {
@@ -315,7 +322,7 @@ function thGroups(cfg) {
       ws = frShuffle(sym && signs.length >= cfg.g ? signs : all);
     return ws.slice(0, cfg.g).map((w, i) => thGroup(i, { n: w.w, w: [w], pair: true }));
   }
-  const gs = frShuffle(thAspects());
+  const gs = thFirst(frShuffle(thAspects()));
   // symbols only: the groups that have symbols come first
   if (sym) gs.sort((a, b) => b.w.some(w => w.s) - a.w.some(w => w.s));
   // a new pack is always in; with the board full, one of the others stays out
@@ -631,7 +638,8 @@ SUI.thr = cfg => {
             ? 'A word comes up. Find what it means on the board.'
             : 'A meaning comes up. Find the word on the board.';
       // which tile groups you get, and how many
-      const rest = all > g;
+      const rest = all > g,
+        dna = thAspects().filter(thIsDna).length;
       $('#thgn').textContent = !ready ? 'Tile groups' : pair ? `${g} word pairs` : pl(g, 'tile group');
       $('#thfrom').textContent =
         !ready || few
@@ -642,9 +650,13 @@ SUI.thr = cfg => {
               : 'You play with all of these. Click one to take it out.'
             : pair
               ? `Picked at random from ${all} words when you start.`
-              : surv && c.hx === 'on'
-                ? `Picked at random from ${all} when you start. The others join along the way.`
-                : `Picked at random from ${all} when you start.`;
+              : !on
+                ? dna >= g
+                  ? `Picked at random from your ${dna} DNA groups when you start.`
+                  : `Your ${pl(dna, 'DNA group')} and ${pl(g - dna, 'random pack')}.`
+                : surv && c.hx === 'on'
+                  ? `Picked at random from ${all} when you start. The others join along the way.`
+                  : `Picked at random from ${all} when you start.`;
       // a pill per group in its Library colour; a click takes it out of the pick
       $('#thnames').innerHTML =
         pair || !(on || all <= 12)

@@ -2193,6 +2193,12 @@ window.SV_STRINGS = {
   'You play with all of these. Click one to take it out.':
     'Du spelar med alla de här. Klicka på en för att ta bort den.',
   'A word matches its own translation.': 'Ett ord passar ihop med sin översättning.',
+  'Picked at random from your # DNA groups when you start.':
+    'Slumpas fram ur dina # DNA-grupper när du börjar.',
+  'Your * and # random pack.': 'Dina * och # paket som slumpas fram.',
+  'Your * and # random packs.': 'Dina * och # paket som slumpas fram.',
+  '# DNA groups': '# DNA-grupper',
+  '# DNA group': '# DNA-grupp',
   'Picked at random from # when you start.': 'Slumpas fram ur # när du börjar.',
   'Picked at random from # words when you start.': 'Slumpas fram ur # ord när du börjar.',
   'Picked at random from # when you start. The others join along the way.':

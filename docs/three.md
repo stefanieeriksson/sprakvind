@@ -13,8 +13,8 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 - Four cards, in this order: Tempo, Casual (picked the first time), Survival, Match 3. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
   (Word or Meaning); both are greyed out for Match 3. More choices is a fold.
-- **Tile groups are not chosen, only shown**: everything picked in the Library, everything that is open when nothing is picked, and
-  a random 8 when there are more, on every board. A group inside a DNA pack is a tile group, and so is every other word pack as a whole.
+- **Tile groups are not chosen, only shown**: everything picked in the Library, and a random 8 when that is more, on every board. Nothing
+  picked: a random 8 of the open DNA groups; other packs only fill up when there are fewer than 8 (her rule, 17 Dec 2026). A group inside a DNA pack is a tile group, and so is every other word pack as a whole.
   Words with the same meaning are both right, whichever pack they are in.
 - With few groups: Survival needs 3 and Match 3 needs 4 (below that the blocks match by themselves); Tempo and Casual take any
   number. A line recommends more where that is better. It is fine when a game can go on for ever (her words).

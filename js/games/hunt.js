@@ -101,7 +101,7 @@ function huGroups(n, need) {
     sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0),
     must = thNew(), // a new pack ("Play it now") is always in
     deal = () => {
-      const a = frShuffle(gs);
+      const a = thFirst(frShuffle(gs));
       return a.filter(x => must.includes(x.k)).concat(a.filter(x => !must.includes(x.k)));
     };
   let all = deal();
