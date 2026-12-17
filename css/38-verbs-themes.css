@@ -378,8 +378,45 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgb(127 224 255 / 0.42), transparent);
 }
-/* the second planet: the chosen place is lit from above */
-[data-pg='alien2'] .vbspots [aria-pressed='true']::before {
+.stage[data-vbth='lab3'] {
+  --vfont: 'Righteous', 'Lilita One', sans-serif;
+  --vline: #a9c8ff;
+  --vd: #0f1440;
+}
+/* the third lab: glass labels; the chosen one is full of light */
+#stage.stage[data-vbth='lab3'] .vbworld .vbttl {
+  color: #fff;
+  font-size: 5.4cqw;
+}
+#stage.stage[data-vbth='lab3'] .vbtitle {
+  width: 34%;
+}
+[data-vbth='lab3'] .vbtag {
+  padding: 0.6cqw 1.6cqw 0.7cqw;
+  border: 2px solid #a9c8ff;
+  border-radius: 2cqw;
+  background: #26307a;
+  color: #fff;
+}
+[data-vbth='lab3'] .vbtag b {
+  font-size: 2.2cqw;
+}
+[data-vbth='lab3'] .vbspots [aria-pressed='true'] .vbtag {
+  border-color: #fff;
+  background: #ffb53d;
+  box-shadow: 0 0 2.4cqw rgb(255 181 61 / 0.8);
+  color: #1d1430;
+  transform: scale(1.1);
+}
+#stage.stage[data-vbth='lab3'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 -8% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent);
+}
+/* the planet: the chosen place is lit from above */
+[data-pg='alien'] .vbspots [aria-pressed='true']::before {
   top: auto;
   bottom: 16%;
   width: 22cqw;
@@ -640,6 +677,25 @@
 @keyframes va-needle {
   to {
     transform: rotate(13deg);
+  }
+}
+.va-wave {
+  animation: va-wave 4.5s linear infinite;
+}
+.va-wave2 {
+  animation: va-wave 7s linear infinite reverse;
+}
+.va-flow {
+  animation: va-flow 2.8s linear infinite;
+}
+@keyframes va-wave {
+  to {
+    translate: 80px 0;
+  }
+}
+@keyframes va-flow {
+  to {
+    stroke-dashoffset: -108;
   }
 }
 .va-beat {

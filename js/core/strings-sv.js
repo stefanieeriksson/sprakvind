@@ -2178,13 +2178,10 @@ window.SV_STRINGS = {
   // Word Hunt, with Match 3 in it (17 Dec 2026)
   'Four ways to play with the small words': 'Fyra sätt att spela med de små orden',
   'Time travel': 'Tidsresa',
-  Fantasy: 'Fantasy',
   'Haunted house': 'Spökhus',
   Alien: 'Utomjording',
   Lab: 'Labb',
-  'A quest for words. Dragons included.': 'En jakt på ord. Drakar ingår.',
   'Some words are very hard to kill.': 'Vissa ord är svåra att ta död på.',
-  'Learn their words. Blend in.': 'Lär dig deras ord. Smält in.',
   'Mix words. See what happens.': 'Blanda ord. Se vad som händer.',
   'Match 3': 'Tre i rad',
   'Three lives': 'Tre liv',
@@ -2193,7 +2190,8 @@ window.SV_STRINGS = {
   'Line up three': 'Lägg tre på rad',
   'Swap two blocks to line up three of the same group.':
     'Byt plats på två brickor och få tre ur samma grupp på rad.',
-  'You play with all of these.': 'Du spelar med alla de här.',
+  'You play with all of these. Click one to take it out.':
+    'Du spelar med alla de här. Klicka på en för att ta bort den.',
   'A word matches its own translation.': 'Ett ord passar ihop med sin översättning.',
   'Picked at random from # when you start.': 'Slumpas fram ur # när du börjar.',
   'Picked at random from # words when you start.': 'Slumpas fram ur # ord när du börjar.',
@@ -2208,8 +2206,12 @@ window.SV_STRINGS = {
     'Vi rekommenderar minst # brickgrupper. Med färre kommer samma ord tillbaka ofta.',
   'On a small board, fewer tile groups give more matches, and more lives.':
     'På ett litet bräde ger färre brickgrupper fler träffar, och fler liv.',
-  'Alien v2': 'Utomjording v2',
+  'Alien A': 'Utomjording A',
+  'Alien B': 'Utomjording B',
+  'Lab v1': 'Labb v1',
   'Lab v2': 'Labb v2',
+  'Lab v3': 'Labb v3',
+  'Something is always brewing.': 'Något bubblar alltid.',
   'You crashed. Learn the language before dark.': 'Du har kraschat. Lär dig språket innan det blir mörkt.',
   'Do not touch anything that hums.': 'Rör inget som surrar.',
   Theme: 'Tema',

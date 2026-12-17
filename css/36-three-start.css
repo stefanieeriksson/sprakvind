@@ -1,4 +1,4 @@
-/* css/36-three-start.css: the start page of Word Hunt (games/three.js), in seven looks (#hp[data-pg], the switch at its top):
+/* css/36-three-start.css: the start page of Word Hunt (games/three.js), in six looks (#hp[data-pg], the switch at its top):
    Blocks is made of the game's own blocks; the others are a picture with the four ways to play in it (.hpthemed). */
 
 .hp {
@@ -221,13 +221,38 @@
   padding: 0;
   list-style: none;
 }
-.hpgroups li {
-  padding: 3px 12px 4px;
+/* in the Library's colours: need, emerging, getting there, solid */
+#stage .hpgroups li button {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 11px 4px 14px;
+  border: 0;
   border-radius: 999px;
-  background: var(--quiet, #2d2f38);
-  color: #fff;
+  background: #d5cdc4;
+  color: #26211c;
   font-size: 14px;
   font-weight: 700;
+}
+#stage .hpgroups li .shaky {
+  background: var(--s-shaky);
+  color: #2b1300;
+}
+#stage .hpgroups li .getting {
+  background: var(--s-get);
+  color: #1f2606;
+}
+#stage .hpgroups li .solid {
+  background: var(--s-solid);
+  color: #fff;
+}
+.hpgroups li i {
+  font-size: 17px;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0.7;
 }
 .hprow .thpills button {
   min-height: 46px;
@@ -326,6 +351,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  #stage .hpgroups li button:hover i {
+    opacity: 1;
+  }
   #stage .hpbig button:hover {
     transform: translateY(-4px);
   }

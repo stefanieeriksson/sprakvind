@@ -1,7 +1,6 @@
 // games/hunt-art.js: Word Hunt's start pages with a picture (games/three.js): the four ways to play are places in it.
 //
-// Fantasy, Haunted house and the first Alien are the Verbs themes' pictures (VB_THEMES in games/verbs-art.js); both labs and the
-// second Alien are drawn here, with the same helpers. HP_WORLDS: {page: {line, world(): the picture, 1200 x 620, spots(): where the
+// Haunted house is the Verbs theme's picture (VB_THEMES in games/verbs-art.js); the three labs and Alien are drawn here, with the same helpers. HP_WORLDS: {page: {line, world(): the picture, 1200 x 620, spots(): where the
 // four are in it, [x, y, w, h], in the order of HU_MODES}}. HP_ROOMS: the picture behind a game, per theme.
 
 const hpBubbles = (n, seed, w, h, col) =>
@@ -77,6 +76,9 @@ const hpErl = (x, lit) =>
   `<g transform="translate(${x} 0)">${lit ? '<circle cy="-34" r="72" fill="url(#hc-mag)" class="va-gl"/>' : ''}<path d="M-9-92v34L-36-6q-2 6 5 6h62q7 0 5-6L9-58v-34z" fill="#9fb6d8" opacity=".22"/><path d="M-21-36-36-6q-2 6 5 6h62q7 0 5-6L21-36z" fill="${lit ? '#f04fb0' : '#3a3560'}"/>${lit ? '<path d="M-17-34h34l4 8h-42z" fill="#ffb5e2"/>' : ''}<path d="M-13-94h26v5h-26z" fill="#c8d8ee"/><path d="M-9-92v34L-36-6q-2 6 5 6h62q7 0 5-6L9-58v-34" fill="none" stroke="#c8d8ee" stroke-width="2.500" opacity=".8"/><path d="M-5-84v28L-24-18" stroke="#fff" stroke-width="3" opacity=".55" fill="none" stroke-linecap="round"/></g>`;
 const hpGauge = (x, y, r, a) =>
   `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#171a28"/><circle r="${r}" fill="none" stroke="url(#hc-brass)" stroke-width="${r * 0.18}"/><circle r="${r * 0.8}" fill="#e9dfc2"/><path d="M${(r * 0.62 * Math.cos(-0.5)).toFixed(1)} ${(r * 0.62 * Math.sin(-0.5)).toFixed(1)}A${r * 0.62} ${r * 0.62} 0 0 1 ${(r * 0.62 * Math.cos(0.75)).toFixed(1)} ${(r * 0.62 * Math.sin(0.75)).toFixed(1)}" fill="none" stroke="#c0282c" stroke-width="${r * 0.16}"/>${Array.from({ length: 10 }, (_, i) => `<path d="M0 ${-r * 0.74}v${r * 0.16}" stroke="#2a2420" stroke-width="${r * 0.045}" transform="rotate(${-130 + i * 29})"/>`).join('')}<g transform="rotate(${a})"><path class="va-needle" d="M${-r * 0.05} ${r * 0.18}L0 ${-r * 0.66}L${r * 0.05} ${r * 0.18}z" fill="#1a1614"/></g><circle r="${r * 0.1}" fill="#1a1614"/><path d="M${-r * 0.5} ${-r * 0.42}A${r * 0.66} ${r * 0.66} 0 0 1 ${r * 0.2} ${-r * 0.62}" stroke="#fff" stroke-width="${r * 0.08}" fill="none" opacity=".6" stroke-linecap="round"/></g>`;
+// the thing in the tank (in two labs): its colours, and how far up
+const hpSquid = (c, eye, line, dy) =>
+  `<g transform="translate(0 ${dy})"><g class="va-bob"><g stroke="${c}" fill="none" stroke-linecap="round"><path d="M-14 348q-26 24-20 52t-12 38M-6 350q-12 30-2 56t-10 42M4 350q4 34-4 58t10 40M12 348q20 22 12 50t16 36" stroke-width="8"/><path d="M-18 344q-30 8-28 40M17 344q28 10 24 42" stroke-width="5"/></g><path d="M0 252q12 16 18 40 18 8 22 26-14-2-20 2 2 18-4 30-16 10-32 0-6-12-4-30-6-4-20-2 4-18 22-26 6-24 18-40z" fill="${c}"/><ellipse cx="-7" cy="338" rx="5" ry="3.500" fill="${eye}" transform="rotate(20 -7 338)"/><ellipse cx="8" cy="338" rx="5" ry="3.500" fill="${eye}" transform="rotate(-20 8 338)"/><path d="M-6 276q6-8 12 0M-9 290q9-9 18 0M-10 304q10-9 20 0" stroke="${line}" stroke-width="2.500" fill="none"/></g></g>`;
 // a cellar at night, with a storm outside
 const hpCellar = () =>
   `<defs>${hpGlow('hc-blue', '#6aa8ff', 0.55)}${hpGlow('hc-mag', '#ff4fb8', 0.75)}${hpGlow('hc-acid', '#c8f04a', 0.6)}${hpGlow('hc-cya', '#4fd8ff', 0.8)}${hpGrad('hc-iron', '#20243a', '#5a6284', '#171a2a')}${hpGrad('hc-cop', '#5a2c14', '#d98a4c', '#4a2210')}${hpGrad('hc-brass', '#7a5420', '#f0cf7c', '#6a4418')}${hpGrad('hc-tor', '#e4eefc', '#8494b8', '#262c44', 1)}${hpGrad('hc-sky', '#1c2450', '#4a5a9c', '#8a94c8', 1)}${hpGrad('hc-tank', '#5a7a1c', '#d9f46a', '#4a6a18')}<radialGradient id="hc-wal" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#39406a"/><stop offset=".55" stop-color="#1c2040"/><stop offset="1" stop-color="#090a18"/></radialGradient><radialGradient id="hc-vig" cx="50%" cy="45%" r="72%"><stop offset=".55" stop-color="#05060f" stop-opacity="0"/><stop offset="1" stop-color="#05060f" stop-opacity=".85"/></radialGradient></defs><path fill="url(#hc-wal)" d="M0 0h1200v620H0z"/>` +
@@ -98,7 +100,7 @@ const hpCellar = () =>
   // 2 something drips, slowly
   `<g transform="translate(338 0)"><circle cy="392" r="110" fill="url(#hc-cya)" class="va-gl"/><path d="M-62 494h84v-9h-84zM-52 490V270" stroke="#59638a" stroke-width="7" fill="#59638a"/><path d="M-52 438h46" stroke="#59638a" stroke-width="6"/><path d="M-15 318v32q-38 12-38 48 0 40 46 40t46-40q0-36-38-48v-24q0-22 22-12l32 28" fill="#9fc6e8" fill-opacity=".2" stroke="#cfe6fb" stroke-width="3"/><path d="M-51 392q22-8 44 0t45-1q1 4 1 7 0 38-46 38t-46-38q0-3 2-6z" fill="#39c8f2"/><path d="M-51 392q22-8 44 0t45-1" stroke="#d4f6ff" stroke-width="4" fill="none"/><path d="M-38 380q4-12 16-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M34 350 78 388" stroke="#cfe6fb" stroke-width="9" opacity=".45" stroke-linecap="round"/><circle cx="80" cy="402" r="4.500" fill="#7fe6ff" class="va-drop"/><path d="M56 444h46v44q0 6-6 6H62q-6 0-6-6z" fill="#9fc6e8" fill-opacity=".2" stroke="#cfe6fb" stroke-width="3"/><path d="M58 468h42v19q0 5-5 5H63q-5 0-5-5z" fill="#39c8f2"/><path d="M-14 494v-14h16v14z" fill="#2a3050"/><g transform="translate(-6 480)"><path d="M0 0q9-14 0-30-9 16 0 30z" fill="#5a9cff" class="va-fl"/></g></g>` +
   // 3 the thing in the tank
-  `<g transform="translate(868 0)"><ellipse cy="360" rx="150" ry="180" fill="url(#hc-acid)" class="va-gl"/><path d="M-58 236H58v226H-58z" fill="url(#hc-tank)"/><path d="M-58 236H58v226H-58z" fill="#16200a" opacity=".28"/><g class="va-bob"><g stroke="#10180a" fill="none" stroke-linecap="round"><path d="M-14 348q-26 24-20 52t-12 38M-6 350q-12 30-2 56t-10 42M4 350q4 34-4 58t10 40M12 348q20 22 12 50t16 36" stroke-width="8"/><path d="M-18 344q-30 8-28 40M17 344q28 10 24 42" stroke-width="5"/></g><path d="M0 252q12 16 18 40 18 8 22 26-14-2-20 2 2 18-4 30-16 10-32 0-6-12-4-30-6-4-20-2 4-18 22-26 6-24 18-40z" fill="#10180a"/><ellipse cx="-7" cy="338" rx="5" ry="3.500" fill="#e6ff8a" transform="rotate(20 -7 338)"/><ellipse cx="8" cy="338" rx="5" ry="3.500" fill="#e6ff8a" transform="rotate(-20 8 338)"/><path d="M-6 276q6-8 12 0M-9 290q9-9 18 0M-10 304q10-9 20 0" stroke="#3a4a16" stroke-width="2.500" fill="none"/></g><g transform="translate(0 452)">${hpBubbles(9, 47, 96, 150, 'rgba(240,255,180,.55)')}</g><path d="M-44 244v210" stroke="#fff" stroke-width="7" opacity=".35" stroke-linecap="round"/><path d="M46 250v200" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/><path d="M-70 218H70v24H-70zM-74 460H74v34H-74z" fill="url(#hc-iron)"/><path d="M-44 206h88v14h-88z" fill="#2a3050"/><path d="M0 206v-34q0-20-22-20h-50" stroke="#3a4166" stroke-width="10" fill="none"/><circle cx="-50" cy="477" r="5" fill="#ff4a3c" class="va-tw"/><circle cx="-32" cy="477" r="5" fill="#c8f04a"/></g>` +
+  `<g transform="translate(868 0)"><ellipse cy="360" rx="150" ry="180" fill="url(#hc-acid)" class="va-gl"/><path d="M-58 236H58v226H-58z" fill="url(#hc-tank)"/><path d="M-58 236H58v226H-58z" fill="#16200a" opacity=".28"/>${hpSquid('#10180a', '#e6ff8a', '#3a4a16', 0)}<g transform="translate(0 452)">${hpBubbles(9, 47, 96, 150, 'rgba(240,255,180,.55)')}</g><path d="M-44 244v210" stroke="#fff" stroke-width="7" opacity=".35" stroke-linecap="round"/><path d="M46 250v200" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/><path d="M-70 218H70v24H-70zM-74 460H74v34H-74z" fill="url(#hc-iron)"/><path d="M-44 206h88v14h-88z" fill="#2a3050"/><path d="M0 206v-34q0-20-22-20h-50" stroke="#3a4166" stroke-width="10" fill="none"/><circle cx="-50" cy="477" r="5" fill="#ff4a3c" class="va-tw"/><circle cx="-32" cy="477" r="5" fill="#c8f04a"/></g>` +
   // 4 three of the same
   `<g transform="translate(1062 0)"><path d="M-118 486h236v9h-236z" fill="#59638a"/><path d="M-92 380q-10-60 40-74M0 380v-82M92 380q10-60-40-74" stroke="#20243a" stroke-width="5" fill="none"/><g transform="translate(0 486)">${hpErl(-78, 1)}${hpErl(0, 1)}${hpErl(78, 1)}</g></g>` +
   `<path fill="url(#hc-vig)" d="M0 0h1200v500H0z"/>`;
@@ -136,6 +138,90 @@ const hpWorld = () =>
   `<ellipse cx="1004" cy="512" rx="170" ry="16" fill="#080518" opacity=".6"/>${hpLith(916, 168, 30)}${hpLith(1004, 206, 34)}${hpLith(1092, 176, 30)}` +
   `<path d="M0 566q160-26 330-8t330-4 300 6 240-12v72H0z" fill="#080518"/><g stroke="#2a1a4c" stroke-width="4" fill="none" stroke-linecap="round">${vaMany(30, 17, r => `<path d="M${(r() * 1200).toFixed(0)} ${(576 + r() * 26).toFixed(0)}q${(r() * 10 - 5).toFixed(0)}-16 ${(r() * 16 - 8).toFixed(0)}-24"/>`)}</g>`;
 
+// ---------- the third lab: a glass lab at night, dark but friendly; everything flows (her wish, 17 Dec 2026) ----------
+const HL_COL = {
+  amber: ['#ffb53d', '#ffe0a0'],
+  pink: ['#ff5fa8', '#ffc0dc'],
+  violet: ['#9a6bff', '#d6c2ff'],
+  blue: ['#3f8cff', '#b4d6ff'],
+  cyan: ['#37d3f2', '#c2f6ff'],
+  lime: ['#b5ea4c', '#ecffb8'],
+  coral: ['#ff7a5c', '#ffd0c0']
+};
+// the vessels, standing on 0,0
+const HL_KIND = {
+  round: 'M-12-150v46q-56 14-56 58 0 46 68 46t68-46q0-44-56-58v-46',
+  cone: 'M-10-112v40L-44-9q-4 9 6 9h76q10 0 6-9L10-72v-40',
+  tall: 'M-17-128v116q0 12 12 12h10q12 0 12-12v-116',
+  bulb: 'M-8-88v26q-26 8-26 34 0 28 34 28t34-28q0-26-26-34v-26'
+};
+let hlId = 0;
+// live: the liquid moves in waves; lv: how high it stands
+const hlFlask = (x, y, s, kind, col, lv, live) => {
+  const [c, hi] = HL_COL[col],
+    id = 'hl-c' + ++hlId,
+    d = HL_KIND[kind],
+    top = Number(d.match(/^M(-?\d+)(-\d+)/)[2]),
+    w = -Number(d.match(/^M(-?\d+)/)[1]),
+    wave = a => `M-240 ${-lv}q20-${a} 40 0${'t40 0'.repeat(11)}V12H-240z`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><clipPath id="${id}"><path d="${d}z"/></clipPath><ellipse cy="${-lv * 0.55}" rx="${kind === 'round' ? 118 : 78}" ry="${kind === 'round' ? 112 : 84}" fill="url(#hl-${col})"/><path d="${d}z" fill="#bcd8ff" opacity=".13"/><g clip-path="url(#${id})"><path d="${wave(9)}" transform="translate(0 -5)" fill="${hi}" opacity=".75"${live ? ' class="va-wave2"' : ''}/><path d="${wave(8)}" fill="${c}"${live ? ' class="va-wave"' : ''}/><ellipse cx="14" cy="-8" rx="46" ry="22" fill="#fff" opacity=".14"/>${live ? hpBubbles(6, 11 + hlId * 3, kind === 'round' ? 84 : 34, lv * 0.6, 'rgba(255,255,255,.6)') : ''}</g><path d="${d}" fill="none" stroke="#d8e9ff" stroke-width="3" opacity=".9" stroke-linejoin="round"/><path d="M${-w - 5} ${top}h${2 * w + 10}" stroke="#eef6ff" stroke-width="6" stroke-linecap="round"/>${kind === 'round' ? '<path d="M-50-58q4-22 24-32" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>' : `<path d="M${kind === 'tall' ? '-9-112v84' : kind === 'cone' ? '-5-100v30L-30-18' : '-22-30q2-14 14-20'}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>`}</g>`;
+};
+// a glass pipe with something running through it
+const hlPipe = (d, col, i) =>
+  `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#d8e9ff" stroke-width="17" opacity=".5"/><path d="${d}" stroke="#141a40" stroke-width="12"/><path d="${d}" stroke="${HL_COL[col][0]}" stroke-width="10" opacity=".85"/><path d="${d}" stroke="${HL_COL[col][1]}" stroke-width="5" stroke-dasharray="20 34" class="va-flow" style="animation-delay:-${i * 0.7}s"/><path d="${d}" stroke="#fff" stroke-width="2" opacity=".55" transform="translate(-3 -3)"/></g>`;
+const hpNight = () => {
+  hlId = 0;
+  const shelf = (x, y, w) =>
+    `<path d="M${x} ${y}h${w}v7h-${w}z" fill="#cfe4ff" opacity=".55"/><path d="M${x} ${y}h${w}" stroke="#fff" stroke-width="2" opacity=".8"/>`;
+  return (
+    `<defs><linearGradient id="hl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1238"/><stop offset=".6" stop-color="#2b2f7c"/><stop offset="1" stop-color="#7a56a8"/></linearGradient><radialGradient id="hl-wal" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#4a559c"/><stop offset=".55" stop-color="#2a3270"/><stop offset="1" stop-color="#171c4a"/></radialGradient><linearGradient id="hl-ben" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34408c"/><stop offset=".2" stop-color="#1d2560"/><stop offset="1" stop-color="#10153c"/></linearGradient><linearGradient id="hl-tan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ff7c"/><stop offset=".5" stop-color="#7fe08c"/><stop offset="1" stop-color="#2fb8c8"/></linearGradient><linearGradient id="hl-ste" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5690"/><stop offset=".4" stop-color="#c3d0f4"/><stop offset="1" stop-color="#3a4478"/></linearGradient>${Object.entries(
+      HL_COL
+    )
+      .map(([k, v]) => hpGlow('hl-' + k, v[0], 0.5))
+      .join('')}${hpGlow('hl-moon', '#fff2cc', 0.6)}</defs>` +
+    // the second lab's stone wall, lighter, and its window on a quiet night
+    `<path fill="url(#hl-wal)" d="M0 0h1200v620H0z"/><g stroke="#141a44" stroke-width="4" fill="none" opacity=".6">${Array.from({ length: 9 }, (_, r) => `<path d="M0 ${r * 58 + 16}h1200"/>` + Array.from({ length: 11 }, (_, i) => `<path d="M${i * 118 + (r % 2 ? 60 : 0) + ((i * 37 + r * 23) % 26)} ${r * 58 + 16}v58"/>`).join('')).join('')}</g><g fill="#aab8ff" opacity=".06">${vaMany(26, 91, r => `<rect x="${(r() * 1100).toFixed(0)}" y="${(Math.floor(r() * 8) * 58 + 20).toFixed(0)}" width="${(60 + r() * 60).toFixed(0)}" height="50" rx="6"/>`)}</g>` +
+    `<g transform="translate(588 0)"><path d="M-128 420V150q0-128 128-128t128 128v270z" fill="#141a44"/><clipPath id="hl-win"><path d="M-110 402V152q0-112 110-112t110 112v250z"/></clipPath><g clip-path="url(#hl-win)"><path d="M-110 40h220v362h-220z" fill="url(#hl-sky)"/><g transform="translate(-110 40)">${vaStars(30, 37, 220, 250)}</g><circle cx="42" cy="120" r="110" fill="url(#hl-moon)"/><circle cx="42" cy="120" r="32" fill="#fff4d6"/><g fill="#e8d8b0"><circle cx="33" cy="112" r="6"/><circle cx="52" cy="128" r="8"/><circle cx="50" cy="106" r="3"/></g><g fill="#b7a6ea" opacity=".35"><path d="M-130 402v-60q30-28 64-8 30-38 70-14 36-24 62 8 34-18 64 12v62z"/></g></g><path d="M-38 46v356M38 46v356M-110 170h220M-110 290h220" stroke="#141a44" stroke-width="7"/><path d="M-140 416h280v14h-280z" fill="#3a4690"/></g>` +
+    // one shelf
+    shelf(908, 206, 214) +
+    hlFlask(950, 206, 0.72, 'bulb', 'cyan', 46) +
+    hlFlask(1014, 206, 0.74, 'cone', 'amber', 50) +
+    hlFlask(1078, 206, 0.7, 'tall', 'coral', 84) +
+    // the bench, shining
+    `<path d="M0 494h1200v126H0z" fill="url(#hl-ben)"/><path d="M0 494h1200" stroke="#8c9cf0" stroke-width="4"/><g opacity=".5"><ellipse cx="170" cy="520" rx="90" ry="14" fill="url(#hl-amber)"/><ellipse cx="452" cy="522" rx="130" ry="16" fill="url(#hl-violet)"/><ellipse cx="740" cy="522" rx="120" ry="16" fill="url(#hl-lime)"/><ellipse cx="1030" cy="522" rx="150" ry="16" fill="url(#hl-pink)"/></g>` +
+    // the pipes: out of one, round, and into the next
+    hlPipe(
+      'M170 236v-18q0-30 30-30h60q30 0 30 30v40q0 24 24 24t24-24v-34q0-30 30-30h54q30 0 30 30v80',
+      'amber',
+      0
+    ) +
+    hlPipe(
+      'M500 372q-10-118 32-118 34 0 34 32t-30 32-30-32 34-34h70q34 0 34 34 0 30 28 30t28-28v-18q0-24 24-24',
+      'violet',
+      1
+    ) +
+    hlPipe(
+      'M772 222v-12q0-24 26-24h46q26 0 26 26v96q0 26 26 26h34q24 0 24-24t-22-24-22 24 24 26h66q30 0 30 30v18',
+      'cyan',
+      2
+    ) +
+    // a few small ones between the big ones
+    hlFlask(316, 494, 0.82, 'bulb', 'coral', 48, 1) +
+    hlFlask(604, 494, 0.82, 'cone', 'cyan', 52, 1) +
+    // 1 an hourglass where the light runs through
+    `<g transform="translate(170 494)"><ellipse cy="-124" rx="130" ry="150" fill="url(#hl-amber)"/><path d="M-66-14H66V0H-66zM-66-258H66v14H-66z" fill="url(#hl-ste)"/><path d="M-56-244V-14M56-244V-14" stroke="#8a98d0" stroke-width="7"/><clipPath id="hl-hg"><path d="M-43-244h86q0 70-34 98-5 5-5 10t5 10q34 28 34 112h-86q0-84 34-112 5-5 5-10t-5-10q-34-28-34-98z"/></clipPath><path d="M-43-244h86q0 70-34 98-5 5-5 10t5 10q34 28 34 112h-86q0-84 34-112 5-5 5-10t-5-10q-34-28-34-98z" fill="#bcd8ff" opacity=".14"/><g clip-path="url(#hl-hg)"><path d="M-240-204q20-8 40 0${'t40 0'.repeat(11)}v68H-240z" fill="#ffb53d" class="va-wave"/><path d="M-240-70q20-8 40 0${'t40 0'.repeat(11)}v60H-240z" fill="#ffb53d" class="va-wave2"/><path d="M0-140v80" stroke="#ffd88a" stroke-width="8"/><path d="M0-140v80" stroke="#fff3d0" stroke-width="4" stroke-dasharray="8 10" class="va-run"/></g><path d="M-43-244h86q0 70-34 98-5 5-5 10t5 10q34 28 34 112h-86q0-84 34-112 5-5 5-10t-5-10q-34-28-34-98z" fill="none" stroke="#e6f1ff" stroke-width="4"/><path d="M-31-228q2 32 16 54" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".75"/></g>` +
+    // 2 the big slow one
+    `<g transform="translate(452 494)"><path d="M-60 0l16-34h88L60 0M-50-34H50" stroke="#8a98d0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+    hlFlask(452, 464, 1.08, 'round', 'violet', 84, 1) +
+    // 3 the thing in the jar
+    `<g transform="translate(748 32)"><ellipse cy="330" rx="150" ry="170" fill="url(#hl-lime)"/><path d="M-58 216H58v226H-58z" fill="url(#hl-tan)" opacity=".92"/>${hpSquid('#1c3a4a', '#fff6b0', '#3f7a7c', -14)}<g transform="translate(0 430)">${hpBubbles(10, 47, 96, 150, 'rgba(255,255,255,.65)')}</g><path d="M-44 228v200" stroke="#fff" stroke-width="8" opacity=".5" stroke-linecap="round"/><path d="M46 234v190" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/><path d="M-66 200H66v18H-66zM-70 440H70v22H-70z" fill="url(#hl-ste)"/><path d="M-40 190h80v10h-80z" fill="#6a78b8"/></g>` +
+    // 4 three of the same
+    hlFlask(936, 494, 0.96, 'cone', 'pink', 56, 1) +
+    hlFlask(1030, 494, 0.96, 'cone', 'pink', 56, 1) +
+    hlFlask(1124, 494, 0.96, 'cone', 'pink', 56, 1)
+  );
+};
+
 // the four places of a Verbs picture from left to right: Tempo, Casual, Survival, Match 3 (the order of HU_MODES)
 const hpBorrow = (id, order, line) => ({
   line,
@@ -143,10 +229,8 @@ const hpBorrow = (id, order, line) => ({
   spots: () => order.map(i => VB_THEMES[id].spots[i])
 });
 const HP_WORLDS = {
-  fantasy: hpBorrow('fantasy', [0, 1, 2, 3], 'A quest for words. Dragons included.'),
   haunted: hpBorrow('haunted', [3, 0, 1, 2], 'Some words are very hard to kill.'),
-  alien: hpBorrow('alien', [0, 1, 2, 3], 'Learn their words. Blend in.'),
-  alien2: {
+  alien: {
     line: 'You crashed. Learn the language before dark.',
     world: () => vaSvg(1200, 620, hpWorld(), 'vbart'),
     spots: () => [
@@ -175,12 +259,22 @@ const HP_WORLDS = {
       [768, 190, 200, 416],
       [972, 360, 190, 246]
     ]
+  },
+  lab3: {
+    line: 'Something is always brewing.',
+    world: () => vaSvg(1200, 620, hpNight(), 'vbart'),
+    spots: () => [
+      [80, 226, 180, 380],
+      [352, 270, 200, 336],
+      [660, 200, 176, 406],
+      [900, 366, 260, 240]
+    ]
   }
 };
 // the picture behind a game, 1400 x 820, kept faint by css/34-three.css
 const HP_ROOMS = {
-  fantasy: () => VB_THEMES.fantasy.room(),
   haunted: () => VB_THEMES.haunted.room(),
   alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),
-  lab: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpCellar()}</g>`, 'vbart')
+  alienb: () => HP_ROOMS.alien(),
+  lab: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpNight()}</g>`, 'vbart')
 };

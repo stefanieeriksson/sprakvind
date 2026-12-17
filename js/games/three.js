@@ -24,18 +24,17 @@ const TH_MOST = 8; // the most tile groups in a game: the palettes have 8 colour
 const TH_PALS = [
   ['berry', 'Berry', '#6a3385 #b99ff2 #cdd94f #4c9a68 #efe5d6 #93cbf3 #ffb48c #d8407f'],
   ['original', 'Original', '#97221a #f5c070 #393ff5 #e6679f #79e5fa #866ac3 #7db674 #d2d0d0'],
-  ['fantasy', 'Fantasy', '#b3302e #2f5fc0 #f3e6c4 #a883ea #d9824a #9db8cc #f0b93e #4fa06a'],
   ['haunted', 'Haunted house', '#f1f2fb #9c1f3e #6f9ad0 #ee8a2a #6a48c0 #f7dc78 #71853a #e0a0b8'],
-  ['alien', 'Alien', '#5a3fd6 #ff7a5c #eaf2ff #ffd84a #5c7fb4 #62dcf0 #d548bd #8fdc6a'],
+  ['alien', 'Alien', '#4b2fa8 #b8f07c #b79be8 #7fe6fb #4a7be6 #c63f95 #ff7d9c #f9cdb6'], // the colours of its start page
   ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c']
 ];
 // The themes of the games: [id, name, its palette, what the blocks are made of]. The start page's look decides (thTheme), and the
 // buttons under a game change both. The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css
 const TH_THEMES = [
   ['blocks', 'Blocks', 'berry', ''],
-  ['fantasy', 'Fantasy', 'fantasy', 'stone'],
   ['haunted', 'Haunted house', 'haunted', 'wood'],
-  ['alien', 'Alien', 'alien', 'screen'],
+  ['alien', 'Alien A', 'alien', 'screen'],
+  ['alienb', 'Alien B', 'berry', 'screen'], // the same blocks in Berry: to compare (17 Dec 2026)
   ['lab', 'Lab', 'lab', 'glass']
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
@@ -116,7 +115,10 @@ const thSwitches = () =>
 
 // ---------- the theme, its palette, and your own colours ----------
 const thPage = () => (TH_PAGES.find(x => x[0] === thStore().page) || TH_PAGES[0])[0];
-const thTheme = () => TH_THEMES.find(x => x[0] === thPage().replace('2', '')); // Alien v2 is the theme Alien
+const thTheme = () => {
+  const id = thPage().replace(/\d$/, ''); // the three labs are one theme
+  return TH_THEMES.find(x => x[0] === (id === 'alien' && thStore().alien === 'b' ? 'alienb' : id));
+};
 // what was picked for this theme: {pal, own: {the number of the colour: a colour of your own}}
 const thMine = () => (thStore().mine || {})[thTheme()[0]] || {};
 const thMinePut = x =>
@@ -178,7 +180,7 @@ function thDress() {
   const b = stageEl.querySelector('.thboard');
   if (!b) return;
   const [id, , , made] = thTheme();
-  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab2' }[id] || id; // its letters and lines: css/38-verbs-themes.css
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab3', alienb: 'alien' }[id] || id; // its letters and lines: css/38-verbs-themes.css
   b.dataset.col = thP('col');
   b.dataset.show = thP('show');
   b.dataset.skin = made && thTiles() === 'theme' ? made : thP('skin');
@@ -211,7 +213,11 @@ function thPickLook(e) {
   if (d.th) thPut({ [d.th]: d.v });
   else if (d.thpal)
     thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
-  else if (d.thlook !== thTheme()[0]) thPut({ page: d.thlook });
+  else if (d.thlook !== thTheme()[0])
+    thPut({
+      page: { lab: 'lab3', alienb: 'alien' }[d.thlook] || d.thlook,
+      alien: d.thlook === 'alienb' ? 'b' : 'a'
+    });
   thDress();
   if (tr3 && stageEl.querySelector('.thboard')) {
     thPaint(tr3);
@@ -443,12 +449,11 @@ const thMatched = ws =>
 // (games/hunt-art.js). The game opens in the same theme. css/36-three-start.css
 const TH_PAGES = [
   ['blocks', 'Blocks'],
-  ['fantasy', 'Fantasy'],
   ['haunted', 'Haunted house'],
   ['alien', 'Alien'],
-  ['alien2', 'Alien v2'],
-  ['lab', 'Lab'],
-  ['lab2', 'Lab v2']
+  ['lab', 'Lab v1'],
+  ['lab2', 'Lab v2'],
+  ['lab3', 'Lab v3']
 ];
 // another look: the page is built again, with the choices that were made on it
 function thTurnPage(e) {
@@ -497,6 +502,23 @@ const hpTitle = name =>
 // read the choices again: another pick in the Library, or the words have just been loaded
 const thAgain = () => setCfg && setCfg.m === 'thr' && !inProg && $('#hp') && thUpd && thUpd(setCfg.cfg);
 let thUpd = null;
+// take a tile group out of the pick: out of the left panel too. With a whole pack (or nothing) picked, the others stay
+function thOut(e) {
+  const b = e.target.closest && e.target.closest('[data-thout]');
+  if (!b) return;
+  const [pack, part] = b.dataset.thout.split(':'),
+    on = thChosen(),
+    rest = tIds(sharedT()).filter(id => !fam(tPack(id)).dna), // other packs that are picked are left alone
+    mine = dnaFams().flatMap(f => {
+      const open = openParts(f),
+        keep = open.filter(x => (!on || on.has(x.id)) && !(f.id === pack && x.id === part));
+      return keep.length === open.length ? [f.id] : keep.map(x => f.id + ':' + x.id);
+    });
+  shareT(rest.concat(mine).join('+'));
+  paintMini();
+  thAgain();
+}
+document.addEventListener('click', thOut);
 SUI.thr = cfg => {
   const pills = (k, list) =>
       `<div class="thpills" role="group" aria-labelledby="hp-${k}" data-k="${k}">${list
@@ -555,7 +577,7 @@ SUI.thr = cfg => {
       if (!$('#hp')) return;
       thDress();
       ['moves', 'time', 'stuck', 'hz'].forEach(k => (c[k] = Number(c[k])));
-      stageEl.dataset.vbth = W ? page.replace('alien2', 'alien') : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
+      stageEl.dataset.vbth = W ? page : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
       const way = huMode(c.hm),
         m3 = c.hm === 'match3',
         surv = c.hm === 'survival',
@@ -579,8 +601,7 @@ SUI.thr = cfg => {
             ? 'A word comes up. Find what it means on the board.'
             : 'A meaning comes up. Find the word on the board.';
       // which tile groups you get, and how many
-      const names = pair ? [] : thAspects().map(x => x.n),
-        rest = all > g;
+      const rest = all > g;
       $('#thgn').textContent = !ready ? 'Tile groups' : pair ? `${g} word pairs` : pl(g, 'tile group');
       $('#thfrom').textContent =
         !ready || few
@@ -588,13 +609,24 @@ SUI.thr = cfg => {
           : !rest
             ? pair
               ? 'A word matches its own translation.'
-              : 'You play with all of these.'
+              : 'You play with all of these. Click one to take it out.'
             : pair
               ? `Picked at random from ${all} words when you start.`
               : surv && c.hx === 'on'
                 ? `Picked at random from ${all} when you start. The others join along the way.`
                 : `Picked at random from ${all} when you start.`;
-      $('#thnames').innerHTML = names.length <= 12 ? names.map(n => `<li>${esc(n)}</li>`).join('') : '';
+      // a pill per group in its Library colour; a click takes it out of the pick
+      const dna = FAM.filter(f => f.dna);
+      $('#thnames').innerHTML =
+        pair || !(on || all <= 12)
+          ? ''
+          : thAspects()
+              .map(x => {
+                const id = dna.find(f => f.parts.some(y => y.id === x.k)).id + ':' + x.k,
+                  st = status(id);
+                return `<li><button type="button" class="${st}" data-thout="${id}" title="${STN[st]}"><span>${esc(x.n)}</span><i aria-hidden="true">×</i></button></li>`;
+              })
+              .join('');
       $('#thtip').textContent = !ready
         ? ''
         : few

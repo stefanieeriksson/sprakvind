@@ -17,16 +17,20 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   when there are more, on every board.
 - With few groups: Survival needs 3 and Match 3 needs 4 (below that the blocks match by themselves); Tempo and Casual take any
   number. A line recommends more where that is better. It is fine when a game can go on for ever (her words).
-- The look of the page, with buttons at its top, to try out: Blocks (the game's own blocks), Fantasy, Haunted house, Alien, Alien v2,
-  Lab and Lab v2 (a picture with the four ways to play as places in it). The v2s are less cute: light and shadow, no faces.
+- The look of the page, with buttons at its top, to try out: Blocks (the game's own blocks), Haunted house, Alien,
+  and three labs to compare (a picture with the four ways to play as places in it). Her notes: v1 is too cute, v2 too creepy; v3 is
+  v2's room without coils and water heater, with v1's flowing glass pipes, and not too many flasks; no city in the window.
+- The tile groups are pills in the Library's status colours (need, emerging, getting there, solid). A click takes one out of the pick, in
+  the left panel too; the last one out means everything again.
 - More choices also has everything about how a game looks: the palettes, the eight colours, block colours on/off, word / symbol, and
   the look of the plain blocks (enamel, candy, flat).
 
 ## Themes and colours
 
-- Five themes in all four games: Blocks, Fantasy, Haunted house, Alien, Lab (`TH_THEMES`), with buttons under the game. The start page's
+- The themes in all four games: Blocks, Haunted house, Alien A (its start page's colours), Alien B (the same blocks in Berry) and Lab (`TH_THEMES`), with buttons under the game. The start page's
   look and the game's theme are one choice. A theme has a faint, still picture behind the game (the words come first), a frame, its
-  letters and its palette. "Blocks: In the theme / Plain" decides if the blocks go along: carved stone, old wood, screens, glass.
+  letters and its palette. "Blocks: In the theme / Plain" decides if the blocks go along: old wood, screens, glass.
+  Fantasy and the first Alien went on 17 Dec 2026 (last in commit ac76a4a).
 - Palettes (`TH_PALS`): Berry (her pick, the one for Blocks), Original (her first one) and one per theme; any of them can be picked in any
   theme. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
