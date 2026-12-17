@@ -35,6 +35,7 @@ Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design
 
 The other game on this board (16 Dec 2026, her design; `js/games/hunt.js`, `css/35-hunt.css`), picked at the top of the same
 start screen. The meaning stands above the board, one at a time, and you click the word. DNA words only, to start with.
+The first time the start screen opens it shows Word Hunt, Casual, 16 words, the word on top (her defaults, 17 Dec 2026).
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out

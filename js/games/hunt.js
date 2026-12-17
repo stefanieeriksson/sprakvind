@@ -61,8 +61,9 @@ const HU_SAME = {
     ['must', 'have to']
   ]
 };
-const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[0];
-const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[1];
+// without a choice yet: Casual, 16 words
+const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[2];
+const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[0];
 const huOk = (ask, w) =>
   ask.w === w.w || (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
 const huTime = ms => {

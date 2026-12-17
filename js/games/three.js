@@ -1074,13 +1074,14 @@ game('thr', {
   extra: d => {
     const of = (list, v, df) => (list.includes(Number(v)) ? Number(v) : df);
     return {
-      act: d.act === 'hunt' ? 'hunt' : 'three',
+      // the first time: Word Hunt, Casual, 16 words, the word on top (her defaults, 17 Dec 2026)
+      act: d.act === 'three' ? 'three' : 'hunt',
       hm: huMode(d.hm)[0],
       hg: of([4, 5, 6, 7, 8], d.hg, 8),
       hz: huSize(d.hz)[0],
       hx: d.hx === 'off' ? 'off' : 'on',
       hd: d.hd === 'on' ? 'on' : 'off',
-      ht: d.ht === 'word' ? 'word' : 'meaning',
+      ht: d.ht === 'meaning' ? 'meaning' : 'word',
       hs: d.hs === 'off' ? 'off' : 'on',
       v: thSlice(d.v)[0],
       g: of([4, 5, 6, 7, 8], d.g, 6),

@@ -42,7 +42,7 @@ function tPick(t, v, many) {
   }
   return rest.concat(own).join('+');
 }
-const pickMany = m => !!(S.pickMany && S.pickMany[m]);
+const pickMany = m => !(S.pickMany && S.pickMany[m] === false); // Many, until One is picked (her default, 17 Dec 2026)
 // the pack choice (Smart mix, Surprise, one pack or several) is shared by the Study Hall, the Casino and Run: the last pick anywhere is preselected everywhere
 function shareT(t) {
   S.setup = S.setup || {};
