@@ -32,10 +32,10 @@ const TH_PALS = [
 // buttons under a game change both. The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css
 const TH_THEMES = [
   ['blocks', 'Blocks', 'berry', ''],
-  ['haunted', 'Haunted house', 'haunted', 'wood'],
+  ['haunted', 'Haunted house', 'alien', 'wood'],
   ['alien', 'Alien A', 'alien', 'screen'],
   ['alienb', 'Alien B', 'berry', 'screen'], // the same blocks in Berry: to compare (17 Dec 2026)
-  ['lab', 'Lab', 'lab', 'glass']
+  ['lab', 'Lab', 'alien', 'glass']
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
 const TH_SLICES = [

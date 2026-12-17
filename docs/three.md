@@ -32,7 +32,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   letters and its palette. "Blocks: In the theme / Plain" decides if the blocks go along: old wood, screens, glass.
   Fantasy and the first Alien went on 17 Dec 2026 (last in commit ac76a4a).
 - Palettes (`TH_PALS`): Berry (her pick, the one for Blocks), Original (her first one) and one per theme; any of them can be picked in any
-  theme. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
+  theme. Haunted house and Lab start in Alien A's colours (her pick, 17 Dec 2026); their own palettes are still in the list. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
   colour-blind eyes. A new palette: try all orders and keep the one with the biggest smallest difference (OKLab, with protan and deutan).
 
