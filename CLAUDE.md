@@ -155,13 +155,13 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   and pronoun. Advanced options → "Swap <name> for a new pet": a goodbye screen (it waves), progress stays, its things
   are handed down or not; old pets are kept in S.room.past for a photo wall (not built yet). The Pet's header icon is
   your own pet at its real age (no clothes).
-- Language pack progression (core/progression.js, rules in its header; Dec 2026): a language starts with 11 starter
-  packs; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
+- Language pack progression (core/progression.js, rules in its header; her new start, 17 Dec 2026): a language starts with Café,
+  Numbers and the first DNA groups (docs/dna.md); DNA groups open the next ones in a fixed order; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
   Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
-  packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
+  packs, the Witness itself People + Colours + Adjectives; locked packs in play are grey in the Library; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
 - DNA (16 Dec 2026, her design; docs/dna.md): the small words in four packs (Who & What, Action, Place, Time & Measure, Plot
-  Twist) with groups inside (`parts` / `grp`); sv and es so far, replacing Basic and Twist. Always open. A set can be one or more
+  Twist) with groups inside (`parts` / `grp`), in all six languages, replacing Basic and Twist. A set can be one or more
   groups (`dptm:often`). Groups differ per language on purpose.
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):
@@ -181,7 +181,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Phones have the Garden again (Dec 2026, for pack picks). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
   Surprise me, Selected packs (picked in the left panel, removable chips there); phones keep the family list.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
-  it never navigates to the Garden. Only on the Garden page does a row open that pack there.
+  it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
+  or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
 - Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help). She likes hand-written orders: longer ones, a bit silly, with oddly specific inane details, are welcome (55 added
@@ -223,8 +224,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   scenes, things and tools single objects): new rooms/things/tools get a drawing too. Shelf order: tools first.
 - Restaurant (games/market-resto.js): 4 × 4 menu, one column per course; 60% full meals, the rest 1–3 courses; 0–2
   changes (without / extra / on the side, on the side only for sauces); sauces are colour dots, the brown one "sauce".
-- Pack levels (status() in core/state.js, Dec 2026): Getting there at 30% of a pack's words right twice (was 50%),
-  Shaky from a quarter seen or one right twice, Solid stays at 80%.
+- Word boxes and pack levels (core/state.js; her rules, 16 Dec 2026): right = one box up, wrong = one box down and due at
+  once; a word has a plant from box 2 (right once). Emerging (was Shaky; `shaky` in the code) at 15% of a pack in box 2+,
+  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 75% in box 3+. Packs never fade with time. Names should encourage.
 - She works in this chat: no background tasks or agents (she said so, 12 Dec 2026). Push to `main` with
   `git pull --rebase` (no merge commits).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the

@@ -59,7 +59,9 @@ function mkNeed() {
     sizes = MK_SIZES.map(n => ({ n, ok: !!d[n] })),
     shifts = sizes.every(x => x.ok),
     wait = p.t ? Math.max(0, p.t + MK_WAIT - Date.now()) : 0,
-    packs = S.mhard ? [...shopGroups(mkShop(cur), new Set())].filter(o => status(o) !== 'solid') : [];
+    packs = S.mhard
+      ? [...shopGroups(mkShop(cur), new Set())].filter(o => !fam(tPack(o)).dna && status(o) !== 'solid')
+      : [];
   return { cur, next: mkNext(), sizes, shifts, wait, packs, ready: shifts && !wait && !packs.length };
 }
 let mkPromoPk = []; // word packs the last promotion unlocked, for its badge

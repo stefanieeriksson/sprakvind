@@ -3,126 +3,220 @@
 // ---------- the collection: the page's progress overview ----------
 // Garden: each family is a bed; each word a plant: seed → sprout → young plant → in flower. A plant wilts when its word is due.
 // Creatures: each word a creature: egg → hatchling → youngster → fully grown. A creature falls asleep when its word is due.
-// filters on the garden strip (this visit only): stages are OR-ed, 'due for review' is AND-ed with them
-const GF = { st: new Set(), due: false, shut: {} };
+// Only what you have collected is here (her rules, 16 Dec 2026): a word gets its plant when it is right once (box 2), and a
+// pack shows when it has at least one plant. In a bed the best words come first; the beds are sorted by GD_SORTS. On laptops and tablets the left panel steers it: the packs picked there (the same pick as the games') and the
+// status chips above its list; nothing picked = every pack you have started. Phones have no panel: there the garden has
+// its own row of pack levels.
+// filters on the garden strip (this visit only): stages are OR-ed, 'due for review' is AND-ed with them; pk: the pack levels
+const GF = { st: new Set(), due: false, shut: {}, pk: new Set(), was: '' };
 const gfOn = () => GF.st.size > 0 || GF.due;
-const gfm = c => (!GF.st.size || GF.st.has(wordLv(c))) && (!GF.due || !!(S.b[c.id] && wilt(c)));
+const gfm = c => (!GF.st.size || GF.st.has(wordLv(c))) && (!GF.due || wilt(c));
 const openBeds = () => {
   S.open = S.open && typeof S.open === 'object' ? S.open : {};
   return S.open;
 };
-function colStart(focus) {
+const gdPick = () => (PHONE.matches ? [] : tIds(sharedT())); // the packs and groups picked in the left panel
+const gdLevels = () => (PHONE.matches ? GF.pk : miniSt);
+const gdLvName = st => (st === 'need' ? 'Just started' : STN[st]); // a pack in the garden has always been started
+// the words a bed is about (the whole pack, or the groups picked in it), and the ones that have been started
+const gdWords = f => {
+  const ids = gdPick().filter(x => tPack(x) === f.id);
+  return openIn(ids.length ? ids : [f.id]);
+};
+const gdStarted = f =>
+  gdWords(f)
+    .filter(c => wordLv(c) !== 'need')
+    .sort((a, b) => box(b.id).b - box(a.id).b || wilt(a) - wilt(b)); // then the pack's own order
+// the order of the beds (this device remembers it): recent = the pack you last answered a word of, right or wrong, in any
+// game; progress = the highest level first, then how far its words are; library = as in the left panel
+const GD_SORTS = [
+  ['recent', 'Recent'],
+  ['progress', 'Progress'],
+  ['library', 'Library order']
+];
+const GD_SORT_KEY = 'sprakvind-garden-sort';
+let gdSortPick = null;
+function gdSort() {
+  if (gdSortPick === null)
+    try {
+      gdSortPick = localStorage.getItem(GD_SORT_KEY) || '';
+    } catch (e) {
+      gdSortPick = '';
+    }
+  return (GD_SORTS.find(x => x[0] === gdSortPick) || GD_SORTS[0])[0];
+}
+function gdSorted(fs) {
+  const by = gdSort();
+  let val;
+  if (by === 'library') {
+    const ids = rank().map(f => f.id);
+    val = f => (f.dna ? 1e3 - FAM.findIndex(x => x.id === f.id) : -ids.indexOf(f.id));
+  } else if (by === 'progress')
+    val = f => {
+      const ws = gdWords(f),
+        lv = ['need', 'shaky', 'getting', 'solid'].indexOf(status(f.id));
+      return lv + ws.reduce((n, c) => n + box(c.id).b - 1, 0) / (4 * ws.length + 1);
+    };
+  else val = f => Math.max(...gdWords(f).map(c => (S.b[c.id] && S.b[c.id].t) || 0));
+  return fs
+    .map(f => [val(f), f])
+    .sort((a, b) => b[0] - a[0])
+    .map(x => x[1]);
+}
+// the packs in the garden; every = without the level filter
+function gdFams(every) {
+  const ids = gdPick(),
+    lv = gdLevels();
+  return openFAM().filter(
+    f =>
+      (!ids.length || ids.some(x => tPack(x) === f.id)) &&
+      (every || !lv.size || lv.has(status(f.id))) &&
+      gdStarted(f).length
+  );
+}
+function colStart() {
   inProg = null;
   look(lookOf('col'));
   const st = $('#stage'),
     cr = S.colv === 'creatures',
-    K = cr ? 'creatures' : 'garden';
-  if (focus) {
-    openBeds()[focus] = 1;
-  } else if (!Object.values(openBeds()).some(Boolean)) openBeds()[rank()[0].id] = 1;
-  const cnt = { need: 0, shaky: 0, getting: 0, solid: 0 },
-    OC = openC(); // only the unlocked packs (core/progression.js)
-  OC.forEach(c => cnt[wordLv(c)]++);
-  const tired = OC.filter(c => S.b[c.id] && wilt(c)).length;
-  const ex = C.find(c => c.o === 'fruta') || C[0];
-  const leg = ['need', 'shaky', 'getting', 'solid']
+    K = cr ? 'creatures' : 'garden',
+    ids = gdPick(),
+    lv = gdLevels(),
+    fs = gdSorted(gdFams()),
+    ws = fs.flatMap(gdStarted),
+    any = openC().some(c => wordLv(c) !== 'need');
+  // another pick in the left panel: its beds open again
+  const sig = ids.join('+') + '|' + [...lv].join();
+  if (sig !== GF.was) GF.shut = {};
+  GF.was = sig;
+  if (fs.length && !fs.some(f => openBeds()[f.id])) openBeds()[fs[0].id] = 1;
+  const cnt = { shaky: 0, getting: 0, solid: 0 };
+  ws.forEach(c => cnt[wordLv(c)]++);
+  const tired = ws.filter(wilt).length,
+    ex = C.find(c => c.o === 'fruta') || C[0];
+  const leg = ['shaky', 'getting', 'solid']
     .map(
       l =>
         `<button type="button" class="lg" data-gf="${l}" aria-pressed="${GF.st.has(l)}" title="Show only: ${STAGE[K][l]}"><svg viewBox="0 0 60 70" aria-hidden="true">${cr ? critArt(ex, l, false, false) : plantArt(ex, l, false)}</svg><b>${cnt[l]}</b><small>${STAGE[K][l]}</small></button>`
     )
     .join('');
+  const styles = cr
+      ? ''
+      : `<div class="gart" role="group" aria-label="The look of the plants">${PLANT_STYLES.map(([v, n]) => `<button type="button" data-gart="${v}" aria-pressed="${v === plantStyle()}">${n}</button>`).join('')}</div>`,
+    all = gdFams(true),
+    packs = PHONE.matches
+      ? `<div class="gpk" role="group" aria-label="Show packs by level"><span>Packs</span>${['need', 'shaky', 'getting', 'solid'].map(l => `<button type="button" data-gpk="${l}" aria-pressed="${GF.pk.has(l)}">${gdLvName(l)} <b>${all.filter(f => status(f.id) === l).length}</b></button>`).join('')}</div>`
+      : '',
+    names = ids.map(oName),
+    pick = ids.length
+      ? `<p class="gpick">Your pick in the Library: <b>${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` + ${names.length - 4}` : ''}</b> <button type="button" class="linkb" data-gall>Show all my plants</button></p>`
+      : '';
+  const body = !any
+    ? '<div class="gempty"><p><b>Nothing is growing here yet.</b> Every word you get right gets a plant.</p><button type="button" class="pri" data-ggo>Go to the Study Hall</button></div>'
+    : packs +
+      pick +
+      (fs.length
+        ? `<div class="csum" role="group" aria-label="Filter the ${cr ? 'collection' : 'garden'}: pick one or more stages, and/or due for review">${leg}<button type="button" class="ltired" data-gfd aria-pressed="${GF.due}" title="Show only words due for review"><b>${tired}</b> ${cr ? 'asleep: due for review' : 'wilting: due for review'}</button><button type="button" class="gfall"${gfOn() ? '' : ' hidden'}>Show all</button></div>` +
+          (fs.length > 1
+            ? `<div class="gsort"><span>Sort</span><div class="gart" role="group" aria-label="Sort the packs">${GD_SORTS.map(([v, n]) => `<button type="button" data-gsort="${v}" aria-pressed="${v === gdSort()}">${n}</button>`).join('')}</div></div>`
+            : '') +
+          `<p class="gfnone"${gfOn() && !ws.some(gfm) ? '' : ' hidden'}>No plants match these filters. <button type="button" class="linkb gfall">Show all</button></p>`
+        : `<p class="gfnone">${ids.length && !all.length ? 'Nothing is growing in the packs you picked yet.' : 'No packs match. Pick another status or show all.'}${ids.length ? '' : ' <button type="button" class="linkb" data-gall>Show all my plants</button>'}</p>`) +
+      `<div class="beds">${fs.map(bedHTML).join('')}</div>`;
   st.innerHTML =
-    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>` +
-    `<div class="csum" role="group" aria-label="Filter the ${cr ? 'collection' : 'garden'}: pick one or more stages, and/or due for review">${leg}<button type="button" class="ltired" data-gfd aria-pressed="${GF.due}" title="Show only words due for review"><b>${tired}</b> ${cr ? 'asleep: due for review' : 'wilting: due for review'}</button><button type="button" class="gfall"${gfOn() ? '' : ' hidden'}>Show all</button></div></div>` +
-    `<p class="gfnone" hidden>No plants match these filters. <button type="button" class="linkb gfall2">Show all</button></p><div class="beds">${openFAM()
-      .map(f => bedHTML(f))
-      .join('')}</div></div>`;
-  gfPaint();
-  st.querySelector('.csum').onclick = e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if (b.dataset.gf) {
-      const l = b.dataset.gf;
-      GF.st.has(l) ? GF.st.delete(l) : GF.st.add(l);
-    } else if (b.hasAttribute('data-gfd')) GF.due = !GF.due;
-    else if (b.classList.contains('gfall')) {
-      GF.st.clear();
-      GF.due = false;
-    } else return;
+    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>${styles}</div>` +
+    `${body}</div>`;
+  st.querySelector('.colw').onclick = gdClick;
+}
+// draw it again and keep the keyboard where it was
+function gdAgain(sel) {
+  colStart();
+  const b = sel && $('#stage').querySelector(sel);
+  if (b) b.focus({ preventScroll: true });
+}
+function gdClick(e) {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.gart) {
+    setPlantStyle(d.gart);
+    return gdAgain(`[data-gart="${d.gart}"]`);
+  }
+  if (d.gsort) {
+    gdSortPick = d.gsort;
+    try {
+      localStorage.setItem(GD_SORT_KEY, d.gsort);
+    } catch (e) {}
+    return gdAgain(`[data-gsort="${d.gsort}"]`);
+  }
+  if (d.gpk) {
+    GF.pk.has(d.gpk) ? GF.pk.delete(d.gpk) : GF.pk.add(d.gpk);
+    return gdAgain(`[data-gpk="${d.gpk}"]`);
+  }
+  if (d.gf) {
+    GF.st.has(d.gf) ? GF.st.delete(d.gf) : GF.st.add(d.gf);
     GF.shut = {};
-    st.querySelector('.beds').innerHTML = openFAM()
-      .map(f => bedHTML(f))
-      .join('');
-    gfPaint();
-    if (b.classList.contains('gfall')) (st.querySelector('.csum .lg') || b).focus();
-  };
-  st.querySelector('.gfnone').onclick = e => {
-    if (!e.target.closest('.gfall2')) return;
+    return gdAgain(`[data-gf="${d.gf}"]`);
+  }
+  if ('gfd' in d) {
+    GF.due = !GF.due;
+    GF.shut = {};
+    return gdAgain('[data-gfd]');
+  }
+  if (b.classList.contains('gfall')) {
     GF.st.clear();
     GF.due = false;
     GF.shut = {};
-    st.querySelector('.beds').innerHTML = openFAM()
-      .map(f => bedHTML(f))
-      .join('');
-    gfPaint();
-    const f0 = st.querySelector('.csum .lg');
-    if (f0) f0.focus();
-  };
-  st.querySelector('.beds').onclick = e => {
-    const t = e.target.closest('[data-bed]'),
-      p = e.target.closest('.prac'),
-      w = e.target.closest('[data-w]');
-    if (p) return practise(p.dataset.o);
-    if (w) return wordDlg(cardBy(w.dataset.w));
-    if (t) {
-      const id = t.dataset.bed;
-      if (gfOn()) GF.shut[id] = !GF.shut[id];
-      else {
-        const o = openBeds();
-        o[id] = o[id] ? 0 : 1;
-        save();
-      }
-      const sec = $('#bed-' + id);
-      sec.outerHTML = bedHTML(fam(id));
-      const nb = $('#bed-' + id + ' [data-bed]');
-      if (nb) nb.focus();
+    return gdAgain('.csum .lg');
+  }
+  if ('gall' in d) {
+    // every pack again: the pick and the level chips go (the pick is the games' too: Smart mix)
+    gdLevels().clear();
+    if (!PHONE.matches) {
+      shareT('');
+      paintMini();
     }
-  };
-  if (focus) {
-    const b = $('#bed-' + focus);
-    if (b) setTimeout(() => b.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' }), 60);
+    return gdAgain('.csum .lg');
+  }
+  if ('ggo' in d) {
+    switchTo('cards');
+    return toGame();
+  }
+  if (b.classList.contains('prac')) return practise(d.o);
+  if (d.w) return wordDlg(cardBy(d.w));
+  if (d.bed) {
+    const id = d.bed;
+    if (gfOn() || gdPick().length) GF.shut[id] = !GF.shut[id];
+    else {
+      const o = openBeds();
+      o[id] = o[id] ? 0 : 1;
+      save();
+    }
+    $('#bed-' + id).outerHTML = bedHTML(fam(id));
+    const nb = $('#bed-' + id + ' [data-bed]');
+    if (nb) nb.focus();
   }
 }
-function gfPaint() {
-  const st = $('#stage');
-  if (!st) return;
-  st.querySelectorAll('.csum [data-gf]').forEach(b =>
-    b.setAttribute('aria-pressed', GF.st.has(b.dataset.gf))
-  );
-  const d = st.querySelector('.csum [data-gfd]');
-  if (d) d.setAttribute('aria-pressed', GF.due);
-  const a = st.querySelector('.csum .gfall');
-  if (a) a.hidden = !gfOn();
-  const n = st.querySelector('.gfnone');
-  if (n) n.hidden = !(gfOn() && !C.some(gfm));
-}
+// phone or laptop: another way to pick the packs
+PHONE.addEventListener('change', () => mode === 'col' && !inProg && colStart());
 function bedHTML(f) {
-  const all = C.filter(c => c.o === f.id),
+  const all = gdStarted(f),
+    of = gdWords(f).length,
     fl = gfOn(),
     cs = fl ? all.filter(gfm) : all,
     cr = S.colv === 'creatures',
     K = cr ? 'creatures' : 'garden',
-    open = fl ? !GF.shut[f.id] : !!openBeds()[f.id];
+    open = fl || gdPick().length ? !GF.shut[f.id] : !!openBeds()[f.id];
   if (fl && !cs.length) return '';
-  const cnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
+  const cnt = { shaky: 0, getting: 0, solid: 0 };
   all.forEach(c => cnt[wordLv(c)]++);
-  const tired = all.filter(c => S.b[c.id] && wilt(c)).length,
+  const tired = all.filter(wilt).length,
     st = status(f.id),
     on = perkOn(f.id);
   return (
-    `<section class="bed${open ? ' open' : ''}" id="bed-${f.id}" style="--h:${f.hue}"><div class="bban"><button class="bt" data-bed="${f.id}" aria-expanded="${open}" aria-controls="bp-${f.id}"><span class="bic">${rico(f.ic)}</span><span class="bn"><b>${esc(f.en)}${lvB(f.lv)}</b><small lang="${LANG.code}">${esc(f.es)}${fl ? ` · <span class="bmatch">${cs.length} matching</span>` : ''}</small></span>` +
-    `<span class="bcnt" aria-label="${cnt.need} ${STAGE[K].need}, ${cnt.shaky} ${STAGE[K].shaky}, ${cnt.getting} ${STAGE[K].getting}, ${cnt.solid} ${STAGE[K].solid}">${['need', 'shaky', 'getting', 'solid'].map(l => `<i class="bp ${l}" title="${STAGE[K][l]}">${cnt[l]}</i>`).join('')}</span>` +
-    `<span class="bst"><i class="sdot ${st}" aria-hidden="true"></i>${STN[st]}</span><span class="btd">${tired ? `${tired} ${cr ? 'asleep' : 'wilting'}` : 'All ' + (cr ? 'awake' : 'watered')}</span><span class="chev" aria-hidden="true"></span></button>` +
+    `<section class="bed${open ? ' open' : ''}" id="bed-${f.id}" style="--h:${f.hue}"><div class="bban"><button class="bt" data-bed="${f.id}" aria-expanded="${open}" aria-controls="bp-${f.id}"><span class="bic">${rico(f.ic)}</span><span class="bn"><b>${esc(f.en)}${lvB(f.lv)}</b><small><span lang="${LANG.code}">${esc(f.es)}</span> · ${all.length} of ${of} words${fl ? ` · <span class="bmatch">${cs.length} matching</span>` : ''}</small></span>` +
+    `<span class="bcnt" aria-label="${cnt.shaky} ${STAGE[K].shaky}, ${cnt.getting} ${STAGE[K].getting}, ${cnt.solid} ${STAGE[K].solid}">${['shaky', 'getting', 'solid'].map(l => `<i class="bp ${l}" title="${STAGE[K][l]}">${cnt[l]}</i>`).join('')}</span>` +
+    `<span class="bst"><i class="sdot ${st}" aria-hidden="true"></i>${gdLvName(st)}</span><span class="btd">${tired ? `${tired} ${cr ? 'asleep' : 'wilting'}` : 'All ' + (cr ? 'awake' : 'watered')}</span><span class="chev" aria-hidden="true"></span></button>` +
     `<button class="prac" data-o="${f.id}" aria-label="Practise ${esc(f.en)} in the Study Hall">Practise</button></div>` +
     (f.perk
       ? `<div class="bperk${on ? ' on' : ''}">${on ? '<b>Bonus on:</b> ' : `<b>Bonus</b> when every ${cr ? 'creature is fully grown' : 'plant is in flower'}: `}${esc(f.perk)}</div>`
@@ -132,7 +226,7 @@ function bedHTML(f) {
         ? cs
             .map(c => {
               const l = wordLv(c),
-                w = S.b[c.id] && wilt(c);
+                w = wilt(c);
               return `<button class="plt lv-${l}${w ? ' wilt' : ''}${watered(c) ? ' wet' : ''}" data-w="${c.id}" aria-label="${esc(c.es)}: ${stageN(c)}${w ? (cr ? ', asleep' : ', wilting') : ''}"><svg viewBox="0 0 60 70" aria-hidden="true">${artOf(c)}</svg><span lang="${LANG.code}">${esc(c.es)}</span></button>`;
             })
             .join('')
@@ -182,5 +276,6 @@ game('col', {
   tip: 'See every word grow from seed to flower',
   look: () => (S.colv === 'creatures' ? 'nest' : 'garden'),
   open: () => colStart(),
+  onPick: () => colStart(), // another pick in the left panel
   view: 'garden'
 });

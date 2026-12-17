@@ -160,25 +160,22 @@ const today = () => {
   const d = new Date();
   return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 };
-// a family's level: share of its words in box 3 or higher (right at least twice): Solid ≥80%, Getting there ≥30% (was 50%
-// until Dec 2026: Need and Shaky lasted too long), Shaky = a quarter of the words seen or one right twice
+// A word's box (her rules, 16 Dec 2026): a right answer goes up one box (a new word: to box 2), a wrong one down one and the
+// word is due at once. Box 2 = right once, 3 = twice, 4 and 5 = three times or more. Box 1 = never right, or lost again.
+// A pack's level, by the share of its words: Solid = 75% in box 3 or higher; Getting there = 50% in box 2 or higher and 15%
+// (of all the words) in box 3 or higher; Emerging ('shaky' in the code) = 15% in box 2 or higher. Time lowers nothing.
 function status(oid) {
   const cs = C.filter(inT([oid])); // a pack, or a group inside one
   if (!cs.length) return 'need';
-  const seen = cs.filter(c => S.b[c.id]),
-    hi = cs.filter(c => box(c.id).b >= 3).length;
-  const r = hi / cs.length;
-  if (r >= 0.8) return 'solid';
-  if (r >= 0.3) return 'getting';
-  if (hi || seen.length >= cs.length / 4) return 'shaky';
-  return 'need';
+  const from = b => cs.filter(c => box(c.id).b >= b).length / cs.length,
+    up = from(2),
+    hi = from(3);
+  if (hi >= 0.75) return 'solid';
+  if (up >= 0.5 && hi >= 0.15) return 'getting';
+  return up >= 0.15 ? 'shaky' : 'need';
 }
-// a word's own level, which is also its plant's (or creature's) stage: seed, sprout, young, in flower
-const wordLv = c => {
-  const x = S.b[c.id];
-  if (!x) return 'need';
-  return x.b >= 4 ? 'solid' : x.b >= 3 ? 'getting' : 'shaky';
-};
+// a word's own level, which is also its plant's (or creature's) stage: none yet (box 1), sprout, young, in flower
+const wordLv = c => ['need', 'need', 'shaky', 'getting', 'solid', 'solid'][box(c.id).b] || 'need';
 const wilt = c => {
   const x = S.b[c.id];
   return !!x && x.d <= Date.now();
@@ -192,7 +189,7 @@ function due(c) {
   return !x || x.d <= Date.now();
 }
 // what the player sees as "to review" (her rule, 13 Dec 2026): a word right at least 3 times (box 4+) whose review date
-// has passed. New and still-shaky words never count. due() above still decides what the Study Hall picks.
+// has passed. Words in a lower box never count. due() above still decides what the Study Hall picks.
 function toReview(c) {
   const x = S.b[c.id];
   return !!x && x.b >= 4 && x.d <= Date.now();
@@ -208,8 +205,8 @@ const perkOn = fid => {
 };
 function record(c, ok) {
   const x = box(c.id);
-  const b = ok ? Math.min(5, x.b + 1) : 1;
-  S.b[c.id] = { b, d: Date.now() + IV[b], t: Date.now() };
+  const b = ok ? Math.min(5, x.b + 1) : Math.max(1, x.b - 1);
+  S.b[c.id] = { b, d: Date.now() + (ok ? IV[b] : 0), t: Date.now() };
   S.at = Date.now();
   const st = S.stats[c.o] || (S.stats[c.o] = { r: 0, w: 0 });
   ok ? st.r++ : st.w++;

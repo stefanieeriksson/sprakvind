@@ -594,6 +594,46 @@ html[lang='sv'] .rx .yo::before {
   padding: 0 0 0 14px;
   list-style: none;
 }
+/* in play, but not open yet (core/progression.js) */
+.mlist.picking .mrow.mlocked,
+.mrow.mlocked {
+  border-style: dashed;
+  background: #ece9e4;
+  color: #6d6862;
+}
+.mlocked .mn b,
+.mlocked .mn small {
+  color: #6d6862;
+}
+.mlocked .mic {
+  background: #dcd8d2;
+  color: #6d6862;
+}
+.mlocked .mlk {
+  grid-area: st;
+  width: 18px;
+  margin-right: 6px;
+}
+.mlocked .mbar i.lk {
+  background: #9b958d;
+}
+/* new small words, on an end screen */
+.dnanew {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.dnanew b {
+  padding: 5px 14px 7px;
+  border-radius: 999px;
+  background: #2f3413;
+  color: #fff;
+}
 .mpart {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: 'nm st' 'br br';

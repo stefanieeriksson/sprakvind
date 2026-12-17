@@ -1,4 +1,5 @@
-// games/three.js: Three in a row ("thr", Test mode; tablets and laptops): match 3 with the small words.
+// games/three.js: Three in a row ("thr", Test mode; tablets and laptops): match 3 with the small words. Its start screen also
+// opens Word Hunt (games/hunt.js), which plays on the same board.
 //
 // Her design (16 Dec 2026):
 // - Every block is a word. Swap two neighbours; three or more of the same GROUP in a line disappear, the rest fall and
@@ -81,8 +82,13 @@ const TH_SLICES = [
 ];
 const thSlice = v => TH_SLICES.find(x => x[0] === v) || TH_SLICES[0];
 // how many groups there are to draw from, and how many can be in play
-const thAll = v => (v === 'dna' ? Object.keys((THD[sgBase()] || {}).groups || {}).length : thMax(v));
-const thMax = v => (thSlice(v)[4] ? Object.keys(thSlice(v)[4]).length : 8);
+const thAll = v => {
+  if (v === 'pair') return thPool().length;
+  const f = thSlice(v)[3],
+    ws = thPool();
+  return Object.keys(thSlice(v)[4] || thNames()).filter(k => ws.filter(w => w[f] === k).length >= 3).length;
+};
+const thMax = v => (thWords().length ? Math.min(TH_SLOTS.length, thAll(v)) : TH_SLOTS.length);
 // how it ends: [id, name, the choices, the one to start with, what a choice is called]
 const TH_ENDS = [
   ['moves', 'Moves', [20, 30, 50], 30, n => n + ' moves'],
@@ -209,23 +215,60 @@ async function thLoad() {
   if (!THD[c]) THD[c] = await window.palLoadThree(c);
   return THD[c];
 }
-const thWords = () => (THD[sgBase()] || { words: [] }).words;
+const thBare = w => w.w.replace(/[¿?]/g, '');
+// the groups are the DNA packs' own (docs/dna.md): their names, and the group each word is in there
+const thNames = () => {
+  const ps = FAM.filter(f => f.dna).flatMap(f => f.parts);
+  return ps.length ? Object.fromEntries(ps.map(x => [x.id, x.en])) : (THD[sgBase()] || {}).groups || {};
+};
+function thWords() {
+  const d = THD[sgBase()];
+  if (!d) return [];
+  if (d.from !== C) {
+    d.from = C; // once per loaded language
+    for (const w of d.words) {
+      const cs = C.filter(c => c.grp && c.es === thBare(w)),
+        c = cs.find(x => x.grp === w.g) || cs[0];
+      w.card = c ? c.id : '';
+      if (c) w.g = c.grp;
+    }
+  }
+  return d.words;
+}
+// the words of a game: the DNA packs and groups picked in the Library, or all of them when none is picked
+function thChosen() {
+  const ids = tIds(sharedT()).filter(id => tOk(id) && fam(tPack(id)).dna);
+  return ids.length
+    ? new Set(ids.flatMap(id => (partOf(id) ? [partOf(id).id] : fam(id).parts.map(x => x.id))))
+    : null;
+}
+const thPool = () => {
+  const on = thChosen(),
+    open = new Set(dnaFams().flatMap(f => openParts(f).map(x => x.id))); // the groups that are open (core/progression.js)
+  return thWords().filter(w => (!on || on.has(w.g)) && open.has(w.g));
+};
+// every group by aspect that has enough words
+const thAspects = () =>
+  Object.entries(thNames())
+    .map(([k, n]) => ({ n, w: thPool().filter(w => w.g === k) }))
+    .filter(x => x.w.length >= 3);
 // the groups of a game: {n: name, key and slot: see thCol, c: colour, w: its words}
 const thGroup = (key, slot, d) => Object.assign({ key, slot, c: thCol(key, slot) }, d);
 function thGroups(cfg) {
-  const all = thWords(),
+  const all = thPool(),
     sym = thP('show') === 'sym';
   if (cfg.v === 'pair') {
-    const ws = frShuffle(all.filter(w => !sym || w.s));
+    const signs = all.filter(w => w.s),
+      ws = frShuffle(sym && signs.length >= cfg.g ? signs : all);
     return ws
       .slice(0, cfg.g)
       .map((w, i) => thGroup('pair.' + i, TH_SLOTS[i], { n: w.w, w: [w], pair: true }));
   }
   const [, , , f, G0] = thSlice(cfg.v),
-    G = G0 || Object.fromEntries(Object.entries(THD[sgBase()].groups).map(([k, n]) => [k, [n, 'ppl']])),
-    gs = frShuffle(Object.keys(G)).map(k =>
-      thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], w: all.filter(w => w[f] === k) })
-    );
+    G = G0 || Object.fromEntries(Object.entries(thNames()).map(([k, n]) => [k, [n, 'ppl']])),
+    gs = frShuffle(Object.keys(G))
+      .map(k => thGroup(cfg.v + '.' + k, G[k][1], { n: G[k][0], w: all.filter(w => w[f] === k) }))
+      .filter(x => x.w.length >= 3);
   // symbols only: the groups that have symbols come first
   if (sym) gs.sort((a, b) => b.w.some(w => w.s) - a.w.some(w => w.s));
   const out = gs.slice(0, cfg.g);
@@ -248,7 +291,7 @@ function thTile(G, near = []) {
   return { id: ++thId, g, w, f, bomb: false };
 }
 // every line of three or more: [{at: [indexes], g}]
-function thRuns(b) {
+function thRuns(b, W = TW, H = TH) {
   const out = [],
     scan = (n, m, ix) => {
       for (let i = 0; i < n; i++)
@@ -259,8 +302,8 @@ function thRuns(b) {
             out.push({ g: t.g, at: Array.from({ length: k - j }, (_, d) => ix(i, j + d)) });
         }
     };
-  scan(TH, TW, (y, x) => y * TW + x);
-  scan(TW, TH, (x, y) => y * TW + x);
+  scan(H, W, (y, x) => y * W + x);
+  scan(W, H, (x, y) => y * W + x);
   return out;
 }
 const thSwap = (b, i, j) => {
@@ -333,8 +376,9 @@ const thFace = (t, G) => {
   if (t.f === 's') return `<span class="ths only">${sgArt(w.s)}</span>`;
   return G[t.g].pair ? word : word + sym;
 };
-const thBlock = (t, G) =>
-  `<button type="button" class="tht${t.w.s ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}" style="${thVars(G[t.g].c)}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
+// plain: Word Hunt, where the meaning must not be read out with the word
+const thBlock = (t, G, plain) =>
+  `<button type="button" class="tht${t.w.s && t.f !== 'en' ? ' has' : ''}${G[t.g].pair ? ' pr' : ''}" data-t="${t.id}"${plain ? ` aria-label="${esc(t.f === 'en' ? t.w.en : t.w.w)}"` : ''} style="${thVars(G[t.g].c)}"><span class="thb">${thFace(t, G)}</span><span class="then"${t.f === 'en' ? ` lang="${sgBase()}"` : ''}>${esc(t.f === 'en' ? t.w.w : t.w.en)}</span><i class="thbomb" aria-hidden="true"></i></button>`;
 const thEl = t => stageEl.querySelector(`.tht[data-t="${t.id}"]`);
 // put every block where it belongs; from = blocks that start above the board (how many rows up)
 function thPlace(s, from) {
@@ -361,25 +405,122 @@ function thPlace(s, from) {
 const thWait = ms => new Promise(r => setTimeout(r, ms));
 const thLive = s => tr3 === s && inProg === 'thr' && !!stageEl.querySelector('.thtiles');
 
+// the bits beside the board that both games have: the groups (their squares are colour pickers), and the styling, folded
+const thLegend = G =>
+  `<div class="thgs"><ul>${G.map((g, i) => `<li><label title="Pick a colour"><input type="color" data-thcol="${i}" value="${g.c}"><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></label></li>`).join('')}</ul></div>`;
+const thFold = () =>
+  `<details class="thfold"${thStore().fold ? ' open' : ''}><summary>Styling</summary>${thPals()}${thSwitches()}</details>`;
+// the space above the board: words and what they mean
+const thMatched = ws =>
+  [...new Map(ws.map(w => [w.w, w])).values()]
+    .slice(0, 5)
+    .map(w => `<span class="thm"><b lang="${sgBase()}">${esc(w.w)}</b> ${esc(w.en)}</span>`)
+    .join('');
+
 // ---------- the start screen ----------
-SUI.thr = cfg => {
-  const e = thEnd(cfg.e),
-    pills = (k, list, on) =>
-      list
-        .map(
-          ([v, t]) =>
-            `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(on)}">${t}</button>`
+// the two games on this board: [id, name, what you do]
+const TH_ACTS = [
+  ['three', 'Three in a row', 'Line up words of the same group'],
+  ['hunt', 'Word Hunt', 'Find the word that fits the meaning']
+];
+// three looks for the start page, to choose from (switch at its bottom; css/36-three-start.css)
+const TH_PAGES = [
+  ['blocks', 'Blocks'],
+  ['flood', 'Flood'],
+  ['wall', 'Wall']
+];
+const thPage = () => (TH_PAGES.find(x => x[0] === thStore().page) || TH_PAGES[0])[0];
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-thpage]');
+  if (!b) return;
+  thPut({ page: b.dataset.thpage });
+  $('#hp').dataset.pg = thPage();
+  b.parentNode
+    .querySelectorAll('[data-thpage]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thpage === thPage()));
+});
+// Word Hunt's modes in a picture, in the block's own ink: blocks (faint), and what matters in full
+const hpBits = (rows, lit) =>
+  rows
+    .map((r, y) =>
+      [...r]
+        .map((ch, x) =>
+          ch === '.'
+            ? ''
+            : `<rect x="${x * 24 + 2}" y="${y * 20 + 2}" width="20" height="16" rx="4" opacity="${ch === 'x' ? 1 : 0.28}"/>`
         )
-        .join('');
-  return {
-    html: `<div class="thh"><div><h3>Three in a row <small>test mode</small></h3><p>Every block is a word. Drag one onto its neighbour so that three of the same group line up. Click or tap a block to see what it means.</p></div><div class="thdemo" aria-hidden="true"></div></div>
- <h4 id="thvh">Match by</h4><div class="thcards" role="group" aria-labelledby="thvh" data-k="v">${TH_SLICES.map(([v, n, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === cfg.v}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
- <div class="thcols"><div><h4 id="thgh">How many groups?</h4><div class="thpills" role="group" aria-labelledby="thgh" data-k="g">${pills(
-   'g',
-   [4, 5, 6, 7, 8].map(n => [n, n]),
-   cfg.g
- )}</div><p class="thnote" id="thgn"></p></div><div>
- <h4 id="theh">Play until</h4><div class="thpills" role="group" aria-labelledby="theh" data-k="e">${pills(
+        .join('')
+    )
+    .join('') + (lit || '');
+const HP_ART = {
+  survival: `<svg viewBox="0 0 168 62">${hpBits(['ooo', 'xxx', 'ooo'], '<g transform="translate(88 14) scale(1.4)"><path d="M12 20.5 4.200 12.800a4.900 4.900 0 0 1 7-6.900l.8.8.8-.8a4.900 4.900 0 0 1 7 6.900z"/></g><path d="M134 24v16M126 32h16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>')}</svg>`,
+  tempo: `<svg viewBox="0 0 168 62">${hpBits(['o.o', '.oo', 'o..'], '<circle cx="114" cy="34" r="22" fill="none" stroke="currentColor" stroke-width="5"/><path d="M114 22v12l8 6M106 5h16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')}</svg>`,
+  casual: `<svg viewBox="0 0 168 62">${hpBits(['o.o', 'oxo', '.oo'], '<path d="M102 19 90 31l12 12M134 19l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')}</svg>`
+};
+// the game's name in blocks, one letter each
+const hpTitle = name =>
+  name
+    .split(' ')
+    .map(
+      (w, k, all) =>
+        `<span>${[...w]
+          .map((ch, i) => {
+            const n = all.slice(0, k).join('').length + i;
+            return `<i style="--n:${n};${thVars(thCol('dna.' + (n % 8), TH_SLOTS[n % 8]))}">${ch}</i>`;
+          })
+          .join('')}</span>`
+    )
+    .join(' ');
+// read the choices again: another pick in the Library, or the words have just been loaded
+const thAgain = () =>
+  setCfg && setCfg.m === 'thr' && !inProg && stageEl.querySelector('.thact') && thUpd && thUpd(setCfg.cfg);
+let thUpd = null;
+SUI.thr = cfg => {
+  const pills = (k, list, on) =>
+    list
+      .map(
+        ([v, t]) =>
+          `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(on)}">${t}</button>`
+      )
+      .join('');
+  const on = (k, v) => `aria-pressed="${cfg[k] === v}"`,
+    onOff = [
+      ['on', 'On'],
+      ['off', 'Off']
+    ],
+    // a big block to pick: a mode of Word Hunt, or a way to match
+    big = (k, v, slot, art, name, what) =>
+      `<button type="button" data-v="${v}" ${on(k, v)} style="${thVars(thCol('dna.' + slot, TH_SLOTS[slot]))}"><span class="hpart" aria-hidden="true">${art}</span><b>${name}</b><span>${what}</span></button>`,
+    // a number of tile groups, as that many colours
+    squares = (k, now) =>
+      [4, 5, 6, 7, 8]
+        .map(
+          n =>
+            `<button type="button" data-v="${n}" aria-pressed="${n === now}" aria-label="${n} tile groups"><span class="hpsq">${TH_SLOTS.slice(
+              0,
+              n
+            )
+              .map((s, i) => `<i style="background:${thCol('dna.' + i, s)}"></i>`)
+              .join('')}</span><b>${n}</b></button>`
+        )
+        .join(''),
+    sample = sgBase() === 'sv' ? 'aldrig' : 'nunca';
+  const ui = {
+    html: `<div class="hp" id="hp" data-pg="${thPage()}">
+ <div class="hphero"><div class="hpwall" id="hpwall" aria-hidden="true"></div><div class="hpin"><div class="thact" role="group" aria-label="Which game?" data-k="act">${TH_ACTS.map(([v, n]) => `<button type="button" data-v="${v}" ${on('act', v)}>${n}</button>`).join('')}</div>
+ <h3 class="hptitle" id="thname"></h3><p id="thwhat"></p></div><div class="thdemo" aria-hidden="true"></div></div>
+ <div data-act="hunt"><div class="hpbig" role="group" aria-label="How do you want to play?" data-k="hm">${HU_MODES.map(([v, n, d], i) => big('hm', v, [0, 3, 6][i], HP_ART[v], n, d)).join('')}</div>
+ <div class="hprow"><div><h4 id="huzh">Board</h4><div class="hpo" role="group" aria-labelledby="huzh" data-k="hz">${HU_SIZES.map(([n, w, h]) => `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.hz)}"><svg viewBox="0 0 ${w * 6} ${h * 5}" style="width:${w * 7}px" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<rect x="${(i % w) * 6 + 0.5}" y="${Math.floor(i / w) * 5 + 0.5}" width="5" height="4" rx="1"/>`).join('')}</svg><b>${n} words</b></button>`).join('')}</div></div>
+ <div><h4 id="huth">On top</h4><div class="hpo hptop" role="group" aria-labelledby="huth" data-k="ht"><button type="button" data-v="meaning" ${on('ht', 'meaning')}><span><em>never</em><i lang="${sgBase()}">${sample}</i></span><b>The meaning</b></button><button type="button" data-v="word" ${on('ht', 'word')}><span><em lang="${sgBase()}">${sample}</em><i>never</i></span><b>The word</b></button></div></div>
+ <div><h4 id="hugh">Tile groups</h4><div class="hpo" role="group" aria-labelledby="hugh" data-k="hg">${squares('hg', Number(cfg.hg))}</div></div></div>
+ <p class="hpnote" id="hugn"></p>
+ <details class="hpmore" id="hpmore"><summary>More choices</summary><div>
+ <div id="husrow"><h4 id="hush">Sentence under the word</h4><div class="thpills" role="group" aria-labelledby="hush" data-k="hs">${pills('hs', onOff, cfg.hs)}</div></div>
+ <div data-hm="survival"><h4 id="huxh">New groups join</h4><div class="thpills" role="group" aria-labelledby="huxh" data-k="hx">${pills('hx', onOff, cfg.hx)}</div><p class="thnote" id="huxn"></p></div>
+ <div data-hm="survival"><h4 id="hudh">Duplicates</h4><div class="thpills" role="group" aria-labelledby="hudh" data-k="hd">${pills('hd', onOff, cfg.hd)}</div><p class="thnote" id="hudn"></p></div></div></details></div>
+ <div data-act="three"><div class="hpbig five" role="group" aria-label="Match by" data-k="v">${TH_SLICES.map(([v, n, what], i) => big('v', v, [0, 3, 2, 4, 6][i], `<span class="hpex" data-ex="${v}"></span>`, n, what)).join('')}</div>
+ <div class="hprow"><div><h4 id="thgh">Tile groups</h4><div class="hpo" role="group" aria-labelledby="thgh" data-k="g">${squares('g', Number(cfg.g))}</div></div>
+ <div><h4 id="theh">Play until</h4><div class="thpills" role="group" aria-labelledby="theh" data-k="e">${pills(
    'e',
    TH_ENDS.map(x => [x[0], x[1]]),
    cfg.e
@@ -391,31 +532,108 @@ SUI.thr = cfg => {
        ns.map(n => [n, nm(n)]),
        cfg[id]
      )}</div>`
- ).join('')}<p class="thnote" id="thuntil"></p></div></div>
+ ).join('')}</div></div><p class="hpnote" id="thgn"></p><p class="hpnote" id="thuntil"></p></div>
+ <p class="hpnote hpwords"><span id="thwords"></span> <button type="button" id="thclear">Use everything</button></p>
+ <div class="hppages" role="group" aria-label="The look of this page"><span>This page</span>${TH_PAGES.map(([v, n]) => `<button type="button" data-thpage="${v}" aria-pressed="${v === thPage()}">${n}</button>`).join('')}</div></div>
  <div class="gofoot thgo"><span class="gico" aria-hidden="true"><i></i><i></i><i></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
-      const demo = stageEl.querySelector('.thdemo');
-      if (!demo) return;
-      ['g', 'moves', 'time', 'stuck'].forEach(k => (c[k] = Number(c[k])));
-      const max = thMax(c.v),
-        g = Math.min(c.g, max),
-        en = thEnd(c.e);
-      stageEl.querySelectorAll('[data-k="g"] button').forEach(b => {
-        b.hidden = Number(b.dataset.v) > max;
-        b.setAttribute('aria-pressed', Number(b.dataset.v) === g);
-      });
+      if (!stageEl.querySelector('.thact')) return;
+      ['g', 'moves', 'time', 'stuck', 'hg', 'hz'].forEach(k => (c[k] = Number(c[k])));
+      const hunt = c.act === 'hunt',
+        show = (at, v) =>
+          stageEl.querySelectorAll(`#hp [data-${at}]`).forEach(x => (x.hidden = x.dataset[at] !== v));
+      // the rows of the game and the mode that are picked
+      show('act', c.act);
+      if (hunt) {
+        show('hm', c.hm === 'survival' ? 'survival' : 'board');
+        $('#hpmore').hidden = c.hm !== 'survival' && c.ht !== 'word';
+      }
+      const name = hunt ? 'Word Hunt' : 'Three in a row',
+        h = $('#thname');
+      if (h.getAttribute('aria-label') !== name) {
+        h.setAttribute('aria-label', name);
+        h.innerHTML = hpTitle(name);
+      }
+      $('#hp').dataset.act = c.act; // (data-act rows are the ones inside it)
+      $('#hp').dataset.mode = hunt ? c.hm : 'three';
+      $('#thwhat').textContent = hunt
+        ? c.ht === 'word'
+          ? 'A word comes up. Find what it means on the board.'
+          : 'A meaning comes up. Find the word on the board.'
+        : 'Every block is a word. Line up three of the same group.';
+      const on = thChosen(),
+        names = on
+          ? Object.entries(thNames())
+              .filter(([k]) => on.has(k))
+              .map(x => x[1])
+          : [];
+      $('#thwords').textContent = on
+        ? `Your pick in the Library: ${names.length > 5 ? `${names.length} tile groups` : names.join(', ')} · ${thPool().length} words.`
+        : 'All DNA words. Pick packs or groups in the Library to play with those.';
+      $('#thclear').hidden = !on;
+      // the number of tile groups: what the pick has, 8 at most
+      const row = (k, max) => {
+        const g = Math.min(c[k], max);
+        stageEl.querySelectorAll(`[data-k="${k}"] button`).forEach(b => {
+          b.hidden = Number(b.dataset.v) > max;
+          b.setAttribute('aria-pressed', Number(b.dataset.v) === g);
+        });
+        return g;
+      };
+      const v = hunt ? 'dna' : c.v,
+        all = thAll(v),
+        max = thMax(v),
+        g = row(hunt ? 'hg' : 'g', max),
+        few = thWords().length > 0 && max < 4 && (!hunt || c.hm === 'survival'),
+        short = `Your pick has ${pl(max, 'tile group')}. Pick at least ${4 - max} more in the Library to play this.`;
+      $('#sgo').disabled = few || (thWords().length > 0 && !max);
+      if (hunt) {
+        $('#hugn').textContent = few
+          ? short
+          : max < 4
+            ? `Your pick has ${pl(max, 'tile group')}, so you play with all of it.`
+            : c.hm === 'survival' && c.hz < 56 && g > 5
+              ? 'On a small board, fewer tile groups give more matches, and more lives.'
+              : '';
+        $('#husrow').hidden = c.ht !== 'word';
+        $('#huxn').textContent =
+          c.hx === 'on'
+            ? all > g
+              ? 'A group you have matched a few times gets no new blocks. When its last one is gone, a new group joins.'
+              : 'Every group you picked is already in play, so there is no new one to join. Pick more, or fewer tile groups.'
+            : 'The same groups all the way.';
+        $('#hudn').textContent =
+          c.hd === 'on'
+            ? 'A few words are on the board twice. Either one is right, so you can choose the one that makes a match.'
+            : g < 8 && c.hz === 56
+              ? 'Every word is there once, as far as the words go. The board has 56 blocks, so with fewer than 8 tile groups some come twice.'
+              : 'Every word is there once, as far as the words go.';
+        const k = huMode(c.hm),
+          [n] = huSize(c.hz),
+          best = (thStore().hunt || {})[huKey(Object.assign({}, c, { hg: g, hz: n }))];
+        $('#dsum').textContent =
+          c.hm === 'survival'
+            ? `Word Hunt: Survival, ${g} tile groups, ${n} words`
+            : `Word Hunt: ${k[1]}, ${n} words`;
+        $('#sinfo').textContent = best
+          ? `Your best: ${c.hm === 'survival' ? best.toLocaleString(LOC()) + ' points' : huTime(best)}`
+          : 'Counts for your word progress. No chips.';
+        return;
+      }
+      const en = thEnd(c.e);
       stageEl.querySelectorAll('.thpills.sub').forEach(x => (x.hidden = x.dataset.of !== c.e));
-      $('#thgn').textContent =
-        c.v === 'pair'
-          ? `${g} words. Each matches its own translation, and its symbol when it has one.`
-          : `${g} of ${thAll(c.v) || '…'}: the game picks which, and shows them beside the board. More groups is harder.`;
+      $('#thgn').textContent = few
+        ? short
+        : c.v === 'pair'
+          ? 'Each word matches its own translation, and its symbol when it has one.'
+          : 'More tile groups is harder.';
       $('#thuntil').textContent =
         c.e === 'stuck'
-          ? 'Reach that many matches before there are no moves left, and you win. With 4 or 5 groups you never get stuck; 7 is a fight and 8 is hard.'
+          ? 'Reach that many matches before there are no moves left. With 4 or 5 groups you never get stuck; 7 is a fight and 8 is hard.'
           : c.e === 'time'
             ? 'The clock stops while blocks fall.'
             : 'As many points as you can.';
-      $('#dsum').textContent = `${thSlice(c.v)[1]}, ${g} groups, ${en[4](c[c.e])}`;
+      $('#dsum').textContent = `${thSlice(c.v)[1]}, ${g} tile groups, ${en[4](c[c.e])}`;
       const best = (thStore().best || {})[thBestKey(Object.assign({}, c, { g }))];
       $('#sinfo').textContent = best ? `Your best: ${best} points` : 'No chips, just points.';
     },
@@ -424,31 +642,55 @@ SUI.thr = cfg => {
         draw = () => {
           if (!demo.isConnected) return;
           const ws = thWords(),
-            pick = ['ask', 'time', 'ask', 'ask', 'yn', 'time'].map((a, i) => [
-              a,
-              ws.filter(w => w.a === a)[i + 1]
-            ]);
-          demo.innerHTML = pick
-            .map(
-              ([a, w]) =>
-                `<span style="${thVars(thCol('aspect.' + a, thSlice('aspect')[4][a][1]))};color:var(--t)" lang="${sgBase()}">${esc(w.w)}</span>`
-            )
+            tile = (w, slot) =>
+              `<span style="${thVars(thCol('dna.' + slot, TH_SLOTS[slot]))}" lang="${sgBase()}">${esc(w.w)}</span>`,
+            // a little board: three of a kind across the middle
+            rows = ['time', 'ppl', 'amt', 'ask', 'ask', 'ask', 'yn', 'do', 'time'],
+            used = new Set();
+          demo.innerHTML = rows
+            .map(a => {
+              const w = ws.find(x => x.a === a && !used.has(x) && x.w.length < 9);
+              used.add(w);
+              return w ? tile(w, TH_SLOTS.indexOf(a)) : '';
+            })
             .join('');
+          $('#hpwall').innerHTML = frShuffle(ws)
+            .slice(0, 110)
+            .map(w => tile(w, Math.floor(Math.random() * 8)))
+            .join('');
+          // each way to match, shown with real words
+          const ex = { dna: 'often', aspect: 'place', function: 'no', kind: 'verb' };
+          stageEl.querySelectorAll('[data-ex]').forEach(el => {
+            const v = el.dataset.ex,
+              f = thSlice(v)[3],
+              w3 = ws.filter(w => f && w[f] === ex[v] && w.w.length < 9).slice(0, 3),
+              p = ws.find(w => w.s === 'never') || ws[0];
+            el.innerHTML = (v === 'pair' ? [p.w, p.en] : w3.map(w => w.w))
+              .map(x => `<i>${esc(x)}</i>`)
+              .join('');
+          });
         };
       const ready = () => {
         draw();
-        const b = demo.isConnected && stageEl.querySelector('[data-k="v"] [aria-pressed="true"]');
-        if (b) b.click(); // the number of groups is known now
+        thAgain(); // the number of groups is known now
+      };
+      $('#thclear').onclick = () => {
+        shareT('');
+        paintMini();
+        thAgain();
       };
       thLoad().then(ready, () => toast('The words could not be loaded. Try again.', true));
     }
   };
+  thUpd = ui.upd;
+  return ui;
 };
 const thBestKey = c => [sgBase(), c.v, c.g, c.e, c[c.e]].join('-');
 
 // ---------- a game ----------
 let tr3 = null;
 function thrGo(cfg) {
+  const hunt = cfg.act === 'hunt'; // Word Hunt: games/hunt.js
   if (!thWords().length) {
     thLoad().then(
       () => mode === 'thr' && !inProg && thrGo(cfg),
@@ -456,6 +698,8 @@ function thrGo(cfg) {
     );
     return;
   }
+  if (hunt) return huGo(cfg);
+  if (thMax(cfg.v) < 4) return toast('Pick more groups in the Library first.');
   const c = Object.assign({}, cfg, { g: Math.min(Number(cfg.g), thMax(cfg.v)) }),
     G = thGroups(c),
     s = (tr3 = {
@@ -480,9 +724,9 @@ function thrGo(cfg) {
   look('thr');
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
-    `<div class="th"><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter shows what a block means, Space picks it up and an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div>` +
+    `<div class="th"><div class="thmain"><div class="thtop" id="thtop" aria-live="polite"><span>The words you match show here.</span></div><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter shows what a block means, Space picks it up and an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="thpts">0</b><span>points</span></div><div><b id="thcnt"></b><span id="thcl"></span></div></div><div class="thbar"><i id="thbari"></i></div>` +
-    `<div class="thgs"><ul>${G.map((g, i) => `<li><label title="Pick a colour"><input type="color" data-thcol="${i}" value="${g.c}"><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></label></li>`).join('')}</ul>${thPals()}</div>${thSwitches()}<button type="button" class="thhint" id="thhint">Show me a move</button></aside></div>`;
+    `${thLegend(G)}<button type="button" class="thhint" id="thhint">Show me a move</button>${thFold()}</aside></div>`;
   thDress();
   thPlace(s, Array(TW).fill(TH + 1));
   thPaint(s);
@@ -684,6 +928,7 @@ async function thBurst(s, runs, hot, chain) {
   beep(true);
   // the matched words turn over and show what they mean
   lined.forEach(i => thEl(s.b[i]).classList.add('show'));
+  $('#thtop').innerHTML = thMatched([...lined].map(i => s.b[i].w));
   thHud(s);
   const say = $('#thsay'),
     big = runs.some(r => r.at.length > 4)
@@ -785,6 +1030,12 @@ async function thOver(s, won) {
   bindEnd(s);
 }
 
+// the styling fold stays as it was left
+document.addEventListener(
+  'toggle',
+  e => e.target.classList && e.target.classList.contains('thfold') && thPut({ fold: e.target.open ? 1 : 0 }),
+  true
+);
 // the colour pickers and the palettes beside the board
 document.addEventListener('input', e => {
   const x = e.target;
@@ -811,11 +1062,20 @@ game('thr', {
   tip: 'Match 3 with the small words',
   look: 'thr',
   go: 'thrGo',
+  onPick: () => thAgain(), // a pick in the Library
   sizes: [[30], 30],
   topic: () => '',
   extra: d => {
     const of = (list, v, df) => (list.includes(Number(v)) ? Number(v) : df);
     return {
+      act: d.act === 'hunt' ? 'hunt' : 'three',
+      hm: huMode(d.hm)[0],
+      hg: of([4, 5, 6, 7, 8], d.hg, 8),
+      hz: huSize(d.hz)[0],
+      hx: d.hx === 'off' ? 'off' : 'on',
+      hd: d.hd === 'on' ? 'on' : 'off',
+      ht: d.ht === 'word' ? 'word' : 'meaning',
+      hs: d.hs === 'off' ? 'off' : 'on',
       v: thSlice(d.v)[0],
       g: of([4, 5, 6, 7, 8], d.g, 6),
       e: thEnd(d.e)[0],
@@ -824,17 +1084,29 @@ game('thr', {
       stuck: of(TH_ENDS[2][2], d.stuck, TH_ENDS[2][3])
     };
   },
-  keys: [
-    ['← ↑ ↓ →', 'move, or swap the one you picked up'],
-    ['space', 'pick a block up'],
-    ['↵', 'show what it means']
-  ],
+  keys: () =>
+    tr3 && tr3.hunt
+      ? (tr3.surv ? [] : [['← →', 'the word before, the next one']]).concat([
+          ['↵', 'go on after a miss'],
+          ['Q', 'hear the word'],
+          ['A', 'hear the sentence']
+        ])
+      : [
+          ['← ↑ ↓ →', 'move, or swap the one you picked up'],
+          ['space', 'pick a block up'],
+          ['↵', 'show what it means']
+        ],
   leave: 'Leave this game?',
   state: () => tr3,
   track: 'three',
   view: 'three',
   play: 'three',
   params: (p, a) => {
+    if (a.act === 'hunt') {
+      p.sub_game = 'hunt_' + a.hm;
+      p.game_parameters = `groups=${a.hg},top=${a.ht},words=${a.hz},join=${a.hx},duplicates=${a.hd},colours=${thP('col')},show=${thP('show')}`;
+      return;
+    }
     p.sub_game = a.v;
     p.game_parameters = `groups=${a.g},until=${a.e},${a.e}=${a[a.e]},colours=${thP('col')},show=${thP('show')}`;
   }

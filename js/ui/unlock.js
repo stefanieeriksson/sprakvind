@@ -10,7 +10,7 @@ function unlockOpens(id) {
     if (hasPet() && [2, 3, 4].some(L => petLvNeed(L).includes(id))) out.push('Pet');
   } catch (e) {}
   try {
-    if (hasWit() && ['medium', 'hard'].some(l => wLvNeed(l).includes(id))) out.push('Witness');
+    if (hasWit() && ['easy', 'medium', 'hard'].some(l => wLvNeed(l).includes(id))) out.push('Witness');
   } catch (e) {}
   return out;
 }
@@ -20,7 +20,7 @@ function unlockRowHTML(li) {
   if (!n) return '';
   const inner = S.apk
     ? `<div class="unlrow off"><span class="unlst" aria-hidden="true">★</span><span>${n === 1 ? 'A new word pack to pick' : n + ' new word packs to pick'}. Turn off “Enable all language packs” in Settings to pick.</span></div>`
-    : `<button type="button" class="unlrow" data-unl><span class="unlst" aria-hidden="true">★</span><span><b>${n === 1 ? 'Pick a new word pack' : 'Pick ' + n + ' new word packs'}</b><small>A pack of yours reached Solid.</small></span></button>`;
+    : `<button type="button" class="unlrow" data-unl><span class="unlst" aria-hidden="true">★</span><span><b>${n === 1 ? 'Pick a new word pack' : 'Pick ' + n + ' new word packs'}</b><small>You reached Solid.</small></span></button>`;
   return li ? `<li class="munl">${inner}</li>` : inner;
 }
 let unlSel = '';
@@ -33,7 +33,7 @@ function unlockHTML() {
       cnt = C.filter(c => c.o === f.id).length;
     return `<button type="button" class="unlc${unlSel === f.id ? ' sel' : ''}" data-unp="${f.id}"${off ? ' disabled' : ''} aria-pressed="${unlSel === f.id}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="unln"><b>${esc(f.en)}</b><small><span lang="${LANG.code}">${esc(f.es)}</span> · ${pl(cnt, 'word')}</small>${off ? `<small class="unlo">After ${esc(fam(PREQ[f.id]).en)}</small>` : ops.length ? `<small class="unlo">Opens more of: ${ops.join(' · ')}</small>` : ''}</span></button>`;
   };
-  return `<h3 id="unlh">Pick a new word pack</h3><p>One of your packs reached Solid, so you can unlock one more${n > 1 ? ` (${n} picks waiting)` : ''}. It joins Smart mix, Surprise, the Library and the Garden.</p>
+  return `<h3 id="unlh">Pick a new word pack</h3><p>You reached Solid, so you can unlock one more pack${n > 1 ? ` (${n} picks waiting)` : ''}. It joins Smart mix, Surprise, the Library and the Garden.</p>
  <div class="unlg" role="group" aria-labelledby="unlh">${can.map(f => card(f)).join('')}${later.map(f => card(f, true)).join('')}</div>
  <div class="btns"><button type="button" id="unllater">Later</button><button type="button" class="pri" id="unlgo"${unlSel ? '' : ' disabled'}>${unlSel ? 'Unlock ' + esc(fam(unlSel).en) : 'Pick a pack'}</button></div>`;
 }

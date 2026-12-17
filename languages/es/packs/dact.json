@@ -11,12 +11,12 @@
  "dna": true,
  "parts": [
   {"id": "ser", "en": "Ser: who or what it is", "why": "what it is, not how it is right now"},
-  {"id": "estar", "en": "Estar and hay: how and where", "why": "how it is, where it is, that it is there"},
-  {"id": "having", "en": "Having", "why": "you have it, or you have done it"},
+  {"id": "estar", "en": "Estar and hay: how and where", "why": "how it is, where it is, that it is there", "with": 1},
+  {"id": "having", "en": "Having", "why": "you have it, and that goes for hunger and thirst too", "with": 1},
   {"id": "doing", "en": "Doing", "why": "something happens"},
   {"id": "help", "en": "Helpers", "why": "need another verb"},
-  {"id": "think", "en": "Thinking and saying", "why": "in your head or your mouth"},
   {"id": "did", "en": "Did", "why": "it already happened"},
+  {"id": "think", "en": "Thinking and saying", "why": "in your head or your mouth"},
   {"id": "soft", "en": "Softer helpers", "why": "less direct, or in the past"}
  ],
  "words": [
@@ -34,8 +34,8 @@
   {"w": "tiene", "en": "has", "t": "v", "grp": "having", "ch": ["tiene que", "has to"], "x": ["Tiene tres sombreros, pero no tiene paraguas.", "He has three hats, but he doesn’t have an umbrella."], "q": ["¿Tiene paraguas?", "Does he have an umbrella?"], "nt": "Tiene que + verb means “has to”: tiene que dormir."},
   {"w": "tengo", "en": "I have", "t": "v", "grp": "having", "ch": ["tengo que", "I have to"], "x": ["No tengo tiempo, estoy en mi descanso.", "I don’t have time, I’m on my break."], "q": ["¿Tienes tiempo?", "Do you have time?"], "nt": "Also for hunger and cold: tengo hambre, tengo frío."},
   {"w": "tenía", "en": "had", "t": "v", "grp": "having", "ch": ["tenía que", "had to"], "x": ["Tenía un plan, pero luego empezó a llover.", "I had a plan, but then it started to rain."]},
-  {"w": "ha", "en": "has (done something)", "t": "v", "grp": "having", "x": ["Alguien ha dejado la puerta abierta.", "Someone has left the door open."], "nt": "Only in front of a past form: ha comido. For having a thing: tiene."},
-  {"w": "he", "en": "I have (done something)", "t": "v", "grp": "having", "x": ["He perdido el otro guante.", "I’ve lost the other glove."], "nt": "Only in front of a past form: he comido. For having a thing: tengo."},
+  {"w": "ha", "en": "has (done something)", "t": "v", "grp": "did", "x": ["Alguien ha dejado la puerta abierta.", "Someone has left the door open."], "nt": "Only in front of a past form: ha comido. For having a thing: tiene."},
+  {"w": "he", "en": "I have (done something)", "t": "v", "grp": "did", "x": ["He perdido el otro guante.", "I’ve lost the other glove."], "nt": "Only in front of a past form: he comido. For having a thing: tengo."},
   {"w": "va", "en": "goes / is going (to)", "t": "v", "grp": "doing", "ch": ["va a", "is going to"], "x": ["Va a llover, y no tenemos paraguas.", "It’s going to rain, and we don’t have an umbrella."], "nt": "Va a + verb is the future you’ll hear most."},
   {"w": "voy", "en": "I go / I’m going (to)", "t": "v", "grp": "doing", "ch": ["¡ya voy!", "I’m coming!"], "x": ["Voy a dormir cinco minutos más.", "I’m going to sleep for five more minutes."], "q": ["¿No te levantas?", "Aren’t you getting up?"]},
   {"w": "viene", "en": "comes / is coming", "t": "v", "grp": "doing", "ch": ["ya viene", "is on the way"], "x": ["Viene ahora, está buscando las llaves.", "She’s coming now, she’s looking for her keys."], "q": ["¿Cuándo viene?", "When is she coming?"]},
@@ -68,6 +68,9 @@
   {"w": "podía", "en": "could (was able to)", "t": "v", "grp": "soft", "x": ["No podía abrir el bote.", "I couldn’t open the jar."]},
   {"w": "podría", "en": "could (would be able to)", "t": "v", "grp": "soft", "x": ["¿Podría repetirlo más despacio?", "Could you repeat that more slowly?"]},
   {"w": "debería", "en": "should (ought to)", "t": "v", "grp": "soft", "x": ["Debería ir al gimnasio, pero llueve.", "I should go to the gym, but it’s raining."]},
-  {"w": "suele", "en": "usually does", "t": "v", "grp": "soft", "x": ["Mi padre suele comer a las dos.", "My dad usually has lunch at two."], "nt": "A verb in Spanish: suele + another verb."}
+  {"w": "suele", "en": "usually does", "t": "v", "grp": "soft", "x": ["Mi padre suele comer a las dos.", "My dad usually has lunch at two."], "nt": "A verb in Spanish: suele + another verb."},
+  {"w": "eres", "en": "you are (who or what)", "t": "v", "grp": "ser", "x": ["¿Eres la hermana de Pablo?", "Are you Pablo’s sister?"], "nt": "Who or what you are. For how or where you are: estás."},
+  {"w": "estás", "en": "you are (how or where)", "t": "v", "grp": "estar", "x": ["¿Estás en casa?", "Are you at home?"], "nt": "How or where you are. For who or what you are: eres."},
+  {"w": "tienes", "en": "you have", "t": "v", "grp": "having", "x": ["¿Tienes un paraguas?", "Do you have an umbrella?"]}
  ]
 }

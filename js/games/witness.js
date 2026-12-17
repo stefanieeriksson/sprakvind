@@ -864,9 +864,11 @@ const WSIZES = [
   [10, 'Large'],
   [0, 'Surprise me']
 ];
-// language pack progression (core/progression.js): Medium and Hard need the packs their statements' words come from
+// language pack progression (core/progression.js): Medium and Hard need the packs their statements' words come from. Easy
+// needs only these three, and without them the Witness is locked (her rule, 17 Dec 2026); its other packs are grey in play
+const WEASY = ['gente', 'col', 'adj'];
 const wLvNeed = lv => {
-  if (lv === 'easy') return [];
+  if (lv === 'easy') return WEASY.filter(id => FAM.some(f => f.id === id) && !packOpen(id));
   const ws = [];
   for (const c of PACK.witness.cases)
     if (wlvl(c) === lv) for (const v of Object.values(c.wa || {})) ws.push(...(Array.isArray(v) ? v : [v]));
@@ -888,7 +890,12 @@ SUI.wit = cfg => {
  <div class="segw"><h4 id="wz">Statements in the case</h4><div class="seg" role="group" aria-labelledby="wz" data-k="n">${WSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '3 to 10'} statements"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('wit')}<div class="wgo"><p id="sinfo"></p><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
+      const nd = wLvNeed(cfg.t);
       $('#sgo').textContent = `Open the case file${cfg.n ? ` · ${cfg.n} statements` : ''}`;
+      $('#sgo').disabled = !!nd.length;
+      if (nd.length)
+        return void ($('#sinfo').textContent =
+          'The Witness opens when you have these word packs: ' + packNames(nd));
       $('#sinfo').textContent =
         'Each sketch that matches every detail the witness mentions earns a chip.' +
         (perkOn('cosas') ? ' Bonus on: +1 more for each.' : '');
@@ -906,6 +913,7 @@ function witGo(cfg) {
   }
   let lv = ['easy', 'medium', 'hard'].includes(cfg.t) ? cfg.t : 'easy';
   if (wLvNeed(lv).length) lv = 'easy';
+  if (wLvNeed(lv).length) return toast('The Witness is not open yet');
   let cs = PACK.witness.cases.map((c, i) => Object.assign({ id: 'w' + i }, c)).filter(c => wlvl(c) === lv);
   if (!cs.length) cs = PACK.witness.cases.map((c, i) => Object.assign({ id: 'w' + i }, c));
   const q = fillSet(cs, n);

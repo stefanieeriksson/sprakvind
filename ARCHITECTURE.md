@@ -102,6 +102,8 @@ js/
                         toggle: words, questions, the door. Content in languages/<code>/signs.json, fetched when its screen opens.
     three.js            Three in a row ("thr", Test mode, docs/three.md): match 3 with the small words, 8 x 7 blocks. Content in
                         languages/<code>/three.json, fetched when its screen opens; the symbols come from signs-art.js.
+    hunt.js             Word Hunt (Test mode, docs/three.md): find the word that fits the meaning, on Three in a row's board and
+                        start screen. Survival, Tempo, Casual.
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
     delivery.js         Delivery ("dlv", Test mode): the engine: jobs list (DV_JOBS) and unlocks, the start screen, the
                         route finder, the car, the timer, shifts of 4/7/12/20, the result chips (dvOne/dvSet/dvSeq →
@@ -123,7 +125,8 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
-    garden.js           The garden ("col"): beds per family (unlocked packs only), filters, one word up close.
+    garden.js           The garden ("col"): a bed per pack with at least one plant (a word right once), best words first; sort switch.
+                        Laptops: the left panel's pick and status chips steer it; phones: its own row of pack levels.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
     gull.js             The gull (HP only, products/hp/gull/README.md): greets you, steals learned words while you're
                         away (at most 5), you win them back. Lines: the language file's "gull" section. S.gl per language.
@@ -136,11 +139,13 @@ js/
     answers.js          The result box, the four answer tiles and actRow (the row for Next / Check under a question);
                         fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
                         (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
-    art.js              Drawn plants, creatures, people (seeded by the word).
-    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen but
-                        the Garden: on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
+    art.js              Drawn creatures and people (seeded by the word).
+    plants.js           The garden's plants, in two looks (Growing blooms, Growing plants), picked with the
+                        switch at the top right of the Garden; kept on the device.
+    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen:
+                        on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
                         (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
-                        which Market, Pet and Witness ignore. It never opens the Garden; on the Garden page a row opens that pack.
+                        which Market, Pet and Witness ignore; the Garden shows what is picked there.
     toast.js            The small pop-up message.
     unlock.js           The "Pick a new word pack" picker (unlockOffer, styles in css/12-sets-dialogs.css) and the
                         waiting row at the top of the Library and the Garden (unlockRowHTML).
@@ -162,7 +167,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
@@ -338,7 +343,7 @@ panel, white Market with purple accents; the fruit-stall picture uses the Market
 From 13 Dec 2026 old defaults are numbered "Default v1", "Default v2"… (her choice): Default v2 baked in the balanced
 answer tiles and the deep teal Casino felt, and "Default v1" (preset key v3, the former Original v3) holds what they
 replaced, via `PV1` in palette.js, which also gives every other preset those old values. Next time add a "Default v2"
-preset and a `PV2` the same way. Status colours (Need, Shaky, Getting
+preset and a `PV2` the same way. Status colours (Need, Emerging, Getting
 there, Solid) are one set used everywhere, the pack panel included; don't add per-area status slots. Give the other presets the old values of the baked slots they didn't set, so they keep
 their look. The game has one look (light) in both OS modes (`color-scheme: light` in 01-base.css), so `light-dark()` always
 takes its first value; new colours need no dark value.

@@ -53,6 +53,8 @@ const SY_RULES = {
     }
     return o;
   },
+  // what is unlocked: both together; after a new start (core/progression.js, v) the older one is dropped
+  pg: (a, b, bNew) => (syNum(a.v) === syNum(b.v) ? syMax(a, b, bNew) : syNum(a.v) > syNum(b.v) ? a : b),
   // the best Run: the higher score, with its world and ghost
   bests: (a, b, bNew) => {
     const o = syMax(a, b, bNew),
