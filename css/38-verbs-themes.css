@@ -1,0 +1,609 @@
+/* css/38-verbs-themes.css: the themes of Verbs, to try out (games/verbs-art.js has the drawings). Everything hangs on
+   .stage[data-vbth='…']; the theme Original has nothing here but the buttons that switch. */
+
+/* ---------- the buttons that switch, on the start page and under a round ---------- */
+.vbthemes > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--vt);
+  font-size: 14px;
+}
+.vbthemes > div > span {
+  margin-right: 6px;
+  font-weight: 700;
+}
+.vbset .vbthemes {
+  margin-bottom: 18px;
+}
+#stage .vbthemes button {
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 16%);
+  color: var(--vt);
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .vbthemes button[aria-pressed='true'] {
+  background: var(--vt);
+  color: var(--vf);
+}
+.vb > .vbthemes {
+  z-index: 2;
+  grid-row: 3;
+  grid-column: 1 / -1;
+  align-self: start;
+  justify-self: end;
+  margin-top: 14px;
+}
+.vb > .vbadj summary {
+  min-height: 36px;
+}
+
+/* ---------- each theme's letters and materials ---------- */
+.stage[data-look='vrb'][data-vbth='time'] {
+  --vfont: 'Limelight', 'Lilita One', serif;
+  --vline: #d9a441;
+  --vd: #0d122b;
+}
+.stage[data-look='vrb'][data-vbth='fantasy'] {
+  --vfont: 'Metamorphous', Georgia, serif;
+  --vline: #b98a3a;
+  --vd: #2a1a12;
+}
+.stage[data-look='vrb'][data-vbth='haunted'] {
+  --vfont: 'Griffy', 'Lilita One', cursive;
+  --vline: #c99a48;
+  --vd: #100d24;
+}
+.stage[data-look='vrb'][data-vbth='alien'] {
+  --vfont: 'Audiowide', Manrope, sans-serif;
+  --vline: #8ff0ff;
+  --vd: #0b0e2a;
+}
+.stage[data-vbth]:not([data-vbth='original'])
+  :is(.vbttl, .vbq, .vbsafe .vbhead p, .vbfin h3, .vbtag b, .vbgo #dsum, .vbgo #sgo) {
+  font-family: var(--vfont);
+  font-weight: 400;
+}
+
+/* ---------- a start page: one picture, the verbs are places in it ---------- */
+#stage .vbthemed {
+  margin: calc(-1 * var(--sp));
+  margin-bottom: 0;
+}
+#stage .vbthemed .vbthemes {
+  margin: 0;
+  padding: 12px var(--sp);
+}
+.vbworld {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 1200 / 620;
+}
+.vbworld .vbart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vbthemed + .vbgo {
+  margin-top: 0;
+}
+.vbtitle {
+  position: absolute;
+  top: 5%;
+  left: 3.4%;
+  width: 48%;
+}
+#stage .vbworld .vbttl {
+  color: #fff;
+  font-size: 4.6cqw;
+  line-height: 1.02;
+}
+#stage .vbtitle p {
+  margin: 0.8cqw 0 0;
+  color: #fff;
+  font-size: max(14px, 1.45cqw);
+  font-weight: 600;
+  line-height: 1.35;
+}
+#stage [data-vbth='time'] .vbttl,
+#stage.stage[data-vbth='time'] .vbttl {
+  color: #f6cf7a;
+}
+#stage.stage[data-vbth='time'] .vbtitle {
+  width: 54%;
+}
+#stage.stage[data-vbth='time'] .vbworld .vbttl {
+  font-size: 3.6cqw;
+}
+#stage.stage[data-vbth='fantasy'] .vbtitle {
+  top: 11.5%;
+  left: 7%;
+  width: 30%;
+}
+#stage.stage[data-vbth='fantasy'] .vbtitle :is(h3, p) {
+  color: #3a2413;
+}
+#stage.stage[data-vbth='fantasy'] .vbworld .vbttl {
+  font-size: 3.7cqw;
+}
+#stage.stage[data-vbth='haunted'] .vbtitle {
+  top: 8%;
+  width: 22%;
+}
+#stage.stage[data-vbth='haunted'] .vbworld .vbttl {
+  color: #ffcf7a;
+  font-size: 6.6cqw;
+  line-height: 0.92;
+}
+#stage.stage[data-vbth='alien'] .vbworld .vbttl {
+  color: #b8f59a;
+  font-size: 4.8cqw;
+}
+#stage.stage[data-vbth='alien'] .vbtitle {
+  width: 36%;
+}
+#stage .vbspots button {
+  position: absolute;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.2cqw;
+  background: none;
+  color: #fff;
+}
+.vbtag {
+  display: grid;
+  width: max-content;
+  justify-items: center;
+  line-height: 1.1;
+  transition: transform 0.18s ease-out;
+}
+.vbtag b {
+  font-size: 2.5cqw;
+}
+.vbtag span {
+  font-size: max(11.5px, 1.15cqw);
+  font-weight: 700;
+}
+#stage .vbspots button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.vbshut {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.vbshut svg {
+  width: 2.6cqw;
+}
+/* time travel: the words stand on the poster's white edge; the chosen one is lit, with a ticket */
+[data-vbth='time'] .vbtag {
+  height: 25%;
+  align-content: center;
+  color: #2a2140;
+}
+#stage.stage[data-vbth='time'] .vbspots button {
+  border-radius: 0;
+}
+#stage.stage[data-vbth='time'] .vbspots [aria-pressed='true'] {
+  box-shadow:
+    0 0 0 0.45cqw #f6cf7a,
+    0 0 4cqw 1cqw rgb(255 207 122 / 0.75);
+}
+#stage.stage[data-vbth='time'] .vbspots [aria-pressed='true']::before {
+  content: 'Selected';
+  position: absolute;
+  top: 46%;
+  padding: 0.5cqw 1.2cqw;
+  border: 0.3cqw double #fff;
+  border-radius: 0.5cqw;
+  background: #b3413a;
+  color: #fff;
+  font-family: var(--vfont);
+  font-size: 1.7cqw;
+  transform: rotate(-9deg);
+}
+[data-vbth='time'] .vbshut svg {
+  width: 3.4cqw;
+  padding: 0.5cqw;
+  border-radius: 50%;
+  background: #f6ead0;
+  color: #6d4f34;
+}
+/* fantasy: a ribbon under the place; a banner is planted on the chosen one */
+[data-vbth='fantasy'] .vbtag {
+  padding: 0.5cqw 2.2cqw 0.6cqw;
+  background: #7a2c24;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1cqw) 50%, 100% 100%, 0 100%, 1cqw 50%);
+  color: #f8e8c2;
+}
+[data-vbth='fantasy'] .vbtag b {
+  font-size: 1.9cqw;
+}
+[data-vbth='fantasy'] .vbspots [aria-pressed='true'] .vbtag {
+  background: #3a2140;
+  transform: scale(1.14);
+}
+[data-vbth='fantasy'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 8% 22%;
+  border: 0.35cqw dashed #7a2c24;
+  border-radius: 50%;
+}
+[data-vbth='fantasy'] .vbshut {
+  color: #8a6a3c;
+}
+/* haunted house: a brass plate under the window; the chosen one is lit */
+[data-vbth='haunted'] .vbtag {
+  padding: 0.4cqw 1.2cqw 0.5cqw;
+  border-radius: 0.4cqw;
+  background: #c99a48;
+  color: #1d1430;
+}
+#stage.stage[data-vbth='haunted'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 1% 0 28%;
+  border-radius: 0.6cqw;
+  box-shadow:
+    0 0 0 0.4cqw #ffe08a,
+    0 0 5cqw 1.6cqw rgb(255 190 84 / 0.8);
+}
+[data-vbth='haunted'] .vbspots [aria-pressed='true'] .vbtag {
+  z-index: 1;
+  background: #ffe08a;
+}
+[data-vbth='haunted'] .vbshut {
+  display: none; /* the boards say it */
+}
+/* undercover alien: a label from the ship's screen; the chosen planet is in its sights */
+[data-vbth='alien'] .vbtag {
+  padding: 0.5cqw 1.3cqw 0.6cqw;
+  border: 2px solid #8ff0ff;
+  border-radius: 0.7cqw;
+  background: rgb(11 14 42 / 0.86);
+  color: #d9fbff;
+}
+[data-vbth='alien'] .vbtag b {
+  font-size: 2cqw;
+}
+[data-vbth='alien'] .vbspots [aria-pressed='true'] .vbtag {
+  background: #8ff0ff;
+  color: #0b0e2a;
+}
+[data-vbth='alien'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  top: 2%;
+  width: 17.5cqw;
+  aspect-ratio: 1;
+  border: 0.3cqw dashed #8ff0ff;
+  border-radius: 50%;
+  animation: va-turn 30s linear infinite;
+}
+[data-vbth='alien'] .vbshut {
+  color: #9aa3d6;
+}
+/* the start bar: where you are going, and the verb as pieces */
+.vbthemed + .vbgo {
+  border-top: 3px solid var(--vline);
+}
+.vbthemed + .vbgo #dsum {
+  font-size: 21px;
+}
+.vbthemed + .vbgo .pinfo {
+  flex: 1 1 300px;
+}
+.vbthemed + .vbgo .vbdemo {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: none;
+}
+#stage .vbthemed + .vbgo .vbdemo .vbp {
+  --ph: 44px;
+}
+#stage .vbthemed + .vbgo #sgo {
+  padding-inline: 34px;
+  font-size: 21px;
+}
+
+/* ---------- a round: the theme's room behind it ---------- */
+.vbscene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 19px;
+}
+.vbscene .vbart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the words come first: the room is only faintly there, in the theme's dark colour, and nothing moves behind them */
+.vbscene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--vf) 82%, transparent);
+}
+.vbscene .vbart * {
+  animation: none;
+}
+.vbscene ~ * {
+  position: relative;
+}
+.vbscene ~ .vb :is(.vbsafe, .vbplay .vbhead) {
+  border: 3px solid var(--vline);
+}
+.vbscene ~ .vb .vbplay .vbhead {
+  background: var(--vd);
+}
+.vbscene ~ .vb .vbplay .vbcols {
+  padding-inline: 21px;
+}
+#stage .vbscene ~ .vb .vbturn {
+  background: color-mix(in srgb, var(--vd), var(--vline) 34%);
+}
+.vbscene ~ .vb .vbadj,
+.vbscene ~ .vb .vbthemes {
+  color: #fff;
+}
+.vbscene ~ .vb .vbadj {
+  padding: 4px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--vd) 86%, transparent);
+}
+.vbscene ~ .vb .vbthemes {
+  margin-top: 18px;
+  margin-right: 14px;
+}
+#stage .vbscene ~ .vb .vbcols .vbp.up,
+#stage .vbscene ~ .vb .vbcols .given .vbp {
+  opacity: 0.45;
+}
+/* a little lower pieces, so that the theme buttons are on the screen too */
+.vbscene ~ .vb:not(.vbdone) {
+  --ph: clamp(var(--pmin), calc((100vh - 296px) / (var(--rows, 9) + 1) - 8px), 64px);
+}
+.vbscene ~ .vb .vbplay .vbhead {
+  padding-block: 8px 12px;
+}
+/* the departure board, in brass */
+#stage.stage[data-vbth='time'] .vb :is(.vbsafe, .vbplay .vbhead) {
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 4px var(--vd),
+    inset 0 0 0 5px var(--vline);
+}
+#stage.stage[data-vbth='time'] .vbq {
+  color: #ffd27a;
+  font-size: clamp(22px, 2.2vw, 31px);
+}
+/* planks with a piece of parchment nailed to it; the safe place is a book in leather */
+#stage.stage[data-vbth='fantasy'] .vbplay .vbhead {
+  border-color: #24160f;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(transparent 0 44px, #24160f 44px 47px),
+    linear-gradient(90deg, #6b4327, #7d5030 45%, #62391f);
+}
+#stage.stage[data-vbth='fantasy'] .vbask {
+  position: relative;
+  padding: 6px 16px;
+  background: #f1dfb2;
+  clip-path: polygon(
+    0 6%,
+    12% 0,
+    30% 5%,
+    55% 0,
+    78% 6%,
+    100% 1%,
+    99% 40%,
+    100% 96%,
+    80% 100%,
+    52% 95%,
+    28% 100%,
+    0 95%,
+    1% 50%
+  );
+}
+#stage.stage[data-vbth='fantasy'] .vbq {
+  color: #3a2413;
+  font-size: clamp(22px, 2.3vw, 32px);
+}
+#stage.stage[data-vbth='fantasy'] .vbplay .vbturn {
+  background: #7a2c24;
+  color: #f8e8c2;
+}
+#stage.stage[data-vbth='fantasy'] .vbsock::before {
+  background: rgb(36 22 15 / 0.45);
+}
+#stage.stage[data-vbth='fantasy'] .vbsafe {
+  border: 5px solid #5a2a1c;
+  border-radius: 8px 18px 18px 8px;
+  box-shadow:
+    inset 0 0 0 2px var(--vline),
+    0 10px 30px rgb(0 0 0 / 0.5);
+}
+/* a gilded picture frame */
+#stage.stage[data-vbth='haunted'] .vb :is(.vbsafe, .vbplay .vbhead) {
+  border: 9px ridge #c99a48;
+  border-radius: 6px;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.55);
+}
+#stage.stage[data-vbth='haunted'] .vbq {
+  color: #ffe6b0;
+  font-size: clamp(30px, 3.3vw, 46px);
+}
+/* the ship's screens */
+#stage.stage[data-vbth='alien'] .vb :is(.vbsafe, .vbplay .vbhead) {
+  border-width: 2px;
+  border-radius: 26px 8px 26px 8px;
+  box-shadow: 0 0 26px rgb(143 240 255 / 0.35);
+}
+#stage.stage[data-vbth='alien'] .vbq {
+  color: #c9f6ff;
+  font-size: clamp(22px, 2.3vw, 32px);
+}
+#stage.stage[data-vbth='fantasy'] .vbsafe .vbhead p,
+#stage.stage[data-vbth='alien'] .vbsafe .vbhead p {
+  font-size: clamp(26px, 2.8vw, 40px);
+}
+/* the end: on a panel, so that it can be read */
+#stage .vbscene ~ .vbdone {
+  padding: 22px 28px;
+  border: 3px solid var(--vline);
+  border-radius: 18px;
+  background: var(--vf);
+}
+
+/* ---------- what moves in the drawings (paused by ui/idle.js when nothing happens) ---------- */
+.va-tw {
+  animation: va-tw 3.6s ease-in-out infinite alternate;
+}
+.va-gl {
+  animation: va-tw 1.7s ease-in-out infinite alternate;
+}
+.va-spin {
+  animation: va-turn 40s linear infinite;
+}
+.va-back {
+  animation: va-turn 30s linear infinite reverse;
+}
+/* the big clock runs backwards */
+.va-min {
+  animation: va-turn 24s linear infinite reverse;
+}
+.va-hour {
+  animation: va-turn 288s -60s linear infinite reverse;
+}
+.va-fl {
+  animation: va-fl 0.9s ease-in-out infinite alternate;
+}
+.va-bob {
+  animation: va-bob 3.2s ease-in-out infinite alternate;
+}
+.va-br {
+  animation: va-br 2.6s ease-in-out infinite alternate;
+}
+.va-zz {
+  animation: va-zz 4s ease-in-out infinite;
+}
+.va-tail {
+  animation: va-tail 2.2s ease-in-out infinite alternate;
+  transform-origin: 92px 118px;
+}
+.va-look {
+  animation: va-look 6s ease-in-out infinite;
+}
+.va-blink {
+  animation: va-blink 5s linear infinite;
+}
+.va-smoke,
+.va-mist {
+  animation: va-mist 9s ease-in-out infinite alternate;
+}
+@keyframes va-tw {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes va-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes va-fl {
+  to {
+    transform: scale(0.9, 1.1) skewX(3deg);
+  }
+}
+@keyframes va-bob {
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes va-br {
+  to {
+    transform: scaleY(1.035);
+  }
+}
+@keyframes va-zz {
+  0% {
+    opacity: 0;
+    transform: translate(12px, 18px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-8px, -14px);
+  }
+}
+@keyframes va-tail {
+  to {
+    transform: rotate(12deg);
+  }
+}
+@keyframes va-look {
+  0%,
+  35%,
+  100% {
+    transform: translateX(-3px);
+  }
+  45%,
+  90% {
+    transform: translateX(4px);
+  }
+}
+@keyframes va-blink {
+  0%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+  96%,
+  98% {
+    opacity: 0;
+  }
+}
+@keyframes va-mist {
+  to {
+    transform: translateX(26px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbart *,
+  [data-vbth='alien'] .vbspots [aria-pressed='true']::before {
+    animation: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .vbspots button:hover .vbtag {
+    transform: scale(1.08);
+  }
+}
+@media (max-width: 860px) {
+  .vb > .vbthemes,
+  .vb > .vbadj {
+    grid-row: auto;
+    justify-self: start;
+  }
+}

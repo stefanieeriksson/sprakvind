@@ -6,6 +6,8 @@
 //   tab        position in the header (a number; no tab without it). Lower is further left.
 //   name       its name (text, or a function for one that changes), short: the short name.
 //   show       () => true when the tab is shown at all (the pet before a pet exists, …). test: true = Test mode only.
+//   tag        the pill beside a Test mode game in Settings instead of "test": 'WIP' (on hold, no plan to take it up now) or
+//              'Admin' (a tool for the owner, always in Test mode).
 //   phone      false = not on phones (unless Test mode is on).
 //   icon       the tab icon: SVG markup for a 24×24 viewBox (text or function). tip: (language name) => one line.
 //   art        the full-colour tile that replaces icon where it is set (Dec 2026): SVG markup for a 64×64 viewBox,

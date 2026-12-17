@@ -16,6 +16,7 @@
 // The words: languages/<code>/verbs.json, fetched when the screen opens. Styles: css/37-verbs.css.
 
 const VB_LANGS = ['es', 'de', 'sv', 'ja']; // the languages with a verbs.json
+let vb = null; // the round that is being played
 const VB_EARLY = 4;
 const VB_COLS = ['Who', 'Verb', '?']; // "?": it has no good name yet
 // the English around it: [I, you / we / they, he / she]
@@ -261,9 +262,12 @@ const vbPut = x => {
     localStorage.setItem(VB_KEY, JSON.stringify(Object.assign(vbStore(), x)));
   } catch (e) {}
 };
+// the theme (games/verbs-art.js), to try out; each has its own colours, and keeps the changes made to them
+const vbTheme = () => (VB_THEMES[vbStore().theme] ? vbStore().theme : 'original');
+const vbColKey = () => (vbTheme() === 'original' ? 'col' : 'col-' + vbTheme());
 const vbCol = i => {
-  const c = (vbStore().col || [])[i];
-  return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
+  const c = (vbStore()[vbColKey()] || [])[i];
+  return /^#[0-9a-f]{6}$/i.test(c) ? c : (VB_THEMES[vbTheme()].cols || VB_COLOURS.map(x => x[2]))[i];
 };
 const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
 // how the pieces look (css/37-verbs.css), to choose from; Fun is the default (her choice)
@@ -287,12 +291,26 @@ function vbDress() {
     const x = stageEl.querySelector(`[data-vbcol="${i}"]`);
     if (x && x.value !== c) x.value = c;
   });
-  const box = stageEl.querySelector('.vb');
+  const box = stageEl.querySelector('.vb'),
+    id = vbTheme(),
+    th = VB_THEMES[id],
+    was = stageEl.querySelector('.vbscene');
+  stageEl.dataset.vbth = id;
   if (box) box.dataset.side = vbSide();
+  // the theme's room, behind the round
+  if ((was ? was.dataset.th : '') !== (box && th.room ? id : '')) {
+    if (was) was.remove();
+    if (box && th.room)
+      stageEl.insertAdjacentHTML('afterbegin', `<div class="vbscene" data-th="${id}">${th.room()}</div>`);
+  }
+  if ($('#vbsh')) $('#vbsh').textContent = th.safe || 'Safe place';
   stageEl
     .querySelectorAll('[data-vbset]')
     .forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.v === (b.dataset.vbset === 'side' ? vbSide() : vbShape()))
+      b.setAttribute(
+        'aria-pressed',
+        b.dataset.v === { side: vbSide, shape: vbShape, theme: vbTheme }[b.dataset.vbset]()
+      )
     );
 }
 // Fun: give a person another shape. Whoever had it gets this person's old one, so every shape is there once
@@ -330,7 +348,14 @@ const VB_GAP = ['vd', 'vf']
   )
   .join('');
 const vbGap = () => `<svg class="vbgap" width="0" height="0" aria-hidden="true">${VB_GAP}</svg>`;
+const vbThemes = () =>
+  `<div class="vbthemes">${vbPick(
+    'Theme',
+    'theme',
+    Object.entries(VB_THEMES).map(([k, t]) => [k, t.name])
+  )}</div>`;
 const vbAdjust = () =>
+  vbThemes() +
   `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
   vbPick('Pieces', 'shape', VB_SHAPES) +
   vbPick('Safe place', 'side', [
@@ -343,7 +368,7 @@ document.addEventListener('input', e => {
   if (!x.dataset || x.dataset.vbcol == null) return;
   const col = VB_COLOURS.map((_, i) => vbCol(i));
   col[x.dataset.vbcol] = x.value;
-  vbPut({ col });
+  vbPut({ [vbColKey()]: col });
   vbDress();
 });
 document.addEventListener('click', e => {
@@ -352,7 +377,13 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.vbwho) vbSel = Number(d.vbwho);
   else if (d.vbform) vbGive(d.vbform);
-  else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { own: {} } : { col: [] });
+  else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { own: {} } : { [vbColKey()]: [] });
+  if (d.vbset === 'theme' && stageEl.querySelector('.vbset')) {
+    setup('vrb'); // the start page is another one
+    const t = stageEl.querySelector(`[data-vbset="theme"][data-v="${d.v}"]`);
+    if (t) t.focus();
+    return;
+  }
   vbDress();
 });
 document.addEventListener(
@@ -385,8 +416,23 @@ SUI.vrb = cfg => {
         Math.floor(Math.random() * 4)
       ]
   );
+  const th = VB_THEMES[vbTheme()],
+    at = ([x, y, w, h]) =>
+      `left:${(x / 12).toFixed(2)}%;top:${(y / 6.2).toFixed(2)}%;width:${(w / 12).toFixed(2)}%;height:${(h / 6.2).toFixed(2)}%`;
   return {
-    html: `<div class="vbset" data-v="${cfg.t}"><div class="vbhero"><div><h3 class="vbttl">Verbs <small class="dvtest">test mode</small></h3><p>One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.</p></div>
+    html: th.world
+      ? // a theme: the verbs are places in a picture (games/verbs-art.js)
+        `<div class="vbset vbthemed" data-v="${cfg.t}">${vbThemes()}${vbGap()}<div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
+ <div class="vbspots" role="group" aria-label="Which verb?" data-k="t">${vbD()
+   .verbs.map(
+     (v, i) =>
+       `<button type="button" data-v="${i + 1}" aria-pressed="${String(i + 1) === cfg.t}" style="${at(th.spots[i])}"><span class="vbtag"><b${vbLa()}>${esc(v.name)}</b><span>${esc(v.en)}, ${v.when}</span></span></button>`
+   )
+   .join(
+     ''
+   )}</div>${th.shut.map(p => `<span class="vbshut" style="${at(p)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="4.500" y="10.500" width="15" height="11" rx="2.500" fill="currentColor"/></svg></span>`).join('')}</div></div>
+ <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="vbdemo" aria-hidden="true"><em id="vbden" hidden></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`
+      : `<div class="vbset" data-v="${cfg.t}">${vbThemes()}<div class="vbhero"><div><h3 class="vbttl">Verbs <small class="dvtest">test mode</small></h3><p>One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.</p></div>
  ${vbGap()}<div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div></div>
  <h4 id="vbh">Which verb?</h4><div class="vbcards" role="group" aria-labelledby="vbh" data-k="t">${vbD()
    .verbs.map(
@@ -405,16 +451,18 @@ SUI.vrb = cfg => {
       $('#vbden').textContent = x.en;
       $('#vbdemo').innerHTML = vbStrip(x);
       vbShapes();
-      $('#dsum').innerHTML = `<i${vbLa()}>${esc(v.name)}</i>, ${v.forms.length} sentences, about 2 minutes`;
-      $('#sinfo').textContent = vbD().given
-        ? 'Just for practice: no chips, no word progress.'
-        : 'Counts for your word progress. No chips.';
+      $('#dsum').innerHTML =
+        `${th.places ? th.places[Number(c.t) - 1] + ': ' : ''}<i${vbLa()}>${esc(v.name)}</i>${th.world ? '' : `, ${v.forms.length} sentences, about 2 minutes`}`;
+      $('#sinfo').textContent = th.world
+        ? `${v.forms.length} sentences, about 2 minutes`
+        : vbD().given
+          ? 'Just for practice: no chips, no word progress.'
+          : 'Counts for your word progress. No chips.';
     }
   };
 };
 
 // ---------- a round ----------
-let vb = null;
 const vbLive = s => vb === s && inProg === 'vrb' && !!stageEl.querySelector('.vbplay');
 const vbWait = ms => new Promise(r => setTimeout(r, ms));
 const vbCalm = matchMedia('(prefers-reduced-motion: reduce)');
