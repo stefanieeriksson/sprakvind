@@ -15,7 +15,7 @@
 // Words: languages/<code>/three.json ({w, en, g: group (by aspect), a: aspect v1, f: function, k: kind, s: sign}), fetched when the screen opens.
 // Symbols: SG_ART (games/signs-art.js); a word without one shows as a word. No chips, no word progress.
 
-const TH_LANGS = ['sv', 'es']; // the languages with a three.json
+const TH_LANGS = ['sv', 'es', 'de', 'fr', 'ja', 'en']; // the languages with a three.json
 const thHas = () => TH_LANGS.includes(sgBase()) && !PHONE.matches;
 const TW = 8,
   TH = 7;
@@ -369,7 +369,11 @@ function thBlast(b, runs, hot) {
 // ---------- drawing ----------
 const thFace = (t, G) => {
   const w = t.w,
-    len = s => (s.length > 9 ? ' xl' : s.length > 6 ? ' l' : ''),
+    // kana are wider than letters; a single word that is too long even for xl gets smaller still
+    len = s => {
+      const n = s.length * (/[\u3040-\u30ff]/.test(s) ? 1.6 : 1);
+      return n > 9 ? (/[^\s/]{12}/.test(s) ? ' xl xx' : ' xl') : n > 6 ? ' l' : '';
+    },
     word = `<b class="thw${len(w.w)}" lang="${sgBase()}">${esc(w.w)}</b>`,
     sym = w.s ? `<span class="ths">${sgArt(w.s)}</span>` : '';
   if (t.f === 'en') return `<b class="thw en${len(w.en)}">${esc(w.en)}</b>`;
@@ -504,14 +508,16 @@ SUI.thr = cfg => {
               .join('')}</span><b>${n}</b></button>`
         )
         .join(''),
-    sample = sgBase() === 'sv' ? 'aldrig' : 'nunca';
+    // never, in each language (Japanese has no single word for it, so there it is always)
+    sample = { sv: 'aldrig', es: 'nunca', de: 'nie', fr: 'jamais', ja: 'いつも', en: 'never' }[sgBase()],
+    means = sgBase() === 'ja' ? 'always' : 'never';
   const ui = {
     html: `<div class="hp" id="hp" data-pg="${thPage()}">
  <div class="hphero"><div class="hpwall" id="hpwall" aria-hidden="true"></div><div class="hpin"><div class="thact" role="group" aria-label="Which game?" data-k="act">${TH_ACTS.map(([v, n]) => `<button type="button" data-v="${v}" ${on('act', v)}>${n}</button>`).join('')}</div>
  <h3 class="hptitle" id="thname"></h3><p id="thwhat"></p></div><div class="thdemo" aria-hidden="true"></div></div>
  <div data-act="hunt"><div class="hpbig" role="group" aria-label="How do you want to play?" data-k="hm">${HU_MODES.map(([v, n, d], i) => big('hm', v, [0, 3, 6][i], HP_ART[v], n, d)).join('')}</div>
  <div class="hprow"><div><h4 id="huzh">Board</h4><div class="hpo" role="group" aria-labelledby="huzh" data-k="hz">${HU_SIZES.map(([n, w, h]) => `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.hz)}"><svg viewBox="0 0 ${w * 6} ${h * 5}" style="width:${w * 7}px" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<rect x="${(i % w) * 6 + 0.5}" y="${Math.floor(i / w) * 5 + 0.5}" width="5" height="4" rx="1"/>`).join('')}</svg><b>${n} words</b></button>`).join('')}</div></div>
- <div><h4 id="huth">On top</h4><div class="hpo hptop" role="group" aria-labelledby="huth" data-k="ht"><button type="button" data-v="meaning" ${on('ht', 'meaning')}><span><em>never</em><i lang="${sgBase()}">${sample}</i></span><b>The meaning</b></button><button type="button" data-v="word" ${on('ht', 'word')}><span><em lang="${sgBase()}">${sample}</em><i>never</i></span><b>The word</b></button></div></div>
+ <div><h4 id="huth">On top</h4><div class="hpo hptop" role="group" aria-labelledby="huth" data-k="ht"><button type="button" data-v="meaning" ${on('ht', 'meaning')}><span><em>${means}</em><i lang="${sgBase()}">${sample}</i></span><b>The meaning</b></button><button type="button" data-v="word" ${on('ht', 'word')}><span><em lang="${sgBase()}">${sample}</em><i>${means}</i></span><b>The word</b></button></div></div>
  <div><h4 id="hugh">Tile groups</h4><div class="hpo" role="group" aria-labelledby="hugh" data-k="hg">${squares('hg', Number(cfg.hg))}</div></div></div>
  <p class="hpnote" id="hugn"></p>
  <details class="hpmore" id="hpmore"><summary>More choices</summary><div>
@@ -548,7 +554,7 @@ SUI.thr = cfg => {
         show('hm', c.hm === 'survival' ? 'survival' : 'board');
         $('#hpmore').hidden = c.hm !== 'survival' && c.ht !== 'word';
       }
-      const name = hunt ? 'Word Hunt' : 'Three in a row',
+      const name = tr(hunt ? 'Word Hunt' : 'Three in a row'),
         h = $('#thname');
       if (h.getAttribute('aria-label') !== name) {
         h.setAttribute('aria-label', name);
