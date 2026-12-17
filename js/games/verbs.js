@@ -222,7 +222,7 @@ const vbClip = (shape, k) => {
 //   player can move them around, vbEditor), the verb and
 //   the rest have none yet, and take that person's shape when the sentence is correct
 const VB_SNAP = VB_FORMS.map(x => x[0]).filter(x => x !== 'round');
-const vbFun = s => (vbStore().fun || {})[s] || s; // the player's own choice goes by the shape that person had
+const vbFun = s => (vbStore().own || {})[s] || s; // the player's own choice goes by the shape that person had
 function vbShapeOf(k, who, done) {
   const m = vbShape();
   if (m === 'changing') return done ? ((vb && vb.rows[who]) || {}).snap || 'wave' : 'round';
@@ -266,7 +266,7 @@ const vbCol = i => {
   return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
 };
 const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
-// how the pieces look (css/37-verbs.css), until she has picked one
+// how the pieces look (css/37-verbs.css), to choose from; Fun is the default (her choice)
 const VB_SHAPES = [
   ['round', 'Round'],
   ['wave', 'Wave'],
@@ -276,7 +276,7 @@ const VB_SHAPES = [
   ['changing', 'Changing'],
   ['fun', 'Fun :)']
 ];
-const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || VB_SHAPES[0])[0];
+const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || ['fun'])[0];
 function vbDress() {
   vbEditor();
   vbShapes();
@@ -316,9 +316,9 @@ function vbGive(shape) {
     s = vbD().persons[Math.min(vbSel, vbD().persons.length - 1)].s,
     old = vbFun(s),
     other = all.find(x => x !== s && vbFun(x) === shape),
-    fun = Object.assign({}, vbStore().fun, { [s]: shape });
+    fun = Object.assign({}, vbStore().own, { [s]: shape });
   if (other) fun[other] = old;
-  vbPut({ fun });
+  vbPut({ own: fun });
 }
 const vbPick = (name, k, list) =>
   `<div role="group" aria-label="${name}"><span>${name}</span>${list.map(([v, n]) => `<button type="button" data-vbset="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
@@ -352,7 +352,7 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.vbwho) vbSel = Number(d.vbwho);
   else if (d.vbform) vbGive(d.vbform);
-  else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { fun: {} } : { col: [] });
+  else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { own: {} } : { col: [] });
   vbDress();
 });
 document.addEventListener(

@@ -18,7 +18,7 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
   shape of the pieces (Round, Wave, Pebble, Bolt, Steps; Changing: round on the board, and a correct
   sentence turns into a random other shape; Fun :): every person has a shape of their own, the verb and the rest get it when the
-  sentence is correct; until she has picked one), and
+  sentence is correct; Fun is the default), and
   the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
@@ -33,7 +33,7 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   picked. One adjective comes twice a round, for one person and for several (*trött, trötta*). No word progress (her call).
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
 - A person's `s` is its shape in Fun: every person its own, and the same one for the same person in every language (*yo, ich, jag,
-  わたしは* = wave). Under "Adjust display" the shapes can be moved around (to find the setup she likes; kept on the device).
+  わたしは* = wave). Under "Adjust display" the shapes can be moved around (kept on the device). The setup in the files is hers (17 Dec 2026).
 - `verbLast` (Japanese): the given verb stands last. `(わたしは)` in brackets = people leave it out; the sentence is read without it.
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).
