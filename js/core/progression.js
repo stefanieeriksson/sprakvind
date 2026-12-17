@@ -17,8 +17,9 @@
 // - "Enable all language packs" (Settings, S.apk): every pack is open while it is on and progress counts as usual.
 //   Unlocked packs still earn picks then, but picks are made with it off. A locked pack that reached Solid under it
 //   earns nothing until it is unlocked; then it earns its pick at the next check.
-// - The Pet's levels 2–4 and every level of the Witness need the packs their words come from (petLvNeed in games/pet.js,
-//   wLvNeed in games/witness.js); the Pet's level 1 is always open.
+// - The Pet's levels 2–4 and the Witness's Medium and Hard need the packs their words come from (petLvNeed in games/pet.js,
+//   wLvNeed in games/witness.js). The Pet's level 1 is always open; the Witness opens (Easy) with People, Colours and
+//   Adjectives.
 // - Saved per language in S.pg (PERL): {v, un: {pack or "pack:group": 1} unlocked, sol: {the same: 1} was Solid once
 //   (a pack: earned its pick; "dna": all the small words), pk: picks waiting}. v 2 = the DNA start: an older save starts
 //   over with it and keeps its word progress, so groups that are Solid already open the next ones at once.

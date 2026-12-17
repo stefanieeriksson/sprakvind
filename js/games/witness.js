@@ -864,9 +864,11 @@ const WSIZES = [
   [10, 'Large'],
   [0, 'Surprise me']
 ];
-// language pack progression (core/progression.js): every level needs the packs its statements' words come from; without
-// Easy's the Witness is locked (her rule, 17 Dec 2026)
+// language pack progression (core/progression.js): Medium and Hard need the packs their statements' words come from. Easy
+// needs only these three, and without them the Witness is locked (her rule, 17 Dec 2026); its other packs are grey in play
+const WEASY = ['gente', 'col', 'adj'];
 const wLvNeed = lv => {
+  if (lv === 'easy') return WEASY.filter(id => FAM.some(f => f.id === id) && !packOpen(id));
   const ws = [];
   for (const c of PACK.witness.cases)
     if (wlvl(c) === lv) for (const v of Object.values(c.wa || {})) ws.push(...(Array.isArray(v) ? v : [v]));
