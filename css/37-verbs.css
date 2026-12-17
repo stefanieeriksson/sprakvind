@@ -1,20 +1,9 @@
-/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): a field of colour for each of the four verbs, and words as pieces that fit together.
-   A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. */
+/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on one dark wine-red field.
+   A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. No green or teal
+   fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
 .stage[data-look='vrb'] {
-  --vf: #0b7a75; /* the verb's field */
-  --vd: #075652; /* the same, darker: the safe place, empty spots */
-}
-.stage[data-look='vrb']:has([data-v='2'].vb, [data-v='2'].vbset) {
-  --vf: #3d4fa8;
-  --vd: #2a3879;
-}
-.stage[data-look='vrb']:has([data-v='3'].vb, [data-v='3'].vbset) {
-  --vf: #b3274f;
-  --vd: #811735;
-}
-.stage[data-look='vrb']:has([data-v='4'].vb, [data-v='4'].vbset) {
-  --vf: #2f7a3a;
-  --vd: #1f5828;
+  --vf: #4a1230; /* the field */
+  --vd: #300a1e; /* the same, darker: the safe place, the start bar */
 }
 .stage[data-look='vrb']:has(.vb) {
   border-color: var(--vf);
@@ -22,8 +11,7 @@
   color: #fff;
 }
 .stage[data-look='vrb']:has(.vbset) {
-  background: color-mix(in srgb, var(--vf) 13%, #fff);
-  transition: background 0.3s;
+  background: color-mix(in srgb, var(--vf) 9%, #fff);
 }
 
 /* ---------- the pieces ---------- */
@@ -146,7 +134,6 @@
   border-radius: 26px;
   background: var(--vf);
   color: #fff;
-  transition: background 0.3s;
 }
 .vbdemo em {
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
@@ -184,7 +171,7 @@
   gap: 14px;
 }
 #stage .vbcards button {
-  --cf: #0b7a75;
+  --cf: #3d4fa8;
   position: relative;
   display: flex;
   min-height: 184px;
@@ -200,13 +187,13 @@
   transition: transform 0.18s ease-out;
 }
 #stage .vbcards [data-v='2'] {
-  --cf: #3d4fa8;
+  --cf: #26326f;
 }
 #stage .vbcards [data-v='3'] {
   --cf: #b3274f;
 }
 #stage .vbcards [data-v='4'] {
-  --cf: #2f7a3a;
+  --cf: #6a3d9a;
 }
 #stage .vbcards button[aria-pressed='true'] {
   box-shadow:
