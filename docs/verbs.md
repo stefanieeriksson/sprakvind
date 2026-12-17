@@ -1,6 +1,6 @@
 # Verbs
 
-One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish and German). Stefanie's
+One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish, German and Swedish). Stefanie's
 design, 17 Dec 2026. Code: `js/games/verbs.js`, `css/37-verbs.css`. Switch it on: Settings → Test mode, then Games in the header.
 
 Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes that are hard to keep apart one by one.
@@ -15,7 +15,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - Player texts say "correct", not "right" (her word). A gives the answer away; that's fine, it counts all the same (her call).
 - The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
-- "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), and
+- "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
+  shape of the pieces (Round, Wave, Pebble, Bolt, Steps, until she has picked one), and
   the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
@@ -26,6 +27,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 
 ## The words: `languages/<code>/verbs.json`
 
+- `given` (Swedish): the verb is the same for every person, so it already stands in the middle and only who and the last word are
+  picked. One adjective comes twice a round, for one person and for several (*trött, trötta*). No word progress (her call).
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).

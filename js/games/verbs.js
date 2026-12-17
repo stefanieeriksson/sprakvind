@@ -6,13 +6,16 @@
 //   the end. A star beside it: right on the first try. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
 // - The arrows (and the keys ← →) go to another sentence, as often as you like, without a sound. A selected word is read aloud.
-// - "Adjust display" under the game: the colours, and the safe place on the left or the right (kept on the device).
+// - "Adjust display" under the game: the colours, the shape of the pieces, and the safe place on the left or the right (kept on the device).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
 //   verb on the first try; each form moves once a round at most. No chips.
+// - A language whose verbs don't change with the person ("given" in its file: Swedish): the verb already stands in the
+//   middle, and only who and the last word are picked. One adjective is there twice, for one person and for several (trött,
+//   trötta). Nothing counts for word progress there (her call).
 // The words: languages/<code>/verbs.json, fetched when the screen opens. Styles: css/37-verbs.css.
 
-const VB_LANGS = ['es', 'de']; // the languages with a verbs.json
+const VB_LANGS = ['es', 'de', 'sv']; // the languages with a verbs.json
 const VB_EARLY = 4;
 const VB_COLS = ['Who', 'Verb', '?']; // "?": it has no good name yet
 // the English around it: [I, you / we / they, he / she]
@@ -20,6 +23,7 @@ const VB_EN = {
   be: ['am', 'are', 'is'],
   was: ['was', 'were', 'was'],
   have: ['have', 'have', 'has'],
+  get: ['get', 'get', 'gets'],
   make: ['make', 'make', 'makes'],
   do: ['do', 'do', 'does'],
   take: ['take', 'take', 'takes']
@@ -39,6 +43,16 @@ const vbLa = () => ` lang="${LANG.code}"`;
 function vbRows(v) {
   const d = vbD(),
     rest = frShuffle(d.rest[v.rest]);
+  if (d.given) {
+    // the same adjective twice, so that who it is decides its form
+    const k = rest.findIndex(x => Array.isArray(x[0]) && x[0][0] !== x[0][2]),
+      one = p => frShuffle(d.persons.map((_, i) => i).filter(i => (d.persons[i].g === 'p') === p))[0];
+    if (k >= 0) {
+      const [a] = rest.splice(k, 1),
+        at = [one(false), one(true)].sort((x, y) => x - y);
+      at.forEach(i => rest.splice(i, 0, a));
+    }
+  }
   return d.persons.map((p, i) => {
     const [r, en, own] = rest[i], // own: another English verb for this one (Pause machen = take a break)
       g = p.g === '*' ? (Math.random() < 0.5 ? 'm' : 'f') : p.g, // cansado or cansada: I and you can be either
@@ -83,7 +97,17 @@ const vbCol = i => {
   return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
 };
 const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
+// how the pieces look (css/37-verbs.css), five to choose from until she has picked one
+const VB_SHAPES = [
+  ['round', 'Round'],
+  ['wave', 'Wave'],
+  ['pebble', 'Pebble'],
+  ['bolt', 'Bolt'],
+  ['steps', 'Steps']
+];
+const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || VB_SHAPES[0])[0];
 function vbDress() {
+  stageEl.dataset.vbshape = vbShape();
   VB_COLOURS.forEach(([, p], i) => {
     const c = vbCol(i);
     stageEl.style.setProperty(p, c);
@@ -95,12 +119,15 @@ function vbDress() {
   if (box) box.dataset.side = vbSide();
   stageEl
     .querySelectorAll('[data-vbset]')
-    .forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vbSide()));
+    .forEach(b =>
+      b.setAttribute('aria-pressed', b.dataset.v === (b.dataset.vbset === 'side' ? vbSide() : vbShape()))
+    );
 }
 const vbPick = (name, k, list) =>
   `<div role="group" aria-label="${name}"><span>${name}</span>${list.map(([v, n]) => `<button type="button" data-vbset="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
 const vbAdjust = () =>
   `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
+  vbPick('Pieces', 'shape', VB_SHAPES) +
   vbPick('Safe place', 'side', [
     ['left', 'Left'],
     ['right', 'Right']
@@ -170,7 +197,9 @@ SUI.vrb = cfg => {
       $('#vbden').textContent = x.en;
       $('#vbdemo').innerHTML = vbStrip(x.w);
       $('#dsum').innerHTML = `<i${vbLa()}>${esc(v.name)}</i>, ${v.forms.length} sentences, about 2 minutes`;
-      $('#sinfo').textContent = 'Counts for your word progress. No chips.';
+      $('#sinfo').textContent = vbD().given
+        ? 'Just for practice: no chips, no word progress.'
+        : 'Counts for your word progress. No chips.';
     }
   };
 };
@@ -202,9 +231,10 @@ function vrbGo(cfg) {
       right: 0, // right on the first try
       deck: frShuffle(ids),
       // the columns: who in their own order, the others mixed; each word is {w, row}
-      cols: [ids, frShuffle(ids), frShuffle(ids)].map((o, k) =>
+      cols: [ids, vbD().given ? ids : frShuffle(ids), frShuffle(ids)].map((o, k) =>
         o.map(i => ({ w: rows[i].w[k], gone: false }))
       ),
+      given: !!vbD().given,
       pick: [-1, -1, -1],
       tried: new Set(),
       moved: new Set(),
@@ -218,7 +248,7 @@ function vrbGo(cfg) {
     `<div class="vb" data-v="${cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><p><b${vbLa()}>${esc(v.name)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
     `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
     `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${VB_COLS.map((n, k) => `<span class="vbsock k${k}" data-n="${n}"></span>`).join('')}</div></div>` +
-    `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${VB_COLS[k]}">${c.map((x, i) => `<button type="button" class="vbp k${k}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${esc(x.w)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}</div>`;
+    `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${VB_COLS[k]}"${k === 1 && s.given ? ' class="given" inert' : ''}>${c.map((x, i) => `<button type="button" class="vbp k${k}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${esc(x.w)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}</div>`;
   vbDress();
   stageEl.querySelector('.vbplay').onclick = e => vbClick(s, e);
   vbAsk(s);
@@ -227,7 +257,7 @@ const vbBtn = (k, i) => stageEl.querySelector(`.vbcols [data-c="${k}"][data-i="$
 function vbAsk(s) {
   const r = (s.now = s.rows[s.deck[0]]);
   s.wait = false;
-  s.pick = [-1, -1, -1];
+  s.pick = [-1, s.given ? s.deck[0] : -1, -1];
   stageEl.querySelector('.vb').classList.remove('miss');
   stageEl.querySelectorAll('.vbcols .vbp').forEach(b => {
     b.classList.remove('up', 'yes');
@@ -261,7 +291,7 @@ function vbClick(s, e) {
   const k = Number(back ? back.dataset.back : b.dataset.c),
     i = back ? s.pick[k] : Number(b.dataset.i),
     was = s.pick[k];
-  if (!back && s.cols[k][i].gone) return;
+  if ((!back && s.cols[k][i].gone) || (k === 1 && s.given)) return;
   if (was >= 0) {
     vbBtn(k, was).classList.remove('up');
     vbBtn(k, was).setAttribute('aria-pressed', 'false');
@@ -299,7 +329,7 @@ function vbArrow(k) {
 // the verb's card moves a box (see the top of this file); returns whether record() has already made the sound
 function vbRecord(s, form, ok) {
   const c = C.find(x => x.o === 'dact' && x.es === form);
-  if (!c || s.moved.has(form)) return false;
+  if (s.given || !c || s.moved.has(form)) return false;
   s.moved.add(form);
   record(c, ok);
   return true;
