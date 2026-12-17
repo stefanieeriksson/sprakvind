@@ -43,7 +43,7 @@ function packMoves() {
         if (i >= 0 && p.at >= i) {
           p.at++;
           // a shop they had passed: its packs open, as its promotion would have done
-          for (const o of shopGroups(mkShop(id), new Set())) g.un[o] = 1;
+          for (const o of shopGroups(mkShop(id), new Set())) if (!o.includes(':')) g.un[o] = 1;
         }
       }
     } catch (e) {}

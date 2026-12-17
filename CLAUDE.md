@@ -155,13 +155,13 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   and pronoun. Advanced options → "Swap <name> for a new pet": a goodbye screen (it waves), progress stays, its things
   are handed down or not; old pets are kept in S.room.past for a photo wall (not built yet). The Pet's header icon is
   your own pet at its real age (no clothes).
-- Language pack progression (core/progression.js, rules in its header; Dec 2026): a language starts with 11 starter
-  packs; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
-  Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
-  packs; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
+- Language pack progression (core/progression.js, rules in its header; her new start, 17 Dec 2026): a language starts with Café,
+  Numbers and the first DNA groups (docs/dna.md); DNA groups open the next ones in a fixed order; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
+  Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and the whole Witness need their
+  packs; locked packs in play are grey in the Library; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).
 - DNA (16 Dec 2026, her design; docs/dna.md): the small words in four packs (Who & What, Action, Place, Time & Measure, Plot
-  Twist) with groups inside (`parts` / `grp`); sv and es so far, replacing Basic and Twist. Always open. A set can be one or more
+  Twist) with groups inside (`parts` / `grp`); sv and es so far, replacing Basic and Twist. A set can be one or more
   groups (`dptm:often`). Groups differ per language on purpose.
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header, only with it on (S.tg; off by default, her choice, 16 Dec 2026):

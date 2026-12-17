@@ -10,17 +10,25 @@ In Swedish and Spanish so far; German and Japanese still have the two older pack
 | Place, Time & Measure | `dptm` | where, when, how often, how much, how sure |
 | Plot Twist | `dplot` | what turns a sentence: answers, questions, but, because, anyway, how you feel about it |
 
-Swedish has 31 groups and 217 words, Spanish 35 and 226. **The groups differ per language on purpose**: good in each language
-matters more than identical (Spanish has *ser* and *estar* apart, Swedish *ute* and *ut*). A group has 4 to 10 words and one
+Swedish has 32 groups and 233 words, Spanish 36 and 245. **The groups differ per language on purpose**: good in each language
+matters more than identical (Spanish has *ser* and *estar* apart, Swedish *ute* and *ut*). A group has 4 to 10 words (How I am 16) and one
 line that says what binds it ("from always to never").
 
 ## In the game
 
-- Always open from the start, and first in the Library under the heading DNA, which folds (open at first, then as it was left: `S.dnaShut`).
+- First in the Library under the heading DNA, which folds (open at first, then as it was left: `S.dnaShut`).
 - A pack opens to its groups in the Library. A set (Study Hall, Casino, Arcade, Trains) can be a whole pack or one or more
   groups; the start screens show the groups of a picked pack too. "One" means one pack and any number of its groups.
 - Every group has its own level (Need, Emerging, Getting there, Solid), counted from its words: nothing extra is saved.
-- No unlocking of groups ("not right now").
+- **The groups open one by one** (her design, 17 Dec 2026; rules in js/core/progression.js). The `parts` of a pack stand in the
+  order they open, and a group opens the next one the first time it is Solid. `"with": 1` = opens together with the one before
+  it, and both must be Solid (Spanish *ser*, *estar*, having). `"side": 1` = opens with the one before it, but nothing waits for
+  it (How I am). What comes next isn't shown, unless the activity uses it: then it is grey in the Library ("In play").
+  All groups of all four packs Solid: one pick of a word pack.
+- From the start: Who · Being and having + How I am · Which day · Answers (and the packs Café and Numbers). The same steps in
+  every language matter more than the same number of words.
+- How I am (in Action): adjectives that work right after "I am", feelings and what somebody is like. Existing words moved there
+  with their progress (`"moves"`, v 4).
 - Three in a row: By aspect matches the groups (docs/three.md).
 - Wrong answers come from the word's own group first. Pairs that could both be right are in `"exclude"` in `language.json`.
 

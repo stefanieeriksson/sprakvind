@@ -5,11 +5,16 @@ let curShift = null,
   miniSig = '';
 // the status chips above the list (this visit only): Need / Emerging / Getting there / Solid, OR-ed together
 const miniSt = new Set();
+// a word's pack and, for the small words, its group ("dptm:often")
+function addPack(c, out) {
+  if (!c || !c.o) return;
+  out.add(c.o);
+  if (c.grp) out.add(c.o + ':' + c.grp);
+}
 function wordGroups(obj, out) {
   const walk = v => {
     if (typeof v === 'string') {
-      const c = wcard(v);
-      if (c) out.add(c.o);
+      addPack(wcard(v), out);
     } else if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === 'object') Object.values(v).forEach(walk);
   };
@@ -23,9 +28,7 @@ function shopGroups(sh, out) {
     SHOPS.filter(x => x.f).forEach(x => shopGroups(x, out));
     return out;
   }
-  const add = c => {
-      if (c && c.o) out.add(c.o);
-    },
+  const add = c => addPack(c, out),
     num = q => {
       if (+q >= 2 && LANG.script !== 'kana') add(C.find(c => c.o === 'num' && c.en === String(+q)));
     };
@@ -158,15 +161,21 @@ function dnaFirst(fs) {
     rest.map(row)
   );
 }
-// the groups inside a pack, each with its own level
-const partRows = (f, pids) =>
-  `<ul class="mparts">${f.parts
+// what this activity uses but isn't open yet: grey, with the progress its words already have; a click says what opens it
+const MLOCK =
+  '<svg class="mlk" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9V6.500a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="9" width="12" height="8.500" rx="2" fill="currentColor"/></svg>';
+const lockRow = (id, name, cs, ic) =>
+  `<li><button type="button" class="mrow mlocked${ic ? '' : ' mpart'}" data-lock="${id}" aria-label="${esc(name)}: not opened yet">${ic || ''}<span class="mn"><b>${esc(name)}</b><small>${pl(cs.length, 'word')}</small></span><span class="mbar" aria-hidden="true"><i class="lk" style="width:${((100 * cs.filter(c => wordLv(c) !== 'need').length) / (cs.length || 1)).toFixed(1)}%"></i></span>${MLOCK}</button></li>`;
+// the groups inside a pack (ps: the ones to show), each with its own level
+const partRows = (f, pids, ps) =>
+  `<ul class="mparts">${ps
     .map(x => {
       const id = f.id + ':' + x.id,
         cs = C.filter(inT([id])),
         st = status(id),
         cnt = { need: 0, shaky: 0, getting: 0, solid: 0 },
         on = pids.includes(id);
+      if (!packOpen(id)) return lockRow(id, x.en, cs);
       cs.forEach(c => cnt[wordLv(c)]++);
       const bar = ['solid', 'getting', 'shaky', 'need']
         .map(l =>
@@ -241,7 +250,9 @@ function paintMini() {
       .join('') +
     (miniSt.size ? '<button type="button" class="mchip mall" data-ms="all">Show all</button>' : '');
   $('#minileg').classList.toggle('on', miniSt.size > 0);
-  const shown = fams.filter(f => !miniSt.size || miniSt.has(status(f.id)));
+  const shown = fams.filter(f => !miniSt.size || miniSt.has(status(f.id))),
+    inUse = window.__mini,
+    locked = inUse && !miniSt.size ? FAM.filter(f => inUse.has(f.id) && !packOpen(f.id)) : [];
   el.innerHTML =
     (typeof unlockRowHTML === 'function' ? unlockRowHTML(true) : '') +
     (shown.length ? '' : '<li class="mnone">No packs match. Pick another status or show all.</li>') +
@@ -250,7 +261,8 @@ function paintMini() {
         if (hd === 'DNA')
           return `<li><button type="button" class="mexp mdna" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA</button></li>`;
         if (hd) return `<li class="mhd">${hd}</li>`;
-        const cs = C.filter(c => c.o === f.id),
+        // the open words; the level is the whole pack's, so it never drops when a group opens
+        const cs = openIn([f.id]),
           n = cs.length,
           cnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
         cs.forEach(c => cnt[wordLv(c)]++);
@@ -258,14 +270,28 @@ function paintMini() {
           st = status(f.id);
         const sel = pids.includes(f.id),
           some = !sel && pids.some(x => tPack(x) === f.id),
-          ps = f.parts,
+          ps = f.parts.filter(x => packOpen(f.id + ':' + x.id) || (inUse && inUse.has(f.id + ':' + x.id))),
+          own = ps.filter(x => packOpen(f.id + ':' + x.id)),
           op = ps.length && (f.id in miniOpen ? miniOpen[f.id] : some);
         return (
-          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${ps.length ? ` · ${ps.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${ps.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
-          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, pids) : ''}` : ''}</li>`
+          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${own.length < f.parts.length ? ' so far' : ''}${own.length ? ` · ${own.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${own.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
+          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : ps.length === 1 ? 'Show the group' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, pids, ps) : ''}` : ''}</li>`
         );
       })
-      .join('');
+      .join('') +
+    (locked.length
+      ? '<li class="mhd">Not opened yet</li>' +
+        locked
+          .map(f =>
+            lockRow(
+              f.id,
+              f.en,
+              C.filter(c => c.o === f.id),
+              `<span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span>`
+            )
+          )
+          .join('')
+      : '');
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('#minileg [data-ms]');

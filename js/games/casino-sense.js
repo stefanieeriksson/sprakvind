@@ -50,7 +50,7 @@ const wkCan = (c, k) => {
 };
 // the words a set can come from (t: the shared pack choice)
 const wkCards = (t, k) => {
-  return (t && t !== '*' ? C.filter(inT(tIds(t))) : openC()).filter(c => wkCan(c, k));
+  return (t && t !== '*' ? openIn(tIds(t)) : openC()).filter(c => wkCan(c, k));
 };
 // the kind in force for a pack choice: the one picked, or Original when these packs have none of it
 const wkOf = t => {

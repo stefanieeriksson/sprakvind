@@ -21,7 +21,7 @@ const gdLvName = st => (st === 'need' ? 'Just started' : STN[st]); // a pack in 
 // the words a bed is about (the whole pack, or the groups picked in it), and the ones that have been started
 const gdWords = f => {
   const ids = gdPick().filter(x => tPack(x) === f.id);
-  return C.filter(ids.length ? inT(ids) : c => c.o === f.id);
+  return openIn(ids.length ? ids : [f.id]);
 };
 const gdStarted = f =>
   gdWords(f)

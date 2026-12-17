@@ -26,7 +26,7 @@ const tName = t => {
 };
 // can this pick be played: the pack is there and open, and so is the group
 const tOk = id =>
-  FAM.some(f => f.id === tPack(id)) && packOpen(tPack(id)) && (!String(id).includes(':') || !!partOf(id));
+  FAM.some(f => f.id === tPack(id)) && packOpen(id) && (!String(id).includes(':') || !!partOf(id));
 // the choice after a click on v. "One" means one pack, and any number of groups inside it; "Many": any mix
 function tPick(t, v, many) {
   if (v === '' || v === '*') return v;
@@ -38,7 +38,7 @@ function tPick(t, v, many) {
   else {
     own = own.filter(x => x !== p);
     own = own.includes(v) ? own.filter(x => x !== v) : own.concat(v);
-    if (!own.length ? !many : own.length === fam(p).parts.length) own = [p]; // none or all of them: the whole pack
+    if (!own.length ? !many : own.length === openParts(fam(p)).length) own = [p]; // none or all (that are open) of them: the whole pack
   }
   return rest.concat(own).join('+');
 }
@@ -121,7 +121,7 @@ function partsRow(ids) {
   el.innerHTML = ps
     .map(p => {
       const f = fam(p),
-        bs = f.parts.map(
+        bs = openParts(f).map(
           x =>
             `<button type="button" data-v="${p}:${x.id}" title="${esc(x.why || '')}"><i class="sdot ${status(p + ':' + x.id)}" aria-hidden="true"></i>${esc(x.en)}</button>`
         );
@@ -215,7 +215,7 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? C.filter(inT(ids)) : openC()), n);
+    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? openIn(ids) : openC()), n);
   return {
     m,
     wk,
@@ -238,7 +238,7 @@ function newSet(m, cfg) {
 function topUp(s) {
   if (!s.endless || s.i < s.q.length - 3) return;
   const ids = tIds(s.t),
-    b = fillSet(orderCards(s.t ? C.filter(inT(ids)) : openC()), 20);
+    b = fillSet(orderCards(s.t ? openIn(ids) : openC()), 20);
   if (!b.length) return;
   const last = s.q[s.q.length - 1];
   if (b.length > 1 && last && b[0].id === last.id) [b[0], b[1]] = [b[1], b[0]];
@@ -286,7 +286,7 @@ function tdata() {
   const fs = openFAM();
   // the DNA packs first, as in the Library
   return [...fs.filter(f => f.dna), ...fs.filter(f => !f.dna)].map(o => {
-    const cs = C.filter(c => c.o === o.id);
+    const cs = openIn([o.id]);
     return {
       id: o.id,
       lv: o.lv,
@@ -308,7 +308,7 @@ const minsRange = (n, slo, shi) => {
   const lo = minsOf(n, slo);
   return lo + '–' + Math.max(lo + 1, minsOf(n, shi));
 };
-const tcount = t => C.filter(inT(tIds(t))).length;
+const tcount = t => openIn(tIds(t)).length;
 const repeats = cfg => cfg.t && cfg.t !== '*' && (cfg.n ? cfg.n > tcount(cfg.t) : tcount(cfg.t) < 20);
 const repNote = cfg => {
   const k = tcount(cfg.t);

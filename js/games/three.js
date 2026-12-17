@@ -243,8 +243,9 @@ function thChosen() {
     : null;
 }
 const thPool = () => {
-  const on = thChosen();
-  return thWords().filter(w => !on || on.has(w.g));
+  const on = thChosen(),
+    open = new Set(dnaFams().flatMap(f => openParts(f).map(x => x.id))); // the groups that are open (core/progression.js)
+  return thWords().filter(w => (!on || on.has(w.g)) && open.has(w.g));
 };
 // every group by aspect that has enough words
 const thAspects = () =>

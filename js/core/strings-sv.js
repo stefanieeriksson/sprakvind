@@ -1625,14 +1625,30 @@ window.SV_STRINGS = {
   'Practise these packs in *': 'Öva de här paketen i *',
   'Pick a new word pack': 'Välj ett nytt ordpaket',
   'Pick # new word packs': 'Välj # nya ordpaket',
-  'A pack of yours reached Solid.': 'Ett av dina paket blev Säkert.',
+  'You reached Solid.': 'Du har nått Säker.',
+  'Not opened yet': 'Inte öppnat än',
+  '*: not opened yet': '*: inte öppnat än',
+  'New small words': 'Nya småord',
+  'New small words: *': 'Nya småord: *',
+  '*: opens when * is Solid': '*: öppnas när * är Säker',
+  '*: opens when * are Solid': '*: öppnas när * är Säkra',
+  '*: you can pick it after *': '*: du kan välja det efter *',
+  '*: you can pick it when one of your packs turns Solid':
+    '*: du kan välja det när ett av dina paket blir Säkert',
+  'The Witness is not open yet': 'Vittnet är inte öppet än',
+  'The Witness opens when you have these word packs: *': 'Vittnet öppnar när du har de här ordpaketen: *',
+  'Show the group': 'Visa gruppen',
+  '# words so far': '# ord hittills',
+  '# words so far · # of # groups solid': '# ord hittills · # av # grupper säkra',
+  '# words so far · # of # groups solid · # to review':
+    '# ord hittills · # av # grupper säkra · # att repetera',
   'A new word pack to pick. Turn off “Enable all language packs” in Settings to pick.':
     'Ett nytt ordpaket att välja. Stäng av ”Aktivera alla språkpaket” i Inställningar för att välja.',
   '# new word packs to pick. Turn off “Enable all language packs” in Settings to pick.':
     '# nya ordpaket att välja. Stäng av ”Aktivera alla språkpaket” i Inställningar för att välja.',
-  'One of your packs reached Solid, so you can unlock one more. It joins Smart mix, Surprise, the Library and the Garden.':
+  'You reached Solid, so you can unlock one more pack. It joins Smart mix, Surprise, the Library and the Garden.':
     'Ett av dina paket blev Säkert, så du får låsa upp ett till. Det kommer med i Smart blandning, Överraska mig, Biblioteket och Trädgården.',
-  'One of your packs reached Solid, so you can unlock one more (# picks waiting). It joins Smart mix, Surprise, the Library and the Garden.':
+  'You reached Solid, so you can unlock one more pack (# picks waiting). It joins Smart mix, Surprise, the Library and the Garden.':
     'Ett av dina paket blev Säkert, så du får låsa upp ett till (# val väntar). Det kommer med i Smart blandning, Överraska mig, Biblioteket och Trädgården.',
   ' · # words': ' · # ord',
   'Opens more of: *': 'Öppnar mer i: *',

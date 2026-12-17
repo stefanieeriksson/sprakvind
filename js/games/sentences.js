@@ -117,7 +117,7 @@ const sntPicked = () => tIds(((S.setup || {}).cards || {}).t).filter(tOk);
 function sntPool(len, qm) {
   const [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2),
     pk = sntPicked(),
-    from = pk.length ? C.filter(inT(pk)) : openC(),
+    from = pk.length ? openIn(pk) : openC(),
     seen = new Set(),
     out = [];
   for (const c of mix(from.slice())) {

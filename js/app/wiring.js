@@ -108,6 +108,8 @@ $('#tabs').addEventListener('click', e => {
 $('#mini').addEventListener('click', e => {
   const x = e.target.closest('[data-exp]');
   if (x) return miniExp(x.dataset.exp); // a DNA pack opens to its groups
+  const k = e.target.closest('[data-lock]');
+  if (k) return toast(lockWhy(k.dataset.lock)); // in play, but not open yet
   const b = e.target.closest('[data-f]');
   if (!b) return;
   panelPick(b.dataset.f); // the panel picks packs; on the Garden page that is also what the Garden shows
