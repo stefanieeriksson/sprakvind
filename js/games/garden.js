@@ -197,8 +197,6 @@ function gdClick(e) {
     if (nb) nb.focus();
   }
 }
-// phone or laptop: another way to pick the packs
-PHONE.addEventListener('change', () => mode === 'col' && !inProg && colStart());
 function bedHTML(f) {
   const all = gdStarted(f),
     of = gdWords(f).length,

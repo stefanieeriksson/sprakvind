@@ -17,6 +17,7 @@ ovSync();
 PHONE.addEventListener('change', () => {
   if (phoneOff(mode) && !inProg) start();
   else tabs();
+  if (mode === 'col' && !inProg) colStart(); // the Garden picks its packs another way on phones
 });
 if (!S.wel) openWelcome(true);
 setTimeout(syncStart); // sync across devices, when this device has a code (core/sync.js; after every script)
