@@ -10,9 +10,9 @@ In all six languages since 17 Dec 2026. They replaced the two older packs `small
 | Place, Time & Measure | `dptm` | where, when, how often, how much, how sure |
 | Plot Twist | `dplot` | what turns a sentence: answers, questions, but, because, anyway, how you feel about it |
 
-Groups and words: sv 32 / 233, es 34 / 245, de 36 / 269, fr 35 / 246, ja 31 / 195, en 33 / 234. **The groups differ per language
+Groups and words: sv 32 / 233, es 36 / 245, de 36 / 269, fr 35 / 246, ja 31 / 195, en 33 / 234. **The groups differ per language
 on purpose** (Swedish *ute* and *ut*, German *mich* and *mir*, Japanese particles), but the steps are the same: every language
-starts with one group for Who, one for Being and having, one for Which day, and Answers + How I am. A group has 4 to 10 words (How I am 16) and one
+starts with one group for Who, one for Being and having (Spanish three, so their colours tell them apart: *ser*, *estar* and *hay*, having), one for Which day, and Answers + How I am. A group has 4 to 10 words (How I am 16) and one
 line that says what binds it ("from always to never").
 
 ## In the game
@@ -23,7 +23,7 @@ line that says what binds it ("from always to never").
 - Every group has its own level (Need, Emerging, Getting there, Solid), counted from its words: nothing extra is saved.
 - **The groups open one by one** (her design, 17 Dec 2026; rules in js/core/progression.js). The `parts` of a pack stand in the
   order they open, and a group opens the next one the first time it is Solid. `"with": 1` = opens together with the one before
-  it; groups that open together must all be Solid before the next one opens (Answers + How I am). What comes next isn't shown, unless the activity uses it: then it is grey in the Library ("In play").
+  it; groups that open together must all be Solid before the next one opens (Answers + How I am; Spanish *ser*, *estar*, having). What comes next isn't shown, unless the activity uses it: then it is grey in the Library ("In play").
   All groups of all four packs Solid: one pick of a word pack.
 - From the start: Who · Being and having · Which day · Answers + How I am (and the packs Café and Numbers). The same steps in
   every language matter more than the same number of words.
