@@ -6,7 +6,7 @@
 //   the end. A star beside it: right on the first try. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
 // - The arrows (and the keys ← →) go to another sentence and read it aloud, as often as you like. A selected word is read aloud.
-// - "Adjust display" under the game: the colours, and the safe place on the left or the right (kept on the device).
+// - "Adjust display" under the game: the colours, the shape of the pieces, and the safe place on the left or the right (kept on the device).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
 //   verb on the first try; each form moves once a round at most. No chips.
@@ -52,7 +52,8 @@ function vbRows(v) {
 // ---------- the pieces ----------
 // a word as a piece that fits the next one: k = 0 who, 1 the verb, 2 the rest
 const vbPiece = (w, k, more = '') => `<span class="vbp k${k}${more}"${vbLa()}><b>${esc(w)}</b></span>`;
-const vbStrip = ws => `<span class="vbstrip">${ws.map((w, k) => vbPiece(w, k)).join('')}</span>`;
+const vbStrip = ws =>
+  `<span class="vbstrip">${ws.map((w, k) => vbPiece(w, k, w.length > 12 ? ' long' : '')).join('')}</span>`;
 
 // ---------- the display: colours and the side of the safe place ----------
 // [what it is called, the custom property, its colour (hers, 17 Dec 2026)]; the words on a piece turn light or dark by themselves
@@ -80,7 +81,16 @@ const vbCol = i => {
   return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
 };
 const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
+// how the pieces look (css/37-verbs.css), four to choose from until she has picked one
+const VB_SHAPES = [
+  ['round', 'Round'],
+  ['jigsaw', 'Jigsaw'],
+  ['arrow', 'Arrow'],
+  ['joint', 'Joint']
+];
+const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || VB_SHAPES[0])[0];
 function vbDress() {
+  stageEl.dataset.vbshape = vbShape();
   VB_COLOURS.forEach(([, p], i) => {
     const c = vbCol(i);
     stageEl.style.setProperty(p, c);
@@ -91,19 +101,21 @@ function vbDress() {
   const box = stageEl.querySelector('.vb');
   if (box) box.dataset.side = vbSide();
   stageEl
-    .querySelectorAll('[data-vbside]')
-    .forEach(b => b.setAttribute('aria-pressed', b.dataset.vbside === vbSide()));
+    .querySelectorAll('[data-vbset]')
+    .forEach(b =>
+      b.setAttribute('aria-pressed', b.dataset.v === (b.dataset.vbset === 'side' ? vbSide() : vbShape()))
+    );
 }
+const vbPick = (name, k, list) =>
+  `<div role="group" aria-label="${name}"><span>${name}</span>${list.map(([v, n]) => `<button type="button" data-vbset="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
 const vbAdjust = () =>
   `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
-  `<div role="group" aria-label="Safe place"><span>Safe place</span>${[
+  vbPick('Pieces', 'shape', VB_SHAPES) +
+  vbPick('Safe place', 'side', [
     ['left', 'Left'],
     ['right', 'Right']
-  ]
-    .map(
-      ([v, n]) => `<button type="button" data-vbside="${v}" aria-pressed="${v === vbSide()}">${n}</button>`
-    )
-    .join('')}</div></div></details>`;
+  ]) +
+  '</div></details>';
 document.addEventListener('input', e => {
   const x = e.target;
   if (!x.dataset || x.dataset.vbcol == null) return;
@@ -113,9 +125,9 @@ document.addEventListener('input', e => {
   vbDress();
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-vbside], [data-vbreset]');
+  const b = e.target.closest && e.target.closest('[data-vbset], [data-vbreset]');
   if (!b) return;
-  vbPut(b.dataset.vbside ? { side: b.dataset.vbside } : { col: [] });
+  vbPut(b.dataset.vbset ? { [b.dataset.vbset]: b.dataset.v } : { col: [] });
   vbDress();
 });
 document.addEventListener(
@@ -415,11 +427,11 @@ async function vbHome(s, at) {
 // how many are in the safe place, and how many of them were right on the first try
 function vbCount(s) {
   $('#vbn').textContent = `${s.i} of ${s.n}`;
-  $('#vbfirst').textContent = s.i ? `★ ${s.right} right first time` : '';
+  $('#vbfirst').textContent = s.i ? `★ ${s.right} correct first time` : '';
 }
 // a finished sentence; a click says it
 const vbRow = r =>
-  `<button type="button" data-say="${esc(r.w.join(' '))}" title="Listen" aria-label="Listen: ${esc(r.w.join(' '))}${r.star ? ' (right first time)' : ''}">${vbStrip(r.w)}</button>`;
+  `<button type="button" data-say="${esc(r.w.join(' '))}" title="Listen" aria-label="Listen: ${esc(r.w.join(' '))}${r.star ? ' (correct first time)' : ''}">${vbStrip(r.w)}</button>`;
 // Q: what was read last again, a word or the whole sentence
 function vbKeyQ() {
   if (!vb || !vb.last || !inProg) return false;
@@ -433,7 +445,7 @@ function vbEnd(s) {
   look('vrb');
   const all = s.right === s.n;
   $('#stage').innerHTML =
-    `<div class="vb vbdone" data-v="${s.cfg.t}"><div class="vbfin"><h3><span${vbLa()}>${esc(s.v.name)}</span>, the whole verb</h3><p>${all ? 'Every sentence right first time!' : `<b>${s.right} of ${s.n}</b> right first time`}</p></div>` +
+    `<div class="vb vbdone" data-v="${s.cfg.t}"><div class="vbfin"><h3><span${vbLa()}>${esc(s.v.name)}</span>, the whole verb</h3><p>${all ? 'Every sentence correct first time!' : `<b>${s.right} of ${s.n}</b> correct first time`}</p></div>` +
     `<ol class="vball">${s.rows.map(r => `<li class="in${r.star ? ' star' : ''}">${vbRow(r)}<span>${esc(r.en)}</span></li>`).join('')}</ol></div>` +
     `<div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
   vbDress();
