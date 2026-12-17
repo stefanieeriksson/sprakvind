@@ -335,6 +335,16 @@
   width: 100%;
   height: 100%;
 }
+/* the words come first: the room is only faintly there, in the theme's dark colour, and nothing moves behind them */
+.vbscene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--vf) 82%, transparent);
+}
+.vbscene .vbart * {
+  animation: none;
+}
 .vbscene ~ * {
   position: relative;
 }

@@ -295,7 +295,7 @@ const VB_THEMES = {
   time: {
     name: 'Time travel',
     font: 'Limelight',
-    cols: ['#e0a33e', '#fbf3df', '#2f6fb0', '#141b3c'],
+    cols: ['#e0a33e', '#fbf3df', '#62a8ee', '#141b3c'],
     title: 'The Time Travel Agency',
     line: 'Any century, badly organised. Where to?',
     places: ['New York, 1925', 'Ancient Egypt', 'With the Vikings', 'The year 3000'],
@@ -317,7 +317,7 @@ const VB_THEMES = {
   fantasy: {
     name: 'Fantasy',
     font: 'Metamorphous',
-    cols: ['#b5482f', '#f0dcae', '#3f5f9a', '#241a15'],
+    cols: ['#b5482f', '#f0dcae', '#7ba3e8', '#241a15'],
     title: 'The Realm of Verbs',
     line: 'Choose your quest, brave traveller.',
     places: ['The Sleepy Village', 'The Fallen Keep', 'The Wizard’s Tower', 'The Dragon’s Den'],
@@ -339,7 +339,7 @@ const VB_THEMES = {
   haunted: {
     name: 'Haunted house',
     font: 'Griffy',
-    cols: ['#e0862e', '#f2ecdf', '#6248b8', '#17142f'],
+    cols: ['#e0862e', '#f2ecdf', '#a68cf2', '#17142f'],
     title: 'Verb Manor',
     line: 'Dead for 200 years, bored for 199. Do come in.',
     places: ['The bored ghost', 'The cat who saw it all', 'Tea with a skeleton', 'The candle room'],
