@@ -1,5 +1,5 @@
 /* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on Word Hunt's near-black.
-   A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. No green or teal
+   A part of the sentence keeps its colour everywhere: who, the verb, the rest (five palettes, VB_PALS in verbs.js). No green or teal
    fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
 .stage[data-look='vrb'] {
   --vf: var(--vbg, #1d1e24); /* the field, the same as in css/34-three.css; "Adjust display" can change it */
@@ -38,7 +38,7 @@
   filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000));
 }
 #stage .vbp.k0 {
-  --pc: var(--vc0, #ffd65c);
+  --pc: var(--vc0, #ffc35c);
   --pt: var(--vc0t, #17181d);
   z-index: 2;
   padding-left: 16px;
@@ -47,7 +47,7 @@
   z-index: 1;
 }
 #stage .vbp.k2 {
-  --pc: var(--vc2, #ffc9dd);
+  --pc: var(--vc2, #67a6fa);
   --pt: var(--vc2t, #17181d);
 }
 /* the body, with a notch on the left for the piece before it */
@@ -208,7 +208,7 @@
   margin: 6px 0 auto;
   padding: 2px 11px 3px;
   border-radius: 999px;
-  background: #ffd65c;
+  background: #ffc35c;
   color: #33270a;
   font-size: 13px;
   font-weight: 800;
@@ -238,8 +238,8 @@
   font-style: normal;
 }
 .stage[data-look='vrb'] button.pri {
-  border-color: #ffd65c;
-  background: #ffd65c;
+  border-color: #ffc35c;
+  background: #ffc35c;
   color: #33270a;
   font-weight: 800;
 }
@@ -561,6 +561,23 @@
   color: var(--vf);
 }
 
+#stage .vbadj .vbpal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 8px;
+}
+.vbpal span {
+  display: flex;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.6);
+}
+.vbpal i {
+  width: 17px;
+  height: 24px;
+}
+
 /* ---------- the end ---------- */
 .vbdone {
   --ph: clamp(38px, 5.6vh, 48px);
@@ -610,7 +627,7 @@
   outline-offset: 3px;
 }
 #stage .vbcards button:focus-visible {
-  outline-color: #ffd65c;
+  outline-color: #ffc35c;
   outline-offset: 10px;
 }
 /* tablets held upright: the safe place goes under the columns */

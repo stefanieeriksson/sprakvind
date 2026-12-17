@@ -14,7 +14,7 @@
 
 const VB_LANGS = ['es', 'de']; // the languages with a verbs.json
 const VB_EARLY = 4;
-const VB_COLS = ['Who', 'Verb', 'Rest'];
+const VB_COLS = ['Who', 'Verb', '?']; // "?": it has no good name yet
 // the English around it: [I, you / we / they, he / she]
 const VB_EN = {
   be: ['am', 'are', 'is'],
@@ -55,13 +55,22 @@ const vbPiece = (w, k, more = '') => `<span class="vbp k${k}${more}"${vbLa()}><b
 const vbStrip = ws => `<span class="vbstrip">${ws.map((w, k) => vbPiece(w, k)).join('')}</span>`;
 
 // ---------- the display: colours and the side of the safe place ----------
-// [what it is called, the custom property, its colour]; the words on a piece turn light or dark by themselves
+// [what it is called, the custom property]; the words on a piece turn light or dark by themselves
 const VB_COLOURS = [
-  ['Who', '--vc0', '#ffd65c'],
-  ['Verb', '--vc1', '#ffffff'],
-  ['Rest', '--vc2', '#ffc9dd'],
-  ['Background', '--vbg', '#1d1e24']
+  ['Who', '--vc0'],
+  ['Verb', '--vc1'],
+  ['?', '--vc2'],
+  ['Background', '--vbg']
 ];
+// the palettes: hers first (17 Dec 2026), then a more even version of it. Who, verb, ?, background
+const VB_PALS = [
+  ['original', 'Original', '#ffc35c #ffffff #67a6fa #1d1e24'],
+  ['balanced', 'Balanced', '#efbf7a #f3f1ec #8db2ec #20222a'],
+  ['reef', 'Reef', '#ff8f7a #f6e7c1 #5fcfd6 #15202f'],
+  ['meadow', 'Meadow', '#c3dc6a #ffffff #9aa5f7 #1f2130'],
+  ['retro', 'Retro', '#e6b845 #f2e6cf #e0805a #232a3d']
+];
+const vbPal = () => VB_PALS.find(x => x[0] === vbStore().pal) || VB_PALS[0];
 const VB_KEY = 'sprakvind-verbs';
 const vbStore = () => {
   try {
@@ -77,9 +86,9 @@ const vbPut = x => {
 };
 const vbCol = i => {
   const c = (vbStore().col || [])[i];
-  return /^#[0-9a-f]{6}$/i.test(c) ? c : VB_COLOURS[i][2];
+  return /^#[0-9a-f]{6}$/i.test(c) ? c : vbPal()[2].split(' ')[i];
 };
-const vbSide = () => (vbStore().side === 'right' ? 'right' : 'left');
+const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
 function vbDress() {
   VB_COLOURS.forEach(([, p], i) => {
     const c = vbCol(i);
@@ -88,6 +97,10 @@ function vbDress() {
     const x = stageEl.querySelector(`[data-vbcol="${i}"]`);
     if (x && x.value !== c) x.value = c;
   });
+  const own = (vbStore().col || []).length > 0;
+  stageEl
+    .querySelectorAll('[data-vbpal]')
+    .forEach(b => b.setAttribute('aria-pressed', !own && b.dataset.vbpal === vbPal()[0]));
   const box = stageEl.querySelector('.vb');
   if (box) box.dataset.side = vbSide();
   stageEl
@@ -95,7 +108,15 @@ function vbDress() {
     .forEach(b => b.setAttribute('aria-pressed', b.dataset.vbside === vbSide()));
 }
 const vbAdjust = () =>
-  `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
+  `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Palettes">${VB_PALS.map(
+    ([id, n, cs]) =>
+      `<button type="button" class="vbpal" data-vbpal="${id}"><span aria-hidden="true">${cs
+        .split(' ')
+        .map(c => `<i style="background:${c}"></i>`)
+        .join('')}</span>${n}</button>`
+  ).join(
+    ''
+  )}</div><div role="group" aria-label="Your own colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}</div>` +
   `<div role="group" aria-label="Safe place"><span>Safe place</span>${[
     ['left', 'Left'],
     ['right', 'Right']
@@ -113,9 +134,9 @@ document.addEventListener('input', e => {
   vbDress();
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-vbside], [data-vbreset]');
+  const b = e.target.closest && e.target.closest('[data-vbside], [data-vbpal]');
   if (!b) return;
-  vbPut(b.dataset.vbside ? { side: b.dataset.vbside } : { col: [] });
+  vbPut(b.dataset.vbside ? { side: b.dataset.vbside } : { pal: b.dataset.vbpal, col: [] });
   vbDress();
 });
 document.addEventListener(
@@ -125,9 +146,9 @@ document.addEventListener(
 );
 
 // ---------- the start screen ----------
-// the game's V: two legs that meet, in the colours of who and the rest
+// the game's V: two legs that meet, in the colours of the first and the last piece
 const VB_V =
-  '<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M52 14 32 53" stroke="#a8506f"/><path d="M12 14 32 53" stroke="#b08a24"/><path d="M52 11 32 50" stroke="#ff94b8"/><path d="M12 11 32 50" stroke="#ffd65c"/></g><path d="M11 10 16 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+  '<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M52 14 32 53" stroke="#46628f"/><path d="M12 14 32 53" stroke="#957540"/><path d="M52 11 32 50" stroke="#67a6fa"/><path d="M12 11 32 50" stroke="#ffc35c"/></g><path d="M11 10 16 20" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
 SUI.vrb = cfg => {
   if (!vbD())
     return {
@@ -275,7 +296,10 @@ function vbClick(s, e) {
   }
   vbTray(s);
   if (!s.pick.includes(-1)) return vbCheck(s); // the whole sentence is read then
-  if (s.pick[k] >= 0 && autoSay !== 'none') say(s.cols[k][i].w);
+  if (s.pick[k] >= 0) {
+    s.last = s.cols[k][i].w;
+    vbSay(s);
+  }
 }
 // another sentence: the one before (-1) or the next one; the words picked so far go back
 function vbTurn(s, d) {
@@ -406,7 +430,7 @@ async function vbHome(s, at) {
 // a finished sentence; a click says it
 const vbRow = r =>
   `<button type="button" data-say="${esc(r.w.join(' '))}" title="Listen" aria-label="Listen: ${esc(r.w.join(' '))}">${vbStrip(r.w)}</button>`;
-// Q: hear the last sentence again
+// Q: what was read last again, a word or the whole sentence
 function vbKeyQ() {
   if (!vb || !vb.last || !inProg) return false;
   say(vb.last);
@@ -444,7 +468,7 @@ game('vrb', {
   keys: [
     ['← →', 'the sentence before, the next one'],
     ['↵', 'go on after a miss'],
-    ['Q', 'hear the last sentence']
+    ['Q', 'hear it again']
   ],
   leave: 'Leave this verb?',
   state: () => vb,
