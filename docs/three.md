@@ -1,41 +1,51 @@
-# Three in a row
+# Word Hunt
 
-Match 3 with the small words (Test mode; tablets and laptops). Stefanie's design, 16 Dec 2026. Code: `js/games/three.js`,
-`css/34-three.css`. Switch it on: Settings → Test mode, then Games in the header.
+Four ways to play with the small words on a board of blocks (Test mode; tablets and laptops): **Survival, Tempo, Casual** and
+**Match 3**. Stefanie's design, 16 and 17 Dec 2026. Code: `js/games/three.js` (the start screen and Match 3), `js/games/hunt.js` (the
+other three), `js/games/hunt-art.js` (the start pages with a picture), `css/34-three.css`, `35-hunt`, `36-three-start`. Switch it on:
+Settings → Test mode, then Games in the header.
 
-## The rules
+Until 17 Dec 2026 Match 3 was a game of its own, Three in a row. Inside the code it still has its old names (`thr`, `three.json`,
+the page `/three` and the `three` in analytics). What was taken away then (Match by aspect v1 / function / parts of speech, the
+choice of how many tile groups, the Flood look) is in the commit before: `f495a24`, and in the PR "Word Hunt: one game, four ways to play".
+
+## The start screen
+
+- Four cards, one per way to play. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
+  (Word or Meaning); both are greyed out for Match 3. More choices is a fold.
+- **Tile groups are not chosen, only shown**: everything picked in the Library, all DNA groups when nothing is picked, and a random 8
+  when there are more. Survival takes fewer on a small board (5 on 16 words, 6 on 30, 8 on 56: `HU_FIT`).
+- With few groups: Survival needs 3 and Match 3 needs 4 (below that the blocks match by themselves); Tempo and Casual take any
+  number. A line recommends more where that is better. It is fine when a game can go on for ever (her words).
+- The look of the page, with buttons at its top, to try out: Blocks and Wall (the game's own blocks), Time travel, Fantasy, Haunted
+  house, Alien and Lab (a picture with the four ways to play as places in it). No theme in the games themselves.
+
+## Match 3
 
 - 8 x 7 blocks, every block a word. Drag a block onto its neighbour (or space + an arrow key); three or more of the same
   **group** in a line go. A swap that makes no match isn't allowed and costs nothing.
-- One slice per game: by aspect (the groups inside the DNA packs, docs/dna.md; the game draws from all of them and hands
-  out the colours anew), by aspect v1 (the eight bigger groups of the first version, only its own 105 words, to compare), by function, by part of speech, or word pairs (a word, its translation and its symbol).
-- 4 to 8 groups (by function has 7, parts of speech 6); the game draws which and lists them beside the board.
+- What matches (More choices): the tile groups (the groups inside the DNA packs, docs/dna.md; at first) or word pairs (a word, its
+  translation and its symbol). The game hands out the colours anew every time and lists the groups beside the board.
 - 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
 - A tap turns a block over to its translation, one at a time; turn it back before you drag (her choice, so that a look
   never costs a move). "Read aloud on a question" in Settings reads the word or a sentence.
 - The translations flash on a match.
-- It ends after a number of moves, when the time is up, or when you're stuck. Until stuck: reach your number of matches
-  first and you win. In the other two a stuck board is mixed again.
+- Play until (More choices): until you're stuck, with no goal (at first: you can't win, only get stuck or press End game) or with 20, 40
+  or 60 matches to reach first; or a number of moves or minutes, where a stuck board is mixed again.
 - During play: colours on/off, word / symbol / both, and the look (enamel, candy, flat). Kept on the device
   (`sprakvind-three` in localStorage, with the best scores).
 - The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`, the first one is hers); a palette
   replaces your own colours. Groups that are nearly the same share a colour across the slices (`TH_SLOTS`), so that a word
   keeps its colour where it can; your own pick counts for the slice you are in. Words turn dark on a light colour. The clock waits while you pick.
-- The start page (`css/36-three-start.css`) is made of the game's own blocks, in three looks to choose from with a switch at its
-  bottom (Blocks, Flood, Wall), until she has picked one.
-- The words: the DNA packs and groups picked in the Library (the same pick as the Study Hall), or all of them when nothing is
-  picked. The number of tile groups is what the pick has, 8 at most (the palettes have 8 colours). Below 4 it can't start: the
-  blocks would match by themselves.
 - The palettes, colours on/off, word / symbol and the look sit in a fold, "Styling", at the bottom. The groups with their
   colour pickers stay visible.
 - The words you match show above the board.
 - No chips and no word progress.
 
-## Word Hunt
+## Survival, Tempo and Casual
 
-The other game on this board (16 Dec 2026, her design; `js/games/hunt.js`, `css/35-hunt.css`), picked at the top of the same
-start screen. The meaning stands above the board, one at a time, and you click the word. DNA words only, to start with.
-The first time the start screen opens it shows Word Hunt, Casual, 16 words, the word on top (her defaults, 17 Dec 2026).
+`js/games/hunt.js`, `css/35-hunt.css`. The meaning or the word stands above the board, one at a time, and you click what belongs to
+it. DNA words only, to start with. The first time the start screen opens it shows Casual, 16 words, the word on top.
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
@@ -55,7 +65,7 @@ The first time the start screen opens it shows Word Hunt, Casual, 16 words, the 
 - **Rounds** (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more; the number stands
   beside the board and on the end screen.
 - A word pack that opened stands at the top of the end screen with "Play it now": a game with the groups of the pick plus the
-  new one, and a random one of the others left out when the tile groups are full (her rule, 17 Dec 2026; by aspect only).
+  new one, and a random one of the others left out when the tile groups are full (her rule, 17 Dec 2026; not with word pairs).
 - The end screen has "Replay same words" and "New words" (her wish, 16 Dec 2026). The same words lie on other places; in
   Survival the groups, the first board's words and, as far as it fits, what falls in are the same. Your tries with the same words are
   listed there, to see if you get better; they are gone when you leave or take new words.
@@ -76,8 +86,7 @@ The first time the start screen opens it shows Word Hunt, Casual, 16 words, the 
 
 ## The words: `languages/<code>/three.json`
 
-`"groups"` names the groups of the DNA packs. A word: `{"w": word, "en": translation, "g": its group, "a": aspect v1, "f": function, "k": kind, "s": sign}`. A word that doesn't fit a slice has no
-key for it and stays out of that slice. `s` is a drawing in `js/games/signs-art.js`; a word without one always shows as a
+`"groups"` names the groups of the DNA packs. A word: `{"w": word, "en": translation, "g": its group, "a": aspect v1, "f": function, "k": kind, "s": sign}`. `a`, `f` and `k` are not used since 17 Dec 2026. `s` is a drawing in `js/games/signs-art.js`; a word without one always shows as a
 word. `node tools/check.js` checks the file. All six languages have one (de, fr, ja and en since 17 Dec 2026). A new language: add the
 file and put its code in `TH_LANGS`; words that mean the same go in `HU_SAME` (hunt.js), so that either one is right. A word that
 is in two DNA groups (ihr, si, から) is in the file once. In the English pack both games are in Swedish (core/strings-sv.js).

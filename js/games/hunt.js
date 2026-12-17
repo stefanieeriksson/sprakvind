@@ -1,4 +1,5 @@
-// games/hunt.js: Word Hunt, the other game on Three in a row's board (Test mode; tablets and laptops): find the word.
+// games/hunt.js: Word Hunt's Survival, Tempo and Casual (Test mode; tablets and laptops): find the word. Its fourth way to play,
+// Match 3, and the start screen: games/three.js.
 //
 // Her design (16 Dec 2026): the meaning stands above the board, one at a time, and you click the word.
 // - Tempo: a right word disappears and leaves a hole. A missed word flashes, goes to the stack beside the board, and the
@@ -18,15 +19,22 @@
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 const HU_MODES = [
-  ['survival', 'Survival', 'Three lives. Blocks fall, and three of a group in a line gives a life.'],
-  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.'],
-  ['casual', 'Casual', 'Clear the board without a clock.']
+  [
+    'survival',
+    'Survival',
+    'Three lives. Blocks fall, and three of a group in a line gives a life.',
+    'Three lives'
+  ],
+  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.', 'Against the clock'],
+  ['casual', 'Casual', 'Clear the board without a clock.', 'No clock'],
+  ['match3', 'Match 3', 'Swap two blocks to line up three of the same group.', 'Line up three'] // games/three.js
 ];
 const HU_SIZES = [
   [16, 4, 4],
   [30, 6, 5],
   [56, 8, 7]
 ];
+const HU_FIT = { 16: 5, 30: 6, 56: 8 }; // Survival: the most groups per board; with more, three in a line hardly ever happens
 const HU_LIVES = 3,
   HU_MAX = 5,
   HU_LAST = 3,
@@ -175,10 +183,10 @@ function huGo(cfg) {
   huRep = null;
   const hm = huMode(cfg.hm)[0],
     surv = hm === 'survival',
-    max = Math.min(TH_SLOTS.length, thAll('dna'));
-  if (surv && max < 4) return toast('Pick more groups in the Library first.');
+    { g } = thGet(cfg);
+  if (g < thLeast(hm)) return toast('Pick more groups in the Library first.');
   const [n, W, H] = huSize(cfg.hz),
-    c = Object.assign({}, cfg, { hm, hz: n, hg: Math.min(Number(cfg.hg), max) }),
+    c = Object.assign({}, cfg, { hm, hz: n, hg: g }),
     gr = same ? same.gr : huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',

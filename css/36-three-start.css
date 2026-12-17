@@ -1,5 +1,5 @@
-/* css/36-three-start.css: the start page of Three in a row and Word Hunt (games/three.js): the page is made of the game's own
-   blocks. Three looks to choose from, with the switch at its bottom (#hp[data-pg]): blocks, flood, wall. */
+/* css/36-three-start.css: the start page of Word Hunt (games/three.js), in seven looks (#hp[data-pg], the switch at its top):
+   Blocks and Wall are made of the game's own blocks; the others are a picture with the four ways to play in it (.hpthemed). */
 
 .hp {
   container-type: inline-size;
@@ -7,7 +7,8 @@
 .hp > [hidden],
 .hp button[hidden],
 .hp details[hidden],
-.hpmore div[hidden] {
+.hpmore div[hidden],
+.hpmore span[hidden] {
   display: none;
 }
 
@@ -25,29 +26,6 @@
   justify-items: center;
   text-align: center;
 }
-.thact {
-  display: inline-flex;
-  gap: 4px;
-  margin-bottom: 30px;
-  padding: 5px;
-  border-radius: 999px;
-  background: #0e0f12;
-}
-#stage .thact button {
-  min-height: 44px;
-  margin: 0;
-  padding: 6px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: #c3c6d0;
-  font-size: 16px;
-  font-weight: 700;
-}
-#stage .thact button[aria-pressed='true'] {
-  background: #fff;
-  color: #1d1e24;
-}
 #stage .hptitle {
   display: flex;
   flex-wrap: wrap;
@@ -58,9 +36,6 @@
   font-size: clamp(30px, 7.4cqi, 92px);
   font-weight: 400;
   line-height: 1;
-}
-.hp[data-act='three'] .hptitle {
-  font-size: clamp(26px, 5.4cqi, 72px);
 }
 .hptitle span {
   display: inline-flex;
@@ -95,19 +70,15 @@
   font-size: clamp(16px, 1.9cqi, 21px);
   font-weight: 600;
 }
-.thdemo,
 .hpwall {
   display: none;
 }
 
-/* ---------- the big blocks: how to play, or what to match by ---------- */
+/* ---------- the big blocks: the four ways to play ---------- */
 .hpbig {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.hpbig.five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 #stage .hpbig button {
   position: relative;
@@ -136,9 +107,6 @@
   font-weight: 400;
   line-height: 1.05;
 }
-.five b {
-  font-size: clamp(19px, 2.1cqi, 27px);
-}
 .hpbig button > span:last-child {
   font-size: 15px;
   font-weight: 600;
@@ -163,29 +131,13 @@
     inset 0 -5px 0 rgba(0, 0, 0, 0.3);
   transform: translateY(5px);
 }
-/* real words that belong together, as small blocks */
-.hpex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.hpex i {
-  padding: 4px 9px 7px;
-  border-radius: 8px;
-  background: #0e0f12;
-  color: #fff;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 700;
-}
-
 /* ---------- the smaller choices, in pictures ---------- */
 .hprow {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px 40px;
+  gap: 18px 32px;
   margin-top: 26px;
 }
 #stage .hprow h4,
@@ -201,16 +153,15 @@
 }
 #stage .hpo button {
   display: flex;
-  min-width: 62px;
-  min-height: 96px;
+  min-width: 92px;
+  min-height: 118px;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 10px 14px 9px;
+  padding: 10px 14px 12px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--quiet, #2d2f38);
   color: #fff;
 }
@@ -218,46 +169,68 @@
   background: #fff;
   color: #1d1e24;
 }
+/* the number of words, in a small circle over its board */
 .hpo b {
-  font-size: 14.5px;
-  font-weight: 700;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #1d1e24;
+  font-size: 15px;
+  font-weight: 800;
+}
+.hpo [aria-pressed='true'] b {
+  background: #1d1e24;
+  color: #fff;
 }
 .hpo svg {
   margin: auto;
   fill: currentColor;
 }
-.hpsq {
-  display: grid;
-  grid-template-columns: repeat(2, 13px);
-  gap: 3px;
-  margin: auto;
+/* Match 3 has its own board: these two mean nothing there */
+.hpoff.off {
+  opacity: 0.3;
 }
-.hpsq i {
-  width: 13px;
-  height: 11px;
-  border-radius: 3px;
+.hpoff.off button {
+  cursor: not-allowed;
 }
-.hptop span {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  margin: auto;
+/* which tile groups you get, and how many */
+.hpgroups {
+  max-width: 430px;
+  flex: 1 1 230px;
 }
-.hptop em {
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: 19px;
-  font-style: normal;
-  line-height: 1;
+#stage .hpgroups p {
+  max-width: none;
+  margin: 0 0 8px;
+  color: var(--soft, #c3c6d0);
+  font-size: 14.5px;
+  line-height: 1.4;
 }
-.hptop i {
-  padding: 2px 9px 5px;
-  border-radius: 7px;
-  background: #e6679f;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.28);
-  color: #17181d;
-  font-size: 13.5px;
-  font-style: normal;
-  font-weight: 800;
+.hpgroups p:empty,
+.hpgroups ul:empty {
+  display: none;
+}
+#stage .hpgroups #thtip {
+  color: #ffd98a;
+  font-weight: 600;
+}
+.hpgroups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.hpgroups li {
+  padding: 3px 12px 4px;
+  border-radius: 999px;
+  background: var(--quiet, #2d2f38);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
 }
 .hprow .thpills button {
   min-height: 46px;
@@ -265,16 +238,6 @@
 }
 .hprow .thpills button[aria-pressed='true'] {
   background: #fff;
-}
-#stage .hpnote {
-  max-width: none;
-  margin: 12px 0 0;
-  color: var(--soft, #c3c6d0);
-  font-size: 14.5px;
-  text-align: center;
-}
-.hpnote:empty {
-  display: none;
 }
 .hpmore {
   max-width: 900px;
@@ -309,8 +272,8 @@
 }
 #stage .hpwords button,
 #stage .hppages button {
-  min-height: 34px;
-  margin: 0 0 0 8px;
+  min-height: 36px;
+  margin: 0;
   padding: 3px 14px;
   border: 0;
   border-radius: 999px;
@@ -319,11 +282,27 @@
   font-size: 14px;
   font-weight: 700;
 }
+#stage .hpwords button {
+  margin-left: 6px;
+}
+#stage .hpwords button[hidden] {
+  display: none;
+}
 .hppages {
-  margin-top: 26px;
-  color: var(--soft, #c3c6d0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 18px;
+  color: #fff;
   font-size: 14px;
-  text-align: center;
+  font-weight: 700;
+}
+.hppages span {
+  margin-right: 6px;
+}
+.hpmore .sub {
+  margin-top: 10px;
 }
 #stage .hppages button[aria-pressed='true'] {
   background: #fff;
@@ -349,74 +328,6 @@
   color: #c3c6d0;
 }
 
-/* ---------- Flood: the whole page takes the colour of what you pick ---------- */
-.stage[data-look='thr'] {
-  transition: background-color 0.35s;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood']) {
-  --thbg: #b3261e;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='survival']) {
-  --thbg: #cf2a67;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='tempo']) {
-  --thbg: #3338e0;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='casual']) {
-  --thbg: #17734a;
-}
-.hp[data-pg='flood'] {
-  --quiet: rgba(0, 0, 0, 0.26);
-  --soft: #fff;
-}
-[data-pg='flood'] .hphero {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  justify-items: start;
-  gap: 30px;
-  padding: 8px 14px 34px 0;
-}
-[data-pg='flood'] .hpin {
-  justify-items: start;
-  text-align: left;
-}
-#stage [data-pg='flood'] .hptitle {
-  justify-content: flex-start;
-  gap: 0 0.24em;
-  font-size: clamp(52px, 13cqi, 190px);
-  line-height: 0.86;
-}
-#stage [data-pg='flood'][data-act='three'] .hptitle {
-  font-size: clamp(44px, 10.5cqi, 150px);
-}
-[data-pg='flood'] .hptitle span {
-  gap: 0;
-}
-[data-pg='flood'] .hptitle i,
-[data-pg='wall'] .hptitle i {
-  display: inline;
-  width: auto;
-  height: auto;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  color: #fff;
-  animation: none;
-}
-/* a real little board, tilted */
-[data-pg='flood'] .thdemo,
-.thdemo span {
-  display: grid;
-}
-[data-pg='flood'] .thdemo {
-  grid-template-columns: repeat(3, clamp(74px, 9cqi, 128px));
-  gap: 7px;
-  padding: 12px;
-  border-radius: 24px;
-  background: #0e0f12;
-  transform: rotate(7deg);
-}
-.thdemo span,
 .hpwall span {
   place-items: center;
   border-radius: 12px;
@@ -426,21 +337,6 @@
     inset 0 -7px 0 rgba(0, 0, 0, 0.32);
   color: var(--t);
   font-weight: 800;
-}
-.thdemo span {
-  height: clamp(54px, 6.6cqi, 92px);
-  padding-bottom: 5px;
-  font-size: clamp(14px, 1.7cqi, 22px);
-}
-#stage [data-pg='flood'] .hpbig button {
-  background: rgba(0, 0, 0, 0.26);
-  box-shadow: none;
-  color: #fff;
-}
-#stage [data-pg='flood'] .hpbig button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--thbg);
-  transform: none;
 }
 
 /* ---------- Wall: the name on a wall of words ---------- */
@@ -476,16 +372,22 @@
   border-radius: 28px;
   background: #0e0f12;
 }
-[data-pg='wall'] .thact {
-  margin-bottom: 20px;
-  background: #2d2f38;
-}
 #stage [data-pg='wall'] .hptitle {
   font-size: clamp(46px, 9.5cqi, 130px);
   line-height: 0.92;
 }
 [data-pg='wall'] .hptitle span {
   gap: 0;
+}
+[data-pg='wall'] .hptitle i {
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  animation: none;
 }
 #stage [data-pg='wall'] .hpbig button {
   min-height: 150px;
@@ -498,13 +400,10 @@
   #stage .hpbig button[aria-pressed='true']:hover {
     transform: translateY(5px);
   }
-  #stage [data-pg='flood'] .hpbig button[aria-pressed='true']:hover {
-    transform: none;
-  }
 }
-@container (max-width: 900px) {
-  .hpbig.five {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@container (max-width: 700px) {
+  .hpbig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #stage .hpbig button {
     min-height: 168px;
@@ -512,22 +411,70 @@
   }
 }
 @container (max-width: 620px) {
-  .hpbig,
-  .hpbig.five {
+  .hpbig {
     grid-template-columns: minmax(0, 1fr);
   }
   #stage .hpbig button {
     min-height: 0;
-  }
-  [data-pg='flood'] .hphero {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hptitle i {
     animation: none;
   }
-  .stage[data-look='thr'] {
-    transition: none;
-  }
+}
+
+/* ---------- the looks with a picture (games/hunt-art.js): its labels are in css/38-verbs-themes.css ---------- */
+.stage[data-look='thr']:has(.hpthemed) {
+  --thbg: #141b3c;
+  --vgo: #62a8ee;
+}
+.stage[data-look='thr']:has([data-pg='fantasy']) {
+  --thbg: #2c1c14;
+  --vgo: #e0a33e;
+}
+.stage[data-look='thr']:has([data-pg='haunted']) {
+  --thbg: #17142f;
+  --vgo: #a68cf2;
+}
+.stage[data-look='thr']:has([data-pg='alien']) {
+  --thbg: #0f1232;
+  --vgo: #8fdc6a;
+}
+.stage[data-look='thr']:has([data-pg='lab']) {
+  --thbg: #241a48;
+  --vgo: #ffe45c;
+}
+.hpthemed {
+  --quiet: rgb(255 255 255 / 0.13);
+  --soft: #dfe1ee;
+}
+.hpthemed .vbworld {
+  margin-inline: calc(-1 * var(--sp));
+  border-bottom: 3px solid var(--vline);
+}
+#stage .hpwhat {
+  max-width: none;
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+.hpthemed .hprow {
+  margin-top: 18px;
+}
+.hpthemed .hpmore .thpills button {
+  background: rgb(0 0 0 / 0.4);
+}
+.hpthemed .hpmore .thpills button[aria-pressed='true'] {
+  background: #fff;
+}
+.hpthemed + .thgo {
+  border-top: 3px solid var(--vline);
+  background: var(--vd);
+}
+#stage .hpthemed + .thgo button.pri:not(:disabled) {
+  background: var(--vgo);
+  font-family: var(--vfont);
 }

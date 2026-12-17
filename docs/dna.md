@@ -29,7 +29,7 @@ line that says what binds it ("from always to never").
   every language matter more than the same number of words.
 - How I am (in Plot Twist, her call): adjectives that work right after "I am", feelings and what somebody is like. Existing words moved there
   with their progress (`"moves"`, v 4 and 5).
-- Three in a row: By aspect matches the groups (docs/three.md).
+- Word Hunt: the groups are its tile groups (docs/three.md).
 - Wrong answers come from the word's own group first. Pairs that could both be right are in `"exclude"` in `language.json`.
 
 ## The files

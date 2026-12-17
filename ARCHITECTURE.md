@@ -100,13 +100,13 @@ js/
                         word lists in data/letterdrop/ (README there: sources, licence). S.ld per language.
     signs.js            Signs ("sgn", Test mode, docs/signs.md): the small words in pictures. Three kinds of round on one
                         toggle: words, questions, the door. Content in languages/<code>/signs.json, fetched when its screen opens.
-    three.js            Three in a row ("thr", Test mode, docs/three.md): match 3 with the small words, 8 x 7 blocks. Content in
+    three.js            Word Hunt ("thr", Test mode, docs/three.md): its start screen (four ways to play) and Match 3, 8 x 7 blocks. Content in
                         languages/<code>/three.json, fetched when its screen opens; the symbols come from signs-art.js.
     verbs.js            Verbs ("vrb", Test mode, docs/verbs.md): one verb, a sentence for every person, put together from three
                         columns. Content in languages/<code>/verbs.json (es, de, sv, ja), fetched when its screen opens.
     verbs-art.js        The themes of Verbs (VB_THEMES): drawn start pages and rooms for a round. Their boxes: css/38-verbs-themes.css.
-    hunt.js             Word Hunt (Test mode, docs/three.md): find the word that fits the meaning, on Three in a row's board and
-                        start screen. Survival, Tempo, Casual.
+    hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
+    hunt-art.js         Word Hunt's start pages with a picture (HP_WORLDS): the Verbs themes' pictures, and the lab.
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
     delivery.js         Delivery ("dlv", Test mode): the engine: jobs list (DV_JOBS) and unlocks, the start screen, the
                         route finder, the car, the timer, shifts of 4/7/12/20, the result chips (dvOne/dvSet/dvSeq →
@@ -182,7 +182,7 @@ docs/pet-schema.md      The format of the pet part of a language file, with the 
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
 docs/verbs.md           Verbs (Test mode): the rules, the word file, what's decided.
-docs/three.md           Three in a row (Test mode): the rules, the word file, what the numbers are based on.
+docs/three.md           Word Hunt (Test mode), with Match 3: the rules, the word file, what the numbers are based on.
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
