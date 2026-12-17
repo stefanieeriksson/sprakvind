@@ -231,15 +231,11 @@ function vrbGo(cfg) {
     `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${VB_COLS[k]}">${c.map((x, i) => `<button type="button" class="vbp k${k}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${esc(x.w)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}</div>`;
   vbDress();
   stageEl.querySelector('.vbplay').onclick = e => vbClick(s, e);
-  stageEl.querySelector('.vbsafe').onclick = e => {
-    const b = e.target.closest('[data-say]');
-    if (b) s.last = b.dataset.say; // the click itself is said by the page (app/wiring.js)
-  };
   vbAsk(s);
 }
 const vbBtn = (k, i) => stageEl.querySelector(`.vbcols [data-c="${k}"][data-i="${i}"]`);
 function vbAsk(s) {
-  const r = s.rows[s.deck[0]];
+  const r = (s.now = s.rows[s.deck[0]]);
   s.wait = false;
   s.pick = [-1, -1, -1];
   stageEl.querySelector('.vb').classList.remove('miss');
@@ -432,12 +428,24 @@ function vbCount(s) {
 // a finished sentence; a click says it
 const vbRow = r =>
   `<button type="button" data-say="${esc(r.w.join(' '))}" title="Listen" aria-label="Listen: ${esc(r.w.join(' '))}${r.star ? ' (correct first time)' : ''}">${vbStrip(r.w)}</button>`;
-// Q: what was read last again, a word or the whole sentence
+// Q: whatever was heard last in this game, a word or a sentence (on the end screen too)
 function vbKeyQ() {
-  if (!vb || !vb.last || !inProg) return false;
+  if (!vb || !vb.last || !stageEl.querySelector('.vb')) return false;
   say(vb.last);
   return true;
 }
+// A: the whole sentence of the question that is up
+function vbKeyA() {
+  if (!vb || !inProg || !vb.now) return false;
+  vb.last = vb.now.w.join(' ');
+  say(vb.last);
+  return true;
+}
+// a click on a finished sentence is read by the page (app/wiring.js); Q repeats that one too
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.vb [data-say]');
+  if (b && vb) vb.last = b.dataset.say;
+});
 
 // ---------- the end: the whole verb ----------
 function vbEnd(s) {
@@ -470,7 +478,8 @@ game('vrb', {
   keys: [
     ['← →', 'the sentence before, the next one'],
     ['↵', 'go on after a miss'],
-    ['Q', 'hear it again']
+    ['Q', 'hear the last one again'],
+    ['A', 'hear the sentence']
   ],
   leave: 'Leave this verb?',
   state: () => vb,
