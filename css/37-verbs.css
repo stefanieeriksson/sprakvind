@@ -1,8 +1,8 @@
-/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on Word Hunt's near-black.
-   A part of the sentence keeps its colour everywhere: who, the verb, the rest (five palettes, VB_PALS in verbs.js). No green or teal
+/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on a near-black field.
+   A part of the sentence keeps its colour everywhere: who, the verb, the rest (VB_COLOURS in verbs.js). No green or teal
    fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
 .stage[data-look='vrb'] {
-  --vf: var(--vbg, #1d1e24); /* the field, the same as in css/34-three.css; "Adjust display" can change it */
+  --vf: var(--vbg, #1f2130); /* the field; "Adjust display" can change it */
   --vt: var(--vbgt, #fff);
   --vd: color-mix(in srgb, var(--vf) 50%, #000); /* darker: the safe place, the start bar */
 }
@@ -38,7 +38,7 @@
   filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000));
 }
 #stage .vbp.k0 {
-  --pc: var(--vc0, #ffc35c);
+  --pc: var(--vc0, #af4b8f);
   --pt: var(--vc0t, #17181d);
   z-index: 2;
   padding-left: 16px;
@@ -47,7 +47,7 @@
   z-index: 1;
 }
 #stage .vbp.k2 {
-  --pc: var(--vc2, #67a6fa);
+  --pc: var(--vc2, #3e51e5);
   --pt: var(--vc2t, #17181d);
 }
 /* the body, with a notch on the left for the piece before it */
@@ -208,8 +208,8 @@
   margin: 6px 0 auto;
   padding: 2px 11px 3px;
   border-radius: 999px;
-  background: #ffc35c;
-  color: #33270a;
+  background: #fff;
+  color: #17181d;
   font-size: 13px;
   font-weight: 800;
 }
@@ -238,9 +238,9 @@
   font-style: normal;
 }
 .stage[data-look='vrb'] button.pri {
-  border-color: #ffc35c;
-  background: #ffc35c;
-  color: #33270a;
+  border-color: var(--vc2, #3e51e5);
+  background: var(--vc2, #3e51e5);
+  color: var(--vc2t, #fff);
   font-weight: 800;
 }
 
@@ -304,11 +304,24 @@
 }
 /* which verb it is */
 #stage .vbsafe .vbhead p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
   color: #fff;
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(34px, 3.6vw, 50px);
   line-height: 1.05;
+}
+#stage .vbsafe .vbhead p b {
+  font-weight: 400;
+}
+#vbfirst {
+  color: #ffc35c;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
 }
 #stage .vbsafe h4 {
   display: flex;
@@ -326,6 +339,34 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+/* the stars stand left of the rows: one for every sentence that was right on the first try */
+.vbsafe ol,
+.vball {
+  padding-left: 32px;
+}
+.vb li {
+  position: relative;
+}
+.vb li::before {
+  content: '★';
+  position: absolute;
+  top: 50%;
+  left: -34px;
+  width: 28px;
+  color: #ffc35c;
+  font-size: 24px;
+  line-height: 1;
+  opacity: 0;
+  text-align: center;
+  transform: translateY(-54%) scale(0.2) rotate(-70deg);
+}
+.vb li.star::before {
+  opacity: 1;
+  transform: translateY(-54%);
+  transition:
+    transform 0.45s 0.15s cubic-bezier(0.3, 1.8, 0.5, 1),
+    opacity 0.15s 0.15s;
 }
 .vbsafe li {
   height: var(--ph);
@@ -561,23 +602,6 @@
   color: var(--vf);
 }
 
-#stage .vbadj .vbpal {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 16px 6px 8px;
-}
-.vbpal span {
-  display: flex;
-  overflow: hidden;
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.6);
-}
-.vbpal i {
-  width: 17px;
-  height: 24px;
-}
-
 /* ---------- the end ---------- */
 .vbdone {
   --ph: clamp(38px, 5.6vh, 48px);
@@ -627,7 +651,7 @@
   outline-offset: 3px;
 }
 #stage .vbcards button:focus-visible {
-  outline-color: #ffc35c;
+  outline-color: #fff;
   outline-offset: 10px;
 }
 /* tablets held upright: the safe place goes under the columns */
