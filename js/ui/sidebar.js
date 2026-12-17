@@ -261,11 +261,12 @@ function paintMini() {
         if (hd === 'DNA')
           return `<li><button type="button" class="mexp mdna" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA</button></li>`;
         if (hd) return `<li class="mhd">${hd}</li>`;
-        // the open words; the level is the whole pack's, so it never drops when a group opens
+        // the bar and the level are the whole pack's, groups that aren't open yet included (her rule, 17 Dec 2026)
         const cs = openIn([f.id]),
-          n = cs.length,
+          all = C.filter(inT([f.id])),
+          n = all.length,
           cnt = { need: 0, shaky: 0, getting: 0, solid: 0 };
-        cs.forEach(c => cnt[wordLv(c)]++);
+        all.forEach(c => cnt[wordLv(c)]++);
         const du = cs.filter(toReview).length,
           st = status(f.id);
         const sel = pids.includes(f.id),
@@ -274,7 +275,7 @@ function paintMini() {
           own = ps.filter(x => packOpen(f.id + ':' + x.id)),
           op = ps.length && (f.id in miniOpen ? miniOpen[f.id] : some);
         return (
-          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${n} words${own.length < f.parts.length ? ' so far' : ''}${own.length ? ` · ${own.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${own.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
+          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${cs.length < n ? `${cs.length} of ${n} words open` : `${n} words`}${f.parts.length ? ` · ${own.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${f.parts.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
           `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : ps.length === 1 ? 'Show the group' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, pids, ps) : ''}` : ''}</li>`
         );
       })

@@ -33,7 +33,34 @@ const HU_LIVES = 3,
   HU_SKIPS = 7,
   HU_TWICE = 6; // Survival: at most this many words are on the 8 x 7 board twice (fewer on a small one)
 // words that mean the same: either one is right
-const HU_SAME = { sv: [['förmodligen', 'nog']], es: [['quizás', 'a lo mejor']] };
+const HU_SAME = {
+  sv: [['förmodligen', 'nog']],
+  es: [['quizás', 'a lo mejor']],
+  de: [
+    ['sicher', 'bestimmt'],
+    ['weil', 'denn'],
+    ['da', 'dort'],
+    ['halt', 'eben']
+  ],
+  fr: [
+    ['probablement', 'sans doute'],
+    ['jamais', 'ne … jamais'],
+    ['seulement', 'ne … que'],
+    ['rien', 'ne … rien'],
+    ['personne', 'ne … personne'],
+    ['donc', 'du coup']
+  ],
+  ja: [
+    ['すこし', 'ちょっと'],
+    ['から', 'ので'],
+    ['たぶん', 'でしょう'],
+    ['できます', 'ことが できます']
+  ],
+  en: [
+    ['maybe', 'perhaps'],
+    ['must', 'have to']
+  ]
+};
 const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[0];
 const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[1];
 const huOk = (ask, w) =>
@@ -290,7 +317,10 @@ function huSentence(w) {
       .split(/\s*…\s*/)
       .filter(Boolean)
       .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
-    re = new RegExp(`(?<!\\p{L})(${ps.join('|')})(?!\\p{L})`, 'giu');
+    // Japanese puts its small words right behind the word they belong to, so only a single kana needs an end
+    [a, z] =
+      sgBase() === 'ja' ? ['', thBare(w).length > 1 ? '' : '(?!\\p{L})'] : ['(?<!\\p{L})', '(?!\\p{L})'],
+    re = new RegExp(`${a}(${ps.join('|')})${z}`, 'giu');
   return t
     .split(re)
     .map((x, i) => (i % 2 ? `<mark>${esc(x)}</mark>` : esc(x)))

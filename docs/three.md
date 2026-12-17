@@ -75,4 +75,6 @@ start screen. The meaning stands above the board, one at a time, and you click t
 
 `"groups"` names the groups of the DNA packs. A word: `{"w": word, "en": translation, "g": its group, "a": aspect v1, "f": function, "k": kind, "s": sign}`. A word that doesn't fit a slice has no
 key for it and stays out of that slice. `s` is a drawing in `js/games/signs-art.js`; a word without one always shows as a
-word. `node tools/check.js` checks the file. A new language: add the file and put its code in `TH_LANGS`.
+word. `node tools/check.js` checks the file. All six languages have one (de, fr, ja and en since 17 Dec 2026). A new language: add the
+file and put its code in `TH_LANGS`; words that mean the same go in `HU_SAME` (hunt.js), so that either one is right. A word that
+is in two DNA groups (ihr, si, から) is in the file once. In the English pack both games are in Swedish (core/strings-sv.js).

@@ -31,7 +31,6 @@ remove it.
   item ("〜を ひとつ ください。"), no real hand-written orders.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
 - Signs (Test mode, 15 Dec 2026): es, de and sv have a `signs.json`; none yet for fr, ja and en (docs/signs.md says how to add one).
-- Three in a row (Test mode, 16 Dec 2026): sv and es have a `three.json`; none yet for de, fr, ja and en (docs/three.md).
 - DNA packs: all six languages since 17 Dec 2026 (docs/dna.md). Their words have no `more` field, questions (`q`) or Trains
   sentences of their own outside sv and es yet.
 - Delivery (Test mode, 13 Dec 2026): no `"delivery"` block yet for Japanese (es, de, fr, sv and en are complete).
