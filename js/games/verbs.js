@@ -333,7 +333,7 @@ game('vrb', {
   show: () => VB_LANGS.includes(sgBase()) && !PHONE.matches,
   name: 'Verbs',
   short: 'Verbs',
-  art: '<rect width="64" height="64" fill="#4a1230"/><path d="M7 22h12a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z" fill="#ffd65c"/><path d="M26 22h11a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H26a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#fff"/><path d="M44 22h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H44a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#ffc9dd"/>',
+  art: '<rect width="64" height="64" fill="#1d1e24"/><path d="M7 22h12a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V25a3 3 0 0 1 3-3z" fill="#ffd65c"/><path d="M26 22h11a3 3 0 0 1 3 3v3a4.500 4.500 0 1 1 0 8v3a3 3 0 0 1-3 3H26a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#fff"/><path d="M44 22h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H44a3 3 0 0 1-2-1v-3.500a5.500 5.500 0 0 0 4-5.500 5.500 5.500 0 0 0-4-5.500V23a3 3 0 0 1 2-1z" fill="#ffc9dd"/>',
   icon: '<path d="M3 7.500h7v3a2 2 0 1 1 0 3v3H3zM14 7.500h7v9h-7"/>',
   tip: 'One verb, everyone who can use it',
   look: 'vrb',

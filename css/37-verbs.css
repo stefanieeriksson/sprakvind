@@ -1,17 +1,14 @@
-/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on one dark wine-red field.
+/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): words as pieces that fit together, on Word Hunt's near-black.
    A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. No green or teal
    fields: the Casino's green is the Casino's alone (her rule, 17 Dec 2026). */
 .stage[data-look='vrb'] {
-  --vf: #4a1230; /* the field */
-  --vd: #300a1e; /* the same, darker: the safe place, the start bar */
+  --vf: #1d1e24; /* the field, the same as in css/34-three.css */
+  --vd: #0e0f12; /* the same, darker: the safe place, the start bar */
 }
-.stage[data-look='vrb']:has(.vb) {
+.stage[data-look='vrb'] {
   border-color: var(--vf);
   background: var(--vf);
   color: #fff;
-}
-.stage[data-look='vrb']:has(.vbset) {
-  background: color-mix(in srgb, var(--vf) 9%, #fff);
 }
 
 /* ---------- the pieces ---------- */
@@ -37,7 +34,7 @@
   line-height: 1.1;
   text-align: left;
   white-space: nowrap;
-  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--pc) 60%, #000));
 }
 #stage .vbp.k0 {
   --pc: #ffd65c;
@@ -97,14 +94,14 @@
 /* ---------- the start screen ---------- */
 #stage .vbttl {
   margin: 0;
-  color: var(--vd);
+  color: #fff;
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(44px, 5.4vw, 68px);
   font-weight: 400;
   line-height: 1;
 }
 #stage .vbttl .dvtest {
-  color: var(--vd);
+  color: #c3c6d0;
   font-family: Manrope, system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
@@ -120,7 +117,7 @@
 #stage .vbhero p {
   max-width: 44ch;
   margin: 14px 0 0;
-  color: #22262b;
+  color: #fff;
   font-size: 17px;
   line-height: 1.5;
 }
@@ -132,7 +129,7 @@
   justify-items: start;
   padding: 24px 28px;
   border-radius: 26px;
-  background: var(--vf);
+  background: var(--vd);
   color: #fff;
 }
 .vbdemo em {
@@ -162,7 +159,7 @@
 }
 #stage .vbset h4 {
   margin: 0 0 12px;
-  color: #22262b;
+  color: #fff;
   font-size: 17px;
 }
 .vbcards {
@@ -187,18 +184,18 @@
   transition: transform 0.18s ease-out;
 }
 #stage .vbcards [data-v='2'] {
-  --cf: #26326f;
+  --cf: #2a3677;
 }
 #stage .vbcards [data-v='3'] {
-  --cf: #b3274f;
+  --cf: #7554b8;
 }
 #stage .vbcards [data-v='4'] {
-  --cf: #6a3d9a;
+  --cf: #b83a78;
 }
 #stage .vbcards button[aria-pressed='true'] {
   box-shadow:
-    0 0 0 4px #fff,
-    0 0 0 8px var(--cf);
+    0 0 0 4px var(--vf),
+    0 0 0 8px #fff;
 }
 .vbcards b {
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
@@ -299,8 +296,8 @@
   align-items: center;
   padding: 0 14px 2px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.2);
-  color: rgba(255, 255, 255, 0.72);
+  background: #2d2f38;
+  color: #c3c6d0;
   font-size: calc(var(--ph) * 0.38);
   font-weight: 700;
 }
@@ -496,7 +493,7 @@
   outline-offset: 3px;
 }
 #stage .vbcards button:focus-visible {
-  outline-color: #22262b;
+  outline-color: #ffd65c;
   outline-offset: 10px;
 }
 /* tablets held upright: the safe place goes under the columns */
