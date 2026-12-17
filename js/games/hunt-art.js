@@ -275,6 +275,5 @@ const HP_WORLDS = {
 const HP_ROOMS = {
   haunted: () => VB_THEMES.haunted.room(),
   alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),
-  alienb: () => HP_ROOMS.alien(),
   lab: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpNight()}</g>`, 'vbart')
 };

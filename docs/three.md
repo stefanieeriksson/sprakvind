@@ -13,8 +13,9 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 - Four cards, in this order: Tempo, Casual (picked the first time), Survival, Match 3. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
   (Word or Meaning); both are greyed out for Match 3. More choices is a fold.
-- **Tile groups are not chosen, only shown**: everything picked in the Library, all DNA groups when nothing is picked, and a random 8
-  when there are more, on every board.
+- **Tile groups are not chosen, only shown**: everything picked in the Library, everything that is open when nothing is picked, and
+  a random 8 when there are more, on every board. A group inside a DNA pack is a tile group, and so is every other word pack as a whole.
+  Words with the same meaning are both right, whichever pack they are in.
 - With few groups: Survival needs 3 and Match 3 needs 4 (below that the blocks match by themselves); Tempo and Casual take any
   number. A line recommends more where that is better. It is fine when a game can go on for ever (her words).
 - The look of the page, with buttons at its top, to try out: Blocks (the game's own blocks), Haunted house, Alien,
@@ -27,10 +28,11 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 ## Themes and colours
 
-- The themes in all four games: Blocks, Haunted house, Alien A (its start page's colours), Alien B (the same blocks in Berry) and Lab (`TH_THEMES`), with buttons under the game. The start page's
-  look and the game's theme are one choice. A theme has a faint, still picture behind the game (the words come first), a frame, its
-  letters and its palette. "Blocks: In the theme / Plain" decides if the blocks go along: old wood, screens, glass.
-  Fantasy and the first Alien went on 17 Dec 2026 (last in commit ac76a4a).
+- The themes in all four games: Blocks, Haunted house, Alien and Lab (`TH_THEMES`), with buttons under the game. The start page's look and
+  the game's theme are one choice. A theme has a faint, still picture behind the game (the words come first), a frame and its letters.
+- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass), Haunted house (old wood). Any style goes with any theme; in More choices and
+  under the game. A theme starts with its own; what you pick is kept per theme.
+- Themes that were tried and put away: docs/theme-ideas.md.
 - Palettes (`TH_PALS`): Berry (her pick, the one for Blocks), Original (her first one) and one per theme; any of them can be picked in any
   theme. Haunted house and Lab start in Alien A's colours (her pick, 17 Dec 2026); their own palettes are still in the list. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
@@ -55,7 +57,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 ## Survival, Tempo and Casual
 
 `js/games/hunt.js`, `css/35-hunt.css`. The meaning or the word stands above the board, one at a time, and you click what belongs to
-it. DNA words only, to start with. The first time the start screen opens it shows Casual, 16 words, the word on top.
+it. The first time the start screen opens it shows Casual, 16 words, the word on top.
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out

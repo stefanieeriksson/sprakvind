@@ -28,14 +28,20 @@ const TH_PALS = [
   ['alien', 'Alien', '#4b2fa8 #b8f07c #b79be8 #7fe6fb #4a7be6 #c63f95 #ff7d9c #f9cdb6'], // the colours of its start page
   ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c']
 ];
-// The themes of the games: [id, name, its palette, what the blocks are made of]. The start page's look decides (thTheme), and the
-// buttons under a game change both. The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css
+// The themes of the games: [id, name, the palette and the block style it starts with]. The start page's look decides (thTheme), and
+// the buttons under a game change both. The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css
 const TH_THEMES = [
-  ['blocks', 'Blocks', 'berry', ''],
+  ['blocks', 'Blocks', 'berry', 'plain'],
   ['haunted', 'Haunted house', 'alien', 'wood'],
-  ['alien', 'Alien A', 'alien', 'screen'],
-  ['alienb', 'Alien B', 'berry', 'screen'], // the same blocks in Berry: to compare (17 Dec 2026)
+  ['alien', 'Alien', 'alien', 'screen'],
   ['lab', 'Lab', 'alien', 'glass']
+];
+// what the blocks are made of; any style goes with any theme (her wish, 17 Dec 2026)
+const TH_MADE = [
+  ['plain', 'Plain'],
+  ['screen', 'Alien'],
+  ['glass', 'Lab'],
+  ['wood', 'Haunted house']
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
 const TH_SLICES = [
@@ -115,11 +121,8 @@ const thSwitches = () =>
 
 // ---------- the theme, its palette, and your own colours ----------
 const thPage = () => (TH_PAGES.find(x => x[0] === thStore().page) || TH_PAGES[0])[0];
-const thTheme = () => {
-  const id = thPage().replace(/\d$/, ''); // the three labs are one theme
-  return TH_THEMES.find(x => x[0] === (id === 'alien' && thStore().alien === 'b' ? 'alienb' : id));
-};
-// what was picked for this theme: {pal, own: {the number of the colour: a colour of your own}}
+const thTheme = () => TH_THEMES.find(x => x[0] === thPage().replace(/\d$/, '')); // the three labs are one theme
+// what was picked for this theme: {made: the block style, pal, own: {the number of the colour: a colour of your own}}
 const thMine = () => (thStore().mine || {})[thTheme()[0]] || {};
 const thMinePut = x =>
   thPut({ mine: Object.assign({}, thStore().mine, { [thTheme()[0]]: Object.assign({}, thMine(), x) }) });
@@ -156,21 +159,24 @@ const thColours = () =>
   ).join(
     ''
   )}</div><p class="thnote">A game uses as many colours as it has tile groups, from the left. Click one to change it.</p>`;
-// under a game: the theme, and whether the blocks go along with it
+// a row of buttons for the block style: in More choices and under a game
+const thMade = () => (TH_MADE.find(x => x[0] === thMine().made) || [thTheme()[3]])[0];
+const thMades = () =>
+  TH_MADE.map(
+    ([v, n]) => `<button type="button" data-thmade="${v}" aria-pressed="${thMade() === v}">${n}</button>`
+  ).join('');
+// under a game: the theme and the blocks
 const thLooks = () =>
-  `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`).join('')}</div><div role="group" aria-label="Blocks" id="thtiles"><span>Blocks</span><button type="button" data-th="tiles" data-v="theme">In the theme</button><button type="button" data-th="tiles" data-v="plain">Plain</button></div></div>`;
-const thTiles = () => (thStore().tiles === 'plain' ? 'plain' : 'theme');
+  `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`).join('')}</div><div role="group" aria-label="Blocks"><span>Blocks</span>${thMades()}</div></div>`;
 
 // show everything the way it is picked now: the switches, the colours, and in a game the theme
 function thDress() {
   stageEl
     .querySelectorAll('[data-th]')
-    .forEach(x =>
-      x.setAttribute(
-        'aria-pressed',
-        (x.dataset.th === 'tiles' ? thTiles() : thP(x.dataset.th)) === x.dataset.v
-      )
-    );
+    .forEach(x => x.setAttribute('aria-pressed', thP(x.dataset.th) === x.dataset.v));
+  stageEl
+    .querySelectorAll('[data-thmade]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thmade === thMade()));
   stageEl.querySelectorAll('[data-slot]').forEach(e => thTint(e, thCol(e.dataset.slot)));
   stageEl.querySelectorAll('[data-thcol]').forEach(x => (x.value = thCol(x.dataset.thcol)));
   const own = Object.keys(thMine().own || {}).length;
@@ -179,12 +185,11 @@ function thDress() {
     .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
   const b = stageEl.querySelector('.thboard');
   if (!b) return;
-  const [id, , , made] = thTheme();
-  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab3', alienb: 'alien' }[id] || id; // its letters and lines: css/38-verbs-themes.css
+  const [id] = thTheme();
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab3' }[id] || id; // its letters and lines: css/38-verbs-themes.css
   b.dataset.col = thP('col');
   b.dataset.show = thP('show');
-  b.dataset.skin = made && thTiles() === 'theme' ? made : thP('skin');
-  $('#thtiles').hidden = !made;
+  b.dataset.skin = thMade() === 'plain' ? thP('skin') : thMade();
   stageEl
     .querySelectorAll('[data-thlook]')
     .forEach(x => x.setAttribute('aria-pressed', x.dataset.thlook === id));
@@ -207,17 +212,14 @@ function thPaint(s) {
   });
 }
 function thPickLook(e) {
-  const b = e.target.closest && e.target.closest('[data-th], [data-thpal], [data-thlook]');
+  const b = e.target.closest && e.target.closest('[data-th], [data-thmade], [data-thpal], [data-thlook]');
   if (!b) return;
   const d = b.dataset;
   if (d.th) thPut({ [d.th]: d.v });
+  else if (d.thmade) thMinePut({ made: d.thmade });
   else if (d.thpal)
     thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
-  else if (d.thlook !== thTheme()[0])
-    thPut({
-      page: { lab: 'lab3', alienb: 'alien' }[d.thlook] || d.thlook,
-      alien: d.thlook === 'alienb' ? 'b' : 'a'
-    });
+  else if (d.thlook !== thTheme()[0]) thPut({ page: d.thlook === 'lab' ? 'lab3' : d.thlook });
   thDress();
   if (tr3 && stageEl.querySelector('.thboard')) {
     thPaint(tr3);
@@ -241,45 +243,68 @@ async function thLoad() {
   return THD[c];
 }
 const thBare = w => w.w.replace(/[¿?]/g, '');
-// the groups are the DNA packs' own (docs/dna.md): their names, and the group each word is in there
-const thNames = () => {
-  const ps = FAM.filter(f => f.dna).flatMap(f => f.parts);
-  return ps.length ? Object.fromEntries(ps.map(x => [x.id, x.en])) : (THD[sgBase()] || {}).groups || {};
-};
+// The tile groups: every group inside the DNA packs ('dwho:who'), and every other word pack as one group ('cafe'; her wish, 17 Dec
+// 2026). A word's k is the group it is in. The DNA words come from three.json, the others are the packs' own cards.
+const thKeys = id => (partOf(id) || !fam(id).dna ? [id] : fam(id).parts.map(x => id + ':' + x.id));
+// a meaning that is too long for a block goes without what stands in brackets
+const thShort = en => (en.length > 20 && en.replace(/\s*\([^)]*\)/g, '').trim()) || en;
 function thWords() {
   const d = THD[sgBase()];
   if (!d) return [];
   if (d.from !== C) {
     d.from = C; // once per loaded language
+    const pack = Object.fromEntries(FAM.filter(f => f.dna).flatMap(f => f.parts.map(x => [x.id, f.id])));
     for (const w of d.words) {
       const cs = C.filter(c => c.grp && c.es === thBare(w)),
         c = cs.find(x => x.grp === w.g) || cs[0];
       w.card = c ? c.id : '';
       if (c) w.g = c.grp;
+      w.k = pack[w.g] + ':' + w.g;
     }
+    const other = new Set(FAM.filter(f => !f.dna).map(f => f.id));
+    d.all = d.words.concat(
+      C.filter(c => other.has(c.o) && c.es && c.en).map(c => ({
+        w: c.es,
+        en: thShort(c.en),
+        g: '',
+        k: c.o,
+        card: c.id
+      }))
+    );
   }
-  return d.words;
+  return d.all;
 }
-// the words of a game: the DNA packs and groups picked in the Library, or all of them when none is picked
+// the groups picked in the Library, or null when none is picked
 function thChosen() {
-  const ids = tIds(sharedT()).filter(id => tOk(id) && fam(tPack(id)).dna);
+  const ids = tIds(sharedT()).filter(tOk);
   if (ids.length && playNew) ids.push(...playNew); // "Play it now": the new ones join the others
-  return ids.length
-    ? new Set(ids.flatMap(id => (partOf(id) ? [partOf(id).id] : fam(id).parts.map(x => x.id))))
-    : null;
+  return ids.length ? new Set(ids.flatMap(thKeys)) : null;
 }
 // "Play it now" on an end screen: the groups that must be in this game
-const thNew = () => (playNew || []).map(id => partOf(id).id);
-const thPool = () => {
+const thNew = () => (playNew || []).flatMap(thKeys);
+// every group that is open (core/progression.js): [its key, its name]
+const thOpen = () =>
+  dnaFams()
+    .flatMap(f => openParts(f).map(x => [f.id + ':' + x.id, x.en]))
+    .concat(
+      openFAM()
+        .filter(f => !f.dna)
+        .map(f => [f.id, f.en])
+    );
+// the groups to play with that have enough words: {k: key, n: name, w: its words}
+function thAspects() {
   const on = thChosen(),
-    open = new Set(dnaFams().flatMap(f => openParts(f).map(x => x.id))); // the groups that are open (core/progression.js)
-  return thWords().filter(w => (!on || on.has(w.g)) && open.has(w.g));
-};
-// every group by aspect that has enough words
-const thAspects = () =>
-  Object.entries(thNames())
-    .map(([k, n]) => ({ k, n, w: thPool().filter(w => w.g === k) }))
+    by = new Map();
+  for (const w of thWords()) {
+    if (!by.has(w.k)) by.set(w.k, []);
+    by.get(w.k).push(w);
+  }
+  return thOpen()
+    .filter(([k]) => !on || on.has(k))
+    .map(([k, n]) => ({ k, n, w: by.get(k) || [] }))
     .filter(x => x.w.length >= 3);
+}
+const thPool = () => thAspects().flatMap(x => x.w);
 // the groups of a game: {n: name, i: the number of its colour, c: that colour, w: its words}
 const thGroup = (i, d) => Object.assign({ i, c: thCol(i) }, d);
 function thGroups(cfg) {
@@ -395,8 +420,8 @@ const thFace = (t, G) => {
   const w = t.w,
     // kana are wider than letters; a single word that is too long even for xl gets smaller still
     len = s => {
-      const n = s.length * (/[\u3040-\u30ff]/.test(s) ? 1.6 : 1);
-      return n > 9 ? (/[^\s/]{12}/.test(s) ? ' xl xx' : ' xl') : n > 6 ? ' l' : '';
+      const n = s.length * (/[\u3040-\u30ff]/.test(s) ? 1.6 : 1) + (s.match(/[mw]/gi) || []).length * 0.4; // m and w are wide
+      return n > 9 ? (/[^\s/]{12}/.test(s) || n > 24 ? ' xl xx' : ' xl') : n > 6 ? ' l' : '';
     },
     word = `<b class="thw${len(w.w)}" lang="${sgBase()}">${esc(w.w)}</b>`,
     sym = w.s ? `<span class="ths">${sgArt(w.s)}</span>` : '';
@@ -506,15 +531,20 @@ let thUpd = null;
 function thOut(e) {
   const b = e.target.closest && e.target.closest('[data-thout]');
   if (!b) return;
-  const [pack, part] = b.dataset.thout.split(':'),
-    on = thChosen(),
-    rest = tIds(sharedT()).filter(id => !fam(tPack(id)).dna), // other packs that are picked are left alone
-    mine = dnaFams().flatMap(f => {
-      const open = openParts(f),
-        keep = open.filter(x => (!on || on.has(x.id)) && !(f.id === pack && x.id === part));
-      return keep.length === open.length ? [f.id] : keep.map(x => f.id + ':' + x.id);
-    });
-  shareT(rest.concat(mine).join('+'));
+  const on = thChosen(),
+    stays = k => (!on || on.has(k)) && k !== b.dataset.thout,
+    ids = dnaFams()
+      .flatMap(f => {
+        const open = openParts(f).map(x => f.id + ':' + x.id),
+          keep = open.filter(stays);
+        return keep.length === open.length ? [f.id] : keep;
+      })
+      .concat(
+        openFAM()
+          .filter(f => !f.dna && stays(f.id))
+          .map(f => f.id)
+      );
+  shareT(ids.join('+'));
   paintMini();
   thAgain();
 }
@@ -571,7 +601,7 @@ SUI.thr = cfg => {
      )}</div>`
  ).join('')}<p class="thnote" id="thuntil"></p></div>
  <div data-hm="match3"><h4 id="hp-v">Match</h4>${pills('v', TH_SLICES)}<p class="thnote" id="thvn"></p></div>
- <div class="thwide"><h4 id="thpalh">Colours</h4>${thColours()}</div>${thSwitches()}</div></details></div>
+ <div class="thwide"><h4 id="thpalh">Colours</h4>${thColours()}</div><div><h4 id="thmadeh">Blocks</h4><div class="thpills" role="group" aria-labelledby="thmadeh">${thMades()}</div></div>${thSwitches()}</div></details></div>
  <div class="gofoot thgo"><span class="gico" aria-hidden="true"><i></i><i></i><i></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       if (!$('#hp')) return;
@@ -616,15 +646,13 @@ SUI.thr = cfg => {
                 ? `Picked at random from ${all} when you start. The others join along the way.`
                 : `Picked at random from ${all} when you start.`;
       // a pill per group in its Library colour; a click takes it out of the pick
-      const dna = FAM.filter(f => f.dna);
       $('#thnames').innerHTML =
         pair || !(on || all <= 12)
           ? ''
           : thAspects()
               .map(x => {
-                const id = dna.find(f => f.parts.some(y => y.id === x.k)).id + ':' + x.k,
-                  st = status(id);
-                return `<li><button type="button" class="${st}" data-thout="${id}" title="${STN[st]}"><span>${esc(x.n)}</span><i aria-hidden="true">×</i></button></li>`;
+                const st = status(x.k);
+                return `<li><button type="button" class="${st}" data-thout="${x.k}" title="${STN[st]}"><span>${esc(x.n)}</span><i aria-hidden="true">×</i></button></li>`;
               })
               .join('');
       $('#thtip').textContent = !ready
@@ -670,13 +698,19 @@ SUI.thr = cfg => {
         k = Object.assign({}, c, { g, hg: g }),
         best = m3 ? (thStore().best || {})[thBestKey(k)] : (thStore().hunt || {})[huKey(k)];
       $('#dsum').textContent = m3
-        ? `Match 3: ${c.e === 'stuck' && !c.stuck ? 'until you’re stuck' : en[4](c[c.e])}`
-        : `${way[1]}: ${c.hz} words`;
+        ? c.e === 'stuck'
+          ? c.stuck
+            ? `${c.stuck} matches, before you’re stuck`
+            : 'Until you’re stuck, or as long as you like'
+          : c.e === 'time'
+            ? pl(c.time, 'minute')
+            : `${c.moves} moves, about ${minsRange(c.moves, 4, 14)} minutes`
+        : surv
+          ? `${c.hz} words, until you run out of lives`
+          : `${c.hz} words, about ${minsRange(c.hz, 3, 14)} minutes`; // from knowing them well to seeing them for the first time
       $('#sinfo').textContent = best
         ? `Your best: ${m3 ? best + ' points' : surv ? best.toLocaleString(LOC()) + ' points' : huTime(best)}`
-        : m3
-          ? 'No chips, just points.'
-          : 'Counts for your word progress. No chips.';
+        : '';
     },
     bind: () => {
       const ready = () => {
@@ -1061,7 +1095,7 @@ game('thr', {
   onPick: () => thAgain(), // a pick in the Library
   // with the groups of the pick, a random one left out when there is no room
   withNew: (s, ids) => {
-    const has = id => thWords().filter(w => w.g === partOf(id).id).length >= 3;
+    const has = id => thKeys(id).some(k => thWords().filter(w => w.k === k).length >= 3);
     if ((!s.hunt && s.c.v !== 'dna') || !ids.some(has)) return null;
     return () => playWith(ids, () => thrGo(s.cfg));
   },

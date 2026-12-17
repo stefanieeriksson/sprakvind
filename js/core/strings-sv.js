@@ -2206,8 +2206,6 @@ window.SV_STRINGS = {
     'Vi rekommenderar minst # brickgrupper. Med färre kommer samma ord tillbaka ofta.',
   'On a small board, fewer tile groups give more matches, and more lives.':
     'På ett litet bräde ger färre brickgrupper fler träffar, och fler liv.',
-  'Alien A': 'Utomjording A',
-  'Alien B': 'Utomjording B',
   'Lab v1': 'Labb v1',
   'Lab v2': 'Labb v2',
   'Lab v3': 'Labb v3',
@@ -2215,7 +2213,6 @@ window.SV_STRINGS = {
   'You crashed. Learn the language before dark.': 'Du har kraschat. Lär dig språket innan det blir mörkt.',
   'Do not touch anything that hums.': 'Rör inget som surrar.',
   Theme: 'Tema',
-  'In the theme': 'I temats stil',
   Plain: 'Enkla',
   'Block colours': 'Brickornas färger',
   'Plain blocks': 'Enkla brickor',
@@ -2233,10 +2230,14 @@ window.SV_STRINGS = {
     'Spela tills dragen tar slut. Du kan avsluta när du vill.',
   'Words of the same group match.': 'Ord ur samma grupp passar ihop.',
   Match: 'Para ihop',
-  'Match 3: until you’re stuck': 'Tre i rad: tills det tar stopp',
-  'Match 3: *': 'Tre i rad: *',
-  '*: # words': '*: # ord',
   'End game': 'Avsluta spelet',
+  '# words, about * minutes': '# ord, ungefär * minuter',
+  '# words, until you run out of lives': '# ord, tills liven tar slut',
+  '# matches, before you’re stuck': '# träffar, innan det tar stopp',
+  'Until you’re stuck, or as long as you like': 'Tills det tar stopp, eller så länge du vill',
+  '# minute': '# minut',
+  '# minutes': '# minuter',
+  '# moves, about * minutes': '# drag, ungefär * minuter',
   'Well played!': 'Bra spelat!',
   Berry: 'Bär',
   Places: 'Platser',
@@ -2268,8 +2269,8 @@ window.SV_STRINGS = {
   'A meaning comes up. Find the word on the board.': 'En betydelse kommer upp. Hitta ordet på brädet.',
   'Every block is a word. Line up three of the same group.':
     'Varje bricka är ett ord. Lägg tre ur samma grupp på rad.',
-  'Pick DNA packs or groups to play with those. Nothing picked: all of them.':
-    'Välj DNA-paket eller grupper att spela med. Inget valt: alla.',
+  'Pick packs or groups to play with those. Nothing picked: all of them.':
+    'Välj paket eller grupper att spela med. Inget valt: alla.',
   '# tile groups': '# brickgrupper',
   '# tile group': '# brickgrupp',
   'A group you have matched a few times gets no new blocks. When its last one is gone, a new group joins.':
@@ -2284,7 +2285,6 @@ window.SV_STRINGS = {
     'Varje ord passar ihop med sin översättning, och med sin symbol när det har en.',
   'The clock stops while blocks fall.': 'Klockan står still medan brickor faller.',
   'As many points as you can.': 'Så många poäng du kan.',
-  'No chips, just points.': 'Inga marker, bara poäng.',
   'The words could not be loaded. Try again.': 'Orden kunde inte laddas. Försök igen.',
   'Pick more groups in the Library first.': 'Välj fler grupper i Biblioteket först.',
   'Your best: *': 'Ditt bästa: *',

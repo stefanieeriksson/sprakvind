@@ -73,7 +73,9 @@ const HU_SAME = {
 const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[1];
 const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[0];
 const huOk = (ask, w) =>
-  ask.w === w.w || (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
+  ask.w === w.w ||
+  ask.en.toLowerCase() === w.en.toLowerCase() || // two packs can have the same meaning: either one is right
+  (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
 const huTime = ms => {
   const n = Math.floor(ms / 1000);
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
@@ -327,7 +329,9 @@ function huSentence(w) {
   const c = huCard(w),
     t = c && c.x[0];
   if (!t) return '';
-  const ps = thBare(w)
+  // nouns have their article, which the sentence may not have: then the word alone is lit up
+  const own = thBare(w),
+    ps = (t.toLowerCase().includes(own.toLowerCase()) ? own : own.replace(/^\S+ /, ''))
       .split(/\s*…\s*/)
       .filter(Boolean)
       .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),

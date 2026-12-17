@@ -182,6 +182,7 @@ docs/pet-schema.md      The format of the pet part of a language file, with the 
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
 docs/verbs.md           Verbs (Test mode): the rules, the word file, what's decided.
+docs/theme-ideas.md     Themes that were drawn and tried out, what she said about them, and where the drawings are.
 docs/three.md           Word Hunt (Test mode), with Match 3: the rules, the word file, what the numbers are based on.
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/
