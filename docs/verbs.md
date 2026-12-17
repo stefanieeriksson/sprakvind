@@ -1,0 +1,32 @@
+# Verbs
+
+One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish and German). Stefanie's
+design, 17 Dec 2026. Code: `js/games/verbs.js`, `css/37-verbs.css`. Switch it on: Settings → Test mode, then Games in the header.
+
+Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes that are hard to keep apart one by one.
+
+## The rules
+
+- Four verbs on the start page, and you pick one: *estoy, estaba, soy, tengo*; *bin, war, habe, werde*. No word packs needed.
+- The English sentence stands on top. Three columns: who, the verb, the rest. All persons and all forms are there from the
+  start, so *está* is there once for each person that shares it. Click one in each column, in any order; the third one checks.
+- Right: the words leave the columns, and the sentence goes to its person's fixed spot in the safe place. At the end the whole verb
+  stands there. Wrong: the right words are shown, they stay, and the question goes to the back. No holding cell, no refill.
+- The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
+  finished when it isn't.
+- Word progress: only the verb, only forms with a card in the DNA packs. Up one box for right on the first try while 4 or more
+  sentences are left; down one for a wrong verb on the first try; each form once a round. The word file may have forms the
+  DNA packs don't. No chips for now.
+
+## The words: `languages/<code>/verbs.json`
+
+- `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
+- `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
+  `rest` (its list).
+- `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item `"be"` = "I am hungry" with a verb that is *to have*.
+  Every entry must fit every person of every verb that uses the list, and no two may have the same English.
+- A new language: add the file and put its code in `VB_LANGS`.
+
+## Later, maybe
+
+Several verbs mixed, so that the third word decides between *ser* and *estar*; more verbs; chips.

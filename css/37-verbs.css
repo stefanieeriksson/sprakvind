@@ -1,0 +1,536 @@
+/* css/37-verbs.css: Verbs (games/verbs.js, Test mode): a field of colour for each of the four verbs, and words as pieces that fit together.
+   A part of the sentence keeps its colour everywhere: who = yellow, the verb = white, the rest = pink. */
+.stage[data-look='vrb'] {
+  --vf: #0b7a75; /* the verb's field */
+  --vd: #075652; /* the same, darker: the safe place, empty spots */
+}
+.stage[data-look='vrb']:has([data-v='2'].vb, [data-v='2'].vbset) {
+  --vf: #3d4fa8;
+  --vd: #2a3879;
+}
+.stage[data-look='vrb']:has([data-v='3'].vb, [data-v='3'].vbset) {
+  --vf: #b3274f;
+  --vd: #811735;
+}
+.stage[data-look='vrb']:has([data-v='4'].vb, [data-v='4'].vbset) {
+  --vf: #2f7a3a;
+  --vd: #1f5828;
+}
+.stage[data-look='vrb']:has(.vb) {
+  border-color: var(--vf);
+  background: var(--vf);
+  color: #fff;
+}
+.stage[data-look='vrb']:has(.vbset) {
+  background: color-mix(in srgb, var(--vf) 13%, #fff);
+  transition: background 0.3s;
+}
+
+/* ---------- the pieces ---------- */
+#stage .vbp {
+  --pc: #fff;
+  --pt: var(--vd);
+  --ph: 44px;
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ph);
+  align-items: center;
+  margin: 0;
+  padding: 2px 16px 4px 22px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--pt);
+  font-size: calc(var(--ph) * 0.42);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.28));
+}
+#stage .vbp.k0 {
+  --pc: #ffd65c;
+  --pt: #33270a;
+  z-index: 2;
+  padding-left: 16px;
+}
+#stage .vbp.k1 {
+  z-index: 1;
+}
+#stage .vbp.k2 {
+  --pc: #ffc9dd;
+  --pt: #451028;
+}
+/* the body, with a notch on the left for the piece before it */
+.vbp::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--pc);
+  -webkit-mask: radial-gradient(
+    circle calc(var(--ph) * 0.2) at calc(var(--ph) * 0.06) 50%,
+    transparent 97%,
+    #000
+  );
+  mask: radial-gradient(circle calc(var(--ph) * 0.2) at calc(var(--ph) * 0.06) 50%, transparent 97%, #000);
+}
+.vbp.k0::before {
+  -webkit-mask: none;
+  mask: none;
+}
+/* the tab on the right */
+.vbp.k0::after,
+.vbp.k1::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - var(--ph) * 0.18);
+  right: calc(var(--ph) * -0.24);
+  width: calc(var(--ph) * 0.36);
+  height: calc(var(--ph) * 0.36);
+  border-radius: 50%;
+  background: var(--pc);
+}
+.vbp b {
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+}
+.vbstrip {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+/* ---------- the start screen ---------- */
+#stage .vbttl {
+  margin: 0;
+  color: var(--vd);
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(44px, 5.4vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+}
+#stage .vbttl .dvtest {
+  color: var(--vd);
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+.vbhero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 24px 40px;
+  margin-bottom: 30px;
+}
+#stage .vbhero p {
+  max-width: 44ch;
+  margin: 14px 0 0;
+  color: #22262b;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.vbdemo {
+  display: grid;
+  gap: 16px;
+  min-height: 190px;
+  align-content: center;
+  justify-items: start;
+  padding: 24px 28px;
+  border-radius: 26px;
+  background: var(--vf);
+  color: #fff;
+  transition: background 0.3s;
+}
+.vbdemo em {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-style: normal;
+  line-height: 1.1;
+}
+#stage .vbdemo .vbp {
+  --ph: clamp(40px, 3.6vw, 56px);
+}
+#stage .vbdemo .k0 {
+  animation: vbjoinl 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+#stage .vbdemo .k2 {
+  animation: vbjoinr 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes vbjoinl {
+  from {
+    transform: translateX(-26px);
+  }
+}
+@keyframes vbjoinr {
+  from {
+    transform: translateX(26px);
+  }
+}
+#stage .vbset h4 {
+  margin: 0 0 12px;
+  color: #22262b;
+  font-size: 17px;
+}
+.vbcards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#stage .vbcards button {
+  --cf: #0b7a75;
+  position: relative;
+  display: flex;
+  min-height: 184px;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--cf);
+  color: #fff;
+  text-align: left;
+  transition: transform 0.18s ease-out;
+}
+#stage .vbcards [data-v='2'] {
+  --cf: #3d4fa8;
+}
+#stage .vbcards [data-v='3'] {
+  --cf: #b3274f;
+}
+#stage .vbcards [data-v='4'] {
+  --cf: #2f7a3a;
+}
+#stage .vbcards button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 8px var(--cf);
+}
+.vbcards b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.vbwhen {
+  margin: 6px 0 auto;
+  padding: 2px 11px 3px;
+  border-radius: 999px;
+  background: #ffd65c;
+  color: #33270a;
+  font-size: 13px;
+  font-weight: 800;
+}
+.vbcards strong {
+  margin-top: 16px;
+  font-size: 16px;
+}
+.vbcards strong i {
+  margin-left: 4px;
+  font-weight: 600;
+}
+.vbcards button > span:last-child {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.vbgo {
+  background: var(--vd);
+  color: #fff;
+}
+.vbgo .pinfo b,
+.vbgo .pinfo span {
+  color: #fff;
+}
+.vbgo .pinfo i {
+  font-style: normal;
+}
+#stage .vbgo .vbp {
+  --ph: 24px;
+  width: 19px;
+  padding: 0;
+}
+.stage[data-look='vrb'] button.pri {
+  border-color: #ffd65c;
+  background: #ffd65c;
+  color: #33270a;
+  font-weight: 800;
+}
+
+/* ---------- a round: the safe place on the left, the question and the three columns on the right ---------- */
+.vb {
+  --ph: clamp(32px, calc((100vh - 316px) / var(--rows, 9) - 8px), 50px);
+  display: grid;
+  max-width: 1240px;
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  gap: clamp(20px, 3vw, 44px);
+  margin: 0 auto;
+}
+#stage .vb .vbp {
+  --ph: inherit;
+}
+.vbsafe {
+  align-self: stretch;
+  padding: 16px 18px 18px;
+  border-radius: 22px;
+  background: var(--vd);
+}
+#stage .vbsafe h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+}
+.vbsafe h4 span {
+  font-size: 18px;
+}
+.vbsafe ol,
+.vball {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vbsafe li {
+  height: var(--ph);
+}
+/* an empty spot: who it is waiting for */
+.vbhole {
+  display: flex;
+  height: var(--ph);
+  align-items: center;
+  padding: 0 14px 2px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: calc(var(--ph) * 0.38);
+  font-weight: 700;
+}
+#stage .vb li button {
+  display: block;
+  width: 100%;
+  height: var(--ph);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+/* the columns of the table line up, so the endings stand under each other */
+.vb li .vbstrip {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 30% 30% 40%;
+}
+#stage .vb li .vbp {
+  padding-right: 6px;
+  font-size: calc(var(--ph) * 0.38);
+}
+.vbsafe li.in {
+  animation: vbland 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes vbland {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+.vbplay {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+#stage .vbq {
+  min-height: 1.15em;
+  margin: 2px 0 14px;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(28px, 3.1vw, 42px);
+  line-height: 1.12;
+}
+.vbtray,
+.vbcols {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1.5fr;
+  gap: 8px clamp(22px, 2.6vw, 34px);
+}
+.vbtray.fly {
+  position: relative;
+  z-index: 5;
+}
+.vbsock {
+  position: relative;
+  height: var(--ph);
+  border-radius: 10px;
+}
+.vbsock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+}
+.vbsock:has(.vbp)::before {
+  border-color: transparent;
+}
+#stage .vbsock .vbp,
+#stage .vbcols .vbp {
+  width: 100%;
+  cursor: pointer;
+}
+#stage .vbsock .vbp {
+  animation: vbland 0.24s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.vbmsg {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17px;
+}
+.vbmsg b {
+  font-size: 20px;
+}
+#stage .vbmsg button {
+  min-height: 42px;
+  margin: 0;
+  padding: 6px 22px;
+  border-radius: 999px;
+}
+.vbcols > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+#stage .vbcols .vbp {
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.2s;
+}
+/* picked: it is up in the sentence, its place stays */
+#stage .vbcols .vbp.up {
+  opacity: 0.26;
+  filter: none;
+}
+#stage .vbcols .vbp.gone {
+  visibility: hidden;
+}
+#stage .vbp.in {
+  cursor: pointer;
+}
+/* a miss: what was wrong, and the right three */
+#stage .miss .vbsock.no .vbp {
+  --pc: #ff5147;
+  --pt: #2b0503;
+  animation: vbshake 0.4s;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+@keyframes vbshake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+#stage .miss .vbcols .vbp {
+  opacity: 0.26;
+  filter: none;
+}
+#stage .miss .vbcols .vbp.yes {
+  opacity: 1;
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 9px rgba(255, 255, 255, 0.95));
+}
+
+/* ---------- the end ---------- */
+.vbdone {
+  --ph: clamp(38px, 5.6vh, 48px);
+  display: block;
+  max-width: 900px;
+}
+#stage .vbfin h3 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+}
+#stage .vbfin p {
+  margin: 6px 0 20px;
+  color: #fff;
+  font-size: 18px;
+}
+.vball li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+.vball li > span {
+  font-size: 16px;
+}
+.stage[data-look='vrb'] .endb {
+  justify-content: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #stage .vbcols .vbp:not(.up, .gone):hover {
+    transform: translateY(-2px);
+  }
+  #stage .miss .vbcols .vbp:hover {
+    transform: none;
+  }
+  #stage .vbcards button:hover {
+    transform: translateY(-3px);
+  }
+}
+#stage .vbp:focus-visible,
+#stage .vb li button:focus-visible,
+#stage .vbcards button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+#stage .vbcards button:focus-visible {
+  outline-color: #22262b;
+  outline-offset: 10px;
+}
+/* tablets held upright: the safe place goes under the columns */
+@media (max-width: 940px) {
+  .vb:not(.vbdone) {
+    --ph: 40px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vbplay {
+    order: -1;
+  }
+  .vbhero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vbcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage .vbp,
+  .vbsafe li.in {
+    animation: none;
+  }
+}

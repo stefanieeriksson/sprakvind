@@ -111,6 +111,7 @@ function keyD() {
 }
 function keyQ() {
   if (mode === 'thr') return huKeys('q');
+  if (mode === 'vrb') return vbKeyQ(); // Verbs: the last sentence again
   if (SNTM.includes(mode)) {
     // Sentence builder: hear the sentence again
     if (!sb || !sb.cur || !inProg) return false;
