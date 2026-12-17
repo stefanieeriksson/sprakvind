@@ -1,5 +1,5 @@
 /* css/36-three-start.css: the start page of Word Hunt (games/three.js), in seven looks (#hp[data-pg], the switch at its top):
-   Blocks and Wall are made of the game's own blocks; the others are a picture with the four ways to play in it (.hpthemed). */
+   Blocks is made of the game's own blocks; the others are a picture with the four ways to play in it (.hpthemed). */
 
 .hp {
   container-type: inline-size;
@@ -69,9 +69,6 @@
   color: #fff;
   font-size: clamp(16px, 1.9cqi, 21px);
   font-weight: 600;
-}
-.hpwall {
-  display: none;
 }
 
 /* ---------- the big blocks: the four ways to play ---------- */
@@ -328,71 +325,6 @@
   color: #c3c6d0;
 }
 
-.hpwall span {
-  place-items: center;
-  border-radius: 12px;
-  background: var(--c);
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
-    inset 0 -7px 0 rgba(0, 0, 0, 0.32);
-  color: var(--t);
-  font-weight: 800;
-}
-
-/* ---------- Wall: the name on a wall of words ---------- */
-[data-pg='wall'] .hphero {
-  min-height: clamp(330px, 34cqi, 460px);
-  align-content: center;
-  margin-bottom: 26px;
-  padding: 26px;
-  overflow: hidden;
-  border-radius: 26px;
-  background: #0e0f12;
-}
-[data-pg='wall'] .hpwall {
-  position: absolute;
-  inset: -90px -120px;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 7px;
-  transform: rotate(-8deg);
-}
-.hpwall span {
-  display: grid;
-  min-width: 96px;
-  height: 58px;
-  flex: 1 0 auto;
-  padding: 0 18px 6px;
-  font-size: 19px;
-}
-[data-pg='wall'] .hpin {
-  padding: 24px 44px 30px;
-  border-radius: 28px;
-  background: #0e0f12;
-}
-#stage [data-pg='wall'] .hptitle {
-  font-size: clamp(46px, 9.5cqi, 130px);
-  line-height: 0.92;
-}
-[data-pg='wall'] .hptitle span {
-  gap: 0;
-}
-[data-pg='wall'] .hptitle i {
-  display: inline;
-  width: auto;
-  height: auto;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  color: #fff;
-  animation: none;
-}
-#stage [data-pg='wall'] .hpbig button {
-  min-height: 150px;
-}
-
 @media (hover: hover) and (pointer: fine) {
   #stage .hpbig button:hover {
     transform: translateY(-4px);
@@ -425,25 +357,72 @@
 }
 
 /* ---------- the looks with a picture (games/hunt-art.js): its labels are in css/38-verbs-themes.css ---------- */
-.stage[data-look='thr']:has(.hpthemed) {
-  --thbg: #141b3c;
-  --vgo: #62a8ee;
+/* ---------- More choices: the colours ---------- */
+.hpmore .thwide {
+  flex-basis: 100%;
+  padding-top: 16px;
+  border-top: 2px solid rgb(255 255 255 / 0.12);
 }
-.stage[data-look='thr']:has([data-pg='fantasy']) {
-  --thbg: #2c1c14;
-  --vgo: #e0a33e;
+.thpals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.stage[data-look='thr']:has([data-pg='haunted']) {
-  --thbg: #17142f;
-  --vgo: #a68cf2;
+#stage .thpals button {
+  display: grid;
+  min-height: 0;
+  justify-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 8px 10px 7px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
 }
-.stage[data-look='thr']:has([data-pg='alien']) {
-  --thbg: #0f1232;
-  --vgo: #8fdc6a;
+#stage .thpals button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
 }
-.stage[data-look='thr']:has([data-pg='lab']) {
-  --thbg: #241a48;
-  --vgo: #ffe45c;
+.thpals span {
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.thpals i {
+  width: 14px;
+  height: 22px;
+}
+.thown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.thown input {
+  width: 40px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.thown input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.thown input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+.thown input::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
 }
 .hpthemed {
   --quiet: rgb(255 255 255 / 0.13);

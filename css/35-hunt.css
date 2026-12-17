@@ -1,5 +1,5 @@
-/* css/35-hunt.css: Word Hunt (games/hunt.js) on Three in a row's board, and what both games share since: the choice between
-   them, the space above the board, the styling fold. */
+/* css/35-hunt.css: Survival, Tempo and Casual (games/hunt.js), and what they share with Match 3: the size of the board and the
+   space above it. */
 
 [data-act][hidden],
 [data-hm][hidden] {
@@ -24,7 +24,7 @@
 .th {
   --side: 236px;
   grid-template-columns:
-    min(100% - var(--side) - 22px, var(--wide, 4000px), calc((100svh - var(--head, 196px)) * var(--r, 1.497)))
+    min(100% - var(--side) - 22px, var(--wide, 4000px), calc((100svh - var(--head, 246px)) * var(--r, 1.497)))
     var(--side);
 }
 .thtop {
@@ -61,7 +61,7 @@
 }
 /* the example sentence under the word */
 .hub.sent {
-  --head: 252px;
+  --head: 302px;
 }
 .sent .huask {
   min-height: 114px;
@@ -84,7 +84,7 @@
 }
 /* the question: big, left-aligned after the arrows or Skip, so nothing moves when the word changes length */
 .hub {
-  --head: 214px;
+  --head: 264px;
 }
 .huask {
   min-height: 76px;
@@ -323,25 +323,6 @@
   .hustack {
     flex: 1 0 150px;
   }
-}
-.thfold {
-  padding: 0 12px;
-  border-radius: 14px;
-  background: #26282f;
-}
-.thfold summary {
-  min-height: 40px;
-  color: #fff;
-  cursor: pointer;
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 40px;
-}
-.thfold[open] {
-  padding-bottom: 6px;
-}
-.thfold .thpals {
-  margin: 4px 0 14px;
 }
 .thhint {
   margin-bottom: 14px;

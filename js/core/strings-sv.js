@@ -2182,7 +2182,6 @@ window.SV_STRINGS = {
   'Haunted house': 'Spökhus',
   Alien: 'Utomjording',
   Lab: 'Labb',
-  'The right word, in the right century.': 'Rätt ord, i rätt århundrade.',
   'A quest for words. Dragons included.': 'En jakt på ord. Drakar ingår.',
   'Some words are very hard to kill.': 'Vissa ord är svåra att ta död på.',
   'Learn their words. Blend in.': 'Lär dig deras ord. Smält in.',
@@ -2205,10 +2204,21 @@ window.SV_STRINGS = {
     'Du behöver minst # brickgrupper för det här. Välj # till i Biblioteket.',
   'Recommended: # or # tile groups. With fewer you hardly ever get stuck.':
     'Vi rekommenderar # eller # brickgrupper. Med färre tar det nästan aldrig stopp.',
-  'Recommended for this board: at least # tile groups.':
-    'Vi rekommenderar minst # brickgrupper för det här brädet.',
   'Recommended: at least # tile groups. With fewer, the same words come back a lot.':
     'Vi rekommenderar minst # brickgrupper. Med färre kommer samma ord tillbaka ofta.',
+  'On a small board, fewer tile groups give more matches, and more lives.':
+    'På ett litet bräde ger färre brickgrupper fler träffar, och fler liv.',
+  'Alien v2': 'Utomjording v2',
+  'Lab v2': 'Labb v2',
+  'You crashed. Learn the language before dark.': 'Du har kraschat. Lär dig språket innan det blir mörkt.',
+  'Do not touch anything that hums.': 'Rör inget som surrar.',
+  Theme: 'Tema',
+  'In the theme': 'I temats stil',
+  Plain: 'Enkla',
+  'Block colours': 'Brickornas färger',
+  'Plain blocks': 'Enkla brickor',
+  'A game uses as many colours as it has tile groups, from the left. Click one to change it.':
+    'Ett spel använder lika många färger som det har brickgrupper, från vänster. Klicka på en för att ändra den.',
   'This is your pick in the Library.': 'Det här är ditt val i Biblioteket.',
   'Pick packs or groups in the Library to play with those.':
     'Välj paket eller grupper i Biblioteket om du vill spela med dem.',
@@ -2226,11 +2236,7 @@ window.SV_STRINGS = {
   '*: # words': '*: # ord',
   'End game': 'Avsluta spelet',
   'Well played!': 'Bra spelat!',
-  Balanced: 'Balanserad',
-  Reef: 'Rev',
   Berry: 'Bär',
-  Retro: 'Retro',
-  Palettes: 'Paletter',
   Places: 'Platser',
   Amounts: 'Mängder',
   'Yes, no, with': 'Ja, nej, med',
@@ -2256,7 +2262,6 @@ window.SV_STRINGS = {
   Flat: 'Platt',
   'Word Hunt': 'Ordjakt',
   Blocks: 'Brickor',
-  Wall: 'Vägg',
   'A word comes up. Find what it means on the board.': 'Ett ord kommer upp. Hitta vad det betyder på brädet.',
   'A meaning comes up. Find the word on the board.': 'En betydelse kommer upp. Hitta ordet på brädet.',
   'Every block is a word. Line up three of the same group.':

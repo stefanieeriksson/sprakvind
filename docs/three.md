@@ -11,14 +11,26 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 ## The start screen
 
-- Four cards, one per way to play. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
+- Four cards, in this order: Tempo, Casual (picked the first time), Survival, Match 3. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
   (Word or Meaning); both are greyed out for Match 3. More choices is a fold.
 - **Tile groups are not chosen, only shown**: everything picked in the Library, all DNA groups when nothing is picked, and a random 8
-  when there are more. Survival takes fewer on a small board (5 on 16 words, 6 on 30, 8 on 56: `HU_FIT`).
+  when there are more, on every board.
 - With few groups: Survival needs 3 and Match 3 needs 4 (below that the blocks match by themselves); Tempo and Casual take any
   number. A line recommends more where that is better. It is fine when a game can go on for ever (her words).
-- The look of the page, with buttons at its top, to try out: Blocks and Wall (the game's own blocks), Time travel, Fantasy, Haunted
-  house, Alien and Lab (a picture with the four ways to play as places in it). No theme in the games themselves.
+- The look of the page, with buttons at its top, to try out: Blocks (the game's own blocks), Fantasy, Haunted house, Alien, Alien v2,
+  Lab and Lab v2 (a picture with the four ways to play as places in it). The v2s are less cute: light and shadow, no faces.
+- More choices also has everything about how a game looks: the palettes, the eight colours, block colours on/off, word / symbol, and
+  the look of the plain blocks (enamel, candy, flat).
+
+## Themes and colours
+
+- Five themes in all four games: Blocks, Fantasy, Haunted house, Alien, Lab (`TH_THEMES`), with buttons under the game. The start page's
+  look and the game's theme are one choice. A theme has a faint, still picture behind the game (the words come first), a frame, its
+  letters and its palette. "Blocks: In the theme / Plain" decides if the blocks go along: carved stone, old wood, screens, glass.
+- Palettes (`TH_PALS`): Berry (her pick, the one for Blocks), Original (her first one) and one per theme; any of them can be picked in any
+  theme. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
+- The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
+  colour-blind eyes. A new palette: try all orders and keep the one with the biggest smallest difference (OKLab, with protan and deutan).
 
 ## Match 3
 
@@ -32,13 +44,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 - The translations flash on a match.
 - Play until (More choices): until you're stuck, with no goal (at first: you can't win, only get stuck or press End game) or with 20, 40
   or 60 matches to reach first; or a number of moves or minutes, where a stuck board is mixed again.
-- During play: colours on/off, word / symbol / both, and the look (enamel, candy, flat). Kept on the device
-  (`sprakvind-three` in localStorage, with the best scores).
-- The squares beside the board are colour pickers, with five palettes under them (`TH_PALS`, the first one is hers); a palette
-  replaces your own colours. Groups that are nearly the same share a colour across the slices (`TH_SLOTS`), so that a word
-  keeps its colour where it can; your own pick counts for the slice you are in. Words turn dark on a light colour. The clock waits while you pick.
-- The palettes, colours on/off, word / symbol and the look sit in a fold, "Styling", at the bottom. The groups with their
-  colour pickers stay visible.
+- Choices about the look and the best scores are kept on the device (`sprakvind-three` in localStorage).
 - The words you match show above the board.
 - No chips and no word progress.
 

@@ -18,15 +18,16 @@
 // - After a game: the same words again (on other places; your tries with them are listed), or new words.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
+// the ways to play, in her order (17 Dec 2026): [id, name, what you do, in a few words]
 const HU_MODES = [
+  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.', 'Against the clock'],
+  ['casual', 'Casual', 'Clear the board without a clock.', 'No clock'],
   [
     'survival',
     'Survival',
     'Three lives. Blocks fall, and three of a group in a line gives a life.',
     'Three lives'
   ],
-  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.', 'Against the clock'],
-  ['casual', 'Casual', 'Clear the board without a clock.', 'No clock'],
   ['match3', 'Match 3', 'Swap two blocks to line up three of the same group.', 'Line up three'] // games/three.js
 ];
 const HU_SIZES = [
@@ -34,7 +35,6 @@ const HU_SIZES = [
   [30, 6, 5],
   [56, 8, 7]
 ];
-const HU_FIT = { 16: 5, 30: 6, 56: 8 }; // Survival: the most groups per board; with more, three in a line hardly ever happens
 const HU_LIVES = 3,
   HU_MAX = 5,
   HU_LAST = 3,
@@ -70,7 +70,7 @@ const HU_SAME = {
   ]
 };
 // without a choice yet: Casual, 16 words
-const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[2];
+const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[1];
 const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[0];
 const huOk = (ask, w) =>
   ask.w === w.w || (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
@@ -109,7 +109,7 @@ function huGroups(n, need) {
   }
   return { now: all.slice(0, n), wait: all.slice(n) };
 }
-const huDress = (x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w });
+const huDress = (x, i) => thGroup(i, { n: x.n, w: x.w });
 // face: what stands on the blocks, the word ('w') or its meaning ('en')
 const huBlock = (w, g, face) => ({ id: ++thId, g, w, f: face, bomb: false });
 // Tempo and Casual: every word once, and again only when there are too few to fill the board
@@ -221,7 +221,7 @@ function huGo(cfg) {
       pts: 0,
       match: 0,
       lives: HU_LIVES,
-      mg: Array(TH_SLOTS.length).fill(0), // matches per group
+      mg: Array(TH_MOST).fill(0), // matches per group
       ret: -1, // the group that gets no new blocks
       joined: -1,
       boost: 0, // new blocks the group that just joined still gets extra
@@ -242,7 +242,7 @@ function huGo(cfg) {
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${thFold()}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>`;
+    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>${thLooks()}`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
   thPaint(s);
@@ -311,7 +311,7 @@ function huClock(s) {
     const now = performance.now(),
       d = Math.min(500, now - was);
     was = now;
-    if (s.busy || s.hold || document.hidden || document.querySelector('dialog[open]')) return;
+    if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
     s.ms += d;
     $('#hua').textContent = huTime(s.ms);
   }, 200);
@@ -381,7 +381,6 @@ function huTurn(s, d) {
 function huKeys(k) {
   const s = tr3;
   if (!s || !s.hunt || !inProg || !thLive(s)) return false;
-  s.hold = false;
   if ((k === 'Enter' || k === 'ArrowRight') && s.next) {
     const go = s.next;
     s.next = null;
@@ -440,9 +439,6 @@ function huPlay(s) {
       const b = e.target.closest && e.target.closest('.tht');
       return b ? s.b.findIndex(t => t && t.id === Number(b.dataset.t)) : -1;
     };
-  stageEl.querySelector('.thgs').onclick = () => (s.hold = true); // picking a colour stops the clock
-  main.addEventListener('pointerdown', () => (s.hold = false));
-  main.addEventListener('keydown', () => (s.hold = false));
   main.onclick = e => {
     if (s.next) {
       const go = s.next;

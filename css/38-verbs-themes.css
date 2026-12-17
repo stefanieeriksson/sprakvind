@@ -340,6 +340,55 @@
     0 0 0 0.35cqw #ffe45c,
     0 0 4cqw rgb(255 228 92 / 0.5);
 }
+.stage[data-vbth='lab2'] {
+  --vfont: 'Special Elite', 'Courier New', monospace;
+  --vline: #7fb8e8;
+  --vd: #090b1a;
+}
+/* the second lab: metal plates on the bench; the chosen one is under current */
+#stage.stage[data-vbth='lab2'] .vbworld .vbttl {
+  color: #d9f2ff;
+  font-size: 5cqw;
+  text-shadow: 0 0 1.6cqw rgb(106 190 255 / 0.9);
+}
+#stage.stage[data-vbth='lab2'] .vbtitle {
+  width: 34%;
+}
+[data-vbth='lab2'] .vbtag {
+  padding: 0.7cqw 1.4cqw 0.5cqw;
+  border: 2px solid #8f9cc4;
+  border-radius: 0.3cqw;
+  background: linear-gradient(#4d5678, #262c44);
+  color: #fff;
+}
+[data-vbth='lab2'] .vbtag b {
+  font-size: 2.1cqw;
+}
+[data-vbth='lab2'] .vbspots [aria-pressed='true'] .vbtag {
+  border-color: #fff;
+  background: #7fe0ff;
+  box-shadow: 0 0 2.4cqw #58c8ff;
+  color: #0b1020;
+  transform: scale(1.1);
+}
+#stage.stage[data-vbth='lab2'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 4% -4% 24%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(127 224 255 / 0.42), transparent);
+}
+/* the second planet: the chosen place is lit from above */
+[data-pg='alien2'] .vbspots [aria-pressed='true']::before {
+  top: auto;
+  bottom: 16%;
+  width: 22cqw;
+  height: 6cqw;
+  aspect-ratio: auto;
+  border: 0.3cqw solid #8ff0ff;
+  background: radial-gradient(closest-side, rgb(143 240 255 / 0.4), transparent);
+  animation: none;
+}
 /* the start bar: where you are going, and the verb as pieces */
 .vbthemed + .vbgo {
   border-top: 3px solid var(--vline);
@@ -381,7 +430,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--vf) 82%, transparent);
+  background: color-mix(in srgb, var(--vf, var(--thbg)) 82%, transparent);
 }
 .vbscene .vbart * {
   animation: none;
@@ -559,6 +608,39 @@
 .va-smoke,
 .va-mist {
   animation: va-mist 9s ease-in-out infinite alternate;
+}
+.va-arc {
+  animation: va-arc 2.6s ease-in-out infinite;
+}
+.va-drop {
+  animation: va-drop 2.8s ease-in infinite;
+}
+.va-needle {
+  animation: va-needle 1.9s ease-in-out infinite alternate;
+}
+@keyframes va-arc {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45%,
+  60% {
+    opacity: 0.12;
+  }
+}
+@keyframes va-drop {
+  60%,
+  100% {
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes va-needle {
+  to {
+    transform: rotate(13deg);
+  }
 }
 .va-beat {
   animation: va-beat 1.1s ease-in-out infinite;

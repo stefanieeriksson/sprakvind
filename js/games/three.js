@@ -9,7 +9,7 @@
 // - A match flashes the translations before the blocks go.
 // - The end: when you're stuck, with no goal (so you can only lose, or end it yourself: her default, 17 Dec 2026) or with a
 //   number of matches to reach first; or after a number of moves or minutes (a stuck board is mixed again).
-// - Switches that work in the middle of a game (thP, kept on the device): colours on/off, word / symbol / both, the look.
+// - How it looks (thP, kept on the device) is picked on the start screen, in More choices; the theme also under a game (TH_THEMES).
 // Words: languages/<code>/three.json ({w, en, g: group (by aspect), a: aspect v1, f: function, k: kind, s: sign}), fetched when the screen opens.
 // Symbols: SG_ART (games/signs-art.js); a word without one shows as a word. No chips, no word progress.
 
@@ -17,16 +17,26 @@ const TH_LANGS = ['sv', 'es', 'de', 'fr', 'ja', 'en']; // the languages with a t
 const thHas = () => TH_LANGS.includes(sgBase()) && !PHONE.matches;
 const TW = 8,
   TH = 7;
-// the palettes (hers first, 16 Dec 2026, then a more even version of it): a colour for every slot, in this order. The slots
-// are the aspect groups; the other slices borrow them, so that a word keeps its colour wherever it can: Doing = Verbs,
-// Questions = Question words, Joining = Joining words, and everyone in People is a pronoun.
-const TH_SLOTS = ['ppl', 'time', 'place', 'amt', 'ask', 'yn', 'do', 'join'];
+const TH_MOST = 8; // the most tile groups in a game: the palettes have 8 colours
+// The palettes: [id, name, 8 colours]. A game gives its groups the colours from the left, so the order matters: the first 3, 4, 5…
+// are always the ones that differ most, for colour-blind eyes too (worked out with numbers, 17 Dec 2026). Berry is the one for
+// Blocks (her pick), Original is her first one, and every theme has one of its own.
 const TH_PALS = [
-  ['original', 'Original', '#e6679f #97221a #f5c070 #79e5fa #866ac3 #393ff5 #7db674 #d2d0d0'],
-  ['balanced', 'Balanced', '#e8679f #b8433a #f3bf66 #86d9ee #8d6dcb #4a68e4 #79b86d #d3d1d2'],
-  ['reef', 'Reef', '#ff7e6b #1f5673 #f0dba6 #4fd0cb #6f5bd6 #f9bd3c #2f8a66 #c3d2de'],
-  ['berry', 'Berry', '#d8407f #6a3385 #ffb48c #93cbf3 #b99ff2 #cdd94f #4c9a68 #efe5d6'],
-  ['retro', 'Retro', '#e0744a #215f69 #e6b845 #8fd0c6 #85456f #3f6fc8 #8ca64c #e5dccb']
+  ['berry', 'Berry', '#6a3385 #b99ff2 #cdd94f #4c9a68 #efe5d6 #93cbf3 #ffb48c #d8407f'],
+  ['original', 'Original', '#97221a #f5c070 #393ff5 #e6679f #79e5fa #866ac3 #7db674 #d2d0d0'],
+  ['fantasy', 'Fantasy', '#b3302e #2f5fc0 #f3e6c4 #a883ea #d9824a #9db8cc #f0b93e #4fa06a'],
+  ['haunted', 'Haunted house', '#f1f2fb #9c1f3e #6f9ad0 #ee8a2a #6a48c0 #f7dc78 #71853a #e0a0b8'],
+  ['alien', 'Alien', '#5a3fd6 #ff7a5c #eaf2ff #ffd84a #5c7fb4 #62dcf0 #d548bd #8fdc6a'],
+  ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c']
+];
+// The themes of the games: [id, name, its palette, what the blocks are made of]. The start page's look decides (thTheme), and the
+// buttons under a game change both. The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css
+const TH_THEMES = [
+  ['blocks', 'Blocks', 'berry', ''],
+  ['fantasy', 'Fantasy', 'fantasy', 'stone'],
+  ['haunted', 'Haunted house', 'haunted', 'wood'],
+  ['alien', 'Alien', 'alien', 'screen'],
+  ['lab', 'Lab', 'lab', 'glass']
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
 const TH_SLICES = [
@@ -35,12 +45,11 @@ const TH_SLICES = [
 ];
 const thSlice = v => TH_SLICES.find(x => x[0] === v) || TH_SLICES[0];
 // the groups a game gets (her rules, 17 Dec 2026): everything picked in the Library, or a random few when that is more than fit.
-// Survival takes fewer on a small board (HU_FIT). {all: how many there are, cap: how many fit, g: how many you get}
+// {pair: word pairs?, all: how many there are, g: how many you get}
 const thGet = c => {
   const pair = c.hm === 'match3' && c.v === 'pair',
-    all = pair ? thPool().length : thAspects().length,
-    cap = c.hm === 'survival' ? HU_FIT[huSize(c.hz)[0]] : TH_SLOTS.length;
-  return { pair, all, cap, g: Math.min(all, cap) };
+    all = pair ? thPool().length : thAspects().length;
+  return { pair, all, g: Math.min(all, TH_MOST) };
 };
 const TH_LEAST = { survival: 3, match3: 4 }; // with fewer, the blocks match by themselves; Tempo and Casual take any number
 const thLeast = hm => TH_LEAST[hm] || 1;
@@ -69,7 +78,7 @@ const thPut = x => {
 const TH_SW = [
   [
     'col',
-    'Colours',
+    'Block colours',
     [
       ['on', 'On'],
       ['off', 'Off']
@@ -86,7 +95,7 @@ const TH_SW = [
   ],
   [
     'skin',
-    'Look',
+    'Plain blocks',
     [
       ['enamel', 'Enamel'],
       ['candy', 'Candy'],
@@ -102,29 +111,21 @@ const thP = k => {
 const thSwitches = () =>
   TH_SW.map(
     ([k, n, o]) =>
-      `<div class="thsw"><span id="thsw-${k}">${n}</span><div role="group" aria-labelledby="thsw-${k}">${o.map(([v, t]) => `<button type="button" data-th="${k}" data-v="${v}" aria-pressed="${thP(k) === v}">${t}</button>`).join('')}</div></div>`
+      `<div><h4 id="thsw-${k}">${n}</h4><div class="thpills" role="group" aria-labelledby="thsw-${k}">${o.map(([v, t]) => `<button type="button" data-th="${k}" data-v="${v}" aria-pressed="${thP(k) === v}">${t}</button>`).join('')}</div></div>`
   ).join('');
-function thDress() {
-  const b = stageEl.querySelector('.thboard');
-  if (!b) return;
-  for (const [k] of TH_SW) b.dataset[k] = thP(k);
-  stageEl
-    .querySelectorAll('[data-th]')
-    .forEach(x => x.setAttribute('aria-pressed', thP(x.dataset.th) === x.dataset.v));
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-th]');
-  if (!b) return;
-  thPut({ [b.dataset.th]: b.dataset.v });
-  thDress();
-});
 
-// ---------- the colours: a palette, and your own colour for a group (the squares beside the board) ----------
-const thPal = () => TH_PALS.find(x => x[0] === thStore().pal) || TH_PALS[0];
-// key: the slice and its group ('aspect.time'; word pairs: 'pair.0'…), slot: its colour in the palettes
-const thCol = (key, slot) => {
-  const own = (thStore().own || {})[key];
-  return /^#[0-9a-f]{6}$/i.test(own) ? own : thPal()[2].split(' ')[TH_SLOTS.indexOf(slot)];
+// ---------- the theme, its palette, and your own colours ----------
+const thPage = () => (TH_PAGES.find(x => x[0] === thStore().page) || TH_PAGES[0])[0];
+const thTheme = () => TH_THEMES.find(x => x[0] === thPage().replace('2', '')); // Alien v2 is the theme Alien
+// what was picked for this theme: {pal, own: {the number of the colour: a colour of your own}}
+const thMine = () => (thStore().mine || {})[thTheme()[0]] || {};
+const thMinePut = x =>
+  thPut({ mine: Object.assign({}, thStore().mine, { [thTheme()[0]]: Object.assign({}, thMine(), x) }) });
+const thPal = () => TH_PALS.find(x => x[0] === thMine().pal) || TH_PALS.find(x => x[0] === thTheme()[2]);
+// colour number i (0 to 7)
+const thCol = i => {
+  const own = (thMine().own || {})[i];
+  return /^#[0-9a-f]{6}$/i.test(own) ? own : thPal()[2].split(' ')[i];
 };
 // a block's colour, with dark words on a light one
 const thInk = c => {
@@ -135,34 +136,97 @@ const thInk = c => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.25 ? ['#17181d', 0] : ['#ffffff', 0.45];
 };
 const thVars = c => `--c:${c};--t:${thInk(c)[0]};--sh:${thInk(c)[1]}`;
-const thPals = () =>
-  `<div class="thpals" role="group" aria-label="Palettes">${TH_PALS.map(
+const thTint = (e, c) =>
+  thVars(c)
+    .split(';')
+    .forEach(v => e.style.setProperty(...v.split(':')));
+// the palettes and the eight colours, in More choices
+const thColours = () =>
+  `<div class="thpals" role="group" aria-labelledby="thpalh">${TH_PALS.map(
     ([id, n, cs]) =>
-      `<button type="button" data-thpal="${id}" title="${n}" aria-label="${n}">${cs
+      `<button type="button" data-thpal="${id}"><span>${cs
         .split(' ')
-        .slice(0, 8)
         .map(c => `<i style="background:${c}"></i>`)
-        .join('')}</button>`
-  ).join('')}</div>`;
-// give the board and its list the colours that are picked now
-function thPaint(s) {
-  const own = Object.keys(thStore().own || {}).length;
-  s.G.forEach((g, i) => {
-    g.c = thCol(g.key, g.slot);
-    const x = stageEl.querySelector(`[data-thcol="${i}"]`);
-    if (x && x.value !== g.c) x.value = g.c;
-  });
-  s.b.forEach(t => {
-    const e = t && thEl(t);
-    if (e)
-      thVars(s.G[t.g].c)
-        .split(';')
-        .forEach(v => e.style.setProperty(...v.split(':')));
-  });
+        .join('')}</span>${n}</button>`
+  ).join('')}</div><div class="thown" role="group" aria-label="Your own colours">${Array.from(
+    { length: TH_MOST },
+    (_, i) => `<input type="color" data-thcol="${i}" value="${thCol(i)}" aria-label="Colour ${i + 1}">`
+  ).join(
+    ''
+  )}</div><p class="thnote">A game uses as many colours as it has tile groups, from the left. Click one to change it.</p>`;
+// under a game: the theme, and whether the blocks go along with it
+const thLooks = () =>
+  `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`).join('')}</div><div role="group" aria-label="Blocks" id="thtiles"><span>Blocks</span><button type="button" data-th="tiles" data-v="theme">In the theme</button><button type="button" data-th="tiles" data-v="plain">Plain</button></div></div>`;
+const thTiles = () => (thStore().tiles === 'plain' ? 'plain' : 'theme');
+
+// show everything the way it is picked now: the switches, the colours, and in a game the theme
+function thDress() {
+  stageEl
+    .querySelectorAll('[data-th]')
+    .forEach(x =>
+      x.setAttribute(
+        'aria-pressed',
+        (x.dataset.th === 'tiles' ? thTiles() : thP(x.dataset.th)) === x.dataset.v
+      )
+    );
+  stageEl.querySelectorAll('[data-slot]').forEach(e => thTint(e, thCol(e.dataset.slot)));
+  stageEl.querySelectorAll('[data-thcol]').forEach(x => (x.value = thCol(x.dataset.thcol)));
+  const own = Object.keys(thMine().own || {}).length;
   stageEl
     .querySelectorAll('[data-thpal]')
     .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
+  const b = stageEl.querySelector('.thboard');
+  if (!b) return;
+  const [id, , , made] = thTheme();
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab2' }[id] || id; // its letters and lines: css/38-verbs-themes.css
+  b.dataset.col = thP('col');
+  b.dataset.show = thP('show');
+  b.dataset.skin = made && thTiles() === 'theme' ? made : thP('skin');
+  $('#thtiles').hidden = !made;
+  stageEl
+    .querySelectorAll('[data-thlook]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thlook === id));
+  const was = stageEl.querySelector('.vbscene');
+  if ((was ? was.dataset.of : '') !== (HP_ROOMS[id] ? id : '')) {
+    if (was) was.remove();
+    if (HP_ROOMS[id])
+      stageEl.insertAdjacentHTML(
+        'afterbegin',
+        `<div class="vbscene" data-of="${id}">${HP_ROOMS[id]()}</div>`
+      );
+  }
 }
+// give the blocks and their list the colours that are picked now
+function thPaint(s) {
+  s.G.forEach(g => (g.c = thCol(g.i)));
+  s.b.forEach(t => {
+    const e = t && thEl(t);
+    if (e) thTint(e, s.G[t.g].c);
+  });
+}
+function thPickLook(e) {
+  const b = e.target.closest && e.target.closest('[data-th], [data-thpal], [data-thlook]');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.th) thPut({ [d.th]: d.v });
+  else if (d.thpal)
+    thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
+  else if (d.thlook !== thTheme()[0]) thPut({ page: d.thlook });
+  thDress();
+  if (tr3 && stageEl.querySelector('.thboard')) {
+    thPaint(tr3);
+    if (tr3.hunt) huStack(tr3);
+  }
+}
+document.addEventListener('click', thPickLook);
+function thPickCol(e) {
+  const x = e.target;
+  if (!x.dataset || x.dataset.thcol == null) return;
+  thMinePut({ own: Object.assign({}, thMine().own, { [x.dataset.thcol]: x.value }) });
+  thDress();
+}
+document.addEventListener('input', thPickCol);
+
 // ---------- the words ----------
 const THD = {};
 async function thLoad() {
@@ -210,17 +274,15 @@ const thAspects = () =>
   Object.entries(thNames())
     .map(([k, n]) => ({ k, n, w: thPool().filter(w => w.g === k) }))
     .filter(x => x.w.length >= 3);
-// the groups of a game: {n: name, key and slot: see thCol, c: colour, w: its words}
-const thGroup = (key, slot, d) => Object.assign({ key, slot, c: thCol(key, slot) }, d);
+// the groups of a game: {n: name, i: the number of its colour, c: that colour, w: its words}
+const thGroup = (i, d) => Object.assign({ i, c: thCol(i) }, d);
 function thGroups(cfg) {
   const all = thPool(),
     sym = thP('show') === 'sym';
   if (cfg.v === 'pair') {
     const signs = all.filter(w => w.s),
       ws = frShuffle(sym && signs.length >= cfg.g ? signs : all);
-    return ws
-      .slice(0, cfg.g)
-      .map((w, i) => thGroup('pair.' + i, TH_SLOTS[i], { n: w.w, w: [w], pair: true }));
+    return ws.slice(0, cfg.g).map((w, i) => thGroup(i, { n: w.w, w: [w], pair: true }));
   }
   const gs = frShuffle(thAspects());
   // symbols only: the groups that have symbols come first
@@ -229,7 +291,7 @@ function thGroups(cfg) {
   const must = thNew();
   if (must.length) gs.sort((a, b) => must.includes(b.k) - must.includes(a.k));
   // more groups than colours, so every game hands them out anew
-  return gs.slice(0, cfg.g).map((x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w }));
+  return gs.slice(0, cfg.g).map((x, i) => thGroup(i, { n: x.n, w: x.w }));
 }
 
 // ---------- the board: pure rules, no drawing ----------
@@ -367,9 +429,7 @@ const thLive = s => tr3 === s && inProg === 'thr' && !!stageEl.querySelector('.t
 
 // the bits beside the board that both games have: the groups (their squares are colour pickers), and the styling, folded
 const thLegend = G =>
-  `<div class="thgs"><ul>${G.map((g, i) => `<li><label title="Pick a colour"><input type="color" data-thcol="${i}" value="${g.c}"><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></label></li>`).join('')}</ul></div>`;
-const thFold = () =>
-  `<details class="thfold"${thStore().fold ? ' open' : ''}><summary>Styling</summary>${thPals()}${thSwitches()}</details>`;
+  `<div class="thgs"><ul>${G.map(g => `<li><i data-slot="${g.i}"></i><span${g.pair ? ` lang="${sgBase()}"` : ''}>${esc(g.n)}</span></li>`).join('')}</ul></div>`;
 // the space above the board: words and what they mean
 const thMatched = ws =>
   [...new Map(ws.map(w => [w.w, w])).values()]
@@ -379,18 +439,17 @@ const thMatched = ws =>
 
 // ---------- the start screen ----------
 // One game, Word Hunt, with four ways to play (HU_MODES in games/hunt.js; her design, 17 Dec 2026).
-// The looks of this page, to choose from: Blocks and Wall are made of the game's own blocks; in the others the four are places
-// in a picture (games/hunt-art.js). css/36-three-start.css
+// The looks of this page, to choose from: Blocks is made of the game's own blocks; in the others the four are places in a picture
+// (games/hunt-art.js). The game opens in the same theme. css/36-three-start.css
 const TH_PAGES = [
   ['blocks', 'Blocks'],
-  ['wall', 'Wall'],
-  ['time', 'Time travel'],
   ['fantasy', 'Fantasy'],
   ['haunted', 'Haunted house'],
   ['alien', 'Alien'],
-  ['lab', 'Lab']
+  ['alien2', 'Alien v2'],
+  ['lab', 'Lab'],
+  ['lab2', 'Lab v2']
 ];
-const thPage = () => (TH_PAGES.find(x => x[0] === thStore().page) || TH_PAGES[0])[0];
 // another look: the page is built again, with the choices that were made on it
 function thTurnPage(e) {
   const b = e.target.closest && e.target.closest('[data-thpage]');
@@ -430,7 +489,7 @@ const hpTitle = name =>
         `<span>${[...w]
           .map((ch, i) => {
             const n = all.slice(0, k).join('').length + i;
-            return `<i style="--n:${n};${thVars(thCol('dna.' + (n % 8), TH_SLOTS[n % 8]))}">${ch}</i>`;
+            return `<i data-slot="${n % TH_MOST}" style="--n:${n}">${ch}</i>`;
           })
           .join('')}</span>`
     )
@@ -462,10 +521,10 @@ SUI.thr = cfg => {
             return `<button type="button" data-v="${v}" aria-pressed="${cfg.hm === v}" style="left:${(x / 12).toFixed(2)}%;top:${(y / 6.2).toFixed(2)}%;width:${(w / 12).toFixed(2)}%;height:${(h / 6.2).toFixed(2)}%"><span class="vbtag"><b>${n}</b><span>${short}</span></span></button>`;
           }
         ).join('')}</div></div><p class="hpwhat" id="thwhat"></p>`
-      : `<div class="hphero"><div class="hpwall" id="hpwall" aria-hidden="true"></div><div class="hpin"><h3 class="hptitle" aria-label="${name}">${hpTitle(name)}</h3><p id="thwhat"></p></div></div>
+      : `<div class="hphero"><div class="hpin"><h3 class="hptitle" aria-label="${name}">${hpTitle(name)}</h3><p id="thwhat"></p></div></div>
  <div class="hpbig" ${ways}>${HU_MODES.map(([v, n, d], i) => {
-   const slot = [0, 3, 6, 2][i];
-   return `<button type="button" data-v="${v}" aria-pressed="${cfg.hm === v}" style="${thVars(thCol('dna.' + slot, TH_SLOTS[slot]))}"><span class="hpart" aria-hidden="true">${HP_ART[v]}</span><b>${n}</b><span>${d}</span></button>`;
+   const slot = [7, 5, 3, 6][i]; // four that look good together in Berry
+   return `<button type="button" data-v="${v}" aria-pressed="${cfg.hm === v}" data-slot="${slot}"><span class="hpart" aria-hidden="true">${HP_ART[v]}</span><b>${n}</b><span>${d}</span></button>`;
  }).join('')}</div>`;
   const ui = {
     html: `<div class="hp${W ? ' hpthemed' : ''}" id="hp" data-pg="${page}">${switcher}${top}
@@ -489,24 +548,25 @@ SUI.thr = cfg => {
        ns.map(n => [n, nm(n)])
      )}</div>`
  ).join('')}<p class="thnote" id="thuntil"></p></div>
- <div data-hm="match3"><h4 id="hp-v">Match</h4>${pills('v', TH_SLICES)}<p class="thnote" id="thvn"></p></div></div></details></div>
+ <div data-hm="match3"><h4 id="hp-v">Match</h4>${pills('v', TH_SLICES)}<p class="thnote" id="thvn"></p></div>
+ <div class="thwide"><h4 id="thpalh">Colours</h4>${thColours()}</div>${thSwitches()}</div></details></div>
  <div class="gofoot thgo"><span class="gico" aria-hidden="true"><i></i><i></i><i></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       if (!$('#hp')) return;
+      thDress();
       ['moves', 'time', 'stuck', 'hz'].forEach(k => (c[k] = Number(c[k])));
-      stageEl.dataset.vbth = W ? page : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
+      stageEl.dataset.vbth = W ? page.replace('alien2', 'alien') : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
       const way = huMode(c.hm),
         m3 = c.hm === 'match3',
         surv = c.hm === 'survival',
         on = thChosen(),
-        { pair, all, cap, g } = thGet(c),
+        { pair, all, g } = thGet(c),
         least = thLeast(c.hm),
         ready = thWords().length > 0,
         few = ready && all < least,
         rows = { survival: surv, match3: m3, sent: !m3 && c.ht === 'word' };
       // the rows that belong to this way to play; Board and On top mean nothing in Match 3
       stageEl.querySelectorAll('#hpmore [data-hm]').forEach(x => (x.hidden = !rows[x.dataset.hm]));
-      $('#hpmore').hidden = !surv && !m3 && !rows.sent;
       stageEl.querySelectorAll('.hpoff').forEach(x => {
         x.classList.toggle('off', m3);
         x.querySelectorAll('button').forEach(b => (b.disabled = m3));
@@ -541,8 +601,8 @@ SUI.thr = cfg => {
           ? `You need at least ${least} tile groups for this. Pick ${least - all} more in the Library.`
           : m3 && !pair && g < 7 && c.e === 'stuck'
             ? 'Recommended: 7 or 8 tile groups. With fewer you hardly ever get stuck.'
-            : surv && g < cap
-              ? `Recommended for this board: at least ${cap} tile groups.`
+            : surv && c.hz < 56 && g > 5
+              ? 'On a small board, fewer tile groups give more matches, and more lives.'
               : !m3 && g < 4
                 ? 'Recommended: at least 4 tile groups. With fewer, the same words come back a lot.'
                 : '';
@@ -588,15 +648,6 @@ SUI.thr = cfg => {
     },
     bind: () => {
       const ready = () => {
-        const wall = $('#hpwall');
-        if (wall)
-          wall.innerHTML = frShuffle(thWords())
-            .slice(0, 110)
-            .map(w => {
-              const n = Math.floor(Math.random() * 8);
-              return `<span style="${thVars(thCol('dna.' + n, TH_SLOTS[n]))}" lang="${sgBase()}">${esc(w.w)}</span>`;
-            })
-            .join('');
         thAgain(); // the groups are known now
       };
       $('#thclear').onclick = () => {
@@ -651,7 +702,7 @@ function thrGo(cfg) {
   $('#stage').innerHTML =
     `<div class="th"><div class="thmain"><div class="thtop" id="thtop" aria-live="polite"><span>The words you match show here.</span></div><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter shows what a block means, Space picks it up and an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="thpts">0</b><span>points</span></div><div><b id="thcnt"></b><span id="thcl"></span></div></div>${s.goal ? '<div class="thbar"><i id="thbari"></i></div>' : ''}` +
-    `${thLegend(G)}<button type="button" class="thhint" id="thhint">Show me a move</button>${s.goal ? '' : '<button type="button" class="thhint" id="thquit">End game</button>'}${thFold()}</aside></div>`;
+    `${thLegend(G)}<button type="button" class="thhint" id="thhint">Show me a move</button>${s.goal ? '' : '<button type="button" class="thhint" id="thquit">End game</button>'}</aside></div>${thLooks()}`;
   thDress();
   thPlace(s, Array(TW).fill(TH + 1));
   thPaint(s);
@@ -691,7 +742,7 @@ function thClock(s) {
     const now = performance.now(),
       d = Math.min(500, now - was);
     was = now;
-    if (s.busy || s.hold || document.hidden || document.querySelector('dialog[open]')) return;
+    if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
     s.left -= d;
     thHud(s);
     if (s.left <= 0) {
@@ -704,10 +755,6 @@ function thClock(s) {
 function thPlay(s) {
   const box = stageEl.querySelector('.thtiles');
   let down = null;
-  // picking a colour stops the clock until you touch the board again
-  stageEl.querySelector('.thgs').onclick = () => (s.hold = true);
-  box.addEventListener('pointerdown', () => (s.hold = false));
-  box.addEventListener('keydown', () => (s.hold = false));
   box.onpointerdown = e => {
     const b = e.target.closest('.tht');
     if (b) down = { i: Number(b.dataset.i), x: e.clientX, y: e.clientY, used: false };
@@ -966,26 +1013,6 @@ async function thOver(s, won) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   bindEnd(s);
 }
-
-// the styling fold stays as it was left
-document.addEventListener(
-  'toggle',
-  e => e.target.classList && e.target.classList.contains('thfold') && thPut({ fold: e.target.open ? 1 : 0 }),
-  true
-);
-// the colour pickers and the palettes beside the board
-document.addEventListener('input', e => {
-  const x = e.target;
-  if (!x.dataset || x.dataset.thcol == null || !tr3) return;
-  thPut({ own: Object.assign({}, thStore().own, { [tr3.G[x.dataset.thcol].key]: x.value }) });
-  thPaint(tr3);
-});
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-thpal]');
-  if (!b || !tr3) return;
-  thPut({ pal: b.dataset.thpal, own: {} }); // a palette replaces your own colours
-  thPaint(tr3);
-});
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('thr', {
