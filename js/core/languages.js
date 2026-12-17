@@ -84,7 +84,7 @@ function buildLang(p) {
     hue: +g.hue || (String(g.id).length * 47) % 360,
     perk: g.perk || '',
     dna: !!g.dna, // a DNA pack (the small words, docs/dna.md): first in the Library; its groups open one by one
-    parts: (Array.isArray(g.parts) ? g.parts : []).filter(x => x && x.id && x.en) // its groups: [{id, en, why, with, side}]
+    parts: (Array.isArray(g.parts) ? g.parts : []).filter(x => x && x.id && x.en) // its groups: [{id, en, why, with}]
   }));
   C = [];
   for (const f of FAM)

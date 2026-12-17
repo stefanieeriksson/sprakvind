@@ -22,13 +22,12 @@ line that says what binds it ("from always to never").
 - Every group has its own level (Need, Emerging, Getting there, Solid), counted from its words: nothing extra is saved.
 - **The groups open one by one** (her design, 17 Dec 2026; rules in js/core/progression.js). The `parts` of a pack stand in the
   order they open, and a group opens the next one the first time it is Solid. `"with": 1` = opens together with the one before
-  it, and both must be Solid (Spanish *ser*, *estar*, having). `"side": 1` = opens with the one before it, but nothing waits for
-  it (How I am). What comes next isn't shown, unless the activity uses it: then it is grey in the Library ("In play").
+  it; groups that open together must all be Solid before the next one opens (Answers + How I am; Spanish *ser*, *estar*, having). What comes next isn't shown, unless the activity uses it: then it is grey in the Library ("In play").
   All groups of all four packs Solid: one pick of a word pack.
-- From the start: Who · Being and having + How I am · Which day · Answers (and the packs Café and Numbers). The same steps in
+- From the start: Who · Being and having · Which day · Answers + How I am (and the packs Café and Numbers). The same steps in
   every language matter more than the same number of words.
-- How I am (in Action): adjectives that work right after "I am", feelings and what somebody is like. Existing words moved there
-  with their progress (`"moves"`, v 4).
+- How I am (in Plot Twist, her call): adjectives that work right after "I am", feelings and what somebody is like. Existing words moved there
+  with their progress (`"moves"`, v 4 and 5).
 - Three in a row: By aspect matches the groups (docs/three.md).
 - Wrong answers come from the word's own group first. Pairs that could both be right are in `"exclude"` in `language.json`.
 

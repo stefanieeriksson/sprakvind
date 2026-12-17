@@ -6,8 +6,8 @@
 //   panel), the Garden or the header counts. Its words still count when another activity uses them; the Library then shows
 //   it in grey ("In play").
 // - The small words open group by group: in each DNA pack the groups stand in the order they open ("parts" in the pack
-//   file), and a group opens the next one the first time it is Solid. "with": opens together with the one before it, and
-//   both must be Solid; "side": opens with the one before it, but nothing waits for it. What comes next is not shown.
+//   file), and a group opens the next one the first time it is Solid. "with": opens together with the one before it; groups
+//   that open together must all be Solid before the next one opens. What comes next is not shown.
 //   Every DNA group Solid once: ONE pick. DNA gives no other picks, and neither picks nor the Market open DNA groups.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
@@ -31,7 +31,7 @@ const dnaFams = () => FAM.filter(f => f.dna && f.parts.length);
 // the groups of a DNA pack in steps: [[the first ones], [the next], …]
 const dnaSteps = f =>
   f.parts.reduce((out, x) => {
-    if (out.length && (x.with || x.side)) out[out.length - 1].push(x);
+    if (out.length && x.with) out[out.length - 1].push(x);
     else out.push([x]);
     return out;
   }, []);
@@ -50,7 +50,7 @@ function dnaGrow(g) {
         }
         if (!g.sol[id] && status(id) === 'solid') g.sol[id] = 1;
       }
-      go = st.every(x => x.side || g.sol[f.id + ':' + x.id]);
+      go = st.every(x => g.sol[f.id + ':' + x.id]);
     }
   }
   return got;
@@ -72,7 +72,11 @@ function pg() {
     } catch (e) {}
   }
   g.un = g.un || {};
-  for (const f of dna) g.un[f.id] = 1; // a DNA pack itself is always there; its groups open one by one
+  // a DNA pack itself is always there, with its first groups; the others open one by one
+  for (const f of dna) {
+    g.un[f.id] = 1;
+    for (const x of dnaSteps(f)[0]) g.un[f.id + ':' + x.id] = 1;
+  }
   g.sol = g.sol || {};
   g.pk = +g.pk || 0;
   return g;
@@ -111,7 +115,7 @@ function lockWhy(id) {
   if (p) {
     const st = dnaSteps(fam(tPack(id))),
       i = st.findIndex(s => s.includes(p)),
-      w = (st[i - 1] || []).filter(x => !x.side).map(x => x.en);
+      w = (st[i - 1] || []).map(x => x.en);
     return w.length ? `${p.en}: opens when ${w.join(' + ')} ${w.length > 1 ? 'are' : 'is'} Solid` : p.en;
   }
   const f = fam(id),
