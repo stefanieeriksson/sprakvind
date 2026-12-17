@@ -25,7 +25,7 @@
   min-height: var(--ph);
   align-items: center;
   margin: 0;
-  padding: 2px 16px 4px 22px;
+  padding: 2px 16px 4px calc(var(--ph) * 0.34 + 8px);
   border: 0;
   border-radius: 0;
   background: none;
@@ -50,76 +50,29 @@
   --pc: var(--vc2, #3e51e5);
   --pt: var(--vc2t, #17181d);
 }
-/* the body, with a notch on the left for the piece before it */
+/* the body: bigger than the piece on the sides that join, and cut to its shape by --cp (vbClip in games/verbs.js; --hi and --lo are
+   VB_HI and VB_LO there). All shapes have the same number of points, so one flows into another */
+.vbp {
+  --hi: 0.36;
+  --lo: 0.26;
+}
 .vbp::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
-  border-radius: 10px;
+  inset: 0 calc(var(--ph) * -1 * var(--hi)) 0 calc(var(--ph) * -1 * var(--lo));
   background: var(--pc);
-  -webkit-mask: radial-gradient(
-    circle calc(var(--ph) * 0.2) at calc(var(--ph) * 0.06) 50%,
-    transparent 97%,
-    #000
-  );
-  mask: radial-gradient(circle calc(var(--ph) * 0.2) at calc(var(--ph) * 0.06) 50%, transparent 97%, #000);
+  clip-path: var(--cp, none);
+  transition: clip-path 0.34s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .vbp.k0::before {
-  -webkit-mask: none;
-  mask: none;
+  left: 0;
+  border-radius: 10px 0 0 10px;
 }
-/* the tab on the right */
-.vbp.k0::after,
-.vbp.k1::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: calc(50% - var(--ph) * 0.18);
-  right: calc(var(--ph) * -0.24);
-  width: calc(var(--ph) * 0.36);
-  height: calc(var(--ph) * 0.36);
-  border-radius: 50%;
-  background: var(--pc);
+.vbp.k2::before {
+  right: 0;
+  border-radius: 0 10px 10px 0;
 }
-/* four other shapes for the pieces ("Adjust display"; data-vbshape on the stage). Each is one line from top to bottom, cut out of both
-   pieces: the body reaches --hi past its right edge (and --lo past its left one, for a line that also goes left) */
-.stage:is([data-vbshape='wave'], [data-vbshape='pebble'], [data-vbshape='bolt'], [data-vbshape='steps'])
-  .vbp::after {
-  content: none;
-}
-.stage:is([data-vbshape='wave'], [data-vbshape='pebble'], [data-vbshape='bolt'], [data-vbshape='steps'])
-  .vbp::before {
-  -webkit-mask: none;
-  mask: none;
-}
-#stage:is([data-vbshape='pebble'], [data-vbshape='bolt'], [data-vbshape='steps']) .vbp:not(.k0) {
-  padding-left: calc(var(--ph) * 0.36 + 8px);
-}
-/* prettier-ignore */
-.stage[data-vbshape='wave'] .vbp.k0::before { right: calc(var(--ph) * -0.225); border-radius: 10px 0 0 10px; clip-path: polygon(0 0, calc(100% + var(--ph) * -0.225) 0%, calc(100% + var(--ph) * -0.135) 5.723%, calc(100% + var(--ph) * -0.068) 11.32%, calc(100% + var(--ph) * -0.023) 16.828%, calc(100% + var(--ph) * 0) 22.282%, calc(100% + var(--ph) * 0) 27.718%, calc(100% + var(--ph) * -0.023) 33.172%, calc(100% + var(--ph) * -0.068) 38.68%, calc(100% + var(--ph) * -0.135) 44.277%, calc(100% + var(--ph) * -0.225) 50%, calc(100% + var(--ph) * -0.316) 55.723%, calc(100% + var(--ph) * -0.383) 61.32%, calc(100% + var(--ph) * -0.428) 66.828%, calc(100% + var(--ph) * -0.451) 72.282%, calc(100% + var(--ph) * -0.451) 77.718%, calc(100% + var(--ph) * -0.428) 83.172%, calc(100% + var(--ph) * -0.383) 88.68%, calc(100% + var(--ph) * -0.316) 94.277%, calc(100% + var(--ph) * -0.225) 100%, 0 100%); }
-/* prettier-ignore */
-.stage[data-vbshape='wave'] .vbp.k1::before { right: calc(var(--ph) * -0.225); left: calc(var(--ph) * -0.225); border-radius: 0; clip-path: polygon(calc(100% + var(--ph) * -0.225) 0%, calc(100% + var(--ph) * -0.135) 5.723%, calc(100% + var(--ph) * -0.068) 11.32%, calc(100% + var(--ph) * -0.023) 16.828%, calc(100% + var(--ph) * 0) 22.282%, calc(100% + var(--ph) * 0) 27.718%, calc(100% + var(--ph) * -0.023) 33.172%, calc(100% + var(--ph) * -0.068) 38.68%, calc(100% + var(--ph) * -0.135) 44.277%, calc(100% + var(--ph) * -0.225) 50%, calc(100% + var(--ph) * -0.316) 55.723%, calc(100% + var(--ph) * -0.383) 61.32%, calc(100% + var(--ph) * -0.428) 66.828%, calc(100% + var(--ph) * -0.451) 72.282%, calc(100% + var(--ph) * -0.451) 77.718%, calc(100% + var(--ph) * -0.428) 83.172%, calc(100% + var(--ph) * -0.383) 88.68%, calc(100% + var(--ph) * -0.316) 94.277%, calc(100% + var(--ph) * -0.225) 100%, calc(var(--ph) * 0.225) 100%, calc(var(--ph) * 0.135) 94.277%, calc(var(--ph) * 0.068) 88.68%, calc(var(--ph) * 0.023) 83.172%, calc(var(--ph) * 0) 77.718%, calc(var(--ph) * 0) 72.282%, calc(var(--ph) * 0.023) 66.828%, calc(var(--ph) * 0.068) 61.32%, calc(var(--ph) * 0.135) 55.723%, calc(var(--ph) * 0.225) 50%, calc(var(--ph) * 0.316) 44.277%, calc(var(--ph) * 0.383) 38.68%, calc(var(--ph) * 0.428) 33.172%, calc(var(--ph) * 0.451) 27.718%, calc(var(--ph) * 0.451) 22.282%, calc(var(--ph) * 0.428) 16.828%, calc(var(--ph) * 0.383) 11.32%, calc(var(--ph) * 0.316) 5.723%, calc(var(--ph) * 0.225) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='wave'] .vbp.k2::before { left: calc(var(--ph) * -0.225); border-radius: 0 10px 10px 0; clip-path: polygon(100% 0, 100% 100%, calc(var(--ph) * 0.225) 100%, calc(var(--ph) * 0.135) 94.277%, calc(var(--ph) * 0.068) 88.68%, calc(var(--ph) * 0.023) 83.172%, calc(var(--ph) * 0) 77.718%, calc(var(--ph) * 0) 72.282%, calc(var(--ph) * 0.023) 66.828%, calc(var(--ph) * 0.068) 61.32%, calc(var(--ph) * 0.135) 55.723%, calc(var(--ph) * 0.225) 50%, calc(var(--ph) * 0.316) 44.277%, calc(var(--ph) * 0.383) 38.68%, calc(var(--ph) * 0.428) 33.172%, calc(var(--ph) * 0.451) 27.718%, calc(var(--ph) * 0.451) 22.282%, calc(var(--ph) * 0.428) 16.828%, calc(var(--ph) * 0.383) 11.32%, calc(var(--ph) * 0.316) 5.723%, calc(var(--ph) * 0.225) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='pebble'] .vbp.k0::before { right: calc(var(--ph) * -0.322); border-radius: 10px 0 0 10px; clip-path: polygon(0 0, calc(100% + var(--ph) * -0.322) 0%, calc(100% + var(--ph) * -0.193) 5.433%, calc(100% + var(--ph) * -0.097) 15.125%, calc(100% + var(--ph) * -0.032) 27.858%, calc(100% + var(--ph) * 0) 42.417%, calc(100% + var(--ph) * 0) 57.583%, calc(100% + var(--ph) * -0.032) 72.142%, calc(100% + var(--ph) * -0.097) 84.875%, calc(100% + var(--ph) * -0.193) 94.567%, calc(100% + var(--ph) * -0.322) 100%, 0 100%); }
-/* prettier-ignore */
-.stage[data-vbshape='pebble'] .vbp.k1::before { right: calc(var(--ph) * -0.322);  border-radius: 0; clip-path: polygon(calc(100% + var(--ph) * -0.322) 0%, calc(100% + var(--ph) * -0.193) 5.433%, calc(100% + var(--ph) * -0.097) 15.125%, calc(100% + var(--ph) * -0.032) 27.858%, calc(100% + var(--ph) * 0) 42.417%, calc(100% + var(--ph) * 0) 57.583%, calc(100% + var(--ph) * -0.032) 72.142%, calc(100% + var(--ph) * -0.097) 84.875%, calc(100% + var(--ph) * -0.193) 94.567%, calc(100% + var(--ph) * -0.322) 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0.129) 94.567%, calc(var(--ph) * 0.225) 84.875%, calc(var(--ph) * 0.29) 72.142%, calc(var(--ph) * 0.322) 57.583%, calc(var(--ph) * 0.322) 42.417%, calc(var(--ph) * 0.29) 27.858%, calc(var(--ph) * 0.225) 15.125%, calc(var(--ph) * 0.129) 5.433%, calc(var(--ph) * 0) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='pebble'] .vbp.k2::before {  border-radius: 0 10px 10px 0; clip-path: polygon(100% 0, 100% 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0.129) 94.567%, calc(var(--ph) * 0.225) 84.875%, calc(var(--ph) * 0.29) 72.142%, calc(var(--ph) * 0.322) 57.583%, calc(var(--ph) * 0.322) 42.417%, calc(var(--ph) * 0.29) 27.858%, calc(var(--ph) * 0.225) 15.125%, calc(var(--ph) * 0.129) 5.433%, calc(var(--ph) * 0) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='bolt'] .vbp.k0::before { right: calc(var(--ph) * -0.391); border-radius: 10px 0 0 10px; clip-path: polygon(0 0, calc(100% + var(--ph) * -0.391) 0%, calc(100% + var(--ph) * -0.087) 30.435%, calc(100% + var(--ph) * -0.304) 39.13%, calc(100% + var(--ph) * 0) 69.565%, calc(100% + var(--ph) * -0.391) 100%, 0 100%); }
-/* prettier-ignore */
-.stage[data-vbshape='bolt'] .vbp.k1::before { right: calc(var(--ph) * -0.391);  border-radius: 0; clip-path: polygon(calc(100% + var(--ph) * -0.391) 0%, calc(100% + var(--ph) * -0.087) 30.435%, calc(100% + var(--ph) * -0.304) 39.13%, calc(100% + var(--ph) * 0) 69.565%, calc(100% + var(--ph) * -0.391) 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0.391) 69.565%, calc(var(--ph) * 0.087) 39.13%, calc(var(--ph) * 0.304) 30.435%, calc(var(--ph) * 0) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='bolt'] .vbp.k2::before {  border-radius: 0 10px 10px 0; clip-path: polygon(100% 0, 100% 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0.391) 69.565%, calc(var(--ph) * 0.087) 39.13%, calc(var(--ph) * 0.304) 30.435%, calc(var(--ph) * 0) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='steps'] .vbp.k0::before { right: calc(var(--ph) * -0.304); border-radius: 10px 0 0 10px; clip-path: polygon(0 0, calc(100% + var(--ph) * 0) 0%, calc(100% + var(--ph) * 0) 32.609%, calc(100% + var(--ph) * -0.152) 32.609%, calc(100% + var(--ph) * -0.152) 67.391%, calc(100% + var(--ph) * -0.304) 67.391%, calc(100% + var(--ph) * -0.304) 100%, 0 100%); }
-/* prettier-ignore */
-.stage[data-vbshape='steps'] .vbp.k1::before { right: calc(var(--ph) * -0.304);  border-radius: 0; clip-path: polygon(calc(100% + var(--ph) * 0) 0%, calc(100% + var(--ph) * 0) 32.609%, calc(100% + var(--ph) * -0.152) 32.609%, calc(100% + var(--ph) * -0.152) 67.391%, calc(100% + var(--ph) * -0.304) 67.391%, calc(100% + var(--ph) * -0.304) 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0) 67.391%, calc(var(--ph) * 0.152) 67.391%, calc(var(--ph) * 0.152) 32.609%, calc(var(--ph) * 0.304) 32.609%, calc(var(--ph) * 0.304) 0%); }
-/* prettier-ignore */
-.stage[data-vbshape='steps'] .vbp.k2::before {  border-radius: 0 10px 10px 0; clip-path: polygon(100% 0, 100% 100%, calc(var(--ph) * 0) 100%, calc(var(--ph) * 0) 67.391%, calc(var(--ph) * 0.152) 67.391%, calc(var(--ph) * 0.152) 32.609%, calc(var(--ph) * 0.304) 32.609%, calc(var(--ph) * 0.304) 0%); }
 .vbp b {
   overflow: hidden;
   font-weight: inherit;

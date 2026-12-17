@@ -16,7 +16,9 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
 - "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
-  shape of the pieces (Round, Wave, Pebble, Bolt, Steps, until she has picked one), and
+  shape of the pieces (Round, Wave, Pebble, Bolt, Steps; Changing: round on the board, and a correct
+  sentence turns into a random other shape; Fun :): every person has a shape of their own, the verb and the rest get it when the
+  sentence is correct; until she has picked one), and
   the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
@@ -30,6 +32,7 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - `given` (Swedish): the verb is the same for every person, so it already stands in the middle and only who and the last word are
   picked. One adjective comes twice a round, for one person and for several (*trött, trötta*). No word progress (her call).
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
+- A person's `s` is its shape in Fun; the ones who share the verb's form share the shape (él, ella, usted).
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).
 - `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item names another English
