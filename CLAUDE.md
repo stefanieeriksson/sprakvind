@@ -121,7 +121,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   sideways. Check every visual change at 390 px wide as well as 1366 px.
 - One look: the game is always light, whatever the device's light/dark setting (`color-scheme: light`, Dec 2026).
   Don't add dark-mode colours.
-- End screens (every activity): "Play again" (the same set), the game's own extra when there is one (the replay
+- End screens (every activity): what was unlocked stands at the top (promotion, new word pack, new Trains level; records and
+  bonuses stay with the results; her choice, 17 Dec 2026). Then "Play again" (the same set, or what was picked in the left
+  panel since), "Play it now" on a new pack's banner (one round; only in games that can choose their packs), the game's own extra when there is one (the replay
   list, the Study Hall's missed cards), and "Exit" (back to that activity's start screen). No "New set" there.
 - Laptops/tablets: in Run and the Casino the result card, with Replay list and Next under it, sits over the right of the
   scene / table (full width below 1000 px), and appears only once the animation is done (fbHold/fbOverlay in ui/answers.js).
@@ -156,7 +158,8 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   are handed down or not; old pets are kept in S.room.past for a photo wall (not built yet). The Pet's header icon is
   your own pet at its real age (no clothes).
 - Language pack progression (core/progression.js, rules in its header; her new start, 17 Dec 2026): a language starts with Café,
-  Numbers and the first DNA groups (docs/dna.md); DNA groups open the next ones in a fixed order; a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
+  Numbers and the first DNA groups (docs/dna.md); DNA groups open the next ones in a fixed order; the Study Hall never opens anything;
+  a pack's first Solid earns a pick (picker after the activity, or "Later" → a row atop the Library/Garden);
   Verbs 2/3 in order; Market promotions bring the shop's packs; Pet levels 2–4 and Witness Medium/Hard need their
   packs, the Witness itself People + Colours + Adjectives; locked packs in play are grey in the Library; "Enable all language packs" (Settings, S.apk) opens everything. No level-up pop-ups during games.
   Smoke tests set S.apk (progression_suite tests the locks).

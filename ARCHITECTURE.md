@@ -41,7 +41,7 @@ js/
                         chips only with earn(n) / spend(n), never S.chips directly (sync needs the totals).
     progression.js      Language pack progression (rules in its header): starter packs (PSTART), S.pg per language,
                         packOpen/openFAM/openC (Smart mix, Surprise, Library, Garden, header use only open packs),
-                        a pick after a pack's first Solid (progCheck after end screens and leaving), promotions'
+                        a pick after a pack's first Solid (progCheck after end screens and leaving, not the Study Hall's; what opened: dnaTell), promotions'
                         packs (promoPacks), "Enable all language packs" (S.apk), packsMissing for Pet/Witness levels.
     moves.js            Word moves between packs (a pack split): a language file's "moves" carry saved progress,
                         unlocks, pack choices and the Market path over to the new card ids, once per language.

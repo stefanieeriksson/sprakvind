@@ -79,8 +79,10 @@ function switchTo(m, then) {
 }
 let leaveDlg = null,
   leaveYes = null,
-  leaveNo = null;
+  leaveNo = null,
+  leaveM = '';
 function askLeave(m, yes, no) {
+  leaveM = m;
   leaveYes = yes;
   leaveNo = no;
   const g = gameOf(m);
@@ -102,7 +104,7 @@ function closeLeave(ok) {
   if (leaveDlg.close) leaveDlg.close();
   else leaveDlg.removeAttribute('open');
   if (f) f();
-  if (ok) progCheck(); // left a round: the same check as an end screen (core/progression.js)
+  if (ok && leaveM !== 'cards') progCheck(); // left a round: the same check as an end screen (core/progression.js)
 }
 let topEl = null;
 // on phones the Pet page's trackers sit just above the game: scroll to them, not past them

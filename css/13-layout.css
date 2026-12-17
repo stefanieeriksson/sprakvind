@@ -617,22 +617,32 @@ html[lang='sv'] .rx .yo::before {
 .mlocked .mbar i.lk {
   background: #9b958d;
 }
-/* new small words, on an end screen */
-.dnanew {
-  display: flex;
+/* a word pack that has just opened, at the top of an end screen: "Employee of the month"'s look (.mkpromo, 14-market.css) */
+.newpk {
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 18px 0 0;
-  font-size: 16px;
+  text-align: left;
+}
+.newpk > div {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.newpk i {
+  font-style: normal;
   font-weight: 700;
 }
-.dnanew b {
-  padding: 5px 14px 7px;
-  border-radius: 999px;
-  background: #2f3413;
-  color: #fff;
+.newpk .mkpst svg {
+  width: 32px;
+  height: 32px;
+}
+#stage .newpk button {
+  flex: none;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffd54a;
+  color: #3a2a00;
+  font-size: 17px;
+  font-weight: 800;
 }
 .mpart {
   grid-template-columns: minmax(0, 1fr) auto;

@@ -111,8 +111,8 @@ function sntToks(t) {
 // the first letter of a word, after any opening mark ("« Tu"), in lower or upper case
 const sntCase = (t, up) =>
   t.replace(/\p{L}/u, ch => (up ? ch.toLocaleUpperCase(LANG.code) : ch.toLocaleLowerCase(LANG.code)));
-// the Library's picked packs (shared by the Study Hall, the Casino and Run), if any
-const sntPicked = () => tIds(((S.setup || {}).cards || {}).t).filter(tOk);
+// the Library's picked packs (shared by the Study Hall, the Casino and Run), if any; or the new packs ("Play it now")
+const sntPicked = () => playNew || tIds(((S.setup || {}).cards || {}).t).filter(tOk);
 // the sentences to build: one per word, no repeats; the ones not seen lately first, in a random order
 function sntPool(len, qm) {
   const [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2),
@@ -441,12 +441,12 @@ function sntEndHTML(s) {
       ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
       : '';
   return (
+    up + // what opened goes first, as on every end screen
     `<div class="sntend lk-c${perfect ? ' perfect' : ''}">` +
     `<div class="seart">${sntHero(s.endless ? [String(s.right), 'trains'] : [String(s.right), 'of', String(s.n)])}</div>` +
     `<div class="seh"><p class="sek">${kicker}</p><h3>${title}</h3><div class="ses">${score}</div>` +
     `<div class="sering" style="--p:${p}" aria-hidden="true"><b>${p}%</b></div></div>` +
     `<dl class="sest">${stats.map(([t, v, k]) => `<div class="st-${k}"><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` +
-    up +
     lvl +
     `</div>` +
     miss
@@ -459,6 +459,10 @@ game('trn', {
     const e = $('#stage .snfrom');
     if (e) e.innerHTML = sntFrom(sntPicked());
   },
+  withNew: (s, ids) =>
+    playWith(ids, () => sntPool(s.cfg.t, s.qm).length > 3)
+      ? () => playWith(ids, () => trnGo(Object.assign({}, s.cfg)))
+      : null,
   tab: 50,
   name: 'Trains',
   short: 'Trains',
