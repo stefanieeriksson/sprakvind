@@ -379,6 +379,7 @@ window.SV_STRINGS = {
   'Sort the packs': 'Sortera paketen',
   Sort: 'Sortera',
   Recent: 'Senaste',
+  Progress: 'Framsteg',
   'Library order': 'Som i Biblioteket',
   Packs: 'Paket',
   'The look of the plants': 'Växternas utseende',

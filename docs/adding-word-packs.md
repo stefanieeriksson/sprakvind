@@ -107,16 +107,10 @@ in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
 Copy the conventions of the existing packs in the same language: articles, capitals, kana, accents and the style of
 the meanings. When unsure, open two existing packs of that language and match them.
 
-### Small words (`small`, `twist`)
+### Small words (the DNA packs)
 
-**Swedish and Spanish have the four DNA packs instead (docs/dna.md, 16 Dec 2026).** This is how de and ja still work:
-two packs with the most common little words (Dec 2026): they help a learner go from fishing for words
-to following. The words are written in the form you hear (`gör`, not `göra`). Groups (`grp`):
-
-- `small`: `who` (I, you…), `does` (is, has, wants…), `yesno`, `asks` (question words), `glue` (and, that, if…; in
-  Japanese the particles).
-- `twist`: `when`, `much`, `turn` (words that turn the sentence: still, actually, otherwise…), `where` (places, whose,
-  someone), `past` (said, went…).
+The four packs `dwho`, `dact`, `dptm` and `dplot`, in all six languages: see docs/dna.md. The words are written in the form you
+hear (`gör`, not `göra`).
 
 They stay **last** in the `"packs"` list of `language.json`: the game looks words up by spelling and takes the first
 one, which must be the older card. A word that has a card elsewhere keeps that card's `en`, letter for letter.
