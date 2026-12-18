@@ -24,7 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node tools/check.js
+      - name: check the word files (without CI set, so a stale meta.json is rewritten, not an error)
+        run: env -u CI node tools/check.js
       - name: commit meta.json if the word counts changed
         run: |
           git add -u -- ':(glob)**/meta.json'
