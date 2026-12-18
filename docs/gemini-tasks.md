@@ -79,8 +79,9 @@ Then slots for existing packs (the settings at the top hold for every line; chan
 ```
 Pack: feel
 Slots: .45/.40/.15
+Local: 4
 
-Do these one at a time, each its own PR. Use the Pack and Slots above for every line.
+Do these one at a time, each its own PR. Use the Pack, Slots and Local above for every line.
 
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: en.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: sv.
@@ -279,7 +280,7 @@ example, and anything that needs app work.
 a starting list of English words). The same pack exists in every language with the same id.
 
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
-(default `.45/.40/.15`; docs/slots.md). Do **all six languages, one
+(default `.45/.40/.15`; docs/slots.md) and `Local: <n>` (alternatives per local slot, default 4, up to 8). Do **all six languages, one
 after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
@@ -307,7 +308,7 @@ fun example sentences welcome. **One concrete detail** (her call, 18 Dec 2026): 
 character, no joke, no word above the pack's level) but has one specific detail that makes a picture: "The cat sleeps on
 my homework every evening", not "The cat is sleeping on the sofa". **Slots** (docs/slots.md; not ja): about the
 Slots shares of the pack's `x` get an `xs`: global ones use a kind from the language's `languages/<code>/slots.json`
-and keep its promise, local ones carry 3–5 alternatives of their own. Only where a slot fits naturally; a language
+and keep its promise, local ones carry Local alternatives of their own (fewer only where no more fit naturally). Only where a slot fits naturally; a language
 without `slots.json` yet gets no global slots (say so in the PR). Write each language's own sentences and questions: don't translate the English pack's
 (or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
 `python3 tests/smoke.py --update-ids`.
@@ -466,8 +467,8 @@ of.
 
 **Why:** slots for the example sentences of a pack that already exists (docs/slots.md).
 
-**Inputs:** a language (not ja), a Pack, and `Slots: <static>/<global>/<local>` (default `.45/.40/.15`): the shares are a
-ceiling, not a quota.
+**Inputs:** a language (not ja), a Pack, `Slots: <static>/<global>/<local>` (default `.45/.40/.15`): the shares are a
+ceiling, not a quota; and `Local: <n>` (default 4, up to 8): how many alternatives a local slot gets.
 
 **Do:** read `docs/slots.md` and the language's `languages/<code>/slots.json` (if it doesn't exist yet: stop and say so;
 the "Slot lists" task comes first). Go through the pack's words. For each `x`, decide:
@@ -475,14 +476,15 @@ the "Slot lists" task comes first). Go through the pack's words. For each `x`, d
   phrase: `when`). Add `"xs": { "k": "<kind>", "d": [phrase in x[0], phrase in x[1]] }`. Every entry of that kind must
   fit; try three of them in the sentence before deciding;
 - **local slot** where one phrase could naturally be something else (a place, an object): add
-  `"xs": { "d": [...], "o": [[..], [..], [..]] }` with 3–5 alternatives that fit as well as the default;
+  `"xs": { "d": [...], "o": [[..], [..], [..]] }` with Local alternatives that fit as well as the default (fewer only
+  where no more fit naturally: never force one; say so in the PR);
 - **static** otherwise.
 
 **Never change `x`** (or `q`, `xa`) in a backfill: only add `xs`. Don't reorder or remove words. One slot per word.
 Stay at or under the shares.
 
 **Check before the PR:** `d[0]` appears exactly once in `x[0]` and `d[1]` once in `x[1]`; every global `k` is in
-`slots.json`; local slots have 3–5 alternatives; `node tools/check.js`. Then a separate review pass: read every slotted
+`slots.json`; local slots have Local alternatives (or fewer, noted); `node tools/check.js`. Then a separate review pass: read every slotted
 sentence with two other entries swapped in, and drop the slot when one doesn't sound natural. Change nothing outside
 the pack file (leave `languages/meta.json` out, as always).
 

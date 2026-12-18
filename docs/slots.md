@@ -12,7 +12,7 @@ Status: the data and recipes come first; nothing in the game reads slots yet ("B
 |---|---|---|
 | Static | about 45% | The plain sentence with one concrete detail. Nothing swaps. |
 | Global slot | about 40% | A phrase that any entry of a shared list (per language) can replace. |
-| Local slot | about 15% | A phrase with its own 3–5 alternatives, written for this sentence only. |
+| Local slot | about 15% | A phrase with its own alternatives (`Local: <n>` in the recipes, default 4, up to 8), written for this sentence only. |
 
 Written as `Slots: .45/.40/.15` in the recipes (static / global / local). One slot per sentence. A sentence only gets a
 slot where it fits naturally; a pack about feelings will have fewer than one about daily routines.
@@ -87,8 +87,8 @@ Local slot (no `k`; `o` holds the alternatives):
 
 Rules:
 - `d[0]` appears exactly once in `x[0]`, and `d[1]` exactly once in `x[1]` (in its own place; word order may differ).
-- A global `k` exists in that language's `slots.json`. A local slot has 3–5 alternatives in `o`, each fitting the
-  sentence as well as the default.
+- A global `k` exists in that language's `slots.json`. A local slot has its alternatives in `o` (as many as the
+  recipe's `Local`, default 4; fewer only where no more fit naturally), each fitting the sentence as well as the default.
 - Only `x` gets a slot (not `q`). Where the word has `xa` (another accepted order), a game swaps the phrase in it the
   same way, or leaves `xa` out for that swap when the phrase isn't in it.
 - Japanese: no slots for now (docs/language-gaps.md).
@@ -109,6 +109,6 @@ Rules:
 1. Recipes (in `docs/gemini-tasks.md`): "Slot lists", "Slots: backfill", and the slot shares in "New pack". Done
    18 Dec 2026.
 2. A checker, `tools/slots-check.js`: the lists' format, every `xs` (its default in both sides of `x`, its kind in the
-   language's list, 3–5 local alternatives), the shares per pack. Until it exists the recipes check by hand.
+   language's list, 1–8 local alternatives), the shares per pack. Until it exists the recipes check by hand.
 3. The web-copy build copies `languages/<code>/slots.json` (tools/build-dist.js).
 4. Trains swaps (Test mode first), then the shown example sentences.
