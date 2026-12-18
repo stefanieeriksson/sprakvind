@@ -46,6 +46,33 @@ Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel
 Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1. Items: .6/.3/.1.
 ```
 
+Slots (docs/slots.md): the shared lists first, one language per line, one at a time:
+
+```
+Do these one at a time, each its own PR.
+
+Do the "Slot lists" task in docs/gemini-tasks.md. Language: en.
+Do the "Slot lists" task in docs/gemini-tasks.md. Language: sv.
+Do the "Slot lists" task in docs/gemini-tasks.md. Language: es.
+Do the "Slot lists" task in docs/gemini-tasks.md. Language: de.
+Do the "Slot lists" task in docs/gemini-tasks.md. Language: fr.
+```
+
+Then slots for existing packs (the settings at the top hold for every line; change the Pack for the next round):
+
+```
+Pack: feel
+Slots: .45/.40/.15
+
+Do these one at a time, each its own PR. Use the Pack and Slots above for every line.
+
+Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: en.
+Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: sv.
+Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: es.
+Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
+Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
+```
+
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
 different files, so they can run side by side, each in its own AI chat:
 
@@ -235,7 +262,8 @@ example, and anything that needs app work.
 **Why:** new word packs from the backlog in `docs/pack-backlog.md` (each has a code, a pack id, a level, a concept and
 a starting list of English words). The same pack exists in every language with the same id.
 
-**Input:** only a Code from the backlog (P01…, or X01 for additions to an existing pack). Do **all six languages, one
+**Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
+(default `.45/.40/.15`; docs/slots.md). Do **all six languages, one
 after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
@@ -261,7 +289,10 @@ Skip a language that already has the pack (say so in the last PR). English comes
 **Every word:** `x` and `q` (and `xa` where another order is natural), as in the Trains questions recipe; oddly specific,
 fun example sentences welcome. **One concrete detail** (her call, 18 Dec 2026): the plain `x` stays neutral (no
 character, no joke, no word above the pack's level) but has one specific detail that makes a picture: "The cat sleeps on
-my homework every evening", not "The cat is sleeping on the sofa". Write each language's own sentences and questions: don't translate the English pack's
+my homework every evening", not "The cat is sleeping on the sofa". **Slots** (docs/slots.md; not ja): about the
+Slots shares of the pack's `x` get an `xs`: global ones use a kind from the language's `languages/<code>/slots.json`
+and keep its promise, local ones carry 3–5 alternatives of their own. Only where a slot fits naturally; a language
+without `slots.json` yet gets no global slots (say so in the PR). Write each language's own sentences and questions: don't translate the English pack's
 (or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
 `python3 tests/smoke.py --update-ids`.
 
@@ -367,6 +398,59 @@ go, come, live, work, sleep, can, want, must.** Skip a verb that doesn't fit *wh
 - `takes`: the tags its third word can have (a place verb takes `go` or `at`; *can, want, must* take `act`). Only tags from the
   list. German: `case: "dat"` for a dative verb. Japanese: `p`, the particle (を, に, で).
 - Check every form twice, against a grammar you trust: these tables are what players learn.
+
+## Recipe: Slot lists
+
+**Why:** the shared lists of swappable phrases for slots (docs/slots.md, her design 18 Dec 2026): one file per
+language, written once, used by every pack.
+
+**Input:** a language (not ja).
+
+**Do:** read `docs/slots.md` (the kinds, their promises, the sizes). Write `languages/<code>/slots.json`
+(`"format": "sprakvind-slots/1"`) with every kind in the table, at its size, plus the typed kinds this language needs
+(es, fr: `someone_m`, `someone_f`, `someone_pl`, `adj_m`, `adj_f`, `adj_pl`; sv: `someone`, `someone_pl`, `adj_en`,
+`adj_ett`, `adj_pl`; de, en: `someone`, `someone_pl`, `adj`). Every entry `[phrase, translation]`, the translation in
+the course's base language (Swedish for `en`, English for the others), lower case. Each phrase:
+- complete on its own (its preposition, article, word order), so it fits any sentence that keeps the kind's promise;
+- everyday words, A1–A2, a few A2–B1 at most; natural in the language, written fresh (don't translate another
+  language's list);
+- for `when_past`: finished events only; `how` and `adj`: ones that fit almost any action / thing; `because`: present
+  tense, general enough to fit many sentences;
+- no two that mean the same.
+
+Then a separate review pass: for every kind, try three different sentences that keep its promise and check that every
+phrase fits each. Replace any that don't.
+
+**Check before the PR:** valid JSON (`python3 -m json.tool`), every kind there, sizes as in the table, no duplicates.
+Change nothing outside `languages/<code>/slots.json`.
+
+**PR:** branch `lang/<code>-slots`. In the description: the kinds and their sizes, and any phrase you weren't sure of.
+
+## Recipe: Slots: backfill
+
+**Why:** slots for the example sentences of a pack that already exists (docs/slots.md).
+
+**Inputs:** a language (not ja), a Pack, and `Slots: <static>/<global>/<local>` (default `.45/.40/.15`): the shares are a
+ceiling, not a quota.
+
+**Do:** read `docs/slots.md` and the language's `languages/<code>/slots.json` (if it doesn't exist yet: stop and say so;
+the "Slot lists" task comes first). Go through the pack's words. For each `x`, decide:
+- **global slot** where the sentence already has a phrase that keeps a kind's promise (for example a habit with a time
+  phrase: `when`). Add `"xs": { "k": "<kind>", "d": [phrase in x[0], phrase in x[1]] }`. Every entry of that kind must
+  fit; try three of them in the sentence before deciding;
+- **local slot** where one phrase could naturally be something else (a place, an object): add
+  `"xs": { "d": [...], "o": [[..], [..], [..]] }` with 3–5 alternatives that fit as well as the default;
+- **static** otherwise.
+
+**Never change `x`** (or `q`, `xa`) in a backfill: only add `xs`. Don't reorder or remove words. One slot per word.
+Stay at or under the shares.
+
+**Check before the PR:** `d[0]` appears exactly once in `x[0]` and `d[1]` once in `x[1]`; every global `k` is in
+`slots.json`; local slots have 3–5 alternatives; `node tools/check.js`. Then a separate review pass: read every slotted
+sentence with two other entries swapped in, and drop the slot when one doesn't sound natural. Change nothing outside
+the pack file (leave `languages/meta.json` out, as always).
+
+**PR:** branch `lang/<code>-slots-<pack>`. In the description: how many static, global (per kind) and local.
 
 ## Recipe: Voiced sentences
 
