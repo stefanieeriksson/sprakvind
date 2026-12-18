@@ -73,8 +73,9 @@ fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
 for (const c of codes) {
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
   // the first round's questions stay a file of their own, fetched when a round starts (games/first-round.js)
+  // (and the slot lists, games/trains-slots.js)
   // and so do the signs (games/signs.js) and Three in a row's words (games/three.js), and the verbs (games/verbs.js)
-  for (const f of ['first-round.json', 'signs.json', 'three.json', 'verbs.json']) {
+  for (const f of ['first-round.json', 'signs.json', 'three.json', 'verbs.json', 'slots.json']) {
     const fr = path.join(root, LROOT, c, f);
     if (!fs.existsSync(fr)) continue;
     fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });

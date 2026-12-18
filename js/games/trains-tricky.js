@@ -289,6 +289,7 @@ function trExtras(toks, d, qm, c) {
     );
     return trMix(cls.flatMap(([, ws]) => ws.split(' ')));
   };
+  const clean = t => t.replace(/[.!?。！？…¿¡]+/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
   // words from other sentences of the open packs (Japanese, or when the rest run out)
   const others = () =>
     trMix(
@@ -297,11 +298,9 @@ function trExtras(toks, d, qm, c) {
         .slice(0, 400)
     )
       .slice(0, 30)
-      .flatMap(o =>
-        sntToks(o.x[0]).map(t =>
-          t.replace(/[.!?。！？…¿¡]+/g, '').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
-        )
-      );
+      .flatMap(o => sntToks(o.x[0]).map(clean));
+  // words of the slot's other phrases (games/trains-slots.js): up to half of the extras
+  if (c && c.sl) for (const w of tslWords(c).map(clean)) if (out.length < Math.ceil(k / 2)) take(w);
   if (d === 'm') strays().forEach(take);
   else if (d === 'h') forms().forEach(take);
   else {

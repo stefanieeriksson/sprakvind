@@ -99,6 +99,7 @@ function buildLang(p) {
         x: Array.isArray(w.x) ? w.x : ['', ''],
         xa: Array.isArray(w.xa) ? w.xa.filter(a => typeof a === 'string' && a) : [], // other right word orders
         q: Array.isArray(w.q) && w.q.length === 2 && w.q[0] ? w.q : null, // Trains' Question mode: [question, meaning]
+        xs: w.xs && typeof w.xs === 'object' && Array.isArray(w.xs.d) ? w.xs : null, // the example's slot (docs/slots.md)
         hk: w.hk || '', // memory hook: optional (the Garden shows it when there is one)
         nt: w.nt || ''
       };
