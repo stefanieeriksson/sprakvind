@@ -38,7 +38,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P09 | `society` | Society & community | B2 | 38 |  |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 |  |  |
 | P11 | `career` | Work & career | B2 | 40 |  |  |
-| P12 | `housing` | Money & housing | B2 | 38 |  | PRs open (en #194, es #196, de #197, fr #200, sv #203, ja #206). No own pack icon yet (uses `casa`). Card ids not recorded (smoke.py is switched off). |
+| P12 | `housing` | Money & housing | B2 | 38 | 2026-12-18 | No own pack icon yet (uses `casa`). Card ids not recorded (smoke.py is switched off). |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |
