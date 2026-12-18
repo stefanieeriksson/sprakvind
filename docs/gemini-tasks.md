@@ -40,7 +40,7 @@ Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
 ```
-Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Count: 24.
+Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1.
 ```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
@@ -433,16 +433,20 @@ was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept)
 **Why:** a trial (her idea, 18 Dec 2026): Market customers who talk in the voices of `docs/voices.md`, for Chatty and
 Decoy orders. They go to a review file first; the game doesn't use them yet.
 
-**Inputs:** a language, one shop (a goods shop id, as in "Market orders"), optionally a Count (default 24) and a Level
-(`chatty`, `decoy`, or `both` = half each; default `both`). Write the model you are running as in the file.
+**Inputs:** a language, one shop (a goods shop id, as in "Market orders"), and how many orders of each level **per item
+the shop sells**: `Chatty: <n>` and `Decoy: <n>` (default 1 each; 0 = none of that level). Decimals are fine:
+`Decoy: 0.3` = a decoy order for about 3 in 10 items; `Chatty: 1.2` = one for every item, plus a second for about 2 in
+10. So a shop selling 18 items with `Chatty: 1. Decoy: 0.5` gets 18 chatty and 9 decoy orders. Spread them: an item
+gets a second order of a level only when every item has one, and pick first the items with the fewest existing orders.
+Write the model you are running as in the file.
 
 **Read first:** `docs/voices.md` (the voices, their versions, genders and descriptions; use the descriptions exactly,
 never name where a voice came from), the "Market orders" recipe above and `docs/shops-schema.md` ("Item shops"): every
 rule there about items, numbers, colours, levels and checkable orders holds here too. Also read the shop's existing
 orders and every file already in `languages/<code>/voiced/`: don't repeat their jokes.
 
-**Voices:** the same 20-slot list as "Voiced sentences", one voice per order, in order from the top. Alternate the
-levels down the list when the Level is `both`.
+**Voices:** the same 20-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
+down the list.
 
 **Each order:**
 - The order itself stays plain and clear: items from the shop only, said the plain way (number, colour and noun
@@ -473,7 +477,7 @@ levels down the list when the Level is `both`.
 Each order is a normal order (`t`, `en`, `items`, optional `words`, `lv`) plus `v`, the voice id and its version. She
 marks rejects later with `"drop": "<why>"`.
 
-**Check before the PR:** the Count is there, the voices follow the slot list, every item is sold in that shop and
+**Check before the PR:** the numbers per level match the inputs, the voices follow the slot list, every item is sold in that shop and
 matches its text, the JSON is valid. Then a separate review pass for natural, correct language, and to replace weak or
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 
