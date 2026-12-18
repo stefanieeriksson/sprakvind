@@ -122,6 +122,12 @@ function sntPool(len, qm, vm) {
     from = vm ? tvoPool(open, vm) : open, // Voiced only (Test mode): the voiced sentences, every length (games/trains-voices.js)
     seen = new Set(),
     out = [];
+  // Voiced only: every length, but the ones that fit the length picked come first (her wish, 18 Dec 2026)
+  const [plo, phi] = [lo, hi],
+    fit = c => {
+      const n = sntToks(c.x[0]).length;
+      return n >= plo && n <= phi;
+    };
   if (vm) [lo, hi] = [1, 99];
   for (const c of mix(from.slice())) {
     const t = (c.x || [])[0],
@@ -131,7 +137,8 @@ function sntPool(len, qm, vm) {
     out.push(c);
   }
   const R = new Set(S.sntr || []);
-  return out.filter(c => !R.has(c.x[0])).concat(out.filter(c => R.has(c.x[0])));
+  const fresh = out.filter(c => !R.has(c.x[0])).concat(out.filter(c => R.has(c.x[0])));
+  return vm ? fresh.filter(fit).concat(fresh.filter(c => !fit(c))) : fresh;
 }
 // the start screen's station: hills, the sun, a station, and the train coming in with a real sentence on board
 function sntHero(words) {
@@ -226,7 +233,11 @@ function sntGo(cfg, m) {
             : 'No sentences in your packs yet'
     );
   if (vm === 'all' || vm === 'new') [n, endless] = [pool.length, false]; // one game with every one
-  const q = fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
+  // Voiced only keeps the pool's order (the ones that fit the length first, each group already shuffled)
+  const q =
+    vm && pool.length >= n
+      ? pool.slice(0, n)
+      : fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
   sntSeen(q);
   sb = {
     m,

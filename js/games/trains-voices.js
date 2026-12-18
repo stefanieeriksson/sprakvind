@@ -4,7 +4,7 @@
 // cfg.vo; core/voiced.js). On: the trains are voiced sentences (languages/<code>/voiced/<pack>.json) of the packs you
 // play (the Library pick, or every open pack), as many as the size picked; All: one game with every one of them;
 // Unapproved: one game with every one not marked yet. Dropped ones never come. They play like Translate (How tricky?
-// works, word progress counts the same), every length up to 12 words (the length choice doesn't apply). Who said it
+// works, word progress counts the same), every length up to 12 words (the ones that fit the length picked come first). Who said it
 // shows above the train and on the answer, with Approve / Drop (either goes on to the next train); Skip (in the button
 // row) shows the sentence without answering. The files are fetched when such a game starts, once per
 // language and pack (a pack without one is remembered as empty).
