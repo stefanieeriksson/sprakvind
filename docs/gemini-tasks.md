@@ -37,7 +37,7 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 ```
-Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel. Model: claude-opus.
+Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
@@ -353,7 +353,7 @@ fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the
 `docs/ideas-personalities.md`). A pilot: one pack at a time, she reviews each before the next. The game doesn't use
 them yet.
 
-**Input:** a language, one pack, and the model that runs the task (write it in the file; ask if it wasn't given).
+**Input:** a language and one pack. Write the model you are running as in the file (`model`), e.g. `claude-opus`.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
 as written there; never look up or name where a voice came from. Also read every file already in
