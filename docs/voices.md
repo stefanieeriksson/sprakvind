@@ -21,19 +21,30 @@ prompt.
 - the model that wrote it (e.g. `claude-opus`, `gemini-neon`);
 - kept or rejected (and why, briefly).
 
-## Voiced only (Test mode)
+## Codes
 
-On the Market start screen, with Test mode on, **Voiced only** makes every customer say a voiced order and nothing
-else (if the shop has them in that language). **On:** the ones not yet said this session first. **All:** one shift
-with every voiced order of the shop, once each (no fixed shelf, so each customer's shelf has the order's items).
+Every voiced sentence and order has an `id`, given by `node tools/voiced-ids.js` (run it after adding voiced files;
+it never changes an id that is there): sentences `<pack>-<word place>-<n>` (`feel-12-2`), orders `<shop>-<n>`
+(`cafe-37`). With the language it is the item's code, `sv:feel-12-2`, the same way in Trains and the Market.
 
-## Drops (her review in the game)
+`node tools/voiced-check.js` checks the files (format, places in the pack, voices and versions, ids, items the shop
+sells, numbers, levels; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
+voiced PR runs it; a merge can too. It doesn't judge the language: that stays a separate pass.
 
-With Test mode on, a voiced Market order shows its voice and a **Drop** button in the speech bubble; a tap on a reason
-(Weak, Wrong language, Unclear, Repeat, Too long) drops it. Drops wait in the browser until she exports them from a
-shift's end screen (`sprakvind-voiced-drops-<date>.json`, format `sprakvind-voiced-drops/1`: `items` with `lang`,
-`file`, `v`, `t` (the order as written in the file), `why`). When she hands one over, Claude adds `"drop": "<why>"` to
-each order in `languages/<lang>/voiced/<file>.json` (found by its `t`), then she can Clear them in the game.
+## Her review in the game (Test mode; core/voiced.js)
+
+- **Voiced only: Off / On / All / Unapproved**, on the start screens of Trains and the Market. On: only voiced ones,
+  as many as the size picked (the Market: the ones not yet said this session first). All: one round with every one.
+  Unapproved: one round with every one she hasn't marked yet. Dropped ones never come.
+- **Approve, or Drop with a reason** (Weak, Wrong language, Unclear, Repeat, Too long), and Undo, on every voiced item:
+  in the Market's speech bubble, and on Trains' result card (who said it shows above the train too).
+- The marks are kept in the browser under their own key (`sprakvind-voiced-review`), not in the saved game, so they
+  don't sync. The counts, **Export all**, **Export drops** and **Clear** are on the end screens and in Settings →
+  Testing. The file: `sprakvind-voiced-review-<all|drop>-<date>.json`, format `sprakvind-voiced-review/1`, `items` with
+  `lang`, `id`, `file`, `status` (`ok` / `drop`), `why`, `v`, `t`.
+- **When she hands one over**, Claude finds each item by `id` in `languages/<lang>/voiced/<file>.json` and writes
+  `"ok": 1` or `"drop": "<why>"` (the file's marks count as marked in the game too). A text that is changed later loses
+  its `"ok"`. Then she can Clear in the game.
 
 ## The voices
 

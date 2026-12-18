@@ -433,7 +433,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 `i` is the word's position in the pack (from 0), `w` its word, `v` the voice id and its version from docs/voices.md.
 She marks rejects later with `"drop": "<why>"`; never delete a sentence that has one.
 
-**Check before the PR:** every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
+**Check before the PR:** run `node tools/voiced-ids.js` (every sentence gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
 list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then a separate review pass: read
 each voice's sentences together and replace any that are doubtful, wrong in the language, repeat a joke, or sound like
 a formula. Change nothing outside `languages/<code>/voiced/`.
@@ -498,7 +498,7 @@ down the list.
 Each order is a normal order (`t`, `en`, `items`, optional `words`, `lv`) plus `v`, the voice id and its version. She
 marks rejects later with `"drop": "<why>"`.
 
-**Check before the PR:** the numbers per level and per item count match the inputs, the voices follow the slot list, every item is sold in that shop and
+**Check before the PR:** run `node tools/voiced-ids.js` (every order gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); the numbers per level and per item count match the inputs, the voices follow the slot list, every item is sold in that shop and
 matches its text, the JSON is valid. Then a separate review pass for natural, correct language, and to replace weak or
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 
