@@ -308,6 +308,78 @@ X10: Bursts in with wild energy and a head full of ideas. Physically clumsy, odd
 Give me, for each voice, a numbered list of its 8 sentences in the word order above, then the 8 control sentences.
 ```
 
+**Run 1 (18 Dec; reads like Claude):** the best run so far, nearly everything usable. Strongest: X3, X4 (literal
+instead of routines worked), X2 (kind through actions, but some fragments), X1, X7, X8 (kept to one hard word).
+Weaker: X5 at the office again, X10 met a town person in every line and used "!" in 7 of 8 (and the goat again), X9 an
+outburst in 6 of 8, X6 brought extras by the count.
+
+**Run 2 (18 Dec; reads like Gemini Neon):** fuller, more grammatical sentences, fewer "!", but flatter, many semicolons,
+and some unclear ("A cat cannot rain from the sky"). Same jokes as run 1 across models: X10's goat and baker, X2's
+"Take my coat", X5's "blue key", X4's numbers. Good: "Please wait; my soup is still thinking." (X3), "Are you cold? I
+once lived in an ice hotel." (X6).
+
+**Learnings (her calls included):**
+- The rules stopped the repeated objects; now each voice's main trait becomes a formula in every line (X4 a number,
+  X10 a town person, X9 an outburst). Rule: the trait in about half the sentences.
+- Exclamation marks can be edited out afterwards, and we keep only the good ones: if a voice gives good content two
+  times out of three, the third is dropped. We curate; nothing is kept just because it was written.
+- X10: "friendly with everyone in town" out; he sounds as if he'd use "!!" but doesn't.
+- Also: every sentence has a verb, no semicolons, no office, a short list of over-used jokes to skip.
+
+**Prompt v2 (18 Dec):**
+
+```text
+I want good example sentences for a vocabulary game, each written in a character's voice.
+
+Words: cat, Monday, key, kitchen, to wait, to forget, cold, happy. (Use the word in any natural form, e.g. "waits",
+"forgot", "colder".)
+
+For each voice (X1–X10), write one sentence per word: 8 sentences per voice. Also write one plain control sentence (C)
+per word, of the kind found in a normal language course. That makes 88 sentences.
+
+Rules for every sentence:
+- At most 12 words, and it has a verb.
+- Easy English (A1–A2 level). X8 may use one word above A2 per sentence, no more.
+- Use the tense that sounds natural; mostly present.
+- The word is used in its normal, everyday meaning.
+- Gentle: no meanness, nothing sad or scary.
+- Show the voice through how the person talks and reacts. Don't make up a favourite object for them.
+- A voice's main trait shows in about half of its sentences. The others are ordinary sentences with just a small touch
+  of the voice.
+- Use each item in a description at most once per voice, and don't repeat a word from the description.
+- Vary how a voice's sentences start. No catchphrase or pet word more than once per voice, and no famous catchphrases.
+- At most two exclamation marks per voice. No semicolons.
+- No work or office settings (no printers, emails or meetings).
+- Skip the jokes that have been used too often: goats, soup, borrowed coats, a curtain rising.
+- Not every sentence needs to be a joke: a small surprise or a real reaction is enough.
+- Don't reuse a joke across voices.
+
+The voices:
+
+X1: Clever, and quietly amused by everyone, himself included. Turns small annoyances into one neat joke. Lazy about effort, generous with kindness, honest when it matters. Irritated by: people who are loud and wrong, having to hurry. Excited by: a smart reply, an easy life, a friend doing well. Vibe: dry, relaxed, a clever twist at the end. In one line: a lazy genius with a kind streak. Type: ENTP, Red/Yellow.
+
+X2: Says as little as possible and means all of it. Shows he cares by quietly doing things for people, then leaving before anyone can thank him. Dislikes fuss in every form. Irritated by: being thanked, long explanations, fuss. Excited by: peace, a job done properly. Vibe: very short sentences, flat, practical. In one line: a man of few words and quiet kindness. Type: ISTP, Red.
+
+X3: Deadpan; acts bored by everything and secretly cares a lot. Says odd things in a flat voice just to see how people react. Fond of very few beings, and denies it. Irritated by: forced cheer, early mornings, crowds. Excited by: the strange, saying no. Vibe: monotone, minimal, quietly absurd. In one line: a gloomy-looking young person with a hidden soft spot. Type: INTP, Blue/Red.
+
+X4: Brilliant and completely literal. Takes every phrase at face value, corrects small mistakes and now and then gives an exact number nobody asked for. Honest without meaning to be rude; puzzled by jokes. Irritated by: vague words, exaggeration, things done in the wrong order. Excited by: precise facts, being correct, a clear system. Vibe: precise, formal, a little too long. In one line: a literal mind who kindly corrects the world. Type: INTJ, Blue.
+
+X5: Calm, dry and sharp-eyed. Comments on everyday things with quiet disdain, never raises his voice, and is almost always right. Secretly loyal to the few people he respects. Irritated by: incompetence, small talk, slowness. Excited by: things working perfectly, being right, silence. Vibe: flat, cutting, very few words. In one line: a calm cynic who notices every flaw. Type: INTJ, Blue.
+
+X6: Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
+
+X7: Very sure of his own greatness. Talks big about everything, takes credit for ideas that aren't his, and is certain today is the day he becomes famous. Never finishes anything, and doesn't notice. Irritated by: details, being ignored, other people's success. Excited by: his own ideas, being noticed. Vibe: grand, pompous, short pronouncements. In one line: a self-declared genius with more talk than results. Type: ENTJ, Red/Yellow.
+
+X8: A former star who still lives as if everyone is watching. Speaks grandly and turns tiny things into great moments. Out of touch with ordinary life, but warm in her own odd way. Irritated by: the ordinary, being overlooked. Excited by: being noticed, a touch of glamour, drama. Vibe: grand and theatrical, but at most one fancy word per sentence; the rest is simple. In one line: a faded star who makes the everyday grand. Type: ENFJ, Yellow/Red.
+
+X9: Anxious, sarcastic and very particular about how things should be done. Notices every small detail, reacts to everything a bit too strongly, and has opinions on how others do things. Warm and loyal once he feels safe. Irritated by: anything done without care, surprises, being rushed. Excited by: things done just right, a little calm, being understood. Vibe: dramatic and expressive, in his words rather than by shouting. In one line: a nervous perfectionist with a big soft heart. Type: INFJ, Blue/Yellow.
+
+X10: Bursts in with wild energy and a head full of ideas. Physically clumsy, oddly lucky, always in the middle of some adventure. Says the strangest things as if they were perfectly normal. Sounds as if he is shouting, but the excitement is in his words, not in exclamation marks. Irritated by: waiting, sitting still, being told no. Excited by: surprises, odd discoveries, trying things right now. Vibe: sudden, excited, strange details. In one line: a lucky whirlwind for whom every day is an adventure. Type: ESFP, Yellow.
+
+
+Give me, for each voice, a numbered list of its 8 sentences in the word order above, then the 8 control sentences.
+```
+
 ---
 
 ### 1
