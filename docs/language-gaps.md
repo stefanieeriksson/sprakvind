@@ -40,14 +40,14 @@ remove it.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
 - Verbs (Test mode, 17 Dec 2026): es, de, sv and ja have a `verbs.json` (sv and ja pick only who and one more word); none yet for fr and en.
 - Signs (Test mode, 15 Dec 2026): es, de, sv and ja have a `signs.json`; none yet for fr, ja and en (docs/signs.md says how to add one).
-- DNA packs: all six languages since 17 Dec 2026 (docs/dna.md). Their words have no `more` field, questions (`q`) or Trains
+- DNA packs: all six languages since 17 Dec 2026 (docs/dna.md). Their words have no extended field (`extended`), questions (`q`) or Trains
   sentences of their own outside sv and es yet.
 - Delivery (Test mode, 13 Dec 2026): no `"delivery"` block yet for Japanese (es, de, fr, sv and en are complete).
 - Prepositions pack (`prep`, P14, 13 Dec 2026): Japanese has no prepositions, so `languages/ja/packs/prep.json` is a
   "Place words" (`ばしょの ことば`) pack (spatial nouns like `うえ`, `した`, `まえ`, `うしろ`, `となり`, `なか`, `そと`,
   `あいだ` plus relational expressions like `ために`, `について`, `によると`); core particles (`に`, `で`, `へ`, `から`,
   `まで`, `と`) were already in `opron`.
-- The `more` field (definition,
+- The extended field, `extended` (definition,
   synonyms, opposites, gap sentence, clue) is Swedish only, in `feel`, `adj`, `verb2` and `adv2`.
 - Slots (docs/slots.md, 18 Dec 2026): no `slots.json` and no `xs` in Japanese yet; new packs (from `society`,
   P09) are made without slots.

@@ -117,7 +117,7 @@ Claude draws it after her OK, then sets `ic` in every language's pack file and a
 | `t` | no | This word's type when it differs from the pack's `t`. |
 | `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
 | `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words" and docs/dna.md. The game uses `grp` when the pack has `parts`; `ch` isn't used yet. |
-| `more` | no | Definition, synonyms, opposites and more, all in the language itself. See "The `more` field". The Casino uses it in Test mode (js/games/casino-sense.js). |
+| `extended` | no | The extended field: definition, synonyms, opposites and more, all in the language itself. See "The extended field" (called `more` until 18 Dec 2026). The Casino uses it in Test mode (js/games/casino-sense.js). |
 | `sell`, `col`, `plOnly`, `r` | no | Used by the Market and by pronouns. Leave them out in new packs unless you copy a pattern from an existing pack on purpose. |
 
 Copy the conventions of the existing packs in the same language: articles, capitals, kana, accents and the style of
@@ -131,7 +131,7 @@ hear (`gör`, not `göra`).
 They stay **last** in the `"packs"` list of `language.json`: the game looks words up by spelling and takes the first
 one, which must be the older card. A word that has a card elsewhere keeps that card's `en`, letter for letter.
 
-### The `more` field
+### The extended field (`extended`)
 
 In Swedish on every word in `feel`, `adj`, `verb2` and `adv2` (Dec 2026). Everything is in the language being learned.
 

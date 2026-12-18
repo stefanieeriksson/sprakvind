@@ -1,5 +1,5 @@
 // games/casino-sense.js: The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition, clue, mix.
-// They come from a word's `more` field (docs/adding-word-packs.md, "The more field"), everything in the language
+// They come from a word's extended field (`extended` in the files, `more` on a card; docs/adding-word-packs.md, "The extended field"), everything in the language
 // itself. The choice is one row on the Casino's start screen (S.hide.bet.kind); a round keeps it in s.wk. The bets, the hot
 // table and the chips are the Casino's own (games/casino.js); words are never recorded, and nothing goes on the replay list.
 
