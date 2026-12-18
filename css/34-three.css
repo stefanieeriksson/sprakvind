@@ -688,6 +688,18 @@
 .thxnews b {
   color: #fff;
 }
+/* a pack or group that reached a new level: its name and the Library's status pill (.pill .solid … in 05-game-common.css) */
+.thxnews li.up {
+  padding: 8px 6px;
+  border: 0;
+  background: none;
+}
+.thxnews li.up::before {
+  content: none;
+}
+.thxnews li.up .pill {
+  font-size: 14px;
+}
 #stage .thx h4 {
   margin: 24px 0 0;
   padding-top: 18px;

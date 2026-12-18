@@ -1112,6 +1112,7 @@ async function thOver(s, won) {
     fill: stuck && s.goal ? s.match / s.goal : was ? s.pts / Math.max(was, s.pts) : 1,
     rec: rec && !!was,
     news: s.best >= 2 ? [`Longest chain: <b>${s.best}</b>`] : [],
+    ups: [],
     wordsH: 'The words you matched',
     words: [...s.seen.values()],
     btns: '<button class="pri" id="same">Play again</button><button id="endx">Exit</button>'
@@ -1137,7 +1138,7 @@ const thxFlask = (fill, over) => {
       ''
     )}</g></g></g><path d="${glass}" fill="none" stroke="#d8ecff" stroke-width="3.2" stroke-linejoin="round"/><path d="M45 8h30" stroke="#d8ecff" stroke-width="5" stroke-linecap="round"/><path d="M27 92a36 36 0 0 1 14-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>${over ? '<g class="thxspill" fill="#7fe6fb"><path d="M44 10q-3 6 0 9q3-3 0-9z"/><path d="M76 10q-3 6 0 9q3-3 0-9z" style="animation-delay:.35s"/></g>' : ''}</svg>`;
 };
-// o: {head, big, label, sub, best, fill, rec, news: [text], wordsH, words: [w], btns: the buttons}
+// o: {head, big, label, sub, best, fill, rec, news: [text], ups: [a pack or group with its new level], wordsH, words: [w], btns}
 function thxView(o) {
   const [id] = thTheme(),
     room = thRoom();
@@ -1145,7 +1146,9 @@ function thxView(o) {
   $('#stage').innerHTML =
     (HP_ROOMS[room] ? `<div class="vbscene" data-of="${room}">${HP_ROOMS[room]()}</div>` : '') +
     `<div class="thx${o.rec ? ' rec' : ''}"><div class="thxtop">${thxFlask(o.fill, o.rec)}<div class="thxsays"><h3>${o.head}</h3><p class="thxbig"><b>${o.big}</b><span>${o.label}</span></p>${o.sub ? `<p class="thxsub">${o.sub}</p>` : ''}${o.best ? `<p class="thxbest">${o.best}</p>` : ''}</div></div>` +
-    (o.news.length ? `<ul class="thxnews">${o.news.map(n => `<li>${n}</li>`).join('')}</ul>` : '') +
+    (o.news.length || o.ups.length
+      ? `<ul class="thxnews">${o.news.map(n => `<li>${n}</li>`).join('')}${o.ups.map(n => `<li class="up">${n}</li>`).join('')}</ul>`
+      : '') +
     (o.words.length
       ? `<h4>${o.wordsH}</h4><div class="thlist">${o.words.map(w => `<button type="button" data-say="${esc(thBare(w))}"><b lang="${sgBase()}">${esc(w.w)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>`
       : '') +
@@ -1155,10 +1158,27 @@ function thxView(o) {
 // the levels of the packs and groups in a game, to tell the ones that moved up at the end
 const TH_LV = ['need', 'shaky', 'getting', 'solid'];
 const thLevels = gs => Object.fromEntries(gs.map(g => [g.k, TH_LV.indexOf(status(g.k))]));
-const thUp = (gs, was) =>
-  gs
-    .filter(g => was && was[g.k] >= 0 && TH_LV.indexOf(status(g.k)) > was[g.k])
-    .map(g => `<b>${esc(g.n)}</b> is now ${STN[status(g.k)]}`);
+// Told only the first time a pack or group reaches a level (so not again when it slips back and climbs up again): the highest
+// level each one has had is kept on the device (lvmax), and a pack that was ever Solid (progression's sol) counts as Solid.
+// Each comes as its name and the Library's own status pill (her wish, 18 Dec 2026).
+function thUp(gs, was) {
+  if (!was) return [];
+  const max = Object.assign({}, thStore().lvmax),
+    sol = typeof pg === 'function' ? pg().sol || {} : {},
+    up = [];
+  gs.forEach(g => {
+    const key = sgBase() + ':' + g.k,
+      now = TH_LV.indexOf(status(g.k)),
+      top = Math.max(max[key] ?? -1, was[g.k] ?? -1, sol[g.k] ? TH_LV.length - 1 : -1);
+    if (was[g.k] >= 0 && now > top) up.push(g);
+    max[key] = Math.max(top, now);
+  });
+  thPut({ lvmax: max });
+  return up.map(g => {
+    const st = status(g.k);
+    return `<b>${esc(g.n)}</b> <span class="pill ${st}">${STN[st]}</span>`;
+  });
+}
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('thr', {

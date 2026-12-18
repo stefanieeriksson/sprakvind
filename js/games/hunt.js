@@ -675,9 +675,8 @@ async function huOver(s) {
           : '',
     fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.first / s.total : 0,
     rec: rec && !!was,
-    news: (s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : []).concat(
-      thUp(s.gr.now.concat(s.gr.wait), s.lv)
-    ),
+    news: s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : [],
+    ups: thUp(s.gr.now.concat(s.gr.wait), s.lv),
     wordsH: 'Missed words',
     words: [...s.missed.values()],
     btns: `<button class="pri" id="same">Replay same words</button><button id="hunew">New words</button><button id="endx">Exit</button>`

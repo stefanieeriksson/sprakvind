@@ -108,6 +108,6 @@ is in two DNA groups (ihr, si, から) is in the file once. In the English pack 
 `thxView` in js/games/three.js, styles in css/34-three.css (`.thx`). A card in the theme's look over its faint room, for all four:
 a flask that fills once to how well it went (correct the first time; Survival: right of all answers; Match 3: the goal, or your best) and
 runs over on a new best; the headline; one big number (Tempo the time, Casual correct the first time, Survival and Match 3 the points);
-the lines worth telling, only when true (the longest run correct the first time from 3, a pack or group that moved up a level during the
-game, Match 3's longest chain); then the missed words (Match 3: the matched ones), tap to hear. A new word pack shows above it, as in
+the lines worth telling, only when true (the longest run correct the first time from 3, a pack or group that reached a level for the first
+time, as its name and the Library's status pill, Match 3's longest chain); then the missed words (Match 3: the matched ones), tap to hear. A new word pack shows above it, as in
 every game. Buttons: Replay same words, New words, Exit; Match 3: Play again, Exit. (A "Try Tempo" button went again the same night: no icon.)
