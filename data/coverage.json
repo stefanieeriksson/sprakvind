@@ -418,11 +418,14 @@
   "recipes": [
     {
       "n": "New pack",
-      "what": "A backlog pack (docs/pack-backlog.md) in all six languages, each its own PR; every language but ja also gets voiced sentences, short voiced lines and (when Extended isn't 0) the extended field in the same PR.",
-      "prompt": "Slots: .45/.40/.15\nLocal: 4\nShort: 30\nExtended: 0\n\nDo the \"New pack\" task in docs/gemini-tasks.md. Code: P01. Use the settings above.",
+      "what": "A backlog pack (docs/pack-backlog.md) in the Languages (default all but ja), each its own PR; every language but ja also gets voiced sentences, short voiced lines and (when Extended isn't 0) the extended field in the same PR.",
+      "prompt": "Languages: en, es, de, fr, sv\nSlots: .45/.40/.15\nLocal: 4\nShort: 30\nExtended: 0\n\nDo the \"New pack\" task in docs/gemini-tasks.md. Code: P01. Use the settings above.",
       "kind": "word",
       "links": [
-        ["Pack backlog", "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/pack-backlog.md"],
+        [
+          "Pack backlog",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/pack-backlog.md"
+        ],
         [
           "Recipe",
           "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-new-pack"
@@ -431,8 +434,8 @@
     },
     {
       "n": "Pack backfill",
-      "what": "Brings an existing pack up to what a new pack gets, in every language: questions, Verbs data, slots, voiced sentences, short lines, the extended field. Only what is missing; 0 skips a step.",
-      "prompt": "Pack: feel\nQuestions: yes\nVerbs data: yes\nSlots: .45/.40/.15\nLocal: 4\nPer word: 3\nShort: 30\nExtended: 0\n\nDo the \"Pack backfill\" task in docs/gemini-tasks.md. Use the settings above.",
+      "what": "Brings an existing pack up to what a new pack gets, in the Languages (default all but ja): questions, Verbs data, slots, voiced sentences, short lines, the extended field. Only what is missing; 0 skips a step.",
+      "prompt": "Pack: feel\nLanguages: en, es, de, fr, sv\nQuestions: yes\nVerbs data: yes\nSlots: .45/.40/.15\nLocal: 4\nPer word: 3\nShort: 30\nExtended: 0\n\nDo the \"Pack backfill\" task in docs/gemini-tasks.md. Use the settings above.",
       "kind": "word",
       "links": [
         [
@@ -591,7 +594,10 @@
       "prompt": "Do these one at a time, each its own PR.\n\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: en.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: sv.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: es.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: de.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: fr.",
       "kind": "activity",
       "links": [
-        ["Recipe", "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/first-round-recipe.md"]
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/first-round-recipe.md"
+        ]
       ]
     },
     {
