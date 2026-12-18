@@ -290,8 +290,8 @@ tag, `vb.en2` gives the other English: *listo* `"t": ["trait", "state"], "en2": 
 **Files:** `verb.json`, `verb2.json`, `verb3.json` in `languages/<code>/packs/`.
 
 **Do:** `vb.t: ["act"]` on every verb that can follow *can* for every person and still make an everyday sentence on its own
-(*puedo nadar, ich kann schwimmen, jag kan simma, I can swim, およげます* is not this pattern in Japanese: for `ja`, tag the
-verbs that work in ～ことができます, *およぐことができます*). Leave out verbs that need something more to make sense (*to put*,
+(*puedo nadar, ich kann schwimmen, jag kan simma, I can swim*). Japanese has no separate *can* verb in this pattern: for
+`ja`, tag the verbs that work in ～ことができます (*およぐことができます*). Leave out verbs that need something more to make sense (*to put*,
 *to give*) and reflexive verbs.
 
 ### Recipe: Verbs data: verb tables
