@@ -54,6 +54,7 @@ addEventListener('error', e => {
     'games/pet.js',
     'games/witness.js',
     'games/trains-tricky.js',
+    'games/trains-voices.js',
     'games/sentences.js',
     'games/letterdrop.js',
     'games/signs-art.js',

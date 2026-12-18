@@ -128,6 +128,8 @@ js/
                         word's "q" question, its sentence the answer).
     trains-tricky.js    Trains' How tricky? (Easy/Medium/Hard/Expert): extra word carriages (stray words TR_STRAY, wrong
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
+    trains-voices.js    Trains' Voices mode (Test mode): the voiced sentences of the played packs (languages/<code>/voiced/<pack>.json),
+                        every length, who said it on the result card and end screen (docs/voices.md).
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").

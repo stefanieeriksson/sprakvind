@@ -18,7 +18,8 @@
 // (Dec 2026: a Snake look was tried next to this one and dropped.)
 // Mode (Dec 2026, in the start bar): Translate (as above) or Question: a question in the language (its "q" in the pack,
 // [question, meaning]) and you answer it with the words given; the word's example sentence is the answer (every pack in
-// every language). How tricky? (Easy, Medium, Hard, Expert: extra word carriages) and
+// every language). Test mode adds Voices: the voiced sentences (games/trains-voices.js). How tricky? (Easy, Medium,
+// Hard, Expert: extra word carriages) and
 // how the levels unlock are in games/trains-tricky.js.
 const SNTMODE = [
   ['tr', 'Translate'],
@@ -114,12 +115,14 @@ const sntCase = (t, up) =>
 // the Library's picked packs (shared by the Study Hall, the Casino and Run), if any; or the new packs ("Play it now")
 const sntPicked = () => playNew || tIds(((S.setup || {}).cards || {}).t).filter(tOk);
 // the sentences to build: one per word, no repeats; the ones not seen lately first, in a random order
-function sntPool(len, qm) {
-  const [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2),
-    pk = sntPicked(),
-    from = pk.length ? openIn(pk) : openC(),
+function sntPool(len, qm, vm) {
+  let [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2);
+  const pk = sntPicked(),
+    open = pk.length ? openIn(pk) : openC(),
+    from = vm ? tvoPool(open) : open, // Voices (Test mode): the voiced sentences, every length (games/trains-voices.js)
     seen = new Set(),
     out = [];
+  if (vm) [lo, hi] = [1, 99];
   for (const c of mix(from.slice())) {
     const t = (c.x || [])[0],
       n = sntToks(t).length;
@@ -155,7 +158,7 @@ function sntSetup(cfg) {
   const pk = sntPicked(),
     hasQ = sntHasQ(),
     open = trOpen(pk);
-  if (!hasQ) cfg.md = 'tr';
+  if ((cfg.md === 'q' && !hasQ) || (cfg.md === 'v' && !S.petTest)) cfg.md = 'tr';
   if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
@@ -173,7 +176,14 @@ function sntSetup(cfg) {
    ([v, l, d], i) =>
      `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : d}" title="${i > open ? 'Locked' : d}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`
  ).join('')}</div>${trNextHTML(pk)}
- ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.map(([v, l]) => `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`).join('')}</div><button class="pri go" id="sgo"></button></div>`,
+ ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.concat(
+   S.petTest ? [['v', 'Voices']] : []
+ )
+   .map(
+     ([v, l]) =>
+       `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`
+   )
+   .join('')}</div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Survival');
@@ -201,10 +211,22 @@ function sntGo(cfg, m) {
   const endless = cfg.n === -1,
     n = endless ? 20 : cfg.n;
   const qm = cfg.md === 'q' && sntHasQ(),
+    vm = tvoOn(cfg), // Voices (Test mode): fetch the voiced files first (games/trains-voices.js)
     pk = sntPicked();
+  if (vm) {
+    const open = pk.length ? openIn(pk) : openC();
+    if (tvoNeed(open)) return void tvoLoad(open).then(() => sntGo(cfg, m));
+  }
   if (trLv(cfg.d) > trOpen(pk)) cfg.d = TRLV[trOpen(pk)][0];
-  const pool = sntPool(cfg.t, qm);
-  if (!pool.length) return toast(qm ? 'No questions in these packs yet' : 'No sentences in your packs yet');
+  const pool = sntPool(cfg.t, qm, vm);
+  if (!pool.length)
+    return toast(
+      qm
+        ? 'No questions in these packs yet'
+        : vm
+          ? 'No voiced sentences in these packs yet'
+          : 'No sentences in your packs yet'
+    );
   const q = fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
   sntSeen(q);
   sb = {
@@ -220,6 +242,7 @@ function sntGo(cfg, m) {
     pick: pk.length > 0,
     pk,
     qm,
+    vm,
     endless
   };
   if (endless) Object.assign(sb, { lives: 3, tod: 0, todIn: sntTodIn() });
@@ -380,7 +403,7 @@ function sntCheck() {
   $('#sntres').innerHTML = res(
     ok ? 'good' : 'bad',
     ok ? 'Correct' : s.endless ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}` : 'Not quite',
-    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}`
+    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${tvoTag(cu.c)}`
   );
   $('#nx').onclick = () => {
     s.i++;
@@ -438,7 +461,7 @@ function sntEndHTML(s) {
         : '',
     lvl = `<div class="selv"><h5><span>How tricky?</span> ${lv[1]}</h5><p>${esc(trEndMsg(s, r))}</p>${S.tdo ? '' : trTickList(s.pk, r.up === null ? r.tick : 0)}</div>`,
     miss = s.miss.length
-      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`).join('')}</ul>`
+      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small>${tvoTag(c)}</li>`).join('')}</ul>`
       : '';
   return (
     up + // what opened goes first, as on every end screen
@@ -473,7 +496,10 @@ game('trn', {
   go: 'trnGo',
   sizes: [[4, 7, 12, 20, -1], 7],
   topic: t => (['s', 'm', 'l'].includes(t) ? t : 'm'),
-  extra: d => ({ md: d.md === 'q' ? 'q' : 'tr', d: TRLV.some(l => l[0] === d.d) ? d.d : 'e' }),
+  extra: d => ({
+    md: d.md === 'q' || d.md === 'v' ? d.md : 'tr',
+    d: TRLV.some(l => l[0] === d.d) ? d.d : 'e'
+  }),
   opts: [
     [
       'say',
@@ -514,7 +540,7 @@ game('trn', {
       ';translation=' +
       (trkHide('trn', 'tr') || 'on') +
       ';mode=' +
-      (a.md === 'q' || a.qm ? 'question' : 'translate') +
+      (a.md === 'q' || a.qm ? 'question' : a.md === 'v' || a.vm ? 'voices' : 'translate') +
       ';tricky=' +
       (a.d || (a.cfg && a.cfg.d) || 'e');
   }
