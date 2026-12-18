@@ -78,7 +78,8 @@ needed against repetition (her call).
      *jouer de*: *["de la guitare", "the guitar"]*; German *["Gitarre", "the guitar"]*; Swedish *["gitarr", "the guitar"]*).
    - `mass` only when the bare noun works after *I eat / drink / buy* ("a loaf of bread" is not mass).
    - For the game code later, not data: Spanish *a* before a person (*llamo **a** mi madre*, *veo **al** médico*), and
-     *the* with a vehicle after *take* (*tomo **el** autobús*, *take **the** bus*).
+     *the* with a vehicle after *take* (*tomo **el** autobús*, *take **the** bus*). In French, a `mass` word takes *du / de la / de l' / des*
+     (*je bois **du** café*), not a bare noun; and *je* becomes *j'* before a vowel (*j'achète*).
 2. **Adjective packs** (`adj`, `adj2`, `feel`): `vb.t` = `state` (how a person is now: *estar*), `trait` (how a person is:
    *ser*), both, or none (colours, shapes: they don't describe a person). `vb.en2` = the English when it changes with the tag
    (*listo*: trait "clever", state "ready" → `"en2": {"state": "ready"}`). `vb.fm` = the forms, Spanish and French
