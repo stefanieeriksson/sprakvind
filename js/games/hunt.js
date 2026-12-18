@@ -15,7 +15,7 @@
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
 //   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
 // - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
-// - After a game: the same words again (on other places), new words, or the next way to play (Casual → Tempo → Survival).
+// - After a game: the same words again (on other places), or new words.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 // the ways to play, in her order (17 Dec 2026): [id, name, what you do, in a few words]
@@ -655,8 +655,7 @@ async function huOver(s) {
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
     perfect = !s.surv && s.first === s.total,
-    firsts = `${s.first} of ${s.total} correct the first time`,
-    next = HU_NEXT[hm];
+    firsts = `${s.first} of ${s.total} correct the first time`;
   thxView({
     head: s.surv ? 'Out of lives' : perfect ? 'Every word, first time!' : 'The board is clear!',
     big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.first} of ${s.total}`,
@@ -681,7 +680,7 @@ async function huOver(s) {
     ),
     wordsH: 'Missed words',
     words: [...s.missed.values()],
-    btns: `<button class="pri" id="same">Replay same words</button><button id="hunew">New words</button>${next ? `<button id="hunext">Try ${huMode(next)[1]}</button>` : ''}<button id="endx">Exit</button>`
+    btns: `<button class="pri" id="same">Replay same words</button><button id="hunew">New words</button><button id="endx">Exit</button>`
   });
   bindEnd(s);
   const again = $('#same').onclick;
@@ -691,11 +690,4 @@ async function huOver(s) {
     s.same = null; // no chain of old games
     again();
   };
-  // another way to play with new words: Casual → Tempo → Survival → Casual (Match 3 is not in the round, her call)
-  if (next)
-    $('#hunext').onclick = () => {
-      if (S.setup && S.setup.thr) S.setup.thr.hm = next;
-      thrGo(Object.assign({}, s.cfg, { hm: next }));
-    };
 }
-const HU_NEXT = { casual: 'tempo', tempo: 'survival', survival: 'casual' };

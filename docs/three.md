@@ -110,5 +110,4 @@ a flask that fills once to how well it went (correct the first time; Survival: r
 runs over on a new best; the headline; one big number (Tempo the time, Casual correct the first time, Survival and Match 3 the points);
 the lines worth telling, only when true (the longest run correct the first time from 3, a pack or group that moved up a level during the
 game, Match 3's longest chain); then the missed words (Match 3: the matched ones), tap to hear. A new word pack shows above it, as in
-every game. Buttons: Replay same words, New words, Try <the next way> (Casual → Tempo → Survival → Casual; Match 3 is not in it),
-Exit; Match 3: Play again, Exit.
+every game. Buttons: Replay same words, New words, Exit; Match 3: Play again, Exit. (A "Try Tempo" button went again the same night: no icon.)

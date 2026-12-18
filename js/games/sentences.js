@@ -421,7 +421,7 @@ function sntEndHTML(s) {
     digits = t => [...String(t)].map(ch => `<i>${esc(ch)}</i>`).join(''),
     score = s.endless
       ? `<b class="sesn">${digits(s.right)}</b><span>trains right</span>`
-      : `<b class="sesn">${digits(s.right)}<em>/</em>${digits(s.n)}</b><span>right first time</span>`,
+      : `<b class="sesn">${digits(s.right)}<em>/</em>${digits(s.n)}</b><span>correct the first time</span>`,
     stats = [
       ['Chips', `+${earned}`, 'chips'],
       ['Right', `${p}%`, 'pct'],

@@ -1968,7 +1968,7 @@ window.SV_STRINGS = {
   '*: locked': '*: låst',
   Locked: 'Låst',
   'Next level: *': 'Nästa nivå: *',
-  'One perfect game (every train right first time) of each size at':
+  'One perfect game (every train correct the first time) of each size at':
     'Ett perfekt spel (varje tåg rätt på första försöket) av varje storlek på',
   'Open all difficulties is on (Settings): every level is open, and perfect games don’t count toward unlocking.':
     'Öppna alla svårighetsgrader är på (Inställningar): alla nivåer är öppna, och perfekta spel räknas inte mot nästa nivå.',
@@ -2387,9 +2387,6 @@ window.SV_STRINGS = {
   'is now Solid': 'är nu Säker',
   'Longest chain:': 'Längsta kedja:',
   'Missed words': 'Missade ord',
-  'Try Tempo': 'Prova Tempo',
-  'Try Survival': 'Prova Överlevnad',
-  'Try Casual': 'Prova Lugnt',
   'Round #: # word to go again': 'Omgång #: # ord till',
   'Round #: # words to go again': 'Omgång #: # ord till',
   means: 'betyder',
