@@ -68,6 +68,17 @@ needed against repetition (her call).
    { "w": "der Tee", "en": "tea", "g": "m", …, "vb": { "t": ["drink"], "mass": 1 } }
    ```
    Articles come from `g` by rule (*un/una*, *einen/eine/ein*, *en/ett*); English *a/an* by rule.
+   Added after the first English PR (18 Dec 2026, "Verbs data: nouns, part 2"):
+   - `vb.my: 1` on family words: the game says *my mum, mi madre, meine Mutter, min mamma, ma mère* (the possessive by rule
+     from `g`, and in German from the verb's case). Japanese family words (はは, あに) already mean "my": no `my` there.
+   - `vb.play`: `[phrase, English]` on a sport or game, the way it goes after *play*: *["al fútbol", "football"]*,
+     *["Fußball", "football"]*, *["au football", "football"]*, *["fotboll", "football"]*, *["サッカーを", "football"]*,
+     *["football", "fotboll"]* (en).
+   - `vb.inst`: `[phrase, English]` on a musical instrument: *["la guitarra", "the guitar"]* (Spanish says *tocar*, French
+     *jouer de*: *["de la guitare", "the guitar"]*; German *["Gitarre", "the guitar"]*; Swedish *["gitarr", "the guitar"]*).
+   - `mass` only when the bare noun works after *I eat / drink / buy* ("a loaf of bread" is not mass).
+   - For the game code later, not data: Spanish *a* before a person (*llamo **a** mi madre*, *veo **al** médico*), and
+     *the* with a vehicle after *take* (*tomo **el** autobús*, *take **the** bus*).
 2. **Adjective packs** (`adj`, `adj2`, `feel`): `vb.t` = `state` (how a person is now: *estar*), `trait` (how a person is:
    *ser*), both, or none (colours, shapes: they don't describe a person). `vb.en2` = the English when it changes with the tag
    (*listo*: trait "clever", state "ready" → `"en2": {"state": "ready"}`). `vb.fm` = the forms, Spanish and French
@@ -100,7 +111,8 @@ needed against repetition (her call).
 | `thing` | an object you can have, carry, buy, need | have, buy, need, take, find |
 | `wear` | clothes, shoes, jewellery | wear, buy |
 | `read` | something you read | read, write, buy |
-| `play` | a sport, game or instrument | play |
+| `play` | a sport or game (needs `vb.play`) | play |
+| `inst` | a musical instrument (needs `vb.inst`) | play (*tocar*, *jouer de*) |
 | `open` | something you open and close | open, close |
 | `animal` | an animal | have, see |
 | `person` | a person, a family member, a job | call, visit, help, see |

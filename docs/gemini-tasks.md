@@ -50,7 +50,8 @@ Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: fr
 Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: sv
 Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: ja
 ```
-(The same with "Verbs data: adjectives", "Verbs data: can-verbs" and "Verbs data: verb tables".)
+(The same with "Verbs data: adjectives", "Verbs data: can-verbs" and "Verbs data: verb tables". After "nouns", run
+"Verbs data: nouns, part 2" the same way, English first.)
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
@@ -274,6 +275,25 @@ drink / buy ___" (water, bread, tea, rice); for every `place`: `vb.go` and `vb.a
 really say it (*al médico / en el médico*, *zum Arzt / beim Arzt*, *till affären / i affären*, *à la plage / à la plage*,
 *to the shop / at the shop*). Japanese: also `vb.in` (で: where something is done): `"go": ["がっこうに", "to school"]`,
 `"at": ["がっこうに", "at school"]`, `"in": ["がっこうで", "at school"]`. A noun that fits no tag gets no `vb`.
+
+### Recipe: Verbs data: nouns, part 2
+
+**Why:** three things the first nouns pass didn't ask for (format in `docs/verbs.md`, "Growing the content").
+**Files:** the noun packs, as in "Verbs data: nouns" (run it after that one is merged for this language). Branch
+`lang/<code>-vdata-nouns2`.
+
+**Do:**
+- `vb.my: 1` on every family word (mum, dad, brother, sister, son, daughter, grandparents, aunt, uncle, cousin, husband,
+  wife…), and keep their `person` tag. Not in Japanese (its family words already mean "my").
+- Sports and games: add the `play` tag and `vb.play`, `[the phrase after "play", English]` (*["al fútbol", "football"]*,
+  *["Fußball", "football"]*, *["au football", "football"]*, *["fotboll", "football"]*, *["サッカーを", "football"]*;
+  `en`: *["football", "fotboll"]*). Look for them in `sport`, `toys` and the other packs (football, tennis, chess, cards,
+  hide-and-seek…). A ball, a bat or a board is a `thing`, not `play`: the game is played, not the ball.
+- Musical instruments: the `inst` tag and `vb.inst`, `[the phrase after "play", English]` (*["la guitarra", "the
+  guitar"]*, French *["de la guitare", "the guitar"]*, German *["Gitarre", "the guitar"]*, Swedish *["gitarr", "the
+  guitar"]*, Japanese *["ギターを", "the guitar"]*). Keep any `thing` tag.
+- Check every `mass` again: only when the bare noun works after *I eat / drink / buy* in this language. Remove it from
+  "a loaf of bread" and the like.
 
 ### Recipe: Verbs data: adjectives
 
