@@ -25,6 +25,18 @@ Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
 ```
 ```
+Pack: feel
+Questions: yes
+Verbs data: yes
+Slots: .45/.40/.15
+Local: 4
+Per word: 3
+Short: 30
+Extended: 0
+
+Do the "Pack backfill" task in docs/gemini-tasks.md. Use the settings above.
+```
+```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 ```
 ```
@@ -90,7 +102,7 @@ Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
 ```
 
-The extended field for a pack (`more` in the files: definitions, synonyms…; test in the Casino's other kinds; Swedish
+The extended field for a pack (`extended`: definitions, synonyms…; test in the Casino's other kinds; Swedish
 already has it in feel, adj, verb2 and adv2):
 
 ```
@@ -310,7 +322,7 @@ a starting list of English words). The same pack exists in every language with t
 
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
 (default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `Extended: <n>` (how many
-of the pack's words get the extended field, `more` in the files, "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
+of the pack's words get the extended field (`extended`), "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
 (short voiced lines, "Voiced short lines" recipe; default 30; not ja). Do **all six languages, one
 after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
@@ -354,8 +366,33 @@ pack itself is done and checked, on the same branch,
 1. the voiced sentences, by the "Voiced sentences" recipe, with Per word 4 for packs played a lot (verbs, the DNA
    packs, adjectives) and 3 for the rest, B1–B2 packs included (they are what the voiced sentences are for);
 2. the short voiced lines, by the "Voiced short lines" recipe, with Count = Short;
-3. when Extended isn't 0: the extended field (`more`) on Extended words, by the "Extended field" recipe.
+3. when Extended isn't 0: the extended field (`extended`) on Extended words, by the "Extended field" recipe.
 Each step runs its own checks. The PR description lists each step's counts too.
+
+## Recipe: Pack backfill
+
+**Why:** bring an existing pack up to what a new pack gets, in every language, with one prompt (her plan, 18 Dec 2026).
+The Coverage page (Test mode) shows what each pack is missing.
+
+**Input:** `Pack: <id>` and the same settings as "New pack", each with its default; `0` (or `no`) skips that step:
+- `Questions:` yes. A `q` for every word without one ("Trains questions").
+- `Verbs data:` yes. A `vb` for every word without one that fits a tag (the "Verbs data" recipes).
+- `Slots:` `.45/.40/.15`, `Local:` 4. Slots until the pack's `x` reach these shares, counting the slots already there
+  ("Slots: backfill"; not ja).
+- `Per word:` 3 (4 for verbs, the DNA packs and adjectives). Voiced sentences until every word has Per word
+  ("Voiced sentences"; not ja).
+- `Short:` 30. Short voiced lines until the pack has Short in all ("Voiced short lines"; not ja).
+- `Extended:` 0. The extended field on words without one until Extended words have it, `all` = every word
+  ("Extended field"; not ja).
+
+Do **every language that has the pack, one after the other: en, es, de, fr, sv, ja**, each on its own branch (made from
+`main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
+
+**Only fill what is missing:** never change, reorder or remove words, sentences, questions, slots or anything else
+already there (a slot backfill never changes `x`). A step with nothing missing is skipped; say so in the PR.
+
+**PR:** branch `lang/<code>-fill-<pack>-<yyyymmdd>`. In the description: per step what was added (counts), and the
+steps skipped and why.
 
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
 
@@ -607,7 +644,7 @@ was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept)
 
 ## Recipe: Extended field
 
-**Why:** a word's extended field (`more` in the files; definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
+**Why:** a word's extended field (`extended`; definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
 look-alikes; all in the language itself) feeds the Casino's other kinds of question (Test mode, games/casino-sense.js).
 Only Swedish has it so far; this fills other languages and packs so she can see whether the questions are interesting
 (her plan, 18 Dec 2026).
@@ -615,10 +652,10 @@ Only Swedish has it so far; this fills other languages and packs so she can see 
 **Input:** a language (not ja), one pack, and optionally `Words: <n>` (how many of the pack's words get one; default
 `all`). With fewer than all, take the words that give the best questions (clear meaning, good opposites or look-alikes).
 
-**Read first:** "The `more` field" in `docs/adding-word-packs.md` (every key, its rules) and the Swedish packs that
+**Read first:** "The extended field" in `docs/adding-word-packs.md` (every key, its rules) and the Swedish packs that
 have it (`languages/sv/packs/feel.json`, `adj.json`, `verb2.json`, `adv2.json`) as examples of the style.
 
-**Do:** add `more` to the chosen words of `languages/<code>/packs/<pack>.json`:
+**Do:** add `extended` to the chosen words of `languages/<code>/packs/<pack>.json`:
 - `df`, `gap` and `clue` on every chosen word; `syn`, `near`, `opp`, `look`, `close` only where there is something good
   (leave a key out rather than force it).
 - Everything in the language being learned, at the pack's level or easier; `gap`'s answers in the form the sentence
@@ -629,7 +666,7 @@ have it (`languages/sv/packs/feel.json`, `adj.json`, `verb2.json`, `adv2.json`) 
 **Check before the PR:** `node tools/check.js` (no errors). Then a separate review pass: read every `gap` and check
 that only one answer fits; replace anything doubtful.
 
-**PR:** branch `lang/<code>-more-<pack>-<yyyymmdd>`. In the description: how many words got `more`, and per key how
+**PR:** branch `lang/<code>-more-<pack>-<yyyymmdd>`. In the description: how many words got `extended`, and per key how
 many have it.
 
 ## Recipe: Voiced short lines

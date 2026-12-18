@@ -13,7 +13,7 @@ build, not on `main`. **Planned** = agreed or in a doc, not built.
 |---|---|---|---|---|
 | **Study Hall** | Word cards (word ↔ meaning), typed answers | pack words (`w`, `en`) | all six | Live |
 | **Casino** · Classic | Word cards, bets | pack words; replay list shows `x` | all six | Live |
-| Casino · other kinds (fill in, synonym, opposite, definition, clue, mix) | Questions in the language itself | a word's `more` field (games/casino-sense.js) | **sv only** (199 words) | Test |
+| Casino · other kinds (fill in, synonym, opposite, definition, clue, mix) | Questions in the language itself | a word's extended field, `extended` (games/casino-sense.js) | **sv only** (199 words) | Test |
 | Casino · First round | 7 questions that place a new player (Noob, Fishing, Following, At home) | `languages/<code>/first-round.json` (docs/first-round.md) | en, sv, es, de, fr | Test; 13 PRs of more questions open (#107–#119) |
 | **Arcade** (Run) | Word ↔ meaning answer tiles | pack words; replay list shows `x` | all six | Live |
 | **Trains** · Translate | Rebuild the example sentence | `x` (+ `xa`: other right orders) | all six | Live |
@@ -54,7 +54,7 @@ Per word (in `languages/<code>/packs/<id>.json`):
 - `xs`: a slot in `x` (global kind from `slots.json`, or local alternatives). Packs opinion, outdoors and society on
   `main` (about 54 words per language); feel in open PRs #270–#279. Not ja.
 - `vb`: Verbs data (noun tags, places' go / at / in, adjective state / trait, verbs' act). About 500 words per language.
-- `more`: fill in, synonym, opposite, definition, clue. Swedish only so far.
+- `extended` (the extended field; `more` until 18 Dec 2026): fill in, synonym, opposite, definition, clue. Swedish only so far.
 - `hk`: memory hooks. Not en. `e`: emoji, for things sold in the Market.
 - DNA packs (`dwho`, `dact`, `dptm`, `dplot`): small words in groups, all six.
 
