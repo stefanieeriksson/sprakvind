@@ -31,7 +31,8 @@ function voiceErr(v) {
   if (+m[2] > VOICES[m[1]]) return `${v} is newer than docs/voices.md (v${VOICES[m[1]]})`;
   return '';
 }
-// what a shop sells: its pack(s)' words with "sell", or its "shelf"
+// what a shop sells: its pack(s)' words with "sell", or its "shelf"; PL: their plurals, by word
+const PL = {};
 function sold(code, shopId) {
   const lang = rd(path.join(L, code, 'language.json')),
     sh = (lang.shops || []).find(s => s.id === shopId);
@@ -40,12 +41,18 @@ function sold(code, shopId) {
   const out = [];
   for (const g of sh.groups || (sh.group ? [sh.group] : [])) {
     const p = path.join(L, code, 'packs', g + '.json');
-    if (fs.existsSync(p)) for (const w of rd(p).words || []) if (w.sell) out.push(w.w);
+    if (fs.existsSync(p))
+      for (const w of rd(p).words || [])
+        if (w.sell) {
+          out.push(w.w);
+          if (w.pl) PL[w.w] = w.pl;
+        }
   }
   return out;
 }
 // does the text name this item? Its noun without the article ("sweet potato"); long nouns also by their stem
-// (plurals), at a word's start. The order's own items are taken out of the text first.
+// (plurals), at a word's start. The order's own items are taken out of the text first, and their plurals (`pl`,
+// e.g. "zapatos de tacón", where the stem of the singular doesn't reach).
 const noun = w => {
   const a = String(w).toLocaleLowerCase().split(/\s+/);
   return (a.length > 1 && a[0].length <= 3 ? a.slice(1) : a).join(' ');
@@ -59,7 +66,10 @@ const flat = s =>
   ' ';
 function names(text, w, mine) {
   let t = flat(text);
-  for (const m of mine) t = t.split(' ' + stem(noun(m))).join(' ');
+  for (const m of mine) {
+    if (PL[m]) t = t.split(' ' + noun(PL[m])).join(' ');
+    t = t.split(' ' + stem(noun(m))).join(' ');
+  }
   const n = noun(w);
   return n.length >= 6 ? t.includes(' ' + stem(n)) : t.includes(' ' + n + ' ');
 }
