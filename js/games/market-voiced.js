@@ -2,7 +2,8 @@
 //
 // Her trial (18 Dec 2026): languages/<code>/voiced/market-<shop>.json (recipe "Voiced orders", docs/gemini-tasks.md)
 // holds orders in the usual shape plus "v" (the voice and its version) and "id". With Test mode on, a goods shop's
-// voiced orders join its hand-written ones (shopOrders in market.js), so Chatty and Decoy customers often say one.
+// voiced orders join its hand-written ones (shopOrders in market.js), and 9 in 10 Chatty and Decoy customers say one
+// when one fits the shelf (mkOrder; her choice, 18 Dec 2026; Basic customers never do).
 // Voiced only (Off / On / All / Unapproved, setup cfg.vo; core/voiced.js): On, every customer says a voiced order, the
 // ones not yet said this session first (MKV_SEEN); All / Unapproved, one shift with every one (no fixed shelf, so each
 // customer's shelf has the order's items). The speech bubble says who is talking, with Approve / Drop (core/voiced.js);

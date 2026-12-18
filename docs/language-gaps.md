@@ -41,3 +41,5 @@ remove it.
   `まで`, `と`) were already in `opron`.
 - The `more` field (definition,
   synonyms, opposites, gap sentence, clue) is Swedish only, in `feel`, `adj`, `verb2` and `adv2`.
+- Slots (docs/slots.md, 18 Dec 2026): no `slots.json` and no `xs` in Japanese yet; new packs (from `society`,
+  P09) are made without slots.
