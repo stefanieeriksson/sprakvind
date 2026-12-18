@@ -77,10 +77,25 @@ Use one of these names; anything else shows a plain card icon:
 `pron` person · `opron` person with arrow · `verb` arrow · `cafe` cup · `num` # · `gente` people ·
 `adv` clock · `adj` sparkle · `col` palette · `fruta` apple · `casa` house · `ropa` shirt · `ani` paw ·
 `cosas` bag · `idea` light bulb · `work` briefcase · `link` chain · `feel` heart · `body` health ·
+`care` plaster · `housing` key ·
 `nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card.
 
 Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
-in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
+in js/core/sets.js. A new pack uses the backlog's stand-in icon and lists "a pack icon" under "Needs app work";
+Claude draws it after her OK, then sets `ic` in every language's pack file and adds it to the list above.
+
+**Drawing a pack icon** (her OK, 18 Dec 2026), so it matches the others:
+
+- One plain thing that says the theme at a glance (cup, key, plaster), not a scene. Line drawing only: the `<svg>`
+  around it sets `viewBox="0 0 24 24"`, no fill, `stroke="currentColor"`, `stroke-width="1.8"`, round caps and
+  joins. Write only the inner shapes (`<path>`, `<circle>`, `<rect>`, at most a `<g transform="rotate(…)">`); no
+  colours, no `stroke-width` of your own.
+- Keep it inside about 3.5–20.5 on both axes, and make it fill that box about as much as its neighbours do (a long
+  thin thing goes on the diagonal; the key is one).
+- 1–4 shapes. Details smaller than about 2 units (dots, tiny teeth) turn to mush at the real size (22 px): leave
+  them out. A dot that matters is a `<circle r=".6" fill="currentColor"/>`.
+- Check it next to its neighbours at the real size and at 4× (e.g. `rsvg-convert` on a small sheet) before
+  committing. Run Prettier on sets.js; the key is the icon's name, usually the pack id.
 
 ### Word fields
 
