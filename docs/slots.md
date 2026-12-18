@@ -44,19 +44,19 @@ A kind is a list **plus a promise about grammar**: any entry fits any sentence t
 is written to keep that promise. Each phrase is complete on its own (its own preposition, article, word order), so
 nothing else in the sentence changes when it is swapped.
 
-| Kind | Examples | The sentence promises | Size |
+| Kind | Examples | The sentence promises | Size (her call: a lot) |
 |---|---|---|---|
-| `when` | every evening, on Mondays, twice a week | present tense, a habit; no other time word | 20–30 |
-| `when_past` | yesterday, last week, two days ago | past tense, a finished event (es `comí`, fr `j'ai mangé`, not the "used to" form) | 15–20 |
-| `when_next` | tomorrow, next week, after the summer | future (or present for the future, where that's natural) | 15–20 |
-| `with` | with my sister, alone, with the neighbours | an activity that can be shared (eat, walk, cook, watch TV) | 10–15 |
-| `athome` | in the kitchen, on the balcony, in bed | something you can do anywhere at home (read, phone, drink coffee) | 10–15 |
-| `to` | to the shop, to work, home | a verb of moving (go, walk, drive, take the bus) | 10–15 |
-| `how` | slowly, quietly, with a smile, without a word | an action that can be done in a certain way; manners that fit almost any action | 10–15 |
-| `very` | very, quite, a bit, really, not very | the phrase stands right before an adjective | 6–10 |
-| `because` | because it's raining, because I'm tired, because it's Friday | a choice or action a reason fits; present tense; reasons general enough to fit many | 10–15 |
-| `someone` | my sister, the neighbour, the man next door | a single other person doing it (3rd person); nothing else that changes with them | 10–15 |
-| `adj` | new, old, strange, expensive, perfect | the adjective comes after "is"; adjectives that fit almost any thing | 10–15 |
+| `when` | every evening, on Mondays, twice a week | present tense, a habit; no other time word | 40–50 |
+| `when_past` | yesterday, last week, two days ago | past tense, a finished event (es `comí`, fr `j'ai mangé`, not the "used to" form) | 25–30 |
+| `when_next` | tomorrow, next week, after the summer | future (or present for the future, where that's natural) | 25–30 |
+| `with` | with my sister, alone, with the neighbours | an activity that can be shared (eat, walk, cook, watch TV) | 20–25 |
+| `athome` | in the kitchen, on the balcony, in bed | something you can do anywhere at home (read, phone, drink coffee) | 20–25 |
+| `to` | to the shop, to work, home | a verb of moving (go, walk, drive, take the bus) | 20–25 |
+| `how` | slowly, quietly, with a smile, without a word | an action that can be done in a certain way; manners that fit almost any action | 15–20 |
+| `very` | very, quite, a bit, really, not very | the phrase stands right before an adjective | 10–12 |
+| `because` | because it's raining, because I'm tired, because it's Friday | a choice or action a reason fits; present tense; reasons general enough to fit many | 20–25 |
+| `someone` | my sister, the neighbour, the man next door | a single other person doing it (3rd person); nothing else that changes with them | 20–25 |
+| `adj` | new, old, strange, expensive, perfect | the adjective comes after "is"; adjectives that fit almost any thing | 15–20 |
 
 **Typed kinds, where a language needs them.** Each language's sentence is written separately, so it only uses the
 kinds its own grammar needs:
