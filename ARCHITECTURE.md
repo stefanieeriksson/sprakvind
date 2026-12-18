@@ -181,6 +181,7 @@ css/                    26 files, loaded in this order (the order matters: later
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
+docs/content-map.md      Where every game's sentences, orders and questions come from, live / Test / preview, per language.
 docs/slots.md            Slots: example sentences with a swappable phrase (shared lists per language, xs in a word), her design.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
