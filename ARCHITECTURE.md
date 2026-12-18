@@ -104,6 +104,8 @@ js/
                         languages/<code>/three.json, fetched when its screen opens; the symbols come from signs-art.js.
     verbs.js            Verbs ("vrb", Test mode, docs/verbs.md): one verb, a sentence for every person, put together from three
                         columns. Content in languages/<code>/verbs.json (es, de, sv, ja), fetched when its screen opens.
+    verbs-mix.js        Verbs' fifth card, Mix: random verbs from the Library (verbs.json, list `more`), a random person and a third
+                        word built from the packs' Verbs data (`vb`); the article / particle rules per language.
     verbs-art.js        The themes of Verbs (VB_THEMES): drawn start pages and rooms for a round. Their boxes: css/38-verbs-themes.css.
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
     hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: Lab v4; the others in Test mode).

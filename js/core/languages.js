@@ -108,6 +108,7 @@ function buildLang(p) {
       if (Array.isArray(w.alt)) c.alt = w.alt;
       if (w.more && typeof w.more === 'object') c.more = w.more; // definition, synonyms… (games/casino-sense.js)
       if (Array.isArray(w.wo)) c.wo = w.wo; // hand-picked wrong options (HP; the gull uses them)
+      if (w.vb && typeof w.vb === 'object') c.vb = w.vb; // data for Verbs' Mix (games/verbs-mix.js, docs/verbs.md)
       if (c.t === 'n') {
         c.g = w.g || '';
         if (w.plOnly) c.plOnly = 1;

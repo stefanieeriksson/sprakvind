@@ -131,6 +131,22 @@ beim Arzt*). Swedish: the verb is given; the last word teaches *en/ett* and adje
 last; the third word is a noun plus the verb's particle; places have `go` (に), `at` (に) and `in` (で). French (not in the
 game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 
+## Mix, the fifth card (her design, 18 Dec 2026)
+
+On the start page in the Original theme, beside the four verbs (which stay as they are). A set of **4, 7 or 12 verbs** (4 at
+first), at random from the Verbs packs you have open in the Library (all of `more` when fewer than three are). Each verb is
+played on **the same board as a verb's round**: every person in order, every sentence about that verb, each with its own third
+word built from the word packs' `vb` data (mostly from open packs, now and then a locked one). When a verb is done, the
+progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb comes. **More options** under "How many
+verbs?": Who is in: All (default), Singular, Plural, Up to we; always in their order. The end lists every verb with its
+sentences. Code: `js/games/verbs-mix.js` (also the rules for the article, "my", the personal *a*, German case and weak nouns,
+Japanese particles).
+*Be* with an adjective (*estoy cansada*, *jag är trött*) takes the person's form from the adjective's `fm` (I, you, we: either
+gender at random, as in a verb's round). A verb with no third word at all is never picked: no empty boards (her rule).
+
+**The ending lit**, on every card: a verb's form is shown with its ending in a small pill in the colour of who (*com**o***), from `parts`;
+Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.
+
 ## Later, maybe
 
 Several verbs mixed, so that the third word decides between *ser* and *estar*; more verbs; chips.

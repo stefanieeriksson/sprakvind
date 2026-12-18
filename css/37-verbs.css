@@ -156,7 +156,8 @@
 }
 .vbcards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr); /* four verbs and Mix, side by side */
+  grid-auto-flow: column;
   gap: 14px;
 }
 #stage .vbcards button {
@@ -183,6 +184,55 @@
 }
 #stage .vbcards [data-v='4'] {
   --cf: #6a3d9a;
+}
+/* Mix, the fifth card: random verbs (games/verbs-mix.js) */
+#stage .vbcards [data-v='mix'] {
+  --cf: #1f6f8b;
+}
+/* Mix: how many questions, under the cards */
+.vbsize {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.vbsize[hidden] {
+  display: none;
+}
+#stage .vbsize h4 {
+  margin: 0;
+}
+.vbsz {
+  display: flex;
+  gap: 8px;
+}
+#stage .vbsz button {
+  min-width: 56px;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+#stage .vbsz button[aria-pressed='true'] {
+  background: #fff;
+  color: #17181d;
+}
+/* the verb's ending, lit: a small pill in the colour of who (it is who that decides it; her wish); Adjust display can turn it off */
+.vbp b em {
+  font-style: normal;
+}
+#stage[data-vbends='on'] .vbp.k1:not(.re) b em,
+#stage[data-vbends='on'] .vbp.k2:not(.re) b em {
+  margin-left: 0.06em;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.4em;
+  background: var(--vc0);
+  color: var(--vc0t, #fff);
 }
 #stage .vbcards button[aria-pressed='true'] {
   box-shadow:
@@ -753,4 +803,51 @@
   .vbsafe li.in {
     animation: none;
   }
+}
+
+/* Mix: the set's progress on top, light on the dark page */
+.stage[data-look='vrb'] .prog {
+  color: #dfe3f0;
+}
+.stage[data-look='vrb'] :is(.ptop .pt, .ptop .pc) {
+  color: #aab0c4;
+}
+.stage[data-look='vrb'] :is(.ptop .pq b, .ptop .pc b) {
+  color: #fff;
+}
+.stage[data-look='vrb'] .pbar {
+  background: rgb(255 255 255 / 0.14);
+}
+.stage[data-look='vrb'] .pbar i {
+  background: var(--vc2);
+}
+
+/* Mix: More options under How many verbs (who is in) */
+.vbsize {
+  flex-wrap: wrap;
+}
+.vbmore {
+  flex-basis: 100%;
+}
+.vbmore summary {
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+.vbmore > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+#stage .vbmore h4 {
+  margin: 0;
+}
+/* the end of a Mix: each verb's name over its sentences */
+#stage .vbmixv {
+  margin: 18px 0 6px;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
 }
