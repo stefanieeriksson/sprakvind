@@ -254,7 +254,7 @@ const HP_WORLDS = {
     ]
   },
   lab2: {
-    line: 'Do not touch anything that hums.',
+    line: '', // no line (her choice, 18 Dec 2026)
     world: () => vaSvg(1200, 620, hpCellar(), 'vbart'),
     spots: () => [
       [50, 270, 200, 336],
@@ -264,7 +264,7 @@ const HP_WORLDS = {
     ]
   },
   lab4: {
-    line: 'Do not touch anything that hums.',
+    line: '',
     world: () => vaSvg(1200, 620, hpCellar(false), 'vbart'),
     spots: () => HP_WORLDS.lab2.spots()
   },
@@ -279,11 +279,25 @@ const HP_WORLDS = {
     ]
   }
 };
+// v3's picture in v4's colours: its wall, lines and bench take the cellar's darker ones
+const HP_V4INK = {
+  '#4a559c': '#39406a',
+  '#2a3270': '#1c2040',
+  '#171c4a': '#090a18',
+  '#141a44': '#0c0e1e',
+  '#34408c': '#4d5678',
+  '#1d2560': '#1c2034',
+  '#10153c': '#12141f',
+  '#8c9cf0': '#8f9cc4',
+  '#3a4690': '#4d5678'
+};
+const hpInV4 = s => Object.entries(HP_V4INK).reduce((t, [a, b]) => t.split(a).join(b), s);
 // the picture behind a game, 1400 x 820, kept faint by css/34-three.css
 const HP_ROOMS = {
   haunted: () => VB_THEMES.haunted.room(),
   alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),
-  lab: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpNight()}</g>`, 'vbart')
+  lab3: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpInV4(hpNight())}</g>`, 'vbart'),
+  lab4: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpCellar(false)}</g>`, 'vbart')
 };
 
 // Word Hunt's icon in the header (her pick, 18 Dec 2026): Lab v2's round flask with blue liquid, on the lab's stone wall

@@ -165,9 +165,22 @@ const thMades = () =>
   TH_MADE.map(
     ([v, n]) => `<button type="button" data-thmade="${v}" aria-pressed="${thMade() === v}">${n}</button>`
   ).join('');
+// under a game the Lab is two: v3's picture or v4's, both in v4's colours (her choice, 18 Dec 2026)
+const TH_LABS = [
+  ['lab3', 'Lab v3'],
+  ['lab4', 'Lab v4']
+];
+const thRoom = () => {
+  const [id] = thTheme();
+  return id !== 'lab' ? id : /^lab[24]$/.test(thPage()) ? 'lab4' : 'lab3';
+};
 // under a game: the theme and the blocks
 const thLooks = () =>
-  `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`).join('')}</div><div role="group" aria-label="Blocks"><span>Blocks</span>${thMades()}</div></div>`;
+  `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.flatMap(
+    ([v, n]) => (v === 'lab' ? TH_LABS : [[v, n]])
+  )
+    .map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`)
+    .join('')}</div><div role="group" aria-label="Blocks"><span>Blocks</span>${thMades()}</div></div>`;
 
 // show everything the way it is picked now: the switches, the colours, and in a game the theme
 function thDress() {
@@ -185,21 +198,22 @@ function thDress() {
     .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
   const b = stageEl.querySelector('.thboard');
   if (!b) return;
-  const [id] = thTheme();
-  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab3' }[id] || id; // its letters and lines: css/38-verbs-themes.css
+  const [id] = thTheme(),
+    room = thRoom();
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab4' }[id] || id; // its letters and lines: css/38-verbs-themes.css
   b.dataset.col = thP('col');
   b.dataset.show = thP('show');
   b.dataset.skin = thMade() === 'plain' ? thP('skin') : thMade();
   stageEl
     .querySelectorAll('[data-thlook]')
-    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thlook === id));
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thlook === room));
   const was = stageEl.querySelector('.vbscene');
-  if ((was ? was.dataset.of : '') !== (HP_ROOMS[id] ? id : '')) {
+  if ((was ? was.dataset.of : '') !== (HP_ROOMS[room] ? room : '')) {
     if (was) was.remove();
-    if (HP_ROOMS[id])
+    if (HP_ROOMS[room])
       stageEl.insertAdjacentHTML(
         'afterbegin',
-        `<div class="vbscene" data-of="${id}">${HP_ROOMS[id]()}</div>`
+        `<div class="vbscene" data-of="${room}">${HP_ROOMS[room]()}</div>`
       );
   }
 }
@@ -219,7 +233,7 @@ function thPickLook(e) {
   else if (d.thmade) thMinePut({ made: d.thmade });
   else if (d.thpal)
     thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
-  else if (d.thlook !== thTheme()[0]) thPut({ page: d.thlook === 'lab' ? 'lab3' : d.thlook });
+  else if (d.thlook !== thRoom()) thPut({ page: d.thlook });
   thDress();
   if (tr3 && stageEl.querySelector('.thboard')) {
     thPaint(tr3);
@@ -575,7 +589,7 @@ SUI.thr = cfg => {
     switcher = `<div class="hppages" role="group" aria-label="The look of this page"><span>This page</span>${TH_PAGES.map(([v, n]) => `<button type="button" data-thpage="${v}" aria-pressed="${v === page}">${n}</button>`).join('')}</div>`,
     ways = 'role="group" aria-label="How do you want to play?" data-k="hm"',
     top = W
-      ? `<div class="vbworld">${W.world()}<div class="vbtitle"><h3 class="vbttl">${name}</h3><p>${W.line}</p></div><div class="vbspots" ${ways}>${HU_MODES.map(
+      ? `<div class="vbworld">${W.world()}<div class="vbtitle"><h3 class="vbttl">${name}</h3>${W.line ? `<p>${W.line}</p>` : ''}</div><div class="vbspots" ${ways}>${HU_MODES.map(
           ([v, n, , short], i) => {
             const [x, y, w, h] = W.spots()[i];
             return `<button type="button" data-v="${v}" aria-pressed="${cfg.hm === v}" style="left:${(x / 12).toFixed(2)}%;top:${(y / 6.2).toFixed(2)}%;width:${(w / 12).toFixed(2)}%;height:${(h / 6.2).toFixed(2)}%"><span class="vbtag"><b>${n}</b><span>${short}</span></span></button>`;
