@@ -40,7 +40,7 @@ Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
 ```
-Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1.
+Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1. Items: .6/.3/.1.
 ```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
@@ -440,7 +440,12 @@ the shop sells**: `Chatty: <n>` and `Decoy: <n>` (default 1 each; 0 = none of th
 `Decoy: 0.3` = a decoy order for about 3 in 10 items; `Chatty: 1.2` = one for every item, plus a second for about 2 in
 10. So a shop selling 18 items with `Chatty: 1. Decoy: 0.5` gets 18 chatty and 9 decoy orders. Spread them: an item
 gets a second order of a level only when every item has one, and pick first the items with the fewest existing orders.
-Write the model you are running as in the file.
+`Items: <a>/<b>/<c>`: the share of orders with 1, 2 and 3 items (default `.6/.3/.1`; combos only: `0/.7/.3`). The number
+of orders stays as Chatty and Decoy give it; Items only says how many of them are combos. Spread the items so each is in
+about as many orders as the others, counting combos. Write the model you are running as in the file.
+
+**If the file already exists** (a backfill, e.g. combos for a shop that has single-item orders): add to its `orders`,
+never change or remove what is there, and don't repeat its jokes.
 
 **Read first:** `docs/voices.md` (the voices, their versions, genders and descriptions; use the descriptions exactly,
 never name where a voice came from), the "Market orders" recipe above and `docs/shops-schema.md` ("Item shops"): every
@@ -452,10 +457,13 @@ down the list.
 
 **Each order:**
 - The order itself stays plain and clear: items from the shop only, said the plain way (number, colour and noun
-  together, so the game can vary them), 1 item per order, at most 2. Never let the voice change what is ordered.
+  together, so the game can vary them), as many items as Items asks for (at most 3). Never let the voice change what is
+  ordered.
+- Combos: things that go together naturally (a coffee and a bun; two dogs and a rabbit), with varied numbers; every
+  item in the text is in `items`, and nothing else is. A combo's decoy mentions a shelf item that is not in the order.
 - The voice is in the talk around it: how the customer chats (`chatty`) or what they don't want and why (`decoy`).
   Decoys follow the Market orders rules (mostly another shelf item, varied excuses, sometimes a different number).
-- At most about 20 words. Natural everyday language at A1–A2, exact grammar, the voice's gender where words change
+- At most about 20 words (25 for 3 items). Natural everyday language at A1–A2, exact grammar, the voice's gender where words change
   with it.
 - The rules of "Voiced sentences" about the voices hold: shown through how they talk and react, the trait in about
   half, no formulas, no favourite object, the over-used jokes skipped, gentle.
@@ -479,7 +487,7 @@ down the list.
 Each order is a normal order (`t`, `en`, `items`, optional `words`, `lv`) plus `v`, the voice id and its version. She
 marks rejects later with `"drop": "<why>"`.
 
-**Check before the PR:** the numbers per level match the inputs, the voices follow the slot list, every item is sold in that shop and
+**Check before the PR:** the numbers per level and per item count match the inputs, the voices follow the slot list, every item is sold in that shop and
 matches its text, the JSON is valid. Then a separate review pass for natural, correct language, and to replace weak or
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 

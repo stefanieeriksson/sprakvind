@@ -5,6 +5,13 @@ and Gemini builds the pack from it: **English first** (`languages/en`, the pack 
 Swedish), where Gemini also adds the **5 best extra words** it can think of; then the other languages follow the
 English pack, one language at a time, one PR per language, all six from one prompt.
 
+**To start one**, paste this into Antigravity with the code (a code that is done in some languages, like P15, does the
+missing ones and skips the rest):
+
+```
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
+```
+
 The words below are in English and are a starting list, not a word-for-word order: drop any that sound unnatural, are
 too rare, or are already in another pack of the language (the lists were checked against the Spanish packs on
 13 Dec 2026). Every word gets an example sentence (`x`) and a Trains question (`q`), so the packs work in Study Hall,
