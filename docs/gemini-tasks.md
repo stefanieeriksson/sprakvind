@@ -58,6 +58,22 @@ Do the "Slot lists" task in docs/gemini-tasks.md. Language: de.
 Do the "Slot lists" task in docs/gemini-tasks.md. Language: fr.
 ```
 
+Later, more phrases in the lists: write how many to **add** per kind at the top (leave a kind out to add none):
+
+```
+when: 20
+with: 10
+athome: 10
+
+Do these one at a time, each its own PR. Use the amounts above for every line.
+
+Do the "Slot lists: extend" task in docs/gemini-tasks.md. Language: en.
+Do the "Slot lists: extend" task in docs/gemini-tasks.md. Language: sv.
+Do the "Slot lists: extend" task in docs/gemini-tasks.md. Language: es.
+Do the "Slot lists: extend" task in docs/gemini-tasks.md. Language: de.
+Do the "Slot lists: extend" task in docs/gemini-tasks.md. Language: fr.
+```
+
 Then slots for existing packs (the settings at the top hold for every line; change the Pack for the next round):
 
 ```
@@ -425,6 +441,26 @@ phrase fits each. Replace any that don't.
 Change nothing outside `languages/<code>/slots.json`.
 
 **PR:** branch `lang/<code>-slots`. In the description: the kinds and their sizes, and any phrase you weren't sure of.
+
+## Recipe: Slot lists: extend
+
+**Why:** more phrases in a language's shared slot lists (docs/slots.md), when one feels repetitive.
+
+**Inputs:** a language (not ja), and how many phrases to **add** per kind, one per line: `when: 20`, `with: 10`… Only
+the kinds given grow. A typed kind counts on its own (`someone_f: 5`); a plain name grows all its typed versions the
+same way (`adj: 5` in Swedish = 5 each to `adj_en`, `adj_ett`, `adj_pl`). A new kind from docs/slots.md that the file
+doesn't have yet is made with that many.
+
+**Do:** read `docs/slots.md` and the existing `languages/<code>/slots.json`. Add the new phrases at the **end** of each
+list; never change, reorder or remove what is there. The same rules as "Slot lists": complete on their own, everyday
+words, natural in the language, written fresh, keeping the kind's promise; no phrase that means the same as one already
+in the list. Then the same review pass (each new phrase tried in three sentences that keep the promise).
+
+**Check before the PR:** valid JSON, the right number added per kind, no duplicates in a list. Change nothing outside
+`languages/<code>/slots.json`.
+
+**PR:** branch `lang/<code>-slots-more`. In the description: how many added per kind, and any phrase you weren't sure
+of.
 
 ## Recipe: Slots: backfill
 
