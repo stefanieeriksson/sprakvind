@@ -21,6 +21,31 @@ prompt.
 - the model that wrote it (e.g. `claude-opus`, `gemini-neon`);
 - kept or rejected (and why, briefly).
 
+## Codes
+
+Every voiced sentence and order has an `id`, given by `node tools/voiced-ids.js` (run it after adding voiced files;
+it never changes an id that is there): sentences `<pack>-<word place>-<n>` (`feel-12-2`), orders `<shop>-<n>`
+(`cafe-37`). With the language it is the item's code, `sv:feel-12-2`, the same way in Trains and the Market.
+
+`node tools/voiced-check.js` checks the files (format, places in the pack, voices and versions, ids, items the shop
+sells, numbers, levels; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
+voiced PR runs it; a merge can too. It doesn't judge the language: that stays a separate pass.
+
+## Her review in the game (Test mode; core/voiced.js)
+
+- **Voiced only: Off / On / All / Unapproved**, on the start screens of Trains and the Market. On: only voiced ones,
+  as many as the size picked (the Market: the ones not yet said this session first). All: one round with every one.
+  Unapproved: one round with every one she hasn't marked yet. Dropped ones never come.
+- **Approve, or Drop with a reason** (Weak, Wrong language, Unclear, Repeat, Too long), and Undo, on every voiced item:
+  in the Market's speech bubble, and on Trains' result card (who said it shows above the train too).
+- The marks are kept in the browser under their own key (`sprakvind-voiced-review`), not in the saved game, so they
+  don't sync. The counts, **Export all**, **Export drops** and **Clear** are on the end screens and in Settings →
+  Testing. The file: `sprakvind-voiced-review-<all|drop>-<date>.json`, format `sprakvind-voiced-review/1`, `items` with
+  `lang`, `id`, `file`, `status` (`ok` / `drop`), `why`, `v`, `t`.
+- **When she hands one over**, Claude finds each item by `id` in `languages/<lang>/voiced/<file>.json` and writes
+  `"ok": 1` or `"drop": "<why>"` (the file's marks count as marked in the game too). A text that is changed later loses
+  its `"ok"`. Then she can Clear in the game.
+
 ## The voices
 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender

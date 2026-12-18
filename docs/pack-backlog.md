@@ -5,6 +5,13 @@ and Gemini builds the pack from it: **English first** (`languages/en`, the pack 
 Swedish), where Gemini also adds the **5 best extra words** it can think of; then the other languages follow the
 English pack, one language at a time, one PR per language, all six from one prompt.
 
+**To start one**, paste this into Antigravity with the code (a code that is done in some languages, like P15, does the
+missing ones and skips the rest):
+
+```
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
+```
+
 The words below are in English and are a starting list, not a word-for-word order: drop any that sound unnatural, are
 too rare, or are already in another pack of the language (the lists were checked against the Spanish packs on
 13 Dec 2026). Every word gets an example sentence (`x`) and a Trains question (`q`), so the packs work in Study Hall,
@@ -31,7 +38,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P09 | `society` | Society & community | B2 | 38 |  |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 |  |  |
 | P11 | `career` | Work & career | B2 | 40 |  |  |
-| P12 | `housing` | Money & housing | B2 | 38 |  |  |
+| P12 | `housing` | Money & housing | B2 | 38 | 2026-12-18 | No own pack icon yet (uses `casa`). Card ids not recorded (smoke.py is switched off). |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |

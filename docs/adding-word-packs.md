@@ -160,7 +160,8 @@ The only exception is the small-words packs (the DNA packs), which overlap with 
 
 ```
 node tools/check.js                       # every language and pack is valid (also: listed in "packs", id = file name, examples present);
-                                          # it also updates languages/meta.json (word counts): commit that file too
+                                          # it also rewrites languages/meta.json (word counts): leave that file out of a
+                                          # PR; GitHub updates it on main after the merge
 npm install --no-save acorn               # once
 python3 tests/smoke.py --update-ids       # records the new card ids (appends to tests/card_ids/<code>.txt)
 ```

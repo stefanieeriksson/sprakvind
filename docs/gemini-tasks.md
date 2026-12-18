@@ -37,10 +37,13 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 ```
+Do the "Merge lang PRs" task in docs/gemini-tasks.md.
+```
+```
 Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
 ```
-Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1.
+Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1. Items: .6/.3/.1.
 ```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
@@ -62,8 +65,16 @@ More verbs later: `Do the "Verbs data: verb tables" task in docs/gemini-tasks.md
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
-Run one task at a time: start the next one after the previous PR is merged. Several open PRs that edit the same file
-(language.json, docs/language-gaps.md) clash when they're merged.
+**For every recipe** (18 Dec 2026):
+- **Look first:** check the open pull requests on GitHub. If one already does the same task for the same language, or
+  changes the same file, stop and say so: don't make a second version.
+- **Branch names get today's date at the end:** a recipe's `lang/<code>-questions-<n>` becomes
+  `lang/<code>-questions-<n>-20261218`. Names are never reused, and a PR's age shows in its name.
+- **Leave `languages/meta.json` out of the commit** (`git checkout languages/meta.json` after `node tools/check.js`):
+  GitHub updates it on `main` after the merge (.github/workflows/words.yml).
+- Tasks that change different files can run side by side, each with its own PR. Two tasks that change the same file
+  (`language.json`, `docs/language-gaps.md`): start the second after the first PR is merged.
+- Open PRs are merged by Claude with the recipe "Merge lang PRs" (at the end of this file).
 
 ## Recipe: Trains questions
 
@@ -422,7 +433,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 `i` is the word's position in the pack (from 0), `w` its word, `v` the voice id and its version from docs/voices.md.
 She marks rejects later with `"drop": "<why>"`; never delete a sentence that has one.
 
-**Check before the PR:** every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
+**Check before the PR:** run `node tools/voiced-ids.js` (every sentence gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
 list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then a separate review pass: read
 each voice's sentences together and replace any that are doubtful, wrong in the language, repeat a joke, or sound like
 a formula. Change nothing outside `languages/<code>/voiced/`.
@@ -440,7 +451,12 @@ the shop sells**: `Chatty: <n>` and `Decoy: <n>` (default 1 each; 0 = none of th
 `Decoy: 0.3` = a decoy order for about 3 in 10 items; `Chatty: 1.2` = one for every item, plus a second for about 2 in
 10. So a shop selling 18 items with `Chatty: 1. Decoy: 0.5` gets 18 chatty and 9 decoy orders. Spread them: an item
 gets a second order of a level only when every item has one, and pick first the items with the fewest existing orders.
-Write the model you are running as in the file.
+`Items: <a>/<b>/<c>`: the share of orders with 1, 2 and 3 items (default `.6/.3/.1`; combos only: `0/.7/.3`). The number
+of orders stays as Chatty and Decoy give it; Items only says how many of them are combos. Spread the items so each is in
+about as many orders as the others, counting combos. Write the model you are running as in the file.
+
+**If the file already exists** (a backfill, e.g. combos for a shop that has single-item orders): add to its `orders`,
+never change or remove what is there, and don't repeat its jokes.
 
 **Read first:** `docs/voices.md` (the voices, their versions, genders and descriptions; use the descriptions exactly,
 never name where a voice came from), the "Market orders" recipe above and `docs/shops-schema.md` ("Item shops"): every
@@ -452,10 +468,13 @@ down the list.
 
 **Each order:**
 - The order itself stays plain and clear: items from the shop only, said the plain way (number, colour and noun
-  together, so the game can vary them), 1 item per order, at most 2. Never let the voice change what is ordered.
+  together, so the game can vary them), as many items as Items asks for (at most 3). Never let the voice change what is
+  ordered.
+- Combos: things that go together naturally (a coffee and a bun; two dogs and a rabbit), with varied numbers; every
+  item in the text is in `items`, and nothing else is. A combo's decoy mentions a shelf item that is not in the order.
 - The voice is in the talk around it: how the customer chats (`chatty`) or what they don't want and why (`decoy`).
   Decoys follow the Market orders rules (mostly another shelf item, varied excuses, sometimes a different number).
-- At most about 20 words. Natural everyday language at A1–A2, exact grammar, the voice's gender where words change
+- At most about 20 words (25 for 3 items). Natural everyday language at A1–A2, exact grammar, the voice's gender where words change
   with it.
 - The rules of "Voiced sentences" about the voices hold: shown through how they talk and react, the trait in about
   half, no formulas, no favourite object, the over-used jokes skipped, gentle.
@@ -479,7 +498,7 @@ down the list.
 Each order is a normal order (`t`, `en`, `items`, optional `words`, `lv`) plus `v`, the voice id and its version. She
 marks rejects later with `"drop": "<why>"`.
 
-**Check before the PR:** the numbers per level match the inputs, the voices follow the slot list, every item is sold in that shop and
+**Check before the PR:** run `node tools/voiced-ids.js` (every order gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); the numbers per level and per item count match the inputs, the voices follow the slot list, every item is sold in that shop and
 matches its text, the JSON is valid. Then a separate review pass for natural, correct language, and to replace weak or
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 
@@ -513,3 +532,36 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
 - Do a separate review pass, then run `node tools/check.js`.
 
 **PR:** branch `lang/<code>-review-<date>`. In the description: every entry, with the old and the new text.
+
+## Recipe: Merge lang PRs
+
+**Why:** many chats open `lang/` PRs side by side. One routine merges them, so nothing piles up or clashes (her OK,
+18 Dec 2026). **For Claude only:** Gemini never merges. **Input:** none, or a list of PR numbers.
+
+**Do:**
+1. List the open PRs whose branch starts with `lang/`, oldest first. Leave `try/` PRs alone.
+2. Don't merge, but list for her to keep or close: two PRs for the same task and language, and any `lang/` PR older
+   than 3 days.
+3. For each other PR:
+   - Green checks (`check`, `lane`) on its newest commit are enough. No test runs, no playing, no trial merges
+     (CLAUDE.md, "Test only what is necessary").
+   - A PR with voiced files (`languages/<code>/voiced/`): if `tools/voiced-check.js` is on `main`, run it on those
+     files on the branch. Errors: don't merge, list them.
+   - Behind `main`, or a conflict only in `languages/meta.json` (older PRs still commit it): merge `main` into the
+     branch, take `main`'s `languages/meta.json`, commit with `[skip netlify]`, push, and wait until the PR shows that
+     commit with green checks.
+   - A conflict in `languages/<code>/language.json` where both sides only added pack ids to `"packs"` (two new
+     packs merged the same day): keep both ids, in the order `main` has plus the PR's id where the PR put it, check
+     the file is valid JSON, then as for meta.json above.
+   - A conflict in any other file, or any other change in a `language.json` conflict: don't fix it. List the PR and
+     the file.
+   - Merge with a merge commit titled `Merge PR #<n>: <short title> [skip netlify]`, giving the head commit, so a push
+     that came in meanwhile isn't merged unseen. Check it's on `origin/main` before saying so.
+4. After the merges, straight to `main` with `[skip netlify]`:
+   - `docs/pack-backlog.md`: a pack now merged in every language gets its "Merged" date, and "Known gaps" from the PRs'
+     "Needs app work".
+   - `docs/language-gaps.md`: any line a PR asked for and didn't add itself.
+   - Check that `.github/workflows/words.yml` ran after the last merge: a commit "meta.json: word counts", or a green
+     run with nothing to change.
+5. Report: what was merged (number and title), what was skipped and why, the PRs for her to keep or close, the "Needs
+   app work" items collected, and whether `main` is ready to deploy. Never deploy.

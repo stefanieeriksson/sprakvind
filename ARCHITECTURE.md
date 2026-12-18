@@ -53,6 +53,7 @@ js/
     replay.js           The replay list in the Casino and Run.
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
     japanese.js         Kana <-> romaji, romaji under Japanese text, romaji typing.
+    voiced.js           Her review of the voiced sentences and orders (Test mode): codes, Approve / Drop, Voiced only, export.
     economy.js          Chips: Casino payouts, the daily cap (CAP), playing for charity.
     audio.js            Speech: the browser's voice, else Claude's voice; beeps (the sound engine sleeps 5 s after a sound: battery).
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
@@ -80,6 +81,8 @@ js/
     market-types.js   The kinds of places (goods shop, mixed market, pharmacy; the services at the end of their own files):
                         each describes itself once with shopType(id, {...}), read by market.js. The fields are in its header.
     market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
+    market-voiced.js  Voiced orders (Test mode): a goods shop's languages/<code>/voiced/market-<shop>.json joins its orders;
+                      Voiced only On / All / Unapproved; the bubble says who talks, with Approve / Drop (core/voiced.js).
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.
@@ -126,6 +129,8 @@ js/
                         word's "q" question, its sentence the answer).
     trains-tricky.js    Trains' How tricky? (Easy/Medium/Hard/Expert): extra word carriages (stray words TR_STRAY, wrong
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
+    trains-voices.js    Trains with the voiced sentences (Test mode; Voiced only in core/voiced.js): the played packs'
+                        languages/<code>/voiced/<pack>.json, every length, who said it above the train, Approve / Drop.
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
@@ -191,6 +196,8 @@ docs/signs.md           Signs (Test mode): the rules, the content format, how to
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`
+  voiced-ids.js         Gives every voiced sentence and order a stable id (docs/voices.md, "Codes").
+  voiced-check.js       Checks the voiced files (format, ids, voices, shop items…; not the language). Exit 1 on errors.
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/

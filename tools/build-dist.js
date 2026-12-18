@@ -80,6 +80,13 @@ for (const c of codes) {
     fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
     fs.copyFileSync(fr, path.join(vdir, 'languages', c, f));
   }
+  // the voiced sentences and orders (Test mode, docs/voices.md), fetched when they are used (palLoadVoiced in boot.js)
+  const vd = path.join(root, LROOT, c, 'voiced');
+  if (fs.existsSync(vd)) {
+    fs.mkdirSync(path.join(vdir, 'languages', c, 'voiced'), { recursive: true });
+    for (const f of fs.readdirSync(vd).filter(f => f.endsWith('.json')))
+      fs.copyFileSync(path.join(vd, f), path.join(vdir, 'languages', c, 'voiced', f));
+  }
 }
 
 let html = rd('index.html').toString();

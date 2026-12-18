@@ -29,6 +29,7 @@ addEventListener('error', e => {
     'core/replay.js',
     'core/navigation.js',
     'core/japanese.js',
+    'core/voiced.js',
     'games/study-hall.js',
     'core/economy.js',
     'games/casino.js',
@@ -39,6 +40,7 @@ addEventListener('error', e => {
     'games/market-types.js',
     'games/market-vary.js',
     'games/market.js',
+    'games/market-voiced.js',
     'games/market-services.js',
     'games/market-fix-art.js',
     'games/market-art.js',
@@ -53,6 +55,7 @@ addEventListener('error', e => {
     'games/pet.js',
     'games/witness.js',
     'games/trains-tricky.js',
+    'games/trains-voices.js',
     'games/sentences.js',
     'games/letterdrop.js',
     'games/signs-art.js',
@@ -178,6 +181,7 @@ addEventListener('error', e => {
   window.palLoadThree = c => get(ROOT + c + '/three.json'); // Three in a row (games/three.js), the same way
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
+  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences / orders (Test mode)
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {

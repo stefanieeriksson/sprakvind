@@ -193,7 +193,8 @@ function lvCtl(cfg) {
           `<button type="button" data-v="${v}" aria-pressed="${(cfg[k] === 'on' ? 'on' : 'off') === v}">${t}</button>`
       )
       .join('')}</span>`;
-  return `<div class="hctl lvctl" hidden>${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
+  const vo = vrSeg(cfg); // Test mode: Voiced only (core/voiced.js)
+  return `<div class="hctl lvctl" hidden>${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
 }
 // the ticket office: is there hard content of this level in the language?
 const tkLvHas = (sh, lv) =>
