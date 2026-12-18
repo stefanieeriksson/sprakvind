@@ -2381,7 +2381,7 @@ window.SV_STRINGS = {
   '# words found': '# hittade ord',
   '# word found': '# hittat ord',
   '# match': '# träff',
-  'right in a row': 'rätt i rad',
+  'correct in a row': 'rätt i rad',
   'is now Emerging': 'är nu Spirande',
   'is now Getting there': 'är nu På väg',
   'is now Solid': 'är nu Säker',
