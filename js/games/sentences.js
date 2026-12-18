@@ -309,10 +309,10 @@ function sntNext() {
         : 'Trains',
       'Train'
     ) +
-    `<div class="sntq${s.qm ? ' sntqq' : ''}">${tvoWho(c)}${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>` +
+    `<div class="sntq${s.qm ? ' sntqq' : ''}">${c.vr ? tvoTag(c) : ''}${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>` +
     `<div class="sntscene">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
     `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div></div>` +
-    `<div class="act"><div class="nx"><div class="na"><button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
+    `<div class="act"><div class="nx"><div class="na">${c.vr ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
     const b = e.target.closest('[data-pk]');
@@ -332,7 +332,44 @@ function sntNext() {
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
+  if (c.vr) {
+    vrBind($('#stage .sntq'), [c.vr], sntOnFor(s.cur)); // Approve / Drop above the train: marks it and goes on (core/voiced.js)
+    $('#sntskip').onclick = sntSkip;
+  }
   if (hideOf('trn', 'say') === 'on') say(ask[0]);
+}
+// after Approve or Drop (Test mode): on to the next train, answered or not (it counts neither way if not)
+function sntOn() {
+  const s = sb;
+  if (!s || !s.cur || $('#stage .sntq') === null) return;
+  s.i++;
+  if (s.endless && s.lives <= 0) s.n = s.i;
+  sntNext();
+}
+const sntOnFor = cu => () => sb && sb.cur === cu && sntOn(); // only once per train
+// Skip (Test mode, a voiced train; her wish, 18 Dec 2026): shows the sentence without answering, so she can review it
+// and go on; it counts neither way
+function sntSkip() {
+  const s = sb,
+    cu = s.cur;
+  if (!cu || cu.done) return;
+  cu.done = true;
+  cu.picked = cu.toks.map((t, k) => k);
+  sntDraw();
+  $('#stage .sntt').innerHTML = esc(cu.ask[1]);
+  const over = s.endless ? s.lives <= 0 : s.i + 1 >= s.n;
+  $('#stage .act .na').innerHTML = B('nx', over ? (s.endless ? 'Game over' : 'See results') : 'Next', 1);
+  $('#sntres').innerHTML = res(
+    '',
+    'Skipped',
+    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
+  );
+  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
+  $('#nx').onclick = () => {
+    s.i++;
+    sntNext();
+  };
+  $('#nx').focus();
 }
 function sntDraw() {
   const s = sb,
@@ -402,9 +439,9 @@ function sntCheck() {
   $('#sntres').innerHTML = res(
     ok ? 'good' : 'bad',
     ok ? 'Correct' : s.endless ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}` : 'Not quite',
-    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${tvoTag(cu.c)}`
+    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
   );
-  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr]); // Approve / Drop (core/voiced.js)
+  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {
     s.i++;
     if (s.endless && s.lives <= 0) s.n = s.i; // the game ends here

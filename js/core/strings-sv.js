@@ -1259,6 +1259,8 @@ window.SV_STRINGS = {
   '# of #': '# av #',
   Drop: 'Släng',
   'Voiced only': 'Bara röster',
+  'Show the sentence without answering (Test mode)': 'Visa meningen utan att svara (testläge)',
+  Skipped: 'Överhoppad',
   Approve: 'Godkänn',
   Approved: 'Godkänd',
   Unapproved: 'Ej godkända',
