@@ -23,7 +23,11 @@ follow it with the inputs given.
 
 ## Git
 
-- Work on a branch named `lang/<short-name>`, for example `lang/fr-travel-questions`.
+- **Before you start,** look at the open pull requests on GitHub. If one is already doing the same task for the same
+  language (or changes the same file), stop and say so: don't make a second version.
+- Work on a branch named `lang/<short-name>-<yyyymmdd>` (today's date at the end), for example
+  `lang/fr-travel-questions-20261218`. A recipe's branch name gets the date added the same way. Names are then never
+  reused, and the age of a PR shows in its name.
 - Open a pull request to `main`. **Never push to `main`** and never merge.
 - End every commit message with `[skip netlify]`.
 - Never deploy anything. Stefanie deploys by hand, and each deploy costs her money.
@@ -73,12 +77,14 @@ follow it with the inputs given.
 ## Before you open the PR
 
 ```
-node tools/check.js                   # must pass; it also updates languages/meta.json (commit that file)
+node tools/check.js                   # must pass; it also rewrites languages/meta.json: DON'T commit that file
 npm install --no-save acorn           # once
 python3 tests/smoke.py --update-ids   # only if you added words: records the new card ids
 ```
 
-If `--update-ids` can't run where you are, say so in the PR description. Don't run the smoke test: it never
+Leave `languages/meta.json` out of your commits (`git checkout languages/meta.json` before you commit): GitHub
+updates it on `main` after the merge, so PRs that run side by side don't clash on it. If `--update-ids` can't run
+where you are, say so in the PR description. Don't run the smoke test: it never
 runs without Stefanie's permission.
 
 In the PR description, list what you changed (language, pack, how many words, questions or orders), anything you

@@ -1,36 +1,55 @@
-// games/market-voiced.js: voiced orders (Test mode): Chatty and Decoy customers who talk in the voices of docs/voices.md.
+// games/market-voiced.js: voiced orders (Test mode): customers who talk in the voices of docs/voices.md.
 //
 // Her trial (18 Dec 2026): languages/<code>/voiced/market-<shop>.json (recipe "Voiced orders", docs/gemini-tasks.md)
-// holds orders in the usual shape plus "v" (the voice and its version). With Test mode on, a goods shop's voiced orders
-// join its hand-written ones (shopOrders in market.js), so Chatty and Decoy customers often say one; orders marked
-// "drop" are left out. The speech bubble shows who is talking. With Test mode off nothing changes. The file is fetched
-// when a shift starts, once per language and shop (a shop without one is remembered as empty).
-// Drops (her wish, 18 Dec 2026): "Drop" next to the voice label opens reason chips; a tap marks the order as dropped
-// (it doesn't come back this session). Drops stay in localStorage (MKV_DK, outside the saved state) until she exports
-// them from a shift's end screen and clears them; Claude then marks them "drop" in the files (docs/voices.md, "Drops").
-const MKV = {}; // 'sv:cafe' -> the voiced orders
-// Voiced only (her wish, 18 Dec 2026; a start-screen switch in Test mode, setup cfg.vo): every customer says a voiced
-// order and nothing else: On = the ones not yet said this session first (MKV_SEEN); All = one shift with every one.
-const MKV_SEEN = new Set();
-const mkvOnly = s =>
-  !!S.petTest &&
-  !!s &&
-  !!s.cfg &&
-  (s.cfg.vo === 'on' || s.cfg.vo === 'all') &&
-  mkvShops(s.shop).some(x => mkVoiced(x.id).length);
-// All: one shift with every voiced order of the shop, once each (a shift never repeats an order); no fixed shelf, so
-// each customer's shelf has the order's items
-function mkvAll(s) {
-  if (!mkvOnly(s) || s.cfg.vo !== 'all') return;
-  s.n = new Set(mkvShops(s.shop).flatMap(x => mkVoiced(x.id).map(o => o.vt))).size;
-  s.sn = false;
-  s.shelf = null;
-}
+// holds orders in the usual shape plus "v" (the voice and its version) and "id". With Test mode on, a goods shop's
+// voiced orders join its hand-written ones (shopOrders in market.js), so Chatty and Decoy customers often say one.
+// Voiced only (Off / On / All / Unapproved, setup cfg.vo; core/voiced.js): On, every customer says a voiced order, the
+// ones not yet said this session first (MKV_SEEN); All / Unapproved, one shift with every one (no fixed shelf, so each
+// customer's shelf has the order's items). The speech bubble says who is talking, with Approve / Drop (core/voiced.js);
+// dropped orders never come. With Test mode off nothing changes. The file is fetched when a shift starts, once per
+// language and shop (a shop without one is remembered as empty).
+const MKV = {}, // 'sv:cafe' -> the voiced orders
+  MKV_SEEN = new Set();
 const mkvKey = id => LANG.code + ':' + id;
 const mkvShops = id =>
   id === 'mix' ? SHOPS.filter(s => s.f && goodsShop(s)) : SHOPS.filter(s => s.id === id && goodsShop(s));
 const mkVoiced = id => (S.petTest && MKV[mkvKey(id)]) || [];
+// the ones this shift may use (never dropped ones; Unapproved: only unmarked ones)
+const mkvList = (id, s) => vrPick(mkVoiced(id), vrMode(s && s.cfg));
 const mkvNeed = id => !!S.petTest && mkvShops(id).some(s => !MKV[mkvKey(s.id)]);
+const mkvOnly = s => !!s && vrMode(s.cfg) !== 'off' && mkvShops(s.shop).some(x => mkvList(x.id, s).length);
+function mkvAll(s) {
+  const m = vrMode(s.cfg);
+  if (m !== 'all' && m !== 'new') return;
+  const n = new Set(mkvShops(s.shop).flatMap(x => mkvList(x.id, s).map(o => o.id || o.vt))).size;
+  if (!n)
+    return toast(m === 'new' ? 'Every voiced order here is marked already' : 'No voiced orders here yet');
+  s.n = n;
+  s.sn = false;
+  s.shelf = null;
+}
+// her drops from before the shared review (18 Dec 2026, key 'sprakvind-voiced-drops'): moved into core/voiced.js
+function mkvMove(orders) {
+  let old;
+  try {
+    old = JSON.parse(localStorage.getItem('sprakvind-voiced-drops') || '[]');
+  } catch (e) {
+    old = [];
+  }
+  if (!old.length) return;
+  const all = vrAll(),
+    left = old.filter(d => {
+      const o = d.lang === LANG.code && orders.find(x => x.t === d.t);
+      if (!o || !o.id) return true;
+      all[vrCode(o)] = { s: 'drop', why: d.why, at: d.at, f: o.vf, v: o.v, t: o.t };
+      return false;
+    });
+  vrKeep(all);
+  try {
+    if (left.length) localStorage.setItem('sprakvind-voiced-drops', JSON.stringify(left));
+    else localStorage.removeItem('sprakvind-voiced-drops');
+  } catch (e) {}
+}
 function mkvLoad(id) {
   return Promise.all(
     mkvShops(id)
@@ -38,90 +57,20 @@ function mkvLoad(id) {
       .map(s => {
         const k = mkvKey(s.id);
         return window.palLoadVoiced(LANG.code, 'market-' + s.id).then(
-          // vt / vf: the order's text as written and its file, so a drop finds it after market-vary changes a number
-          d =>
-            (MKV[k] = ((d && d.orders) || [])
-              .filter(o => o && o.t && !o.drop && !mkvGone(o.t))
-              .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id }))),
+          // vt / vf: the order's text as written and its file (market-vary may change a number in t)
+          d => {
+            MKV[k] = ((d && d.orders) || [])
+              .filter(o => o && o.t)
+              .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id }));
+            mkvMove(MKV[k]);
+          },
           () => (MKV[k] = [])
         );
       })
   );
 }
-const MKV_DK = 'sprakvind-voiced-drops',
-  MKV_WHY = ['Weak', 'Wrong language', 'Unclear', 'Repeat', 'Too long'];
-function mkvDrops() {
-  try {
-    return JSON.parse(localStorage.getItem(MKV_DK) || '[]');
-  } catch (e) {
-    return [];
-  }
-}
-function mkvKeep(a) {
-  try {
-    localStorage.setItem(MKV_DK, JSON.stringify(a));
-  } catch (e) {}
-}
-const mkvGone = t => mkvDrops().some(d => d.lang === LANG.code && d.t === t);
-// who is talking (Test mode), at the top of the speech bubble, with Drop
-const mkvTag = o =>
-  S.petTest && o && o.v
-    ? `<div class="mkvoice"><small>${esc(String(o.v).split('@')[0])}</small><span class="mkvd"><button type="button" data-vd>Drop</button></span></div>`
-    : '';
-function mkvBind(st, o) {
-  const box = st.querySelector('.mkvd');
-  if (!box || !o || !o.v) return;
-  const show = () => {
-    const d = mkvDrops().find(x => x.lang === LANG.code && x.t === o.vt);
-    box.innerHTML = d
-      ? `<i>Dropped · ${esc(d.why)}</i> <button type="button" data-vu>Undo</button>`
-      : `<button type="button" data-vd>Drop</button>`;
-  };
-  box.onclick = e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    if (b.hasAttribute('data-vd'))
-      box.innerHTML = MKV_WHY.map(w => `<button type="button" data-vw="${w}">${w}</button>`).join('');
-    else if (b.dataset.vw) {
-      mkvKeep(
-        mkvDrops().concat({
-          lang: LANG.code,
-          file: o.vf,
-          v: o.v,
-          t: o.vt,
-          why: b.dataset.vw,
-          at: new Date().toISOString().slice(0, 10)
-        })
-      );
-      for (const k in MKV) if (k.startsWith(LANG.code + ':')) MKV[k] = MKV[k].filter(x => x.vt !== o.vt);
-      show();
-    } else if (b.hasAttribute('data-vu')) {
-      mkvKeep(mkvDrops().filter(x => !(x.lang === LANG.code && x.t === o.vt)));
-      show();
-    }
-  };
-}
-// a shift's end screen (Test mode): how many drops are waiting, Export (a file for Claude) and Clear
-const mkvEnd = () => {
-  const n = mkvDrops().length;
-  return S.petTest && n
-    ? `<p class="mkvend"><span>Dropped voiced orders: ${n}</span> <button type="button" class="sec" data-vx>Export</button> <button type="button" class="sec" data-vc>Clear</button></p>`
-    : '';
-};
-function mkvEndBind(st) {
-  const x = st.querySelector('[data-vx]'),
-    c = st.querySelector('[data-vc]');
-  if (x)
-    x.onclick = () =>
-      dlFile(
-        'sprakvind-voiced-drops-' + new Date().toISOString().slice(0, 10) + '.json',
-        JSON.stringify({ format: 'sprakvind-voiced-drops/1', items: mkvDrops() }, null, 2)
-      );
-  if (c)
-    c.onclick = () => {
-      mkvKeep([]);
-      const p = st.querySelector('.mkvend');
-      if (p) p.remove();
-      toast('Drops cleared');
-    };
-}
+// the speech bubble's label with Approve / Drop, and the end screen's review line (core/voiced.js)
+const mkvTag = o => (o && o.v ? `<div class="mkvoice">${vrTag(o, o.vf)}</div>` : '');
+const mkvBind = (st, o) => vrBind(st, [o]);
+const mkvEnd = () => vrBar();
+const mkvEndBind = st => vrBarBind(st);
