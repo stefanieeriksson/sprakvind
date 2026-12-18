@@ -222,15 +222,17 @@
   background: #fff;
   color: #17181d;
 }
-/* the verb's ending, lit in the colour of who (it is who that decides it); Adjust display can turn it off */
+/* the verb's ending, lit: a small pill in the colour of who (it is who that decides it; her wish); Adjust display can turn it off */
 .vbp b em {
   font-style: normal;
 }
 #stage[data-vbends='on'] .vbp.k1:not(.re) b em,
 #stage[data-vbends='on'] .vbp.k2:not(.re) b em {
-  color: var(--vc0);
-  text-decoration: underline 3px;
-  text-underline-offset: 3px;
+  margin-left: 0.06em;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.4em;
+  background: var(--vc0);
+  color: var(--vc0t, #fff);
 }
 #stage .vbcards button[aria-pressed='true'] {
   box-shadow:
