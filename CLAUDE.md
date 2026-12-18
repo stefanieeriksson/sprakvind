@@ -53,6 +53,9 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Shop/service data format: `docs/shops-schema.md`. Market pictures (every shelf is drawn, no emoji): the style and
   how to add one are in `docs/market-art.md`; a new shop item gets a drawing.
 - When a feature skips a language (often Japanese), add a line to `docs/language-gaps.md` (from 12 Dec 2026).
+- Coverage (Test mode, games/coverage.js; her rule, 18 Dec 2026): its counts come live from the language files, the rest from
+  `data/coverage.json`. When a construct (a kind of language content), a game's use of one, or a recipe in
+  `docs/gemini-tasks.md` changes, update `data/coverage.json` in the same change (constructs, `where`, notes, `recipes`).
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.

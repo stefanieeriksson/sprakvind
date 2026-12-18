@@ -1,0 +1,236 @@
+/* css/39-coverage.css: Coverage (games/coverage.js, Test mode, laptops): the tabs, the grids and their colours */
+/* a full-width page: no Library beside it (like Preview) */
+body[data-m='cov'] .main {
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-m='cov'] .ovw {
+  display: none;
+}
+@media (min-width: 761px) {
+  body[data-m='cov'] .main {
+    padding-left: max(1.2vw, 12px);
+  }
+}
+.cvh h3 {
+  margin: 0 8px 0 0;
+}
+/* the bar stays under the header, and every tab has the same bar (her wish, 18 Dec 2026) */
+.cvh {
+  position: sticky;
+  top: var(--hh, 64px);
+  z-index: 5;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+  padding: 8px 0;
+  background: var(--card);
+}
+.cvpg .cvseg {
+  flex: none;
+  display: inline-flex;
+  max-width: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e3ded8;
+  border-radius: 10px;
+  background: #f4f2ef;
+}
+.cvpg .cvseg button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.cvpg .cvseg button[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  font-weight: 600;
+}
+.cvpg .cvseg.cvoff {
+  visibility: hidden;
+}
+.cvsub {
+  margin: 18px 0 6px;
+}
+.cvscroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #ddd5cc;
+  border-radius: 10px;
+  background: #fff;
+}
+.cvt {
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 100%;
+}
+.cvt :is(th, td) {
+  padding: 5px 8px;
+  border-bottom: 1px solid #eee8e1;
+  text-align: center;
+  white-space: nowrap;
+}
+.cvt tr:first-child th {
+  position: sticky;
+  top: 0;
+  background: #f6f1ea;
+  font-weight: 600;
+  z-index: 1;
+}
+.cvt tr > th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: #faf7f2;
+  font-weight: 600;
+  z-index: 2;
+}
+.cvt th small {
+  color: #8a7f75;
+  font-weight: 400;
+}
+.cvt .mic {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  border-radius: 7px;
+  vertical-align: middle;
+  background: hsl(var(--h) 70% 92%);
+  color: hsl(var(--h) 45% 32%);
+}
+.cvt .mic svg {
+  width: 17px;
+  height: 17px;
+}
+.cvnoic {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f8d5cf;
+  color: #8f2b1d;
+  font-size: 11px;
+  font-weight: 600;
+}
+/* none, some, most, all */
+.cvt td.c0 {
+  background: #fbe3df;
+  color: #8f2b1d;
+}
+.cvt td.c1 {
+  background: #fdf0d2;
+}
+.cvt td.c2 {
+  background: #e9f3d6;
+}
+.cvt td.c3 {
+  background: #d6eedb;
+}
+.cvt td.cvna {
+  color: #b5aba1;
+}
+.cvt .cvnote {
+  text-align: left;
+  color: #6f655c;
+  white-space: normal;
+  min-width: 160px;
+}
+/* Activities: the activity names stand upright */
+.cvacts th.cvrot {
+  height: 130px;
+  vertical-align: bottom;
+  padding: 4px 2px;
+}
+.cvacts th.cvrot span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.cvst {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.cvst.live {
+  background: #cfeccf;
+  color: #1f5c25;
+}
+.cvst.test {
+  background: #fde7b8;
+  color: #7a4d00;
+}
+.cvst.preview {
+  background: #d4e4fb;
+  color: #1d4380;
+}
+.cvst.planned {
+  background: #ebe6df;
+  color: #6f655c;
+}
+.cvfoot {
+  margin-top: 14px;
+  color: #8a7f75;
+  font-size: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cvt tr:hover > td {
+    filter: brightness(0.97);
+  }
+}
+/* the recipes under every tab: one foldable each, its prompt and Copy */
+.cvrecs {
+  border: 1px solid #ddd5cc;
+  border-radius: 10px;
+  background: #fff;
+}
+.cvrec + .cvrec {
+  border-top: 1px solid #eee8e1;
+}
+.cvrec summary {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.cvrec summary b {
+  flex: none;
+  min-width: 170px;
+}
+.cvrec summary span {
+  color: #6f655c;
+  font-size: 13px;
+}
+.cvrp {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 0 12px 12px;
+}
+.cvrp pre {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #f6f4f1;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+.cvrp button {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid #d8d1c9;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}
+.cvlinks {
+  margin: 0 12px 8px;
+  font-size: 13px;
+}
+.cvlinks a {
+  font-weight: 600;
+}
