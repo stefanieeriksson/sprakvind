@@ -306,7 +306,10 @@ function trExtras(toks, d, qm, c) {
   // Question mode keeps the lists alone (a DNA word could make a second right answer), Japanese neither
   const dnaW = () => {
     const ids = new Set(FAM.filter(f => f.dna).map(f => f.id));
-    return trMix(C.filter(o => ids.has(o.o) && /^[\p{L}'’-]+$/u.test(o.es || '')).map(o => o.es)).slice(0, 20);
+    return trMix(C.filter(o => ids.has(o.o) && /^[\p{L}'’-]+$/u.test(o.es || '')).map(o => o.es)).slice(
+      0,
+      20
+    );
   };
   const mixed = () => (qm || LANG.script === 'kana' ? strays() : trMix(strays().concat(dnaW())));
   if (d === 'm') strays().forEach(take);
