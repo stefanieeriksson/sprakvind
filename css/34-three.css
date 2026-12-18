@@ -509,26 +509,6 @@
   color: #1d1e24;
 }
 
-/* the Leave pop-up during Word Hunt: the lab's colours (her wish, 18 Dec 2026; every other game keeps the cream one) */
-body:has(.stage[data-look='thr']) #leave {
-  border-color: #3a4470;
-  background: #141832;
-  color: #e8f0ff;
-}
-body:has(.stage[data-look='thr']) #leave::backdrop {
-  background: rgb(5 6 15 / 0.6);
-}
-body:has(.stage[data-look='thr']) #leave #lvgo {
-  border-color: #7fe0ff;
-  background: #7fe0ff;
-  color: #0b1020;
-}
-body:has(.stage[data-look='thr']) #leave #lvstay {
-  border-color: #7fb8e8;
-  background: none;
-  color: #e8f0ff;
-}
-
 /* ---------- the side ---------- */
 .thside {
   align-self: start;
