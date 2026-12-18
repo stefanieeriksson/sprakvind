@@ -380,6 +380,32 @@ X10: Bursts in with wild energy and a head full of ideas. Physically clumsy, odd
 Give me, for each voice, a numbered list of its 8 sentences in the word order above, then the 8 control sentences.
 ```
 
+## Test 4 (18 Dec 2026): prompt v2 plus three new voices
+
+Prompt v2 with X11 = 38 (Chidi), X12 = 7 (Chandler), X13 = 10 (Homer, written with no props: no food, sofa or naps).
+
+**Run 1 (reads like Claude):** prompt v2 works; nearly usable as it is. Every sentence has a verb, the voices show
+without taking over, hardly any "!". Fixed: X5 (no office: "He looked for the key while holding it."), X10 varied
+("Waiting is just standing around, so I climbed a tree instead."). X2 got rather plain (the price of "the trait in
+about half"), still better than the control. X11 strong ("I stood in the kitchen for ten minutes, holding two
+teabags."), X12 good ("I locked my key in the car, so clearly I'm a professional."), X13 good ("My kids drew me as a
+horse, and I'm very happy.") with one prop slip (waffles).
+
+**Run 2 (reads like Gemini Neon):** correct but flatter, stiff "let us", some odd lines. X11 strong here too, X12
+bland, X13 got food in 4 of 8 although his description has none (the model knows who he is).
+
+**Conclusions (18 Dec):**
+- The prompt is good enough. Voices: X1–X12; X13 (Homer) a maybe, because the model can bring his props back.
+- Claude writes this kind of sentence clearly better than Neon. Antigravity can run Claude (Opus), so a recipe can run
+  there in the usual lang-branch way.
+- Left to solve: **Claude repeats its own jokes across runs** (the key in the fridge or freezer, X6's circus, "Monday
+  came again… I asked it not to" three times, X7's "the world will learn my name", X10's forgotten shoes, X9's towels,
+  X1 "so happy I almost stood up"). At scale: give it the sentences already written, or ask for 2–3 options per word and
+  pick.
+- Punctuation is fixed afterwards, not fought in the prompt: "!" and ";" can be edited out (her call).
+- Next: coverage (which words, how many sentences each, which voices and levels), then the recipe, the data format and
+  where it is used first, then a Spanish test.
+
 ---
 
 ### 1
