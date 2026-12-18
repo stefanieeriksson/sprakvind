@@ -173,6 +173,7 @@ css/                    26 files, loaded in this order (the order matters: later
   20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
+docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
