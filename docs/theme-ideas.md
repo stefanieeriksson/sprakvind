@@ -22,6 +22,12 @@ it is. A removed one can be read with `git show <commit>:<file>`.
 - Blocks, colours and theme are three separate choices. Block styles: plain, alien (screens), lab (glass), haunted house (wood);
   css/34-three.css. She likes the alien and the lab blocks, and Alien's colours on all of them.
 
+## Word Hunt's icon (18 Dec 2026)
+
+The alien start page's pink planet with a green ring and a cyan moon, on the pink-violet sky (`HP_ICON` in js/games/hunt-art.js).
+Turned down on the way: anything with a letter (a W), eyes, tentacles, a beam, blocks in a row, an object and a block together,
+a scene behind the thing. What worked: one thing, from the world she likes, on the plain sky colour.
+
 ## Not drawn yet
 
 Explorers, space, a heist; as a frame round several games: an amusement park, a cinema or B-movie studio.
