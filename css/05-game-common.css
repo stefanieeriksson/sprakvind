@@ -1015,3 +1015,48 @@ html[lang='sv'] #pw:empty::before {
 #stage h3.snttl {
   margin: 0 0 12px;
 }
+
+/* the voiced review (Test mode; core/voiced.js): who is talking, Approve / Drop / Undo, and the export line */
+.vrtag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 12px;
+  color: #5d5649;
+}
+.vrtag small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.vrb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.vrb button {
+  padding: 1px 8px;
+  border: 1px solid #c9c2b4;
+  border-radius: 999px;
+  background: #fff;
+  color: #4a443a;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.vrbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.sntres .vrtag {
+  display: flex;
+  margin-top: 6px;
+}
+.trvo {
+  margin-top: 14px;
+}

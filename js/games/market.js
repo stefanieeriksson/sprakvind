@@ -188,8 +188,8 @@ const lineShort = l =>
 // (with Test mode on, a goods shop's voiced orders join them: games/market-voiced.js)
 const shopOrders = id =>
   id === 'mix'
-    ? SHOPS.filter(s => s.f).flatMap(s => (s.orders || []).concat(mkVoiced(s.id)))
-    : ((SHOPS.find(s => s.id === id) || {}).orders || []).concat(mkVoiced(id));
+    ? SHOPS.filter(s => s.f).flatMap(s => (s.orders || []).concat(mkvList(s.id, sv)))
+    : ((SHOPS.find(s => s.id === id) || {}).orders || []).concat(mkvList(id, sv));
 const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
 // goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
 // phones show the goods shops and the mixed market; the services (pharmacy, booking desk, tickets) need test mode there
@@ -457,7 +457,7 @@ function mktGo(cfg) {
   };
   const T = typeOf(sh);
   if (T.setUp) T.setUp(sv);
-  mkvAll(sv); // Test mode, Voiced only: All (games/market-voiced.js)
+  mkvAll(sv); // Test mode, Voiced only: All / Unapproved (games/market-voiced.js)
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -623,7 +623,7 @@ function mktNext() {
       if (nx) nx.click();
     };
   if (bq) bq.onclick = e => !e.target.closest('button') && say(txt);
-  mkvBind(st, od.o); // Test mode: Drop on a voiced order (games/market-voiced.js)
+  mkvBind(st, od.o); // Test mode: Approve / Drop on a voiced order (core/voiced.js)
   drawTray();
   mkBar();
   if (autoSay !== 'none' || ordEar)
@@ -1000,7 +1000,7 @@ game('mkt', {
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
     dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    vo: d.vo === 'on' || d.vo === 'all' ? d.vo : 'off' // Test mode: Voiced only / All (games/market-voiced.js)
+    vo: vrSetup(d) // Test mode: Voiced only (core/voiced.js)
   }),
   opts: [
     [
