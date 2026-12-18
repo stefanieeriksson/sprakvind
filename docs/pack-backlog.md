@@ -27,7 +27,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 
 | Code | Pack id | Name | Level | Words | Merged | Known gaps |
 |---|---|---|---|---|---|---|
-| P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |  |  |
+| P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
 | P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
 | P04 | `routine` | Daily routine | A2 | 36 |  |  |
@@ -35,8 +35,8 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
 | P07 | `relat` | Relationships | B1 | 38 |  |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
-| P09 | `society` | Society & community | B2 | 38 |  |  |
-| P10 | `opinion` | Opinions & arguments | B2 | 38 |  |  |
+| P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
+| P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
 | P11 | `career` | Work & career | B2 | 40 |  |  |
 | P12 | `housing` | Money & housing | B2 | 38 | 2026-12-18 | Card ids not recorded (smoke.py is switched off). |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
