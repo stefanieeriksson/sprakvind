@@ -185,10 +185,11 @@ const lineShort = l =>
   `${l.q} × ${core(l.c.es)}${l.size ? ' (' + szName(l.size) + ')' : ''}${l.col ? ' (' + colName(l.col) + ')' : ''}`;
 // orders are written in the language file (so the grammar is right in every language); the game picks one that fits:
 // 1 thing for the first customers, up to 3 later, one more for a grumpy one, and words you're weaker on first
+// (with Test mode on, a goods shop's voiced orders join them: games/market-voiced.js)
 const shopOrders = id =>
   id === 'mix'
-    ? SHOPS.filter(s => s.f).flatMap(s => s.orders || [])
-    : (SHOPS.find(s => s.id === id) || {}).orders || [];
+    ? SHOPS.filter(s => s.f).flatMap(s => (s.orders || []).concat(mkVoiced(s.id)))
+    : ((SHOPS.find(s => s.id === id) || {}).orders || []).concat(mkVoiced(id));
 const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
 // goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
 // phones show the goods shops and the mixed market; the services (pharmacy, booking desk, tickets) need test mode there
@@ -346,7 +347,13 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
   // the time (always without a generator); otherwise, and for Basic customers, a Basic order
   let gen = typeOf(sh).generated && genLang();
-  if (lvShop(sh)) {
+  if (lv === 'voiced') {
+    // Test mode, Voiced only (games/market-voiced.js): only voiced orders, the ones not yet said this session first
+    all = all.filter(x => x.o.v);
+    const ns = all.filter(x => !MKV_SEEN.has(x.o.vt));
+    if (ns.length) all = ns;
+    gen = false;
+  } else if (lvShop(sh)) {
     const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
     if (own.length && (!gen || Math.random() < 0.5)) {
       all = own;
@@ -422,6 +429,7 @@ function shopCol(sh) {
 let sv = null, // the running Market shift: {sh (shop), q (customers), i, …}
   mkTimer = null;
 function mktGo(cfg) {
+  if (mkvNeed(cfg.t)) return void mkvLoad(cfg.t).then(() => mktGo(cfg)); // voiced orders first (Test mode)
   let n = cfg.n,
     sn = false;
   if (!n) {
@@ -449,6 +457,7 @@ function mktGo(cfg) {
   };
   const T = typeOf(sh);
   if (T.setUp) T.setUp(sv);
+  mkvAll(sv); // Test mode, Voiced only: All (games/market-voiced.js)
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -485,10 +494,11 @@ function mktNext() {
   const T = typeOf(s.sh);
   if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = T.levels ? lvPick(s.cfg) : 'basic',
+    lv = mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
     od = T.order
       ? T.order(s)
       : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
+  if (od && od.o && od.o.vt) MKV_SEEN.add(od.o.vt);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
@@ -520,7 +530,7 @@ function mktNext() {
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : T.sorted ? shelfSort(s.shop, shelf) : mix(shelf);
   // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
-  const hx = ordLv(od.o) === 'basic' ? lvExtra(lv, lines, shelf) : null;
+  const hx = ordLv(od.o) === 'basic' && lv !== 'voiced' ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
     ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
@@ -545,7 +555,7 @@ function mktNext() {
     progHTML(s, `${esc(s.sh.es)}${s.sn ? ' · surprise size' : ''}`, 'Customer') +
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
-    `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
+    `<div class="mkbub"><div class="mkbq">${mkvTag(od.o)}${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
     `<div class="mkwork"><div class="mkshelf${T.small ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-pressed="false" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${mkPic(s, c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
     `<div class="mktray">${T.panel ? T.panel(s) : ''}${T.picks ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();
@@ -613,6 +623,7 @@ function mktNext() {
       if (nx) nx.click();
     };
   if (bq) bq.onclick = e => !e.target.closest('button') && say(txt);
+  mkvBind(st, od.o); // Test mode: Drop on a voiced order (games/market-voiced.js)
   drawTray();
   mkBar();
   if (autoSay !== 'none' || ordEar)
@@ -952,9 +963,10 @@ function mktEnd() {
          )
          .join('')}</div>`
      : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
- }</div></div>` +
+ }${mkvEnd()}</div></div>` +
     endBtns(s);
   bindEnd(s);
+  mkvEndBind(st);
   st.querySelectorAll('[data-pn]').forEach(b => (b.onclick = () => practiseShift(b.dataset.pn, s.missW)));
 }
 
@@ -987,7 +999,8 @@ game('mkt', {
     tg: typeof d.tg === 'string' ? d.tg : 'both', // a two-pack shop: one half, or both
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off'
+    dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
+    vo: d.vo === 'on' || d.vo === 'all' ? d.vo : 'off' // Test mode: Voiced only / All (games/market-voiced.js)
   }),
   opts: [
     [

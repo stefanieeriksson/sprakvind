@@ -21,6 +21,20 @@ prompt.
 - the model that wrote it (e.g. `claude-opus`, `gemini-neon`);
 - kept or rejected (and why, briefly).
 
+## Voiced only (Test mode)
+
+On the Market start screen, with Test mode on, **Voiced only** makes every customer say a voiced order and nothing
+else (if the shop has them in that language). **On:** the ones not yet said this session first. **All:** one shift
+with every voiced order of the shop, once each (no fixed shelf, so each customer's shelf has the order's items).
+
+## Drops (her review in the game)
+
+With Test mode on, a voiced Market order shows its voice and a **Drop** button in the speech bubble; a tap on a reason
+(Weak, Wrong language, Unclear, Repeat, Too long) drops it. Drops wait in the browser until she exports them from a
+shift's end screen (`sprakvind-voiced-drops-<date>.json`, format `sprakvind-voiced-drops/1`: `items` with `lang`,
+`file`, `v`, `t` (the order as written in the file), `why`). When she hands one over, Claude adds `"drop": "<why>"` to
+each order in `languages/<lang>/voiced/<file>.json` (found by its `t`), then she can Clear them in the game.
+
 ## The voices
 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
