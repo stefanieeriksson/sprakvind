@@ -244,7 +244,7 @@ function huGo(cfg) {
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>${thLooks()}`;
+    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
   thPaint(s);
@@ -301,7 +301,7 @@ function huStack(s) {
     `<b>${s.stack.length ? `Coming back: ${s.stack.length}` : 'The stack is empty'}</b>` +
     (s.stack.length
       ? `<div tabindex="0">${s.stack.map(t => `<span style="${thVars(s.G[t.g].c)}"><em lang="${sgBase()}">${esc(t.w.w)}</em><i>${esc(t.w.en)}</i></span>`).join('')}</div>`
-      : '<small>The words you miss land here and come back when the board is empty.</small>');
+      : '');
   const box = el.querySelector('div');
   if (box) box.scrollTop = box.scrollHeight;
 }

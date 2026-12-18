@@ -2222,8 +2222,6 @@ window.SV_STRINGS = {
   Plain: 'Enkla',
   'Block colours': 'Brickornas färger',
   'Plain blocks': 'Enkla brickor',
-  'A game uses as many colours as it has tile groups, from the left. Click one to change it.':
-    'Ett spel använder lika många färger som det har brickgrupper, från vänster. Klicka på en för att ändra den.',
   'This is your pick in the Library.': 'Det här är ditt val i Biblioteket.',
   'Pick packs or groups in the Library to play with those.':
     'Välj paket eller grupper i Biblioteket om du vill spela med dem.',
@@ -2366,8 +2364,6 @@ window.SV_STRINGS = {
   'Clear the board without a clock.': 'Töm brädet utan klocka.',
   'The stack is empty': 'Högen är tom',
   'The stack: the words you missed': 'Högen: orden du missade',
-  'The words you miss land here and come back when the board is empty.':
-    'Orden du missar hamnar här och kommer tillbaka när brädet är tomt.',
   'Coming back: #': 'Kommer tillbaka: #',
   'The word before': 'Ordet före',
   'The next word': 'Nästa ord',

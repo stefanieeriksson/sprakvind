@@ -1,9 +1,8 @@
 # Word Hunt
 
-Four ways to play with the small words on a board of blocks (Test mode; tablets and laptops): **Survival, Tempo, Casual** and
+Four ways to play with the small words on a board of blocks (tablets and laptops; out of Test mode since 18 Dec 2026): **Survival, Tempo, Casual** and
 **Match 3**. Stefanie's design, 16 and 17 Dec 2026. Code: `js/games/three.js` (the start screen and Match 3), `js/games/hunt.js` (the
-other three), `js/games/hunt-art.js` (the start pages with a picture), `css/34-three.css`, `35-hunt`, `36-three-start`. Switch it on:
-Settings → Test mode, then Games in the header.
+other three), `js/games/hunt-art.js` (the start pages with a picture), `css/34-three.css`, `35-hunt`, `36-three-start`.
 
 Until 17 Dec 2026 Match 3 was a game of its own, Three in a row. Inside the code it still has its old names (`thr`, `three.json`,
 the page `/three` and the `three` in analytics). What was taken away then (Match by aspect v1 / function / parts of speech, the
@@ -12,7 +11,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 ## The start screen
 
 - Four cards, in this order: Tempo, Casual (picked the first time), Survival, Match 3. Under them: **Board** (16, 30 or 56, the number in a circle over the little board) and **On top**
-  (Word or Meaning); both are greyed out for Match 3. More choices is a fold.
+  (Word or Meaning); both are greyed out for Match 3. More options is a fold.
 - **Tile groups are not chosen, only shown**: everything picked in the Library, and a random 8 when that is more, on every board. Nothing
   picked: a random 8 of the open DNA groups; other packs only fill up when there are fewer than 8 (her rule, 17 Dec 2026). A group inside a DNA pack is a tile group, and so is every other word pack as a whole.
   Words with the same meaning are both right, whichever pack they are in.
@@ -23,18 +22,18 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   v2's room without coils and water heater, with v1's flowing glass pipes, and not too many flasks; no city in the window.
 - The tile groups are pills in the Library's status colours (need, emerging, getting there, solid). A click takes one out of the pick, in
   the left panel too; the last one out means everything again.
-- More choices also has everything about how a game looks: the palettes, the eight colours, block colours on/off, word / symbol, and
-  the look of the plain blocks (enamel, candy, flat).
+- More options also has everything about how a game looks: the palettes, the blocks (Plain, Alien, Lab), block colours on/off,
+  word / symbol, and the look of the plain blocks (enamel, candy, flat). The eight colour pickers are only in Test mode.
 
 ## Themes and colours
 
-- The themes in all four games: Blocks, Haunted house, Alien and Lab (`TH_THEMES`), with buttons under the game. The start page's look and
-  the game's theme are one choice. A theme has a faint, still picture behind the game (the words come first), a frame and its letters.
-- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass), Haunted house (old wood). Any style goes with any theme; in More choices and
-  under the game. A theme starts with its own; what you pick is kept per theme.
+- One theme in all four games since 18 Dec 2026 (her choice): Lab v4 (`TH_THEME`), with no buttons under the game. Its faint, still
+  picture is behind the game (`HP_ROOM`; the words come first), with its frame and letters. The start page is Lab v4 too; its other
+  looks (Blocks, Haunted house, Alien, Lab v1–v3) can be picked only in Test mode.
+- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood went on 18 Dec 2026.
 - Themes that were tried and put away: docs/theme-ideas.md.
-- Palettes (`TH_PALS`): Berry (her pick, the one for Blocks), Original (her first one) and one per theme; any of them can be picked in any
-  theme. Haunted house and Lab start in Alien A's colours (her pick, 17 Dec 2026); their own palettes are still in the list. What you pick or change is kept per theme. Balanced, Reef and Retro went on 17 Dec 2026.
+- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick) and Lab. Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
+  on 18 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
   colour-blind eyes. A new palette: try all orders and keep the one with the biggest smallest difference (OKLab, with protan and deutan).
 
@@ -42,13 +41,13 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 - 8 x 7 blocks, every block a word. Drag a block onto its neighbour (or space + an arrow key); three or more of the same
   **group** in a line go. A swap that makes no match isn't allowed and costs nothing.
-- What matches (More choices): the tile groups (the groups inside the DNA packs, docs/dna.md; at first) or word pairs (a word, its
+- What matches (More options): the tile groups (the groups inside the DNA packs, docs/dna.md; at first) or word pairs (a word, its
   translation and its symbol). The game hands out the colours anew every time and lists the groups beside the board.
 - 4 in a line leaves a bomb (it takes the 8 around it along), 5 clears a row and a column. Chains multiply the points.
 - A tap turns a block over to its translation, one at a time; turn it back before you drag (her choice, so that a look
   never costs a move). "Read aloud on a question" in Settings reads the word or a sentence.
 - The translations flash on a match.
-- Play until (More choices): until you're stuck, with no goal (at first: you can't win, only get stuck or press End game) or with 20, 40
+- Play until (More options, Test mode only; without it always until you're stuck, with no goal): until you're stuck, with no goal (at first: you can't win, only get stuck or press End game) or with 20, 40
   or 60 matches to reach first; or a number of moves or minutes, where a stuck board is mixed again.
 - Choices about the look and the best scores are kept on the device (`sprakvind-three` in localStorage).
 - The words you match show above the board.

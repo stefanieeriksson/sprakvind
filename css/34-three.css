@@ -339,26 +339,6 @@
 }
 
 /* ---------- the blocks of the themes: the same colours and the same letters, another material ---------- */
-/* old wood, with a nail in each top corner */
-.thboard[data-skin='wood'] .thb {
-  border-radius: 5px 3px 7px 4px;
-  background:
-    radial-gradient(circle at 6% 13%, #15101f 0 2.5px, rgb(255 255 255 / 0.4) 2.6px 3.4px, transparent 3.6px),
-    radial-gradient(
-      circle at 94% 13%,
-      #15101f 0 2.5px,
-      rgb(255 255 255 / 0.4) 2.6px 3.4px,
-      transparent 3.6px
-    ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='1.3'%3E%3Cpath d='M0 9q30-5 52 1t48-2M0 19q22 6 40 0t60 3M0 52q26-6 50 0t50-3M0 61q34 5 60-1t40 2'/%3E%3Cpath d='M70 52q8-9 18 0-10 8-18 0z'/%3E%3C/g%3E%3C/svg%3E")
-      center / 100% 100%,
-    var(--k);
-  box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 0.28),
-    inset 0 -5px 0 rgb(0 0 0 / 0.36),
-    inset 2px 0 0 rgb(0 0 0 / 0.14),
-    inset -2px 0 0 rgb(0 0 0 / 0.14);
-}
 /* a screen that is on */
 .thboard[data-skin='screen'] .thb {
   border-radius: 16px 4px;
@@ -398,9 +378,6 @@
 }
 .thboard[data-skin='glass'] .thb .thw.xx {
   font-size: calc(1.12cqw * var(--z, 1));
-}
-.thboard[data-skin='wood'] .then {
-  border-radius: 5px;
 }
 .thboard[data-skin='screen'] .then {
   border-radius: 16px 4px;
@@ -471,42 +448,24 @@
   font-size: 14.5px;
   font-weight: 700;
 }
-/* the theme's buttons, under the game */
-.thlooks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 34px;
-  margin-top: 14px;
+/* the Leave pop-up during Word Hunt: the lab's colours (her wish, 18 Dec 2026; every other game keeps the cream one) */
+body:has(.stage[data-look='thr']) #leave {
+  border-color: #3a4470;
+  background: #141832;
+  color: #e8f0ff;
 }
-.thlooks > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
+body:has(.stage[data-look='thr']) #leave::backdrop {
+  background: rgb(5 6 15 / 0.6);
 }
-.thlooks > div[hidden] {
-  display: none;
+body:has(.stage[data-look='thr']) #leave #lvgo {
+  border-color: #7fe0ff;
+  background: #7fe0ff;
+  color: #0b1020;
 }
-.thlooks span {
-  margin-right: 5px;
-  font-size: 14px;
-  font-weight: 700;
-}
-#stage .thlooks button {
-  min-height: 36px;
-  margin: 0;
-  padding: 4px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--thbg), #fff 15%);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-#stage .thlooks button[aria-pressed='true'] {
-  background: #fff;
-  color: #1d1e24;
+body:has(.stage[data-look='thr']) #leave #lvstay {
+  border-color: #7fb8e8;
+  background: none;
+  color: #e8f0ff;
 }
 
 /* ---------- the side ---------- */
