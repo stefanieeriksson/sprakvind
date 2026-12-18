@@ -50,6 +50,74 @@ kept for each theme.
   Every entry must fit every person of every verb that uses the list, and no two may have the same English.
 - A new language: add the file and put its code in `VB_LANGS`.
 
+## Growing the content (plan, her OK, 18 Dec 2026)
+
+Today each verb has one hand-written `rest` list, so rounds repeat. The plan: the third word is **built from the word packs**,
+by meaning, so it changes every round and grows with every pack, and adding a verb costs one line of data. Present tense only
+(this game isn't built for the past; no German *hat gemacht*). The data comes first (recipes "Verbs data: …" in
+`docs/gemini-tasks.md`); the game code comes later. Third words come mostly from unlocked packs, a few locked ones when
+needed against repetition (her call).
+
+**Where the data goes** (all Verbs data on a word sits in one field, `vb`, so it never clashes with other fields):
+
+1. **Noun packs** (`cafe`, `ciudad`, `ropa` …): `vb.t` = the meaning tags (below); `vb.mass: 1` = used without an article
+   (*bebo té*, *ich trinke Tee*, *jag dricker te*). Places also get the phrases no rule makes: `vb.go` ("to"), `vb.at`
+   ("be at"), and in Japanese `vb.in` (where something is done, で). Each phrase is `[the phrase, its English]`.
+   ```json
+   { "w": "el mercado", "en": "market", "g": "m", …, "vb": { "t": ["place"], "go": ["al mercado", "to the market"], "at": ["en el mercado", "at the market"] } }
+   { "w": "der Tee", "en": "tea", "g": "m", …, "vb": { "t": ["drink"], "mass": 1 } }
+   ```
+   Articles come from `g` by rule (*un/una*, *einen/eine/ein*, *en/ett*); English *a/an* by rule.
+2. **Adjective packs** (`adj`, `adj2`, `feel`): `vb.t` = `state` (how a person is now: *estar*), `trait` (how a person is:
+   *ser*), both, or none (colours, shapes: they don't describe a person). `vb.en2` = the English when it changes with the tag
+   (*listo*: trait "clever", state "ready" → `"en2": {"state": "ready"}`). `vb.fm` = the forms, Spanish and French
+   `[m, f, m plural, f plural]`, Swedish `[en, ett, plural]` (*stor, stort, stora*). German and English need none.
+3. **Verb packs** (`verb`, `verb2`, `verb3`): `vb.t: ["act"]` on a verb that can follow *can* for every person (*puedo nadar,
+   ich kann schwimmen, jag kan simma*). The English is the meaning without "to".
+4. **`verbs.json`**: the verbs the game plays. The four of today stay as they are; new ones go in a new list, `more`, which
+   today's game doesn't read yet:
+   ```json
+   { "of": "comer", "en": ["eat", "eats"], "forms": ["como", "comes", "come", "come", "come", "comemos", "coméis", "comen", "comen"],
+     "parts": ["com|o", "com|es", "com|e", "com|e", "com|e", "com|emos", "com|éis", "com|en", "com|en"], "takes": ["food"] }
+   ```
+   - `forms`: present tense, in the order of the file's `persons`. Swedish and Japanese (`given`): one form, `["äter"]`, `["たべます"]`.
+   - `parts`: the same forms with `|` between the stem and the ending, so the game can show the ending (her idea): a stem change
+     shows as another stem (*pued|o … pod|emos*, *fähr|st*); a fully irregular form has no `|` (*voy*, *bin*). Japanese: たべ|ます.
+     Swedish: none.
+   - `takes`: what the third word can be: meaning tags (food, drink …), `go` / `at` / `in` (a place's phrase), `act` (a verb
+     after it), `state` / `trait` (an adjective in the person's form).
+   - German `case: "dat"` for a verb with a dative object (*helfen*: *einem/einer*). Japanese `p`: the particle before the
+     third word (を, に, で).
+   - Leave out what doesn't fit *who + verb + third word*: reflexive verbs (*levantarse*, *sich waschen*), German separable
+     verbs (*anrufen*), *gustar*-type verbs.
+
+**The meaning tags** (a fixed list; nothing else is allowed):
+
+| Tag | For | Example verbs |
+|---|---|---|
+| `food` | something you eat | eat, buy, cook |
+| `drink` | something you drink | drink, buy |
+| `thing` | an object you can have, carry, buy, need | have, buy, need, take, find |
+| `wear` | clothes, shoes, jewellery | wear, buy |
+| `read` | something you read | read, write, buy |
+| `play` | a sport, game or instrument | play |
+| `open` | something you open and close | open, close |
+| `animal` | an animal | have, see |
+| `person` | a person, a family member, a job | call, visit, help, see |
+| `vehicle` | something you travel in | take, drive, buy |
+| `place` | a place you go to or are at (needs `go` and `at`) | go, come, be, live, work |
+| `time` | a time word (*hoy*, *morgen*) | sleep, work, come |
+| `act` | (verb packs) a verb that can follow *can* | can, want, must |
+| `state`, `trait` | (adjective packs) see above | be (*estar*, *ser*) |
+
+Every tagged word must make sense with every verb that takes its tag, for every person ("I eat a chair" is what the tags
+prevent). Tags are about meaning, so English is tagged first and the other languages follow it by meaning.
+
+**Per language:** Spanish and English: as above. German: `case` for dative verbs; places need their phrases (*zum Arzt /
+beim Arzt*). Swedish: the verb is given; the last word teaches *en/ett* and adjective endings. Japanese: the verb is given and
+last; the third word is a noun plus the verb's particle; places have `go` (に), `at` (に) and `in` (で). French (not in the
+game yet): like Spanish, plus *j'* before a vowel in the Who piece.
+
 ## Later, maybe
 
 Several verbs mixed, so that the third word decides between *ser* and *estar*; more verbs; chips.

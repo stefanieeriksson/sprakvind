@@ -36,6 +36,21 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 ```
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
+
+The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
+different files, so they can run side by side, each in its own AI chat:
+
+```
+4 tasks, one after another sequentially, each its own PR, English must be first
+
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: en
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: es
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: de
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: fr
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: sv
+Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: ja
+```
+(The same with "Verbs data: adjectives", "Verbs data: can-verbs" and "Verbs data: verb tables".)
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
@@ -229,6 +244,73 @@ fun example sentences welcome. Write each language's own sentences and questions
 
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
+
+## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
+
+**Why:** the Verbs game will build its third word from the word packs, by meaning, and play many more verbs. These four
+recipes add the data; the game code comes later. Read **"Growing the content" in `docs/verbs.md` first**: the `vb` field,
+the fixed tag list and the rules are there. Any AI can do these (Gemini, another Claude chat): the steps are the same.
+
+**For all four:**
+- **Input:** a language. Do the whole task for that language in one PR. Branch from `main`: `lang/<code>-vdata-<task>`
+  (`nouns`, `adj`, `act`, `verbs`), for example `lang/de-vdata-nouns`.
+- **English (`en`) first.** `en` is the pack for Swedish speakers: there the word (`w`) is English and `en` holds Swedish.
+  The other languages follow the English tagging **by meaning**: open the `en` branch of the same task (or `main` once it is
+  merged), find the word with the same meaning, and use its tags, checking that they still fit in this language. A word with
+  no English match is tagged on its own. List differences from English in the PR.
+- Only add the `vb` field. Never change, reorder or remove words or other fields (saved progress depends on them).
+  Use only the tags in the list in `docs/verbs.md`; if a word needs one that isn't there, leave it untagged and list it
+  under "Needs app work".
+- Do a separate review pass: does every tagged word fit every verb that takes its tag, for every person ("I eat a chair")?
+  When in doubt, leave the tag out: fewer, safe tags beat many risky ones.
+- Run `node tools/check.js` before the PR. In the PR description: how many words got which tag, what was left out and why.
+
+### Recipe: Verbs data: nouns
+
+**Files:** every noun in `languages/<code>/packs/*.json` (not the DNA packs: `dwho`, `dact`, `dptm`, `dplot`).
+
+**Do:** `vb.t` with the meaning tags that fit; `vb.mass: 1` when the word is normally used without an article in "I eat /
+drink / buy ___" (water, bread, tea, rice); for every `place`: `vb.go` and `vb.at`, each `[phrase, English]`, the way people
+really say it (*al médico / en el médico*, *zum Arzt / beim Arzt*, *till affären / i affären*, *à la plage / à la plage*,
+*to the shop / at the shop*). Japanese: also `vb.in` (で: where something is done): `"go": ["がっこうに", "to school"]`,
+`"at": ["がっこうに", "at school"]`, `"in": ["がっこうで", "at school"]`. A noun that fits no tag gets no `vb`.
+
+### Recipe: Verbs data: adjectives
+
+**Files:** `adj.json`, `adj2.json`, `feel.json` in `languages/<code>/packs/`.
+
+**Do:** `vb.t`: `state` (how a person is right now: tired, hungry, ready), `trait` (how a person is: tall, kind, clever),
+both, or none (an adjective that doesn't describe a person: colours, shapes, materials). When the meaning changes with the
+tag, `vb.en2` gives the other English: *listo* `"t": ["trait", "state"], "en2": {"state": "ready"}` (en = "clever").
+`vb.fm`, the forms: Spanish and French `[m, f, m plural, f plural]` (*cansado, cansada, cansados, cansadas*), Swedish
+`[en, ett, plural]` (*stor, stort, stora*). German, English and Japanese: no `fm`.
+
+### Recipe: Verbs data: can-verbs
+
+**Files:** `verb.json`, `verb2.json`, `verb3.json` in `languages/<code>/packs/`.
+
+**Do:** `vb.t: ["act"]` on every verb that can follow *can* for every person and still make an everyday sentence on its own
+(*puedo nadar, ich kann schwimmen, jag kan simma, I can swim, およげます* is not this pattern in Japanese: for `ja`, tag the
+verbs that work in ～ことができます, *およぐことができます*). Leave out verbs that need something more to make sense (*to put*,
+*to give*) and reflexive verbs.
+
+### Recipe: Verbs data: verb tables
+
+**File:** `languages/<code>/verbs.json` (Spanish, German, Swedish and Japanese have one; for English and French, make it:
+copy the Spanish file's `format`, write `lang`, the `persons` in that language's order with `w`, `en`, `k`, `g`, `s` as in
+`docs/verbs.md`, `verbs: []` and `rest: {}`).
+
+**Do:** add a list `more` (leave `verbs` and `rest` as they are) with these 25 verbs, in this order, each as in the example
+in `docs/verbs.md`: **eat, drink, read, write, buy, need, have, take, wear, play, open, close, cook, see, call, visit, help,
+go, come, live, work, sleep, can, want, must.** Skip a verb that doesn't fit *who + verb + third word* in this language
+(reflexive, separable, *gustar*-type) and say so in the PR.
+- `forms`: present tense, in the order of the file's `persons`; Swedish and Japanese (`given`): one form (Japanese: polite
+  ます form).
+- `parts`: the same forms with `|` between stem and ending; no `|` in a fully irregular form; Swedish: leave `parts` out.
+- `en`: `[base, he/she form]`: `["eat", "eats"]`; *can* / *must*: `["can", "can"]`.
+- `takes`: the tags its third word can have (a place verb takes `go` or `at`; *can, want, must* take `act`). Only tags from the
+  list. German: `case: "dat"` for a dative verb. Japanese: `p`, the particle (を, に, で).
+- Check every form twice, against a grammar you trust: these tables are what players learn.
 
 ## Recipe: First round questions
 

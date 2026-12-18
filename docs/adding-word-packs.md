@@ -98,6 +98,7 @@ in js/core/sets.js (a 24×24 stroke SVG). Only add one if the owner asks.
 | `def` | Swedish nouns | The definite form: "huset", "lägenheten". |
 | `f1` | verbs | The first-person present form, e.g. "yo soy", "ich bin", "jag är", "たべます". |
 | `alt` | no | Other spellings that count as right when typing: `["vale", "va"]`. |
+| `vb` | no | Data for the Verbs game: meaning tags, places' phrases, adjective forms, `act` on verbs. The format and the fixed tag list are in `docs/verbs.md` ("Growing the content"); filled by the "Verbs data" recipes in `docs/gemini-tasks.md`. |
 | `t` | no | This word's type when it differs from the pack's `t`. |
 | `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
 | `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words" and docs/dna.md. The game uses `grp` when the pack has `parts`; `ch` isn't used yet. |
