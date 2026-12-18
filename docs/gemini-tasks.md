@@ -90,6 +90,19 @@ Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
 ```
 
+The `more` field for a pack (definitions, synonyms…; test in the Casino's other kinds):
+
+```
+Pack: feel
+
+Do these one at a time, each its own PR. Use the Pack above for every line.
+
+Do the "More field" task in docs/gemini-tasks.md. Language: en.
+Do the "More field" task in docs/gemini-tasks.md. Language: es.
+Do the "More field" task in docs/gemini-tasks.md. Language: de.
+Do the "More field" task in docs/gemini-tasks.md. Language: fr.
+```
+
 Short voiced lines (3–6 words) for a pack:
 
 ```
@@ -295,7 +308,9 @@ example, and anything that needs app work.
 a starting list of English words). The same pack exists in every language with the same id.
 
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
-(default `.45/.40/.15`; docs/slots.md) and `Local: <n>` (alternatives per local slot, default 4, up to 8). Do **all six languages, one
+(default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `More: <n>` (how many
+of the pack's words get a `more` field, "More field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
+(short voiced lines, "Voiced short lines" recipe; default 30; not ja). Do **all six languages, one
 after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
@@ -333,11 +348,13 @@ without `slots.json` yet gets no global slots (say so in the PR). Write each lan
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
 
-**Then the voiced sentences** (her plan, 18 Dec 2026): a new pack also gets voiced sentences, by the "Voiced sentences"
-recipe, once its pack PRs are in. End the last language's PR description with the prompt for it, ready to paste, one
-line per language (not ja), with Per word by the pack's kind: 4 for packs played a lot (verbs, the DNA packs,
-adjectives), 2 for B1–B2 topic packs, 3 for the rest. For example:
-`Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: outdoors. Per word: 3.`
+**In the same PR, every language but ja** (her call, 18 Dec 2026: part of every new pack, no extra prompt): once the
+pack itself is done and checked, on the same branch,
+1. the voiced sentences, by the "Voiced sentences" recipe, with Per word 4 for packs played a lot (verbs, the DNA
+   packs, adjectives) and 3 for the rest, B1–B2 packs included (they are what the voiced sentences are for);
+2. the short voiced lines, by the "Voiced short lines" recipe, with Count = Short;
+3. when More isn't 0: the `more` field on More words, by the "More field" recipe.
+Each step runs its own checks. The PR description lists each step's counts too.
 
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
 
@@ -513,7 +530,7 @@ fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the
 them yet.
 
 **Input:** a language, one pack, and optionally `Per word: <n>` (how many voiced sentences each word gets, 1–4; default
-3). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
+3; 4 for verbs, the DNA packs and adjectives; never fewer for B1–B2 packs, her call, 18 Dec 2026). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
 as written there; never look up or name where a voice came from. Also read every file already in
@@ -586,6 +603,33 @@ a formula. Change nothing outside `languages/<code>/voiced/`.
 
 **PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
 was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
+
+## Recipe: More field
+
+**Why:** a word's `more` field (definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
+look-alikes; all in the language itself) feeds the Casino's other kinds of question (Test mode, games/casino-sense.js).
+Only Swedish has it so far; this fills other languages and packs so she can see whether the questions are interesting
+(her plan, 18 Dec 2026).
+
+**Input:** a language (not ja), one pack, and optionally `Words: <n>` (how many of the pack's words get one; default
+`all`). With fewer than all, take the words that give the best questions (clear meaning, good opposites or look-alikes).
+
+**Read first:** "The `more` field" in `docs/adding-word-packs.md` (every key, its rules) and the Swedish packs that
+have it (`languages/sv/packs/feel.json`, `adj.json`, `verb2.json`, `adv2.json`) as examples of the style.
+
+**Do:** add `more` to the chosen words of `languages/<code>/packs/<pack>.json`:
+- `df`, `gap` and `clue` on every chosen word; `syn`, `near`, `opp`, `look`, `close` only where there is something good
+  (leave a key out rather than force it).
+- Everything in the language being learned, at the pack's level or easier; `gap`'s answers in the form the sentence
+  needs, with exactly one that fits.
+- A word is in only one of the lists, and a definition or clue must not fit a word in `opp`, `look` or `gap`.
+- Change nothing else: never reorder, remove or rename words or other fields.
+
+**Check before the PR:** `node tools/check.js` (no errors). Then a separate review pass: read every `gap` and check
+that only one answer fits; replace anything doubtful.
+
+**PR:** branch `lang/<code>-more-<pack>-<yyyymmdd>`. In the description: how many words got `more`, and per key how
+many have it.
 
 ## Recipe: Voiced short lines
 
