@@ -615,6 +615,7 @@ function mktNext() {
       if (nx) nx.click();
     };
   if (bq) bq.onclick = e => !e.target.closest('button') && say(txt);
+  mkvBind(st, od.o); // Test mode: Drop on a voiced order (games/market-voiced.js)
   drawTray();
   mkBar();
   if (autoSay !== 'none' || ordEar)
@@ -954,9 +955,10 @@ function mktEnd() {
          )
          .join('')}</div>`
      : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
- }</div></div>` +
+ }${mkvEnd()}</div></div>` +
     endBtns(s);
   bindEnd(s);
+  mkvEndBind(st);
   st.querySelectorAll('[data-pn]').forEach(b => (b.onclick = () => practiseShift(b.dataset.pn, s.missW)));
 }
 

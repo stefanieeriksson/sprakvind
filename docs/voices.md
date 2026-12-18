@@ -21,6 +21,14 @@ prompt.
 - the model that wrote it (e.g. `claude-opus`, `gemini-neon`);
 - kept or rejected (and why, briefly).
 
+## Drops (her review in the game)
+
+With Test mode on, a voiced Market order shows its voice and a **Drop** button in the speech bubble; a tap on a reason
+(Weak, Wrong language, Unclear, Repeat, Too long) drops it. Drops wait in the browser until she exports them from a
+shift's end screen (`sprakvind-voiced-drops-<date>.json`, format `sprakvind-voiced-drops/1`: `items` with `lang`,
+`file`, `v`, `t` (the order as written in the file), `why`). When she hands one over, Claude adds `"drop": "<why>"` to
+each order in `languages/<lang>/voiced/<file>.json` (found by its `t`), then she can Clear them in the game.
+
 ## The voices
 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
