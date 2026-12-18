@@ -5,7 +5,7 @@
 // data/coverage.json; everything that can be counted is counted here, live, from the language files (like Preview), so
 // it is never out of date. Four tabs:
 // - Summary: every construct, one column per language (words: % of all words; the rest: counts).
-// - Activities: constructs × activities, Live / Test / Preview / Planned (from data/coverage.json); a filter shows all
+// - Activities: constructs × activities ("Casino extended": the Casino's questions from the extended field), Live / Test / Preview / Planned (from data/coverage.json); a filter shows all
 //   constructs, the word ones or the activity ones (her wish, 18 Dec 2026).
 // - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as % (her
 //   choice, 18 Dec 2026: the pack's word count stands beside it; the count of words is in the tooltip).
