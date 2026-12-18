@@ -185,10 +185,11 @@ const lineShort = l =>
   `${l.q} × ${core(l.c.es)}${l.size ? ' (' + szName(l.size) + ')' : ''}${l.col ? ' (' + colName(l.col) + ')' : ''}`;
 // orders are written in the language file (so the grammar is right in every language); the game picks one that fits:
 // 1 thing for the first customers, up to 3 later, one more for a grumpy one, and words you're weaker on first
+// (with Test mode on, a goods shop's voiced orders join them: games/market-voiced.js)
 const shopOrders = id =>
   id === 'mix'
-    ? SHOPS.filter(s => s.f).flatMap(s => s.orders || [])
-    : (SHOPS.find(s => s.id === id) || {}).orders || [];
+    ? SHOPS.filter(s => s.f).flatMap(s => (s.orders || []).concat(mkVoiced(s.id)))
+    : ((SHOPS.find(s => s.id === id) || {}).orders || []).concat(mkVoiced(id));
 const itemOf = w => C.find(c => c.t === 'n' && c.es === w);
 // goods shops: a shop with a shelf grid that isn't a service and isn't the mixed market
 // phones show the goods shops and the mixed market; the services (pharmacy, booking desk, tickets) need test mode there
@@ -422,6 +423,7 @@ function shopCol(sh) {
 let sv = null, // the running Market shift: {sh (shop), q (customers), i, …}
   mkTimer = null;
 function mktGo(cfg) {
+  if (mkvNeed(cfg.t)) return void mkvLoad(cfg.t).then(() => mktGo(cfg)); // voiced orders first (Test mode)
   let n = cfg.n,
     sn = false;
   if (!n) {
@@ -545,7 +547,7 @@ function mktNext() {
     progHTML(s, `${esc(s.sh.es)}${s.sn ? ' · surprise size' : ''}`, 'Customer') +
     `<div class="mkscene" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><div class="mkaw" aria-hidden="true"></div>` +
     `<div class="mkcust${cu.grumpy ? ' grumpy' : ''}"><div class="mkav" aria-hidden="true"><svg viewBox="0 0 60 70">${cu.html}</svg>${cu.who ? `<small lang="${LANG.code}">${esc(cu.who)}</small>` : ''}</div>` +
-    `<div class="mkbub"><div class="mkbq">${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
+    `<div class="mkbub"><div class="mkbq">${mkvTag(od.o)}${ordEar ? `<div class="ordw ear"><p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p><button type="button" class="earc" data-say="${esc(txt)}" aria-label="Listen to the order again">${SPK}<span><b>Listen to the order</b><small>Play it again (Q)</small></span></button></div>` : `<p class="mkord" lang="${LANG.code}" id="mkord">${esc(txt)}</p>${spk(txt)}${hideOf('mkt', 'order') === 'off' ? '<small class="muted">No voice here, so the order is shown.</small>' : ''}`}<div class="mkpat"><span class="mkpl">${cu.grumpy ? 'Grumpy: wants more today' : 'Patience'}</span><span class="mkbar"><i id="patb"></i></span></div></div><div class="mknx"><span class="pri mknxg" aria-hidden="true">Next customer</span></div></div></div></div>` +
     `<div class="mkwork"><div class="mkshelf${T.small ? ' fx' : ''}" role="group" aria-label="The shelf: click to put on the counter">${shelf.map(c => `<button class="mki${lab(c) ? '' : ' nolab'}" data-id="${c.id}" aria-pressed="false" aria-label="${lab(c) ? esc(c.es) : 'Unlabelled item'}"><span class="mke" aria-hidden="true">${mkPic(s, c)}</span>${lab(c) ? `<span class="mkl" lang="${LANG.code}">${esc(core(c.es))}</span>` : ''}</button>`).join('')}${Array.from({ length: Math.max(0, 12 - shelf.length) }, () => '<span class="mki empty" aria-hidden="true"></span>').join('')}</div>` +
     `<div class="mktray">${T.panel ? T.panel(s) : ''}${T.picks ? '<ul id="tray" hidden></ul>' : '<div class="mkth"><b>On the counter</b><button id="clr" class="mkclr">Clear</button></div><ul id="tray" aria-live="polite"></ul>'}</div></div>`;
   actRow();

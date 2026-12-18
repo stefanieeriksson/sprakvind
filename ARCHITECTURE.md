@@ -80,6 +80,7 @@ js/
     market-types.js   The kinds of places (goods shop, mixed market, pharmacy; the services at the end of their own files):
                         each describes itself once with shopType(id, {...}), read by market.js. The fields are in its header.
     market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
+    market-voiced.js  Voiced orders (Test mode): a goods shop's languages/<code>/voiced/market-<shop>.json joins its orders; the bubble says who talks.
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.
