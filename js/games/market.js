@@ -354,8 +354,12 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
     if (ns.length) all = ns;
     gen = false;
   } else if (lvShop(sh)) {
-    const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
-    if (own.length && (!gen || Math.random() < 0.5)) {
+    const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [],
+      vo = own.filter(x => x.o.v); // voiced orders (Test mode): 9 in 10 such customers say one (her choice, 18 Dec 2026)
+    if (vo.length && Math.random() < 0.9) {
+      all = vo;
+      gen = false;
+    } else if (own.length && (!gen || Math.random() < 0.5)) {
       all = own;
       gen = false;
     } else {
