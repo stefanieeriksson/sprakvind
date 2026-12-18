@@ -50,7 +50,7 @@ Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: fr
 Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: sv
 Do the "Verbs data: nouns" task in docs/gemini-tasks.md. Language: ja
 ```
-More verbs later: `Do the "Verbs data: verb tables" task in docs/gemini-tasks.md. Language: es. Count: 75.`
+More verbs later: `Do the "Verbs data: verb tables" task in docs/gemini-tasks.md. Language: es. Count: all.`
 (The same with "Verbs data: adjectives", "Verbs data: can-verbs" and "Verbs data: verb tables". After "nouns", run
 "Verbs data: nouns, part 2" the same way, English first.)
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
@@ -325,9 +325,11 @@ tag, `vb.en2` gives the other English: *listo* `"t": ["trait", "state"], "en2": 
 copy the Spanish file's `format`, write `lang`, the `persons` in that language's order with `w`, `en`, `k`, `g`, `s` as in
 `docs/verbs.md`, `verbs: []` and `rest: {}`).
 
-**More verbs (input "Count: <n>"):** when `more` already has verbs, add the next `n` verbs instead: the most common
-everyday verbs in the language's `verb`, `verb2` and `verb3` packs that aren't in `more` yet, in the same format and with the
-same rules. Branch `lang/<code>-vdata-verbs-<n>`. List the verbs added and the ones skipped (and why) in the PR.
+**More verbs (input "Count: <n>" or "Count: all"):** when `more` already has verbs, add the next `n` verbs instead (`all`:
+every verb in the language's `verb`, `verb2` and `verb3` packs that isn't in `more` yet and fits *who + verb + third word*),
+most common first, in the same format and with the same rules. Also give the four verbs in `verbs` their `parts` (the
+same forms with `|`), if they don't have them yet. Branch `lang/<code>-vdata-verbs-<n>`. List the verbs added and the
+ones skipped (and why) in the PR.
 
 **Do:** add a list `more` (leave `verbs` and `rest` as they are) with these 25 verbs, in this order, each as in the example
 in `docs/verbs.md`: **eat, drink, read, write, buy, need, have, take, wear, play, open, close, cook, see, call, visit, help,
