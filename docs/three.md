@@ -24,8 +24,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   the left panel too; the last one out means everything again.
 - More options (redone 18 Dec 2026, her design): one column, Game then Look, in the old quiet box. Game: switches for Sentence
   under the word, New groups join, Duplicates (one short line each); Match for Match 3; Play until in Test mode. Look: the block
-  styles, each a block in its own style with its name on it, the picked one in a cyan ring (Enamel, Candy, Flat, Alien, Lab;
-  Haunted house in Test mode); Block colours (the palettes show only when it is on); Blocks show (Word, Symbol, Both); the
+  styles, each a block in its own style with its name on it, the picked one in a cyan ring (Enamel, Candy, Flat, Alien, Lab); Block colours (the palettes show only when it is on); Blocks show (Word, Symbol, Both); the
   palettes; the eight colour pickers in Test mode. No sample words, no preview.
 
 ## Themes and colours
@@ -33,8 +32,8 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 - One theme in all four games since 18 Dec 2026 (her choice): Lab v4, with no buttons under the game. Its faint, still picture is behind
   the game (`HP_ROOMS`; the words come first), with its frame and letters. The start page is Lab v4 too.
 - Test mode keeps the rest: the start page's other looks (Blocks, Haunted house, Alien, Lab v1–v3), the themes under a game (Blocks,
-  Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`) and the wood blocks.
-- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start); Haunted house (old wood) in Test mode.
+  Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`).
+- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood (Haunted house) went on 18 Dec 2026.
 - Themes that were tried and put away: docs/theme-ideas.md.
 - Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick) and Lab. Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
   on 18 Dec 2026.

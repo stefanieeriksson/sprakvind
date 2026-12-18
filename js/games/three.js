@@ -10,7 +10,7 @@
 // - The end: when you're stuck, with no goal (so you can only lose, or end it yourself: her default, 17 Dec 2026) or with a
 //   number of matches to reach first; or after a number of moves or minutes (a stuck board is mixed again).
 // - How it looks (thP, kept on the device) is picked on the start screen, in More options. Every game is in Lab v4 (her choice,
-//   18 Dec 2026). Only in Test mode: the other start-page looks, the themes under a game (TH_THEMES), the wood blocks, your own
+//   18 Dec 2026). Only in Test mode: the other start-page looks, the themes under a game (TH_THEMES), your own
 //   colours and Play until.
 // Words: languages/<code>/three.json ({w, en, g: group (by aspect), a: aspect v1, f: function, k: kind, s: sign}), fetched when the screen opens.
 // Symbols: SG_ART (games/signs-art.js); a word without one shows as a word. No chips, no word progress.
@@ -34,7 +34,7 @@ const TH_PALS = [
 // The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css. Your palette and blocks are kept per theme.
 const TH_THEMES = [
   ['blocks', 'Blocks', 'berry', 'plain'],
-  ['haunted', 'Haunted house', 'alien', 'wood'],
+  ['haunted', 'Haunted house', 'alien', 'plain'],
   ['alien', 'Alien', 'alien', 'screen'],
   ['lab', 'Lab', 'alien', 'glass']
 ];
@@ -42,8 +42,7 @@ const TH_THEMES = [
 const TH_MADE = [
   ['plain', 'Plain'],
   ['screen', 'Alien'],
-  ['glass', 'Lab'],
-  ['wood', 'Haunted house'] // Test mode only
+  ['glass', 'Lab']
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
 const TH_SLICES = [
@@ -130,18 +129,15 @@ const TH_TILES = [
   ['candy', 'Candy'],
   ['flat', 'Flat'],
   ['screen', 'Alien'],
-  ['glass', 'Lab'],
-  ['wood', 'Haunted house'] // Test mode only
+  ['glass', 'Lab']
 ];
 const TH_PLAIN = ['enamel', 'candy', 'flat'];
 const thTileNow = () => (thMade() === 'plain' ? thP('skin') : thMade());
 const thTiles = () =>
-  TH_TILES.filter(([v]) => S.petTest || v !== 'wood')
-    .map(
-      ([v, n], i) =>
-        `<button type="button" data-thtile="${v}" aria-pressed="${thTileNow() === v}"><span class="thboard hpmini" data-skin="${v}" data-col="on" data-show="word"><span class="thtiles"><span class="tht" data-slot="${i % 4}"><span class="thb"><b class="thw">${n}</b></span></span></span></span></button>`
-    )
-    .join('');
+  TH_TILES.map(
+    ([v, n], i) =>
+      `<button type="button" data-thtile="${v}" aria-pressed="${thTileNow() === v}"><span class="thboard hpmini" data-skin="${v}" data-col="on" data-show="word"><span class="thtiles"><span class="tht" data-slot="${i % 4}"><span class="thb"><b class="thw">${n}</b></span></span></span></span></button>`
+  ).join('');
 
 // ---------- the theme, its palette, and your own colours ----------
 // the start page is Lab v4; the other looks only in Test mode
@@ -187,7 +183,7 @@ const thColours = () =>
       : ''
   }`; // your own colours: Test mode only
 // a row of buttons for the block style, in More options
-const thMadeList = () => TH_MADE.filter(x => S.petTest || x[0] !== 'wood');
+const thMadeList = () => TH_MADE; // the old wood (Haunted house) went on 18 Dec 2026: she didn't like it
 const thMade = () => (thMadeList().find(x => x[0] === thMine().made) || [thTheme()[3]])[0];
 const thMades = () =>
   thMadeList()
