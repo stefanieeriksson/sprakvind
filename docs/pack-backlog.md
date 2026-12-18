@@ -21,7 +21,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | Code | Pack id | Name | Level | Words | Merged | Known gaps |
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 |  |  |
-| P02 | `hobby` | Free time & hobbies | A2 | 38 |  |  |
+| P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
 | P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
 | P04 | `routine` | Daily routine | A2 | 36 |  |  |
 | P05 | `enviro` | Climate & environment | B1 | 38 |  |  |
@@ -36,6 +36,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 |  |  |
+| P17 | `games` | Sports & games | A2 | 24 |  |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
@@ -50,7 +51,7 @@ landscape, view, hill, valley, coast, shore, desert, jungle, waterfall, cliff, v
 
 Pack id `hobby`, icon for now `gente`. What people do when they aren't working: hobbies, clubs and going out. Everyday conversation ("What do you do at the weekend?"). The basic verbs (to read, to sing, to dance, to cook) are already in Verbs, so this pack has the hobbies and their places and things.
 
-hobby, free time, concert, match, club, to bake, to knit, to fish, to garden, to cycle, to skate, to play an instrument, piano, drum kit, choir, band, gym, yoga, chess, board game, card game, photography, collection, museum, theatre, festival, picnic, to meet up, to practise, fan, party, to hang out, to train, score, to sew, crossword, karaoke, to collect.
+hobby, free time, concert, match, club, to bake, to knit, to fish, to garden, to cycle, to skate, to play an instrument, piano, drum kit, choir, band, gym, yoga, photography, collection, museum, theatre, festival, picnic, to meet up, to practise, fan, party, to hang out, to train, score, to sew, crossword, karaoke, to collect.
 
 ## P03: Shopping & money (A2)
 
@@ -146,6 +147,18 @@ by heart, little by little). Linking words and Opinions & arguments have the sen
 obviously…). Comes after Adverbs 2 in order: "Needs app work: `adv3` after `adv2` in PREQ".
 
 eventually, lately, nowadays, gradually, hardly, nearly, extremely, completely, slightly, mainly, mostly, simply, clearly, definitely, possibly, hopefully, honestly, seriously, ahead, backwards, forwards, anywhere, elsewhere, regularly, enough, on purpose, by chance, by heart, little by little, on foot, aloud, quietly, loudly, easily, properly, by accident, at first, in time, so far, at the moment, all the time, from time to time, sooner or later.
+
+## P17: Sports & games (A2)
+
+Pack id `games`, icon for now `sport`. The sports and games people **play** (the `sport` pack only has the things: balls,
+bats, skates; `toys` has the chess set and the pack of cards). Made for the Verbs game's "play" (docs/verbs.md): every
+sport or game gets the `play` tag and its `vb.play` phrase, the way it goes after *play* in the language (*jugar al
+fútbol*, *Fußball spielen*, *jouer au football*, *spela fotboll*, *サッカーを します*). Chess, board games and card games
+moved here from P02 (18 Dec 2026).
+
+football, tennis, basketball, volleyball, handball, ice hockey, golf, badminton, table tennis, rugby, baseball, bowling,
+darts, pool (billiards), chess, cards, board game, dominoes, hide-and-seek, tag (the chasing game), marbles, team, player,
+referee.
 
 ## X01: Additions to Nature & weather (A2)
 

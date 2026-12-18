@@ -236,6 +236,10 @@ Skip a language that already has the pack (say so in the last PR). English comes
   out, and list it in the PR. Don't add words that aren't in the English pack.
 - Japanese: the same style as the other Japanese packs (mostly kana, spaces between words).
 
+**Verbs data:** give every word its `vb` the way the "Verbs data" recipes below say (nouns: tags, `mass`, places' `go` /
+`at` / `in`, `my`, `play`, `inst`; adjectives: `state` / `trait` and `fm`; verbs: `act`). Format and tag list:
+`docs/verbs.md`, "Growing the content".
+
 **Every word:** `x` and `q` (and `xa` where another order is natural), as in the Trains questions recipe; oddly specific,
 fun example sentences welcome. Write each language's own sentences and questions: don't translate the English pack's
 (or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
