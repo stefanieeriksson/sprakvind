@@ -36,6 +36,9 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 ```
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
+```
+Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel. Model: claude-opus.
+```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
 different files, so they can run side by side, each in its own AI chat:
@@ -342,6 +345,80 @@ go, come, live, work, sleep, can, want, must.** Skip a verb that doesn't fit *wh
 - `takes`: the tags its third word can have (a place verb takes `go` or `at`; *can, want, must* take `act`). Only tags from the
   list. German: `case: "dat"` for a dative verb. Japanese: `p`, the particle (を, に, で).
 - Check every form twice, against a grammar you trust: these tables are what players learn.
+
+## Recipe: Voiced sentences
+
+**Why:** extra example sentences for a word, each written in one of a dozen character voices, because they are more
+fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the tests are in
+`docs/ideas-personalities.md`). A pilot: one pack at a time, she reviews each before the next. The game doesn't use
+them yet.
+
+**Input:** a language, one pack, and the model that runs the task (write it in the file; ask if it wasn't given).
+
+**Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
+as written there; never look up or name where a voice came from. Also read every file already in
+`languages/<code>/voiced/`: don't repeat their jokes or situations.
+
+**Which voices, how many:** 3 sentences for words at an odd position in the pack (1st, 3rd…), 4 for the others. Take
+the voices from this list of 20 slots, in order, carrying on from word to word and starting again at the top when it
+runs out:
+
+deadpan, wit, literal, cynic, undecided, joker, star, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
+literal, cynic, undecided, deadpan, joker, star
+
+A word never gets the same voice twice: if the next slot's voice is already on that word, swap it with the slot after.
+
+**Each sentence:**
+- Uses the word (any natural form) in the meaning the pack gives it (its translation shows which).
+- At most 12 words (Japanese: about as short), and it has a verb.
+- In the language itself, written fresh in that language: don't translate another language's voiced file.
+- Easy (A1–A2). `star` may use one harder word per sentence. Use the tense that sounds natural; mostly present.
+- Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show.
+- Shows the voice through how the person talks and reacts. No favourite object made up for them.
+- A voice's main trait shows in about half of its sentences; the others are ordinary sentences with a small touch.
+- Within one voice: each item of its description at most once in 10 sentences, no word from the description repeated,
+  varied openings, no catchphrase or pet word twice, and no famous catchphrases.
+- At most one "!" in three sentences per voice. No semicolons.
+- No work or office settings (printers, emails, meetings), unless the word itself is about work.
+- Skip the over-used jokes: goats, soup, borrowed coats, a curtain rising, a key in the fridge or freezer, the circus,
+  Monday being asked to leave, "the world will learn my name", forgotten shoes, towels.
+- Not every sentence a joke: a small surprise or a real reaction is enough. Don't reuse a joke across voices.
+- With its translation into the course's base language (the same as the pack's `x`: for `en` that is Swedish, for the
+  other languages English), natural, not word for word.
+- Level `1`, or `P` when it uses the past tense or a word above A2.
+
+**File:** `languages/<code>/voiced/<pack>.json` (the game and `tools/check.js` ignore this folder):
+
+```json
+{
+  "format": "sprakvind-voiced/1",
+  "lang": "en",
+  "pack": "feel",
+  "model": "claude-opus",
+  "date": "2026-12-18",
+  "words": [
+    {
+      "i": 0,
+      "w": "proud",
+      "s": [
+        { "v": "deadpan@3", "lv": "1", "x": ["…the sentence…", "…its translation…"] },
+        { "v": "wit@3", "lv": "1", "x": ["…", "…"] }
+      ]
+    }
+  ]
+}
+```
+
+`i` is the word's position in the pack (from 0), `w` its word, `v` the voice id and its version from docs/voices.md.
+She marks rejects later with `"drop": "<why>"`; never delete a sentence that has one.
+
+**Check before the PR:** every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
+list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then a separate review pass: read
+each voice's sentences together and replace any that are doubtful, wrong in the language, repeat a joke, or sound like
+a formula. Change nothing outside `languages/<code>/voiced/`.
+
+**PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
+was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
 
 ## Recipe: First round questions
 
