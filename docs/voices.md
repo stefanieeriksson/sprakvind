@@ -21,6 +21,12 @@ prompt.
 - the model that wrote it (e.g. `claude-opus`, `gemini-neon`);
 - kept or rejected (and why, briefly).
 
+## Voiced only (Test mode)
+
+On the Market start screen, with Test mode on, **Voiced only** makes every customer say a voiced order and nothing
+else (if the shop has them in that language), the ones not yet said this session first, so a few shifts go through
+all of them.
+
 ## Drops (her review in the game)
 
 With Test mode on, a voiced Market order shows its voice and a **Drop** button in the speech bubble; a tap on a reason

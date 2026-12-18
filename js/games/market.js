@@ -347,7 +347,13 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
   // the time (always without a generator); otherwise, and for Basic customers, a Basic order
   let gen = typeOf(sh).generated && genLang();
-  if (lvShop(sh)) {
+  if (lv === 'voiced') {
+    // Test mode, Voiced only (games/market-voiced.js): only voiced orders, the ones not yet said this session first
+    all = all.filter(x => x.o.v);
+    const ns = all.filter(x => !MKV_SEEN.has(x.o.vt));
+    if (ns.length) all = ns;
+    gen = false;
+  } else if (lvShop(sh)) {
     const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
     if (own.length && (!gen || Math.random() < 0.5)) {
       all = own;
@@ -487,10 +493,11 @@ function mktNext() {
   const T = typeOf(s.sh);
   if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = T.levels ? lvPick(s.cfg) : 'basic',
+    lv = mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
     od = T.order
       ? T.order(s)
       : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
+  if (od && od.o && od.o.vt) MKV_SEEN.add(od.o.vt);
   if (!od) {
     toast('This shop has no orders in this language file');
     return mktEnd();
@@ -522,7 +529,7 @@ function mktNext() {
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : T.sorted ? shelfSort(s.shop, shelf) : mix(shelf);
   // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
-  const hx = ordLv(od.o) === 'basic' ? lvExtra(lv, lines, shelf) : null;
+  const hx = ordLv(od.o) === 'basic' && lv !== 'voiced' ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
     ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
@@ -991,7 +998,8 @@ game('mkt', {
     tg: typeof d.tg === 'string' ? d.tg : 'both', // a two-pack shop: one half, or both
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off'
+    dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
+    vo: d.vo === 'on' ? 'on' : 'off' // Test mode: Voiced only (games/market-voiced.js)
   }),
   opts: [
     [

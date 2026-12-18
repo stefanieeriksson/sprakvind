@@ -1258,6 +1258,9 @@ window.SV_STRINGS = {
   due: 'att öva',
   '# of #': '# av #',
   Drop: 'Släng',
+  'Voiced only': 'Bara röster',
+  'Test mode: every customer says a voiced order, all of them in turn, if the shop has them in this language.':
+    'Testläge: varje kund säger en röstbeställning, alla i tur och ordning, om affären har sådana på det här språket.',
   Undo: 'Ångra',
   Weak: 'Svag',
   'Wrong language': 'Fel språk',

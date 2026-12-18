@@ -193,7 +193,11 @@ function lvCtl(cfg) {
           `<button type="button" data-v="${v}" aria-pressed="${(cfg[k] === 'on' ? 'on' : 'off') === v}">${t}</button>`
       )
       .join('')}</span>`;
-  return `<div class="hctl lvctl" hidden>${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
+  // Test mode: Voiced only (games/market-voiced.js): every customer says a voiced order, nothing else
+  const vo = S.petTest
+    ? `${seg('vo', 'Voiced only')}<p class="hh">Test mode: every customer says a voiced order, all of them in turn, if the shop has them in this language.</p>`
+    : '';
+  return `<div class="hctl lvctl" hidden>${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
 }
 // the ticket office: is there hard content of this level in the language?
 const tkLvHas = (sh, lv) =>

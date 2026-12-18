@@ -9,6 +9,11 @@
 // (it doesn't come back this session). Drops stay in localStorage (MKV_DK, outside the saved state) until she exports
 // them from a shift's end screen and clears them; Claude then marks them "drop" in the files (docs/voices.md, "Drops").
 const MKV = {}; // 'sv:cafe' -> the voiced orders
+// Voiced only (her wish, 18 Dec 2026; a start-screen switch in Test mode, setup cfg.vo): every customer says a voiced
+// order and nothing else, the ones not yet said this session first (MKV_SEEN), so a few shifts go through all of them.
+const MKV_SEEN = new Set();
+const mkvOnly = s =>
+  !!S.petTest && !!s && !!s.cfg && s.cfg.vo === 'on' && mkvShops(s.shop).some(x => mkVoiced(x.id).length);
 const mkvKey = id => LANG.code + ':' + id;
 const mkvShops = id =>
   id === 'mix' ? SHOPS.filter(s => s.f && goodsShop(s)) : SHOPS.filter(s => s.id === id && goodsShop(s));
