@@ -381,7 +381,11 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - At most one "!" in three sentences per voice. No semicolons.
 - No work or office settings (printers, emails, meetings), unless the word itself is about work.
 - Skip the over-used jokes: goats, soup, borrowed coats, a curtain rising, a key in the fridge or freezer, the circus,
-  Monday being asked to leave, "the world will learn my name", forgotten shoes, towels.
+  Monday being asked to leave, "the world will learn my name", forgotten shoes, towels, "my face always looks like
+  this", standing up to show excitement, Paris.
+- No formula within a voice: for example `literal` putting a word in quotes and correcting it, or `star` turning every
+  line to her fame. At most two sentences in ten of the same shape.
+- Also skip sentences marked `"drop"` in earlier files, and their jokes.
 - Not every sentence a joke: a small surprise or a real reaction is enough. Don't reuse a joke across voices.
 - With its translation into the course's base language (the same as the pack's `x`: for `en` that is Swedish, for the
   other languages English), natural, not word for word.
