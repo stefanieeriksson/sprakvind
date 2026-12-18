@@ -25,6 +25,18 @@ Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
 ```
 ```
+Pack: feel
+Questions: yes
+Verbs data: yes
+Slots: .45/.40/.15
+Local: 4
+Per word: 3
+Short: 30
+Extended: 0
+
+Do the "Pack backfill" task in docs/gemini-tasks.md. Use the settings above.
+```
+```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
 ```
 ```
@@ -356,6 +368,31 @@ pack itself is done and checked, on the same branch,
 2. the short voiced lines, by the "Voiced short lines" recipe, with Count = Short;
 3. when Extended isn't 0: the extended field (`extended`) on Extended words, by the "Extended field" recipe.
 Each step runs its own checks. The PR description lists each step's counts too.
+
+## Recipe: Pack backfill
+
+**Why:** bring an existing pack up to what a new pack gets, in every language, with one prompt (her plan, 18 Dec 2026).
+The Coverage page (Test mode) shows what each pack is missing.
+
+**Input:** `Pack: <id>` and the same settings as "New pack", each with its default; `0` (or `no`) skips that step:
+- `Questions:` yes. A `q` for every word without one ("Trains questions").
+- `Verbs data:` yes. A `vb` for every word without one that fits a tag (the "Verbs data" recipes).
+- `Slots:` `.45/.40/.15`, `Local:` 4. Slots until the pack's `x` reach these shares, counting the slots already there
+  ("Slots: backfill"; not ja).
+- `Per word:` 3 (4 for verbs, the DNA packs and adjectives). Voiced sentences until every word has Per word
+  ("Voiced sentences"; not ja).
+- `Short:` 30. Short voiced lines until the pack has Short in all ("Voiced short lines"; not ja).
+- `Extended:` 0. The extended field on words without one until Extended words have it, `all` = every word
+  ("Extended field"; not ja).
+
+Do **every language that has the pack, one after the other: en, es, de, fr, sv, ja**, each on its own branch (made from
+`main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
+
+**Only fill what is missing:** never change, reorder or remove words, sentences, questions, slots or anything else
+already there (a slot backfill never changes `x`). A step with nothing missing is skipped; say so in the PR.
+
+**PR:** branch `lang/<code>-fill-<pack>-<yyyymmdd>`. In the description: per step what was added (counts), and the
+steps skipped and why.
 
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
 
