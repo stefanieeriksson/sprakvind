@@ -550,7 +550,11 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
    - Behind `main`, or a conflict only in `languages/meta.json` (older PRs still commit it): merge `main` into the
      branch, take `main`'s `languages/meta.json`, commit with `[skip netlify]`, push, and wait until the PR shows that
      commit with green checks.
-   - A conflict in any other file: don't fix it. List the PR and the file.
+   - A conflict in `languages/<code>/language.json` where both sides only added pack ids to `"packs"` (two new
+     packs merged the same day): keep both ids, in the order `main` has plus the PR's id where the PR put it, check
+     the file is valid JSON, then as for meta.json above.
+   - A conflict in any other file, or any other change in a `language.json` conflict: don't fix it. List the PR and
+     the file.
    - Merge with a merge commit titled `Merge PR #<n>: <short title> [skip netlify]`, giving the head commit, so a push
      that came in meanwhile isn't merged unseen. Check it's on `origin/main` before saying so.
 4. After the merges, straight to `main` with `[skip netlify]`:
