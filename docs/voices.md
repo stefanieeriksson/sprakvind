@@ -23,10 +23,13 @@ prompt.
 
 ## The voices
 
+Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
+(es, fr…), use it, the same in every sentence of that voice.
+
 Weight 3 = written about three times as often as weight 1 (total 20). The description is exactly what goes into a
 prompt. "From" is the number in ideas-personalities.md; "Test code" is its code in Tests 3 and 4.
 
-### deadpan (v3, weight 3)
+### deadpan (v3, weight 3, she)
 
 From 4; test code X3.
 
@@ -37,7 +40,7 @@ Changelog:
 - v2 (14 Dec): no pet objects; animals out.
 - v3 (Test 3): no "smile" (echoed in every run).
 
-### wit (v3, weight 2)
+### wit (v3, weight 2, he)
 
 From 1; test code X1.
 
@@ -48,7 +51,7 @@ Changelog:
 - v2 (14 Dec): "his comforts".
 - v3 (Test 3): laziness, kindness and a twist at the end (comforts became lunch every time).
 
-### literal (v4, weight 2)
+### literal (v4, weight 2, he)
 
 From 5; test code X4.
 
@@ -60,7 +63,7 @@ Changelog:
 - v3 (Test 3): literal and exact instead of routines (seat and soup in every run).
 - v4 (18 Dec): an exact number only now and then (it was in every line).
 
-### cynic (v4, weight 2)
+### cynic (v4, weight 2, he)
 
 From 16; test code X5.
 
@@ -72,7 +75,7 @@ Changelog:
 - v3 (Test 3): "technical" out (it put him in an office).
 - v4 (18 Dec): sharp-eyed, everyday things (still at the office in Test 3).
 
-### undecided (v3, weight 2)
+### undecided (v3, weight 2, he)
 
 From 38; test code X11.
 
@@ -83,7 +86,7 @@ Changelog:
 - v2 (14 Dec): a thinker, no muffin.
 - v3 (Test 4): hesitant, questions instead of answers.
 
-### joker (v3, weight 2)
+### joker (v3, weight 2, he)
 
 From 7; test code X12.
 
@@ -94,7 +97,7 @@ Changelog:
 - v2 (14 Dec): attention on himself.
 - v3 (Test 4): no catchphrase.
 
-### star (v3, weight 2)
+### star (v3, weight 2, she)
 
 From 24; test code X8.
 
@@ -105,7 +108,7 @@ Changelog:
 - v2 (14 Dec): a dramatic manner.
 - v3 (Test 3): at most one fancy word per sentence.
 
-### fewwords (v3, weight 1)
+### fewwords (v3, weight 1, he)
 
 From 3; test code X2.
 
@@ -116,7 +119,7 @@ Changelog:
 - v2 (14 Dec): props out.
 - v3 (Test 3): kindness through actions is his core ("Fed your cat.").
 
-### polite (v3, weight 1)
+### polite (v3, weight 1, he)
 
 From 17; test code X6.
 
@@ -127,7 +130,7 @@ Changelog:
 - v2 (14 Dec): order, helping.
 - v3 (Test 3): the strange past only now and then (it was in every line).
 
-### bigtalk (v3, weight 1)
+### bigtalk (v3, weight 1, he)
 
 From 18; test code X7.
 
@@ -138,7 +141,7 @@ Changelog:
 - v2 (14 Dec): an audience.
 - v3 (Test 3): fame, credit, never finishing ("my vision" and the stage).
 
-### fussy (v4, weight 1)
+### fussy (v4, weight 1, he)
 
 From 25; test code X9.
 
@@ -150,7 +153,7 @@ Changelog:
 - v3 (Test 3): particular about how things are done.
 - v4 (18 Dec): expressive in words, not by shouting (outbursts in 6 of 8).
 
-### whirlwind (v4, weight 1)
+### whirlwind (v4, weight 1, he)
 
 From 30; test code X10.
 

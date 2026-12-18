@@ -372,6 +372,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - Uses the word (any natural form) in the meaning the pack gives it (its translation shows which).
 - At most 12 words (Japanese: about as short), and it has a verb.
 - In the language itself, written fresh in that language: don't translate another language's voiced file.
+- Where words change with the speaker's gender (es, fr…), use the voice's gender from docs/voices.md, always.
 - Easy (A1–A2). `star` may use one harder word per sentence. Use the tense that sounds natural; mostly present.
 - Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show.
 - Shows the voice through how the person talks and reacts. No favourite object made up for them.
