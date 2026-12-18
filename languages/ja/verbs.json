@@ -13,10 +13,10 @@
   {"w": "かれらは", "en": "They", "k": 1, "g": "p", "s": "pebble"}
  ],
  "verbs": [
-  {"name": "です", "of": "", "en": "to be", "what": "what you are like", "when": "now", "say": "be", "rest": "desu", "forms": ["です", "です", "です", "です", "です", "です", "です"]},
-  {"name": "でした", "of": "です", "en": "to be", "what": "what you were like", "when": "before", "say": "was", "rest": "deshita", "forms": ["でした", "でした", "でした", "でした", "でした", "でした", "でした"]},
-  {"name": "います", "of": "いる", "en": "to be", "what": "where you are", "when": "now", "say": "be", "rest": "imasu", "forms": ["います", "います", "います", "います", "います", "います", "います"]},
-  {"name": "いきます", "of": "いく", "en": "to go", "what": "where you go", "when": "now", "say": "go", "rest": "ikimasu", "forms": ["いきます", "いきます", "いきます", "いきます", "いきます", "いきます", "いきます"]}
+  {"name": "です", "of": "", "en": "to be", "what": "what you are like", "when": "now", "say": "be", "rest": "desu", "forms": ["です", "です", "です", "です", "です", "です", "です"], "parts": ["です", "です", "です", "です", "です", "です", "です"]},
+  {"name": "でした", "of": "です", "en": "to be", "what": "what you were like", "when": "before", "say": "was", "rest": "deshita", "forms": ["でした", "でした", "でした", "でした", "でした", "でした", "でした"], "parts": ["でした", "でした", "でした", "でした", "でした", "でした", "でした"]},
+  {"name": "います", "of": "いる", "en": "to be", "what": "where you are", "when": "now", "say": "be", "rest": "imasu", "forms": ["います", "います", "います", "います", "います", "います", "います"], "parts": ["い|ます", "い|ます", "い|ます", "い|ます", "い|ます", "い|ます", "い|ます"]},
+  {"name": "いきます", "of": "いく", "en": "to go", "what": "where you go", "when": "now", "say": "go", "rest": "ikimasu", "forms": ["いきます", "いきます", "いきます", "いきます", "いきます", "いきます", "いきます"], "parts": ["いき|ます", "いき|ます", "いき|ます", "いき|ます", "いき|ます", "いき|ます", "いき|ます"]}
  ],
  "rest": {
   "desu": [
@@ -109,6 +109,33 @@
   {"of": "すむ", "en": ["live", "lives"], "forms": ["すんでいます"], "parts": ["すんでい|ます"], "takes": ["at"], "p": "に"},
   {"of": "はたらく", "en": ["work", "works"], "forms": ["はたらきます"], "parts": ["はたらき|ます"], "takes": ["in", "time"], "p": "で"},
   {"of": "ねる", "en": ["sleep", "sleeps"], "forms": ["ねます"], "parts": ["ね|ます"], "takes": ["time"]},
-  {"of": "できる", "en": ["can", "can"], "forms": ["できます"], "parts": ["でき|ます"], "takes": ["act"], "p": "が"}
+  {"of": "できる", "en": ["can", "can"], "forms": ["できます"], "parts": ["でき|ます"], "takes": ["act"], "p": "が"},
+  {"of": "いる", "en": ["be", "is"], "forms": ["います"], "parts": ["い|ます"], "takes": ["at"], "p": "に"},
+  {"of": "です", "en": ["be", "is"], "forms": ["です"], "parts": ["です"], "takes": ["state", "trait"]},
+  {"of": "あう", "en": ["meet", "meets"], "forms": ["あいます"], "parts": ["あい|ます"], "takes": ["person"], "p": "に"},
+  {"of": "もらう", "en": ["get", "gets"], "forms": ["もらいます"], "parts": ["もらい|ます"], "takes": ["food", "drink", "thing"], "p": "を"},
+  {"of": "みつける", "en": ["find", "finds"], "forms": ["みつけます"], "parts": ["みつけ|ます"], "takes": ["thing"], "p": "を"},
+  {"of": "さがす", "en": ["look for", "looks for"], "forms": ["さがします"], "parts": ["さがし|ます"], "takes": ["thing", "animal", "person"], "p": "を"},
+  {"of": "まつ", "en": ["wait for", "waits for"], "forms": ["まちます"], "parts": ["まち|ます"], "takes": ["person"], "p": "を"},
+  {"of": "もどる", "en": ["come back", "comes back"], "forms": ["もどります"], "parts": ["もどり|ます"], "takes": ["go", "time"], "p": "に"},
+  {"of": "かえる", "en": ["go home", "goes home"], "forms": ["かえります"], "parts": ["かえり|ます"], "takes": ["time"]},
+  {"of": "でかける", "en": ["go out", "goes out"], "forms": ["でかけます"], "parts": ["でかけ|ます"], "takes": ["time"]},
+  {"of": "のる", "en": ["get on", "gets on"], "forms": ["のります"], "parts": ["のり|ます"], "takes": ["vehicle"], "p": "に"},
+  {"of": "はこぶ", "en": ["carry", "carries"], "forms": ["はこびます"], "parts": ["はこび|ます"], "takes": ["thing"], "p": "を"},
+  {"of": "うる", "en": ["sell", "sells"], "forms": ["うります"], "parts": ["うり|ます"], "takes": ["food", "drink", "thing", "wear", "read"], "p": "を"},
+  {"of": "えらぶ", "en": ["choose", "chooses"], "forms": ["えらびます"], "parts": ["えらび|ます"], "takes": ["drink", "wear"], "p": "を"},
+  {"of": "かりる", "en": ["borrow", "borrows"], "forms": ["かります"], "parts": ["かり|ます"], "takes": ["read"], "p": "を"},
+  {"of": "さそう", "en": ["invite", "invites"], "forms": ["さそいます"], "parts": ["さそい|ます"], "takes": ["person"], "p": "を"},
+  {"of": "はしる", "en": ["run", "runs"], "forms": ["はしります"], "parts": ["はしり|ます"], "takes": ["time"]},
+  {"of": "およぐ", "en": ["swim", "swims"], "forms": ["およぎます"], "parts": ["およぎ|ます"], "takes": ["time"]},
+  {"of": "おどる", "en": ["dance", "dances"], "forms": ["おどります"], "parts": ["おどり|ます"], "takes": ["time"]},
+  {"of": "うたう", "en": ["sing", "sings"], "forms": ["うたいます"], "parts": ["うたい|ます"], "takes": ["time"]},
+  {"of": "あそぶ", "en": ["play", "plays"], "forms": ["あそびます"], "parts": ["あそび|ます"], "takes": ["time"]},
+  {"of": "やすむ", "en": ["rest", "rests"], "forms": ["やすみます"], "parts": ["やすみ|ます"], "takes": ["time"]},
+  {"of": "のんびりする", "en": ["relax", "relaxes"], "forms": ["のんびりします"], "parts": ["のんびりし|ます"], "takes": ["time"]},
+  {"of": "さんぽする", "en": ["go for a walk", "goes for a walk"], "forms": ["さんぽします"], "parts": ["さんぽし|ます"], "takes": ["time"]},
+  {"of": "おふろに はいる", "en": ["have a bath", "has a bath"], "forms": ["おふろに はいります"], "parts": ["おふろに はいり|ます"], "takes": ["time"]},
+  {"of": "ほめる", "en": ["praise", "praises"], "forms": ["ほめます"], "parts": ["ほめ|ます"], "takes": ["person"], "p": "を"},
+  {"of": "そだてる", "en": ["raise", "raises"], "forms": ["そだてます"], "parts": ["そだて|ます"], "takes": ["animal"], "p": "を"}
  ]
 }
