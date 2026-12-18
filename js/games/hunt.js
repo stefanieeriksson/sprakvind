@@ -227,7 +227,7 @@ function huGo(cfg) {
       joined: -1,
       boost: 0, // new blocks the group that just joined still gets extra
       ms: 0,
-      run: 0, // right first time in a row now, and the longest (for the end screen)
+      run: 0, // correct the first time in a row now, and the longest (for the end screen)
       streak: 0,
       lv: thLevels(gr.now.concat(gr.wait)), // the packs' levels at the start: the end tells the ones that moved up
       next: null, // waiting for a click to go on
@@ -289,7 +289,7 @@ function huHud(s) {
   }
   if (s.c.hm === 'tempo') set('#hua', huTime(s.ms));
   else set('#hua', s.first);
-  set('#hual', s.c.hm === 'tempo' ? 'time' : 'right first time');
+  set('#hual', s.c.hm === 'tempo' ? 'time' : 'correct the first time');
   set('#hur', s.round);
   set('#hub', left);
   set('#hubl', left === 1 ? 'word left' : 'words left');
@@ -655,12 +655,12 @@ async function huOver(s) {
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
     perfect = !s.surv && s.first === s.total,
-    firsts = `${s.first} of ${s.total} right first time`,
+    firsts = `${s.first} of ${s.total} correct the first time`,
     next = HU_NEXT[hm];
   thxView({
     head: s.surv ? 'Out of lives' : perfect ? 'Every word, first time!' : 'The board is clear!',
     big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.first} of ${s.total}`,
-    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'right first time',
+    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'correct the first time',
     sub: s.surv
       ? `${s.right} ${s.right === 1 ? 'word' : 'words'} found`
       : hm === 'tempo'

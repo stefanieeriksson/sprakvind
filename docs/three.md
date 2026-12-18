@@ -106,9 +106,9 @@ is in two DNA groups (ihr, si, から) is in the file once. In the English pack 
 ## The end screen (her picks, 18 Dec 2026)
 
 `thxView` in js/games/three.js, styles in css/34-three.css (`.thx`). A card in the theme's look over its faint room, for all four:
-a flask that fills once to how well it went (right first time; Survival: right of all answers; Match 3: the goal, or your best) and
-runs over on a new best; the headline; one big number (Tempo the time, Casual right first time, Survival and Match 3 the points);
-the lines worth telling, only when true (the longest run right first time from 3, a pack or group that moved up a level during the
+a flask that fills once to how well it went (correct the first time; Survival: right of all answers; Match 3: the goal, or your best) and
+runs over on a new best; the headline; one big number (Tempo the time, Casual correct the first time, Survival and Match 3 the points);
+the lines worth telling, only when true (the longest run correct the first time from 3, a pack or group that moved up a level during the
 game, Match 3's longest chain); then the missed words (Match 3: the matched ones), tap to hear. A new word pack shows above it, as in
 every game. Buttons: Replay same words, New words, Try <the next way> (Casual → Tempo → Survival → Casual; Match 3 is not in it),
 Exit; Match 3: Play again, Exit.
