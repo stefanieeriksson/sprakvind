@@ -1,6 +1,8 @@
 # .github/workflows/words.yml: are the word files valid? Only when a word file changed.
 # Stefanie's rule, 16 Dec 2026. It runs when a commit lands on main or a PR is merged, never on a PR itself, so nothing is
 # checked twice. Don't add other triggers or other tests.
+# Since 18 Dec 2026 it also keeps languages/meta.json (word counts) up to date on main: lang/ PRs don't commit it, so
+# parallel PRs don't clash on it (docs/gemini-tasks.md, "Merge lang PRs").
 name: word files
 on:
   push:
@@ -9,7 +11,10 @@ on:
       - 'languages/**'
       - 'products/*/languages/**'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: word-files-main
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -20,3 +25,11 @@ jobs:
         with:
           node-version: 20
       - run: node tools/check.js
+      - name: commit meta.json if the word counts changed
+        run: |
+          git add -u -- ':(glob)**/meta.json'
+          if git diff --cached --quiet; then echo "meta.json already up to date"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+            commit -m "meta.json: word counts [skip netlify] [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
