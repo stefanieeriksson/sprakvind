@@ -36,7 +36,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 |  |  |
-| P17 | `games` | Sports & games | A2 | 24 |  |  |
+| P17 | `games` | Sports & games | A2 | 24 | 2026-12-18 | No own pack icon yet (uses `sport`). |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
