@@ -546,13 +546,19 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
    - Green checks (`check`, `lane`) on its newest commit are enough. No test runs, no playing, no trial merges
      (CLAUDE.md, "Test only what is necessary").
    - A PR with voiced files (`languages/<code>/voiced/`): if `tools/voiced-check.js` is on `main`, run it on those
-     files on the branch. Errors: don't merge, list them.
+     files on the branch. The only error is "no id" (the branch predates `tools/voiced-ids.js`): merge `main` into
+     the branch; if the voiced file conflicts, keep `main`'s version and add after its orders (or sentences) the
+     ones the PR added, provided the PR left the old ones unchanged. Then run `node tools/voiced-ids.js`, check it
+     changed only that PR's file, rerun the check, commit with `[skip netlify]` and push. Any other error: don't
+     merge, list them.
    - Behind `main`, or a conflict only in `languages/meta.json` (older PRs still commit it): merge `main` into the
      branch, take `main`'s `languages/meta.json`, commit with `[skip netlify]`, push, and wait until the PR shows that
      commit with green checks.
    - A conflict in `languages/<code>/language.json` where both sides only added pack ids to `"packs"` (two new
      packs merged the same day): keep both ids, in the order `main` has plus the PR's id where the PR put it, check
      the file is valid JSON, then as for meta.json above.
+   - A conflict in `tests/card_ids/<code>.txt` (two new packs): the file only grows and its order doesn't matter.
+     If both sides only added lines at the end, keep `main`'s lines, then the PR's new ones.
    - A conflict in any other file, or any other change in a `language.json` conflict: don't fix it. List the PR and
      the file.
    - Merge with a merge commit titled `Merge PR #<n>: <short title> [skip netlify]`, giving the head commit, so a push

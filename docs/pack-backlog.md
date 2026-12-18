@@ -42,7 +42,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 |  | Only `en` merged (2026-12-13, Gemini paused); es, de, fr, sv and ja still to do. |
-| P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 | Not yet after `adv2` in PREQ (core/progression.js). |
+| P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 |  |
 | P17 | `games` | Sports & games | A2 | 24 | 2026-12-18 | No own pack icon yet (uses `sport`). |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 
