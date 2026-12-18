@@ -39,6 +39,9 @@ Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
+```
+Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Count: 24.
+```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
 different files, so they can run side by side, each in its own AI chat:
@@ -424,6 +427,57 @@ a formula. Change nothing outside `languages/<code>/voiced/`.
 
 **PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
 was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
+
+## Recipe: Voiced orders
+
+**Why:** a trial (her idea, 18 Dec 2026): Market customers who talk in the voices of `docs/voices.md`, for Chatty and
+Decoy orders. They go to a review file first; the game doesn't use them yet.
+
+**Inputs:** a language, one shop (a goods shop id, as in "Market orders"), optionally a Count (default 24) and a Level
+(`chatty`, `decoy`, or `both` = half each; default `both`). Write the model you are running as in the file.
+
+**Read first:** `docs/voices.md` (the voices, their versions, genders and descriptions; use the descriptions exactly,
+never name where a voice came from), the "Market orders" recipe above and `docs/shops-schema.md` ("Item shops"): every
+rule there about items, numbers, colours, levels and checkable orders holds here too. Also read the shop's existing
+orders and every file already in `languages/<code>/voiced/`: don't repeat their jokes.
+
+**Voices:** the same 20-slot list as "Voiced sentences", one voice per order, in order from the top. Alternate the
+levels down the list when the Level is `both`.
+
+**Each order:**
+- The order itself stays plain and clear: items from the shop only, said the plain way (number, colour and noun
+  together, so the game can vary them), 1 item per order, at most 2. Never let the voice change what is ordered.
+- The voice is in the talk around it: how the customer chats (`chatty`) or what they don't want and why (`decoy`).
+  Decoys follow the Market orders rules (mostly another shelf item, varied excuses, sometimes a different number).
+- At most about 20 words. Natural everyday language at A1–A2, exact grammar, the voice's gender where words change
+  with it.
+- The rules of "Voiced sentences" about the voices hold: shown through how they talk and react, the trait in about
+  half, no formulas, no favourite object, the over-used jokes skipped, gentle.
+- Written fresh in the language: don't translate another language's orders.
+
+**File:** `languages/<code>/voiced/market-<shop>.json`:
+
+```json
+{
+  "format": "sprakvind-voiced-orders/1",
+  "lang": "sv",
+  "shop": "cafe",
+  "model": "claude-opus",
+  "date": "2026-12-18",
+  "orders": [
+    { "v": "undecided@3", "lv": "decoy", "t": "…", "en": "…", "items": [{ "w": "ett te", "q": 1 }] }
+  ]
+}
+```
+
+Each order is a normal order (`t`, `en`, `items`, optional `words`, `lv`) plus `v`, the voice id and its version. She
+marks rejects later with `"drop": "<why>"`.
+
+**Check before the PR:** the Count is there, the voices follow the slot list, every item is sold in that shop and
+matches its text, the JSON is valid. Then a separate review pass for natural, correct language, and to replace weak or
+repeated ones. Change nothing outside `languages/<code>/voiced/`.
+
+**PR:** branch `lang/<code>-voiced-orders-<shop>`. In the description: orders per voice and level, and anything hard.
 
 ## Recipe: First round questions
 
