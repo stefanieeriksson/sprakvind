@@ -543,13 +543,19 @@ function vrbGo(cfg) {
     // Mix (her design, 18 Dec 2026): n verbs, one after another, each on its own board like a verb's round
     const n = VB_MIX.includes(Number(cfg.n)) ? Number(cfg.n) : VB_MIX[0];
     s.q = { verbs: vbMixVerbs(n), k: 0, n, i: 0, ans: 0, right: 0, done: [] };
+    if (!s.q.verbs.length) return toast('No verbs to mix in this language yet.');
   }
   vbBoard(s, mix ? s.q.verbs[0] : vbVerb(cfg.t));
 }
 // one verb's board: a sentence for every person (in Mix the persons picked in More options), in their order
 function vbBoard(s, v) {
-  const rows = s.mix ? vbMixRows(v) : vbRows(v),
-    ids = rows.map((_, i) => i);
+  let rows = s.mix ? vbMixRows(v) : vbRows(v);
+  // Mix: a verb whose board comes out empty is swapped for another (empty boards never show, her rule)
+  for (let k = 0; s.mix && !rows.length && k < 20; k++) {
+    v = s.q.verbs[s.q.k] = vbMixVerbs(1)[0];
+    rows = v ? vbMixRows(v) : [];
+  }
+  const ids = rows.map((_, i) => i);
   Object.assign(s, {
     v,
     rows,

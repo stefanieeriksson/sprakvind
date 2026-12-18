@@ -141,6 +141,8 @@ progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb
 verbs?": Who is in: All (default), Singular, Plural, Up to we; always in their order. The end lists every verb with its
 sentences. Code: `js/games/verbs-mix.js` (also the rules for the article, "my", the personal *a*, German case and weak nouns,
 Japanese particles).
+*Be* with an adjective (*estoy cansada*, *jag är trött*) takes the person's form from the adjective's `fm` (I, you, we: either
+gender at random, as in a verb's round). A verb with no third word at all is never picked: no empty boards (her rule).
 
 **The ending lit**, on every card: a verb's form is shown with its ending in a small pill in the colour of who (*com**o***), from `parts`;
 Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.

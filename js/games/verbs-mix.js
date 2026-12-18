@@ -98,8 +98,22 @@ function vbPerson(c, v) {
   }
   return [c.es, en];
 }
+// an adjective after "be", in the person's form (cansado, cansada, cansados; trött, trötta): vb.fm in the pack, by rule
+function vbAdj(c, tag, per) {
+  const fm = Array.isArray((c.vb || {}).fm) ? c.vb.fm : null,
+    L = sgBase(),
+    many = per.g === 'p',
+    fem = per.g === 'f' || (per.g !== 'm' && Math.random() < 0.5), // I, you, we…: either, at random (as a verb's round does)
+    en = ((c.vb || {}).en2 || {})[tag] || vbEnOf(c.en);
+  if (!fm) return [c.es, en];
+  if (L === 'sv') return [(many ? fm[2] : fm[0]) || c.es, en];
+  return [fm[(many ? 2 : 0) + (fem ? 1 : 0)] || c.es, en];
+}
+// the English verb for a person: am / are / is for "be", the he/she form, or the base
+const vbEnVerb = (v, per) =>
+  v.en[0] === 'be' ? ['am', 'are', 'is'][per.k] || v.en[0] : v.en[per.k === 2 ? 1 : 0];
 // the third word for a verb from one word: [word, English], or null when the word doesn't fit it
-function vbThird(c, tag, v) {
+function vbThird(c, tag, v, per) {
   const vb = c.vb || {},
     L = sgBase();
   if (tag === 'go' || tag === 'at' || tag === 'in')
@@ -114,6 +128,7 @@ function vbThird(c, tag, v) {
     return [c.es, /^(mon|tues|wednes|thurs|fri|satur|sun)day$/i.test(en) ? 'on ' + en : en]; // come on Thursday
   }
   if (tag === 'person') return vbPerson(c, v);
+  if (tag === 'state' || tag === 'trait') return per ? vbAdj(c, tag, per) : null;
   if (VB_NOUN.includes(tag)) return vbNoun(c, v, tag === 'vehicle' && v.en[0] === 'take');
   return null;
 }
@@ -163,7 +178,9 @@ function vbWhoIdx() {
 }
 // the verbs of a set: n different ones at random from your Library (some again when there are fewer)
 function vbMixVerbs(n) {
-  const pool = frShuffle(vbPool().slice());
+  // only verbs that have third words: no empty boards (her rule)
+  const pool = frShuffle(vbPool().filter(v => vbFits(v, () => true).all.length > 0));
+  if (!pool.length) return [];
   return Array.from({ length: n }, (_, i) => pool[i % pool.length]);
 }
 // one verb's board: a sentence for every person picked, in their order, each with its own third word:
@@ -181,7 +198,7 @@ function vbMixRows(v) {
       const from = f.mine.length && Math.random() < 0.85 ? f.mine : f.all;
       if (!from.length) break;
       const [tag, c] = from[Math.floor(Math.random() * from.length)],
-        t = vbThird(c, tag, v);
+        t = vbThird(c, tag, v, d.persons[p]);
       if (t && !used.has(t[0])) third = t;
     }
     if (!third) continue;
@@ -198,7 +215,7 @@ function vbMixRows(v) {
       part: part.includes('|') ? part : '',
       snap: VB_SNAP[Math.floor(Math.random() * VB_SNAP.length)],
       w: vbAt() === 2 ? [per.w, third[0], form] : [per.w, form, third[0]],
-      en: `${per.en} ${v.en[per.k === 2 ? 1 : 0]} ${third[1]}`
+      en: `${per.en} ${vbEnVerb(v, per)} ${third[1]}`
     });
   }
   return rows;
