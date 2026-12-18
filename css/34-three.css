@@ -11,17 +11,8 @@
 .stage[data-look='thr'] h4 {
   color: var(--thin);
 }
-#stage .thend h3 {
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: clamp(30px, 3.8vw, 42px);
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
 
 /* ---------- start screen: its page is in css/36-three-start.css ---------- */
-.thend p {
-  color: #fff;
-}
 .thpills {
   display: flex;
   flex-wrap: wrap;
@@ -592,30 +583,166 @@
   animation: thsay 0.95s ease-out;
 }
 
-/* ---------- the end ---------- */
-.thend {
-  padding: 10px 0 14px;
+/* ---------- the end (thxView in games/three.js): a card in the theme's look over its faint room ---------- */
+.thx {
+  width: min(820px, 100%);
+  margin: 14px auto 0;
+  padding: clamp(18px, 3vw, 30px) clamp(18px, 3.4vw, 40px) 24px;
+  border: 3px solid var(--vline, #7fb8e8);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--vd, #090b1a) 88%, transparent);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--vd, #090b1a) 70%, transparent),
+    0 0 40px rgb(127 224 255 / 0.18);
+  color: #e8f0ff;
   text-align: center;
 }
-.thend p {
-  margin: 6px 0 0;
+.thxtop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 44px);
+  text-align: left;
 }
-.thstats {
+.thxflask {
+  flex: none;
+  width: clamp(108px, 15vw, 150px);
+  filter: drop-shadow(0 0 18px rgb(127 224 255 / 0.4));
+}
+.thxliq {
+  animation: thxfill 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) 0.2s both;
+}
+.thxbub circle {
+  opacity: 0;
+  animation: thxbub 1.6s ease-out 3;
+}
+.thxspill path {
+  opacity: 0;
+  animation: thxspill 1.1s ease-in 1.8s 3;
+}
+#stage .thx h3 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--vfont, 'Special Elite', 'Courier New', monospace);
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.thxbig {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0 0;
+}
+.thxbig b {
+  color: #d9f2ff;
+  font-family: var(--vfont, 'Special Elite', 'Courier New', monospace);
+  font-size: clamp(52px, 7.6vw, 84px);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 22px rgb(106 190 255 / 0.85);
+}
+.thxbig span {
+  margin-top: 4px;
+  color: #7fe0ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.thxsub,
+.thxbest {
+  margin: 8px 0 0;
+  color: #c9d6f2;
+  font-size: 15px;
+}
+.thx.rec .thxbest {
+  color: #7fe0ff;
+  font-weight: 800;
+}
+/* the lines worth telling: a pack that moved up, the longest streak or chain */
+.thxnews {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 42px;
-  margin: 20px 0 22px;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.thstats b {
-  display: block;
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: 34px;
-  font-weight: 400;
+.thxnews li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border: 1.5px solid rgb(127 224 255 / 0.55);
+  border-radius: 999px;
+  background: rgb(127 224 255 / 0.1);
+  font-size: 15px;
 }
-.thstats span {
-  font-size: 14px;
-  font-weight: 600;
+.thxnews li::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7fe0ff;
+  box-shadow: 0 0 8px #7fe0ff;
+}
+.thxnews b {
+  color: #fff;
+}
+#stage .thx h4 {
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgb(127 184 232 / 0.25);
+  color: #c9d6f2;
+  font-size: 15px;
+}
+.thx .thlist button {
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(127 184 232 / 0.3);
+}
+.thxb {
+  justify-content: center;
+  margin-top: 18px;
+}
+#stage .thxb button:not(.pri) {
+  border: 2px solid var(--vline, #7fb8e8);
+  background: color-mix(in srgb, var(--vd, #090b1a) 85%, transparent);
+  color: #e8f0ff;
+}
+@keyframes thxfill {
+  from {
+    transform: translateY(152px);
+  }
+}
+@keyframes thxbub {
+  0% {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes thxspill {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thx :is(.thxliq, .thxbub circle, .thxspill path) {
+    animation: none;
+  }
 }
 .thlist {
   display: flex;

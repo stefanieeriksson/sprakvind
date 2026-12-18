@@ -1089,7 +1089,7 @@ async function thOver(s, won) {
   inProg = null;
   look('thr');
   const stuck = s.c.e === 'stuck',
-    title = stuck
+    head = stuck
       ? won
         ? 'You won!'
         : s.quit
@@ -1097,26 +1097,68 @@ async function thOver(s, won) {
           : 'You’re stuck'
       : s.c.e === 'time'
         ? 'Time’s up'
-        : 'That was your last move',
-    sub =
+        : 'That was your last move';
+  thxView({
+    head,
+    big: s.pts.toLocaleString(LOC()),
+    label: 'points',
+    sub:
       stuck && s.goal
         ? won
           ? `${s.goal} matches, and there were still moves left.`
           : `No moves left after ${s.match} of ${s.goal} matches.`
-        : rec && was
-          ? `Your best so far. It was ${was.toLocaleString(LOC())}.`
-          : '',
-    stat = (a, b) => `<div><b>${a}</b><span>${b}</span></div>`,
-    ws = [...s.seen.values()];
-  $('#stage').innerHTML =
-    `<div class="thend ${won ? 'won' : ''}"><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}<div class="thstats">${stat(s.pts.toLocaleString(LOC()), 'points')}${stat(s.match, 'matches')}${stat(s.best, 'longest chain')}</div>` +
-    (ws.length
-      ? `<h4>The words you matched</h4><div class="thlist">${ws.map(w => `<button type="button" data-say="${esc(w.w.replace(/[¿?]/g, ''))}"><b lang="${sgBase()}">${esc(w.w)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>`
-      : '') +
-    `</div><div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
-  window.scrollTo({ top: 0, behavior: 'instant' });
+        : `${s.match} ${s.match === 1 ? 'match' : 'matches'}`,
+    best: rec && was ? `New best! It was ${was.toLocaleString(LOC())}.` : '',
+    fill: stuck && s.goal ? s.match / s.goal : was ? s.pts / Math.max(was, s.pts) : 1,
+    rec: rec && !!was,
+    news: s.best >= 2 ? [`Longest chain: <b>${s.best}</b>`] : [],
+    wordsH: 'The words you matched',
+    words: [...s.seen.values()],
+    btns: '<button class="pri" id="same">Play again</button><button id="endx">Exit</button>'
+  });
   bindEnd(s);
 }
+
+// ---------- the end screen of all four (her picks, 18 Dec 2026) ----------
+// A card in the theme's look over its faint room: a flask that fills once to how well it went (it runs over on a new best), the
+// headline, one big number, the lines worth telling (a pack that moved up, the longest streak or chain), and the words.
+// A new word pack is told above it, as in every game (dnaTell in core/progression.js). css/34-three.css
+const thxFlask = (fill, over) => {
+  const y = over ? 6 : 148 - Math.max(0, Math.min(1, fill)) * 86, // full is the top of the round part; a new best fills the neck too
+    glass = 'M50 8V62.5A44 44 0 1 0 70 62.5V8';
+  return `<svg class="thxflask${over ? ' over' : ''}" viewBox="0 0 120 152" aria-hidden="true"><defs><clipPath id="thx-in"><path d="${glass}Z"/></clipPath><linearGradient id="thx-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe6fb"/><stop offset=".45" stop-color="#39c8f2"/><stop offset="1" stop-color="#1d5fc8"/></linearGradient></defs><path d="${glass}Z" fill="#d8ecff" opacity=".07"/><g clip-path="url(#thx-in)"><g class="thxliq" style="transform:translateY(${y.toFixed(1)}px)"><path d="M-20 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0V160H-20z" fill="url(#thx-liq)"/><path d="M-20 0q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#d4f6ff" stroke-width="2.2"/><g class="thxbub" fill="#d4f6ff">${[
+    [42, 9, 2.6, 0],
+    [66, 16, 3.4, 0.5],
+    [56, 24, 2.2, 0.9],
+    [74, 12, 2, 1.3]
+  ]
+    .map(([x, d, r, t]) => `<circle cx="${x}" cy="${d}" r="${r}" style="animation-delay:${1.5 + t}s"/>`)
+    .join(
+      ''
+    )}</g></g></g><path d="${glass}" fill="none" stroke="#d8ecff" stroke-width="3.2" stroke-linejoin="round"/><path d="M45 8h30" stroke="#d8ecff" stroke-width="5" stroke-linecap="round"/><path d="M27 92a36 36 0 0 1 14-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>${over ? '<g class="thxspill" fill="#7fe6fb"><path d="M44 10q-3 6 0 9q3-3 0-9z"/><path d="M76 10q-3 6 0 9q3-3 0-9z" style="animation-delay:.35s"/></g>' : ''}</svg>`;
+};
+// o: {head, big, label, sub, best, fill, rec, news: [text], wordsH, words: [w], btns: the buttons}
+function thxView(o) {
+  const [id] = thTheme(),
+    room = thRoom();
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab4' }[id] || id;
+  $('#stage').innerHTML =
+    (HP_ROOMS[room] ? `<div class="vbscene" data-of="${room}">${HP_ROOMS[room]()}</div>` : '') +
+    `<div class="thx${o.rec ? ' rec' : ''}"><div class="thxtop">${thxFlask(o.fill, o.rec)}<div class="thxsays"><h3>${o.head}</h3><p class="thxbig"><b>${o.big}</b><span>${o.label}</span></p>${o.sub ? `<p class="thxsub">${o.sub}</p>` : ''}${o.best ? `<p class="thxbest">${o.best}</p>` : ''}</div></div>` +
+    (o.news.length ? `<ul class="thxnews">${o.news.map(n => `<li>${n}</li>`).join('')}</ul>` : '') +
+    (o.words.length
+      ? `<h4>${o.wordsH}</h4><div class="thlist">${o.words.map(w => `<button type="button" data-say="${esc(thBare(w))}"><b lang="${sgBase()}">${esc(w.w)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>`
+      : '') +
+    `</div><div class="btns endb thxb">${o.btns}</div>`;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+// the levels of the packs and groups in a game, to tell the ones that moved up at the end
+const TH_LV = ['need', 'shaky', 'getting', 'solid'];
+const thLevels = gs => Object.fromEntries(gs.map(g => [g.k, TH_LV.indexOf(status(g.k))]));
+const thUp = (gs, was) =>
+  gs
+    .filter(g => was && was[g.k] >= 0 && TH_LV.indexOf(status(g.k)) > was[g.k])
+    .map(g => `<b>${esc(g.n)}</b> is now ${STN[status(g.k)]}`);
 
 // ---------- this game in the list of activities (core/games.js) ----------
 game('thr', {

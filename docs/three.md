@@ -102,3 +102,13 @@ it. The first time the start screen opens it shows Casual, 16 words, the word on
 word. `node tools/check.js` checks the file. All six languages have one (de, fr, ja and en since 17 Dec 2026). A new language: add the
 file and put its code in `TH_LANGS`; words that mean the same go in `HU_SAME` (hunt.js), so that either one is right. A word that
 is in two DNA groups (ihr, si, から) is in the file once. In the English pack both games are in Swedish (core/strings-sv.js).
+
+## The end screen (her picks, 18 Dec 2026)
+
+`thxView` in js/games/three.js, styles in css/34-three.css (`.thx`). A card in the theme's look over its faint room, for all four:
+a flask that fills once to how well it went (right first time; Survival: right of all answers; Match 3: the goal, or your best) and
+runs over on a new best; the headline; one big number (Tempo the time, Casual right first time, Survival and Match 3 the points);
+the lines worth telling, only when true (the longest run right first time from 3, a pack or group that moved up a level during the
+game, Match 3's longest chain); then the missed words (Match 3: the matched ones), tap to hear. A new word pack shows above it, as in
+every game. Buttons: Replay same words, New words, Try <the next way> (Casual → Tempo → Survival → Casual; Match 3 is not in it),
+Exit; Match 3: Play again, Exit.
