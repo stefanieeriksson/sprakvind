@@ -1918,6 +1918,8 @@ window.SV_STRINGS = {
   '3–4 words': '3–4 ord',
   '4–6 words': '4–6 ord',
   '5–9 words': '5–9 ord',
+  'Extra long': 'Extralånga',
+  '9–14 words': '9–14 ord',
   'place that word': 'placera det ordet',
   'take the last word back': 'ta tillbaka sista ordet',
   'drop in that column': 'släpp i den kolumnen',

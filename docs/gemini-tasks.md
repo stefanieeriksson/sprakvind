@@ -90,6 +90,21 @@ Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
 ```
 
+Short voiced lines (3–6 words) for a pack:
+
+```
+Pack: feel
+Count: 30
+
+Do these one at a time, each its own PR. Use the Pack and Count above for every line.
+
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: en.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: sv.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: es.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: de.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: fr.
+```
+
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
 different files, so they can run side by side, each in its own AI chat:
 
@@ -571,6 +586,43 @@ a formula. Change nothing outside `languages/<code>/voiced/`.
 
 **PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
 was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
+
+## Recipe: Voiced short lines
+
+**Why:** the voiced sentences are 9–12 words, too long for Trains' Short and Medium trains and for newer learners
+(her plan, 18 Dec 2026). Short lines in the same voices fill that gap, and can later serve the first round and the
+DNA activities.
+
+**Input:** a language and one pack, optionally `Count: <n>` (default 30). Not Japanese.
+
+**Read first:** as in "Voiced sentences" (docs/voices.md, every file in `languages/<code>/voiced/`, the same pack in
+other languages), and the language's DNA packs (`languages/<code>/packs/dwho.json`, `dact.json`, `dptm.json`,
+`dplot.json`).
+
+**Where:** in the pack's voiced file, `languages/<code>/voiced/<pack>.json`, under the word each line uses (append to
+the word's `s`; add the word's entry, `i` and `w`, if it has none yet; make the file as in "Voiced sentences" if
+there is none). Never change or remove the sentences already there.
+
+**Which words, which voices:** Count lines across the pack, at most 2 per word; pick the words that make natural short
+lines, and spread them over the pack. Voices: the 20-slot list of "Voiced sentences", in order, carrying on from the
+last voice used in the file (or from the top), and a line's voice not already on that word where possible (else take the slot after).
+
+**Each line:** every rule of "Voiced sentences" holds, except the length:
+- 3 to 6 words (punctuation doesn't count): about half 3–4 words, half 5–6. Japanese: not this recipe.
+- A whole sentence that makes sense on its own, with a verb (an imperative counts). No "he said", no names.
+- Uses the word in the pack's meaning, and where it fits naturally one or two of the language's DNA words (small
+  words: who, what, here, always, again, too…), so newer learners meet them in context.
+- A1 (`lv` `1`); mostly present tense. The voice shows in the word choice or reaction, even in four words.
+- Its translation as in "Voiced sentences" (Swedish for `en`, English for the others), natural, not word for word.
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` (no errors; its "1–4 sentences"
+warning counts these lines too, so it may show on words that got one: that's fine). Count the lines: Count in all,
+none under 3 or over 6 words, at most 2 per word. The JSON is valid. Then a separate review pass: read each voice's
+lines together; replace any that are doubtful, wrong in the language, or a formula. Change nothing outside
+`languages/<code>/voiced/`.
+
+**PR:** branch `lang/<code>-short-<pack>-<yyyymmdd>`. In the description: the lines per voice and per length (3–4,
+5–6), and the DNA words used.
 
 ## Recipe: Voiced orders
 

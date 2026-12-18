@@ -5,6 +5,14 @@ feature for a few languages first and leave the rest for later; Japanese most of
 counters, no articles, kana). When something skips a language, add a line under that language; when it's done,
 remove it.
 
+## Every language: parts of an activity that lack something
+
+- Market voiced orders (Test mode, 18 Dec 2026; games/market-voiced.js): every goods shop and the mixed market have
+  them in en, sv, es, de and fr. The services (pharmacy, booking desk, ticket office, fix-it service, restaurant) have
+  none in any language: the code only uses voiced orders in goods shops, and there is no recipe for services yet.
+- Voiced sentences and orders: none in Japanese.
+- Short voiced lines (recipe "Voiced short lines", 18 Dec 2026): pack by pack, not ja.
+
 ## French
 
 - Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
@@ -23,7 +31,7 @@ remove it.
 - Ticket office: "more options" (parked) and Chatty / Decoy versions of its orders (`hard`).
 - Trains How tricky?: no wrong forms (Hard, Expert) and no stray-word list (Medium): words carry their particles, so
   the extras are words from other sentences (games/trains-tricky.js).
-- Trains: few long sentences (Japanese uses SNTLEN_JA, shorter lengths).
+- Trains: few long sentences (Japanese uses SNTLEN_JA, shorter lengths), and no Extra long (9–14 words).
 
 ### From 12 Dec 2026
 

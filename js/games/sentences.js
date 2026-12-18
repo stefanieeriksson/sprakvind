@@ -2,8 +2,8 @@
 //
 // The sentences are the example sentences of the unlocked packs; with packs picked in the Library, only those packs'
 // sentences (each has at least one of their words). Sentences seen lately (S.sntr) come last, so they don't repeat.
-// The start screen (a station: the train coming in carries a real sentence) picks their length (SNTLEN: 3–4, 4–6 or
-// 5–9 words; Japanese, whose words are longer: 2–3, 3–4, 4+). Tap a crate (or press its number: a crate keeps its
+// The start screen (a station: the train coming in carries a real sentence) picks their length (SNTLEN: 3–4, 4–6,
+// 5–9 or 9–14 words, Extra long since 18 Dec 2026; Japanese, whose words are longer: 2–3, 3–4, 4+, no Extra long). Tap a crate (or press its number: a crate keeps its
 // number) to add it as a carriage, tap a carriage (or Backspace) to send it back, then Check. The crates have no
 // capital at the start and no full stop; the train shows them (a capital on the first word, the end mark after the
 // last). Options (S.hide.trn): read the sentence aloud at the start, show the translation at the start (otherwise
@@ -82,7 +82,8 @@ const SNT_SKY =
 const SNTLEN = {
   s: [3, 4, 'Short', '3–4 words'],
   m: [4, 6, 'Medium', '4–6 words'],
-  l: [5, 9, 'Long', '5–9 words']
+  l: [5, 9, 'Long', '5–9 words'],
+  xl: [9, 14, 'Extra long', '9–14 words'] // her choice, 18 Dec 2026: 14 so a train still fits the screen (not ja)
 };
 const SNTLEN_JA = { s: [2, 3], m: [3, 4], l: [4, 9] };
 const SNTM = ['trn'];
@@ -166,6 +167,7 @@ function sntSetup(cfg) {
     hasQ = sntHasQ(),
     open = trOpen(pk);
   if (cfg.md !== 'q' || !hasQ) cfg.md = 'tr';
+  if (cfg.t === 'xl' && LANG.script === 'kana') cfg.t = 'l';
   if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
@@ -173,6 +175,7 @@ function sntSetup(cfg) {
  <div class="sntrow"><div><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
+   .filter(([v]) => v !== 'xl' || LANG.script !== 'kana')
    .map(
      ([v, [, , l, d]]) =>
        `<button data-v="${v}" aria-pressed="${cfg.t === v}"><b>${l}</b><span>${d}</span></button>`
