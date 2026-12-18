@@ -131,6 +131,17 @@ beim Arzt*). Swedish: the verb is given; the last word teaches *en/ett* and adje
 last; the third word is a noun plus the verb's particle; places have `go` (に), `at` (に) and `in` (で). French (not in the
 game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 
+## Mix, the fifth card (her design, 18 Dec 2026)
+
+On the start page in the Original theme, beside the four verbs (which stay as they are): every question is a random verb
+from the Verbs packs you have open in the Library (all of `more` when fewer than three are), a random person, and a third
+word built from the word packs' `vb` data, mostly from open packs (now and then a locked one). 4, 7 or 12 questions. The
+screen is a verb's round with the set's progress on top (question, % correct so far, a bar), like the Market. Code:
+`js/games/verbs-mix.js` (the rules for the article, "my", the personal *a*, German case and weak nouns, Japanese particles).
+
+**The ending lit**, on every card: a verb's form is shown with its ending in the colour of who (*com**o***), from `parts`;
+Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.
+
 ## Later, maybe
 
 Several verbs mixed, so that the third word decides between *ser* and *estar*; more verbs; chips.
