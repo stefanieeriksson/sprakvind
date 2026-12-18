@@ -179,3 +179,51 @@ body[data-m='cov'] .ovw {
     filter: brightness(0.97);
   }
 }
+/* the recipes under every tab: one foldable each, its prompt and Copy */
+.cvrecs {
+  border: 1px solid #ddd5cc;
+  border-radius: 10px;
+  background: #fff;
+}
+.cvrec + .cvrec {
+  border-top: 1px solid #eee8e1;
+}
+.cvrec summary {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.cvrec summary b {
+  flex: none;
+  min-width: 170px;
+}
+.cvrec summary span {
+  color: #6f655c;
+  font-size: 13px;
+}
+.cvrp {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 0 12px 12px;
+}
+.cvrp pre {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #f6f4f1;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+}
+.cvrp button {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid #d8d1c9;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+}

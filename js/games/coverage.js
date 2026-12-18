@@ -10,7 +10,8 @@
 // - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as % (her
 //   choice, 18 Dec 2026: the pack's word count stands beside it; the count of words is in the tooltip).
 // - Activity content: one language; the Market shop by shop, then the other activities' own files.
-// Laptops; Japanese is in (filter by language).
+// Under every tab: the recipes (data/coverage.json, recipes), one foldable each with its ready prompt and a Copy button
+// (her wish, 18 Dec 2026). Laptops; Japanese is in (filter by language).
 
 const CV = { tab: 'sum', lang: null, kind: 'all' };
 const CV_LANGS = ['en', 'sv', 'es', 'de', 'fr', 'ja'];
@@ -226,17 +227,41 @@ function cvDraw() {
           : cvContent();
   stageEl.innerHTML =
     `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${CV.tab === 'act' ? kinds : langs}</div>` +
-    `${body}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
+    `${body}${cvRecipes()}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
   stageEl.firstElementChild.onclick = cvClick;
 }
 function cvClick(e) {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.cvcopy) {
+    const r = (cvMeta.recipes || [])[+b.dataset.cvcopy];
+    if (r && navigator.clipboard)
+      navigator.clipboard.writeText(r.prompt).then(
+        () => toast('Copied'),
+        () => toast('Could not copy')
+      );
+    return;
+  }
   if (b.dataset.cvtab) CV.tab = b.dataset.cvtab;
   else if (b.dataset.cvlang) CV.lang = b.dataset.cvlang;
   else if (b.dataset.cvkind) CV.kind = b.dataset.cvkind;
   else return;
   cvDraw();
+}
+// the recipes, folded; the open ones stay open while you switch tabs
+const cvOpenR = new Set();
+function cvRecipes() {
+  const R = cvMeta.recipes || [];
+  if (!R.length) return '';
+  setTimeout(() =>
+    stageEl
+      .querySelectorAll('.cvrec')
+      .forEach(d => (d.ontoggle = () => (d.open ? cvOpenR.add(d.dataset.i) : cvOpenR.delete(d.dataset.i))))
+  );
+  return `<h4 class="cvsub">Recipes</h4><div class="cvrecs">${R.map(
+    (r, i) =>
+      `<details class="cvrec" data-i="${i}"${cvOpenR.has(String(i)) ? ' open' : ''}><summary><b>${esc(r.n)}</b><span>${esc(r.what || '')}</span></summary><div class="cvrp"><pre>${esc(r.prompt)}</pre><button type="button" data-cvcopy="${i}">Copy</button></div></details>`
+  ).join('')}</div>`;
 }
 // Summary: every construct, a column per language
 function cvSummary() {

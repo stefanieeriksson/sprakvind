@@ -1,24 +1,72 @@
 {
   "format": "sprakvind-coverage/1",
-  "about": "Kept by Claude (games/coverage.js reads it; docs/content-map.md). Constructs can be planned before any game uses them. count: the counter in games/coverage.js (none = nothing to count yet). where: activity id -> Live / Test / Preview / Planned.",
+  "about": "Kept by Claude (games/coverage.js reads it; docs/content-map.md). Constructs can be planned before any game uses them. count: the counter in games/coverage.js (none = nothing to count yet). where: activity id -> Live / Test / Preview / Planned. recipes: the ready prompts shown at the bottom of Coverage, kept in step with docs/gemini-tasks.md.",
   "updated": "2026-12-18",
   "activities": [
-    { "id": "bet", "n": "Casino" },
-    { "id": "betk", "n": "Casino kinds" },
-    { "id": "first", "n": "First round" },
-    { "id": "run", "n": "Arcade" },
-    { "id": "trnT", "n": "Trains Translate" },
-    { "id": "trnQ", "n": "Trains Question" },
-    { "id": "mktG", "n": "Market goods" },
-    { "id": "mktS", "n": "Market services" },
-    { "id": "pet", "n": "Pet" },
-    { "id": "wit", "n": "Witness" },
-    { "id": "col", "n": "Garden" },
-    { "id": "thr", "n": "Word Hunt" },
-    { "id": "vrb", "n": "Verbs" },
-    { "id": "sgn", "n": "Signs" },
-    { "id": "drop", "n": "Letter drop" },
-    { "id": "dlv", "n": "Delivery" }
+    {
+      "id": "bet",
+      "n": "Casino"
+    },
+    {
+      "id": "betk",
+      "n": "Casino kinds"
+    },
+    {
+      "id": "first",
+      "n": "First round"
+    },
+    {
+      "id": "run",
+      "n": "Arcade"
+    },
+    {
+      "id": "trnT",
+      "n": "Trains Translate"
+    },
+    {
+      "id": "trnQ",
+      "n": "Trains Question"
+    },
+    {
+      "id": "mktG",
+      "n": "Market goods"
+    },
+    {
+      "id": "mktS",
+      "n": "Market services"
+    },
+    {
+      "id": "pet",
+      "n": "Pet"
+    },
+    {
+      "id": "wit",
+      "n": "Witness"
+    },
+    {
+      "id": "col",
+      "n": "Garden"
+    },
+    {
+      "id": "thr",
+      "n": "Word Hunt"
+    },
+    {
+      "id": "vrb",
+      "n": "Verbs"
+    },
+    {
+      "id": "sgn",
+      "n": "Signs"
+    },
+    {
+      "id": "drop",
+      "n": "Letter drop"
+    },
+    {
+      "id": "dlv",
+      "n": "Delivery"
+    }
   ],
   "constructs": [
     {
@@ -27,7 +75,10 @@
       "kind": "word",
       "count": "icon",
       "about": "the word's emoji (e)",
-      "where": { "mktG": "Live", "thr": "Live" }
+      "where": {
+        "mktG": "Live",
+        "thr": "Live"
+      }
     },
     {
       "id": "draw",
@@ -35,7 +86,9 @@
       "kind": "word",
       "count": "draw",
       "about": "a Market drawing, of the words that are sold",
-      "where": { "mktG": "Live" }
+      "where": {
+        "mktG": "Live"
+      }
     },
     {
       "id": "x",
@@ -43,7 +96,12 @@
       "kind": "word",
       "count": "x",
       "about": "x",
-      "where": { "trnT": "Live", "bet": "Live", "run": "Live", "col": "Live" }
+      "where": {
+        "trnT": "Live",
+        "bet": "Live",
+        "run": "Live",
+        "col": "Live"
+      }
     },
     {
       "id": "xa",
@@ -51,9 +109,20 @@
       "kind": "word",
       "count": "xa",
       "about": "xa",
-      "where": { "trnT": "Live" }
+      "where": {
+        "trnT": "Live"
+      }
     },
-    { "id": "q", "n": "Question", "kind": "word", "count": "q", "about": "q", "where": { "trnQ": "Live" } },
+    {
+      "id": "q",
+      "n": "Question",
+      "kind": "word",
+      "count": "q",
+      "about": "q",
+      "where": {
+        "trnQ": "Live"
+      }
+    },
     {
       "id": "xs",
       "n": "Slot",
@@ -61,7 +130,9 @@
       "count": "xs",
       "about": "xs, a swappable phrase in x (docs/slots.md)",
       "status": "In the three new packs; feel in open PRs",
-      "where": { "trnT": "Preview" }
+      "where": {
+        "trnT": "Preview"
+      }
     },
     {
       "id": "voiced",
@@ -70,7 +141,9 @@
       "count": "voiced",
       "about": "voiced/<pack>.json, 7+ words",
       "status": "Feel in five languages; en also adj, verb, dplot",
-      "where": { "trnT": "Test" }
+      "where": {
+        "trnT": "Test"
+      }
     },
     {
       "id": "short",
@@ -79,7 +152,10 @@
       "count": "short",
       "about": "voiced/<pack>.json, 3-6 words (recipe Voiced short lines)",
       "status": "Recipe ready, none yet",
-      "where": { "trnT": "Test", "first": "Planned" }
+      "where": {
+        "trnT": "Test",
+        "first": "Planned"
+      }
     },
     {
       "id": "vb",
@@ -87,7 +163,9 @@
       "kind": "word",
       "count": "vb",
       "about": "vb (docs/verbs.md)",
-      "where": { "vrb": "Test" }
+      "where": {
+        "vrb": "Test"
+      }
     },
     {
       "id": "grp",
@@ -95,79 +173,99 @@
       "kind": "word",
       "count": "grp",
       "about": "grp, in the DNA packs (docs/dna.md)",
-      "where": { "thr": "Live", "vrb": "Test", "trnT": "Preview" }
+      "where": {
+        "thr": "Live",
+        "vrb": "Test",
+        "trnT": "Preview"
+      }
     },
     {
       "id": "df",
       "n": "Definition",
       "kind": "word",
       "count": "df",
-      "about": "more.df",
+      "about": "extended field: more.df",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "gap",
       "n": "Fill in",
       "kind": "word",
       "count": "gap",
-      "about": "more.gap",
+      "about": "extended field: more.gap",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "clue",
       "n": "Clue",
       "kind": "word",
       "count": "clue",
-      "about": "more.clue",
+      "about": "extended field: more.clue",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "syn",
       "n": "Synonyms",
       "kind": "word",
       "count": "syn",
-      "about": "more.syn",
+      "about": "extended field: more.syn",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "near",
       "n": "Near synonyms",
       "kind": "word",
       "count": "near",
-      "about": "more.near",
+      "about": "extended field: more.near",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "opp",
       "n": "Opposites",
       "kind": "word",
       "count": "opp",
-      "about": "more.opp",
+      "about": "extended field: more.opp",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "close",
       "n": "Easily confused",
       "kind": "word",
       "count": "close",
-      "about": "more.close",
+      "about": "extended field: more.close",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "look",
       "n": "Look-alikes",
       "kind": "word",
       "count": "look",
-      "about": "more.look",
+      "about": "extended field: more.look",
       "status": "Swedish only",
-      "where": { "betk": "Test" }
+      "where": {
+        "betk": "Test"
+      }
     },
     {
       "id": "ord",
@@ -175,7 +273,9 @@
       "kind": "activity",
       "count": "ord",
       "about": "hand-written orders in the goods shops (Basic, Chatty, Decoy)",
-      "where": { "mktG": "Live" }
+      "where": {
+        "mktG": "Live"
+      }
     },
     {
       "id": "gen",
@@ -184,7 +284,9 @@
       "count": "gen",
       "about": "games/market-orders.js",
       "status": "Not ja",
-      "where": { "mktG": "Live" }
+      "where": {
+        "mktG": "Live"
+      }
     },
     {
       "id": "vord",
@@ -193,7 +295,10 @@
       "count": "vord",
       "about": "voiced/market-<shop>.json",
       "status": "All ten goods shops; no services",
-      "where": { "mktG": "Test", "mktS": "Planned" }
+      "where": {
+        "mktG": "Test",
+        "mktS": "Planned"
+      }
     },
     {
       "id": "svc",
@@ -201,7 +306,9 @@
       "kind": "activity",
       "count": "svc",
       "about": "pharmacy, booking desk, ticket office, fix-it jobs",
-      "where": { "mktS": "Live" }
+      "where": {
+        "mktS": "Live"
+      }
     },
     {
       "id": "hard",
@@ -210,7 +317,9 @@
       "count": "hard",
       "about": "billetes orders' hard versions",
       "status": "es and de only",
-      "where": { "mktS": "Live" }
+      "where": {
+        "mktS": "Live"
+      }
     },
     {
       "id": "frq",
@@ -219,7 +328,9 @@
       "count": "frq",
       "about": "first-round.json (docs/first-round.md)",
       "status": "13 PRs of more questions open",
-      "where": { "first": "Test" }
+      "where": {
+        "first": "Test"
+      }
     },
     {
       "id": "sgn",
@@ -227,7 +338,9 @@
       "kind": "activity",
       "count": "sgn",
       "about": "signs.json",
-      "where": { "sgn": "Test" }
+      "where": {
+        "sgn": "Test"
+      }
     },
     {
       "id": "vrbf",
@@ -235,7 +348,9 @@
       "kind": "activity",
       "count": "vrbf",
       "about": "verbs.json: verbs, and words for Mix (more)",
-      "where": { "vrb": "Test" }
+      "where": {
+        "vrb": "Test"
+      }
     },
     {
       "id": "three",
@@ -243,7 +358,9 @@
       "kind": "activity",
       "count": "three",
       "about": "three.json: groups and words",
-      "where": { "thr": "Live" }
+      "where": {
+        "thr": "Live"
+      }
     },
     {
       "id": "ld",
@@ -251,7 +368,9 @@
       "kind": "activity",
       "count": "ld",
       "about": "data/letterdrop/<code>.txt",
-      "where": { "drop": "Test" }
+      "where": {
+        "drop": "Test"
+      }
     },
     {
       "id": "dlv",
@@ -260,7 +379,9 @@
       "count": "dlv",
       "about": "delivery in language.json",
       "status": "Not ja",
-      "where": { "dlv": "Test" }
+      "where": {
+        "dlv": "Test"
+      }
     },
     {
       "id": "pet",
@@ -268,7 +389,9 @@
       "kind": "activity",
       "count": "pet",
       "about": "pet.lines in language.json",
-      "where": { "pet": "Live" }
+      "where": {
+        "pet": "Live"
+      }
     },
     {
       "id": "wit",
@@ -276,7 +399,9 @@
       "kind": "activity",
       "count": "wit",
       "about": "witness.cases in language.json",
-      "where": { "wit": "Live" }
+      "where": {
+        "wit": "Live"
+      }
     },
     {
       "id": "slots",
@@ -285,7 +410,91 @@
       "count": "slots",
       "about": "slots.json: kinds and phrases (docs/slots.md)",
       "status": "Not ja",
-      "where": { "trnT": "Preview" }
+      "where": {
+        "trnT": "Preview"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "n": "New pack",
+      "what": "A backlog pack (docs/pack-backlog.md) in all six languages, each its own PR; every language but ja also gets voiced sentences, short voiced lines and (when Extended isn't 0) the extended field in the same PR.",
+      "prompt": "Slots: .45/.40/.15\nLocal: 4\nShort: 30\nExtended: 0\n\nDo the \"New pack\" task in docs/gemini-tasks.md. Code: P01. Use the settings above."
+    },
+    {
+      "n": "Trains questions",
+      "what": "A question (q) for every word that has none, in the packs named.",
+      "prompt": "Packs: link, feel, opron\n\nDo these one at a time, each its own PR. Use the Packs above for every line.\n\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: ja."
+    },
+    {
+      "n": "Market orders",
+      "what": "Hand-written orders for goods shops, at one level.",
+      "prompt": "Shops: fruta, ropa, casa\nLevel: decoy\nCount: 12\n\nDo these one at a time, each its own PR. Use the Shops, Level and Count above for every line.\n\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: ja."
+    },
+    {
+      "n": "Order levels",
+      "what": "Sorts a language's hand-written orders into Basic, Chatty and Decoy (lv).",
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: ja."
+    },
+    {
+      "n": "Voiced orders",
+      "what": "Orders in the voices (docs/voices.md) for one goods shop; Chatty / Decoy per item, Items = the share of 1-, 2- and 3-item orders.",
+      "prompt": "Shop: cafe\nChatty: 1\nDecoy: 1\nItems: .6/.3/.1\n\nDo these one at a time, each its own PR. Use the Shop, Chatty, Decoy and Items above for every line.\n\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Voiced sentences",
+      "what": "Sentences in the voices for every word of a pack (3 per word; 4 for verbs, DNA and adjectives).",
+      "prompt": "Pack: feel\nPer word: 3\n\nDo these one at a time, each its own PR. Use the Pack and Per word above for every line.\n\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Voiced short lines",
+      "what": "30 short lines (3-6 words) in the voices for a pack, for short Trains and newer learners.",
+      "prompt": "Pack: feel\nCount: 30\n\nDo these one at a time, each its own PR. Use the Pack and Count above for every line.\n\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Extended field",
+      "what": "Definition, fill in, clue, synonyms, near synonyms, opposites, easily confused, look-alikes (more in the files) for a pack. Swedish already has feel, adj, verb2, adv2.",
+      "prompt": "Pack: feel\nWords: all\n\nDo these one at a time, each its own PR. Use the Pack and Words above for every line.\n\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Slots: backfill",
+      "what": "Slots (xs) in an existing pack's example sentences (docs/slots.md).",
+      "prompt": "Pack: feel\nSlots: .45/.40/.15\nLocal: 4\n\nDo these one at a time, each its own PR. Use the Pack, Slots and Local above for every line.\n\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Slot lists: extend",
+      "what": "More phrases in the shared slot lists: how many to add per kind (leave a kind out to add none).",
+      "prompt": "when: 20\nwith: 10\nathome: 10\n\nDo these one at a time, each its own PR. Use the amounts above for every line.\n\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Slot lists",
+      "what": "A language's shared slot lists (slots.json), when it has none.",
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: fr."
+    },
+    {
+      "n": "Verbs data",
+      "what": "The vb field and verbs.json, four tasks: nouns (then nouns, part 2), adjectives, can-verbs, verb tables. English first.",
+      "prompt": "Do these one at a time, each its own PR. English must be first.\n\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: ja.\n\n(The same with \"Verbs data: adjectives\", \"Verbs data: can-verbs\" and \"Verbs data: verb tables\". More verbs later: add \" Count: all.\" to a verb tables line.)"
+    },
+    {
+      "n": "Delivery",
+      "what": "Delivery's material in a language file; Delivery: complete fills what is missing.",
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: fr.\n\n(Later: the same with \"Delivery: complete\".)"
+    },
+    {
+      "n": "First round questions",
+      "what": "More first-round questions (docs/first-round-recipe.md).",
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: en.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: sv.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: es.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: de.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: fr."
+    },
+    {
+      "n": "Merge lang PRs",
+      "what": "Merges the open lang/ PRs whose checks are green.",
+      "prompt": "Do the \"Merge lang PRs\" task in docs/gemini-tasks.md."
+    },
+    {
+      "n": "Preview feedback",
+      "what": "Applies a Preview export (sprakvind-review/1): attach the file.",
+      "prompt": "Do the \"Preview feedback\" task in docs/gemini-tasks.md with the attached file."
     }
   ]
 }
