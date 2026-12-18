@@ -1,0 +1,292 @@
+{
+  "format": "sprakvind-coverage/1",
+  "about": "Kept by Claude (games/coverage.js reads it; docs/content-map.md). Constructs can be planned before any game uses them. count: the counter in games/coverage.js (none = nothing to count yet). where: activity id -> Live / Test / Preview / Planned.",
+  "updated": "2026-12-18",
+  "activities": [
+    { "id": "cards", "n": "Study Hall" },
+    { "id": "bet", "n": "Casino" },
+    { "id": "betk", "n": "Casino kinds" },
+    { "id": "first", "n": "First round" },
+    { "id": "run", "n": "Arcade" },
+    { "id": "trnT", "n": "Trains Translate" },
+    { "id": "trnQ", "n": "Trains Question" },
+    { "id": "mktG", "n": "Market goods" },
+    { "id": "mktS", "n": "Market services" },
+    { "id": "pet", "n": "Pet" },
+    { "id": "wit", "n": "Witness" },
+    { "id": "col", "n": "Garden" },
+    { "id": "thr", "n": "Word Hunt" },
+    { "id": "vrb", "n": "Verbs" },
+    { "id": "sgn", "n": "Signs" },
+    { "id": "drop", "n": "Letter drop" },
+    { "id": "dlv", "n": "Delivery" }
+  ],
+  "constructs": [
+    {
+      "id": "icon",
+      "n": "Icon",
+      "kind": "word",
+      "count": "icon",
+      "about": "the word's emoji (e)",
+      "where": { "mktG": "Live", "thr": "Live" }
+    },
+    {
+      "id": "draw",
+      "n": "Drawing",
+      "kind": "word",
+      "count": "draw",
+      "about": "a Market drawing, of the words that are sold",
+      "where": { "mktG": "Live" }
+    },
+    {
+      "id": "x",
+      "n": "Example sentence",
+      "kind": "word",
+      "count": "x",
+      "about": "x",
+      "where": { "trnT": "Live", "bet": "Live", "run": "Live" }
+    },
+    {
+      "id": "xa",
+      "n": "Other word orders",
+      "kind": "word",
+      "count": "xa",
+      "about": "xa",
+      "where": { "trnT": "Live" }
+    },
+    { "id": "q", "n": "Question", "kind": "word", "count": "q", "about": "q", "where": { "trnQ": "Live" } },
+    {
+      "id": "xs",
+      "n": "Slot",
+      "kind": "word",
+      "count": "xs",
+      "about": "xs, a swappable phrase in x (docs/slots.md)",
+      "status": "In the three new packs; feel in open PRs",
+      "where": { "trnT": "Preview" }
+    },
+    {
+      "id": "voiced",
+      "n": "Voiced sentences",
+      "kind": "word",
+      "count": "voiced",
+      "about": "voiced/<pack>.json, 7+ words",
+      "status": "Feel in five languages; en also adj, verb, dplot",
+      "where": { "trnT": "Test" }
+    },
+    {
+      "id": "short",
+      "n": "Short voiced lines",
+      "kind": "word",
+      "count": "short",
+      "about": "voiced/<pack>.json, 3-6 words (recipe Voiced short lines)",
+      "status": "Recipe ready, none yet",
+      "where": { "trnT": "Test", "first": "Planned" }
+    },
+    {
+      "id": "vb",
+      "n": "Verbs data",
+      "kind": "word",
+      "count": "vb",
+      "about": "vb (docs/verbs.md)",
+      "where": { "vrb": "Test" }
+    },
+    {
+      "id": "grp",
+      "n": "DNA group",
+      "kind": "word",
+      "count": "grp",
+      "about": "grp, in the DNA packs (docs/dna.md)",
+      "where": { "thr": "Live", "vrb": "Test", "trnT": "Preview" }
+    },
+    {
+      "id": "df",
+      "n": "Definition",
+      "kind": "word",
+      "count": "df",
+      "about": "more.df",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "gap",
+      "n": "Fill in",
+      "kind": "word",
+      "count": "gap",
+      "about": "more.gap",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "clue",
+      "n": "Clue",
+      "kind": "word",
+      "count": "clue",
+      "about": "more.clue",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "syn",
+      "n": "Synonyms",
+      "kind": "word",
+      "count": "syn",
+      "about": "more.syn",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "near",
+      "n": "Near synonyms",
+      "kind": "word",
+      "count": "near",
+      "about": "more.near",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "opp",
+      "n": "Opposites",
+      "kind": "word",
+      "count": "opp",
+      "about": "more.opp",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "close",
+      "n": "Easily confused",
+      "kind": "word",
+      "count": "close",
+      "about": "more.close",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "look",
+      "n": "Look-alikes",
+      "kind": "word",
+      "count": "look",
+      "about": "more.look",
+      "status": "Swedish only",
+      "where": { "betk": "Test" }
+    },
+    {
+      "id": "ord",
+      "n": "Shop orders",
+      "kind": "activity",
+      "count": "ord",
+      "about": "hand-written orders in the goods shops (Basic, Chatty, Decoy)",
+      "where": { "mktG": "Live" }
+    },
+    {
+      "id": "gen",
+      "n": "Generated orders",
+      "kind": "activity",
+      "count": "gen",
+      "about": "games/market-orders.js",
+      "status": "Not ja",
+      "where": { "mktG": "Live" }
+    },
+    {
+      "id": "vord",
+      "n": "Voiced orders",
+      "kind": "activity",
+      "count": "vord",
+      "about": "voiced/market-<shop>.json",
+      "status": "All ten goods shops; no services",
+      "where": { "mktG": "Test", "mktS": "Planned" }
+    },
+    {
+      "id": "svc",
+      "n": "Service orders",
+      "kind": "activity",
+      "count": "svc",
+      "about": "pharmacy, booking desk, ticket office, fix-it jobs",
+      "where": { "mktS": "Live" }
+    },
+    {
+      "id": "hard",
+      "n": "Ticket office Chatty / Decoy",
+      "kind": "activity",
+      "count": "hard",
+      "about": "billetes orders' hard versions",
+      "status": "es and de only",
+      "where": { "mktS": "Live" }
+    },
+    {
+      "id": "frq",
+      "n": "First round questions",
+      "kind": "activity",
+      "count": "frq",
+      "about": "first-round.json (docs/first-round.md)",
+      "status": "13 PRs of more questions open",
+      "where": { "first": "Test" }
+    },
+    {
+      "id": "sgn",
+      "n": "Signs",
+      "kind": "activity",
+      "count": "sgn",
+      "about": "signs.json",
+      "where": { "sgn": "Test" }
+    },
+    {
+      "id": "vrbf",
+      "n": "Verbs file",
+      "kind": "activity",
+      "count": "vrbf",
+      "about": "verbs.json: verbs, and words for Mix (more)",
+      "where": { "vrb": "Test" }
+    },
+    {
+      "id": "three",
+      "n": "Word Hunt file",
+      "kind": "activity",
+      "count": "three",
+      "about": "three.json: groups and words",
+      "where": { "thr": "Live" }
+    },
+    {
+      "id": "ld",
+      "n": "Letter drop words",
+      "kind": "activity",
+      "count": "ld",
+      "about": "data/letterdrop/<code>.txt",
+      "where": { "drop": "Test" }
+    },
+    {
+      "id": "dlv",
+      "n": "Delivery material",
+      "kind": "activity",
+      "count": "dlv",
+      "about": "delivery in language.json",
+      "status": "Not ja",
+      "where": { "dlv": "Test" }
+    },
+    {
+      "id": "pet",
+      "n": "Pet lines",
+      "kind": "activity",
+      "count": "pet",
+      "about": "pet.lines in language.json",
+      "where": { "pet": "Live" }
+    },
+    {
+      "id": "wit",
+      "n": "Witness statements",
+      "kind": "activity",
+      "count": "wit",
+      "about": "witness.cases in language.json",
+      "where": { "wit": "Live" }
+    },
+    {
+      "id": "slots",
+      "n": "Slot lists",
+      "kind": "activity",
+      "count": "slots",
+      "about": "slots.json: kinds and phrases (docs/slots.md)",
+      "status": "Not ja",
+      "where": { "trnT": "Preview" }
+    }
+  ]
+}

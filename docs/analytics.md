@@ -9,7 +9,7 @@ Every event is one flat push to the GTM dataLayer: `{event: '<name>', language, 
 parameter key**, with the ones that don't apply set to `undefined`: GTM keeps dataLayer values between pushes, so
 without this an event could pick up, say, the `difficulty` of an earlier one.
 
-Page views (`virtual_page_view`, one per activity (Preview in Test mode: `preview`), plus `/play-<game>` when a round starts) work as before (see
+Page views (`virtual_page_view`, one per activity (Preview in Test mode: `preview`; Coverage in Test mode: `coverage`, from 18 Dec 2026), plus `/play-<game>` when a round starts) work as before (see
 ARCHITECTURE.md → Analytics) and are not part of the list below.
 
 ## Events
