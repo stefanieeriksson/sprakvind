@@ -327,13 +327,13 @@
   border-radius: 5px;
 }
 
-/* the header tile: the icon fills it, with no frame (games/hunt-art.js); the line under it is the ring's green */
+/* the header tile: like every tile, a thin darker edge round the picture (the .gart padding); here in the icon's own sky
+   (games/hunt-art.js). The line under it is the ring's green */
 .tabs .g-thr {
   --acc: #b8f07c;
 }
-#tabs .g-thr .gi > svg.gart {
-  padding: 0;
-  background: none;
+.g-thr .gi {
+  background: linear-gradient(#241a5c, #6a2a78);
 }
 
 /* ---------- the blocks of the themes: the same colours and the same letters, another material ---------- */
