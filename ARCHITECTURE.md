@@ -129,6 +129,8 @@ js/
                         word's "q" question, its sentence the answer).
     trains-tricky.js    Trains' How tricky? (Easy/Medium/Hard/Expert): extra word carriages (stray words TR_STRAY, wrong
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
+    trains-slots.js     Trains' slot swaps (Translate mode; docs/slots.md): a word's xs phrase swapped half the time
+                        from its own list or languages/<code>/slots.json; the slot's other phrases as extra carriages.
     trains-voices.js    Trains with the voiced sentences (Test mode; Voiced only in core/voiced.js): the played packs'
                         languages/<code>/voiced/<pack>.json, every length, who said it above the train, Approve / Drop.
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
