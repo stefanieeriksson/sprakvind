@@ -46,7 +46,8 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
   1796904024-8fd3, unless the owner asks for an update (see "Only when she asks for an artifact update" below).
 - Language data: `languages/<code>/language.json` + `languages/<code>/packs/<id>.json`, listed in
   `languages/index.json`. These are the source; edit them directly. `languages/meta.json` is made by
-  `node tools/check.js` (commit it). Start-up loads only the active language; others load when picked.
+  `node tools/check.js`; lang/ PRs leave it out and `.github/workflows/words.yml` commits it on `main` (18 Dec 2026);
+  a direct change to `main` may commit it. Start-up loads only the active language; others load when picked.
 - **New word pack or new words** ("here is a new word pack" + a file): follow `docs/adding-word-packs.md`.
   No code changes needed; memory hooks are optional.
 - Shop/service data format: `docs/shops-schema.md`. Market pictures (every shelf is drawn, no emoji): the style and
@@ -55,7 +56,8 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.
-  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders, Order levels, Delivery, New pack); add new ones there. New packs come from
+  Task recipes for its prompts: `docs/gemini-tasks.md` (Trains questions, Market orders, Order levels, Delivery, New pack); add new ones there.
+  Open lang/ PRs are merged with the recipe "Merge lang PRs" there (her OK, 18 Dec 2026). New packs come from
   `docs/pack-backlog.md` (codes P01…; English first, then each language); a new pack id needs a pack icon (js/core/sets.js).
   Gemini never sets `"sell"`. When she says "Gemini added words to pack X (or made pack Y), check it for readiness and
   then make the pictures": review the content (accuracy, theme, `x`/`q`), run check.js and `--update-ids`, agree with
