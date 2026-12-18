@@ -819,3 +819,33 @@
 .stage[data-look='vrb'] .pbar i {
   background: var(--vc2);
 }
+
+/* Mix: More options under How many verbs (who is in) */
+.vbsize {
+  flex-wrap: wrap;
+}
+.vbmore {
+  flex-basis: 100%;
+}
+.vbmore summary {
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+.vbmore > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+#stage .vbmore h4 {
+  margin: 0;
+}
+/* the end of a Mix: each verb's name over its sentences */
+#stage .vbmixv {
+  margin: 18px 0 6px;
+  color: #fff;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+}

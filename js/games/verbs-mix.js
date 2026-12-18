@@ -1,6 +1,7 @@
-// games/verbs-mix.js: Verbs' fifth card, Mix (her design, 18 Dec 2026): every question is a random verb from the Verbs packs you
-// have open (from the Library), a random person and a fresh third word, built from the word packs' Verbs data (`vb` on a word,
-// docs/verbs.md, "Growing the content"). 4, 7 or 12 questions. The rest of the round is the same as a verb's (games/verbs.js).
+// games/verbs-mix.js: Verbs' fifth card, Mix (her design, 18 Dec 2026): a set of 4, 7 or 12 verbs, at random from the Verbs packs
+// you have open (from the Library), one after another. Each verb gets a board like a verb's round (games/verbs.js): every person
+// (or the ones picked in More options), in order, each sentence with a fresh third word, built from the word packs' Verbs data
+// (`vb` on a word, docs/verbs.md, "Growing the content").
 //
 // Where the third word comes from: the verb's `takes` (verbs.json, list `more`) names what fits; mostly words from open packs,
 // now and then a locked one, so the same words don't come back all the time (her call). The rules that put the article (or
@@ -140,34 +141,61 @@ function vbPool() {
   return mine.length >= 3 ? mine : vbMore();
 }
 
-// n questions: {who: the row, p: the person, w: the three words, en, part: the verb with | between stem and ending, v}
-function vbMixRows(n) {
+// Who is in a Mix board (More options on the start page; her design): all the persons, only one, several, or from I up to we.
+// They always stand in their order.
+const VB_WHO = [
+  ['all', 'All'],
+  ['sg', 'Singular'],
+  ['pl', 'Plural'],
+  ['we', 'Up to we']
+];
+const vbWho = () => (VB_WHO.find(x => x[0] === vbStore().who) || VB_WHO[0])[0];
+function vbWhoIdx() {
+  const ps = vbD().persons,
+    all = ps.map((_, i) => i),
+    we = ps.findIndex(p => /^we\b/i.test(p.en)),
+    pick = {
+      sg: all.filter(i => ps[i].g !== 'p'),
+      pl: all.filter(i => ps[i].g === 'p'),
+      we: we >= 0 ? all.filter(i => i <= we) : all
+    }[vbWho()];
+  return pick && pick.length ? pick : all;
+}
+// the verbs of a set: n different ones at random from your Library (some again when there are fewer)
+function vbMixVerbs(n) {
+  const pool = frShuffle(vbPool().slice());
+  return Array.from({ length: n }, (_, i) => pool[i % pool.length]);
+}
+// one verb's board: a sentence for every person picked, in their order, each with its own third word:
+// {who: the row, p: the person, w: the three words, en, part: the verb with | between stem and ending, v}
+function vbMixRows(v) {
   const d = vbD(),
     open = cardOpen(),
-    verbs = frShuffle(vbPool().slice()),
+    f = vbFits(v, open),
     used = new Set(),
     rows = [];
-  for (let tries = 0; rows.length < n && tries < n * 30; tries++) {
-    const v = verbs[tries % verbs.length],
-      f = vbFits(v, open),
+  for (const p of vbWhoIdx()) {
+    let third = null;
+    for (let tries = 0; tries < 40 && !third; tries++) {
       // mostly words from open packs; a locked one now and then, or when the open ones run out (her call)
-      from = f.mine.length && Math.random() < 0.85 ? f.mine : f.all;
-    if (!from.length) continue;
-    const [tag, c] = from[Math.floor(Math.random() * from.length)],
-      third = vbThird(c, tag, v);
-    if (!third || used.has(third[0])) continue; // the same third word only once a round
-    const p = Math.floor(Math.random() * d.persons.length),
-      per = d.persons[p],
+      const from = f.mine.length && Math.random() < 0.85 ? f.mine : f.all;
+      if (!from.length) break;
+      const [tag, c] = from[Math.floor(Math.random() * from.length)],
+        t = vbThird(c, tag, v);
+      if (t && !used.has(t[0])) third = t;
+    }
+    if (!third) continue;
+    used.add(third[0]);
+    const per = d.persons[p],
       one = d.given || v.forms.length === 1, // Swedish and Japanese: one form for everybody
       form = one ? v.forms[0] : v.forms[p],
-      part = ((v.parts || [])[one ? 0 : p] || '').includes('|') ? (v.parts || [])[one ? 0 : p] : '';
+      part = (v.parts || [])[one ? 0 : p] || '';
     if (!form) continue;
-    used.add(third[0]);
     rows.push({
       who: rows.length,
       p,
       v,
-      part,
+      part: part.includes('|') ? part : '',
       snap: VB_SNAP[Math.floor(Math.random() * VB_SNAP.length)],
       w: vbAt() === 2 ? [per.w, third[0], form] : [per.w, form, third[0]],
       en: `${per.en} ${v.en[per.k === 2 ? 1 : 0]} ${third[1]}`

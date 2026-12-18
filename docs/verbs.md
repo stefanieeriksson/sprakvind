@@ -133,11 +133,14 @@ game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 
 ## Mix, the fifth card (her design, 18 Dec 2026)
 
-On the start page in the Original theme, beside the four verbs (which stay as they are): every question is a random verb
-from the Verbs packs you have open in the Library (all of `more` when fewer than three are), a random person, and a third
-word built from the word packs' `vb` data, mostly from open packs (now and then a locked one). 4, 7 or 12 questions. The
-screen is a verb's round with the set's progress on top (question, % correct so far, a bar), like the Market. Code:
-`js/games/verbs-mix.js` (the rules for the article, "my", the personal *a*, German case and weak nouns, Japanese particles).
+On the start page in the Original theme, beside the four verbs (which stay as they are). A set of **4, 7 or 12 verbs** (4 at
+first), at random from the Verbs packs you have open in the Library (all of `more` when fewer than three are). Each verb is
+played on **the same board as a verb's round**: every person in order, every sentence about that verb, each with its own third
+word built from the word packs' `vb` data (mostly from open packs, now and then a locked one). When a verb is done, the
+progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb comes. **More options** under "How many
+verbs?": Who is in: All (default), Singular, Plural, Up to we; always in their order. The end lists every verb with its
+sentences. Code: `js/games/verbs-mix.js` (also the rules for the article, "my", the personal *a*, German case and weak nouns,
+Japanese particles).
 
 **The ending lit**, on every card: a verb's form is shown with its ending in the colour of who (*com**o***), from `parts`;
 Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.
