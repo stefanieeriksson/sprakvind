@@ -84,6 +84,10 @@ project only).
 1. Ask Claude to "update preview". Claude pushes the current `main` (or a `try/` branch) to `preview`:
    `git push origin main:preview --force` (the branch only ever mirrors other work, so overwriting it is fine).
 2. Netlify builds it by itself in a minute or two; it shows in the Deploys list as a branch deploy.
+   Netlify skips a push whose last commit says `[skip netlify]` or `[skip ci]`, and ours usually do. So Claude pushes
+   a commit made only for the preview, without the tag, on top (18 Dec 2026):
+   `git push origin $(git commit-tree HEAD^{tree} -p HEAD -m "Preview build"):refs/heads/preview --force`
+   (it lives on `preview` only, never on `main`). GitHub then shows "Deploy Preview ready!" for it.
 3. If it looks right, deploy `main` to production by hand as usual. If not, fix it on `main` and update preview again.
 
 Progress on the preview copy is kept in that browser only and separate from the real site (a different address).
