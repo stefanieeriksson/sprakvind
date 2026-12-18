@@ -327,13 +327,15 @@
   border-radius: 5px;
 }
 
-/* the header tile: like every tile, a thin darker edge round the picture (the .gart padding); here in the icon's own sky
-   (games/hunt-art.js). The line under it is the ring's green */
+/* the header tile: the planet fills it edge to edge, no frame of any kind (her wish, 18 Dec 2026; games/hunt-art.js).
+   The line under it is the ring's green */
 .tabs .g-thr {
   --acc: #b8f07c;
 }
-.g-thr .gi {
-  background: linear-gradient(#241a5c, #6a2a78);
+#tabs .g-thr .gi > svg.gart {
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 
 /* ---------- the blocks of the themes: the same colours and the same letters, another material ---------- */
