@@ -2225,8 +2225,6 @@ window.SV_STRINGS = {
   'This is your pick in the Library.': 'Det här är ditt val i Biblioteket.',
   'Pick packs or groups in the Library to play with those.':
     'Välj paket eller grupper i Biblioteket om du vill spela med dem.',
-  'Every group you picked is already in play, so there is no new one to join.':
-    'Alla grupper du har valt är redan med, så det finns ingen ny som kan komma in.',
   'No goal': 'Inget mål',
   'Reach that many matches before there are no moves left, and you win.':
     'Nå så många träffar innan dragen tar slut, så vinner du.',
@@ -2277,16 +2275,9 @@ window.SV_STRINGS = {
     'Välj paket eller grupper att spela med. Inget valt: alla.',
   '# tile groups': '# brickgrupper',
   '# tile group': '# brickgrupp',
-  'A group you have matched a few times gets no new blocks. When its last one is gone, a new group joins.':
-    'En grupp som du har fått tre i rad av några gånger får inga nya brickor. När dess sista bricka är borta kommer en ny grupp med.',
   'The same groups all the way.': 'Samma grupper hela vägen.',
-  'A few words are on the board twice. Either one is right, so you can choose the one that makes a match.':
-    'Några ord ligger på brädet två gånger. Båda är rätt, så du kan välja den som ger tre i rad.',
-  'Every word is there once, as far as the words go.': 'Varje ord finns en gång, så långt orden räcker.',
   '# # points': '# # poäng',
   'Counts for your word progress. No chips.': 'Räknas för dina ord. Inga marker.',
-  'Each word matches its own translation, and its symbol when it has one.':
-    'Varje ord passar ihop med sin översättning, och med sin symbol när det har en.',
   'The clock stops while blocks fall.': 'Klockan står still medan brickor faller.',
   'As many points as you can.': 'Så många poäng du kan.',
   'The words could not be loaded. Try again.': 'Orden kunde inte laddas. Försök igen.',
@@ -2384,6 +2375,13 @@ window.SV_STRINGS = {
   'correct in a row': 'rätt i rad',
   'Longest chain:': 'Längsta kedja:',
   'Missed words': 'Missade ord',
+  'All your groups are already playing.': 'Alla dina grupper är redan med.',
+  'A group you’ve matched enough makes room for a new one.':
+    'En grupp du har matchat tillräckligt ger plats åt en ny.',
+  'Some words appear twice. Either one counts.': 'Några ord finns två gånger. Båda räknas.',
+  'Every word appears once.': 'Varje ord finns en gång.',
+  'A word matches its own translation, and its symbol.':
+    'Ett ord matchar sin egen översättning och sin symbol.',
   'Round #: # word to go again': 'Omgång #: # ord till',
   'Round #: # words to go again': 'Omgång #: # ord till',
   means: 'betyder',

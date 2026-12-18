@@ -115,11 +115,45 @@ const thP = k => {
     v = thStore()[k];
   return o.includes(v) ? v : o[0];
 };
-const thSwitches = () =>
-  TH_SW.map(
-    ([k, n, o]) =>
-      `<div><h4 id="thsw-${k}">${n}</h4><div class="thpills" role="group" aria-labelledby="thsw-${k}">${o.map(([v, t]) => `<button type="button" data-th="${k}" data-v="${v}" aria-pressed="${thP(k) === v}">${t}</button>`).join('')}</div></div>`
-  ).join('');
+// More options (her design, 18 Dec 2026): Game (how you play) and Look (the blocks, with a live preview of four of them)
+// a switch for a choice that is on or off: data-v is what a click sets, so the set-up's own click handler (core/sets.js) works
+const hpSw = k =>
+  `<div class="hpswg" data-k="${k}"><button type="button" class="hpsw" role="switch" aria-labelledby="hp-${k}" data-v="off"><i></i></button></div>`;
+const hpSwSet = (b, on) => {
+  b.setAttribute('aria-checked', on);
+  b.dataset.v = on ? 'off' : 'on';
+  b.removeAttribute('aria-pressed');
+};
+// the block styles as pictures: the plain ones (enamel, candy, flat) and the made ones (TH_MADE) in one row
+const TH_TILES = [
+  ['enamel', 'Enamel'],
+  ['candy', 'Candy'],
+  ['flat', 'Flat'],
+  ['screen', 'Alien'],
+  ['glass', 'Lab'],
+  ['wood', 'Haunted house'] // Test mode only
+];
+const TH_PLAIN = ['enamel', 'candy', 'flat'];
+const thTileNow = () => (thMade() === 'plain' ? thP('skin') : thMade());
+const thTiles = () =>
+  TH_TILES.filter(([v]) => S.petTest || v !== 'wood')
+    .map(
+      ([v, n], i) =>
+        `<button type="button" data-thtile="${v}" aria-pressed="${thTileNow() === v}"><span class="thboard hpmini" data-skin="${v}" data-col="on" data-show="word" aria-hidden="true"><span class="thtiles"><span class="tht" data-slot="${i % 4}"><span class="thb"><b class="thw">Aa</b></span></span></span></span><b>${n}</b></button>`
+    )
+    .join('');
+// four blocks as a game will show them, with words of this language (ones with a symbol, so Symbol and Both show something)
+function thPrev() {
+  const ws = thWords(),
+    withS = ws.filter(w => w.s && w.w.length < 10),
+    pick = (withS.length >= 4 ? withS : ws).slice(0, 4);
+  return pick
+    .map(
+      (w, i) =>
+        `<span class="tht${w.s ? ' has' : ''}" data-slot="${i}" style="--x:${i};--y:0"><span class="thb">${thFace({ w, f: 'w', g: 0 }, [{}])}</span></span>`
+    )
+    .join('');
+}
 
 // ---------- the theme, its palette, and your own colours ----------
 // the start page is Lab v4; the other looks only in Test mode
@@ -199,13 +233,25 @@ function thDress() {
   stageEl
     .querySelectorAll('[data-thmade]')
     .forEach(x => x.setAttribute('aria-pressed', x.dataset.thmade === thMade()));
+  // More options: the block colours switch, the block pictures, the preview, and the palettes only when blocks have colours
+  stageEl.querySelectorAll('.hpsw[data-th]').forEach(b => hpSwSet(b, thP(b.dataset.th) === 'on'));
+  stageEl
+    .querySelectorAll('[data-thtile]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thtile === thTileNow()));
+  stageEl.querySelectorAll('.hpprev').forEach(p => {
+    p.dataset.skin = thTileNow();
+    p.dataset.col = thP('col');
+    p.dataset.show = thP('show');
+  });
+  const pals = stageEl.querySelector('#thcolsec');
+  if (pals) pals.hidden = thP('col') === 'off';
   stageEl.querySelectorAll('[data-slot]').forEach(e => thTint(e, thCol(e.dataset.slot)));
   stageEl.querySelectorAll('[data-thcol]').forEach(x => (x.value = thCol(x.dataset.thcol)));
   const own = Object.keys(thMine().own || {}).length;
   stageEl
     .querySelectorAll('[data-thpal]')
     .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
-  const b = stageEl.querySelector('.thboard');
+  const b = stageEl.querySelector('.thboard:not(.hpmini)');
   if (!b) return;
   const [id] = thTheme(),
     room = thRoom();
@@ -235,16 +281,21 @@ function thPaint(s) {
   });
 }
 function thPickLook(e) {
-  const b = e.target.closest && e.target.closest('[data-th], [data-thmade], [data-thpal], [data-thlook]');
+  const b =
+    e.target.closest &&
+    e.target.closest('[data-th], [data-thmade], [data-thtile], [data-thpal], [data-thlook]');
   if (!b) return;
   const d = b.dataset;
   if (d.th) thPut({ [d.th]: d.v });
   else if (d.thmade) thMinePut({ made: d.thmade });
-  else if (d.thpal)
+  else if (d.thtile) {
+    thMinePut({ made: TH_PLAIN.includes(d.thtile) ? 'plain' : d.thtile });
+    if (TH_PLAIN.includes(d.thtile)) thPut({ skin: d.thtile });
+  } else if (d.thpal)
     thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
   else if (d.thlook !== thRoom()) thPut({ page: d.thlook });
   thDress();
-  if (tr3 && stageEl.querySelector('.thboard')) {
+  if (tr3 && stageEl.querySelector('.thboard:not(.hpmini)')) {
     thPaint(tr3);
     if (tr3.hunt) huStack(tr3);
   }
@@ -619,11 +670,12 @@ SUI.thr = cfg => {
    ['meaning', 'Meaning']
  ])}</div>
  <div class="hpgroups"><h4 id="thgn"></h4><p id="thfrom"></p><ul id="thnames"></ul><p id="thtip"></p><p class="hpwords"><span id="thwords"></span> <button type="button" id="thclear">Use everything</button></p></div></div>
- <details class="hpmore" id="hpmore"><summary>More options</summary><div>
- <div data-hm="sent"><h4 id="hp-hs">Sentence under the word</h4>${pills('hs', onOff)}</div>
- <div data-hm="survival"><h4 id="hp-hx">New groups join</h4>${pills('hx', onOff)}<p class="thnote" id="huxn"></p></div>
- <div data-hm="survival"><h4 id="hp-hd">Duplicates</h4>${pills('hd', onOff)}<p class="thnote" id="hudn"></p></div>
- <div data-hm="until"><h4 id="hp-e">Play until</h4>${pills(
+ <details class="hpmore" id="hpmore"><summary>More options</summary><div class="hpopts">
+ <section class="hpsec" id="hpgame"><h4 class="hpsech">Game</h4>
+ <div class="hpopt" data-hm="sent"><div><h4 id="hp-hs">Sentence under the word</h4></div>${hpSw('hs')}</div>
+ <div class="hpopt" data-hm="survival"><div><h4 id="hp-hx">New groups join</h4><p class="thnote" id="huxn"></p></div>${hpSw('hx')}</div>
+ <div class="hpopt" data-hm="survival"><div><h4 id="hp-hd">Duplicates</h4><p class="thnote" id="hudn"></p></div>${hpSw('hd')}</div>
+ <div class="hpopt col" data-hm="until"><h4 id="hp-e">Play until</h4>${pills(
    'e',
    TH_ENDS.map(x => [x[0], x[1]])
  )}${TH_ENDS.map(
@@ -633,11 +685,24 @@ SUI.thr = cfg => {
        ns.map(n => [n, nm(n)])
      )}</div>`
  ).join('')}<p class="thnote" id="thuntil"></p></div>
- <div data-hm="match3"><h4 id="hp-v">Match</h4>${pills('v', TH_SLICES)}<p class="thnote" id="thvn"></p></div>
- <div class="thwide"><h4 id="thpalh">Colours</h4>${thColours()}</div><div><h4 id="thmadeh">Blocks</h4><div class="thpills" role="group" aria-labelledby="thmadeh">${thMades()}</div></div>${thSwitches()}</div></details></div>
+ <div class="hpopt" data-hm="match3"><div><h4 id="hp-v">Match</h4><p class="thnote" id="thvn"></p></div>${pills('v', TH_SLICES).replace('class="thpills"', 'class="thpills hpseg"')}</div></section>
+ <section class="hpsec"><h4 class="hpsech">Look</h4>
+ <div class="thboard hpmini hpprev" aria-hidden="true"><div class="thtiles" id="hpprevt"></div></div>
+ <div class="hpopt col"><h4 id="thmadeh">Blocks</h4><div class="hptiles" role="group" aria-labelledby="thmadeh">${thTiles()}</div></div>
+ <div class="hpopt"><div><h4 id="hp-col">Block colours</h4></div><button type="button" class="hpsw" role="switch" data-th="col" data-v="off" aria-labelledby="hp-col"><i></i></button></div>
+ <div class="hpopt"><div><h4 id="hp-show">Blocks show</h4></div><div class="thpills hpseg" role="group" aria-labelledby="hp-show">${[
+   ['word', 'Word'],
+   ['sym', 'Symbol'],
+   ['both', 'Both']
+ ]
+   .map(([v, t]) => `<button type="button" data-th="show" data-v="${v}">${t}</button>`)
+   .join('')}</div></div>
+ <div class="hpopt col" id="thcolsec"><h4 id="thpalh">Colours</h4>${thColours()}</div></section></div></details></div>
  <div class="gofoot thgo"><span class="gico" aria-hidden="true"><i></i><i></i><i></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       if (!$('#hp')) return;
+      const pv = $('#hpprevt');
+      if (pv && !pv.children.length && thWords().length) pv.innerHTML = thPrev();
       thDress();
       ['moves', 'time', 'stuck', 'hz'].forEach(k => (c[k] = Number(c[k])));
       stageEl.dataset.vbth = W ? page : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
@@ -652,6 +717,10 @@ SUI.thr = cfg => {
         rows = { survival: surv, match3: m3, until: m3 && S.petTest, sent: !m3 && c.ht === 'word' }; // Play until: Test mode only
       // the rows that belong to this way to play; Board and On top mean nothing in Match 3
       stageEl.querySelectorAll('#hpmore [data-hm]').forEach(x => (x.hidden = !rows[x.dataset.hm]));
+      $('#hpgame').hidden = !Object.values(rows).some(Boolean); // Tempo and Casual with the meaning on top: nothing to set
+      stageEl
+        .querySelectorAll('#hpmore [data-k] > .hpsw')
+        .forEach(b => hpSwSet(b, c[b.parentNode.dataset.k] === 'on'));
       stageEl.querySelectorAll('.hpoff').forEach(x => {
         x.classList.toggle('off', m3);
         x.querySelectorAll('button').forEach(b => (b.disabled = m3));
@@ -709,16 +778,14 @@ SUI.thr = cfg => {
         : 'Pick packs or groups in the Library to play with those.';
       $('#thclear').hidden = !on;
       $('#sgo').disabled = few;
-      $('#huxn').textContent =
-        c.hx === 'on'
-          ? rest
-            ? 'A group you have matched a few times gets no new blocks. When its last one is gone, a new group joins.'
-            : 'Every group you picked is already in play, so there is no new one to join.'
+      $('#huxn').textContent = !rest
+        ? 'All your groups are already playing.'
+        : c.hx === 'on'
+          ? 'A group you’ve matched enough makes room for a new one.'
           : 'The same groups all the way.';
+      $('[data-k="hx"] .hpsw').disabled = !rest;
       $('#hudn').textContent =
-        c.hd === 'on'
-          ? 'A few words are on the board twice. Either one is right, so you can choose the one that makes a match.'
-          : 'Every word is there once, as far as the words go.';
+        c.hd === 'on' ? 'Some words appear twice. Either one counts.' : 'Every word appears once.';
       stageEl.querySelectorAll('#hpmore .sub').forEach(x => (x.hidden = x.dataset.of !== c.e));
       $('#thuntil').textContent =
         c.e === 'stuck'
@@ -729,7 +796,7 @@ SUI.thr = cfg => {
             ? 'The clock stops while blocks fall.'
             : 'As many points as you can.';
       $('#thvn').textContent = pair
-        ? 'Each word matches its own translation, and its symbol when it has one.'
+        ? 'A word matches its own translation, and its symbol.'
         : 'Words of the same group match.';
       // the start bar
       const en = thEnd(c.e),

@@ -261,28 +261,6 @@
 .hprow .thpills button[aria-pressed='true'] {
   background: #fff;
 }
-.hpmore {
-  max-width: 900px;
-  margin: 18px auto 0;
-  border-radius: 18px;
-  background: var(--quiet, #26282f);
-}
-.hpmore summary {
-  padding: 13px 20px;
-  color: #fff;
-  cursor: pointer;
-  font-size: 15.5px;
-  font-weight: 700;
-}
-.hpmore > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  padding: 6px 20px 20px;
-}
-.hpmore > div > div {
-  flex: 1 1 220px;
-}
 .hpmore .thpills button {
   background: #0e0f12;
 }
@@ -385,12 +363,7 @@
 }
 
 /* ---------- the looks with a picture (games/hunt-art.js): its labels are in css/38-verbs-themes.css ---------- */
-/* ---------- More choices: the colours ---------- */
-.hpmore .thwide {
-  flex-basis: 100%;
-  padding-top: 16px;
-  border-top: 2px solid rgb(255 255 255 / 0.12);
-}
+/* ---------- More options: the colours ---------- */
 .thpals {
   display: flex;
   flex-wrap: wrap;
@@ -409,10 +382,6 @@
   color: #fff;
   font-size: 13.5px;
   font-weight: 700;
-}
-#stage .thpals button[aria-pressed='true'] {
-  background: #fff;
-  color: #1d1e24;
 }
 .thpals span {
   display: flex;
@@ -484,4 +453,220 @@
 #stage .hpthemed + .thgo button.pri:not(:disabled) {
   background: var(--vgo);
   font-family: var(--vfont);
+}
+
+/* ---------- More options (her design, 18 Dec 2026): Game and Look, in the page's own look (Lab v4: dark glass, a light blue
+   edge, the typewriter letters, cyan for what is picked) ---------- */
+.hpmore {
+  max-width: 940px;
+  margin: 18px auto 0;
+  border: 2px solid var(--vline, rgb(255 255 255 / 0.2));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--vd, #17181d) 90%, transparent);
+}
+.hpmore summary {
+  padding: 13px 20px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.hpopts {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0 40px;
+  padding: 0 22px 20px;
+}
+.hpopts:has(> .hpsec[hidden]) {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+.hpsec[hidden] {
+  display: none;
+}
+#stage .hpsech {
+  margin: 6px 0 4px;
+  color: #7fe0ff;
+  font-family: var(--vfont, Manrope, system-ui, sans-serif);
+  font-size: 21px;
+  font-weight: 400;
+}
+.hpopt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(127 184 232 / 0.2);
+}
+.hpopt[hidden] {
+  display: none;
+}
+.hpopt.col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+#stage .hpopt h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+}
+#stage .hpopt .thnote {
+  margin: 3px 0 0;
+  color: #b9c6e4;
+  font-size: 13.5px;
+}
+/* a switch: off is a grey knob on the left, on a cyan one on the right */
+#stage .hpsw {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 30px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--vline, #7fb8e8);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+}
+.hpsw i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #8f9cc4;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+#stage .hpsw[aria-checked='true'] {
+  border-color: #7fe0ff;
+  background: rgb(127 224 255 / 0.22);
+}
+.hpsw[aria-checked='true'] i {
+  background: #7fe0ff;
+  box-shadow: 0 0 8px #7fe0ff;
+  transform: translateX(24px);
+}
+#stage .hpsw:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* a choice of a few: one bar, the picked one lit */
+#stage .hpmore .hpseg {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 3px;
+  border: 2px solid var(--vline, #7fb8e8);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+}
+#stage .hpmore .hpseg button {
+  min-height: 32px;
+  margin: 0;
+  padding: 3px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #dfe6f7;
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .hpmore .hpseg button[aria-pressed='true'] {
+  background: #7fe0ff;
+  color: #0b1020;
+}
+/* the preview: four blocks as a game shows them */
+#stage .hpprev {
+  margin: 4px 0 10px;
+  padding: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.45);
+  box-shadow: none;
+  --z: 1.76;
+}
+.hpprev .thtiles {
+  aspect-ratio: 5.24 / 1;
+}
+.hpprev .tht {
+  width: 25%;
+  height: 100%;
+  cursor: default;
+  transition: none;
+}
+/* the block styles as pictures */
+.hptiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+#stage .hptiles button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 6px 7px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.35);
+  color: #dfe6f7;
+  font-size: 13px;
+  font-weight: 700;
+}
+#stage .hptiles button[aria-pressed='true'] {
+  border-color: #7fe0ff;
+  box-shadow: 0 0 10px rgb(127 224 255 / 0.4);
+  color: #fff;
+}
+#stage .hptiles .hpmini {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.hptiles .thtiles {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.31;
+  overflow: visible;
+}
+.hptiles .tht {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  cursor: inherit;
+  transition: none;
+}
+#stage .hptiles .thw {
+  font-size: 17px;
+}
+/* the palettes: the picked one has a cyan edge, not a white fill */
+#stage .hpmore .thpals button {
+  border: 2px solid transparent;
+  background: rgb(0 0 0 / 0.35);
+}
+#stage .hpmore .thpals button[aria-pressed='true'] {
+  border-color: #7fe0ff;
+  background: rgb(127 224 255 / 0.1);
+  color: #fff;
+}
+#stage .thpals button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
+}
+@media (max-width: 900px) {
+  .hpopts {
+    grid-template-columns: 1fr;
+  }
 }
