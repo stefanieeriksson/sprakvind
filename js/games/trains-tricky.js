@@ -9,6 +9,7 @@
 // - Question mode needs one right answer: stray words never come from a word class the answer already uses (no extra
 //   preposition when it has one), except question words, which never fit a statement. Wrong forms are never picked for
 //   two neighbouring words (so "los perros" can't quietly become "el perro"). Only the original order counts, as before.
+// - Hard and Expert, Translate mode: the stray words are mixed with the language's DNA words (not ja; 18 Dec 2026).
 // - Japanese (words carry their particles) and anything without forms fall back to words from other sentences.
 // Unlocks: Easy is open. One perfect game of each size (4, 7, 12, 20; Endless never counts) at your top level opens the
 // next; either mode, any length. "Open all difficulties" (Settings, S.tdo) opens every level and nothing counts while
@@ -301,18 +302,25 @@ function trExtras(toks, d, qm, c) {
       .flatMap(o => sntToks(o.x[0]).map(clean));
   // words of the slot's other phrases (games/trains-slots.js): up to half of the extras
   if (c && c.sl) for (const w of tslWords(c).map(clean)) if (out.length < Math.ceil(k / 2)) take(w);
+  // Hard and Expert in Translate mode: the stray words mixed with the language's DNA words (her choice, 18 Dec 2026);
+  // Question mode keeps the lists alone (a DNA word could make a second right answer), Japanese neither
+  const dnaW = () => {
+    const ids = new Set(FAM.filter(f => f.dna).map(f => f.id));
+    return trMix(C.filter(o => ids.has(o.o) && /^[\p{L}'’-]+$/u.test(o.es || '')).map(o => o.es)).slice(0, 20);
+  };
+  const mixed = () => (qm || LANG.script === 'kana' ? strays() : trMix(strays().concat(dnaW())));
   if (d === 'm') strays().forEach(take);
   else if (d === 'h') forms().forEach(take);
   else {
     // Expert: both kinds, taking turns
     const f = forms(),
-      s = strays();
+      s = mixed();
     for (let i = 0; i < Math.max(f.length, s.length); i++) {
       take(f[i]);
       take(s[i]);
     }
   }
-  if (d === 'h' && out.length < k) strays().forEach(take);
+  if (d === 'h' && out.length < k) mixed().forEach(take);
   if (out.length < k) others().forEach(take);
   return out;
 }
