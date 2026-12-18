@@ -65,6 +65,10 @@ kinds its own grammar needs:
   own kind because the verb changes too). Swedish, German and English use `someone` (and `someone_pl` for plural).
 - Adjectives after "is": Swedish `adj_en`, `adj_ett`, `adj_pl` (*soppan är ny*, *paraplyet är nytt*, *barnen är nya*);
   es, fr `adj_m`, `adj_f`, `adj_pl`; German and English `adj` (no change after "is").
+- es, fr `someone_pl` mixes masculine and feminine groups (*mis padres*, *las chicas de mi clase*), so it only goes in
+  sentences where nothing changes with the people (no *cansados*, no *contentes*). A split into `someone_pl_m` /
+  `someone_pl_f` can come later if it's needed.
+- es, fr `adj_*` goes after *es* / *son* (es, not *está*) and *est* / *sont* (fr): lasting qualities, not states.
 
 Not global, on purpose: "a little comment at the end" (her call), most places outside the home, numbers (they change
 the noun), adjectives right before a noun (they change with gender, case and definiteness): those stay local.
