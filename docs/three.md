@@ -22,10 +22,11 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   v2's room without coils and water heater, with v1's flowing glass pipes, and not too many flasks; no city in the window.
 - The tile groups are pills in the Library's status colours (need, emerging, getting there, solid). A click takes one out of the pick, in
   the left panel too; the last one out means everything again.
-- More options (redone 18 Dec 2026, her OK) has two halves in the page's look: Game (switches for Sentence under the word, New
-  groups join, Duplicates; Match for Match 3; Play until in Test mode), each with one short line, and Look: a live preview of four
-  blocks, the block styles as pictures (Enamel, Candy, Flat, Alien, Lab; Haunted house in Test mode), Block colours (the palettes
-  show only when it is on), Blocks show (Word, Symbol, Both), the palettes, and the eight colour pickers in Test mode.
+- More options (redone 18 Dec 2026, her design): one column, Game then Look, in the old quiet box. Game: switches for Sentence
+  under the word, New groups join, Duplicates (one short line each); Match for Match 3; Play until in Test mode. Look: the block
+  styles, each a block in its own style with its name on it, the picked one in a cyan ring (Enamel, Candy, Flat, Alien, Lab;
+  Haunted house in Test mode); Block colours (the palettes show only when it is on); Blocks show (Word, Symbol, Both); the
+  palettes; the eight colour pickers in Test mode. No sample words, no preview.
 
 ## Themes and colours
 

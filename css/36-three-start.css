@@ -455,14 +455,12 @@
   font-family: var(--vfont);
 }
 
-/* ---------- More options (her design, 18 Dec 2026): Game and Look, in the page's own look (Lab v4: dark glass, a light blue
-   edge, the typewriter letters, cyan for what is picked) ---------- */
+/* ---------- More options (her design, 18 Dec 2026): one column, Game then Look; picked things in cyan ---------- */
 .hpmore {
-  max-width: 940px;
+  max-width: 900px;
   margin: 18px auto 0;
-  border: 2px solid var(--vline, rgb(255 255 255 / 0.2));
   border-radius: 18px;
-  background: color-mix(in srgb, var(--vd, #17181d) 90%, transparent);
+  background: var(--quiet, #26282f);
 }
 .hpmore summary {
   padding: 13px 20px;
@@ -472,23 +470,19 @@
   font-weight: 700;
 }
 .hpopts {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 0 40px;
-  padding: 0 22px 20px;
+  padding: 0 22px 18px;
 }
-.hpopts:has(> .hpsec[hidden]) {
-  grid-template-columns: minmax(0, 560px);
-  justify-content: center;
+.hpsec + .hpsec {
+  margin-top: 14px;
 }
 .hpsec[hidden] {
   display: none;
 }
 #stage .hpsech {
-  margin: 6px 0 4px;
+  margin: 6px 0 2px;
   color: #7fe0ff;
   font-family: var(--vfont, Manrope, system-ui, sans-serif);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 400;
 }
 .hpopt {
@@ -497,7 +491,7 @@
   justify-content: space-between;
   gap: 18px;
   padding: 12px 0;
-  border-top: 1px solid rgb(127 184 232 / 0.2);
+  border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 .hpopt[hidden] {
   display: none;
@@ -505,7 +499,7 @@
 .hpopt.col {
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
+  gap: 10px;
 }
 #stage .hpopt h4 {
   margin: 0;
@@ -514,7 +508,7 @@
 }
 #stage .hpopt .thnote {
   margin: 3px 0 0;
-  color: #b9c6e4;
+  color: #c9d3ea;
   font-size: 13.5px;
 }
 /* a switch: off is a grey knob on the left, on a cyan one on the right */
@@ -581,53 +575,27 @@
   background: #7fe0ff;
   color: #0b1020;
 }
-/* the preview: four blocks as a game shows them */
-#stage .hpprev {
-  margin: 4px 0 10px;
-  padding: 8px;
-  border: 0;
-  border-radius: 14px;
-  background: rgb(0 0 0 / 0.45);
-  box-shadow: none;
-  --z: 1.76;
-}
-.hpprev .thtiles {
-  aspect-ratio: 5.24 / 1;
-}
-.hpprev .tht {
-  width: 25%;
-  height: 100%;
-  cursor: default;
-  transition: none;
-}
-/* the block styles as pictures */
+/* the block styles: each a block in its own style with its name on it; the picked one has a cyan ring */
 .hptiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 #stage .hptiles button {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
   min-height: 0;
   margin: 0;
-  padding: 8px 6px 7px;
+  padding: 4px;
   border: 2px solid transparent;
-  border-radius: 12px;
-  background: rgb(0 0 0 / 0.35);
-  color: #dfe6f7;
-  font-size: 13px;
-  font-weight: 700;
+  border-radius: 18px;
+  background: none;
 }
 #stage .hptiles button[aria-pressed='true'] {
   border-color: #7fe0ff;
-  box-shadow: 0 0 10px rgb(127 224 255 / 0.4);
-  color: #fff;
+  box-shadow: 0 0 12px rgb(127 224 255 / 0.45);
 }
 #stage .hptiles .hpmini {
   display: block;
-  width: 100%;
+  width: 132px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -637,7 +605,7 @@
 .hptiles .thtiles {
   display: block;
   width: 100%;
-  aspect-ratio: 1.31;
+  aspect-ratio: 2.1;
   overflow: visible;
 }
 .hptiles .tht {
@@ -649,7 +617,9 @@
   transition: none;
 }
 #stage .hptiles .thw {
-  font-size: 17px;
+  font-size: 15px;
+  line-height: 1.1;
+  white-space: normal;
 }
 /* the palettes: the picked one has a cyan edge, not a white fill */
 #stage .hpmore .thpals button {
@@ -664,9 +634,4 @@
 #stage .thpals button[aria-pressed='true'] {
   background: #fff;
   color: #1d1e24;
-}
-@media (max-width: 900px) {
-  .hpopts {
-    grid-template-columns: 1fr;
-  }
 }

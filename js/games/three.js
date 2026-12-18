@@ -115,7 +115,7 @@ const thP = k => {
     v = thStore()[k];
   return o.includes(v) ? v : o[0];
 };
-// More options (her design, 18 Dec 2026): Game (how you play) and Look (the blocks, with a live preview of four of them)
+// More options (her design, 18 Dec 2026): Game (how you play) and Look (the blocks), one column
 // a switch for a choice that is on or off: data-v is what a click sets, so the set-up's own click handler (core/sets.js) works
 const hpSw = k =>
   `<div class="hpswg" data-k="${k}"><button type="button" class="hpsw" role="switch" aria-labelledby="hp-${k}" data-v="off"><i></i></button></div>`;
@@ -124,7 +124,7 @@ const hpSwSet = (b, on) => {
   b.dataset.v = on ? 'off' : 'on';
   b.removeAttribute('aria-pressed');
 };
-// the block styles as pictures: the plain ones (enamel, candy, flat) and the made ones (TH_MADE) in one row
+// the block styles, each a block in its own style with its name on it: the plain ones (enamel, candy, flat) and the made ones (TH_MADE)
 const TH_TILES = [
   ['enamel', 'Enamel'],
   ['candy', 'Candy'],
@@ -139,21 +139,9 @@ const thTiles = () =>
   TH_TILES.filter(([v]) => S.petTest || v !== 'wood')
     .map(
       ([v, n], i) =>
-        `<button type="button" data-thtile="${v}" aria-pressed="${thTileNow() === v}"><span class="thboard hpmini" data-skin="${v}" data-col="on" data-show="word" aria-hidden="true"><span class="thtiles"><span class="tht" data-slot="${i % 4}"><span class="thb"><b class="thw">Aa</b></span></span></span></span><b>${n}</b></button>`
+        `<button type="button" data-thtile="${v}" aria-pressed="${thTileNow() === v}"><span class="thboard hpmini" data-skin="${v}" data-col="on" data-show="word"><span class="thtiles"><span class="tht" data-slot="${i % 4}"><span class="thb"><b class="thw">${n}</b></span></span></span></span></button>`
     )
     .join('');
-// four blocks as a game will show them, with words of this language (ones with a symbol, so Symbol and Both show something)
-function thPrev() {
-  const ws = thWords(),
-    withS = ws.filter(w => w.s && w.w.length < 10),
-    pick = (withS.length >= 4 ? withS : ws).slice(0, 4);
-  return pick
-    .map(
-      (w, i) =>
-        `<span class="tht${w.s ? ' has' : ''}" data-slot="${i}" style="--x:${i};--y:0"><span class="thb">${thFace({ w, f: 'w', g: 0 }, [{}])}</span></span>`
-    )
-    .join('');
-}
 
 // ---------- the theme, its palette, and your own colours ----------
 // the start page is Lab v4; the other looks only in Test mode
@@ -233,16 +221,11 @@ function thDress() {
   stageEl
     .querySelectorAll('[data-thmade]')
     .forEach(x => x.setAttribute('aria-pressed', x.dataset.thmade === thMade()));
-  // More options: the block colours switch, the block pictures, the preview, and the palettes only when blocks have colours
+  // More options: the block colours switch, the block styles, and the palettes only when blocks have colours
   stageEl.querySelectorAll('.hpsw[data-th]').forEach(b => hpSwSet(b, thP(b.dataset.th) === 'on'));
   stageEl
     .querySelectorAll('[data-thtile]')
     .forEach(x => x.setAttribute('aria-pressed', x.dataset.thtile === thTileNow()));
-  stageEl.querySelectorAll('.hpprev').forEach(p => {
-    p.dataset.skin = thTileNow();
-    p.dataset.col = thP('col');
-    p.dataset.show = thP('show');
-  });
   const pals = stageEl.querySelector('#thcolsec');
   if (pals) pals.hidden = thP('col') === 'off';
   stageEl.querySelectorAll('[data-slot]').forEach(e => thTint(e, thCol(e.dataset.slot)));
@@ -687,7 +670,6 @@ SUI.thr = cfg => {
  ).join('')}<p class="thnote" id="thuntil"></p></div>
  <div class="hpopt" data-hm="match3"><div><h4 id="hp-v">Match</h4><p class="thnote" id="thvn"></p></div>${pills('v', TH_SLICES).replace('class="thpills"', 'class="thpills hpseg"')}</div></section>
  <section class="hpsec"><h4 class="hpsech">Look</h4>
- <div class="thboard hpmini hpprev" aria-hidden="true"><div class="thtiles" id="hpprevt"></div></div>
  <div class="hpopt col"><h4 id="thmadeh">Blocks</h4><div class="hptiles" role="group" aria-labelledby="thmadeh">${thTiles()}</div></div>
  <div class="hpopt"><div><h4 id="hp-col">Block colours</h4></div><button type="button" class="hpsw" role="switch" data-th="col" data-v="off" aria-labelledby="hp-col"><i></i></button></div>
  <div class="hpopt"><div><h4 id="hp-show">Blocks show</h4></div><div class="thpills hpseg" role="group" aria-labelledby="hp-show">${[
@@ -701,8 +683,6 @@ SUI.thr = cfg => {
  <div class="gofoot thgo"><span class="gico" aria-hidden="true"><i></i><i></i><i></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       if (!$('#hp')) return;
-      const pv = $('#hpprevt');
-      if (pv && !pv.children.length && thWords().length) pv.innerHTML = thPrev();
       thDress();
       ['moves', 'time', 'stuck', 'hz'].forEach(k => (c[k] = Number(c[k])));
       stageEl.dataset.vbth = W ? page : 'original'; // the pictures' letters and labels: css/38-verbs-themes.css
