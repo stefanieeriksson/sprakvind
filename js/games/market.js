@@ -457,6 +457,7 @@ function mktGo(cfg) {
   };
   const T = typeOf(sh);
   if (T.setUp) T.setUp(sv);
+  mkvAll(sv); // Test mode, Voiced only: All (games/market-voiced.js)
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -999,7 +1000,7 @@ game('mkt', {
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
     dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    vo: d.vo === 'on' ? 'on' : 'off' // Test mode: Voiced only (games/market-voiced.js)
+    vo: d.vo === 'on' || d.vo === 'all' ? d.vo : 'off' // Test mode: Voiced only / All (games/market-voiced.js)
   }),
   opts: [
     [

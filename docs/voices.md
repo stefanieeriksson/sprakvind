@@ -24,8 +24,8 @@ prompt.
 ## Voiced only (Test mode)
 
 On the Market start screen, with Test mode on, **Voiced only** makes every customer say a voiced order and nothing
-else (if the shop has them in that language), the ones not yet said this session first, so a few shifts go through
-all of them.
+else (if the shop has them in that language). **On:** the ones not yet said this session first. **All:** one shift
+with every voiced order of the shop, once each (no fixed shelf, so each customer's shelf has the order's items).
 
 ## Drops (her review in the game)
 

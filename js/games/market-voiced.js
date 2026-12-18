@@ -10,10 +10,22 @@
 // them from a shift's end screen and clears them; Claude then marks them "drop" in the files (docs/voices.md, "Drops").
 const MKV = {}; // 'sv:cafe' -> the voiced orders
 // Voiced only (her wish, 18 Dec 2026; a start-screen switch in Test mode, setup cfg.vo): every customer says a voiced
-// order and nothing else, the ones not yet said this session first (MKV_SEEN), so a few shifts go through all of them.
+// order and nothing else: On = the ones not yet said this session first (MKV_SEEN); All = one shift with every one.
 const MKV_SEEN = new Set();
 const mkvOnly = s =>
-  !!S.petTest && !!s && !!s.cfg && s.cfg.vo === 'on' && mkvShops(s.shop).some(x => mkVoiced(x.id).length);
+  !!S.petTest &&
+  !!s &&
+  !!s.cfg &&
+  (s.cfg.vo === 'on' || s.cfg.vo === 'all') &&
+  mkvShops(s.shop).some(x => mkVoiced(x.id).length);
+// All: one shift with every voiced order of the shop, once each (a shift never repeats an order); no fixed shelf, so
+// each customer's shelf has the order's items
+function mkvAll(s) {
+  if (!mkvOnly(s) || s.cfg.vo !== 'all') return;
+  s.n = new Set(mkvShops(s.shop).flatMap(x => mkVoiced(x.id).map(o => o.vt))).size;
+  s.sn = false;
+  s.shelf = null;
+}
 const mkvKey = id => LANG.code + ':' + id;
 const mkvShops = id =>
   id === 'mix' ? SHOPS.filter(s => s.f && goodsShop(s)) : SHOPS.filter(s => s.id === id && goodsShop(s));
