@@ -1,6 +1,6 @@
 {
   "format": "sprakvind-coverage/1",
-  "about": "Kept by Claude (games/coverage.js reads it; docs/content-map.md). Constructs can be planned before any game uses them. count: the counter in games/coverage.js (none = nothing to count yet). where: activity id -> Live / Test / Preview / Planned. recipes: the ready prompts shown at the bottom of Coverage, kept in step with docs/gemini-tasks.md.",
+  "about": "Kept by Claude (games/coverage.js reads it; docs/content-map.md). Constructs can be planned before any game uses them. count: the counter in games/coverage.js (none = nothing to count yet). where: activity id -> Live / Test / Preview / Planned. recipes: the ready prompts shown under Activities (kind word / activity / tool, links to their docs), kept in step with docs/gemini-tasks.md.",
   "updated": "2026-12-18",
   "activities": [
     {
@@ -184,7 +184,7 @@
       "n": "Definition",
       "kind": "word",
       "count": "df",
-      "about": "extended field: more.df",
+      "about": "extended field: extended.df",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -195,7 +195,7 @@
       "n": "Fill in",
       "kind": "word",
       "count": "gap",
-      "about": "extended field: more.gap",
+      "about": "extended field: extended.gap",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -206,7 +206,7 @@
       "n": "Clue",
       "kind": "word",
       "count": "clue",
-      "about": "extended field: more.clue",
+      "about": "extended field: extended.clue",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -217,7 +217,7 @@
       "n": "Synonyms",
       "kind": "word",
       "count": "syn",
-      "about": "extended field: more.syn",
+      "about": "extended field: extended.syn",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -228,7 +228,7 @@
       "n": "Near synonyms",
       "kind": "word",
       "count": "near",
-      "about": "extended field: more.near",
+      "about": "extended field: extended.near",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -239,7 +239,7 @@
       "n": "Opposites",
       "kind": "word",
       "count": "opp",
-      "about": "extended field: more.opp",
+      "about": "extended field: extended.opp",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -250,7 +250,7 @@
       "n": "Easily confused",
       "kind": "word",
       "count": "close",
-      "about": "extended field: more.close",
+      "about": "extended field: extended.close",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -261,7 +261,7 @@
       "n": "Look-alikes",
       "kind": "word",
       "count": "look",
-      "about": "extended field: more.look",
+      "about": "extended field: extended.look",
       "status": "Swedish only",
       "where": {
         "betk": "Test"
@@ -419,82 +419,204 @@
     {
       "n": "New pack",
       "what": "A backlog pack (docs/pack-backlog.md) in all six languages, each its own PR; every language but ja also gets voiced sentences, short voiced lines and (when Extended isn't 0) the extended field in the same PR.",
-      "prompt": "Slots: .45/.40/.15\nLocal: 4\nShort: 30\nExtended: 0\n\nDo the \"New pack\" task in docs/gemini-tasks.md. Code: P01. Use the settings above."
+      "prompt": "Slots: .45/.40/.15\nLocal: 4\nShort: 30\nExtended: 0\n\nDo the \"New pack\" task in docs/gemini-tasks.md. Code: P01. Use the settings above.",
+      "kind": "word",
+      "links": [
+        ["Pack backlog", "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/pack-backlog.md"],
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-new-pack"
+        ]
+      ]
+    },
+    {
+      "n": "Pack backfill",
+      "what": "Brings an existing pack up to what a new pack gets, in every language: questions, Verbs data, slots, voiced sentences, short lines, the extended field. Only what is missing; 0 skips a step.",
+      "prompt": "Pack: feel\nQuestions: yes\nVerbs data: yes\nSlots: .45/.40/.15\nLocal: 4\nPer word: 3\nShort: 30\nExtended: 0\n\nDo the \"Pack backfill\" task in docs/gemini-tasks.md. Use the settings above.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-pack-backfill"
+        ]
+      ]
     },
     {
       "n": "Trains questions",
       "what": "A question (q) for every word that has none, in the packs named.",
-      "prompt": "Packs: link, feel, opron\n\nDo these one at a time, each its own PR. Use the Packs above for every line.\n\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: ja."
+      "prompt": "Packs: link, feel, opron\n\nDo these one at a time, each its own PR. Use the Packs above for every line.\n\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Trains questions\" task in docs/gemini-tasks.md. Language: ja.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-trains-questions"
+        ]
+      ]
     },
     {
       "n": "Market orders",
       "what": "Hand-written orders for goods shops, at one level.",
-      "prompt": "Shops: fruta, ropa, casa\nLevel: decoy\nCount: 12\n\nDo these one at a time, each its own PR. Use the Shops, Level and Count above for every line.\n\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: ja."
+      "prompt": "Shops: fruta, ropa, casa\nLevel: decoy\nCount: 12\n\nDo these one at a time, each its own PR. Use the Shops, Level and Count above for every line.\n\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Market orders\" task in docs/gemini-tasks.md. Language: ja.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-market-orders"
+        ]
+      ]
     },
     {
       "n": "Order levels",
       "what": "Sorts a language's hand-written orders into Basic, Chatty and Decoy (lv).",
-      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: ja."
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Order levels\" task in docs/gemini-tasks.md. Language: ja.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-order-levels"
+        ]
+      ]
     },
     {
       "n": "Voiced orders",
       "what": "Orders in the voices (docs/voices.md) for one goods shop; Chatty / Decoy per item, Items = the share of 1-, 2- and 3-item orders.",
-      "prompt": "Shop: cafe\nChatty: 1\nDecoy: 1\nItems: .6/.3/.1\n\nDo these one at a time, each its own PR. Use the Shop, Chatty, Decoy and Items above for every line.\n\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "Shop: cafe\nChatty: 1\nDecoy: 1\nItems: .6/.3/.1\n\nDo these one at a time, each its own PR. Use the Shop, Chatty, Decoy and Items above for every line.\n\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced orders\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-voiced-orders"
+        ]
+      ]
     },
     {
       "n": "Voiced sentences",
       "what": "Sentences in the voices for every word of a pack (3 per word; 4 for verbs, DNA and adjectives).",
-      "prompt": "Pack: feel\nPer word: 3\n\nDo these one at a time, each its own PR. Use the Pack and Per word above for every line.\n\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "Pack: feel\nPer word: 3\n\nDo these one at a time, each its own PR. Use the Pack and Per word above for every line.\n\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced sentences\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-voiced-sentences"
+        ]
+      ]
     },
     {
       "n": "Voiced short lines",
       "what": "30 short lines (3-6 words) in the voices for a pack, for short Trains and newer learners.",
-      "prompt": "Pack: feel\nCount: 30\n\nDo these one at a time, each its own PR. Use the Pack and Count above for every line.\n\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "Pack: feel\nCount: 30\n\nDo these one at a time, each its own PR. Use the Pack and Count above for every line.\n\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Voiced short lines\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-voiced-short-lines"
+        ]
+      ]
     },
     {
       "n": "Extended field",
-      "what": "Definition, fill in, clue, synonyms, near synonyms, opposites, easily confused, look-alikes (more in the files) for a pack. Swedish already has feel, adj, verb2, adv2.",
-      "prompt": "Pack: feel\nWords: all\n\nDo these one at a time, each its own PR. Use the Pack and Words above for every line.\n\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: fr."
+      "what": "Definition, fill in, clue, synonyms, near synonyms, opposites, easily confused, look-alikes (extended in the files) for a pack. Swedish already has feel, adj, verb2, adv2.",
+      "prompt": "Pack: feel\nWords: all\n\nDo these one at a time, each its own PR. Use the Pack and Words above for every line.\n\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Extended field\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-extended-field"
+        ]
+      ]
     },
     {
       "n": "Slots: backfill",
       "what": "Slots (xs) in an existing pack's example sentences (docs/slots.md).",
-      "prompt": "Pack: feel\nSlots: .45/.40/.15\nLocal: 4\n\nDo these one at a time, each its own PR. Use the Pack, Slots and Local above for every line.\n\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "Pack: feel\nSlots: .45/.40/.15\nLocal: 4\n\nDo these one at a time, each its own PR. Use the Pack, Slots and Local above for every line.\n\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slots: backfill\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-slots-backfill"
+        ]
+      ]
     },
     {
       "n": "Slot lists: extend",
       "what": "More phrases in the shared slot lists: how many to add per kind (leave a kind out to add none).",
-      "prompt": "when: 20\nwith: 10\nathome: 10\n\nDo these one at a time, each its own PR. Use the amounts above for every line.\n\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "when: 20\nwith: 10\nathome: 10\n\nDo these one at a time, each its own PR. Use the amounts above for every line.\n\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists: extend\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-slot-lists-extend"
+        ]
+      ]
     },
     {
       "n": "Slot lists",
       "what": "A language's shared slot lists (slots.json), when it has none.",
-      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: fr."
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Slot lists\" task in docs/gemini-tasks.md. Language: fr.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-slot-lists"
+        ]
+      ]
     },
     {
       "n": "Verbs data",
       "what": "The vb field and verbs.json, four tasks: nouns (then nouns, part 2), adjectives, can-verbs, verb tables. English first.",
-      "prompt": "Do these one at a time, each its own PR. English must be first.\n\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: ja.\n\n(The same with \"Verbs data: adjectives\", \"Verbs data: can-verbs\" and \"Verbs data: verb tables\". More verbs later: add \" Count: all.\" to a verb tables line.)"
+      "prompt": "Do these one at a time, each its own PR. English must be first.\n\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: fr.\nDo the \"Verbs data: nouns\" task in docs/gemini-tasks.md. Language: ja.\n\n(The same with \"Verbs data: adjectives\", \"Verbs data: can-verbs\" and \"Verbs data: verb tables\". More verbs later: add \" Count: all.\" to a verb tables line.)",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipes-verbs-data-nouns-adjectives-can-verbs-verb-tables"
+        ]
+      ]
     },
     {
       "n": "Delivery",
       "what": "Delivery's material in a language file; Delivery: complete fills what is missing.",
-      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: fr.\n\n(Later: the same with \"Delivery: complete\".)"
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: en.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: sv.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: es.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: de.\nDo the \"Delivery\" task in docs/gemini-tasks.md. Language: fr.\n\n(Later: the same with \"Delivery: complete\".)",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-delivery"
+        ]
+      ]
     },
     {
       "n": "First round questions",
       "what": "More first-round questions (docs/first-round-recipe.md).",
-      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: en.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: sv.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: es.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: de.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: fr."
+      "prompt": "Do these one at a time, each its own PR.\n\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: en.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: sv.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: es.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: de.\nDo the \"First round questions\" task in docs/first-round-recipe.md. Language: fr.",
+      "kind": "activity",
+      "links": [
+        ["Recipe", "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/first-round-recipe.md"]
+      ]
     },
     {
       "n": "Merge lang PRs",
       "what": "Merges the open lang/ PRs whose checks are green.",
-      "prompt": "Do the \"Merge lang PRs\" task in docs/gemini-tasks.md."
+      "prompt": "Do the \"Merge lang PRs\" task in docs/gemini-tasks.md.",
+      "kind": "tool",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-merge-lang-prs"
+        ]
+      ]
     },
     {
       "n": "Preview feedback",
       "what": "Applies a Preview export (sprakvind-review/1): attach the file.",
-      "prompt": "Do the \"Preview feedback\" task in docs/gemini-tasks.md with the attached file."
+      "prompt": "Do the \"Preview feedback\" task in docs/gemini-tasks.md with the attached file.",
+      "kind": "tool",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-preview-feedback"
+        ]
+      ]
     }
   ]
 }

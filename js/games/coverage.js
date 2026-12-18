@@ -10,8 +10,8 @@
 // - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as % (her
 //   choice, 18 Dec 2026: the pack's word count stands beside it; the count of words is in the tooltip).
 // - Activity content: one language; the Market shop by shop, then the other activities' own files.
-// Under every tab: the recipes (data/coverage.json, recipes), one foldable each with its ready prompt and a Copy button
-// (her wish, 18 Dec 2026). Laptops; Japanese is in (filter by language).
+// Under Activities: the recipes (data/coverage.json, recipes), one foldable each with its ready prompt, a Copy button and
+// links to its doc; the same All / Word / Activity filter picks them (her wish, 18 Dec 2026; tools show under All). Laptops; Japanese is in (filter by language).
 
 const CV = { tab: 'sum', lang: null, kind: 'all' };
 const CV_LANGS = ['en', 'sv', 'es', 'de', 'fr', 'ja'];
@@ -68,7 +68,11 @@ const cvLen = t =>
   String(t || '')
     .split(/\s+/)
     .filter(x => /[\p{L}\p{N}]/u.test(x)).length;
-const cvMore = k => w => !!(w.more && w.more[k] && String(w.more[k]).length);
+// the extended field (`extended`; `more` until 18 Dec 2026)
+const cvMore = k => w => {
+  const m = w.extended || w.more;
+  return !!(m && m[k] && String(m[k]).length);
+};
 // the word constructs' counters: (word, pack, language, data) -> true / false, or null when the word doesn't count
 const CV_WORD = {
   icon: w => !!w.e,
@@ -227,7 +231,7 @@ function cvDraw() {
           : cvContent();
   stageEl.innerHTML =
     `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${CV.tab === 'act' ? kinds : langs}</div>` +
-    `${body}${cvRecipes()}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
+    `${body}${CV.tab === 'act' ? cvRecipes() : ''}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
   stageEl.firstElementChild.onclick = cvClick;
 }
 function cvClick(e) {
@@ -251,16 +255,22 @@ function cvClick(e) {
 // the recipes, folded; the open ones stay open while you switch tabs
 const cvOpenR = new Set();
 function cvRecipes() {
-  const R = cvMeta.recipes || [];
+  const R = (cvMeta.recipes || [])
+    .map((r, i) => [r, i])
+    .filter(([r]) => CV.kind === 'all' || r.kind === CV.kind);
   if (!R.length) return '';
   setTimeout(() =>
     stageEl
       .querySelectorAll('.cvrec')
       .forEach(d => (d.ontoggle = () => (d.open ? cvOpenR.add(d.dataset.i) : cvOpenR.delete(d.dataset.i))))
   );
+  const links = r =>
+    (r.links || []).length
+      ? `<p class="cvlinks">${r.links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</p>`
+      : '';
   return `<h4 class="cvsub">Recipes</h4><div class="cvrecs">${R.map(
-    (r, i) =>
-      `<details class="cvrec" data-i="${i}"${cvOpenR.has(String(i)) ? ' open' : ''}><summary><b>${esc(r.n)}</b><span>${esc(r.what || '')}</span></summary><div class="cvrp"><pre>${esc(r.prompt)}</pre><button type="button" data-cvcopy="${i}">Copy</button></div></details>`
+    ([r, i]) =>
+      `<details class="cvrec" data-i="${i}"${cvOpenR.has(String(i)) ? ' open' : ''}><summary><b>${esc(r.n)}</b><span>${esc(r.what || '')}</span></summary>${links(r)}<div class="cvrp"><pre>${esc(r.prompt)}</pre><button type="button" data-cvcopy="${i}">Copy</button></div></details>`
   ).join('')}</div>`;
 }
 // Summary: every construct, a column per language
