@@ -308,6 +308,14 @@ const VB_SHAPES = [
 const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || ['fun'])[0];
 // the verb's ending lit: on unless switched off (her wish, 18 Dec 2026)
 const vbEnds = () => (vbStore().ends === 'off' ? 'off' : 'on');
+// Mix: who is in a board (More options; games/verbs-mix.js)
+const VB_WHO = [
+  ['all', 'All'],
+  ['sg', 'Singular'],
+  ['pl', 'Plural'],
+  ['we', 'Up to we']
+];
+const vbWho = () => (VB_WHO.find(x => x[0] === vbStore().who) || VB_WHO[0])[0];
 function vbDress() {
   vbEditor();
   vbShapes();

@@ -158,13 +158,7 @@ function vbPool() {
 
 // Who is in a Mix board (More options on the start page; her design): all the persons, only one, several, or from I up to we.
 // They always stand in their order.
-const VB_WHO = [
-  ['all', 'All'],
-  ['sg', 'Singular'],
-  ['pl', 'Plural'],
-  ['we', 'Up to we']
-];
-const vbWho = () => (VB_WHO.find(x => x[0] === vbStore().who) || VB_WHO[0])[0];
+// (VB_WHO and vbWho live in games/verbs.js: its dressing needs them as it loads)
 function vbWhoIdx() {
   const ps = vbD().persons,
     all = ps.map((_, i) => i),
