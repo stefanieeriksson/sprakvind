@@ -360,9 +360,9 @@ them yet.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
 as written there; never look up or name where a voice came from. Also read every file already in
-`languages/<code>/voiced/`, and the same pack's file in the other languages (`languages/*/voiced/<pack>.json`): don't
-repeat their jokes or situations (a learner of two languages would meet them twice). So run the languages of a pack
-one after another, not side by side.
+`languages/<code>/voiced/`: don't repeat their jokes or situations. If the same pack already exists in other
+languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat across languages is fine (her call), and
+languages may run side by side.
 
 **Which voices, how many:** 3 sentences for words at an odd position in the pack (1st, 3rd…), 4 for the others. Take
 the voices from this list of 20 slots, in order, carrying on from word to word and starting again at the top when it
