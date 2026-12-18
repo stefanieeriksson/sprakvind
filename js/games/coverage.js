@@ -6,12 +6,12 @@
 // it is never out of date. Four tabs:
 // - Summary: every construct, one column per language (words: % of all words; the rest: counts).
 // - Activities: constructs × activities, Live / Test / Preview / Planned (from data/coverage.json).
-// - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as counts,
-//   % or both.
+// - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as % (her
+//   choice, 18 Dec 2026: the pack's word count stands beside it; the count of words is in the tooltip).
 // - Activity content: one language; the Market shop by shop, then the other activities' own files.
 // Laptops; Japanese is in (filter by language).
 
-const CV = { tab: 'sum', lang: null, show: 'both' };
+const CV = { tab: 'sum', lang: null };
 const CV_LANGS = ['en', 'sv', 'es', 'de', 'fr', 'ja'];
 let cvMeta = null; // data/coverage.json
 const cvData = {}; // language code -> {voiced: {pack: {i: [sentences]}}, vord: {shop: [orders]}, first, signs, three, verbs, slots, ld}
@@ -198,27 +198,14 @@ function cvDraw() {
   }
   const tab = (v, n) =>
       `<button type="button" data-cvtab="${v}" aria-pressed="${CV.tab === v}">${n}</button>`,
-    langs =
-      CV.tab === 'words' || CV.tab === 'cont'
-        ? `<div class="seg cvseg" role="group" aria-label="Language">${cvLangs()
-            .map(
-              L => `<button type="button" data-cvlang="${L}" aria-pressed="${CV.lang === L}">${L}</button>`
-            )
-            .join('')}</div>`
-        : '',
-    show =
-      CV.tab === 'words'
-        ? `<div class="seg cvseg" role="group" aria-label="Show">${[
-            ['both', 'Both'],
-            ['n', 'Count'],
-            ['p', '%']
-          ]
-            .map(
-              ([v, n]) =>
-                `<button type="button" data-cvshow="${v}" aria-pressed="${CV.show === v}">${n}</button>`
-            )
-            .join('')}</div>`
-        : '';
+    one = CV.tab === 'words' || CV.tab === 'cont',
+    // always in the bar, hidden where it doesn't apply, so nothing moves between tabs (her wish, 18 Dec 2026)
+    langs = `<div class="seg cvseg${one ? '' : ' cvoff'}" role="group" aria-label="Language"${one ? '' : ' aria-hidden="true"'}>${cvLangs()
+      .map(
+        L =>
+          `<button type="button" data-cvlang="${L}" aria-pressed="${CV.lang === L}"${one ? '' : ' tabindex="-1"'}>${L}</button>`
+      )
+      .join('')}</div>`;
   const body =
     CV.tab === 'sum'
       ? cvSummary()
@@ -228,7 +215,7 @@ function cvDraw() {
           ? cvWords()
           : cvContent();
   stageEl.innerHTML =
-    `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${langs}${show}</div>` +
+    `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${langs}</div>` +
     `${body}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
   stageEl.firstElementChild.onclick = cvClick;
 }
@@ -237,7 +224,6 @@ function cvClick(e) {
   if (!b) return;
   if (b.dataset.cvtab) CV.tab = b.dataset.cvtab;
   else if (b.dataset.cvlang) CV.lang = b.dataset.cvlang;
-  else if (b.dataset.cvshow) CV.show = b.dataset.cvshow;
   else return;
   cvDraw();
 }
@@ -286,19 +272,14 @@ function cvWords() {
     D = cvData[L],
     P = packOf(L),
     cons = cvWordCons().filter(c => c.count && CV_WORD[c.count]),
-    two = CV.show === 'both',
-    cell = (n, d) => {
-      if (!d) return `<td class="cvna"${two ? ' colspan="2"' : ''}>–</td>`;
-      const h = cvHeat(n, d);
-      return CV.show === 'n'
-        ? `<td class="${h}">${n}/${d}</td>`
-        : CV.show === 'p'
-          ? `<td class="${h}" title="${n} of ${d}">${cvPct(n, d)}</td>`
-          : `<td class="${h} cvn">${n}/${d}</td><td class="${h}">${cvPct(n, d)}</td>`;
-    };
+    cell = (n, d) =>
+      d
+        ? `<td class="${cvHeat(n, d)}" title="${n} of ${d} words">${cvPct(n, d)}</td>`
+        : '<td class="cvna">–</td>';
   if (!D) return '<p class="pvwait">This language could not be loaded.</p>';
   return `<div class="cvscroll"><table class="cvt cvwords"><tr><th>Pack</th><th>Words</th>${cons
-    .map(c => `<th${two ? ' colspan="2"' : ''} title="${esc(c.about || '')}">${esc(c.n)}</th>`)
+
+    .map(c => `<th title="${esc(c.about || '')}">${esc(c.n)}</th>`)
     .join('')}</tr>${P.groups
     .map(g => {
       const ic = g.ic || g.id,

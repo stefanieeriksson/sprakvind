@@ -12,11 +12,41 @@ body[data-m='cov'] .ovw {
   }
 }
 .cvh h3 {
-  margin: 0;
+  margin: 0 8px 0 0;
 }
-.cvseg {
+/* the bar stays under the header, and every tab has the same bar (her wish, 18 Dec 2026) */
+.cvh {
+  position: sticky;
+  top: var(--hh, 64px);
+  z-index: 5;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+  padding: 8px 0;
+  background: var(--card);
+}
+.cvpg .cvseg {
+  flex: none;
   display: inline-flex;
-  flex-wrap: wrap;
+  max-width: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e3ded8;
+  border-radius: 10px;
+  background: #f4f2ef;
+}
+.cvpg .cvseg button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.cvpg .cvseg button[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  font-weight: 600;
+}
+.cvpg .cvseg.cvoff {
+  visibility: hidden;
 }
 .cvsub {
   margin: 18px 0 6px;
@@ -81,10 +111,6 @@ body[data-m='cov'] .ovw {
   color: #8f2b1d;
   font-size: 11px;
   font-weight: 600;
-}
-.cvt td.cvn {
-  border-right: 0;
-  color: #6f655c;
 }
 /* none, some, most, all */
 .cvt td.c0 {
