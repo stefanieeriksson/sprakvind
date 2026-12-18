@@ -579,6 +579,7 @@ function prefSync() {
     if (b) b.setAttribute('aria-checked', on);
     const t = document.getElementById('ptmb');
     if (t) t.setAttribute('aria-checked', !!(S && S.petTest));
+    if (typeof vrSettings === 'function') vrSettings(); // the voiced review line (core/voiced.js)
     for (const [id, k] of [
       ['apkb', 'apk'],
       ['mopb', 'mopen'],
