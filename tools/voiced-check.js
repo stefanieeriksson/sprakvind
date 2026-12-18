@@ -6,7 +6,7 @@
 // Errors (the exit code is 1): bad JSON or format, a sentence's word not at its place in the pack, an unknown voice or
 // a version newer than docs/voices.md, a missing or repeated id (run tools/voiced-ids.js), a sentence or translation
 // missing, an order's item the shop doesn't sell, a number outside 1–6, a level that isn't chatty / decoy.
-// Warnings (worth a look, not wrong by themselves): a word without 3–4 sentences, a sentence over 12 words or an order
+// Warnings (worth a look, not wrong by themselves): a word without 1–4 sentences, a sentence over 12 words or an order
 // over 25, a semicolon, more than one "!" in three per voice, and a Chatty order that names another item of the shop
 // (that is a decoy). It checks the files, not the language: a language pass stays a separate job.
 const fs = require('fs'),
@@ -103,7 +103,7 @@ for (const file of files) {
       const where = `word ${w.i} "${w.w}"`;
       if (pack && (!pack[w.i] || pack[w.i].w !== w.w)) E.push(`${where}: not at that place in the pack`);
       const n = (w.s || []).length;
-      if (n < 3 || n > 4) W.push(`${where}: ${n} sentences (3–4 expected)`);
+      if (n < 1 || n > 4) W.push(`${where}: ${n} sentences (1–4 expected)`);
       for (const s of w.s || []) {
         const at = `${where}, ${s.id || '?'}`;
         idOk(s.id, at);

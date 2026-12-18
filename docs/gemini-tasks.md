@@ -268,6 +268,12 @@ fun example sentences welcome. Write each language's own sentences and questions
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
 
+**Then the voiced sentences** (her plan, 18 Dec 2026): a new pack also gets voiced sentences, by the "Voiced sentences"
+recipe, once its pack PRs are in. End the last language's PR description with the prompt for it, ready to paste, one
+line per language (not ja), with Per word by the pack's kind: 4 for packs played a lot (verbs, the DNA packs,
+adjectives), 2 for B1–B2 topic packs, 3 for the rest. For example:
+`Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: outdoors. Per word: 3.`
+
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
 
 **Why:** the Verbs game will build its third word from the word packs, by meaning, and play many more verbs. These four
@@ -367,7 +373,8 @@ fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the
 `docs/ideas-personalities.md`). A pilot: one pack at a time, she reviews each before the next. The game doesn't use
 them yet.
 
-**Input:** a language and one pack. Write the model you are running as in the file (`model`), e.g. `claude-opus`.
+**Input:** a language, one pack, and optionally `Per word: <n>` (how many voiced sentences each word gets, 1–4; default
+3). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
 as written there; never look up or name where a voice came from. Also read every file already in
@@ -375,7 +382,7 @@ as written there; never look up or name where a voice came from. Also read every
 languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat across languages is fine (her call), and
 languages may run side by side.
 
-**Which voices, how many:** 3 sentences for words at an odd position in the pack (1st, 3rd…), 4 for the others. Take
+**Which voices, how many:** Per word sentences for every word (default 3; the pilot packs had 3 and 4 in turn). Take
 the voices from this list of 20 slots, in order, carrying on from word to word and starting again at the top when it
 runs out:
 
@@ -433,7 +440,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 `i` is the word's position in the pack (from 0), `w` its word, `v` the voice id and its version from docs/voices.md.
 She marks rejects later with `"drop": "<why>"`; never delete a sentence that has one.
 
-**Check before the PR:** run `node tools/voiced-ids.js` (every sentence gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); every word of the pack is there with 3 or 4 sentences; the counts per voice follow the slot
+**Check before the PR:** run `node tools/voiced-ids.js` (every sentence gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); every word of the pack is there with Per word sentences; the counts per voice follow the slot
 list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then a separate review pass: read
 each voice's sentences together and replace any that are doubtful, wrong in the language, repeat a joke, or sound like
 a formula. Change nothing outside `languages/<code>/voiced/`.
