@@ -1037,14 +1037,38 @@ html[lang='sv'] #pw:empty::before {
   align-items: center;
 }
 .vrb button {
-  padding: 1px 8px;
-  border: 1px solid #c9c2b4;
+  padding: 5px 14px;
+  border: 2px solid #c9c2b4;
   border-radius: 999px;
   background: #fff;
-  color: #4a443a;
+  color: #3d372e;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+}
+.vrb button[data-va] {
+  border-color: #2f7d3a;
+  background: #2f7d3a;
+  color: #fff;
+}
+.vrb button[data-vd] {
+  border-color: #b8432f;
+  color: #b8432f;
+}
+.vrb button[data-vw] {
+  font-weight: 600;
+}
+.vrb i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+}
+.vrb i:first-child {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e8f3e5;
+  color: #2f7d3a;
 }
 .vrbar {
   display: flex;
@@ -1059,4 +1083,8 @@ html[lang='sv'] #pw:empty::before {
 }
 .trvo {
   margin-top: 14px;
+}
+.vrb i.vrdrop {
+  background: #fbe7e2;
+  color: #b8432f;
 }

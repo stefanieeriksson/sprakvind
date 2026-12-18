@@ -60,11 +60,11 @@ function vrTag(it, f) {
 function vrBtns(it) {
   const m = vrMark(it);
   if (m)
-    return `<i>${m.s === 'ok' ? 'Approved' : 'Dropped · ' + esc(m.why || '')}</i>${m.file ? '' : ' <button type="button" data-vu>Undo</button>'}`;
+    return `<i${m.s === 'ok' ? '' : ' class="vrdrop"'}>${m.s === 'ok' ? 'Approved' : 'Dropped · ' + esc(m.why || '')}</i>${m.file ? '' : ' <button type="button" data-vu>Undo</button>'}`;
   return '<button type="button" data-va>Approve</button><button type="button" data-vd>Drop</button>';
 }
-// wire the tags inside el for these items (by code)
-function vrBind(el, items) {
+// wire the tags inside el for these items (by code); done: called after Approve or a Drop (Trains goes on to the next)
+function vrBind(el, items, done) {
   if (!el) return;
   const by = {};
   for (const it of items || []) if (it && it.id) by[vrCode(it)] = it;
@@ -86,7 +86,10 @@ function vrBind(el, items) {
         );
       else delete all[vrCode(it)];
       vrKeep(all);
-      box.innerHTML = vrBtns(it);
+      document
+        .querySelectorAll(`.vrtag[data-vr="${CSS.escape(tag.dataset.vr)}"] .vrb`)
+        .forEach(x => (x.innerHTML = vrBtns(it)));
+      if (m && done) setTimeout(done, 250);
     };
     box.onclick = e => {
       e.stopPropagation();
