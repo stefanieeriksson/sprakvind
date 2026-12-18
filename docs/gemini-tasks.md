@@ -259,7 +259,9 @@ Skip a language that already has the pack (say so in the last PR). English comes
 `docs/verbs.md`, "Growing the content".
 
 **Every word:** `x` and `q` (and `xa` where another order is natural), as in the Trains questions recipe; oddly specific,
-fun example sentences welcome. Write each language's own sentences and questions: don't translate the English pack's
+fun example sentences welcome. **One concrete detail** (her call, 18 Dec 2026): the plain `x` stays neutral (no
+character, no joke, no word above the pack's level) but has one specific detail that makes a picture: "The cat sleeps on
+my homework every evening", not "The cat is sleeping on the sofa". Write each language's own sentences and questions: don't translate the English pack's
 (or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
 `python3 tests/smoke.py --update-ids`.
 
