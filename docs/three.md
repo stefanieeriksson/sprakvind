@@ -27,10 +27,11 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 ## Themes and colours
 
-- One theme in all four games since 18 Dec 2026 (her choice): Lab v4 (`TH_THEME`), with no buttons under the game. Its faint, still
-  picture is behind the game (`HP_ROOM`; the words come first), with its frame and letters. The start page is Lab v4 too; its other
-  looks (Blocks, Haunted house, Alien, Lab v1–v3) can be picked only in Test mode.
-- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood went on 18 Dec 2026.
+- One theme in all four games since 18 Dec 2026 (her choice): Lab v4, with no buttons under the game. Its faint, still picture is behind
+  the game (`HP_ROOMS`; the words come first), with its frame and letters. The start page is Lab v4 too.
+- Test mode keeps the rest: the start page's other looks (Blocks, Haunted house, Alien, Lab v1–v3), the themes under a game (Blocks,
+  Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`) and the wood blocks.
+- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start); Haunted house (old wood) in Test mode.
 - Themes that were tried and put away: docs/theme-ideas.md.
 - Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick) and Lab. Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
   on 18 Dec 2026.

@@ -1,7 +1,7 @@
 // games/hunt-art.js: Word Hunt's start pages with a picture (games/three.js): the four ways to play are places in it.
 //
 // Haunted house is the Verbs theme's picture (VB_THEMES in games/verbs-art.js); the three labs and Alien are drawn here, with the same helpers. HP_WORLDS: {page: {line, world(): the picture, 1200 x 620, spots(): where the
-// four are in it, [x, y, w, h], in the order of HU_MODES}}. HP_ROOM: the picture behind a game.
+// four are in it, [x, y, w, h], in the order of HU_MODES}}. HP_ROOMS: the picture behind a game, per theme (Test mode); Lab v4 without it.
 
 const hpBubbles = (n, seed, w, h, col) =>
   vaMany(
@@ -279,8 +279,26 @@ const HP_WORLDS = {
     ]
   }
 };
-// the picture behind every game, 1400 x 820, kept faint by css/34-three.css: Lab v4 (her choice, 18 Dec 2026)
-const HP_ROOM = () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpCellar(false)}</g>`, 'vbart');
+// v3's picture in v4's colours: its wall, lines and bench take the cellar's darker ones
+const HP_V4INK = {
+  '#4a559c': '#39406a',
+  '#2a3270': '#1c2040',
+  '#171c4a': '#090a18',
+  '#141a44': '#0c0e1e',
+  '#34408c': '#4d5678',
+  '#1d2560': '#1c2034',
+  '#10153c': '#12141f',
+  '#8c9cf0': '#8f9cc4',
+  '#3a4690': '#4d5678'
+};
+const hpInV4 = s => Object.entries(HP_V4INK).reduce((t, [a, b]) => t.split(a).join(b), s);
+// the picture behind a game, 1400 x 820, kept faint by css/34-three.css. Without Test mode always Lab v4 (her choice, 18 Dec 2026)
+const HP_ROOMS = {
+  haunted: () => VB_THEMES.haunted.room(),
+  alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),
+  lab3: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpInV4(hpNight())}</g>`, 'vbart'),
+  lab4: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpCellar(false)}</g>`, 'vbart')
+};
 
 // Word Hunt's icon in the header (her pick, 18 Dec 2026): Lab v2's round flask with blue liquid, on the lab's stone wall
 const HP_ICON =

@@ -10,7 +10,8 @@
 // - The end: when you're stuck, with no goal (so you can only lose, or end it yourself: her default, 17 Dec 2026) or with a
 //   number of matches to reach first; or after a number of moves or minutes (a stuck board is mixed again).
 // - How it looks (thP, kept on the device) is picked on the start screen, in More options. Every game is in Lab v4 (her choice,
-//   18 Dec 2026); the other start-page looks, your own colours and Play until are only in Test mode.
+//   18 Dec 2026). Only in Test mode: the other start-page looks, the themes under a game (TH_THEMES), the wood blocks, your own
+//   colours and Play until.
 // Words: languages/<code>/three.json ({w, en, g: group (by aspect), a: aspect v1, f: function, k: kind, s: sign}), fetched when the screen opens.
 // Symbols: SG_ART (games/signs-art.js); a word without one shows as a word. No chips, no word progress.
 
@@ -28,14 +29,21 @@ const TH_PALS = [
   ['alien', 'Alien', '#4b2fa8 #b8f07c #b79be8 #7fe6fb #4a7be6 #c63f95 #ff7d9c #f9cdb6'], // the colours of its start page
   ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c']
 ];
-// The theme of the games: [id, name, the palette and the block style it starts with]. One since 18 Dec 2026: Lab v4 (its picture
-// behind a game: HP_ROOM in games/hunt-art.js; the rest: css/34-three.css). Your palette and blocks are kept under its id.
-const TH_THEME = ['lab', 'Lab', 'alien', 'glass'];
+// The themes of the games: [id, name, the palette and the block style it starts with]. Without Test mode only the Lab, in Lab v4
+// (her choice, 18 Dec 2026). In Test mode the start page's look decides (thTheme), and the buttons under a game change both.
+// The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css. Your palette and blocks are kept per theme.
+const TH_THEMES = [
+  ['blocks', 'Blocks', 'berry', 'plain'],
+  ['haunted', 'Haunted house', 'alien', 'wood'],
+  ['alien', 'Alien', 'alien', 'screen'],
+  ['lab', 'Lab', 'alien', 'glass']
+];
 // what the blocks are made of; any style goes with any theme (her wish, 17 Dec 2026)
 const TH_MADE = [
   ['plain', 'Plain'],
   ['screen', 'Alien'],
-  ['glass', 'Lab']
+  ['glass', 'Lab'],
+  ['wood', 'Haunted house'] // Test mode only
 ];
 // what matches in Match 3: [id, name] (By aspect v1, By function and Parts of speech went on 17 Dec 2026)
 const TH_SLICES = [
@@ -116,7 +124,7 @@ const thSwitches = () =>
 // ---------- the theme, its palette, and your own colours ----------
 // the start page is Lab v4; the other looks only in Test mode
 const thPage = () => (S.petTest && (TH_PAGES.find(x => x[0] === thStore().page) || [])[0]) || 'lab4';
-const thTheme = () => TH_THEME;
+const thTheme = () => TH_THEMES.find(x => x[0] === thPage().replace(/\d$/, '')); // the labs are one theme
 // what was picked for this theme: {made: the block style, pal, own: {the number of the colour: a colour of your own}}
 const thMine = () => (thStore().mine || {})[thTheme()[0]] || {};
 const thMinePut = x =>
@@ -157,11 +165,32 @@ const thColours = () =>
       : ''
   }`; // your own colours: Test mode only
 // a row of buttons for the block style, in More options
-const thMade = () => (TH_MADE.find(x => x[0] === thMine().made) || [thTheme()[3]])[0];
+const thMadeList = () => TH_MADE.filter(x => S.petTest || x[0] !== 'wood');
+const thMade = () => (thMadeList().find(x => x[0] === thMine().made) || [thTheme()[3]])[0];
 const thMades = () =>
-  TH_MADE.map(
-    ([v, n]) => `<button type="button" data-thmade="${v}" aria-pressed="${thMade() === v}">${n}</button>`
-  ).join('');
+  thMadeList()
+    .map(
+      ([v, n]) => `<button type="button" data-thmade="${v}" aria-pressed="${thMade() === v}">${n}</button>`
+    )
+    .join('');
+// under a game, in Test mode: the theme and the blocks. The Lab is two there: v3's picture or v4's, both in v4's colours
+const TH_LABS = [
+  ['lab3', 'Lab v3'],
+  ['lab4', 'Lab v4']
+];
+const thRoom = () => {
+  const [id] = thTheme();
+  return id !== 'lab' ? id : /^lab[3]$|^lab$/.test(thPage()) ? 'lab3' : 'lab4';
+};
+const thLooks = () =>
+  !S.petTest
+    ? ''
+    : `<div class="thlooks"><div role="group" aria-label="Theme"><span>Theme</span>${TH_THEMES.flatMap(
+        ([v, n]) => (v === 'lab' ? TH_LABS : [[v, n]])
+      )
+        .map(([v, n]) => `<button type="button" data-thlook="${v}">${n}</button>`)
+        .join('')}</div><div role="group" aria-label="Blocks"><span>Blocks</span>${thMades()}</div></div>`;
+
 // show everything the way it is picked now: the switches, the colours, and in a game the theme
 function thDress() {
   stageEl
@@ -178,13 +207,24 @@ function thDress() {
     .forEach(x => x.setAttribute('aria-pressed', !own && x.dataset.thpal === thPal()[0]));
   const b = stageEl.querySelector('.thboard');
   if (!b) return;
-  stageEl.dataset.vbth = 'lab4'; // its letters and lines: css/38-verbs-themes.css
+  const [id] = thTheme(),
+    room = thRoom();
+  stageEl.dataset.vbth = { blocks: 'original', lab: 'lab4' }[id] || id; // its letters and lines: css/38-verbs-themes.css
   b.dataset.col = thP('col');
   b.dataset.show = thP('show');
   b.dataset.skin = thMade() === 'plain' ? thP('skin') : thMade();
   const was = stageEl.querySelector('.vbscene');
-  if (!was)
-    stageEl.insertAdjacentHTML('afterbegin', `<div class="vbscene" data-of="lab4">${HP_ROOM()}</div>`);
+  stageEl
+    .querySelectorAll('[data-thlook]')
+    .forEach(x => x.setAttribute('aria-pressed', x.dataset.thlook === room));
+  if ((was ? was.dataset.of : '') !== (HP_ROOMS[room] ? room : '')) {
+    if (was) was.remove();
+    if (HP_ROOMS[room])
+      stageEl.insertAdjacentHTML(
+        'afterbegin',
+        `<div class="vbscene" data-of="${room}">${HP_ROOMS[room]()}</div>`
+      );
+  }
 }
 // give the blocks and their list the colours that are picked now
 function thPaint(s) {
@@ -195,12 +235,14 @@ function thPaint(s) {
   });
 }
 function thPickLook(e) {
-  const b = e.target.closest && e.target.closest('[data-th], [data-thmade], [data-thpal]');
+  const b = e.target.closest && e.target.closest('[data-th], [data-thmade], [data-thpal], [data-thlook]');
   if (!b) return;
   const d = b.dataset;
   if (d.th) thPut({ [d.th]: d.v });
   else if (d.thmade) thMinePut({ made: d.thmade });
-  else if (d.thpal) thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
+  else if (d.thpal)
+    thMinePut({ pal: d.thpal, own: {} }); // a palette replaces your own colours
+  else if (d.thlook !== thRoom()) thPut({ page: d.thlook });
   thDress();
   if (tr3 && stageEl.querySelector('.thboard')) {
     thPaint(tr3);
@@ -764,7 +806,7 @@ function thrGo(cfg) {
   $('#stage').innerHTML =
     `<div class="th"><div class="thmain"><div class="thtop" id="thtop" aria-live="polite"><span>The words you match show here.</span></div><div class="thboard" role="application" aria-label="The board: ${TW} by ${TH} words. Arrow keys move, Enter shows what a block means, Space picks it up and an arrow key then swaps it."><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="thpts">0</b><span>points</span></div><div><b id="thcnt"></b><span id="thcl"></span></div></div>${s.goal ? '<div class="thbar"><i id="thbari"></i></div>' : ''}` +
-    `${thLegend(G)}<button type="button" class="thhint" id="thhint">Show me a move</button>${s.goal ? '' : '<button type="button" class="thhint" id="thquit">End game</button>'}</aside></div>`;
+    `${thLegend(G)}<button type="button" class="thhint" id="thhint">Show me a move</button>${s.goal ? '' : '<button type="button" class="thhint" id="thquit">End game</button>'}</aside></div>${thLooks()}`;
   thDress();
   thPlace(s, Array(TW).fill(TH + 1));
   thPaint(s);
