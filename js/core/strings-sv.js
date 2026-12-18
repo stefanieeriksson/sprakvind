@@ -1259,6 +1259,18 @@ window.SV_STRINGS = {
   '# of #': '# av #',
   Drop: 'Släng',
   'Voiced only': 'Bara röster',
+  Approve: 'Godkänn',
+  Approved: 'Godkänd',
+  Unapproved: 'Ej godkända',
+  'Export all': 'Exportera alla',
+  'Export drops': 'Exportera slängda',
+  'Voiced review: # approved · # dropped': 'Röstgranskning: # godkända · # slängda',
+  'Voiced review cleared': 'Röstgranskningen rensad',
+  'Every voiced order here is marked already': 'Alla röstbeställningar här är redan markerade',
+  'No voiced orders here yet': 'Inga röstbeställningar här än',
+  'Every voiced sentence here is marked already': 'Alla röstmeningar här är redan markerade',
+  'Test mode: On, voiced ones only; All, every one in one round; Unapproved, every one you haven’t marked yet.':
+    'Testläge: På, bara röster; Alla, samtliga i en omgång; Ej godkända, alla du inte har markerat än.',
   'No voiced sentences in these packs yet': 'Inga röstmeningar i de här paketen än',
   harder: 'svårare',
   'Test mode: every customer says a voiced order, if the shop has them in this language. On: the ones not yet said first. All: one shift with every one of them.':

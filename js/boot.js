@@ -29,6 +29,7 @@ addEventListener('error', e => {
     'core/replay.js',
     'core/navigation.js',
     'core/japanese.js',
+    'core/voiced.js',
     'games/study-hall.js',
     'core/economy.js',
     'games/casino.js',
