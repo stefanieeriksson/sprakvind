@@ -192,7 +192,7 @@ docs/three.md           Word Hunt, with Match 3: the rules, the word file, what 
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
-                        languages/meta.json up to date. `node tools/check.js` (on main, words.yml commits meta.json)
+                        languages/meta.json up to date. `node tools/check.js`
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
