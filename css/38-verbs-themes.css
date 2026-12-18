@@ -340,38 +340,38 @@
     0 0 0 0.35cqw #ffe45c,
     0 0 4cqw rgb(255 228 92 / 0.5);
 }
-.stage[data-vbth='lab2'] {
+.stage:is([data-vbth='lab2'], [data-vbth='lab4']) {
   --vfont: 'Special Elite', 'Courier New', monospace;
   --vline: #7fb8e8;
   --vd: #090b1a;
 }
 /* the second lab: metal plates on the bench; the chosen one is under current */
-#stage.stage[data-vbth='lab2'] .vbworld .vbttl {
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbworld .vbttl {
   color: #d9f2ff;
   font-size: 5cqw;
   text-shadow: 0 0 1.6cqw rgb(106 190 255 / 0.9);
 }
-#stage.stage[data-vbth='lab2'] .vbtitle {
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtitle {
   width: 34%;
 }
-[data-vbth='lab2'] .vbtag {
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtag {
   padding: 0.7cqw 1.4cqw 0.5cqw;
   border: 2px solid #8f9cc4;
   border-radius: 0.3cqw;
   background: linear-gradient(#4d5678, #262c44);
   color: #fff;
 }
-[data-vbth='lab2'] .vbtag b {
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtag b {
   font-size: 2.1cqw;
 }
-[data-vbth='lab2'] .vbspots [aria-pressed='true'] .vbtag {
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbspots [aria-pressed='true'] .vbtag {
   border-color: #fff;
   background: #7fe0ff;
   box-shadow: 0 0 2.4cqw #58c8ff;
   color: #0b1020;
   transform: scale(1.1);
 }
-#stage.stage[data-vbth='lab2'] .vbspots [aria-pressed='true']::before {
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbspots [aria-pressed='true']::before {
   content: '';
   position: absolute;
   inset: 4% -4% 24%;

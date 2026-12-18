@@ -327,10 +327,10 @@
   border-radius: 5px;
 }
 
-/* the header tile: the planet fills it edge to edge, no frame of any kind (her wish, 18 Dec 2026; games/hunt-art.js).
-   The line under it is the ring's green */
+/* the header tile: the flask fills it edge to edge, no frame of any kind (her wish, 18 Dec 2026; games/hunt-art.js).
+   The line under it is the flask's blue */
 .tabs .g-thr {
-  --acc: #b8f07c;
+  --acc: #7fe6fb;
 }
 #tabs .g-thr .gi > svg.gart {
   padding: 0;
@@ -429,7 +429,7 @@
   --vgo: #ffb53d;
   --vgot: #17181d;
 }
-.stage[data-look='thr'][data-vbth='lab2'] {
+.stage[data-look='thr']:is([data-vbth='lab2'], [data-vbth='lab4']) {
   --thbg: #10132a;
   --vgo: #7fe0ff;
   --vgot: #17181d;

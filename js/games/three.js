@@ -485,7 +485,8 @@ const TH_PAGES = [
   ['alien', 'Alien'],
   ['lab', 'Lab v1'],
   ['lab2', 'Lab v2'],
-  ['lab3', 'Lab v3']
+  ['lab3', 'Lab v3'],
+  ['lab4', 'Lab v4']
 ];
 // another look: the page is built again, with the choices that were made on it
 function thTurnPage(e) {

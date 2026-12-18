@@ -2215,6 +2215,7 @@ window.SV_STRINGS = {
   'Lab v1': 'Labb v1',
   'Lab v2': 'Labb v2',
   'Lab v3': 'Labb v3',
+  'Lab v4': 'Labb v4',
   'Something is always brewing.': 'Något bubblar alltid.',
   'You crashed. Learn the language before dark.': 'Du har kraschat. Lär dig språket innan det blir mörkt.',
   'Do not touch anything that hums.': 'Rör inget som surrar.',
