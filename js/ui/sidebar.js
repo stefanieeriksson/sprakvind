@@ -236,7 +236,7 @@ function paintMini() {
       : ['mkt', 'pet', 'wit'].includes(mode)
         ? 'The packs this activity uses. Your pick is for the Study Hall, the Casino and the Arcade.'
         : mode === 'thr'
-          ? 'Pick DNA packs or groups to play with those. Nothing picked: all of them.'
+          ? 'Pick packs or groups to play with those. Nothing picked: all of them.'
           : 'Your pick for the Study Hall, the Casino and the Arcade: click a pack.';
   const fams = rank().filter(f => !window.__mini || window.__mini.has(f.id)),
     scnt = { need: 0, shaky: 0, getting: 0, solid: 0 };

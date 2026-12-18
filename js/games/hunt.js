@@ -1,4 +1,5 @@
-// games/hunt.js: Word Hunt, the other game on Three in a row's board (Test mode; tablets and laptops): find the word.
+// games/hunt.js: Word Hunt's Survival, Tempo and Casual (Test mode; tablets and laptops): find the word. Its fourth way to play,
+// Match 3, and the start screen: games/three.js.
 //
 // Her design (16 Dec 2026): the meaning stands above the board, one at a time, and you click the word.
 // - Tempo: a right word disappears and leaves a hole. A missed word flashes, goes to the stack beside the board, and the
@@ -14,13 +15,20 @@
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
 //   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
 // - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
-// - After a game: the same words again (on other places; your tries with them are listed), or new words.
+// - After a game: the same words again (on other places), or new words.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
+// the ways to play, in her order (17 Dec 2026): [id, name, what you do, in a few words]
 const HU_MODES = [
-  ['survival', 'Survival', 'Three lives. Blocks fall, and three of a group in a line gives a life.'],
-  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.'],
-  ['casual', 'Casual', 'Clear the board without a clock.']
+  ['tempo', 'Tempo', 'Clear the board as fast as you can. Missed words come back.', 'Against the clock'],
+  ['casual', 'Casual', 'Clear the board without a clock.', 'No clock'],
+  [
+    'survival',
+    'Survival',
+    'Three lives. Blocks fall, and three of a group in a line gives a life.',
+    'Three lives'
+  ],
+  ['match3', 'Match 3', 'Swap two blocks to line up three of the same group.', 'Line up three'] // games/three.js
 ];
 const HU_SIZES = [
   [16, 4, 4],
@@ -62,10 +70,12 @@ const HU_SAME = {
   ]
 };
 // without a choice yet: Casual, 16 words
-const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[2];
+const huMode = v => HU_MODES.find(x => x[0] === v) || HU_MODES[1];
 const huSize = n => HU_SIZES.find(x => x[0] === Number(n)) || HU_SIZES[0];
 const huOk = (ask, w) =>
-  ask.w === w.w || (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
+  ask.w === w.w ||
+  ask.en.toLowerCase() === w.en.toLowerCase() || // two packs can have the same meaning: either one is right
+  (HU_SAME[sgBase()] || []).some(p => p.includes(ask.w) && p.includes(w.w));
 const huTime = ms => {
   const n = Math.floor(ms / 1000);
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
@@ -91,7 +101,7 @@ function huGroups(n, need) {
     sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0),
     must = thNew(), // a new pack ("Play it now") is always in
     deal = () => {
-      const a = frShuffle(gs);
+      const a = thFirst(frShuffle(gs));
       return a.filter(x => must.includes(x.k)).concat(a.filter(x => !must.includes(x.k)));
     };
   let all = deal();
@@ -101,7 +111,7 @@ function huGroups(n, need) {
   }
   return { now: all.slice(0, n), wait: all.slice(n) };
 }
-const huDress = (x, i) => thGroup('dna.' + i, TH_SLOTS[i], { n: x.n, w: x.w });
+const huDress = (x, i) => thGroup(i, { n: x.n, w: x.w });
 // face: what stands on the blocks, the word ('w') or its meaning ('en')
 const huBlock = (w, g, face) => ({ id: ++thId, g, w, f: face, bomb: false });
 // Tempo and Casual: every word once, and again only when there are too few to fill the board
@@ -175,10 +185,10 @@ function huGo(cfg) {
   huRep = null;
   const hm = huMode(cfg.hm)[0],
     surv = hm === 'survival',
-    max = Math.min(TH_SLOTS.length, thAll('dna'));
-  if (surv && max < 4) return toast('Pick more groups in the Library first.');
+    { g } = thGet(cfg);
+  if (g < thLeast(hm)) return toast('Pick more groups in the Library first.');
   const [n, W, H] = huSize(cfg.hz),
-    c = Object.assign({}, cfg, { hm, hz: n, hg: Math.min(Number(cfg.hg), max) }),
+    c = Object.assign({}, cfg, { hm, hz: n, hg: g }),
     gr = same ? same.gr : huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',
@@ -196,7 +206,6 @@ function huGo(cfg) {
       same,
       script: same ? same.dealt.slice() : [], // Survival: what fell in last time
       dealt: [], // … and this time
-      tries: same ? same.tries : [],
       b: [],
       q: [], // Tempo and Casual: the words still to find
       k: 0, // … and which of them is asked now
@@ -213,11 +222,14 @@ function huGo(cfg) {
       pts: 0,
       match: 0,
       lives: HU_LIVES,
-      mg: Array(TH_SLOTS.length).fill(0), // matches per group
+      mg: Array(TH_MOST).fill(0), // matches per group
       ret: -1, // the group that gets no new blocks
       joined: -1,
       boost: 0, // new blocks the group that just joined still gets extra
       ms: 0,
+      run: 0, // correct the first time in a row now, and the longest (for the end screen)
+      streak: 0,
+      lv: thLevels(gr.now.concat(gr.wait)), // the packs' levels at the start: the end tells the ones that moved up
       next: null, // waiting for a click to go on
       busy: true
     });
@@ -234,7 +246,7 @@ function huGo(cfg) {
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${thFold()}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>`;
+    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>${thLooks()}`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
   thPaint(s);
@@ -277,7 +289,7 @@ function huHud(s) {
   }
   if (s.c.hm === 'tempo') set('#hua', huTime(s.ms));
   else set('#hua', s.first);
-  set('#hual', s.c.hm === 'tempo' ? 'time' : 'right first time');
+  set('#hual', s.c.hm === 'tempo' ? 'time' : 'correct the first time');
   set('#hur', s.round);
   set('#hub', left);
   set('#hubl', left === 1 ? 'word left' : 'words left');
@@ -291,7 +303,7 @@ function huStack(s) {
     `<b>${s.stack.length ? `Coming back: ${s.stack.length}` : 'The stack is empty'}</b>` +
     (s.stack.length
       ? `<div tabindex="0">${s.stack.map(t => `<span style="${thVars(s.G[t.g].c)}"><em lang="${sgBase()}">${esc(t.w.w)}</em><i>${esc(t.w.en)}</i></span>`).join('')}</div>`
-      : '<small>The words you miss land here and come back when the board is empty.</small>');
+      : '');
   const box = el.querySelector('div');
   if (box) box.scrollTop = box.scrollHeight;
 }
@@ -303,7 +315,7 @@ function huClock(s) {
     const now = performance.now(),
       d = Math.min(500, now - was);
     was = now;
-    if (s.busy || s.hold || document.hidden || document.querySelector('dialog[open]')) return;
+    if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
     s.ms += d;
     $('#hua').textContent = huTime(s.ms);
   }, 200);
@@ -319,7 +331,9 @@ function huSentence(w) {
   const c = huCard(w),
     t = c && c.x[0];
   if (!t) return '';
-  const ps = thBare(w)
+  // nouns have their article, which the sentence may not have: then the word alone is lit up
+  const own = thBare(w),
+    ps = (t.toLowerCase().includes(own.toLowerCase()) ? own : own.replace(/^\S+ /, ''))
       .split(/\s*…\s*/)
       .filter(Boolean)
       .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
@@ -373,7 +387,6 @@ function huTurn(s, d) {
 function huKeys(k) {
   const s = tr3;
   if (!s || !s.hunt || !inProg || !thLive(s)) return false;
-  s.hold = false;
   if ((k === 'Enter' || k === 'ArrowRight') && s.next) {
     const go = s.next;
     s.next = null;
@@ -432,9 +445,6 @@ function huPlay(s) {
       const b = e.target.closest && e.target.closest('.tht');
       return b ? s.b.findIndex(t => t && t.id === Number(b.dataset.t)) : -1;
     };
-  stageEl.querySelector('.thgs').onclick = () => (s.hold = true); // picking a colour stops the clock
-  main.addEventListener('pointerdown', () => (s.hold = false));
-  main.addEventListener('keydown', () => (s.hold = false));
   main.onclick = e => {
     if (s.next) {
       const go = s.next;
@@ -482,6 +492,7 @@ function huAnswer(s, i) {
   if (ok) {
     s.right++;
     if (s.round === 1) s.first++;
+    if (s.round === 1) s.streak = Math.max(s.streak, ++s.run);
     huRecord(s, t.w, true);
     if (s.face === 'w') thSay(t.w);
     if (s.surv) return huFall(s, i);
@@ -504,6 +515,7 @@ function huAnswer(s, i) {
   void wrong.offsetWidth;
   wrong.classList.add('nope');
   s.missed.set(s.ask.w, s.ask);
+  s.run = 0;
   huRecord(s, s.ask, false);
   if (!s.surv) {
     s.b[k] = null;
@@ -625,30 +637,6 @@ function huJoin(s) {
 }
 
 // ---------- the end ----------
-// your tries with the same words, the latest one lit
-function huTries(s) {
-  const ts = s.tries;
-  if (ts.length < 2) return '';
-  const cols = s.surv
-      ? [
-          ['Points', t => t.pts.toLocaleString(LOC())],
-          ['Words found', t => t.right],
-          ['Matches', t => t.match]
-        ]
-      : [
-          ['Right first time', t => `${t.first} of ${t.total}`],
-          ['Rounds', t => t.round],
-          ...(s.c.hm === 'tempo' ? [['Time', t => huTime(t.ms)]] : [])
-        ],
-    from = Math.max(0, ts.length - 6);
-  return `<h4>Your tries with these words</h4><table class="hutries"><thead><tr><th>Try</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${ts
-    .slice(from)
-    .map(
-      (t, i) =>
-        `<tr${t === ts[ts.length - 1] ? ' class="now"' : ''}><td>${from + i + 1}</td>${cols.map(c => `<td>${c[1](t)}</td>`).join('')}</tr>`
-    )
-    .join('')}</tbody></table>`;
-}
 async function huOver(s) {
   s.busy = true;
   await thWait(300);
@@ -663,28 +651,36 @@ async function huOver(s) {
     best[k] = val;
     thPut({ hunt: best });
   }
-  const { first, total, round, ms, pts, right, match } = s;
-  s.tries = s.tries.concat({ first, total, round, ms, pts, right, match });
   inProg = null;
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
-    stat = (a, b) => `<div><b>${a}</b><span>${b}</span></div>`,
-    ws = [...s.missed.values()];
-  $('#stage').innerHTML =
-    `<div class="thend"><h3>${s.surv ? 'Out of lives' : 'The board is clear!'}</h3>${rec && was ? `<p>Your best so far. It was ${show(was)}.</p>` : was && !rec && hm !== 'casual' ? `<p>Your best is ${show(was)}.</p>` : ''}<div class="thstats">${
-      s.surv
-        ? stat(s.pts.toLocaleString(LOC()), 'points') +
-          stat(s.right, 'words found') +
-          stat(s.match, 'matches')
-        : (hm === 'tempo' ? stat(huTime(s.ms), 'time') : '') +
-          stat(`${s.first} of ${s.total}`, 'right first time') +
-          stat(s.round, s.round === 1 ? 'round' : 'rounds')
-    }</div>${huTries(s)}` +
-    (ws.length
-      ? `<h4>The words you missed</h4><div class="thlist">${ws.map(w => `<button type="button" data-say="${esc(thBare(w))}"><b lang="${sgBase()}">${esc(w.w)}</b><span>${esc(w.en)}</span></button>`).join('')}</div>`
-      : '') +
-    `</div><div class="btns endb"><button class="pri" id="same">Replay same words</button><button id="hunew">New words</button><button id="endx">Exit</button></div>`;
-  window.scrollTo({ top: 0, behavior: 'instant' });
+    perfect = !s.surv && s.first === s.total,
+    firsts = `${s.first} of ${s.total} correct the first time`;
+  thxView({
+    head: s.surv ? 'Out of lives' : perfect ? 'Every word, first time!' : 'The board is clear!',
+    big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.first} of ${s.total}`,
+    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'correct the first time',
+    sub: s.surv
+      ? `${s.right} ${s.right === 1 ? 'word' : 'words'} found`
+      : hm === 'tempo'
+        ? firsts
+        : s.round > 1
+          ? `In ${s.round} rounds`
+          : '',
+    best:
+      rec && was
+        ? `New best! It was ${show(was)}.`
+        : was && !rec && hm !== 'casual'
+          ? `Your best is ${show(was)}.`
+          : '',
+    fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.first / s.total : 0,
+    rec: rec && !!was,
+    news: s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : [],
+    ups: thUp(s.gr.now.concat(s.gr.wait), s.lv),
+    wordsH: 'Missed words',
+    words: [...s.missed.values()],
+    btns: `<button class="pri" id="same">Replay same words</button><button id="hunew">New words</button><button id="endx">Exit</button>`
+  });
   bindEnd(s);
   const again = $('#same').onclick;
   $('#hunew').onclick = again;

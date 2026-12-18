@@ -371,7 +371,8 @@ document.addEventListener('input', e => {
   vbPut({ [vbColKey()]: col });
   vbDress();
 });
-document.addEventListener('click', e => {
+// (a named function: the start-up order check reads into the ones written inside addEventListener)
+function vbSwitch(e) {
   const b = e.target.closest && e.target.closest('[data-vbset], [data-vbreset], [data-vbwho], [data-vbform]');
   if (!b) return;
   const d = b.dataset;
@@ -385,7 +386,8 @@ document.addEventListener('click', e => {
     return;
   }
   vbDress();
-});
+}
+document.addEventListener('click', vbSwitch);
 document.addEventListener(
   'toggle',
   e => e.target.classList && e.target.classList.contains('vbadj') && vbPut({ fold: e.target.open ? 1 : 0 }),

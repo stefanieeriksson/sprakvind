@@ -109,7 +109,7 @@ function trNextHTML(pk) {
   if (top >= TRLV.length - 1) return '';
   return (
     `<div class="trprog" role="group" aria-label="Your next level"><h5>Next level: ${TRLV[top + 1][1]}</h5>` +
-    `<p>One perfect game (every train right first time) of each size at <b>${TRLV[top][1]}</b>${names.length ? ` with ${esc(packNames(names))}` : ''}:</p>` +
+    `<p>One perfect game (every train correct the first time) of each size at <b>${TRLV[top][1]}</b>${names.length ? ` with ${esc(packNames(names))}` : ''}:</p>` +
     `<ul class="mkticks">${TR_SIZES.map(n => `<li class="${has(n) ? 'ok' : ''}"><span aria-hidden="true">${has(n) ? '✓' : ''}</span>${n}</li>`).join('')}</ul></div>`
   );
 }

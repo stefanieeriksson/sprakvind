@@ -1,5 +1,5 @@
-/* css/36-three-start.css: the start page of Three in a row and Word Hunt (games/three.js): the page is made of the game's own
-   blocks. Three looks to choose from, with the switch at its bottom (#hp[data-pg]): blocks, flood, wall. */
+/* css/36-three-start.css: the start page of Word Hunt (games/three.js), in six looks (#hp[data-pg], the switch at its top):
+   Blocks is made of the game's own blocks; the others are a picture with the four ways to play in it (.hpthemed). */
 
 .hp {
   container-type: inline-size;
@@ -7,7 +7,8 @@
 .hp > [hidden],
 .hp button[hidden],
 .hp details[hidden],
-.hpmore div[hidden] {
+.hpmore div[hidden],
+.hpmore span[hidden] {
   display: none;
 }
 
@@ -25,29 +26,6 @@
   justify-items: center;
   text-align: center;
 }
-.thact {
-  display: inline-flex;
-  gap: 4px;
-  margin-bottom: 30px;
-  padding: 5px;
-  border-radius: 999px;
-  background: #0e0f12;
-}
-#stage .thact button {
-  min-height: 44px;
-  margin: 0;
-  padding: 6px 24px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: #c3c6d0;
-  font-size: 16px;
-  font-weight: 700;
-}
-#stage .thact button[aria-pressed='true'] {
-  background: #fff;
-  color: #1d1e24;
-}
 #stage .hptitle {
   display: flex;
   flex-wrap: wrap;
@@ -58,9 +36,6 @@
   font-size: clamp(30px, 7.4cqi, 92px);
   font-weight: 400;
   line-height: 1;
-}
-.hp[data-act='three'] .hptitle {
-  font-size: clamp(26px, 5.4cqi, 72px);
 }
 .hptitle span {
   display: inline-flex;
@@ -95,19 +70,12 @@
   font-size: clamp(16px, 1.9cqi, 21px);
   font-weight: 600;
 }
-.thdemo,
-.hpwall {
-  display: none;
-}
 
-/* ---------- the big blocks: how to play, or what to match by ---------- */
+/* ---------- the big blocks: the four ways to play ---------- */
 .hpbig {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.hpbig.five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 #stage .hpbig button {
   position: relative;
@@ -136,9 +104,6 @@
   font-weight: 400;
   line-height: 1.05;
 }
-.five b {
-  font-size: clamp(19px, 2.1cqi, 27px);
-}
 .hpbig button > span:last-child {
   font-size: 15px;
   font-weight: 600;
@@ -163,29 +128,13 @@
     inset 0 -5px 0 rgba(0, 0, 0, 0.3);
   transform: translateY(5px);
 }
-/* real words that belong together, as small blocks */
-.hpex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.hpex i {
-  padding: 4px 9px 7px;
-  border-radius: 8px;
-  background: #0e0f12;
-  color: #fff;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 700;
-}
-
 /* ---------- the smaller choices, in pictures ---------- */
 .hprow {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: center;
-  gap: 8px 40px;
+  gap: 18px 32px;
   margin-top: 26px;
 }
 #stage .hprow h4,
@@ -201,16 +150,15 @@
 }
 #stage .hpo button {
   display: flex;
-  min-width: 62px;
-  min-height: 96px;
+  min-width: 92px;
+  min-height: 118px;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 10px 14px 9px;
+  padding: 10px 14px 12px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--quiet, #2d2f38);
   color: #fff;
 }
@@ -218,46 +166,93 @@
   background: #fff;
   color: #1d1e24;
 }
+/* the number of words, in a small circle over its board */
 .hpo b {
-  font-size: 14.5px;
-  font-weight: 700;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #1d1e24;
+  font-size: 15px;
+  font-weight: 800;
+}
+.hpo [aria-pressed='true'] b {
+  background: #1d1e24;
+  color: #fff;
 }
 .hpo svg {
   margin: auto;
   fill: currentColor;
 }
-.hpsq {
-  display: grid;
-  grid-template-columns: repeat(2, 13px);
-  gap: 3px;
-  margin: auto;
+/* Match 3 has its own board: these two mean nothing there */
+.hpoff.off {
+  opacity: 0.3;
 }
-.hpsq i {
-  width: 13px;
-  height: 11px;
-  border-radius: 3px;
+.hpoff.off button {
+  cursor: not-allowed;
 }
-.hptop span {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  margin: auto;
+/* which tile groups you get, and how many */
+.hpgroups {
+  max-width: 430px;
+  flex: 1 1 230px;
 }
-.hptop em {
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: 19px;
+#stage .hpgroups p {
+  max-width: none;
+  margin: 0 0 8px;
+  color: var(--soft, #c3c6d0);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.hpgroups p:empty,
+.hpgroups ul:empty {
+  display: none;
+}
+#stage .hpgroups #thtip {
+  color: #ffd98a;
+  font-weight: 600;
+}
+.hpgroups ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+/* in the Library's colours: need, emerging, getting there, solid */
+#stage .hpgroups li button {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 11px 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #d5cdc4;
+  color: #26211c;
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .hpgroups li .shaky {
+  background: var(--s-shaky);
+  color: #2b1300;
+}
+#stage .hpgroups li .getting {
+  background: var(--s-get);
+  color: #1f2606;
+}
+#stage .hpgroups li .solid {
+  background: var(--s-solid);
+  color: #fff;
+}
+.hpgroups li i {
+  font-size: 17px;
   font-style: normal;
   line-height: 1;
-}
-.hptop i {
-  padding: 2px 9px 5px;
-  border-radius: 7px;
-  background: #e6679f;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.28);
-  color: #17181d;
-  font-size: 13.5px;
-  font-style: normal;
-  font-weight: 800;
+  opacity: 0.7;
 }
 .hprow .thpills button {
   min-height: 46px;
@@ -265,38 +260,6 @@
 }
 .hprow .thpills button[aria-pressed='true'] {
   background: #fff;
-}
-#stage .hpnote {
-  max-width: none;
-  margin: 12px 0 0;
-  color: var(--soft, #c3c6d0);
-  font-size: 14.5px;
-  text-align: center;
-}
-.hpnote:empty {
-  display: none;
-}
-.hpmore {
-  max-width: 900px;
-  margin: 18px auto 0;
-  border-radius: 18px;
-  background: var(--quiet, #26282f);
-}
-.hpmore summary {
-  padding: 13px 20px;
-  color: #fff;
-  cursor: pointer;
-  font-size: 15.5px;
-  font-weight: 700;
-}
-.hpmore > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  padding: 6px 20px 20px;
-}
-.hpmore > div > div {
-  flex: 1 1 220px;
 }
 .hpmore .thpills button {
   background: #0e0f12;
@@ -309,8 +272,8 @@
 }
 #stage .hpwords button,
 #stage .hppages button {
-  min-height: 34px;
-  margin: 0 0 0 8px;
+  min-height: 36px;
+  margin: 0;
   padding: 3px 14px;
   border: 0;
   border-radius: 999px;
@@ -319,11 +282,27 @@
   font-size: 14px;
   font-weight: 700;
 }
+#stage .hpwords button {
+  margin-left: 6px;
+}
+#stage .hpwords button[hidden] {
+  display: none;
+}
 .hppages {
-  margin-top: 26px;
-  color: var(--soft, #c3c6d0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-bottom: 18px;
+  color: #fff;
   font-size: 14px;
-  text-align: center;
+  font-weight: 700;
+}
+.hppages span {
+  margin-right: 6px;
+}
+.hpmore .sub {
+  margin-top: 10px;
 }
 #stage .hppages button[aria-pressed='true'] {
   background: #fff;
@@ -349,162 +328,20 @@
   color: #c3c6d0;
 }
 
-/* ---------- Flood: the whole page takes the colour of what you pick ---------- */
-.stage[data-look='thr'] {
-  transition: background-color 0.35s;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood']) {
-  --thbg: #b3261e;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='survival']) {
-  --thbg: #cf2a67;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='tempo']) {
-  --thbg: #3338e0;
-}
-.stage[data-look='thr']:has(.hp[data-pg='flood'][data-mode='casual']) {
-  --thbg: #17734a;
-}
-.hp[data-pg='flood'] {
-  --quiet: rgba(0, 0, 0, 0.26);
-  --soft: #fff;
-}
-[data-pg='flood'] .hphero {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  justify-items: start;
-  gap: 30px;
-  padding: 8px 14px 34px 0;
-}
-[data-pg='flood'] .hpin {
-  justify-items: start;
-  text-align: left;
-}
-#stage [data-pg='flood'] .hptitle {
-  justify-content: flex-start;
-  gap: 0 0.24em;
-  font-size: clamp(52px, 13cqi, 190px);
-  line-height: 0.86;
-}
-#stage [data-pg='flood'][data-act='three'] .hptitle {
-  font-size: clamp(44px, 10.5cqi, 150px);
-}
-[data-pg='flood'] .hptitle span {
-  gap: 0;
-}
-[data-pg='flood'] .hptitle i,
-[data-pg='wall'] .hptitle i {
-  display: inline;
-  width: auto;
-  height: auto;
-  padding: 0;
-  background: none;
-  box-shadow: none;
-  color: #fff;
-  animation: none;
-}
-/* a real little board, tilted */
-[data-pg='flood'] .thdemo,
-.thdemo span {
-  display: grid;
-}
-[data-pg='flood'] .thdemo {
-  grid-template-columns: repeat(3, clamp(74px, 9cqi, 128px));
-  gap: 7px;
-  padding: 12px;
-  border-radius: 24px;
-  background: #0e0f12;
-  transform: rotate(7deg);
-}
-.thdemo span,
-.hpwall span {
-  place-items: center;
-  border-radius: 12px;
-  background: var(--c);
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.28),
-    inset 0 -7px 0 rgba(0, 0, 0, 0.32);
-  color: var(--t);
-  font-weight: 800;
-}
-.thdemo span {
-  height: clamp(54px, 6.6cqi, 92px);
-  padding-bottom: 5px;
-  font-size: clamp(14px, 1.7cqi, 22px);
-}
-#stage [data-pg='flood'] .hpbig button {
-  background: rgba(0, 0, 0, 0.26);
-  box-shadow: none;
-  color: #fff;
-}
-#stage [data-pg='flood'] .hpbig button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--thbg);
-  transform: none;
-}
-
-/* ---------- Wall: the name on a wall of words ---------- */
-[data-pg='wall'] .hphero {
-  min-height: clamp(330px, 34cqi, 460px);
-  align-content: center;
-  margin-bottom: 26px;
-  padding: 26px;
-  overflow: hidden;
-  border-radius: 26px;
-  background: #0e0f12;
-}
-[data-pg='wall'] .hpwall {
-  position: absolute;
-  inset: -90px -120px;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 7px;
-  transform: rotate(-8deg);
-}
-.hpwall span {
-  display: grid;
-  min-width: 96px;
-  height: 58px;
-  flex: 1 0 auto;
-  padding: 0 18px 6px;
-  font-size: 19px;
-}
-[data-pg='wall'] .hpin {
-  padding: 24px 44px 30px;
-  border-radius: 28px;
-  background: #0e0f12;
-}
-[data-pg='wall'] .thact {
-  margin-bottom: 20px;
-  background: #2d2f38;
-}
-#stage [data-pg='wall'] .hptitle {
-  font-size: clamp(46px, 9.5cqi, 130px);
-  line-height: 0.92;
-}
-[data-pg='wall'] .hptitle span {
-  gap: 0;
-}
-#stage [data-pg='wall'] .hpbig button {
-  min-height: 150px;
-}
-
 @media (hover: hover) and (pointer: fine) {
+  #stage .hpgroups li button:hover i {
+    opacity: 1;
+  }
   #stage .hpbig button:hover {
     transform: translateY(-4px);
   }
   #stage .hpbig button[aria-pressed='true']:hover {
     transform: translateY(5px);
   }
-  #stage [data-pg='flood'] .hpbig button[aria-pressed='true']:hover {
-    transform: none;
-  }
 }
-@container (max-width: 900px) {
-  .hpbig.five {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@container (max-width: 700px) {
+  .hpbig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   #stage .hpbig button {
     min-height: 168px;
@@ -512,22 +349,289 @@
   }
 }
 @container (max-width: 620px) {
-  .hpbig,
-  .hpbig.five {
+  .hpbig {
     grid-template-columns: minmax(0, 1fr);
   }
   #stage .hpbig button {
     min-height: 0;
-  }
-  [data-pg='flood'] .hphero {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hptitle i {
     animation: none;
   }
-  .stage[data-look='thr'] {
-    transition: none;
-  }
+}
+
+/* ---------- the looks with a picture (games/hunt-art.js): its labels are in css/38-verbs-themes.css ---------- */
+/* ---------- More options: the colours ---------- */
+.thpals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#stage .thpals button {
+  display: grid;
+  min-height: 0;
+  justify-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 8px 10px 7px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.thpals span {
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.thpals i {
+  width: 14px;
+  height: 22px;
+}
+.thown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.thown input {
+  width: 40px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.thown input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.thown input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+.thown input::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+.hpthemed {
+  --quiet: rgb(255 255 255 / 0.13);
+  --soft: #dfe1ee;
+}
+.hpthemed .vbworld {
+  margin-inline: calc(-1 * var(--sp));
+  border-bottom: 3px solid var(--vline);
+}
+#stage .hpwhat {
+  max-width: none;
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+.hpthemed .hprow {
+  margin-top: 18px;
+}
+.hpthemed .hpmore .thpills button {
+  background: rgb(0 0 0 / 0.4);
+}
+.hpthemed .hpmore .thpills button[aria-pressed='true'] {
+  background: #fff;
+}
+.hpthemed + .thgo {
+  border-top: 3px solid var(--vline);
+  background: var(--vd);
+}
+#stage .hpthemed + .thgo button.pri:not(:disabled) {
+  background: var(--vgo);
+  font-family: var(--vfont);
+}
+
+/* ---------- More options (her design, 18 Dec 2026): one column, Game then Look; picked things in cyan ---------- */
+.hpmore {
+  max-width: 900px;
+  margin: 18px auto 0;
+  border-radius: 18px;
+  background: var(--quiet, #26282f);
+}
+.hpmore summary {
+  padding: 13px 20px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+.hpopts {
+  padding: 0 22px 18px;
+}
+.hpsec + .hpsec {
+  margin-top: 14px;
+}
+.hpsec[hidden] {
+  display: none;
+}
+#stage .hpsech {
+  margin: 6px 0 2px;
+  color: #7fe0ff;
+  font-family: var(--vfont, Manrope, system-ui, sans-serif);
+  font-size: 20px;
+  font-weight: 400;
+}
+.hpopt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+.hpopt[hidden] {
+  display: none;
+}
+.hpopt.col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+#stage .hpopt h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+}
+#stage .hpopt .thnote {
+  margin: 3px 0 0;
+  color: #c9d3ea;
+  font-size: 13.5px;
+}
+/* a switch: off is a grey knob on the left, on a cyan one on the right */
+#stage .hpsw {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 30px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--vline, #7fb8e8);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+}
+.hpsw i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #8f9cc4;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+#stage .hpsw[aria-checked='true'] {
+  border-color: #7fe0ff;
+  background: rgb(127 224 255 / 0.22);
+}
+.hpsw[aria-checked='true'] i {
+  background: #7fe0ff;
+  box-shadow: 0 0 8px #7fe0ff;
+  transform: translateX(24px);
+}
+#stage .hpsw:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* a choice of a few: one bar, the picked one lit */
+#stage .hpmore .hpseg {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 3px;
+  border: 2px solid var(--vline, #7fb8e8);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+}
+#stage .hpmore .hpseg button {
+  min-height: 32px;
+  margin: 0;
+  padding: 3px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #dfe6f7;
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .hpmore .hpseg button[aria-pressed='true'] {
+  background: #7fe0ff;
+  color: #0b1020;
+}
+/* the block styles: each a block in its own style with its name on it; the picked one has a cyan ring */
+.hptiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#stage .hptiles button {
+  min-height: 0;
+  margin: 0;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: none;
+}
+#stage .hptiles button[aria-pressed='true'] {
+  border-color: #7fe0ff;
+  box-shadow: 0 0 12px rgb(127 224 255 / 0.45);
+}
+#stage .hptiles .hpmini {
+  display: block;
+  width: 132px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.hptiles .thtiles {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.1;
+  overflow: visible;
+}
+.hptiles .tht {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  cursor: inherit;
+  transition: none;
+}
+#stage .hptiles .thw {
+  font-size: 15px;
+  line-height: 1.1;
+  white-space: normal;
+}
+/* the palettes: the picked one has a cyan edge, not a white fill */
+#stage .hpmore .thpals button {
+  border: 2px solid transparent;
+  background: rgb(0 0 0 / 0.35);
+}
+#stage .hpmore .thpals button[aria-pressed='true'] {
+  border-color: #7fe0ff;
+  background: rgb(127 224 255 / 0.1);
+  color: #fff;
+}
+#stage .thpals button[aria-pressed='true'] {
+  background: #fff;
+  color: #1d1e24;
 }

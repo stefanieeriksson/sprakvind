@@ -1,4 +1,5 @@
-/* css/38-verbs-themes.css: the themes of Verbs, to try out (games/verbs-art.js has the drawings). Everything hangs on
+/* css/38-verbs-themes.css: the themes of Verbs, to try out (games/verbs-art.js has the drawings); Word Hunt's start pages with a
+   picture use the same labels (games/hunt-art.js). Everything hangs on
    .stage[data-vbth='…']; the theme Original has nothing here but the buttons that switch. */
 
 /* ---------- the buttons that switch, on the start page and under a round ---------- */
@@ -45,22 +46,22 @@
 }
 
 /* ---------- each theme's letters and materials ---------- */
-.stage[data-look='vrb'][data-vbth='time'] {
+.stage[data-vbth='time'] {
   --vfont: 'Limelight', 'Lilita One', serif;
   --vline: #d9a441;
   --vd: #0d122b;
 }
-.stage[data-look='vrb'][data-vbth='fantasy'] {
+.stage[data-vbth='fantasy'] {
   --vfont: 'Metamorphous', Georgia, serif;
   --vline: #b98a3a;
   --vd: #2a1a12;
 }
-.stage[data-look='vrb'][data-vbth='haunted'] {
+.stage[data-vbth='haunted'] {
   --vfont: 'Griffy', 'Lilita One', cursive;
   --vline: #c99a48;
   --vd: #100d24;
 }
-.stage[data-look='vrb'][data-vbth='alien'] {
+.stage[data-vbth='alien'] {
   --vfont: 'Audiowide', Manrope, sans-serif;
   --vline: #8ff0ff;
   --vd: #0b0e2a;
@@ -69,6 +70,12 @@
   :is(.vbttl, .vbq, .vbsafe .vbhead p, .vbfin h3, .vbtag b, .vbgo #dsum, .vbgo #sgo) {
   font-family: var(--vfont);
   font-weight: 400;
+}
+
+.stage[data-vbth='lab'] {
+  --vfont: 'Rubik Bubbles', 'Lilita One', sans-serif;
+  --vline: #ffe45c;
+  --vd: #150f30;
 }
 
 /* ---------- a start page: one picture, the verbs are places in it ---------- */
@@ -165,6 +172,8 @@
   color: #fff;
 }
 .vbtag {
+  position: relative;
+  z-index: 1;
   display: grid;
   width: max-content;
   justify-items: center;
@@ -299,6 +308,124 @@
 [data-vbth='alien'] .vbshut {
   color: #9aa3d6;
 }
+/* the lab (Word Hunt only): a paper label on the bench; the chosen one is under the lamp */
+#stage.stage[data-vbth='lab'] .vbworld .vbttl {
+  color: #ffe45c;
+  font-size: 6cqw;
+}
+[data-vbth='lab'] .vbtag {
+  padding: 0.5cqw 1.4cqw 0.7cqw;
+  border-radius: 0.3cqw;
+  background: #f4ead2;
+  box-shadow:
+    inset 0 0 0 0.2cqw #f4ead2,
+    inset 0 0 0 0.35cqw #8a5a7a;
+  color: #2a1c44;
+}
+[data-vbth='lab'] .vbtag b {
+  font-size: 2.1cqw;
+}
+[data-vbth='lab'] .vbspots [aria-pressed='true'] .vbtag {
+  background: #ffe45c;
+  box-shadow: none;
+  transform: scale(1.1) rotate(-2deg);
+}
+#stage.stage[data-vbth='lab'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6% 22%;
+  border-radius: 3cqw;
+  background: rgb(255 228 92 / 0.16);
+  box-shadow:
+    0 0 0 0.35cqw #ffe45c,
+    0 0 4cqw rgb(255 228 92 / 0.5);
+}
+.stage:is([data-vbth='lab2'], [data-vbth='lab4']) {
+  --vfont: 'Special Elite', 'Courier New', monospace;
+  --vline: #7fb8e8;
+  --vd: #090b1a;
+}
+/* the second lab: metal plates on the bench; the chosen one is under current */
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbworld .vbttl {
+  color: #d9f2ff;
+  font-size: 5cqw;
+  text-shadow: 0 0 1.6cqw rgb(106 190 255 / 0.9);
+}
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtitle {
+  width: 34%;
+}
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtag {
+  padding: 0.7cqw 1.4cqw 0.5cqw;
+  border: 2px solid #8f9cc4;
+  border-radius: 0.3cqw;
+  background: linear-gradient(#4d5678, #262c44);
+  color: #fff;
+}
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbtag b {
+  font-size: 2.1cqw;
+}
+:is([data-vbth='lab2'], [data-vbth='lab4']) .vbspots [aria-pressed='true'] .vbtag {
+  border-color: #fff;
+  background: #7fe0ff;
+  box-shadow: 0 0 2.4cqw #58c8ff;
+  color: #0b1020;
+  transform: scale(1.1);
+}
+#stage.stage:is([data-vbth='lab2'], [data-vbth='lab4']) .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 4% -4% 24%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(127 224 255 / 0.42), transparent);
+}
+.stage[data-vbth='lab3'] {
+  --vfont: 'Righteous', 'Lilita One', sans-serif;
+  --vline: #a9c8ff;
+  --vd: #0f1440;
+}
+/* the third lab: glass labels; the chosen one is full of light */
+#stage.stage[data-vbth='lab3'] .vbworld .vbttl {
+  color: #fff;
+  font-size: 5.4cqw;
+}
+#stage.stage[data-vbth='lab3'] .vbtitle {
+  width: 34%;
+}
+[data-vbth='lab3'] .vbtag {
+  padding: 0.6cqw 1.6cqw 0.7cqw;
+  border: 2px solid #a9c8ff;
+  border-radius: 2cqw;
+  background: #26307a;
+  color: #fff;
+}
+[data-vbth='lab3'] .vbtag b {
+  font-size: 2.2cqw;
+}
+[data-vbth='lab3'] .vbspots [aria-pressed='true'] .vbtag {
+  border-color: #fff;
+  background: #ffb53d;
+  box-shadow: 0 0 2.4cqw rgb(255 181 61 / 0.8);
+  color: #1d1430;
+  transform: scale(1.1);
+}
+#stage.stage[data-vbth='lab3'] .vbspots [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 -8% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.3), transparent);
+}
+/* the planet: the chosen place is lit from above */
+[data-pg='alien'] .vbspots [aria-pressed='true']::before {
+  top: auto;
+  bottom: 16%;
+  width: 22cqw;
+  height: 6cqw;
+  aspect-ratio: auto;
+  border: 0.3cqw solid #8ff0ff;
+  background: radial-gradient(closest-side, rgb(143 240 255 / 0.4), transparent);
+  animation: none;
+}
 /* the start bar: where you are going, and the verb as pieces */
 .vbthemed + .vbgo {
   border-top: 3px solid var(--vline);
@@ -340,7 +467,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--vf) 82%, transparent);
+  background: color-mix(in srgb, var(--vf, var(--thbg)) 82%, transparent);
 }
 .vbscene .vbart * {
   animation: none;
@@ -518,6 +645,88 @@
 .va-smoke,
 .va-mist {
   animation: va-mist 9s ease-in-out infinite alternate;
+}
+.va-arc {
+  animation: va-arc 2.6s ease-in-out infinite;
+}
+.va-drop {
+  animation: va-drop 2.8s ease-in infinite;
+}
+.va-needle {
+  animation: va-needle 1.9s ease-in-out infinite alternate;
+}
+@keyframes va-arc {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45%,
+  60% {
+    opacity: 0.12;
+  }
+}
+@keyframes va-drop {
+  60%,
+  100% {
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes va-needle {
+  to {
+    transform: rotate(13deg);
+  }
+}
+.va-wave {
+  animation: va-wave 4.5s linear infinite;
+}
+.va-wave2 {
+  animation: va-wave 7s linear infinite reverse;
+}
+.va-flow {
+  animation: va-flow 2.8s linear infinite;
+}
+@keyframes va-wave {
+  to {
+    translate: 80px 0;
+  }
+}
+@keyframes va-flow {
+  to {
+    stroke-dashoffset: -108;
+  }
+}
+.va-beat {
+  animation: va-beat 1.1s ease-in-out infinite;
+}
+.va-up {
+  animation: va-up 3.5s ease-in infinite;
+}
+.va-run {
+  animation: va-run 1.6s linear infinite;
+}
+@keyframes va-beat {
+  15%,
+  45% {
+    transform: scale(1.09);
+  }
+  30%,
+  70% {
+    transform: none;
+  }
+}
+@keyframes va-up {
+  to {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@keyframes va-run {
+  to {
+    stroke-dashoffset: -36;
+  }
 }
 @keyframes va-tw {
   to {
