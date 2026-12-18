@@ -90,17 +90,18 @@ Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
 ```
 
-The `more` field for a pack (definitions, synonyms…; test in the Casino's other kinds):
+The extended field for a pack (`more` in the files: definitions, synonyms…; test in the Casino's other kinds; Swedish
+already has it in feel, adj, verb2 and adv2):
 
 ```
 Pack: feel
 
 Do these one at a time, each its own PR. Use the Pack above for every line.
 
-Do the "More field" task in docs/gemini-tasks.md. Language: en.
-Do the "More field" task in docs/gemini-tasks.md. Language: es.
-Do the "More field" task in docs/gemini-tasks.md. Language: de.
-Do the "More field" task in docs/gemini-tasks.md. Language: fr.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: en.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: es.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: de.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: fr.
 ```
 
 Short voiced lines (3–6 words) for a pack:
@@ -308,8 +309,8 @@ example, and anything that needs app work.
 a starting list of English words). The same pack exists in every language with the same id.
 
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
-(default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `More: <n>` (how many
-of the pack's words get a `more` field, "More field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
+(default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `Extended: <n>` (how many
+of the pack's words get the extended field, `more` in the files, "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
 (short voiced lines, "Voiced short lines" recipe; default 30; not ja). Do **all six languages, one
 after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
@@ -353,7 +354,7 @@ pack itself is done and checked, on the same branch,
 1. the voiced sentences, by the "Voiced sentences" recipe, with Per word 4 for packs played a lot (verbs, the DNA
    packs, adjectives) and 3 for the rest, B1–B2 packs included (they are what the voiced sentences are for);
 2. the short voiced lines, by the "Voiced short lines" recipe, with Count = Short;
-3. when More isn't 0: the `more` field on More words, by the "More field" recipe.
+3. when Extended isn't 0: the extended field (`more`) on Extended words, by the "Extended field" recipe.
 Each step runs its own checks. The PR description lists each step's counts too.
 
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
@@ -604,9 +605,9 @@ a formula. Change nothing outside `languages/<code>/voiced/`.
 **PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
 was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
 
-## Recipe: More field
+## Recipe: Extended field
 
-**Why:** a word's `more` field (definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
+**Why:** a word's extended field (`more` in the files; definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
 look-alikes; all in the language itself) feeds the Casino's other kinds of question (Test mode, games/casino-sense.js).
 Only Swedish has it so far; this fills other languages and packs so she can see whether the questions are interesting
 (her plan, 18 Dec 2026).
