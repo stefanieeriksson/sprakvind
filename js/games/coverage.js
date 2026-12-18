@@ -5,13 +5,14 @@
 // data/coverage.json; everything that can be counted is counted here, live, from the language files (like Preview), so
 // it is never out of date. Four tabs:
 // - Summary: every construct, one column per language (words: % of all words; the rest: counts).
-// - Activities: constructs × activities, Live / Test / Preview / Planned (from data/coverage.json).
+// - Activities: constructs × activities, Live / Test / Preview / Planned (from data/coverage.json); a filter shows all
+//   constructs, the word ones or the activity ones (her wish, 18 Dec 2026).
 // - Words: one language; a row per pack (its icon, a mark when it has none), a column per word construct, as % (her
 //   choice, 18 Dec 2026: the pack's word count stands beside it; the count of words is in the tooltip).
 // - Activity content: one language; the Market shop by shop, then the other activities' own files.
 // Laptops; Japanese is in (filter by language).
 
-const CV = { tab: 'sum', lang: null };
+const CV = { tab: 'sum', lang: null, kind: 'all' };
 const CV_LANGS = ['en', 'sv', 'es', 'de', 'fr', 'ja'];
 let cvMeta = null; // data/coverage.json
 const cvData = {}; // language code -> {voiced: {pack: {i: [sentences]}}, vord: {shop: [orders]}, first, signs, three, verbs, slots, ld}
@@ -199,6 +200,15 @@ function cvDraw() {
   const tab = (v, n) =>
       `<button type="button" data-cvtab="${v}" aria-pressed="${CV.tab === v}">${n}</button>`,
     one = CV.tab === 'words' || CV.tab === 'cont',
+    kinds = `<div class="seg cvseg" role="group" aria-label="Constructs">${[
+      ['all', 'All'],
+      ['word', 'Word'],
+      ['activity', 'Activity']
+    ]
+      .map(
+        ([v, n]) => `<button type="button" data-cvkind="${v}" aria-pressed="${CV.kind === v}">${n}</button>`
+      )
+      .join('')}</div>`,
     // always in the bar, hidden where it doesn't apply, so nothing moves between tabs (her wish, 18 Dec 2026)
     langs = `<div class="seg cvseg${one ? '' : ' cvoff'}" role="group" aria-label="Language"${one ? '' : ' aria-hidden="true"'}>${cvLangs()
       .map(
@@ -215,7 +225,7 @@ function cvDraw() {
           ? cvWords()
           : cvContent();
   stageEl.innerHTML =
-    `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${langs}</div>` +
+    `<div class="cvpg"><div class="pvh cvh"><h3>Coverage</h3><div class="seg cvseg" role="group" aria-label="View">${tab('sum', 'Summary')}${tab('act', 'Activities')}${tab('words', 'Words')}${tab('cont', 'Activity content')}</div>${CV.tab === 'act' ? kinds : langs}</div>` +
     `${body}<p class="cvfoot">Counts come from the language files as they are now; the list of constructs, where they are used and their notes from data/coverage.json (${esc(cvMeta.updated || '')}).</p></div>`;
   stageEl.firstElementChild.onclick = cvClick;
 }
@@ -224,6 +234,7 @@ function cvClick(e) {
   if (!b) return;
   if (b.dataset.cvtab) CV.tab = b.dataset.cvtab;
   else if (b.dataset.cvlang) CV.lang = b.dataset.cvlang;
+  else if (b.dataset.cvkind) CV.kind = b.dataset.cvkind;
   else return;
   cvDraw();
 }
@@ -260,6 +271,7 @@ function cvActs() {
   const A = cvMeta.activities,
     pill = v => (v ? `<span class="cvst ${esc(v.toLowerCase())}">${esc(v)}</span>` : '');
   return `<div class="cvscroll"><table class="cvt cvacts"><tr><th>Construct</th>${A.map(a => `<th class="cvrot"><span>${esc(a.n)}</span></th>`).join('')}</tr>${cvMeta.constructs
+    .filter(c => CV.kind === 'all' || c.kind === CV.kind)
     .map(
       c =>
         `<tr><th title="${esc(c.about || '')}">${esc(c.n)}</th>${A.map(a => `<td>${pill((c.where || {})[a.id])}</td>`).join('')}</tr>`
