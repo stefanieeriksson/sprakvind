@@ -22,10 +22,13 @@ Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 ```
-Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
+Languages: en, es, de, fr, sv
+
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01. Use the Languages above.
 ```
 ```
 Pack: feel
+Languages: en, es, de, fr, sv
 Questions: yes
 Verbs data: yes
 Slots: .45/.40/.15
@@ -323,8 +326,9 @@ a starting list of English words). The same pack exists in every language with t
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
 (default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `Extended: <n>` (how many
 of the pack's words get the extended field (`extended`), "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
-(short voiced lines, "Voiced short lines" recipe; default 30; not ja). Do **all six languages, one
-after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
+(short voiced lines, "Voiced short lines" recipe; default 30; not ja) and `Languages: <list>` (default `en, es, de, fr, sv`:
+every language but Japanese, which only runs when listed; her call, 18 Dec 2026). Do **the Languages one after the other, in
+this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR; en always first when listed.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
 **Do (English, `en`):**
@@ -374,7 +378,8 @@ Each step runs its own checks. The PR description lists each step's counts too.
 **Why:** bring an existing pack up to what a new pack gets, in every language, with one prompt (her plan, 18 Dec 2026).
 The Coverage page (Test mode) shows what each pack is missing.
 
-**Input:** `Pack: <id>` and the same settings as "New pack", each with its default; `0` (or `no`) skips that step:
+**Input:** `Pack: <id>`, `Languages: <list>` (default `en, es, de, fr, sv`: every language but Japanese, which only runs
+when listed; her call, 18 Dec 2026) and the same settings as "New pack", each with its default; `0` (or `no`) skips that step:
 - `Questions:` yes. A `q` for every word without one ("Trains questions").
 - `Verbs data:` yes. A `vb` for every word without one that fits a tag (the "Verbs data" recipes).
 - `Slots:` `.45/.40/.15`, `Local:` 4. Slots until the pack's `x` reach these shares, counting the slots already there
@@ -385,8 +390,8 @@ The Coverage page (Test mode) shows what each pack is missing.
 - `Extended:` 0. The extended field on words without one until Extended words have it, `all` = every word
   ("Extended field"; not ja).
 
-Do **every language that has the pack, one after the other: en, es, de, fr, sv, ja**, each on its own branch (made from
-`main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
+Do **the Languages that have the pack, one after the other, in this order: en, es, de, fr, sv, ja**, each on its own
+branch (made from `main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
 
 **Only fill what is missing:** never change, reorder or remove words, sentences, questions, slots or anything else
 already there (a slot backfill never changes `x`). A step with nothing missing is skipped; say so in the PR.
