@@ -37,6 +37,9 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 ```
+Do the "Merge lang PRs" task in docs/gemini-tasks.md.
+```
+```
 Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel.
 ```
 ```
@@ -62,8 +65,16 @@ More verbs later: `Do the "Verbs data: verb tables" task in docs/gemini-tasks.md
 (Without shops, a recipe picks its own.) Add a line of purpose when it helps, for example "Japanese players see the same
 few orders in the Café".
 
-Run one task at a time: start the next one after the previous PR is merged. Several open PRs that edit the same file
-(language.json, docs/language-gaps.md) clash when they're merged.
+**For every recipe** (18 Dec 2026):
+- **Look first:** check the open pull requests on GitHub. If one already does the same task for the same language, or
+  changes the same file, stop and say so: don't make a second version.
+- **Branch names get today's date at the end:** a recipe's `lang/<code>-questions-<n>` becomes
+  `lang/<code>-questions-<n>-20261218`. Names are never reused, and a PR's age shows in its name.
+- **Leave `languages/meta.json` out of the commit** (`git checkout languages/meta.json` after `node tools/check.js`):
+  GitHub updates it on `main` after the merge (.github/workflows/words.yml).
+- Tasks that change different files can run side by side, each with its own PR. Two tasks that change the same file
+  (`language.json`, `docs/language-gaps.md`): start the second after the first PR is merged.
+- Open PRs are merged by Claude with the recipe "Merge lang PRs" (at the end of this file).
 
 ## Recipe: Trains questions
 
@@ -521,3 +532,32 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
 - Do a separate review pass, then run `node tools/check.js`.
 
 **PR:** branch `lang/<code>-review-<date>`. In the description: every entry, with the old and the new text.
+
+## Recipe: Merge lang PRs
+
+**Why:** many chats open `lang/` PRs side by side. One routine merges them, so nothing piles up or clashes (her OK,
+18 Dec 2026). **For Claude only:** Gemini never merges. **Input:** none, or a list of PR numbers.
+
+**Do:**
+1. List the open PRs whose branch starts with `lang/`, oldest first. Leave `try/` PRs alone.
+2. Don't merge, but list for her to keep or close: two PRs for the same task and language, and any `lang/` PR older
+   than 3 days.
+3. For each other PR:
+   - Green checks (`check`, `lane`) on its newest commit are enough. No test runs, no playing, no trial merges
+     (CLAUDE.md, "Test only what is necessary").
+   - A PR with voiced files (`languages/<code>/voiced/`): if `tools/voiced-check.js` is on `main`, run it on those
+     files on the branch. Errors: don't merge, list them.
+   - Behind `main`, or a conflict only in `languages/meta.json` (older PRs still commit it): merge `main` into the
+     branch, take `main`'s `languages/meta.json`, commit with `[skip netlify]`, push, and wait until the PR shows that
+     commit with green checks.
+   - A conflict in any other file: don't fix it. List the PR and the file.
+   - Merge with a merge commit titled `Merge PR #<n>: <short title> [skip netlify]`, giving the head commit, so a push
+     that came in meanwhile isn't merged unseen. Check it's on `origin/main` before saying so.
+4. After the merges, straight to `main` with `[skip netlify]`:
+   - `docs/pack-backlog.md`: a pack now merged in every language gets its "Merged" date, and "Known gaps" from the PRs'
+     "Needs app work".
+   - `docs/language-gaps.md`: any line a PR asked for and didn't add itself.
+   - Check that `.github/workflows/words.yml` ran after the last merge: a commit "meta.json: word counts", or a green
+     run with nothing to change.
+5. Report: what was merged (number and title), what was skipped and why, the PRs for her to keep or close, the "Needs
+   app work" items collected, and whether `main` is ready to deploy. Never deploy.
