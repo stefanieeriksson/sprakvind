@@ -24,8 +24,12 @@ format.
 - **Subtext: half fixed, half dynamic** (her choice). Fixed: meant-not-said lines whose point needs that exact word.
   Dynamic: choice questions (what's wanted, what's refused) with plugs. Every dynamic question is its own template:
   no line is reused across questions.
-- **What fits?**: about half with one gap, half with two. Plugs only outside the gaps; gap words and options are
-  always fixed.
+- **What fits?**: about 30% with one gap, 70% with two (her choice, 20 Dec 2026). In a one-gap question every wrong
+  option must make a sensible sentence if you read only the gap's own clause: the clue comes from elsewhere (a "but",
+  a consequence, the tone), never from the words right next to the gap. Plugs only outside the gaps; gap words and
+  options are always fixed.
+- **No answer may give itself away by its kind**: the six answers are the same kind of thing (if the right one is a
+  piece of clothing, so are the others, not a pencil, an apple and a stapler).
 - **Never a gender trip-up**: a line is written once per gender its plugs can take, and a plug is only filled with
   words of that gender. Answers built from plugs are therefore always right too.
 
@@ -108,22 +112,27 @@ A plug is a placeholder the game fills with a different pack word each time the 
 }
 ```
 
-- `plugs`: each plug's words. `from`: a pack id (any pack of the language, not only this one). Optional: `words`
-  (only these word indices of that pack; use it when only some words make sense in the line), `not` (word indices
-  to leave out), `tag` (only words whose `vb.t` has this tag).
-- Placeholders: `{A}` is the word without its leading article ("Mantel"); `{A+}` is the word as written in the pack
-  ("der Mantel"). Plugs only give these two forms (no definite endings, no plurals), so write lines that work with
-  them. In base-language fields (`en`, `ask`, `answers`, `why`) the same placeholder gives the word's meaning (its
-  `en` field: English, or Swedish in the English course), without anything in brackets: `{A}` without a leading
-  article, `{A+}` as written.
-- Gender comes from the word's `g` field (already in the packs): de `m` `f` `n`, sv `c` `n`, es `m` `f`, fr `m` `f`.
-  Words with `g` `pl` or `mf`, or without `g`, are never used in a plug. English has no gender: there, plug words are
-  the ones written with "a" / "an".
+- `plugs`: each plug's words, in one of two ways:
+  - **its own list** (preferred; the words don't have to be in any word pack): `"list": [{"w": "die Mütze", "g": "f",
+    "en": "a woolly hat"}, …]`. `w` is the word as it is written in the language (with its article where the
+    language has one), `g` its gender key (left out in English), `en` its base-language form as written, with its
+    article ("an apron", "a pear"; Swedish "en mössa" in the English course). One kind of thing per list.
+  - **words from a pack**: `"from": "<pack id>"` (any pack of the language). Optional: `words` (only these word
+    indices), `not` (word indices to leave out), `tag` (only words whose `vb.t` has this tag).
+- Placeholders: `{A}` is the word without its leading article ("Mantel"); `{A+}` is the word as written ("der
+  Mantel"). Plugs only give these two forms (no definite endings, no plurals), so write lines that work with them.
+  In base-language fields (`en`, `ask`, `answers`, `why`) the same placeholder gives the word's base-language form
+  (a list entry's `en`, or a pack word's `en` field), without anything in brackets: `{A}` without a leading article,
+  `{A+}` as written.
+- Gender keys: de `m` `f` `n`, sv `c` `n`, es `m` `f`, fr `m` `f` (a list entry's `g`, or a pack word's `g` field).
+  Words with `g` `pl` or `mf`, or without `g`, are never used. English has no gender: there, pack words are the ones
+  written with "a" / "an"; list entries need no `g`.
 - **One gender per line**: all plugs in a line take the same gender. `say` is an object keyed by gender (the keys
   are the genders the question can take: the game picks one, then fills every plug with words of that gender); in
   English it is a plain string.
-- Base-language fields are always plain strings: write them so they work for every plug word ("the {A}", never
-  "a {A}" in English; in the English course's Swedish, `{A+}` keeps the word's own en / ett).
+- Base-language fields are always plain strings: write them so they work for every plug word. Never "a" or "an"
+  before a plug in English (it gives "a apple"): use "the {A}", or `{A+}` with a list (its `en` carries the right
+  article). In the English course's Swedish, `{A+}` keeps the word's own en / ett.
 - The plugs of one question are always different words.
 - **Enough words per plug**: every plug needs at least Variety words (a recipe setting, default 4) for every gender
   key it is used with, so the question really varies.

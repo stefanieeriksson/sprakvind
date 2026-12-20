@@ -695,7 +695,7 @@ meaning). Format, rules and examples: `docs/sense.md` (her design, 20 Dec 2026).
 - `Count: <n>` per type. Default: 35, or the pack's word count when that is more.
 - `Types: subtext, fits` (default both).
 - `Fixed: <share>` of the Subtext questions that are fixed (default `.5`; the rest are dynamic, with plugs).
-- `Gaps: <one>/<two>`: the share of What fits? questions with one and with two gaps (default `.5/.5`).
+- `Gaps: <one>/<two>`: the share of What fits? questions with one and with two gaps (default `.3/.7`).
 - `Variety: <n>`: the fewest words a plug must have for each gender it is used with (default 4).
 
 **Read first:** `docs/sense.md` (all of it), `docs/voices.md`, the pack (`languages/<code>/packs/<pack>.json`), the
@@ -722,6 +722,10 @@ they exist; never change or renumber what's there):
 - **Ask what happens, not whether the word fits**: not "Is he jealous? → Yes", but what really happened, what they
   will do, what they want, what they think of it. The answer must not simply restate the pack's word, and "yes" must
   not be right more often than the other answers.
+- **Plugs: prefer their own word list** (`list`, docs/sense.md): words picked for that line, which don't have to be
+  in any word pack, each with its gender and its base-language form with its article. One kind of thing per list.
+- **No answer gives itself away by its kind:** all six answers are the same kind of thing as the right one (if it's
+  a piece of clothing, so are the others, never a pencil, an apple and a stapler).
 - **Plugs never cause a gender trip-up:** a `say` line for every gender the question takes, and every plug has at
   least Variety fitting words for each of them. Write a line for every gender the word list allows (in Swedish both
   `c` and `n`, not only `c`), so the question varies as much as it can. In English base-language fields never put
@@ -729,7 +733,8 @@ they exist; never change or renumber what's there):
   sounds wrong, narrow the plug with `words` / `not` / `tag`.
 - **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
   option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
-  then", a tone). Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
+  then", a tone). **One-gap questions:** every wrong option must make a sensible sentence if you read only the gap's
+  own clause, so the answer can't be found from the words right next to the gap ("Säg tack. Var ___." fails this). Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
   per wrong option (`fails`).
 - Japanese: not this recipe.
 

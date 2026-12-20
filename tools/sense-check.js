@@ -8,8 +8,9 @@
 // a missing or repeated id, not six answers / options, not exactly one right answer, an unknown answer label, two
 // answers or options the same, a gap count that doesn't match, a placeholder without a plug (or a plug never used),
 // a plug in an option, a gender key the language doesn't have, a plug with fewer words than Variety for a gender it
-// is used with, an unknown slot kind, a What fits? question without its reasons in the notes file.
-// Warnings (worth a look): the fixed / dynamic or one-gap / two-gap share far from half, fewer questions than the
+// is used with, a plug list entry without its word / gender / base form, "a" or "an" right before a plug in English
+// (it would give "a apple"), an unknown slot kind, a What fits? question without its reasons in the notes file.
+// Warnings (worth a look): the fixed / dynamic share far from half, the one-gap share far from 30%, fewer questions than the
 // recipe's default, a word with a third question while another has none, the same voice twice in a row, an answer
 // over 8 words. It checks the files, not the language: the review pass stays a separate job.
 const fs = require('fs'),
@@ -53,8 +54,10 @@ function packWords(code, id) {
   }
   return packCache[k];
 }
-// the words a plug can take for one gender key (null = English, no gender)
+// the words a plug can take for one gender key (null = English, no gender): its own list, or words of a pack
 function pool(code, spec, key) {
+  if (Array.isArray(spec.list))
+    return spec.list.filter(e => e && e.w && e.en && (key === null || e.g === key));
   const ws = packWords(code, spec.from) || [],
     only = Array.isArray(spec.words) ? new Set(spec.words) : null,
     not = new Set(Array.isArray(spec.not) ? spec.not : []);
@@ -134,11 +137,24 @@ function checkFile(file) {
       for (const m of s.matchAll(SL))
         if (!slots[m[1]]) E.push(`${tag}: no slot kind "${m[1]}" in slots.json`);
     for (const p of used) if (!plugs || !plugs[p]) E.push(`${tag}: {${p}} has no plug`);
+    // English: never "a" / "an" right before a plug (base-language fields, or the line itself in the English course)
+    const eng =
+      code === 'en' ? textsOf(q.say) : [q.en, q.ask, q.why].concat((q.answers || []).map(a => a && a.t));
+    for (const s of eng)
+      if (typeof s === 'string' && /\b(a|an) \{[A-Z]\+?\}/i.test(s))
+        E.push(`${tag}: "a"/"an" before a plug in "${s}" (use "the {A}", or {A+} with a list)`);
     if (plugs) {
       for (const [p, spec] of Object.entries(plugs)) {
         if (!used.has(p)) E.push(`${tag}: plug ${p} is never used`);
-        if (!spec || !spec.from || !packWords(code, spec.from)) {
-          E.push(`${tag}: plug ${p} has no pack (from)`);
+        if (spec && Array.isArray(spec.list)) {
+          spec.list.forEach((e, n) => {
+            if (!e || typeof e.w !== 'string' || !e.w.trim() || typeof e.en !== 'string' || !e.en.trim())
+              E.push(`${tag}: plug ${p}, list entry ${n + 1} needs w and en`);
+            else if (keys && !keys.includes(e.g))
+              E.push(`${tag}: plug ${p}, "${e.w}" needs g (${keys.join(', ')})`);
+          });
+        } else if (!spec || !spec.from || !packWords(code, spec.from)) {
+          E.push(`${tag}: plug ${p} has no list and no pack (from)`);
           continue;
         }
         const ks = keys ? Object.keys(q.say && typeof q.say === 'object' ? q.say : {}) : [null];
@@ -216,8 +232,8 @@ function checkFile(file) {
   }
   if (wf.length) {
     const share = one / wf.length;
-    if (share < 0.3 || share > 0.7)
-      W.push(`fits: ${one} with one gap, ${wf.length - one} with two (default half each)`);
+    if (share < 0.15 || share > 0.45)
+      W.push(`fits: ${one} with one gap, ${wf.length - one} with two (the default is 30% with one gap)`);
   }
   const want = Math.max(35, ws.length);
   for (const [name, list] of [
