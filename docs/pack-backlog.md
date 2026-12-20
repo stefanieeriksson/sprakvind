@@ -99,7 +99,7 @@ around them. Nouns only (resorted 20 Dec 2026): the verbs are in P18, Verbs (Rel
 adjectives. Husband and wife are already in `gente`. About 30: the list below plus a few more that fit.
 
 relationship, partner, boyfriend, girlfriend, couple, wedding, divorce, break-up, jealousy, secret, promise, stranger,
-best friend, ex, engagement, anniversary, quarrel, date (an evening out), apology, kiss.
+best friend, ex, engagement, anniversary, quarrel, date (an evening out), apology, kiss, trust.
 
 ## P08: Health & care (B1)
 
