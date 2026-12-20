@@ -135,6 +135,9 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
+    coverage.js         Coverage ("cov", Test mode, laptops): which language content exists per pack and language, and where it
+                        is used. Counts read live from the language files; the constructs, where they are used and notes
+                        from data/coverage.json (kept by Claude). Tabs: Summary, Activities, Words, Activity content.
     garden.js           The garden ("col"): a bed per pack with at least one plant (a word right once), best words first; sort switch.
                         Laptops: the left panel's pick and status chips steer it; phones: its own row of pack levels.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
@@ -177,7 +180,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
