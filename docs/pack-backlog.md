@@ -18,8 +18,10 @@ too rare, or are already in another pack of the language (the lists were checked
 the Casino, the Arcade, the Garden and Trains. They don't appear in the Market, the Pet, the Witness or Delivery.
 
 The level is the pack's `lv`. Each pack reuses an existing icon (`ic`) until Claude draws its own (app work).
-A pack with verbs among nouns: the pack's `t` is `n`, and each verb gets its own `"t": "v"` (adjectives `"a"`,
-phrases `"h"`).
+**Topic packs hold nouns** (her rule, 20 Dec 2026). Verbs go in a topic verb pack named "Verbs (<topic>)" (P18–P22,
+P25–P28), adjectives in Adjectives 4 and adverbs in Adverbs 4. A topic pack may keep a fixed phrase that works like a
+noun or a label (in stock, sold out, in my view, it's raining): give it `"t": "h"`. The lists below are already sorted
+this way.
 
 "Merged" is the date (yyyy-mm-dd) the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
 when merging the last language's PR. "Known gaps" is only for work we know was left unfinished: what's done or
@@ -30,21 +32,37 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
 | P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
-| P04 | `routine` | Daily routine | A2 | 36 |  |  |
-| P05 | `enviro` | Climate & environment | B1 | 38 |  |  |
+| P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 |  |  |
+| P05 | `enviro` | Climate & environment | B1 | 37 |  |  |
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
-| P07 | `relat` | Relationships | B1 | 38 |  |  |
+| P07 | `relat` | Relationships | B1 | 25 |  |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
-| P11 | `career` | Work & career | B2 | 40 |  |  |
+| P11 | `career` | Work & career | B2 | 30 |  |  |
 | P12 | `housing` | Money & housing | B2 | 38 | 2026-12-18 | Card ids not recorded (smoke.py is switched off). |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 | 2026-12-18 |  |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 |  |
 | P17 | `games` | Sports & games | A2 | 24 | 2026-12-18 | No own pack icon yet (uses `sport`). |
+| P18 | `vhealth` | Verbs (Health) | B1 | 25 |  |  |
+| P19 | `vmoney` | Verbs (Money) | B1 | 25 |  |  |
+| P20 | `vtalk` | Verbs (Discussion) | B2 | 25 |  |  |
+| P21 | `vsoc` | Verbs (Society) | B2 | 25 |  |  |
+| P22 | `vtravel` | Verbs (Travel & outdoors) | A2 | 25 |  |  |
+| P23 | `adj4` | Adjectives 4 | B2 | 30 |  |  |
+| P24 | `adv4` | Adverbs 4 | B2 | 25 |  |  |
+| P25 | `vrelat` | Verbs (Relationships) | B1 | 25 |  |  |
+| P26 | `vtech` | Verbs (Media & tech) | B1 | 25 |  |  |
+| P27 | `vwork` | Verbs (Work) | B2 | 25 |  |  |
+| P28 | `vfree` | Verbs (Free time) | A2 | 25 |  |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
+| X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 5 |  |  |
+| X03 | (`adj4`) | Additions to Adjectives 4 | B1 | 10 |  |  |
+| X04 | (`adv4`) | Additions to Adverbs 4 | A2 | 5 |  |  |
+| X05 | (`time`) | Additions to Time & calendar | A2 | 6 |  |  |
+| X06 | (`feel`) | Additions to Feelings & character | B1 | 3 |  |  |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
 
@@ -56,9 +74,9 @@ landscape, view, hill, valley, coast, shore, desert, jungle, waterfall, cliff, v
 
 ## P02: Free time & hobbies (A2)
 
-Pack id `hobby`, icon for now `gente`. What people do when they aren't working: hobbies, clubs and going out. Everyday conversation ("What do you do at the weekend?"). The basic verbs (to read, to sing, to dance, to cook) are already in Verbs, so this pack has the hobbies and their places and things.
+Pack id `hobby`, icon for now `gente`. What people do when they aren't working: hobbies, clubs and going out. Everyday conversation ("What do you do at the weekend?"). The basic verbs (to read, to sing, to dance, to cook) are already in Verbs; this pack has the hobbies and their places and things. Its verbs are P28, Verbs (Free time).
 
-hobby, free time, concert, match, club, to bake, to knit, to fish, to garden, to cycle, to skate, to play an instrument, piano, drum kit, choir, band, gym, yoga, photography, collection, museum, theatre, festival, picnic, to meet up, to practise, fan, party, to hang out, to train, score, to sew, crossword, karaoke, to collect.
+hobby, free time, concert, match, club, piano, drum kit, choir, band, gym, yoga, photography, collection, museum, theatre, festival, picnic, fan, party, score, crossword, karaoke.
 
 ## P03: Shopping & money (A2)
 
@@ -66,29 +84,29 @@ Pack id `money`, icon for now `ciudad`. Paying and shopping in general, the step
 
 price, discount, sale, receipt, change, cash, card, coin, note, wallet, purse, to cost, to try on, fitting room, size, queue, till, cashier, customer, shop assistant, shopping bag, to return, refund, offer, bargain, shopping centre, market stall, opening hours, to spend, to save money, budget, online shop, delivery, to order, in stock, sold out, to exchange, price tag.
 
-## P04: Daily routine (A2)
+## P04: Verbs (Daily routine) (A2)
 
-Pack id `routine`, icon for now `time`. A day from the alarm to falling asleep: getting ready, commuting, chores, and how often. Mostly verb phrases; the basic ones (to wake up, to get dressed) are in Verbs 2, so this pack has the rest of the day.
+Pack id `vroutine`, icon for now `verb`. A day from the alarm to falling asleep: getting ready, commuting, chores. The basic ones (to wake up, to get dressed, to brush your teeth) are in Verbs 2. Was "Daily routine" with nouns mixed in (20 Dec 2026): its nouns are X05 (time), its time phrases X04 (adv4); lunch is in the café pack and on time in Adverbs 3.
 
-alarm, to shower, to shave, to put on make-up, lunch, to make the bed, to commute, rush hour, to take the bus, to start work, to finish work, to pick up, to drop off, to do the dishes, to do the laundry, to iron, to vacuum, to take out the rubbish, to water the plants, to walk the dog, to set the table, to tidy up, to fall asleep, nap, routine, chore, in the morning, in the evening, at night, once a week, twice a day, on time, to be late, to get ready, to have a lie-in, weekday.
+to shower, to shave, to put on make-up, to make the bed, to commute, to take the bus, to start work, to finish work, to pick up, to drop off, to do the dishes, to do the laundry, to iron, to vacuum, to take out the rubbish, to water the plants, to walk the dog, to set the table, to tidy up, to fall asleep, to be late, to get ready, to have a lie-in, to oversleep, to set an alarm.
 
 ## P05: Climate & environment (B1)
 
-Pack id `enviro`, icon for now `nature`. The weather grown up: climate, extreme weather, energy and what people do about it. Neutral, everyday words (recycling, saving energy), not politics.
+Pack id `enviro`, icon for now `nature`. The weather grown up: climate, extreme weather, energy and what people do about it. Neutral, everyday words (recycling, saving energy), not politics. Its verbs are X02 (Verbs (Society)), its adjectives X03 (adj4); to recycle is already in Verbs (Society), temperature in Body and degree in Nature.
 
-climate, climate change, temperature, degree, heatwave, drought, flood, wildfire, pollution, smog, waste, rubbish, plastic, to recycle, recycling bin, renewable, solar power, wind power, energy, electricity, carbon, to reduce, to protect, to save energy, environment, nature reserve, species, to become extinct, humid, storm warning, sea level, to melt, greenhouse, organic, sustainable, compost, air, soil.
+climate, climate change, heatwave, drought, flood, wildfire, pollution, smog, waste, rubbish, plastic, recycling bin, solar power, wind power, energy, electricity, carbon, environment, nature reserve, species, storm warning, sea level, greenhouse, compost, air, soil, global warming, emissions, fossil fuels, landfill, power station, deforestation, wind turbine, solar panel, electric car, ozone layer, heat pump.
 
 ## P06: Technology & internet (B1)
 
-Pack id `tech`, icon for now `work`. Phones, computers and the internet as people use them every day: logging in, downloading, messages, settings.
+Pack id `tech`, icon for now `work`. Phones, computers and the internet as people use them every day: accounts, messages, settings. Its verbs are P26, Verbs (Media & tech), its adjectives (online, offline) X03; tablet is left out (Body has "a tablet", the pill).
 
-internet, website, password, username, email address, to download, to upload, to log in, to log out, app, update, screen, charger, to charge, to click, to type, to save, to delete, link, file, wifi, network, privacy, account, text message, video call, to search, search engine, social media, post, to like a post, online, offline, to install, to restart, headphones, tablet, smartphone, to scroll, notification.
+internet, website, password, username, email address, app, update, screen, charger, link, file, wifi, network, privacy, account, text message, video call, search engine, social media, post, headphones, smartphone, notification, laptop, browser, router, cable, screenshot, hashtag, follower, profile, virus, attachment, selfie, USB stick, setting, webcam, emoji, group chat, QR code.
 
 ## P07: Relationships (B1)
 
-Pack id `relat`, icon for now `feel`. Love, friendship and getting on with people: dating, arguing, making up, keeping in touch. Feelings & character has the adjectives; this has the events and verbs.
+Pack id `relat`, icon for now `feel`. Love, friendship and getting on with people: dating, weddings, keeping in touch. Its verbs are P25, Verbs (Relationships); its adjectives (loyal, close, single) X06 (feel). Already elsewhere: relationship and friendship (abstract), husband and wife (gente).
 
-relationship, partner, boyfriend, girlfriend, husband, wife, couple, to fall in love, to date, wedding, to divorce, to break up, to get along, to make up, to apologise, to forgive, to miss someone, to kiss, to care about, jealousy, loyal, to lie, secret, promise, to keep in touch, stranger, to introduce, best friend, ex, engagement, anniversary, to fall out, to cheat, to flirt, close, quarrel, single, to get engaged.
+partner, boyfriend, girlfriend, couple, wedding, jealousy, secret, promise, stranger, best friend, ex, engagement, anniversary, quarrel, crush, bride, groom, honeymoon, proposal, fiancé, first date, love letter, heartbreak, mother-in-law, blind date.
 
 ## P08: Health & care (B1)
 
@@ -110,9 +128,9 @@ argument, example, evidence, to claim, to doubt, to agree, to disagree, to assum
 
 ## P11: Work & career (B2)
 
-Pack id `career`, icon for now `work`. The working life around the job: applying, interviews, contracts, leave, promotion. Workplace (A2) has the office and its things.
+Pack id `career`, icon for now `work`. The working life around the job: applying, interviews, contracts, leave, promotion. Workplace (A2) has the office and its things, and already has application, CV, salary, pension, employer, department, overtime, parental leave and interview; abstract has goal. Its verbs are P27, Verbs (Work), its adjectives (part-time, full-time, unemployed) X03.
 
-career, job interview, application, CV, salary, to apply, to hire, to fire, to resign, to retire, pension, employee, employer, department, manager, skill, qualification, training, to negotiate, to manage, to lead, to delegate, overtime, part-time, full-time, remote work, to succeed, to fail, goal, achievement, to be promoted, unemployed, job advert, reference, trial period, notice period, parental leave, workload, to network, bonus.
+career, employee, manager, skill, qualification, training, remote work, achievement, job advert, reference, trial period, notice period, workload, bonus, internship, recruiter, pay rise, sick day, performance review, job title, strike, freelancer, business trip, team leader, vacancy, shift, wage, career break, mentor, workplace.
 
 ## P12: Money & housing (B2)
 
@@ -122,9 +140,9 @@ rent, landlord, tenant, deposit, lease, mortgage, loan, bank account, savings, t
 
 ## P13: Culture & media (B2)
 
-Pack id `culture`, icon for now `idea`. Art, books, film, music and news: the words for going to an exhibition or talking about a series.
+Pack id `culture`, icon for now `idea`. Art, books, film, music and news: the words for going to an exhibition or talking about a series. Its verbs (to broadcast, to publish, to record) are in P26, Verbs (Media & tech), popular in X03; culture is already in abstract.
 
-culture, art, artist, exhibition, gallery, painting, sculpture, performance, play, actor, audience, stage, novel, author, poem, poet, review, critic, headline, article, journalist, magazine, radio, to broadcast, channel, series, episode, documentary, film director, to publish, to record, composer, orchestra, premiere, applause, popular, bestseller, podcast, subtitles.
+art, artist, exhibition, gallery, painting, sculpture, performance, play, actor, audience, stage, novel, author, poem, poet, review, critic, headline, article, journalist, magazine, radio, channel, series, episode, documentary, film director, composer, orchestra, premiere, applause, bestseller, podcast, subtitles, plot, genre, sequel, trailer, character.
 
 ## P14: Prepositions (A2)
 
@@ -173,3 +191,74 @@ Not a new pack: append these at the end of the existing `nature` pack in every l
 its words), each with `x` and `q`. Everyday weather talk that's missing.
 
 it is cold, it is windy, degrees, forecast, frost, hail, drizzle, sunshine, heat, humid.
+
+## P18–P24: the topic verb packs, Adjectives 4 and Adverbs 4 (20 Dec 2026)
+
+Made by Claude in the chat (her OK, 20 Dec 2026), not with the New pack recipe: the verbs, adjectives and adverbs that
+were in the topic packs moved into these (a `moves` list in each language file carries saved progress over), each
+topped up to its size, and every word moved out of a topic pack was replaced by a noun. Icons: `vhealth`, `vmoney`,
+`vtalk`, `vsoc`, `vtravel`, `adj4`, `adv4`. Adjectives 4 comes after Adjectives 3, Adverbs 4 after Adverbs 3 (PREQ);
+the verb packs are picked like any other pack. Each language's packs hold that language's own strays, so the words
+differ a little per language. The English starting lists:
+
+- **P18 Verbs (Health)** `vhealth`: to recover, to heal, to examine, to breathe, to feel better, to faint, to sneeze, to feel dizzy, to hurt, to ache, to bleed, to be sick, to swallow, to itch, to scratch, to sweat, to shiver, to treat, to cure, to prescribe, to catch a cold, to injure, to limp, to choke, to swell.
+- **P19 Verbs (Money)** `vmoney`: to cost, to try on, to return, to save money, to order, to exchange, to owe, to afford, to invest, to share a flat, to sign, to pay back, to withdraw, to earn, to waste, to rip off, to move house, to deliver, to split the bill, to shop around, to browse, to tip, to haggle, to check out, to cancel.
+- **P20 Verbs (Discussion)** `vtalk`: to doubt, to disagree, to assume, to point out, to wonder, to be right, to be wrong, to object, to conclude, to exaggerate, to emphasise, to be against, to be in favour of, to contradict, to question, to mention, to criticise, to interrupt, to change your mind, to argue, to discuss, to insist, to complain, to suppose, to imply.
+- **P21 Verbs (Society)** `vsoc`: to donate, to vote, to protest, to organise, to integrate, to register, to fill in, to recycle, to elect, to influence, to obey, to break the law, to belong, to campaign, to govern, to emigrate, to settle, to raise money, to take part, to join, to help out, to include, to welcome, to sign up, to share.
+- **P22 Verbs (Travel & outdoors)** `vtravel`: to hike, to climb, to camp, to change trains, to land, to take off, to board, to check in, to pack, to unpack, to catch (a train), to get on, to get off, to ride, to cycle, to sail, to explore, to go sightseeing, to get lost, to cross, to set off, to leave, to reach, to turn back, to wander.
+- **P23 Adjectives 4** `adj4`: unhealthy, swollen, sore, furnished, broke, false, public, private, local, equal, fair, anxious, confident, convenient, efficient, essential, flexible, guilty, harmful, impressive, independent, pleasant, practical, reliable, responsible, rude, strict, suitable, temporary, permanent.
+- **P24 Adverbs 4** `adv4`: certainly, obviously, apparently, frequently, occasionally, constantly, rather, fairly, indeed, at last, in fact, no longer, straight away, nearby, overseas, on average, now and then, every other day, in general, in particular, by now, at the latest, for good, in a hurry, on the way.
+
+## P25: Verbs (Relationships) (B1)
+
+Pack id `vrelat`, icon for now `verb`. The verbs from P07. Already elsewhere: to forgive (Verbs 3), to lie and to miss (Verbs 2).
+
+to fall in love, to date, to divorce, to break up, to get along, to make up, to apologise, to kiss, to care about, to keep in touch, to introduce, to fall out, to cheat, to flirt, to get engaged, to get married, to propose, to fancy, to meet up, to comfort, to tease, to get to know, to move in together, to admire, to rely on.
+
+## P26: Verbs (Media & tech) (B1)
+
+Pack id `vtech`, icon for now `verb`. The verbs from P06 and P13.
+
+to download, to upload, to log in, to log out, to charge, to click, to type, to save, to delete, to search, to like a post, to install, to restart, to scroll, to broadcast, to publish, to record, to print, to copy, to paste, to reply, to swipe, to back up, to connect, to forward.
+
+## P27: Verbs (Work) (B2)
+
+Pack id `vwork`, icon for now `verb`. The verbs from P11. Already in Verbs 3: to succeed, to fail.
+
+to apply, to hire, to fire, to resign, to retire, to negotiate, to manage, to lead, to delegate, to be promoted, to network, to employ, to quit, to take time off, to supervise, to cooperate, to present, to attend, to plan, to multitask, to prioritise, to be in charge, to work from home, to meet a deadline, to get a job.
+
+## P28: Verbs (Free time) (A2)
+
+Pack id `vfree`, icon for now `verb`. The verbs from P02; top it up to about 25 when it is made (to cycle is in Verbs (Travel & outdoors), to meet up in P25).
+
+to bake, to knit, to fish, to garden, to skate, to play an instrument, to practise, to hang out, to train, to sew, to collect.
+
+## X02: Additions to Verbs (Society) (B1)
+
+Append to `vsoc` in every language: the verbs from P05.
+
+to reduce, to protect, to save energy, to become extinct, to melt.
+
+## X03: Additions to Adjectives 4 (B1)
+
+Append to `adj4` in every language: the adjectives from P05, P06, P11 and P13.
+
+renewable, humid, organic, sustainable, online, offline, part-time, full-time, unemployed, popular.
+
+## X04: Additions to Adverbs 4 (A2)
+
+Append to `adv4` in every language: the time phrases from P04.
+
+in the morning, in the evening, at night, once a week, twice a day.
+
+## X05: Additions to Time & calendar (A2)
+
+Append to `time` in every language: the nouns from P04.
+
+alarm, rush hour, nap, routine, chore, weekday.
+
+## X06: Additions to Feelings & character (B1)
+
+Append to `feel` in every language: the adjectives from P07.
+
+loyal, close, single.

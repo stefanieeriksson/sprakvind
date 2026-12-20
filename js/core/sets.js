@@ -382,6 +382,14 @@ const RIC = {
   travel:
     '<path d="M21 4.2c-.7-.7-2.2-.2-3.2.8L14.2 8.6 5.6 6.4 4 8l7 3.8-3.3 3.3-2.6-.4L4 15.8l3.3 1.5L8.8 20.6l1.1-1.1-.4-2.6 3.3-3.3L16.6 20.6l1.6-1.6-2.2-8.6 3.6-3.6c1-1 1.5-2.5.8-3.2z"/>',
   time: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2"/>',
+  vhealth: '<path d="M3.5 12.5h4l2.5-7.5 4.5 14 2.5-6.5h3.5"/>',
+  vmoney:
+    '<rect x="3.5" y="7.5" width="12" height="9" rx="1.5"/><circle cx="9.5" cy="12" r="2.2"/><path d="M17.5 12h3"/><path d="m18.8 10 2 2-2 2"/>',
+  vtalk: '<path d="M4 10v4h3.5l7 4.5v-13L7.5 10Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/>',
+  vsoc: '<path d="M9 11.5H4V20h16v-8.5h-5"/><path d="M9.5 14V4h5v10"/>',
+  vtravel: '<path d="M12 3.5v17"/><path d="M12 6h6.5l2 2-2 2H12"/><path d="M12 12.5H5.5l-2 2 2 2H12"/>',
+  adj4: '<path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2-8.8 8.8z"/><circle cx="8" cy="8" r="1.4"/>',
+  adv4: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4.2-5.5"/><path d="M4 20.5h16"/>',
   x: '<rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'
 };
 const rico = r =>
