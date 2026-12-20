@@ -119,6 +119,14 @@ Do the "Extended field" task in docs/gemini-tasks.md. Language: de.
 Do the "Extended field" task in docs/gemini-tasks.md. Language: fr.
 ```
 
+Subtext and What fits? for one pack (docs/sense.md; Swedish first, one pack at a time):
+
+```
+Pack: feel
+
+Do the "Subtext and What fits?" task in docs/gemini-tasks.md. Language: sv. Use the Pack above.
+```
+
 Short voiced lines (3–6 words) for a pack:
 
 ```
@@ -676,6 +684,54 @@ that only one answer fits; replace anything doubtful.
 
 **PR:** branch `lang/<code>-more-<pack>-<yyyymmdd>`. In the description: how many words got `extended`, and per key how
 many have it.
+
+## Recipe: Subtext and What fits?
+
+**Why:** two Casino question types for players who are Following, middle to late: Subtext (a line, a question, six
+answers; meant but not said) and What fits? (a sentence with one or two gaps, six options; only one fits the
+meaning). Format, rules and examples: `docs/sense.md` (her design, 20 Dec 2026).
+
+**Input:** a language (not ja), one pack, and optionally:
+- `Count: <n>` per type. Default: 35, or the pack's word count when that is more.
+- `Types: subtext, fits` (default both).
+- `Fixed: <share>` of the Subtext questions that are fixed (default `.5`; the rest are dynamic, with plugs).
+- `Gaps: <one>/<two>`: the share of What fits? questions with one and with two gaps (default `.5/.5`).
+- `Variety: <n>`: the fewest words a plug must have for each gender it is used with (default 4).
+
+**Read first:** `docs/sense.md` (all of it), `docs/voices.md`, the pack (`languages/<code>/packs/<pack>.json`), the
+packs your plugs will draw from, `languages/<code>/slots.json`, and the language's voiced files
+(`languages/<code>/voiced/`) so the jokes don't repeat theirs.
+
+**Write** `languages/<code>/sense/<pack>.json` and `languages/<code>/sense/<pack>.notes.json` (append to them if
+they exist; never change or renumber what's there):
+- **Written fresh in the language**, never translated from another language's file. The question, answers,
+  translation and why in the course's base language (English; Swedish for `en`), natural.
+- **Built around the pack's words**: use as many different words as you can; no word gets a third question before
+  every word has one.
+- **In the voices**, by weight: the 20-slot rotation in docs/voices.md, in order, carrying on through both types.
+  Two questions in a row never have the same voice.
+- **Subtext:** Fixed share fixed (meant-not-said lines whose point needs that exact word), the rest dynamic (choice
+  questions: what's wanted, what's refused, with plugs, the answers built from the same plugs). **Every dynamic
+  question is its own template**: never reuse a line. Mix the kinds of no: clear no, hidden no (a fact rules it
+  out), meant but not said (irony, politeness). Answers short (up to 8 words), six, exactly one right, each wrong one
+  labelled with what it catches (`refused`, `added`, `literal`, `part`, `lost`).
+- **Plugs never cause a gender trip-up:** a `say` line for every gender the question takes, and every plug has at
+  least Variety fitting words for each of them. Read the line with three different words from each plug: if any
+  sounds wrong, narrow the plug with `words` / `not` / `tag`.
+- **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
+  option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
+  then", a tone). Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
+  per wrong option (`fails`).
+- Japanese: not this recipe.
+
+**Check before the PR:** `node tools/sense-check.js languages/<code>/sense/<pack>.json` (no errors). Then a
+separate review pass: read every question as a player would; for every What fits? check that truly only the first
+option fits; for every Subtext check there is only one defensible answer; replace anything doubtful, flat, or wrong
+in the language. Change nothing outside `languages/<code>/sense/`.
+
+**PR:** branch `lang/<code>-sense-<pack>-<yyyymmdd>`, one pack per PR. In the description: the counts per type
+(fixed / dynamic, one gap / two gaps), the words used and how many questions each got, and anything you were unsure
+of.
 
 ## Recipe: Voiced short lines
 

@@ -182,6 +182,7 @@ docs/delivery.md        Delivery: the design so far, what the draft has, and the
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
 docs/content-map.md      Where every game's sentences, orders and questions come from, live / Test / preview, per language.
+docs/sense.md            Subtext and What fits? (Casino question types, Following): the format, plugs, the notes file.
 docs/slots.md            Slots: example sentences with a swappable phrase (shared lists per language, xs in a word), her design.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
@@ -200,6 +201,7 @@ tools/
                         languages/meta.json up to date. `node tools/check.js`
   voiced-ids.js         Gives every voiced sentence and order a stable id (docs/voices.md, "Codes").
   voiced-check.js       Checks the voiced files (format, ids, voices, shop items…; not the language). Exit 1 on errors.
+  sense-check.js        Checks the Subtext / What fits? files (docs/sense.md: answers, gaps, plugs per gender, notes). Exit 1 on errors.
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
