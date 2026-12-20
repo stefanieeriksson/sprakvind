@@ -70,6 +70,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 Game names (Dec 2026): players see **Arcade** (was Run), **Casino** and **Witness** (no "The"), and **Market** as the
 English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names changed: the ids (`run`, `bet`,
 `wit`), file names, state keys and analytics names stay, so older notes saying "Run" mean the Arcade.
+**The Arcade has no timer** (her words, 20 Dec 2026; it keeps being assumed): it plays almost like the Casino, with lives
+and points instead of betting. The little runner and the side-scrolling are styling only.
 
 ## Rules
 

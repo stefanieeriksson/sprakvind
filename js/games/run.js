@@ -1,4 +1,6 @@
 // games/run.js: Run: an 8-bit side-scroller with lives, combos and power-ups; one best and high-score table for every length; Survival plays until the lives run out.
+// No timer (her words, 20 Dec 2026): it plays almost like the Casino, with lives and points instead of betting; the runner,
+// the scrolling and the ghost are styling only.
 // Dec 2026: a random power-up every 5 right in a row (shield, double points for 5 questions, extra life), a new
 // world every 10 questions (RWORLDS: its own sky, skyline and ground; the best run remembers the furthest world),
 // and an optional ghost runner (Advanced options, off by default) that runs at the pace of your best run.
