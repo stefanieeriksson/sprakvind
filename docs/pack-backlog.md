@@ -18,11 +18,10 @@ too rare, or are already in another pack of the language (the lists were checked
 the Casino, the Arcade, the Garden and Trains. They don't appear in the Market, the Pet, the Witness or Delivery.
 
 The level is the pack's `lv`. Each pack reuses an existing icon (`ic`) until Claude draws its own (app work).
-**Topic packs hold nouns: no verbs, no adjectives** (her rule, 20 Dec 2026). A theme's verbs go in a verb pack: a numbered
-Verbs pack, or a topic verb pack named **Verbs (<topic>)**, for example Verbs (Health), which holds only verbs; adjectives
-go in an Adjectives pack. In a topic pack the pack's `t` is `n`; a fixed phrase that belongs to the theme may stay with
-its own `"t": "h"` (it's raining, sold out). Some packs made before this rule still have verbs and adjectives; they are
-being sorted out.
+**Topic packs hold nouns, not verbs** (her rule, 20 Dec 2026). A theme's verbs go in a verb pack: a numbered Verbs pack
+or a topic verb pack (for example "Health & care: verbs"), which holds only verbs. In a topic pack the pack's `t` is `n`;
+the odd adjective or fixed phrase that stays gets its own `"t": "a"` / `"h"`. The packs made before this rule still have
+verbs: see "Verbs out of the topic packs" below.
 
 "Merged" is the date (yyyy-mm-dd) the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
 when merging the last language's PR. "Known gaps" is only for work we know was left unfinished: what's done or
@@ -33,10 +32,10 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
 | P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
-| P04 | `routine` | Verbs (Daily routine) | A2 | 25 |  |  |
+| P04 | `routine` | Daily routine | A2 | 36 |  |  |
 | P05 | `enviro` | Climate & environment | B1 | 38 |  |  |
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
-| P07 | `relat` | Relationships | B1 | 30 |  |  |
+| P07 | `relat` | Relationships | B1 | 38 |  |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
@@ -47,7 +46,6 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P15 | `adj3` | Adjectives 3 | B1 | 47 | 2026-12-18 |  |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 |  |
 | P17 | `games` | Sports & games | A2 | 24 | 2026-12-18 | No own pack icon yet (uses `sport`). |
-| P18 | `vrelat` | Verbs (Relationships) | B1 | 25 |  |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
@@ -70,15 +68,13 @@ Pack id `money`, icon for now `ciudad`. Paying and shopping in general, the step
 
 price, discount, sale, receipt, change, cash, card, coin, note, wallet, purse, to cost, to try on, fitting room, size, queue, till, cashier, customer, shop assistant, shopping bag, to return, refund, offer, bargain, shopping centre, market stall, opening hours, to spend, to save money, budget, online shop, delivery, to order, in stock, sold out, to exchange, price tag.
 
-## P04: Verbs (Daily routine) (A2)
+## P04: Daily routine (A2)
 
-Pack id `routine`, icon for now `time`. A topic verb pack (resorted 20 Dec 2026: topic packs hold nouns, so this one holds
-only verbs): a day from the alarm to falling asleep, getting ready, commuting and chores. The basic ones (to wake up, to
-get dressed) are in Verbs 2, so this pack has the rest of the day. About 25: the list below plus a few more that fit.
+Pack id `routine`, icon for now `time`. A day from the alarm to falling asleep: getting ready, commuting, chores, and how often. Mostly verb phrases; the basic ones (to wake up, to get dressed) are in Verbs 2, so this pack has the rest of the day.
+**Needs a decision (20 Dec 2026):** under the nouns-only rule this is a topic verb pack ("Daily routine: verbs"), or it
+splits into a noun pack and a verb pack.
 
-to shower, to shave, to put on make-up, to make the bed, to commute, to take the bus, to start work, to finish work, to
-pick up, to drop off, to do the dishes, to do the laundry, to iron, to vacuum, to take out the rubbish, to water the
-plants, to walk the dog, to set the table, to tidy up, to fall asleep, to be late, to get ready, to have a lie-in.
+alarm, to shower, to shave, to put on make-up, lunch, to make the bed, to commute, rush hour, to take the bus, to start work, to finish work, to pick up, to drop off, to do the dishes, to do the laundry, to iron, to vacuum, to take out the rubbish, to water the plants, to walk the dog, to set the table, to tidy up, to fall asleep, nap, routine, chore, in the morning, in the evening, at night, once a week, twice a day, on time, to be late, to get ready, to have a lie-in, weekday.
 
 ## P05: Climate & environment (B1)
 
@@ -94,12 +90,11 @@ internet, website, password, username, email address, to download, to upload, to
 
 ## P07: Relationships (B1)
 
-Pack id `relat`, icon for now `feel`. Love, friendship and getting on with people: the people, the events and the things
-around them. Nouns only (resorted 20 Dec 2026): the verbs are in P18, Verbs (Relationships); Feelings & character has the
-adjectives. Husband and wife are already in `gente`. About 30: the list below plus a few more that fit.
+Pack id `relat`, icon for now `feel`. Love, friendship and getting on with people: dating, arguing, making up, keeping in touch. Feelings & character has the adjectives; this has the events and verbs.
+**Needs a decision (20 Dec 2026):** under the nouns-only rule the verbs (to date, to break up, to forgive…) go in a verb
+pack ("Relationships: verbs"), and this pack keeps the nouns.
 
-relationship, partner, boyfriend, girlfriend, couple, wedding, divorce, break-up, jealousy, secret, promise, stranger,
-best friend, ex, engagement, anniversary, quarrel, date (an evening out), apology, kiss, trust.
+relationship, partner, boyfriend, girlfriend, husband, wife, couple, to fall in love, to date, wedding, to divorce, to break up, to get along, to make up, to apologise, to forgive, to miss someone, to kiss, to care about, jealousy, loyal, to lie, secret, promise, to keep in touch, stranger, to introduce, best friend, ex, engagement, anniversary, to fall out, to cheat, to flirt, close, quarrel, single, to get engaged.
 
 ## P08: Health & care (B1)
 
@@ -184,11 +179,3 @@ Not a new pack: append these at the end of the existing `nature` pack in every l
 its words), each with `x` and `q`. Everyday weather talk that's missing.
 
 it is cold, it is windy, degrees, forecast, frost, hail, drizzle, sunshine, heat, humid.
-
-## P18: Verbs (Relationships) (B1)
-
-Pack id `vrelat`, icon for now `feel`. The verbs that go with P07 (split from it 20 Dec 2026): falling in love, dating,
-arguing, making up, keeping in touch. About 25: the list below plus a few more that fit.
-
-to fall in love, to date, to divorce, to break up, to get along, to make up, to apologise, to forgive, to miss someone,
-to kiss, to care about, to lie, to keep in touch, to introduce, to fall out, to cheat, to flirt, to get engaged.
