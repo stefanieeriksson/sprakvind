@@ -737,7 +737,11 @@ they exist; never change or renumber what's there):
 - **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
   option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
   then", a tone). **One-gap questions:** every wrong option must make a sensible sentence if you read only the gap's
-  own clause, so the answer can't be found from the words right next to the gap ("Säg tack. Var ___." fails this). Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
+  own clause, so the answer can't be found from the words right next to the gap ("Säg tack. Var ___." fails this).
+- **Wrong options are real competitors** (after the Swedish packs, 20 Dec 2026): every wrong option, and every wrong
+  word in a two-gap option, must be plausible on its own, the kind of thing a player could pick; no nonsense fillers
+  ("baklänges", "blå", "soffa" in a sentence about cleaning). No filler word or phrase in more than two questions of a
+  pack. Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
   per wrong option (`fails`).
 - Japanese: not this recipe.
 
