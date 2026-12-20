@@ -79,7 +79,7 @@ Use one of these names; anything else shows a plain card icon:
 `cosas` bag · `idea` light bulb · `work` briefcase · `link` chain · `feel` heart · `body` health ·
 `care` plaster · `housing` key · `outdoors` mountains · `society` town hall · `opinion` speech bubbles ·
 `nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card ·
-`vhealth` pulse · `vmoney` banknote · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
+`vhealth` pulse · `vmoney` banknote · `bank` bank card · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
 `adv4` gauge.
 
 Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
