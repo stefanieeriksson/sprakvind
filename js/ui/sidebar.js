@@ -135,31 +135,57 @@ const miniKey = ip =>
   (ip === 'off' ? 'off' : ip ? [...ip].sort().join(',') : 'all') +
   '|' +
   (pickActive() ? 'pick:' + pickCfg.cfg.t + (pickMany(mode) ? '+m' : '') : '');
-// the DNA packs opened or closed by hand (this visit); without that, a pack is open when some of its groups are picked
-const miniOpen = {};
+// a DNA pack opens to its groups by the button on its left: closed at first, then as it was left (S.mDna; her
+// choice, 20 Dec 2026)
 function miniExp(id) {
   const b = () => document.querySelector(`#mini [data-exp="${id}"]`);
-  if (id === 'dna') {
+  if (id === 'dna')
     S.dnaShut = S.dnaShut ? 0 : 1; // the whole DNA part: open at first, then as it was left
-    save();
-  } else miniOpen[id] = b().getAttribute('aria-expanded') !== 'true';
+  else S.mDna = Object.assign({}, S.mDna, { [id]: S.mDna && S.mDna[id] ? 0 : 1 });
+  save();
   paintMini();
   b().focus();
+}
+// a folder of the view: closed at first, except the one with the pack picked last; then as it was left (S.mFold)
+function miniFold(k) {
+  const b = () => document.querySelector(`#mini [data-fold="${k}"]`),
+    was = b().getAttribute('aria-expanded') === 'true';
+  S.mFold = Object.assign({}, S.mFold, { [k]: was ? 0 : 1 });
+  save();
+  paintMini();
+  b().focus();
+}
+// View by: life area, kind of word, level (core/sets.js); the Garden follows
+function miniView(v) {
+  S.mView = v;
+  save();
+  paintMini();
+  if (mode === 'col' && !inProg) colStart();
+  const b = document.querySelector(`#mini [data-view="${v}"]`);
+  if (b) b.focus();
 }
 function syncMini() {
   if (miniKey(inPlay()) !== miniSig) paintMini();
 }
-// the DNA packs first, under their own heading, in the order of the language file: [pack] or [null, heading]
-function dnaFirst(fs) {
+// the DNA packs first, under their own heading, in the order of the language file; then the word packs in the folders
+// of the view. Items: ['dna'], ['pack', f], ['view'], ['fold', folder, key, open]. With a filter on (a status chip or
+// In play) every folder is open, so nothing that matches is hidden.
+function miniItems(fs, pids) {
   const d = FAM.filter(f => f.dna && fs.some(x => x.id === f.id)),
     rest = fs.filter(f => !f.dna),
-    row = f => [f];
-  if (!d.length) return rest.map(row);
-  return [[null, 'DNA']].concat(
-    S.dnaShut ? [] : d.map(row),
-    rest.length ? [[null, 'Word packs']] : [],
-    rest.map(row)
-  );
+    out = [];
+  if (d.length) out.push(['dna'], ...(S.dnaShut ? [] : d.map(f => ['pack', f])));
+  if (!rest.length) return out;
+  const v = packView(),
+    all = miniSt.size > 0 || !!window.__mini;
+  out.push(['view']);
+  for (const g of packFolders(rest, v)) {
+    const k = v + ':' + g.key,
+      open =
+        all || (S.mFold && k in S.mFold ? !!S.mFold[k] : g.fs.some(f => pids.some(x => tPack(x) === f.id)));
+    out.push(['fold', g, k, open], ...(open ? g.fs.map(f => ['pack', f]) : []));
+  }
+  return out;
 }
 // what this activity uses but isn't open yet: grey, with the progress its words already have; a click says what opens it
 const MLOCK =
@@ -256,11 +282,16 @@ function paintMini() {
   el.innerHTML =
     (typeof unlockRowHTML === 'function' ? unlockRowHTML(true) : '') +
     (shown.length ? '' : '<li class="mnone">No packs match. Pick another status or show all.</li>') +
-    dnaFirst(shown)
-      .map(([f, hd]) => {
-        if (hd === 'DNA')
+    miniItems(shown, pids)
+      .map(([kind, f, k, open]) => {
+        if (kind === 'dna')
           return `<li><button type="button" class="mexp mdna" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA</button></li>`;
-        if (hd) return `<li class="mhd">${hd}</li>`;
+        if (kind === 'view')
+          return `<li class="mvwrow"><span class="mhd">Word packs</span><span class="mvw" role="group" aria-label="Show the word packs by">${PACK_VIEWS.map(([v, n]) => `<button type="button" data-view="${v}" aria-pressed="${v === packView()}">${n}</button>`).join('')}</span></li>`;
+        if (kind === 'fold')
+          return miniSt.size || window.__mini
+            ? `<li class="mhd mfh">${esc(f.name)} <small>${f.fs.length}</small></li>`
+            : `<li><button type="button" class="mexp mfold" data-fold="${k}" aria-expanded="${open}">${esc(f.name)} <small>${f.fs.length}</small></button></li>`;
         // the bar and the level are the whole pack's, groups that aren't open yet included (her rule, 17 Dec 2026)
         const cs = openIn([f.id]),
           all = C.filter(inT([f.id])),
@@ -273,10 +304,13 @@ function paintMini() {
           some = !sel && pids.some(x => tPack(x) === f.id),
           ps = f.parts.filter(x => packOpen(f.id + ':' + x.id) || (inUse && inUse.has(f.id + ':' + x.id))),
           own = ps.filter(x => packOpen(f.id + ':' + x.id)),
-          op = ps.length && (f.id in miniOpen ? miniOpen[f.id] : some);
+          op = ps.length && !!(S.mDna && S.mDna[f.id]),
+          tog = ps.length
+            ? `<button type="button" class="mtog" data-exp="${f.id}" aria-expanded="${!!op}" aria-label="${op ? 'Hide' : 'Show'} the groups of ${esc(f.en)}" title="${op ? 'Hide' : 'Show'} the groups"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>`
+            : '';
         return (
-          `<li><button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${cs.length < n ? `${cs.length} of ${n} words open` : `${n} words`}${f.parts.length ? ` · ${own.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${f.parts.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
-          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${ps.length ? `<button type="button" class="mexp" data-exp="${f.id}" aria-expanded="${!!op}">${op ? 'Hide the groups' : ps.length === 1 ? 'Show the group' : `Show the ${ps.length} groups`}</button>${op ? partRows(f, pids, ps) : ''}` : ''}</li>`
+          `<li${f.dna ? ' class="mhas"' : ''}>${tog}<button class="mrow${sel ? ' sel' : some ? ' some' : ''}" data-f="${f.id}" aria-pressed="${sel}" aria-label="${esc(f.en)}: ${STN[st]}, ${cnt.solid} of ${n} ${STAGE[K].solid.toLowerCase()}, ${du ? `${du} to review. ` : ''}${pk ? 'Pick it for this set' : 'Pick it for the Study Hall, the Casino and the Arcade'}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="mn"><b>${esc(f.en)}${lvB(f.lv)}</b><small>${cs.length < n ? `${cs.length} of ${n} words open` : `${n} words`}${f.parts.length ? ` · ${own.filter(x => status(f.id + ':' + x.id) === 'solid').length} of ${f.parts.length} groups solid` : ''}${du ? ` · ${du} to review` : ''}</small></span>` +
+          `<span class="mbar" aria-hidden="true">${['solid', 'getting', 'shaky', 'need'].map(l => (cnt[l] ? `<i class="${l}" style="width:${((100 * cnt[l]) / n).toFixed(1)}%"></i>` : '')).join('')}</span><span class="mst ${st}">${STN[st]}</span></button>${op ? partRows(f, pids, ps) : ''}</li>`
         );
       })
       .join('') +

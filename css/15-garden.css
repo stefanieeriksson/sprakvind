@@ -242,6 +242,16 @@
   flex-direction: column;
   gap: 10px;
 }
+/* the Library's folders over the beds (sorted as in the Library) */
+.bedh {
+  margin: 8px 2px 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.bedh:first-child {
+  margin-top: 0;
+}
 .bed {
   border-radius: 14px;
   background: light-dark(var(--p-gd-bed, #d8e4d2), rgba(255, 255, 255, 0.04));

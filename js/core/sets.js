@@ -393,6 +393,42 @@ const RIC = {
   adv4: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4.2-5.5"/><path d="M4 20.5h16"/>',
   x: '<rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'
 };
+// the Library's views of the word packs (ui/sidebar.js; the Garden and the pack picker follow it, her choice,
+// 20 Dec 2026): by life area (the pack's "area", PACK_AREAS in core/languages.js), kind of word (its t) or level (its lv).
+// The DNA packs are in none of them: they keep their own block. The view is remembered (S.mView).
+const PACK_VIEWS = [
+  ['area', 'Life area'],
+  ['kind', 'Kind of word'],
+  ['level', 'Level']
+];
+const PACK_KINDS = [
+  ['n', 'Nouns'],
+  ['v', 'Verbs'],
+  ['a', 'Adjectives'],
+  ['d', 'Adverbs'],
+  ['p', 'Pronouns'],
+  ['o', 'Other']
+];
+const PACK_LEVELS = [
+  ['A1', 'Starter'],
+  ['A2', 'Everyday'],
+  ['B1', 'Confident'],
+  ['B2', 'Advanced']
+];
+const packView = () => (PACK_VIEWS.some(v => v[0] === S.mView) ? S.mView : 'area');
+// the folder a pack is in, in a view (C1 and C2 go with Advanced; numbers and linking words are Other)
+function packFolderKey(f, v) {
+  if (v === 'kind') return 'nvadp'.includes(f.t) ? f.t : 'o';
+  if (v === 'level') return ['A1', 'A2', 'B1'].includes(f.lv) ? f.lv : 'B2';
+  return f.area;
+}
+// the packs fs in the view's folders, in the view's order, the packs in the order given; empty folders left out
+function packFolders(fs, v = packView()) {
+  const list = v === 'kind' ? PACK_KINDS : v === 'level' ? PACK_LEVELS : PACK_AREAS;
+  return list
+    .map(([key, name]) => ({ key, name, fs: fs.filter(f => packFolderKey(f, v) === key) }))
+    .filter(x => x.fs.length);
+}
 const rico = r =>
   `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIC[r] || RIC.x}</svg>`;
 const segH = (m, k, opts, lab) =>
