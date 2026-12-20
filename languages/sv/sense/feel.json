@@ -1,0 +1,2940 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "sv",
+  "pack": "feel",
+  "subtext": [
+    {
+      "id": "feel-st-1",
+      "i": 0,
+      "w": "stolt",
+      "v": "deadpan@3",
+      "say": "Min bror är kanske lite stolt. Han har sovit med medaljen i tre veckor.",
+      "en": "My brother is maybe a little proud. He has slept with the medal for three weeks.",
+      "ask": "How proud is her brother?",
+      "answers": [
+        {
+          "t": "Very proud",
+          "r": "right"
+        },
+        {
+          "t": "A little proud",
+          "r": "literal"
+        },
+        {
+          "t": "Not proud at all",
+          "r": "lost"
+        },
+        {
+          "t": "He lost the medal",
+          "r": "lost"
+        },
+        {
+          "t": "He is ashamed of it",
+          "r": "lost"
+        },
+        {
+          "t": "He is just tired",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Kanske lite\" is an understatement: three weeks in bed with the medal means very proud."
+    },
+    {
+      "id": "feel-st-2",
+      "i": 1,
+      "w": "svartsjuk",
+      "v": "wit@3",
+      "say": "Jag är inte svartsjuk. Jag undrar bara vem hon skriver till klockan tre på natten.",
+      "en": "I’m not jealous. I just wonder who she’s texting at three in the morning.",
+      "ask": "Is he jealous?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "She is texting him",
+          "r": "lost"
+        },
+        {
+          "t": "He just can’t sleep",
+          "r": "part"
+        },
+        {
+          "t": "He wants her number",
+          "r": "lost"
+        },
+        {
+          "t": "She is asleep",
+          "r": "lost"
+        }
+      ],
+      "why": "The \"jag undrar bara\" after the denial gives him away."
+    },
+    {
+      "id": "feel-st-3",
+      "i": 2,
+      "w": "avundsjuk",
+      "v": "literal@4",
+      "plugs": {
+        "A": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            28,
+            29
+          ]
+        }
+      },
+      "say": {
+        "c": "Snygg {A}. Jag är inte avundsjuk. Jag undrar bara om den finns i storlek 42."
+      },
+      "en": "Nice {A}. I’m not envious. I just wonder whether it comes in size 42.",
+      "ask": "What does he really want?",
+      "answers": [
+        {
+          "t": "A {A} like yours",
+          "r": "right"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "literal"
+        },
+        {
+          "t": "To borrow yours for a day",
+          "r": "lost"
+        },
+        {
+          "t": "To know where you shop",
+          "r": "part"
+        },
+        {
+          "t": "To give you a {A}",
+          "r": "lost"
+        },
+        {
+          "t": "A bigger size for you",
+          "r": "lost"
+        }
+      ],
+      "why": "Asking for his own size after \"jag är inte avundsjuk\" shows he wants one."
+    },
+    {
+      "id": "feel-st-4",
+      "i": 3,
+      "w": "nyfiken",
+      "v": "cynic@4",
+      "say": "Jag är inte nyfiken på grannarna. Jag råkar bara ha en kikare vid fönstret.",
+      "en": "I’m not curious about the neighbours. I just happen to have binoculars by the window.",
+      "ask": "Is he curious about the neighbours?",
+      "answers": [
+        {
+          "t": "Very curious",
+          "r": "right"
+        },
+        {
+          "t": "Not at all",
+          "r": "literal"
+        },
+        {
+          "t": "He watches birds",
+          "r": "lost"
+        },
+        {
+          "t": "His binoculars are broken",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to move",
+          "r": "lost"
+        },
+        {
+          "t": "A little",
+          "r": "part"
+        }
+      ],
+      "why": "Binoculars by the window say more than \"jag är inte nyfiken\"."
+    },
+    {
+      "id": "feel-st-5",
+      "i": 4,
+      "w": "ärlig",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31,
+            36,
+            37
+          ]
+        }
+      },
+      "say": {
+        "c": "En {A}? Ska jag vara ärlig … den är fin. Har du kanske något annat?"
+      },
+      "en": "The {A}? Shall I be honest… it’s nice. Have you maybe got something else?",
+      "ask": "Does he want the {A}?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} and something else",
+          "r": "added"
+        },
+        {
+          "t": "Only if it’s cheaper",
+          "r": "lost"
+        },
+        {
+          "t": "He’ll take it later",
+          "r": "literal"
+        },
+        {
+          "t": "He already has one",
+          "r": "lost"
+        }
+      ],
+      "why": "The pause before \"den är fin\" and \"något annat\" turn the praise into a polite no."
+    },
+    {
+      "id": "feel-st-6",
+      "i": 5,
+      "w": "envis",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "C": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag är inte envis. Jag vill bara ha {A+}. Inte {B+}, inte {C+}, utan {A+}."
+      },
+      "en": "I’m not stubborn. I just want the {A}. Not the {B}, not the {C}, but the {A}.",
+      "ask": "What does he want?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {C}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever there is",
+          "r": "lost"
+        },
+        {
+          "t": "He doesn’t know",
+          "r": "lost"
+        }
+      ],
+      "why": "He turns down the {B} and the {C} and comes back to the {A}."
+    },
+    {
+      "id": "feel-st-7",
+      "i": 6,
+      "w": "generad",
+      "v": "star@3",
+      "say": "Generad? Jag? Älskling, jag snubblade inte. Jag gjorde entré.",
+      "en": "Embarrassed? Me? Darling, I didn’t trip. I made an entrance.",
+      "ask": "What really happened?",
+      "answers": [
+        {
+          "t": "She tripped",
+          "r": "right"
+        },
+        {
+          "t": "She made a grand entrance",
+          "r": "literal"
+        },
+        {
+          "t": "She didn’t come in",
+          "r": "lost"
+        },
+        {
+          "t": "Someone else tripped",
+          "r": "lost"
+        },
+        {
+          "t": "She danced",
+          "r": "lost"
+        },
+        {
+          "t": "She arrived late",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody denies tripping unless they did: \"jag gjorde entré\" covers it up."
+    },
+    {
+      "id": "feel-st-8",
+      "i": 7,
+      "w": "flitig",
+      "v": "deadpan@3",
+      "say": "Min kollega är så flitig. Han har bytt skrivbordsunderlägg fyra gånger i dag.",
+      "en": "My colleague is so hard-working. He has changed his desk mat four times today.",
+      "ask": "Is the colleague hard-working?",
+      "answers": [
+        {
+          "t": "No, he’s avoiding work",
+          "r": "right"
+        },
+        {
+          "t": "Yes, very",
+          "r": "literal"
+        },
+        {
+          "t": "He sells desk mats",
+          "r": "lost"
+        },
+        {
+          "t": "He spilled coffee",
+          "r": "lost"
+        },
+        {
+          "t": "He is new",
+          "r": "lost"
+        },
+        {
+          "t": "Only today",
+          "r": "part"
+        }
+      ],
+      "why": "Changing a desk mat four times isn’t work: \"så flitig\" is irony."
+    },
+    {
+      "id": "feel-st-9",
+      "i": 8,
+      "w": "orolig",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      },
+      "say": {
+        "c": "Inte orolig. Men ta med {A+}. Och en jacka. Och ring."
+      },
+      "en": "Not worried. But take the {A}. And a jacket. And call.",
+      "ask": "Is he worried?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "Only about the jacket",
+          "r": "part"
+        },
+        {
+          "t": "He is hungry",
+          "r": "lost"
+        },
+        {
+          "t": "He wants a call from work",
+          "r": "lost"
+        },
+        {
+          "t": "He is cold",
+          "r": "lost"
+        }
+      ],
+      "why": "Food, a jacket and a call: everything after \"inte orolig\" says he is."
+    },
+    {
+      "id": "feel-st-10",
+      "i": 9,
+      "w": "besviken",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "from": "fruta",
+          "words": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ]
+        },
+        "B": {
+          "from": "fruta",
+          "words": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14
+          ]
+        }
+      },
+      "say": {
+        "c": "En {A}? Så snällt. Nej då, jag är inte besviken. Jag hade bara hoppats på en {B}."
+      },
+      "en": "The {A}? How kind. No, no, I’m not disappointed. I’d just hoped for the {B}.",
+      "ask": "How does he feel?",
+      "answers": [
+        {
+          "t": "Disappointed",
+          "r": "right"
+        },
+        {
+          "t": "Not disappointed at all",
+          "r": "literal"
+        },
+        {
+          "t": "Delighted with the {A}",
+          "r": "literal"
+        },
+        {
+          "t": "He wanted the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "He doesn’t like the {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Angry",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jag hade bara hoppats på\" shows the disappointment he politely denies."
+    },
+    {
+      "id": "feel-st-11",
+      "i": 10,
+      "w": "avslappnad",
+      "v": "bigtalk@3",
+      "say": "Jag är helt avslappnad på semestern. Jag kollar bara mejlen var tionde minut.",
+      "en": "I’m totally relaxed on holiday. I only check my email every ten minutes.",
+      "ask": "Is he relaxed?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "He is waiting for one email",
+          "r": "lost"
+        },
+        {
+          "t": "He is at the office",
+          "r": "lost"
+        },
+        {
+          "t": "Only on holiday",
+          "r": "part"
+        },
+        {
+          "t": "He is asleep",
+          "r": "lost"
+        }
+      ],
+      "why": "Email every ten minutes isn’t relaxed, whatever he says."
+    },
+    {
+      "id": "feel-st-12",
+      "i": 11,
+      "w": "sur",
+      "v": "fussy@4",
+      "say": "Jag är inte sur. Jag diskar bara väldigt, väldigt högt.",
+      "en": "I’m not sulking. I’m just doing the washing-up very, very loudly.",
+      "ask": "Is he sulking?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "He loves washing up",
+          "r": "lost"
+        },
+        {
+          "t": "He is in a hurry",
+          "r": "lost"
+        },
+        {
+          "t": "He is deaf",
+          "r": "lost"
+        },
+        {
+          "t": "He is cleaning for guests",
+          "r": "lost"
+        }
+      ],
+      "why": "Loud washing-up is how he shows it."
+    },
+    {
+      "id": "feel-st-13",
+      "i": 12,
+      "w": "ensam",
+      "v": "whirlwind@4",
+      "say": "Ensam? Nej! Jag har tre krukväxter och en granne som vinkar på tisdagar.",
+      "en": "Lonely? No! I’ve got three pot plants and a neighbour who waves on Tuesdays.",
+      "ask": "Is he lonely?",
+      "answers": [
+        {
+          "t": "Yes, quite",
+          "r": "right"
+        },
+        {
+          "t": "No, not at all",
+          "r": "literal"
+        },
+        {
+          "t": "He has lots of friends",
+          "r": "literal"
+        },
+        {
+          "t": "He loves plants",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour is lonely",
+          "r": "lost"
+        },
+        {
+          "t": "Only on Tuesdays",
+          "r": "part"
+        }
+      ],
+      "why": "Plants and a weekly wave are all the company he names."
+    },
+    {
+      "id": "feel-st-14",
+      "i": 13,
+      "w": "lycklig",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            31
+          ]
+        }
+      },
+      "say": {
+        "c": "Lycklig? Ge mig {A+} och en soffa, så är jag lycklig resten av dagen."
+      },
+      "en": "Happy? Give me the {A} and a sofa, and I’m happy for the rest of the day.",
+      "ask": "What would make him happy?",
+      "answers": [
+        {
+          "t": "The {A} and a sofa",
+          "r": "right"
+        },
+        {
+          "t": "Just the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Just a sofa",
+          "r": "part"
+        },
+        {
+          "t": "A long holiday",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A lot of money",
+          "r": "lost"
+        }
+      ],
+      "why": "He asks for two things: the {A} and a sofa."
+    },
+    {
+      "id": "feel-st-15",
+      "i": 14,
+      "w": "nöjd",
+      "v": "literal@4",
+      "say": "Är jag nöjd? Soppan höll 41 grader. Jag beställde den varm.",
+      "en": "Am I satisfied? The soup was 41 degrees. I ordered it hot.",
+      "ask": "Is he satisfied?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "He wanted it colder",
+          "r": "lost"
+        },
+        {
+          "t": "He ordered a salad",
+          "r": "lost"
+        },
+        {
+          "t": "He liked the soup",
+          "r": "literal"
+        },
+        {
+          "t": "He didn’t eat",
+          "r": "lost"
+        }
+      ],
+      "why": "The exact number is his complaint: lukewarm soup, not what he ordered."
+    },
+    {
+      "id": "feel-st-16",
+      "i": 15,
+      "w": "stressad",
+      "v": "cynic@4",
+      "say": "Stressad? Nej. Jag äter alltid lunch stående vid skrivaren.",
+      "en": "Stressed? No. I always eat lunch standing by the printer.",
+      "ask": "Is he stressed?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "He likes standing",
+          "r": "literal"
+        },
+        {
+          "t": "He is on a diet",
+          "r": "lost"
+        },
+        {
+          "t": "There are no chairs",
+          "r": "lost"
+        },
+        {
+          "t": "He loves printers",
+          "r": "lost"
+        }
+      ],
+      "why": "Lunch on your feet by the printer, every day, is stress."
+    },
+    {
+      "id": "feel-st-17",
+      "i": 16,
+      "w": "pinsam",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31,
+            36,
+            37
+          ]
+        },
+        "B": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31,
+            36,
+            37
+          ]
+        }
+      },
+      "say": {
+        "c": "Ska jag ha {A+} på festen? Blir det pinsamt? Jag tar nog {B+}. Eller?"
+      },
+      "en": "Should I wear the {A} to the party? Will it be embarrassing? I’ll probably wear the {B}. Or?",
+      "ask": "What will he probably wear?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing special",
+          "r": "lost"
+        },
+        {
+          "t": "He won’t go",
+          "r": "lost"
+        },
+        {
+          "t": "He’ll ask a friend",
+          "r": "lost"
+        }
+      ],
+      "why": "He fears the {A} is embarrassing; \"jag tar nog\" picks the {B}."
+    },
+    {
+      "id": "feel-st-18",
+      "i": 19,
+      "w": "pratsam",
+      "v": "deadpan@3",
+      "say": "Min nya kollega är lite pratsam. Nu vet jag vad hans tandläkares katt heter.",
+      "en": "My new colleague is a bit chatty. Now I know the name of his dentist’s cat.",
+      "ask": "How chatty is the colleague?",
+      "answers": [
+        {
+          "t": "Very chatty",
+          "r": "right"
+        },
+        {
+          "t": "A bit",
+          "r": "literal"
+        },
+        {
+          "t": "Not at all",
+          "r": "lost"
+        },
+        {
+          "t": "He is a dentist",
+          "r": "lost"
+        },
+        {
+          "t": "He has a cat",
+          "r": "lost"
+        },
+        {
+          "t": "He is shy",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Lite pratsam\" is an understatement: she knows his dentist’s cat’s name."
+    },
+    {
+      "id": "feel-st-19",
+      "i": 17,
+      "w": "självisk",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "C": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Självisk? Jag? Du fick ju {A+}. Jag tog bara {B+}, {C+} och resten."
+      },
+      "en": "Selfish? Me? You got the {A}, didn’t you. I only took the {B}, the {C} and the rest.",
+      "ask": "Who got more?",
+      "answers": [
+        {
+          "t": "He did",
+          "r": "right"
+        },
+        {
+          "t": "You did",
+          "r": "literal"
+        },
+        {
+          "t": "The same",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody ate anything",
+          "r": "lost"
+        },
+        {
+          "t": "You got the rest",
+          "r": "lost"
+        },
+        {
+          "t": "Only the {A} was eaten",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Bara\" doesn’t hide it: one thing for you, everything else for him."
+    },
+    {
+      "id": "feel-st-20",
+      "i": 18,
+      "w": "elak",
+      "v": "star@3",
+      "say": "Jag är aldrig elak. Jag säger bara att din sång påminner om en fågel. En sjuk fågel.",
+      "en": "I’m never mean. I just say your singing reminds me of a bird. A sick bird.",
+      "ask": "Does she like the singing?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "She loves birds",
+          "r": "lost"
+        },
+        {
+          "t": "Only the high notes",
+          "r": "part"
+        },
+        {
+          "t": "She didn’t hear it",
+          "r": "lost"
+        },
+        {
+          "t": "She sings too",
+          "r": "lost"
+        }
+      ],
+      "why": "\"En sjuk fågel\" turns the bird into an insult."
+    },
+    {
+      "id": "feel-st-21",
+      "i": 31,
+      "w": "lättad",
+      "v": "deadpan@3",
+      "say": "Festen är inställd. Vad synd. Jag är så lättad. Jag menar ledsen.",
+      "en": "The party’s cancelled. What a pity. I’m so relieved. I mean sad.",
+      "ask": "How does she feel about it?",
+      "answers": [
+        {
+          "t": "Relieved",
+          "r": "right"
+        },
+        {
+          "t": "Sad",
+          "r": "literal"
+        },
+        {
+          "t": "Angry",
+          "r": "lost"
+        },
+        {
+          "t": "She is going anyway",
+          "r": "lost"
+        },
+        {
+          "t": "She planned the party",
+          "r": "lost"
+        },
+        {
+          "t": "She forgot about it",
+          "r": "lost"
+        }
+      ],
+      "why": "The slip \"lättad\" is the truth; \"ledsen\" is the correction for show."
+    },
+    {
+      "id": "feel-st-22",
+      "i": 25,
+      "w": "irriterad",
+      "v": "wit@3",
+      "say": "Irriterad? Inte alls. Jag ler alltid med sammanbitna tänder.",
+      "en": "Annoyed? Not at all. I always smile with clenched teeth.",
+      "ask": "Is he annoyed?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "He is happy",
+          "r": "literal"
+        },
+        {
+          "t": "He has toothache",
+          "r": "lost"
+        },
+        {
+          "t": "He is at the dentist",
+          "r": "lost"
+        },
+        {
+          "t": "He is cold",
+          "r": "lost"
+        }
+      ],
+      "why": "Clenched teeth give away the annoyance."
+    },
+    {
+      "id": "feel-st-23",
+      "i": 26,
+      "w": "kär",
+      "v": "literal@4",
+      "say": "Jag är inte kär. Jag har bara räknat hur många gånger hon har skrattat i dag. Sju.",
+      "en": "I’m not in love. I’ve just counted how many times she has laughed today. Seven.",
+      "ask": "Is he in love?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "She is in love with him",
+          "r": "lost"
+        },
+        {
+          "t": "He is her teacher",
+          "r": "lost"
+        },
+        {
+          "t": "He just likes counting",
+          "r": "literal"
+        },
+        {
+          "t": "Seven times",
+          "r": "lost"
+        }
+      ],
+      "why": "Counting her laughs all day says more than \"jag är inte kär\"."
+    },
+    {
+      "id": "feel-st-24",
+      "i": 27,
+      "w": "duktig",
+      "v": "cynic@4",
+      "say": "Väldigt duktigt. Pusslet var för barn från tre år, och det tog dig bara en månad.",
+      "en": "Very clever. The puzzle was for children aged three and up, and it only took you a month.",
+      "ask": "Is he impressed?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "He wants the puzzle",
+          "r": "lost"
+        },
+        {
+          "t": "A little",
+          "r": "part"
+        },
+        {
+          "t": "He is three",
+          "r": "lost"
+        },
+        {
+          "t": "He did it faster",
+          "r": "lost"
+        }
+      ],
+      "why": "A month for a puzzle for three-year-olds: \"väldigt duktigt\" is sarcasm."
+    },
+    {
+      "id": "feel-st-25",
+      "i": 28,
+      "w": "tacksam",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            6,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31
+          ]
+        }
+      },
+      "say": {
+        "c": "Tack för {A+}. Jag är verkligen tacksam. Har du … kvittot kvar?"
+      },
+      "en": "Thanks for the {A}. I’m really grateful. Do you still have… the receipt?",
+      "ask": "What will he probably do with the {A}?",
+      "answers": [
+        {
+          "t": "Exchange it",
+          "r": "right"
+        },
+        {
+          "t": "Keep it forever",
+          "r": "literal"
+        },
+        {
+          "t": "Wear it every day",
+          "r": "literal"
+        },
+        {
+          "t": "Buy another one",
+          "r": "lost"
+        },
+        {
+          "t": "Give it to the dog",
+          "r": "lost"
+        },
+        {
+          "t": "Throw it away",
+          "r": "lost"
+        }
+      ],
+      "why": "Asking for the receipt means he wants to take it back."
+    },
+    {
+      "id": "feel-st-26",
+      "i": 29,
+      "w": "artig",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Så artigt av dig att bjuda på {A+}. Jag tar gärna ett glas vatten."
+      },
+      "en": "How polite of you to offer the {A}. I’d love a glass of water.",
+      "ask": "What does he take?",
+      "answers": [
+        {
+          "t": "A glass of water",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and water",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, later",
+          "r": "literal"
+        },
+        {
+          "t": "A coffee",
+          "r": "lost"
+        }
+      ],
+      "why": "He thanks you for the {A} and takes water instead."
+    },
+    {
+      "id": "feel-st-27",
+      "i": 30,
+      "w": "tålmodig",
+      "v": "star@3",
+      "say": "Jag är otroligt tålmodig. Jag har väntat på min Oscar i fyrtio år.",
+      "en": "I’m incredibly patient. I’ve been waiting for my Oscar for forty years.",
+      "ask": "Has she won an Oscar?",
+      "answers": [
+        {
+          "t": "No",
+          "r": "right"
+        },
+        {
+          "t": "Yes",
+          "r": "literal"
+        },
+        {
+          "t": "Forty of them",
+          "r": "lost"
+        },
+        {
+          "t": "She is in a queue",
+          "r": "lost"
+        },
+        {
+          "t": "She gave it away",
+          "r": "lost"
+        },
+        {
+          "t": "Almost",
+          "r": "part"
+        }
+      ],
+      "why": "Still waiting after forty years means she never got it."
+    },
+    {
+      "id": "feel-st-28",
+      "i": 32,
+      "w": "förvirrad",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Förvirrad? Nej. Jag beställde {A+}. Jag fick {B+}. Jag åt {B+}."
+      },
+      "en": "Confused? No. I ordered the {A}. I got the {B}. I ate the {B}.",
+      "ask": "What did she eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "She sent it back",
+          "r": "lost"
+        },
+        {
+          "t": "Something else",
+          "r": "lost"
+        }
+      ],
+      "why": "She ordered one thing and ate what came."
+    },
+    {
+      "id": "feel-st-29",
+      "i": 20,
+      "w": "tyst",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Tyst. Ät {A+}. Inte {B+}. Den är min."
+      },
+      "en": "Quiet. Eat the {A}. Not the {B}. That one’s mine.",
+      "ask": "What may you eat?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "Half of the {B}",
+          "r": "part"
+        },
+        {
+          "t": "The {B}, later",
+          "r": "literal"
+        }
+      ],
+      "why": "The {B} is his: \"den är min\"."
+    },
+    {
+      "id": "feel-st-30",
+      "i": 8,
+      "w": "orolig",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "from": "fruta",
+          "words": [
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            25
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Ursäkta, jag är lite orolig. Är det {A} i soppan? Jag tar nog {B+} i stället."
+      },
+      "en": "Excuse me, I’m a bit worried. Is there {A} in the soup? I’ll probably have the {B} instead.",
+      "ask": "What will he have?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The soup",
+          "r": "refused"
+        },
+        {
+          "t": "The soup and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Soup with extra {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The soup, later",
+          "r": "literal"
+        }
+      ],
+      "why": "Worried about the {A}, he politely switches to the {B}."
+    },
+    {
+      "id": "feel-st-31",
+      "i": 22,
+      "w": "generös",
+      "v": "bigtalk@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag är väldigt generös. Du får gärna smaka min {A}. En liten tugga."
+      },
+      "en": "I’m very generous. You’re welcome to taste my {A}. One small bite.",
+      "ask": "How much may you have?",
+      "answers": [
+        {
+          "t": "One small bite",
+          "r": "right"
+        },
+        {
+          "t": "All of it",
+          "r": "literal"
+        },
+        {
+          "t": "Half of it",
+          "r": "part"
+        },
+        {
+          "t": "None at all",
+          "r": "lost"
+        },
+        {
+          "t": "A whole {A} of your own",
+          "r": "lost"
+        },
+        {
+          "t": "As much as you like",
+          "r": "literal"
+        }
+      ],
+      "why": "\"Väldigt generös\" shrinks to one small bite."
+    },
+    {
+      "id": "feel-st-32",
+      "i": 23,
+      "w": "känslig",
+      "v": "fussy@4",
+      "say": "Jag är inte känslig. Men säger du ordet ”fuktig” en gång till går jag hem.",
+      "en": "I’m not sensitive. But if you say the word “moist” once more, I’m going home.",
+      "ask": "Is he sensitive?",
+      "answers": [
+        {
+          "t": "Yes",
+          "r": "right"
+        },
+        {
+          "t": "No",
+          "r": "literal"
+        },
+        {
+          "t": "He likes the word",
+          "r": "lost"
+        },
+        {
+          "t": "He is going home anyway",
+          "r": "lost"
+        },
+        {
+          "t": "He is tired",
+          "r": "lost"
+        },
+        {
+          "t": "Only about the weather",
+          "r": "part"
+        }
+      ],
+      "why": "Leaving over one word is being sensitive."
+    },
+    {
+      "id": "feel-st-33",
+      "i": 24,
+      "w": "trevlig",
+      "v": "whirlwind@4",
+      "plugs": {
+        "A": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31,
+            36,
+            37
+          ]
+        },
+        "B": {
+          "from": "ropa",
+          "words": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            28,
+            29,
+            31,
+            36,
+            37
+          ]
+        }
+      },
+      "say": {
+        "c": "Vilken trevlig {A}! Jag tar den. Och {B+}. Nej, bara {B+}."
+      },
+      "en": "What a nice {A}! I’ll take it. And the {B}. No, just the {B}.",
+      "ask": "What does he take in the end?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "Two of each",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, tomorrow",
+          "r": "literal"
+        }
+      ],
+      "why": "\"Nej, bara\" drops the {A}: only the {B} is left."
+    },
+    {
+      "id": "feel-st-34",
+      "i": 21,
+      "w": "snål",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        },
+        "B": {
+          "from": "cafe",
+          "words": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag är inte snål: jag bjuder på {A+}, men {B+} betalar du själv."
+      },
+      "en": "I’m not stingy: I’ll treat you to the {A}, but you pay for the {B} yourself.",
+      "ask": "What does he pay for?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "Half of each",
+          "r": "part"
+        },
+        {
+          "t": "Only his own",
+          "r": "lost"
+        }
+      ],
+      "why": "He pays for the {A}; \"men\" hands you the {B}."
+    },
+    {
+      "id": "feel-st-35",
+      "i": 27,
+      "w": "duktig",
+      "v": "literal@4",
+      "plugs": {
+        "A": {
+          "from": "cafe",
+          "words": [
+            19,
+            26,
+            27,
+            31,
+            32
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag är duktig på att laga mat. Jag har gjort {A+} själv. Jag värmde den i exakt fyra minuter."
+      },
+      "en": "I’m good at cooking. I made the {A} myself. I heated it up for exactly four minutes.",
+      "ask": "Did he really make the {A}?",
+      "answers": [
+        {
+          "t": "No, he only heated it",
+          "r": "right"
+        },
+        {
+          "t": "Yes, from scratch",
+          "r": "literal"
+        },
+        {
+          "t": "He burnt it",
+          "r": "lost"
+        },
+        {
+          "t": "He made two",
+          "r": "lost"
+        },
+        {
+          "t": "Someone else heated it",
+          "r": "lost"
+        },
+        {
+          "t": "Half of it",
+          "r": "part"
+        }
+      ],
+      "why": "\"Jag värmde den\" shows he bought it ready-made."
+    }
+  ],
+  "fits": [
+    {
+      "id": "feel-wf-1",
+      "i": 21,
+      "w": "snål",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Han är så ___ att han tar med sig egna tepåsar till kaféet.",
+      "en": "He is so stingy that he brings his own teabags to the café.",
+      "options": [
+        [
+          "snål"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "artig"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "trevlig"
+        ],
+        [
+          "pratsam"
+        ]
+      ],
+      "why": "Bringing your own teabags to a café is stingy."
+    },
+    {
+      "id": "feel-wf-2",
+      "i": 28,
+      "w": "tacksam",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Tack för hjälpen, jag är verkligen ___, fast jag är lite ___ över att du tappade min lampa.",
+      "en": "Thanks for the help, I’m really grateful, though I’m a bit sad that you dropped my lamp.",
+      "options": [
+        [
+          "tacksam",
+          "ledsen"
+        ],
+        [
+          "besviken",
+          "ledsen"
+        ],
+        [
+          "tacksam",
+          "glad"
+        ],
+        [
+          "irriterad",
+          "tacksam"
+        ],
+        [
+          "nöjd",
+          "stolt"
+        ],
+        [
+          "arg",
+          "lycklig"
+        ]
+      ],
+      "why": "\"Tack\" asks for grateful; \"fast\" (though) brings the bad part: sad about the lamp."
+    },
+    {
+      "id": "feel-wf-3",
+      "i": 15,
+      "w": "stressad",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Hon var så ___ före provet att hon läste samma sida tolv gånger.",
+      "en": "She was so stressed before the test that she read the same page twelve times.",
+      "options": [
+        [
+          "stressad"
+        ],
+        [
+          "avslappnad"
+        ],
+        [
+          "nöjd"
+        ],
+        [
+          "lättad"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "generös"
+        ]
+      ],
+      "why": "Reading one page twelve times before a test is stress."
+    },
+    {
+      "id": "feel-wf-4",
+      "i": 16,
+      "w": "pinsam",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Det var lite ___ när jag somnade på mötet, men det var ännu mer ___ när jag började snarka.",
+      "en": "It was a bit embarrassing when I fell asleep in the meeting, but even more embarrassing when I started snoring.",
+      "options": [
+        [
+          "pinsamt",
+          "pinsamt"
+        ],
+        [
+          "trevligt",
+          "pinsamt"
+        ],
+        [
+          "pinsamt",
+          "trevligt"
+        ],
+        [
+          "lugnt",
+          "roligt"
+        ],
+        [
+          "skönt",
+          "avslappnande"
+        ],
+        [
+          "tråkigt",
+          "lyckat"
+        ]
+      ],
+      "why": "\"Ännu mer\" (even more) repeats the same feeling: embarrassing, then more embarrassing."
+    },
+    {
+      "id": "feel-wf-5",
+      "i": 22,
+      "w": "generös",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Jag är otroligt ___: jag gav bort min ___ hatt till städerskan.",
+      "en": "I’m incredibly generous: I gave away my best hat to the cleaner.",
+      "options": [
+        [
+          "generös",
+          "bästa"
+        ],
+        [
+          "generös",
+          "lånade"
+        ],
+        [
+          "snål",
+          "bästa"
+        ],
+        [
+          "självisk",
+          "finaste"
+        ],
+        [
+          "envis",
+          "nya"
+        ],
+        [
+          "sur",
+          "gamla"
+        ]
+      ],
+      "why": "The colon explains the claim: giving away your best hat is generous."
+    },
+    {
+      "id": "feel-wf-6",
+      "i": 31,
+      "w": "lättad",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Läkaren sa att det bara var en förkylning, så jag blev ___ och gick hem och ___ på soffan.",
+      "en": "The doctor said it was only a cold, so I was relieved and went home and relaxed on the sofa.",
+      "options": [
+        [
+          "lättad",
+          "slappnade av"
+        ],
+        [
+          "orolig",
+          "slappnade av"
+        ],
+        [
+          "stressad",
+          "slappnade av"
+        ],
+        [
+          "lättad",
+          "oroade mig"
+        ],
+        [
+          "besviken",
+          "jublade"
+        ],
+        [
+          "arg",
+          "sov"
+        ]
+      ],
+      "why": "\"Bara\" makes it good news: relief, then rest."
+    },
+    {
+      "id": "feel-wf-7",
+      "i": 10,
+      "w": "avslappnad",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Min katt är den mest ___ varelse jag känner: hon sover tjugo timmar om dagen.",
+      "en": "My cat is the most relaxed creature I know: she sleeps twenty hours a day.",
+      "options": [
+        [
+          "avslappnade"
+        ],
+        [
+          "stressade"
+        ],
+        [
+          "flitiga"
+        ],
+        [
+          "pratsamma"
+        ],
+        [
+          "oroliga"
+        ],
+        [
+          "nyfikna"
+        ]
+      ],
+      "why": "Twenty hours of sleep a day: relaxed."
+    },
+    {
+      "id": "feel-wf-8",
+      "i": 4,
+      "w": "ärlig",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Han var så ___ att han lämnade tillbaka plånboken med alla pengarna kvar.",
+      "en": "He was so honest that he returned the wallet with all the money still in it.",
+      "options": [
+        [
+          "ärlig"
+        ],
+        [
+          "snål"
+        ],
+        [
+          "självisk"
+        ],
+        [
+          "elak"
+        ],
+        [
+          "avundsjuk"
+        ],
+        [
+          "sur"
+        ]
+      ],
+      "why": "Returning a wallet with the money in it is honest."
+    },
+    {
+      "id": "feel-wf-9",
+      "i": 11,
+      "w": "sur",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han blev ___ när laget förlorade och var fortfarande ___ två dagar senare.",
+      "en": "He got sulky when the team lost and was still in a bad mood two days later.",
+      "options": [
+        [
+          "sur",
+          "på dåligt humör"
+        ],
+        [
+          "glad",
+          "på dåligt humör"
+        ],
+        [
+          "sur",
+          "på strålande humör"
+        ],
+        [
+          "lycklig",
+          "sur"
+        ],
+        [
+          "lättad",
+          "arg"
+        ],
+        [
+          "nöjd",
+          "irriterad"
+        ]
+      ],
+      "why": "\"Fortfarande\" (still) means the same mood lasted: sulky, still in a bad mood."
+    },
+    {
+      "id": "feel-wf-10",
+      "i": 32,
+      "w": "förvirrad",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Jag är lite ___: är mötet i dag, eller var det i går, eller är det i morgon?",
+      "en": "I’m a bit confused: is the meeting today, or was it yesterday, or is it tomorrow?",
+      "options": [
+        [
+          "förvirrad"
+        ],
+        [
+          "lättad"
+        ],
+        [
+          "stolt"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "avslappnad"
+        ]
+      ],
+      "why": "Three guesses at one date: confused."
+    },
+    {
+      "id": "feel-wf-11",
+      "i": 17,
+      "w": "självisk",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Han kallade mig ___ bara för att jag åt upp hela tårtan ___.",
+      "en": "He called me selfish just because I ate the whole cake by myself.",
+      "options": [
+        [
+          "självisk",
+          "själv"
+        ],
+        [
+          "generös",
+          "själv"
+        ],
+        [
+          "tålmodig",
+          "ensam"
+        ],
+        [
+          "självisk",
+          "åt honom"
+        ],
+        [
+          "artig",
+          "ensam"
+        ],
+        [
+          "tacksam",
+          "med honom"
+        ]
+      ],
+      "why": "\"Bara för att\" points to a selfish act: the whole cake, by himself."
+    },
+    {
+      "id": "feel-wf-12",
+      "i": 18,
+      "w": "elak",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "Kritikern var så ___ att han kallade min dans för ”en olycka i slow motion”.",
+      "en": "The critic was so mean that he called my dancing “an accident in slow motion”.",
+      "options": [
+        [
+          "elak"
+        ],
+        [
+          "trevlig"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "artig"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "tålmodig"
+        ]
+      ],
+      "why": "\"En olycka i slow motion\" is an insult: mean."
+    },
+    {
+      "id": "feel-wf-13",
+      "i": 12,
+      "w": "ensam",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Jag gillar att vara ___ på fredagskvällar. Det är ___ när ingen frågar hur veckan har varit.",
+      "en": "I like being alone on Friday evenings. It’s nice when nobody asks how the week has been.",
+      "options": [
+        [
+          "ensam",
+          "skönt"
+        ],
+        [
+          "ensam",
+          "jobbigt"
+        ],
+        [
+          "pratsam",
+          "skönt"
+        ],
+        [
+          "stressad",
+          "skönt"
+        ],
+        [
+          "ensam",
+          "pinsamt"
+        ],
+        [
+          "tacksam",
+          "tråkigt"
+        ]
+      ],
+      "why": "\"Jag gillar\" sets the tone: alone, and it’s nice."
+    },
+    {
+      "id": "feel-wf-14",
+      "i": 20,
+      "w": "tyst",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Var ___. Bebisen sover äntligen.",
+      "en": "Be quiet. The baby is finally asleep.",
+      "options": [
+        [
+          "tyst"
+        ],
+        [
+          "pratsam"
+        ],
+        [
+          "nyfiken"
+        ],
+        [
+          "stolt"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "kär"
+        ]
+      ],
+      "why": "A sleeping baby needs quiet."
+    },
+    {
+      "id": "feel-wf-15",
+      "i": 29,
+      "w": "artig",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Han är alltid så ___: han håller upp dörren och säger ___ till alla.",
+      "en": "He’s always so polite: he holds the door and says hello to everyone.",
+      "options": [
+        [
+          "artig",
+          "hej"
+        ],
+        [
+          "elak",
+          "hej"
+        ],
+        [
+          "sur",
+          "god morgon"
+        ],
+        [
+          "självisk",
+          "tack"
+        ],
+        [
+          "envis",
+          "hej då"
+        ],
+        [
+          "snål",
+          "förlåt"
+        ]
+      ],
+      "why": "Holding doors and greeting everyone: polite."
+    },
+    {
+      "id": "feel-wf-16",
+      "i": 0,
+      "w": "stolt",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Jag är så ___ över mitt tal. Publiken grät. Av tristess, men ändå.",
+      "en": "I’m so proud of my speech. The audience cried. From boredom, but still.",
+      "options": [
+        [
+          "stolt"
+        ],
+        [
+          "besviken"
+        ],
+        [
+          "generad"
+        ],
+        [
+          "orolig"
+        ],
+        [
+          "förvirrad"
+        ],
+        [
+          "lättad"
+        ]
+      ],
+      "why": "\"Men ändå\" means he still sees it as a success: proud."
+    },
+    {
+      "id": "feel-wf-17",
+      "i": 25,
+      "w": "irriterad",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Jag blir så ___ när folk lägger skedarna ___ i lådan.",
+      "en": "I get so annoyed when people put the spoons in the drawer wrong.",
+      "options": [
+        [
+          "irriterad",
+          "fel"
+        ],
+        [
+          "glad",
+          "fel"
+        ],
+        [
+          "irriterad",
+          "rätt"
+        ],
+        [
+          "lugn",
+          "fel"
+        ],
+        [
+          "nöjd",
+          "huller om buller"
+        ],
+        [
+          "tacksam",
+          "slarvigt"
+        ]
+      ],
+      "why": "\"Så\" plus a wrong drawer: annoyed."
+    },
+    {
+      "id": "feel-wf-18",
+      "i": 3,
+      "w": "nyfiken",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Jag var så ___ på grottan att jag kröp in med en ficklampa och en banan.",
+      "en": "I was so curious about the cave that I crawled in with a torch and a banana.",
+      "options": [
+        [
+          "nyfiken"
+        ],
+        [
+          "rädd"
+        ],
+        [
+          "trött"
+        ],
+        [
+          "sur"
+        ],
+        [
+          "arg"
+        ],
+        [
+          "avundsjuk"
+        ]
+      ],
+      "why": "Crawling in to look is curiosity."
+    },
+    {
+      "id": "feel-wf-19",
+      "i": 24,
+      "w": "trevlig",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Grannen är väldigt ___. Han lånar aldrig något utan att ___ det.",
+      "en": "The neighbour is very nice. He never borrows anything without giving it back.",
+      "options": [
+        [
+          "trevlig",
+          "lämna tillbaka"
+        ],
+        [
+          "elak",
+          "lämna tillbaka"
+        ],
+        [
+          "trevlig",
+          "behålla"
+        ],
+        [
+          "snål",
+          "ge bort"
+        ],
+        [
+          "sur",
+          "laga"
+        ],
+        [
+          "självisk",
+          "lämna tillbaka"
+        ]
+      ],
+      "why": "A nice neighbour gives back what he borrows."
+    },
+    {
+      "id": "feel-wf-20",
+      "i": 14,
+      "w": "nöjd",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Jag är ___ med hotellet: rummet är exakt tolv kvadratmeter, som det stod i annonsen.",
+      "en": "I’m satisfied with the hotel: the room is exactly twelve square metres, as it said in the advert.",
+      "options": [
+        [
+          "nöjd"
+        ],
+        [
+          "besviken"
+        ],
+        [
+          "arg"
+        ],
+        [
+          "förvirrad"
+        ],
+        [
+          "sur"
+        ],
+        [
+          "irriterad"
+        ]
+      ],
+      "why": "Exactly as advertised: satisfied."
+    },
+    {
+      "id": "feel-wf-21",
+      "i": 5,
+      "w": "envis",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Min bror är så ___ att han hellre går vilse i två timmar än ___ om vägen.",
+      "en": "My brother is so stubborn that he’d rather be lost for two hours than ask the way.",
+      "options": [
+        [
+          "envis",
+          "frågar"
+        ],
+        [
+          "artig",
+          "frågar"
+        ],
+        [
+          "envis",
+          "sjunger"
+        ],
+        [
+          "lat",
+          "frågar"
+        ],
+        [
+          "generös",
+          "frågar"
+        ],
+        [
+          "trevlig",
+          "klagar"
+        ]
+      ],
+      "why": "Two hours lost rather than ask: stubborn."
+    },
+    {
+      "id": "feel-wf-22",
+      "i": 9,
+      "w": "besviken",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Jag är lite ___. Jag trodde att tårtan skulle vara större. Eller? Kanske inte.",
+      "en": "I’m a bit disappointed. I thought the cake would be bigger. Or? Maybe not.",
+      "options": [
+        [
+          "besviken"
+        ],
+        [
+          "lättad"
+        ],
+        [
+          "stolt"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "tålmodig"
+        ],
+        [
+          "kär"
+        ]
+      ],
+      "why": "Expecting more cake: disappointed."
+    },
+    {
+      "id": "feel-wf-23",
+      "i": 19,
+      "w": "pratsam",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Han är inte särskilt ___. På tre timmar sa han ___ ord.",
+      "en": "He isn’t particularly talkative. In three hours he said two words.",
+      "options": [
+        [
+          "pratsam",
+          "två"
+        ],
+        [
+          "pratsam",
+          "tusen"
+        ],
+        [
+          "tyst",
+          "två"
+        ],
+        [
+          "stressad",
+          "tusen"
+        ],
+        [
+          "generös",
+          "hundra"
+        ],
+        [
+          "tacksam",
+          "tusen"
+        ]
+      ],
+      "why": "Not talkative: two words in three hours."
+    },
+    {
+      "id": "feel-wf-24",
+      "i": 26,
+      "w": "kär",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Jag tror att jag är ___: jag har skrivit hennes namn i min mattebok fyrtio gånger.",
+      "en": "I think I’m in love: I’ve written her name in my maths book forty times.",
+      "options": [
+        [
+          "kär"
+        ],
+        [
+          "sur"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "besviken"
+        ],
+        [
+          "envis"
+        ],
+        [
+          "lättad"
+        ]
+      ],
+      "why": "Writing her name forty times: in love."
+    },
+    {
+      "id": "feel-wf-25",
+      "i": 30,
+      "w": "tålmodig",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "En sann stjärna är ___ med sina fans, även när de är ___.",
+      "en": "A true star is patient with her fans, even when they’re annoying.",
+      "options": [
+        [
+          "tålmodig",
+          "jobbiga"
+        ],
+        [
+          "tålmodig",
+          "trevliga"
+        ],
+        [
+          "elak",
+          "jobbiga"
+        ],
+        [
+          "otålig",
+          "trevliga"
+        ],
+        [
+          "sur",
+          "glada"
+        ],
+        [
+          "förvirrad",
+          "artiga"
+        ]
+      ],
+      "why": "\"Även när\" (even when) needs a difficulty: patient even with annoying fans."
+    },
+    {
+      "id": "feel-wf-26",
+      "i": 1,
+      "w": "svartsjuk",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Min katt blir ___ när jag klappar grannens hund.",
+      "en": "My cat gets jealous when I stroke the neighbour’s dog.",
+      "options": [
+        [
+          "svartsjuk"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "generös"
+        ],
+        [
+          "lättad"
+        ],
+        [
+          "artig"
+        ],
+        [
+          "nöjd"
+        ]
+      ],
+      "why": "Attention for a rival: jealous."
+    },
+    {
+      "id": "feel-wf-27",
+      "i": 2,
+      "w": "avundsjuk",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Alla grannar blev ___ när vi fick en pool. Sedan såg de vattenräkningen.",
+      "en": "All the neighbours got envious when we got a pool. Then they saw the water bill.",
+      "options": [
+        [
+          "avundsjuka"
+        ],
+        [
+          "lättade"
+        ],
+        [
+          "tacksamma"
+        ],
+        [
+          "förvirrade"
+        ],
+        [
+          "generösa"
+        ],
+        [
+          "tålmodiga"
+        ]
+      ],
+      "why": "\"Sedan såg de räkningen\" ends the envy: first they envied the pool."
+    },
+    {
+      "id": "feel-wf-28",
+      "i": 7,
+      "w": "flitig",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Hon är väldigt ___: hon pluggar ___ timmar varje dag, även på lördagar.",
+      "en": "She is very hard-working: she studies four hours every day, even on Saturdays.",
+      "options": [
+        [
+          "flitig",
+          "fyra"
+        ],
+        [
+          "lat",
+          "fyra"
+        ],
+        [
+          "flitig",
+          "noll"
+        ],
+        [
+          "generös",
+          "fyra"
+        ],
+        [
+          "snål",
+          "sex"
+        ],
+        [
+          "kär",
+          "två"
+        ]
+      ],
+      "why": "Studying every day, even Saturdays: hard-working."
+    },
+    {
+      "id": "feel-wf-29",
+      "i": 6,
+      "w": "generad",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Han blev knallröd i ansiktet och såg väldigt ___ ut när mamma visade bebisbilderna.",
+      "en": "He went bright red in the face and looked very embarrassed when Mum showed the baby photos.",
+      "options": [
+        [
+          "generad"
+        ],
+        [
+          "lättad"
+        ],
+        [
+          "avslappnad"
+        ],
+        [
+          "nöjd"
+        ],
+        [
+          "tacksam"
+        ],
+        [
+          "uttråkad"
+        ]
+      ],
+      "why": "Bright red at baby photos: embarrassed."
+    },
+    {
+      "id": "feel-wf-30",
+      "i": 13,
+      "w": "lycklig",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Jag var ___ i en hel vecka efter semestern. Sedan öppnade jag ___ på jobbet.",
+      "en": "I was happy for a whole week after the holiday. Then I opened the emails at work.",
+      "options": [
+        [
+          "lycklig",
+          "mejlen"
+        ],
+        [
+          "olycklig",
+          "mejlen"
+        ],
+        [
+          "lycklig",
+          "fönstret"
+        ],
+        [
+          "stressad",
+          "mejlen"
+        ],
+        [
+          "arg",
+          "presenterna"
+        ],
+        [
+          "förvirrad",
+          "kylskåpet"
+        ]
+      ],
+      "why": "\"Sedan\" marks a change: happy until the emails."
+    },
+    {
+      "id": "feel-wf-31",
+      "i": 23,
+      "w": "känslig",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag är lite ___: jag ___ när någon på tv tappar sin glass.",
+      "en": "I’m a bit sensitive: I cry when someone on TV drops their ice cream.",
+      "options": [
+        [
+          "känslig",
+          "gråter"
+        ],
+        [
+          "känslig",
+          "skrattar"
+        ],
+        [
+          "snål",
+          "gråter"
+        ],
+        [
+          "envis",
+          "jublar"
+        ],
+        [
+          "självisk",
+          "sover"
+        ],
+        [
+          "flitig",
+          "gråter"
+        ]
+      ],
+      "why": "Crying over dropped ice cream on TV: sensitive."
+    },
+    {
+      "id": "feel-wf-32",
+      "i": 0,
+      "w": "stolt",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "Jag är ___ över att jag aldrig, aldrig har varit sen. Bara elegant försenad.",
+      "en": "I’m proud that I’ve never, ever been late. Just elegantly delayed.",
+      "options": [
+        [
+          "stolt"
+        ],
+        [
+          "generad"
+        ],
+        [
+          "besviken"
+        ],
+        [
+          "orolig"
+        ],
+        [
+          "förvirrad"
+        ],
+        [
+          "irriterad"
+        ]
+      ],
+      "why": "She boasts: proud."
+    },
+    {
+      "id": "feel-wf-33",
+      "i": 4,
+      "w": "ärlig",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Om jag ska vara ___ var din fest ___. Jag stannade bara för ostbrickan.",
+      "en": "To be honest, your party was boring. I only stayed for the cheese board.",
+      "options": [
+        [
+          "ärlig",
+          "tråkig"
+        ],
+        [
+          "ärlig",
+          "fantastisk"
+        ],
+        [
+          "artig",
+          "tråkig"
+        ],
+        [
+          "elak",
+          "rolig"
+        ],
+        [
+          "ärlig",
+          "perfekt"
+        ],
+        [
+          "generös",
+          "kort"
+        ]
+      ],
+      "why": "\"Bara för ostbrickan\" means the party itself was boring."
+    },
+    {
+      "id": "feel-wf-34",
+      "i": 29,
+      "w": "artig",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Säg tack. Var ___.",
+      "en": "Say thank you. Be polite.",
+      "options": [
+        [
+          "artig"
+        ],
+        [
+          "elak"
+        ],
+        [
+          "sur"
+        ],
+        [
+          "snål"
+        ],
+        [
+          "självisk"
+        ],
+        [
+          "envis"
+        ]
+      ],
+      "why": "Saying thank you is being polite."
+    },
+    {
+      "id": "feel-wf-35",
+      "i": 13,
+      "w": "lycklig",
+      "v": "polite@3",
+      "gaps": 1,
+      "say": "Ursäkta, jag blir så ___ av att se er två tillsammans. Får jag ta ett foto?",
+      "en": "Excuse me, it makes me so happy to see you two together. May I take a photo?",
+      "options": [
+        [
+          "lycklig"
+        ],
+        [
+          "irriterad"
+        ],
+        [
+          "sur"
+        ],
+        [
+          "stressad"
+        ],
+        [
+          "förvirrad"
+        ],
+        [
+          "trött"
+        ]
+      ],
+      "why": "Asking for a photo shows he is happy for them."
+    }
+  ]
+}
