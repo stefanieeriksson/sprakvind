@@ -615,6 +615,8 @@ game('pvw', {
   tag: 'Admin',
   name: 'Preview',
   short: 'Preview',
+  // the header tile (20 Dec 2026; docs/tile-art.md): a picture card circled in red pen
+  art: '<rect width="64" height="64" fill="#6d5a8c"/><g transform="rotate(-6 32 32)"><rect x="11" y="12" width="42" height="40" rx="4" fill="#fff8ea"/><rect x="15" y="16" width="34" height="23" rx="2" fill="#bfe6ff"/><g transform="translate(31 28) scale(.8) translate(-32 -29)"><path d="M32 19c-2 0-3 2-3 5 0 2-5 4-5 9 0 4 4 6 8 6s8-2 8-6c0-5-5-7-5-9 0-3-1-5-3-5z" fill="#cfd64a"/><path d="M32 19c0-2 1-4 2.5-5" stroke="#5a3d22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M33 17c2-3 6-3 7-2-1 3-5 3-7 2z" fill="#7cc47a"/></g><path d="M16 44h24M16 48.5h16" stroke="#c7b8a0" stroke-width="2.2" stroke-linecap="round"/><path d="M21 22c4-6 15-7 20-2 4 5 1 13-7 14-8 1-14-3-14-9 0-2 1-4 3-5" fill="none" stroke="#e0473a" stroke-width="2.6" stroke-linecap="round"/></g>',
   icon: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   tip: 'Check the Market’s words, pictures and sentences, and mark what to fix',
   look: 'preview',

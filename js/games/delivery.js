@@ -547,6 +547,8 @@ game('dlv', {
   test: true, // a draft: only with Test mode on
   name: 'Delivery',
   short: 'Delivery',
+  // the header tile (20 Dec 2026; docs/tile-art.md): a corner of the town map, the van, the dotted route and the pin
+  art: '<rect width="64" height="64" fill="#cfe8b0"/><circle cx="15" cy="17" r="10" fill="#9fd68a" stroke="#4a3b35" stroke-width="1.6"/><circle cx="13" cy="15" r="4.5" fill="#7cc46a" stroke="#4a3b35" stroke-width="1.4"/><rect x="49" y="49" width="12" height="11" rx="1.5" fill="#f9c4d8" stroke="#4a3b35" stroke-width="1.6"/><path d="M49 54.5h12" stroke="#4a3b35" stroke-width="1.2"/><path d="M-4 42H32Q42 42 42 32V-4" fill="none" stroke="#4a3b35" stroke-width="15"/><path d="M-4 42H32Q42 42 42 32V-4" fill="none" stroke="#9aa3ad" stroke-width="12"/><path d="M2 42H32Q42 42 42 32V22" fill="none" stroke="#4c7fd1" stroke-width="3.2" stroke-dasharray=".1 6" stroke-linecap="round"/><rect x="3" y="37.5" width="12" height="9" rx="3" fill="#ffd34d" stroke="#1c1830" stroke-width="1.6"/><rect x="10" y="39" width="3" height="6" rx="1" fill="#bfe6ff"/><path d="M42 23c-5-6-7.5-9-7.5-12.5a7.5 7.5 0 0 1 15 0C49.5 14 47 17 42 23z" fill="#e0473a" stroke="#1c1830" stroke-width="1.6" stroke-linejoin="round"/><circle cx="42" cy="10.5" r="2.7" fill="#fff"/>',
   icon: '<path d="M2.5 15.5V8a1.5 1.5 0 0 1 1.5-1.5h9.5v9H2.5z"/><path d="M13.5 9.5h4l3 3.5v2.5h-7z"/><circle cx="6.5" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
   tip: 'Drive orders around town: pick up, deliver to an address',
   look: 'dlv',

@@ -189,6 +189,7 @@ docs/adding-word-packs.md  How to add a word pack or words (written so a Claude 
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/market-art.md      The Market's drawing style (every shelf picture) and how to add a drawing.
+docs/tile-art.md        The header tiles' drawing style (each game's `art`), the colours taken and how to draw one.
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
