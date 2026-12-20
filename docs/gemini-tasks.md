@@ -715,8 +715,17 @@ they exist; never change or renumber what's there):
   question is its own template**: never reuse a line. Mix the kinds of no: clear no, hidden no (a fact rules it
   out), meant but not said (irony, politeness). Answers short (up to 8 words), six, exactly one right, each wrong one
   labelled with what it catches (`refused`, `added`, `literal`, `part`, `lost`).
+- **Vary the joke's shape** (after the Swedish pilot, 20 Dec 2026): the "I'm not X, I'm just…" denial at most once in
+  10 questions. Let each voice's own description decide how it lands (understatement, an oddly specific detail, a
+  boast that undercuts itself, dithering, a terse order, taking it literally, polite refusal, sarcasm…), so two
+  voices never tell the same joke.
+- **Ask what happens, not whether the word fits**: not "Is he jealous? → Yes", but what really happened, what they
+  will do, what they want, what they think of it. The answer must not simply restate the pack's word, and "yes" must
+  not be right more often than the other answers.
 - **Plugs never cause a gender trip-up:** a `say` line for every gender the question takes, and every plug has at
-  least Variety fitting words for each of them. Read the line with three different words from each plug: if any
+  least Variety fitting words for each of them. Write a line for every gender the word list allows (in Swedish both
+  `c` and `n`, not only `c`), so the question varies as much as it can. In English base-language fields never put
+  "a" or "an" before a plug (it would give "a apple"): use "the {A}", or rephrase. Read the line with three different words from each plug: if any
   sounds wrong, narrow the plug with `words` / `not` / `tag`.
 - **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
   option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
