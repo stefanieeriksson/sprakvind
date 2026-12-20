@@ -1,0 +1,3801 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "sv",
+  "pack": "ropa",
+  "subtext": [
+    {
+      "id": "ropa-st-1",
+      "i": 11,
+      "w": "en mössa",
+      "v": "deadpan@3",
+      "say": "Mormor har stickat en mössa till mig. Den är orange och har öron. Jag har den bara på mig när det är kallt. Och när det inte är det.",
+      "en": "Grandma has knitted me a woolly hat. It's orange and has ears. I only wear it when it's cold. And when it isn't.",
+      "ask": "How does she feel about the hat?",
+      "answers": [
+        {
+          "t": "She secretly loves it",
+          "r": "right"
+        },
+        {
+          "t": "She only wears it in the cold",
+          "r": "literal"
+        },
+        {
+          "t": "She thinks the ears are silly",
+          "r": "lost"
+        },
+        {
+          "t": "She'd rather have a black one",
+          "r": "lost"
+        },
+        {
+          "t": "She wears it to please Grandma",
+          "r": "lost"
+        },
+        {
+          "t": "She finds it too warm",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Och när det inte är det\": she wears it all the time, whatever she says."
+    },
+    {
+      "id": "ropa-st-2",
+      "i": 12,
+      "w": "en halsduk",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en mössa",
+              "g": "c",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "en jacka",
+              "g": "c",
+              "en": "a jacket"
+            },
+            {
+              "w": "en tröja",
+              "g": "c",
+              "en": "a jumper"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en rock",
+              "g": "c",
+              "en": "a coat"
+            },
+            {
+              "w": "ett par vantar",
+              "g": "n",
+              "en": "mittens"
+            },
+            {
+              "w": "ett par raggsockor",
+              "g": "n",
+              "en": "wool socks"
+            },
+            {
+              "w": "ett par handskar",
+              "g": "n",
+              "en": "gloves"
+            },
+            {
+              "w": "ett par tofflor",
+              "g": "n",
+              "en": "slippers"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag kan sticka en halsduk till dig. Det tar ungefär ett år. Eller så köper jag en varm {A} i morgon. Du ser ut att frysa redan nu.",
+        "n": "Jag kan sticka en halsduk till dig. Det tar ungefär ett år. Eller så köper jag ett varmt {A} i morgon. Du ser ut att frysa redan nu."
+      },
+      "en": "I can knit you a scarf. It takes about a year. Or I'll buy you {A+} tomorrow. You look cold already.",
+      "ask": "What will you most likely get?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "A scarf",
+          "r": "literal"
+        },
+        {
+          "t": "A scarf and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "A scarf, next year",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Wool to knit with",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Det tar ungefär ett år\" and \"du ser ut att frysa redan nu\": the scarf is a kind thought, the {A} is the plan."
+    },
+    {
+      "id": "ropa-st-3",
+      "i": 23,
+      "w": "glasögon",
+      "v": "literal@4",
+      "say": "Med mina nya glasögon ser jag 40 procent bättre. Till exempel ser jag nu att min frisyr inte är 'lite kort', som frisören sa.",
+      "en": "With my new glasses I see 40 percent better. For example, I can now see that my haircut isn't 'a bit short', as the hairdresser said.",
+      "ask": "What has he just found out?",
+      "answers": [
+        {
+          "t": "His haircut is much too short",
+          "r": "right"
+        },
+        {
+          "t": "His haircut is a bit short",
+          "r": "literal"
+        },
+        {
+          "t": "He needs stronger glasses",
+          "r": "lost"
+        },
+        {
+          "t": "The hairdresser did a great job",
+          "r": "lost"
+        },
+        {
+          "t": "His glasses make him look old",
+          "r": "lost"
+        },
+        {
+          "t": "He can't see his own hair",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Inte 'lite kort'\": now that he sees properly, it is far shorter than he was told."
+    },
+    {
+      "id": "ropa-st-4",
+      "i": 1,
+      "w": "en skjorta",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en tröja",
+              "g": "c",
+              "en": "a jumper"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en t-shirt",
+              "g": "c",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "en luvtröja",
+              "g": "c",
+              "en": "a hoodie"
+            },
+            {
+              "w": "en pikétröja",
+              "g": "c",
+              "en": "a polo shirt"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Han köpte en vit skjorta till festen, och en {A} för säkerhets skull. Efter fem minuter spillde han rödvin. Gissa vad han har på sig på alla bilder."
+      },
+      "en": "He bought a white shirt for the party, and {A+} just in case. After five minutes he spilt red wine. Guess what he's wearing in every photo.",
+      "ask": "Which top is he wearing in the photos?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The white shirt",
+          "r": "literal"
+        },
+        {
+          "t": "A clean white shirt",
+          "r": "lost"
+        },
+        {
+          "t": "The shirt, inside out",
+          "r": "lost"
+        },
+        {
+          "t": "A borrowed shirt",
+          "r": "lost"
+        },
+        {
+          "t": "A red shirt",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} was bought \"för säkerhets skull\", and the wine came after five minutes: the {A} made it into the photos."
+    },
+    {
+      "id": "ropa-st-5",
+      "i": 14,
+      "w": "en strumpa",
+      "v": "undecided@3",
+      "say": "Ska jag ta de röda strumporna eller de randiga? Röda är glada. Randiga är ärliga. Nu har jag en av varje på mig, och bussen har gått.",
+      "en": "Should I wear the red socks or the striped ones? Red ones are cheerful. Striped ones are honest. Now I'm wearing one of each, and the bus has left.",
+      "ask": "Why did he miss the bus?",
+      "answers": [
+        {
+          "t": "He couldn't choose his socks",
+          "r": "right"
+        },
+        {
+          "t": "He lost a sock",
+          "r": "lost"
+        },
+        {
+          "t": "He wanted odd socks",
+          "r": "literal"
+        },
+        {
+          "t": "The bus came early",
+          "r": "lost"
+        },
+        {
+          "t": "He was looking for red socks",
+          "r": "lost"
+        },
+        {
+          "t": "He went back to change",
+          "r": "lost"
+        }
+      ],
+      "why": "He never says it, but weighing red against striped took so long that the bus left."
+    },
+    {
+      "id": "ropa-st-6",
+      "i": 2,
+      "w": "byxor",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en tröja",
+              "g": "c",
+              "en": "a jumper"
+            },
+            {
+              "w": "en jacka",
+              "g": "c",
+              "en": "a jacket"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en skjorta",
+              "g": "c",
+              "en": "a shirt"
+            },
+            {
+              "w": "en luvtröja",
+              "g": "c",
+              "en": "a hoodie"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Mina byxor sprack på dansgolvet. Jag sa att det var meningen. Sedan dansade jag resten av kvällen med en {A} knuten runt midjan."
+      },
+      "en": "My trousers split on the dance floor. I said it was on purpose. Then I danced the rest of the evening with {A+} tied round my waist.",
+      "ask": "Why did he tie the {A} round his waist?",
+      "answers": [
+        {
+          "t": "To hide the split trousers",
+          "r": "right"
+        },
+        {
+          "t": "Because it was planned",
+          "r": "literal"
+        },
+        {
+          "t": "Because he was too warm",
+          "r": "lost"
+        },
+        {
+          "t": "To look like a dancer",
+          "r": "lost"
+        },
+        {
+          "t": "To keep the {A} safe",
+          "r": "lost"
+        },
+        {
+          "t": "Because it's in fashion",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jag sa att det var meningen\" is the joke covering it; the {A} covers the split."
+    },
+    {
+      "id": "ropa-st-7",
+      "i": 33,
+      "w": "en pumps",
+      "v": "star@3",
+      "say": "Fem kilometer i skogen? Underbart, älskling. Jag tar mina pumps. Ni kan hämta mig vid första bänken.",
+      "en": "Five kilometres in the forest? Wonderful, darling. I'll wear my high heels. You can pick me up at the first bench.",
+      "ask": "When will she stop walking?",
+      "answers": [
+        {
+          "t": "At the first bench",
+          "r": "right"
+        },
+        {
+          "t": "After five kilometres",
+          "r": "literal"
+        },
+        {
+          "t": "Halfway round",
+          "r": "part"
+        },
+        {
+          "t": "Never, she loves walking",
+          "r": "lost"
+        },
+        {
+          "t": "When it gets dark",
+          "r": "lost"
+        },
+        {
+          "t": "Before she even starts",
+          "r": "lost"
+        }
+      ],
+      "why": "High heels in a forest: \"hämta mig vid första bänken\" is as far as she plans to go."
+    },
+    {
+      "id": "ropa-st-8",
+      "i": 26,
+      "w": "ett paraply",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en bokhandel",
+              "g": "c",
+              "en": "a bookshop"
+            },
+            {
+              "w": "en bowlinghall",
+              "g": "c",
+              "en": "a bowling alley"
+            },
+            {
+              "w": "en simhall",
+              "g": "c",
+              "en": "an indoor pool"
+            },
+            {
+              "w": "en klädbutik",
+              "g": "c",
+              "en": "a clothes shop"
+            },
+            {
+              "w": "en saluhall",
+              "g": "c",
+              "en": "a food hall"
+            },
+            {
+              "w": "ett museum",
+              "g": "n",
+              "en": "a museum"
+            },
+            {
+              "w": "ett café",
+              "g": "n",
+              "en": "a café"
+            },
+            {
+              "w": "ett bibliotek",
+              "g": "n",
+              "en": "a library"
+            },
+            {
+              "w": "ett köpcentrum",
+              "g": "n",
+              "en": "a shopping centre"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en park",
+              "g": "c",
+              "en": "a park"
+            },
+            {
+              "w": "en strand",
+              "g": "c",
+              "en": "a beach"
+            },
+            {
+              "w": "en skog",
+              "g": "c",
+              "en": "a forest"
+            },
+            {
+              "w": "en hamn",
+              "g": "c",
+              "en": "a harbour"
+            },
+            {
+              "w": "en loppmarknad",
+              "g": "c",
+              "en": "a flea market"
+            },
+            {
+              "w": "ett torg",
+              "g": "n",
+              "en": "a square"
+            },
+            {
+              "w": "ett naturreservat",
+              "g": "n",
+              "en": "a nature reserve"
+            },
+            {
+              "w": "ett friluftsbad",
+              "g": "n",
+              "en": "an outdoor pool"
+            },
+            {
+              "w": "ett fiskeläge",
+              "g": "n",
+              "en": "a fishing village"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Ska vi gå till en {A} eller en {B} i dag? Det regnar. Jag har mitt nya paraply. Det har aldrig fått vara ute.",
+        "n": "Ska vi gå till ett {A} eller ett {B} i dag? Det regnar. Jag har mitt nya paraply. Det har aldrig fått vara ute."
+      },
+      "en": "Shall we go to the {A} or the {B} today? It's raining. I've got my new umbrella. It has never been allowed outside.",
+      "ask": "Where does she want to go?",
+      "answers": [
+        {
+          "t": "To the {B}",
+          "r": "right"
+        },
+        {
+          "t": "To the {A}",
+          "r": "literal"
+        },
+        {
+          "t": "To the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nowhere, it's raining",
+          "r": "literal"
+        },
+        {
+          "t": "Home, to stay dry",
+          "r": "lost"
+        },
+        {
+          "t": "To buy another umbrella",
+          "r": "lost"
+        }
+      ],
+      "why": "An umbrella that has never been allowed outside: she wants the rain, so the {B}."
+    },
+    {
+      "id": "ropa-st-9",
+      "i": 13,
+      "w": "en handske",
+      "v": "fewwords@3",
+      "say": "Du har bara en handske. Ta mina. Jag fryser aldrig om händerna. Nästan aldrig.",
+      "en": "You've only got one glove. Take mine. My hands never get cold. Hardly ever.",
+      "ask": "Will his hands get cold?",
+      "answers": [
+        {
+          "t": "Probably, but he wants you warm",
+          "r": "right"
+        },
+        {
+          "t": "No, they never get cold",
+          "r": "literal"
+        },
+        {
+          "t": "No, he has another pair",
+          "r": "lost"
+        },
+        {
+          "t": "Only one of them",
+          "r": "part"
+        },
+        {
+          "t": "No, he'll stay indoors",
+          "r": "lost"
+        },
+        {
+          "t": "Yes, so he keeps his gloves",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Nästan aldrig\" gives him away: he gives you his gloves anyway."
+    },
+    {
+      "id": "ropa-st-10",
+      "i": 10,
+      "w": "en keps",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en skjorta",
+              "g": "c",
+              "en": "a shirt"
+            },
+            {
+              "w": "en blus",
+              "g": "c",
+              "en": "a blouse"
+            },
+            {
+              "w": "en kavaj",
+              "g": "c",
+              "en": "a blazer"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en klänning",
+              "g": "c",
+              "en": "a dress"
+            },
+            {
+              "w": "ett par kostymbyxor",
+              "g": "n",
+              "en": "suit trousers"
+            },
+            {
+              "w": "ett par finskor",
+              "g": "n",
+              "en": "smart shoes"
+            },
+            {
+              "w": "ett par chinos",
+              "g": "n",
+              "en": "chinos"
+            },
+            {
+              "w": "ett par lackskor",
+              "g": "n",
+              "en": "patent shoes"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Får jag ge dig ett litet tips? Kepsen är jättefin. Men till middagen hos din svärmor kanske du kan ha en {A} och inget på huvudet? Bara om du vill, förstås.",
+        "n": "Får jag ge dig ett litet tips? Kepsen är jättefin. Men till middagen hos din svärmor kanske du kan ha ett {A} och inget på huvudet? Bara om du vill, förstås."
+      },
+      "en": "May I give you a little tip? The cap is lovely. But for dinner at your mother-in-law's, maybe you could wear {A+} and nothing on your head? Only if you want to, of course.",
+      "ask": "How does he want you to dress for dinner?",
+      "answers": [
+        {
+          "t": "The {A}, without the cap",
+          "r": "right"
+        },
+        {
+          "t": "With the cap on",
+          "r": "literal"
+        },
+        {
+          "t": "The cap and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Any way you like",
+          "r": "literal"
+        },
+        {
+          "t": "With a nicer cap",
+          "r": "lost"
+        },
+        {
+          "t": "With a hat instead",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jättefin\" is the polite part; \"inget på huvudet\" is the real advice."
+    },
+    {
+      "id": "ropa-st-11",
+      "i": 28,
+      "w": "en kostym",
+      "v": "bigtalk@3",
+      "say": "Jag har designat en kostym som kommer att förändra världen. Den har fickor. Väldigt många fickor. Skissen är nästan klar, sedan 2019.",
+      "en": "I've designed a suit that will change the world. It has pockets. A great many pockets. The sketch has been almost finished since 2019.",
+      "ask": "How far has he got with the suit?",
+      "answers": [
+        {
+          "t": "He has barely started",
+          "r": "right"
+        },
+        {
+          "t": "It's almost finished",
+          "r": "literal"
+        },
+        {
+          "t": "It's already in the shops",
+          "r": "lost"
+        },
+        {
+          "t": "He's wearing it now",
+          "r": "lost"
+        },
+        {
+          "t": "It has changed the world",
+          "r": "literal"
+        },
+        {
+          "t": "Only the pockets are done",
+          "r": "part"
+        }
+      ],
+      "why": "\"Nästan klar, sedan 2019\": a sketch that has been almost finished for years is barely a start."
+    },
+    {
+      "id": "ropa-st-12",
+      "i": 0,
+      "w": "en t-shirt",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en skjorta",
+              "g": "c",
+              "en": "a shirt"
+            },
+            {
+              "w": "en blus",
+              "g": "c",
+              "en": "a blouse"
+            },
+            {
+              "w": "en tröja",
+              "g": "c",
+              "en": "a jumper"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en pikétröja",
+              "g": "c",
+              "en": "a polo shirt"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Du kan ha en t-shirt eller en {A} på grillfesten. T-shirten är bra. Den har ju nästan inga fläckar. Bara den lilla på magen, som alla kommer att titta på hela kvällen."
+      },
+      "en": "You can wear a T-shirt or {A+} to the barbecue. The T-shirt is fine. It has hardly any stains. Just the little one on the stomach, which everyone will look at all evening.",
+      "ask": "Which does he want you to wear?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The T-shirt",
+          "r": "literal"
+        },
+        {
+          "t": "The T-shirt and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever you like",
+          "r": "literal"
+        },
+        {
+          "t": "The T-shirt, inside out",
+          "r": "lost"
+        },
+        {
+          "t": "A brand-new T-shirt",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Bra\" is soon undone by the stain everyone \"kommer att titta på\": he wants the {A}."
+    },
+    {
+      "id": "ropa-st-13",
+      "i": 16,
+      "w": "en gympasko",
+      "v": "whirlwind@4",
+      "say": "Jag sprang ett maraton i morse. Av misstag. Jag skulle bara köpa mjölk, men folk började heja, och jag ville inte göra dem besvikna. Mina nya gympaskor är inte nya längre.",
+      "en": "I ran a marathon this morning. By accident. I was only going to buy milk, but people started cheering, and I didn't want to let them down. My new trainers aren't new any more.",
+      "ask": "What happened to the milk?",
+      "answers": [
+        {
+          "t": "He never bought it",
+          "r": "right"
+        },
+        {
+          "t": "He bought it after the race",
+          "r": "lost"
+        },
+        {
+          "t": "He drank it while running",
+          "r": "lost"
+        },
+        {
+          "t": "The crowd gave him some",
+          "r": "lost"
+        },
+        {
+          "t": "He bought two litres",
+          "r": "lost"
+        },
+        {
+          "t": "He left it at the finish",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jag skulle bara köpa mjölk, men…\": the marathon took the place of the shopping."
+    },
+    {
+      "id": "ropa-st-14",
+      "i": 7,
+      "w": "en jacka",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en t-shirt",
+              "g": "c",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "en skjorta",
+              "g": "c",
+              "en": "a shirt"
+            },
+            {
+              "w": "en blus",
+              "g": "c",
+              "en": "a blouse"
+            },
+            {
+              "w": "en topp",
+              "g": "c",
+              "en": "a top"
+            },
+            {
+              "w": "ett linne",
+              "g": "n",
+              "en": "a vest top"
+            },
+            {
+              "w": "ett par shorts",
+              "g": "n",
+              "en": "shorts"
+            },
+            {
+              "w": "ett par sandaler",
+              "g": "n",
+              "en": "sandals"
+            },
+            {
+              "w": "ett par tygskor",
+              "g": "n",
+              "en": "canvas shoes"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Ta en {A} eller en jacka, vad du vill. Termometern visar tjugo grader. Den sitter i köket, bredvid spisen.",
+        "n": "Ta ett {A} eller en jacka, vad du vill. Termometern visar tjugo grader. Den sitter i köket, bredvid spisen."
+      },
+      "en": "Take {A+} or a jacket, whatever you like. The thermometer says twenty degrees. It's in the kitchen, next to the cooker.",
+      "ask": "Which should you take?",
+      "answers": [
+        {
+          "t": "The jacket",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} and the jacket",
+          "r": "added"
+        },
+        {
+          "t": "A thinner jacket",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing extra",
+          "r": "lost"
+        },
+        {
+          "t": "A woolly hat",
+          "r": "lost"
+        }
+      ],
+      "why": "The thermometer hangs by the cooker: twenty degrees in the kitchen says nothing about outside."
+    },
+    {
+      "id": "ropa-st-15",
+      "i": 24,
+      "w": "en klocka",
+      "v": "literal@4",
+      "say": "Klockan du gav mig är mycket vacker. Dessutom visar den rätt tid två gånger per dygn. Exakt.",
+      "en": "The watch you gave me is very beautiful. What's more, it shows the right time twice a day. Exactly.",
+      "ask": "What's wrong with the watch?",
+      "answers": [
+        {
+          "t": "It has stopped",
+          "r": "right"
+        },
+        {
+          "t": "Nothing, it's beautiful",
+          "r": "literal"
+        },
+        {
+          "t": "It only works twice a day",
+          "r": "literal"
+        },
+        {
+          "t": "It runs two hours fast",
+          "r": "lost"
+        },
+        {
+          "t": "It's the wrong size",
+          "r": "lost"
+        },
+        {
+          "t": "It ticks too loudly",
+          "r": "lost"
+        }
+      ],
+      "why": "Only a watch that has stopped shows the right time twice a day."
+    },
+    {
+      "id": "ropa-st-16",
+      "i": 22,
+      "w": "en handväska",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en penna",
+              "g": "c",
+              "en": "a pen"
+            },
+            {
+              "w": "en spegel",
+              "g": "c",
+              "en": "a mirror"
+            },
+            {
+              "w": "en kam",
+              "g": "c",
+              "en": "a comb"
+            },
+            {
+              "w": "en plånbok",
+              "g": "c",
+              "en": "a purse"
+            },
+            {
+              "w": "en mobil",
+              "g": "c",
+              "en": "a phone"
+            },
+            {
+              "w": "en vattenflaska",
+              "g": "c",
+              "en": "a water bottle"
+            },
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "ett läppstift",
+              "g": "n",
+              "en": "a lipstick"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett anteckningsblock",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "ett paket tuggummi",
+              "g": "n",
+              "en": "a packet of gum"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en penna",
+              "g": "c",
+              "en": "a pen"
+            },
+            {
+              "w": "en spegel",
+              "g": "c",
+              "en": "a mirror"
+            },
+            {
+              "w": "en kam",
+              "g": "c",
+              "en": "a comb"
+            },
+            {
+              "w": "en plånbok",
+              "g": "c",
+              "en": "a purse"
+            },
+            {
+              "w": "en mobil",
+              "g": "c",
+              "en": "a phone"
+            },
+            {
+              "w": "en vattenflaska",
+              "g": "c",
+              "en": "a water bottle"
+            },
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "ett läppstift",
+              "g": "n",
+              "en": "a lipstick"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett anteckningsblock",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "ett paket tuggummi",
+              "g": "n",
+              "en": "a packet of gum"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Det får bara plats en sak till i hennes handväska, sa hon. En {A} eller en {B}. Sedan stoppade hon en {B} i min ficka. Jag är tydligen en väska nu.",
+        "n": "Det får bara plats en sak till i hennes handväska, sa hon. Ett {A} eller ett {B}. Sedan stoppade hon ett {B} i min ficka. Jag är tydligen en väska nu."
+      },
+      "en": "There's only room for one more thing in her handbag, she said. Either {A+} or {B+}. Then she put {B+} in my pocket. Apparently I'm a bag now.",
+      "ask": "Which one goes in her handbag?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "The {B}, later",
+          "r": "lost"
+        },
+        {
+          "t": "Something else",
+          "r": "lost"
+        }
+      ],
+      "why": "The {B} went into his pocket, so the {A} is the one that goes in the bag."
+    },
+    {
+      "id": "ropa-st-17",
+      "i": 4,
+      "w": "en kjol",
+      "v": "undecided@3",
+      "say": "Jag köpte en kjol till min fru. Sedan en till, i en annan färg. Sedan bytte jag båda mot ett presentkort. Är det fusk? Eller är det omtanke?",
+      "en": "I bought a skirt for my wife. Then another one, in a different colour. Then I swapped both for a gift card. Is that cheating? Or is it thoughtful?",
+      "ask": "Why will his wife get a gift card?",
+      "answers": [
+        {
+          "t": "He couldn't choose a skirt",
+          "r": "right"
+        },
+        {
+          "t": "She asked for a gift card",
+          "r": "lost"
+        },
+        {
+          "t": "The skirts were too short",
+          "r": "lost"
+        },
+        {
+          "t": "He lost the receipt",
+          "r": "lost"
+        },
+        {
+          "t": "The shop ran out",
+          "r": "lost"
+        },
+        {
+          "t": "He thinks gift cards are kinder",
+          "r": "literal"
+        }
+      ],
+      "why": "One skirt, then another colour, then neither: he never decided, so she gets a gift card."
+    },
+    {
+      "id": "ropa-st-18",
+      "i": 20,
+      "w": "en pyjamas",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en klänning",
+              "g": "c",
+              "en": "a dress"
+            },
+            {
+              "w": "en kjol",
+              "g": "c",
+              "en": "a skirt"
+            },
+            {
+              "w": "en blus",
+              "g": "c",
+              "en": "a blouse"
+            },
+            {
+              "w": "en kavaj",
+              "g": "c",
+              "en": "a blazer"
+            },
+            {
+              "w": "en paljettopp",
+              "g": "c",
+              "en": "a sequin top"
+            },
+            {
+              "w": "ett par pumps",
+              "g": "n",
+              "en": "high heels"
+            },
+            {
+              "w": "ett par finbyxor",
+              "g": "n",
+              "en": "smart trousers"
+            },
+            {
+              "w": "ett par sidenbyxor",
+              "g": "n",
+              "en": "silk trousers"
+            },
+            {
+              "w": "ett par lackskor",
+              "g": "n",
+              "en": "patent shoes"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag kan gå på festen i en {A} eller stanna hemma i pyjamas. Min {A} är ny. Pyjamasen har jag haft på mig sedan i fredags. Vi förstår varandra.",
+        "n": "Jag kan gå på festen i ett {A} eller stanna hemma i pyjamas. Mitt {A} är nytt. Pyjamasen har jag haft på mig sedan i fredags. Vi förstår varandra."
+      },
+      "en": "I can go to the party in {A+} or stay at home in my pyjamas. The {A} is new. The pyjamas I've been wearing since Friday. We understand each other.",
+      "ask": "What will she be wearing tonight?",
+      "answers": [
+        {
+          "t": "Her pyjamas, at home",
+          "r": "right"
+        },
+        {
+          "t": "The new {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} over her pyjamas",
+          "r": "added"
+        },
+        {
+          "t": "Her pyjamas, at the party",
+          "r": "part"
+        },
+        {
+          "t": "A borrowed outfit",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, after a shower",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is merely new; she and the pyjamas \"förstår varandra\". She's staying in."
+    },
+    {
+      "id": "ropa-st-19",
+      "i": 31,
+      "w": "en slips",
+      "v": "joker@3",
+      "say": "Pappa visade hur man knyter en slips när jag var femton. I dag hjälpte en kollega mig. Jag är trettiofem. Jag tränar fortfarande, okej?",
+      "en": "Dad showed me how to tie a tie when I was fifteen. Today a colleague helped me. I'm thirty-five. I'm still practising, okay?",
+      "ask": "How good is he at tying a tie?",
+      "answers": [
+        {
+          "t": "He still can't do it",
+          "r": "right"
+        },
+        {
+          "t": "He learnt it at fifteen",
+          "r": "literal"
+        },
+        {
+          "t": "He's an expert now",
+          "r": "lost"
+        },
+        {
+          "t": "He's teaching a colleague",
+          "r": "lost"
+        },
+        {
+          "t": "He only wears clip-on ties",
+          "r": "lost"
+        },
+        {
+          "t": "He has almost got it",
+          "r": "part"
+        }
+      ],
+      "why": "Twenty years after the lesson, a colleague still ties it for him: the joke hides that he can't."
+    },
+    {
+      "id": "ropa-st-20",
+      "i": 36,
+      "w": "en cylinderhatt",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en tiara",
+              "g": "c",
+              "en": "a tiara"
+            },
+            {
+              "w": "en fjäderboa",
+              "g": "c",
+              "en": "a feather boa"
+            },
+            {
+              "w": "en sidenhalsduk",
+              "g": "c",
+              "en": "a silk scarf"
+            },
+            {
+              "w": "en brosch",
+              "g": "c",
+              "en": "a brooch"
+            },
+            {
+              "w": "en rosett",
+              "g": "c",
+              "en": "a bow"
+            },
+            {
+              "w": "ett diadem",
+              "g": "n",
+              "en": "a diadem"
+            },
+            {
+              "w": "ett pärlhalsband",
+              "g": "n",
+              "en": "a pearl necklace"
+            },
+            {
+              "w": "ett pannband",
+              "g": "n",
+              "en": "a headband"
+            },
+            {
+              "w": "ett par långa handskar",
+              "g": "n",
+              "en": "long gloves"
+            },
+            {
+              "w": "ett par örhängen",
+              "g": "n",
+              "en": "earrings"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Min cylinderhatt eller en {A}, älskling? Med cylinderhatten blir jag två decimeter längre. Men publiken ska se mig, inte en hatt.",
+        "n": "Min cylinderhatt eller ett {A}, älskling? Med cylinderhatten blir jag två decimeter längre. Men publiken ska se mig, inte en hatt."
+      },
+      "en": "My top hat or {A+}, darling? The top hat makes me twenty centimetres taller. But the audience should see me, not a hat.",
+      "ask": "Which will she wear on stage?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The top hat",
+          "r": "literal"
+        },
+        {
+          "t": "The top hat and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, just herself",
+          "r": "lost"
+        },
+        {
+          "t": "An even taller hat",
+          "r": "lost"
+        },
+        {
+          "t": "A smaller top hat",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Publiken ska se mig, inte en hatt\": the top hat would steal the show, so the {A}."
+    },
+    {
+      "id": "ropa-st-21",
+      "i": 9,
+      "w": "en hatt",
+      "v": "deadpan@3",
+      "say": "Jag har köpt en hatt. Den är enorm och lila. Ingen har sagt något, men folk går över till andra sidan gatan. Äntligen lite plats.",
+      "en": "I've bought a hat. It's huge and purple. Nobody has said anything, but people cross to the other side of the street. Finally some room.",
+      "ask": "What does she like about the hat?",
+      "answers": [
+        {
+          "t": "People keep their distance",
+          "r": "right"
+        },
+        {
+          "t": "Its purple colour",
+          "r": "lost"
+        },
+        {
+          "t": "That nobody comments on it",
+          "r": "literal"
+        },
+        {
+          "t": "That it's fashionable",
+          "r": "lost"
+        },
+        {
+          "t": "That it keeps the sun off",
+          "r": "lost"
+        },
+        {
+          "t": "The compliments she gets",
+          "r": "lost"
+        }
+      ],
+      "why": "Crowds irritate her: people crossing the street is the point, \"äntligen lite plats\"."
+    },
+    {
+      "id": "ropa-st-22",
+      "i": 18,
+      "w": "en sandal",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en kiosk",
+              "g": "c",
+              "en": "a kiosk"
+            },
+            {
+              "w": "en glassbar",
+              "g": "c",
+              "en": "an ice-cream bar"
+            },
+            {
+              "w": "en pizzeria",
+              "g": "c",
+              "en": "a pizzeria"
+            },
+            {
+              "w": "en korvkiosk",
+              "g": "c",
+              "en": "a hot-dog stand"
+            },
+            {
+              "w": "ett café",
+              "g": "n",
+              "en": "a café"
+            },
+            {
+              "w": "ett bageri",
+              "g": "n",
+              "en": "a bakery"
+            },
+            {
+              "w": "ett gatukök",
+              "g": "n",
+              "en": "a snack bar"
+            },
+            {
+              "w": "ett konditori",
+              "g": "n",
+              "en": "a patisserie"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en kiosk",
+              "g": "c",
+              "en": "a kiosk"
+            },
+            {
+              "w": "en glassbar",
+              "g": "c",
+              "en": "an ice-cream bar"
+            },
+            {
+              "w": "en pizzeria",
+              "g": "c",
+              "en": "a pizzeria"
+            },
+            {
+              "w": "en korvkiosk",
+              "g": "c",
+              "en": "a hot-dog stand"
+            },
+            {
+              "w": "ett café",
+              "g": "n",
+              "en": "a café"
+            },
+            {
+              "w": "ett bageri",
+              "g": "n",
+              "en": "a bakery"
+            },
+            {
+              "w": "ett gatukök",
+              "g": "n",
+              "en": "a snack bar"
+            },
+            {
+              "w": "ett konditori",
+              "g": "n",
+              "en": "a patisserie"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Du får välja. En {A} tio minuter bort, eller en {B} på andra sidan gatan. Jag har nya sandaler som skaver lite. Men det är du som bestämmer.",
+        "n": "Du får välja. Ett {A} tio minuter bort, eller ett {B} på andra sidan gatan. Jag har nya sandaler som skaver lite. Men det är du som bestämmer."
+      },
+      "en": "You choose. The {A} ten minutes away, or the {B} across the street. I've got new sandals that rub a bit. But it's your decision.",
+      "ask": "Where does he hope you'll go?",
+      "answers": [
+        {
+          "t": "To the {B}",
+          "r": "right"
+        },
+        {
+          "t": "To the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "To the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Wherever you decide",
+          "r": "literal"
+        },
+        {
+          "t": "Home, to change shoes",
+          "r": "lost"
+        },
+        {
+          "t": "To a shoe shop",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Men det är du som bestämmer\" sounds fair, but the rubbing sandals point across the street: the {B}."
+    },
+    {
+      "id": "ropa-st-23",
+      "i": 30,
+      "w": "shorts",
+      "v": "literal@4",
+      "say": "Det är 31 grader. Du sa att jag måste ha kostym på bröllopet. Du sa inget om långa byxor. Shorts är också byxor, bara kortare.",
+      "en": "It's 31 degrees. You said I have to wear a suit to the wedding. You said nothing about long trousers. Shorts are trousers too, just shorter.",
+      "ask": "How will he turn up at the wedding?",
+      "answers": [
+        {
+          "t": "In a suit jacket and shorts",
+          "r": "right"
+        },
+        {
+          "t": "In a full suit",
+          "r": "lost"
+        },
+        {
+          "t": "In shorts and a T-shirt",
+          "r": "part"
+        },
+        {
+          "t": "In long trousers",
+          "r": "lost"
+        },
+        {
+          "t": "He won't go at all",
+          "r": "lost"
+        },
+        {
+          "t": "In a suit, carrying shorts",
+          "r": "lost"
+        }
+      ],
+      "why": "He keeps the rule to the letter: a suit, yes, with shorts instead of long trousers."
+    },
+    {
+      "id": "ropa-st-24",
+      "i": 35,
+      "w": "kalsonger",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en tröja",
+              "g": "c",
+              "en": "a jumper"
+            },
+            {
+              "w": "en halsduk",
+              "g": "c",
+              "en": "a scarf"
+            },
+            {
+              "w": "en mössa",
+              "g": "c",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en luvtröja",
+              "g": "c",
+              "en": "a hoodie"
+            },
+            {
+              "w": "ett par handskar",
+              "g": "n",
+              "en": "gloves"
+            },
+            {
+              "w": "ett par vantar",
+              "g": "n",
+              "en": "mittens"
+            },
+            {
+              "w": "ett par tofflor",
+              "g": "n",
+              "en": "slippers"
+            },
+            {
+              "w": "ett skärp",
+              "g": "n",
+              "en": "a belt"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Mormor frågade om jag ville ha kalsonger eller en {A} i julklapp. Jag sa en {A}, tydligt. Nu har jag fjorton par kalsonger. Hon hör det hon vill.",
+        "n": "Mormor frågade om jag ville ha kalsonger eller ett {A} i julklapp. Jag sa ett {A}, tydligt. Nu har jag fjorton par kalsonger. Hon hör det hon vill."
+      },
+      "en": "Grandma asked whether I wanted underpants or {A+} for Christmas. I said {A+}, clearly. Now I own fourteen pairs of underpants. She hears what she wants to hear.",
+      "ask": "What did Grandma give him?",
+      "answers": [
+        {
+          "t": "More underpants",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} and underpants",
+          "r": "added"
+        },
+        {
+          "t": "Nothing this year",
+          "r": "lost"
+        },
+        {
+          "t": "Socks instead",
+          "r": "lost"
+        },
+        {
+          "t": "Money for the {A}",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Fjorton par kalsonger\" and \"hon hör det hon vill\": he asked for the {A} and got underpants again."
+    },
+    {
+      "id": "ropa-st-25",
+      "i": 27,
+      "w": "kläder",
+      "v": "undecided@3",
+      "say": "Alla mina kläder ligger på sängen. Alla. Jag ska bara på bio. Filmen började för tjugo minuter sedan. Är blått för glatt?",
+      "en": "All my clothes are lying on the bed. All of them. I'm only going to the cinema. The film started twenty minutes ago. Is blue too cheerful?",
+      "ask": "Why is he still at home?",
+      "answers": [
+        {
+          "t": "He can't decide what to wear",
+          "r": "right"
+        },
+        {
+          "t": "He's tidying his wardrobe",
+          "r": "literal"
+        },
+        {
+          "t": "He doesn't like the cinema",
+          "r": "lost"
+        },
+        {
+          "t": "The film was cancelled",
+          "r": "lost"
+        },
+        {
+          "t": "He's waiting for a friend",
+          "r": "lost"
+        },
+        {
+          "t": "His clothes are in the wash",
+          "r": "lost"
+        }
+      ],
+      "why": "Every piece of clothing on the bed and \"Är blått för glatt?\": he can't choose, and the film has started."
+    },
+    {
+      "id": "ropa-st-26",
+      "i": 25,
+      "w": "en ring",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "en kanelbulle",
+              "g": "c",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "en chokladbit",
+              "g": "c",
+              "en": "a piece of chocolate"
+            },
+            {
+              "w": "en mandarin",
+              "g": "c",
+              "en": "a mandarin"
+            },
+            {
+              "w": "en klubba",
+              "g": "c",
+              "en": "a lollipop"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kex",
+              "g": "n",
+              "en": "a biscuit"
+            },
+            {
+              "w": "ett wienerbröd",
+              "g": "n",
+              "en": "a Danish pastry"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag har en ring i ena fickan och en {A} i den andra. Säger hon nej, så säger jag att jag bara ville bjuda på en {A}.",
+        "n": "Jag har en ring i ena fickan och ett {A} i den andra. Säger hon nej, så säger jag att jag bara ville bjuda på ett {A}."
+      },
+      "en": "I've got a ring in one pocket and {A+} in the other. If she says no, I'll say I only wanted to offer her {A+}.",
+      "ask": "What is he about to do?",
+      "answers": [
+        {
+          "t": "Ask her to marry him",
+          "r": "right"
+        },
+        {
+          "t": "Offer her the {A}",
+          "r": "literal"
+        },
+        {
+          "t": "Eat the {A} himself",
+          "r": "lost"
+        },
+        {
+          "t": "Sell the ring",
+          "r": "lost"
+        },
+        {
+          "t": "Propose with the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Take the ring back to the shop",
+          "r": "lost"
+        }
+      ],
+      "why": "A ring in one pocket and an excuse in the other: he is going to propose, and the {A} is his way out."
+    },
+    {
+      "id": "ropa-st-27",
+      "i": 5,
+      "w": "en klänning",
+      "v": "star@3",
+      "say": "Min röda klänning har varit på premiärer och kungliga middagar, älskling. I dag får den följa med mig till apoteket. Den förtjänar det.",
+      "en": "My red dress has been to premieres and royal dinners, darling. Today it gets to come with me to the chemist's. It deserves it.",
+      "ask": "What's special about today's outing?",
+      "answers": [
+        {
+          "t": "Nothing, it's just the chemist's",
+          "r": "right"
+        },
+        {
+          "t": "It's a royal dinner",
+          "r": "literal"
+        },
+        {
+          "t": "It's a premiere",
+          "r": "literal"
+        },
+        {
+          "t": "It's her birthday",
+          "r": "lost"
+        },
+        {
+          "t": "She's meeting a famous friend",
+          "r": "lost"
+        },
+        {
+          "t": "She's buying a new dress",
+          "r": "lost"
+        }
+      ],
+      "why": "The dress that went to premieres is going to the chemist's: she makes an errand grand."
+    },
+    {
+      "id": "ropa-st-28",
+      "i": 37,
+      "w": "en rosett",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en lampa",
+              "g": "c",
+              "en": "a lamp"
+            },
+            {
+              "w": "en kaktus",
+              "g": "c",
+              "en": "a cactus"
+            },
+            {
+              "w": "en soffa",
+              "g": "c",
+              "en": "a sofa"
+            },
+            {
+              "w": "en brevlåda",
+              "g": "c",
+              "en": "a letterbox"
+            },
+            {
+              "w": "en tekanna",
+              "g": "c",
+              "en": "a teapot"
+            },
+            {
+              "w": "ett bord",
+              "g": "n",
+              "en": "a table"
+            },
+            {
+              "w": "ett träd",
+              "g": "n",
+              "en": "a tree"
+            },
+            {
+              "w": "ett kylskåp",
+              "g": "n",
+              "en": "a fridge"
+            },
+            {
+              "w": "ett piano",
+              "g": "n",
+              "en": "a piano"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Lillasyster vill sätta en rosett på mig, en på pappa och en på vår {A}. Pappa smet. En {A} kan inte smita. Jag sitter kvar.",
+        "n": "Lillasyster vill sätta en rosett på mig, en på pappa och en på vårt {A}. Pappa smet. Ett {A} kan inte smita. Jag sitter kvar."
+      },
+      "en": "My little sister wants to put a bow on me, one on Dad and one on our {A}. Dad slipped away. The {A} can't slip away. I'm staying put.",
+      "ask": "Who ends up with a bow?",
+      "answers": [
+        {
+          "t": "She and the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Only the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Dad and the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Only her little sister",
+          "r": "lost"
+        },
+        {
+          "t": "All three of them",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody, she slipped away too",
+          "r": "lost"
+        }
+      ],
+      "why": "Dad got away and the {A} can't, but \"jag sitter kvar\" means she stays too: two bows."
+    },
+    {
+      "id": "ropa-st-29",
+      "i": 17,
+      "w": "en stövel",
+      "v": "fewwords@3",
+      "say": "Dina stövlar stod ute. Det regnade. De står i hallen nu. Med tidningspapper i.",
+      "en": "Your boots were outside. It was raining. They're in the hall now. With newspaper inside.",
+      "ask": "What did he do?",
+      "answers": [
+        {
+          "t": "Brought your wet boots in to dry",
+          "r": "right"
+        },
+        {
+          "t": "Read the newspaper in the hall",
+          "r": "lost"
+        },
+        {
+          "t": "Left the boots out in the rain",
+          "r": "literal"
+        },
+        {
+          "t": "Bought you new boots",
+          "r": "lost"
+        },
+        {
+          "t": "Threw the boots away",
+          "r": "lost"
+        },
+        {
+          "t": "Wore your boots",
+          "r": "lost"
+        }
+      ],
+      "why": "Out in the rain, now in the hall with newspaper inside: he dried them, without saying so."
+    },
+    {
+      "id": "ropa-st-30",
+      "i": 34,
+      "w": "en balettsko",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "ett par fotbollsskor",
+              "g": "n",
+              "en": "football boots"
+            },
+            {
+              "w": "ett par gympaskor",
+              "g": "n",
+              "en": "trainers"
+            },
+            {
+              "w": "ett par löparskor",
+              "g": "n",
+              "en": "running shoes"
+            },
+            {
+              "w": "ett par träningsskor",
+              "g": "n",
+              "en": "sports shoes"
+            }
+          ]
+        }
+      },
+      "say": {
+        "n": "Din dotters balettskor är jättefina. Jag dansade själv i tre år, på ett kryssningsfartyg. Men till fotbollsträningen kanske ett {A} är bättre? Bara ett förslag."
+      },
+      "en": "Your daughter's ballet shoes are lovely. I danced myself for three years, on a cruise ship. But for football practice, maybe {A+} would be better? Just a suggestion.",
+      "ask": "Which shoes does he think your daughter should wear?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The ballet shoes",
+          "r": "literal"
+        },
+        {
+          "t": "Ballet shoes and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever she likes",
+          "r": "literal"
+        },
+        {
+          "t": "No shoes at all",
+          "r": "lost"
+        },
+        {
+          "t": "Dance shoes from the ship",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jättefina\" is polite; \"kanske … är bättre\" is the real advice for football."
+    },
+    {
+      "id": "ropa-st-31",
+      "i": 3,
+      "w": "jeans",
+      "v": "bigtalk@3",
+      "say": "Min syster sa att man inte går på bröllop i jeans. Så jag kom på att jag skulle ha kostym. Briljant idé. Alla sa att jag var snyggast där.",
+      "en": "My sister said you don't go to a wedding in jeans. So I came up with the idea of wearing a suit. Brilliant idea. Everyone said I was the best-looking one there.",
+      "ask": "Whose idea was the suit really?",
+      "answers": [
+        {
+          "t": "His sister's",
+          "r": "right"
+        },
+        {
+          "t": "His own",
+          "r": "literal"
+        },
+        {
+          "t": "The bride's",
+          "r": "lost"
+        },
+        {
+          "t": "His mother's",
+          "r": "lost"
+        },
+        {
+          "t": "Everyone's at the wedding",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody's, he wore jeans",
+          "r": "lost"
+        }
+      ],
+      "why": "His sister ruled out the jeans; \"jag kom på\" is him taking the credit."
+    },
+    {
+      "id": "ropa-st-32",
+      "i": 6,
+      "w": "en tröja",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en halsduk",
+              "g": "c",
+              "en": "a scarf"
+            },
+            {
+              "w": "en sjal",
+              "g": "c",
+              "en": "a shawl"
+            },
+            {
+              "w": "en handväska",
+              "g": "c",
+              "en": "a handbag"
+            },
+            {
+              "w": "en plånbok",
+              "g": "c",
+              "en": "a purse"
+            },
+            {
+              "w": "en klocka",
+              "g": "c",
+              "en": "a watch"
+            },
+            {
+              "w": "ett paraply",
+              "g": "n",
+              "en": "an umbrella"
+            },
+            {
+              "w": "ett halsband",
+              "g": "n",
+              "en": "a necklace"
+            },
+            {
+              "w": "ett armband",
+              "g": "n",
+              "en": "a bracelet"
+            },
+            {
+              "w": "ett par örhängen",
+              "g": "n",
+              "en": "earrings"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Ska vi ge mamma en tröja eller en {A}? En tröja kan bli för stor, för liten, fel färg eller kliig. En {A} kan bara bli fel på ett sätt.",
+        "n": "Ska vi ge mamma en tröja eller ett {A}? En tröja kan bli för stor, för liten, fel färg eller kliig. Ett {A} kan bara bli fel på ett sätt."
+      },
+      "en": "Shall we give Mum a jumper or {A+}? A jumper can be too big, too small, the wrong colour or itchy. With {A+}, only one thing can go wrong.",
+      "ask": "Which present does he want to buy?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The jumper",
+          "r": "refused"
+        },
+        {
+          "t": "The jumper and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "A jumper in two sizes",
+          "r": "lost"
+        },
+        {
+          "t": "A bigger jumper",
+          "r": "lost"
+        }
+      ],
+      "why": "Four ways a jumper can go wrong against one for the {A}: he has already chosen."
+    },
+    {
+      "id": "ropa-st-33",
+      "i": 19,
+      "w": "en baddräkt",
+      "v": "whirlwind@4",
+      "say": "Jag köpte en baddräkt till min syster i Spanien. Fel storlek. Nu har en staty i Malmö en ny baddräkt. Ingen vet hur det gick till. Konstigt.",
+      "en": "I bought a swimsuit for my sister in Spain. Wrong size. Now a statue in Malmö has a new swimsuit. Nobody knows how that happened. Strange.",
+      "ask": "What did he do with the swimsuit?",
+      "answers": [
+        {
+          "t": "Put it on a statue",
+          "r": "right"
+        },
+        {
+          "t": "Gave it to his sister",
+          "r": "literal"
+        },
+        {
+          "t": "Swapped it for another size",
+          "r": "lost"
+        },
+        {
+          "t": "Wore it himself",
+          "r": "lost"
+        },
+        {
+          "t": "Lost it in Spain",
+          "r": "lost"
+        },
+        {
+          "t": "Threw it in the sea",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Ingen vet hur det gick till\", from the man with a swimsuit in the wrong size: he dressed the statue."
+    },
+    {
+      "id": "ropa-st-34",
+      "i": 32,
+      "w": "solglasögon",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en konsert",
+              "g": "c",
+              "en": "a concert"
+            },
+            {
+              "w": "en utställning",
+              "g": "c",
+              "en": "an exhibition"
+            },
+            {
+              "w": "en loppis",
+              "g": "c",
+              "en": "a flea market"
+            },
+            {
+              "w": "en fotbollsmatch",
+              "g": "c",
+              "en": "a football match"
+            },
+            {
+              "w": "en danskurs",
+              "g": "c",
+              "en": "a dance class"
+            },
+            {
+              "w": "ett museum",
+              "g": "n",
+              "en": "a museum"
+            },
+            {
+              "w": "ett kalas",
+              "g": "n",
+              "en": "a party"
+            },
+            {
+              "w": "ett bröllop",
+              "g": "n",
+              "en": "a wedding"
+            },
+            {
+              "w": "ett föredrag",
+              "g": "n",
+              "en": "a talk"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Vill du gå på en {A} eller ligga i hängmattan med mig? Jag har redan solglasögonen på. Och jag tänker inte resa mig förrän i september.",
+        "n": "Vill du gå på ett {A} eller ligga i hängmattan med mig? Jag har redan solglasögonen på. Och jag tänker inte resa mig förrän i september."
+      },
+      "en": "Do you want to go to {A+} or lie in the hammock with me? I've already got my sunglasses on. And I'm not planning to get up before September.",
+      "ask": "What does he hope you'll choose?",
+      "answers": [
+        {
+          "t": "The hammock with him",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, then the hammock",
+          "r": "added"
+        },
+        {
+          "t": "The {A} in September",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, on his own",
+          "r": "lost"
+        },
+        {
+          "t": "A walk in the sun",
+          "r": "lost"
+        }
+      ],
+      "why": "Sunglasses on and no plans to move before September: he offers the {A}, but hopes for the hammock."
+    },
+    {
+      "id": "ropa-st-35",
+      "i": 15,
+      "w": "en sko",
+      "v": "literal@4",
+      "say": "Skorna har rätt storlek. Det står 42 på dem, och jag har storlek 42. Det är alltså mina fötter som har fel.",
+      "en": "The shoes are the right size. It says 42 on them, and I'm a size 42. So it's my feet that are wrong.",
+      "ask": "How do the shoes fit?",
+      "answers": [
+        {
+          "t": "Badly, they're too small",
+          "r": "right"
+        },
+        {
+          "t": "Perfectly, they're size 42",
+          "r": "literal"
+        },
+        {
+          "t": "They're too big",
+          "r": "lost"
+        },
+        {
+          "t": "Only the left one fits",
+          "r": "part"
+        },
+        {
+          "t": "He hasn't tried them on",
+          "r": "lost"
+        },
+        {
+          "t": "His feet will get used to them",
+          "r": "lost"
+        }
+      ],
+      "why": "If his feet are \"wrong\", the shoes don't fit, whatever the label says."
+    },
+    {
+      "id": "ropa-st-36",
+      "i": 8,
+      "w": "en rock",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en jacka",
+              "g": "c",
+              "en": "a jacket"
+            },
+            {
+              "w": "en kofta",
+              "g": "c",
+              "en": "a cardigan"
+            },
+            {
+              "w": "en luvtröja",
+              "g": "c",
+              "en": "a hoodie"
+            },
+            {
+              "w": "en regnjacka",
+              "g": "c",
+              "en": "a raincoat"
+            },
+            {
+              "w": "en fleecetröja",
+              "g": "c",
+              "en": "a fleece"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Rocken eller en {A}? Rocken är varm, det är sant. Den har också fjorton knappar. Bussen går om två minuter."
+      },
+      "en": "The coat or {A+}? The coat is warm, that's true. It also has fourteen buttons. The bus leaves in two minutes.",
+      "ask": "Which should you grab?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The coat",
+          "r": "literal"
+        },
+        {
+          "t": "The coat and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "The coat, half buttoned",
+          "r": "part"
+        },
+        {
+          "t": "Neither, just run",
+          "r": "lost"
+        },
+        {
+          "t": "Whichever is warmer",
+          "r": "literal"
+        }
+      ],
+      "why": "Fourteen buttons and two minutes: \"varm, det är sant\" is a concession. Take the {A}."
+    },
+    {
+      "id": "ropa-st-37",
+      "i": 29,
+      "w": "en blus",
+      "v": "undecided@3",
+      "say": "Min syster frågade vad jag tycker om hennes nya blus. Jag ville inte ljuga och inte vara elak. Så jag sa att knapparna är väldigt fina. Är det en lögn?",
+      "en": "My sister asked what I think of her new blouse. I didn't want to lie or be mean. So I said the buttons are very nice. Is that a lie?",
+      "ask": "What does he think of the blouse?",
+      "answers": [
+        {
+          "t": "He doesn't like it",
+          "r": "right"
+        },
+        {
+          "t": "He loves the buttons",
+          "r": "literal"
+        },
+        {
+          "t": "He likes it a lot",
+          "r": "lost"
+        },
+        {
+          "t": "It's too small for her",
+          "r": "lost"
+        },
+        {
+          "t": "He wants one too",
+          "r": "lost"
+        },
+        {
+          "t": "He hasn't seen it yet",
+          "r": "lost"
+        }
+      ],
+      "why": "Praising only the buttons is how he avoids lying about the rest."
+    },
+    {
+      "id": "ropa-st-38",
+      "i": 21,
+      "w": "ett skärp",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en konsert",
+              "g": "c",
+              "en": "a concert"
+            },
+            {
+              "w": "en utställning",
+              "g": "c",
+              "en": "an exhibition"
+            },
+            {
+              "w": "en fotbollsmatch",
+              "g": "c",
+              "en": "a football match"
+            },
+            {
+              "w": "en dansuppvisning",
+              "g": "c",
+              "en": "a dance show"
+            },
+            {
+              "w": "en pjäs",
+              "g": "c",
+              "en": "a play"
+            },
+            {
+              "w": "ett kalas",
+              "g": "n",
+              "en": "a party"
+            },
+            {
+              "w": "ett bröllop",
+              "g": "n",
+              "en": "a wedding"
+            },
+            {
+              "w": "ett dop",
+              "g": "n",
+              "en": "a christening"
+            },
+            {
+              "w": "ett föredrag",
+              "g": "n",
+              "en": "a talk"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en konsert",
+              "g": "c",
+              "en": "a concert"
+            },
+            {
+              "w": "en utställning",
+              "g": "c",
+              "en": "an exhibition"
+            },
+            {
+              "w": "en fotbollsmatch",
+              "g": "c",
+              "en": "a football match"
+            },
+            {
+              "w": "en dansuppvisning",
+              "g": "c",
+              "en": "a dance show"
+            },
+            {
+              "w": "en pjäs",
+              "g": "c",
+              "en": "a play"
+            },
+            {
+              "w": "ett kalas",
+              "g": "n",
+              "en": "a party"
+            },
+            {
+              "w": "ett bröllop",
+              "g": "n",
+              "en": "a wedding"
+            },
+            {
+              "w": "ett dop",
+              "g": "n",
+              "en": "a christening"
+            },
+            {
+              "w": "ett föredrag",
+              "g": "n",
+              "en": "a talk"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Om jag vill följa med på en {A} eller en {B}? Jag har redan mitt fina skärp på mig. Det har jag bara på en {B}. Det har hänt två gånger.",
+        "n": "Om jag vill följa med på ett {A} eller ett {B}? Jag har redan mitt fina skärp på mig. Det har jag bara på ett {B}. Det har hänt två gånger."
+      },
+      "en": "Whether I want to come to the {A} or the {B}? I'm already wearing my good belt. I only wear it to {B+}. That has happened twice.",
+      "ask": "Which one is she coming to?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither, she's staying home",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A shop, to buy a belt",
+          "r": "lost"
+        }
+      ],
+      "why": "She doesn't say yes, but her good belt is on, and she only wears it to {B+}."
+    }
+  ],
+  "fits": [
+    {
+      "id": "ropa-wf-1",
+      "i": 35,
+      "w": "kalsonger",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "På första dejten hade jag mina randiga ___ på mig. Ingen såg dem, men jag visste. Det gav mig mod. Och lite panik.",
+      "en": "On the first date I had my striped underpants on. Nobody saw them, but I knew. It gave me courage. And a bit of panic.",
+      "options": [
+        [
+          "kalsonger"
+        ],
+        [
+          "byxor"
+        ],
+        [
+          "shorts"
+        ],
+        [
+          "jeans"
+        ],
+        [
+          "solglasögon"
+        ],
+        [
+          "handskar"
+        ]
+      ],
+      "why": "\"Ingen såg dem, men jag visste\": only underwear stays hidden."
+    },
+    {
+      "id": "ropa-wf-2",
+      "i": 36,
+      "w": "en cylinderhatt",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "När jag kom in på teatern i min nya ___ blev det helt ___. Alla tittade på mig. Mannen bakom mig såg nog inte mycket av pjäsen.",
+      "en": "When I walked into the theatre in my new top hat, it went completely quiet. Everyone looked at me. The man behind me probably didn't see much of the play.",
+      "options": [
+        [
+          "cylinderhatt",
+          "tyst"
+        ],
+        [
+          "keps",
+          "tyst"
+        ],
+        [
+          "cylinderhatt",
+          "tomt"
+        ],
+        [
+          "halsduk",
+          "tyst"
+        ],
+        [
+          "mössa",
+          "mörkt"
+        ],
+        [
+          "handväska",
+          "ljust"
+        ]
+      ],
+      "why": "Everyone stares, and the man behind can't see the stage: something tall on her head, and a hush."
+    },
+    {
+      "id": "ropa-wf-3",
+      "i": 11,
+      "w": "en mössa",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Det är tjugo grader varmt, men jag har ändå ___ på mig. Jag klippte mig själv i går. Ingen behöver ___ resultatet.",
+      "en": "It's twenty degrees, but I'm still wearing a woolly hat. I cut my own hair yesterday. Nobody needs to see the result.",
+      "options": [
+        [
+          "mössa",
+          "se"
+        ],
+        [
+          "halsduk",
+          "se"
+        ],
+        [
+          "solglasögon",
+          "se"
+        ],
+        [
+          "baddräkt",
+          "se"
+        ],
+        [
+          "mössa",
+          "höra"
+        ],
+        [
+          "vantar",
+          "glömma"
+        ]
+      ],
+      "why": "The home haircut explains the woolly hat in the warmth: it hides her hair from view."
+    },
+    {
+      "id": "ropa-wf-4",
+      "i": 20,
+      "w": "en pyjamas",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Jag har ___ på mig hela söndagen. Grannen tror att jag är ___. Jag är bara väldigt effektiv på att vila.",
+      "en": "I wear pyjamas all Sunday. The neighbour thinks I'm ill. I'm just very efficient at resting.",
+      "options": [
+        [
+          "pyjamas",
+          "sjuk"
+        ],
+        [
+          "kostym",
+          "sjuk"
+        ],
+        [
+          "pyjamas",
+          "upptagen"
+        ],
+        [
+          "baddräkt",
+          "sjuk"
+        ],
+        [
+          "kostym",
+          "rik"
+        ],
+        [
+          "stövlar",
+          "trött"
+        ]
+      ],
+      "why": "Pyjamas all day makes the neighbour think he's ill; \"bara\" says he's only resting."
+    },
+    {
+      "id": "ropa-wf-5",
+      "i": 24,
+      "w": "en klocka",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Du frågade om jag har ___. Ja, jag äger en. Den ligger hemma i en låda. Om du vill veta vad klockan är, får du fråga någon annan.",
+      "en": "You asked if I have a watch. Yes, I own one. It's at home in a drawer. If you want to know the time, you'll have to ask someone else.",
+      "options": [
+        [
+          "en klocka"
+        ],
+        [
+          "en penna"
+        ],
+        [
+          "en kam"
+        ],
+        [
+          "en karta"
+        ],
+        [
+          "en näsduk"
+        ],
+        [
+          "en spegel"
+        ]
+      ],
+      "why": "Asking someone if they \"have\" one, to learn the time: a watch. He answers the question, not the need."
+    },
+    {
+      "id": "ropa-wf-6",
+      "i": 31,
+      "w": "en slips",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han har ___ på sig varje dag, fast han jobbar hemma. Han säger att det får honom att känna sig ___. Katten är inte imponerad.",
+      "en": "He wears a tie every day, even though he works from home. He says it makes him feel important. The cat isn't impressed.",
+      "options": [
+        [
+          "slips",
+          "viktig"
+        ],
+        [
+          "pyjamas",
+          "viktig"
+        ],
+        [
+          "slips",
+          "lat"
+        ],
+        [
+          "slips",
+          "trött"
+        ],
+        [
+          "mjukisbyxor",
+          "viktig"
+        ],
+        [
+          "tofflor",
+          "smart"
+        ]
+      ],
+      "why": "\"Fast han jobbar hemma\" calls for something formal, and he wears it to feel important."
+    },
+    {
+      "id": "ropa-wf-7",
+      "i": 4,
+      "w": "en kjol",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ska jag säga till min syster att hennes ___ har fastnat i strumpbyxorna? Hon har gått runt så på hela festen. Det vore ___ att inte säga något. Eller vore det snällare?",
+      "en": "Should I tell my sister that her skirt is caught in her tights? She's been walking around like that the whole party. It would be mean not to say anything. Or would it be kinder?",
+      "options": [
+        [
+          "kjol",
+          "elakt"
+        ],
+        [
+          "kjol",
+          "snällt"
+        ],
+        [
+          "mössa",
+          "elakt"
+        ],
+        [
+          "klänning",
+          "snällt"
+        ],
+        [
+          "halsduk",
+          "viktigt"
+        ],
+        [
+          "vante",
+          "elakt"
+        ]
+      ],
+      "why": "\"Eller vore det snällare?\" needs the opposite of kind before it: mean."
+    },
+    {
+      "id": "ropa-wf-8",
+      "i": 2,
+      "w": "byxor",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Mina nya ___ är väldigt tajta. Jag har stått upp på hela bröllopet och sagt att jag gillar utsikten.",
+      "en": "My new trousers are very tight. I've stood through the whole wedding and said I like the view.",
+      "options": [
+        [
+          "byxor"
+        ],
+        [
+          "strumpor"
+        ],
+        [
+          "handskar"
+        ],
+        [
+          "glasögon"
+        ],
+        [
+          "solglasögon"
+        ],
+        [
+          "sandaler"
+        ]
+      ],
+      "why": "Standing the whole wedding: he can't sit down, so the tight thing is on his legs."
+    },
+    {
+      "id": "ropa-wf-9",
+      "i": 33,
+      "w": "en pumps",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Jag dansade i mina ___ hela natten, älskling. I morse fick jag ___ ner för trappan, som en drottning.",
+      "en": "I danced in my high heels all night, darling. This morning I had to be carried down the stairs, like a queen.",
+      "options": [
+        [
+          "pumps",
+          "bäras"
+        ],
+        [
+          "tofflor",
+          "bäras"
+        ],
+        [
+          "gympaskor",
+          "krypa"
+        ],
+        [
+          "pumps",
+          "springa"
+        ],
+        [
+          "pumps",
+          "dansa"
+        ],
+        [
+          "sandaler",
+          "hoppa"
+        ]
+      ],
+      "why": "A night in high heels leaves her feet sore, and \"som en drottning\" makes being carried grand."
+    },
+    {
+      "id": "ropa-wf-10",
+      "i": 26,
+      "w": "ett paraply",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Det regnade hela dagen. Jag hade ___ med mig men öppnade det aldrig. Jag kom hem helt ___. Det var precis vad jag ville.",
+      "en": "It rained all day. I had an umbrella with me but never opened it. I came home completely wet. It was exactly what I wanted.",
+      "options": [
+        [
+          "ett paraply",
+          "blöt"
+        ],
+        [
+          "ett paraply",
+          "torr"
+        ],
+        [
+          "ett paraply",
+          "solbränd"
+        ],
+        [
+          "ett regnställ",
+          "torr"
+        ],
+        [
+          "ett paket",
+          "torr"
+        ],
+        [
+          "ett kuvert",
+          "solbränd"
+        ]
+      ],
+      "why": "An umbrella never opened in a day of rain means wet, and \"precis vad jag ville\" is her quiet oddness."
+    },
+    {
+      "id": "ropa-wf-11",
+      "i": 13,
+      "w": "en handske",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Din ___ låg i snön vid bussen. Den ligger ___ nu. Torr i morgon. Säg inget.",
+      "en": "Your glove was lying in the snow by the bus. It's on the radiator now. Dry by tomorrow. Don't mention it.",
+      "options": [
+        [
+          "handske",
+          "på elementet"
+        ],
+        [
+          "handske",
+          "i frysen"
+        ],
+        [
+          "mössa",
+          "i kylskåpet"
+        ],
+        [
+          "halsduk",
+          "i badkaret"
+        ],
+        [
+          "vante",
+          "i diskhon"
+        ],
+        [
+          "sko",
+          "i snön"
+        ]
+      ],
+      "why": "\"Torr i morgon\": he found it in the snow and put it somewhere warm."
+    },
+    {
+      "id": "ropa-wf-12",
+      "i": 34,
+      "w": "en balettsko",
+      "v": "polite@3",
+      "gaps": 1,
+      "say": "Jag har lånat ut mina gamla ___ till din dotter. Jag dansade i dem i fyra år, i en liten fjällby. Hon behöver bara öva på att stå på tå först, om det är okej.",
+      "en": "I've lent my old ballet shoes to your daughter. I danced in them for four years, in a little mountain village. She just needs to practise standing on her toes first, if that's okay.",
+      "options": [
+        [
+          "balettskor"
+        ],
+        [
+          "stövlar"
+        ],
+        [
+          "gympaskor"
+        ],
+        [
+          "tofflor"
+        ],
+        [
+          "vantar"
+        ],
+        [
+          "glasögon"
+        ]
+      ],
+      "why": "Dancing in them and practising standing on her toes: ballet shoes."
+    },
+    {
+      "id": "ropa-wf-13",
+      "i": 28,
+      "w": "en kostym",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Till festen har jag en vit ___ och guldskor. Ingen kommer någonsin att ___ mig. Folk kommer att prata om den kvällen i hundra år.",
+      "en": "For the party I've got a white suit and gold shoes. Nobody will ever forget me. People will talk about that evening for a hundred years.",
+      "options": [
+        [
+          "kostym",
+          "glömma"
+        ],
+        [
+          "kostym",
+          "se"
+        ],
+        [
+          "kostym",
+          "märka"
+        ],
+        [
+          "kostym",
+          "sakna"
+        ],
+        [
+          "baddräkt",
+          "se"
+        ],
+        [
+          "regnrock",
+          "märka"
+        ]
+      ],
+      "why": "Talked about for a hundred years: he means nobody will forget him."
+    },
+    {
+      "id": "ropa-wf-14",
+      "i": 1,
+      "w": "en skjorta",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Någon har strukit min ___ i all hast. Kragen är helt ___. Jag kan inte gå ut så här. Jag går ändå, men jag kommer att tänka på det hela dagen.",
+      "en": "Someone ironed my shirt in a hurry. The collar is all wrinkled. I can't go out like this. I'm going anyway, but I'll think about it all day.",
+      "options": [
+        [
+          "skjorta",
+          "skrynklig"
+        ],
+        [
+          "skjorta",
+          "perfekt"
+        ],
+        [
+          "t-shirt",
+          "skrynklig"
+        ],
+        [
+          "mössa",
+          "skrynklig"
+        ],
+        [
+          "skjorta",
+          "ren"
+        ],
+        [
+          "strumpa",
+          "blöt"
+        ]
+      ],
+      "why": "Ironed \"i all hast\" and a complaint that follows: a collar that's still wrinkled."
+    },
+    {
+      "id": "ropa-wf-15",
+      "i": 17,
+      "w": "en stövel",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Jag gick rakt ut i sjön i mina ___ för att rädda en kartong som flöt förbi. I den låg tolv gummiankor och en karta. Nu skvalpar det när jag går.",
+      "en": "I walked straight into the lake in my boots to rescue a box that was floating by. Inside were twelve rubber ducks and a map. Now there's sloshing when I walk.",
+      "options": [
+        [
+          "stövlar"
+        ],
+        [
+          "sandaler"
+        ],
+        [
+          "shorts"
+        ],
+        [
+          "glasögon"
+        ],
+        [
+          "kalsonger"
+        ],
+        [
+          "handskar"
+        ]
+      ],
+      "why": "\"Nu skvalpar det när jag går\": water trapped in what's on his feet."
+    },
+    {
+      "id": "ropa-wf-16",
+      "i": 18,
+      "w": "en sandal",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Jag har ___ på mig hela året. Fötterna ___ lite i januari, men jag behöver aldrig knyta skorna.",
+      "en": "I wear sandals all year round. My feet get a bit cold in January, but I never have to tie my shoes.",
+      "options": [
+        [
+          "sandaler",
+          "fryser"
+        ],
+        [
+          "sandaler",
+          "svettas"
+        ],
+        [
+          "gympaskor",
+          "fryser"
+        ],
+        [
+          "kängor",
+          "fryser"
+        ],
+        [
+          "vantar",
+          "fryser"
+        ],
+        [
+          "sandaler",
+          "växer"
+        ]
+      ],
+      "why": "Open shoes in January mean cold feet, and \"men\" brings the lazy upside: no laces."
+    },
+    {
+      "id": "ropa-wf-17",
+      "i": 14,
+      "w": "en strumpa",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du säger att mina ___ inte matchar. Det stämmer inte. Båda är ___, båda är av bomull och båda sitter på fötterna. Bara färgen är olika.",
+      "en": "You say my socks don't match. That's not true. Both are the same length, both are cotton and both are on my feet. Only the colour is different.",
+      "options": [
+        [
+          "strumpor",
+          "lika långa"
+        ],
+        [
+          "strumpor",
+          "blå"
+        ],
+        [
+          "strumpor",
+          "olika stora"
+        ],
+        [
+          "handskar",
+          "lika långa"
+        ],
+        [
+          "glasögon",
+          "lika långa"
+        ],
+        [
+          "vantar",
+          "gröna"
+        ]
+      ],
+      "why": "He lists everything that matches except the colour, so the gap is something alike that isn't a colour."
+    },
+    {
+      "id": "ropa-wf-18",
+      "i": 22,
+      "w": "en handväska",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Hon letade efter sin mobil i ___ i tio minuter. Hela tiden ___ hon i den med sin syster. Jag sa ingenting.",
+      "en": "She searched her handbag for her phone for ten minutes. The whole time she was talking on it to her sister. I said nothing.",
+      "options": [
+        [
+          "handväskan",
+          "pratade"
+        ],
+        [
+          "handväskan",
+          "sov"
+        ],
+        [
+          "handväskan",
+          "simmade"
+        ],
+        [
+          "kylskåpet",
+          "badade"
+        ],
+        [
+          "soffan",
+          "sov"
+        ],
+        [
+          "bilen",
+          "dansade"
+        ]
+      ],
+      "why": "Talking \"i den med sin syster\": the phone was in her hand all along."
+    },
+    {
+      "id": "ropa-wf-19",
+      "i": 0,
+      "w": "en t-shirt",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Är det fel att ha en ___ på bröllopet? På inbjudan står det 'fin klädsel', och den är ju min finaste. Den har bara ett litet hål.",
+      "en": "Is it wrong to wear a T-shirt to the wedding? The invitation says 'smart dress', and it is my smartest one. It only has a small hole.",
+      "options": [
+        [
+          "t-shirt"
+        ],
+        [
+          "kostym"
+        ],
+        [
+          "skjorta"
+        ],
+        [
+          "slips"
+        ],
+        [
+          "kavaj"
+        ],
+        [
+          "fluga"
+        ]
+      ],
+      "why": "He worries about \"fin klädsel\", and \"min finaste\" is the joke: it's something casual."
+    },
+    {
+      "id": "ropa-wf-20",
+      "i": 9,
+      "w": "en hatt",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I morse lyfte jag på ___ för grannen. Han blev så ___ att han tappade sina matkassar. Jag har inte hälsat på honom på elva år.",
+      "en": "This morning I raised my hat to the neighbour. He was so surprised that he dropped his shopping bags. I haven't greeted him in eleven years.",
+      "options": [
+        [
+          "hatten",
+          "förvånad"
+        ],
+        [
+          "hatten",
+          "trött"
+        ],
+        [
+          "hatten",
+          "hungrig"
+        ],
+        [
+          "skorna",
+          "förvånad"
+        ],
+        [
+          "hatten",
+          "sur"
+        ],
+        [
+          "väskan",
+          "nöjd"
+        ]
+      ],
+      "why": "A greeting after eleven years of none: he was surprised enough to drop his bags."
+    },
+    {
+      "id": "ropa-wf-21",
+      "i": 23,
+      "w": "glasögon",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag letade efter mina ___ i en halvtimme. De satt på ___ hela tiden. Till mitt försvar: jag såg dem inte.",
+      "en": "I looked for my glasses for half an hour. They were on my nose the whole time. In my defence: I couldn't see them.",
+      "options": [
+        [
+          "glasögon",
+          "näsan"
+        ],
+        [
+          "nycklar",
+          "näsan"
+        ],
+        [
+          "glasögon",
+          "taket"
+        ],
+        [
+          "vantar",
+          "näsan"
+        ],
+        [
+          "strumpor",
+          "öronen"
+        ],
+        [
+          "handskar",
+          "näsan"
+        ]
+      ],
+      "why": "\"Jag såg dem inte\" is the joke: they were on his face."
+    },
+    {
+      "id": "ropa-wf-22",
+      "i": 5,
+      "w": "en klänning",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Jag hade samma röda ___ som värdinnan, älskling. Hon blev ___ och bytte om. Så generöst av henne.",
+      "en": "I was wearing the same red dress as the hostess, darling. She got embarrassed and changed. So generous of her.",
+      "options": [
+        [
+          "klänning",
+          "generad"
+        ],
+        [
+          "klänning",
+          "glad"
+        ],
+        [
+          "klänning",
+          "lugn"
+        ],
+        [
+          "paraply",
+          "generad"
+        ],
+        [
+          "handväska",
+          "generad"
+        ],
+        [
+          "sandal",
+          "trött"
+        ]
+      ],
+      "why": "Wearing the same outfit as the hostess: she was embarrassed and changed."
+    },
+    {
+      "id": "ropa-wf-23",
+      "i": 37,
+      "w": "en rosett",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Min kusin gav mig ett paket med en stor röd ___ på. Paketet var helt ___. Jag har ändå sparat den på mitt skrivbord. Det betyder ingenting.",
+      "en": "My cousin gave me a parcel with a big red bow on it. The parcel was completely empty. I've kept it on my desk anyway. It means nothing.",
+      "options": [
+        [
+          "rosett",
+          "tomt"
+        ],
+        [
+          "rosett",
+          "fantastiskt"
+        ],
+        [
+          "rosett",
+          "perfekt"
+        ],
+        [
+          "mössa",
+          "tomt"
+        ],
+        [
+          "strumpa",
+          "tomt"
+        ],
+        [
+          "klocka",
+          "perfekt"
+        ]
+      ],
+      "why": "\"Ändå\" says the gift disappointed; keeping the bow anyway is her hidden soft spot."
+    },
+    {
+      "id": "ropa-wf-24",
+      "i": 7,
+      "w": "en jacka",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Jag tog med mig en ___ för säkerhets skull. Det blev trettio grader. Den har fått sitta i bilen och vila hela dagen.",
+      "en": "I brought a jacket just in case. It got up to thirty degrees. It has been resting in the car all day.",
+      "options": [
+        [
+          "jacka"
+        ],
+        [
+          "keps"
+        ],
+        [
+          "t-shirt"
+        ],
+        [
+          "baddräkt"
+        ],
+        [
+          "solhatt"
+        ],
+        [
+          "blus"
+        ]
+      ],
+      "why": "Brought \"för säkerhets skull\" and left in the car at thirty degrees: something warm."
+    },
+    {
+      "id": "ropa-wf-25",
+      "i": 30,
+      "w": "shorts",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Jag har ___ på mig i dag, eftersom det är första juni. I juni har jag shorts. Att det är ___ grader ute ändrar inte på kalendern.",
+      "en": "I'm wearing shorts today, because it's the first of June. In June I wear shorts. The fact that it's nine degrees outside doesn't change the calendar.",
+      "options": [
+        [
+          "shorts",
+          "nio"
+        ],
+        [
+          "shorts",
+          "trettio"
+        ],
+        [
+          "shorts",
+          "tjugofem"
+        ],
+        [
+          "långkalsonger",
+          "nio"
+        ],
+        [
+          "vantar",
+          "nio"
+        ],
+        [
+          "en tjock jacka",
+          "nio"
+        ]
+      ],
+      "why": "\"Ändrar inte på kalendern\" only makes sense if the weather says otherwise: a cold day."
+    },
+    {
+      "id": "ropa-wf-26",
+      "i": 8,
+      "w": "en rock",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Han hänger alltid sin dyra ___ på en egen galge, längst bort från alla andras. Jackorna i hallen ska inte få några idéer.",
+      "en": "He always hangs his expensive coat on its own hanger, as far as possible from everyone else's. The jackets in the hall mustn't get any ideas.",
+      "options": [
+        [
+          "rock"
+        ],
+        [
+          "skjorta"
+        ],
+        [
+          "kostym"
+        ],
+        [
+          "slips"
+        ],
+        [
+          "pyjamas"
+        ],
+        [
+          "väst"
+        ]
+      ],
+      "why": "It hangs in the hall among the jackets: an expensive coat."
+    },
+    {
+      "id": "ropa-wf-27",
+      "i": 29,
+      "w": "en blus",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Jag spillde kaffe på min systers vita ___. Ska jag säga det, eller ___ den i hemlighet? Att tvätta i hemlighet är väl inte att ljuga? Eller är det det?",
+      "en": "I spilled coffee on my sister's white blouse. Should I tell her, or wash it in secret? Washing in secret isn't lying, is it? Or is it?",
+      "options": [
+        [
+          "blus",
+          "tvätta"
+        ],
+        [
+          "blus",
+          "slänga"
+        ],
+        [
+          "blus",
+          "sälja"
+        ],
+        [
+          "blus",
+          "gömma"
+        ],
+        [
+          "tårta",
+          "tvätta"
+        ],
+        [
+          "bok",
+          "tvätta"
+        ]
+      ],
+      "why": "The next sentence asks about washing in secret, so that's what he's thinking of."
+    },
+    {
+      "id": "ropa-wf-28",
+      "i": 25,
+      "w": "en ring",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag har haft min ___ på mig i tio år. Sedan julbordet 2019 går den inte att ta av. Vi är väldigt ___, den och jag.",
+      "en": "I've worn my ring for ten years. Since the Christmas dinner in 2019 it won't come off. We're very close, the two of us.",
+      "options": [
+        [
+          "ring",
+          "nära"
+        ],
+        [
+          "ring",
+          "olika"
+        ],
+        [
+          "ring",
+          "nyfikna"
+        ],
+        [
+          "klocka",
+          "nära"
+        ],
+        [
+          "halsduk",
+          "nära"
+        ],
+        [
+          "mössa",
+          "olika"
+        ]
+      ],
+      "why": "A big Christmas dinner and it won't come off: a tight ring, and \"nära\" is the joke."
+    },
+    {
+      "id": "ropa-wf-29",
+      "i": 32,
+      "w": "solglasögon",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "Jag har alltid ___ på mig när jag går till brevlådan, älskling. Annars blir det kaos på gatan. Grannarna är så diskreta att de inte ens hälsar.",
+      "en": "I always wear sunglasses when I go to the letterbox, darling. Otherwise there'd be chaos in the street. The neighbours are so discreet they don't even say hello.",
+      "options": [
+        [
+          "solglasögon"
+        ],
+        [
+          "handskar"
+        ],
+        [
+          "gympaskor"
+        ],
+        [
+          "strumpor"
+        ],
+        [
+          "stövlar"
+        ],
+        [
+          "shorts"
+        ]
+      ],
+      "why": "\"Annars blir det kaos\": she thinks she'd be recognised, so it's a famous person's disguise."
+    },
+    {
+      "id": "ropa-wf-30",
+      "i": 6,
+      "w": "en tröja",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Det är trettio grader, och jag har min svarta ___ på mig. Folk frågar om jag inte ___. Jo. Men den passar till mitt humör.",
+      "en": "It's thirty degrees and I'm wearing my black jumper. People ask whether I'm not sweating. I am. But it matches my mood.",
+      "options": [
+        [
+          "tröja",
+          "svettas"
+        ],
+        [
+          "tröja",
+          "fryser"
+        ],
+        [
+          "baddräkt",
+          "svettas"
+        ],
+        [
+          "keps",
+          "fryser"
+        ],
+        [
+          "tröja",
+          "är hungrig"
+        ],
+        [
+          "klänning",
+          "fryser"
+        ]
+      ],
+      "why": "A warm black jumper at thirty degrees: of course she's sweating."
+    },
+    {
+      "id": "ropa-wf-31",
+      "i": 12,
+      "w": "en halsduk",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Du frös i går. Stickade en ___ i natt. Den blev lite ___. Använd den ändå.",
+      "en": "You were cold yesterday. Knitted a scarf last night. It came out a bit crooked. Wear it anyway.",
+      "options": [
+        [
+          "halsduk",
+          "sned"
+        ],
+        [
+          "halsduk",
+          "perfekt"
+        ],
+        [
+          "halsduk",
+          "mjuk"
+        ],
+        [
+          "klocka",
+          "sned"
+        ],
+        [
+          "halsduk",
+          "fin"
+        ],
+        [
+          "sko",
+          "perfekt"
+        ]
+      ],
+      "why": "\"Använd den ändå\" needs a flaw before it."
+    },
+    {
+      "id": "ropa-wf-32",
+      "i": 21,
+      "w": "ett skärp",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Förlåt, men ditt ___ sitter lite ___. Får jag hjälpa dig? Jag spänner bara åt det ett hål. Jag gjorde så åt en hel balettgrupp en sommar.",
+      "en": "Sorry, but your belt is a little loose. May I help you? I'll just tighten it by one hole. I did that for a whole ballet troupe one summer.",
+      "options": [
+        [
+          "skärp",
+          "löst"
+        ],
+        [
+          "skärp",
+          "hårt"
+        ],
+        [
+          "skärp",
+          "snett"
+        ],
+        [
+          "paraply",
+          "löst"
+        ],
+        [
+          "halsband",
+          "löst"
+        ],
+        [
+          "förkläde",
+          "hårt"
+        ]
+      ],
+      "why": "Tightening it by one hole means it was loose."
+    },
+    {
+      "id": "ropa-wf-33",
+      "i": 16,
+      "w": "en gympasko",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Mina nya ___ kostade 2 000 kronor. I vår ska jag springa ett maraton. Tidningen har jag redan ringt. Själva träningen börjar jag med senare.",
+      "en": "My new trainers cost 2,000 kronor. This spring I'm going to run a marathon. I've already called the newspaper. The training itself I'll start later.",
+      "options": [
+        [
+          "gympaskor"
+        ],
+        [
+          "pumps"
+        ],
+        [
+          "stövlar"
+        ],
+        [
+          "sandaler"
+        ],
+        [
+          "tofflor"
+        ],
+        [
+          "balettskor"
+        ]
+      ],
+      "why": "Bought for a marathon: running shoes. (The training, as usual, comes later.)"
+    },
+    {
+      "id": "ropa-wf-34",
+      "i": 27,
+      "w": "kläder",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Alla mina ___ hänger sorterade efter färg och längd. I går hängde någon en röd skjorta bland de ___. Jag mår bra. Jag behöver bara sitta ner en stund.",
+      "en": "All my clothes hang sorted by colour and length. Yesterday someone hung a red shirt among the blue ones. I'm fine. I just need to sit down for a bit.",
+      "options": [
+        [
+          "kläder",
+          "blå"
+        ],
+        [
+          "kläder",
+          "röda"
+        ],
+        [
+          "skor",
+          "blå"
+        ],
+        [
+          "glasögon",
+          "blå"
+        ],
+        [
+          "strumpor",
+          "röda"
+        ],
+        [
+          "kalsonger",
+          "röda"
+        ]
+      ],
+      "why": "He needs to sit down, so the red shirt landed in the wrong colour."
+    },
+    {
+      "id": "ropa-wf-35",
+      "i": 19,
+      "w": "en baddräkt",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Badvakten sa att jag inte fick bada i jeans. Så jag lånade en ___ av mormor. Den var lite ___ över axlarna, men vi vann simtävlingen ändå.",
+      "en": "The lifeguard said I couldn't swim in jeans. So I borrowed a swimsuit from Grandma. It was a bit tight across the shoulders, but we won the swimming race anyway.",
+      "options": [
+        [
+          "baddräkt",
+          "trång"
+        ],
+        [
+          "baddräkt",
+          "hungrig"
+        ],
+        [
+          "regnrock",
+          "trång"
+        ],
+        [
+          "pyjamas",
+          "trång"
+        ],
+        [
+          "halsduk",
+          "trång"
+        ],
+        [
+          "baddräkt",
+          "sur"
+        ]
+      ],
+      "why": "Swimming needs a swimsuit, and \"men … ändå\" needs a drawback: a bit tight."
+    },
+    {
+      "id": "ropa-wf-36",
+      "i": 10,
+      "w": "en keps",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Efter lunch vänder jag ___ bak och fram. Då slipper jag vända på hela mig när solen flyttar sig.",
+      "en": "After lunch I turn my cap back to front. That way I don't have to turn my whole self round when the sun moves.",
+      "options": [
+        [
+          "kepsen"
+        ],
+        [
+          "tröjan"
+        ],
+        [
+          "mössan"
+        ],
+        [
+          "jackan"
+        ],
+        [
+          "t-shirten"
+        ],
+        [
+          "skjortan"
+        ]
+      ],
+      "why": "Shade that moves with the sun: only a peak, turned to the back, shades his neck."
+    },
+    {
+      "id": "ropa-wf-37",
+      "i": 15,
+      "w": "en sko",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Mamma sa: 'Ställ ___ där de hör hemma.' Så jag ställde dem i ___. Enligt kvittot kommer de från skoaffären på Storgatan.",
+      "en": "Mum said: 'Put the shoes where they belong.' So I put them in the shop. According to the receipt, they come from the shoe shop on Storgatan.",
+      "options": [
+        [
+          "skorna",
+          "affären"
+        ],
+        [
+          "skorna",
+          "hallen"
+        ],
+        [
+          "skorna",
+          "garderoben"
+        ],
+        [
+          "tallrikarna",
+          "affären"
+        ],
+        [
+          "vantarna",
+          "affären"
+        ],
+        [
+          "skorna",
+          "kylskåpet"
+        ]
+      ],
+      "why": "The receipt is his proof of where they \"belong\": he took them back to the shoe shop."
+    },
+    {
+      "id": "ropa-wf-38",
+      "i": 3,
+      "w": "jeans",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Hon betalade 1 500 kronor för ett par ___ med hål i. Mina gamla har likadana hål. Jag fick ___ för dem på loppis.",
+      "en": "She paid 1,500 kronor for a pair of jeans with holes in. My old ones have the same holes. I got ten kronor for them at a flea market.",
+      "options": [
+        [
+          "jeans",
+          "tio kronor"
+        ],
+        [
+          "jeans",
+          "2 000 kronor"
+        ],
+        [
+          "jeans",
+          "1 500 kronor"
+        ],
+        [
+          "glasögon",
+          "tio kronor"
+        ],
+        [
+          "handskar",
+          "tio kronor"
+        ],
+        [
+          "jeans",
+          "en medalj"
+        ]
+      ],
+      "why": "The joke is the contrast: the same holes cost her a fortune and earned him almost nothing."
+    }
+  ]
+}
