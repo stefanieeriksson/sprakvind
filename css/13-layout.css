@@ -574,13 +574,6 @@ html[lang='sv'] .rx .yo::before {
   font-weight: 600;
   text-align: left;
 }
-/* the DNA heading folds the four packs away */
-.mdna {
-  padding: 6px 6px 2px;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--p-pn-sub, var(--ink));
-}
 .mexp::before {
   display: inline-block;
   width: 16px;
@@ -641,17 +634,10 @@ html[lang='sv'] .rx .yo::before {
   outline: 3px solid var(--ink);
   outline-offset: 1px;
 }
-/* the word packs: "View by" (life area, kind of word, level) and its folders */
+/* View by (life area, kind of word, level) on top of the list, then the folders: DNA first */
 .mvwrow {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 8px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-}
-.mvwrow .mhd {
-  padding-top: 0;
+  padding: 2px 0 4px;
 }
 .mvw {
   display: inline-flex;

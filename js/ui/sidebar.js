@@ -167,18 +167,16 @@ function miniView(v) {
 function syncMini() {
   if (miniKey(inPlay()) !== miniSig) paintMini();
 }
-// the DNA packs first, under their own heading, in the order of the language file; then the word packs in the folders
-// of the view. Items: ['dna'], ['pack', f], ['view'], ['fold', folder, key, open]. With a filter on (a status chip or
-// In play) every folder is open, so nothing that matches is hidden.
+// View by on top, then the folders: DNA first, the same in every view (her design, 20 Dec 2026), then the word packs
+// in the folders of the view. Items: ['view'], ['dna', n], ['pack', f], ['fold', folder, key, open]. With a filter on (a
+// status chip or In play) every word-pack folder is open, so nothing that matches is hidden.
 function miniItems(fs, pids) {
   const d = FAM.filter(f => f.dna && fs.some(x => x.id === f.id)),
     rest = fs.filter(f => !f.dna),
-    out = [];
-  if (d.length) out.push(['dna'], ...(S.dnaShut ? [] : d.map(f => ['pack', f])));
-  if (!rest.length) return out;
+    out = fs.length ? [['view']] : [];
+  if (d.length) out.push(['dna', d.length], ...(S.dnaShut ? [] : d.map(f => ['pack', f])));
   const v = packView(),
     all = miniSt.size > 0 || !!window.__mini;
-  out.push(['view']);
   for (const g of packFolders(rest, v)) {
     const k = v + ':' + g.key,
       open =
@@ -285,9 +283,9 @@ function paintMini() {
     miniItems(shown, pids)
       .map(([kind, f, k, open]) => {
         if (kind === 'dna')
-          return `<li><button type="button" class="mexp mdna" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA</button></li>`;
+          return `<li><button type="button" class="mexp mfold" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA <small>${f}</small></button></li>`;
         if (kind === 'view')
-          return `<li class="mvwrow"><span class="mhd">Word packs</span><span class="mvw" role="group" aria-label="Show the word packs by">${PACK_VIEWS.map(([v, n]) => `<button type="button" data-view="${v}" aria-pressed="${v === packView()}">${n}</button>`).join('')}</span></li>`;
+          return `<li class="mvwrow"><span class="mvw" role="group" aria-label="Show the word packs by">${PACK_VIEWS.map(([v, n]) => `<button type="button" data-view="${v}" aria-pressed="${v === packView()}">${n}</button>`).join('')}</span></li>`;
         if (kind === 'fold')
           return miniSt.size || window.__mini
             ? `<li class="mhd mfh">${esc(f.name)} <small>${f.fs.length}</small></li>`

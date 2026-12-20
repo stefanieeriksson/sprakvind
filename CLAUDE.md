@@ -195,9 +195,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
 - Phones have the Garden again (Dec 2026, for pack picks). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
   Surprise me, Selected packs (picked in the left panel, removable chips there); phones keep the family list.
-- Library views (her design, 20 Dec 2026; `packFolders` in js/core/sets.js): DNA is always its own block on top; its four
-  packs open to their groups by a chevron on the left (closed at first, remembered: S.mDna). The word packs below sit in
-  folders by **Life area** (default; the pack's `area`), **Kind of word** (its `t`: Nouns, Verbs, Adjectives, Adverbs,
+- Library views (her design, 20 Dec 2026; `packFolders` in js/core/sets.js): View by sits on top of the list (no "Word
+  packs" heading). DNA is always the first folder and the same in every view; its four packs open to their groups by a
+  chevron on the left (closed at first, remembered: S.mDna). The word packs sit in the other folders, by **Life area** (default; the pack's `area`), **Kind of word** (its `t`: Nouns, Verbs, Adjectives, Adverbs,
   Pronouns, Other) or **Level** (its `lv`: Starter, Everyday, Confident, Advanced; no A1–B2 tags shown). The view is
   remembered (S.mView), folders are closed at first except the one with the current pick, then as they were left
   (S.mFold); a status chip or In play opens them all. The Garden (sorted as in the Library) and the pack picker follow
