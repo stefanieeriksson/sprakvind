@@ -343,7 +343,7 @@ Skip a language that already has the pack (say so in the last PR). English comes
 - Read `docs/adding-word-packs.md` (the files, every field, the steps) and the code's entry in `docs/pack-backlog.md`.
 - **Nouns only in a topic pack** (her rule, 20 Dec 2026): leave verbs out, even when the backlog list has them, and list
   them in the PR under "Verbs for a verb pack". A pack that is itself a verb pack (a numbered Verbs pack, or a topic verb
-  pack such as "Health & care: verbs") holds only verbs.
+  pack such as "Verbs (Health)") holds only verbs.
 - Make `languages/en/packs/<id>.json` from the backlog words: keep the ones that are natural and useful at the level,
   drop any already in another `en` pack (search first), and **add the 5 best extra words** you can think of that fit
   the concept and aren't in any pack. List the 5 in the PR.

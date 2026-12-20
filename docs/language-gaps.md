@@ -51,3 +51,5 @@ remove it.
   synonyms, opposites, gap sentence, clue) is Swedish only, in `feel`, `adj`, `verb2` and `adv2`.
 - Slots (docs/slots.md, 18 Dec 2026): no `slots.json` and no `xs` in Japanese yet; new packs (from `society`,
   P09) are made without slots.
+- Topic verb packs, Adjectives 4 and Adverbs 4 (20 Dec 2026): no voiced sentences in Japanese (it has no voiced files at all
+  yet); the other five languages have them for every word.
