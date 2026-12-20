@@ -18,8 +18,10 @@ too rare, or are already in another pack of the language (the lists were checked
 the Casino, the Arcade, the Garden and Trains. They don't appear in the Market, the Pet, the Witness or Delivery.
 
 The level is the pack's `lv`. Each pack reuses an existing icon (`ic`) until Claude draws its own (app work).
-A pack with verbs among nouns: the pack's `t` is `n`, and each verb gets its own `"t": "v"` (adjectives `"a"`,
-phrases `"h"`).
+**Topic packs hold nouns, not verbs** (her rule, 20 Dec 2026). A theme's verbs go in a verb pack: a numbered Verbs pack
+or a topic verb pack (for example "Health & care: verbs"), which holds only verbs. In a topic pack the pack's `t` is `n`;
+the odd adjective or fixed phrase that stays gets its own `"t": "a"` / `"h"`. The packs made before this rule still have
+verbs: see "Verbs out of the topic packs" below.
 
 "Merged" is the date (yyyy-mm-dd) the pack was merged on `main` in every language (blank = not done yet); Claude fills it in
 when merging the last language's PR. "Known gaps" is only for work we know was left unfinished: what's done or
@@ -69,6 +71,8 @@ price, discount, sale, receipt, change, cash, card, coin, note, wallet, purse, t
 ## P04: Daily routine (A2)
 
 Pack id `routine`, icon for now `time`. A day from the alarm to falling asleep: getting ready, commuting, chores, and how often. Mostly verb phrases; the basic ones (to wake up, to get dressed) are in Verbs 2, so this pack has the rest of the day.
+**Needs a decision (20 Dec 2026):** under the nouns-only rule this is a topic verb pack ("Daily routine: verbs"), or it
+splits into a noun pack and a verb pack.
 
 alarm, to shower, to shave, to put on make-up, lunch, to make the bed, to commute, rush hour, to take the bus, to start work, to finish work, to pick up, to drop off, to do the dishes, to do the laundry, to iron, to vacuum, to take out the rubbish, to water the plants, to walk the dog, to set the table, to tidy up, to fall asleep, nap, routine, chore, in the morning, in the evening, at night, once a week, twice a day, on time, to be late, to get ready, to have a lie-in, weekday.
 
@@ -87,6 +91,8 @@ internet, website, password, username, email address, to download, to upload, to
 ## P07: Relationships (B1)
 
 Pack id `relat`, icon for now `feel`. Love, friendship and getting on with people: dating, arguing, making up, keeping in touch. Feelings & character has the adjectives; this has the events and verbs.
+**Needs a decision (20 Dec 2026):** under the nouns-only rule the verbs (to date, to break up, to forgive…) go in a verb
+pack ("Relationships: verbs"), and this pack keeps the nouns.
 
 relationship, partner, boyfriend, girlfriend, husband, wife, couple, to fall in love, to date, wedding, to divorce, to break up, to get along, to make up, to apologise, to forgive, to miss someone, to kiss, to care about, jealousy, loyal, to lie, secret, promise, to keep in touch, stranger, to introduce, best friend, ex, engagement, anniversary, to fall out, to cheat, to flirt, close, quarrel, single, to get engaged.
 
