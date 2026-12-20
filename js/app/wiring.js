@@ -112,6 +112,8 @@ $('#mini').addEventListener('click', e => {
   if (fo) return miniFold(fo.dataset.fold); // a folder of the view
   const vw = e.target.closest('[data-view]');
   if (vw) return miniView(vw.dataset.view); // View by
+  const so = e.target.closest('[data-sort]');
+  if (so) return miniSort(so.dataset.sort); // the order inside the folders
   const k = e.target.closest('[data-lock]');
   if (k) return toast(lockWhy(k.dataset.lock)); // in play, but not open yet
   const b = e.target.closest('[data-f]');

@@ -201,7 +201,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   Pronouns, Other) or **Level** (its `lv`: Starter, Everyday, Confident, Advanced; no A1–B2 tags shown). The view is
   remembered (S.mView), folders are closed at first except the one with the current pick, then as they were left
   (S.mFold); a status chip or In play opens them all. The Garden (sorted as in the Library) and the pack picker follow
-  the view.
+  the view. Order inside the folders (`packSorted`, S.mSort; four round buttons right of View by, no dropdowns): ↓ progress
+  most learned first, ↑ weakest first (default; both then by area), 1 by area, 2 by kind of word (both then most learned
+  first); a series (Verbs, Verbs 2, Verbs 3) stays together in order. DNA keeps its fixed order.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
   or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.

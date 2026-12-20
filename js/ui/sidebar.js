@@ -155,6 +155,14 @@ function miniFold(k) {
   paintMini();
   b().focus();
 }
+// the order inside the folders: ↓ ↑ ① ② (core/sets.js)
+function miniSort(s) {
+  S.mSort = s;
+  save();
+  paintMini();
+  const b = document.querySelector(`#mini [data-sort="${s}"]`);
+  if (b) b.focus();
+}
 // View by: life area, kind of word, level (core/sets.js); the Garden follows
 function miniView(v) {
   S.mView = v;
@@ -177,7 +185,7 @@ function miniItems(fs, pids) {
   if (d.length) out.push(['dna', d.length], ...(S.dnaShut ? [] : d.map(f => ['pack', f])));
   const v = packView(),
     all = miniSt.size > 0 || !!window.__mini;
-  for (const g of packFolders(rest, v)) {
+  for (const g of packFolders(packSorted(rest), v)) {
     const k = v + ':' + g.key,
       open =
         all || (S.mFold && k in S.mFold ? !!S.mFold[k] : g.fs.some(f => pids.some(x => tPack(x) === f.id)));
@@ -285,7 +293,7 @@ function paintMini() {
         if (kind === 'dna')
           return `<li><button type="button" class="mexp mfold" data-exp="dna" aria-expanded="${!S.dnaShut}">DNA <small>${f}</small></button></li>`;
         if (kind === 'view')
-          return `<li class="mvwrow"><span class="mvw" role="group" aria-label="Show the word packs by">${PACK_VIEWS.map(([v, n]) => `<button type="button" data-view="${v}" aria-pressed="${v === packView()}">${n}</button>`).join('')}</span></li>`;
+          return `<li class="mvwrow"><span class="mvw" role="group" aria-label="Show the word packs by">${PACK_VIEWS.map(([v, n]) => `<button type="button" data-view="${v}" aria-pressed="${v === packView()}">${n}</button>`).join('')}</span><span class="msrt" role="group" aria-label="Sort the word packs">${PACK_SORTS.map(([s, t, n]) => `<button type="button" data-sort="${s}" aria-pressed="${s === packSort()}" aria-label="${n}" title="${n}">${t}</button>`).join('')}</span></li>`;
         if (kind === 'fold')
           return miniSt.size || window.__mini
             ? `<li class="mhd mfh">${esc(f.name)} <small>${f.fs.length}</small></li>`

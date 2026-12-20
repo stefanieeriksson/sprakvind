@@ -637,7 +637,38 @@ html[lang='sv'] .rx .yo::before {
 /* View by (life area, kind of word, level) on top of the list, then the folders: DNA first */
 .mvwrow {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
   padding: 2px 0 4px;
+}
+/* the order inside the folders: four small round buttons, right-aligned (her design, 20 Dec 2026) */
+.msrt {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.msrt button {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--p-pn-tg, color-mix(in srgb, var(--ink) 18%, transparent));
+  border-radius: 50%;
+  background: none;
+  color: var(--p-pn-tgt, var(--mute));
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.msrt button[aria-pressed='true'] {
+  border-color: var(--p-pn-tgon, var(--ink));
+  background: var(--p-pn-tgon, var(--ink));
+  color: var(--p-pn-tgont, #ffffff);
 }
 .mvw {
   display: inline-flex;

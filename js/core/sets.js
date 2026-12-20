@@ -422,6 +422,50 @@ function packFolderKey(f, v) {
   if (v === 'level') return ['A1', 'A2', 'B1'].includes(f.lv) ? f.lv : 'B2';
   return f.area;
 }
+// the order inside the folders (her design, 20 Dec 2026), remembered (S.mSort): progress most learned first or weakest
+// first (then by area), or by area or by kind of word (then most learned first). Progress = the pack's level, then how
+// full its bar is. A series (Verbs, Verbs 2, Verbs 3) stays together, in order, where its first pack sorts.
+const PACK_SORTS = [
+  ['down', '↓', 'Progress: most learned first'],
+  ['up', '↑', 'Progress: weakest first'],
+  ['area', '1', 'Sort by area'],
+  ['kind', '2', 'Sort by kind of word']
+];
+const packSort = () => (PACK_SORTS.some(s => s[0] === S.mSort) ? S.mSort : 'up');
+function packProgress(f) {
+  const cs = C.filter(c => c.o === f.id),
+    w = { need: 0, shaky: 1, getting: 2, solid: 3 },
+    fill = cs.length ? cs.reduce((n, c) => n + w[wordLv(c)], 0) / (3 * cs.length) : 0;
+  return w[status(f.id)] + 0.99 * fill;
+}
+function packSorted(fs, by = packSort()) {
+  const ix = (list, k) => list.findIndex(x => x[0] === k),
+    area = f => ix(PACK_AREAS, f.area),
+    kind = f => ix(PACK_KINDS, packFolderKey(f, 'kind')),
+    pr = new Map(fs.map(f => [f.id, packProgress(f)])),
+    file = f => FAM.indexOf(f),
+    cmp = (a, b) =>
+      by === 'down'
+        ? pr.get(b.id) - pr.get(a.id) || area(a) - area(b)
+        : by === 'up'
+          ? pr.get(a.id) - pr.get(b.id) || area(a) - area(b)
+          : (by === 'kind' ? kind(a) - kind(b) : area(a) - area(b)) || pr.get(b.id) - pr.get(a.id);
+  // a series: an id that is another pack's id plus a digit (verb2 after verb); the first pack counts as 1
+  const ser = f => {
+    const m = /^(.*\D)(\d)$/.exec(f.id);
+    return m && FAM.some(x => x.id === m[1]) ? [m[1], +m[2]] : [f.id, 1];
+  };
+  const blocks = new Map();
+  for (const f of fs) {
+    const [k] = ser(f);
+    if (!blocks.has(k)) blocks.set(k, []);
+    blocks.get(k).push(f);
+  }
+  return [...blocks.values()]
+    .map(b => b.sort((x, y) => ser(x)[1] - ser(y)[1]))
+    .sort((a, b) => cmp(a[0], b[0]) || file(a[0]) - file(b[0]))
+    .flat();
+}
 // the packs fs in the view's folders, in the view's order, the packs in the order given; empty folders left out
 function packFolders(fs, v = packView()) {
   const list = v === 'kind' ? PACK_KINDS : v === 'level' ? PACK_LEVELS : PACK_AREAS;
