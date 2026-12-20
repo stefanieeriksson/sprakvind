@@ -1,6 +1,7 @@
 **STOP: no coding before Stefanie has said OK (her rule, 15 Dec 2026). This wins over everything else in this repo.**
 
 - Any message that starts with ! means that you may not commit ANYTHING to github until a message appears that starts with !END.
+- When ! Mode is active. Claude needs to begin every reply with !MODE and should NOT put additional words related to that and not make further reference to !MODE in the replies themselves. It is sufficient with !MODE for Claude to demonstrate its understanding.
 - If Claude every violates this I will cancel my subscription.
 
 - **"Rogue" in this file is not meant in a charming way.** It means Claude is doing something Stefanie has strictly
