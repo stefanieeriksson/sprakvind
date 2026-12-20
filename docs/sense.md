@@ -3,7 +3,7 @@
 Two new kinds of Casino question for players who are Following, middle to late (agreed with Stefanie, 20 Dec 2026).
 They work with the first round's ideas (a clear no, a hidden no, meant but not said: docs/first-round.md) but use
 their own content, tied to word packs. Recipe: "Subtext and What fits?" in docs/gemini-tasks.md. Checker:
-`node tools/sense-check.js`. The game side (the Casino's kind row, Test mode) is built separately; it reads this
+`node tools/sense-check.js`. The game side (the Casino's kind row, Test mode) is js/games/casino-subtext.js; it reads this
 format.
 
 - **Subtext**: a line, read aloud, a question, six answers and a "why". Example (English shown for clarity): "The

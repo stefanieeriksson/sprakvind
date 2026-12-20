@@ -14,11 +14,14 @@ index.html              The page shell: header, the game box (#stage), dialogs, 
                         Links the 25 style files and loads js/boot.js. No game code in here.
 languages/
   index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja","en"].
-  meta.json             Every language's meta + word count, loaded at start-up for the language pickers.
+  meta.json             Every language's meta + word count, loaded at start-up for the language pickers (and
+                        `sense`: which packs have Subtext / What fits? questions, window.PAL_META).
                         MADE by tools/check.js (it rewrites it when it is out of date; commit the change).
   <code>/language.json  One per language: meta, ui, shops, pet and witness lines, colours, sizes…; "packs" lists the
                         word pack ids in display order. THE SOURCE.
   <code>/first-round.json  The first round's questions, if the language has them ("firstRound": true in language.json).
+  <code>/sense/<pack>.json  Subtext and What fits? questions (docs/sense.md); <pack>.notes.json is for review only
+                        (never loaded, never copied to the web copy).
   <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
                         How to add one: docs/adding-word-packs.md.
 products/                The products (docs/products-design.md): one engine, one product per deployment.
@@ -70,6 +73,10 @@ js/
     casino-sense.js     The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition,
                         clue, mix, from a word's `more` field. One row on the start screen (S.hide.bet.kind, s.wk); a
                         language gets it with a line in WKASK. Chips count, word progress doesn't; no replay list.
+                        Also Subtext and What fits? (kinds st, wf), whose questions come from casino-subtext.js.
+    casino-subtext.js   Subtext and What fits? (Test mode, docs/sense.md): fetches languages/<code>/sense/<pack>.json (the
+                        packs meta.json lists), puts the questions on their words' cards, fills plugs and slots, six
+                        answers; a right answer counts for its word (record), a wrong one does nothing.
     first-round.js      The first round (Test mode, docs/first-round.md): 7 questions on the Casino's table (betGo hands over
                         when the set has `first`), which question comes next, the category (FR_CATS), the score card.
                         Started from the welcome screen; questions in languages/<code>/first-round.json, fetched then.

@@ -215,7 +215,7 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? openIn(ids) : openC()), n);
+    q = fillSet(orderCards(wk ? wkPool(t, wk) : t ? openIn(ids) : openC()), n);
   return {
     m,
     wk,

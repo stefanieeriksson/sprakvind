@@ -148,6 +148,12 @@ function keyQ() {
   }
   const q = curQ;
   if (!q || !stageEl.querySelector('.q')) return false;
+  if (q.sn) {
+    // Subtext: the line; What fits?: the whole sentence, once answered (games/casino-subtext.js)
+    if (q.wk === 'wf' && !answered()) toast('You’ll hear the sentence after you answer', true);
+    else say(q.wk === 'wf' ? snFull(q) : q.sn.say);
+    return true;
+  }
   if (q.dir === 'p' && !answered()) {
     toast('You’ll hear the word after you answer', true);
     return true;
@@ -156,7 +162,7 @@ function keyQ() {
   return true;
 }
 function keyA() {
-  if (frOn()) return keyQ(); // the first round: the question is the sentence
+  if (frOn() || (mode === 'bet' && curQ && curQ.sn)) return keyQ(); // the first round, Subtext, What fits?: the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
   if (mode === 'thr') return huKeys('a');
   if (mode === 'vrb') return vbKeyA(); // Verbs: the whole sentence

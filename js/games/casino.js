@@ -57,6 +57,8 @@ SUI.bet = (cfg, D) => {
         : `7 to 20 questions, ${minsOf(7, 20)} to ${minsOf(20, 31)} minutes`;
       let t = '';
       if (cfg.t === '*') t = 'A random family, spun on the reels when the round starts.';
+      else if (wkSn(wkOf(cfg.t)) && n > wkPool(cfg.t, wkOf(cfg.t)).length)
+        t = 'Some questions come back to fill the round.';
       else if (wkOf(cfg.t) !== 'orig' ? n > wkCards(cfg.t, wkOf(cfg.t)).length : repeats(cfg))
         t = 'Some words come back to fill the round.';
       if (!n) t += (t ? ' <!---->' : '') + 'The reels decide the length.';
@@ -67,6 +69,11 @@ SUI.bet = (cfg, D) => {
     bind: () => {
       const row = $('.wkseg');
       if (row) row.addEventListener('click', () => pickCfg && pickCfg.ui.upd(pickCfg.cfg));
+      // Subtext / What fits?: their questions, then the row again (games/casino-subtext.js)
+      if (row && snLangHas())
+        snLoad().then(() => {
+          if (mode === 'bet' && $('.wkseg') && pickCfg) pickCfg.ui.upd(pickCfg.cfg);
+        });
     }
   };
 };
@@ -317,7 +324,8 @@ function betNext() {
       s.cg += pay.cg || 0;
       s.pg += pay.pend || 0;
       s.blog.push({ c, bet, mult, ok, win });
-      if (!s.wk) record(c, ok);
+      // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
+      if (!s.wk || (ok && c.sn)) record(c, ok);
       scored(s, ok);
       if (ok) {
         s.streak++;
@@ -545,12 +553,16 @@ game('bet', {
   opts: [OPT_WORD],
   hide: { kind: 'orig' }, // the kind of question (games/casino-sense.js)
   optsNote: NOTE_WORD,
-  keys: () => (frOn() ? frKeys() : wkOn() ? WKKEYS : BETKEYS),
+  keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',
   leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),
   state: () => bs,
   track: 'casino',
   view: 'casino',
   play: 'casino',
-  params: (p, a) => (a.first ? frParams(p, a) : wordParams(p, a, 'bet'))
+  params: (p, a) => {
+    if (a.first) return frParams(p, a);
+    wordParams(p, a, 'bet');
+    if (wkSn(a.wk)) p.sub_game = a.wk === 'st' ? 'subtext' : 'what_fits'; // games/casino-subtext.js
+  }
 });

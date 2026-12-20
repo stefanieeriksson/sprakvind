@@ -73,12 +73,21 @@ fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
 for (const c of codes) {
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
   // the first round's questions stay a file of their own, fetched when a round starts (games/first-round.js)
-  // and so do the signs (games/signs.js) and Three in a row's words (games/three.js), and the verbs (games/verbs.js)
-  for (const f of ['first-round.json', 'signs.json', 'three.json', 'verbs.json']) {
+  // and so do the signs (games/signs.js) and Three in a row's words (games/three.js), and the verbs (games/verbs.js),
+  // and the slot lists (docs/slots.md; Subtext reads them)
+  for (const f of ['first-round.json', 'signs.json', 'three.json', 'verbs.json', 'slots.json']) {
     const fr = path.join(root, LROOT, c, f);
     if (!fs.existsSync(fr)) continue;
     fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
     fs.copyFileSync(fr, path.join(vdir, 'languages', c, f));
+  }
+  // Subtext / What fits? (Test mode, docs/sense.md), fetched when the Casino needs them (palLoadSense in boot.js);
+  // the notes files are for review only and never go to the web copy
+  const sd = path.join(root, LROOT, c, 'sense');
+  if (fs.existsSync(sd)) {
+    fs.mkdirSync(path.join(vdir, 'languages', c, 'sense'), { recursive: true });
+    for (const f of fs.readdirSync(sd).filter(f => f.endsWith('.json') && !f.endsWith('.notes.json')))
+      fs.copyFileSync(path.join(sd, f), path.join(vdir, 'languages', c, 'sense', f));
   }
   // the voiced sentences and orders (Test mode, docs/voices.md), fetched when they are used (palLoadVoiced in boot.js)
   const vd = path.join(root, LROOT, c, 'voiced');

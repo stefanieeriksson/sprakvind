@@ -34,6 +34,7 @@ addEventListener('error', e => {
     'core/economy.js',
     'games/casino.js',
     'games/casino-sense.js',
+    'games/casino-subtext.js',
     'games/first-round.js',
     'games/run.js',
     'games/market-orders.js',
@@ -182,6 +183,9 @@ addEventListener('error', e => {
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
   window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences / orders (Test mode)
+  // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js, Test mode)
+  window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
+  window.palLoadSlots = c => get(ROOT + c + '/slots.json');
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {
@@ -203,6 +207,7 @@ addEventListener('error', e => {
   getProduct()
     .then(() => Promise.all([get(ROOT + 'index.json'), get(ROOT + 'meta.json')]))
     .then(([codes, meta]) => {
+      window.PAL_META = meta; // also says which packs have Subtext / What fits? questions (games/casino-subtext.js)
       const first = startCode(codes),
         // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too
         need = first ? [first] : codes.includes('es') ? ['es'] : codes.slice(0, 1);
