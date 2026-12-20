@@ -722,6 +722,9 @@ they exist; never change or renumber what's there):
 - **Ask what happens, not whether the word fits**: not "Is he jealous? → Yes", but what really happened, what they
   will do, what they want, what they think of it. The answer must not simply restate the pack's word, and "yes" must
   not be right more often than the other answers.
+- **Mix the question words** (after the second Swedish run, 20 Dec 2026): "What" in at most about half of the
+  questions; the rest a mix of Why, How, Which, When and Who. A yes / no answer only when it carries the reason ("No,
+  he's in the wrong city"), and at most about 1 in 8.
 - **Plugs: prefer their own word list** (`list`, docs/sense.md): words picked for that line, which don't have to be
   in any word pack, each with its gender and its base-language form with its article. One kind of thing per list.
 - **No answer gives itself away by its kind:** all six answers are the same kind of thing as the right one (if it's
