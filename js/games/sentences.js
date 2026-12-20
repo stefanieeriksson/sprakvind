@@ -120,7 +120,8 @@ function sntPool(len, qm, vm) {
   let [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2);
   const pk = sntPicked(),
     open = pk.length ? openIn(pk) : openC(),
-    from = vm ? tvoPool(open, vm) : open, // Voiced only (Test mode): the voiced sentences, every length (games/trains-voices.js)
+    from = vm ? tvoPool(open, vm) : qm ? open : open.map(tslSwap), // Translate: slot swaps (games/trains-slots.js)
+    // Voiced only (Test mode): the voiced sentences, every length (games/trains-voices.js)
     seen = new Set(),
     out = [];
   // Voiced only: every length, but the ones that fit the length picked come first (her wish, 18 Dec 2026)
@@ -133,12 +134,12 @@ function sntPool(len, qm, vm) {
   for (const c of mix(from.slice())) {
     const t = (c.x || [])[0],
       n = sntToks(t).length;
-    if (!t || !c.x[1] || n < lo || n > hi || seen.has(t) || (qm && !c.q)) continue;
-    seen.add(t);
+    if (!t || !c.x[1] || n < lo || n > hi || seen.has(c.ox || t) || (qm && !c.q)) continue;
+    seen.add(c.ox || t);
     out.push(c);
   }
   const R = new Set(S.sntr || []);
-  const fresh = out.filter(c => !R.has(c.x[0])).concat(out.filter(c => R.has(c.x[0])));
+  const fresh = out.filter(c => !R.has(c.ox || c.x[0])).concat(out.filter(c => R.has(c.ox || c.x[0])));
   return vm ? fresh.filter(fit).concat(fresh.filter(c => !fit(c))) : fresh;
 }
 // the start screen's station: hills, the sun, a station, and the train coming in with a real sentence on board
@@ -222,7 +223,7 @@ function sntGo(cfg, m) {
   if (vm) {
     const open = pk.length ? openIn(pk) : openC();
     if (tvoNeed(open)) return void tvoLoad(open).then(() => sntGo(cfg, m));
-  }
+  } else if (!qm && tslNeed()) return void tslLoad().then(() => sntGo(cfg, m)); // the slot lists first
   if (trLv(cfg.d) > trOpen(pk)) cfg.d = TRLV[trOpen(pk)][0];
   const pool = sntPool(cfg.t, qm && !vm, vm);
   if (!pool.length)
@@ -267,16 +268,16 @@ function sntGo(cfg, m) {
 // remember them, so the next sets start with other sentences
 function sntSeen(q) {
   S.sntr = (S.sntr || [])
-    .filter(t => !q.some(c => c.x[0] === t))
-    .concat(q.map(c => c.x[0]))
+    .filter(t => !q.some(c => (c.ox || c.x[0]) === t))
+    .concat(q.map(c => c.ox || c.x[0]))
     .slice(-150);
 }
 // Endless: more sentences before the queue runs out (the ones not just played first)
 function sntTopUp(s) {
   if (s.i < s.q.length - 3) return;
-  const last = new Set(s.q.slice(-30).map(c => c.x[0])),
+  const last = new Set(s.q.slice(-30).map(c => c.ox || c.x[0])),
     pool = sntPool(s.cfg.t, s.qm),
-    b = pool.filter(c => !last.has(c.x[0])).slice(0, 20);
+    b = pool.filter(c => !last.has(c.ox || c.x[0])).slice(0, 20);
   const add = b.length ? b : fillSet(pool, 10);
   sntSeen(add);
   s.q.push(...add);
@@ -453,7 +454,7 @@ function sntCheck() {
   $('#sntres').innerHTML = res(
     ok ? 'good' : 'bad',
     ok ? 'Correct' : s.endless ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}` : 'Not quite',
-    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
+    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : tslTag(cu.c)}`
   );
   if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {

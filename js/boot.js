@@ -56,6 +56,7 @@ addEventListener('error', e => {
     'games/witness.js',
     'games/trains-tricky.js',
     'games/trains-voices.js',
+    'games/trains-slots.js',
     'games/sentences.js',
     'games/letterdrop.js',
     'games/signs-art.js',
@@ -181,6 +182,7 @@ addEventListener('error', e => {
   window.palLoadThree = c => get(ROOT + c + '/three.json'); // Three in a row (games/three.js), the same way
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
+  window.palLoadSlots = c => get(ROOT + c + '/slots.json'); // the slot lists (games/trains-slots.js)
   window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences / orders (Test mode)
   const loading = {};
   let startLangs = [];
