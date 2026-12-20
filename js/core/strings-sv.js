@@ -1666,6 +1666,7 @@ window.SV_STRINGS = {
   '*: opens when * is Solid': '*: öppnas när * är Säker',
   '*: opens when * are Solid': '*: öppnas när * är Säkra',
   '*: you can pick it after *': '*: du kan välja det efter *',
+  '*: you can pick it once * is Solid': '*: du kan välja det när * är Säker',
   '*: you can pick it when one of your packs turns Solid':
     '*: du kan välja det när ett av dina paket blir Säkert',
   'The Witness is not open yet': 'Vittnet är inte öppet än',
