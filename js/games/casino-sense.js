@@ -1,4 +1,5 @@
-// games/casino-sense.js: The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition, clue, mix.
+// games/casino-sense.js: The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition, clue,
+// Subtext and What fits? (their own questions: games/casino-subtext.js), mix.
 // They come from a word's extended field (`extended` in the files, `more` on a card; docs/adding-word-packs.md, "The extended field"), everything in the language
 // itself. The choice is one row on the Casino's start screen (S.hide.bet.kind); a round keeps it in s.wk. The bets, the hot
 // table and the chips are the Casino's own (games/casino.js); words are never recorded, and nothing goes on the replay list.
@@ -11,10 +12,13 @@ const WKS = [
   ['opp', 'Opposite'],
   ['def', 'Definition'],
   ['clue', 'Clue'],
+  ['st', 'Subtext'],
+  ['wf', 'What fits?'],
   ['mix', 'Mix']
 ];
 const WKN = Object.fromEntries(WKS);
-const WKIDS = ['gap', 'syn', 'opp', 'def', 'clue'];
+const WKIDS = ['gap', 'syn', 'opp', 'def', 'clue', 'st', 'wf'];
+const wkSn = k => k === 'st' || k === 'wf'; // Subtext, What fits?
 // what the table asks, in the language being learned (W = the word); a language needs a line here to get the row
 const WKASK = {
   sv: {
@@ -27,7 +31,8 @@ const WKASK = {
 };
 
 // ---------- which words have what ----------
-const wkShown = () => !!S.petTest && !!WKASK[LANG.code] && C.some(c => c.more);
+// the row: Test mode, and the language has the extended field's kinds or Subtext / What fits? (meta.json)
+const wkShown = () => !!S.petTest && ((!!WKASK[LANG.code] && C.some(c => c.more)) || snLangHas());
 const wkW = x => (Array.isArray(x) ? x[0] : x); // a list entry: "tung" or ["tung", "om vikt"]
 const wkL = (c, k) => ((c.more && c.more[k]) || []).map(wkW);
 // the synonyms or opposites to ask for: not the ones that give themselves away (tråkig → långtråkig), unless an
@@ -42,9 +47,10 @@ const wkHits = (c, k) => {
   return good.length || k === 'syn' ? good : all;
 };
 const wkCan = (c, k) => {
-  const m = c.more;
-  if (!m) return false;
+  if (wkSn(k)) return snHas(c, k);
   if (k === 'mix') return WKIDS.some(x => wkCan(c, x));
+  const m = c.more;
+  if (!m || !WKASK[LANG.code]) return false;
   if (k === 'gap') return Array.isArray(m.gap) && m.gap.length === 5;
   return k === 'def' ? !!m.df : k === 'clue' ? !!m.clue : wkHits(c, k).length > 0;
 };
@@ -52,6 +58,8 @@ const wkCan = (c, k) => {
 const wkCards = (t, k) => {
   return (t && t !== '*' ? openIn(tIds(t)) : openC()).filter(c => wkCan(c, k));
 };
+// what a round is dealt from: the words, or for Subtext / What fits? one per question
+const wkPool = (t, k) => (wkSn(k) ? snPool(wkCards(t, k), k) : wkCards(t, k));
 // the kind in force for a pack choice: the one picked, or Original when these packs have none of it
 const wkOf = t => {
   const k = hideOf('bet', 'kind');
@@ -75,12 +83,18 @@ function wkSync(cfg) {
     b.disabled = off;
     b.setAttribute('aria-pressed', v === now);
   });
-  const have = FAM.filter(f => C.some(c => c.o === f.id && c.more)).map(f => f.en);
-  $('#wknote').textContent = none
-    ? `Your packs only have Original questions. The others are in ${have.slice(0, -1).join(', ')} and ${have[have.length - 1]}.`
-    : now === 'orig'
-      ? ''
-      : `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only chips count here, not word progress.`;
+  const have = FAM.filter(f => C.some(c => c.o === f.id && WKIDS.some(k => wkCan(c, k)))).map(f => f.en),
+    snIn = wkCards(cfg.t, 'mix').some(c => snHas(c, 'st') || snHas(c, 'wf'));
+  $('#wknote').textContent =
+    none && have.length
+      ? `Your packs only have Original questions. The others are in ${have.length > 1 ? have.slice(0, -1).join(', ') + ' and ' : ''}${have[have.length - 1]}.`
+      : none || now === 'orig'
+        ? ''
+        : wkSn(now)
+          ? `${pl(wkPool(cfg.t, now).length, 'question')} in your packs. A right answer counts for its word.`
+          : now === 'mix' && snIn
+            ? `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only right Subtext and What fits? answers count for word progress.`
+            : `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only chips count here, not word progress.`;
 }
 
 // ---------- a question ----------
@@ -148,6 +162,7 @@ function wkAsk(s, c) {
     k = mix(ks.length > 1 ? ks.filter(x => x !== s.wkLast) : ks)[0];
     s.wkLast = k;
   }
+  if (wkSn(k)) return snAsk(s, c, k);
   const m = c.more,
     q = Object.assign({}, c, { dir: 'p', wk: k, ear: false });
   if (k === 'gap') {
@@ -168,6 +183,7 @@ function wkAsk(s, c) {
   return q;
 }
 function wkHead(q) {
+  if (q.sn) return snHead(q);
   const k = q.wk,
     m = q.more,
     ask =
@@ -206,6 +222,7 @@ function wkWhy(q, t) {
           : `${T} doesn’t fit here.`;
 }
 function wkBody(q, t) {
+  if (q.sn) return snBody(q, t);
   const k = q.wk,
     m = q.more,
     ok = t === q.a,
@@ -230,10 +247,12 @@ function wkBody(q, t) {
 }
 // a question of this kind is on the table (keys: no "hear only", no replay list)
 const wkOn = () => !!(bs && bs.wk && stageEl && stageEl.querySelector('.wkq'));
-const WKKEYS = [
+const wkKeys = () => [
   ['1–3', 'bet'],
   ['D', 'double'],
-  ['1 2 | 3 4', 'answer: left column | right column'],
+  stageEl.querySelector('.opts.six')
+    ? ['1 2 3 | 4 5 6', 'answer: left column | right column']
+    : ['1 2 | 3 4', 'answer: left column | right column'],
   ['↵', 'next'],
   ['Q', 'hear it'],
   ['A', 'hear the answer card']

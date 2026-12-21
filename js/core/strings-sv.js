@@ -130,6 +130,19 @@ window.SV_STRINGS = {
   'You’ll hear the word after you answer': 'Du hör ordet när du har svarat',
   'You’ll hear the answer after you answer': 'Du hör svaret när du har svarat',
   'The sentence comes after you answer': 'Meningen kommer när du har svarat',
+  'You’ll hear the sentence after you answer': 'Du hör meningen när du har svarat',
+  'What fits?': 'Vad passar?',
+  Mix: 'Blandat',
+  'What kind of questions?': 'Vilken sorts frågor?',
+  '1 question in your packs. A right answer counts for its word.':
+    '1 fråga i dina paket. Ett rätt svar räknas för sitt ord.',
+  '# questions in your packs. A right answer counts for its word.':
+    '# frågor i dina paket. Ett rätt svar räknas för sitt ord.',
+  '1 word in your packs. Only right Subtext and What fits? answers count for word progress.':
+    '1 ord i dina paket. Bara rätta svar på Subtext och Vad passar? räknas för ordens framsteg.',
+  '# words in your packs. Only right Subtext and What fits? answers count for word progress.':
+    '# ord i dina paket. Bara rätta svar på Subtext och Vad passar? räknas för ordens framsteg.',
+  'Some questions come back to fill the round.': 'Vissa frågor kommer tillbaka för att fylla rundan.',
   'Listen (Q)': 'Lyssna (Q)',
   'show / check': 'visa / rätta',
   'not yet': 'inte än',

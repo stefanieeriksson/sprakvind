@@ -1764,3 +1764,15 @@ dialog#chpick .chnr {
   width: 4.2em;
   border-bottom: 3px solid currentColor;
 }
+/* Subtext and What fits? (games/casino-subtext.js): a longer line, the question under it, six tiles (css/32-first-round.css) */
+.wkq.snq.long {
+  font-size: clamp(17px, 1.8vw, 20px);
+  line-height: 1.4;
+}
+.stage[data-look='table'] .snask {
+  color: #fff;
+  font-size: 16px;
+}
+.stage:has(.snq) {
+  overflow-x: clip;
+}

@@ -243,6 +243,19 @@ for (const r of roots) {
     let n = 0;
     for (const ws of Object.values(BUILTIN[c].words || {})) n += (ws || []).length;
     want[c] = { meta: BUILTIN[c].meta || { code: c, name: c }, words: n };
+    // which packs have Subtext / What fits? questions (docs/sense.md): {pack: [subtext, fits]}, so the Casino knows
+    // before fetching (games/casino-subtext.js); the notes files don't count
+    const sd = path.join(dir, r, c, 'sense'),
+      sense = {};
+    if (fs.existsSync(sd))
+      for (const f of fs.readdirSync(sd).filter(f => f.endsWith('.json') && !f.endsWith('.notes.json'))) {
+        try {
+          const d = JSON.parse(read(`${r}/${c}/sense/${f}`)),
+            k = [(d.subtext || []).length, (d.fits || []).length];
+          if (k[0] || k[1]) sense[f.slice(0, -5)] = k;
+        } catch (e) {}
+      }
+    if (Object.keys(sense).length) want[c].sense = sense;
   }
   const txt = JSON.stringify(want, null, 1) + '\n';
   let have = '';
