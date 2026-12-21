@@ -1,4 +1,4 @@
-// ui/welcome-art.js: Drawings for the welcome screen's designs: the evening street, the card and the cartridge, the wind with words.
+// ui/welcome-art.js: Drawings for the welcome screen's designs: the evening street, the card and the cartridge, the wind with words (3 and 4).
 
 // ---------- 1: an evening street ----------
 // three houses on a 220 × 262 square, the pavement's edge at y = 250; their lit doors are the way in
@@ -128,6 +128,26 @@ function wlWords(n) {
   return wlPick.w.slice(0, n);
 }
 const WL_LEAF = 'M-62 8C-50-22 14-34 64-14 38 22-26 34-62 8Z';
+// a leaf with a word: x, y, turn, size, its colour, the word's colour
+const wlLeaf = ([x, y, r, k, f, t], w) =>
+  w
+    ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="${WL_LEAF}" fill="${f}"/><path d="M-62 8-78 20" stroke="${f}" stroke-width="5" stroke-linecap="round"/><text y="5" text-anchor="middle" font-family="'Lilita One',Manrope,sans-serif" font-size="25" fill="${t}" lang="${LANG.code}">${esc(w)}</text></g>`
+    : '';
+// 4: the whole screen is the sky; the middle stays free for the question
+function wlSkyful() {
+  const at = [
+      [318, 66, -8, 1, '#6f8f3a', '#fbfff0'],
+      [540, 92, 9, 1.04, '#f2b134', '#5a3608'],
+      [118, 122, -12, 1.08, '#b5452a', '#fff3e6'],
+      [732, 58, -10, 0.96, '#b5452a', '#fff3e6'],
+      [74, 336, 10, 0.92, '#f2b134', '#5a3608'],
+      [776, 300, -8, 1.06, '#6f8f3a', '#fbfff0']
+    ],
+    ws = wlWords(at.length);
+  return `<svg class="w4sky" viewBox="0 0 840 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0-400h840v1000H0z" fill="#cfe6ee"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="6"><path transform="translate(0 -58)" d="M-20 172c120-50 210 24 330-10s170-74 250-38 56 72 16 66-26-52 48-58 150 26 240-6"/><path d="M-20 300c70 24 120 20 170-4M690 372c60-24 110-8 170-26M40 40c80 20 150 14 220-8" opacity=".75"/></g>
+ <path d="M0 450c130-46 270-34 420-14s290 14 420-26v220H0z" fill="#9dbb6a"/><path d="M0 492c150-38 290-22 430-6s280 6 410-24v170H0z" fill="#7f9f4a"/>${at.map((a, i) => wlLeaf(a, ws[i])).join('')}</svg>`;
+}
 function wlWind() {
   const at = [
       [88, 74, -10, 0.86, '#f2b134', '#5a3608'],
@@ -141,11 +161,5 @@ function wlWind() {
   return `<svg class="w3wind" viewBox="0 0 900 226" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h900v226H0z" fill="#cfe6ee"/>
  <path d="M0 190c120-34 240-30 360-8s250 22 360-6 130-18 180-10v60H0z" fill="#9dbb6a"/><path d="M0 210c160-30 300-18 460-6s300 4 440-16v38H0z" fill="#7f9f4a"/>
  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"><path d="M-10 106c130-44 210 34 330-2s150-70 236-44 60 66 22 62-28-44 40-52 180 18 300-14"/><path d="M-10 44c90 22 170 20 250-10s150-10 190 4M560 28c90-18 170 20 360-6M40 164c110-16 170 14 280 0" opacity=".75"/></g>
- ${at
-   .map(([x, y, r, k, f, t], i) =>
-     ws[i]
-       ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="${WL_LEAF}" fill="${f}"/><path d="M-62 8-78 20" stroke="${f}" stroke-width="5" stroke-linecap="round"/><text y="5" text-anchor="middle" font-family="'Lilita One',Manrope,sans-serif" font-size="25" fill="${t}" lang="${LANG.code}">${esc(ws[i])}</text></g>`
-       : ''
-   )
-   .join('')}</svg>`;
+ ${at.map((a, i) => wlLeaf(a, ws[i])).join('')}</svg>`;
 }

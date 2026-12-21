@@ -55,7 +55,7 @@ const vrSetup = d => (['on', 'all', 'new'].includes(d.vo) ? d.vo : 'off');
 // who is talking, with Approve / Drop / Undo (Test mode); file and t say where it is, for the export
 function vrTag(it, f) {
   if (!S.petTest || !it || !it.v) return '';
-  return `<span class="vrtag" data-vr="${esc(vrCode(it))}" data-vf="${esc(f || '')}"><small>${esc(String(it.v).split('@')[0])}${it.lv === 'P' ? ' · harder' : ''}</small><span class="vrb">${vrBtns(it)}</span></span>`;
+  return `<span class="vrtag" data-vr="${esc(vrCode(it))}" data-vf="${esc(f || '')}"><small>${esc(String(it.v).split('@')[0])}${it.lv === 'P' ? ' · harder' : it.lv === 'dna' ? ' · DNA' : it.hard ? ' · hard ' + it.lv : ''}</small><span class="vrb">${vrBtns(it)}</span></span>`;
 }
 function vrBtns(it) {
   const m = vrMark(it);

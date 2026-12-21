@@ -1,4 +1,4 @@
-/* 25-focus.css: Focus mode (always on): during a round, no side pane, and the header keeps only Språkvind, ✕ Leave and the settings button (class "focus" on <html>, js/ui/focus.js). */
+/* 25-focus.css: Focus mode (always on): during a round, no side pane, and the header keeps only Språkvind, ✕ (Leave) and the settings button (class "focus" on <html>, js/ui/focus.js). */
 html.focus .top .stats,
 html.focus .top .tabs,
 html.focus .top .lchip {
@@ -21,22 +21,23 @@ html.focus #mstats {
     padding-left: max(1.2vw, 12px);
   }
 }
-/* ✕ Leave: only during a round, beside Settings, the same in every game */
+/* ✕: only during a round, beside Settings, the same in every game */
 .xleave {
   display: none;
 }
 html.focus .xleave {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  place-items: center;
+  flex: none;
   margin-left: auto;
-  padding: 0 16px 0 12px;
+  padding: 0;
+  width: 44px;
   height: 44px;
+  min-height: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.06);
   color: #fff;
-  font-weight: 700;
 }
 /* phones: Språkvind, ✕ Leave and Settings on one row */
 html.focus .top.h2r .hrow {

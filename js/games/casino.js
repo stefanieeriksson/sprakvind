@@ -75,7 +75,7 @@ SUI.bet = (cfg, D) => {
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
 // them back doubled, a loss gets raked away. Three right in a row heats the table up and offers double or nothing.
 let bs = null;
-const BETL = ['Hunch', 'Fairly sure', 'Certain'];
+const BETL = ['Hunch', 'Fairly sure', 'Confident'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLAME =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.5c.4 3.3 2.7 5 4.3 7.2A8 8 0 0 1 19 13.4 7 7 0 0 1 5 13.6c0-2.9 1.4-4.9 3-6.3.1 2 1 3.3 2.3 3.9-.3-3.6 1.1-6.9 2.9-9.7z"/><path d="M12 22a3.9 3.9 0 0 1-3.9-4c0-2 1.3-3.2 2.4-4.4.3 1.3 1 2 1.9 2.4.6-1.1.6-2.4.4-3.6 1.8 1.4 3.1 3.2 3.1 5.6A3.9 3.9 0 0 1 12 22z" fill="#fff5fa"/></svg>';
@@ -220,7 +220,7 @@ function houseSpot(s) {
 // 0 = "No bet" (21 Dec 2026, her idea): the word counts as usual, no chips move.
 const betRow = (note, lim) =>
   `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
-  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]} · wins +${WINS[b]}</span></button>`).join('')}</div>
+  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
   <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
 // the result card's title: what the answer did to your chips (pay: casPay's answer)
 function payTitle(ok, pay, stake) {

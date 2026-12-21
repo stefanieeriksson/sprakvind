@@ -308,10 +308,27 @@ function frEnd() {
   s.hot = false;
   delete stageEl.dataset.hot;
   S.fr = Object.assign({}, S.fr, { c: c.id, t: Date.now(), via: s.m });
+  frLastKeep(s);
   save();
   paint();
   if (typeof roundOver === 'function') roundOver('game_completed'); // its end screen has none of the usual buttons
   afterShow(s, c);
+}
+// the latest round's answers, on this device only, so its last screen can be opened again (Settings → Testing, Test mode)
+const FR_LAST = 'sprakvind-first-round-last';
+function frLast() {
+  try {
+    return (JSON.parse(localStorage.getItem(FR_LAST) || '{}') || {})[S.lang] || null;
+  } catch (e) {
+    return null;
+  }
+}
+function frLastKeep(s) {
+  try {
+    const all = JSON.parse(localStorage.getItem(FR_LAST) || '{}') || {};
+    all[S.lang] = { m: s.m, log: s.log };
+    localStorage.setItem(FR_LAST, JSON.stringify(all));
+  } catch (e) {}
 }
 const frNow = () => (mode === 'run' ? run.s : bs);
 // Test mode: how the level was worked out, folded under the screen after the round

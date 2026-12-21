@@ -35,7 +35,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `pet_goodbye_opened` | "Swap … for a new pet" opened the goodbye screen | `game: pet`, `item` (its kind), `score` (the pet's age in visit days) |
 | `pet_said_goodbye` | The player said goodbye to the pet (a new one comes next) | `game: pet`, `item` (its kind), `item_type`: `hand_down` / `start_fresh`, `score` (its age in visit days) |
 | `charity_mode_reached` | The Casino's daily cap (50 chips) reached: play for charity starts (once a day) | `game: casino`, `chips_won_today` |
-| `welcome_step` | A choice on the welcome screen, on a first visit only (not when it is opened again from Settings) | `step`: `bet` / `run` (the first round there), `new` (brand new, to the Café), `lang:de`, `closed` (closed without choosing) |
+| `welcome_step` | A choice on the welcome screen, on a first visit only (not when it is opened again from Settings) | `step`: `bet` / `run` (the first round there), `new` (brand new, to the Café), `arcade` (straight to the Arcade, no first round), `lang:de`, `closed` (closed without choosing) |
 | `progress_exported` / `progress_imported` | "Move your progress": downloaded / loaded | – |
 | `sync_code_created` | Sync across devices (core/sync.js): a new code made on this device | – |
 | `sync_joined` | This device joined an existing code (after "Merge and sync", or at once if the code held nothing yet) | `item_type`: `link` (opened a share link) / `typed` |

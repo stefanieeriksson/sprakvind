@@ -352,6 +352,8 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
     all = all.filter(x => x.o.v);
     const ns = all.filter(x => !MKV_SEEN.has(x.o.vt));
     if (ns.length) all = ns;
+    const nw = all.filter(x => x.o.hard || x.o.lv === 'dna'); // the new kinds first, while she tries them out
+    if (nw.length) all = nw;
     gen = false;
   } else if (lvShop(sh)) {
     const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [],

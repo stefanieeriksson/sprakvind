@@ -5,7 +5,7 @@
 // stays). They never show on the public address, where the first design is used. Meant for try/ branches and the preview:
 // when a design is chosen, its list here goes, with the others' code and CSS.
 const ALTS = {
-  wel: ['1', '2', '3'], // the welcome screen (ui/welcome.js)
+  wel: ['1', '2', '3', '4'], // the welcome screen (ui/welcome.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
   prg: ['1', '2', '3'] // the progress panel (ui/progress.js)
 };
@@ -38,26 +38,51 @@ document.addEventListener('click', e => {
   const n = document.querySelector(`[data-alt="${b.dataset.alt}"]`);
   if (n) n.focus({ preventScroll: true });
 });
-// Settings → Testing: the switch, and the two screens that otherwise only show once
+// Settings → Testing: the design buttons' switch and, in Test mode, the new start's screens again (they normally show once)
 function altRows() {
   const el = $('#altrows');
   if (!el) return;
   if (typeof analyticsOn === 'function' && analyticsOn()) return (el.innerHTML = '');
-  el.innerHTML = `<div class="xrow"><span class="xlab" id="altl">Design buttons<small>The round 1 2 3 on screens with more than one design. What you picked stays when they are hidden.</small></span><button type="button" class="xsw" id="altb" role="switch" aria-checked="${!altS.off}" aria-labelledby="altl"><i></i></button></div>
- <div class="xrow"><span class="xlab">See a screen again<small>They normally show once.</small></span><span class="altsee"><button type="button" class="xbtn" id="altwel">Welcome</button><button type="button" class="xbtn" id="altaft">After the first round</button></span></div>`;
+  const row = (lab, sub, btns) =>
+      `<div class="xrow"><span class="xlab">${lab}<small>${sub}</small></span><span class="altsee">${btns}</span></div>`,
+    btn = (id, t, off) =>
+      `<button type="button" class="xbtn" id="${id}"${off ? ' disabled' : ''}>${t}</button>`,
+    last = frLast();
+  el.innerHTML =
+    `<div class="xrow"><span class="xlab" id="altl">Design buttons<small>The round 1 2 3 on screens with more than one design. What you picked stays when they are hidden.</small></span><button type="button" class="xsw" id="altb" role="switch" aria-checked="${!altS.off}" aria-labelledby="altl"><i></i></button></div>` +
+    (S.petTest
+      ? row('Welcome screen', 'As on a first visit.', btn('altwel', 'Show')) +
+        (frHas()
+          ? row(
+              'Play the first round again',
+              'With questions you haven’t seen.',
+              btn('altbet', 'Casino') + btn('altrun', 'Arcade')
+            ) +
+            row(
+              'After your latest first round',
+              last ? 'The screen that round ended on.' : `No first round played in ${LANG.name} yet.`,
+              btn('altaft', 'Show', !last)
+            )
+          : '')
+      : '');
   $('#altb').onclick = () => {
     altS.off = !altS.off;
     altKeep();
     altRows();
     if (stageEl.querySelector('.aft')) afterDraw();
   };
-  $('#altwel').onclick = () => {
-    closeSettings();
-    openWelcome(false);
+  if (!S.petTest) return;
+  // not over a running round: that one is left first
+  const go = (id, f) => {
+    const b = $('#' + id);
+    if (b)
+      b.onclick = () => {
+        closeSettings();
+        inProg ? toast('Leave the round first', true) : f();
+      };
   };
-  $('#altaft').onclick = () => {
-    closeSettings();
-    if (inProg) return toast('Leave the round first', true);
-    afterShow(null, FR_CATS.find(c => c.id === (S.fr || {}).c) || FR_CATS[1]);
-  };
+  go('altwel', () => openWelcome(false));
+  go('altbet', () => frOpen('bet'));
+  go('altrun', () => frOpen('run'));
+  go('altaft', () => afterShow(last, frCat(last.log)));
 }

@@ -36,11 +36,46 @@ $('#ovtog').onclick = ovToggle;
 // ---------- the welcome screen ----------
 // Only on a first visit (her calls, 21 Dec 2026): how much do you understand? Seven questions in the Casino or the Arcade
 // (games/first-round.js), or straight to the Café for someone brand new. The language comes from the link or the browser
-// (js/boot.js); "Not learning …?" shows the others. Three designs with the same content (ui/alts.js, ui/welcome-art.js).
+// (js/boot.js); "Not learning …?" shows the others. Designs: ui/alts.js, ui/welcome-art.js; 1 to 3 have the
+// same content, 4 has one button instead of a choice of games.
 // A language without first-round questions has only the Café (or, in a product without the Market, the games themselves).
 let welAuto = false, // opened by itself, on a first visit: only then its choices are tracked
   welMore = false, // the other languages are showing
   welDone = false; // something was picked, so closing isn't "closed without choosing"
+const welX = () =>
+  welAuto
+    ? ''
+    : '<button type="button" class="welx" id="welx" aria-label="Close the welcome screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
+// 4: nobody picks a game. One question, one button; the first round just happens to be at the Casino (her idea, 21 Dec 2026)
+function wel4HTML(n, fr, cafe, keys) {
+  const main = fr ? ['bet', 'Find out'] : cafe ? ['new', 'Go to the Café'] : ['bet', 'Start playing'];
+  return `<div class="welc wel4">${welX()}${wlSkyful()}
+ <div class="welhd"><h2 id="welh">${welHead(n, fr)}</h2><p id="weld">${welPitch(fr)}</p>
+  <button type="button" class="w4go" data-wgo="${main[0]}">${main[1]}</button></div>
+ <div class="w4else">${fr && cafe ? `<button type="button" data-wgo="new">I’m brand new to ${n}</button>` : ''}<button type="button" data-wgo="arcade">Just take me to the Arcade</button></div>
+ ${welFoot(n, keys)}</div>`;
+}
+const welHead = (n, fr) => (fr ? `How much ${n} do you understand?` : `Start with your first ${n} words`);
+const welPitch = fr =>
+  fr
+    ? '7 questions that get harder as you go. Then we set the game to fit you.'
+    : 'A few minutes at a time, in short games.';
+// "Not learning …?" with the other languages, and the design buttons
+const welFoot = (n, keys) =>
+  `<div class="welft">${
+    keys.length
+      ? `<button type="button" class="wmore" id="wmore" aria-expanded="${welMore}" aria-controls="wother">Not learning ${n}?</button>`
+      : ''
+  }${altDots('wel')}${
+    welMore
+      ? `<div class="wother" id="wother" role="group" aria-label="Pick a language">${keys
+          .map(k => {
+            const m = packOf(k).meta;
+            return `<button type="button" data-wl="${esc(k)}"${langWant === k ? ' aria-busy="true"' : ''}><b lang="${esc(m.code)}">${esc(m.native || m.name)}</b><small>${esc(langSub(m))}</small></button>`;
+          })
+          .join('')}</div>`
+      : ''
+  }</div>`;
 function welHTML() {
   const v = altOf('wel'),
     n = LANG.name,
@@ -50,30 +85,18 @@ function welHTML() {
     keys = langKeys().filter(k => BUILTIN[k] && k !== S.lang);
   const go = (m, art, l, d) =>
     `<button type="button" class="weldoor weldoor-${m}" data-wgo="${m}"><span class="wgart">${art}</span><span class="wtx"><b>${l}</b><small>${d}</small></span></button>`;
+  if (v === '4') return wel4HTML(n, fr, cafe, keys);
   const art = {
     1: { bet: wlCasino, run: wlArcade, new: wlCafe },
     2: { bet: wlCard, run: wlCartridge, new: () => aftSvg('cup') },
     3: { bet: () => gameSVG('bet'), run: () => gameSVG('run'), new: () => gameSVG('mkt') }
   }[v];
-  return `<div class="welc wel${v}${games ? '' : ' onlynew'}">${welAuto ? '' : '<button type="button" class="welx" id="welx" aria-label="Close the welcome screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>'}
+  return `<div class="welc wel${v}${games ? '' : ' onlynew'}">${welX()}
  ${v === '3' ? wlWind() : ''}
- <div class="welhd"><h2 id="welh">${fr ? `How much ${n} do you understand?` : `Start with your first ${n} words`}</h2>
-  <p id="weld">${fr ? '7 questions that get harder as you go. Then we set the game to fit you.' : 'A few minutes at a time, in short games.'}</p></div>
+ <div class="welhd"><h2 id="welh">${welHead(n, fr)}</h2>
+  <p id="weld">${welPitch(fr)}</p></div>
  <div class="weldoors">${v === '1' ? wlSky() : ''}${games ? go('bet', art.bet(), 'Casino', 'Bet on how sure you are') + go('run', art.run(), 'Arcade', 'Run, jump and answer') : ''}${cafe ? go('new', art.new(), `I’m brand new to ${n}`, 'Start with an easy shift at the Café') : ''}</div>
- <div class="welft">${
-   keys.length
-     ? `<button type="button" class="wmore" id="wmore" aria-expanded="${welMore}" aria-controls="wother">Not learning ${n}?</button>`
-     : ''
- }${altDots('wel')}${
-   welMore
-     ? `<div class="wother" id="wother" role="group" aria-label="Pick a language">${keys
-         .map(k => {
-           const m = packOf(k).meta;
-           return `<button type="button" data-wl="${esc(k)}"${langWant === k ? ' aria-busy="true"' : ''}><b lang="${esc(m.code)}">${esc(m.native || m.name)}</b><small>${esc(langSub(m))}</small></button>`;
-         })
-         .join('')}</div>`
-     : ''
- }</div></div>`;
+ ${welFoot(n, keys)}</div>`;
 }
 function welRender() {
   const d = $('#welc');
@@ -153,9 +176,9 @@ const welTrack = c => {
         closeWelcome();
         return goCafe(4);
       }
-      if (frHas()) return frOpen(to);
+      if (frHas() && to !== 'arcade') return frOpen(to);
       closeWelcome();
-      switchTo(to);
+      switchTo(to === 'arcade' ? 'run' : to);
       toGame();
     }
   });
