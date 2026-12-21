@@ -5,7 +5,7 @@
 // stays). They never show on the public address, where design 1 is used. Meant for try/ branches and the preview:
 // when a design is chosen, its list here goes, with the others' code and CSS.
 const ALTS = {
-  wel: ['0', '1', '2', '3', '4'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js)
+  wel: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js), 5–9 the town (ui/welcome-town.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
   prg: ['1', '2', '3'] // the progress panel (ui/progress.js)
 };

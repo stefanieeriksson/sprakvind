@@ -37,7 +37,7 @@ $('#ovtog').onclick = ovToggle;
 // Only on a first visit (her calls, 21 Dec 2026): how much do you understand? Seven questions in the Casino or the Arcade
 // (games/first-round.js), or straight to the Café for someone brand new. The language comes from the link or the browser
 // (js/boot.js); "Not learning …?" shows the others. Designs: ui/alts.js, ui/welcome-art.js; 1 to 3 have the
-// same content, 4 has one button instead of a choice of games, 0 is the screen as it was before (ui/welcome-original.js).
+// same content, 4 has one button instead of a choice of games, 0 is the screen as it was before (ui/welcome-original.js), 5 to 9 are the town (ui/welcome-town.js).
 // A language without first-round questions has only the Café (or, in a product without the Market, the games themselves).
 let welAuto = false, // opened by itself, on a first visit: only then its choices are tracked
   welMore = false, // the other languages are showing
@@ -87,6 +87,7 @@ function welHTML() {
   const go = (m, art, l, d) =>
     `<button type="button" class="weldoor weldoor-${m}" data-wgo="${m}"><span class="wgart">${art}</span><span class="wtx"><b>${l}</b><small>${d}</small></span></button>`;
   if (v === '4') return wel4HTML(n, fr, cafe, keys);
+  if (+v >= 5) return welTownHTML(v, n, fr, cafe, keys); // the town (ui/welcome-town.js)
   const art = {
     1: { bet: wlCasino, run: wlArcade, new: wlCafe },
     2: { bet: wlCard, run: wlCartridge, new: () => aftSvg('cup') },
