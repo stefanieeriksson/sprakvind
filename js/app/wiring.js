@@ -195,6 +195,7 @@ $('#ptmb').onclick = () => {
   palSync();
   hgUI();
   altRows();
+  focusSync();
   toast(
     S.petTest
       ? 'Test mode on: new games to switch on under Games in the header, and every pet item and room colour free'

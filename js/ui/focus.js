@@ -1,4 +1,4 @@
-// ui/focus.js: Focus mode (always on): during a round of Study Hall, Run, The Casino, El Mercado, Pocket pet or The witness, no side pane and a header with only "Språkvind", ✕ Leave and Settings.
+// ui/focus.js: Focus mode (always on): during a round of Study Hall, Run, The Casino, El Mercado, Pocket pet or The witness, no side pane and a header with only "Språkvind" and ✕ Leave, which takes the place of Settings (in Test mode: ✕ beside Settings).
 // On while a round is in progress (after Start); off on set-up and end screens, in the Garden and the Kiosk. ✕ Leave (or Esc) goes back to that
 // game's start screen, the same in every game (21 Dec 2026, her call). It asks first only when something has been answered (askLeave).
 // Språkvind does nothing during a round: it opens the progress panel between rounds (ui/progress.js).
@@ -6,6 +6,7 @@ let focOn = false;
 const focWanted = () => !!inProg && isRound(inProg) && mode === inProg;
 function focusSync() {
   const on = focWanted();
+  document.documentElement.classList.toggle('tmode', !!(S && S.petTest)); // Settings shows beside ✕ only in Test mode
   if (on === focOn) return;
   focOn = on;
   document.documentElement.classList.toggle('focus', on);

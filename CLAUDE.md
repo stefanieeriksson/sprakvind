@@ -198,7 +198,8 @@ and points instead of betting. The little runner and the side-scrolling are styl
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
   or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
-- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind, ✕ and Settings.
+- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind and ✕, in Settings' place
+  (in Test mode ✕ sits beside Settings; her call, 21 Dec 2026).
   Leaving is the same in every game (21 Dec 2026, her call): ✕ (no word on it) or Esc, back to that game's start screen, with a question only
   when something has been answered. The logo never takes anyone out of the game: between rounds it opens the progress panel
   (ui/progress.js), during a round it does nothing.
