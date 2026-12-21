@@ -186,8 +186,8 @@ function lvExtra(lv, lines, shelf) {
 // To try out each kind of order: Single, Multi (basic orders, hand-written, voiced or generated), Chatty / Decoy easy
 // (hand-written and voiced orders of that level without "hard"), Chatty / Decoy hard ("hard": 1), DNA ("lv": "dna").
 // Any = the switches below, as without it. Goods shops and the mixed market. A kind the shop has no orders of is greyed
-// out; one with fewer orders than the shift has customers is marked (they come again). Such a shift has no fixed shelf
-// (every customer's shelf holds their order) and doesn't count toward promotion.
+// out; one with fewer orders than the shift has customers is marked (they come again). Such a shift keeps a fixed shelf
+// (kdShelf) and doesn't count toward promotion.
 const MK_KINDS = [
   ['single', 'Single'],
   ['multi', 'Multi'],
@@ -216,6 +216,24 @@ function kdCounts(sh, cfg) {
         n[ordKind(o)] = (n[ordKind(o)] || 0) + 1;
   if (typeOf(sh).generated && genLang()) n.single = n.multi = Infinity;
   return n;
+}
+// Customers band: the fixed shelf stays (her rule, 22 Dec 2026). For a written kind (chatty, decoy, DNA) the shelf is set
+// up once around as many of its orders as fit in 12, topped up from the shop's own pick and sorted as usual; each
+// customer then gets one of the orders that fit it. Single and Multi keep the shop's own shelf.
+function kdShelf(s) {
+  if (!s.shelf || s.kd === 'any' || s.kd === 'single' || s.kd === 'multi') return;
+  const need = new Set(),
+    used = new Set();
+  for (let k = 0; k < s.n * 3 && need.size < 12; k++) {
+    const od = mkOrder(s.shop, k, false, used, null, null, 'kind:' + s.kd);
+    if (!od) break;
+    const cs = od.lines.map(l => l.c);
+    if (new Set([...need, ...cs]).size <= 12) cs.forEach(c => need.add(c));
+  }
+  if (!need.size) return;
+  const shelf = [...need];
+  for (const c of s.shelf) if (shelf.length < 12 && !need.has(c)) shelf.push(c);
+  s.shelf = shelfSort(s.shop, shelf);
 }
 // the kind a shift plays: Any outside Test mode, outside the goods shops, or for a kind the shop has none of
 const mkKind = (cfg, sh) =>

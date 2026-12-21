@@ -55,7 +55,12 @@ function madPlan(sh, cfg, n) {
     for (let q = 0; q < m; q++)
       plan.push({ k: MAD_KINDS[j], sub: subs[Math.floor(Math.random() * subs.length)] || 'single' });
   });
-  return mix(plan);
+  // a real shuffle (mix() barely moves short lists, so the easy customers kept coming first)
+  for (let i = plan.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [plan[i], plan[j]] = [plan[j], plan[i]];
+  }
+  return plan;
 }
 // at the start of a shift (mktGo)
 function madStart(s, sh, cfg) {

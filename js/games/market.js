@@ -476,7 +476,7 @@ function mktGo(cfg) {
   if (T.setUp) T.setUp(sv);
   mkvAll(sv); // Test mode, Voiced only: All / Unapproved (games/market-voiced.js)
   sv.kd = mkKind(cfg, sh); // Test mode: one kind of customer, no fixed shelf (games/market-harder.js)
-  if (sv.kd !== 'any') sv.shelf = null;
+  kdShelf(sv); // one kind: the fixed shelf set up around its orders (games/market-harder.js)
   madStart(sv, sh, cfg); // Test mode: Adaptive Market (games/market-adapt.js)
   inProg = 'mkt';
   look('market');

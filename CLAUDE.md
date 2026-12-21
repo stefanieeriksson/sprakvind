@@ -237,8 +237,8 @@ and points instead of betting. The little runner and the side-scrolling are styl
   own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
 - Market, one kind of customer (Test mode, her design, 21 Dec 2026; `kdCtl`/`mkKind` in games/market-harder.js, setup
   cfg.kd): Single, Multi, Chatty easy, Decoy easy, Chatty hard, Decoy hard, DNA, Any (= the switches, as before). Goods
-  shops and the mixed market. None of a kind: greyed out; fewer than the shift's customers: dotted, they come again. No
-  fixed shelf, and the shift doesn't count toward promotion.
+  shops and the mixed market. None of a kind: greyed out; fewer than the shift's customers: dotted, they come again. The
+  fixed shelf stays, set up around the kind's orders (kdShelf); the shift doesn't count toward promotion.
 - Adaptive Market (Test mode, Settings → Testing, S.mad; her design, 22 Dec 2026; games/market-adapt.js, rules in its
   header): five kinds Single / Multi / C-D easy / C-D hard / DNA, a ladder of mixes for 7 customers starting at 5/1/1/0/0
   (never easier). Up a step: at least 6 of 7 right and every customer of the hardest kind right; down: 4 of 7 or fewer.
