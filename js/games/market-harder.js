@@ -231,6 +231,8 @@ const kdCtl = cfg =>
     : '';
 // greys out the kinds the shop has none of, marks the ones with too few (start screen, games/market.js upd)
 function kdSync(sh, cfg) {
+  const mv = $('#stage .madvw');
+  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg) : ''; // Adaptive Market's test view (games/market-adapt.js)
   const g = $('#stage .kdseg');
   if (!g) return;
   const on = kdShop(sh);
@@ -266,7 +268,7 @@ function lvCtl(cfg) {
       )
       .join('')}</span>`;
   const vo = vrSeg(cfg); // Test mode: Voiced only (core/voiced.js)
-  return `<div class="hctl lvctl" hidden>${kdCtl(cfg)}${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
+  return `<div class="hctl lvctl" hidden>${kdCtl(cfg)}<div class="madvw"></div>${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
 }
 // the ticket office: is there hard content of this level in the language?
 const tkLvHas = (sh, lv) =>

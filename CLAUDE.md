@@ -239,6 +239,10 @@ and points instead of betting. The little runner and the side-scrolling are styl
   cfg.kd): Single, Multi, Chatty easy, Decoy easy, Chatty hard, Decoy hard, DNA, Any (= the switches, as before). Goods
   shops and the mixed market. None of a kind: greyed out; fewer than the shift's customers: dotted, they come again. No
   fixed shelf, and the shift doesn't count toward promotion.
+- Adaptive Market (Test mode, Settings → Testing, S.mad; her design, 22 Dec 2026; games/market-adapt.js, rules in its
+  header): five kinds Single / Multi / C-D easy / C-D hard / DNA, a ladder of mixes for 7 customers starting at 5/1/1/0/0
+  (never easier). Up a step: at least 6 of 7 right and every customer of the hardest kind right; down: 4 of 7 or fewer.
+  Per language in S.mk.ad; promotions count as usual; the start screen shows next / just played / right.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

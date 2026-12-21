@@ -1,16 +1,10 @@
-// ui/welcome-town.js: Welcome designs 5 to 9, the town (her idea, 21 Dec 2026): words in the windows, a map, through a
-// window, the wind through town, a postcard. Same content as design 4 in the same places; the town is only scenery, no
+// ui/welcome-town.js: Welcome designs 5 to 9, the town (her idea, 21 Dec 2026): words in the windows, a map (and 6a–6c built
+// on it, 22 Dec 2026), through a window, a postcard (8, the wind, was dropped). Same content as design 4 in the same places; the town is only scenery, no
 // building is a button. Styles: css/43-welcome-town.css.
 
 // the same houses every time (a re-draw doesn't move them)
 const wtRand = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const WT_HOUSE = ['#9c3b2c', '#d9a441', '#f0d58c', '#8fae8b', '#6f8ca3', '#efe9dc', '#c9704f'];
-// the letters drifting in the wind: from the words of the language being learnt
-const wtLetters = n => {
-  const ls = [...new Set([...wlWords(12).join('')].filter(ch => /\p{L}/u.test(ch)))];
-  return Array.from({ length: n }, (_, i) => ls[i % (ls.length || 1)] || 'a');
-};
-
 // 5: a town at dusk, small words glowing in the windows, one after another
 function wt5() {
   const r = wtRand(7),
@@ -58,7 +52,62 @@ function wt5() {
 }
 
 // 6: the town from above, like a hand-drawn map; some of the language's words are the street names
-function wt6() {
+// the map's colours: 6 and 6a by day on old paper, 6b in the evening with lit windows, 6c in soft watercolours
+const WT6_PAL = {
+  a: {
+    bg: '#f1e6cc',
+    dot: '#d6c49c',
+    river: '#9cc7d4',
+    wave: '#c4e0e8',
+    tree: '#9bb879',
+    treeL: '#6f8a52',
+    park: '#b9d08f',
+    edge: '#d9c9a3',
+    road: '#fffaf0',
+    line: '#5b4630',
+    label: '#8a6a3d',
+    houses: WT_HOUSE,
+    sta: '#b5452a',
+    boat: '#fffaf0',
+    win: ''
+  },
+  b: {
+    bg: '#1f2a44',
+    dot: '#2b3a5c',
+    river: '#2f5f7a',
+    wave: '#4f86a0',
+    tree: '#2e4a45',
+    treeL: '#22382f',
+    park: '#2e4a45',
+    edge: '#16203a',
+    road: '#3a4a6b',
+    line: '#0f1628',
+    label: '#f6c453',
+    sta: '#c9704f',
+    boat: '#e8dcc0',
+    win: '#ffd77a',
+    houses: ['#7d3a3a', '#8c6a34', '#4e5f80', '#5d6e5a', '#6b4b6e', '#a99a76']
+  },
+  c: {
+    bg: '#fbf6ee',
+    dot: '#f0e6d6',
+    river: '#bfe0ea',
+    wave: '#e2f2f6',
+    tree: '#cfe3b8',
+    treeL: '#b5cf98',
+    park: '#dcebc8',
+    edge: '#efe3cf',
+    road: '#ffffff',
+    line: '#c9b49a',
+    label: '#b5839b',
+    sta: '#f4b6a6',
+    boat: '#ffffff',
+    win: '',
+    houses: ['#f4b6a6', '#f7d79b', '#bcd9c3', '#b9cfe6', '#e9c6e0', '#fff3d6']
+  }
+};
+function wt6(k) {
+  const P = WT6_PAL[k] || WT6_PAL.a;
   const r = wtRand(11),
     ws = wlWords(4);
   const roads = [
@@ -88,8 +137,8 @@ function wt6() {
         h = 20 + r() * 14,
         x = cx + (k % 2) * 60 + r() * 12,
         y = cy + Math.floor(k / 2) * 46 + r() * 8,
-        c = WT_HOUSE[Math.floor(r() * WT_HOUSE.length)];
-      blocks += `<g transform="rotate(${(r() * 10 - 5).toFixed(1)} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="#5b4630" stroke-width="1.6"/><path d="M${x + 3} ${y + h / 2}h${w - 6}" stroke="#5b4630" stroke-width="1.4"/></g>`;
+        c = P.houses[Math.floor(r() * P.houses.length)];
+      blocks += `<g transform="rotate(${(r() * 10 - 5).toFixed(1)} ${x + w / 2} ${y + h / 2})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}" stroke="${P.line}" stroke-width="1.6"/><path d="M${x + 3} ${y + h / 2}h${w - 6}" stroke="${P.line}" stroke-width="1.4"/>${P.win && r() < 0.6 ? `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="2.6" fill="${P.win}"/>` : ''}</g>`;
     }
   let trees = '';
   for (let k = 0; k < 40; k++) {
@@ -98,18 +147,18 @@ function wt6() {
     trees += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(6 + r() * 6).toFixed(1)}"/>`;
   }
   return `<svg viewBox="0 0 840 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <path d="M0 0h840v600H0z" fill="#f1e6cc"/><path d="M0 0h840v600H0z" fill="url(#wt6p)" opacity=".5"/>
- <defs><pattern id="wt6p" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#d6c49c"/></pattern></defs>
- <path d="M-30 300C120 250 220 360 380 330S620 240 870 300" fill="none" stroke="#9cc7d4" stroke-width="54" stroke-linecap="round"/>
- <path d="M-30 300C120 250 220 360 380 330S620 240 870 300" fill="none" stroke="#c4e0e8" stroke-width="2" stroke-dasharray="10 14"/>
- <g fill="#9bb879" stroke="#6f8a52" stroke-width="1.4">${trees}</g>
- <rect x="520" y="360" width="170" height="120" rx="14" fill="#b9d08f" stroke="#6f8a52" stroke-width="2"/>
- <g fill="none" stroke-linecap="round">${roads.map(d => `<path d="${d}" stroke="#d9c9a3" stroke-width="22"/>`).join('')}${roads.map(d => `<path d="${d}" stroke="#fffaf0" stroke-width="15"/>`).join('')}</g>
- <path d="M-20 560C220 540 520 580 870 548" fill="none" stroke="#5b4630" stroke-width="3"/><path d="M-20 560C220 540 520 580 870 548" fill="none" stroke="#5b4630" stroke-width="9" stroke-dasharray="2 12"/>
- <rect x="380" y="540" width="70" height="26" rx="3" fill="#b5452a" stroke="#5b4630" stroke-width="2"/>
- <path d="M80 278l22-10 6 14-22 8z" fill="#fffaf0" stroke="#5b4630" stroke-width="1.6"/>
+ <path d="M0 0h840v600H0z" fill="${P.bg}"/><path d="M0 0h840v600H0z" fill="url(#wt6p)" opacity=".5"/>
+ <defs><pattern id="wt6p" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="${P.dot}"/></pattern></defs>
+ <path d="M-30 300C120 250 220 360 380 330S620 240 870 300" fill="none" stroke="${P.river}" stroke-width="54" stroke-linecap="round"/>
+ <path d="M-30 300C120 250 220 360 380 330S620 240 870 300" fill="none" stroke="${P.wave}" stroke-width="2" stroke-dasharray="10 14"/>
+ <g fill="${P.tree}" stroke="${P.treeL}" stroke-width="1.4">${trees}</g>
+ <rect x="520" y="360" width="170" height="120" rx="14" fill="${P.park}" stroke="${P.treeL}" stroke-width="2"/>
+ <g fill="none" stroke-linecap="round">${roads.map(d => `<path d="${d}" stroke="${P.edge}" stroke-width="22"/>`).join('')}${roads.map(d => `<path d="${d}" stroke="${P.road}" stroke-width="15"/>`).join('')}</g>
+ <path d="M-20 560C220 540 520 580 870 548" fill="none" stroke="${P.line}" stroke-width="3"/><path d="M-20 560C220 540 520 580 870 548" fill="none" stroke="${P.line}" stroke-width="9" stroke-dasharray="2 12"/>
+ <rect x="380" y="540" width="70" height="26" rx="3" fill="${P.sta}" stroke="${P.line}" stroke-width="2"/>
+ <path d="M80 278l22-10 6 14-22 8z" fill="${P.boat}" stroke="${P.line}" stroke-width="1.6"/>
  ${blocks}
- <g class="wt6n">${ws.map((w, k) => `<path id="wt6r${k}" d="${roads[k]}" fill="none"/><text dy="-12"><textPath href="#wt6r${k}" startOffset="${[16, 62, 10, 80][k]}%">${esc(w)}</textPath></text>`).join('')}</g>
+ <g class="wt6n" style="fill:${P.label}">${ws.map((w, k) => `<path id="wt6r${k}" d="${roads[k]}" fill="none"/><text dy="-12"><textPath href="#wt6r${k}" startOffset="${[16, 62, 10, 80][k]}%">${esc(w)}</textPath></text>`).join('')}</g>
  <g transform="translate(772 520)"><circle r="30" fill="#fffaf0" stroke="#5b4630" stroke-width="2"/><path d="M0-24l6 24-6 24-6-24z" fill="#b5452a"/><path d="M0 24l6-24h-12z" fill="#5b4630"/></g></svg>`;
 }
 
@@ -147,49 +196,6 @@ function wt7() {
  <g transform="translate(160 160)"><path d="M0-108v70" stroke="#7a4b2a" stroke-width="2"/><path class="wt7a" d="M0-40l12 26 28 4-20 20 5 28-25-13-25 13 5-28-20-20 28-4z" fill="#f5d27a" stroke="#c99a3c" stroke-width="2"/><circle cy="12" r="22" fill="#ffe7a3" opacity=".35"/></g></svg>`;
 }
 
-// 8: layers of houses, and a wind blowing through: flags, leaves and loose letters of the language drifting across
-function wt8() {
-  const r = wtRand(3),
-    ls = wtLetters(10);
-  const row = (y, s, cs) => {
-    let o = '',
-      x = -40;
-    while (x < 880) {
-      const w = (70 + r() * 60) * s,
-        h = (90 + r() * 80) * s,
-        c = cs[Math.floor(r() * cs.length)];
-      o += `<path d="M${x} ${y}V${y - h}l${w / 2} -${32 * s}l${w / 2} ${32 * s}V${y}z" fill="${c}"/>`;
-      if (s > 0.9)
-        for (let k = 0; k < 2; k++)
-          o += `<rect x="${x + 14 + k * (w - 46)}" y="${y - h + 22}" width="18" height="22" rx="2" fill="#fff6df"/>`;
-      x += w + 4 * s;
-    }
-    return o;
-  };
-  const flag = (x, y, c) =>
-    `<g transform="translate(${x} ${y})"><path d="M0 0v-92" stroke="#ece6d8" stroke-width="4"/><path class="wt8f" d="M2-90c30-6 60 6 96 0-36 8-66 0-96 12z" fill="${c}"/></g>`;
-  const fly = ls
-    .map(
-      (ch, i) =>
-        `<text class="wt8l" x="0" y="${(90 + r() * 300).toFixed(0)}" style="--d:${(-i * 1.9).toFixed(1)}s;--t:${(13 + r() * 6).toFixed(1)}s;--y:${(r() * 120 - 60).toFixed(0)}px">${esc(ch)}</text>`
-    )
-    .join('');
-  const leaves = Array.from(
-    { length: 6 },
-    (_, i) =>
-      `<path class="wt8l" d="M0 0c8-10 22-10 26 0-8 10-22 10-26 0z" fill="${['#d9a441', '#b5452a', '#8fae6a'][i % 3]}" transform="translate(0 ${(120 + r() * 260).toFixed(0)})" style="--d:${(-i * 3.1).toFixed(1)}s;--t:${(11 + r() * 5).toFixed(1)}s;--y:${(r() * 100 - 50).toFixed(0)}px"/>`
-  ).join('');
-  return `<svg viewBox="0 0 840 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
- <defs><linearGradient id="wt8s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#f7efdd"/></linearGradient></defs>
- <path d="M0-200h840v800H0z" fill="url(#wt8s)"/>
- <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" class="wt8w"><path d="M-40 170c140-40 220 30 360 0s200-60 300-30 120 40 260 10"/><path d="M-40 250c120 26 200 10 300-10M520 230c110-26 190 6 360-12" opacity=".7"/></g>
- <g opacity=".55">${row(460, 0.75, ['#a9c1cf', '#bccfd9', '#c8d6c4'])}</g>
- ${flag(250, 420, '#b5452a')}${flag(610, 410, '#2f6b8a')}
- <g>${row(520, 0.92, ['#e2b866', '#d48a6a', '#9fb98a', '#8fa9bf'])}</g>
- <g>${row(600, 1.1, ['#9c3b2c', '#d9a441', '#6f8ca3', '#efe9dc', '#8fae8b'])}</g>
- <g class="wt8t">${leaves}${fly}</g></svg>`;
-}
-
 // 9: an old travel poster: flat colours, the sun, the town on its hill by the sea
 function wt9() {
   const r = wtRand(13);
@@ -216,9 +222,29 @@ function wt9() {
  <g transform="translate(680 552) scale(.75)"><path d="M-40 4h84l-12 16h-60z" fill="#f3ead6"/><path d="M2 0v-74l38 70z" fill="#f3ead6"/><path d="M-2-6v-56l-30 56z" fill="#b5452a"/></g></svg>`;
 }
 
-const WT_ART = { 5: wt5, 6: wt6, 7: wt7, 8: wt8, 9: wt9 };
+const WT_ART = {
+  5: wt5,
+  6: wt6,
+  '6a': () => wt6('a'),
+  '6b': () => wt6('b'),
+  '6c': () => wt6('c'),
+  7: wt7,
+  9: wt9
+};
+// 6a–6c: the other two ways in as cards (picture, name, one line), like the Café card of design 1; Find out shines
+const WT_JOY =
+  '<svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M6 28h28a3 3 0 0 1 3 3v3H3v-3a3 3 0 0 1 3-3z"/><path d="M18.5 28V16h3v12z"/><circle cx="20" cy="11" r="6.5"/><circle cx="30" cy="24.5" r="2.6"/></svg>';
+const wtCard = (to, art, b, sm) =>
+  `<button type="button" class="wtc wtc-${to}" data-wgo="${to}"><span class="wtci">${art}</span><span class="wtct"><b>${b}</b><small>${sm}</small></span></button>`;
 function welTownHTML(v, n, fr, cafe, keys) {
-  const main = fr ? ['bet', 'Find out'] : cafe ? ['new', 'Go to the Café'] : ['bet', 'Start playing'];
+  const main = fr ? ['bet', 'Find out'] : cafe ? ['new', 'Go to the Café'] : ['bet', 'Start playing'],
+    x = v.length > 1;
+  if (x)
+    return `<div class="welc welt welt6 welt6x welt${v}">${welX()}<div class="wtart">${WT_ART[v]()}</div>
+ <div class="wtbox"><div class="welhd"><h2 id="welh">${welHead(n, fr)}</h2><p id="weld">${welPitch(fr)}</p>
+  <button type="button" class="wtgo wtshine" data-wgo="${main[0]}"><span>${main[1]}</span></button></div>
+ <div class="wtcards">${fr && cafe ? wtCard('new', aftSvg('cup'), `I’m brand new to ${n}`, 'Start with an easy shift at the Café') : ''}${wtCard('arcade', WT_JOY, 'Just take me to the Arcade', 'Run, jump and answer')}</div></div>
+ ${welFoot(n, keys)}</div>`;
   return `<div class="welc welt welt${v}">${welX()}<div class="wtart">${WT_ART[v]()}</div>
  <div class="wtbox"><div class="welhd"><h2 id="welh">${welHead(n, fr)}</h2><p id="weld">${welPitch(fr)}</p>
   <button type="button" class="wtgo" data-wgo="${main[0]}">${main[1]}</button></div>

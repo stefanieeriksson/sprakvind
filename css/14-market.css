@@ -854,6 +854,31 @@
 .lvctl[hidden] {
   display: none;
 }
+/* Test mode: Adaptive Market's test view (games/market-adapt.js) */
+.madvw {
+  flex-basis: 100%;
+}
+.madvw:empty {
+  display: none;
+}
+.madv table {
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.madv th,
+.madv td {
+  padding: 3px 10px;
+  text-align: center;
+}
+.madv th[scope='row'] {
+  text-align: left;
+  font-weight: 700;
+}
+.madv tbody tr + tr {
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
 /* Test mode: one kind of customer (games/market-harder.js); dotted = fewer orders than customers */
 .kdseg {
   flex-wrap: wrap;

@@ -103,6 +103,7 @@ js/
     market-harder.js  Customer levels Basic / Chatty / Decoy (start-screen switches, per language): goods shops, the mixed
                         market, the ticket office; the generated small talk and decoy sentences.
                         office's More options (extras TXTRA, meals TMEAL) and its Chatty / Decoy versions.
+    market-adapt.js   Adaptive Market (Test mode): the mix of customers follows how you do; the ladder and the up/down rules.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.

@@ -37,7 +37,8 @@ $('#ovtog').onclick = ovToggle;
 // Only on a first visit (her calls, 21 Dec 2026): how much do you understand? Seven questions in the Casino or the Arcade
 // (games/first-round.js), or straight to the Café for someone brand new. The language comes from the link or the browser
 // (js/boot.js); "Not learning …?" shows the others. Designs: ui/alts.js, ui/welcome-art.js; 1 to 3 have the
-// same content, 4 has one button instead of a choice of games, 0 is the screen as it was before (ui/welcome-original.js), 5 to 9 are the town (ui/welcome-town.js).
+// same content, 0 is the screen as it was before (ui/welcome-original.js), 5 to 9 are the town (ui/welcome-town.js),
+// with one button instead of a choice of games. 4 and 8 were dropped (her call, 22 Dec 2026).
 // A language without first-round questions has only the Café (or, in a product without the Market, the games themselves).
 let welAuto = false, // opened by itself, on a first visit: only then its choices are tracked
   welMore = false, // the other languages are showing
@@ -46,15 +47,6 @@ const welX = () =>
   welAuto
     ? ''
     : '<button type="button" class="welx" id="welx" aria-label="Close the welcome screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>';
-// 4: nobody picks a game. One question, one button; the first round just happens to be at the Casino (her idea, 21 Dec 2026)
-function wel4HTML(n, fr, cafe, keys) {
-  const main = fr ? ['bet', 'Find out'] : cafe ? ['new', 'Go to the Café'] : ['bet', 'Start playing'];
-  return `<div class="welc wel4">${welX()}${wlSkyful()}
- <div class="welhd"><h2 id="welh">${welHead(n, fr)}</h2><p id="weld">${welPitch(fr)}</p>
-  <button type="button" class="w4go" data-wgo="${main[0]}">${main[1]}</button></div>
- <div class="w4else">${fr && cafe ? `<button type="button" data-wgo="new">I’m brand new to ${n}</button>` : ''}<button type="button" data-wgo="arcade">Just take me to the Arcade</button></div>
- ${welFoot(n, keys)}</div>`;
-}
 const welHead = (n, fr) => (fr ? `How much ${n} do you understand?` : `Start with your first ${n} words`);
 const welPitch = fr =>
   fr
@@ -86,8 +78,7 @@ function welHTML() {
     keys = langKeys().filter(k => BUILTIN[k] && k !== S.lang);
   const go = (m, art, l, d) =>
     `<button type="button" class="weldoor weldoor-${m}" data-wgo="${m}"><span class="wgart">${art}</span><span class="wtx"><b>${l}</b><small>${d}</small></span></button>`;
-  if (v === '4') return wel4HTML(n, fr, cafe, keys);
-  if (+v >= 5) return welTownHTML(v, n, fr, cafe, keys); // the town (ui/welcome-town.js)
+  if (WT_ART[v]) return welTownHTML(v, n, fr, cafe, keys); // the town (ui/welcome-town.js)
   const art = {
     1: { bet: wlCasino, run: wlArcade, new: wlCafe },
     2: { bet: wlCard, run: wlCartridge, new: () => aftSvg('cup') },

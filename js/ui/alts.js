@@ -5,7 +5,7 @@
 // stays). They never show on the public address, where design 1 is used. Meant for try/ branches and the preview:
 // when a design is chosen, its list here goes, with the others' code and CSS.
 const ALTS = {
-  wel: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js), 5–9 the town (ui/welcome-town.js)
+  wel: ['0', '1', '2', '3', '5', '6', '6a', '6b', '6c', '7', '9'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js), 5–9 the town (ui/welcome-town.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
   prg: ['1', '2', '3'] // the progress panel (ui/progress.js)
 };
@@ -52,7 +52,8 @@ function altRows() {
   el.innerHTML =
     `<div class="xrow"><span class="xlab" id="altl">Design buttons<small>The round 1 2 3 on screens with more than one design. What you picked stays when they are hidden.</small></span><button type="button" class="xsw" id="altb" role="switch" aria-checked="${!altS.off}" aria-labelledby="altl"><i></i></button></div>` +
     (S.petTest
-      ? row('Welcome screen', 'As on a first visit.', btn('altwel', 'Show')) +
+      ? `<div class="xrow"><span class="xlab" id="madl">Adaptive Market<small>The mix of customers in the goods shops follows how you do (games/market-adapt.js). The Chatty and Decoy switches are not used while it’s on.</small></span><button type="button" class="xsw" id="madb" role="switch" aria-checked="${!!S.mad}" aria-labelledby="madl"><i></i></button></div>` +
+        row('Welcome screen', 'As on a first visit.', btn('altwel', 'Show')) +
         (frHas()
           ? row(
               'Play the first round again',
@@ -73,6 +74,11 @@ function altRows() {
     if (stageEl.querySelector('.aft')) afterDraw();
   };
   if (!S.petTest) return;
+  $('#madb').onclick = () => {
+    S.mad = S.mad ? 0 : 1;
+    save();
+    altRows();
+  };
   // not over a running round: that one is left first
   const go = (id, f) => {
     const b = $('#' + id);

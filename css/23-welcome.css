@@ -224,7 +224,7 @@ html.ovc .ovtog .ovtl {
   }
 }
 
-/* ---------- the welcome screen: the designs (.wel1 – .wel4; ui/welcome.js, ui/alts.js) ---------- */
+/* ---------- the welcome screen: the designs (.wel1 – .wel3; ui/welcome.js, ui/alts.js) ---------- */
 dialog.wel,
 dialog.prg {
   position: relative;
@@ -588,79 +588,6 @@ dialog.prg::backdrop {
 .wel3 .weldoor-new .wtx small {
   color: #4a6230;
 }
-/* 4: one question, one button, in the open sky */
-.wel4 {
-  min-height: min(600px, calc(100dvh - 40px));
-  grid-template-rows: 1fr auto auto;
-  overflow: hidden;
-  background: #cfe6ee;
-  color: #1f4a5c;
-}
-.w4sky {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.wel4 > :not(.w4sky):not(.welx) {
-  position: relative;
-}
-.wel4 .welhd {
-  align-self: center;
-  justify-self: center;
-  max-width: 620px;
-  padding: 150px 24px 0;
-  text-align: center;
-}
-.wel4 .welhd h2 {
-  font-size: clamp(38px, 6.6vw, 62px);
-  line-height: 1;
-}
-.wel4 .welhd p {
-  margin-inline: auto;
-  max-width: 34ch;
-  color: #1f4a5c;
-}
-.w4go {
-  margin-top: 24px;
-  min-height: 66px;
-  padding: 0 46px;
-  border: 0;
-  border-radius: 20px;
-  background: #b5452a;
-  color: #fff;
-  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
-  font-size: 27px;
-  box-shadow: 0 5px 0 #7a2a12;
-}
-.w4go:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 #7a2a12;
-}
-.w4else {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 12px;
-  padding: 34px 20px 4px;
-}
-.w4else button {
-  padding: 8px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: #fffaf3;
-  color: #2f431a;
-  font-weight: 700;
-}
-.wel4 .welft {
-  padding-left: 28px;
-  color: #1f2e0e;
-}
-.w4go:focus-visible,
-.w4else button:focus-visible {
-  outline: 3px solid #1f4a5c;
-  outline-offset: 3px;
-}
 @media (hover: hover) and (pointer: fine) {
   .wel1 .weldoor:hover .wgart svg {
     transform: scale(1.035);
@@ -673,12 +600,6 @@ dialog.prg::backdrop {
   }
   .wel3 .weldoor:hover {
     background: #2b6078;
-  }
-  .w4go:hover {
-    background: #c4502f;
-  }
-  .w4else button:hover {
-    background: #fff;
   }
   .wel3 .weldoor-new:hover {
     background: #d5e5ba;
@@ -696,9 +617,6 @@ dialog.prg::backdrop {
 @media (max-width: 760px) {
   .welhd {
     padding: 34px 22px 0;
-  }
-  .wel4 .welhd {
-    padding-top: 150px;
   }
   .wel2 .welhd {
     padding-top: 34px;

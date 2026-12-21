@@ -134,20 +134,6 @@ const wlLeaf = ([x, y, r, k, f, t], w) =>
     ? `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="${WL_LEAF}" fill="${f}"/><path d="M-62 8-78 20" stroke="${f}" stroke-width="5" stroke-linecap="round"/><text y="5" text-anchor="middle" font-family="'Lilita One',Manrope,sans-serif" font-size="25" fill="${t}" lang="${LANG.code}">${esc(w)}</text></g>`
     : '';
 // 4: the whole screen is the sky; the middle stays free for the question
-function wlSkyful() {
-  const at = [
-      [318, 66, -8, 1, '#6f8f3a', '#fbfff0'],
-      [540, 92, 9, 1.04, '#f2b134', '#5a3608'],
-      [118, 122, -12, 1.08, '#b5452a', '#fff3e6'],
-      [732, 58, -10, 0.96, '#b5452a', '#fff3e6'],
-      [74, 336, 10, 0.92, '#f2b134', '#5a3608'],
-      [776, 300, -8, 1.06, '#6f8f3a', '#fbfff0']
-    ],
-    ws = wlWords(at.length);
-  return `<svg class="w4sky" viewBox="0 0 840 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0-400h840v1000H0z" fill="#cfe6ee"/>
- <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="6"><path transform="translate(0 -58)" d="M-20 172c120-50 210 24 330-10s170-74 250-38 56 72 16 66-26-52 48-58 150 26 240-6"/><path d="M-20 300c70 24 120 20 170-4M690 372c60-24 110-8 170-26M40 40c80 20 150 14 220-8" opacity=".75"/></g>
- <path d="M0 450c130-46 270-34 420-14s290 14 420-26v220H0z" fill="#9dbb6a"/><path d="M0 492c150-38 290-22 430-6s280 6 410-24v170H0z" fill="#7f9f4a"/>${at.map((a, i) => wlLeaf(a, ws[i])).join('')}</svg>`;
-}
 function wlWind() {
   const at = [
       [88, 74, -10, 0.86, '#f2b134', '#5a3608'],

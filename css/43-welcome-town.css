@@ -234,69 +234,6 @@
   }
 }
 
-/* 8: the wind through town */
-.welt8 {
-  background: #bfe0ea;
-  color: #1f3b4d;
-}
-.welt8 .welhd p {
-  color: #1f3b4d;
-}
-.welt8 .wtgo {
-  background: #2f6b8a;
-  color: #fff;
-  box-shadow: 0 5px 0 #1b4359;
-}
-.welt8 .wtelse button {
-  background: #fffaf3;
-  color: #1f3b4d;
-}
-.welt8 .welft {
-  background: rgba(255, 250, 243, 0.9);
-}
-.wt8l {
-  font:
-    800 34px 'Lilita One',
-    Manrope,
-    system-ui,
-    sans-serif;
-  fill: #1f3b4d;
-  opacity: 0.4;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wt8fly var(--t) linear var(--d) infinite;
-}
-@keyframes wt8fly {
-  from {
-    transform: translate(-60px, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(430px, var(--y)) rotate(200deg);
-  }
-  to {
-    transform: translate(920px, 0) rotate(400deg);
-  }
-}
-.wt8f {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
-  animation: wt8flap 1.6s ease-in-out infinite alternate;
-}
-@keyframes wt8flap {
-  to {
-    transform: skewY(6deg) scaleX(0.92);
-  }
-}
-.wt8w path {
-  stroke-dasharray: 60 40;
-  animation: wt8gust 6s linear infinite;
-}
-@keyframes wt8gust {
-  to {
-    stroke-dashoffset: -200;
-  }
-}
-
 /* 9: the postcard / travel poster */
 .welt9 {
   border: 14px solid #f3ead6;
@@ -370,10 +307,7 @@
   .wt5t,
   .wt7s,
   .wt7k,
-  .wt7a,
-  .wt8l,
-  .wt8f,
-  .wt8w path {
+  .wt7a {
     animation: none;
   }
   .wt5w {
@@ -381,5 +315,225 @@
   }
   .wt7s {
     display: none;
+  }
+}
+
+/* 6a–6c: built on the map (6). The other two ways in are cards (picture, name, one line); Find out shines. */
+.welt6x .wtbox {
+  width: min(640px, calc(100% - 32px));
+}
+.wtcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  text-align: left;
+}
+.wtc {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wtci svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+.wtct b {
+  display: block;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.wtct small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.wtc:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+/* Find out shines: a slow glow and a light sweeping across now and then */
+.wtshine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: wtglow 2.8s ease-in-out infinite;
+}
+.wtshine span {
+  position: relative;
+  z-index: 1;
+}
+.wtshine::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% -40%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: wtsweep 4.2s ease-in-out infinite;
+}
+@keyframes wtsweep {
+  0%,
+  55% {
+    left: -40%;
+  }
+  85%,
+  100% {
+    left: 120%;
+  }
+}
+@keyframes wtglow {
+  50% {
+    box-shadow:
+      0 5px 0 var(--wtsh, #7a2a12),
+      0 0 0 8px var(--wtgl, rgba(181, 69, 42, 0.18)),
+      0 0 34px 6px var(--wtgl, rgba(181, 69, 42, 0.35));
+  }
+}
+.welt6x .wtgo {
+  min-height: 70px;
+  padding: 0 56px;
+  font-size: 30px;
+}
+/* 6a: by day on old paper, the Café card in mustard (as in design 1), the Arcade card in teal */
+.welt6a .wtc-new {
+  background: #e8b44f;
+  color: #3b1f0c;
+}
+.welt6a .wtc-arcade {
+  background: #2f6b7a;
+  color: #fff;
+}
+/* 6b: the town in the evening, a dark wooden sign, lamp-yellow Find out */
+.welt6b {
+  background: #1f2a44;
+  color: #fdf6e3;
+}
+.welt6b .wtbox {
+  border-color: #c99a5b;
+  background: #3b2a1c;
+  box-shadow:
+    0 0 0 6px #3b2a1c,
+    0 0 0 8px #c99a5b,
+    0 22px 50px -16px rgba(0, 0, 0, 0.7);
+}
+.welt6b .welhd p {
+  color: #eadfc8;
+}
+.welt6b .wtgo {
+  --wtsh: #b88a22;
+  --wtgl: rgba(246, 196, 83, 0.35);
+  background: #f6c453;
+  color: #2a1a0c;
+  box-shadow: 0 5px 0 #b88a22;
+}
+.welt6b .wtc {
+  background: #fdf6e3;
+  color: #2a1a0c;
+  box-shadow: inset 0 0 0 2px #c99a5b;
+}
+.welt6b .wtc-new .wtci {
+  color: #b5452a;
+}
+.welt6b .wtc-arcade .wtci {
+  color: #2f6b7a;
+}
+.welt6b .welft {
+  background: rgba(22, 32, 58, 0.92);
+  color: #fdf6e3;
+}
+.welt6b .wt6n text {
+  font-style: normal;
+}
+/* 6c: soft watercolours, a folded paper map as the sign, the cards as tiles with the picture on top */
+.welt6c {
+  background: #fbf6ee;
+  color: #4a3550;
+}
+.welt6c .wtbox {
+  border: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 32.8%,
+      rgba(120, 90, 110, 0.07) 33.3%,
+      transparent 33.8%,
+      transparent 66.2%,
+      rgba(120, 90, 110, 0.07) 66.7%,
+      transparent 67.2%
+    ),
+    #fffdf9;
+  box-shadow: 0 20px 44px -18px rgba(90, 60, 80, 0.45);
+}
+.welt6c .wtbox::before {
+  display: none;
+}
+.welt6c .wtgo {
+  --wtsh: #9c4f72;
+  --wtgl: rgba(214, 110, 150, 0.3);
+  background: linear-gradient(135deg, #e07a9b, #b5839b 55%, #8f7fc4);
+  color: #fff;
+  box-shadow: 0 5px 0 #9c4f72;
+}
+.welt6c .wtc {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.welt6c .wtc-new {
+  background: #fbe3b4;
+  color: #5a3608;
+}
+.welt6c .wtc-arcade {
+  background: #cfe6ee;
+  color: #1f4a5c;
+}
+.welt6c .welft {
+  background: rgba(251, 246, 238, 0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wtc:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+  }
+}
+@media (max-width: 760px) {
+  .welt6x .wtgo {
+    padding: 0 36px;
+    font-size: 26px;
+  }
+  .wtcards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .wtc {
+    padding: 10px 12px;
+  }
+  .welt6c .wtc {
+    grid-template-columns: 40px minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wtshine,
+  .wtshine::after {
+    animation: none;
   }
 }

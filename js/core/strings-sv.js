@@ -1339,6 +1339,14 @@ window.SV_STRINGS = {
   Drop: 'Släng',
   'Voiced only': 'Bara röster',
   // the Market's one kind of customer (Test mode, games/market-harder.js)
+  'Adaptive Market': 'Anpassad marknad',
+  'The mix of customers in the goods shops follows how you do (games/market-adapt.js). The Chatty and Decoy switches are not used while it’s on.':
+    'Blandningen av kunder i butikerna följer hur det går för dig (games/market-adapt.js). Reglagen Pratig och Lockbete används inte medan den är på.',
+  Adaptive: 'Anpassad',
+  'step # of #': 'steg # av #',
+  'Just played': 'Nyss spelat',
+  'C/D easy': 'P/L lätt',
+  'C/D hard': 'P/L svår',
   Customers: 'Kunder',
   Single: 'En sak',
   Multi: 'Flera saker',

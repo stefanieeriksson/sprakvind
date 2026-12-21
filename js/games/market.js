@@ -477,6 +477,7 @@ function mktGo(cfg) {
   mkvAll(sv); // Test mode, Voiced only: All / Unapproved (games/market-voiced.js)
   sv.kd = mkKind(cfg, sh); // Test mode: one kind of customer, no fixed shelf (games/market-harder.js)
   if (sv.kd !== 'any') sv.shelf = null;
+  madStart(sv, sh, cfg); // Test mode: Adaptive Market (games/market-adapt.js)
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -513,7 +514,16 @@ function mktNext() {
   const T = typeOf(s.sh);
   if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = s.kd && s.kd !== 'any' ? 'kind:' + s.kd : mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
+    lv =
+      s.kd && s.kd !== 'any'
+        ? 'kind:' + s.kd
+        : s.plan && s.plan[s.i]
+          ? 'kind:' + s.plan[s.i].sub
+          : mkvOnly(s)
+            ? 'voiced'
+            : T.levels
+              ? lvPick(s.cfg)
+              : 'basic',
     od = T.order
       ? T.order(s)
       : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
@@ -841,6 +851,7 @@ function mkServe(timeout) {
     asked.forEach(g => {
       if (g.k !== 'ok' && !s.missW.includes(g.l.c)) s.missW.push(g.l.c);
     });
+  madServed(s, ok, timeout); // Adaptive Market (games/market-adapt.js)
   scored(s, ok);
   let tip = 0;
   let nice = '';
@@ -963,6 +974,7 @@ function mktEnd() {
     paint();
     save();
   }
+  madAfter(s); // Adaptive Market: one step up or down (games/market-adapt.js)
   const d = new Date(),
     promo = mkAfterShift(s);
   st.innerHTML =
