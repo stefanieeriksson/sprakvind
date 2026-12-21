@@ -574,13 +574,6 @@ html[lang='sv'] .rx .yo::before {
   font-weight: 600;
   text-align: left;
 }
-/* the DNA heading folds the four packs away */
-.mdna {
-  padding: 6px 6px 2px;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--p-pn-sub, var(--ink));
-}
 .mexp::before {
   display: inline-block;
   width: 16px;
@@ -593,6 +586,125 @@ html[lang='sv'] .rx .yo::before {
   margin: 0 0 8px;
   padding: 0 0 0 14px;
   list-style: none;
+}
+/* a DNA pack: slightly in, with the button that opens its groups on the left (her design, 20 Dec 2026) */
+.mlist li.mhas {
+  position: relative;
+  padding-left: 24px;
+}
+.mhas .mparts {
+  padding-left: 10px;
+}
+.mtog {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--p-pn-sub, var(--ink));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.mtog svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s;
+}
+.mtog[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mtog:hover {
+    background: var(--p-pn-tg, color-mix(in srgb, var(--ink) 8%, transparent));
+  }
+}
+.mtog:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+/* View by (life area, kind of word, level) on top of the list, then the folders: DNA first */
+.mvwrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 2px 0 4px;
+}
+/* the order inside the folders: four small round buttons, right-aligned (her design, 20 Dec 2026) */
+.msrt {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: auto;
+}
+.msrt button {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--p-pn-tg, color-mix(in srgb, var(--ink) 18%, transparent));
+  border-radius: 50%;
+  background: none;
+  color: var(--p-pn-tgt, var(--mute));
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.msrt button[aria-pressed='true'] {
+  border-color: var(--p-pn-tgon, var(--ink));
+  background: var(--p-pn-tgon, var(--ink));
+  color: var(--p-pn-tgont, #ffffff);
+}
+.mvw {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--p-pn-tg, color-mix(in srgb, var(--ink) 8%, transparent));
+}
+.mvw button {
+  margin: 0;
+  min-height: 26px;
+  padding: 2px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--p-pn-tgt, var(--mute));
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mvw button[aria-pressed='true'] {
+  background: var(--p-pn-tgon, var(--ink));
+  color: var(--p-pn-tgont, #ffffff);
+}
+.mfold {
+  padding: 6px 6px 2px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--p-pn-sub, var(--ink));
+}
+.mfold small,
+.mfh small {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--p-pn-cnt, var(--mute));
 }
 /* in play, but not open yet (core/progression.js) */
 .mlist.picking .mrow.mlocked,

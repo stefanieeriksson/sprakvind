@@ -155,7 +155,8 @@ js/
     art.js              Drawn creatures and people (seeded by the word).
     plants.js           The garden's plants, in two looks (Growing blooms, Growing plants), picked with the
                         switch at the top right of the Garden; kept on the device.
-    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen:
+    sidebar.js          The overview beside the game (the Library): View by on top, then the folders: DNA first (the same
+                        in every view), then the word packs by View by (Life area · Kind of word · Level; packFolders in core/sets.js). It is the pack picker (One · Many) on every screen:
                         on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
                         (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
                         which Market, Pet and Witness ignore; the Garden shows what is picked there.

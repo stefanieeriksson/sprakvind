@@ -76,6 +76,7 @@ function buildLang(p) {
   FAM = p.groups.map(g => ({
     id: String(g.id),
     lv: /^[ABC][12]$/.test(g.lv || '') ? g.lv : 'A1',
+    area: PACK_AREAS.some(a => a[0] === g.area) ? g.area : 'core', // its life area (PACK_AREAS)
     t: g.t,
     en: g.en || g.id,
     es: g.native || g.en || g.id,
@@ -233,6 +234,19 @@ function checkDelivery(p, E) {
   names('cu', DV_CU, frames('frames', 1), 'menu');
   names('shops', DV_SHOPS, frames('cframes', 1), 'goods');
 }
+// the life areas a word pack belongs to (its "area"; the Library's "Life area" view, ui/sidebar.js), in Library order
+const PACK_AREAS = [
+  ['food', 'Food & drink'],
+  ['home', 'Home'],
+  ['shop', 'Shopping & money'],
+  ['health', 'Body & health'],
+  ['around', 'Getting around'],
+  ['nature', 'Nature & animals'],
+  ['free', 'Free time'],
+  ['work', 'Work & society'],
+  ['people', 'People, feelings & ideas'],
+  ['core', 'Words for everything']
+];
 function checkPack(p) {
   const E = [];
   const ok = (c, m) => {
@@ -264,6 +278,11 @@ function checkPack(p) {
       ok('nvadpxkch'.includes(g.t) && g.t, `Group ${g.id}: t should be one of n, v, a, d, p, x, k, c, h.`);
       if (g.lv !== undefined)
         ok(/^[ABC][12]$/.test(g.lv), `Group ${g.id}: lv (level) should be A1, A2, B1, B2, C1 or C2.`);
+      if (g.area !== undefined)
+        ok(
+          PACK_AREAS.some(a => a[0] === g.area),
+          `Group ${g.id}: area should be one of ${PACK_AREAS.map(a => a[0]).join(', ')}.`
+        );
       const ws = p.words[g.id];
       if (!Array.isArray(ws) || !ws.length) {
         E.push(`Group ${g.id} has no words.`);

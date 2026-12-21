@@ -108,6 +108,12 @@ $('#tabs').addEventListener('click', e => {
 $('#mini').addEventListener('click', e => {
   const x = e.target.closest('[data-exp]');
   if (x) return miniExp(x.dataset.exp); // a DNA pack opens to its groups
+  const fo = e.target.closest('[data-fold]');
+  if (fo) return miniFold(fo.dataset.fold); // a folder of the view
+  const vw = e.target.closest('[data-view]');
+  if (vw) return miniView(vw.dataset.view); // View by
+  const so = e.target.closest('[data-sort]');
+  if (so) return miniSort(so.dataset.sort); // the order inside the folders
   const k = e.target.closest('[data-lock]');
   if (k) return toast(lockWhy(k.dataset.lock)); // in play, but not open yet
   const b = e.target.closest('[data-f]');

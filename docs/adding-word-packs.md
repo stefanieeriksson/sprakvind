@@ -65,7 +65,8 @@ Typographic quotes (’ “ ”) are fine *inside* the text.
 | `ex` | yes | How common these words are, 1–5: 1 rare, 3 useful, 5 essential. Weaker, more common packs come first in Smart mix. |
 | `ic` | yes | The icon (see below). |
 | `hue` | yes | The icon tile's colour as a hue, 0–360 (0 red, 30 orange, 55 yellow, 120 green, 180 teal, 205 blue, 265 purple, 320 pink). Pick one that differs from packs listed next to it. |
-| `lv` | no | CEFR level shown as a badge: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`. Leave it out for A1. |
+| `lv` | no | The level: `A1` Starter (leave it out), `A2` Everyday, `B1` Confident, `B2` Advanced (`C1`, `C2` count as Advanced). The Library's Level view groups by it. Judge the words for an adult learner. |
+| `area` | yes, except DNA | Its life area, the Library's default view: `food` Food & drink, `home` Home, `shop` Shopping & money, `health` Body & health, `around` Getting around, `nature` Nature & animals, `free` Free time, `work` Work & society, `people` People, feelings & ideas, `core` Words for everything (pronouns, the verb/adjective/adverb series, prepositions, numbers, time…). The list is `PACK_AREAS` in js/core/languages.js. |
 | `overlap` | no | `true` only on the small-words packs (the DNA packs): their words may also be in other packs (see 5). |
 | `parts` | no | Groups inside the pack: `[{"id": "often", "en": "How often", "why": "from always to never"}]`. Every word then needs a `grp`. See docs/dna.md. |
 | `perk` | **no, leave it out** | The bonus text for completing a pack. Perks are built into the code for the original packs only. |
