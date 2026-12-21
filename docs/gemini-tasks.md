@@ -864,8 +864,9 @@ Swedish ones), so a player can find it and skip the rest. That is fine for the e
 (Stefanie's design, 21 Dec 2026): **hard chatty**, **hard decoy** and **DNA** orders. In the Market they are kinds of customers in a
 mix: single, multi, chatty/decoy easy (every voiced order without `"hard"`), chatty/decoy hard, DNA.
 
-**This is a pilot:** one shop and one language first (Café, Swedish). She plays them, marks them, and this recipe is changed
-before any other shop or language. Don't do more than the prompt asks for.
+**After the pilot (21 Dec 2026):** the Café was done in sv, es, de, en and fr. The DNA orders worked best. Hard chatty
+orders were too easy (the item was the only food named) and hard decoys could often be solved by finding the one item
+with an article; the rules below were added for that. Don't do more than the prompt asks for.
 
 **Inputs:** a language, one goods shop, and how many: `Hard chatty: <n>`, `Hard decoy: <n>`, `DNA: <n>` (default 10 each).
 
@@ -887,6 +888,14 @@ right thing, the order is not hard: rewrite it.
   have seen the translation it must be plain that there was only one right answer.
 - Hard because of how it is said, not because of rare words: words at A1–A2, apart from at most one that can be guessed.
 - 8 to 20 words. Mostly one item; at most 3 in 10 have two.
+- Hard chatty: the item must not be the only thing you can catch. In at least half, put another number or another
+  food or drink in the talk that is *not* ordered ("I min plan står det att jag äter en sallad klockan tolv, och nu är
+  den två minuter i tolv."; "…medan min granne äter sin tredje pizza"). Spotting the shop's word alone must not be enough.
+- Hard decoy: the refused thing looks just like the wanted one. In most, it has its own article (en/ett, un/una,
+  ein/eine…) or a number too ("…för en kaka till kaffet ger mig två timmars dåligt samvete"), so a player can't pick the
+  answer by finding the one with an article.
+- Vary how the sentence is built, not only the words: no more than 5 in 20 joined by the same little word (för, så,
+  men / porque, así que / denn, also…). Use questions, two short sentences, a condition (om…), the order first or last.
 
 **DNA** (`"lv": "dna"`, `"dna": ["utom", "alla"]`, `"keep": 1`):
 - A small word decides what to serve, or how many. Take it away or misread it, and the wrong thing lands on the counter:
@@ -915,9 +924,11 @@ right thing, the order is not hard: rewrite it.
 ```
 
 **Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning
-"the order stands on its own" for a new order. Then two separate passes:
+"the order stands on its own" for a new order. Then three separate passes:
 1. Language: natural, correct, how someone would really say it.
 2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.
+3. Shortcuts (hard chatty and hard decoy): could someone who knows only the shop's words, and none of the rest, still
+   serve it? Only the shop's word in the sentence, or the only one with an article or a number: rewrite it.
 
 **PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
 used, and what in this recipe was unclear or hard to follow (that is what the pilot is for).
