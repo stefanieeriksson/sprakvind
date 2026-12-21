@@ -1,0 +1,401 @@
+/* 40-after-round.css: The screen after the first round (games/after-round.js): one content, three designs (.aft1 – .aft3). */
+.stage:has(.aft) {
+  padding: 0;
+  overflow: hidden;
+}
+.aft {
+  position: relative;
+}
+.afthd {
+  padding: 34px 40px 26px;
+}
+.aftk {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.aft h3 {
+  margin: 4px 0 0;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1;
+}
+.aftd {
+  margin: 12px 0 0;
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.aftsc {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  max-width: 640px;
+}
+.aftsc span {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.aftsc i {
+  display: block;
+}
+.aftq {
+  padding: 26px 40px 10px;
+}
+.aftq h4 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.2;
+}
+.aftq > p {
+  margin: 4px 0 16px;
+  font-size: 15.5px;
+}
+.aftn {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.aftb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 12px 14px;
+  border: 0;
+  text-align: left;
+  color: inherit;
+}
+.aftt b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.aftt small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.afti {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+.afti svg {
+  width: 34px;
+  height: 34px;
+}
+.aftgo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 40px 30px;
+}
+.aftgo .pri {
+  min-height: 54px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.frwhy {
+  margin: 0;
+  padding: 12px 40px 24px;
+  background: #fffaf3;
+  color: var(--ink);
+}
+.frwhy summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 1: a house at night: the situations are its windows, a picked one lights up */
+.aft1 {
+  background: #1a2747;
+  color: #fff3df;
+}
+.aft1 .aftk,
+.aft1 .aftd,
+.aft1 .aftq > p {
+  color: #cdd6ee;
+}
+.aft1 h3 {
+  color: #ffd36b;
+}
+.aft1 .aftsc li {
+  text-align: center;
+  color: #93a0c4;
+}
+.aft1 .aftsc i {
+  /* a street lamp per level */
+  height: 58px;
+  margin-bottom: 8px;
+  background:
+    radial-gradient(circle at 50% 12px, var(--lamp, #3b4a76) 0 10px, transparent 10.5px),
+    linear-gradient(#46527a, #46527a) 50% 100%/4px 38px no-repeat;
+}
+.aft1 .aftsc .on {
+  --lamp: #ffd36b;
+  color: #fff3df;
+}
+.aft1 .aftsc .me i {
+  filter: drop-shadow(0 0 9px rgba(255, 211, 107, 0.75));
+}
+.aft1 .aftq {
+  margin: 0 28px;
+  padding: 24px 24px 24px;
+  background: #8a4a35;
+  border-top: 14px solid #5e2f22;
+}
+.aft1 .aftq > p {
+  color: #f6dccb;
+}
+.aft1 .aftb {
+  --ab: #20305a;
+  border-radius: 6px;
+  background: #20305a;
+  box-shadow:
+    0 0 0 5px #f1dcc4,
+    0 9px 0 4px #c9a98a;
+  color: #dfe6f8;
+}
+.aft1 .aftn {
+  gap: 26px 22px;
+  padding: 5px 5px 12px;
+}
+.aft1 .aftt small {
+  color: #aebbdf;
+}
+.aft1 .aftb[aria-pressed='true'] {
+  --ab: #ffd98a;
+  background: #ffd98a;
+  color: #4a2412;
+}
+.aft1 .aftb[aria-pressed='true'] small {
+  color: #6d3d1e;
+}
+.aft1 .aftgo {
+  background: #2c3654;
+  border-top: 5px solid #46527a;
+}
+.aft1 .aftgo .pri {
+  background: #ffd36b;
+  color: #2a1a05;
+}
+
+/* 2: big and bold: the level on terracotta, the situations as cards that get stamped */
+.aft2 {
+  background: #fff6ea;
+}
+.aft2 .afthd {
+  background: #b5452a;
+  color: #fff6ea;
+}
+.aft2 h3 {
+  font-size: clamp(54px, 10vw, 104px);
+  line-height: 0.92;
+}
+.aft2 .aftd {
+  color: #ffe3d2;
+}
+.aft2 .aftsc {
+  gap: 6px;
+}
+.aft2 .aftsc i {
+  height: 18px;
+  margin-bottom: 8px;
+  background: #8e3019;
+}
+.aft2 .aftsc li:first-child i {
+  border-radius: 9px 0 0 9px;
+}
+.aft2 .aftsc li:last-child i {
+  border-radius: 0 9px 9px 0;
+}
+.aft2 .aftsc li {
+  color: #f0bfa8;
+}
+.aft2 .aftsc .on {
+  color: #fff6ea;
+}
+.aft2 .aftsc .on i {
+  background: #f2b134;
+}
+.aft2 .aftq h4 {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+}
+.aft2 .aftq > p {
+  color: var(--mute);
+}
+.aft2 .aftb {
+  --ab: #f7e3cd;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f7e3cd;
+}
+.aft2 .aftt b {
+  font-size: 18px;
+}
+.aft2 .aftt small {
+  color: #6b5242;
+}
+.aft2 .afti {
+  color: #b5452a;
+}
+.aft2 .aftb[aria-pressed='true'] {
+  --ab: #f2b134;
+  background: #f2b134;
+  transform: rotate(-1.2deg);
+}
+.aft2 .aftb[aria-pressed='true'] small {
+  color: #5c2f12;
+}
+.aft2 .aftb[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #7a2a12;
+  color: #fff;
+  font-weight: 800;
+}
+.aft2 .aftgo .pri {
+  min-height: 62px;
+  background: #7a2a12;
+  color: #fff;
+  font-size: 21px;
+}
+
+/* 3: light: the level as a leaf on the wind */
+.aft3 {
+  background: #fffaf3;
+}
+.aft3 .afthd {
+  background: #cfe6ee;
+  color: #1f4a5c;
+}
+.aft3 .aftsc {
+  position: relative;
+  max-width: none;
+}
+.aft3 .aftsc::before {
+  content: '';
+  position: absolute;
+  inset: 22px 4% auto;
+  height: 5px;
+  border-radius: 3px;
+  background: #fff;
+}
+.aft3 .aftsc li {
+  position: relative;
+  text-align: center;
+  color: #4f7787;
+}
+.aft3 .aftsc i {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 6px;
+  border-radius: 4px 100% 4px 100%;
+  background: #a9cbd7;
+  transform: scale(0.62) rotate(-8deg);
+}
+.aft3 .aftsc .on i {
+  background: #6f8f3a;
+}
+.aft3 .aftsc .me {
+  color: #1f4a5c;
+}
+.aft3 .aftsc .me i {
+  background: #b5452a;
+  transform: rotate(-8deg);
+}
+.aft3 .aftq > p {
+  color: var(--mute);
+}
+.aft3 .aftb {
+  --ab: #fff;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #dbe8ec;
+}
+.aft3 .afti {
+  border-radius: 14px;
+  background: #e8f2f5;
+  color: #1f4a5c;
+}
+.aft3 .afti svg {
+  --ab: #e8f2f5;
+  width: 28px;
+  height: 28px;
+}
+.aft3 .aftt small {
+  color: var(--mute);
+}
+.aft3 .aftb[aria-pressed='true'] {
+  background: #e3eed0;
+  box-shadow: inset 0 0 0 3px #6f8f3a;
+}
+.aft3 .aftb[aria-pressed='true'] .afti {
+  background: #6f8f3a;
+  color: #fff;
+}
+.aft3 .aftb[aria-pressed='true'] .afti svg {
+  --ab: #6f8f3a;
+}
+.aft3 .aftgo .pri {
+  background: #1f4a5c;
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .afthd {
+    padding: 26px 18px 20px;
+  }
+  .aftd {
+    font-size: 16.5px;
+  }
+  .aftsc {
+    gap: 6px;
+  }
+  .aftsc span {
+    font-size: 13px;
+  }
+  .aftq {
+    padding: 22px 18px 8px;
+  }
+  .aft1 .aftq {
+    margin: 0 10px;
+    padding: 20px 14px;
+  }
+  .aftn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .aft1 .aftn {
+    gap: 22px;
+  }
+  .aftgo,
+  .frwhy {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

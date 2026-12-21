@@ -53,6 +53,8 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 <link rel="stylesheet" href="css/31-preview.css">
 <link rel="stylesheet" href="css/39-coverage.css">
 <link rel="stylesheet" href="css/32-first-round.css">
+<link rel="stylesheet" href="css/40-after-round.css">
+<link rel="stylesheet" href="css/41-progress.css">
 <link rel="stylesheet" href="css/33-signs.css">
 <link rel="stylesheet" href="css/34-three.css">
 <link rel="stylesheet" href="css/35-hunt.css">
@@ -66,10 +68,11 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 <header class="top" id="top">
   <div class="hrow">
     <div class="hl">
-      <div class="brand"><h1><button type="button" class="wlogo" id="wlogo" aria-haspopup="dialog" aria-controls="welc" title="Welcome screen"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.67 16C6.67 8.67 11.33 4.67 19.33 4C19.33 12 14.67 16.67 8.67 16.67L4.67 20Z" fill="#7a2a12" stroke="none"/><path d="M8 14.67L15.33 8" stroke="#f2b134" stroke-width="1.6"/></svg><span>Språkvind</span><span class="sr"> – welcome screen</span></button></h1><button class="lchip" id="lchip" type="button" title="Change language"></button></div>
+      <div class="brand"><h1><button type="button" class="wlogo" id="wlogo" aria-haspopup="dialog" aria-controls="prgd" title="Your progress"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.67 16C6.67 8.67 11.33 4.67 19.33 4C19.33 12 14.67 16.67 8.67 16.67L4.67 20Z" fill="#7a2a12" stroke="none"/><path d="M8 14.67L15.33 8" stroke="#f2b134" stroke-width="1.6"/></svg><span>Språkvind</span><span class="sr"> – your progress</span></button></h1><button class="lchip" id="lchip" type="button" title="Change language"></button></div>
       <div class="stats" id="stats" role="list" aria-label="Your progress"></div>
     </div>
     <div class="tabs" role="tablist" id="tabs" aria-label="Games"></div>
+    <button class="xleave" id="xleave" type="button" title="Leave this round (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg><span>Leave</span></button>
     <button class="gear" id="gear" type="button" aria-haspopup="dialog" aria-controls="setp" aria-expanded="false" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
 </header>
@@ -129,6 +132,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
   <section class="xsec" id="sec-test" aria-labelledby="sh5"><h3 id="sh5">Testing</h3>
    <div class="xrow"><span class="xlab" id="ptml">Test mode<small>Games still being tried out (switch them on under Games in the header), the Colour lab, and every pet item and room colour free. Switch it off and only what you bought stays.</small></span><button type="button" class="xsw" id="ptmb" role="switch" aria-checked="false" aria-labelledby="ptml"><i></i></button></div>
    <div class="xrow" id="vrrow" hidden></div>
+   <div id="altrows"></div>
   </section>
   <section class="xsec" id="sec-sync" aria-labelledby="sh9" hidden><h3 id="sh9">Sync across devices</h3>
    <div id="syncin"></div>
@@ -143,6 +147,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
   </section>
  </div></div></dialog>
 <dialog id="welc" class="wel" aria-labelledby="welh" aria-describedby="weld"><div id="welin"></div></dialog>
+<dialog id="prgd" class="prg" aria-labelledby="prgh"><div id="prgin"></div></dialog>
 <div class="toast" id="toast"></div>
 <dialog id="leave" class="dlg" aria-labelledby="lvh" aria-describedby="lvp"><h3 id="lvh">Leave this set?</h3><p id="lvp">Your answers so far still count toward your words.</p><div class="btns"><button id="lvstay">Keep playing</button><button class="pri" id="lvgo">Leave</button></div></dialog>
 <dialog id="wdlg" class="dlg wd" aria-labelledby="wdt"><div id="wdin"></div><div class="btns"><button class="pri" id="wdx">Close</button></div></dialog>

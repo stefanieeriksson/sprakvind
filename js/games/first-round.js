@@ -1,8 +1,9 @@
-// games/first-round.js: The first round (Test mode): 7 questions at the Casino's table that find out how much a new player can follow.
+// games/first-round.js: The first round: 7 questions, at the Casino's table or in the Arcade, that find out how much a new player can follow.
 // Plan and rules: docs/first-round.md. The questions: languages/<code>/first-round.json (docs/first-round-recipe.md),
 // fetched when a round starts; "firstRound": true in language.json says a language has them.
-// It plays on the Casino's table (games/casino.js: betGo hands over here when the set has `first`), so leaving, focus
-// mode, keys, chips and analytics (game casino, sub_game first_round) are the Casino's. Words are never recorded.
+// It plays on the Casino's table or the Arcade's track (betGo and runGo hand over here when the set has `first`), so leaving,
+// focus mode, keys, chips and analytics (sub_game first_round) are that game's. Words are never recorded. In the Arcade there
+// are no lives, power-ups or high scores: all 7 questions are always played (21 Dec 2026). Then: games/after-round.js.
 
 const FR_N = 7;
 // the chance of a right answer per kind of player, lowest first: the opener right, the opener's trap, then steps 1 to 5.
@@ -10,8 +11,8 @@ const FR_N = 7;
 const FR_CATS = [
   {
     id: 'noob',
-    n: 'Noob',
-    d: 'Catches single words.',
+    n: 'Starting Out',
+    d: 'You catch a word here and there. The Café is full of words you half know already.',
     right: 0.17,
     trap: 0.33,
     step: [0.5, 0.25, 0.2, 0.17, 0.17],
@@ -21,7 +22,7 @@ const FR_CATS = [
   {
     id: 'fishing',
     n: 'Fishing',
-    d: 'Catches the words they know, but adds things that were refused.',
+    d: 'You catch the words you know. Sometimes you also take the thing they just said no to.',
     right: 0.3,
     trap: 0.5,
     step: [0.95, 0.85, 0.55, 0.33, 0.2],
@@ -31,7 +32,7 @@ const FR_CATS = [
   {
     id: 'following',
     n: 'Following',
-    d: 'Catches what’s wanted and what isn’t.',
+    d: 'You follow what people want, and what they don’t.',
     right: 0.75,
     trap: 0.18,
     step: [0.98, 0.95, 0.9, 0.65, 0.35],
@@ -40,8 +41,8 @@ const FR_CATS = [
   },
   {
     id: 'home',
-    n: 'At home',
-    d: 'Catches what’s meant but not said.',
+    n: 'Wizard',
+    d: 'You even catch what people mean but don’t say.',
     right: 0.95,
     trap: 0.04,
     step: [0.99, 0.98, 0.97, 0.93, 0.88],
@@ -114,10 +115,11 @@ function frShuffle(a) {
 }
 
 // ---------- starting ----------
-// the welcome screen's button: Test mode only, and only in a language that has the questions
-const frHas = () => !!S.petTest && !!PACK.firstRound;
+// a language that has the questions (the welcome screen shows the round only then)
+const frHas = () => !!(PACK && PACK.firstRound);
 const FRQ = {}; // the questions per language, once fetched
-async function frOpen() {
+// m: where it is played, 'bet' (Casino) or 'run' (Arcade)
+async function frOpen(m) {
   const k = S.lang;
   try {
     if (!FRQ[k]) FRQ[k] = (await window.palLoadFirst(k)).questions;
@@ -126,20 +128,20 @@ async function frOpen() {
   }
   if (S.lang !== k) return;
   closeWelcome();
-  switchTo('bet', () => GO.bet(frSet()));
+  switchTo(m, () => GO[m](frSet(m)));
   toGame();
 }
-const frSet = () => ({ m: 'bet', first: 1, n: FR_N, i: 0, ans: 0, right: 0, q: [], log: [] });
+const frSet = m => ({ m, first: 1, n: FR_N, i: 0, ans: 0, right: 0, q: [], log: [] });
 // a first-round question is on the table
 const frOn = () => !!(stageEl && stageEl.querySelector('.frq'));
-const frKeys = () => [
-  ['1–3', 'bet'],
-  stageEl.querySelector('.opts.six')
-    ? ['1 2 3 | 4 5 6', 'answer: left column | right column']
-    : ['1 2 | 3 4', 'answer: left column | right column'],
-  ['↵', 'next'],
-  ['Q', 'hear it again']
-];
+const frKeys = () =>
+  (mode === 'bet' ? [['0–3', 'bet']] : []).concat([
+    stageEl.querySelector('.opts.six')
+      ? ['1 2 3 | 4 5 6', 'answer: left column | right column']
+      : ['1 2 | 3 4', 'answer: left column | right column'],
+    ['↵', 'next'],
+    ['Q', 'hear it again']
+  ]);
 function frParams(p, a) {
   p.sub_game = 'first_round';
   p.question_count = a.n;
@@ -149,20 +151,14 @@ function frGo(s) {
   s.bstart = S.chips;
   s.streak = 0;
   s.hot = false;
-  inProg = 'bet';
+  inProg = s.m;
   stageEl.style.minHeight = '';
   frNext();
 }
 
 // ---------- a question ----------
-function frNext() {
-  const s = bs,
-    st = $('#stage');
-  if (s.i >= s.n) return frEnd();
-  if (needPick()) {
-    openPick(() => frNext());
-    return;
-  }
+// the next question of a round: {d: from the file, q: as the answer tiles and the voice want it}
+function frDeal(s) {
   const last = s.log[s.log.length - 1],
     d = frPick(FRQ[S.lang], last ? frStep(last) : 0),
     q = {
@@ -177,35 +173,46 @@ function frNext() {
     setTimeout(() => {
       if (curQ === q) say(q.es);
     }, 350);
+  return { d, q };
+}
+const frHead = d =>
+  `<div class="q qes frq${d.say.length > 60 ? ' long' : ''}">${es1(d.say)}${spk(d.say, 1, 'Q')}</div><div class="qsub frask">${esc(d.ask)}</div>`;
+const frBody = (d, q, ok) =>
+  (ok ? '' : `The answer: <b>${esc(q.a)}</b>`) +
+  `<div class="rx"><span class="exs">${es1(d.say)}${spk(d.say, 0, 'Q')}</span><span class="exe">${esc(d.en)}</span>${ok ? '' : `<span class="nt">${esc(d.why)}</span>`}</div>`;
+const frLog = (s, d, t, ms) =>
+  s.log.push({ step: d.step, r: d.answers.find(a => a.t === t).r, t, ms, key: d.key || [] });
+function frNext() {
+  const s = bs,
+    st = $('#stage');
+  if (s.i >= s.n) return frEnd();
+  if (needPick()) {
+    openPick(() => frNext());
+    return;
+  }
+  const { d, q } = frDeal(s);
   look('table');
   hotLook(s);
   const lim = () => (forCharity() ? Infinity : S.chips),
     note = !forCharity() && S.chips < 1 ? houseSpot(s) : '';
-  st.innerHTML =
-    casHead(s, 'First round') +
-    `<div class="q qes frq${d.say.length > 60 ? ' long' : ''}">${es1(d.say)}${spk(d.say, 1, 'Q')}</div><div class="qsub frask">${esc(d.ask)}</div>` +
-    betRow(note, lim);
-  let bet = 0,
+  st.innerHTML = casHead(s, 'First round') + frHead(d) + betRow(note, lim);
+  let bet = null, // null = not picked yet, 0 = no bet
     t0 = 0;
-  const body = ok =>
-    (ok ? '' : `The answer: <b>${esc(q.a)}</b>`) +
-    `<div class="rx"><span class="exs">${es1(d.say)}${spk(d.say, 0, 'Q')}</span><span class="exe">${esc(d.en)}</span>${ok ? '' : `<span class="nt">${esc(d.why)}</span>`}</div>`;
   options(
     q,
     (ok, t) => {
       const ms = performance.now() - t0,
         pay = casPay(ok, bet, 1),
         win = pay.win || 0;
-      s.log.push({ step: d.step, r: d.answers.find(a => a.t === t).r, t, ms, key: d.key || [] });
+      frLog(s, d, t, ms);
       scored(s, ok);
       s.streak = ok ? s.streak + 1 : 0;
       if (s.streak >= 3 && !s.hot) toast('Hot table! ' + s.streak + ' in a row');
       else if (!ok && s.hot) toast('The table cools down');
       s.hot = s.streak >= 3; // the glow only: no double or nothing here
       hotLook(s);
-      fbHold(potT(ok, win));
-      ok ? potWin(win) : potLose();
-      fill(res(ok ? 'good' : 'bad', payTitle(ok, pay, bet), body(ok)), B('nx', 'Next', 1));
+      betPot(ok, bet, win);
+      fill(res(ok ? 'good' : 'bad', payTitle(ok, pay, bet), frBody(d, q, ok)), B('nx', 'Next', 1));
       $('#nx').onclick = () => {
         s.i++;
         frNext();
@@ -218,12 +225,12 @@ function frNext() {
     true
   );
   actRow();
-  fbSlot(res('bad', 'Not quite · the house takes 3', body(false)), '', B('x', 'Next', 1));
+  fbSlot(res('bad', 'Not quite · the house takes 3', frBody(d, q, false)), '', B('x', 'Next', 1));
   const chips = st.querySelector('.bchips');
   chips.onclick = e => {
     const b = e.target.closest('.bchip'),
       v = b ? +b.dataset.b : 0;
-    if (!v || bet || v > lim()) return;
+    if (!b || b.disabled || bet !== null || v > lim()) return;
     bet = v;
     chips.dataset.bet = v;
     b.classList.add('on');
@@ -236,28 +243,88 @@ function frNext() {
   };
 }
 
-// ---------- the score card (Test mode) ----------
+// ---------- the same round in the Arcade (games/run.js: runGo) ----------
+function frRunGo(s) {
+  RL = null;
+  run = {
+    s,
+    lives: 3,
+    score: 0,
+    combo: 0,
+    shield: false,
+    dbl: 0,
+    over: false,
+    hist: [],
+    tl: [],
+    gtl: [],
+    ghost: false
+  };
+  inProg = 'run';
+  look('run-arc');
+  frRunNext();
+}
+function frRunNext() {
+  const s = run.s,
+    st = $('#stage');
+  if (s.i >= s.n) return frEnd();
+  const { d, q } = frDeal(s),
+    t0 = performance.now();
+  look('run-arc');
+  st.innerHTML = progHTML(s, 'First round') + panelHTML() + frHead(d);
+  scEnter();
+  options(q, (ok, t) => {
+    frLog(s, d, t, performance.now() - t0);
+    run.combo = ok ? run.combo + 1 : 0;
+    const gain = ok ? 10 * Math.min(run.combo, 5) : 0;
+    run.score += gain;
+    run.hist[s.i] = ok ? 1 : 0;
+    scored(s, ok);
+    beep(ok);
+    runPanel();
+    fbHold(); // the result and Next show once the runner has landed
+    const rel = () => setTimeout(fbRelease, PHONE.matches ? 450 : 0);
+    ok ? scRight(gain, false, rel) : scWrong(true, false, rel);
+    const px = $('#rtrack .pxt');
+    if (px) px.outerHTML = pxTrack();
+    fill(
+      res(ok ? 'good' : 'bad', ok ? `Correct · +${gain} pts` : 'Not quite', frBody(d, q, ok)),
+      B('nx', 'Next', 1)
+    );
+    $('#nx').onclick = () => {
+      s.i++;
+      frRunNext();
+    };
+  });
+  actRow();
+  fbSlot(res('bad', 'Not quite', frBody(d, q, false)), '', B('x', 'Next', 1));
+}
+
+// ---------- the end: the level is saved, then the screen after it (games/after-round.js) ----------
 function frEnd() {
-  const s = bs,
-    c = frCat(s.log),
-    keys = uniq(s.log.filter(a => a.r !== 'right').flatMap(a => a.key));
+  const s = frNow(),
+    c = frCat(s.log);
   inProg = null;
+  if (s.m === 'run') earn(Math.floor(run.score / 50)); // like any run: a chip for every 50 points
   s.hot = false;
-  look('table');
-  hotLook(s);
-  $('#stage').innerHTML = `<div class="slipw"><div class="slip frcard" role="group" aria-label="Score card">
- <div class="sh"><b>${c.n}</b><span>First round · ${esc(LANG.name)}</span></div>
- <p class="frd">${c.d}</p>
- <ol class="frcats">${FR_CATS.map(x => `<li${x === c ? ' class="on" aria-current="true"' : ''}>${x.n}</li>`).join('')}</ol>
+  delete stageEl.dataset.hot;
+  S.fr = Object.assign({}, S.fr, { c: c.id, t: Date.now(), via: s.m });
+  save();
+  paint();
+  if (typeof roundOver === 'function') roundOver('game_completed'); // its end screen has none of the usual buttons
+  afterShow(s, c);
+}
+const frNow = () => (mode === 'run' ? run.s : bs);
+// Test mode: how the level was worked out, folded under the screen after the round
+function frWhy(s, c) {
+  const keys = uniq(s.log.filter(a => a.r !== 'right').flatMap(a => a.key));
+  return `<details class="frwhy"><summary>How it was worked out (Test mode)</summary>
  <table class="frt"><thead><tr><th>#</th><th>Step</th><th>Picked</th><th>Reading</th><th>Time</th></tr></thead><tbody>${s.log
    .map(
      (a, i) =>
        `<tr class="${a.r === 'right' ? 'ok' : 'no'}"><td>${i + 1}</td><td>${FR_STEPS[a.step]}</td><td>${esc(a.t)}</td><td>${FR_READ[a.r]}</td><td>${(a.ms / 1000).toLocaleString(LOC(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s</td></tr>`
    )
    .join('')}</tbody></table>
- <div class="sx"><h4>What the game would set</h4><dl class="srw"><div><dt>Market</dt><dd>${c.mkt}</dd></div><div><dt>Casino and Arcade</dt><dd>${c.cas}</dd></div></dl></div>
- <div class="sx"><h4>Small words to train</h4>${keys.length ? `<ul>${keys.map(k => `<li>${es1(k)}</li>`).join('')}</ul>` : '<p>None: every answer was right.</p>'}</div></div></div>
- <div class="btns endb"><button class="pri" id="same">Play as a new player</button><button id="endx">Exit</button></div>`;
-  bindEnd(s);
-  $('#same').onclick = () => GO.bet(frSet());
+ <h4>What the game would set</h4><dl class="srw"><div><dt>Market</dt><dd>${c.mkt}</dd></div><div><dt>Casino and Arcade</dt><dd>${c.cas}</dd></div></dl>
+ <h4>Small words to train</h4>${keys.length ? `<ul>${keys.map(k => `<li>${es1(k)}</li>`).join('')}</ul>` : '<p>None: every answer was right.</p>'}
+ <button type="button" id="fragain">Play as a new player</button></details>`;
 }

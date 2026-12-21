@@ -1,5 +1,7 @@
-// ui/focus.js: Focus mode (always on): during a round of Study Hall, Run, The Casino, El Mercado, Pocket pet or The witness, no side pane and a header with only "Språkvind" and Settings.
-// On while a round is in progress (after Start); off on set-up and end screens, in the Garden and the Kiosk. Clicking "Språkvind" then asks "Leave this…?" and goes back to that game's set-up screen.
+// ui/focus.js: Focus mode (always on): during a round of Study Hall, Run, The Casino, El Mercado, Pocket pet or The witness, no side pane and a header with only "Språkvind", ✕ Leave and Settings.
+// On while a round is in progress (after Start); off on set-up and end screens, in the Garden and the Kiosk. ✕ Leave (or Esc) goes back to that
+// game's start screen, the same in every game (21 Dec 2026, her call). It asks first only when something has been answered (askLeave).
+// Språkvind does nothing during a round: it opens the progress panel between rounds (ui/progress.js).
 let focOn = false;
 const focWanted = () => !!inProg && isRound(inProg) && mode === inProg;
 function focusSync() {
@@ -10,30 +12,30 @@ function focusSync() {
   if (on) window.scrollTo({ top: 0, behavior: 'instant' }); // a round starts at the top, however far down Start was
   const b = document.getElementById('wlogo');
   if (b) {
-    b.title = tr(on ? 'Leave this round' : 'Welcome screen');
-    if (on) b.removeAttribute('aria-haspopup');
-    else b.setAttribute('aria-haspopup', 'dialog');
-    const sr = b.querySelector('.sr');
-    if (sr) sr.textContent = ' ' + tr(on ? '– leave this round' : '– welcome screen');
+    b.disabled = on;
+    b.title = on ? '' : tr('Your progress');
   }
   if (typeof statsPlace === 'function') statsPlace();
   hdrFitSoon();
 }
-// the logo while focused: leave the round for its set-up screen (the usual "Leave this…?" question)
+// ✕ Leave: back to the game's start screen; the first round has none of its own, so it goes to the Café
 function focusLeave() {
   const m = inProg;
   if (!m) return focusSync();
+  const first = frOn();
   askLeave(
     m,
     () => {
       mktStop();
       inProg = null;
       parked = null;
+      if (first && gameIn('mkt')) return goCafe(7);
       start();
     },
     null
   );
 }
+$('#xleave').onclick = focusLeave;
 {
   let q = false;
   const st = document.getElementById('stage');

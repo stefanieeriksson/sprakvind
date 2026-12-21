@@ -70,9 +70,11 @@ js/
     casino-sense.js     The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition,
                         clue, mix, from a word's `more` field. One row on the start screen (S.hide.bet.kind, s.wk); a
                         language gets it with a line in WKASK. Chips count, word progress doesn't; no replay list.
-    first-round.js      The first round (Test mode, docs/first-round.md): 7 questions on the Casino's table (betGo hands over
-                        when the set has `first`), which question comes next, the category (FR_CATS), the score card.
+    first-round.js      The first round (docs/first-round.md): 7 questions on the Casino's table or the Arcade's track (betGo and
+                        runGo hand over when the set has `first`), which question comes next, the level (FR_CATS), saved in S.fr.
                         Started from the welcome screen; questions in languages/<code>/first-round.json, fetched then.
+    after-round.js      The screen after the first round: the level, the situations (FR_NEEDS, saved in S.fr.need, change nothing
+                        yet) and on to the Café (goCafe). Three designs.
     run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}. A random power-up
                         every 5 right in a row, a new world every 10 questions (RWORLDS), the optional ghost runner.
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
@@ -166,12 +168,17 @@ js/
                         localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot>.
     settings.js         The settings drawer: language picker, language files, switches,
                         and "Move your progress" (download / load a progress file, format palabritas-progress/1).
-    welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
-                        "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
-                        panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);
-                        the last activity S.lm is kept by noteMode/lastMode in header.js.
+    alts.js             The designs being tried out (try/ branches, preview): round 1 2 3 buttons on a screen (ALTS, altOf, altDots),
+                        kept on the device; hidden in Settings → Testing; never on the public address.
+    welcome-art.js      The welcome screen's drawings: the evening street, the card and the cartridge, the wind with words.
+    welcome.js          The welcome screen (first visit only): the first round in the Casino or the Arcade, or straight to the
+                        Café, and the other languages. Three designs. Also the garden panel folding to a slim strip with its
+                        round button (ovSync). Remembered in S: wel (seen), ovc (folded); the last activity S.lm is kept by
+                        noteMode/lastMode in header.js.
+    progress.js         The progress panel, opened from the logo on top of the game: streak and week (S.dy), flowers, the pack
+                        closest to Solid, what's next, the pet. Three designs.
     focus.js            Focus mode (always on): during a round, class "focus" on <html> hides the side pane
-                        and the header's tabs and metrics; the logo then asks to leave (focusLeave) and goes back to the set-up screen.
+                        and the header's tabs and metrics; ✕ Leave (or Esc) goes back to the start screen (focusLeave).
     idle.js             Battery: pauses endless animations after 40 s untouched, starts them again at any touch.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
@@ -180,7 +187,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
@@ -236,7 +243,8 @@ Every file starts with a one-line comment saying what it holds. To find somethin
    only in their products (`products` in `game()`, `gameIn()` in core/games.js; none = startgrind). Build one product
    with `PRODUCT=hp node tools/build-dist.js`; check.js covers every product's languages.
 3. boot.js fetches `<langRoot>/index.json` and `<langRoot>/meta.json` (every language's meta and word count), and
-   then only the language the player last used (Spanish for a new player): its `<code>/language.json` and the
+   then only the active language (?lang= in the link, else the last used one, else on a first visit English for a
+   Swedish browser and Swedish for any other): its `<code>/language.json` and the
    pack files it lists (`<code>/packs/<id>.json`), in parallel. It puts that language back together in the
    one-file shape (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Every other
    language is a stub there, `{meta, stub: true, words: n}`, until it is picked: `setLang` (ui/settings.js) calls

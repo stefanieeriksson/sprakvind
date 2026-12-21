@@ -1,5 +1,11 @@
 # First round (build plan)
 
+**Changed 21 Dec 2026 (on `try/new-start`), her calls; this wins over the plan below:** no longer Test mode; it is the welcome
+screen's main thing, and players are told what it is, but it is never called a test. Played in the Casino or the Arcade (there
+without lives). "0" is a bet too (No bet). The levels are called Starting Out (was Noob), Fishing, Following and Wizard (was At
+home). After it comes a screen with the level and which situations they want the language for (games/after-round.js), then the
+Café. The level and the situations are saved (S.fr) but don't set anything yet. The old score card is folded under it in Test mode.
+
 Agreed with Stefanie 15 Dec 2026. Status: **built on `try/first-round`**, not on `main`. Test mode only for now.
 
 Her answers while building (15 Dec 2026): the table glows after 3 right in a row, but no double or nothing. Six answers are

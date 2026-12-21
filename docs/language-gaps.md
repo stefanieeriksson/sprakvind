@@ -25,6 +25,8 @@ remove it.
 
 ### Known before 12 Dec 2026 (not a full check)
 
+- First round (21 Dec 2026): no questions (languages/ja/first-round.json), so its welcome screen only offers "I’m brand new" →
+  the Café. Recipe: docs/first-round-recipe.md.
 - Market generated orders (games/market-orders.js): none for ja (it needs counters), so ja shops only have
   hand-written orders, and new shop items are often on the shelf without any order asking for them.
 - Market hand-written orders vary their colours but not their numbers (games/market-vary.js): numbers need counters.

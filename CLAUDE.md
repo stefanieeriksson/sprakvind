@@ -198,7 +198,13 @@ and points instead of betting. The little runner and the side-scrolling are styl
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
   or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
-- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
+- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind, ✕ Leave and Settings.
+  Leaving is the same in every game (21 Dec 2026, her call): ✕ Leave or Esc, back to that game's start screen, with a question only
+  when something has been answered. The logo never takes anyone out of the game: between rounds it opens the progress panel
+  (ui/progress.js), during a round it does nothing.
+- New start (21 Dec 2026, `try/new-start`): the welcome screen shows on a first visit only; the language comes from ?lang= in the
+  link, else the browser. Designs being tried out have the same content in the same place and only look different, picked with
+  round 1 2 3 buttons on the screen (ui/alts.js), as in syv.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help). She likes hand-written orders: longer ones, a bit silly, with oddly specific inane details, are welcome (55 added
   12 Dec 2026, all six languages). "Next customer" sits in the speech bubble

@@ -35,6 +35,7 @@ addEventListener('error', e => {
     'games/casino.js',
     'games/casino-sense.js',
     'games/first-round.js',
+    'games/after-round.js',
     'games/run.js',
     'games/market-orders.js',
     'games/market-types.js',
@@ -89,7 +90,10 @@ addEventListener('error', e => {
     'core/sync.js',
     'app/wiring.js',
     'ui/settings.js',
+    'ui/alts.js',
+    'ui/welcome-art.js',
     'ui/welcome.js',
+    'ui/progress.js',
     'ui/focus.js',
     'ui/idle.js',
     'app/start.js',
@@ -169,12 +173,21 @@ addEventListener('error', e => {
   // (languages/meta.json: names, speech, word counts) and the ONE language the player last used.
   // Every other language is a small stub ({meta, stub: true, words: n}) until it is picked:
   // palLoadLang(code) fetches it then (js/core/languages.js: ensureLang).
+  // Which one (21 Dec 2026): ?lang= in the link (the website's buttons) → PAL_LANG_LINK; the saved one; on a first visit a
+  // Swedish browser gets English and any other Swedish → PAL_LANG_FIRST. app/start.js puts them in S.
   const startCode = codes => {
-    let k = null;
+    let k = null,
+      saved = null;
     try {
-      const st = JSON.parse(localStorage.getItem(window.PAL_PRODUCT.storageKey) || 'null');
-      k = st && typeof st.lang === 'string' ? st.lang : null;
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && codes.includes(q)) return (window.PAL_LANG_LINK = q);
+      saved = JSON.parse(localStorage.getItem(window.PAL_PRODUCT.storageKey) || 'null');
+      k = saved && typeof saved.lang === 'string' ? saved.lang : null;
     } catch (e) {}
+    if (!saved) {
+      const g = /^sv\b/i.test(navigator.language || '') ? 'en' : 'sv';
+      if (codes.includes(g)) return (window.PAL_LANG_FIRST = g);
+    }
     return k && codes.includes(k) ? k : null;
   };
   // a language's first-round questions (games/first-round.js), fetched when a round starts
