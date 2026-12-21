@@ -1,4 +1,4 @@
-/* 25-focus.css: Focus mode (always on): during a round, no side pane, and the header keeps only Språkvind and the settings button (class "focus" on <html>, js/ui/focus.js). */
+/* 25-focus.css: Focus mode (always on): during a round, no side pane, and the header keeps only Språkvind and ✕ (Leave), in the settings button's place; in Test mode (class "tmode") both (class "focus" on <html>, js/ui/focus.js). */
 html.focus .top .stats,
 html.focus .top .tabs,
 html.focus .top .lchip {
@@ -20,4 +20,46 @@ html.focus #mstats {
   html.focus .main {
     padding-left: max(1.2vw, 12px);
   }
+}
+/* ✕: only during a round, the same in every game: in the place and size of Settings, which is hidden; in Test mode beside it */
+html.focus:not(.tmode) #gear {
+  display: none;
+}
+.xleave {
+  display: none;
+}
+html.focus .xleave {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: auto;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+/* phones: all on one row */
+html.focus .top.h2r .hrow {
+  display: flex;
+}
+.xleave svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+@media (hover: hover) and (pointer: fine) {
+  .xleave:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+.xleave:focus-visible {
+  outline: 3px solid #f2b134;
+  outline-offset: 2px;
 }

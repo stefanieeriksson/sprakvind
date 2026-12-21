@@ -53,6 +53,8 @@ const PERL = [
   'mv',
   'gl',
   'cl',
+  'fr', // the first round: {c: level, t: when, via: bet / run, need: {situation: 1}} (games/first-round.js, after-round.js)
+  'dy', // the days played, {today(): 1}, the last two weeks (ui/progress.js)
   'at'
 ];
 // the per-language keys that are not objects, with what a language starts with
@@ -203,6 +205,13 @@ const perkOn = fid => {
   const cs = C.filter(c => c.o === fid);
   return cs.length > 0 && cs.every(c => box(c.id).b >= 4);
 };
+// the days played are kept for two weeks (the progress panel's week)
+function dayNote(t) {
+  const d = Object.assign({}, S.dy, { [t]: 1 }),
+    old = Object.keys(d).slice(0, -14);
+  old.forEach(k => delete d[k]);
+  S.dy = d;
+}
 function record(c, ok) {
   const x = box(c.id);
   const b = ok ? Math.min(5, x.b + 1) : Math.max(1, x.b - 1);
@@ -217,6 +226,7 @@ function record(c, ok) {
     if (!S.last || S.last === ys) S.streak = S.last ? S.streak + 1 : 1;
     else S.streak = 1;
     S.last = t;
+    dayNote(t);
   }
   beep(ok);
   // no pop-ups mid-game when a word or pack goes up a level (removed Dec 2026): a new Solid pack shows after the

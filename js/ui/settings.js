@@ -214,6 +214,7 @@ function openSettings(sec, opener) {
   voiceNote();
   syncUI();
   hgUI();
+  altRows();
   if (!d.open) {
     if (d.showModal) d.showModal();
     else d.setAttribute('open', '');

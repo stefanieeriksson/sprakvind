@@ -82,7 +82,7 @@ SUI.bet = (cfg, D) => {
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
 // them back doubled, a loss gets raked away. Three right in a row heats the table up and offers double or nothing.
 let bs = null;
-const BETL = ['Hunch', 'Fairly sure', 'Certain'];
+const BETL = ['Hunch', 'Fairly sure', 'Confident'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLAME =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.5c.4 3.3 2.7 5 4.3 7.2A8 8 0 0 1 19 13.4 7 7 0 0 1 5 13.6c0-2.9 1.4-4.9 3-6.3.1 2 1 3.3 2.3 3.9-.3-3.6 1.1-6.9 2.9-9.7z"/><path d="M12 22a3.9 3.9 0 0 1-3.9-4c0-2 1.3-3.2 2.4-4.4.3 1.3 1 2 1.9 2.4.6-1.1.6-2.4.4-3.6 1.8 1.4 3.1 3.2 3.1 5.6A3.9 3.9 0 0 1 12 22z" fill="#fff5fa"/></svg>';
@@ -187,6 +187,11 @@ function potWin(stake) {
   }
   setTimeout(go, 1150);
 }
+// the chips after an answer; without a bet nothing moves, so the result card doesn't wait
+function betPot(ok, stake, win) {
+  fbHold(stake ? potT(ok, win) : 0);
+  if (stake) ok ? potWin(win) : potLose();
+}
 // how long the pot's chips take to fly (potWin / potLose), so the result card waits for them
 function potT(ok, win) {
   if (RM()) return 0;
@@ -218,13 +223,15 @@ function houseSpot(s) {
   paint();
   return 'Out of chips: the house spots you one.';
 }
-// the bet row: the question, the three chips and the pot (lim() = the most you can bet)
+// the bet row: the question, no bet or one of the three chips, and the pot (lim() = the most you can bet).
+// 0 = "No bet" (21 Dec 2026, her idea): the word counts as usual, no chips move.
 const betRow = (note, lim) =>
   `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
-  <div class="bchips" role="group" aria-label="Your bet">${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]} · wins +${WINS[b]}</span></button>`).join('')}</div>
+  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
   <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
 // the result card's title: what the answer did to your chips (pay: casPay's answer)
 function payTitle(ok, pay, stake) {
+  if (!stake) return ok ? 'Correct · no bet, no chips' : 'Not quite · no bet, nothing lost';
   const chn = charOf(cas().ch),
     win = pay.win || 0;
   return ok
@@ -290,7 +297,7 @@ function betNext() {
       ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
     betRow(note, lim);
-  let bet = 0,
+  let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
   options(
     c,
@@ -299,8 +306,7 @@ function betNext() {
         s.rr.push({ c: base, ok });
         beep(ok);
         scored(s, ok);
-        fbHold(potT(ok, WINS[bet] * mult));
-        ok ? potWin(WINS[bet] * mult) : potLose();
+        betPot(ok, bet, WINS[bet] * mult);
         fill(
           res(
             ok ? 'good' : 'bad',
@@ -339,8 +345,7 @@ function betNext() {
         s.hot = false;
       }
       hotLook(s);
-      fbHold(potT(ok, win));
-      ok ? potWin(win) : potLose();
+      betPot(ok, stake, win);
       fill(
         res(
           ok ? 'good' : 'bad',
@@ -377,11 +382,15 @@ function betNext() {
     dbl = $('#dbl');
   const upd = () => {
     chips.dataset.mult = mult;
-    chips.querySelectorAll('.bchip').forEach(x => (x.disabled = !!bet || +x.dataset.b * mult > lim()));
+    chips
+      .querySelectorAll('.bchip')
+      .forEach(
+        x => (x.disabled = bet !== null || (mult > 1 && x.dataset.b === '0') || +x.dataset.b * mult > lim())
+      );
   };
   if (dbl)
     dbl.onclick = () => {
-      if (bet) return;
+      if (bet !== null) return;
       mult = mult === 1 ? 2 : 1;
       dbl.setAttribute('aria-pressed', mult === 2);
       dbl.textContent = mult === 2 ? 'Doubled ×2' : 'Double it';
@@ -390,8 +399,9 @@ function betNext() {
     };
   chips.onclick = e => {
     const b = e.target.closest('.bchip');
-    const v = b ? +b.dataset.b : 0;
-    if (!v || bet || v * mult > lim()) return;
+    if (!b || b.disabled || bet !== null) return;
+    const v = +b.dataset.b;
+    if (v * mult > lim()) return;
     bet = v;
     chips.dataset.bet = v * mult;
     b.classList.add('on');
@@ -517,7 +527,7 @@ document.addEventListener('click', e => {
 });
 
 const BETKEYS = [
-  ['1–3', 'bet'],
+  ['0–3', 'bet'],
   ['D', 'double'],
   ['1 2 | 3 4', 'answer: left column | right column'],
   ['↵', 'next'],

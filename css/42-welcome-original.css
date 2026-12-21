@@ -1,0 +1,436 @@
+/* 42-welcome-original.css: The welcome screen as it was until 21 Dec 2026, design 0 (ui/welcome-original.js). */
+dialog.wel:has(.wel0) {
+  width: min(780px, calc(100vw - 32px));
+  max-height: calc(100vh - 40px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+}
+.wel0 {
+  --wn: #16233f;
+  --wy: #f6c453;
+  padding: 30px 34px 26px;
+}
+.wel0 .welx {
+  top: 14px;
+  right: 14px;
+  color: var(--mute);
+}
+.wel0 .welft {
+  padding: 10px 0 0;
+}
+.wel0 .welhd {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: center;
+  padding: 0 40px 0 0;
+}
+.wel0 .wellogo svg {
+  display: block;
+  width: 54px;
+  height: 54px;
+  padding: 8px;
+  border-radius: 15px;
+  background: #f2b134;
+  stroke: #7a2a12;
+}
+.wel0 .welhd h2 {
+  margin: 0;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 38px);
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+.wel0 .welhd p {
+  grid-column: 1/-1;
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: 16.5px;
+  line-height: inherit;
+  color: var(--mute);
+}
+.wel0 .welsec {
+  margin-top: 22px;
+}
+.wel0 .welsec h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.wel0 .wellangs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.wel0 .wellang {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 12px 11px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  text-align: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wel0 .wellang:hover {
+    border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  }
+}
+.wel0 .wlc {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.wel0 .wellang b {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.wel0 .wellang small {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.wel0 .wellang[aria-pressed='true'] {
+  border-color: var(--teal);
+  background: var(--teal2);
+  box-shadow: 0 0 0 1.5px var(--teal);
+}
+.wel0 .wellang[aria-pressed='true'] .wlc {
+  background: var(--teal);
+  color: light-dark(#fff, #2a0f05);
+}
+.wel0 .wellang[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--teal)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.2 8.3 6.8 10.8 11.8 5.4' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/100% no-repeat;
+}
+.wel0 .welnote {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+/* the big pet button: a little night room with a lamp, like the pet screen */
+.wel0 .welpet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin: 24px 0 0;
+  padding: 14px 22px 14px 14px;
+  border: 0;
+  border-radius: 22px;
+  text-align: left;
+  color: #f7f1e3;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.08) 1.2px, transparent 1.5px) 0 0/20px 20px,
+    linear-gradient(165deg, #1f3157, var(--wn) 75%);
+  box-shadow:
+    0 12px 28px -14px rgba(10, 20, 45, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wel0 .welpet:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 34px -14px rgba(10, 20, 45, 0.85),
+      inset 0 0 0 1px rgba(246, 196, 83, 0.5);
+  }
+}
+.wel0 .welpet:focus-visible {
+  outline: 3px solid var(--wy);
+  outline-offset: 3px;
+}
+.wel0 .welpic {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 118px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 30% 18%, rgba(246, 196, 83, 0.42), transparent 70%),
+    linear-gradient(#24365e, #1a2948 72%, #2a3a60 72%);
+}
+.wel0 .welpic svg {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 104px;
+  height: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.wel0 .welpic .pbod {
+  transform-origin: 60px 100px;
+  animation: pbreath 2.6s ease-in-out infinite;
+}
+.wel0 .wlamp {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 22px;
+  height: 30px;
+}
+.wel0 .wlamp::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  background: #6b7a9e;
+}
+.wel0 .wlamp::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 11px;
+  width: 16px;
+  height: 10px;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--wy);
+  box-shadow: 0 6px 18px 4px rgba(246, 196, 83, 0.55);
+}
+.wel0 .weltx b {
+  display: block;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(23px, 2.6vw, 28px);
+  line-height: 1.1;
+  color: #fff;
+}
+.wel0 .weltx small {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #c9d0e4;
+}
+.wel0 .welgo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--wy);
+  color: #1d1503;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #b8871f;
+}
+/* jump straight in */
+.wel0 .weljump {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.wel0 .welj {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  text-align: left;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wel0 .welj:hover {
+    border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+    transform: translateY(-1px);
+  }
+}
+.wel0 .welj b {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.2;
+}
+.wel0 .welj small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.wel0 .wji {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.wel0 .wji svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wel0 .wj-cards .wji {
+  background: #f4eddc;
+  color: #22303a;
+  box-shadow: inset 0 0 0 1.5px #d8ccb2;
+}
+.wel0 .wj-bet .wji {
+  background: #0f5a3a;
+  color: #f2c14e;
+}
+.wel0 .wj-mkt .wji {
+  background:
+    linear-gradient(#fff3dd 0 0) 0 11px/100% 100% no-repeat,
+    repeating-linear-gradient(90deg, #d9452f 0 6px, #fff3dd 6px 12px);
+  color: #8a3a17;
+}
+.wel0 .wj-mkt .wji svg {
+  margin-top: 9px;
+  width: 20px;
+  height: 20px;
+}
+/* how it works, folded away */
+.wel0 .welhow {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.wel0 .welhow summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-top: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+}
+.wel0 .welhow summary::-webkit-details-marker {
+  display: none;
+}
+.wel0 .welhow summary::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 0 2px;
+  border-right: 2.4px solid currentColor;
+  border-bottom: 2.4px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.wel0 .welhow[open] summary::before {
+  transform: rotate(45deg);
+}
+.wel0 .welhow summary:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.wel0 .welhow ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.wel0 .welhow li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wel0 .welhow li b {
+  font-weight: 800;
+}
+.wel0 .whi {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.wel0 .whi svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wel0 .wh-plant {
+  background: light-dark(#dff2d6, #203a1c);
+  color: light-dark(#2f7a2a, #9be07a);
+}
+.wel0 .wh-chip {
+  background: light-dark(#fde9c4, #3d2f12);
+  color: light-dark(#9a5c00, #f2c14e);
+}
+.wel0 .wh-flame {
+  background: light-dark(#ffe0d6, #40211a);
+  color: light-dark(#c4421f, #ff9a6b);
+}
+@media (max-width: 760px) {
+  .wel0 .wellangs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wel0 .weljump {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wel0 .welpet {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .wel0 .welgo {
+    display: none;
+  }
+  .wel0 .welpic {
+    width: 96px;
+    height: 96px;
+  }
+  .wel0 .welpic svg {
+    width: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wel0 .welpic .pbod {
+    animation: none;
+  }
+  .wel0 .welpet,
+  .wel0 .welj {
+    transition: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .wel0 .welpet:hover,
+    .wel0 .welj:hover {
+      transform: none;
+    }
+  }
+}

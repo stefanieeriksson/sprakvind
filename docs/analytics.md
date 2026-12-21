@@ -35,7 +35,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `pet_goodbye_opened` | "Swap … for a new pet" opened the goodbye screen | `game: pet`, `item` (its kind), `score` (the pet's age in visit days) |
 | `pet_said_goodbye` | The player said goodbye to the pet (a new one comes next) | `game: pet`, `item` (its kind), `item_type`: `hand_down` / `start_fresh`, `score` (its age in visit days) |
 | `charity_mode_reached` | The Casino's daily cap (50 chips) reached: play for charity starts (once a day) | `game: casino`, `chips_won_today` |
-| `welcome_step` | A choice on the welcome screen | `step` (e.g. `lang:de`, `pet`, `cards`) |
+| `welcome_step` | A choice on the welcome screen, on a first visit only (not when it is opened again from Settings) | `step`: `bet` / `run` (the first round there), `new` (brand new, to the Café), `arcade` (straight to the Arcade, no first round), `lang:de`, `closed` (closed without choosing) |
 | `progress_exported` / `progress_imported` | "Move your progress": downloaded / loaded | – |
 | `sync_code_created` | Sync across devices (core/sync.js): a new code made on this device | – |
 | `sync_joined` | This device joined an existing code (after "Merge and sync", or at once if the code held nothing yet) | `item_type`: `link` (opened a share link) / `typed` |
@@ -51,7 +51,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 | `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness`, `trains`, `letter_drop` (Test mode), `delivery` (Test mode), `signs` (Test mode; `sub_game` = `words`, `questions` or `door`), `three` (Word Hunt, Test mode; `sub_game` = `hunt_survival`, `hunt_tempo`, `hunt_casual`, or for Match 3 `dna` or `pair`), `verbs` (Test mode; `sub_game` = the verb, e.g. `estoy`) |
 | `difficulty` | Witness: `easy` / `medium` / `hard`. Pet: `level_1` … `level_4`. Other games: not set |
 | `word_packs` | Study Hall, Casino, Run: pack ids joined with `+` (e.g. `verb+verb2`), `smart_mix`, `surprise`, or `market_practice` |
-| `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`). Delivery: the job (`food`, `courier`). Casino: `first_round` for the first round (Test mode), `subtext` / `what_fits` for a round of Subtext / What fits? (Test mode, 20 Dec 2026); not set for a normal round (or Mix) |
+| `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`). Delivery: the job (`food`, `courier`). Casino and Arcade: `first_round` for the first round. Casino: `subtext` / `what_fits` for a round of Subtext / What fits? (Test mode, 20 Dec 2026); not set for a normal round |
 | `game_parameters` | One flat string of `key=value` pairs joined with `;`. Market: `shop=fruta;labels=auto;order_text=on` (+ `more=…` at the ticket office, `chatty=…;decoy=…` in the goods shops, the mixed market and the ticket office (was `hard=…` until 13 Dec 2026), `when=…` at the fix-it service). Study Hall, Casino, Run: `show_word=on/off`. Pet: `show_text=…`. Witness: `statement_text=…`. Delivery: `map=pueblo` (the job is in `sub_game`). Trains: `audio=…;translation=…;mode=translate/question/voices;tricky=…` (`voices` = Test mode, 18 Dec 2026) |
 | `question_count` | The planned number of questions (customers, pet rounds, cases), or `survival` (Run's Survival, Trains' Endless) / `surprise` |
 

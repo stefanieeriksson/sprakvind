@@ -151,7 +151,8 @@ const hardFill = (f, x, L, A) => {
 };
 // the shops with customer levels, and an order's level
 const lvShop = sh => !!typeOf(sh).levels;
-const ordLv = o => (o && (o.lv === 'chatty' || o.lv === 'decoy') ? o.lv : 'basic');
+// 'dna': the small word decides what to serve (docs/gemini-tasks.md, "New orders"); so far only with Voiced only
+const ordLv = o => (o && ['chatty', 'decoy', 'dna'].includes(o.lv) ? o.lv : 'basic');
 const hardLv = h => (h && h.lv === 'decoy' ? 'decoy' : 'chatty'); // a ticket's hard version: chatty unless marked
 // this customer's level
 function lvPick(cfg) {

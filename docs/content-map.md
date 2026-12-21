@@ -14,7 +14,7 @@ build, not on `main`. **Planned** = agreed or in a doc, not built.
 | **Study Hall** | Word cards (word ↔ meaning), typed answers | pack words (`w`, `en`) | all six | Live |
 | **Casino** · Classic | Word cards, bets | pack words; replay list shows `x` | all six | Live |
 | Casino · other kinds (fill in, synonym, opposite, definition, clue, mix) | Questions in the language itself | a word's extended field, `extended` (games/casino-sense.js) | **sv only** (199 words) | Test |
-| Casino · First round | 7 questions that place a new player (Noob, Fishing, Following, At home) | `languages/<code>/first-round.json` (docs/first-round.md) | en, sv, es, de, fr | Test; 13 PRs of more questions open (#107–#119) |
+| Casino and Arcade · First round | 7 questions that place a new player (Starting Out, Fishing, Following, Wizard) | `languages/<code>/first-round.json` (docs/first-round.md) | en, sv, es, de, fr | Preview (`try/new-start`); 13 PRs of more questions open (#107–#119) |
 | **Arcade** (Run) | Word ↔ meaning answer tiles | pack words; replay list shows `x` | all six | Live |
 | **Trains** · Translate | Rebuild the example sentence | `x` (+ `xa`: other right orders) | all six | Live |
 | Trains · Question | Answer the word's question with its sentence | `q` | all six | Live |
@@ -78,5 +78,5 @@ Engines that build sentences themselves:
 
 ## Test mode now (to plan what leaves it)
 
-Casino's other kinds, First round, Trains Voiced only, voiced Market orders, Word Hunt's Survival / Tempo / Casual,
+Casino's other kinds, Trains Voiced only, voiced Market orders, Word Hunt's Survival / Tempo / Casual,
 Verbs, Signs, Letter drop, Delivery, Preview. On phones also: the Witness and the Market's services.
