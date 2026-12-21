@@ -1,0 +1,3940 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "de",
+  "pack": "time",
+  "subtext": [
+    {
+      "id": "time-st-1",
+      "i": 0,
+      "w": "der Montag",
+      "v": "deadpan@3",
+      "say": "Der Montag ist mein Lieblingstag. Alle sind müde und reden nicht.",
+      "en": "Monday is my favourite day. Everyone is tired and nobody talks.",
+      "ask": "Why does she like Mondays?",
+      "answers": [
+        {
+          "t": "Nobody talks to her",
+          "r": "right"
+        },
+        {
+          "t": "She loves starting work",
+          "r": "literal"
+        },
+        {
+          "t": "She has Mondays off",
+          "r": "lost"
+        },
+        {
+          "t": "There's cake at work",
+          "r": "lost"
+        },
+        {
+          "t": "She sleeps late",
+          "r": "lost"
+        },
+        {
+          "t": "Everyone is cheerful",
+          "r": "lost"
+        }
+      ],
+      "why": "What others hate about Monday is what she loves: silence."
+    },
+    {
+      "id": "time-st-2",
+      "i": 1,
+      "w": "der Dienstag",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Am Dienstag gibt es im Büro immer einen {A}. Deshalb bin ich dienstags nie krank. An den anderen Tagen schon mal.",
+        "f": "Am Dienstag gibt es im Büro immer eine {A}. Deshalb bin ich dienstags nie krank. An den anderen Tagen schon mal.",
+        "n": "Am Dienstag gibt es im Büro immer ein {A}. Deshalb bin ich dienstags nie krank. An den anderen Tagen schon mal."
+      },
+      "en": "On Tuesdays there's always {A+} at the office. That's why I'm never ill on Tuesdays. On the other days, sometimes.",
+      "ask": "Why is he never ill on Tuesdays?",
+      "answers": [
+        {
+          "t": "Because of the {A}",
+          "r": "right"
+        },
+        {
+          "t": "He's very healthy",
+          "r": "literal"
+        },
+        {
+          "t": "He has a meeting",
+          "r": "lost"
+        },
+        {
+          "t": "His boss checks",
+          "r": "lost"
+        },
+        {
+          "t": "He works from home",
+          "r": "lost"
+        },
+        {
+          "t": "Tuesday is payday",
+          "r": "lost"
+        }
+      ],
+      "why": "His health depends on the Tuesday {A}."
+    },
+    {
+      "id": "time-st-3",
+      "i": 2,
+      "w": "der Mittwoch",
+      "v": "literal@4",
+      "say": "Du hast gesagt, wir treffen uns \"Mitte der Woche\". Ich habe gerechnet: Mittwoch, zwölf Uhr. Ich warte seit drei Stunden.",
+      "en": "You said we'd meet \"midweek\". I worked it out: Wednesday, twelve o'clock. I've been waiting for three hours.",
+      "ask": "Why is he still waiting?",
+      "answers": [
+        {
+          "t": "You meant it loosely",
+          "r": "right"
+        },
+        {
+          "t": "You're three hours late",
+          "r": "literal"
+        },
+        {
+          "t": "He got the day wrong",
+          "r": "lost"
+        },
+        {
+          "t": "You forgot",
+          "r": "part"
+        },
+        {
+          "t": "He's early",
+          "r": "lost"
+        },
+        {
+          "t": "The café is closed",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Mitte der Woche\" was vague; he turned it into an exact time."
+    },
+    {
+      "id": "time-st-4",
+      "i": 3,
+      "w": "der Donnerstag",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "B": {
+          "from": "time",
+          "words": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "say": {
+        "m": "Er sagt, er fängt am {A} mit dem Joggen an. Das sagt er seit drei Jahren. Jeden {B}."
+      },
+      "en": "He says he'll start jogging on {A}. He's been saying that for three years. Every {B}.",
+      "ask": "When will he really start jogging?",
+      "answers": [
+        {
+          "t": "Probably never",
+          "r": "right"
+        },
+        {
+          "t": "On {A}",
+          "r": "literal"
+        },
+        {
+          "t": "Next {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Tomorrow",
+          "r": "lost"
+        },
+        {
+          "t": "He already jogs",
+          "r": "lost"
+        },
+        {
+          "t": "In three years",
+          "r": "part"
+        }
+      ],
+      "why": "Three years of the same promise every week: never."
+    },
+    {
+      "id": "time-st-5",
+      "i": 4,
+      "w": "der Freitag",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "B": {
+          "from": "time",
+          "words": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "say": {
+        "m": "Am {A} kann ich. Am {B} eigentlich auch. Aber am {B} läuft mein Lieblingsfilm. Also eher am {A}? Ich schreibe dir noch."
+      },
+      "en": "I can do {A}. {B} as well, actually. But my favourite film is on on {B}. So {A}, rather? I'll text you.",
+      "ask": "Which day is he leaning towards?",
+      "answers": [
+        {
+          "t": "{A}",
+          "r": "right"
+        },
+        {
+          "t": "{B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both days",
+          "r": "added"
+        },
+        {
+          "t": "Neither day",
+          "r": "lost"
+        },
+        {
+          "t": "Whichever you like",
+          "r": "literal"
+        },
+        {
+          "t": "The weekend",
+          "r": "lost"
+        }
+      ],
+      "why": "The film blocks {B}, so \"eher\" {A}."
+    },
+    {
+      "id": "time-st-6",
+      "i": 5,
+      "w": "der Samstag",
+      "v": "joker@3",
+      "say": "Am Samstag schlafe ich aus. Bis sechs. Ich habe zwei kleine Kinder.",
+      "en": "On Saturday I have a lie-in. Until six. I have two small children.",
+      "ask": "Why is six o'clock a lie-in for him?",
+      "answers": [
+        {
+          "t": "His children wake him earlier",
+          "r": "right"
+        },
+        {
+          "t": "He loves early mornings",
+          "r": "literal"
+        },
+        {
+          "t": "He works on Saturdays",
+          "r": "lost"
+        },
+        {
+          "t": "His alarm is broken",
+          "r": "lost"
+        },
+        {
+          "t": "He goes jogging",
+          "r": "lost"
+        },
+        {
+          "t": "He's ill",
+          "r": "lost"
+        }
+      ],
+      "why": "With small children, six counts as sleeping in."
+    },
+    {
+      "id": "time-st-7",
+      "i": 6,
+      "w": "der Sonntag",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Sonntags trage ich nur den {A} aus Seide, Darling. Auch zum Müllrausbringen. Die Nachbarn sollen etwas zu reden haben.",
+        "f": "Sonntags trage ich nur die {A} aus Seide, Darling. Auch zum Müllrausbringen. Die Nachbarn sollen etwas zu reden haben.",
+        "n": "Sonntags trage ich nur das {A} aus Seide, Darling. Auch zum Müllrausbringen. Die Nachbarn sollen etwas zu reden haben."
+      },
+      "en": "On Sundays I only wear the silk {A}, darling. Even to take out the rubbish. The neighbours should have something to talk about.",
+      "ask": "Why does she wear the silk {A} even for the bins?",
+      "answers": [
+        {
+          "t": "So the neighbours talk about her",
+          "r": "right"
+        },
+        {
+          "t": "It's her only clean thing",
+          "r": "lost"
+        },
+        {
+          "t": "It's warm",
+          "r": "lost"
+        },
+        {
+          "t": "It's a rule",
+          "r": "literal"
+        },
+        {
+          "t": "She's going out later",
+          "r": "lost"
+        },
+        {
+          "t": "It was a gift",
+          "r": "lost"
+        }
+      ],
+      "why": "Every trip to the bins is a stage for her."
+    },
+    {
+      "id": "time-st-8",
+      "i": 7,
+      "w": "der Januar",
+      "v": "deadpan@3",
+      "say": "Im Januar machen alle Diät und gehen ins Fitnessstudio. Ich esse in Ruhe die restlichen Weihnachtskekse. Es sind so viele übrig.",
+      "en": "In January everyone diets and goes to the gym. I calmly eat the leftover Christmas biscuits. There are so many left.",
+      "ask": "Why are there so many biscuits left for her?",
+      "answers": [
+        {
+          "t": "Everyone else is dieting",
+          "r": "right"
+        },
+        {
+          "t": "She baked too many",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody likes them",
+          "r": "lost"
+        },
+        {
+          "t": "She's saving them",
+          "r": "literal"
+        },
+        {
+          "t": "They're stale",
+          "r": "lost"
+        },
+        {
+          "t": "She bought more",
+          "r": "lost"
+        }
+      ],
+      "why": "Everyone's diet is her biscuit supply."
+    },
+    {
+      "id": "time-st-9",
+      "i": 8,
+      "w": "der Februar",
+      "v": "fewwords@3",
+      "say": "Februar. Dein Auto war eingefroren. Hab's freigekratzt.",
+      "en": "February. Your car was frozen. Scraped it clear.",
+      "ask": "What did he do for you?",
+      "answers": [
+        {
+          "t": "Scraped the ice off your car",
+          "r": "right"
+        },
+        {
+          "t": "Drove your car",
+          "r": "lost"
+        },
+        {
+          "t": "Bought you a scraper",
+          "r": "lost"
+        },
+        {
+          "t": "Told you about the ice",
+          "r": "literal"
+        },
+        {
+          "t": "Called a mechanic",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "Three short lines, one quiet favour."
+    },
+    {
+      "id": "time-st-10",
+      "i": 9,
+      "w": "der März",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Flohmarkt",
+              "g": "m",
+              "en": "a flea market"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "die Hochzeit",
+              "g": "f",
+              "en": "a wedding"
+            },
+            {
+              "w": "das Konzert",
+              "g": "n",
+              "en": "a concert"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Fußballspiel",
+              "g": "n",
+              "en": "a football match"
+            },
+            {
+              "w": "das Theaterstück",
+              "g": "n",
+              "en": "a play"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Im März kann ich leider nicht zu deinem {A}. Ich fahre wie jedes Jahr zum Treffen ehemaliger Zirkusdirektoren. Wenn du den {A} in den April verschiebst, komme ich gern.",
+        "f": "Im März kann ich leider nicht zu deiner {A}. Ich fahre wie jedes Jahr zum Treffen ehemaliger Zirkusdirektoren. Wenn du die {A} in den April verschiebst, komme ich gern.",
+        "n": "Im März kann ich leider nicht zu deinem {A}. Ich fahre wie jedes Jahr zum Treffen ehemaliger Zirkusdirektoren. Wenn du das {A} in den April verschiebst, komme ich gern."
+      },
+      "en": "In March I sadly can't come to your {A}. Like every year, I'm going to the meeting of former circus directors. If you move the {A} to April, I'll gladly come.",
+      "ask": "When could he come to the {A}?",
+      "answers": [
+        {
+          "t": "If it moves to April",
+          "r": "right"
+        },
+        {
+          "t": "In March",
+          "r": "literal"
+        },
+        {
+          "t": "Never",
+          "r": "lost"
+        },
+        {
+          "t": "Next year",
+          "r": "lost"
+        },
+        {
+          "t": "After the circus",
+          "r": "part"
+        },
+        {
+          "t": "Any time",
+          "r": "lost"
+        }
+      ],
+      "why": "A polite no for March, a gentle yes for April."
+    },
+    {
+      "id": "time-st-11",
+      "i": 10,
+      "w": "der April",
+      "v": "bigtalk@3",
+      "say": "Dieses Jahr werde ich berühmt. Das habe ich am ersten April beschlossen.",
+      "en": "This year I'm going to be famous. I decided that on the first of April.",
+      "ask": "How seriously should you take his plan?",
+      "answers": [
+        {
+          "t": "Not at all: it's an April fool",
+          "r": "right"
+        },
+        {
+          "t": "Very seriously",
+          "r": "literal"
+        },
+        {
+          "t": "It's half true",
+          "r": "part"
+        },
+        {
+          "t": "It'll take a few years",
+          "r": "lost"
+        },
+        {
+          "t": "He's already famous",
+          "r": "lost"
+        },
+        {
+          "t": "Only in April",
+          "r": "lost"
+        }
+      ],
+      "why": "A plan made on April Fools' Day says it all."
+    },
+    {
+      "id": "time-st-12",
+      "i": 11,
+      "w": "der Mai",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      },
+      "say": {
+        "m": "Alle heiraten im Mai. Ich nicht. Ich heirate im {A}. Im Mai blühen zu viele Blumen, das lenkt von der Braut ab."
+      },
+      "en": "Everyone gets married in May. Not me. I'm getting married in {A}. In May too many flowers are in bloom, it distracts from the bride.",
+      "ask": "When is he getting married?",
+      "answers": [
+        {
+          "t": "In {A}",
+          "r": "right"
+        },
+        {
+          "t": "In May",
+          "r": "refused"
+        },
+        {
+          "t": "In spring",
+          "r": "lost"
+        },
+        {
+          "t": "Not at all",
+          "r": "lost"
+        },
+        {
+          "t": "When the flowers bloom",
+          "r": "literal"
+        },
+        {
+          "t": "Next May",
+          "r": "lost"
+        }
+      ],
+      "why": "Flowers would distract, so not May: {A}."
+    },
+    {
+      "id": "time-st-13",
+      "i": 12,
+      "w": "der Juni",
+      "v": "whirlwind@4",
+      "say": "Im Juni wollte ich nur kurz in den Garten. Ich habe einen Igel getroffen, ein Zelt gebaut und bin erst im Juli wieder ins Haus gekommen.",
+      "en": "In June I only wanted to pop into the garden. I met a hedgehog, built a tent and only came back into the house in July.",
+      "ask": "How long did he stay in the garden?",
+      "answers": [
+        {
+          "t": "Weeks, until July",
+          "r": "right"
+        },
+        {
+          "t": "Just a few minutes",
+          "r": "literal"
+        },
+        {
+          "t": "One night",
+          "r": "lost"
+        },
+        {
+          "t": "All summer",
+          "r": "part"
+        },
+        {
+          "t": "One afternoon",
+          "r": "lost"
+        },
+        {
+          "t": "A whole year",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Nur kurz\" turned into June to July."
+    },
+    {
+      "id": "time-st-14",
+      "i": 13,
+      "w": "der Juli",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "B": {
+          "from": "time",
+          "words": [
+            17,
+            18,
+            7,
+            8
+          ]
+        }
+      },
+      "say": {
+        "m": "Im {A} arbeite ich nicht, da ist es zu heiß. Im {B} auch nicht, da ist es zu kalt. Und dazwischen muss ich mich erholen."
+      },
+      "en": "In {A} I don't work, it's too hot. In {B} I don't either, it's too cold. And in between I need to recover.",
+      "ask": "When does he work?",
+      "answers": [
+        {
+          "t": "Never, really",
+          "r": "right"
+        },
+        {
+          "t": "In between",
+          "r": "literal"
+        },
+        {
+          "t": "In {A}",
+          "r": "lost"
+        },
+        {
+          "t": "In {B}",
+          "r": "lost"
+        },
+        {
+          "t": "All year",
+          "r": "lost"
+        },
+        {
+          "t": "Only at weekends",
+          "r": "lost"
+        }
+      ],
+      "why": "Too hot, too cold, and \"dazwischen\" for resting: no time left for work."
+    },
+    {
+      "id": "time-st-15",
+      "i": 14,
+      "w": "der August",
+      "v": "literal@4",
+      "say": "Du hast gesagt, im August wird es heiß. Es waren 23 Grad. Das ist warm, nicht heiß. Ich habe dir eine Tabelle mit den Temperaturen geschickt.",
+      "en": "You said it would be hot in August. It was 23 degrees. That's warm, not hot. I've sent you a table of the temperatures.",
+      "ask": "What has he sent you?",
+      "answers": [
+        {
+          "t": "A table of temperatures",
+          "r": "right"
+        },
+        {
+          "t": "A postcard from August",
+          "r": "lost"
+        },
+        {
+          "t": "An apology",
+          "r": "lost"
+        },
+        {
+          "t": "A fan",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "A weather forecast",
+          "r": "part"
+        }
+      ],
+      "why": "\"Heiß\" wasn't exact enough, so he sent data."
+    },
+    {
+      "id": "time-st-16",
+      "i": 15,
+      "w": "der September",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Sprachkurs",
+              "g": "m",
+              "en": "a language course"
+            },
+            {
+              "w": "der Kochkurs",
+              "g": "m",
+              "en": "a cooking class"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Malkurs",
+              "g": "m",
+              "en": "a painting class"
+            },
+            {
+              "w": "die Diät",
+              "g": "f",
+              "en": "a diet"
+            },
+            {
+              "w": "die Gitarre",
+              "g": "f",
+              "en": "the guitar"
+            },
+            {
+              "w": "die Meditation",
+              "g": "f",
+              "en": "meditation"
+            },
+            {
+              "w": "die Gymnastik",
+              "g": "f",
+              "en": "keep-fit"
+            },
+            {
+              "w": "das Joggen",
+              "g": "n",
+              "en": "jogging"
+            },
+            {
+              "w": "das Yoga",
+              "g": "n",
+              "en": "yoga"
+            },
+            {
+              "w": "das Schwimmen",
+              "g": "n",
+              "en": "swimming"
+            },
+            {
+              "w": "das Klavier",
+              "g": "n",
+              "en": "the piano"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Im September fangen alle wieder mit dem {A} an. Im Oktober hören alle wieder damit auf. Tradition.",
+        "f": "Im September fangen alle wieder mit der {A} an. Im Oktober hören alle wieder damit auf. Tradition.",
+        "n": "Im September fangen alle wieder mit dem {A} an. Im Oktober hören alle wieder damit auf. Tradition."
+      },
+      "en": "In September everyone starts {A+} again. In October everyone stops again. Tradition.",
+      "ask": "How long do people stick with {A+}?",
+      "answers": [
+        {
+          "t": "About a month",
+          "r": "right"
+        },
+        {
+          "t": "All year",
+          "r": "literal"
+        },
+        {
+          "t": "A week",
+          "r": "lost"
+        },
+        {
+          "t": "Until Christmas",
+          "r": "lost"
+        },
+        {
+          "t": "For ever",
+          "r": "lost"
+        },
+        {
+          "t": "Two months",
+          "r": "lost"
+        }
+      ],
+      "why": "September to October, every year: the cynic's calendar."
+    },
+    {
+      "id": "time-st-17",
+      "i": 16,
+      "w": "der Oktober",
+      "v": "undecided@3",
+      "say": "Im Oktober wollte ich meine Sommersachen wegräumen. Ich überlege noch, ob es wirklich schon Herbst ist. Es ist Dezember.",
+      "en": "In October I wanted to put my summer clothes away. I'm still wondering whether it's really autumn already. It's December.",
+      "ask": "How long has he been deciding?",
+      "answers": [
+        {
+          "t": "About two months",
+          "r": "right"
+        },
+        {
+          "t": "A few days",
+          "r": "literal"
+        },
+        {
+          "t": "Since summer",
+          "r": "lost"
+        },
+        {
+          "t": "A whole year",
+          "r": "lost"
+        },
+        {
+          "t": "He's already done it",
+          "r": "lost"
+        },
+        {
+          "t": "One week",
+          "r": "lost"
+        }
+      ],
+      "why": "From October to December, still unsure if it's autumn."
+    },
+    {
+      "id": "time-st-18",
+      "i": 17,
+      "w": "der November",
+      "v": "deadpan@3",
+      "say": "Der November ist perfekt. Es ist dunkel, es regnet, und niemand will sich treffen.",
+      "en": "November is perfect. It's dark, it rains and nobody wants to meet up.",
+      "ask": "Why does she love November?",
+      "answers": [
+        {
+          "t": "Nobody wants to meet up",
+          "r": "right"
+        },
+        {
+          "t": "She loves rain",
+          "r": "part"
+        },
+        {
+          "t": "Her birthday is then",
+          "r": "lost"
+        },
+        {
+          "t": "It's cosy outside",
+          "r": "lost"
+        },
+        {
+          "t": "There are lots of parties",
+          "r": "literal"
+        },
+        {
+          "t": "She goes on holiday",
+          "r": "lost"
+        }
+      ],
+      "why": "Dark and wet means no invitations, which is perfect for her."
+    },
+    {
+      "id": "time-st-19",
+      "i": 18,
+      "w": "der Dezember",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Im Dezember esse ich so viel vom {A}, dass ich im Januar nur noch seitlich durch Türen passe.",
+        "f": "Im Dezember esse ich so viel von der {A}, dass ich im Januar nur noch seitlich durch Türen passe.",
+        "n": "Im Dezember esse ich so viel vom {A}, dass ich im Januar nur noch seitlich durch Türen passe."
+      },
+      "en": "In December I eat so much of the {A} that in January I only fit through doors sideways.",
+      "ask": "What happens to him in January?",
+      "answers": [
+        {
+          "t": "He barely fits through doors",
+          "r": "right"
+        },
+        {
+          "t": "He starts a diet",
+          "r": "lost"
+        },
+        {
+          "t": "He eats more {A}",
+          "r": "lost"
+        },
+        {
+          "t": "He moves house",
+          "r": "lost"
+        },
+        {
+          "t": "He buys wider doors",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing changes",
+          "r": "lost"
+        }
+      ],
+      "why": "A December of {A} has consequences."
+    },
+    {
+      "id": "time-st-20",
+      "i": 19,
+      "w": "der Frühling",
+      "v": "star@3",
+      "say": "Im Frühling blühen alle Blumen, Darling. Für mich. Ich gehe extra langsam durch den Park, damit sie mich sehen können.",
+      "en": "In spring all the flowers bloom, darling. For me. I walk through the park extra slowly so they can see me.",
+      "ask": "Who does she think the flowers bloom for?",
+      "answers": [
+        {
+          "t": "Her",
+          "r": "right"
+        },
+        {
+          "t": "The bees",
+          "r": "lost"
+        },
+        {
+          "t": "Everyone",
+          "r": "literal"
+        },
+        {
+          "t": "The gardener",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody",
+          "r": "lost"
+        },
+        {
+          "t": "The park visitors",
+          "r": "lost"
+        }
+      ],
+      "why": "Spring is one more audience for her."
+    },
+    {
+      "id": "time-st-21",
+      "i": 20,
+      "w": "der Sommer",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            17,
+            18,
+            7,
+            8
+          ]
+        }
+      },
+      "say": {
+        "m": "Alle lieben den Sommer. Ich warte auf den {A}. Da tragen die Leute Mützen und reden weniger."
+      },
+      "en": "Everyone loves summer. I'm waiting for {A}. Then people wear woolly hats and talk less.",
+      "ask": "Which month is she looking forward to?",
+      "answers": [
+        {
+          "t": "{A}",
+          "r": "right"
+        },
+        {
+          "t": "July",
+          "r": "literal"
+        },
+        {
+          "t": "August",
+          "r": "lost"
+        },
+        {
+          "t": "May",
+          "r": "lost"
+        },
+        {
+          "t": "None",
+          "r": "lost"
+        },
+        {
+          "t": "June",
+          "r": "lost"
+        }
+      ],
+      "why": "Cold months mean hats and less talk: {A}."
+    },
+    {
+      "id": "time-st-22",
+      "i": 21,
+      "w": "der Herbst",
+      "v": "wit@3",
+      "say": "Im Herbst fallen die Blätter. Ich lasse sie liegen. Im Frühling hat der Wind sie sowieso weggeräumt.",
+      "en": "In autumn the leaves fall. I leave them. By spring the wind will have cleared them away anyway.",
+      "ask": "Who will clear the leaves?",
+      "answers": [
+        {
+          "t": "The wind, eventually",
+          "r": "right"
+        },
+        {
+          "t": "He will, in autumn",
+          "r": "literal"
+        },
+        {
+          "t": "His neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "The council",
+          "r": "lost"
+        },
+        {
+          "t": "His children",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody ever",
+          "r": "part"
+        }
+      ],
+      "why": "Lazy and patient: he lets the wind do it."
+    },
+    {
+      "id": "time-st-23",
+      "i": 22,
+      "w": "der Winter",
+      "v": "literal@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Handschuh",
+              "g": "m",
+              "en": "a glove"
+            },
+            {
+              "w": "der Anorak",
+              "g": "m",
+              "en": "an anorak"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Daunenjacke",
+              "g": "f",
+              "en": "a down jacket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "\"Im Winter musst du dich warm anziehen\", sagt Mama. Also trage ich den {A} jetzt auch im Bett. Es ist ja Winter.",
+        "f": "\"Im Winter musst du dich warm anziehen\", sagt Mama. Also trage ich die {A} jetzt auch im Bett. Es ist ja Winter."
+      },
+      "en": "\"In winter you have to dress warmly\", says Mum. So now I wear the {A} in bed too. It is winter, after all.",
+      "ask": "Where does he wear the {A} now?",
+      "answers": [
+        {
+          "t": "Even in bed",
+          "r": "right"
+        },
+        {
+          "t": "Only outside",
+          "r": "literal"
+        },
+        {
+          "t": "Only at school",
+          "r": "lost"
+        },
+        {
+          "t": "Nowhere",
+          "r": "lost"
+        },
+        {
+          "t": "In the bath",
+          "r": "lost"
+        },
+        {
+          "t": "Only in summer",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Im Winter\" taken to mean every minute of winter."
+    },
+    {
+      "id": "time-st-24",
+      "i": 23,
+      "w": "die Woche",
+      "v": "cynic@4",
+      "say": "Er sagt, er hat diese Woche keine Zeit. Ich habe ihn gestern im Café gesehen. Und vorgestern. Und am Montag.",
+      "en": "He says he has no time this week. I saw him in the café yesterday. And the day before. And on Monday.",
+      "ask": "Why doesn't he meet up with you?",
+      "answers": [
+        {
+          "t": "He doesn't want to",
+          "r": "right"
+        },
+        {
+          "t": "He's very busy",
+          "r": "literal"
+        },
+        {
+          "t": "He's ill",
+          "r": "lost"
+        },
+        {
+          "t": "He works in the café",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot",
+          "r": "lost"
+        },
+        {
+          "t": "He's on holiday",
+          "r": "lost"
+        }
+      ],
+      "why": "Three café visits in one \"busy\" week."
+    },
+    {
+      "id": "time-st-25",
+      "i": 24,
+      "w": "das Wochenende",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Flohmarkt",
+              "g": "m",
+              "en": "a flea market"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "die Hochzeit",
+              "g": "f",
+              "en": "a wedding"
+            },
+            {
+              "w": "das Konzert",
+              "g": "n",
+              "en": "a concert"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Fußballspiel",
+              "g": "n",
+              "en": "a football match"
+            },
+            {
+              "w": "das Theaterstück",
+              "g": "n",
+              "en": "a play"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Flohmarkt",
+              "g": "m",
+              "en": "a flea market"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "die Hochzeit",
+              "g": "f",
+              "en": "a wedding"
+            },
+            {
+              "w": "das Konzert",
+              "g": "n",
+              "en": "a concert"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Fußballspiel",
+              "g": "n",
+              "en": "a football match"
+            },
+            {
+              "w": "das Theaterstück",
+              "g": "n",
+              "en": "a play"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Was mache ich am Wochenende? Den {A} oder den {B}? Ich entscheide mich bis Freitag. Oder Sonntag. Meistens ist das Wochenende dann schon vorbei.",
+        "f": "Was mache ich am Wochenende? Die {A} oder die {B}? Ich entscheide mich bis Freitag. Oder Sonntag. Meistens ist das Wochenende dann schon vorbei.",
+        "n": "Was mache ich am Wochenende? Das {A} oder das {B}? Ich entscheide mich bis Freitag. Oder Sonntag. Meistens ist das Wochenende dann schon vorbei."
+      },
+      "en": "What shall I do at the weekend? The {A} or the {B}? I'll decide by Friday. Or Sunday. Usually the weekend is already over by then.",
+      "ask": "What usually happens to his weekend?",
+      "answers": [
+        {
+          "t": "It's over before he decides",
+          "r": "right"
+        },
+        {
+          "t": "He goes to the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "He goes to the {B}",
+          "r": "lost"
+        },
+        {
+          "t": "He does both",
+          "r": "added"
+        },
+        {
+          "t": "He decides on Friday",
+          "r": "literal"
+        },
+        {
+          "t": "He works",
+          "r": "lost"
+        }
+      ],
+      "why": "By the time he chooses, the weekend has gone."
+    },
+    {
+      "id": "time-st-26",
+      "i": 25,
+      "w": "das Jahr",
+      "v": "joker@3",
+      "say": "Dieses Jahr wird mein Jahr. Das habe ich letztes Jahr auch gesagt. Und vorletztes.",
+      "en": "This year is going to be my year. I said that last year too. And the year before.",
+      "ask": "How did the last few years go?",
+      "answers": [
+        {
+          "t": "Not as he hoped",
+          "r": "right"
+        },
+        {
+          "t": "Brilliantly",
+          "r": "literal"
+        },
+        {
+          "t": "He can't remember",
+          "r": "lost"
+        },
+        {
+          "t": "Each one better",
+          "r": "lost"
+        },
+        {
+          "t": "He was abroad",
+          "r": "lost"
+        },
+        {
+          "t": "Exactly as planned",
+          "r": "lost"
+        }
+      ],
+      "why": "Saying it every year means it never came true."
+    },
+    {
+      "id": "time-st-27",
+      "i": 26,
+      "w": "übermorgen",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Übermorgen habe ich ein Fotoshooting, Darling. Deshalb esse ich heute nur einen {A}. Und morgen nur einen {B}. Und dazwischen ein bisschen Torte.",
+        "f": "Übermorgen habe ich ein Fotoshooting, Darling. Deshalb esse ich heute nur eine {A}. Und morgen nur eine {B}. Und dazwischen ein bisschen Torte.",
+        "n": "Übermorgen habe ich ein Fotoshooting, Darling. Deshalb esse ich heute nur ein {A}. Und morgen nur ein {B}. Und dazwischen ein bisschen Torte."
+      },
+      "en": "The day after tomorrow I have a photo shoot, darling. That's why I'm only eating {A+} today. And only {B+} tomorrow. And a little gateau in between.",
+      "ask": "How strict is her diet?",
+      "answers": [
+        {
+          "t": "Not strict at all",
+          "r": "right"
+        },
+        {
+          "t": "Very strict",
+          "r": "literal"
+        },
+        {
+          "t": "She eats nothing",
+          "r": "lost"
+        },
+        {
+          "t": "Only the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Only fruit",
+          "r": "lost"
+        },
+        {
+          "t": "She skips the {B}",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Nur\", \"nur\", and gateau in between: no diet at all."
+    },
+    {
+      "id": "time-st-28",
+      "i": 27,
+      "w": "vorgestern",
+      "v": "deadpan@3",
+      "say": "Vorgestern hat mich jemand auf der Straße gegrüßt. Ich habe zurückgewinkt. Ich denke immer noch darüber nach.",
+      "en": "The day before yesterday someone said hello to me in the street. I waved back. I'm still thinking about it.",
+      "ask": "Why is she still thinking about it?",
+      "answers": [
+        {
+          "t": "It meant more to her than she shows",
+          "r": "right"
+        },
+        {
+          "t": "She was annoyed",
+          "r": "literal"
+        },
+        {
+          "t": "She didn't know them",
+          "r": "part"
+        },
+        {
+          "t": "She hurt her arm",
+          "r": "lost"
+        },
+        {
+          "t": "She waved at the wrong person",
+          "r": "lost"
+        },
+        {
+          "t": "She forgot to wave",
+          "r": "lost"
+        }
+      ],
+      "why": "Two days later and still on her mind: a small hello mattered."
+    },
+    {
+      "id": "time-st-29",
+      "i": 28,
+      "w": "montags",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Montags bringe ich dir einen {A}. Seit drei Jahren. Kein Grund.",
+        "f": "Montags bringe ich dir eine {A}. Seit drei Jahren. Kein Grund.",
+        "n": "Montags bringe ich dir ein {A}. Seit drei Jahren. Kein Grund."
+      },
+      "en": "On Mondays I bring you {A+}. For three years now. No reason.",
+      "ask": "Why does he bring you the {A}?",
+      "answers": [
+        {
+          "t": "He cares about you",
+          "r": "right"
+        },
+        {
+          "t": "No reason at all",
+          "r": "literal"
+        },
+        {
+          "t": "You pay him",
+          "r": "lost"
+        },
+        {
+          "t": "He works at a bakery",
+          "r": "lost"
+        },
+        {
+          "t": "It's your birthday",
+          "r": "lost"
+        },
+        {
+          "t": "He has too many",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Kein Grund\" after three years of Mondays: he cares."
+    },
+    {
+      "id": "time-st-30",
+      "i": 29,
+      "w": "neulich",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Hammer",
+              "g": "m",
+              "en": "a hammer"
+            },
+            {
+              "w": "der Schraubenzieher",
+              "g": "m",
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Rasenmäher",
+              "g": "m",
+              "en": "a lawnmower"
+            },
+            {
+              "w": "der Bollerwagen",
+              "g": "m",
+              "en": "a handcart"
+            },
+            {
+              "w": "die Bohrmaschine",
+              "g": "f",
+              "en": "a drill"
+            },
+            {
+              "w": "die Leiter",
+              "g": "f",
+              "en": "a ladder"
+            },
+            {
+              "w": "die Säge",
+              "g": "f",
+              "en": "a saw"
+            },
+            {
+              "w": "die Sackkarre",
+              "g": "f",
+              "en": "a sack truck"
+            },
+            {
+              "w": "das Maßband",
+              "g": "n",
+              "en": "a tape measure"
+            },
+            {
+              "w": "das Seil",
+              "g": "n",
+              "en": "a rope"
+            },
+            {
+              "w": "das Zelt",
+              "g": "n",
+              "en": "a tent"
+            },
+            {
+              "w": "das Werkzeug",
+              "g": "n",
+              "en": "a tool"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Neulich habe ich mir Ihren {A} ausgeliehen. Ich bringe ihn morgen zurück. Fast wie neu. Ich war früher Restaurator in einem Museum, das kriege ich wieder hin.",
+        "f": "Neulich habe ich mir Ihre {A} ausgeliehen. Ich bringe sie morgen zurück. Fast wie neu. Ich war früher Restaurator in einem Museum, das kriege ich wieder hin.",
+        "n": "Neulich habe ich mir Ihr {A} ausgeliehen. Ich bringe es morgen zurück. Fast wie neu. Ich war früher Restaurator in einem Museum, das kriege ich wieder hin."
+      },
+      "en": "The other day I borrowed your {A}. I'll bring it back tomorrow. Almost as good as new. I used to be a museum restorer, I can fix that.",
+      "ask": "What state is the {A} in?",
+      "answers": [
+        {
+          "t": "Damaged",
+          "r": "right"
+        },
+        {
+          "t": "As good as new",
+          "r": "literal"
+        },
+        {
+          "t": "Brand new",
+          "r": "lost"
+        },
+        {
+          "t": "Lost",
+          "r": "lost"
+        },
+        {
+          "t": "In a museum",
+          "r": "lost"
+        },
+        {
+          "t": "Painted",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Fast wie neu\" and \"das kriege ich wieder hin\": something broke."
+    },
+    {
+      "id": "time-st-31",
+      "i": 30,
+      "w": "der Morgen",
+      "v": "bigtalk@3",
+      "say": "Jeden Morgen stehe ich um fünf Uhr auf und arbeite an meinen großen Plänen. Also, ich werde es tun. Ab morgen.",
+      "en": "Every morning I get up at five and work on my big plans. Well, I will. From tomorrow.",
+      "ask": "How often has he got up at five so far?",
+      "answers": [
+        {
+          "t": "Never yet",
+          "r": "right"
+        },
+        {
+          "t": "Every morning",
+          "r": "literal"
+        },
+        {
+          "t": "Once",
+          "r": "lost"
+        },
+        {
+          "t": "On weekdays",
+          "r": "lost"
+        },
+        {
+          "t": "Most mornings",
+          "r": "lost"
+        },
+        {
+          "t": "Since last year",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Ab morgen\" turns every morning into no morning."
+    },
+    {
+      "id": "time-st-32",
+      "i": 31,
+      "w": "der Vormittag",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kaffee",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "der Tee",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "der Saft",
+              "g": "m",
+              "en": "a juice"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a cocoa"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "der Milchshake",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Cola",
+              "g": "f",
+              "en": "a cola"
+            },
+            {
+              "w": "die Apfelschorle",
+              "g": "f",
+              "en": "an apple spritzer"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "die Rhabarberschorle",
+              "g": "f",
+              "en": "a rhubarb spritzer"
+            },
+            {
+              "w": "das Wasser",
+              "g": "n",
+              "en": "a water"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Glas Milch",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kaffee",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "der Tee",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "der Saft",
+              "g": "m",
+              "en": "a juice"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a cocoa"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "der Milchshake",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Cola",
+              "g": "f",
+              "en": "a cola"
+            },
+            {
+              "w": "die Apfelschorle",
+              "g": "f",
+              "en": "an apple spritzer"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "die Rhabarberschorle",
+              "g": "f",
+              "en": "a rhubarb spritzer"
+            },
+            {
+              "w": "das Wasser",
+              "g": "n",
+              "en": "a water"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Glas Milch",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Am Vormittag trinke ich nur einen {A}. Nicht einen {B}. Den {B} gibt es erst ab zwölf. So hat das Leben Ordnung.",
+        "f": "Am Vormittag trinke ich nur eine {A}. Nicht eine {B}. Die {B} gibt es erst ab zwölf. So hat das Leben Ordnung.",
+        "n": "Am Vormittag trinke ich nur ein {A}. Nicht ein {B}. Das {B} gibt es erst ab zwölf. So hat das Leben Ordnung."
+      },
+      "en": "In the morning I only drink {A+}. Not {B+}. The {B} only comes from twelve o'clock. That's how life stays in order.",
+      "ask": "When can he have the {B}?",
+      "answers": [
+        {
+          "t": "From twelve o'clock",
+          "r": "right"
+        },
+        {
+          "t": "Any time",
+          "r": "literal"
+        },
+        {
+          "t": "In the morning",
+          "r": "refused"
+        },
+        {
+          "t": "Never",
+          "r": "lost"
+        },
+        {
+          "t": "At bedtime",
+          "r": "lost"
+        },
+        {
+          "t": "Only at weekends",
+          "r": "lost"
+        }
+      ],
+      "why": "His rules: {A} in the morning, {B} after twelve."
+    },
+    {
+      "id": "time-st-33",
+      "i": 32,
+      "w": "der Nachmittag",
+      "v": "whirlwind@4",
+      "say": "Am Nachmittag wollte ich mich nur kurz hinlegen. Ich bin in einem Zug nach Wien aufgewacht. Ich weiß bis heute nicht, wie.",
+      "en": "In the afternoon I only wanted to lie down for a bit. I woke up on a train to Vienna. To this day I don't know how.",
+      "ask": "Where did he wake up?",
+      "answers": [
+        {
+          "t": "On a train to Vienna",
+          "r": "right"
+        },
+        {
+          "t": "In his bed",
+          "r": "literal"
+        },
+        {
+          "t": "On the sofa",
+          "r": "lost"
+        },
+        {
+          "t": "In Vienna",
+          "r": "part"
+        },
+        {
+          "t": "At work",
+          "r": "lost"
+        },
+        {
+          "t": "In hospital",
+          "r": "lost"
+        }
+      ],
+      "why": "A short nap, a long journey."
+    },
+    {
+      "id": "time-st-34",
+      "i": 33,
+      "w": "der Abend",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Am Abend koche ich immer einen {A}. Na ja, der Lieferdienst kocht ihn. Ich mache die Tür auf.",
+        "f": "Am Abend koche ich immer eine {A}. Na ja, der Lieferdienst kocht sie. Ich mache die Tür auf.",
+        "n": "Am Abend koche ich immer ein {A}. Na ja, der Lieferdienst kocht es. Ich mache die Tür auf."
+      },
+      "en": "In the evening I always cook {A+}. Well, the delivery service cooks it. I open the door.",
+      "ask": "Who really cooks the {A}?",
+      "answers": [
+        {
+          "t": "The delivery service",
+          "r": "right"
+        },
+        {
+          "t": "He does",
+          "r": "literal"
+        },
+        {
+          "t": "His partner",
+          "r": "lost"
+        },
+        {
+          "t": "His mother",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody",
+          "r": "lost"
+        },
+        {
+          "t": "A neighbour",
+          "r": "lost"
+        }
+      ],
+      "why": "His part in the cooking is opening the door."
+    },
+    {
+      "id": "time-st-35",
+      "i": 34,
+      "w": "halb",
+      "v": "literal@4",
+      "say": "Du hast gesagt, wir treffen uns um halb acht. Ich war um 7:30 Uhr da. Du um 8:30 Uhr. Du hast \"halb\" anders gerechnet.",
+      "en": "You said we'd meet at half seven. I was there at 7:30. You arrived at 8:30. You calculated \"halb\" differently.",
+      "ask": "What went wrong?",
+      "answers": [
+        {
+          "t": "You took \"halb acht\" as 8:30",
+          "r": "right"
+        },
+        {
+          "t": "He was an hour early",
+          "r": "literal"
+        },
+        {
+          "t": "You forgot the date",
+          "r": "lost"
+        },
+        {
+          "t": "His watch was wrong",
+          "r": "lost"
+        },
+        {
+          "t": "You met at a different place",
+          "r": "lost"
+        },
+        {
+          "t": "You were half an hour late",
+          "r": "part"
+        }
+      ],
+      "why": "German \"halb acht\" is 7:30; read as English \"half eight\", it's 8:30."
+    },
+    {
+      "id": "time-st-36",
+      "i": 35,
+      "w": "das Viertel",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "from": "time",
+          "words": [
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      },
+      "say": {
+        "m": "Sie sagt, sie ist um Viertel nach drei da. Bei ihr heißt das: irgendwann am {A}."
+      },
+      "en": "She says she'll be there at quarter past three. With her, that means: sometime in the {A}.",
+      "ask": "When will she probably arrive?",
+      "answers": [
+        {
+          "t": "Sometime in the {A}",
+          "r": "right"
+        },
+        {
+          "t": "At 3:15 sharp",
+          "r": "literal"
+        },
+        {
+          "t": "At 3:30",
+          "r": "lost"
+        },
+        {
+          "t": "Early, at 3:00",
+          "r": "lost"
+        },
+        {
+          "t": "Tomorrow",
+          "r": "lost"
+        },
+        {
+          "t": "She won't come",
+          "r": "lost"
+        }
+      ],
+      "why": "Her \"Viertel nach drei\" is a rough guess at best."
+    }
+  ],
+  "fits": [
+    {
+      "id": "time-wf-1",
+      "i": 26,
+      "w": "übermorgen",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Soll ich dich morgen anrufen oder ___? Morgen ist vielleicht zu früh, ___ vielleicht zu spät.",
+      "en": "Should I call you tomorrow or the day after tomorrow? Tomorrow may be too early, the day after tomorrow may be too late.",
+      "options": [
+        [
+          "übermorgen",
+          "übermorgen"
+        ],
+        [
+          "heute",
+          "heute"
+        ],
+        [
+          "übermorgen",
+          "morgen"
+        ],
+        [
+          "vorgestern",
+          "vorgestern"
+        ],
+        [
+          "übermorgen",
+          "gestern"
+        ],
+        [
+          "nächstes Jahr",
+          "heute"
+        ]
+      ],
+      "why": "Two days to choose between, each with a worry."
+    },
+    {
+      "id": "time-wf-2",
+      "i": 6,
+      "w": "der Sonntag",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Am ___ haben alle Läden zu, und niemand will etwas von mir. Mein Lieblingstag.",
+      "en": "On Sunday all the shops are closed and nobody wants anything from me. My favourite day.",
+      "options": [
+        [
+          "Sonntag"
+        ],
+        [
+          "Montag"
+        ],
+        [
+          "Dienstag"
+        ],
+        [
+          "Mittwoch"
+        ],
+        [
+          "Freitag"
+        ],
+        [
+          "Samstag"
+        ]
+      ],
+      "why": "In Germany the shops close on Sunday."
+    },
+    {
+      "id": "time-wf-3",
+      "i": 0,
+      "w": "der Montag",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich hasse ___. Deshalb fängt meine Woche ab jetzt erst am ___ an.",
+      "en": "I hate Mondays. That's why from now on my week only starts on Tuesday.",
+      "options": [
+        [
+          "Montage",
+          "Dienstag"
+        ],
+        [
+          "Montage",
+          "Montag"
+        ],
+        [
+          "Freitage",
+          "Dienstag"
+        ],
+        [
+          "Montage",
+          "Sonntag"
+        ],
+        [
+          "Wochenenden",
+          "Montag"
+        ],
+        [
+          "Ferien",
+          "Dienstag"
+        ]
+      ],
+      "why": "Skipping the hated day: the week starts after Monday."
+    },
+    {
+      "id": "time-wf-4",
+      "i": 18,
+      "w": "der Dezember",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Mein Geburtstag ist im Juli, aber ich feiere ihn im ___, Darling. Da ___ sowieso alle Geschenke.",
+      "en": "My birthday is in July, but I celebrate it in December, darling. Everyone buys presents then anyway.",
+      "options": [
+        [
+          "Dezember",
+          "kaufen"
+        ],
+        [
+          "Dezember",
+          "verkaufen"
+        ],
+        [
+          "Juli",
+          "kaufen"
+        ],
+        [
+          "August",
+          "kaufen"
+        ],
+        [
+          "Dezember",
+          "essen"
+        ],
+        [
+          "Februar",
+          "verstecken"
+        ]
+      ],
+      "why": "Moving her birthday to Christmas time, for the presents."
+    },
+    {
+      "id": "time-wf-5",
+      "i": 17,
+      "w": "der November",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Im ___ ist es dunkel, nass und kalt. Endlich passt das Wetter zu meiner Laune.",
+      "en": "In November it's dark, wet and cold. At last the weather matches my mood.",
+      "options": [
+        [
+          "November"
+        ],
+        [
+          "Mai"
+        ],
+        [
+          "Juni"
+        ],
+        [
+          "Juli"
+        ],
+        [
+          "August"
+        ],
+        [
+          "April"
+        ]
+      ],
+      "why": "Dark, wet and cold: November."
+    },
+    {
+      "id": "time-wf-6",
+      "i": 24,
+      "w": "das Wochenende",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Am ___ erhole ich mich von der Woche. Unter der Woche erhole ich mich vom ___.",
+      "en": "At the weekend I recover from the week. During the week I recover from the weekend.",
+      "options": [
+        [
+          "Wochenende",
+          "Wochenende"
+        ],
+        [
+          "Montag",
+          "Wochenende"
+        ],
+        [
+          "Morgen",
+          "Sommer"
+        ],
+        [
+          "Wochenende",
+          "Dezember"
+        ],
+        [
+          "Dienstag",
+          "Jahr"
+        ],
+        [
+          "Mittag",
+          "Winter"
+        ]
+      ],
+      "why": "An endless loop of recovering."
+    },
+    {
+      "id": "time-wf-7",
+      "i": 35,
+      "w": "das Viertel",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, wir treffen uns um ___ nach drei. Ich war um 15:15 Uhr da. Du um 15:45 Uhr. Das ist ___ vor vier.",
+      "en": "You said we'd meet at quarter past three. I was there at 15:15. You came at 15:45. That's quarter to four.",
+      "options": [
+        [
+          "Viertel",
+          "Viertel"
+        ],
+        [
+          "zehn",
+          "Viertel"
+        ],
+        [
+          "Viertel",
+          "halb"
+        ],
+        [
+          "fünf",
+          "zehn"
+        ],
+        [
+          "Viertel",
+          "zehn"
+        ],
+        [
+          "zwanzig",
+          "Viertel"
+        ]
+      ],
+      "why": "15:15 is quarter past three; 15:45 is quarter to four."
+    },
+    {
+      "id": "time-wf-8",
+      "i": 7,
+      "w": "der Januar",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Im ___ machen alle gute Vorsätze. Im Februar ___ sie alle wieder.",
+      "en": "In January everyone makes good resolutions. In February they all forget them again.",
+      "options": [
+        [
+          "Januar",
+          "vergessen"
+        ],
+        [
+          "Juli",
+          "vergessen"
+        ],
+        [
+          "Januar",
+          "essen"
+        ],
+        [
+          "August",
+          "kaufen"
+        ],
+        [
+          "Januar",
+          "malen"
+        ],
+        [
+          "Mai",
+          "waschen"
+        ]
+      ],
+      "why": "January resolutions, forgotten by February."
+    },
+    {
+      "id": "time-wf-9",
+      "i": 21,
+      "w": "der Herbst",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Im ___ fallen die Blätter. Ich fege sie nicht weg. Ich warte, bis alle unten sind. Das dauert bis ___.",
+      "en": "In autumn the leaves fall. I don't sweep them up. I wait until they're all down. That takes until November.",
+      "options": [
+        [
+          "Herbst",
+          "November"
+        ],
+        [
+          "Frühling",
+          "November"
+        ],
+        [
+          "Herbst",
+          "Mai"
+        ],
+        [
+          "Sommer",
+          "Juli"
+        ],
+        [
+          "Herbst",
+          "gestern"
+        ],
+        [
+          "Winter",
+          "März"
+        ]
+      ],
+      "why": "Leaves fall in autumn, the last ones by November."
+    },
+    {
+      "id": "time-wf-10",
+      "i": 34,
+      "w": "halb",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Sie hat \"halb acht\" gesagt. Ich war um ___ da, also eine Stunde zu spät. Ich dachte, \"halb acht\" heißt \"halb nach acht\".",
+      "en": "She said \"halb acht\". I was there at half past eight, an hour late. I thought \"halb acht\" meant half past eight.",
+      "options": [
+        [
+          "halb neun"
+        ],
+        [
+          "halb acht"
+        ],
+        [
+          "sieben"
+        ],
+        [
+          "acht"
+        ],
+        [
+          "neun"
+        ],
+        [
+          "Viertel nach acht"
+        ]
+      ],
+      "why": "\"Halb acht\" is 7:30; an hour late is half past eight."
+    },
+    {
+      "id": "time-wf-11",
+      "i": 20,
+      "w": "der Sommer",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Im ___ fahre ich nie ans Meer, Darling. Die Sonne ist mir zu ___. Ich gehe nur nachts an den Strand.",
+      "en": "In summer I never go to the seaside, darling. The sun is too bright for me. I only go to the beach at night.",
+      "options": [
+        [
+          "Sommer",
+          "grell"
+        ],
+        [
+          "Winter",
+          "grell"
+        ],
+        [
+          "Sommer",
+          "dunkel"
+        ],
+        [
+          "Sommer",
+          "kalt"
+        ],
+        [
+          "Herbst",
+          "nass"
+        ],
+        [
+          "Sommer",
+          "leise"
+        ]
+      ],
+      "why": "Summer sun is too bright, so she goes at night."
+    },
+    {
+      "id": "time-wf-12",
+      "i": 22,
+      "w": "der Winter",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ich liebe den ___. Alle tragen Schals bis zur Nase, und niemand ___ mit mir.",
+      "en": "I love winter. Everyone wears scarves up to their noses, and nobody talks to me.",
+      "options": [
+        [
+          "Winter",
+          "redet"
+        ],
+        [
+          "Sommer",
+          "redet"
+        ],
+        [
+          "Frühling",
+          "redet"
+        ],
+        [
+          "Winter",
+          "schwitzt"
+        ],
+        [
+          "Winter",
+          "schwimmt"
+        ],
+        [
+          "Herbst",
+          "segelt"
+        ]
+      ],
+      "why": "Scarves up to the nose: winter, and blessed silence."
+    },
+    {
+      "id": "time-wf-13",
+      "i": 30,
+      "w": "der Morgen",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Du stehst um fünf auf. Hab dir für den ___ Kaffee gekocht. Steht in der Kanne.",
+      "en": "You get up at five. Made you coffee for the morning. It's in the pot.",
+      "options": [
+        [
+          "Morgen"
+        ],
+        [
+          "Abend"
+        ],
+        [
+          "Mittag"
+        ],
+        [
+          "Sommer"
+        ],
+        [
+          "Urlaub"
+        ],
+        [
+          "Winter"
+        ]
+      ],
+      "why": "Up at five: coffee for the morning."
+    },
+    {
+      "id": "time-wf-14",
+      "i": 32,
+      "w": "der Nachmittag",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Darf ich Sie am ___ besuchen? Morgens schlafe ich noch, und abends ___ ich mit meinen Tauben. Ich war früher Brieftaubenzüchter.",
+      "en": "May I visit you in the afternoon? In the mornings I'm still asleep, and in the evenings I talk to my pigeons. I used to breed homing pigeons.",
+      "options": [
+        [
+          "Nachmittag",
+          "spreche"
+        ],
+        [
+          "Abend",
+          "spreche"
+        ],
+        [
+          "Morgen",
+          "spreche"
+        ],
+        [
+          "Vormittag",
+          "spreche"
+        ],
+        [
+          "Wochenende",
+          "gestern"
+        ],
+        [
+          "Winter",
+          "koche"
+        ]
+      ],
+      "why": "Mornings asleep, evenings with pigeons: the afternoon is free."
+    },
+    {
+      "id": "time-wf-15",
+      "i": 25,
+      "w": "das Jahr",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Dieses ___ werde ich berühmt. Spätestens an Silvester.",
+      "en": "This year I'm going to be famous. By New Year's Eve at the latest.",
+      "options": [
+        [
+          "Jahr"
+        ],
+        [
+          "Wochenende"
+        ],
+        [
+          "Frühjahr"
+        ],
+        [
+          "Mal"
+        ],
+        [
+          "Ostern"
+        ],
+        [
+          "Pfingsten"
+        ]
+      ],
+      "why": "\"Spätestens an Silvester\" is the end of the year."
+    },
+    {
+      "id": "time-wf-16",
+      "i": 23,
+      "w": "die Woche",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Ich plane meine ___ genau: Montag Wäsche, Dienstag Bad, Mittwoch Fenster. Du hast am Montag die Fenster geputzt? Jetzt ist meine ganze ___ durcheinander.",
+      "en": "I plan my week precisely: Monday laundry, Tuesday bathroom, Wednesday windows. You cleaned the windows on Monday? Now my whole week is in a muddle.",
+      "options": [
+        [
+          "Woche",
+          "Woche"
+        ],
+        [
+          "Reise",
+          "Woche"
+        ],
+        [
+          "Mittagspause",
+          "Woche"
+        ],
+        [
+          "Woche",
+          "Suppe"
+        ],
+        [
+          "Zukunft",
+          "Brille"
+        ],
+        [
+          "Woche",
+          "Katze"
+        ]
+      ],
+      "why": "Monday to Wednesday is a week plan, and it's ruined."
+    },
+    {
+      "id": "time-wf-17",
+      "i": 4,
+      "w": "der Freitag",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Am ___ wollte ich nur kurz einkaufen. Am ___ bin ich auf einem Segelboot vor Dänemark aufgewacht. Das Wochenende war toll.",
+      "en": "On Friday I only wanted to do a bit of shopping. On Saturday I woke up on a sailing boat off Denmark. The weekend was great.",
+      "options": [
+        [
+          "Freitag",
+          "Samstag"
+        ],
+        [
+          "Freitag",
+          "Donnerstag"
+        ],
+        [
+          "Sonntag",
+          "Samstag"
+        ],
+        [
+          "Samstag",
+          "Freitag"
+        ],
+        [
+          "Dienstag",
+          "Montag"
+        ],
+        [
+          "Freitag",
+          "Mittwoch"
+        ]
+      ],
+      "why": "Friday errand, Saturday adventure: a weekend."
+    },
+    {
+      "id": "time-wf-18",
+      "i": 5,
+      "w": "der Samstag",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Am ___ gehe ich nie einkaufen. Da sind alle anderen im Supermarkt, und ich bin zu faul zum Warten.",
+      "en": "I never go shopping on Saturday. Everyone else is at the supermarket then, and I'm too lazy to queue.",
+      "options": [
+        [
+          "Samstag"
+        ],
+        [
+          "Sonntag"
+        ],
+        [
+          "Montag"
+        ],
+        [
+          "Dienstag"
+        ],
+        [
+          "Mittwoch"
+        ],
+        [
+          "Donnerstag"
+        ]
+      ],
+      "why": "Saturday is the busy shopping day."
+    },
+    {
+      "id": "time-wf-19",
+      "i": 8,
+      "w": "der Februar",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, ich soll im ___ jeden Tag laufen. Ich bin 28 Tage gelaufen. Einen ___ gab es nicht.",
+      "en": "You said I should run every day in February. I ran for 28 days. There wasn't a 29th.",
+      "options": [
+        [
+          "Februar",
+          "29."
+        ],
+        [
+          "März",
+          "29."
+        ],
+        [
+          "Februar",
+          "15."
+        ],
+        [
+          "Januar",
+          "31."
+        ],
+        [
+          "April",
+          "29."
+        ],
+        [
+          "Februar",
+          "Montag"
+        ]
+      ],
+      "why": "28 days of running, and no 29th: February."
+    },
+    {
+      "id": "time-wf-20",
+      "i": 11,
+      "w": "der Mai",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Im ___ heiraten alle, sagt sie. Deshalb sind im Mai alle Säle ___ und doppelt so teuer.",
+      "en": "Everyone gets married in May, she says. That's why in May all the halls are booked up and twice as expensive.",
+      "options": [
+        [
+          "Mai",
+          "ausgebucht"
+        ],
+        [
+          "Mai",
+          "leer"
+        ],
+        [
+          "Dezember",
+          "ausgebucht"
+        ],
+        [
+          "Mai",
+          "billig"
+        ],
+        [
+          "Juli",
+          "sauber"
+        ],
+        [
+          "Mai",
+          "geschlossen"
+        ]
+      ],
+      "why": "Everyone marries in May, so May is booked and expensive."
+    },
+    {
+      "id": "time-wf-21",
+      "i": 9,
+      "w": "der März",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ich wollte im ___ mit dem Frühjahrsputz anfangen. Jetzt ist ___, und ich überlege immer noch, mit welchem Zimmer.",
+      "en": "I wanted to start the spring cleaning in March. Now it's June, and I'm still thinking about which room to start with.",
+      "options": [
+        [
+          "März",
+          "Juni"
+        ],
+        [
+          "März",
+          "Februar"
+        ],
+        [
+          "Oktober",
+          "Juni"
+        ],
+        [
+          "Juli",
+          "Juni"
+        ],
+        [
+          "März",
+          "gestern"
+        ],
+        [
+          "Dezember",
+          "Mai"
+        ]
+      ],
+      "why": "Spring cleaning planned for March, still undecided months later."
+    },
+    {
+      "id": "time-wf-22",
+      "i": 33,
+      "w": "der Abend",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Am ___ ziehe ich den Schlafanzug an und mache das Telefon aus. Um halb sieben.",
+      "en": "In the evening I put on my pyjamas and switch off my phone. At half past six.",
+      "options": [
+        [
+          "Abend"
+        ],
+        [
+          "Morgen"
+        ],
+        [
+          "Vormittag"
+        ],
+        [
+          "Mittag"
+        ],
+        [
+          "Nachmittag"
+        ],
+        [
+          "Montagmorgen"
+        ]
+      ],
+      "why": "Pyjamas on at half six in the evening."
+    },
+    {
+      "id": "time-wf-23",
+      "i": 13,
+      "w": "der Juli",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Im ___ ist es bei uns so heiß, dass mein Eis schmilzt, bevor ich es ___.",
+      "en": "In July it's so hot here that my ice cream melts before I've paid for it.",
+      "options": [
+        [
+          "Juli",
+          "bezahlt habe"
+        ],
+        [
+          "Januar",
+          "bezahlt habe"
+        ],
+        [
+          "Juli",
+          "gefroren habe"
+        ],
+        [
+          "Dezember",
+          "gekauft habe"
+        ],
+        [
+          "Juli",
+          "gesehen habe"
+        ],
+        [
+          "Februar",
+          "gegessen habe"
+        ]
+      ],
+      "why": "Hot July: the ice cream is gone before he's even paid."
+    },
+    {
+      "id": "time-wf-24",
+      "i": 19,
+      "w": "der Frühling",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Im ___ kaufe ich mir jedes Jahr einen neuen Hut, Darling. Die Blumen sollen ja nicht ___ aussehen als ich.",
+      "en": "Every spring I buy myself a new hat, darling. The flowers mustn't look prettier than me.",
+      "options": [
+        [
+          "Frühling",
+          "schöner"
+        ],
+        [
+          "Frühling",
+          "hässlicher"
+        ],
+        [
+          "Winter",
+          "schöner"
+        ],
+        [
+          "Frühling",
+          "nasser"
+        ],
+        [
+          "Frühling",
+          "langsamer"
+        ],
+        [
+          "Winter",
+          "kälter"
+        ]
+      ],
+      "why": "Competing with spring flowers: she mustn't be outshone."
+    },
+    {
+      "id": "time-wf-25",
+      "i": 27,
+      "w": "vorgestern",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "___ war Montag, also ist heute ___. Noch drei Tage bis zum Wochenende. Drei Tage voller Menschen.",
+      "en": "The day before yesterday was Monday, so today is Wednesday. Three more days until the weekend. Three days full of people.",
+      "options": [
+        [
+          "Vorgestern",
+          "Mittwoch"
+        ],
+        [
+          "Gestern",
+          "Mittwoch"
+        ],
+        [
+          "Vorgestern",
+          "Donnerstag"
+        ],
+        [
+          "Vorgestern",
+          "Dienstag"
+        ],
+        [
+          "Übermorgen",
+          "Mittwoch"
+        ],
+        [
+          "Gestern",
+          "Freitag"
+        ]
+      ],
+      "why": "Monday two days ago makes today Wednesday."
+    },
+    {
+      "id": "time-wf-26",
+      "i": 1,
+      "w": "der Dienstag",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Mein Lieblingstag ist der ___. Der Montag ist schon vorbei, und bis Freitag ist es noch so weit, dass ich ___ anfangen muss.",
+      "en": "My favourite day is Tuesday. Monday is already over, and Friday is still so far away that I don't need to start yet.",
+      "options": [
+        [
+          "Dienstag",
+          "noch nicht"
+        ],
+        [
+          "Donnerstag",
+          "noch nicht"
+        ],
+        [
+          "Dienstag",
+          "sofort"
+        ],
+        [
+          "Montag",
+          "noch nicht"
+        ],
+        [
+          "Freitag",
+          "noch nicht"
+        ],
+        [
+          "Dienstag",
+          "gestern"
+        ]
+      ],
+      "why": "The lazy sweet spot: after Monday, far from Friday."
+    },
+    {
+      "id": "time-wf-27",
+      "i": 12,
+      "w": "der Juni",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Der längste Tag des Jahres ist im ___. Er hat genau so viele Stunden wie jeder andere: ___.",
+      "en": "The longest day of the year is in June. It has exactly as many hours as any other: twenty-four.",
+      "options": [
+        [
+          "Juni",
+          "vierundzwanzig"
+        ],
+        [
+          "Dezember",
+          "vierundzwanzig"
+        ],
+        [
+          "Juni",
+          "zwölf"
+        ],
+        [
+          "März",
+          "vierundzwanzig"
+        ],
+        [
+          "Januar",
+          "zwölf"
+        ],
+        [
+          "Juni",
+          "hundert"
+        ]
+      ],
+      "why": "The longest day is in June, and every day has 24 hours."
+    },
+    {
+      "id": "time-wf-28",
+      "i": 16,
+      "w": "der Oktober",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Im ___ stehen schon Lebkuchen im Supermarkt. Im Juli wahrscheinlich bald ___.",
+      "en": "In October there's already gingerbread in the supermarket. Soon probably in July too.",
+      "options": [
+        [
+          "Oktober",
+          "auch"
+        ],
+        [
+          "Dezember",
+          "auch"
+        ],
+        [
+          "Oktober",
+          "nie"
+        ],
+        [
+          "Oktober",
+          "gestern"
+        ],
+        [
+          "Juni",
+          "auch"
+        ],
+        [
+          "Oktober",
+          "rückwärts"
+        ]
+      ],
+      "why": "Christmas sweets keep arriving earlier: October now, July next."
+    },
+    {
+      "id": "time-wf-29",
+      "i": 2,
+      "w": "der Mittwoch",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Am ___ ist die Woche genau halb vorbei. Ich weiß nie, ob ich mich freuen oder Sorgen machen soll.",
+      "en": "On Wednesday the week is exactly half over. I never know whether to be happy or worried.",
+      "options": [
+        [
+          "Mittwoch"
+        ],
+        [
+          "Montag"
+        ],
+        [
+          "Freitag"
+        ],
+        [
+          "Sonntag"
+        ],
+        [
+          "Dienstag"
+        ],
+        [
+          "Donnerstag"
+        ]
+      ],
+      "why": "Wednesday is the middle of the week."
+    },
+    {
+      "id": "time-wf-30",
+      "i": 10,
+      "w": "der April",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Am ersten April habe ich meinem Chef gesagt, dass ich kündige. Es war ein Scherz. Er hat sofort ___ und eine Abschiedstorte bestellt.",
+      "en": "On the first of April I told my boss I was quitting. It was a joke. He immediately said yes and ordered a farewell cake.",
+      "options": [
+        [
+          "Ja gesagt"
+        ],
+        [
+          "Nein gesagt"
+        ],
+        [
+          "gelacht"
+        ],
+        [
+          "geschlafen"
+        ],
+        [
+          "gehustet"
+        ],
+        [
+          "gegähnt"
+        ]
+      ],
+      "why": "A farewell cake means the boss accepted at once."
+    },
+    {
+      "id": "time-wf-31",
+      "i": 14,
+      "w": "der August",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Im ___ bin ich nie in der Stadt, Darling. Alle sind im Urlaub, und niemand ___ mich.",
+      "en": "In August I'm never in town, darling. Everyone is on holiday and nobody sees me.",
+      "options": [
+        [
+          "August",
+          "sieht"
+        ],
+        [
+          "Januar",
+          "sieht"
+        ],
+        [
+          "Februar",
+          "sieht"
+        ],
+        [
+          "August",
+          "kocht"
+        ],
+        [
+          "August",
+          "wäscht"
+        ],
+        [
+          "November",
+          "ruft"
+        ]
+      ],
+      "why": "Holiday month, empty town: no audience for her."
+    },
+    {
+      "id": "time-wf-32",
+      "i": 28,
+      "w": "montags",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "___ habe ich immer Kopfschmerzen. Pünktlich um neun, wenn das Meeting beginnt.",
+      "en": "On Mondays I always have a headache. Right at nine, when the meeting starts.",
+      "options": [
+        [
+          "Montags"
+        ],
+        [
+          "Sonntags"
+        ],
+        [
+          "Samstags"
+        ],
+        [
+          "Nachts"
+        ],
+        [
+          "Im Urlaub"
+        ],
+        [
+          "An Feiertagen"
+        ]
+      ],
+      "why": "A headache timed for the weekly meeting: Mondays."
+    },
+    {
+      "id": "time-wf-33",
+      "i": 3,
+      "w": "der Donnerstag",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Müllabfuhr ist ___ früh. Hab deine Tonne am ___ rausgestellt. Abends.",
+      "en": "The bin collection is early on Thursday. Put your bin out on Wednesday. In the evening.",
+      "options": [
+        [
+          "Donnerstag",
+          "Mittwoch"
+        ],
+        [
+          "Donnerstag",
+          "Freitag"
+        ],
+        [
+          "Montag",
+          "Mittwoch"
+        ],
+        [
+          "Donnerstag",
+          "Samstag"
+        ],
+        [
+          "Dienstag",
+          "Freitag"
+        ],
+        [
+          "Sonntag",
+          "Mittwoch"
+        ]
+      ],
+      "why": "Bins go out the evening before collection."
+    },
+    {
+      "id": "time-wf-34",
+      "i": 31,
+      "w": "der Vormittag",
+      "v": "polite@3",
+      "gaps": 1,
+      "say": "Darf ich am ___ kommen, so gegen zehn? Mittags halte ich immer ein kleines Schläfchen, das habe ich mir als Mönch angewöhnt.",
+      "en": "May I come in the morning, around ten? At midday I always have a little nap, I picked that up as a monk.",
+      "options": [
+        [
+          "Vormittag"
+        ],
+        [
+          "Nachmittag"
+        ],
+        [
+          "Mittag"
+        ],
+        [
+          "Montagnachmittag"
+        ],
+        [
+          "Spätnachmittag"
+        ],
+        [
+          "Frühabend"
+        ]
+      ],
+      "why": "Ten o'clock, before the midday nap: the morning."
+    },
+    {
+      "id": "time-wf-35",
+      "i": 29,
+      "w": "neulich",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "___ hat mich ein Fan erkannt. Na gut, er hat mich nach dem Weg gefragt. Aber er hat mich ___ angeschaut.",
+      "en": "The other day a fan recognised me. All right, he asked me the way. But he looked at me admiringly.",
+      "options": [
+        [
+          "Neulich",
+          "bewundernd"
+        ],
+        [
+          "Neulich",
+          "gelangweilt"
+        ],
+        [
+          "Morgen",
+          "bewundernd"
+        ],
+        [
+          "Nie",
+          "bewundernd"
+        ],
+        [
+          "Neulich",
+          "gar nicht"
+        ],
+        [
+          "Übermorgen",
+          "laut"
+        ]
+      ],
+      "why": "A recent \"fan\" who only asked the way, but looked admiring, he insists."
+    },
+    {
+      "id": "time-wf-36",
+      "i": 15,
+      "w": "der September",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Im ___ fängt die Schule wieder an. Ich habe die Stifte schon im ___ nach Farben sortiert. Zweimal.",
+      "en": "School starts again in September. I'd already sorted the pens by colour in August. Twice.",
+      "options": [
+        [
+          "September",
+          "August"
+        ],
+        [
+          "September",
+          "Oktober"
+        ],
+        [
+          "Dezember",
+          "August"
+        ],
+        [
+          "September",
+          "Dezember"
+        ],
+        [
+          "Januar",
+          "Februar"
+        ],
+        [
+          "September",
+          "September"
+        ]
+      ],
+      "why": "\"Schon\" means before school starts: August."
+    }
+  ]
+}
