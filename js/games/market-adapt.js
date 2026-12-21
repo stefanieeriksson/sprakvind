@@ -63,7 +63,23 @@ function madStart(s, sh, cfg) {
   if (!madOn() || s.kd !== 'any' || !kdShop(sh)) return;
   s.plan = madPlan(sh, cfg, s.n);
   s.mres = [];
-  if (s.plan.some(p => p.sub !== 'single' && p.sub !== 'multi')) s.shelf = null; // their orders bring their own shelf
+  if (!s.shelf) return; // a shop without a fixed shelf: each customer's shelf holds their order
+  // The fixed shelf stays (her rule: every item keeps its place for the whole shift). The written kinds (chatty, decoy,
+  // DNA) are picked now and the shelf is set up once around their items, topped up from the shop's own pick and sorted
+  // as usual; Single and Multi are then made from that shelf. An order that wouldn't fit in 12 becomes a Single.
+  const need = new Set();
+  s.plan.forEach((p, i) => {
+    if (p.sub === 'single' || p.sub === 'multi') return;
+    const od = mkOrder(s.shop, i, false, s.used, null, null, 'kind:' + p.sub),
+      cs = od ? od.lines.map(l => l.c) : [];
+    if (!od || new Set([...need, ...cs]).size > 12) return void (p.sub = 'single');
+    cs.forEach(c => need.add(c));
+    p.od = od;
+  });
+  if (!need.size) return;
+  const shelf = [...need];
+  for (const c of s.shelf) if (shelf.length < 12 && !need.has(c)) shelf.push(c);
+  s.shelf = shelfSort(s.shop, shelf);
 }
 // after serving (mkServe)
 function madServed(s, ok, timeout) {
@@ -91,21 +107,37 @@ function madAfter(s) {
   };
   save();
 }
+const madTable = rows =>
+  `<table><thead><tr><td></td><th>Single</th><th>Multi</th><th>C/D easy</th><th>C/D hard</th><th>DNA</th></tr></thead><tbody>${rows
+    .map(([lab, a]) => `<tr><th scope="row">${lab}</th>${a.map(x => `<td>${x}</td>`).join('')}</tr>`)
+    .join('')}</tbody></table>`;
+// on the shift report: what this shift had, what was right, and the next shift's mix (same size)
+function madEnd(s) {
+  const l = s && s.plan && madSt().last;
+  if (!l) return '';
+  const st = madSt(),
+    mv = l.lv > l.from ? 'up a step' : l.lv < l.from ? 'down a step' : 'same step';
+  return `<div class="madv mkmadv"><b>Adaptive</b> <span class="hh">step ${l.from + 1} → ${l.lv + 1} of ${MAD_LADDER.length} (${mv})</span>${madTable(
+    [
+      ['This shift', l.n],
+      ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))],
+      ['Next', madCounts(st.lv, s.sn ? 7 : s.n)]
+    ]
+  )}</div>`;
+}
 // the test view on the Market's start screen: next / just played / right, by kind
 function madView(cfg) {
   if (!madOn()) return '';
   const st = madSt(),
-    l = st.last,
-    row = (lab, a) => `<tr><th scope="row">${lab}</th>${a.map(x => `<td>${x}</td>`).join('')}</tr>`;
-  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${st.lv + 1} of ${MAD_LADDER.length}</span>
- <table><thead><tr><td></td><th>Single</th><th>Multi</th><th>C/D easy</th><th>C/D hard</th><th>DNA</th></tr></thead><tbody>
- ${row('Next', madCounts(st.lv, cfg.n || 7))}${
-   l
-     ? row('Just played', l.n) +
-       row(
-         'Right',
-         l.n.map((x, i) => (x ? l.ok[i] : '–'))
-       )
-     : ''
- }</tbody></table></div>`;
+    l = st.last;
+  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${st.lv + 1} of ${MAD_LADDER.length}</span>${madTable(
+    [['Next', madCounts(st.lv, cfg.n || 7)]].concat(
+      l
+        ? [
+            ['Just played', l.n],
+            ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
+          ]
+        : []
+    )
+  )}</div>`;
 }

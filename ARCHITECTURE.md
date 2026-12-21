@@ -181,7 +181,7 @@ js/
                         kept on the device; hidden in Settings → Testing; never on the public address.
     welcome-art.js      The welcome screen's drawings: the evening street, the card and the cartridge, the wind with words.
     welcome-original.js The welcome screen as it was until 21 Dec 2026, whole, as design 0.
-    welcome-town.js     Welcome designs 5–9, the town: words in the windows, a map, through a window, the wind, a postcard.
+    welcome-town.js     Welcome designs 6 (with 6a–6c) and 9, the town: a map and a postcard.
     welcome.js          The welcome screen (first visit only): the first round in the Casino or the Arcade, or straight to the
                         Café, and the other languages. Three designs. Also the garden panel folding to a slim strip with its
                         round button (ovSync). Remembered in S: wel (seen), ovc (folded); the last activity S.lm is kept by

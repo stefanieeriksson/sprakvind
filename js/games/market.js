@@ -524,9 +524,14 @@ function mktNext() {
             : T.levels
               ? lvPick(s.cfg)
               : 'basic',
-    od = T.order
-      ? T.order(s)
-      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
+    od =
+      (s.plan && s.plan[s.i] && s.plan[s.i].od) || // Adaptive Market: picked at the start (games/market-adapt.js)
+      (T.order
+        ? T.order(s)
+        : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv) ||
+          (s.plan
+            ? mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, 'basic')
+            : null));
   if (od && od.o && od.o.vt) MKV_SEEN.add(od.o.vt);
   if (!od) {
     toast('This shop has no orders in this language file');
@@ -980,7 +985,7 @@ function mktEnd() {
   st.innerHTML =
     (promo ? mkBadge(promo) : '') +
     `<div class="mkend"><div class="mkendh" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><span class="mkaw" aria-hidden="true"></span><b lang="${LANG.code}">${esc(s.sh.es)}</b><span>Shift report · ${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}</span></div>
- <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : s.kd && s.kd !== 'any' ? '<p class="hh">One kind of customer only, so this shift didn’t count toward promotion.</p>' : ''}
+ <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${madEnd(s)}${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : s.kd && s.kd !== 'any' ? '<p class="hh">One kind of customer only, so this shift didn’t count toward promotion.</p>' : ''}
  <dl class="rstats mkst"><div><dt>Tips</dt><dd>+${s.tips} chips${bonus ? ' · +1 bonus' : ''}</dd></div><div><dt>Shop</dt><dd lang="${LANG.code}">${esc(s.sh.es)}</dd></div><div><dt>Patience bonus</dt><dd>${patMul(s.shop) > 1 ? '+10%' : '–'}</dd></div></dl>
  ${
    s.missW.length
