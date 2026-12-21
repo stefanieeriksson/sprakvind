@@ -37,7 +37,7 @@ $('#ovtog').onclick = ovToggle;
 // Only on a first visit (her calls, 21 Dec 2026): how much do you understand? Seven questions in the Casino or the Arcade
 // (games/first-round.js), or straight to the Café for someone brand new. The language comes from the link or the browser
 // (js/boot.js); "Not learning …?" shows the others. Designs: ui/alts.js, ui/welcome-art.js; 1 to 3 have the
-// same content, 4 has one button instead of a choice of games.
+// same content, 4 has one button instead of a choice of games, 0 is the screen as it was before (ui/welcome-original.js).
 // A language without first-round questions has only the Café (or, in a product without the Market, the games themselves).
 let welAuto = false, // opened by itself, on a first visit: only then its choices are tracked
   welMore = false, // the other languages are showing
@@ -77,8 +77,9 @@ const welFoot = (n, keys) =>
       : ''
   }</div>`;
 function welHTML() {
-  const v = altOf('wel'),
-    n = LANG.name,
+  const v = altOf('wel');
+  if (v === '0') return wel0HTML(); // the original (ui/welcome-original.js)
+  const n = LANG.name,
     fr = frHas(),
     cafe = gameIn('mkt'),
     games = fr || !cafe,
@@ -102,9 +103,12 @@ function welRender() {
   const d = $('#welc');
   if (!d) return;
   const f = document.activeElement,
-    id = f && d.contains(f) ? f.id : '';
+    isIn = f && d.contains(f),
+    id = isIn ? (f.dataset.wl ? `[data-wl="${f.dataset.wl}"]` : f.id ? '#' + f.id : '') : '',
+    how = d.querySelector('.welhow[open]');
   $('#welin').innerHTML = welHTML();
-  const n = id && document.getElementById(id);
+  if (how && d.querySelector('.welhow')) d.querySelector('.welhow').open = true;
+  const n = id && d.querySelector(id);
   if (n) n.focus({ preventScroll: true });
 }
 function openWelcome(auto) {
@@ -119,7 +123,7 @@ function openWelcome(auto) {
     if (d.showModal) d.showModal();
     else d.setAttribute('open', '');
   }
-  const f = d.querySelector('[data-wgo]');
+  const f = d.querySelector('[data-wgo], #welpet, .welj');
   if (f) f.focus({ preventScroll: true });
   d.scrollTop = 0;
 }
@@ -159,6 +163,7 @@ const welTrack = c => {
     const l = e.target.closest('[data-wl]');
     if (l) {
       const k = l.dataset.wl;
+      if (k === S.lang) return;
       welTrack('lang:' + k);
       setLang(k).then(() => {
         if (S.lang !== k) return;
@@ -166,6 +171,16 @@ const welTrack = c => {
         welRender();
       });
       return;
+    }
+    // the original's buttons
+    if (e.target.closest('#welfr')) return frOpen('bet');
+    const o = e.target.closest('[data-wm]');
+    if (o) {
+      welTrack(o.dataset.wm);
+      welDone = true;
+      closeWelcome();
+      switchTo(o.dataset.wm);
+      return toGame();
     }
     const m = e.target.closest('[data-wgo]');
     if (m) {

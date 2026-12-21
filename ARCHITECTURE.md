@@ -171,6 +171,7 @@ js/
     alts.js             The designs being tried out (try/ branches, preview): round 1 2 3 buttons on a screen (ALTS, altOf, altDots),
                         kept on the device; hidden in Settings → Testing; never on the public address.
     welcome-art.js      The welcome screen's drawings: the evening street, the card and the cartridge, the wind with words.
+    welcome-original.js The welcome screen as it was until 21 Dec 2026, whole, as design 0.
     welcome.js          The welcome screen (first visit only): the first round in the Casino or the Arcade, or straight to the
                         Café, and the other languages. Three designs. Also the garden panel folding to a slim strip with its
                         round button (ovSync). Remembered in S: wel (seen), ovc (folded); the last activity S.lm is kept by
@@ -188,7 +189,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.

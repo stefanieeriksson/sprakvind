@@ -2,10 +2,10 @@
 
 // Every design of a screen has the same content in the same place; only the look differs. Which one is picked is kept on
 // this device. A dropped design leaves a gap: nothing is renumbered. Settings → Testing hides the buttons (what is picked
-// stays). They never show on the public address, where the first design is used. Meant for try/ branches and the preview:
+// stays). They never show on the public address, where design 1 is used. Meant for try/ branches and the preview:
 // when a design is chosen, its list here goes, with the others' code and CSS.
 const ALTS = {
-  wel: ['1', '2', '3', '4'], // the welcome screen (ui/welcome.js)
+  wel: ['0', '1', '2', '3', '4'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
   prg: ['1', '2', '3'] // the progress panel (ui/progress.js)
 };
@@ -21,7 +21,7 @@ const altKeep = () => {
 };
 const altsOn = () => !altS.off && !(typeof analyticsOn === 'function' && analyticsOn());
 const altOf = k =>
-  ALTS[k].includes(altS[k]) && !(typeof analyticsOn === 'function' && analyticsOn()) ? altS[k] : ALTS[k][0];
+  ALTS[k].includes(altS[k]) && !(typeof analyticsOn === 'function' && analyticsOn()) ? altS[k] : '1';
 const altDots = k =>
   altsOn()
     ? `<div class="altd" role="group" aria-label="Design">${ALTS[k].map(v => `<button type="button" data-alt="${k}:${v}" aria-pressed="${v === altOf(k)}" title="Design ${v}">${v}</button>`).join('')}</div>`

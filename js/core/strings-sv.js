@@ -1128,6 +1128,30 @@ window.SV_STRINGS = {
   'Correct · no bet, no chips': 'Rätt · ingen insats, inga marker',
   'Not quite · no bet, nothing lost': 'Inte riktigt · ingen insats, inget förlorat',
   // the welcome screen (ui/welcome.js)
+  // the original welcome screen (design 0)
+  'Welcome to Språkvind': 'Välkommen till Språkvind',
+  'Learn the everyday words of a new language through short games, a few minutes at a time, and watch every word you learn grow into a plant.':
+    'Lär dig vardagsorden i ett nytt språk med korta spel, några minuter i taget, och se varje ord du lär dig växa till en planta.',
+  'Pick a language': 'Välj ett språk',
+  'Each language keeps its own progress. You can switch any time from the language button at the top.':
+    'Varje språk har sina egna framsteg. Du kan byta när du vill med språkknappen högst upp.',
+  'How it works': 'Så funkar det',
+  'Your words grow in a garden.': 'Dina ord växer i en trädgård.',
+  'Every new word is a seed. Get it right a few times and it sprouts, grows and flowers.':
+    'Varje nytt ord är ett frö. Får du rätt några gånger gror det, växer och blommar.',
+  'Earn chips as you play.': 'Tjäna marker medan du spelar.',
+  'Spend them on helpers, and on hats, scarves and more to dress up your pet.':
+    'Lägg dem på hjälpmedel, och på hattar, halsdukar och mer att klä ut ditt djur med.',
+  'Practise a little every day.': 'Öva lite varje dag.',
+  'Your streak grows, and words come back just before you forget them.':
+    'Din svit växer, och orden kommer tillbaka precis innan du glömmer dem.',
+  'Start by meeting your pet': 'Börja med att träffa ditt djur',
+  '* is waiting for you. Look after * in *.': '* väntar på dig. Ta hand om * på *.',
+  'Pick a little creature, give it a name and look after it by telling it what to do, in *.':
+    'Välj en liten varelse, ge den ett namn och ta hand om den genom att säga vad den ska göra, på *.',
+  'Or jump straight in': 'Eller hoppa rakt in',
+  'Jump straight in': 'Hoppa rakt in',
+  '# questions at the Casino (Test mode)': '# frågor på Kasinot (Testläge)',
   'How much * do you understand?': 'Hur mycket * förstår du?',
   'Start with your first * words': 'Börja med dina första ord på *',
   '7 questions that get harder as you go. Then we set the game to fit you.':
