@@ -147,6 +147,8 @@ const WT_ART = {
   '6a': () => wt6('a'),
   '6b': () => wt6('b'),
   '6c': () => wt6('c'),
+  '6d': () => wt6('b'), // 6b's evening map, a light paper sign as in 6c
+  '6e': () => wt6('a'), // 6a with other colours on the two cards
   9: wt9
 };
 // 6a–6c: the other two ways in as cards (picture, name, one line), like the Café card of design 1; Find out shines
