@@ -31,7 +31,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
-| P03 | `money` | Shopping & money | A2 | 38 | 2026-12-13 | No own pack icon yet (uses `ciudad`). |
+| P03 | `money` | Shopping (was Shopping & money) | A2 | 32 | 2026-12-13 | No own pack icon yet (uses `ciudad`). Split 20 Dec 2026: cash, card, coin, purse, budget moved to `bank`. |
 | P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 |  |  |
 | P05 | `enviro` | Climate & environment | B1 | 37 |  |  |
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
@@ -40,7 +40,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
 | P11 | `career` | Work & career | B2 | 30 |  |  |
-| P12 | `housing` | Money & housing | B2 | 38 | 2026-12-18 | Card ids not recorded (smoke.py is switched off). |
+| P12 | `housing` | Renting & housing (was Money & housing) | B1 | 41 | 2026-12-18 | Split 20 Dec 2026: the banking words moved to the new pack `bank` (Money & banking, B1, icon `bank`); 24 renting words added. |
 | P13 | `culture` | Culture & media | B2 | 39 |  |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 | 2026-12-18 |  |
