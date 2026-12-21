@@ -60,6 +60,9 @@ Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel
 ```
 Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1. Items: .6/.3/.1.
 ```
+```
+Do the "New orders (hard and DNA)" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Hard chatty: 10. Hard decoy: 10. DNA: 10.
+```
 
 Slots (docs/slots.md): the shared lists first, one language per line, one at a time:
 
@@ -853,6 +856,71 @@ matches its text, the JSON is valid. Then a separate review pass for natural, co
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 
 **PR:** branch `lang/<code>-voiced-orders-<shop>`. In the description: orders per voice and level, and anything hard.
+
+## Recipe: New orders (hard and DNA)
+
+**Why:** in the voiced orders so far the order nearly always stands in a sentence of its own ("En pizza, tack."; 92% of the
+Swedish ones), so a player can find it and skip the rest. That is fine for the easy ones. These are the next steps up
+(Stefanie's design, 21 Dec 2026): **hard chatty**, **hard decoy** and **DNA** orders. In the Market they are kinds of customers in a
+mix: single, multi, chatty/decoy easy (every voiced order without `"hard"`), chatty/decoy hard, DNA.
+
+**This is a pilot:** one shop and one language first (Café, Swedish). She plays them, marks them, and this recipe is changed
+before any other shop or language. Don't do more than the prompt asks for.
+
+**Inputs:** a language, one goods shop, and how many: `Hard chatty: <n>`, `Hard decoy: <n>`, `DNA: <n>` (default 10 each).
+
+**Read first:** `docs/voices.md`, the "Voiced orders" recipe above (its rules about voices, items, numbers, jokes and
+language hold here, except where this recipe says otherwise), `docs/shops-schema.md` ("Item shops"), the shop's orders and
+its voiced file, and for DNA the language's own four packs (`packs/dwho.json`, `dact.json`, `dptm.json`, `dplot.json`).
+
+**The test for all three:** cover everything except the shortest sentence that names an item. If you can still serve the
+right thing, the order is not hard: rewrite it.
+
+**Hard chatty** (`"lv": "chatty", "hard": 1`) and **hard decoy** (`"lv": "decoy", "hard": 1`):
+- The order is *inside* the talk, as a part of a longer sentence: "Te är för folk med små planer, så för mig får det bli en
+  kaffe." Never on its own ("En kaffe, tack."), not even at the end.
+- Vary how they ask, and use no way more than twice in a batch: it'll have to be, I'm leaning towards, she needs, could you
+  pack, there's room for… At most 2 in 10 say please or thank you, and never right beside the order.
+- Vary where it comes: about a third each early, in the middle and late.
+- Hard decoy: the refused thing gets as much room as the wanted one, and now and then it is said last or has a number too
+  ("En hjärna som min klarar sig inte på en smörgås, den behöver en pizza."). The no can be said without the word "no", but once you
+  have seen the translation it must be plain that there was only one right answer.
+- Hard because of how it is said, not because of rare words: words at A1–A2, apart from at most one that can be guessed.
+- 8 to 20 words. Mostly one item; at most 3 in 10 have two.
+
+**DNA** (`"lv": "dna"`, `"dna": ["utom", "alla"]`, `"keep": 1`):
+- A small word decides what to serve, or how many. Take it away or misread it, and the wrong thing lands on the counter:
+  - "Vi är fyra. Alla vill ha en glass, utom jag. Jag har principer." → 3 glass (alla, utom)
+  - "Antingen ett te eller en kaffe. Nej, vänta. Både och. Man lever bara en gång." → 1 te, 1 kaffe (antingen … eller, både … och)
+  - "Min syster vill ha en kaka. Jag vill ha samma, fast två. Hon behöver inte få veta." → 3 kakor (samma)
+- `dna`: the small word or words that decide, written exactly as in the language's DNA packs. At least one must be there.
+- Good for this: all / none, with / without / except, both / neither / either, each, some, same, instead, for me / for him, first / then
+  (a change of mind). Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
+- No small word decides in more than 2 of 10, and no two orders have the same build.
+- Do the sum yourself and write it in `why`, in the language's base language, short: "four people, all except one: 3". `items` is the
+  answer: 1 to 6 of each thing, at most 3 things.
+- Only one answer. "A couple of", "some" or "a few" without a number is not checkable.
+- `"keep": 1` always: the game changes numbers in other orders, and here that would break the sum.
+- 6 to 20 words. Short is good.
+- The voice suits the word: undecided for either / both, literal for sums, cynic for without and none, polite for others' orders,
+  fewwords for same. Still by the slot list; swap places in it to get there.
+
+**Voices:** the 20-slot list of "Voiced sentences", in order, the three kinds mixed.
+
+**File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing.
+
+```json
+{ "v": "wit@3", "lv": "decoy", "hard": 1, "t": "…", "en": "…", "items": [{ "w": "en pizza", "q": 1 }] },
+{ "v": "literal@4", "lv": "dna", "dna": ["alla", "utom"], "keep": 1, "why": "four people, all except one: 3", "t": "…", "en": "…", "items": [{ "w": "en glass", "q": 3 }] }
+```
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning
+"the order stands on its own" for a new order. Then two separate passes:
+1. Language: natural, correct, how someone would really say it.
+2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.
+
+**PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
+used, and what in this recipe was unclear or hard to follow (that is what the pilot is for).
 
 ## Recipe: First round questions
 
