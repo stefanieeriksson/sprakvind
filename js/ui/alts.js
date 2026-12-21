@@ -19,9 +19,10 @@ const altKeep = () => {
     localStorage.setItem(ALT_KEY, JSON.stringify(altS));
   } catch (e) {}
 };
-const altsOn = () => !altS.off && !(typeof analyticsOn === 'function' && analyticsOn());
-const altOf = k =>
-  ALTS[k].includes(altS[k]) && !(typeof analyticsOn === 'function' && analyticsOn()) ? altS[k] : '1';
+// the public address: index.html sets up dataLayer there and nowhere else, before any script (core/analytics.js loads too late to ask)
+const altPublic = () => !!window.dataLayer;
+const altsOn = () => !altS.off && !altPublic();
+const altOf = k => (ALTS[k].includes(altS[k]) && !altPublic() ? altS[k] : '1');
 const altDots = k =>
   altsOn()
     ? `<div class="altd" role="group" aria-label="Design">${ALTS[k].map(v => `<button type="button" data-alt="${k}:${v}" aria-pressed="${v === altOf(k)}" title="Design ${v}">${v}</button>`).join('')}</div>`
@@ -42,7 +43,7 @@ document.addEventListener('click', e => {
 function altRows() {
   const el = $('#altrows');
   if (!el) return;
-  if (typeof analyticsOn === 'function' && analyticsOn()) return (el.innerHTML = '');
+  if (altPublic()) return (el.innerHTML = '');
   const row = (lab, sub, btns) =>
       `<div class="xrow"><span class="xlab">${lab}<small>${sub}</small></span><span class="altsee">${btns}</span></div>`,
     btn = (id, t, off) =>
