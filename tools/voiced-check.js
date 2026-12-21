@@ -5,10 +5,11 @@
 //
 // Errors (the exit code is 1): bad JSON or format, a sentence's word not at its place in the pack, an unknown voice or
 // a version newer than docs/voices.md, a missing or repeated id (run tools/voiced-ids.js), a sentence or translation
-// missing, an order's item the shop doesn't sell, a number outside 1–6, a level that isn't chatty / decoy.
+// missing, an order's item the shop doesn't sell, a number outside 1–6, a level that isn't chatty / decoy / dna, a DNA order
+// without "keep", "why" or a word from the DNA packs.
 // Warnings (worth a look, not wrong by themselves): a word without 1–4 sentences, a sentence over 12 words or an order
 // over 25, a semicolon, more than one "!" in three per voice, and a Chatty order that names another item of the shop
-// (that is a decoy). It checks the files, not the language: a language pass stays a separate job.
+// (that is a decoy), and a hard or DNA order that stands in a short sentence of its own. It checks the files, not the language: a language pass stays a separate job.
 const fs = require('fs'),
   path = require('path');
 const root = path.join(__dirname, '..'),
@@ -72,6 +73,33 @@ function names(text, w, mine) {
   }
   const n = noun(w);
   return n.length >= 6 ? t.includes(' ' + stem(n)) : t.includes(' ' + n + ' ');
+}
+// the small words of a language, from its DNA packs
+const DNA = {};
+function dnaWords(code) {
+  if (!DNA[code]) {
+    DNA[code] = new Set();
+    for (const id of ['dwho', 'dact', 'dptm', 'dplot']) {
+      const p = path.join(L, code, 'packs', id + '.json');
+      if (fs.existsSync(p)) for (const w of rd(p).words || []) DNA[code].add(w.w);
+    }
+  }
+  return DNA[code];
+}
+// a hard or DNA order whose things all stand in one short sentence can be served without reading the rest
+function alone(o) {
+  const its = (o.items || []).map(i => i.w),
+    small = (o.dna || []).flatMap(w => w.split('…').map(x => x.trim().toLocaleLowerCase()));
+  return String(o.t || '')
+    .split(/(?<=[.!?…])\s+/)
+    .some(
+      s =>
+        words(s) <= its.length * 2 + 2 &&
+        !small.some(w => flat(s).includes(' ' + w + ' ')) && // the deciding word stands in it: then it has to be read
+        its.every(
+          w => flat(s).includes(' ' + stem(noun(w))) || (PL[w] && flat(s).includes(' ' + noun(PL[w]) + ' '))
+        )
+    );
 }
 const files = process.argv.slice(2).length
   ? process.argv.slice(2).map(f => path.resolve(f))
@@ -140,7 +168,15 @@ for (const file of files) {
       const ve = voiceErr(o.v);
       if (ve) E.push(`${at}: ${ve}`);
       if (!o.t || !o.en) E.push(`${at}: text or translation missing`);
-      if (!['chatty', 'decoy'].includes(o.lv)) E.push(`${at}: level "${o.lv}" (chatty or decoy)`);
+      if (!['chatty', 'decoy', 'dna'].includes(o.lv)) E.push(`${at}: level "${o.lv}" (chatty, decoy or dna)`);
+      if (o.lv === 'dna') {
+        if (!o.keep) E.push(`${at}: a DNA order needs "keep": 1`);
+        if (!o.why) E.push(`${at}: a DNA order needs "why"`);
+        if (!Array.isArray(o.dna) || !o.dna.length) E.push(`${at}: no "dna" words`);
+        const known = dnaWords(code);
+        for (const w of o.dna || []) if (!known.has(w)) E.push(`${at}: "${w}" isn't in the DNA packs`);
+      }
+      if ((o.hard || o.lv === 'dna') && alone(o)) W.push(`${at}: the order stands on its own: ${o.t}`);
       if (!Array.isArray(o.items) || !o.items.length) E.push(`${at}: no items`);
       for (const it of o.items || []) {
         if (items && !items.includes(it.w)) E.push(`${at}: "${it.w}" isn't sold in ${d.shop}`);
