@@ -854,6 +854,19 @@
 .lvctl[hidden] {
   display: none;
 }
+/* Test mode: one kind of customer (games/market-harder.js); dotted = fewer orders than customers */
+.kdseg {
+  flex-wrap: wrap;
+}
+.kdseg[hidden] {
+  display: none;
+}
+.kdseg button.few {
+  outline: 2px dotted #c7860e;
+  outline-offset: -3px;
+  background: #fdf0cf;
+  color: #6b4400;
+}
 .hctl .hseg button:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -235,6 +235,10 @@ and points instead of betting. The little runner and the side-scrolling are styl
   switches per language add Chatty and/or Decoy (one on: 35% of customers, both: 65%); orders carry `"lv"` (none = basic;
   docs/shops-schema.md). Goods shops, the mixed market and the ticket office (its `hard` versions, More options stays its
   own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
+- Market, one kind of customer (Test mode, her design, 21 Dec 2026; `kdCtl`/`mkKind` in games/market-harder.js, setup
+  cfg.kd): Single, Multi, Chatty easy, Decoy easy, Chatty hard, Decoy hard, DNA, Any (= the switches, as before). Goods
+  shops and the mixed market. None of a kind: greyed out; fewer than the shift's customers: dotted, they come again. No
+  fixed shelf, and the shift doesn't count toward promotion.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

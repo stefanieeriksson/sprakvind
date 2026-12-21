@@ -1338,6 +1338,21 @@ window.SV_STRINGS = {
   '# of #': '# av #',
   Drop: 'Släng',
   'Voiced only': 'Bara röster',
+  // the Market's one kind of customer (Test mode, games/market-harder.js)
+  Customers: 'Kunder',
+  Single: 'En sak',
+  Multi: 'Flera saker',
+  'Chatty easy': 'Pratig lätt',
+  'Decoy easy': 'Lockbete lätt',
+  'Chatty hard': 'Pratig svår',
+  'Decoy hard': 'Lockbete svår',
+  Any: 'Alla',
+  'Test mode: only this kind of customer. Any: the switches below. Dotted: fewer orders than customers, so some come again. A shift like this doesn’t count toward promotion.':
+    'Testläge: bara den här sortens kunder. Alla: reglagen nedanför. Prickad: färre beställningar än kunder, så några kommer igen. Ett sådant pass räknas inte för befordran.',
+  'No orders of this kind here in * yet.': 'Inga beställningar av den här sorten här på * än.',
+  'Only # here, so some come again.': 'Bara # här, så några kommer igen.',
+  'One kind of customer only, so this shift didn’t count toward promotion.':
+    'Bara en sorts kunder, så det här passet räknades inte för befordran.',
   'Show the sentence without answering (Test mode)': 'Visa meningen utan att svara (testläge)',
   Skipped: 'Överhoppad',
   Approve: 'Godkänn',

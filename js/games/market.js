@@ -113,6 +113,7 @@ SUI.mkt = cfg => {
           });
         });
       }
+      kdSync(s, cfg); // Test mode: one kind of customer (games/market-harder.js)
       const fxc = $('#stage .fxctl');
       if (fxc) fxc.hidden = !uses('when');
       const so = $('#stage .soctl');
@@ -347,7 +348,17 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
   // the time (always without a generator); otherwise, and for Basic customers, a Basic order
   let gen = typeOf(sh).generated && genLang();
-  if (lv === 'voiced') {
+  if (lv && lv.startsWith('kind:')) {
+    // Test mode: one kind of customer (games/market-harder.js); with Voiced only on, voiced ones when there are any
+    const kd = lv.slice(5);
+    all = all.filter(x => ordKind(x.o) === kd);
+    if (vrMode(sv && sv.cfg) !== 'off' && all.some(x => x.o.v)) all = all.filter(x => x.o.v);
+    const ns = all.filter(x => !x.o.vt || !MKV_SEEN.has(x.o.vt));
+    if (ns.length) all = ns;
+    if (kd === 'single') n = 1;
+    else if (kd === 'multi') n = Math.max(2, n);
+    else gen = false;
+  } else if (lv === 'voiced') {
     // Test mode, Voiced only (games/market-voiced.js): only voiced orders, the ones not yet said this session first
     all = all.filter(x => x.o.v);
     const ns = all.filter(x => !MKV_SEEN.has(x.o.vt));
@@ -464,6 +475,8 @@ function mktGo(cfg) {
   const T = typeOf(sh);
   if (T.setUp) T.setUp(sv);
   mkvAll(sv); // Test mode, Voiced only: All / Unapproved (games/market-voiced.js)
+  sv.kd = mkKind(cfg, sh); // Test mode: one kind of customer, no fixed shelf (games/market-harder.js)
+  if (sv.kd !== 'any') sv.shelf = null;
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -500,7 +513,7 @@ function mktNext() {
   const T = typeOf(s.sh);
   if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
+    lv = s.kd && s.kd !== 'any' ? 'kind:' + s.kd : mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
     od = T.order
       ? T.order(s)
       : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
@@ -536,7 +549,8 @@ function mktNext() {
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : T.sorted ? shelfSort(s.shop, shelf) : mix(shelf);
   // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
-  const hx = ordLv(od.o) === 'basic' && lv !== 'voiced' ? lvExtra(lv, lines, shelf) : null;
+  const hx =
+    ordLv(od.o) === 'basic' && lv !== 'voiced' && !lv.startsWith('kind:') ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
     ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
@@ -954,7 +968,7 @@ function mktEnd() {
   st.innerHTML =
     (promo ? mkBadge(promo) : '') +
     `<div class="mkend"><div class="mkendh" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><span class="mkaw" aria-hidden="true"></span><b lang="${LANG.code}">${esc(s.sh.es)}</b><span>Shift report · ${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}</span></div>
- <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : ''}
+ <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : s.kd && s.kd !== 'any' ? '<p class="hh">One kind of customer only, so this shift didn’t count toward promotion.</p>' : ''}
  <dl class="rstats mkst"><div><dt>Tips</dt><dd>+${s.tips} chips${bonus ? ' · +1 bonus' : ''}</dd></div><div><dt>Shop</dt><dd lang="${LANG.code}">${esc(s.sh.es)}</dd></div><div><dt>Patience bonus</dt><dd>${patMul(s.shop) > 1 ? '+10%' : '–'}</dd></div></dl>
  ${
    s.missW.length
@@ -1006,7 +1020,8 @@ game('mkt', {
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
     dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    vo: vrSetup(d) // Test mode: Voiced only (core/voiced.js)
+    vo: vrSetup(d), // Test mode: Voiced only (core/voiced.js)
+    kd: MK_KINDS.some(k => k[0] === d.kd) ? d.kd : 'any' // Test mode: one kind of customer (games/market-harder.js)
   }),
   opts: [
     [
