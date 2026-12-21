@@ -1,0 +1,6850 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "de",
+  "pack": "verb3",
+  "subtext": [
+    {
+      "id": "verb3-st-1",
+      "i": 0,
+      "w": "vermeiden",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Auf der Party gab es einen {A} und einen {B}. Neben dem {A} stand mein Nachbar, der so gern über sein Auto redet. Ich habe den {B} gegessen. Ich vermeide Gespräche, nicht Kalorien.",
+        "f": "Auf der Party gab es eine {A} und eine {B}. Neben der {A} stand mein Nachbar, der so gern über sein Auto redet. Ich habe die {B} gegessen. Ich vermeide Gespräche, nicht Kalorien.",
+        "n": "Auf der Party gab es ein {A} und ein {B}. Neben dem {A} stand mein Nachbar, der so gern über sein Auto redet. Ich habe das {B} gegessen. Ich vermeide Gespräche, nicht Kalorien."
+      },
+      "en": "At the party there was {A+} and {B+}. Next to the {A} stood my neighbour, who loves talking about his car. I ate the {B}. I avoid conversations, not calories.",
+      "ask": "What did she eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever the neighbour had",
+          "r": "lost"
+        },
+        {
+          "t": "Something she brought",
+          "r": "lost"
+        }
+      ],
+      "why": "The chatty neighbour guarded the {A}, so she went for the {B}."
+    },
+    {
+      "id": "verb3-st-2",
+      "i": 1,
+      "w": "behaupten",
+      "v": "wit@3",
+      "say": "Mein Sohn behauptet, er hat sein Zimmer aufgeräumt. Stimmt sogar. Alles liegt jetzt unter dem Bett.",
+      "en": "My son claims he's tidied his room. It's even true. Everything is under the bed now.",
+      "ask": "Where is everything in his room now?",
+      "answers": [
+        {
+          "t": "Under the bed",
+          "r": "right"
+        },
+        {
+          "t": "Neatly put away",
+          "r": "literal"
+        },
+        {
+          "t": "In the bin",
+          "r": "lost"
+        },
+        {
+          "t": "In the wardrobe",
+          "r": "lost"
+        },
+        {
+          "t": "On the floor",
+          "r": "lost"
+        },
+        {
+          "t": "In the garage",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Stimmt sogar\" is the joke: tidy on the surface, all of it shoved under the bed."
+    },
+    {
+      "id": "verb3-st-3",
+      "i": 2,
+      "w": "sich entscheiden",
+      "v": "literal@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Der Kellner sagte: \"Entscheiden Sie sich: der {A} oder der {B}?\" Ich habe \"Ja\" gesagt. Das war logisch korrekt.",
+        "f": "Der Kellner sagte: \"Entscheiden Sie sich: die {A} oder die {B}?\" Ich habe \"Ja\" gesagt. Das war logisch korrekt.",
+        "n": "Der Kellner sagte: \"Entscheiden Sie sich: das {A} oder das {B}?\" Ich habe \"Ja\" gesagt. Das war logisch korrekt."
+      },
+      "en": "The waiter said: \"Make up your mind: the {A} or the {B}?\" I said \"Yes\". That was logically correct.",
+      "ask": "What did he order?",
+      "answers": [
+        {
+          "t": "Nothing yet",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "lost"
+        },
+        {
+          "t": "The {B}",
+          "r": "lost"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The waiter's choice",
+          "r": "lost"
+        },
+        {
+          "t": "Something else",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Ja\" answers \"A or B?\" without choosing either."
+    },
+    {
+      "id": "verb3-st-4",
+      "i": 3,
+      "w": "überzeugen",
+      "v": "cynic@4",
+      "say": "Der Verkäufer hat mich überzeugt. Ich habe jetzt eine Kaffeemaschine, die auch Brot backen kann. Ich trinke keinen Kaffee.",
+      "en": "The salesman convinced me. I now have a coffee machine that can bake bread too. I don't drink coffee.",
+      "ask": "Why is the purchase pointless?",
+      "answers": [
+        {
+          "t": "He doesn't even drink coffee",
+          "r": "right"
+        },
+        {
+          "t": "It bakes bread as well",
+          "r": "literal"
+        },
+        {
+          "t": "It's broken",
+          "r": "lost"
+        },
+        {
+          "t": "It was too cheap",
+          "r": "lost"
+        },
+        {
+          "t": "He already had one",
+          "r": "lost"
+        },
+        {
+          "t": "The salesman was good",
+          "r": "part"
+        }
+      ],
+      "why": "Convinced to buy a coffee machine, and \"ich trinke keinen Kaffee\"."
+    },
+    {
+      "id": "verb3-st-5",
+      "i": 4,
+      "w": "vergleichen",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Stuhl",
+              "g": "m",
+              "en": "a chair"
+            },
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Tisch",
+              "g": "m",
+              "en": "a table"
+            },
+            {
+              "w": "der Schrank",
+              "g": "m",
+              "en": "a wardrobe"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Bank",
+              "g": "f",
+              "en": "a bench"
+            },
+            {
+              "w": "die Truhe",
+              "g": "f",
+              "en": "a chest"
+            },
+            {
+              "w": "die Stehlampe",
+              "g": "f",
+              "en": "a floor lamp"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Bett",
+              "g": "n",
+              "en": "a bed"
+            },
+            {
+              "w": "das Bücherregal",
+              "g": "n",
+              "en": "a bookcase"
+            },
+            {
+              "w": "das Nachttischchen",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Stuhl",
+              "g": "m",
+              "en": "a chair"
+            },
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Tisch",
+              "g": "m",
+              "en": "a table"
+            },
+            {
+              "w": "der Schrank",
+              "g": "m",
+              "en": "a wardrobe"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Bank",
+              "g": "f",
+              "en": "a bench"
+            },
+            {
+              "w": "die Truhe",
+              "g": "f",
+              "en": "a chest"
+            },
+            {
+              "w": "die Stehlampe",
+              "g": "f",
+              "en": "a floor lamp"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Bett",
+              "g": "n",
+              "en": "a bed"
+            },
+            {
+              "w": "das Bücherregal",
+              "g": "n",
+              "en": "a bookcase"
+            },
+            {
+              "w": "das Nachttischchen",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich habe den {A} und den {B} drei Wochen lang verglichen. Preis, Farbe, Gewicht. Gestern waren beide ausverkauft.",
+        "f": "Ich habe die {A} und die {B} drei Wochen lang verglichen. Preis, Farbe, Gewicht. Gestern waren beide ausverkauft.",
+        "n": "Ich habe das {A} und das {B} drei Wochen lang verglichen. Preis, Farbe, Gewicht. Gestern waren beide ausverkauft."
+      },
+      "en": "I compared the {A} and the {B} for three weeks. Price, colour, weight. Yesterday both were sold out.",
+      "ask": "What did he end up buying?",
+      "answers": [
+        {
+          "t": "Neither of them",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A cheaper one",
+          "r": "lost"
+        },
+        {
+          "t": "The lighter one",
+          "r": "lost"
+        }
+      ],
+      "why": "Three weeks of comparing, then \"beide ausverkauft\"."
+    },
+    {
+      "id": "verb3-st-6",
+      "i": 5,
+      "w": "sich erinnern",
+      "v": "joker@3",
+      "say": "Ich erinnere mich an jeden Geburtstag meiner Freundin. Den letzten habe ich nur ein kleines bisschen zu spät gefeiert. Drei Wochen.",
+      "en": "I remember every one of my girlfriend's birthdays. I just celebrated the last one a tiny bit late. Three weeks.",
+      "ask": "What happened with her last birthday?",
+      "answers": [
+        {
+          "t": "He forgot it",
+          "r": "right"
+        },
+        {
+          "t": "He remembered it",
+          "r": "literal"
+        },
+        {
+          "t": "They had a big party",
+          "r": "lost"
+        },
+        {
+          "t": "She forgot it",
+          "r": "lost"
+        },
+        {
+          "t": "He celebrated it early",
+          "r": "lost"
+        },
+        {
+          "t": "He was a little late",
+          "r": "part"
+        }
+      ],
+      "why": "Three weeks late isn't remembering: he forgot."
+    },
+    {
+      "id": "verb3-st-7",
+      "i": 6,
+      "w": "erinnern",
+      "v": "star@3",
+      "say": "Erinnere mich bitte daran, dass ich bescheiden bin, Darling. Am besten jeden Morgen, gleich nach dem Applaus.",
+      "en": "Please remind me that I'm modest, darling. Ideally every morning, right after the applause.",
+      "ask": "How modest is she?",
+      "answers": [
+        {
+          "t": "Not modest at all",
+          "r": "right"
+        },
+        {
+          "t": "Very modest",
+          "r": "literal"
+        },
+        {
+          "t": "Modest only in the mornings",
+          "r": "part"
+        },
+        {
+          "t": "She's too shy for applause",
+          "r": "lost"
+        },
+        {
+          "t": "She forgets everything",
+          "r": "lost"
+        },
+        {
+          "t": "She has no fans",
+          "r": "lost"
+        }
+      ],
+      "why": "Needing a reminder, and morning applause: modest she is not."
+    },
+    {
+      "id": "verb3-st-8",
+      "i": 7,
+      "w": "sich beschweren",
+      "v": "deadpan@3",
+      "say": "Ich habe mich bei der Stadt beschwert, weil die Kirchenglocken um sieben läuten. Jetzt läuten sie um acht. Ich will, dass sie gar nicht läuten.",
+      "en": "I complained to the council because the church bells ring at seven. Now they ring at eight. I want them not to ring at all.",
+      "ask": "What does she really want?",
+      "answers": [
+        {
+          "t": "Silence: no bells at all",
+          "r": "right"
+        },
+        {
+          "t": "Bells at eight",
+          "r": "literal"
+        },
+        {
+          "t": "Later bells",
+          "r": "part"
+        },
+        {
+          "t": "Louder bells",
+          "r": "lost"
+        },
+        {
+          "t": "Bells at seven again",
+          "r": "lost"
+        },
+        {
+          "t": "A new church",
+          "r": "lost"
+        }
+      ],
+      "why": "Eight instead of seven misses her point: \"gar nicht\"."
+    },
+    {
+      "id": "verb3-st-9",
+      "i": 8,
+      "w": "sich bewerben",
+      "v": "fewwords@3",
+      "say": "Bewerbung geschrieben. Für dich. Unterschreiben musst du selbst.",
+      "en": "Wrote the application. For you. You have to sign it yourself.",
+      "ask": "Who is applying for the job?",
+      "answers": [
+        {
+          "t": "You are",
+          "r": "right"
+        },
+        {
+          "t": "He is",
+          "r": "literal"
+        },
+        {
+          "t": "Nobody",
+          "r": "lost"
+        },
+        {
+          "t": "Both of you",
+          "r": "added"
+        },
+        {
+          "t": "His brother",
+          "r": "lost"
+        },
+        {
+          "t": "A friend of yours",
+          "r": "lost"
+        }
+      ],
+      "why": "He did the work quietly; the job is yours."
+    },
+    {
+      "id": "verb3-st-10",
+      "i": 9,
+      "w": "sich verlassen",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Hammer",
+              "g": "m",
+              "en": "a hammer"
+            },
+            {
+              "w": "der Schraubenzieher",
+              "g": "m",
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Rasenmäher",
+              "g": "m",
+              "en": "a lawnmower"
+            },
+            {
+              "w": "der Bollerwagen",
+              "g": "m",
+              "en": "a handcart"
+            },
+            {
+              "w": "die Bohrmaschine",
+              "g": "f",
+              "en": "a drill"
+            },
+            {
+              "w": "die Leiter",
+              "g": "f",
+              "en": "a ladder"
+            },
+            {
+              "w": "die Säge",
+              "g": "f",
+              "en": "a saw"
+            },
+            {
+              "w": "die Sackkarre",
+              "g": "f",
+              "en": "a sack truck"
+            },
+            {
+              "w": "das Maßband",
+              "g": "n",
+              "en": "a tape measure"
+            },
+            {
+              "w": "das Seil",
+              "g": "n",
+              "en": "a rope"
+            },
+            {
+              "w": "das Zelt",
+              "g": "n",
+              "en": "a tent"
+            },
+            {
+              "w": "das Werkzeug",
+              "g": "n",
+              "en": "a tool"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Natürlich können Sie sich auf mich verlassen. Ich bringe Ihnen den {A} zurück. Wie neu. Ich habe ihn nur ganz kurz benutzt, bei einem Umzug. Bei fünf Umzügen.",
+        "f": "Natürlich können Sie sich auf mich verlassen. Ich bringe Ihnen die {A} zurück. Wie neu. Ich habe sie nur ganz kurz benutzt, bei einem Umzug. Bei fünf Umzügen.",
+        "n": "Natürlich können Sie sich auf mich verlassen. Ich bringe Ihnen das {A} zurück. Wie neu. Ich habe es nur ganz kurz benutzt, bei einem Umzug. Bei fünf Umzügen."
+      },
+      "en": "Of course you can rely on me. I'll bring the {A} back to you. As good as new. I only used it very briefly, for a house move. For five house moves.",
+      "ask": "What state will the {A} be in?",
+      "answers": [
+        {
+          "t": "Well used",
+          "r": "right"
+        },
+        {
+          "t": "As good as new",
+          "r": "literal"
+        },
+        {
+          "t": "Broken in two",
+          "r": "lost"
+        },
+        {
+          "t": "Still in its box",
+          "r": "lost"
+        },
+        {
+          "t": "Painted a new colour",
+          "r": "lost"
+        },
+        {
+          "t": "Used once",
+          "r": "part"
+        }
+      ],
+      "why": "\"Nur ganz kurz\" grows into five moves: it won't be like new."
+    },
+    {
+      "id": "verb3-st-11",
+      "i": 10,
+      "w": "sich gewöhnen",
+      "v": "bigtalk@3",
+      "say": "An Erfolg gewöhnt man sich schnell. Ich zum Beispiel habe mich schon daran gewöhnt, obwohl er noch gar nicht da ist.",
+      "en": "You get used to success quickly. I, for example, am already used to it, even though it hasn't arrived yet.",
+      "ask": "How successful is he so far?",
+      "answers": [
+        {
+          "t": "Not at all yet",
+          "r": "right"
+        },
+        {
+          "t": "Very: he's used to it",
+          "r": "literal"
+        },
+        {
+          "t": "A little",
+          "r": "part"
+        },
+        {
+          "t": "He was once",
+          "r": "lost"
+        },
+        {
+          "t": "More than he admits",
+          "r": "lost"
+        },
+        {
+          "t": "He's famous abroad",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Noch gar nicht da\": he is used to a success he hasn't had."
+    },
+    {
+      "id": "verb3-st-12",
+      "i": 11,
+      "w": "sich kümmern",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Hund",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "der Hamster",
+              "g": "m",
+              "en": "a hamster"
+            },
+            {
+              "w": "der Papagei",
+              "g": "m",
+              "en": "a parrot"
+            },
+            {
+              "w": "der Goldfisch",
+              "g": "m",
+              "en": "a goldfish"
+            },
+            {
+              "w": "der Wellensittich",
+              "g": "m",
+              "en": "a budgie"
+            },
+            {
+              "w": "die Katze",
+              "g": "f",
+              "en": "a cat"
+            },
+            {
+              "w": "die Schildkröte",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "die Maus",
+              "g": "f",
+              "en": "a mouse"
+            },
+            {
+              "w": "die Ratte",
+              "g": "f",
+              "en": "a rat"
+            },
+            {
+              "w": "die Schlange",
+              "g": "f",
+              "en": "a snake"
+            },
+            {
+              "w": "das Kaninchen",
+              "g": "n",
+              "en": "a rabbit"
+            },
+            {
+              "w": "das Meerschweinchen",
+              "g": "n",
+              "en": "a guinea pig"
+            },
+            {
+              "w": "das Pferd",
+              "g": "n",
+              "en": "a horse"
+            },
+            {
+              "w": "das Pony",
+              "g": "n",
+              "en": "a pony"
+            },
+            {
+              "w": "das Huhn",
+              "g": "n",
+              "en": "a chicken"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich kümmere mich gern um deinen {A}, während du im Urlaub bist. Ich habe nur eine kleine Liste gemacht. Zwölf Seiten. Erste Frage: Was frisst er genau um 7:15 Uhr?",
+        "f": "Ich kümmere mich gern um deine {A}, während du im Urlaub bist. Ich habe nur eine kleine Liste gemacht. Zwölf Seiten. Erste Frage: Was frisst sie genau um 7:15 Uhr?",
+        "n": "Ich kümmere mich gern um dein {A}, während du im Urlaub bist. Ich habe nur eine kleine Liste gemacht. Zwölf Seiten. Erste Frage: Was frisst es genau um 7:15 Uhr?"
+      },
+      "en": "I'll gladly look after your {A} while you're on holiday. I've just made a little list. Twelve pages. First question: what exactly does it eat at 7:15?",
+      "ask": "How is he approaching the job?",
+      "answers": [
+        {
+          "t": "Far too seriously",
+          "r": "right"
+        },
+        {
+          "t": "Quite casually",
+          "r": "literal"
+        },
+        {
+          "t": "He's going to say no",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to keep the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "He's allergic to it",
+          "r": "lost"
+        },
+        {
+          "t": "He's already forgotten it",
+          "r": "lost"
+        }
+      ],
+      "why": "A \"little\" list of twelve pages, and the exact minute: he takes it terribly seriously."
+    },
+    {
+      "id": "verb3-st-13",
+      "i": 12,
+      "w": "sich unterhalten",
+      "v": "whirlwind@4",
+      "say": "Im Aufzug habe ich mich mit einer Frau unterhalten. Dann blieb der Aufzug stecken. Zwei Stunden lang. Jetzt fahren wir zusammen nach Portugal.",
+      "en": "In the lift I chatted with a woman. Then the lift got stuck. For two hours. Now we're going to Portugal together.",
+      "ask": "What came of the chat in the lift?",
+      "answers": [
+        {
+          "t": "A trip together",
+          "r": "right"
+        },
+        {
+          "t": "A two-hour argument",
+          "r": "lost"
+        },
+        {
+          "t": "A complaint about the lift",
+          "r": "lost"
+        },
+        {
+          "t": "A job in Portugal",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A short hello",
+          "r": "part"
+        }
+      ],
+      "why": "Two hours stuck turned small talk into a trip to Portugal."
+    },
+    {
+      "id": "verb3-st-14",
+      "i": 13,
+      "w": "sich vorstellen",
+      "v": "wit@3",
+      "say": "Auf Partys stelle ich mich immer als Steuerberater vor. Danach fragt mich keiner mehr irgendwas.",
+      "en": "At parties I always introduce myself as a tax adviser. After that, nobody asks me anything.",
+      "ask": "Why does he say he's a tax adviser?",
+      "answers": [
+        {
+          "t": "So people leave him alone",
+          "r": "right"
+        },
+        {
+          "t": "It's his real job",
+          "r": "literal"
+        },
+        {
+          "t": "To get free drinks",
+          "r": "lost"
+        },
+        {
+          "t": "To impress people",
+          "r": "lost"
+        },
+        {
+          "t": "To find new clients",
+          "r": "lost"
+        },
+        {
+          "t": "He likes talking about tax",
+          "r": "lost"
+        }
+      ],
+      "why": "He picks the dullest job on purpose: a lazy shortcut to peace."
+    },
+    {
+      "id": "verb3-st-15",
+      "i": 14,
+      "w": "sich ärgern",
+      "v": "literal@4",
+      "say": "Ich ärgere mich nicht, wenn jemand zu spät kommt. Ich schreibe nur die Minuten auf. Du bist jetzt bei 340.",
+      "en": "I don't get annoyed when someone is late. I just write down the minutes. You're at 340 now.",
+      "ask": "How does he really feel about your lateness?",
+      "answers": [
+        {
+          "t": "It bothers him a lot",
+          "r": "right"
+        },
+        {
+          "t": "It doesn't bother him",
+          "r": "literal"
+        },
+        {
+          "t": "He finds it funny",
+          "r": "lost"
+        },
+        {
+          "t": "He hasn't noticed",
+          "r": "lost"
+        },
+        {
+          "t": "He's late himself",
+          "r": "lost"
+        },
+        {
+          "t": "He likes keeping lists",
+          "r": "part"
+        }
+      ],
+      "why": "Nobody keeps a running total of 340 minutes without minding."
+    },
+    {
+      "id": "verb3-st-16",
+      "i": 15,
+      "w": "erwarten",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Bilderrahmen",
+              "g": "m",
+              "en": "a picture frame"
+            },
+            {
+              "w": "der Kerzenständer",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "der Toaster",
+              "g": "m",
+              "en": "a toaster"
+            },
+            {
+              "w": "der Wecker",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "der Kaktus",
+              "g": "m",
+              "en": "a cactus"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Tasse",
+              "g": "f",
+              "en": "a mug"
+            },
+            {
+              "w": "die Kerze",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Pflanze",
+              "g": "f",
+              "en": "a plant"
+            },
+            {
+              "w": "die Thermoskanne",
+              "g": "f",
+              "en": "a flask"
+            },
+            {
+              "w": "das Buch",
+              "g": "n",
+              "en": "a book"
+            },
+            {
+              "w": "das Puzzle",
+              "g": "n",
+              "en": "a jigsaw puzzle"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Parfüm",
+              "g": "n",
+              "en": "a perfume"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Brettspiel",
+              "g": "n",
+              "en": "a board game"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Bilderrahmen",
+              "g": "m",
+              "en": "a picture frame"
+            },
+            {
+              "w": "der Kerzenständer",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "der Toaster",
+              "g": "m",
+              "en": "a toaster"
+            },
+            {
+              "w": "der Wecker",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "der Kaktus",
+              "g": "m",
+              "en": "a cactus"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Tasse",
+              "g": "f",
+              "en": "a mug"
+            },
+            {
+              "w": "die Kerze",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Pflanze",
+              "g": "f",
+              "en": "a plant"
+            },
+            {
+              "w": "die Thermoskanne",
+              "g": "f",
+              "en": "a flask"
+            },
+            {
+              "w": "das Buch",
+              "g": "n",
+              "en": "a book"
+            },
+            {
+              "w": "das Puzzle",
+              "g": "n",
+              "en": "a jigsaw puzzle"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Parfüm",
+              "g": "n",
+              "en": "a perfume"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Brettspiel",
+              "g": "n",
+              "en": "a board game"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Sie erwartet zum Geburtstag nichts, sagt sie. Gar nichts. Höchstens einen {A}. Oder einen {B}. Sie hat mir Fotos geschickt. Von beiden.",
+        "f": "Sie erwartet zum Geburtstag nichts, sagt sie. Gar nichts. Höchstens eine {A}. Oder eine {B}. Sie hat mir Fotos geschickt. Von beiden.",
+        "n": "Sie erwartet zum Geburtstag nichts, sagt sie. Gar nichts. Höchstens ein {A}. Oder ein {B}. Sie hat mir Fotos geschickt. Von beiden."
+      },
+      "en": "She expects nothing for her birthday, she says. Nothing at all. At most {A+}. Or {B+}. She sent me photos. Of both.",
+      "ask": "What does she really expect?",
+      "answers": [
+        {
+          "t": "The {A} and the {B}",
+          "r": "right"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "literal"
+        },
+        {
+          "t": "Just the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Just the {B}",
+          "r": "part"
+        },
+        {
+          "t": "A surprise",
+          "r": "lost"
+        },
+        {
+          "t": "Money",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Gar nichts\", then photos of both: she expects the {A} and the {B}."
+    },
+    {
+      "id": "verb3-st-17",
+      "i": 16,
+      "w": "erreichen",
+      "v": "undecided@3",
+      "say": "Ich wollte dich anrufen, aber vielleicht warst du beschäftigt. Dann wollte ich schreiben, aber das ist so unpersönlich. Jetzt habe ich dich endlich erreicht. Über deine Mutter.",
+      "en": "I wanted to call you, but maybe you were busy. Then I wanted to write, but that's so impersonal. Now I've finally reached you. Through your mother.",
+      "ask": "How did he finally reach you?",
+      "answers": [
+        {
+          "t": "Through your mother",
+          "r": "right"
+        },
+        {
+          "t": "By phone",
+          "r": "literal"
+        },
+        {
+          "t": "By text message",
+          "r": "lost"
+        },
+        {
+          "t": "By letter",
+          "r": "lost"
+        },
+        {
+          "t": "He came round",
+          "r": "lost"
+        },
+        {
+          "t": "He didn't reach you",
+          "r": "lost"
+        }
+      ],
+      "why": "Too shy to call or write, he went round the long way: via your mother."
+    },
+    {
+      "id": "verb3-st-18",
+      "i": 17,
+      "w": "verlangen",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kaffee",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "der Tee",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "der Saft",
+              "g": "m",
+              "en": "a juice"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a cocoa"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "der Milchshake",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Cola",
+              "g": "f",
+              "en": "a cola"
+            },
+            {
+              "w": "die Apfelschorle",
+              "g": "f",
+              "en": "an apple spritzer"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "die Rhabarberschorle",
+              "g": "f",
+              "en": "a rhubarb spritzer"
+            },
+            {
+              "w": "das Wasser",
+              "g": "n",
+              "en": "a water"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Glas Milch",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kaffee",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "der Tee",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "der Saft",
+              "g": "m",
+              "en": "a juice"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a cocoa"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "der Milchshake",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Cola",
+              "g": "f",
+              "en": "a cola"
+            },
+            {
+              "w": "die Apfelschorle",
+              "g": "f",
+              "en": "an apple spritzer"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "die Rhabarberschorle",
+              "g": "f",
+              "en": "a rhubarb spritzer"
+            },
+            {
+              "w": "das Wasser",
+              "g": "n",
+              "en": "a water"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Glas Milch",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich habe einen {A} verlangt. Ich habe einen {B} bekommen. Ich habe \"Danke\" gesagt und Trinkgeld gegeben. Ich komme nie wieder.",
+        "f": "Ich habe eine {A} verlangt. Ich habe eine {B} bekommen. Ich habe \"Danke\" gesagt und Trinkgeld gegeben. Ich komme nie wieder.",
+        "n": "Ich habe ein {A} verlangt. Ich habe ein {B} bekommen. Ich habe \"Danke\" gesagt und Trinkgeld gegeben. Ich komme nie wieder."
+      },
+      "en": "I asked for {A+}. I got {B+}. I said \"Thanks\" and left a tip. I'm never coming back.",
+      "ask": "Why won't she come back?",
+      "answers": [
+        {
+          "t": "She got the {B}, not the {A}",
+          "r": "right"
+        },
+        {
+          "t": "She loved the {B}",
+          "r": "literal"
+        },
+        {
+          "t": "The tip was too high",
+          "r": "lost"
+        },
+        {
+          "t": "The {A} was too hot",
+          "r": "lost"
+        },
+        {
+          "t": "She forgot to pay",
+          "r": "lost"
+        },
+        {
+          "t": "She said thank you",
+          "r": "part"
+        }
+      ],
+      "why": "Polite on the outside, but the wrong drink means \"nie wieder\"."
+    },
+    {
+      "id": "verb3-st-19",
+      "i": 18,
+      "w": "beeinflussen",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Im Laden wollte ich den {B}. Die Verkäuferin sagte, der {A} ist gerade sehr beliebt. Jetzt habe ich den {A}. Und den {B}, weil ein Mann an der Kasse meinte, der ist doch schöner.",
+        "f": "Im Laden wollte ich die {B}. Die Verkäuferin sagte, die {A} ist gerade sehr beliebt. Jetzt habe ich die {A}. Und die {B}, weil ein Mann an der Kasse meinte, die ist doch schöner.",
+        "n": "Im Laden wollte ich das {B}. Die Verkäuferin sagte, das {A} ist gerade sehr beliebt. Jetzt habe ich das {A}. Und das {B}, weil ein Mann an der Kasse meinte, das ist doch schöner."
+      },
+      "en": "In the shop I wanted the {B}. The saleswoman said the {A} is very popular right now. Now I have the {A}. And the {B}, because a man at the till said that one's nicer.",
+      "ask": "What did he go home with?",
+      "answers": [
+        {
+          "t": "The {A} and the {B}",
+          "r": "right"
+        },
+        {
+          "t": "Only the {B}",
+          "r": "part"
+        },
+        {
+          "t": "Only the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever the man wore",
+          "r": "lost"
+        },
+        {
+          "t": "Something he chose himself",
+          "r": "literal"
+        }
+      ],
+      "why": "Talked into the {A}, then into the {B}: he bought both."
+    },
+    {
+      "id": "verb3-st-20",
+      "i": 19,
+      "w": "entwickeln",
+      "v": "star@3",
+      "say": "Ich habe eine ganz neue Art zu singen entwickelt, Darling. Die Kritiker nannten es \"falsch\".",
+      "en": "I developed a completely new way of singing, darling. The critics called it \"out of tune\".",
+      "ask": "What did the critics think?",
+      "answers": [
+        {
+          "t": "She sang out of tune",
+          "r": "right"
+        },
+        {
+          "t": "It was new and daring",
+          "r": "literal"
+        },
+        {
+          "t": "She's a genius",
+          "r": "lost"
+        },
+        {
+          "t": "They didn't go",
+          "r": "lost"
+        },
+        {
+          "t": "They loved the songs",
+          "r": "lost"
+        },
+        {
+          "t": "She was too quiet",
+          "r": "lost"
+        }
+      ],
+      "why": "Her \"new way\" is what the critics simply call wrong notes."
+    },
+    {
+      "id": "verb3-st-21",
+      "i": 20,
+      "w": "unterstützen",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Hund",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "der Hamster",
+              "g": "m",
+              "en": "a hamster"
+            },
+            {
+              "w": "der Papagei",
+              "g": "m",
+              "en": "a parrot"
+            },
+            {
+              "w": "der Goldfisch",
+              "g": "m",
+              "en": "a goldfish"
+            },
+            {
+              "w": "der Wellensittich",
+              "g": "m",
+              "en": "a budgie"
+            },
+            {
+              "w": "die Katze",
+              "g": "f",
+              "en": "a cat"
+            },
+            {
+              "w": "die Schildkröte",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "die Maus",
+              "g": "f",
+              "en": "a mouse"
+            },
+            {
+              "w": "die Ratte",
+              "g": "f",
+              "en": "a rat"
+            },
+            {
+              "w": "die Schlange",
+              "g": "f",
+              "en": "a snake"
+            },
+            {
+              "w": "das Kaninchen",
+              "g": "n",
+              "en": "a rabbit"
+            },
+            {
+              "w": "das Meerschweinchen",
+              "g": "n",
+              "en": "a guinea pig"
+            },
+            {
+              "w": "das Pferd",
+              "g": "n",
+              "en": "a horse"
+            },
+            {
+              "w": "das Pony",
+              "g": "n",
+              "en": "a pony"
+            },
+            {
+              "w": "das Huhn",
+              "g": "n",
+              "en": "a chicken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Hund",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "der Hamster",
+              "g": "m",
+              "en": "a hamster"
+            },
+            {
+              "w": "der Papagei",
+              "g": "m",
+              "en": "a parrot"
+            },
+            {
+              "w": "der Goldfisch",
+              "g": "m",
+              "en": "a goldfish"
+            },
+            {
+              "w": "der Wellensittich",
+              "g": "m",
+              "en": "a budgie"
+            },
+            {
+              "w": "die Katze",
+              "g": "f",
+              "en": "a cat"
+            },
+            {
+              "w": "die Schildkröte",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "die Maus",
+              "g": "f",
+              "en": "a mouse"
+            },
+            {
+              "w": "die Ratte",
+              "g": "f",
+              "en": "a rat"
+            },
+            {
+              "w": "die Schlange",
+              "g": "f",
+              "en": "a snake"
+            },
+            {
+              "w": "das Kaninchen",
+              "g": "n",
+              "en": "a rabbit"
+            },
+            {
+              "w": "das Meerschweinchen",
+              "g": "n",
+              "en": "a guinea pig"
+            },
+            {
+              "w": "das Pferd",
+              "g": "n",
+              "en": "a horse"
+            },
+            {
+              "w": "das Pony",
+              "g": "n",
+              "en": "a pony"
+            },
+            {
+              "w": "das Huhn",
+              "g": "n",
+              "en": "a chicken"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich unterstütze dich bei allem. Du willst einen {A}? Super. Ich hätte einen {B} genommen. Aber super.",
+        "f": "Ich unterstütze dich bei allem. Du willst eine {A}? Super. Ich hätte eine {B} genommen. Aber super.",
+        "n": "Ich unterstütze dich bei allem. Du willst ein {A}? Super. Ich hätte ein {B} genommen. Aber super."
+      },
+      "en": "I support you in everything. You want {A+}? Great. I would have taken {B+}. But great.",
+      "ask": "Which would she pick for you?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever you like",
+          "r": "literal"
+        },
+        {
+          "t": "A plant",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Super\" twice, flatly, and the {B} in the middle: that's her real choice."
+    },
+    {
+      "id": "verb3-st-22",
+      "i": 21,
+      "w": "verbessern",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich habe mein Rezept für den {A} stark verbessert. Ich kaufe ihn jetzt beim Bäcker.",
+        "f": "Ich habe mein Rezept für die {A} stark verbessert. Ich kaufe sie jetzt beim Bäcker.",
+        "n": "Ich habe mein Rezept für das {A} stark verbessert. Ich kaufe es jetzt beim Bäcker."
+      },
+      "en": "I've greatly improved my recipe for the {A}. I buy it at the baker's now.",
+      "ask": "How does he make the {A} now?",
+      "answers": [
+        {
+          "t": "He doesn't: he buys it",
+          "r": "right"
+        },
+        {
+          "t": "With a better recipe",
+          "r": "literal"
+        },
+        {
+          "t": "With his grandma",
+          "r": "lost"
+        },
+        {
+          "t": "He's stopped eating it",
+          "r": "lost"
+        },
+        {
+          "t": "He bakes it twice",
+          "r": "lost"
+        },
+        {
+          "t": "With less sugar",
+          "r": "lost"
+        }
+      ],
+      "why": "The \"improvement\" is not baking it at all."
+    },
+    {
+      "id": "verb3-st-23",
+      "i": 22,
+      "w": "verändern",
+      "v": "literal@4",
+      "say": "Du hast gesagt, ich soll etwas in meinem Leben verändern. Ich habe meine Zahnbürste von links nach rechts gestellt.",
+      "en": "You told me to change something in my life. I moved my toothbrush from the left to the right.",
+      "ask": "How much has his life changed?",
+      "answers": [
+        {
+          "t": "Hardly at all",
+          "r": "right"
+        },
+        {
+          "t": "Completely",
+          "r": "literal"
+        },
+        {
+          "t": "He's moved house",
+          "r": "lost"
+        },
+        {
+          "t": "He's got a new job",
+          "r": "lost"
+        },
+        {
+          "t": "He's stopped brushing",
+          "r": "lost"
+        },
+        {
+          "t": "Quite a lot",
+          "r": "part"
+        }
+      ],
+      "why": "\"Etwas\" taken at its smallest: one toothbrush, moved."
+    },
+    {
+      "id": "verb3-st-24",
+      "i": 23,
+      "w": "beschreiben",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Stuhl",
+              "g": "m",
+              "en": "a chair"
+            },
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Tisch",
+              "g": "m",
+              "en": "a table"
+            },
+            {
+              "w": "der Schrank",
+              "g": "m",
+              "en": "a wardrobe"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Bank",
+              "g": "f",
+              "en": "a bench"
+            },
+            {
+              "w": "die Truhe",
+              "g": "f",
+              "en": "a chest"
+            },
+            {
+              "w": "die Stehlampe",
+              "g": "f",
+              "en": "a floor lamp"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Bett",
+              "g": "n",
+              "en": "a bed"
+            },
+            {
+              "w": "das Bücherregal",
+              "g": "n",
+              "en": "a bookcase"
+            },
+            {
+              "w": "das Nachttischchen",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "\"Beschreib mir den {A}\", sagt sie. \"Teuer\", sage ich. Sie will Farbe, Größe, Material. Ich sage noch einmal: \"Teuer.\"",
+        "f": "\"Beschreib mir die {A}\", sagt sie. \"Teuer\", sage ich. Sie will Farbe, Größe, Material. Ich sage noch einmal: \"Teuer.\"",
+        "n": "\"Beschreib mir das {A}\", sagt sie. \"Teuer\", sage ich. Sie will Farbe, Größe, Material. Ich sage noch einmal: \"Teuer.\""
+      },
+      "en": "\"Describe the {A} to me\", she says. \"Expensive\", I say. She wants colour, size, material. I say again: \"Expensive.\"",
+      "ask": "What's his view of the {A}?",
+      "answers": [
+        {
+          "t": "It costs far too much",
+          "r": "right"
+        },
+        {
+          "t": "It's the wrong colour",
+          "r": "lost"
+        },
+        {
+          "t": "It's too big",
+          "r": "lost"
+        },
+        {
+          "t": "He loves it",
+          "r": "literal"
+        },
+        {
+          "t": "It's made of cheap stuff",
+          "r": "lost"
+        },
+        {
+          "t": "He hasn't seen it",
+          "r": "lost"
+        }
+      ],
+      "why": "For him the price is the only description that matters."
+    },
+    {
+      "id": "verb3-st-25",
+      "i": 24,
+      "w": "beweisen",
+      "v": "undecided@3",
+      "say": "Ich wollte beweisen, dass ich mich schnell entscheiden kann. Also habe ich sofort Ja gesagt. Jetzt weiß ich nicht mehr, wozu.",
+      "en": "I wanted to prove I can make decisions quickly. So I said yes straight away. Now I no longer know what to.",
+      "ask": "What did he actually prove?",
+      "answers": [
+        {
+          "t": "That he decides too fast",
+          "r": "right"
+        },
+        {
+          "t": "That he's decisive",
+          "r": "literal"
+        },
+        {
+          "t": "That he forgets easily",
+          "r": "part"
+        },
+        {
+          "t": "That he never says yes",
+          "r": "lost"
+        },
+        {
+          "t": "That he's always right",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing about himself",
+          "r": "lost"
+        }
+      ],
+      "why": "Saying yes without knowing to what proves the opposite of good deciding."
+    },
+    {
+      "id": "verb3-st-26",
+      "i": 25,
+      "w": "verhindern",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich wollte verhindern, dass mein Hund den {A} frisst. Also habe ich ihn selbst gegessen. Ganz. Aus Tierliebe.",
+        "f": "Ich wollte verhindern, dass mein Hund die {A} frisst. Also habe ich sie selbst gegessen. Ganz. Aus Tierliebe.",
+        "n": "Ich wollte verhindern, dass mein Hund das {A} frisst. Also habe ich es selbst gegessen. Ganz. Aus Tierliebe."
+      },
+      "en": "I wanted to stop my dog eating the {A}. So I ate it myself. All of it. Out of love for animals.",
+      "ask": "Who ate the {A}?",
+      "answers": [
+        {
+          "t": "He did",
+          "r": "right"
+        },
+        {
+          "t": "The dog",
+          "r": "literal"
+        },
+        {
+          "t": "Nobody",
+          "r": "lost"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "His grandma",
+          "r": "lost"
+        },
+        {
+          "t": "He ate half of it",
+          "r": "part"
+        }
+      ],
+      "why": "\"Aus Tierliebe\" is his joke excuse for eating the whole {A}."
+    },
+    {
+      "id": "verb3-st-27",
+      "i": 26,
+      "w": "empfehlen",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich empfehle dir den {A}, Darling. Den {B} hatte ich 1987 in Monaco. Seitdem esse ich ihn nicht mehr.",
+        "f": "Ich empfehle dir die {A}, Darling. Die {B} hatte ich 1987 in Monaco. Seitdem esse ich sie nicht mehr.",
+        "n": "Ich empfehle dir das {A}, Darling. Das {B} hatte ich 1987 in Monaco. Seitdem esse ich es nicht mehr."
+      },
+      "en": "I recommend the {A}, darling. I had the {B} in Monaco in 1987. I've never eaten it since.",
+      "ask": "Which one is she warning you off?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Anything from Monaco",
+          "r": "lost"
+        },
+        {
+          "t": "The cheapest one",
+          "r": "lost"
+        }
+      ],
+      "why": "One bad night in 1987 rules out the {B}; she pushes the {A}."
+    },
+    {
+      "id": "verb3-st-28",
+      "i": 27,
+      "w": "erlauben",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mama erlaubt uns einen {A} oder einen {B}. Nicht beides. Ich habe den {A} genommen. Mein Bruder wollte so gern den {B}.",
+        "f": "Mama erlaubt uns eine {A} oder eine {B}. Nicht beides. Ich habe die {A} genommen. Mein Bruder wollte so gern die {B}.",
+        "n": "Mama erlaubt uns ein {A} oder ein {B}. Nicht beides. Ich habe das {A} genommen. Mein Bruder wollte so gern das {B}."
+      },
+      "en": "Mum allows us {A+} or {B+}. Not both. I took the {A}. My brother really wanted the {B}.",
+      "ask": "Why did she take the {A}?",
+      "answers": [
+        {
+          "t": "So her brother could have the {B}",
+          "r": "right"
+        },
+        {
+          "t": "She likes the {A} more",
+          "r": "literal"
+        },
+        {
+          "t": "The {B} was too big",
+          "r": "lost"
+        },
+        {
+          "t": "Mum told her to",
+          "r": "lost"
+        },
+        {
+          "t": "She wanted both",
+          "r": "added"
+        },
+        {
+          "t": "The {A} was cheaper",
+          "r": "lost"
+        }
+      ],
+      "why": "The flat report hides a kind choice: she left the {B} for her brother."
+    },
+    {
+      "id": "verb3-st-29",
+      "i": 28,
+      "w": "verbieten",
+      "v": "fewwords@3",
+      "say": "Arzt hat mir Kuchen verboten. Ab Montag. Heute ist Sonntag.",
+      "en": "Doctor has banned cake for me. From Monday. Today is Sunday.",
+      "ask": "What is he going to do today?",
+      "answers": [
+        {
+          "t": "Eat cake",
+          "r": "right"
+        },
+        {
+          "t": "Stop eating cake",
+          "r": "literal"
+        },
+        {
+          "t": "See the doctor",
+          "r": "lost"
+        },
+        {
+          "t": "Go jogging",
+          "r": "lost"
+        },
+        {
+          "t": "Throw the cake away",
+          "r": "lost"
+        },
+        {
+          "t": "Wait for Monday",
+          "r": "part"
+        }
+      ],
+      "why": "The ban starts Monday; Sunday is for cake."
+    },
+    {
+      "id": "verb3-st-30",
+      "i": 29,
+      "w": "vorschlagen",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            },
+            {
+              "w": "das Lagerfeuer",
+              "g": "n",
+              "en": "a campfire"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            },
+            {
+              "w": "das Lagerfeuer",
+              "g": "n",
+              "en": "a campfire"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Darf ich vorschlagen, dass wir einen {A} machen? Natürlich nur, wenn alle wollen. Einen {B} ginge auch. Ich habe bei einem {B} nur einmal ein Kamel verloren.",
+        "f": "Darf ich vorschlagen, dass wir eine {A} machen? Natürlich nur, wenn alle wollen. Eine {B} ginge auch. Ich habe bei einer {B} nur einmal ein Kamel verloren.",
+        "n": "Darf ich vorschlagen, dass wir ein {A} machen? Natürlich nur, wenn alle wollen. Ein {B} ginge auch. Ich habe bei einem {B} nur einmal ein Kamel verloren."
+      },
+      "en": "May I suggest we do {A+}? Only if everyone wants to, of course. We could also do {B+}. I only lost a camel once at {B+}.",
+      "ask": "Which one does he hope to avoid?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Anything with camels",
+          "r": "literal"
+        },
+        {
+          "t": "Whatever the others want",
+          "r": "lost"
+        }
+      ],
+      "why": "He politely allows the {B}, but the lost camel says he'd rather do the {A}."
+    },
+    {
+      "id": "verb3-st-31",
+      "i": 30,
+      "w": "zustimmen",
+      "v": "bigtalk@3",
+      "say": "Alle haben meiner Idee zugestimmt. Na gut, zwei haben nichts gesagt, und der Rest war gar nicht da.",
+      "en": "Everyone agreed with my idea. All right, two said nothing and the rest weren't even there.",
+      "ask": "How many people really agreed?",
+      "answers": [
+        {
+          "t": "Nobody at all",
+          "r": "right"
+        },
+        {
+          "t": "Everyone",
+          "r": "literal"
+        },
+        {
+          "t": "Two people",
+          "r": "part"
+        },
+        {
+          "t": "Most of them",
+          "r": "lost"
+        },
+        {
+          "t": "Only the boss",
+          "r": "lost"
+        },
+        {
+          "t": "Half of them",
+          "r": "lost"
+        }
+      ],
+      "why": "Silence and absence aren't agreement: no one said yes."
+    },
+    {
+      "id": "verb3-st-32",
+      "i": 31,
+      "w": "ablehnen",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Du bietest mir den {A} und den {B} an? Wie nett. Den {A} lehne ich ab, der ist mir zu trocken. Den {B} nehme ich, aber auf einem anderen Teller.",
+        "f": "Du bietest mir die {A} und die {B} an? Wie nett. Die {A} lehne ich ab, die ist mir zu trocken. Die {B} nehme ich, aber auf einem anderen Teller.",
+        "n": "Du bietest mir das {A} und das {B} an? Wie nett. Das {A} lehne ich ab, das ist mir zu trocken. Das {B} nehme ich, aber auf einem anderen Teller."
+      },
+      "en": "You're offering me the {A} and the {B}? How kind. I'll turn down the {A}, it's too dry for me. I'll take the {B}, but on a different plate.",
+      "ask": "What does he take?",
+      "answers": [
+        {
+          "t": "The {B}, on another plate",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "A clean plate only",
+          "r": "literal"
+        },
+        {
+          "t": "The {B}, on your plate",
+          "r": "part"
+        }
+      ],
+      "why": "He turns down the dry {A} and takes the {B}, fussing about the plate."
+    },
+    {
+      "id": "verb3-st-33",
+      "i": 32,
+      "w": "annehmen",
+      "v": "whirlwind@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ein Fremder hat mir im Zug einen {A} angeboten. Ich habe angenommen. Jetzt habe ich auch noch seinen Hund, seine Adresse und eine Einladung zu seiner Hochzeit.",
+        "f": "Ein Fremder hat mir im Zug eine {A} angeboten. Ich habe angenommen. Jetzt habe ich auch noch seinen Hund, seine Adresse und eine Einladung zu seiner Hochzeit.",
+        "n": "Ein Fremder hat mir im Zug ein {A} angeboten. Ich habe angenommen. Jetzt habe ich auch noch seinen Hund, seine Adresse und eine Einladung zu seiner Hochzeit."
+      },
+      "en": "A stranger offered me {A+} on the train. I accepted. Now I also have his dog, his address and an invitation to his wedding.",
+      "ask": "What did saying yes get him?",
+      "answers": [
+        {
+          "t": "The {A}, a dog and an invitation",
+          "r": "right"
+        },
+        {
+          "t": "Just the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A seat on the train",
+          "r": "lost"
+        },
+        {
+          "t": "A stomach ache",
+          "r": "lost"
+        },
+        {
+          "t": "The stranger's job",
+          "r": "lost"
+        }
+      ],
+      "why": "One yes to the {A} and a whole new friendship came with it."
+    },
+    {
+      "id": "verb3-st-34",
+      "i": 33,
+      "w": "aufgeben",
+      "v": "wit@3",
+      "say": "Ich habe das Rauchen aufgegeben. Und das Joggen. Eigentlich alles, was anstrengend ist.",
+      "en": "I've given up smoking. And jogging. Basically anything that takes effort.",
+      "ask": "What has he really given up?",
+      "answers": [
+        {
+          "t": "Anything that takes effort",
+          "r": "right"
+        },
+        {
+          "t": "Only smoking",
+          "r": "part"
+        },
+        {
+          "t": "Only jogging",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "His job",
+          "r": "lost"
+        },
+        {
+          "t": "Junk food",
+          "r": "lost"
+        }
+      ],
+      "why": "The twist: quitting smoking and quitting effort come as a set."
+    },
+    {
+      "id": "verb3-st-35",
+      "i": 34,
+      "w": "teilnehmen",
+      "v": "literal@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            },
+            {
+              "w": "das Lagerfeuer",
+              "g": "n",
+              "en": "a campfire"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich habe am {A} teilgenommen. Genauer gesagt: Ich war anwesend. Teilgenommen haben die anderen.",
+        "f": "Ich habe an der {A} teilgenommen. Genauer gesagt: Ich war anwesend. Teilgenommen haben die anderen.",
+        "n": "Ich habe am {A} teilgenommen. Genauer gesagt: Ich war anwesend. Teilgenommen haben die anderen."
+      },
+      "en": "I took part in the {A}. To be precise: I was present. The others took part.",
+      "ask": "What did he do at the {A}?",
+      "answers": [
+        {
+          "t": "Just stood there",
+          "r": "right"
+        },
+        {
+          "t": "Joined in fully",
+          "r": "literal"
+        },
+        {
+          "t": "Organised it",
+          "r": "lost"
+        },
+        {
+          "t": "Didn't go",
+          "r": "lost"
+        },
+        {
+          "t": "Left early",
+          "r": "lost"
+        },
+        {
+          "t": "Took photos",
+          "r": "lost"
+        }
+      ],
+      "why": "He corrects himself: being there isn't taking part."
+    },
+    {
+      "id": "verb3-st-36",
+      "i": 35,
+      "w": "verschieben",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kinoabend",
+              "g": "m",
+              "en": "a film night"
+            },
+            {
+              "w": "der Ausflug",
+              "g": "m",
+              "en": "a day trip"
+            },
+            {
+              "w": "der Spieleabend",
+              "g": "m",
+              "en": "a games night"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "der Tanzkurs",
+              "g": "m",
+              "en": "a dance class"
+            },
+            {
+              "w": "der Flohmarkt",
+              "g": "m",
+              "en": "a flea market"
+            },
+            {
+              "w": "die Party",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "die Wanderung",
+              "g": "f",
+              "en": "a hike"
+            },
+            {
+              "w": "die Radtour",
+              "g": "f",
+              "en": "a bike ride"
+            },
+            {
+              "w": "die Bootsfahrt",
+              "g": "f",
+              "en": "a boat trip"
+            },
+            {
+              "w": "die Führung",
+              "g": "f",
+              "en": "a guided tour"
+            },
+            {
+              "w": "die Hochzeit",
+              "g": "f",
+              "en": "a wedding"
+            },
+            {
+              "w": "das Konzert",
+              "g": "n",
+              "en": "a concert"
+            },
+            {
+              "w": "das Picknick",
+              "g": "n",
+              "en": "a picnic"
+            },
+            {
+              "w": "das Fußballspiel",
+              "g": "n",
+              "en": "a football match"
+            },
+            {
+              "w": "das Theaterstück",
+              "g": "n",
+              "en": "a play"
+            },
+            {
+              "w": "das Quiz",
+              "g": "n",
+              "en": "a quiz"
+            },
+            {
+              "w": "das Straßenfest",
+              "g": "n",
+              "en": "a street party"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Sie hat den {A} schon dreimal verschoben. Diesmal auf \"irgendwann\". Ich habe mir den Abend wieder frei gehalten. Für etwas anderes.",
+        "f": "Sie hat die {A} schon dreimal verschoben. Diesmal auf \"irgendwann\". Ich habe mir den Abend wieder frei gehalten. Für etwas anderes.",
+        "n": "Sie hat das {A} schon dreimal verschoben. Diesmal auf \"irgendwann\". Ich habe mir den Abend wieder frei gehalten. Für etwas anderes."
+      },
+      "en": "She's already postponed the {A} three times. This time to \"some day\". I've kept the evening free again. For something else.",
+      "ask": "When will the {A} happen?",
+      "answers": [
+        {
+          "t": "Probably never",
+          "r": "right"
+        },
+        {
+          "t": "Some day soon",
+          "r": "literal"
+        },
+        {
+          "t": "Next week",
+          "r": "lost"
+        },
+        {
+          "t": "Tomorrow evening",
+          "r": "lost"
+        },
+        {
+          "t": "After one more delay",
+          "r": "part"
+        },
+        {
+          "t": "Tonight",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Irgendwann\" after three delays: he's already planning something else."
+    },
+    {
+      "id": "verb3-st-37",
+      "i": 36,
+      "w": "erledigen",
+      "v": "undecided@3",
+      "say": "Ich habe heute viel erledigt. Ich habe überlegt, womit ich anfange. Den ganzen Tag lang.",
+      "en": "I got a lot done today. I thought about what to start with. All day long.",
+      "ask": "What did he actually get done?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "A lot",
+          "r": "literal"
+        },
+        {
+          "t": "Half his list",
+          "r": "part"
+        },
+        {
+          "t": "The most urgent job",
+          "r": "lost"
+        },
+        {
+          "t": "Everything",
+          "r": "lost"
+        },
+        {
+          "t": "Only the shopping",
+          "r": "lost"
+        }
+      ],
+      "why": "A whole day deciding where to start means nothing got started."
+    },
+    {
+      "id": "verb3-st-38",
+      "i": 37,
+      "w": "bemerken",
+      "v": "deadpan@3",
+      "say": "Niemand hat bemerkt, dass ich heute Geburtstag habe. Gut so. Ich habe es auch nur zweimal laut gesagt. Und einmal auf die Tafel geschrieben.",
+      "en": "Nobody noticed it's my birthday today. Good. I only said it out loud twice. And wrote it on the board once.",
+      "ask": "What did she secretly want?",
+      "answers": [
+        {
+          "t": "Someone to notice",
+          "r": "right"
+        },
+        {
+          "t": "To be left alone",
+          "r": "literal"
+        },
+        {
+          "t": "A day off",
+          "r": "lost"
+        },
+        {
+          "t": "A big party",
+          "r": "lost"
+        },
+        {
+          "t": "To forget her age",
+          "r": "lost"
+        },
+        {
+          "t": "To clean the board",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Gut so\" is the cover; saying it twice and writing it up show she hoped someone would notice."
+    },
+    {
+      "id": "verb3-st-39",
+      "i": 38,
+      "w": "verlassen",
+      "v": "joker@3",
+      "say": "Meine Freundin hat mich verlassen. Sie sagte, ich nehme nichts ernst. Ich habe gelacht. Das war, glaube ich, nicht hilfreich.",
+      "en": "My girlfriend left me. She said I don't take anything seriously. I laughed. That wasn't helpful, I think.",
+      "ask": "What did his laugh show?",
+      "answers": [
+        {
+          "t": "She had a point",
+          "r": "right"
+        },
+        {
+          "t": "He's glad she left",
+          "r": "literal"
+        },
+        {
+          "t": "She was joking",
+          "r": "lost"
+        },
+        {
+          "t": "He's very serious",
+          "r": "lost"
+        },
+        {
+          "t": "They made up",
+          "r": "lost"
+        },
+        {
+          "t": "He didn't hear her",
+          "r": "lost"
+        }
+      ],
+      "why": "Laughing at \"you don't take anything seriously\" proves her right."
+    },
+    {
+      "id": "verb3-st-40",
+      "i": 39,
+      "w": "verzichten",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Für meine Fans verzichte ich auf alles, Darling. Heute früh sogar auf den {A}. Ich hatte nur den {B}. Und den {A} dann zum Mittagessen.",
+        "f": "Für meine Fans verzichte ich auf alles, Darling. Heute früh sogar auf die {A}. Ich hatte nur die {B}. Und die {A} dann zum Mittagessen.",
+        "n": "Für meine Fans verzichte ich auf alles, Darling. Heute früh sogar auf das {A}. Ich hatte nur das {B}. Und das {A} dann zum Mittagessen."
+      },
+      "en": "For my fans I do without everything, darling. This morning even without the {A}. I only had the {B}. And the {A} at lunch, then.",
+      "ask": "What did she really give up?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "literal"
+        },
+        {
+          "t": "The {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Breakfast",
+          "r": "part"
+        },
+        {
+          "t": "Lunch",
+          "r": "lost"
+        },
+        {
+          "t": "Everything for her fans",
+          "r": "lost"
+        }
+      ],
+      "why": "She skipped the {A} at breakfast only to eat it at lunch."
+    },
+    {
+      "id": "verb3-st-41",
+      "i": 40,
+      "w": "bestehen",
+      "v": "deadpan@3",
+      "say": "Ich habe die Fahrprüfung bestanden. Der Prüfer hat danach eine Woche Urlaub genommen.",
+      "en": "I passed my driving test. The examiner took a week off afterwards.",
+      "ask": "How did the driving test go?",
+      "answers": [
+        {
+          "t": "She passed, but scared him",
+          "r": "right"
+        },
+        {
+          "t": "Perfectly",
+          "r": "literal"
+        },
+        {
+          "t": "She failed",
+          "r": "lost"
+        },
+        {
+          "t": "The examiner was ill",
+          "r": "lost"
+        },
+        {
+          "t": "He gave her a week to practise",
+          "r": "lost"
+        },
+        {
+          "t": "It was cancelled",
+          "r": "lost"
+        }
+      ],
+      "why": "Passed, yes; a week off for the examiner says how it felt for him."
+    },
+    {
+      "id": "verb3-st-42",
+      "i": 41,
+      "w": "erfahren",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich habe zufällig erfahren, dass es im Büro jeden Freitag einen {A} gibt. Seitdem arbeite ich freitags lieber im Büro als zu Hause.",
+        "f": "Ich habe zufällig erfahren, dass es im Büro jeden Freitag eine {A} gibt. Seitdem arbeite ich freitags lieber im Büro als zu Hause.",
+        "n": "Ich habe zufällig erfahren, dass es im Büro jeden Freitag ein {A} gibt. Seitdem arbeite ich freitags lieber im Büro als zu Hause."
+      },
+      "en": "I found out by chance that there's {A+} at the office every Friday. Since then I'd rather work at the office than at home on Fridays.",
+      "ask": "Why does he go in on Fridays now?",
+      "answers": [
+        {
+          "t": "For the {A}",
+          "r": "right"
+        },
+        {
+          "t": "He loves hard work",
+          "r": "literal"
+        },
+        {
+          "t": "His home is too loud",
+          "r": "lost"
+        },
+        {
+          "t": "His boss asked him",
+          "r": "lost"
+        },
+        {
+          "t": "He has meetings",
+          "r": "lost"
+        },
+        {
+          "t": "To see his colleagues",
+          "r": "lost"
+        }
+      ],
+      "why": "It's not the work: it's the Friday {A}."
+    },
+    {
+      "id": "verb3-st-43",
+      "i": 42,
+      "w": "zögern",
+      "v": "literal@4",
+      "say": "Ich habe nicht gezögert. Ich habe nur die Vor- und Nachteile auf vier Seiten notiert, bevor ich ins Meer gesprungen bin. Leider war dann Ebbe.",
+      "en": "I didn't hesitate. I just noted down the pros and cons on four pages before jumping into the sea. Unfortunately, it was low tide by then.",
+      "ask": "Why didn't he get a swim?",
+      "answers": [
+        {
+          "t": "He took so long the tide went out",
+          "r": "right"
+        },
+        {
+          "t": "He decided against it",
+          "r": "lost"
+        },
+        {
+          "t": "The sea was too cold",
+          "r": "lost"
+        },
+        {
+          "t": "He lost his notes",
+          "r": "lost"
+        },
+        {
+          "t": "He never hesitates",
+          "r": "literal"
+        },
+        {
+          "t": "He can't swim",
+          "r": "lost"
+        }
+      ],
+      "why": "Four pages of notes is hesitating: the sea had gone by the time he was ready."
+    },
+    {
+      "id": "verb3-st-44",
+      "i": 43,
+      "w": "sich weigern",
+      "v": "cynic@4",
+      "say": "Mein Drucker weigert sich zu drucken. Immer dann, wenn ich es eilig habe. Er ist der Klügste im ganzen Büro.",
+      "en": "My printer refuses to print. Always when I'm in a hurry. It's the cleverest one in the whole office.",
+      "ask": "When does the printer stop working?",
+      "answers": [
+        {
+          "t": "Whenever he's in a hurry",
+          "r": "right"
+        },
+        {
+          "t": "Every morning",
+          "r": "lost"
+        },
+        {
+          "t": "Never",
+          "r": "literal"
+        },
+        {
+          "t": "When it's out of paper",
+          "r": "lost"
+        },
+        {
+          "t": "At random",
+          "r": "lost"
+        },
+        {
+          "t": "When the boss is there",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Der Klügste\" is sarcasm: it fails exactly when it matters."
+    },
+    {
+      "id": "verb3-st-45",
+      "i": 44,
+      "w": "schaffen",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich schaffe den {A} nicht mehr. Glaube ich. Darf ich dir den Rest geben? Oder ist das unhöflich? Du hattest ja schon zwei.",
+        "f": "Ich schaffe die {A} nicht mehr. Glaube ich. Darf ich dir den Rest geben? Oder ist das unhöflich? Du hattest ja schon zwei.",
+        "n": "Ich schaffe das {A} nicht mehr. Glaube ich. Darf ich dir den Rest geben? Oder ist das unhöflich? Du hattest ja schon zwei."
+      },
+      "en": "I can't manage the {A} any more. I think. May I give you the rest? Or is that rude? You've already had two.",
+      "ask": "What does he want to do with the rest of the {A}?",
+      "answers": [
+        {
+          "t": "Give it to you",
+          "r": "right"
+        },
+        {
+          "t": "Finish it himself",
+          "r": "literal"
+        },
+        {
+          "t": "Throw it away",
+          "r": "lost"
+        },
+        {
+          "t": "Take it home",
+          "r": "lost"
+        },
+        {
+          "t": "Give it to the dog",
+          "r": "lost"
+        },
+        {
+          "t": "Share it with everyone",
+          "r": "lost"
+        }
+      ],
+      "why": "Under all the worrying, the question is simple: he'd like you to have it."
+    },
+    {
+      "id": "verb3-st-46",
+      "i": 45,
+      "w": "versprechen",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich verspreche dir, ich esse nur einen {A}. Ich halte meine Versprechen. Meistens. Beim dritten habe ich aufgehört zu zählen.",
+        "f": "Ich verspreche dir, ich esse nur eine {A}. Ich halte meine Versprechen. Meistens. Bei der dritten habe ich aufgehört zu zählen.",
+        "n": "Ich verspreche dir, ich esse nur ein {A}. Ich halte meine Versprechen. Meistens. Beim dritten habe ich aufgehört zu zählen."
+      },
+      "en": "I promise you I'll only eat one {A}. I keep my promises. Mostly. At the third one I stopped counting.",
+      "ask": "How many did he eat?",
+      "answers": [
+        {
+          "t": "At least three",
+          "r": "right"
+        },
+        {
+          "t": "Just one",
+          "r": "literal"
+        },
+        {
+          "t": "Two",
+          "r": "lost"
+        },
+        {
+          "t": "None at all",
+          "r": "lost"
+        },
+        {
+          "t": "Half of one",
+          "r": "lost"
+        },
+        {
+          "t": "Exactly three",
+          "r": "part"
+        }
+      ],
+      "why": "\"Beim dritten\" he stopped counting, so it was three or more."
+    },
+    {
+      "id": "verb3-st-47",
+      "i": 46,
+      "w": "verraten",
+      "v": "star@3",
+      "say": "Ich verrate dir ein Geheimnis, Darling: Ich bin gar nicht 39. Aber das bleibt unter uns. Und den Zeitungen.",
+      "en": "I'll tell you a secret, darling: I'm not actually 39. But that stays between us. And the newspapers.",
+      "ask": "How old is she?",
+      "answers": [
+        {
+          "t": "Older than she says",
+          "r": "right"
+        },
+        {
+          "t": "Exactly 39",
+          "r": "literal"
+        },
+        {
+          "t": "Younger than 39",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody knows",
+          "r": "lost"
+        },
+        {
+          "t": "About 20",
+          "r": "lost"
+        },
+        {
+          "t": "She'll be 39 next year",
+          "r": "lost"
+        }
+      ],
+      "why": "The secret is that \"39\" is a stage age, and the papers know it."
+    },
+    {
+      "id": "verb3-st-48",
+      "i": 47,
+      "w": "unterscheiden",
+      "v": "deadpan@3",
+      "say": "Meine Zwillingsneffen kann ich gut unterscheiden. Der eine redet mit mir. Den mag ich weniger.",
+      "en": "I can easily tell my twin nephews apart. One of them talks to me. I like that one less.",
+      "ask": "Which nephew does she prefer?",
+      "answers": [
+        {
+          "t": "The quiet one",
+          "r": "right"
+        },
+        {
+          "t": "The chatty one",
+          "r": "refused"
+        },
+        {
+          "t": "Both the same",
+          "r": "lost"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "The older one",
+          "r": "lost"
+        },
+        {
+          "t": "She can't tell them apart",
+          "r": "literal"
+        }
+      ],
+      "why": "The talker is the one she likes less: she prefers the quiet twin."
+    },
+    {
+      "id": "verb3-st-49",
+      "i": 48,
+      "w": "überlegen",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Stuhl",
+              "g": "m",
+              "en": "a chair"
+            },
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Tisch",
+              "g": "m",
+              "en": "a table"
+            },
+            {
+              "w": "der Schrank",
+              "g": "m",
+              "en": "a wardrobe"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Bank",
+              "g": "f",
+              "en": "a bench"
+            },
+            {
+              "w": "die Truhe",
+              "g": "f",
+              "en": "a chest"
+            },
+            {
+              "w": "die Stehlampe",
+              "g": "f",
+              "en": "a floor lamp"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Bett",
+              "g": "n",
+              "en": "a bed"
+            },
+            {
+              "w": "das Bücherregal",
+              "g": "n",
+              "en": "a bookcase"
+            },
+            {
+              "w": "das Nachttischchen",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Stuhl",
+              "g": "m",
+              "en": "a chair"
+            },
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Tisch",
+              "g": "m",
+              "en": "a table"
+            },
+            {
+              "w": "der Schrank",
+              "g": "m",
+              "en": "a wardrobe"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Bank",
+              "g": "f",
+              "en": "a bench"
+            },
+            {
+              "w": "die Truhe",
+              "g": "f",
+              "en": "a chest"
+            },
+            {
+              "w": "die Stehlampe",
+              "g": "f",
+              "en": "a floor lamp"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Bett",
+              "g": "n",
+              "en": "a bed"
+            },
+            {
+              "w": "das Bücherregal",
+              "g": "n",
+              "en": "a bookcase"
+            },
+            {
+              "w": "das Nachttischchen",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Der {A} oder der {B}? Überleg nicht lange. Hab beides repariert.",
+        "f": "Die {A} oder die {B}? Überleg nicht lange. Hab beides repariert.",
+        "n": "Das {A} oder das {B}? Überleg nicht lange. Hab beides repariert."
+      },
+      "en": "The {A} or the {B}? Don't think too long. Fixed both.",
+      "ask": "Which one has he fixed?",
+      "answers": [
+        {
+          "t": "Both of them",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "part"
+        },
+        {
+          "t": "The {B}",
+          "r": "part"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Whichever you pick",
+          "r": "literal"
+        },
+        {
+          "t": "He'll fix one later",
+          "r": "lost"
+        }
+      ],
+      "why": "While you were deciding, he quietly fixed the {A} and the {B}."
+    },
+    {
+      "id": "verb3-st-50",
+      "i": 49,
+      "w": "verdienen",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Eintopf",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "der Salat",
+              "g": "m",
+              "en": "a salad"
+            },
+            {
+              "w": "der Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a bake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Suppe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "die Pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Bratwurst",
+              "g": "f",
+              "en": "a fried sausage"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Schnitzel",
+              "g": "n",
+              "en": "a schnitzel"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Sandwich",
+              "g": "n",
+              "en": "a sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Sie haben sich den {A} wirklich verdient. Und den {B} auch, falls Sie noch Hunger haben. Ich habe früher auf einer Forschungsstation gekocht, ich koche immer für zwölf.",
+        "f": "Sie haben sich die {A} wirklich verdient. Und die {B} auch, falls Sie noch Hunger haben. Ich habe früher auf einer Forschungsstation gekocht, ich koche immer für zwölf.",
+        "n": "Sie haben sich das {A} wirklich verdient. Und das {B} auch, falls Sie noch Hunger haben. Ich habe früher auf einer Forschungsstation gekocht, ich koche immer für zwölf."
+      },
+      "en": "You've really earned the {A}. And the {B} too, if you're still hungry. I used to cook at a research station, I always cook for twelve.",
+      "ask": "Why is there so much food?",
+      "answers": [
+        {
+          "t": "He always cooks for twelve",
+          "r": "right"
+        },
+        {
+          "t": "You're twelve people",
+          "r": "literal"
+        },
+        {
+          "t": "He's very hungry",
+          "r": "lost"
+        },
+        {
+          "t": "It's a special day",
+          "r": "lost"
+        },
+        {
+          "t": "You earned a reward",
+          "r": "part"
+        },
+        {
+          "t": "The {B} went wrong",
+          "r": "lost"
+        }
+      ],
+      "why": "Old habits from the research station: he cooks for twelve, so there's the {B} as well."
+    }
+  ],
+  "fits": [
+    {
+      "id": "verb3-wf-1",
+      "i": 16,
+      "w": "erreichen",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Ich habe alle meine Ziele ___. Ich habe sie vorher nur ein bisschen ___.",
+      "en": "I've reached all my goals. I just made them a little smaller beforehand.",
+      "options": [
+        [
+          "erreicht",
+          "kleiner gemacht"
+        ],
+        [
+          "erreicht",
+          "größer gemacht"
+        ],
+        [
+          "verfehlt",
+          "kleiner gemacht"
+        ],
+        [
+          "erreicht",
+          "verdoppelt"
+        ],
+        [
+          "erreicht",
+          "aufgeschrieben"
+        ],
+        [
+          "verfehlt",
+          "verdoppelt"
+        ]
+      ],
+      "why": "\"Nur ein bisschen kleiner\" is the trick behind reaching them all."
+    },
+    {
+      "id": "verb3-wf-2",
+      "i": 47,
+      "w": "unterscheiden",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Ich kann Butter und Margarine sofort ___. Wer das nicht kann, sollte nicht backen.",
+      "en": "I can tell butter and margarine apart instantly. Anyone who can't shouldn't bake.",
+      "options": [
+        [
+          "unterscheiden"
+        ],
+        [
+          "verwechseln"
+        ],
+        [
+          "schmelzen"
+        ],
+        [
+          "essen"
+        ],
+        [
+          "verkaufen"
+        ],
+        [
+          "streichen"
+        ]
+      ],
+      "why": "A skill worth boasting about, which others lack: telling them apart."
+    },
+    {
+      "id": "verb3-wf-3",
+      "i": 34,
+      "w": "teilnehmen",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich habe aus Versehen an einem Marathon ___. Ich wollte nur ___ kaufen, und plötzlich hatte ich eine Startnummer.",
+      "en": "I accidentally took part in a marathon. I only wanted to buy bread rolls, and suddenly I had a race number.",
+      "options": [
+        [
+          "teilgenommen",
+          "Brötchen"
+        ],
+        [
+          "teilgenommen",
+          "eine Startnummer"
+        ],
+        [
+          "verdient",
+          "Brötchen"
+        ],
+        [
+          "gearbeitet",
+          "Brötchen"
+        ],
+        [
+          "gearbeitet",
+          "Wasser"
+        ],
+        [
+          "verdient",
+          "Wasser"
+        ]
+      ],
+      "why": "A race number by accident means he ended up in the race."
+    },
+    {
+      "id": "verb3-wf-4",
+      "i": 49,
+      "w": "verdienen",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Ich ___ nicht viel, aber ich habe viel Zeit. Zeit kann man zwar nicht ___, aber man kann damit gut schlafen.",
+      "en": "I don't earn much, but I have lots of time. You can't spend time, but you can sleep well with it.",
+      "options": [
+        [
+          "verdiene",
+          "ausgeben"
+        ],
+        [
+          "verdiene",
+          "verschwenden"
+        ],
+        [
+          "schlafe",
+          "ausgeben"
+        ],
+        [
+          "verdiene",
+          "verlieren"
+        ],
+        [
+          "verdiene",
+          "messen"
+        ],
+        [
+          "verdiene",
+          "finden"
+        ]
+      ],
+      "why": "Little money but lots of time: time can't be spent like money."
+    },
+    {
+      "id": "verb3-wf-5",
+      "i": 23,
+      "w": "beschreiben",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Die Polizistin bat mich, den Dieb zu ___. Ich sagte: zwei Arme, zwei Beine, ein Kopf. Sie war nicht zufrieden.",
+      "en": "The police officer asked me to describe the thief. I said: two arms, two legs, one head. She wasn't satisfied.",
+      "options": [
+        [
+          "beschreiben"
+        ],
+        [
+          "fangen"
+        ],
+        [
+          "verfolgen"
+        ],
+        [
+          "suchen"
+        ],
+        [
+          "finden"
+        ],
+        [
+          "verhaften"
+        ]
+      ],
+      "why": "Listing arms and legs is a (useless) description."
+    },
+    {
+      "id": "verb3-wf-6",
+      "i": 37,
+      "w": "bemerken",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Sie hat sich die Haare ___ gefärbt, und ihr Mann hat es erst nach einer Woche ___.",
+      "en": "She dyed her hair green, and her husband only noticed after a week.",
+      "options": [
+        [
+          "grün",
+          "bemerkt"
+        ],
+        [
+          "grün",
+          "bezahlt"
+        ],
+        [
+          "grün",
+          "verboten"
+        ],
+        [
+          "grün",
+          "geplant"
+        ],
+        [
+          "gestern",
+          "bemerkt"
+        ],
+        [
+          "gestern",
+          "gelobt"
+        ]
+      ],
+      "why": "Green hair should be noticed at once; \"erst nach einer Woche\" is the dig."
+    },
+    {
+      "id": "verb3-wf-7",
+      "i": 2,
+      "w": "sich entscheiden",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ich konnte mich nicht ___. Also habe ich die Speisekarte ___ und den Kellner gebeten, für mich zu wählen.",
+      "en": "I couldn't decide. So I closed the menu and asked the waiter to choose for me.",
+      "options": [
+        [
+          "entscheiden",
+          "zugeklappt"
+        ],
+        [
+          "entscheiden",
+          "unterschrieben"
+        ],
+        [
+          "erinnern",
+          "zugeklappt"
+        ],
+        [
+          "entscheiden",
+          "auswendig gelernt"
+        ],
+        [
+          "beschweren",
+          "zugeklappt"
+        ],
+        [
+          "erinnern",
+          "unterschrieben"
+        ]
+      ],
+      "why": "Not able to choose, he closes the menu and hands the choice over."
+    },
+    {
+      "id": "verb3-wf-8",
+      "i": 43,
+      "w": "sich weigern",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Sie wollten, dass ich auf der Firmenfeier ein Lied singe. Ich habe mich ___. Gesungen hat dann der Chef, und das war die Strafe für alle.",
+      "en": "They wanted me to sing a song at the company party. I refused. Then the boss sang, and that was the punishment for everyone.",
+      "options": [
+        [
+          "geweigert"
+        ],
+        [
+          "gefreut"
+        ],
+        [
+          "beeilt"
+        ],
+        [
+          "vorbereitet"
+        ],
+        [
+          "gemeldet"
+        ],
+        [
+          "gelangweilt"
+        ]
+      ],
+      "why": "Someone else had to sing: she said no."
+    },
+    {
+      "id": "verb3-wf-9",
+      "i": 7,
+      "w": "sich beschweren",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich habe mich beim Hotel ___, weil das Meer so laut war. Sie haben mir ein Zimmer mit Blick auf ___ gegeben.",
+      "en": "I complained to the hotel because the sea was so loud. They gave me a room with a view of the car park.",
+      "options": [
+        [
+          "beschwert",
+          "den Parkplatz"
+        ],
+        [
+          "bedankt",
+          "den Parkplatz"
+        ],
+        [
+          "beschwert",
+          "das Meer"
+        ],
+        [
+          "beschwert",
+          "den Strand"
+        ],
+        [
+          "gemeldet",
+          "die Wellen"
+        ],
+        [
+          "entschuldigt",
+          "das Meer"
+        ]
+      ],
+      "why": "A complaint about the sea gets him moved away from it: the car park."
+    },
+    {
+      "id": "verb3-wf-10",
+      "i": 17,
+      "w": "verlangen",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "In meiner Garderobe ___ ich immer weiße Rosen, Darling. Rote Rosen machen mich traurig.",
+      "en": "In my dressing room I always demand white roses, darling. Red roses make me sad.",
+      "options": [
+        [
+          "verlange"
+        ],
+        [
+          "verbiete"
+        ],
+        [
+          "ignoriere"
+        ],
+        [
+          "verkaufe"
+        ],
+        [
+          "verstecke"
+        ],
+        [
+          "zähle"
+        ]
+      ],
+      "why": "Red makes her sad, so she insists on white."
+    },
+    {
+      "id": "verb3-wf-11",
+      "i": 0,
+      "w": "vermeiden",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Ich gehe immer um sechs Uhr morgens einkaufen. So ___ ich Menschen.",
+      "en": "I always go shopping at six in the morning. That way I avoid people.",
+      "options": [
+        [
+          "vermeide"
+        ],
+        [
+          "treffe"
+        ],
+        [
+          "sehe"
+        ],
+        [
+          "finde"
+        ],
+        [
+          "liebe"
+        ],
+        [
+          "begrüße"
+        ]
+      ],
+      "why": "Six in the morning is when the shop is empty."
+    },
+    {
+      "id": "verb3-wf-12",
+      "i": 33,
+      "w": "aufgeben",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Ich habe das Joggen nicht ___. Ich mache nur eine Pause. Seit 2014.",
+      "en": "I haven't given up jogging. I'm just taking a break. Since 2014.",
+      "options": [
+        [
+          "aufgegeben"
+        ],
+        [
+          "angefangen"
+        ],
+        [
+          "gelernt"
+        ],
+        [
+          "geliebt"
+        ],
+        [
+          "erfunden"
+        ],
+        [
+          "geübt"
+        ]
+      ],
+      "why": "A \"break\" since 2014 is giving up, which he won't admit."
+    },
+    {
+      "id": "verb3-wf-13",
+      "i": 6,
+      "w": "erinnern",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, ich soll dich an deinen Termin ___. Ich habe dich jede Stunde ___. Jetzt sagst du, das war zu viel.",
+      "en": "You told me to remind you about your appointment. I called you every hour. Now you say that was too much.",
+      "options": [
+        [
+          "erinnern",
+          "angerufen"
+        ],
+        [
+          "erinnern",
+          "bezahlt"
+        ],
+        [
+          "erinnern",
+          "ignoriert"
+        ],
+        [
+          "erinnern",
+          "gelobt"
+        ],
+        [
+          "gewöhnen",
+          "angerufen"
+        ],
+        [
+          "erinnern",
+          "verlassen"
+        ]
+      ],
+      "why": "Asked to remind, he called every hour: too much."
+    },
+    {
+      "id": "verb3-wf-14",
+      "i": 1,
+      "w": "behaupten",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Er ___, er kann gut kochen. Gestern hat er Wasser ___ lassen.",
+      "en": "He claims he can cook well. Yesterday he let water burn.",
+      "options": [
+        [
+          "behauptet",
+          "anbrennen"
+        ],
+        [
+          "beweist",
+          "anbrennen"
+        ],
+        [
+          "behauptet",
+          "stehen"
+        ],
+        [
+          "behauptet",
+          "frieren"
+        ],
+        [
+          "beweist",
+          "abkühlen"
+        ],
+        [
+          "beweist",
+          "kochen"
+        ]
+      ],
+      "why": "Burning water exposes the claim."
+    },
+    {
+      "id": "verb3-wf-15",
+      "i": 42,
+      "w": "zögern",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Soll ich das letzte Stück nehmen? Ich habe so lange ___, bis mein Bruder es ___ hat.",
+      "en": "Should I take the last piece? I hesitated so long that my brother ate it.",
+      "options": [
+        [
+          "gezögert",
+          "gegessen"
+        ],
+        [
+          "gezögert",
+          "geschnitten"
+        ],
+        [
+          "gelacht",
+          "geschnitten"
+        ],
+        [
+          "gezählt",
+          "bestellt"
+        ],
+        [
+          "gelacht",
+          "gegessen"
+        ],
+        [
+          "gezählt",
+          "geschnitten"
+        ]
+      ],
+      "why": "While he dithered, the last piece was eaten."
+    },
+    {
+      "id": "verb3-wf-16",
+      "i": 46,
+      "w": "verraten",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich kann Geheimnisse gut ___. Fragt meine Schwester. Oder besser nicht, ich habe ihr Geheimnis schon allen ___.",
+      "en": "I'm good at keeping secrets. Ask my sister. Or better not, I've already told everyone her secret.",
+      "options": [
+        [
+          "bewahren",
+          "verraten"
+        ],
+        [
+          "verraten",
+          "bewahren"
+        ],
+        [
+          "bewahren",
+          "verschwiegen"
+        ],
+        [
+          "teilen",
+          "versteckt"
+        ],
+        [
+          "erfinden",
+          "verraten"
+        ],
+        [
+          "erfinden",
+          "verschwiegen"
+        ]
+      ],
+      "why": "\"Oder besser nicht\" undoes the boast: he gave the secret away."
+    },
+    {
+      "id": "verb3-wf-17",
+      "i": 18,
+      "w": "beeinflussen",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Meine Stimme hat ganze Generationen ___, Darling. Zumindest die ___ meines Nachbarn.",
+      "en": "My voice has influenced whole generations, darling. At least my neighbour's cat.",
+      "options": [
+        [
+          "beeinflusst",
+          "Katze"
+        ],
+        [
+          "gelangweilt",
+          "Katze"
+        ],
+        [
+          "vergessen",
+          "Katze"
+        ],
+        [
+          "erschreckt",
+          "Katze"
+        ],
+        [
+          "beeinflusst",
+          "Garage"
+        ],
+        [
+          "erschreckt",
+          "Garage"
+        ]
+      ],
+      "why": "A grand claim, shrunk to one cat."
+    },
+    {
+      "id": "verb3-wf-18",
+      "i": 10,
+      "w": "sich gewöhnen",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ich habe mich an den Lärm der Baustelle ___. Jetzt kann ich ohne ihn nicht mehr ___.",
+      "en": "I've got used to the noise of the building site. Now I can't fall asleep without it.",
+      "options": [
+        [
+          "gewöhnt",
+          "einschlafen"
+        ],
+        [
+          "erinnert",
+          "schreien"
+        ],
+        [
+          "erinnert",
+          "einschlafen"
+        ],
+        [
+          "gewöhnt",
+          "schreien"
+        ],
+        [
+          "gewöhnt",
+          "bezahlen"
+        ],
+        [
+          "erinnert",
+          "bezahlen"
+        ]
+      ],
+      "why": "Getting used to it so much that she now needs it to sleep."
+    },
+    {
+      "id": "verb3-wf-19",
+      "i": 11,
+      "w": "sich kümmern",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Du warst krank. Hab mich um deinen Garten ___. Tomaten sind jetzt größer.",
+      "en": "You were ill. Looked after your garden. Tomatoes are bigger now.",
+      "options": [
+        [
+          "gekümmert"
+        ],
+        [
+          "gesorgt"
+        ],
+        [
+          "gedrückt"
+        ],
+        [
+          "gestritten"
+        ],
+        [
+          "geprügelt"
+        ],
+        [
+          "gerissen"
+        ]
+      ],
+      "why": "Bigger tomatoes mean someone looked after the garden."
+    },
+    {
+      "id": "verb3-wf-20",
+      "i": 29,
+      "w": "vorschlagen",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Darf ich etwas ___? Wir könnten die Sitzung ___. Ich habe früher bei der Feuerwehr gearbeitet, dort waren Sitzungen nie länger als vier Minuten.",
+      "en": "May I suggest something? We could shorten the meeting. I used to work for the fire brigade, meetings there were never longer than four minutes.",
+      "options": [
+        [
+          "vorschlagen",
+          "kürzen"
+        ],
+        [
+          "vorschlagen",
+          "verlängern"
+        ],
+        [
+          "vorschlagen",
+          "wiederholen"
+        ],
+        [
+          "bestellen",
+          "kürzen"
+        ],
+        [
+          "verkaufen",
+          "kürzen"
+        ],
+        [
+          "vorschlagen",
+          "feiern"
+        ]
+      ],
+      "why": "Four-minute meetings point one way: shorten it."
+    },
+    {
+      "id": "verb3-wf-21",
+      "i": 24,
+      "w": "beweisen",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Ich könnte jederzeit ___, dass ich der beste Koch der Stadt bin. Ich habe nur gerade keine Zeit.",
+      "en": "I could prove at any time that I'm the best cook in town. I just don't have time right now.",
+      "options": [
+        [
+          "beweisen"
+        ],
+        [
+          "bezweifeln"
+        ],
+        [
+          "bereuen"
+        ],
+        [
+          "behaupten"
+        ],
+        [
+          "leugnen"
+        ],
+        [
+          "verschweigen"
+        ]
+      ],
+      "why": "\"Keine Zeit\" is the classic excuse for not having to prove it."
+    },
+    {
+      "id": "verb3-wf-22",
+      "i": 36,
+      "w": "erledigen",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Du hast den Abwasch ___? Wirklich? Dann erklär mir bitte, warum die Gabeln ___ in der Schublade liegen.",
+      "en": "You've done the washing-up? Really? Then please explain why the forks are lying the wrong way round in the drawer.",
+      "options": [
+        [
+          "erledigt",
+          "falsch herum"
+        ],
+        [
+          "erledigt",
+          "richtig herum"
+        ],
+        [
+          "erledigt",
+          "ordentlich"
+        ],
+        [
+          "erledigt",
+          "sauber"
+        ],
+        [
+          "erledigt",
+          "sortiert"
+        ],
+        [
+          "erledigt",
+          "glänzend"
+        ]
+      ],
+      "why": "\"Wirklich?\" and \"warum\" need a fault in a finished job."
+    },
+    {
+      "id": "verb3-wf-23",
+      "i": 41,
+      "w": "erfahren",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich habe gestern ___, dass mein Nachbar früher Zauberer war. Seitdem ___ ich jeden Morgen meinen Hut, ob ein Kaninchen drin ist.",
+      "en": "I found out yesterday that my neighbour used to be a magician. Since then I check my hat every morning to see if there's a rabbit in it.",
+      "options": [
+        [
+          "erfahren",
+          "prüfe"
+        ],
+        [
+          "erzählt",
+          "prüfe"
+        ],
+        [
+          "erfahren",
+          "verkaufe"
+        ],
+        [
+          "bezweifelt",
+          "prüfe"
+        ],
+        [
+          "verschwiegen",
+          "trage"
+        ],
+        [
+          "erfahren",
+          "verliere"
+        ]
+      ],
+      "why": "New knowledge, new habit: checking the hat for a rabbit."
+    },
+    {
+      "id": "verb3-wf-24",
+      "i": 28,
+      "w": "verbieten",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Meine Ärztin hat mir Schokolade ___. Zum Glück hat sie Schokoladenkuchen nicht erwähnt.",
+      "en": "My doctor has forbidden me chocolate. Luckily she didn't mention chocolate cake.",
+      "options": [
+        [
+          "verboten"
+        ],
+        [
+          "empfohlen"
+        ],
+        [
+          "geschenkt"
+        ],
+        [
+          "verschrieben"
+        ],
+        [
+          "erlaubt"
+        ],
+        [
+          "gebracht"
+        ]
+      ],
+      "why": "\"Zum Glück\" finds a loophole, so there must be a ban."
+    },
+    {
+      "id": "verb3-wf-25",
+      "i": 35,
+      "w": "verschieben",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, wir sollen das Meeting um eine Stunde ___. Also habe ich den Tisch um einen Meter ___. Jetzt sind alle verwirrt.",
+      "en": "You said we should push the meeting back an hour. So I pushed the table one metre. Now everyone is confused.",
+      "options": [
+        [
+          "verschieben",
+          "verschoben"
+        ],
+        [
+          "verschieben",
+          "bemalt"
+        ],
+        [
+          "absagen",
+          "verschoben"
+        ],
+        [
+          "verlängern",
+          "verschoben"
+        ],
+        [
+          "verschieben",
+          "geputzt"
+        ],
+        [
+          "vorbereiten",
+          "verschoben"
+        ]
+      ],
+      "why": "One verb, two meanings: he moved the table instead of the meeting."
+    },
+    {
+      "id": "verb3-wf-26",
+      "i": 45,
+      "w": "versprechen",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Er ___ jedes Jahr, dass er abnimmt. Und jedes Jahr hält er Wort, nur ___ herum.",
+      "en": "Every year he promises he'll lose weight. And every year he keeps his word, just the other way round.",
+      "options": [
+        [
+          "verspricht",
+          "anders"
+        ],
+        [
+          "vergisst",
+          "anders"
+        ],
+        [
+          "bezweifelt",
+          "anders"
+        ],
+        [
+          "verspricht",
+          "richtig"
+        ],
+        [
+          "verlangt",
+          "anders"
+        ],
+        [
+          "verspricht",
+          "links"
+        ]
+      ],
+      "why": "\"Hält er Wort\" needs a promise, and \"anders herum\" means he puts weight on."
+    },
+    {
+      "id": "verb3-wf-27",
+      "i": 48,
+      "w": "überlegen",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Ich muss noch ein bisschen überlegen, ob ich den Hund adoptiere. Seit drei Monaten. Inzwischen hat ihn eine andere Familie ___.",
+      "en": "I need to think a bit more about whether to adopt the dog. For three months now. Meanwhile, another family has adopted him.",
+      "options": [
+        [
+          "adoptiert"
+        ],
+        [
+          "gefüttert"
+        ],
+        [
+          "gebadet"
+        ],
+        [
+          "fotografiert"
+        ],
+        [
+          "besucht"
+        ],
+        [
+          "gestreichelt"
+        ]
+      ],
+      "why": "Three months of thinking: someone else took the dog."
+    },
+    {
+      "id": "verb3-wf-28",
+      "i": 39,
+      "w": "verzichten",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ich ___ gern auf Smalltalk. Auf Kuchen würde ich nie ___.",
+      "en": "I happily do without small talk. I'd never do without cake.",
+      "options": [
+        [
+          "verzichte",
+          "verzichten"
+        ],
+        [
+          "bestehe",
+          "verzichten"
+        ],
+        [
+          "verzichte",
+          "warten"
+        ],
+        [
+          "achte",
+          "verzichten"
+        ],
+        [
+          "achte",
+          "warten"
+        ],
+        [
+          "verzichte",
+          "aufpassen"
+        ]
+      ],
+      "why": "The same verb both times: small talk she can skip, cake never."
+    },
+    {
+      "id": "verb3-wf-29",
+      "i": 13,
+      "w": "sich vorstellen",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Beim ersten Date habe ich mich mit dem falschen Namen ___. Ich war so ___, dass ich den Namen meines Hundes gesagt habe.",
+      "en": "On the first date I introduced myself with the wrong name. I was so nervous that I said my dog's name.",
+      "options": [
+        [
+          "vorgestellt",
+          "nervös"
+        ],
+        [
+          "vorgestellt",
+          "entspannt"
+        ],
+        [
+          "beworben",
+          "nervös"
+        ],
+        [
+          "verabschiedet",
+          "nervös"
+        ],
+        [
+          "vorgestellt",
+          "stolz"
+        ],
+        [
+          "beworben",
+          "entspannt"
+        ]
+      ],
+      "why": "Saying the dog's name on a first date: nerves."
+    },
+    {
+      "id": "verb3-wf-30",
+      "i": 26,
+      "w": "empfehlen",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Ich ___ jedem jungen Kollegen dasselbe, Darling: viel Wasser trinken und nie neben einem ___ auf der Bühne stehen. Die stehlen einem die Show.",
+      "en": "I recommend the same thing to every young colleague, darling: drink lots of water and never stand next to a dog on stage. They steal the show.",
+      "options": [
+        [
+          "empfehle",
+          "Hund"
+        ],
+        [
+          "verbiete",
+          "Hund"
+        ],
+        [
+          "empfehle",
+          "Stuhl"
+        ],
+        [
+          "verspreche",
+          "Hund"
+        ],
+        [
+          "empfehle",
+          "Vorhang"
+        ],
+        [
+          "verspreche",
+          "Stuhl"
+        ]
+      ],
+      "why": "Advice for colleagues, and only an animal steals the show."
+    },
+    {
+      "id": "verb3-wf-31",
+      "i": 38,
+      "w": "verlassen",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Ich ___ jede Party nach zehn Minuten. So bleibt sie mir in guter Erinnerung.",
+      "en": "I leave every party after ten minutes. That way I keep a good memory of it.",
+      "options": [
+        [
+          "verlasse"
+        ],
+        [
+          "besuche"
+        ],
+        [
+          "organisiere"
+        ],
+        [
+          "hasse"
+        ],
+        [
+          "lobe"
+        ],
+        [
+          "filme"
+        ]
+      ],
+      "why": "Ten minutes, then out: leaving early keeps it pleasant."
+    },
+    {
+      "id": "verb3-wf-32",
+      "i": 31,
+      "w": "ablehnen",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Die Einladung zum Umzug musste ich leider ___. Zufällig hatte ich an dem Tag schon ___, nämlich gar nichts.",
+      "en": "Sadly I had to turn down the invitation to help with the move. As it happened, I already had something on that day, namely nothing at all.",
+      "options": [
+        [
+          "ablehnen",
+          "etwas vor"
+        ],
+        [
+          "annehmen",
+          "etwas vor"
+        ],
+        [
+          "ablehnen",
+          "frei"
+        ],
+        [
+          "ablehnen",
+          "gegessen"
+        ],
+        [
+          "unterschreiben",
+          "etwas vor"
+        ],
+        [
+          "annehmen",
+          "frei"
+        ]
+      ],
+      "why": "\"Leider\" plus a plan that is \"gar nichts\": the lazy no."
+    },
+    {
+      "id": "verb3-wf-33",
+      "i": 9,
+      "w": "sich verlassen",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, ich kann mich auf dich ___. Ich habe mich auf dich ___. Du hast geschrien.",
+      "en": "You said I can rely on you. I sat down on you. You screamed.",
+      "options": [
+        [
+          "verlassen",
+          "gesetzt"
+        ],
+        [
+          "verlassen",
+          "verlassen"
+        ],
+        [
+          "freuen",
+          "gesetzt"
+        ],
+        [
+          "verlassen",
+          "gefreut"
+        ],
+        [
+          "konzentrieren",
+          "gesetzt"
+        ],
+        [
+          "verlassen",
+          "bezogen"
+        ]
+      ],
+      "why": "\"Sich auf jemanden verlassen\" taken literally: he sat on you."
+    },
+    {
+      "id": "verb3-wf-34",
+      "i": 22,
+      "w": "verändern",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Seit sie im Lotto gewonnen hat, hat sie sich ___ verändert. Sie ist ___ genauso unhöflich wie vorher, nur mit Hut.",
+      "en": "Since winning the lottery she hasn't changed one bit. She's still just as rude as before, only with a hat.",
+      "options": [
+        [
+          "kein bisschen",
+          "immer noch"
+        ],
+        [
+          "völlig",
+          "immer noch"
+        ],
+        [
+          "kein bisschen",
+          "nicht mehr"
+        ],
+        [
+          "sehr",
+          "endlich"
+        ],
+        [
+          "total",
+          "plötzlich"
+        ],
+        [
+          "völlig",
+          "nie"
+        ]
+      ],
+      "why": "\"Genauso wie vorher\" means nothing changed but the hat."
+    },
+    {
+      "id": "verb3-wf-35",
+      "i": 30,
+      "w": "zustimmen",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ich möchte dir gern ___, aber dann wäre meine Schwester ___. Kann ich euch beiden ein bisschen zustimmen?",
+      "en": "I'd like to agree with you, but then my sister would be offended. Can I agree with both of you a little?",
+      "options": [
+        [
+          "zustimmen",
+          "beleidigt"
+        ],
+        [
+          "zustimmen",
+          "froh"
+        ],
+        [
+          "zustimmen",
+          "erleichtert"
+        ],
+        [
+          "danken",
+          "stolz"
+        ],
+        [
+          "zustimmen",
+          "einverstanden"
+        ],
+        [
+          "danken",
+          "erleichtert"
+        ]
+      ],
+      "why": "\"Aber\" needs a problem with agreeing: the sister would be hurt."
+    },
+    {
+      "id": "verb3-wf-36",
+      "i": 44,
+      "w": "schaffen",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Ich habe es fast ___, pünktlich zu sein. Nur zwanzig Minuten haben gefehlt.",
+      "en": "I almost managed to be on time. Only twenty minutes were missing.",
+      "options": [
+        [
+          "geschafft"
+        ],
+        [
+          "aufgegeben"
+        ],
+        [
+          "versprochen"
+        ],
+        [
+          "gewagt"
+        ],
+        [
+          "bereut"
+        ],
+        [
+          "verboten"
+        ]
+      ],
+      "why": "\"Fast\" and twenty minutes short: almost managed."
+    },
+    {
+      "id": "verb3-wf-37",
+      "i": 5,
+      "w": "sich erinnern",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "An jeden Applaus ___ ich mich, Darling. An die Kritiken zum Glück ___.",
+      "en": "I remember every round of applause, darling. Luckily not the reviews.",
+      "options": [
+        [
+          "erinnere",
+          "nicht"
+        ],
+        [
+          "erinnere",
+          "genau"
+        ],
+        [
+          "erinnere",
+          "immer"
+        ],
+        [
+          "erinnere",
+          "oft"
+        ],
+        [
+          "erinnere",
+          "ungern"
+        ],
+        [
+          "erinnere",
+          "sehr"
+        ]
+      ],
+      "why": "\"Zum Glück\" means the bad reviews are forgotten."
+    },
+    {
+      "id": "verb3-wf-38",
+      "i": 20,
+      "w": "unterstützen",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Ich ___ jeden, der früh nach Hause gehen will. Ich hole ihm sogar die Jacke.",
+      "en": "I support anyone who wants to go home early. I even fetch their jacket.",
+      "options": [
+        [
+          "unterstütze"
+        ],
+        [
+          "kritisiere"
+        ],
+        [
+          "ignoriere"
+        ],
+        [
+          "überrede"
+        ],
+        [
+          "beneide"
+        ],
+        [
+          "verspotte"
+        ]
+      ],
+      "why": "Fetching the jacket is support."
+    },
+    {
+      "id": "verb3-wf-39",
+      "i": 25,
+      "w": "verhindern",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Eis auf der Treppe. Hab Salz gestreut. Hat deinen Sturz ___.",
+      "en": "Ice on the stairs. Spread salt. Prevented your fall.",
+      "options": [
+        [
+          "verhindert"
+        ],
+        [
+          "verursacht"
+        ],
+        [
+          "verschoben"
+        ],
+        [
+          "beschleunigt"
+        ],
+        [
+          "erklärt"
+        ],
+        [
+          "gefördert"
+        ]
+      ],
+      "why": "Salt on ice stops a fall."
+    },
+    {
+      "id": "verb3-wf-40",
+      "i": 32,
+      "w": "annehmen",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Bitte ___ Sie das Stück Kuchen an. Ich habe es extra für Sie ___, nach meinem alten Rezept aus dem U-Boot.",
+      "en": "Please accept the piece of cake. I baked it especially for you, from my old submarine recipe.",
+      "options": [
+        [
+          "nehmen",
+          "gebacken"
+        ],
+        [
+          "schauen",
+          "gebacken"
+        ],
+        [
+          "nehmen",
+          "gegessen"
+        ],
+        [
+          "nehmen",
+          "bestellt"
+        ],
+        [
+          "bieten",
+          "gebacken"
+        ],
+        [
+          "schauen",
+          "bestellt"
+        ]
+      ],
+      "why": "Made \"extra für Sie\", so he wants you to accept it."
+    },
+    {
+      "id": "verb3-wf-41",
+      "i": 21,
+      "w": "verbessern",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Ich habe Omas Rezept ___, ganz klar. Ich habe den Zucker durch ___ ersetzt. Oma ist sprachlos. Vor Begeisterung, nehme ich an.",
+      "en": "I've improved Grandma's recipe, no question. I replaced the sugar with salt. Grandma is speechless. With delight, I assume.",
+      "options": [
+        [
+          "verbessert",
+          "Salz"
+        ],
+        [
+          "verschlechtert",
+          "Salz"
+        ],
+        [
+          "kopiert",
+          "Salz"
+        ],
+        [
+          "verbessert",
+          "Zucker"
+        ],
+        [
+          "kopiert",
+          "Zucker"
+        ],
+        [
+          "verbessert",
+          "nichts"
+        ]
+      ],
+      "why": "He boasts of improving it; salt for sugar is why Grandma is speechless."
+    },
+    {
+      "id": "verb3-wf-42",
+      "i": 4,
+      "w": "vergleichen",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Ich habe vierzig Kissen ___, bevor ich eins gekauft habe. Jetzt liegt es ___ auf dem Sofa und ärgert mich.",
+      "en": "I compared forty cushions before buying one. Now it's lying crooked on the sofa and annoying me.",
+      "options": [
+        [
+          "verglichen",
+          "schief"
+        ],
+        [
+          "verglichen",
+          "gerade"
+        ],
+        [
+          "verloren",
+          "schief"
+        ],
+        [
+          "verschenkt",
+          "schief"
+        ],
+        [
+          "verglichen",
+          "perfekt"
+        ],
+        [
+          "verschenkt",
+          "gerade"
+        ]
+      ],
+      "why": "So careful a choice, and it still annoys him: it's crooked."
+    },
+    {
+      "id": "verb3-wf-43",
+      "i": 19,
+      "w": "entwickeln",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich habe in der Garage eine Maschine ___, die Pfannkuchen wendet. Meine eigene Erfindung. Sie wendet sie so ___, dass sie an der Decke kleben bleiben.",
+      "en": "I've developed a machine in the garage that flips pancakes. My own invention. It flips them so hard that they stick to the ceiling.",
+      "options": [
+        [
+          "entwickelt",
+          "kräftig"
+        ],
+        [
+          "entwickelt",
+          "vorsichtig"
+        ],
+        [
+          "repariert",
+          "kräftig"
+        ],
+        [
+          "geerbt",
+          "kräftig"
+        ],
+        [
+          "geerbt",
+          "sanft"
+        ],
+        [
+          "entwickelt",
+          "langsam"
+        ]
+      ],
+      "why": "His own invention, and pancakes on the ceiling: developed, and far too strong."
+    },
+    {
+      "id": "verb3-wf-44",
+      "i": 15,
+      "w": "erwarten",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Ich ___ nicht viel vom Leben, deshalb bin ich selten ___.",
+      "en": "I don't expect much from life, so I'm rarely disappointed.",
+      "options": [
+        [
+          "erwarte",
+          "enttäuscht"
+        ],
+        [
+          "erwarte",
+          "zufrieden"
+        ],
+        [
+          "verlange",
+          "glücklich"
+        ],
+        [
+          "erwarte",
+          "pünktlich"
+        ],
+        [
+          "erwarte",
+          "überrascht"
+        ],
+        [
+          "hoffe",
+          "froh"
+        ]
+      ],
+      "why": "Low expectations, few disappointments."
+    },
+    {
+      "id": "verb3-wf-45",
+      "i": 40,
+      "w": "bestehen",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Ich habe die Prüfung mit 51 Prozent ___. 50 Prozent hätten auch gereicht. Ich habe also ein Prozent ___.",
+      "en": "I passed the exam with 51 per cent. 50 per cent would have been enough. So I wasted one per cent.",
+      "options": [
+        [
+          "bestanden",
+          "verschwendet"
+        ],
+        [
+          "bestanden",
+          "gespart"
+        ],
+        [
+          "bestanden",
+          "zu wenig"
+        ],
+        [
+          "bestanden",
+          "gebraucht"
+        ],
+        [
+          "verpasst",
+          "gewonnen"
+        ],
+        [
+          "verpasst",
+          "gespart"
+        ]
+      ],
+      "why": "One per cent more than needed: in his eyes, wasted."
+    },
+    {
+      "id": "verb3-wf-46",
+      "i": 8,
+      "w": "sich bewerben",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Er hat sich als Koch ___, obwohl er nicht einmal Nudeln ___ kann.",
+      "en": "He has applied to be a cook, although he can't even cook pasta.",
+      "options": [
+        [
+          "beworben",
+          "kochen"
+        ],
+        [
+          "beworben",
+          "essen"
+        ],
+        [
+          "beworben",
+          "riechen"
+        ],
+        [
+          "beworben",
+          "tragen"
+        ],
+        [
+          "beworben",
+          "sehen"
+        ],
+        [
+          "beworben",
+          "heben"
+        ]
+      ],
+      "why": "\"Obwohl\" sets the job against the one skill he lacks."
+    },
+    {
+      "id": "verb3-wf-47",
+      "i": 3,
+      "w": "überzeugen",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Nach einer Stunde hatte mich die Verkäuferin vom roten Sofa ___. Dann fand ich das blaue auch schön, und sie musste von vorn anfangen.",
+      "en": "After an hour the saleswoman had convinced me about the red sofa. Then I liked the blue one too, and she had to start all over again.",
+      "options": [
+        [
+          "überzeugt"
+        ],
+        [
+          "weggezogen"
+        ],
+        [
+          "geholt"
+        ],
+        [
+          "verjagt"
+        ],
+        [
+          "gerettet"
+        ],
+        [
+          "geschubst"
+        ]
+      ],
+      "why": "\"Von vorn anfangen\" means persuading all over again."
+    },
+    {
+      "id": "verb3-wf-48",
+      "i": 12,
+      "w": "sich unterhalten",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Im Zug wollte sich ein Mann mit mir ___. Ich habe ihm ___ erklärt, wie Steuern funktionieren. Er hat sich umgesetzt.",
+      "en": "On the train a man wanted to chat with me. I explained to him in great detail how taxes work. He moved seats.",
+      "options": [
+        [
+          "unterhalten",
+          "ausführlich"
+        ],
+        [
+          "unterhalten",
+          "kurz"
+        ],
+        [
+          "treffen",
+          "ausführlich"
+        ],
+        [
+          "unterhalten",
+          "gar nicht"
+        ],
+        [
+          "unterhalten",
+          "knapp"
+        ],
+        [
+          "treffen",
+          "knapp"
+        ]
+      ],
+      "why": "A long tax lecture got rid of a chatty stranger."
+    },
+    {
+      "id": "verb3-wf-49",
+      "i": 14,
+      "w": "sich ärgern",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich ___ mich nie lange. Höchstens bis zum nächsten ___.",
+      "en": "I never stay annoyed for long. At most until the next joke.",
+      "options": [
+        [
+          "ärgere",
+          "Witz"
+        ],
+        [
+          "ärgere",
+          "Jahr"
+        ],
+        [
+          "freue",
+          "Witz"
+        ],
+        [
+          "beeile",
+          "Witz"
+        ],
+        [
+          "ärgere",
+          "Geburtstag"
+        ],
+        [
+          "ärgere",
+          "Monat"
+        ]
+      ],
+      "why": "A joke ends his annoyance: that's how he copes."
+    },
+    {
+      "id": "verb3-wf-50",
+      "i": 27,
+      "w": "erlauben",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Ich ___ nur meinen Fans, mich zu fotografieren, Darling. Zum Glück sind alle Menschen meine ___.",
+      "en": "I only allow my fans to photograph me, darling. Luckily all people are my fans.",
+      "options": [
+        [
+          "erlaube",
+          "Fans"
+        ],
+        [
+          "verweigere",
+          "Fans"
+        ],
+        [
+          "erlaube",
+          "Feinde"
+        ],
+        [
+          "erlaube",
+          "Freunde"
+        ],
+        [
+          "erlaube",
+          "Kritiker"
+        ],
+        [
+          "empfehle",
+          "Feinde"
+        ]
+      ],
+      "why": "A strict rule that lets everyone in: everyone is a fan."
+    }
+  ]
+}
