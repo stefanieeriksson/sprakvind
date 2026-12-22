@@ -491,13 +491,37 @@
     },
     {
       "n": "New orders (hard and DNA)",
-      "what": "Hard chatty, hard decoy and DNA orders for one goods shop in one language, added to voiced/market-<shop>.json (Café done in sv, es, de; en and fr in PRs, Dec 2026).",
+      "what": "Hard chatty, hard decoy and DNA orders for one goods shop in one language, added to voiced/market-<shop>.json (Café done in sv, es, de, en, fr, Dec 2026; hard chatty/decoy rules rewritten 22 Dec 2026).",
       "prompt": "Do the \"New orders (hard and DNA)\" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Hard chatty: 10. Hard decoy: 10. DNA: 10.",
       "kind": "activity",
       "links": [
         [
           "Recipe",
           "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-new-orders-hard-and-dna"
+        ]
+      ]
+    },
+    {
+      "n": "Rework hard orders",
+      "what": "Refits the 21 Dec 2026 hard chatty and hard decoy orders of one shop in one language to the rewritten rules, keeping ids and voices.",
+      "prompt": "Do the \"Rework hard orders\" task in docs/gemini-tasks.md. Language: sv. Shop: cafe.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-rework-hard-orders"
+        ]
+      ]
+    },
+    {
+      "n": "Generic DNA orders",
+      "what": "DNA orders with gaps for the things, written once per language (voiced/market-dna.json), filled from the shelf in every goods shop; the game code to use them is not built yet.",
+      "prompt": "Do the \"Generic DNA orders\" task in docs/gemini-tasks.md. Language: sv. Generic DNA: 20.",
+      "kind": "activity",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-generic-dna-orders"
         ]
       ]
     },

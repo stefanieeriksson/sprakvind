@@ -866,7 +866,8 @@ mix: single, multi, chatty/decoy easy (every voiced order without `"hard"`), cha
 
 **After the pilot (21 Dec 2026):** the Café was done in sv, es, de, en and fr. The DNA orders worked best. Hard chatty
 orders were too easy (the item was the only food named) and hard decoys could often be solved by finding the one item
-with an article; the rules below were added for that. Don't do more than the prompt asks for.
+with an article. The hard chatty and hard decoy rules were rewritten on 22 Dec 2026 (Stefanie): A2–B2, and decoys that
+are more than refusals. The pilot's orders are refit with "Rework hard orders" below. Don't do more than the prompt asks for.
 
 **Inputs:** a language, one goods shop, and how many: `Hard chatty: <n>`, `Hard decoy: <n>`, `DNA: <n>` (default 10 each).
 
@@ -878,24 +879,44 @@ its voiced file, and for DNA the language's own four packs (`packs/dwho.json`, `
 right thing, the order is not hard: rewrite it.
 
 **Hard chatty** (`"lv": "chatty", "hard": 1`) and **hard decoy** (`"lv": "decoy", "hard": 1`):
+- Level A2–B2. Hard because of how it is said: longer clauses, conditions, word order, the order late in the sentence.
+  Not because of rare words for the shop's items.
 - The order is *inside* the talk, as a part of a longer sentence: "Te är för folk med små planer, så för mig får det bli en
   kaffe." Never on its own ("En kaffe, tack."), not even at the end.
-- Vary how they ask, and use no way more than twice in a batch: it'll have to be, I'm leaning towards, she needs, could you
-  pack, there's room for… At most 2 in 10 say please or thank you, and never right beside the order.
+- 8 to 30 words. Mostly one item; at most 30% have two.
+- Vary how they ask: it'll have to be, I'm leaning towards, she needs, could you pack, there's room for… No way in more
+  than 20% of the batch. At most 20% say please or thank you, and never right beside the order.
 - Vary where it comes: about a third each early, in the middle and late.
-- Hard decoy: the refused thing gets as much room as the wanted one, and now and then it is said last or has a number too
-  ("En hjärna som min klarar sig inte på en smörgås, den behöver en pizza."). The no can be said without the word "no", but once you
-  have seen the translation it must be plain that there was only one right answer.
-- Hard because of how it is said, not because of rare words: words at A1–A2, apart from at most one that can be guessed.
-- 8 to 20 words. Mostly one item; at most 3 in 10 have two.
-- Hard chatty: the item must not be the only thing you can catch. In at least half, put another number or another
-  food or drink in the talk that is *not* ordered ("I min plan står det att jag äter en sallad klockan tolv, och nu är
-  den två minuter i tolv."; "…medan min granne äter sin tredje pizza"). Spotting the shop's word alone must not be enough.
-- Hard decoy: the refused thing looks just like the wanted one. In most, it has its own article (en/ett, un/una,
-  ein/eine…) or a number too ("…för en kaka till kaffet ger mig två timmars dåligt samvete"), so a player can't pick the
-  answer by finding the one with an article.
-- Vary how the sentence is built, not only the words: no more than 5 in 20 joined by the same little word (för, så,
-  men / porque, así que / denn, also…). Use questions, two short sentences, a condition (om…), the order first or last.
+- Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
+  more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
+- **Hard chatty:** the talk around the order can't be mistaken for an order: no other item of the shop, and no other
+  number that could be served. It is hard because the order is hidden in the talk.
+- **Hard decoy:** something in the talk could be served by mistake. It doesn't have to be a refusal. Ways to do it (not a
+  full list; new ways are welcome):
+  - for later or somewhere else: "…och sedan tårta hemma"
+  - someone else's food: "min bror åt pizza i går"
+  - last time: "i går tog jag en korv"
+  - something they already have: "jag har redan ett bröd hemma"
+  - what the person before them ordered: "han framför mig tog tre korvar"
+  - a question about one thing, then an order for another: "Är tårtan färsk? Då tar jag en kaka."
+  - something sold out: "ni har visst slut på glass"
+  - the shop's word inside another word: glassbil, kaffekopp, tårtkalas
+  - the word as a name: "min katt heter Muffin"
+  - an idiom with the word: "det är inte min kopp te", "kaka på kaka"
+  - the word as a size or a comparison: "en hund stor som en pizza"
+  - a price comparison: "tårtan kostar lika mycket som tre kakor"
+  - a wish they won't act on: "jag drömmer om pizza, men…"
+  - advice they ignore: "mamma säger att jag ska äta sallad"
+  - a number about something else: the time, an age, a price, a bus line
+  - food for an animal, or a use other than eating: "korven är till hunden"
+  - a mistake last time: "förra gången fick jag en muffin av misstag"
+  - a refusal: the refused thing gets as much room as the wanted one, and the no can be said without the word "no"
+
+  At least 6 ways in a batch, and none in more than 20%. Once you have seen the translation it must be plain that there
+  was only one right answer.
+- **A good way for either:** a small word from any DNA pack decides inside the talk: "Vi har gått hela vägen från
+  stationen i regnet, och nu vill alla fyra ha en varm soppa, utom min dotter, som aldrig fryser." → 3 soppor. Then also
+  add `dna`, `why` and `"keep": 1`, as in DNA orders.
 
 **DNA** (`"lv": "dna"`, `"dna": ["utom", "alla"]`, `"keep": 1`):
 - A small word decides what to serve, or how many. Take it away or misread it, and the wrong thing lands on the counter:
@@ -905,7 +926,8 @@ right thing, the order is not hard: rewrite it.
 - `dna`: the small word or words that decide, written exactly as in the language's DNA packs. At least one must be there.
 - Good for this: all / none, with / without / except, both / neither / either, each, some, same, instead, for me / for him, first / then
   (a change of mind). Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
-- No small word decides in more than 2 of 10, and no two orders have the same build.
+- The same small word decides in at most 20% of the batch, and no two orders have the same build.
+- A small word deciding inside longer talk is written as a hard chatty or hard decoy order (see above).
 - Do the sum yourself and write it in `why`, in the language's base language, short: "four people, all except one: 3". `items` is the
   answer: 1 to 6 of each thing, at most 3 things.
 - Only one answer. "A couple of", "some" or "a few" without a number is not checkable.
@@ -928,10 +950,75 @@ right thing, the order is not hard: rewrite it.
 1. Language: natural, correct, how someone would really say it.
 2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.
 3. Shortcuts (hard chatty and hard decoy): could someone who knows only the shop's words, and none of the rest, still
-   serve it? Only the shop's word in the sentence, or the only one with an article or a number: rewrite it.
+   serve it? Only the shop's word in the sentence, or the only item word with an article: rewrite it.
 
 **PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
 used, and what in this recipe was unclear or hard to follow (that is what the pilot is for).
+
+## Recipe: Rework hard orders
+
+**Why:** the hard chatty and hard decoy orders from 21 Dec 2026 (Café; sv, es, de, en, fr) were written before the recipe
+was fixed: most hard chatty orders were too easy, and many hard decoys could be solved by finding the one item with an
+article.
+
+**Inputs:** a language and a shop.
+
+**Read first:** "New orders (hard and DNA)" above, and what it tells you to read.
+
+**Do:** check every order in `languages/<code>/voiced/market-<shop>.json` with `"hard": 1` and `lv` chatty or decoy
+against "New orders (hard and DNA)":
+- If it already follows it, leave it.
+- If not, refit it: keep the voice, the idea and the joke where you can, and change the sentence until it follows the
+  rules. Don't throw it away and write a new one. Keep its `id` and `v`; change `items` only if the refit needs it; rewrite
+  `en` to match.
+- Leave every other order in the file as it is (the easy ones and the DNA ones).
+
+**Check before the PR:** as in "New orders (hard and DNA)", for the orders you changed, and the batch rules (20%, at least
+6 decoy ways) for all its hard chatty and hard decoy orders together.
+
+**PR:** branch `lang/<code>-rework-hard-<shop>`. In the description: how many were refit, how many left as they were, and
+the decoy ways used.
+
+## Recipe: Generic DNA orders
+
+**Why:** DNA orders worked best in the pilot, but they are written for one shop. Generic ones are written once per
+language with gaps for the things; the game fills them from the shift's shelf, so every goods shop (and the mixed market)
+gets DNA customers. In a shop with its own DNA orders about 35% of the DNA customers say a generic one (her choice). The
+game needs code to use them (not built yet).
+
+**Inputs:** a language and how many: `Generic DNA: <n>`.
+
+**Read first:** `docs/voices.md`, the DNA part of "New orders (hard and DNA)" (its rules hold here, except where this
+recipe says otherwise), and the language's four DNA packs.
+
+**Each order:**
+- `t` and `en` hold gaps for one or two things, `x` and `y`:
+  - `{x:1}` one, with its article: "en kaka", "a cake", "una manzana", "einen Apfel" (German: the accusative)
+  - `{x:pl}` the plural without a number: "kakor", "cakes"
+  - `{x:2}` … `{x:6}` that many: "tre kakor", "three cakes"
+- `ask`: how many of each the customer wants, the answer: `{"x": 3}`, or `{"x": 1, "y": 0}` (0: mentioned, not wanted).
+- `dna` and `why`, as in DNA orders, and a voice `v` by the slot list.
+- It must work for any thing in any goods shop: no eating or drinking words, nothing that fits only food, animals or toys.
+- No word that points back to the thing ("soppan", "den", "it", "la", "ihn"): its form changes with the thing. Say it
+  again with a gap, or build the sentence so it isn't needed.
+- The same small word in at most 20% of the batch; no two orders with the same build.
+
+**File:** `languages/<code>/voiced/market-dna.json`, after what is there. Change and remove nothing.
+
+```json
+{
+  "format": "sprakvind-voiced-dna/1",
+  "lang": "sv",
+  "orders": [
+    { "v": "literal@4", "dna": ["alla", "utom"], "why": "four people, all except one: 3", "t": "Vi är fyra. Alla vill ha {x:1}, utom jag. Jag har principer.", "en": "There are four of us. Everyone wants {x:1}, except me. I have principles.", "ask": { "x": 3 } }
+  ]
+}
+```
+
+**Check before the PR:** fill each order with three very different things from different shops, and read it: natural,
+correct, and the same answer each time. Then the answers pass: read only `t`, work out `ask`, compare.
+
+**PR:** branch `lang/<code>-generic-dna`. In the description: how many, the DNA words used, and what was unclear.
 
 ## Recipe: First round questions
 
