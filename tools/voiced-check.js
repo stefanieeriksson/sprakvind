@@ -263,7 +263,7 @@ for (const file of files) {
           DNA: o => o.lv === 'dna'
         };
       for (const [k, f] of Object.entries(kinds)) {
-        const a = (d.orders || []).filter(f),
+        const a = (d.orders || []).filter(o => o.src === 'bar1' && !o.drop && f(o)),
           n = a.length;
         if (n < 6) continue;
         const two = a.filter(o => (o.items || []).length >= 2).length,

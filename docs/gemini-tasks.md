@@ -1005,11 +1005,13 @@ school"; "last time I asked for X and got Y"). A player meets every shop in one 
 
 **Voices:** the 18-slot list of "Voiced sentences", in order, the three kinds mixed.
 
-**File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing.
+**File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing. Every new
+order gets `"src": "bar1"` (written to the bar, from 22 Dec 2026): that is how they are told apart from the older ones,
+and the check's spread counts only these.
 
 ```json
-{ "v": "wit@3", "lv": "decoy", "hard": 1, "t": "…", "en": "…", "items": [{ "w": "en pizza", "q": 1 }] },
-{ "v": "literal@4", "lv": "dna", "dna": ["alla", "utom"], "keep": 1, "why": "four people, all except one: 3", "t": "…", "en": "…", "items": [{ "w": "en glass", "q": 3 }] }
+{ "v": "wit@3", "src": "bar1", "lv": "decoy", "hard": 1, "t": "…", "en": "…", "items": [{ "w": "en pizza", "q": 1 }] },
+{ "v": "literal@4", "src": "bar1", "lv": "dna", "dna": ["alla", "utom"], "keep": 1, "why": "four people, all except one: 3", "t": "…", "en": "…", "items": [{ "w": "en glass", "q": 3 }] }
 ```
 
 **Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning
