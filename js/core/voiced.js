@@ -128,6 +128,7 @@ function vrBarBind(el) {
               file: m.f,
               status: m.s,
               why: m.why || '',
+              c: m.c || '', // her comment (Order review)
               v: m.v,
               t: m.t,
               at: m.at
