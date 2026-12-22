@@ -4,14 +4,23 @@
 // text, as they have no ids) and the frames the generator fills (games/market-orders.js; the restaurant's openings).
 // One row per order: shop, kind, voice, the order and its translation, what it asks for, the DNA words, its batch, the
 // mark and her comment. Filters on all of them (and word count, number of things, a number above 1, colour or size, a
-// text search). Keys on the highlighted row: ↑ / ↓ the one before / the next, Enter the next, → Approve, ← Deny, Q hear it.
+// text search). Two tabs (her design, 22 Dec 2026): Review (the rows) and Overview (a grid of how many orders each shop has
+// of each kind, with the same filters but Shop and Kind; a number opens those orders in Review). Keys on the highlighted row: ↑ / ↓ the one before / the next, Enter the next, → Approve, ← Deny, Q hear it.
 // Approved is final (no undo; the recipes leave approved orders alone); a denied one can still be approved. The marks
 // are the shared ones of core/voiced.js (browser key, Export all / Export drops), with her comment in "c"; Claude
 // applies the export: denied orders go to languages/<code>/voiced/bad_examples/ (ids x_<id>_<date>; a hand-written one
 // to bad_examples/hand-<shop>.json), approved get "ok"; a denied frame is taken out of the code.
 const ORV = {
   i: 0,
-  f: { shop: '', kind: '', voice: '', src: '', st: 'new', n: '', q: '', cs: '', wc: '', dna: '', s: '' }
+  tab: 'rev',
+  // each tab keeps its own filters (the Overview starts with every status)
+  fs: {
+    rev: { shop: '', kind: '', voice: '', src: '', st: 'new', n: '', q: '', cs: '', wc: '', dna: '', s: '' },
+    ov: { shop: '', kind: '', voice: '', src: '', st: '', n: '', q: '', cs: '', wc: '', dna: '', s: '' }
+  },
+  get f() {
+    return this.fs[this.tab];
+  }
 };
 const ORV_KIND = {
   single: 'Single',
@@ -156,11 +165,20 @@ const ORV_F = [
 ];
 const orvVals = (o, fn) => [].concat(fn(o)).filter(x => x != null && x !== '');
 // the orders that pass every filter (but the one named in skip: for counting that filter's options)
+// in the Overview the grid itself is the shop and the kind, so those two filters don't apply there
+const orvSkip = skip => [].concat(skip || [], ORV.tab === 'ov' ? ['shop', 'kind'] : []);
+const ORV_TABS = [
+  ['rev', 'Review'],
+  ['ov', 'Overview']
+];
+const ORV_COLS = ['single', 'multi', 'ce', 'ch', 'de', 'dh', 'dna', 'fix', 'form', 'frame'];
 function orvList(skip) {
-  const f = ORV.f,
+  const sk = orvSkip(skip),
+    f = ORV.f,
     s = f.s.trim().toLowerCase();
   return orvAll().filter(o => {
-    for (const [k, , fn] of ORV_F) if (k !== skip && f[k] && !orvVals(o, fn).includes(f[k])) return false;
+    for (const [k, , fn] of ORV_F)
+      if (!sk.includes(k) && f[k] && !orvVals(o, fn).includes(f[k])) return false;
     if (s && !(String(o.t) + ' ' + String(o.en || '') + ' ' + String(o.id || '')).toLowerCase().includes(s))
       return false;
     return true;
@@ -206,6 +224,43 @@ const orvStTxt = o => {
   const m = vrMark(o);
   return !m ? '' : m.s === 'ok' ? 'Approved' : 'Denied';
 };
+// the Overview: one row per shop (generic DNA and the generator's frames under "Every goods shop"), one column per kind,
+// shaded by count (0: a dashed gap), totals on the right and at the bottom; rows and columns are all that exist unfiltered
+function orvOv(all, L) {
+  const cols = ORV_COLS.filter(k => all.some(o => orvKind(o) === k)),
+    rows = ['all'].concat(SHOPS.map(s => s.id)).filter(id => all.some(o => o.vs === id)),
+    n = {},
+    rt = {},
+    ct = {};
+  for (const o of L) {
+    const r = o.vs,
+      k = orvKind(o);
+    n[r + '|' + k] = (n[r + '|' + k] || 0) + 1;
+    rt[r] = (rt[r] || 0) + 1;
+    ct[k] = (ct[k] || 0) + 1;
+  }
+  const max = Math.max(1, ...Object.values(n)),
+    cell = (r, k) => {
+      const v = n[r + '|' + k] || 0;
+      // a dashed gap only where this shop has such orders at all (no fix-it jobs in the café)
+      if (!v)
+        return all.some(o => o.vs === r && orvKind(o) === k)
+          ? '<td><span class="orv0" aria-label="none with these filters"></span></td>'
+          : '<td></td>';
+      const a = 0.1 + 0.8 * Math.sqrt(v / max);
+      return `<td><button type="button" class="orvc${a > 0.55 ? ' dk' : ''}" data-orvg="${esc(r)}|${k}" style="--a:${a.toFixed(2)}" title="${esc(orvShopName(r))} · ${esc(ORV_KIND[k])}: ${v}">${v}</button></td>`;
+    };
+  return `<div class="orvgw"><table class="orvg"><thead><tr><th>Shop</th>${cols
+    .map(k => `<th>${esc(ORV_KIND[k])}</th>`)
+    .join('')}<th class="orvtot">Total</th></tr></thead><tbody>${rows
+    .map(
+      r =>
+        `<tr><th lang="${LANG.code}">${esc(orvShopName(r))}</th>${cols.map(k => cell(r, k)).join('')}<td class="orvtot">${rt[r] || 0}</td></tr>`
+    )
+    .join('')}</tbody><tfoot><tr><th>Total</th>${cols
+    .map(k => `<td class="orvtot">${ct[k] || 0}</td>`)
+    .join('')}<td class="orvtot">${L.length}</td></tr></tfoot></table></div>`;
+}
 function orvDraw() {
   if (!orvShops().length)
     return void (stageEl.innerHTML = '<p class="pvwait">No shops in this language.</p>');
@@ -219,26 +274,60 @@ function orvDraw() {
   ORV.i = Math.max(0, Math.min(ORV.i, L.length - 1));
   const o = L[ORV.i],
     m = o && vrMark(o);
-  stageEl.innerHTML = `<div class="orv" lang="en"><div class="orvh"><h3>Order review</h3><p class="hh">${esc(LANG.name)} · ${all.length} orders, ${all.filter(vrNew).length} not reviewed · showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.</p></div>
- <div class="orvfs">${ORV_F.map(orvSel).join('')}<label class="orvf orvq"><span>Search</span><input type="search" data-orvs value="${esc(ORV.f.s)}" placeholder="Words in the order or translation"></label></div>
- ${
-   o
-     ? `<div class="orvcur"><p class="orvt" lang="${LANG.code}">${esc(o.t)}</p><p class="orve">${esc(o.en || '')}</p>
+  const ov = ORV.tab === 'ov',
+    rev = ov
+      ? ''
+      : `${
+          o
+            ? `<div class="orvcur"><p class="orvt" lang="${LANG.code}">${esc(o.t)}</p><p class="orve">${esc(o.en || '')}</p>
   <div class="orvact"><input type="text" id="orvc" value="${esc((m && m.c) || '')}" placeholder="Comment (optional)" aria-label="Comment">${
     m && m.s === 'ok'
       ? '<span class="orvok">Approved</span>'
       : `<button type="button" class="sec" id="orvno">← Deny</button><button type="button" class="pri" id="orvyes">Approve →</button>`
   }<button type="button" class="sec" id="orvsay">Q Hear it</button></div></div>`
-     : ''
- }
+            : ''
+        }
  <div class="orvtw"><table class="orvtb"><thead><tr><th>Shop</th><th>Kind</th><th>Voice</th><th>Order</th><th>Asks for</th><th>DNA</th><th>Batch</th><th>Status</th><th>Comment</th></tr></thead><tbody>${L.map(
    (x, i) => {
      const mk = vrMark(x);
      return `<tr data-orvr="${i}"${i === ORV.i ? ' class="on" aria-selected="true"' : ''}><td lang="${LANG.code}">${esc(orvShopName(x.vs))}</td><td>${esc(ORV_KIND[orvKind(x)] || '')}</td><td>${esc(orvVoice(x))}</td><td><span lang="${LANG.code}">${esc(x.t)}</span><small>${esc(x.en || '')}</small></td><td lang="${LANG.code}">${esc(orvAsks(x))}</td><td lang="${LANG.code}">${esc((x.dna || []).join(', '))}</td><td>${esc(ORV_BATCH[orvBatch(x)])}</td><td class="orvs-${orvSt(x)}">${orvStTxt(x)}</td><td>${esc((mk && mk.c) || '')}</td></tr>`;
    }
  ).join('')}</tbody></table>${L.length ? '' : '<p class="orvdone">No orders match these filters.</p>'}</div>
- <div class="orvfoot">${vrBar()}</div></div>`;
+ <div class="orvfoot">${vrBar()}</div>`;
+  stageEl.innerHTML = `<div class="orv" lang="en"><div class="orvh"><h3>Order review</h3><div class="orvtabs" role="tablist">${ORV_TABS.map(
+    ([v, t]) =>
+      `<button type="button" role="tab" data-orvtab="${v}" aria-selected="${ORV.tab === v}">${t}</button>`
+  ).join(
+    ''
+  )}</div><p class="hh">${esc(LANG.name)} · ${all.length} orders, ${all.filter(vrNew).length} not reviewed · ${
+    ov
+      ? `counting ${L.length} with these filters. Click a number to see those orders in Review.`
+      : `showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.`
+  }</p></div>
+ <div class="orvfs">${ORV_F.filter(([k]) => !ov || !['shop', 'kind'].includes(k))
+   .map(orvSel)
+   .join(
+     ''
+   )}<label class="orvf orvq"><span>Search</span><input type="search" data-orvs value="${esc(ORV.f.s)}" placeholder="Words in the order or translation"></label></div>
+ ${ov ? orvOv(all, L) : rev}</div>`;
   vrBarBind(stageEl);
+  stageEl.querySelectorAll('[data-orvtab]').forEach(
+    b =>
+      (b.onclick = () => {
+        ORV.tab = b.dataset.orvtab;
+        orvDraw();
+      })
+  );
+  stageEl.querySelectorAll('[data-orvg]').forEach(
+    b =>
+      (b.onclick = () => {
+        const [shop, kind] = b.dataset.orvg.split('|');
+        ORV.fs.rev = Object.assign({}, ORV.fs.ov, { shop, kind });
+        ORV.tab = 'rev';
+        ORV.i = 0;
+        orvDraw();
+      })
+  );
   stageEl.querySelectorAll('[data-orvf]').forEach(
     el =>
       (el.onchange = () => {
@@ -300,7 +389,7 @@ function orvMarkIt(s) {
 }
 // the keys (only on this screen; never while typing in a filter or the comment)
 document.addEventListener('keydown', e => {
-  if (mode !== 'orv' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  if (mode !== 'orv' || ORV.tab !== 'rev' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
   const t = e.target;
   if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) {
     if (e.key === 'Enter' && t.id === 'orvc') t.blur(); // the comment is kept on change
