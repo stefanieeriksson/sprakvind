@@ -989,7 +989,7 @@ the decoy ways used.
 **Why:** DNA orders worked best in the pilot, but they are written for one shop. Generic ones are written once per
 language with gaps for the things; the game fills them from the shift's shelf, so every goods shop (and the mixed market)
 gets DNA customers. In a shop with its own DNA orders about 35% of the DNA customers say a generic one (her choice). The
-game needs code to use them (not built yet).
+game uses them through games/market-dna.js.
 
 **Inputs:** a language and how many: `Generic DNA: <n>`.
 

@@ -92,6 +92,8 @@ js/
     market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
     market-voiced.js  Voiced orders (Test mode): a goods shop's languages/<code>/voiced/market-<shop>.json joins its orders;
                       Voiced only On / All / Unapproved; the bubble says who talks, with Approve / Drop (core/voiced.js).
+    market-dna.js     Generic DNA orders: languages/<code>/voiced/market-dna.json, written once per language with gaps
+                      ({x:1}, {x:pl}, {x:3}) filled from the shelf; 35% of DNA customers in a shop with its own DNA orders.
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.

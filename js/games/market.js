@@ -332,6 +332,15 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
     if (vrMode(sv && sv.cfg) !== 'off' && all.some(x => x.o.v)) all = all.filter(x => x.o.v);
     const ns = all.filter(x => !x.o.vt || !MKV_SEEN.has(x.o.vt));
     if (ns.length) all = ns;
+    // a DNA customer: the shop's own order, or a generic one filled from the shelf (games/market-dna.js)
+    if (kd === 'dna' && mkdTurn(all.length)) {
+      const g = mkdMake(shop, shelf ? [...shelf] : sv && sv.shop === shop ? sv.shelf : null);
+      if (g) {
+        used.add(g.o.t);
+        used.last = g.o.t;
+        return g;
+      }
+    }
     if (kd === 'single') n = 1;
     else if (kd === 'multi') n = Math.max(2, n);
     else gen = false;

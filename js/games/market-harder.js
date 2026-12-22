@@ -202,6 +202,7 @@ function kdCounts(sh, cfg) {
       if (o && o.t && (o.items || []).length && o.items.every(it => itemOf(it.w)))
         n[ordKind(o)] = (n[ordKind(o)] || 0) + 1;
   if (typeOf(sh).generated && genLang()) n.single = n.multi = Infinity;
+  if (mkdList().length) n.dna = (n.dna || 0) + mkdList().length; // generic DNA orders fit every goods shop (games/market-dna.js)
   return n;
 }
 // the Order type bar (her design, 22 Dec 2026): Adaptive, or Single / Combos / Chatty / Complex picked together

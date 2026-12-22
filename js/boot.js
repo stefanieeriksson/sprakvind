@@ -43,6 +43,7 @@ addEventListener('error', e => {
     'games/market-vary.js',
     'games/market.js',
     'games/market-voiced.js',
+    'games/market-dna.js',
     'games/market-services.js',
     'games/market-fix-art.js',
     'games/market-art.js',

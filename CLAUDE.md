@@ -248,6 +248,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
   Order review (Test mode, Admin; games/order-review.js): the voiced orders one by one, Approve / Drop.
   Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
+  Generic DNA orders (games/market-dna.js, voiced/market-dna.json): written once per language with gaps for the
+  things, filled from the shelf; every goods shop and the mixed market gets DNA customers, 35% generic where the shop has
+  its own DNA orders (her choice, 22 Dec 2026).
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey
