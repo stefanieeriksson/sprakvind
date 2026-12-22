@@ -878,6 +878,12 @@ its voiced file, and for DNA the language's own four packs (`packs/dwho.json`, `
 **The test for all three:** cover everything except the shortest sentence that names an item. If you can still serve the
 right thing, the order is not hard: rewrite it.
 
+**No puzzles (all kinds, 22 Dec 2026):** a customer orders, they don't set a riddle. No weights, measures, prices or
+facts the player must know (how many legs a dog has, litres per fish, kilos per horse); no "between four and six", "count
+the letters", gaps between trees or rows to fill; no fractions beyond "half" (at most 10% of a batch). At most one step
+between what is said and what is served: "four of us, all except me" is one step; "ten buses, half were late, one bun for
+each on time" is three. If you have to work it out on paper, rewrite it.
+
 **Hard chatty** (`"lv": "chatty", "hard": 1`) and **hard decoy** (`"lv": "decoy", "hard": 1`):
 - Level A2–B2. Hard because of how it is said: longer clauses, conditions, word order, the order late in the sentence.
   Not because of rare words for the shop's items.
@@ -889,10 +895,9 @@ right thing, the order is not hard: rewrite it.
 - Vary where it comes: about a third each early, in the middle and late.
 - Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
   more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
-- **Hard chatty:** the order is hidden in the talk, *and* a small word or a bit of logic decides how many or what:
+- **Hard chatty:** the order is hidden in the talk, *and* a small word from the DNA packs decides how many or what:
   "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs a pancake except the
-  pilot" → 3; "Une madeleine pèse vingt-cinq grammes… exactement cent grammes" → 4. Add `why` and `"keep": 1`, and
-  `dna` when a small word decides.
+  pilot" → 3. Add `dna`, `why` and `"keep": 1`.
 - Hard chatty: no other food, drink or thing in the talk, from the shop or not, and no other number that could be
   served; that is what decoys are for.
 - **Hard decoy:** something in the talk could be served by mistake. It doesn't have to be a refusal. Ways to do it (not a
@@ -1014,6 +1019,7 @@ recipe says otherwise), and the language's four DNA packs.
 - Nothing that belongs to another shop or service (a gate that was fixed, a table booked) and nothing unkind to an animal
   or a person: the thing may be a puppy.
 - People are clear: "han", "hon", "honom" (he, she, him…) point to one person only.
+- No puzzles, as in "New orders (hard and DNA)": no weights, measures or facts to know, no riddles, at most one step.
 - Fresh in each language: don't translate another language's orders, and keep most ideas new, also when another
   language’s file is there to see. A shared idea now and then is fine.
 
