@@ -150,7 +150,8 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
-    order-review.js   Order review (Test mode, Admin): the Market's voiced orders one by one, to Approve or Drop.
+    order-review.js   Order review (Test mode, Admin): every Market order of the language (voiced, generic DNA, hand-written, generator frames) as a filterable table; ↑ ↓ / Enter move,
+                      → approve (final), ← deny, Q hear it; comments; marks and export shared with core/voiced.js.
     coverage.js         Coverage ("cov", Test mode, laptops): which language content exists per pack and language, and where it
                         is used. Counts read live from the language files; the constructs, where they are used and notes
                         from data/coverage.json (kept by Claude). Tabs: Summary, Activities, Words, Activity content.
