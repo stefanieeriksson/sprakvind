@@ -92,6 +92,9 @@ js/
     market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
     market-voiced.js  Voiced orders (Test mode): a goods shop's languages/<code>/voiced/market-<shop>.json joins its orders;
                       Voiced only On / All / Unapproved; the bubble says who talks, with Approve / Drop (core/voiced.js).
+    (bad orders)      languages/<code>/voiced/bad_examples/market-<shop>.json: orders removed from the game (ids
+                      x_<id>_<yyyy_mm_dd>, reason in "drop"); never loaded (the build copies only voiced/*.json), kept as
+                      examples of what not to write. Never copy from them.
     market-dna.js     Generic DNA orders: languages/<code>/voiced/market-dna.json, written once per language with gaps
                       ({x:1}, {x:pl}, {x:3}) filled from the shelf; 35% of DNA customers in a shop with its own DNA orders.
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket

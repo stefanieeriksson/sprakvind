@@ -866,6 +866,10 @@ Swedish ones), so a player can find it and skip the rest. That is fine for the e
 (Stefanie's design, 21 Dec 2026): **hard chatty**, **hard decoy** and **DNA** orders. In the Market they are kinds of customers in a
 mix: single, multi, chatty/decoy easy (every voiced order without `"hard"`), chatty/decoy hard, DNA.
 
+**Bad examples (22 Dec 2026):** `languages/<code>/voiced/bad_examples/market-<shop>.json` holds the orders removed in the
+22 Dec sort (ids `x_<id>_<yyyy_mm_dd>`: removed, and when, with the reason in `drop`). They are examples of what NOT to
+write: the game never loads them. Never copy from them, never reword one into a new order, never move one back.
+
 **After the pilot (21 Dec 2026):** the Café was done in sv, es, de, en and fr. The DNA orders worked best. Hard chatty
 orders were too easy (the item was the only food named) and hard decoys could often be solved by finding the one item
 with an article. The hard chatty and hard decoy rules were rewritten on 22 Dec 2026 (Stefanie): A2–B2, and decoys that
@@ -1045,7 +1049,7 @@ of the language's `voiced/market-*.json` files, and every order in `voiced/marke
 in "New orders (hard and DNA)", and refit only the ones that break it (for a generic DNA order: its gaps, `ask`, `dna`
 and `why` change with it). One PR for the language, branch `lang/<code>-no-puzzles`.
 
-**Read first:** "New orders (hard and DNA)" above, and what it tells you to read.
+**Read first:** "New orders (hard and DNA)" above, and what it tells you to read. Leave `voiced/bad_examples/` alone.
 
 **Do (22 Dec 2026, up to the bar):** check every hard chatty, hard decoy and DNA order in
 `languages/<code>/voiced/market-<shop>.json` against "New orders (hard and DNA)": the bar, the reason check, no tell, no
