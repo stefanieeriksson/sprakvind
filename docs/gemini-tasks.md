@@ -950,6 +950,12 @@ each on time" is three. If you have to work it out on paper, rewrite it.
 **Fresh ideas:** don’t translate another language’s orders, and keep most ideas new, also when another language’s file for the
 same shop is there to see. A shared idea now and then is fine.
 
+**No reuse across shops (22 Dec 2026):** before you write, read the hard and DNA orders in the language’s other
+`voiced/market-*.json` files and in `voiced/market-dna.json`. Don’t reuse their ideas or their builds: an order that
+matches one there with only the names, the things or the numbers swapped is a reuse ("Nisse ska ha en get. Samma till
+Karin." → "Tove behöver en anteckningsbok. Samma till Ali."; "the note says X, he means Y"; "they called me [thing] at
+school"; "last time I asked for X and got Y"). A player meets every shop in one language, so they would see it again.
+
 **Voices:** the 20-slot list of "Voiced sentences", in order, the three kinds mixed.
 
 **File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing.
@@ -977,6 +983,11 @@ article. The decoys came out well in the first rework; the chatty ones leaned on
 chatty rule was changed again (22 Dec 2026) and they get a second pass with `Only: chatty`.
 
 **Inputs:** a language, a shop, and optionally `Only: chatty` (or `Only: decoy`): then check and refit only that kind.
+Or `Only: variety` (22 Dec 2026), with a language and no shop: read every hard chatty, hard decoy and DNA order in all of
+the language’s `voiced/market-*.json` files and in `voiced/market-dna.json`, find the ones that reuse an idea or a
+build from another shop (see "No reuse across shops"), keep the first and refit the others with ideas of their own,
+by every rule of "New orders (hard and DNA)", the no-puzzles rule included. One PR for the language, branch
+`lang/<code>-variety`; in the description, how many were refit and which ideas were repeated.
 Or `Only: puzzles` (22 Dec 2026), with a language and no shop: check every hard chatty, hard decoy and DNA order in all
 of the language's `voiced/market-*.json` files, and every order in `voiced/market-dna.json`, against "No puzzles"
 in "New orders (hard and DNA)", and refit only the ones that break it (for a generic DNA order: its gaps, `ask`, `dna`
