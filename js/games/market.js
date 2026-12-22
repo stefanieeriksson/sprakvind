@@ -835,10 +835,15 @@ function mkServe(timeout) {
     }),
     ok
   );
-  if (!ok)
+  if (!ok) {
     asked.forEach(g => {
       if (g.k !== 'ok' && !s.missW.includes(g.l.c)) s.missW.push(g.l.c);
     });
+    // something served that wasn't asked for is a word to look at again too (every kind of order alike)
+    grade.forEach(g => {
+      if (g.k === 'extra' && g.t.c && !s.missW.includes(g.t.c)) s.missW.push(g.t.c);
+    });
+  }
   madServed(s, ok, timeout); // Adaptive Market (games/market-adapt.js)
   scored(s, ok);
   let tip = 0;
@@ -982,7 +987,9 @@ function mktEnd() {
              `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true">${gameSVG(m)}</span></button>`
          )
          .join('')}</div>`
-     : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
+     : s.right === s.n
+       ? `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
+       : ''
  }${mkvEnd()}</div></div>` +
     endBtns(s);
   bindEnd(s);
