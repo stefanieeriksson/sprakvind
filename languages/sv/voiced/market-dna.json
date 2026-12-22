@@ -394,8 +394,8 @@
         "bara"
       ],
       "why": "not y, only x: 1 x",
-      "t": "Det är inte {y:1} jag behöver. Bara {x:1}. Er grind är lagad.",
-      "en": "It’s not {y:1} I need. Only {x:1}. Your gate is fixed.",
+      "t": "Det är inte {y:1} jag behöver. Bara {x:1}. Jag vet vad jag vill i dag.",
+      "en": "It’s not {y:1} I need. Only {x:1}. I know what I want today.",
       "ask": {
         "x": 1,
         "y": 0
@@ -896,13 +896,13 @@
     {
       "v": "undecided@3",
       "dna": [
-        "inte heller"
+        "samma"
       ],
-      "why": "three people, two don’t know: 1",
-      "t": "Vi är tre. Min fru vill ha {x:1}. Vår son vet inte. Jag vet inte heller. Är det okej?",
-      "en": "There are three of us. My wife wants {x:1}. Our son doesn’t know. I don’t know either. Is that okay?",
+      "why": "three people, the wife and the son the same, nothing for him: 2",
+      "t": "Vi är tre. Min fru vill ha {x:1}. Vår son vill ha samma. Själv vill jag ingenting, jag kör bara.",
+      "en": "There are three of us. My wife wants {x:1}. Our son wants the same. I don’t want anything myself, I’m just driving.",
       "ask": {
-        "x": 1
+        "x": 2
       },
       "id": "dna-64"
     },
@@ -1115,12 +1115,12 @@
     {
       "v": "deadpan@3",
       "dna": [
-        "nästan",
-        "inte"
+        "alla",
+        "utom"
       ],
-      "why": "three friends, all but one: 2",
-      "t": "Nästan alla mina tre vänner vill ha {x:1}. Det är bara Sven som inte vill. Jag förstår Sven.",
-      "en": "Almost all of my three friends want {x:1}. It’s only Sven who doesn’t. I understand Sven.",
+      "why": "three friends, all except Sven: 2",
+      "t": "Alla mina tre vänner vill ha {x:1}, utom Sven. Jag förstår Sven.",
+      "en": "All three of my friends want {x:1}, except Sven. I understand Sven.",
       "ask": {
         "x": 2
       },
@@ -1286,9 +1286,9 @@
       "dna": [
         "bara"
       ],
-      "why": "y was caught, only x is missing: 1 x",
-      "t": "Någon kastade ut {y:2} från en balkong, och jag fångade allt. Nu saknar jag bara {x:1}.",
-      "en": "Someone threw {y:2} off a balcony, and I caught everything. Now the only thing I’m missing is {x:1}.",
+      "why": "y was a gift, only x is missing: 1 x",
+      "t": "Min granne gav mig {y:2} i går. Nu saknar jag bara {x:1}.",
+      "en": "My neighbour gave me {y:2} yesterday. Now the only thing I’m missing is {x:1}.",
       "ask": {
         "x": 1,
         "y": 0
@@ -1312,11 +1312,11 @@
     {
       "v": "literal@4",
       "dna": [
-        "hos"
+        "var"
       ],
-      "why": "six guests, one ill and one at his place: 4",
-      "t": "Sex gäster skulle få {x:1} var. En är sjuk, och en är hemma hos honom. Resten kommer.",
-      "en": "Six guests were to get {x:1} each. One is ill, and one is at home with him. The rest are coming.",
+      "why": "six guests, two stay at home: 4",
+      "t": "Sex gäster skulle få {x:1} var, men två av dem är sjuka och stannar hemma.",
+      "en": "Six guests were to get {x:1} each, but two of them are ill and staying at home.",
       "ask": {
         "x": 4
       },
