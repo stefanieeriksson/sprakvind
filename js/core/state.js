@@ -206,6 +206,7 @@ const perkOn = fid => {
   return cs.length > 0 && cs.every(c => box(c.id).b >= 4);
 };
 // the days played are kept for two weeks (the progress panel's week)
+// S.dy: the days played (the last 14), each with its number of answers (1 before 22 Dec 2026)
 function dayNote(t) {
   const d = Object.assign({}, S.dy, { [t]: 1 }),
     old = Object.keys(d).slice(0, -14);
@@ -227,7 +228,7 @@ function record(c, ok) {
     else S.streak = 1;
     S.last = t;
     dayNote(t);
-  }
+  } else if (S.dy && S.dy[t]) S.dy[t]++; // answers a day (from 22 Dec 2026), for the progress panel's week
   beep(ok);
   // no pop-ups mid-game when a word or pack goes up a level (removed Dec 2026): a new Solid pack shows after the
   // activity, with its pick (core/progression.js)

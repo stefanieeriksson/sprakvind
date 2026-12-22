@@ -188,6 +188,7 @@ js/
                         noteMode/lastMode in header.js.
     progress.js         The progress panel, opened from the logo on top of the game: streak and week (S.dy), flowers, the pack
                         closest to Solid, what's next, the pet. Three designs.
+    progress-ideas.js   Progress panel designs 4–7 (concepts): situations you can handle, your town, Market level, this week vs last.
     focus.js            Focus mode (always on): during a round, class "focus" on <html> hides the side pane
                         and the header's tabs and metrics; ✕ Leave (or Esc) goes back to the start screen (focusLeave);
                         ✕ takes Settings' place, in Test mode it sits beside it.

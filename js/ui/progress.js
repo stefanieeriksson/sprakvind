@@ -1,7 +1,8 @@
 // ui/progress.js: The progress panel: opens from the Språkvind logo, on top of the game, and closes back to the same spot.
 
 // Her calls, 21 Dec 2026: the logo never takes anyone out of the game, and only opens this between rounds. Made to also work
-// once a day by itself later; for now it is only on the logo. Three designs with the same content (ui/alts.js).
+// once a day by itself later; for now it is only on the logo. Three designs with the same content (ui/alts.js), and 4–7
+// with other content to look at (ui/progress-ideas.js).
 const dayStr = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 const dayOff = n => {
   const d = new Date();
@@ -81,7 +82,8 @@ function prgHTML() {
     pet = gameIn('pet') && hasPet() && S.pet && S.pet.kind ? petState() : null,
     bar = (k, lab) =>
       `<span class="prgbar" role="img" aria-label="${lab}"><i style="width:${Math.max(4, Math.round(k * 100))}%"></i></span>`;
-  return `<div class="prgc prg${v}"><button type="button" class="welx" id="prgx" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  const idea = PRG_IDEA[v]; // designs 4–7: one idea in place of the two cards below (ui/progress-ideas.js)
+  return `<div class="prgc ${idea ? 'prg3 prgx ' : ''}prg${v}"><button type="button" class="welx" id="prgx" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
  <h2 id="prgh">Your progress in ${LANG.name}</h2>
  <section class="ps pstreak"><p class="pbig"><b>${st}</b><span>${st === 1 ? 'day in a row' : 'days in a row'}</span></p>
   <ol class="pwk">${prgWeek()
@@ -94,8 +96,9 @@ function prgHTML() {
  <section class="ps pflow"><p class="pbig"><b>${fl.length}</b><span>${fl.length === 1 ? 'flower grown' : 'flowers grown'}</span></p>
   ${show.length ? `<div class="pbed" aria-hidden="true">${show.map(c => `<svg viewBox="0 0 60 70">${plantArt(c, wordLv(c), false)}</svg>`).join('')}</div>` : ''}
   <p class="pnote">${gr.length ? `${pl(gr.length, 'more word')} growing` : fl.length ? '' : 'A word flowers when you get it right three times.'}</p></section>
- ${cl ? `<section class="ps pclose"><h3>Closest to Solid</h3><p class="pnm">${esc(cl.n)}</p>${bar(cl.k, Math.round(cl.k * 100) + '%')}<p class="pnote">${pl(cl.left, 'word')} to go</p></section>` : ''}
- ${nx ? `<section class="ps pnext"><h3>Next up</h3><p class="pnm">${esc(nx.t)}</p>${bar(nx.k, Math.round(nx.k * 100) + '%')}<p class="pnote">${esc(nx.d)}</p></section>` : ''}
+ ${idea ? idea() : ''}
+ ${!idea && cl ? `<section class="ps pclose"><h3>Closest to Solid</h3><p class="pnm">${esc(cl.n)}</p>${bar(cl.k, Math.round(cl.k * 100) + '%')}<p class="pnote">${pl(cl.left, 'word')} to go</p></section>` : ''}
+ ${!idea && nx ? `<section class="ps pnext"><h3>Next up</h3><p class="pnm">${esc(nx.t)}</p>${bar(nx.k, Math.round(nx.k * 100) + '%')}<p class="pnote">${esc(nx.d)}</p></section>` : ''}
  ${pet ? `<section class="ps ppetc"><span class="prgpic" aria-hidden="true"><svg viewBox="0 0 120 112">${petArt(pet, petMood(pet) === 'ok' ? 'ok' : petMood(pet), '')}</svg></span><p class="pnm">${PRG_MOOD[petMood(pet)].replace('*', esc(petName()))}</p><button type="button" class="plink" id="prgpet">Visit ${esc(petName())}</button></section>` : ''}
  <div class="prgfoot"><button type="button" class="pri" id="prggo"><span>Continue</span><small>${esc(la.nm)}${la.d ? ` · <span>${esc(la.d)}</span>` : ''}</small></button>${altDots('prg')}</div></div>`;
 }

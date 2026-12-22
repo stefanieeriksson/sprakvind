@@ -7,7 +7,7 @@
 const ALTS = {
   wel: ['0', '1', '2', '3', '6', '6a', '6b', '6c', '6d', '6e', '9'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js), 6 and 9 the town (ui/welcome-town.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
-  prg: ['1', '2', '3'] // the progress panel (ui/progress.js)
+  prg: ['1', '2', '3', '4', '5', '6', '7'] // the progress panel (ui/progress.js); 4–7 other content (ui/progress-ideas.js)
 };
 const ALT_KEY = 'sprakvind-designs';
 let altS = {};

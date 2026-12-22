@@ -1,4 +1,4 @@
-/* 41-progress.css: The progress panel (ui/progress.js), opened from the logo: one content, three designs (.prg1 – .prg3). */
+/* 41-progress.css: The progress panel (ui/progress.js), opened from the logo: one content, three designs (.prg1 – .prg3), and 4–7 with other content (.pidea). */
 .prgc {
   position: relative;
   display: grid;
@@ -361,11 +361,173 @@
   background: #1f4a5c;
   color: #fff;
 }
+/* designs 4–7 (ui/progress-ideas.js): one idea across the panel, in design 3's look */
+.pidea {
+  grid-column: 1/-1;
+}
+.pidea h3 {
+  margin-bottom: 4px;
+}
+.psits ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.psits li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+}
+.psits li b {
+  font-size: 15.5px;
+}
+.psits li small {
+  grid-column: 2;
+  color: var(--mute);
+  font-size: 13px;
+}
+.psits .lv3 small {
+  color: #4a6230;
+  font-weight: 700;
+}
+.pdots {
+  grid-row: span 2;
+  display: flex;
+  gap: 3px;
+}
+.pdots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 100% 2px 100% 2px;
+  box-shadow: inset 0 0 0 2px #8fb3c0;
+}
+.pdots i.on {
+  background: #6f8f3a;
+  box-shadow: none;
+}
+.ptown svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+.ptown text {
+  font:
+    700 13px Manrope,
+    system-ui,
+    sans-serif;
+  fill: #2b2a3a;
+}
+.pmix {
+  display: flex;
+  gap: 3px;
+  height: 34px;
+  margin: 12px 0 8px;
+}
+.pmix i {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 8px;
+  color: #fff;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pmix .k0 {
+  background: #8fb3c0;
+  color: #1f4a5c;
+}
+.pmix .k1 {
+  background: #6f8ca3;
+}
+.pmix .k2 {
+  background: #d9a441;
+  color: #3b1f0c;
+}
+.pmix .k3 {
+  background: #c9704f;
+}
+.pmix .k4 {
+  background: #1f4a5c;
+}
+.pmknx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #dbe8ec;
+}
+.pmknx span {
+  color: var(--mute);
+}
+.pcmp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin: 6px 0 12px;
+}
+.pcmp p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.pcmp b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  color: #1f4a5c;
+}
+.pcmp .was b {
+  color: #8fb3c0;
+}
+.pbars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pbars .bb {
+  position: relative;
+  display: block;
+  height: 90px;
+}
+.pbars .bb i {
+  position: absolute;
+  bottom: 0;
+  border-radius: 6px 6px 2px 2px;
+}
+.pbars .lw {
+  left: 8%;
+  width: 52%;
+  background: #dbe8ec;
+}
+.pbars .tw {
+  right: 8%;
+  width: 52%;
+  background: #1f4a5c;
+}
+.pbars .now small {
+  font-weight: 800;
+}
 @media (max-width: 760px) {
   .prgc {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     padding: 22px 14px 16px;
+  }
+  .psits ul {
+    grid-template-columns: minmax(0, 1fr);
   }
   .prg1 .pflow {
     grid-row: auto;

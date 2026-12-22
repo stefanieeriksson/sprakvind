@@ -97,6 +97,7 @@ addEventListener('error', e => {
     'ui/welcome-original.js',
     'ui/welcome-town.js',
     'ui/welcome.js',
+    'ui/progress-ideas.js',
     'ui/progress.js',
     'ui/focus.js',
     'ui/idle.js',
