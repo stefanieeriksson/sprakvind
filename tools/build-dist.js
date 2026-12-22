@@ -89,7 +89,7 @@ for (const c of codes) {
     for (const f of fs.readdirSync(sd).filter(f => f.endsWith('.json') && !f.endsWith('.notes.json')))
       fs.copyFileSync(path.join(sd, f), path.join(vdir, 'languages', c, 'sense', f));
   }
-  // the voiced sentences and orders (Test mode, docs/voices.md), fetched when they are used (palLoadVoiced in boot.js)
+  // the voiced sentences (Test mode) and orders (everyone; docs/voices.md), fetched when they are used (palLoadVoiced in boot.js)
   const vd = path.join(root, LROOT, c, 'voiced');
   if (fs.existsSync(vd)) {
     fs.mkdirSync(path.join(vdir, 'languages', c, 'voiced'), { recursive: true });

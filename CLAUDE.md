@@ -245,6 +245,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
   proposals. Missing kinds fall to the next easier one; the fixed shelf stays; every shift counts toward promotion.
   Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
   Order review (Test mode, Admin; games/order-review.js): the voiced orders one by one, Approve / Drop.
+  Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

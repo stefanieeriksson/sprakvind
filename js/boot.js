@@ -202,7 +202,7 @@ addEventListener('error', e => {
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
   window.palLoadSlots = c => get(ROOT + c + '/slots.json'); // the slot lists (games/trains-slots.js)
-  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences / orders (Test mode)
+  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences (Test mode) and orders (everyone)
   // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js, Test mode)
   window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
   window.palLoadSlots = c => get(ROOT + c + '/slots.json');
