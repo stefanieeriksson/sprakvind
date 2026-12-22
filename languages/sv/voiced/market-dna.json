@@ -337,9 +337,9 @@
         "för",
         "många"
       ],
-      "why": "one is too few, three too many: 2",
-      "t": "Är {x:1} för lite? Är {x:3} för många? Då tar jag det som ligger mitt emellan.",
-      "en": "Is {x:1} too little? Is {x:3} too many? Then I’ll take what’s in between.",
+      "why": "one is too few, three too many, so two: 2",
+      "t": "Är {x:1} för lite? Är {x:3} för många? Då tar jag två, så blir ingen ledsen.",
+      "en": "Is {x:1} too little? Is {x:3} too many? Then I’ll take two, so nobody gets upset.",
       "ask": {
         "x": 2
       },
@@ -477,14 +477,13 @@
     {
       "v": "literal@4",
       "dna": [
-        "från",
-        "till"
+        "både … och"
       ],
-      "why": "Monday to Thursday, one a day: 4",
-      "t": "Jag behöver {x:1} om dagen från måndag till torsdag. På fredag är jag bortrest.",
-      "en": "I need {x:1} a day from Monday to Thursday. On Friday I’m away.",
+      "why": "one a day, today and tomorrow: 2",
+      "t": "Jag behöver {x:1} om dagen, både idag och imorgon. Sedan är jag bortrest.",
+      "en": "I need {x:1} a day, both today and tomorrow. After that I’m away.",
       "ask": {
-        "x": 4
+        "x": 2
       },
       "id": "dna-34"
     },
@@ -1030,12 +1029,12 @@
     {
       "v": "literal@4",
       "dna": [
-        "men",
-        "än"
+        "än",
+        "bara"
       ],
-      "why": "more than 3, fewer than 5: 4",
-      "t": "Jag vill ha fler än {x:3} men färre än {x:5}. Det finns bara ett rätt svar.",
-      "en": "I want more than {x:3} but fewer than {x:5}. There is only one right answer.",
+      "why": "one more than three: 4",
+      "t": "Jag vill ha fler än {x:3}, men bara en fler. Det finns ett enda rätt svar.",
+      "en": "I want more than {x:3}, but only one more. There is just one right answer.",
       "ask": {
         "x": 4
       },
