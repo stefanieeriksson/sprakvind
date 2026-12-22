@@ -1,0 +1,1397 @@
+{
+  "format": "sprakvind-voiced-dna/1",
+  "lang": "en",
+  "orders": [
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "unless",
+        "then"
+      ],
+      "why": "någon pratade med henne, alltså bara en: 1",
+      "t": "I'll take {x:2}, unless somebody talks to me. Then I'll take {x:1} and go faster. Oh. Hello.",
+      "en": "Jag tar {x:2}, om inte någon pratar med mig. Då tar jag {x:1} och går fortare. Jaha. Hej.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-0"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "many"
+      ],
+      "why": "hälften av grannens fyra: 2",
+      "t": "My neighbour bought {x:4}. I'd like half as many, and twice as much peace and quiet.",
+      "en": "Min granne köpte {x:4}. Jag vill ha hälften så många, och dubbelt så mycket lugn och ro.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-1"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "every",
+        "between"
+      ],
+      "why": "fem träd i rad har fyra mellanrum: 4",
+      "t": "I have five trees in a row. I need {x:1} in every gap between two trees.",
+      "en": "Jag har fem träd på rad. Jag behöver {x:1} i varje mellanrum mellan två träd.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-2"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "nobody",
+        "the same"
+      ],
+      "why": "ingen ångrar x, men y kan man ångra: 1 x",
+      "t": "Nobody has ever regretted {x:1}. I can't say the same about {y:1}. Ask my brother.",
+      "en": "Ingen har någonsin ångrat {x:1}. Detsamma kan jag inte säga om {y:1}. Fråga min bror.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-3"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "might",
+        "do"
+      ],
+      "why": "y är bara kanske, x vill han ha: 1 x",
+      "t": "I might want {y:1}. I do want {x:1}. Is \"might\" enough? No, I don't think so.",
+      "en": "Jag kanske vill ha {y:1}. Jag vill verkligen ha {x:1}. Räcker det med ”kanske”? Nej, det tror jag inte.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-4"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "everybody"
+      ],
+      "why": "en duo där den andra har slutat, bara han själv kvar: 1",
+      "t": "Everybody in my band gets {x:1}. It's a duo, and the other guy left last week.",
+      "en": "Alla i mitt band får {x:1}. Vi är en duo, och den andra killen slutade i förra veckan.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-5"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "before"
+      ],
+      "why": "en före intervjun, dubbelt efter: 2",
+      "t": "Before the interview I needed {x:1}. After the interview I need double. They filmed my good side.",
+      "en": "Före intervjun behövde jag {x:1}. Efter intervjun behöver jag det dubbla. De filmade min bästa sida.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-6"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "nothing",
+        "the same"
+      ],
+      "why": "systern två, brodern inget, hon själv som brodern: 2",
+      "t": "My sister wants {x:2}. My brother wants nothing. I want the same as my brother, but more quietly.",
+      "en": "Min syster vill ha {x:2}. Min bror vill inte ha något. Jag vill ha samma som min bror, fast tystare.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-7"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "both",
+        "doesn’t"
+      ],
+      "why": "båda pojkarna, inte pappan: 2",
+      "t": "There are two boys next door. Both want {x:1}. Their dad doesn't. Not my problem.",
+      "en": "Det bor två pojkar bredvid. Båda vill ha {x:1}. Det vill inte deras pappa. Inte mitt problem.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-8"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "if"
+      ],
+      "why": "det går bra, alltså tre: 3",
+      "t": "Would it be all right if I took {x:3}? If not, I'll take {x:1}. It would? How kind.",
+      "en": "Går det bra om jag tar {x:3}? Om inte, tar jag {x:1}. Gör det? Så vänligt.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-9"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "most",
+        "more"
+      ],
+      "why": "två fler än de flesta, som köper en: 3",
+      "t": "Most people buy {x:1}. I'm not most people. I'm buying two more than that. Remember my face.",
+      "en": "De flesta köper {x:1}. Jag är inte de flesta. Jag köper två fler än så. Kom ihåg mitt ansikte.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-10"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "behind",
+        "nothing"
+      ],
+      "why": "en framför dörren, en bakom, inget bredvid: 2",
+      "t": "I want {x:1} in front of the door and {x:1} behind the door. Nothing next to the door.",
+      "en": "Jag vill ha {x:1} framför dörren och {x:1} bakom dörren. Ingenting bredvid dörren.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-11"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "when"
+      ],
+      "why": "bara det som behövs till resan nu: 2",
+      "t": "My taxi to the moon is waiting. I need {x:2} for the trip. The rest I'll buy when I'm back.",
+      "en": "Min taxi till månen väntar. Jag behöver {x:2} till resan. Resten köper jag när jag är tillbaka.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-12"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "although"
+      ],
+      "why": "han kom för y men går med x: 1 x",
+      "t": "Although I came in for {y:1}, I'm leaving with {x:1}. I call it growing as a person.",
+      "en": "Fast jag kom in för {y:1} går jag härifrån med {x:1}. Jag kallar det personlig utveckling.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-13"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "almost",
+        "the same"
+      ],
+      "why": "den mindre siffran av tre och två: 2",
+      "t": "You say {x:3} cost almost the same as {x:2}. Almost is not the same. The smaller number, please.",
+      "en": "Ni säger att {x:3} kostar nästan samma som {x:2}. Nästan är inte samma. Den mindre siffran, tack.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-14"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "should"
+      ],
+      "why": "han struntar i rådet om y: 1 x",
+      "t": "A stranger told me I should have {y:1}. I looked at his haircut. I'll have {x:1}.",
+      "en": "En främling sa att jag borde ha {y:1}. Jag tittade på hans frisyr. Jag tar {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-15"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "or"
+      ],
+      "why": "det första av de två: 1 x",
+      "t": "Does {x:1} or {y:1} make a person happier? The first, you say? You sound so sure.",
+      "en": "Blir man lyckligare av {x:1} eller av {y:1}? Det första, säger ni? Ni låter så säker.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-16"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "used to",
+        "now"
+      ],
+      "why": "förr y, nu x: 1 x",
+      "t": "I used to want {y:1}. Then somebody else wanted {y:1}. Now I want {x:1}.",
+      "en": "Förr ville jag ha {y:1}. Sedan ville någon annan ha {y:1}. Nu vill jag ha {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-17"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "enough"
+      ],
+      "why": "mamma säger att en räcker, han vill ha dubbelt: 2",
+      "t": "My mum says {x:1} is enough for a man who lives alone. That hurt. I want double.",
+      "en": "Min mamma säger att {x:1} är tillräckligt för en man som bor ensam. Det sved. Jag vill ha det dubbla.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-18"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "until",
+        "yet"
+      ],
+      "why": "ridån har inte fallit än, alltså tre: 3",
+      "t": "Until the curtain falls I need {x:3}. After that, {x:1}. Has the curtain fallen? Not yet, darling.",
+      "en": "Tills ridån faller behöver jag {x:3}. Efter det, {x:1}. Har ridån fallit? Inte än, älskling.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-19"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "me neither"
+      ],
+      "why": "varken systern eller hon vill ha y: 1 x",
+      "t": "My sister doesn't want {y:1}. Me neither. That leaves {x:1}, and a long evening together.",
+      "en": "Min syster vill inte ha {y:1}. Inte jag heller. Då återstår {x:1}, och en lång kväll tillsammans.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-20"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "too"
+      ],
+      "why": "hälften av fyra: 2",
+      "t": "My wife says {x:4} are too many for one man. I'm buying half and calling it listening.",
+      "en": "Min fru säger att {x:4} är för många för en man. Jag köper hälften och kallar det att lyssna.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-21"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "every",
+        "above"
+      ],
+      "why": "tio, elva och tolv är över nio: 3",
+      "t": "My clock has twelve numbers. I need {x:1} for every number above nine.",
+      "en": "Min klocka har tolv siffror. Jag behöver {x:1} för varje siffra över nio.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-22"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "only",
+        "the same"
+      ],
+      "why": "skylten om y är inte värd något: 1 x",
+      "t": "The sign says \"only today: {y:1}\". It said the same yesterday. I'll have {x:1}.",
+      "en": "På skylten står det ”bara i dag: {y:1}”. Det stod samma sak i går. Jag tar {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-23"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "both",
+        "still"
+      ],
+      "why": "båda, så slipper han undra: 1 av varje",
+      "t": "Can a person have {x:1} and still think about {y:1}? I'd rather not find out. Both, please.",
+      "en": "Kan man ha {x:1} och ändå tänka på {y:1}? Det vill jag helst inte veta. Båda, tack.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-24"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "every",
+        "both"
+      ],
+      "why": "två skratt, en för varje: 2",
+      "t": "I get {x:1} for every laugh. I told three jokes and got two laughs. Both were mine.",
+      "en": "Jag får {x:1} för varje skratt. Jag drog tre skämt och fick två skratt. Båda var mina.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-25"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "instead of"
+      ],
+      "why": "y stod där, hon vill ha x: 1 x",
+      "t": "There was {y:1} in my dressing room instead of {x:1}. Please save the evening before I faint.",
+      "en": "Det var {y:1} i min loge i stället för {x:1}. Snälla, rädda kvällen innan jag svimmar.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-26"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "they",
+        "yes"
+      ],
+      "why": "tre främlingar, en var, och hon sa ja: 3",
+      "t": "There are three strangers in my garden. They want {x:1} each. I said yes. It seemed easier.",
+      "en": "Det står tre främlingar i min trädgård. De vill ha {x:1} var. Jag sa ja. Det verkade enklast.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-27"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "already",
+        "doesn’t"
+      ],
+      "why": "mamma har redan, pappa och mormor saknar: 2",
+      "t": "Mum already has {x:1}. Dad doesn't. Nor does Gran. I'll sort it.",
+      "en": "Mamma har redan {x:1}. Det har inte pappa. Inte mormor heller. Jag fixar det.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-28"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "anybody",
+        "everything"
+      ],
+      "why": "ingen annan vill ha, så han tar alla tre: 3",
+      "t": "You have {x:3} left. Does anybody else want {x:1}? No? Then may I take everything?",
+      "en": "Ni har {x:3} kvar. Är det någon annan som vill ha {x:1}? Nej? Får jag ta allt då?",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-29"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "every"
+      ],
+      "why": "tre fickor, en i varje: 3",
+      "t": "I'm starting a fashion: {x:1} in every pocket. I have three pockets, and the world is watching.",
+      "en": "Jag startar ett mode: {x:1} i varje ficka. Jag har tre fickor, och hela världen tittar.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-30"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "exactly",
+        "not"
+      ],
+      "why": "fem fingrar utan tummen: 4",
+      "t": "I need {x:pl}. Exactly as many as one hand has fingers. The thumb is not a finger, please.",
+      "en": "Jag behöver {x:pl}. Precis så många som en hand har fingrar. Tummen är inget finger, snälla ni.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-31"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "both … and"
+      ],
+      "why": "bruden en, brudgummen en: 2",
+      "t": "I fell out of a balloon and into a wedding! Both the bride and the groom need {x:1}.",
+      "en": "Jag ramlade ur en ballong och rakt in i ett bröllop! Både bruden och brudgummen behöver {x:1}.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-32"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "not",
+        "nobody"
+      ],
+      "why": "inte y, ingen frågar om x: 1 x",
+      "t": "I'm not buying {y:1}, because I'd have to explain myself at home. Nobody ever asks about {x:1}.",
+      "en": "Jag köper inte {y:1}, för då måste jag förklara mig hemma. Ingen frågar någonsin om {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-33"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "every",
+        "for"
+      ],
+      "why": "var tredje månad i ett år: 4",
+      "t": "A year has twelve months. I need {x:1} every third month, for exactly one year.",
+      "en": "Ett år har tolv månader. Jag behöver {x:1} var tredje månad, i exakt ett år.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-34"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "also"
+      ],
+      "why": "morbrodern är inget att lyssna på: 1 x",
+      "t": "My uncle calls {y:1} a good investment. My uncle also lives in my garage. I'd like {x:1}.",
+      "en": "Min morbror kallar {y:1} en bra investering. Min morbror bor också i mitt garage. Jag vill ha {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-35"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "hardly",
+        "yes"
+      ],
+      "why": "hellre tungt än ensamt: 2",
+      "t": "I can hardly carry {x:2}. But {x:1} would look lonely. Is lonely worse than heavy? Yes, it is.",
+      "en": "Jag orkar knappt bära {x:2}. Men det ser så ensamt ut med {x:1}. Är ensamt värre än tungt? Ja, det är det.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-36"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "no"
+      ],
+      "why": "nej till y, det andra svaret (ja) till x: 1 x",
+      "t": "Ask me if I want {y:1}. No. Ask me if I want {x:1}. That's the other answer.",
+      "en": "Fråga om jag vill ha {y:1}. Nej. Fråga om jag vill ha {x:1}. Det är det andra svaret.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-37"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "or"
+      ],
+      "why": "en personlighet går inte att köpa: 1",
+      "t": "I was told to bring {x:1} or a personality. We both know which I can buy here.",
+      "en": "Jag blev ombedd att ta med {x:1} eller en personlighet. Vi vet båda vad jag kan köpa här.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-38"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "mine",
+        "hers"
+      ],
+      "why": "hennes två plus två är fyra, hon har redan en: 3",
+      "t": "Her dressing room has {x:2}. Mine has {x:1}. I'm not leaving until mine has two more than hers.",
+      "en": "I hennes loge finns {x:2}. I min finns {x:1}. Jag går inte förrän det finns två fler i min än i hennes.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-39"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "upstairs",
+        "downstairs"
+      ],
+      "why": "en uppe, en nere: 2",
+      "t": "I want {x:1} upstairs and {x:1} downstairs. I'll live on the stairs.",
+      "en": "Jag vill ha {x:1} på övervåningen och {x:1} på nedervåningen. Själv bor jag i trappan.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-40"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "nobody",
+        "no"
+      ],
+      "why": "nej till y, ingen har sagt nej till x: 1 x",
+      "t": "My wife said no to {y:1}. My kids said no to bedtime. Nobody said no to {x:1}.",
+      "en": "Min fru sa nej till {y:1}. Mina barn sa nej till läggdags. Ingen sa nej till {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-41"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "every",
+        "on"
+      ],
+      "why": "steg ett, tre och fem: 3",
+      "t": "My stairs have five steps. I need {x:1} on every second step, starting with the first.",
+      "en": "Min trappa har fem trappsteg. Jag behöver {x:1} på vartannat trappsteg, med början på det första.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-42"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "without",
+        "nobody"
+      ],
+      "why": "han klarar sig utan y: 1 x",
+      "t": "You say nobody can live without {y:1}. I've managed for sixty years. I came for {x:1}.",
+      "en": "Ni säger att ingen kan leva utan {y:1}. Jag har klarat mig i sextio år. Jag kom för {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-43"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "instead"
+      ],
+      "why": "x i stället för y: 1 x",
+      "t": "I've thought about {y:1} for an hour. Could I have {x:1} instead? Are you disappointed in me?",
+      "en": "Jag har tänkt på {y:1} i en timme. Kan jag få {x:1} i stället? Är ni besviken på mig?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-44"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "luckily",
+        "him"
+      ],
+      "why": "tre vänner, men en har glömt: 2",
+      "t": "I owe three friends {x:1} each. Luckily, one friend has forgotten. Please don't remind him.",
+      "en": "Jag är skyldig tre vänner {x:1} var. Som tur är har en av vännerna glömt det. Snälla, påminn honom inte.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-45"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "again"
+      ],
+      "why": "samma antal en gång till: 2",
+      "t": "Last night I gave {x:2} to the front row. They shouted \"again\". So tonight, again.",
+      "en": "I går kväll gav jag {x:2} till första raden. De ropade ”igen”. Så i kväll gör jag det igen.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-46"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "not",
+        "somewhere"
+      ],
+      "why": "någon annan behöver y, hon behöver x: 1 x",
+      "t": "Somewhere there's a person who needs {y:1}. That person is not me. I need {x:1}.",
+      "en": "Någonstans finns det en människa som behöver {y:1}. Den människan är inte jag. Jag behöver {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-47"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "the same",
+        "her"
+      ],
+      "why": "frun två och hennes syster lika många: 4",
+      "t": "I need {x:2} for my wife. The same for her sister. They don't share.",
+      "en": "Jag behöver {x:2} till min fru. Samma till hennes syster. De delar inte.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-48"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "would",
+        "too"
+      ],
+      "why": "damen en, och han en: 2",
+      "t": "The lady outside is too shy to come in. She'd like {x:1}. So would I, to support her.",
+      "en": "Damen där ute är för blyg för att komma in. Hon vill gärna ha {x:1}. Det vill jag med, för att stötta henne.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-49"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "already"
+      ],
+      "why": "han har en, det ska vara tre: 2",
+      "t": "I already own {x:1}, but a champion needs three. I'll have what's missing, and a little applause.",
+      "en": "Jag äger redan {x:1}, men en mästare behöver tre. Jag tar det som fattas, och lite applåder.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-50"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "only",
+        "next to"
+      ],
+      "why": "aldrig tillsammans med y: 1 x",
+      "t": "Never put {y:1} next to {x:1}. My neighbour did, and we moved. Only {x:1} for me.",
+      "en": "Ställ aldrig {y:1} bredvid {x:1}. Det gjorde min granne, och vi flyttade. Bara {x:1} till mig.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-51"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "around",
+        "every"
+      ],
+      "why": "två varv, tre för varje: 6",
+      "t": "I'm walking around the world. Twice, because once is nothing. I need {x:3} for every lap.",
+      "en": "Jag ska gå runt jorden. Två gånger, för en gång är ingenting. Jag behöver {x:3} för varje varv.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-52"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "if"
+      ],
+      "why": "brodern härmar, så han håller sig till en: 1",
+      "t": "If I buy {x:1}, my brother copies me. If I buy two, he copies that. Let's keep it cheap.",
+      "en": "Om jag köper {x:1} härmar min bror mig. Om jag köper två härmar han det. Vi håller det billigt.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-53"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "how many"
+      ],
+      "why": "två personer har fyra ben: 4",
+      "t": "How many legs do two people have? That is how many {x:pl} I need. I've checked twice.",
+      "en": "Hur många ben har två personer? Så många {x:pl} behöver jag. Jag har kontrollerat två gånger.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-54"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "definitely",
+        "not"
+      ],
+      "why": "kusinen får det han inte gillar: 1 x",
+      "t": "My cousin would probably like {y:1}. He would definitely not like {x:1}. That's his present, then.",
+      "en": "Min kusin skulle nog gilla {y:1}. Han skulle absolut inte gilla {x:1}. Då vet jag vad han får.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-55"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "when"
+      ],
+      "why": "han säger dubbelt när han är nervös: 2",
+      "t": "When I said {x:4}, I was nervous. When I'm nervous I say double. Can I have what I meant?",
+      "en": "När jag sa {x:4} var jag nervös. När jag är nervös säger jag det dubbla. Kan jag få det jag menade?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-56"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "only",
+        "at home"
+      ],
+      "why": "sju hemma, men bara hon vill ha: 1",
+      "t": "I'm the only person at home who wants {x:1}. There are seven of us. I like being outvoted.",
+      "en": "Jag är den enda hemma som vill ha {x:1}. Vi är sju. Jag gillar att bli nedröstad.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-57"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "everybody",
+        "still"
+      ],
+      "why": "bara mamma gillar honom säkert: 1",
+      "t": "I promised {x:1} to everybody who likes me. My mum does. The neighbour is still thinking.",
+      "en": "Jag lovade {x:1} till alla som gillar mig. Det gör min mamma. Grannen funderar fortfarande.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-58"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "behind",
+        "nothing"
+      ],
+      "why": "två bakom henne, inget framför: 2",
+      "t": "Behind me I want {x:2}. In front of me, nothing. Nobody stands between me and my audience.",
+      "en": "Bakom mig vill jag ha {x:2}. Framför mig, ingenting. Ingen står mellan mig och min publik.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-59"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "the same"
+      ],
+      "why": "samma som i går: 1",
+      "t": "Yesterday I asked for {x:1}. You said come back tomorrow. It's tomorrow. The same, please.",
+      "en": "I går bad jag om {x:1}. Ni sa att jag skulle komma tillbaka i morgon. Nu är det i morgon. Samma sak, tack.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-60"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "him"
+      ],
+      "why": "två fler än svärfaderns tre: 5",
+      "t": "My father-in-law has {x:3}. I'd like to beat him by two. It's not personal. Well, a little.",
+      "en": "Min svärfar har {x:3}. Jag vill slå honom med två. Det är inget personligt. Jo, lite.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-61"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "yes",
+        "many"
+      ],
+      "why": "ordet yes har tre bokstäver: 3",
+      "t": "Count the letters in the word yes. That is how many {x:pl} I need. Yes, really.",
+      "en": "Räkna bokstäverna i ordet yes. Så många {x:pl} behöver jag. Ja, faktiskt.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-62"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "don’t",
+        "really"
+      ],
+      "why": "han behöver inte y: 1 x",
+      "t": "Do I really look like a man who needs {y:1}? Don't answer. Just bring me {x:1}.",
+      "en": "Ser jag verkligen ut som en man som behöver {y:1}? Svara inte. Kom bara med {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-63"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "otherwise",
+        "yes"
+      ],
+      "why": "ja, y också, annars kan han inte sova: 2 x, 1 y",
+      "t": "Are {x:2} enough? Or should I add {y:1}? Otherwise I'll lie awake. Yes. Yes, add that too.",
+      "en": "Räcker det med {x:2}? Eller ska jag lägga till {y:1}? Annars ligger jag vaken. Ja. Ja, lägg till det också.",
+      "ask": {
+        "x": 2,
+        "y": 1
+      },
+      "id": "dna-64"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "too",
+        "yet"
+      ],
+      "why": "brodern en och han själv en: 2",
+      "t": "My brother wants {x:1}, and he's paying. I want {x:1} too. He's paying again. He doesn't know yet.",
+      "en": "Min bror vill ha {x:1}, och han betalar. Jag vill också ha {x:1}. Han betalar igen. Det vet han inte än.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-65"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "everybody"
+      ],
+      "why": "tre gånger så många som alla andra: 3",
+      "t": "At the gala everybody had {x:1}. I refuse to be everybody. I want three times as many.",
+      "en": "På galan hade alla {x:1}. Jag vägrar vara alla. Jag vill ha tre gånger så många.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-66"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "everything",
+        "except"
+      ],
+      "why": "systrarna delar inte just det, en var: 2",
+      "t": "My sister and I share everything except {x:1}. So we need {x:1} each. Don't ask.",
+      "en": "Min syster och jag delar på allt utom {x:1}. Så vi behöver {x:1} var. Fråga inte.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-67"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "nothing"
+      ],
+      "why": "grannen två, hjälparen inget: 2",
+      "t": "My neighbour needs {x:2}. His helper needs nothing. Talks too much.",
+      "en": "Min granne behöver {x:2}. Hans medhjälpare behöver ingenting. Pratar för mycket.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-68"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "nobody"
+      ],
+      "why": "sju sångare, fem har redan: 2",
+      "t": "My choir has seven singers. Five brought {x:1}. May I help the others, so that nobody feels left out?",
+      "en": "Min kör har sju sångare. Fem tog med sig {x:1}. Får jag hjälpa de andra, så att ingen känner sig utanför?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-69"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "their"
+      ],
+      "why": "dubbelt så många som deras två: 4",
+      "t": "They said I couldn't win. They have {x:2}. I'll have twice their number, and a statue.",
+      "en": "De sa att jag inte kunde vinna. De har {x:2}. Jag tar dubbelt så många som de, och en staty.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-70"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "the same",
+        "not"
+      ],
+      "why": "två på varje sida: 4",
+      "t": "On the left I want {x:2}, on the right the same. Not three and one. Balance matters.",
+      "en": "Till vänster vill jag ha {x:2}, till höger samma. Inte tre plus ett. Balans är viktigt.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-71"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "also",
+        "again"
+      ],
+      "why": "två dörrar, en för varje, och en för vägen ut: 3",
+      "t": "I've found two secret doors! Each opens for {x:1}, and I also need {x:1} to get out again.",
+      "en": "Jag har hittat två hemliga dörrar! Varje dörr öppnas för {x:1}, och jag behöver också {x:1} för att komma ut igen.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-72"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "do"
+      ],
+      "why": "bara det första på listan: 2",
+      "t": "I was told to buy {x:2}, clean the garage and smile. I'll do the first thing and stop there.",
+      "en": "Jag blev tillsagd att köpa {x:2}, städa garaget och le. Jag gör det första och stannar där.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-73"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "at",
+        "now"
+      ],
+      "why": "klockan är sex, alltså x: 1 x",
+      "t": "At six o'clock I need {x:1}. At seven o'clock I need {y:1}. It is now six o'clock.",
+      "en": "Klockan sex behöver jag {x:1}. Klockan sju behöver jag {y:1}. Klockan är nu sex.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-74"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "I",
+        "you"
+      ],
+      "why": "det han sa gäller, inte det expediten hörde: 1 x",
+      "t": "I said {x:1}. You heard {y:1}. One of us needs a doctor, and I feel fine.",
+      "en": "Jag sa {x:1}. Ni hörde {y:1}. En av oss behöver en läkare, och jag mår bra.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-75"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "while"
+      ],
+      "why": "han tänker bara på y, x ska packas: 1 x",
+      "t": "I'll think about {y:1} while you pack {x:1}. Is that rude? Thinking is free, isn't it?",
+      "en": "Jag tänker på {y:1} medan ni packar {x:1}. Är det oartigt? Att tänka är väl gratis?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-76"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "still"
+      ],
+      "why": "y hjälpte inte, i dag x: 1 x",
+      "t": "Last week I tried {y:1}. I'm still not smiling. Today I'll try {x:1}. I won't report back.",
+      "en": "Förra veckan provade jag {y:1}. Jag ler fortfarande inte. I dag provar jag {x:1}. Jag tänker inte rapportera.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-77"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "before"
+      ],
+      "why": "han har glömt en och köper den nu: 1",
+      "t": "I didn't forget {x:1}. My wife will say I forgot {x:1}. Quick, before she's right.",
+      "en": "Jag har inte glömt {x:1}. Min fru kommer att säga att jag glömde {x:1}. Fort, innan hon får rätt.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-78"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "tonight",
+        "only"
+      ],
+      "why": "bara i kväll räknas: 2 x",
+      "t": "Tonight I need {x:2}. Tomorrow I need {y:1}. But a true star only ever thinks about tonight.",
+      "en": "I kväll behöver jag {x:2}. I morgon behöver jag {y:1}. Men en sann stjärna tänker bara på i kväll.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-79"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "now"
+      ],
+      "why": "tre blev två, en fattas: 1",
+      "t": "There were {x:3} in my room. Now there are two. I suspect my brother. I want three again.",
+      "en": "Det var {x:3} i mitt rum. Nu är det två. Jag misstänker min bror. Jag vill ha tre igen.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-80"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "everything"
+      ],
+      "why": "allt på listan utom tålamodet: 1 av varje",
+      "t": "Her list says {x:1}, {y:1} and patience. You don't sell patience, so I'll take everything else on it.",
+      "en": "På hennes lista står {x:1}, {y:1} och tålamod. Tålamod säljer ni inte, så jag tar allt annat på listan.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-81"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "every",
+        "behind"
+      ],
+      "why": "tre dörrar, två personer bakom varje: 6",
+      "t": "My hall has three doors. Behind every door there are two people. Every person needs {x:1}.",
+      "en": "Min hall har tre dörrar. Bakom varje dörr finns två personer. Varje person behöver {x:1}.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-82"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "of course"
+      ],
+      "why": "han köper inte det expediten har för mycket av: 1 x",
+      "t": "Of course you recommend {y:1}. You have a whole mountain of {y:pl}. I'll have {x:1}.",
+      "en": "Självklart rekommenderar ni {y:1}. Ni har ett helt berg av {y:pl}. Jag tar {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-83"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "then",
+        "yes"
+      ],
+      "why": "den gamla listan var bättre: 2",
+      "t": "I wrote {x:2}, then changed my list to {x:1}. Was the old list better? My wife says yes.",
+      "en": "Jag skrev {x:2} och ändrade sedan listan till {x:1}. Var den gamla listan bättre? Min fru säger ja.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-84"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "every",
+        "both"
+      ],
+      "why": "en för varje fot: 2",
+      "t": "At my dance class you need {x:1} for every foot. I have two feet. Unfortunately, both are left.",
+      "en": "På min danskurs behöver man {x:1} för varje fot. Jag har två fötter. Tyvärr är båda vänsterfötter.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-85"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "every"
+      ],
+      "why": "fem stjärnor förtjänade hon: 5",
+      "t": "The critics gave me three stars. I want {x:1} for every star I deserved. I deserved five.",
+      "en": "Kritikerna gav mig tre stjärnor. Jag vill ha {x:1} för varje stjärna jag förtjänade. Jag förtjänade fem.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-86"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "don’t",
+        "anything"
+      ],
+      "why": "inget annat än x och y: 1 av varje",
+      "t": "I don't want anything today. Apart from {x:1}. And {y:1}. Stop looking pleased.",
+      "en": "Jag vill inte ha något i dag. Förutom {x:1}. Och {y:1}. Sluta se nöjd ut.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-87"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "so"
+      ],
+      "why": "hon menade x: 1 x",
+      "t": "She said {y:1}. I bought {y:1}. She meant {x:1}. So I'm back.",
+      "en": "Hon sa {y:1}. Jag köpte {y:1}. Hon menade {x:1}. Så här är jag igen.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-88"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "the same",
+        "our"
+      ],
+      "why": "tre tillbaka och en extra: 4",
+      "t": "Our neighbours lent us {x:3}. We'd like to return the same number, plus {x:1} as a thank-you.",
+      "en": "Våra grannar lånade ut {x:3} till oss. Vi vill lämna tillbaka lika många, plus {x:1} som tack.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-89"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "could",
+        "mine"
+      ],
+      "why": "hans gräns går vid två: 2",
+      "t": "I could buy {x:6}, and you would all clap. But a great man knows his limit. Mine is two.",
+      "en": "Jag skulle kunna köpa {x:6}, och ni skulle alla applådera. Men en stor man känner sin gräns. Min går vid två.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-90"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "not"
+      ],
+      "why": "fyra beställda, två kom: 2",
+      "t": "I asked for {x:4}. I got {x:2} and a smile. A smile is not the other half.",
+      "en": "Jag bad om {x:4}. Jag fick {x:2} och ett leende. Ett leende är inte den andra hälften.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-91"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "everybody",
+        "behind"
+      ],
+      "why": "tre trummisar och en borgmästare: 4",
+      "t": "I fell into a parade and now I lead. Everybody behind me wants {x:1}: three drummers and a mayor.",
+      "en": "Jag ramlade in i en parad och nu leder jag den. Alla bakom mig vill ha {x:1}: tre trummisar och en borgmästare.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-92"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "or",
+        "out of"
+      ],
+      "why": "han har inga ursäkter kvar: 2",
+      "t": "I can bring home {x:2} or an excuse. I'm out of excuses.",
+      "en": "Jag kan komma hem med {x:2} eller en ursäkt. Jag har slut på ursäkter.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-93"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "until"
+      ],
+      "why": "onsdag, torsdag och fredag: 3",
+      "t": "I need {x:1} a day until Friday. Today is Wednesday. Both today and Friday are included.",
+      "en": "Jag behöver {x:1} om dagen till och med fredag. I dag är det onsdag. Både i dag och fredag räknas.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-94"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "everybody",
+        "nobody"
+      ],
+      "why": "han håller med alla: 1 x",
+      "t": "Everybody praises {x:1}. Nobody praises {y:1}. For once I agree with everybody. Don't get used to it.",
+      "en": "Alla berömmer {x:1}. Ingen berömmer {y:1}. För en gångs skull håller jag med alla. Vänj er inte.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-95"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "maybe",
+        "definitely"
+      ],
+      "why": "systern är säker, han lyssnar på henne: 1 x",
+      "t": "I say maybe {y:1}. My sister says definitely {x:1}. How does she do that? I'll listen to her.",
+      "en": "Jag säger kanske {y:1}. Min syster säger absolut {x:1}. Hur bär hon sig åt? Jag lyssnar på henne.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-96"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "our"
+      ],
+      "why": "lika många på hennes egen halva: 2",
+      "t": "My sister's half of our room has {x:2}. My half has a wall. I want the halves to match.",
+      "en": "Min systers halva av vårt rum har {x:2}. Min halva har en vägg. Jag vill att halvorna ska vara lika.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-97"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "now",
+        "later"
+      ],
+      "why": "bara x nu: 1 x",
+      "t": "I'll take {x:1} now and {y:1} later. Later is also when I start running.",
+      "en": "Jag tar {x:1} nu och {y:1} senare. Senare är också när jag börjar springa.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-98"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "only"
+      ],
+      "why": "en för första och två för andra extranumret: 3",
+      "t": "The first encore takes {x:1}, the second {x:2}, the third {x:3}. Sadly, they only clapped twice.",
+      "en": "Första extranumret kräver {x:1}, det andra {x:2}, det tredje {x:3}. Sorgligt nog applåderade de bara två gånger.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-99"
+    }
+  ]
+}
