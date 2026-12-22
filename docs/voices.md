@@ -28,7 +28,7 @@ it never changes an id that is there): sentences `<pack>-<word place>-<n>` (`fee
 (`cafe-37`). With the language it is the item's code, `sv:feel-12-2`, the same way in Trains and the Market.
 
 `node tools/voiced-check.js` checks the files (format, places in the pack, voices and versions, ids, items the shop
-sells, numbers, levels; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
+sells, numbers, levels, the spread of hard and DNA orders: two things, numbers above 1, colours; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
 voiced PR runs it; a merge can too. It doesn't judge the language: that stays a separate pass.
 
 ## Her review in the game (Test mode; core/voiced.js)

@@ -1011,7 +1011,7 @@ school"; "last time I asked for X and got Y"). A player meets every shop in one 
 { "v": "literal@4", "lv": "dna", "dna": ["alla", "utom"], "keep": 1, "why": "four people, all except one: 3", "t": "…", "en": "…", "items": [{ "w": "en glass", "q": 3 }] }
 ```
 
-**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning The spread errors (two things, numbers above 1, colours, per kind) mean the batch isn't hard enough: fix the orders, don't argue with the check.
 "the order stands on its own" for a new order. Then three separate passes:
 1. Language: natural, correct, how someone would really say it.
 2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.

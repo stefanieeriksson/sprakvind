@@ -227,7 +227,7 @@ tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`
   voiced-ids.js         Gives every voiced sentence and order a stable id (docs/voices.md, "Codes").
-  voiced-check.js       Checks the voiced files (format, ids, voices, shop items…; not the language). Exit 1 on errors.
+  voiced-check.js       Checks the voiced files (format, ids, voices, shop items, the spread and tells of hard orders…; not the language). Exit 1 on errors.
   sense-check.js        Checks the Subtext / What fits? files (docs/sense.md: answers, gaps, plugs per gender, notes). Exit 1 on errors.
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
