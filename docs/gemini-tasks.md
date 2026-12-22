@@ -1029,7 +1029,10 @@ used, and what in this recipe was unclear or hard to follow.
 one of it, no colour, and decoys with a tell), and some were absurd or in the `star` voice. This brings a shop's file up to
 "New orders (hard and DNA)" while keeping every order that already passes.
 
-**Inputs:** a language, a shop, and optionally `Only: chatty` (or `Only: decoy`): then check and refit only that kind.
+**Inputs:** a language, a shop, and how many of each kind the file should have: `Hard chatty: <n>`, `Hard decoy: <n>`,
+`DNA: <n>` (Stefanie gives them; a kind left out keeps the number it has). Where the file has fewer, write new ones by
+"New orders (hard and DNA)" up to that number; never remove orders to get down to it. Optionally `Only: chatty` (or
+`Only: decoy`): then check and refit only that kind.
 Or `Only: variety` (22 Dec 2026), with a language and no shop: read every hard chatty, hard decoy and DNA order in all of
 the language’s `voiced/market-*.json` files and in `voiced/market-dna.json`, find the ones that reuse an idea or a
 build from another shop (see "No reuse across shops"), keep the first and refit the others with ideas of their own,
