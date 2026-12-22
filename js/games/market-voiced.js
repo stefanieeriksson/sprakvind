@@ -18,7 +18,8 @@ const mkvShops = id =>
 const mkVoiced = id => MKV[mkvKey(id)] || []; // for everyone since 22 Dec 2026 (her call): Adaptive needs the hard and DNA orders
 // the ones this shift may use (never dropped ones; Unapproved: only unmarked ones)
 const mkvList = (id, s) => vrPick(mkVoiced(id), vrMode(s && s.cfg));
-const mkvNeed = id => mkvShops(id).some(s => !MKV[mkvKey(s.id)]);
+const mkvNeed = id =>
+  mkvShops(id).some(s => !MKV[mkvKey(s.id)]) || (kdShop(SHOPS.find(s => s.id === id)) && mkdNeed());
 const mkvOnly = s => !!s && vrMode(s.cfg) !== 'off' && mkvShops(s.shop).some(x => mkvList(x.id, s).length);
 function mkvAll(s) {
   const m = vrMode(s.cfg);
@@ -54,21 +55,24 @@ function mkvMove(orders) {
 }
 function mkvLoad(id) {
   return Promise.all(
-    mkvShops(id)
-      .filter(s => !MKV[mkvKey(s.id)])
-      .map(s => {
-        const k = mkvKey(s.id);
-        return window.palLoadVoiced(LANG.code, 'market-' + s.id).then(
-          // vt / vf: the order's text as written and its file (market-vary may change a number in t)
-          d => {
-            MKV[k] = ((d && d.orders) || [])
-              .filter(o => o && o.t)
-              .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id }));
-            mkvMove(MKV[k]);
-          },
-          () => (MKV[k] = [])
-        );
-      })
+    // the generic DNA orders too (games/market-dna.js), for the goods shops and the mixed market
+    (kdShop(SHOPS.find(s => s.id === id)) ? [mkdLoad()] : []).concat(
+      mkvShops(id)
+        .filter(s => !MKV[mkvKey(s.id)])
+        .map(s => {
+          const k = mkvKey(s.id);
+          return window.palLoadVoiced(LANG.code, 'market-' + s.id).then(
+            // vt / vf: the order's text as written and its file (market-vary may change a number in t)
+            d => {
+              MKV[k] = ((d && d.orders) || [])
+                .filter(o => o && o.t)
+                .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id }));
+              mkvMove(MKV[k]);
+            },
+            () => (MKV[k] = [])
+          );
+        })
+    )
   );
 }
 // the speech bubble's label with Approve / Drop, and the end screen's review line (core/voiced.js)
