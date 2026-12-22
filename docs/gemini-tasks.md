@@ -895,9 +895,11 @@ each on time" is three. If you have to work it out on paper, rewrite it.
 - Vary where it comes: about a third each early, in the middle and late.
 - Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
   more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
-- **Hard chatty:** the order is hidden in the talk, *and* a small word from the DNA packs decides how many or what:
-  "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs a pancake except the
-  pilot" → 3. Add `dna`, `why` and `"keep": 1`.
+- **Hard chatty:** the order is hidden in the talk, *and* a small word from the DNA packs or one simple step of logic
+  decides how many or what: "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs
+  a pancake except the pilot" → 3; "Är det grymt att skilja två körsbär som hänger ihop på samma kvist? De får följa med
+  tillsammans." → 2. Logic is fine; puzzles are not (see "No puzzles"). Add `why` and `"keep": 1`, and `dna` when a
+  small word decides.
 - Hard chatty: no other food, drink or thing in the talk, from the shop or not, and no other number that could be
   served; that is what decoys are for.
 - **Hard decoy:** something in the talk could be served by mistake. It doesn't have to be a refusal. Ways to do it (not a
@@ -975,6 +977,10 @@ article. The decoys came out well in the first rework; the chatty ones leaned on
 chatty rule was changed again (22 Dec 2026) and they get a second pass with `Only: chatty`.
 
 **Inputs:** a language, a shop, and optionally `Only: chatty` (or `Only: decoy`): then check and refit only that kind.
+Or `Only: puzzles` (22 Dec 2026), with a language and no shop: check every hard chatty, hard decoy and DNA order in all
+of the language's `voiced/market-*.json` files, and every order in `voiced/market-dna.json`, against "No puzzles"
+in "New orders (hard and DNA)", and refit only the ones that break it (for a generic DNA order: its gaps, `ask`, `dna`
+and `why` change with it). One PR for the language, branch `lang/<code>-no-puzzles`.
 
 **Read first:** "New orders (hard and DNA)" above, and what it tells you to read.
 
