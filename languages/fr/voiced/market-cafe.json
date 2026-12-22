@@ -1133,8 +1133,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Mettez-moi un thé à la table du fond, celle où la lampe ne marche plus et où personne ne vient.",
-      "en": "Put a tea for me on the table at the back, the one where the lamp no longer works and nobody comes.",
+      "t": "À la table du fond, où la lampe ne marche plus et où personne ne vient, je boirai mon thé sans lait ni compagnie.",
+      "en": "At the table at the back, where the lamp no longer works and nobody comes, I’ll drink my tea without milk or company.",
       "items": [
         {
           "w": "le thé",
@@ -1147,8 +1147,8 @@
       "v": "wit@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Une crêpe demande un couteau, une fourchette et du courage, alors ce matin, va pour un croissant.",
-      "en": "A pancake calls for a knife, a fork and some courage, so this morning, let’s go for a croissant.",
+      "t": "Moi, le matin, un croissant me suffit, alors que ma femme se bat déjà contre une crêpe avec un couteau et une fourchette.",
+      "en": "For me, in the morning, a croissant is enough, whereas my wife is already fighting a pancake with a knife and fork.",
       "items": [
         {
           "w": "le croissant",
@@ -1180,8 +1180,8 @@
       "v": "cynic@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "Un café me suffira, votre gâteau porte encore l’étiquette de la semaine dernière.",
-      "en": "A coffee will be enough for me, your cake still has last week’s label on it.",
+      "t": "Si le gâteau ne portait pas l’étiquette de la semaine dernière, j’en prendrais un, mais là, il ne me reste qu’un café.",
+      "en": "If the cake didn’t have last week’s label on it, I’d have one, but as it is, all that’s left for me is a coffee.",
       "items": [
         {
           "w": "le café",
@@ -1194,8 +1194,8 @@
       "v": "undecided@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Je réfléchis depuis ce matin, et je crois que je penche pour un chocolat, sauf si c’est le dernier ?",
-      "en": "I’ve been thinking since this morning, and I believe I’m leaning towards a hot chocolate, unless it’s the last one?",
+      "t": "Avec un verre de lait, je dormirais mieux, mais depuis ce matin je penche pour un chocolat, sauf si c’est le dernier ?",
+      "en": "With a glass of milk I’d sleep better, but since this morning I’ve been leaning towards a hot chocolate, unless it’s the last one?",
       "items": [
         {
           "w": "le chocolat",
@@ -1208,8 +1208,8 @@
       "v": "joker@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Mon ex vient d’entrer, alors apportez-moi vite une pizza assez grande pour cacher ma tête.",
-      "en": "My ex has just walked in, so quickly bring me a pizza big enough to hide my head.",
+      "t": "Il me faudrait une pizza plus large que ma tête, mon ex vient d’entrer et un verre d’eau ne cache personne.",
+      "en": "I’d need a pizza wider than my head, my ex has just walked in and a glass of water doesn’t hide anybody.",
       "items": [
         {
           "w": "la pizza",
@@ -1222,8 +1222,8 @@
       "v": "star@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Un biscuit, cela se mange en cachette, alors que mon public, lui, exige de me voir devant un gâteau.",
-      "en": "A biscuit is something you eat in secret, whereas my audience demands to see me in front of a cake.",
+      "t": "Mon public exige de me voir devant un gâteau, un biscuit se mange en cachette, et j’en ai d’ailleurs deux dans mon sac.",
+      "en": "My audience demands to see me in front of a cake, a biscuit is eaten in secret, and I have two in my bag, by the way.",
       "items": [
         {
           "w": "le gâteau",
@@ -1254,29 +1254,35 @@
       "v": "fewwords@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Portez un sandwich au garçon qui répare son vélo dehors, et ne dites pas que c’est moi.",
-      "en": "Take a sandwich to the boy who’s fixing his bike outside, and don’t say it was me.",
+      "t": "Portez un sandwich au garçon qui répare son vélo dehors, à son père aussi, sans dire que c’est moi.",
+      "en": "Take a sandwich to the boy who’s fixing his bike outside, to his father too, without saying it was me.",
       "items": [
         {
           "w": "le sandwich",
-          "q": 1
+          "q": 2
         }
       ],
-      "id": "cafe-88"
+      "id": "cafe-88",
+      "dna": [
+        "aussi"
+      ],
+      "why": "one for the boy, his father too: 2",
+      "keep": 1
     },
     {
       "v": "polite@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Vos madeleines sentent si bon, pardon, mais ma voisine m’a fait confiance, et je dois lui rapporter trois biscuits.",
-      "en": "Your madeleines smell so good, I’m sorry, but my neighbour trusted me, and I have to bring her back three biscuits.",
+      "t": "Les deux madeleines que j’ai mangées hier étaient parfaites, pardon de les trahir, mais ma voisine attend que je lui rapporte trois biscuits.",
+      "en": "The two madeleines I ate yesterday were perfect, sorry to betray them, but my neighbour is waiting for me to bring her back three biscuits.",
       "items": [
         {
           "w": "le biscuit",
           "q": 3
         }
       ],
-      "id": "cafe-89"
+      "id": "cafe-89",
+      "keep": 1
     },
     {
       "v": "bigtalk@3",
@@ -1300,8 +1306,8 @@
       "v": "fussy@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "Un croissant, ça fait des miettes partout, donc je préfère un œuf, cuit sept minutes et pas une de plus.",
-      "en": "A croissant leaves crumbs everywhere, so I prefer an egg, cooked for seven minutes and not one more.",
+      "t": "La dernière fois, vous m’avez apporté un croissant par erreur, il y a eu des miettes partout, et j’attends toujours mon œuf.",
+      "en": "Last time, you brought me a croissant by mistake, there were crumbs everywhere, and I’m still waiting for my egg.",
       "items": [
         {
           "w": "l’œuf",
@@ -1314,8 +1320,8 @@
       "v": "whirlwind@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "J’ai échangé mon vélo contre un bateau, et pour le premier voyage, il me faut deux sandwichs et un capitaine.",
-      "en": "I’ve swapped my bike for a boat, and for the first voyage I need two sandwiches and a captain.",
+      "t": "Depuis que j’ai échangé mon vélo contre un bateau, il me manque une boussole, de l’eau, deux sandwichs et un capitaine.",
+      "en": "Ever since I swapped my bike for a boat, I’ve been missing a compass, some water, two sandwiches and a captain.",
       "items": [
         {
           "w": "le sandwich",
@@ -1347,15 +1353,16 @@
       "lv": "chatty",
       "hard": 1,
       "keep": 1,
-      "t": "Il me faut quatre madeleines pour arriver à cent grammes exactement, car j’ai pesé celle d’hier.",
-      "en": "I need four madeleines to get to exactly one hundred grams, because I weighed yesterday’s.",
+      "t": "Une madeleine pèse vingt-cinq grammes, je l’ai vérifié hier. Pourriez-vous m’en préparer exactement cent grammes ?",
+      "en": "One madeleine weighs twenty-five grams, I checked yesterday. Could you get exactly a hundred grams of them ready for me?",
       "items": [
         {
           "w": "la madeleine",
           "q": 4
         }
       ],
-      "id": "cafe-94"
+      "id": "cafe-94",
+      "why": "25 grams each, 100 grams in all: 4"
     },
     {
       "v": "cynic@4",
@@ -1399,8 +1406,8 @@
       "v": "deadpan@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Les glaces ont des noms trop joyeux ici, je m’en tiendrai à un jus, sans paille et sans commentaire.",
-      "en": "The ice creams have names that are too cheerful here, I’ll stick to a juice, with no straw and no comments.",
+      "t": "Commander une glace qui s’appelle « Bisou », ce serait mentir, je m’en tiendrai à un jus, sans paille et sans commentaire.",
+      "en": "Ordering an ice cream called “Kiss” would be lying, I’ll stick to a juice, with no straw and no comments.",
       "items": [
         {
           "w": "le jus",
@@ -1413,8 +1420,8 @@
       "v": "joker@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Ma grand-mère croit que je mange bien, alors posez une salade devant moi le temps de la photo.",
-      "en": "My grandmother thinks I eat well, so put a salad in front of me while we take the photo.",
+      "t": "Le temps d’une photo, posez une salade devant moi, ma grand-mère croit que je cuisine du poisson et des légumes.",
+      "en": "Just while we take a photo, put a salad in front of me, my grandmother thinks I cook fish and vegetables.",
       "items": [
         {
           "w": "la salade",
@@ -1446,8 +1453,8 @@
       "v": "deadpan@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Un hamburger fera l’affaire, la pizza arrive toujours avec des gens qui veulent la partager.",
-      "en": "A hamburger will do, pizza always comes with people who want to share it.",
+      "t": "Un hamburger grand comme une pizza, et personne pour m’en demander une part, voilà ce que j’attends de cette soirée.",
+      "en": "A hamburger as big as a pizza, and nobody asking me for a slice, that’s what I expect from this evening.",
       "items": [
         {
           "w": "le hamburger",
@@ -1460,8 +1467,8 @@
       "v": "wit@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Deux crêpes, c’est le minimum pour oublier que j’ai promis à mon fils de courir avec lui dimanche.",
-      "en": "Two pancakes is the minimum for forgetting that I promised my son to go running with him on Sunday.",
+      "t": "Il faudra deux crêpes et du sucre, un fruit ne suffira pas, pour oublier que je cours dimanche avec mon fils.",
+      "en": "It’ll take two pancakes and some sugar, a piece of fruit won’t be enough, to forget that I’m going running with my son on Sunday.",
       "items": [
         {
           "w": "la crêpe",
@@ -1493,8 +1500,8 @@
       "v": "cynic@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "La soupe du jour était déjà celle d’hier, donc servez-moi une crêpe, faite devant moi.",
-      "en": "The soup of the day was already yesterday’s, so serve me a pancake, made in front of me.",
+      "t": "Je préfère une crêpe faite sous mes yeux, l’homme devant moi a pris la soupe du jour, qui était déjà celle d’hier.",
+      "en": "I prefer a pancake made before my eyes, the man in front of me had the soup of the day, which was already yesterday’s.",
       "items": [
         {
           "w": "la crêpe",
@@ -1544,8 +1551,8 @@
       "v": "star@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Sur un petit plateau d’argent, j’imagine très bien un chocolat qui fume, et tout autour, un grand silence.",
-      "en": "On a little silver tray, I can just picture a steaming hot chocolate, and all around it, a great silence.",
+      "t": "Sur un petit plateau d’argent, j’imagine très bien une rose, un verre d’eau, un chocolat qui fume et, tout autour, un grand silence.",
+      "en": "On a little silver tray, I can just picture a rose, a glass of water, a steaming hot chocolate and, all around it, a great silence.",
       "items": [
         {
           "w": "le chocolat",
@@ -1577,8 +1584,8 @@
       "v": "fewwords@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "La soupe est trop chaude pour la route, je pars avec un sandwich et un jus.",
-      "en": "The soup is too hot for the road, I’m leaving with a sandwich and a juice.",
+      "t": "Je pars avec un sandwich et un jus pour la route, même si une soupe m’attend à la maison.",
+      "en": "I’m leaving with a sandwich and a juice for the road, even though a soup is waiting for me at home.",
       "items": [
         {
           "w": "le sandwich",
@@ -1595,22 +1602,27 @@
       "v": "polite@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Si cela ne dérange personne, j’aimerais offrir deux croissants à la dame qui m’a tenu la porte.",
-      "en": "If nobody minds, I’d like to treat the lady who held the door for me to two croissants.",
+      "t": "Si cela ne vous dérange pas, j’aimerais offrir un croissant à chaque personne qui m’a tenu la porte, la dame et son fils.",
+      "en": "If you don’t mind, I’d like to treat each person who held the door for me to a croissant, the lady and her son.",
       "items": [
         {
           "w": "le croissant",
           "q": 2
         }
       ],
-      "id": "cafe-109"
+      "id": "cafe-109",
+      "dna": [
+        "chaque"
+      ],
+      "why": "the lady and her son, one each: 2",
+      "keep": 1
     },
     {
       "v": "bigtalk@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Vos sandwichs manquent d’ambition, et comme j’ai presque inventé la cuisine, je choisis une pizza.",
-      "en": "Your sandwiches lack ambition, and since I practically invented cooking, I’m choosing a pizza.",
+      "t": "Un homme qui a presque inventé la cuisine mérite une pizza, d’autant plus que dans ma ville, un sandwich porte déjà mon nom.",
+      "en": "A man who practically invented cooking deserves a pizza, especially since in my town a sandwich is already named after me.",
       "items": [
         {
           "w": "la pizza",
@@ -1659,8 +1671,8 @@
       "v": "wit@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Je vous commande un thé, parce qu’après un café, je deviens efficace, et mes amis s’inquiètent.",
-      "en": "I’m ordering a tea from you, because after a coffee I become efficient, and my friends get worried.",
+      "t": "Ma femme me conseille un café, après lequel je deviens efficace, c’est justement pour ça que je vous commande un thé.",
+      "en": "My wife recommends a coffee, after which I become efficient, that’s exactly why I’m ordering a tea from you.",
       "items": [
         {
           "w": "le thé",
@@ -1687,8 +1699,8 @@
       "v": "cynic@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Donnez deux madeleines de ma part à l’enfant qui crie, ça me coûtera moins cher que de déménager.",
-      "en": "Give two madeleines from me to the child who’s shouting, it’ll cost me less than moving house.",
+      "t": "Puisque l’eau et le lait ne calment pas l’enfant qui crie, deux madeleines de ma part me coûteront moins cher qu’un déménagement.",
+      "en": "Since water and milk don’t calm down the child who’s shouting, two madeleines from me will cost me less than moving house.",
       "items": [
         {
           "w": "la madeleine",
@@ -1719,8 +1731,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Mon immeuble est silencieux depuis deux heures, et pour fêter ça, toute seule, je m’offre une glace.",
-      "en": "My building has been quiet for two hours, and to celebrate that, all alone, I’m treating myself to an ice cream.",
+      "t": "Je fête le silence de mon immeuble avec une glace, toute seule, là où d’autres ouvriraient du champagne.",
+      "en": "I’m celebrating the silence in my building with an ice cream, all alone, where others would open some champagne.",
       "items": [
         {
           "w": "la glace",
@@ -1751,8 +1763,8 @@
       "v": "star@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Un journaliste m’attend peut-être dehors, et il faudrait emballer joliment un hamburger, comme si c’était un cadeau.",
-      "en": "There may be a journalist waiting for me outside, and a hamburger should be wrapped nicely, as if it were a present.",
+      "t": "Emballez un hamburger dans du joli papier, car un journaliste m’attend peut-être dehors et doit croire que c’est du caviar.",
+      "en": "Wrap a hamburger in some pretty paper, because there may be a journalist waiting for me outside who must think it’s caviar.",
       "items": [
         {
           "w": "le hamburger",
@@ -1797,22 +1809,27 @@
       "v": "literal@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Commencez deux crêpes maintenant, car selon mes calculs, j’aurai faim dans onze minutes.",
-      "en": "Start on two pancakes now, because according to my calculations, I’ll be hungry in eleven minutes.",
+      "t": "Ma fille aura faim dans onze minutes, moi aussi selon mes calculs, donc commencez une crêpe par personne dès maintenant.",
+      "en": "My daughter will be hungry in eleven minutes, and so will I according to my calculations, so start one pancake per person right now.",
       "items": [
         {
           "w": "la crêpe",
           "q": 2
         }
       ],
-      "id": "cafe-122"
+      "id": "cafe-122",
+      "dna": [
+        "moi aussi"
+      ],
+      "why": "his daughter, and him too, one each: 2",
+      "keep": 1
     },
     {
       "v": "cynic@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Je passe la soirée à monter une étagère sans notice, et j’aurai besoin d’un hamburger et d’un thé.",
-      "en": "I’m spending the evening putting up a shelf without instructions, and I’ll need a hamburger and a tea.",
+      "t": "J’aurai besoin d’un marteau, d’un hamburger, de patience et d’un thé, car ce soir, je monte une étagère sans notice.",
+      "en": "I’ll need a hammer, a hamburger, some patience and a tea, because tonight I’m putting up a shelf without instructions.",
       "items": [
         {
           "w": "le hamburger",
@@ -1875,8 +1892,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Un œuf et un café, c’est tout ce que j’ai prévu comme émotions aujourd’hui, alors prenez votre temps.",
-      "en": "An egg and a coffee, those are all the emotions I’ve planned for today, so take your time.",
+      "t": "Un œuf, un peu de sel, un café et la pluie sur la vitre, voilà toutes les émotions que j’ai prévues aujourd’hui.",
+      "en": "An egg, a little salt, a coffee and the rain on the window, those are all the emotions I’ve planned for today.",
       "items": [
         {
           "w": "l’œuf",
@@ -1912,8 +1929,8 @@
       "v": "polite@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Quand je gardais un phare, je rêvais souvent d’une salade et d’un jus, et aujourd’hui, j’ose les commander.",
-      "en": "When I was a lighthouse keeper, I often dreamt of a salad and a juice, and today I dare to order them.",
+      "t": "Quand je gardais un phare, entre le riz et les sardines, je rêvais d’une salade et d’un jus que j’ose enfin commander.",
+      "en": "When I was a lighthouse keeper, between the rice and the sardines, I dreamt of a salad and a juice that I finally dare to order.",
       "items": [
         {
           "w": "la salade",
@@ -1930,8 +1947,8 @@
       "v": "bigtalk@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Préparez deux gâteaux au nom du prochain champion du monde, le sport, je le choisis demain.",
-      "en": "Prepare two cakes in the name of the next world champion, as for the sport, I’ll choose it tomorrow.",
+      "t": "Le prochain champion du monde a besoin de deux gâteaux, de confettis et d’un trophée dès aujourd’hui, le sport, je le choisis demain.",
+      "en": "The next world champion needs two cakes, confetti and a trophy today, as for the sport, I’ll choose it tomorrow.",
       "items": [
         {
           "w": "le gâteau",
@@ -1944,22 +1961,23 @@
       "v": "fussy@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "Le sandwich est coupé de travers, je l’ai vu tout de suite, et je me consolerai avec une madeleine.",
-      "en": "The sandwich is cut crooked, I saw it straight away, and I’ll console myself with a madeleine.",
+      "t": "Un sandwich coupé de travers coûte ici autant que trois madeleines, j’ai comparé, et une seule, bien dorée, me consolera.",
+      "en": "A sandwich cut crooked costs as much here as three madeleines, I compared, and just one, nice and golden, will console me.",
       "items": [
         {
           "w": "la madeleine",
           "q": 1
         }
       ],
-      "id": "cafe-131"
+      "id": "cafe-131",
+      "keep": 1
     },
     {
       "v": "whirlwind@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Un inconnu m’a donné une carte au trésor, et elle mène droit à une pizza, alors servez vite !",
-      "en": "A stranger gave me a treasure map, and it leads straight to a pizza, so serve it quickly!",
+      "t": "La carte au trésor d’un inconnu montre un palmier, un pont et une pizza, et il ne me manque plus que la dernière !",
+      "en": "A stranger’s treasure map shows a palm tree, a bridge and a pizza, and the last one is all I’m still missing!",
       "items": [
         {
           "w": "la pizza",
@@ -2061,8 +2079,8 @@
       "v": "joker@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "Mon dentiste m’a félicité ce matin, et je prends quatre biscuits pour lui redonner un peu de travail.",
-      "en": "My dentist congratulated me this morning, and I’m having four biscuits to give him a bit of work again.",
+      "t": "Je compte sur quatre biscuits pour redonner un peu de travail à mon dentiste, qui m’a félicité et conseillé des pommes.",
+      "en": "I’m counting on four biscuits to give a bit of work again to my dentist, who congratulated me and recommended apples.",
       "items": [
         {
           "w": "le biscuit",
@@ -2075,8 +2093,8 @@
       "v": "star@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Deux œufs, voilà ce que réclame ma voix avant de chanter, jamais un chocolat, qui la rend ordinaire.",
-      "en": "Two eggs, that’s what my voice demands before I sing, never a hot chocolate, which makes it ordinary.",
+      "t": "Ma voix réclame deux œufs avant de chanter, et il paraît que le chocolat est fini, quelle chance, elle le trouve ordinaire.",
+      "en": "My voice demands two eggs before singing, and I hear the hot chocolate has run out, how lucky, it finds it ordinary.",
       "items": [
         {
           "w": "l’œuf",
