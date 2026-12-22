@@ -924,7 +924,7 @@ on paper, rewrite it.
 - Vary where it comes: about a third each early, in the middle and late.
 - Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
   more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
-- **Hard chatty:** the order is hidden in the talk, *and* a small word from the DNA packs or one simple step of logic
+- **Hard chatty:** the talk carries the order, *and* a small word from the DNA packs or one simple step of logic
   decides how many or what: "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs
   a pancake except the pilot" → 3; "Är det grymt att skilja två körsbär som hänger ihop på samma kvist? De får följa med
   tillsammans." → 2. Logic is fine; puzzles are not (see "No puzzles"). Add `why` and `"keep": 1`, and `dna` when a
@@ -983,7 +983,8 @@ on paper, rewrite it.
   - now or not now: already, still, yet, later, tomorrow, before, until, unless, if, otherwise
   - a change of mind: actually, instead, anyway, but, although, not
   - habit or today: always, usually, never, rarely, used to, did / didn't
-  - maybe or sure: would, could, should, might, maybe, definitely Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
+  - maybe or sure: would, could, should, might, maybe, definitely
+- Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
 - The same small word decides in at most 20% of the batch, and no two orders have the same build.
 - A small word deciding inside longer talk is written as a hard chatty or hard decoy order (see above).
 - Do the sum yourself and write it in `why`, in the language's base language, short: "four people, all except one: 3". `items` is the
@@ -1020,14 +1021,13 @@ kind) mean the batch isn't hard enough: fix the orders. Then three separate pass
    serve it? Only the shop's word in the sentence, or the only item word with an article: rewrite it.
 
 **PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
-used, and what in this recipe was unclear or hard to follow (that is what the pilot is for).
+used, and what in this recipe was unclear or hard to follow.
 
 ## Recipe: Rework hard orders
 
-**Why:** the hard chatty and hard decoy orders from 21 Dec 2026 (Café; sv, es, de, en, fr) were written before the recipe
-was fixed: most hard chatty orders were too easy, and many hard decoys could be solved by finding the one item with an
-article. The decoys came out well in the first rework; the chatty ones leaned on food the shop doesn't sell, so the hard
-chatty rule was changed again (22 Dec 2026) and they get a second pass with `Only: chatty`.
+**Why:** the hard chatty, hard decoy and DNA orders written before 22 Dec 2026 were too easy (nearly all one thing,
+one of it, no colour, and decoys with a tell), and some were absurd or in the `star` voice. This brings a shop's file up to
+"New orders (hard and DNA)" while keeping every order that already passes.
 
 **Inputs:** a language, a shop, and optionally `Only: chatty` (or `Only: decoy`): then check and refit only that kind.
 Or `Only: variety` (22 Dec 2026), with a language and no shop: read every hard chatty, hard decoy and DNA order in all of
@@ -1052,7 +1052,8 @@ puzzles.
 - Then the spread: until `node tools/voiced-check.js` has no errors for the file, refit more orders so that they have a
   second thing, a number above 1, or a colour or size where the item takes one (the colours are in the pack's `col`, or in
   the shop's own orders). Prefer small changes to good orders ("en hink" → "två röda hinkar") over new ideas, and make the
-  text say it plainly. Some orders stay one thing, one of it: the check only asks for the spread.
+  text say it plainly. Some orders stay one thing, one of it: the check only asks for the spread. In a DNA or hard chatty
+  order the small word or the step must still decide after the change: check the sum, and update `why`.
 - Leave the easy orders (no `"hard"`, not DNA) as they are.
 
 **Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no
