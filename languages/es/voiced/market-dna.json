@@ -1,0 +1,1404 @@
+{
+  "format": "sprakvind-voiced-dna/1",
+  "lang": "es",
+  "orders": [
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "sin embargo"
+      ],
+      "why": "everyone prefers y, she doesn't: 1 x",
+      "t": "Todo el mundo prefiere {y:1} a {x:1}. Yo, sin embargo, no. Me gusta decepcionar.",
+      "en": "Everyone prefers {y:1} to {x:1}. I, however, don't. I enjoy disappointing people.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-0"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "menos"
+      ],
+      "why": "two fewer than his five: 3",
+      "t": "Mi cuñado compró {x:5} el año pasado. Yo quiero dos menos. Luego hay que cargar con todo.",
+      "en": "My brother-in-law bought {x:5} last year. I want two fewer. You have to carry it all afterwards.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-1"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "cada"
+      ],
+      "why": "two houses, two doors each, one per door: 4",
+      "t": "Tengo dos casas, y cada casa tiene dos puertas. Necesito {x:1} para cada puerta.",
+      "en": "I have two houses, and each house has two doors. I need {x:1} for each door.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-2"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "nadie",
+        "cada"
+      ],
+      "why": "four people, nobody wants y, one x each: 4 x",
+      "t": "Somos cuatro en casa. Nadie quiere {y:1}, y cada uno quiere {x:1}. Por una vez estamos de acuerdo.",
+      "en": "There are four of us at home. Nobody wants {y:1}, and each of us wants {x:1}. For once we agree.",
+      "ask": {
+        "x": 4,
+        "y": 0
+      },
+      "id": "dna-3"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "o … o"
+      ],
+      "why": "one or the other, and he takes the first: 1 x",
+      "t": "O {x:1} o {y:1}, no puedo llevarme las dos cosas. ¿Y si me quedo con lo primero?",
+      "en": "Either {x:1} or {y:1}, I can't take both things. What if I go for the first?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-4"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "mismo"
+      ],
+      "why": "the same as his ex: 2",
+      "t": "Mi exnovia se quedó con {x:2}. Yo me quedé con los chistes. Hoy quiero lo mismo que ella.",
+      "en": "My ex-girlfriend got {x:2}. I got the jokes. Today I want the same as her.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-5"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "después",
+        "ya"
+      ],
+      "why": "she is already famous, so what comes after fame: 3 x",
+      "t": "Antes de la fama necesitaba {y:1}. Después de la fama necesito {x:3}. Ya soy famosa, por supuesto.",
+      "en": "Before fame I needed {y:1}. After fame I need {x:3}. I'm already famous, of course.",
+      "ask": {
+        "x": 3,
+        "y": 0
+      },
+      "id": "dna-6"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "tampoco",
+        "sí"
+      ],
+      "why": "mother no, father neither, two sisters yes, one each: 2",
+      "t": "Mi madre no quiere {x:1}, y mi padre tampoco. Mis dos hermanas sí, {x:1} cada una. Qué intensas.",
+      "en": "My mother doesn't want {x:1}, and neither does my father. My two sisters do, {x:1} each. So intense.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-7"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "cada",
+        "nada"
+      ],
+      "why": "neighbour and mother-in-law one each, nothing for him: 2",
+      "t": "Mi vecina y mi suegra quieren {x:1} cada una. Para mí, nada. No les diga quién paga.",
+      "en": "My neighbour and my mother-in-law want {x:1} each. Nothing for me. Don't tell them who's paying.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-8"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "detrás de",
+        "cada"
+      ],
+      "why": "three ladies behind him, one each: 3",
+      "t": "Detrás de mí hay tres señoras. ¿Puedo regalarle {x:1} a cada una? Yo no necesito nada, soy feliz.",
+      "en": "There are three ladies behind me. May I give {x:1} to each of them? I don't need anything, I'm happy.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-9"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "más"
+      ],
+      "why": "he has one and asks for three more: 3",
+      "t": "Casi tengo la mayor colección del mundo. Tengo {x:1}. Con {x:3} más, seré una leyenda.",
+      "en": "I almost have the biggest collection in the world. I have {x:1}. With another {x:3}, I'll be a legend.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-10"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "en vez de",
+        "otra vez"
+      ],
+      "why": "last time y came instead of x, so x now: 1 x",
+      "t": "Ayer me dieron {y:1} en vez de {x:1}. Así no se hacen las cosas. Empecemos otra vez, despacio.",
+      "en": "Yesterday I was given {y:1} instead of {x:1}. That's not how things are done. Let's start again, slowly.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-11"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "así que"
+      ],
+      "why": "he doesn't trust the parrot, so x: 1 x",
+      "t": "Un loro me ha dicho que compre {y:1}. No me fío del loro, así que mejor {x:1}.",
+      "en": "A parrot told me to buy {y:1}. I don't trust the parrot, so {x:1} it is.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-12"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "ella",
+        "aunque"
+      ],
+      "why": "the wife is right, and she says one: 1",
+      "t": "Mi mujer dice que {x:1} es suficiente. Yo digo que {x:3}. Aunque me duela, ella tiene razón.",
+      "en": "My wife says {x:1} is enough. I say {x:3}. Although it hurts me, she's right.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-13"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "exactamente"
+      ],
+      "why": "exactly half of six: 3",
+      "t": "Mi vecino tiene {x:6}. Quiero exactamente la mitad que él. Ni más, ni menos, ni aproximadamente.",
+      "en": "My neighbour has {x:6}. I want exactly half as many as him. Not more, not fewer, not approximately.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-14"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "cree",
+        "siempre"
+      ],
+      "why": "the brother-in-law is always wrong, so x is better: 1 x",
+      "t": "Mi cuñado cree que {y:1} queda mejor que {x:1}. Mi cuñado siempre se equivoca. Ya sabe qué quiero.",
+      "en": "My brother-in-law thinks {y:1} looks better than {x:1}. My brother-in-law is always wrong. You know what I want.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-15"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "quizás",
+        "seguro"
+      ],
+      "why": "y is a maybe for some day, x is sure and for today: 1 x",
+      "t": "Quizás algún día me lleve {y:1}. Lo de {x:1} es seguro, y es para hoy. ¿Verdad que sí?",
+      "en": "Maybe some day I'll take {y:1}. The bit about {x:1} is certain, and it's for today. Isn't it?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-16"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "en ninguna parte"
+      ],
+      "why": "two of what she has nowhere: 2 x",
+      "t": "En mi casa sobran {y:pl}, pero no hay {x:pl} en ninguna parte. Quiero dos. De lo que falta, claro.",
+      "en": "At my place there are too many {y:pl}, but no {x:pl} anywhere. I want two. Of what's missing, obviously.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-17"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "suele",
+        "menos"
+      ],
+      "why": "half of the usual four: 2",
+      "t": "Mi hermana suele llevarse {x:4}. Me ha pedido que compre menos: la mitad. ¡Qué progreso en la familia!",
+      "en": "My sister usually takes {x:4}. She has asked me to buy fewer: half. What progress in the family!",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-18"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "debe",
+        "nada"
+      ],
+      "why": "two on the right, two on the left, nothing there today: 4",
+      "t": "En mi camerino debe haber {x:2} a la derecha y {x:2} a la izquierda. Hoy no hay nada.",
+      "en": "In my dressing room there must be {x:2} on the right and {x:2} on the left. Today there's nothing.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-19"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "ya no"
+      ],
+      "why": "she doesn't want the second any more: 1 x",
+      "t": "Ayer quería {x:1} y {y:1}. Lo segundo ya no. He cambiado por dentro. Por fuera no se nota.",
+      "en": "Yesterday I wanted {x:1} and {y:1}. Not the second any more. I've changed on the inside. It doesn't show on the outside.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-20"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "sino"
+      ],
+      "why": "not y but two x: 2 x",
+      "t": "No vengo a por {y:1}, sino a por {x:2}. Lo sé, mi mujer le dijo lo contrario.",
+      "en": "I haven't come for {y:1}, but for {x:2}. I know, my wife told you the opposite.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-21"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "había",
+        "cada"
+      ],
+      "why": "five on the list, one has moved, one each: 4",
+      "t": "Había cinco personas en mi lista. Una se ha mudado. Quiero {x:1} para cada persona que queda.",
+      "en": "There were five people on my list. One has moved away. I want {x:1} for each person who's left.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-22"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "más"
+      ],
+      "why": "x got more votes: 1 x",
+      "t": "Hemos votado en casa. Ganó {x:1}, con dos votos más que {y:1}. A veces la democracia funciona.",
+      "en": "We voted at home. The winner was {x:1}, with two votes more than {y:1}. Sometimes democracy works.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-23"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "nadie",
+        "sin"
+      ],
+      "why": "nobody goes without: 1 of each",
+      "t": "¿Le doy {x:1} a ella y {y:1} a él, o al revés? Así nadie se queda sin nada.",
+      "en": "Do I give {x:1} to her and {y:1} to him, or the other way round? This way nobody goes without.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-24"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "además"
+      ],
+      "why": "x and, besides, y: 1 of each",
+      "t": "Vengo a por {x:1}. Además, me hace falta {y:1}. Y un abrazo, pero eso ya lo busco fuera.",
+      "en": "I've come for {x:1}. Besides that, I need {y:1}. And a hug, but I'll look for that outside.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-25"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "cada",
+        "excepto"
+      ],
+      "why": "five journalists, one each, except one: 4",
+      "t": "Me esperan cinco periodistas. Cada uno recibirá {x:1}, excepto el que escribió que ronco.",
+      "en": "Five journalists are waiting for me. Each one will receive {x:1}, except the one who wrote that I snore.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-26"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "solo",
+        "cada"
+      ],
+      "why": "four nephews, one each, there is only one: 3",
+      "t": "Tengo cuatro sobrinos y solo {x:1}. Ya oigo los gritos. Cada uno necesita {x:1}. Deme lo que falta.",
+      "en": "I have four nephews and only {x:1}. I can already hear the screams. Each one needs {x:1}. Give me what's missing.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-27"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "mismo"
+      ],
+      "why": "two parents, one each, and the same for two parents-in-law: 4",
+      "t": "Mis padres, {x:1} cada uno. Mis dos suegros, lo mismo. Yo espero en el coche.",
+      "en": "My parents, {x:1} each. My two parents-in-law, the same. I'll wait in the car.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-28"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "ayer",
+        "hoy"
+      ],
+      "why": "y came by mistake yesterday, x today: 1 x",
+      "t": "Perdone, ayer me dio {y:1} por error. No pasa nada, nos queremos. ¿Podría darme hoy {x:1}?",
+      "en": "Excuse me, yesterday you gave me {y:1} by mistake. It's all right, we love each other. Could you give me {x:1} today?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-29"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "todavía no"
+      ],
+      "why": "no museum yet, so half of six: 3",
+      "t": "Cuando tenga mi propio museo pondré {x:6}. Todavía no tengo museo, así que empiezo con la mitad.",
+      "en": "When I have my own museum I'll put in {x:6}. I don't have a museum yet, so I'm starting with half.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-30"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "suficiente"
+      ],
+      "why": "four isn't enough, six is too many: 5",
+      "t": "Con {x:4} no hay suficiente, y con {x:6} me agobio. ¿De verdad tengo que decir el número?",
+      "en": "With {x:4} there isn't enough, and with {x:6} I get overwhelmed. Do I really have to say the number?",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-31"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "cada",
+        "otro"
+      ],
+      "why": "three astronauts and another one, one each: 4",
+      "t": "He prometido {x:1} a cada astronauta del autobús. Eran tres, pero en la última parada subió otro.",
+      "en": "I've promised {x:1} to each astronaut on the bus. There were three, but another one got on at the last stop.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-32"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "otra vez"
+      ],
+      "why": "the same thing every day, one a day: 1",
+      "t": "El lunes compré {x:1}. El martes, otra vez. Hoy es miércoles, y soy un hombre de costumbres.",
+      "en": "On Monday I bought {x:1}. On Tuesday, again. Today is Wednesday, and I'm a man of habit.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-33"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "ni … ni"
+      ],
+      "why": "neither y nor help, only x: 1 x",
+      "t": "No busco ni {y:1} ni ayuda. Busco {x:1}. La ayuda me la ha ofrecido usted dos veces.",
+      "en": "I'm looking for neither {y:1} nor help. I'm looking for {x:1}. You've offered me the help twice.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-34"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "en realidad"
+      ],
+      "why": "what he really wants: 1 x",
+      "t": "Mi primo dice que quiere {y:1}. En realidad quiere {x:1}, pero no se escucha ni a sí mismo.",
+      "en": "My cousin says he wants {y:1}. Actually he wants {x:1}, but he doesn't even listen to himself.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-35"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "él",
+        "ella"
+      ],
+      "why": "one for him, one for her: 2",
+      "t": "Mis abuelos quieren {x:1}. ¿Comparten? No, nunca. Mejor {x:1} para él y {x:1} para ella, ¿verdad?",
+      "en": "My grandparents want {x:1}. Do they share? No, never. Better {x:1} for him and {x:1} for her, right?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-36"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "nunca",
+        "sí"
+      ],
+      "why": "she never said no: 1",
+      "t": "Nunca he dicho que no quiera {x:1}. Eso lo dijo mi hermana. Yo sí quiero.",
+      "en": "I never said I don't want {x:1}. My sister said that. I do.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-37"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "si"
+      ],
+      "why": "he saw a bad joke in the mirror, so two: 2",
+      "t": "Mi novia dijo: «Compra {x:1}. Si ves un chiste malo, compra dos». Me he visto en el espejo.",
+      "en": "My girlfriend said: \"Buy {x:1}. If you see a bad joke, buy two.\" I've seen myself in the mirror.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-38"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "delante de",
+        "detrás de"
+      ],
+      "why": "one in front of the camera, two behind it: 3",
+      "t": "Delante de la cámara necesito {x:1}. Detrás de la cámara, {x:2}. La magia es así.",
+      "en": "In front of the camera I need {x:1}. Behind the camera, {x:2}. That's how magic works.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-39"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "también"
+      ],
+      "why": "her sister one, she too: 2",
+      "t": "Mi hermana quiere {x:1}. Yo también, pero lo he dicho más bajito.",
+      "en": "My sister wants {x:1}. So do I, but I said it more quietly.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-40"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "mientras"
+      ],
+      "why": "the wife is still parking, so four: 4",
+      "t": "Mientras mi mujer aparca, quiero {x:4}. Cuando ella entre, quiero {x:1}. Aparca fatal, así que tenemos tiempo.",
+      "en": "While my wife is parking, I want {x:4}. When she comes in, I want {x:1}. She's terrible at parking, so we have time.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-41"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "más",
+        "menos"
+      ],
+      "why": "two plus two minus one: 3",
+      "t": "Quiero {x:2} más {x:2} menos {x:1}. Las matemáticas son la forma más educada de pedir.",
+      "en": "I want {x:2} plus {x:2} minus {x:1}. Maths is the most polite way to order.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-42"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "si",
+        "solo"
+      ],
+      "why": "only what he pays for, not the free y: 1 x",
+      "t": "Me ofrece {y:1} gratis si compro {x:1}. Nada es gratis. Quiero solo lo que pago.",
+      "en": "You're offering me {y:1} for free if I buy {x:1}. Nothing is free. I want only what I pay for.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-43"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "hoy",
+        "mañana"
+      ],
+      "why": "the first plan: x today, y tomorrow: 1 x",
+      "t": "¿Hoy {x:1} y mañana {y:1}? ¿O hoy {y:1} y mañana {x:1}? Lo primero. Ya dudaré mañana.",
+      "en": "Today {x:1} and tomorrow {y:1}? Or today {y:1} and tomorrow {x:1}? The first one. I'll have doubts tomorrow.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-44"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "con",
+        "sin"
+      ],
+      "why": "with two x, without y: 2 x",
+      "t": "Me voy a una isla desierta con {x:2} y sin {y:pl}. También voy sin barco, ahora que lo pienso.",
+      "en": "I'm going to a desert island with {x:2} and without {y:pl}. I'm also going without a boat, now that I think about it.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-45"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "todo"
+      ],
+      "why": "all of it: 3 x, 1 y",
+      "t": "Mi escenario pide {x:3} y {y:1}. ¿Elegir yo? Lo quiero todo, y lo quiero iluminado.",
+      "en": "My stage calls for {x:3} and {y:1}. Me, choose? I want it all, and I want it lit up.",
+      "ask": {
+        "x": 3,
+        "y": 1
+      },
+      "id": "dna-46"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "nadie",
+        "así que"
+      ],
+      "why": "nobody gives her one, so she buys it: 1",
+      "t": "Pronto es mi cumpleaños. Nadie me va a regalar {x:1}, así que vengo yo.",
+      "en": "It's my birthday soon. Nobody is going to give me {x:1}, so I've come myself.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-47"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "ya"
+      ],
+      "why": "three ordered, two already there: 1",
+      "t": "Pedí {x:3}. Ya tengo dos. Falta el resto. No hay prisa.",
+      "en": "I ordered {x:3}. I already have two. The rest is missing. No hurry.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-48"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "si no",
+        "nadie"
+      ],
+      "why": "nobody is waiting, so two: 2",
+      "t": "Si hay gente esperando, me llevo {x:1}. Si no, {x:2}. ¿No hay nadie? Qué apuro, qué alegría.",
+      "en": "If there are people waiting, I'll take {x:1}. If not, {x:2}. There's nobody? How embarrassing, how lovely.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-49"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "mío",
+        "solo"
+      ],
+      "why": "only what is in his own plan: 2 x",
+      "t": "El plan es mío, aunque lo pensó mi hermana. Ella quería {y:1}. En mi plan solo hay {x:2}.",
+      "en": "The plan is mine, although my sister thought of it. She wanted {y:1}. In my plan there are only {x:2}.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-50"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "encima de",
+        "nada"
+      ],
+      "why": "x on the table, nothing under it: 1 x",
+      "t": "Encima de la mesa quiero {x:1}. Debajo, nada. El año pasado hubo {y:1} debajo. Un caos.",
+      "en": "On top of the table I want {x:1}. Under it, nothing. Last year there was {y:1} under it. Chaos.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-51"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "mismo"
+      ],
+      "why": "two at the entrance, the same at the exit: 4",
+      "t": "El mapa del tesoro pide {x:2} en la entrada y lo mismo en la salida. ¡Nos vamos ya!",
+      "en": "The treasure map calls for {x:2} at the entrance and the same at the exit. We're leaving right now!",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-52"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "por",
+        "no"
+      ],
+      "why": "he won't swap x for y: 1 x",
+      "t": "¿Que si cambiaría {x:1} por {y:1}? Claro que no. Soy perezoso, pero no tonto.",
+      "en": "Would I swap {x:1} for {y:1}? Of course not. I'm lazy, but not stupid.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-53"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "cada"
+      ],
+      "why": "two people, two hands each, one per hand: 4",
+      "t": "Somos dos personas con dos manos cada una. Quiero {x:1} para cada mano. No hay truco.",
+      "en": "We're two people with two hands each. I want {x:1} for each hand. There's no trick.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-54"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "mucho",
+        "poco"
+      ],
+      "why": "the one the advert says little about: 1 x",
+      "t": "El anuncio habla mucho de {y:1} y poco de {x:1}. Me llevo lo que no necesita publicidad.",
+      "en": "The advert says a lot about {y:1} and little about {x:1}. I'll take the one that doesn't need advertising.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-55"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "antes"
+      ],
+      "why": "back to what he said before: 1",
+      "t": "Quiero {x:1}. Bueno, dos. Perdone, me he emocionado. ¿Podemos volver a lo de antes?",
+      "en": "I want {x:1}. Well, two. Sorry, I got carried away. Can we go back to what I said before?",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-56"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "hay que",
+        "por"
+      ],
+      "why": "one per person, she goes alone: 1",
+      "t": "Hay que llevar {x:1} por persona a la fiesta. Voy sola. Lo he organizado muy bien.",
+      "en": "You have to bring {x:1} per person to the party. I'm going alone. I've planned it very well.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-57"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "casi nunca"
+      ],
+      "why": "hardly ever, but today is such a day: 1",
+      "t": "Casi nunca compro {x:1}. Hoy es uno de esos días raros. Aproveche, que luego se me pasa.",
+      "en": "I hardly ever buy {x:1}. Today is one of those rare days. Make the most of it, it'll pass.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-58"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "cada",
+        "más"
+      ],
+      "why": "two stars and one more, one for each: 3",
+      "t": "Quiero {x:1} por cada estrella de mi puerta. Hay dos, y una más que pinté yo.",
+      "en": "I want {x:1} for each star on my door. There are two, and one more that I painted myself.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-59"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "si",
+        "contento/a"
+      ],
+      "why": "she is happy, so x: 1 x",
+      "t": "Si estoy triste, compro {y:1}. Si estoy contenta, {x:1}. Estoy contenta. Esta es mi cara.",
+      "en": "If I'm sad, I buy {y:1}. If I'm happy, {x:1}. I'm happy. This is my face.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-60"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "cada",
+        "mismo"
+      ],
+      "why": "one in each window, four windows: 4",
+      "t": "Los vecinos tienen {x:1} en cada ventana. Nosotros tenemos cuatro ventanas y mucho orgullo. Lo mismo, por favor.",
+      "en": "The neighbours have {x:1} in each window. We have four windows and a lot of pride. The same, please.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-61"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "entre",
+        "ni … ni"
+      ],
+      "why": "between four and six, neither of them: 5",
+      "t": "Quiero {x:pl}. La cantidad está entre cuatro y seis, y no es ni cuatro ni seis.",
+      "en": "I want {x:pl}. The number is between four and six, and it's neither four nor six.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-62"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "todavía"
+      ],
+      "why": "still wants what he ordered: 1 x",
+      "t": "Hace un mes pedí {x:1} y me dieron {y:1}. Todavía quiero lo que pedí.",
+      "en": "A month ago I ordered {x:1} and was given {y:1}. I still want what I ordered.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-63"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "ella"
+      ],
+      "why": "he listens to his mother: 1 x",
+      "t": "Mi madre elegiría {x:1}. Mi padre, {y:1}. ¿Está mal si hoy le hago caso a ella?",
+      "en": "My mother would choose {x:1}. My father, {y:1}. Is it wrong if I listen to her today?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-64"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "también"
+      ],
+      "why": "his mother one, he too: 2",
+      "t": "Mi club de fans somos mi madre y yo. Ella quiere {x:1}. Yo también, para apoyar al club.",
+      "en": "My fan club is my mother and me. She wants {x:1}. So do I, to support the club.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-65"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "esta noche",
+        "mismo"
+      ],
+      "why": "tonight the same as at the premiere: 2",
+      "t": "Al estreno llevé {x:2}. A la segunda función, el doble. Esta noche quiero lo mismo que en el estreno.",
+      "en": "To the premiere I took {x:2}. To the second show, double. Tonight I want the same as at the premiere.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-66"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "dentro",
+        "fuera"
+      ],
+      "why": "one inside, one outside: 2",
+      "t": "Quiero {x:1} dentro de casa y {x:1} fuera. Así nunca sabré si he salido.",
+      "en": "I want {x:1} inside the house and {x:1} outside. That way I'll never know if I've gone out.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-67"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "no",
+        "sí"
+      ],
+      "why": "no to y, yes to x: 1 x",
+      "t": "Mi mujer propuso {y:1}. Dije que no. Luego propuso {x:1}. Dije que sí. Fin.",
+      "en": "My wife suggested {y:1}. I said no. Then she suggested {x:1}. I said yes. The end.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-68"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "por"
+      ],
+      "why": "one per voice, three voices: 3",
+      "t": "Mi coro me ha pedido {x:1} por voz, y cantamos a tres voces. Aprendí a cantar en una cueva.",
+      "en": "My choir has asked me for {x:1} per voice, and we sing in three voices. I learned to sing in a cave.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-69"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "cada",
+        "mismo"
+      ],
+      "why": "three for each of two statues: 6",
+      "t": "Necesito {x:3} para mi estatua. Perdón, mis estatuas. Son dos, y cada una merece lo mismo.",
+      "en": "I need {x:3} for my statue. Sorry, my statues. There are two, and each one deserves the same.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-70"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "nunca"
+      ],
+      "why": "only the first, never the second: 1 x",
+      "t": "Pensar en {x:1} y {y:1} a la vez me supera. Hoy quiero lo primero. Lo segundo, nunca.",
+      "en": "Thinking about {x:1} and {y:1} at once is too much for me. Today I want the first. The second, never.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-71"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "o",
+        "más"
+      ],
+      "why": "one or the other, and the one with more things: 2 x",
+      "t": "Me voy en globo y caben {x:2} o {y:1}, no todo. ¡Cuantas más cosas, mejor!",
+      "en": "I'm leaving in a balloon and there's room for {x:2} or {y:1}, not everything. The more things, the better!",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-72"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "para qué",
+        "nada"
+      ],
+      "why": "three are no use, one is plenty: 1",
+      "t": "¿Para qué quiero {x:3} si con {x:1} me sobra? Para nada. Por una vez, seré sensato.",
+      "en": "What do I want {x:3} for if {x:1} is more than enough? Nothing. For once, I'll be sensible.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-73"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "tenía"
+      ],
+      "why": "five before, two given away, back to five: 2",
+      "t": "Tenía {x:5} y regalé dos. Quiero volver a tener cinco, porque cinco es el número correcto.",
+      "en": "I had {x:5} and gave two away. I want to have five again, because five is the correct number.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-74"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "ojalá"
+      ],
+      "why": "the mother-in-law gets x, whatever she expects: 1 x",
+      "t": "Mi suegra espera {y:1}. Ojalá le guste {x:1}, porque es lo que va a recibir.",
+      "en": "My mother-in-law is expecting {y:1}. Hopefully she'll like {x:1}, because that's what she's getting.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-75"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "no"
+      ],
+      "why": "no to y: 1 x",
+      "t": "Me llevo {x:1}. ¿Y {y:1}, por si acaso? Sí… no. Por si acaso, no. Uf, qué descanso.",
+      "en": "I'll take {x:1}. And {y:1}, just in case? Yes… no. Just in case, no. Phew, what a relief.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-76"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "enseguida",
+        "ahora"
+      ],
+      "why": "x now, y some other time: 1 x",
+      "t": "Ahora quiero {x:1}. Enseguida vuelvo a por {y:1}. Enseguida puede ser el año que viene.",
+      "en": "Now I want {x:1}. I'll be right back for {y:1}. Right back can mean next year.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-77"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "pero"
+      ],
+      "why": "y was crossed out: 2 x",
+      "t": "Olvidé la lista en casa. Decía {x:2} y {y:1}, pero lo segundo estaba tachado. Como mis planes.",
+      "en": "I left the list at home. It said {x:2} and {y:1}, but the second was crossed out. Like my plans.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-78"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "con",
+        "sin"
+      ],
+      "why": "without y, with x: 1 x",
+      "t": "Me ofrecieron el papel con {y:1}. Lo acepté sin {y:1} y con {x:1}. Una actriz siempre negocia.",
+      "en": "They offered me the part with {y:1}. I accepted it without {y:1} and with {x:1}. An actress always negotiates.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-79"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "solo",
+        "por"
+      ],
+      "why": "one per trip, three trips: 3",
+      "t": "En mi ascensor solo cabe {x:1} por viaje. Haré tres viajes. Nadie me espera.",
+      "en": "Only {x:1} per trip fits in my lift. I'll make three trips. Nobody's waiting for me.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-80"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "él"
+      ],
+      "why": "double what his father-in-law has: 4",
+      "t": "Mi suegro tiene {x:2} y presume muchísimo. Quiero el doble que él, y presumir la mitad.",
+      "en": "My father-in-law has {x:2} and shows off a lot. I want twice as many as him, and to show off half as much.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-81"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "él",
+        "cada"
+      ],
+      "why": "one for each year of the son, who is two: 2",
+      "t": "Quiero {x:1} por cada año de mi hijo, no de mi hija. Él tiene dos. Ella, cinco.",
+      "en": "I want {x:1} for each year of my son's age, not my daughter's. He's two. She's five.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-82"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "siempre",
+        "también"
+      ],
+      "why": "always x, today too: 1 x",
+      "t": "Me recomienda {y:1}, por probar algo nuevo. Yo siempre me llevo {x:1}. Hoy también.",
+      "en": "You recommend {y:1}, to try something new. I always take {x:1}. Today too.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-83"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "poco",
+        "sí"
+      ],
+      "why": "one is too little, so he dares to ask for two: 2",
+      "t": "Creo que {x:1} es poco, pero pedir {x:2} me da vergüenza. ¿Me atrevo? Venga, sí.",
+      "en": "I think {x:1} is too little, but asking for {x:2} embarrasses me. Do I dare? All right, yes.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-84"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "mismo"
+      ],
+      "why": "his twin two, he the same: 4",
+      "t": "Mi gemelo quiere {x:2}. Yo quiero lo mismo. Somos iguales, pero él es el guapo.",
+      "en": "My twin wants {x:2}. I want the same. We're identical, but he's the handsome one.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-85"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "cada"
+      ],
+      "why": "three empty seats, one on each: 3",
+      "t": "Mi palco tiene seis butacas, y tres están vacías. Quiero {x:1} en cada butaca vacía. Odio el vacío.",
+      "en": "My box has six seats, and three are empty. I want {x:1} on each empty seat. I hate emptiness.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-86"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "cada",
+        "no"
+      ],
+      "why": "three times no, one for each no: 3",
+      "t": "Mi madre me ha dicho que no tres veces. Por cada no, quiero {x:1}. Es mi manera de dialogar.",
+      "en": "My mother has told me no three times. For each no, I want {x:1}. It's my way of having a conversation.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-87"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "solo"
+      ],
+      "why": "only the brother is paid back today: 1 x",
+      "t": "Le debo {x:1} a mi hermano y {y:1} a mi vecina. Hoy pago solo a mi hermano.",
+      "en": "I owe my brother {x:1} and my neighbour {y:1}. Today I'm only paying back my brother.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-88"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "otra persona",
+        "entonces"
+      ],
+      "why": "three, but one stays for someone else: 2",
+      "t": "Me llevaría {x:3}, pero quiero dejar {x:1} para otra persona. Entonces, solo el resto, por favor.",
+      "en": "I'd take {x:3}, but I want to leave {x:1} for someone else. Just the rest then, please.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-89"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "casi"
+      ],
+      "why": "almost six: 5",
+      "t": "Nadie ha comprado nunca {x:6} de una vez. Yo casi lo consigo: hoy me llevo {x:5}.",
+      "en": "Nobody has ever bought {x:6} in one go. I'm almost doing it: today I'm taking {x:5}.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-90"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "también",
+        "al lado de"
+      ],
+      "why": "one by the window, one by the door too: 2",
+      "t": "Al lado de la ventana va {x:1}. Al lado de la puerta, también. ¡Y que nadie mueva nada!",
+      "en": "Next to the window goes {x:1}. Next to the door, too. And nobody move anything!",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-91"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "ahora"
+      ],
+      "why": "y is gone, now he needs x: 3 x",
+      "t": "Cambié {y:2} por un submarino. Ahora, para el submarino, necesito {x:3}. Salimos a las seis.",
+      "en": "I swapped {y:2} for a submarine. Now, for the submarine, I need {x:3}. We leave at six.",
+      "ask": {
+        "x": 3,
+        "y": 0
+      },
+      "id": "dna-92"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "todo",
+        "excepto"
+      ],
+      "why": "everything except the attention: 1 of each",
+      "t": "Mi mujer me pidió {x:1}, {y:1} y atención. Llevaré todo, excepto lo último. No estaba escuchando.",
+      "en": "My wife asked me for {x:1}, {y:1} and attention. I'll take everything except the last one. I wasn't listening.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-93"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "luego",
+        "más"
+      ],
+      "why": "two, then one more, then nothing: 3",
+      "t": "Primero pido {x:2}. Luego pido {x:1} más. Luego no pido nada. He terminado, gracias.",
+      "en": "First I'm ordering {x:2}. Then I'm adding {x:1}. Then I'm ordering nothing. I've finished, thank you.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-94"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "casi"
+      ],
+      "why": "he almost got y, but not quite: 1 x",
+      "t": "Casi me vende {y:1}. Dije {x:1} al entrar, y lo sigo diciendo.",
+      "en": "You almost sold me {y:1}. I said {x:1} when I came in, and I'm still saying it.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-95"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "solo",
+        "además"
+      ],
+      "why": "only x, no y on top: 1 x",
+      "t": "¿Me llevo solo {x:1}, o {y:1} además? Además suena a mucho. Solo, mejor solo.",
+      "en": "Do I take only {x:1}, or {y:1} as well? As well sounds like a lot. Only, better only.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-96"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "aquí",
+        "allí"
+      ],
+      "why": "y was at the other shop, x here: 1 x",
+      "t": "Allí, en la otra tienda, pedí {y:1}. Aquí pido {x:1}. No soporto repetirme.",
+      "en": "There, in the other shop, I ordered {y:1}. Here I'm ordering {x:1}. I can't stand repeating myself.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-97"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "por",
+        "nadie"
+      ],
+      "why": "three minutes, one per minute: 3",
+      "t": "Mi mejor chiste dura tres minutos, y uso {x:1} por minuto. Nadie se ríe hasta el final.",
+      "en": "My best joke lasts three minutes, and I use {x:1} per minute. Nobody laughs until the end.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-98"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "siempre"
+      ],
+      "why": "one, then two, always one added: 3",
+      "t": "En mi primera despedida pedí {x:1}. En la segunda, {x:2}. Siempre añado {x:1}. Hoy es la tercera.",
+      "en": "At my first farewell I ordered {x:1}. At the second, {x:2}. I always add {x:1}. Today is the third.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-99"
+    }
+  ]
+}
