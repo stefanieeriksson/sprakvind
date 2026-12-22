@@ -1372,6 +1372,7 @@ window.SV_STRINGS = {
   'Just played': 'Nyss spelat',
   'This shift': 'Det här passet',
   'up a step': 'upp ett steg',
+  ', then # down for the new shop': ', sedan # ner för den nya butiken',
   'down a step': 'ner ett steg',
   'same step': 'samma steg',
   'C/D easy': 'P/L lätt',

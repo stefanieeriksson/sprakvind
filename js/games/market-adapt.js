@@ -14,7 +14,8 @@
 // Labels under the pictures: Auto = per word for Starting Out (as before), off for everyone else; the report proposes
 // turning them off after 2 good shifts with them on, and on after a weak shift without them (also in Adaptive).
 // A kind the shop has no orders of becomes the next easier one that it has. The fixed shelf stays: the written orders
-// are picked at the start and the shelf is set up around them. Every shift counts toward promotion.
+// are picked at the start and the shelf is set up around them. Every shift counts toward promotion. A promotion drops
+// Adaptive 2 steps unless the player is a Wizard or already knows the new shop's main pack (madPromoted).
 // Per language: the step, the proposals' counts and "no" days in S.mk.ad; the types picked in the setup (cfg.ot, cfg.ow).
 const MAD_KINDS = ['single', 'multi', 'cde', 'cdh', 'dna'];
 const MAD_STEPS = 9;
@@ -243,6 +244,23 @@ function madAfter(s) {
   };
   save();
 }
+// a promotion (her rule, 22 Dec 2026; games/market-progress.js): in Adaptive the step drops 2 for the new shop's new
+// words, except for a Wizard (first round) and for players whose main word pack there (not Colours or Numbers) is
+// already Getting there or Solid. Order types picked by hand: no change.
+function madPromoted(shopId, s) {
+  if (!s || otOf(s.cfg) !== 'adaptive' || (S.fr && S.fr.c === 'home')) return;
+  const sh = mkShop(shopId);
+  if (!sh) return;
+  const pk = [...(sh.groups || []), ...shopGroups(sh, new Set())]
+    .map(tPack)
+    .find(id => id && id !== 'col' && id !== 'num' && !(fam(id) || {}).dna);
+  if (pk && (status(pk) === 'getting' || status(pk) === 'solid')) return;
+  const st = madSt(),
+    from = st.lv;
+  st.lv = Math.max(0, st.lv - 2);
+  if (st.last) st.last.promo = from - st.lv;
+  save();
+}
 // by hand: one step harder: first the next order type after the hardest picked, then more of the hardest one
 function otHarder(cfg) {
   const ts = otList(cfg),
@@ -332,7 +350,7 @@ function madEnd(s) {
   if (!l) return '';
   const st = madSt(),
     mv = l.lv > l.from ? 'up a step' : l.lv < l.from ? 'down a step' : 'same step';
-  return `<div class="madv mkmadv"><b>${l.ad ? 'Adaptive' : 'Order types'}</b> <span class="hh">${l.ad ? `step ${l.from + 1} → ${l.lv + 1} of ${MAD_STEPS} (${mv})` : 'picked by hand'}</span>${madTable(
+  return `<div class="madv mkmadv"><b>${l.ad ? 'Adaptive' : 'Order types'}</b> <span class="hh">${l.ad ? `step ${l.from + 1} → ${l.lv + 1} of ${MAD_STEPS} (${mv})${l.promo ? `, then ${l.promo} down for the new shop` : ''}` : 'picked by hand'}</span>${madTable(
     [
       ['This shift', l.n],
       ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]

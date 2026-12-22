@@ -243,6 +243,8 @@ and points instead of betting. The little runner and the side-scrolling are styl
   Complex together, split about equally; after 2 shifts in a row the report proposes harder (next type, then more of the
   hardest) or easier; a "no" stops it for the day. Labels' Auto: per word for Starting Out, off for others, with
   proposals. Missing kinds fall to the next easier one; the fixed shelf stays; every shift counts toward promotion.
+  A promotion drops Adaptive 2 steps, except for a Wizard or a player already Getting there / Solid in the new shop's
+  main pack (not Colours or Numbers); by hand: no change (her rule, 22 Dec 2026).
   Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
   Order review (Test mode, Admin; games/order-review.js): the voiced orders one by one, Approve / Drop.
   Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
