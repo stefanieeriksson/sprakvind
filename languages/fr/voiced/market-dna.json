@@ -731,13 +731,13 @@
       "v": "whirlwind@4",
       "dna": [
         "par",
-        "moi"
+        "rien"
       ],
-      "why": "two sisters with two each, one for him: 5",
-      "t": "Je file au pôle Nord avec mes deux sœurs. Il faut {x:2} par sœur, et {x:1} pour moi.",
-      "en": "I’m dashing to the North Pole with my two sisters. We need {x:2} per sister, and {x:1} for me.",
+      "why": "two sisters with two each, nothing for him: 4",
+      "t": "Je file au pôle Nord avec mes deux sœurs. Il faut {x:2} par sœur, et rien pour moi.",
+      "en": "I’m dashing to the North Pole with my two sisters. We need {x:2} per sister, and nothing for me.",
       "ask": {
-        "x": 5
+        "x": 4
       },
       "id": "dna-52"
     },
@@ -828,12 +828,11 @@
     {
       "v": "star@3",
       "dna": [
-        "un autre",
         "en"
       ],
-      "why": "five asked for, two and two sent: 1",
-      "t": "J’avais demandé {x:5}. Un admirateur en a envoyé deux, un autre en a envoyé deux. Je complète, en soupirant.",
-      "en": "I had asked for {x:5}. One admirer sent two, another sent two. I’ll make up the number, with a sigh.",
+      "why": "five asked for, four sent: 1",
+      "t": "J’avais demandé {x:5}. Un admirateur en a envoyé quatre. Je complète, en soupirant.",
+      "en": "I had asked for {x:5}. An admirer sent four. I’ll make up the number, with a sigh.",
       "ask": {
         "x": 1
       },
@@ -871,12 +870,11 @@
     {
       "v": "literal@4",
       "dna": [
-        "par",
-        "de"
+        "par"
       ],
-      "why": "from six to nine is three hours: 3",
-      "t": "J’ai attendu de six heures à neuf heures. Je voudrais {x:1} par heure d’attente. C’est un calcul simple.",
-      "en": "I waited from six o’clock to nine o’clock. I’d like {x:1} per hour of waiting. It’s a simple calculation.",
+      "why": "three hours, one per hour: 3",
+      "t": "J’ai attendu trois heures. Je voudrais {x:1} par heure d’attente. C’est un calcul simple.",
+      "en": "I waited for three hours. I’d like {x:1} per hour of waiting. It’s a simple calculation.",
       "ask": {
         "x": 3
       },
@@ -1038,12 +1036,11 @@
     {
       "v": "literal@4",
       "dna": [
-        "plus",
         "moins"
       ],
-      "why": "more than one, fewer than three: 2",
-      "t": "Je veux plus d’{x:1} et moins de {x:3}. La réponse est un nombre entier.",
-      "en": "I want more than {x:1} and fewer than {x:3}. The answer is a whole number.",
+      "why": "three minus one: 2",
+      "t": "Je veux {x:3} moins {x:1}. La réponse est un nombre entier.",
+      "en": "I want {x:3} minus {x:1}. The answer is a whole number.",
       "ask": {
         "x": 2
       },
@@ -1153,14 +1150,14 @@
     {
       "v": "literal@4",
       "dna": [
-        "depuis",
-        "par"
+        "par",
+        "hier"
       ],
-      "why": "the first, the second and the third of the month: 3",
-      "t": "Nous sommes le trois. Il me faut {x:1} par jour depuis le premier du mois. J’ai du retard.",
-      "en": "It’s the third. I’ve needed {x:1} per day since the first of the month. I’m behind.",
+      "why": "one for yesterday, one for today: 2",
+      "t": "Il me faut {x:1} par jour. Hier, vous étiez fermés. Je prends donc pour hier et pour aujourd’hui.",
+      "en": "I need {x:1} a day. Yesterday you were closed. So I’m buying for yesterday and for today.",
       "ask": {
-        "x": 3
+        "x": 2
       },
       "id": "dna-82"
     },
@@ -1325,9 +1322,9 @@
         "seulement",
         "par"
       ],
-      "why": "only the triangle’s three sides: 3",
-      "t": "J’ai dessiné un carré et un triangle. Je veux {x:1} par côté, mais seulement pour le triangle.",
-      "en": "I’ve drawn a square and a triangle. I want {x:1} per side, but only for the triangle.",
+      "why": "only the three triangles, one each: 3",
+      "t": "J’ai dessiné deux cercles et trois triangles. Je veux {x:1} par dessin, mais seulement pour les triangles.",
+      "en": "I’ve drawn two circles and three triangles. I want {x:1} per drawing, but only for the triangles.",
       "ask": {
         "x": 3
       },
@@ -1354,9 +1351,9 @@
         "si",
         "trop"
       ],
-      "why": "one is too few, three too many: 2",
-      "t": "Si je prends {x:1}, je le regrette. Si je prends {x:3}, c’est trop. Et le milieu, c’est permis ?",
-      "en": "If I take {x:1}, I’ll regret it. If I take {x:3}, it’s too many. And the middle, is that allowed?",
+      "why": "one he regrets, three is too many, with two he can breathe: 2",
+      "t": "Si je prends {x:1}, je le regrette. Si je prends {x:3}, c’est trop. Et si je prends {x:2} ? Là, je respire.",
+      "en": "If I take {x:1}, I’ll regret it. If I take {x:3}, it’s too many. And if I take {x:2}? Then I can breathe.",
       "ask": {
         "x": 2
       },
