@@ -877,20 +877,41 @@ are more than refusals. The pilot's orders are refit with "Rework hard orders" b
 language hold here, except where this recipe says otherwise), `docs/shops-schema.md` ("Item shops"), the shop's orders and
 its voiced file, and for DNA the language's own four packs (`packs/dwho.json`, `dact.json`, `dptm.json`, `dplot.json`).
 
+**The bar (22 Dec 2026, from Stefanie's test; every order passes all six):**
+1. **It sounds like its voice:** you could tell who said it without the tag. The voice shows in how the person talks and
+   what they notice, and its most obvious trait comes up in at most a third of that voice's orders.
+2. **Real and oddly specific, never absurd:** a detail from an ordinary life you can picture (a situation, a habit, a
+   place). No first names. Funny comes from the shop's own world (an exotic animal shop is odd by nature) or from how the
+   voice sees things, not invented on top. If you can't picture the moment happening, rewrite it.
+3. **The reason holds:** the thing ordered really fits or fixes what the customer describes. If the link needs
+   explaining, rewrite it.
+4. **Clear on first hearing and natural:** something a real person would say, and better than a language-school sentence.
+5. **Something decides it:** a small word, a step you can follow while listening, or a decoy (below).
+6. **Fresh:** a similar idea now and then is fine; the same idea in many shops is not.
+
+Passed her test (office supplies, sv; don't reuse them): "Vi delar en whiteboard på kontoret, och ingen av
+tuschpennorna fungerar. Så har det varit i ett år. Jag tar en svart, och den stannar i min väska." (cynic) · "Min dotter
+har prov på måndag. Behöver hon en miniräknare, eller räcker telefonen? Läraren sa nej till telefoner, tror jag. Då tar vi
+en miniräknare." (undecided) · "Min kollega bad mig köpa ”några gem”. Några betyder minst tre. Jag tar en ask, eftersom
+det inte finns askar med tre." (literal). Failed: "Hon får ett kuvert, och i kuvertet ligger ett nej." (absurd); "Vi fick
+nya datorer i måndags. De är långsammare än de gamla. Ett eget tangentbord, så att åtminstone något fungerar." (the
+reason doesn't hold: a keyboard doesn't make a computer faster).
+
 **The test for all three:** cover everything except the shortest sentence that names an item. If you can still serve the
 right thing, the order is not hard: rewrite it.
 
 **No puzzles (all kinds, 22 Dec 2026):** a customer orders, they don't set a riddle. No weights, measures, prices or
 facts the player must know (how many legs a dog has, litres per fish, kilos per horse); no "between four and six", "count
-the letters", gaps between trees or rows to fill; no fractions beyond "half" (at most 10% of a batch). At most one step
-between what is said and what is served: "four of us, all except me" is one step; "ten buses, half were late, one bun for
-each on time" is three. If you have to work it out on paper, rewrite it.
+the letters", gaps between trees or rows to fill; no fractions beyond "half" (at most 10% of a batch). Steps are fine when
+each is something a customer would naturally say and you can follow them while listening: "four of us, all except me";
+"my two aunts won't share plates, so two each, one for the main course and one for dessert". If you have to work it out
+on paper, rewrite it.
 
 **Hard chatty** (`"lv": "chatty", "hard": 1`) and **hard decoy** (`"lv": "decoy", "hard": 1`):
 - Level A2–B2. Hard because of how it is said: longer clauses, conditions, word order, the order late in the sentence.
   Not because of rare words for the shop's items.
-- The order is *inside* the talk, as a part of a longer sentence: "Te är för folk med små planer, så för mig får det bli en
-  kaffe." Never on its own ("En kaffe, tack."), not even at the end.
+- The talk matters: you need it to serve the right thing. The order can sit inside a longer sentence ("Te är för folk
+  med små planer, så för mig får det bli en kaffe.") or be a plain sentence of its own, as long as the talk decides it.
 - 8 to 30 words. Mostly one item; at most 30% have two.
 - Vary how they ask: it'll have to be, I'm leaning towards, she needs, could you pack, there's room for… No way in more
   than 20% of the batch. At most 20% say please or thank you, and never right beside the order.
@@ -924,6 +945,14 @@ each on time" is three. If you have to work it out on paper, rewrite it.
   - food for an animal, or a use other than eating: "korven är till hunden"
   - a mistake last time: "förra gången fick jag en muffin av misstag"
   - a refusal: the refused thing gets as much room as the wanted one, and the no can be said without the word "no"
+  - they correct themselves mid-order: "två, nej, en"
+  - a gift they were given
+  - an allergy, or someone at home who won't eat or use it
+  - a plan that got cancelled
+  - a word with a second meaning (avocado, the lawyer)
+  - the item as a colour or a place name
+  - something the item reminds them of
+  - a shopping list someone else wrote, which they overrule
 
   At least 6 ways in a batch, and none in more than 20%. Once you have seen the translation it must be plain that there
   was only one right answer.
@@ -937,8 +966,14 @@ each on time" is three. If you have to work it out on paper, rewrite it.
   - "Antingen ett te eller en kaffe. Nej, vänta. Både och. Man lever bara en gång." → 1 te, 1 kaffe (antingen … eller, både … och)
   - "Min syster vill ha en kaka. Jag vill ha samma, fast två. Hon behöver inte få veta." → 3 kakor (samma)
 - `dna`: the small word or words that decide, written exactly as in the language's DNA packs. At least one must be there.
-- Good for this: all / none, with / without / except, both / neither / either, each, some, same, instead, for me / for him, first / then
-  (a change of mind). Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
+- Good for this (English names; use the language's own words from its DNA packs, and spread them):
+  - how many: both, every, everybody, nobody, except, without, the same, another, again, enough, only, either … or,
+    neither … nor, both … and, also, me neither
+  - who it's for: me, him, her, us, them, mine, yours, theirs, for, instead of
+  - now or not now: already, still, yet, later, tomorrow, before, until, unless, if, otherwise
+  - a change of mind: actually, instead, anyway, but, although, not
+  - habit or today: always, usually, never, rarely, used to, did / didn't
+  - maybe or sure: would, could, should, might, maybe, definitely Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
 - The same small word decides in at most 20% of the batch, and no two orders have the same build.
 - A small word deciding inside longer talk is written as a hard chatty or hard decoy order (see above).
 - Do the sum yourself and write it in `why`, in the language's base language, short: "four people, all except one: 3". `items` is the
@@ -951,7 +986,8 @@ each on time" is three. If you have to work it out on paper, rewrite it.
 same shop is there to see. A shared idea now and then is fine.
 
 **No reuse across shops (22 Dec 2026):** before you write, read the hard and DNA orders in the language’s other
-`voiced/market-*.json` files and in `voiced/market-dna.json`. Don’t reuse their ideas or their builds: an order that
+`voiced/market-*.json` files and in `voiced/market-dna.json`. A similar idea now and then is fine; the same idea or build
+coming back shop after shop is not: an order that
 matches one there with only the names, the things or the numbers swapped is a reuse ("Nisse ska ha en get. Samma till
 Karin." → "Tove behöver en anteckningsbok. Samma till Ali."; "the note says X, he means Y"; "they called me [thing] at
 school"; "last time I asked for X and got Y"). A player meets every shop in one language, so they would see it again.
