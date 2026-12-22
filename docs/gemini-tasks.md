@@ -596,11 +596,11 @@ languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat acr
 languages may run side by side.
 
 **Which voices, how many:** Per word sentences for every word (default 3; the pilot packs had 3 and 4 in turn). Take
-the voices from this list of 18 slots, in order, carrying on from word to word and starting again at the top when it
+the voices from this list of 16 slots, in order, carrying on from word to word and starting again at the top when it
 runs out:
 
-deadpan, wit, literal, cynic, undecided, joker, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
-literal, cynic, undecided, deadpan, joker
+deadpan, wit, literal, cynic, undecided, joker, fewwords, polite, bigtalk, fussy, whirlwind, wit,
+literal, cynic, undecided, joker
 
 (`star` is no longer used, her call, 22 Dec 2026; `polite` shows politeness in what he does and never leans on the same hedging phrase, docs/voices.md.)
 
@@ -713,7 +713,7 @@ they exist; never change or renumber what's there):
   translation and why in the course's base language (English; Swedish for `en`), natural.
 - **Built around the pack's words**: use as many different words as you can; no word gets a third question before
   every word has one.
-- **In the voices**, by weight: the 18-slot rotation in docs/voices.md, in order, carrying on through both types.
+- **In the voices**, by weight: the 16-slot rotation in docs/voices.md, in order, carrying on through both types.
   Two questions in a row never have the same voice.
 - **Subtext:** Fixed share fixed (meant-not-said lines whose point needs that exact word), the rest dynamic (choice
   questions: what's wanted, what's refused, with plugs, the answers built from the same plugs). **Every dynamic
@@ -776,7 +776,7 @@ the word's `s`; add the word's entry, `i` and `w`, if it has none yet; make the 
 there is none). Never change or remove the sentences already there.
 
 **Which words, which voices:** Count lines across the pack, at most 2 per word; pick the words that make natural short
-lines, and spread them over the pack. Voices: the 18-slot list of "Voiced sentences", in order, carrying on from the
+lines, and spread them over the pack. Voices: the 16-slot list of "Voiced sentences", in order, carrying on from the
 last voice used in the file (or from the top), and a line's voice not already on that word where possible (else take the slot after).
 
 **Each line:** every rule of "Voiced sentences" holds, except the length:
@@ -818,7 +818,7 @@ never name where a voice came from), the "Market orders" recipe above and `docs/
 rule there about items, numbers, colours, levels and checkable orders holds here too. Also read the shop's existing
 orders and every file already in `languages/<code>/voiced/`: don't repeat their jokes.
 
-**Voices:** the same 18-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
+**Voices:** the same 16-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
 down the list.
 
 **Each order:**
@@ -1007,7 +1007,7 @@ matches one there with only the names, the things or the numbers swapped is a re
 Karin." → "Tove behöver en anteckningsbok. Samma till Ali."; "the note says X, he means Y"; "they called me [thing] at
 school"; "last time I asked for X and got Y"). A player meets every shop in one language, so they would see it again.
 
-**Voices:** the 18-slot list of "Voiced sentences", in order, the three kinds mixed.
+**Voices:** the 16-slot list of "Voiced sentences", in order, the three kinds mixed.
 
 **File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing. Every new
 order gets `"src": "bar1"` (written to the bar, from 22 Dec 2026): that is how they are told apart from the older ones,
