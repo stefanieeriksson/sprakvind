@@ -253,7 +253,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
   main pack (not Colours or Numbers); by hand: no change (her rule, 22 Dec 2026).
   Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
   Order review (Test mode, Admin; games/order-review.js): every voiced order of the language being played as a table,
-  filters on everything, ↑ ↓ / Enter move, → approve (final: approved is approved), ← deny, Q hear it, a comment; Export
+  filters on everything (only values that exist, with counts; Batch 1 · 18 Dec, 2 · 21–22 Dec, 3 · 22 Dec), ↑ ↓ / Enter move, → approve (final: approved is approved), ← deny, Q hear it, a comment; Export
   (with "c" = comment) is applied by Claude: denied → voiced/bad_examples/ (ids x_<id>_<date>), approved → "ok": 1.
   Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
   Generic DNA orders (games/market-dna.js, voiced/market-dna.json): written once per language with gaps for the

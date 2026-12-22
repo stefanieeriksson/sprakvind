@@ -1,5 +1,5 @@
 // games/order-review.js: Order review (Test mode, Admin; her design, 22 Dec 2026): every voiced order of the language being played, as a table to filter and mark.
-// One row per order: shop, kind, voice, the order and its translation, what it asks for, the DNA words, old or new, the
+// One row per order: shop, kind, voice, the order and its translation, what it asks for, the DNA words, its batch, the
 // mark and her comment. Filters on all of them (and word count, number of things, a number above 1, colour or size, a
 // text search). Keys on the highlighted row: ↑ / ↓ the one before / the next, Enter the next, → Approve, ← Deny, Q hear it.
 // Approved is final (no undo; the recipes leave approved orders alone); a denied one can still be approved. The marks
@@ -33,7 +33,9 @@ const orvWords = o =>
   String(o.t || '')
     .split(/\s+/)
     .filter(Boolean).length;
-const orvSrc = o => (o.src === 'bar1' ? 'new' : 'old');
+// the batch an order came in (her call, 22 Dec 2026: numbered, with the date; a new batch becomes 4)
+const ORV_BATCH = { 1: 'Batch 1 · 18 Dec', 2: 'Batch 2 · 21–22 Dec', 3: 'Batch 3 · 22 Dec' };
+const orvBatch = o => (o.src === 'bar1' ? '3' : o.src === 'dec22' ? '2' : '1');
 const orvSt = o => {
   const m = vrMark(o);
   return !m ? 'new' : m.s === 'ok' ? 'ok' : 'drop';
@@ -60,27 +62,41 @@ function orvLoad() {
     )
   );
 }
-function orvList() {
+// the filters: their label, the value(s) an order has, and how a value is shown; options are only the values that exist
+const ORV_ST = { new: 'Not reviewed', ok: 'Approved', drop: 'Denied' };
+const orvWc = o => {
+  const w = orvWords(o);
+  return w <= 15 ? 's' : w <= 25 ? 'm' : 'l';
+};
+const ORV_F = [
+  ['st', 'Status', o => orvSt(o), v => ORV_ST[v]],
+  ['shop', 'Shop', o => o.vs, v => (SHOPS.find(x => x.id === v) || {}).es || v],
+  ['kind', 'Kind', o => ordKind(o), v => ORV_KIND[v] || v],
+  ['voice', 'Voice', o => orvVoice(o), v => v],
+  ['batch', 'Batch', o => orvBatch(o), v => ORV_BATCH[v] || 'Batch ' + v],
+  ['n', 'Things', o => ((o.items || []).length > 1 ? '2' : '1'), v => (v === '1' ? 'One' : 'Two or more')],
+  [
+    'q',
+    'Number above 1',
+    o => ((o.items || []).some(i => +i.q > 1) ? 'y' : 'n'),
+    v => (v === 'y' ? 'Yes' : 'No')
+  ],
+  [
+    'cs',
+    'Colour or size',
+    o => ((o.items || []).some(i => i.col || i.size) ? 'y' : 'n'),
+    v => (v === 'y' ? 'Yes' : 'No')
+  ],
+  ['wc', 'Words', o => orvWc(o), v => ({ s: 'Up to 15', m: '16–25', l: '26 or more' })[v]],
+  ['dna', 'DNA word', o => o.dna || [], v => v]
+];
+const orvVals = (o, fn) => [].concat(fn(o)).filter(x => x != null && x !== '');
+// the orders that pass every filter (but the one named in skip: for counting that filter's options)
+function orvList(skip) {
   const f = ORV.f,
     s = f.s.trim().toLowerCase();
   return orvAll().filter(o => {
-    const its = o.items || [];
-    if (f.shop && o.vs !== f.shop) return false;
-    if (f.kind && ordKind(o) !== f.kind) return false;
-    if (f.voice && orvVoice(o) !== f.voice) return false;
-    if (f.src && orvSrc(o) !== f.src) return false;
-    if (f.st && orvSt(o) !== f.st) return false;
-    if (f.n === '1' && its.length !== 1) return false;
-    if (f.n === '2' && its.length < 2) return false;
-    if (f.q === 'y' && !its.some(i => +i.q > 1)) return false;
-    if (f.q === 'n' && its.some(i => +i.q > 1)) return false;
-    if (f.cs === 'y' && !its.some(i => i.col || i.size)) return false;
-    if (f.cs === 'n' && its.some(i => i.col || i.size)) return false;
-    const w = orvWords(o);
-    if (f.wc === 's' && w > 15) return false;
-    if (f.wc === 'm' && (w < 16 || w > 25)) return false;
-    if (f.wc === 'l' && w < 26) return false;
-    if (f.dna && !(o.dna || []).includes(f.dna)) return false;
+    for (const [k, , fn] of ORV_F) if (k !== skip && f[k] && !orvVals(o, fn).includes(f[k])) return false;
     if (s && !(String(o.t) + ' ' + String(o.en || '') + ' ' + String(o.id || '')).toLowerCase().includes(s))
       return false;
     return true;
@@ -93,10 +109,19 @@ const orvAsks = o =>
         `${+it.q || 1} × ${[it.col, it.size].filter(Boolean).join(' ')}${it.col || it.size ? ' ' : ''}${it.w}`
     )
     .join(', ');
-const orvSel = (k, label, opts) =>
-  `<label class="orvf"><span>${label}</span><select data-orvf="${k}">${opts
-    .map(([v, t]) => `<option value="${esc(v)}"${ORV.f[k] === v ? ' selected' : ''}>${esc(t)}</option>`)
+function orvSel([k, label, fn, name]) {
+  const n = {};
+  for (const o of orvList(k)) for (const v of orvVals(o, fn)) n[v] = (n[v] || 0) + 1;
+  const ord = v => (k === 'wc' ? 'sml'.indexOf(v) : k === 'st' ? 'new ok drop'.indexOf(v) : 0),
+    vals = Object.keys(n).sort((a, b) => ord(a) - ord(b) || String(name(a)).localeCompare(String(name(b))));
+  if (ORV.f[k] && !vals.includes(ORV.f[k])) vals.push(ORV.f[k]);
+  return `<label class="orvf"><span>${label}</span><select data-orvf="${k}"><option value="">All</option>${vals
+    .map(
+      v =>
+        `<option value="${esc(v)}"${ORV.f[k] === v ? ' selected' : ''}>${esc(name(v))} (${n[v] || 0})</option>`
+    )
     .join('')}</select></label>`;
+}
 const orvStTxt = o => {
   const m = vrMark(o);
   return !m ? '' : m.s === 'ok' ? 'Approved' : 'Denied';
@@ -110,47 +135,12 @@ function orvDraw() {
     return void wait.then(() => mode === 'orv' && orvDraw());
   }
   const all = orvAll(),
-    L = orvList(),
-    uniq = a => [...new Set(a)].filter(Boolean).sort((x, y) => x.localeCompare(y));
+    L = orvList();
   ORV.i = Math.max(0, Math.min(ORV.i, L.length - 1));
   const o = L[ORV.i],
     m = o && vrMark(o);
-  stageEl.innerHTML = `<div class="orv"><div class="orvh"><h3>Order review</h3><p class="hh">${esc(LANG.name)} · ${all.length} voiced orders, ${all.filter(vrNew).length} not reviewed · showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.</p></div>
- <div class="orvfs">${orvSel('st', 'Status', [
-   ['new', 'Not reviewed'],
-   ['ok', 'Approved'],
-   ['drop', 'Denied'],
-   ['', 'All']
- ])}${orvSel('shop', 'Shop', [['', 'All shops']].concat(orvShops().map(s => [s.id, s.es])))}${orvSel(
-   'kind',
-   'Kind',
-   [['', 'All kinds']].concat(Object.entries(ORV_KIND))
- )}${orvSel('voice', 'Voice', [['', 'All voices']].concat(uniq(all.map(orvVoice)).map(v => [v, v])))}${orvSel(
-   'src',
-   'Old / new',
-   [
-     ['', 'Both'],
-     ['new', 'New'],
-     ['old', 'Old']
-   ]
- )}${orvSel('n', 'Things', [
-   ['', 'Any'],
-   ['1', 'One'],
-   ['2', 'Two or more']
- ])}${orvSel('q', 'Number above 1', [
-   ['', 'Any'],
-   ['y', 'Yes'],
-   ['n', 'No']
- ])}${orvSel('cs', 'Colour or size', [
-   ['', 'Any'],
-   ['y', 'Yes'],
-   ['n', 'No']
- ])}${orvSel('wc', 'Words', [
-   ['', 'Any'],
-   ['s', 'Up to 15'],
-   ['m', '16–25'],
-   ['l', '26 or more']
- ])}${orvSel('dna', 'DNA word', [['', 'Any']].concat(uniq(all.flatMap(x => x.dna || [])).map(w => [w, w])))}<label class="orvf orvq"><span>Search</span><input type="search" data-orvs value="${esc(ORV.f.s)}" placeholder="Words in the order or translation"></label></div>
+  stageEl.innerHTML = `<div class="orv" lang="en"><div class="orvh"><h3>Order review</h3><p class="hh">${esc(LANG.name)} · ${all.length} voiced orders, ${all.filter(vrNew).length} not reviewed · showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.</p></div>
+ <div class="orvfs">${ORV_F.map(orvSel).join('')}<label class="orvf orvq"><span>Search</span><input type="search" data-orvs value="${esc(ORV.f.s)}" placeholder="Words in the order or translation"></label></div>
  ${
    o
      ? `<div class="orvcur"><p class="orvt" lang="${LANG.code}">${esc(o.t)}</p><p class="orve">${esc(o.en || '')}</p>
@@ -161,10 +151,10 @@ function orvDraw() {
   }<button type="button" class="sec" id="orvsay">Q Hear it</button></div></div>`
      : ''
  }
- <div class="orvtw"><table class="orvtb"><thead><tr><th>Shop</th><th>Kind</th><th>Voice</th><th>Order</th><th>Asks for</th><th>DNA</th><th>Old / new</th><th>Status</th><th>Comment</th></tr></thead><tbody>${L.map(
+ <div class="orvtw"><table class="orvtb"><thead><tr><th>Shop</th><th>Kind</th><th>Voice</th><th>Order</th><th>Asks for</th><th>DNA</th><th>Batch</th><th>Status</th><th>Comment</th></tr></thead><tbody>${L.map(
    (x, i) => {
      const mk = vrMark(x);
-     return `<tr data-orvr="${i}"${i === ORV.i ? ' class="on" aria-selected="true"' : ''}><td lang="${LANG.code}">${esc((SHOPS.find(s => s.id === x.vs) || {}).es || x.vs)}</td><td>${esc(ORV_KIND[ordKind(x)] || '')}</td><td>${esc(orvVoice(x))}</td><td><span lang="${LANG.code}">${esc(x.t)}</span><small>${esc(x.en || '')}</small></td><td lang="${LANG.code}">${esc(orvAsks(x))}</td><td lang="${LANG.code}">${esc((x.dna || []).join(', '))}</td><td>${orvSrc(x) === 'new' ? 'New' : 'Old'}</td><td class="orvs-${orvSt(x)}">${orvStTxt(x)}</td><td>${esc((mk && mk.c) || '')}</td></tr>`;
+     return `<tr data-orvr="${i}"${i === ORV.i ? ' class="on" aria-selected="true"' : ''}><td lang="${LANG.code}">${esc((SHOPS.find(s => s.id === x.vs) || {}).es || x.vs)}</td><td>${esc(ORV_KIND[ordKind(x)] || '')}</td><td>${esc(orvVoice(x))}</td><td><span lang="${LANG.code}">${esc(x.t)}</span><small>${esc(x.en || '')}</small></td><td lang="${LANG.code}">${esc(orvAsks(x))}</td><td lang="${LANG.code}">${esc((x.dna || []).join(', '))}</td><td>${esc(ORV_BATCH[orvBatch(x)])}</td><td class="orvs-${orvSt(x)}">${orvStTxt(x)}</td><td>${esc((mk && mk.c) || '')}</td></tr>`;
    }
  ).join('')}</tbody></table>${L.length ? '' : '<p class="orvdone">No orders match these filters.</p>'}</div>
  <div class="orvfoot">${vrBar()}</div></div>`;
