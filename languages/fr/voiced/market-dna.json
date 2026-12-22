@@ -1,0 +1,1408 @@
+{
+  "format": "sprakvind-voiced-dna/1",
+  "lang": "fr",
+  "orders": [
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "entre"
+      ],
+      "why": "the first of the two: 1 x",
+      "t": "Je déteste choisir. Entre {x:1} et {y:1}, je prends la première proposition. J’ai sommeil.",
+      "en": "I hate choosing. Between {x:1} and {y:1}, I’ll take the first suggestion. I’m sleepy.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-0"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "moins"
+      ],
+      "why": "three fewer than his four: 1",
+      "t": "Mon frère a acheté {x:4} hier. J’en veux trois de moins que lui. La paresse est un art.",
+      "en": "My brother bought {x:4} yesterday. I want three fewer than him. Laziness is an art.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-1"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "chaque"
+      ],
+      "why": "three floors, two doors each: 6",
+      "t": "Mon immeuble a trois étages, avec deux portes par étage. Je voudrais {x:1} pour chaque porte.",
+      "en": "My building has three floors, with two doors per floor. I’d like {x:1} for each door.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-2"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "toujours"
+      ],
+      "why": "he still wants x: 1 x",
+      "t": "Vous me montrez {y:1} depuis dix minutes. Rien ne change. Je veux toujours {x:1}.",
+      "en": "You’ve been showing me {y:1} for ten minutes. Nothing changes. I still want {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-3"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "soit … soit"
+      ],
+      "why": "the horoscope says the second one: 1 x",
+      "t": "Soit {y:1}, soit {x:1}. Mon horoscope conseille la deuxième option. On peut lui faire confiance ?",
+      "en": "Either {y:1} or {x:1}. My horoscope recommends the second option. Can it be trusted?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-4"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "avec"
+      ],
+      "why": "he replaces what left with her: 2 x",
+      "t": "Mon ex est partie avec {x:2}. Elle a laissé {y:1}, sans explication. Je remplace ce qui est parti.",
+      "en": "My ex left with {x:2}. She left {y:1} behind, without explanation. I’m replacing what’s gone.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-5"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "jamais",
+        "hier"
+      ],
+      "why": "never the same twice, y was yesterday: 1 x",
+      "t": "On ne me voit jamais deux fois avec la même chose. Hier, c’était {y:1}. Ce soir, {x:1}.",
+      "en": "I’m never seen twice with the same thing. Yesterday it was {y:1}. Tonight, {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-6"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "moi aussi",
+        "aussi"
+      ],
+      "why": "mother, she herself and father: 3",
+      "t": "Ma mère veut {x:1}. Moi aussi. Mon père aussi. C’est la première fois qu’on est d’accord.",
+      "en": "My mother wants {x:1}. Me too. My father too. It’s the first time we’ve agreed.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-7"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "en",
+        "tout"
+      ],
+      "why": "the caretaker one, his wife two: 3",
+      "t": "Le gardien veut {x:1}. Sa femme en veut deux. Je monte tout.",
+      "en": "The caretaker wants {x:1}. His wife wants two. I’ll carry everything up.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-8"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "en"
+      ],
+      "why": "three taken, five needed: 2",
+      "t": "Pardon, hier j’ai pris {x:3}, mais il en fallait cinq. Puis-je compléter, si ça ne dérange personne ?",
+      "en": "Sorry, yesterday I took {x:3}, but five were needed. May I make up the number, if it doesn’t bother anyone?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-9"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "il faut",
+        "et"
+      ],
+      "why": "three and three spare: 6",
+      "t": "J’ai presque inventé la roue. Pour la suite, il me faut {x:3}, et {x:3} de secours.",
+      "en": "I almost invented the wheel. For what comes next I need {x:3}, and {x:3} in reserve.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-10"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "chez",
+        "moins"
+      ],
+      "why": "two fewer than his sister’s five: 3",
+      "t": "Chez ma sœur, il y a {x:5}. On ne respire plus. Chez moi, j’en veux deux de moins.",
+      "en": "At my sister’s there are {x:5}. You can’t breathe any more. At my place I want two fewer.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-11"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "par",
+        "et"
+      ],
+      "why": "three people, one each: 3",
+      "t": "On part à travers le désert ! Il nous faut {x:1} par personne : moi, mon cousin et sa voisine.",
+      "en": "We’re off through the desert! We need {x:1} per person: me, my cousin and his neighbour.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-12"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "plus"
+      ],
+      "why": "he sides with the fools, who take x: 1 x",
+      "t": "Un sage prendrait {y:1}, un idiot prendrait {x:1}. Je vais avec les idiots, on y rit plus.",
+      "en": "A wise man would take {y:1}, a fool would take {x:1}. I’m going with the fools, there’s more laughter there.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-13"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "chaque",
+        "sauf"
+      ],
+      "why": "four seasons except summer: 3",
+      "t": "Une année a quatre saisons. Je voudrais {x:1} pour chaque saison, sauf l’été. L’été, je voyage.",
+      "en": "A year has four seasons. I’d like {x:1} for each season, except summer. In summer I travel.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-14"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "quelqu’un",
+        "moi"
+      ],
+      "why": "someone else said y, he says x: 1 x",
+      "t": "Quelqu’un vous a dit que je voulais {y:1}. Ce n’était pas moi. Moi, je dis {x:1}.",
+      "en": "Someone told you that I wanted {y:1}. It wasn’t me. I say {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-15"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "toujours",
+        "peut-être"
+      ],
+      "why": "two, and the daughter adds one: 3",
+      "t": "Peut-être {x:2} ? Ma fille dit d’ajouter {x:1}. Mon fils dit non. Qui a raison ? Ma fille, toujours.",
+      "en": "Maybe {x:2}? My daughter says to add {x:1}. My son says no. Who’s right? My daughter, always.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-16"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "moi non plus",
+        "on"
+      ],
+      "why": "she and her brother, one each: 2",
+      "t": "Mon frère ne dit jamais bonjour. Moi non plus. On veut {x:1} chacun, et partir.",
+      "en": "My brother never says hello. Me neither. We want {x:1} each, and to leave.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-17"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "ne … que"
+      ],
+      "why": "two friends, only the other one wants one: 1",
+      "t": "Je n’ai que deux amis, et le premier, c’est vous. L’autre veut {x:1}. Et vous, ça va ?",
+      "en": "I only have two friends, and the first one is you. The other wants {x:1}. And how are you?",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-18"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "pas encore",
+        "quand"
+      ],
+      "why": "the press isn’t here yet: 1",
+      "t": "La presse n’est pas encore là ? Alors {x:1} suffit. Quand elle sera là, j’en voudrai trois.",
+      "en": "The press isn’t here yet? Then {x:1} is enough. When it’s here, I’ll want three.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-19"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "souvent",
+        "rarement"
+      ],
+      "why": "today is one of the rare days: 1 x",
+      "t": "J’achète souvent {y:1} et rarement {x:1}. Aujourd’hui est un jour rare. Ne me félicitez pas.",
+      "en": "I often buy {y:1} and rarely {x:1}. Today is a rare day. Don’t congratulate me.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-20"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "au lieu de"
+      ],
+      "why": "two x instead of y: 2 x",
+      "t": "Au lieu d’acheter {y:1}, je vais acheter {x:2} et une excuse. L’excuse, je l’ai déjà.",
+      "en": "Instead of buying {y:1}, I’m going to buy {x:2} and an excuse. The excuse I already have.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-21"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "chaque",
+        "déjà"
+      ],
+      "why": "six corners, two already taken: 4",
+      "t": "Mon jardin a six coins. Deux sont déjà pris. Il me faut {x:1} dans chaque coin libre.",
+      "en": "My garden has six corners. Two are already taken. I need {x:1} in each free corner.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-22"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "déjà"
+      ],
+      "why": "the advert’s y isn’t what he needs: 1 x",
+      "t": "La publicité montre {y:1} et une famille heureuse. J’ai déjà une famille. Je veux seulement {x:1}, en silence.",
+      "en": "The advert shows {y:1} and a happy family. I already have a family. I only want {x:1}, in silence.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-23"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "les deux"
+      ],
+      "why": "both, to be safe: 1 of each",
+      "t": "J’ai promis {x:1}. Ou {y:1} ? Je ne sais plus. Avec les deux, je ne risque rien, non ?",
+      "en": "I promised {x:1}. Or {y:1}? I can’t remember. With both, I’m safe, aren’t I?",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-24"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "tout le monde",
+        "sauf"
+      ],
+      "why": "only his uncle and he have none: 2",
+      "t": "Dans ma famille, tout le monde a {x:1}, sauf mon oncle et moi. On a fondé un club. Aidez-nous.",
+      "en": "In my family everybody has {x:1}, except my uncle and me. We’ve founded a club. Help us.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-25"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "chaque"
+      ],
+      "why": "one on each side: 2",
+      "t": "J’ai deux profils, et tous les deux sont parfaits. Il me faut {x:1} de chaque côté.",
+      "en": "I have two profiles, and both of them are perfect. I need {x:1} on each side.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-26"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "ce soir",
+        "demain"
+      ],
+      "why": "tonight first: 2 x",
+      "t": "Ce soir, je veux {x:2} et le silence. Demain, {y:1} et le silence. Commençons par ce soir.",
+      "en": "Tonight I want {x:2} and silence. Tomorrow, {y:1} and silence. Let’s start with tonight.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-27"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "déjà",
+        "en"
+      ],
+      "why": "four wanted, two already found: 2",
+      "t": "Ma mère veut {x:4}. J’en ai déjà trouvé deux. Je cherche le reste.",
+      "en": "My mother wants {x:4}. I’ve already found two. I’m looking for the rest.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-28"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "leur"
+      ],
+      "why": "three neighbours, one each: 3",
+      "t": "Mes voisins n’osent pas demander. Ils sont trois. J’aimerais leur offrir {x:1} chacun, si vous permettez.",
+      "en": "My neighbours don’t dare to ask. There are three of them. I’d like to give them {x:1} each, if you’ll allow it.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-29"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "mon",
+        "son"
+      ],
+      "why": "twice his brother’s three: 6",
+      "t": "Mon frère a {x:3}, c’est son record. Mon record sera deux fois plus grand. Appelez un journaliste.",
+      "en": "My brother has {x:3}, that’s his record. My record will be twice as big. Call a journalist.",
+      "ask": {
+        "x": 6
+      },
+      "id": "dna-30"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "sur",
+        "sous"
+      ],
+      "why": "one on the table, one under it: 2",
+      "t": "Je veux {x:1} sur la table et {x:1} sous la table. Pas à côté. J’ai fait un plan.",
+      "en": "I want {x:1} on the table and {x:1} under the table. Not beside it. I’ve drawn a plan.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-31"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "chaque",
+        "sauf"
+      ],
+      "why": "every sailor has one except three: 3",
+      "t": "Le bateau part à midi. Chaque marin a {x:1}, sauf les trois nouveaux. Je m’occupe d’eux !",
+      "en": "The boat leaves at noon. Each sailor has {x:1}, except the three new ones. I’ll take care of them!",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-32"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "quand même"
+      ],
+      "why": "he takes all three anyway: 3",
+      "t": "Mon médecin me déconseille de porter {x:3}. J’en prends trois quand même. Mon beau-frère portera.",
+      "en": "My doctor advises me against carrying {x:3}. I’m taking three anyway. My brother-in-law will do the carrying.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-33"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "puis",
+        "encore"
+      ],
+      "why": "one and one and one: 3",
+      "t": "Je voudrais {x:1}, puis encore {x:1}, puis encore {x:1}. Merci de compter avec moi.",
+      "en": "I’d like {x:1}, then {x:1} again, then {x:1} again. Thank you for counting with me.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-34"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "lui"
+      ],
+      "why": "the mother-in-law gets x, not her dream: 1 x",
+      "t": "Ma belle-mère rêve d’{y:1}. Moi, je rêve de calme. Je lui offre {x:1}.",
+      "en": "My mother-in-law dreams of {y:1}. I dream of peace and quiet. I’m giving her {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-35"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "entre",
+        "plus"
+      ],
+      "why": "the bigger number of two and five: 5",
+      "t": "J’hésite entre {x:2} et {x:5}. Vous me conseillez le plus grand nombre ? D’accord. Vous êtes gentil, vous.",
+      "en": "I’m hesitating between {x:2} and {x:5}. You recommend the bigger number? All right. You’re kind.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-36"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "combien"
+      ],
+      "why": "half of two: 1",
+      "t": "On m’a dit : fais-toi plaisir. J’ai demandé combien. On m’a dit {x:2}. Je prends la moitié du plaisir.",
+      "en": "I was told: treat yourself. I asked how much. I was told {x:2}. I’ll take half of the treat.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-37"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "chaque",
+        "en"
+      ],
+      "why": "one for each of four bad jokes: 4",
+      "t": "À chaque mauvaise blague, je dois {x:1} à ma sœur. Hier, j’en ai fait quatre. Elle a ri, pourtant.",
+      "en": "For every bad joke I owe my sister {x:1}. Yesterday I made four. She laughed, though.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-38"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "devant",
+        "derrière"
+      ],
+      "why": "they are behind the curtain: 2 x",
+      "t": "Devant le public, je demande {y:1}, par élégance. Derrière le rideau, je veux {x:2}. Nous sommes derrière.",
+      "en": "In front of the audience I ask for {y:1}, for elegance. Behind the curtain I want {x:2}. We’re behind it.",
+      "ask": {
+        "x": 2,
+        "y": 0
+      },
+      "id": "dna-39"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "ne … plus",
+        "encore"
+      ],
+      "why": "y no longer, x still: 1 x",
+      "t": "Je voulais {y:1}. Je ne veux plus. Je voulais aussi {x:1}. Ça, je le veux encore.",
+      "en": "I wanted {y:1}. I don’t any more. I also wanted {x:1}. That I still want.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-40"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "elle",
+        "d’accord"
+      ],
+      "why": "the wife has won: 1 x",
+      "t": "Ma femme préfère {x:1}, je préfère {y:1}, et nous sommes d’accord. Ça veut dire qu’elle a gagné.",
+      "en": "My wife prefers {x:1}, I prefer {y:1}, and we agree. That means she’s won.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-41"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "par"
+      ],
+      "why": "two vowels, one per vowel: 2",
+      "t": "Mon nom a cinq lettres, dont deux voyelles. Je voudrais {x:1} par voyelle. Les consonnes n’ont besoin de rien.",
+      "en": "My name has five letters, two of them vowels. I’d like {x:1} per vowel. The consonants need nothing.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-42"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "toujours"
+      ],
+      "why": "he distrusts the offer: 1 x",
+      "t": "Vous avez {y:1} en promotion. Il y a toujours une raison. Je paie plein tarif pour {x:1}.",
+      "en": "You have {y:1} on special offer. There’s always a reason. I’m paying full price for {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-43"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "non",
+        "il faut"
+      ],
+      "why": "one isn’t enough for two: 2",
+      "t": "Est-ce qu’{x:1} suffit pour deux personnes fâchées ? Non, hein ? Il en faut deux, alors.",
+      "en": "Is {x:1} enough for two people who aren’t speaking? No, right? Two are needed, then.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-44"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "trop"
+      ],
+      "why": "five is four too many: 1",
+      "t": "Je voulais impressionner mon rendez-vous avec {x:5}. Il paraît que c’est trop. Quatre de trop, pour être précis.",
+      "en": "I wanted to impress my date with {x:5}. Apparently that’s too many. Four too many, to be precise.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-45"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "en fait",
+        "ne … que"
+      ],
+      "why": "three in the legend, two in reality: 1",
+      "t": "Partout, on parle de mes {x:3}. En fait, je n’en ai que deux. Sauvez ma légende.",
+      "en": "Everywhere people talk about my {x:3}. Actually, I only have two. Save my legend.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-46"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "si",
+        "non"
+      ],
+      "why": "yes to x, no to y: 1 x",
+      "t": "Vous pensez que je ne veux pas acheter {x:1} ? Si. Et {y:1} ? Non. C’était presque amusant.",
+      "en": "You think I don’t want to buy {x:1}? I do. And {y:1}? No. That was almost fun.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-47"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "le même"
+      ],
+      "why": "the wife one, her father the same: 2",
+      "t": "Ma femme veut {x:1}. Son père, la même chose. Moi, j’ai la facture.",
+      "en": "My wife wants {x:1}. Her father, the same. I get the bill.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-48"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "non",
+        "volontiers"
+      ],
+      "why": "no to y, gladly x: 1 x",
+      "t": "À {y:1}, je dis non merci, très doucement. À {x:1}, je dis volontiers. J’ai été mime.",
+      "en": "To {y:1} I say no thank you, very gently. To {x:1} I say gladly. I used to be a mime.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-49"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "par"
+      ],
+      "why": "one per continent, two continents: 2",
+      "t": "Le monde a besoin d’{x:1} par continent, et de moi. Je commence par deux continents. Le reste attendra.",
+      "en": "The world needs {x:1} per continent, and me. I’m starting with two continents. The rest can wait.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-50"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "après",
+        "sinon"
+      ],
+      "why": "two, a breath, two: 4",
+      "t": "D’abord, {x:2}. Ensuite, on respire. Après, {x:2}. Dans cet ordre, sinon je recommence tout.",
+      "en": "First, {x:2}. Then we breathe. After that, {x:2}. In that order, otherwise I start all over again.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-51"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "par",
+        "moi"
+      ],
+      "why": "two sisters with two each, one for him: 5",
+      "t": "Je file au pôle Nord avec mes deux sœurs. Il faut {x:2} par sœur, et {x:1} pour moi.",
+      "en": "I’m dashing to the North Pole with my two sisters. We need {x:2} per sister, and {x:1} for me.",
+      "ask": {
+        "x": 5
+      },
+      "id": "dna-52"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "elle"
+      ],
+      "why": "the wife can count: 3",
+      "t": "Pour ma femme, il nous faut {x:3}. Pour moi, {x:1} suffit. C’est elle qui sait compter.",
+      "en": "According to my wife we need {x:3}. To me, {x:1} is enough. She’s the one who can count.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-53"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "pour",
+        "et"
+      ],
+      "why": "one for each of three days: 3",
+      "t": "J’utilise {x:1} par jour. Aujourd’hui, j’achète pour lundi, mercredi et vendredi. Le mardi et le jeudi, je réfléchis.",
+      "en": "I use {x:1} a day. Today I’m buying for Monday, Wednesday and Friday. On Tuesdays and Thursdays I think.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-54"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "sinon",
+        "toujours"
+      ],
+      "why": "the aunt is offended anyway: 1 x",
+      "t": "On m’a dit : {y:1}, sinon ta tante sera vexée. Ma tante est toujours vexée. Je prends {x:1}.",
+      "en": "I was told: {y:1}, otherwise your aunt will be offended. My aunt is always offended. I’ll take {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-55"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "chez",
+        "et"
+      ],
+      "why": "one at his place, one at hers: 2",
+      "t": "C’est pour moi ou pour ma mère ? Aucune idée. Bon, {x:1} chez moi et {x:1} chez elle ?",
+      "en": "Is it for me or for my mother? No idea. Well, {x:1} at my place and {x:1} at hers?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-56"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "près",
+        "loin"
+      ],
+      "why": "y far away from her: 1 x",
+      "t": "Je veux {x:1} près de moi et {y:1} loin de moi. Très loin. Chez vous, par exemple.",
+      "en": "I want {x:1} near me and {y:1} far away from me. Very far. At your place, for example.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-57"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "depuis"
+      ],
+      "why": "the twins no longer share: 2",
+      "t": "Mon jumeau et moi, on reçoit {x:1} pour deux depuis toujours. Aujourd’hui, c’est fini. Chacun pour soi.",
+      "en": "My twin and I have always been given {x:1} between two. Today that’s over. Every man for himself.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-58"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "un autre",
+        "en"
+      ],
+      "why": "five asked for, two and two sent: 1",
+      "t": "J’avais demandé {x:5}. Un admirateur en a envoyé deux, un autre en a envoyé deux. Je complète, en soupirant.",
+      "en": "I had asked for {x:5}. One admirer sent two, another sent two. I’ll make up the number, with a sigh.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-59"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "personne",
+        "rien"
+      ],
+      "why": "the others said y, she still wants x: 1 x",
+      "t": "Ils ont choisi {y:1} pour moi. Personne ne m’a écoutée. Je voulais {x:1}. Rien n’a changé.",
+      "en": "They chose {y:1} for me. Nobody listened to me. I wanted {x:1}. Nothing has changed.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-60"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "seulement",
+        "par"
+      ],
+      "why": "two arms, one per arm: 2",
+      "t": "J’ai assez d’argent pour {x:6}, mais seulement deux bras. Disons {x:1} par bras.",
+      "en": "I have enough money for {x:6}, but only two arms. Let’s say {x:1} per arm.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-61"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "par",
+        "de"
+      ],
+      "why": "from six to nine is three hours: 3",
+      "t": "J’ai attendu de six heures à neuf heures. Je voudrais {x:1} par heure d’attente. C’est un calcul simple.",
+      "en": "I waited from six o’clock to nine o’clock. I’d like {x:1} per hour of waiting. It’s a simple calculation.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-62"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "pour que"
+      ],
+      "why": "the nephew gets x instead: 1 x",
+      "t": "Mon neveu veut {y:1} pour que ses amis l’admirent. Je connais ses amis. Il aura {x:1}.",
+      "en": "My nephew wants {y:1} so that his friends admire him. I know his friends. He’ll get {x:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-63"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "si",
+        "rien"
+      ],
+      "why": "the first question was right: 1 x",
+      "t": "Et si je prenais {x:1} ? Ou {y:1} ? Ou rien ? La première question était la bonne, non ?",
+      "en": "What if I took {x:1}? Or {y:1}? Or nothing? The first question was the right one, wasn’t it?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-64"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "avec"
+      ],
+      "why": "y was the mistake, now three x: 3 x",
+      "t": "Ma copine est partie à cause d’{y:1}. Je vais la reconquérir avec {x:3}. Même erreur, en mieux.",
+      "en": "My girlfriend left because of {y:1}. I’m going to win her back with {x:3}. Same mistake, only better.",
+      "ask": {
+        "x": 3,
+        "y": 0
+      },
+      "id": "dna-65"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "là-bas",
+        "donc"
+      ],
+      "why": "nobody gives her three here, so she pays: 3",
+      "t": "Là-bas, on m’offrait {x:3} par soirée. Ici, personne ne m’offre rien. Je paie donc ma soirée moi-même.",
+      "en": "Over there I was given {x:3} an evening. Here nobody gives me anything. So I’m paying for my evening myself.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-66"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "plus"
+      ],
+      "why": "what she thinks, not what she says: 3",
+      "t": "J’ai dit {x:1}. J’ai pensé {x:3}. Écoutez ce que je pense, c’est plus honnête.",
+      "en": "I said {x:1}. I thought {x:3}. Listen to what I think, it’s more honest.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-67"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "sauf"
+      ],
+      "why": "five sailors, all except the captain: 4",
+      "t": "Cinq marins, capitaine compris. Chacun veut {x:1}, sauf le capitaine. Il dort.",
+      "en": "Five sailors, captain included. Each one wants {x:1}, except the captain. He’s asleep.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-68"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "ne … que",
+        "quelqu’un d’autre"
+      ],
+      "why": "half of two, the rest for someone else: 1",
+      "t": "S’il vous reste {x:2}, je n’en prends que la moitié. Quelqu’un d’autre sera content. J’ai grandi dans une gare.",
+      "en": "If you have {x:2} left, I’ll only take half. Someone else will be happy. I grew up in a railway station.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-69"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "moi"
+      ],
+      "why": "he isn’t like the small minds: 4 x",
+      "t": "Les petits esprits prennent {y:1}. Moi, je prends {x:4}. Un jour, on me demandera de tout signer.",
+      "en": "Small minds take {y:1}. I’m taking {x:4}. One day I’ll be asked to sign everything.",
+      "ask": {
+        "x": 4,
+        "y": 0
+      },
+      "id": "dna-70"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "assez",
+        "ne … pas"
+      ],
+      "why": "four ordered, two given: 2",
+      "t": "Vous m’avez donné {x:2}. C’est gentil, mais ce n’est pas assez. J’avais dit quatre, lentement, deux fois.",
+      "en": "You gave me {x:2}. That’s kind, but it isn’t enough. I’d said four, slowly, twice.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-71"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "encore"
+      ],
+      "why": "two of the three wishes: 2",
+      "t": "J’ai droit à trois vœux. Le premier : {x:1}. Le deuxième : encore {x:1}. Le troisième : un orage.",
+      "en": "I’m allowed three wishes. The first: {x:1}. The second: {x:1} again. The third: a thunderstorm.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-72"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "et",
+        "parce que"
+      ],
+      "why": "one for each reason: 1 of each",
+      "t": "Je prends {x:1} parce que c’est facile, et {y:1} parce que ma femme m’écoute en ce moment.",
+      "en": "I’m taking {x:1} because it’s easy, and {y:1} because my wife is listening to me right now.",
+      "ask": {
+        "x": 1,
+        "y": 1
+      },
+      "id": "dna-73"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "plus",
+        "moins"
+      ],
+      "why": "more than one, fewer than three: 2",
+      "t": "Je veux plus d’{x:1} et moins de {x:3}. La réponse est un nombre entier.",
+      "en": "I want more than {x:1} and fewer than {x:3}. The answer is a whole number.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-74"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "tout le monde",
+        "personne"
+      ],
+      "why": "the one nobody queues for: 1 x",
+      "t": "Tout le monde fait la queue pour {y:1}. Pour {x:1}, personne. Je déteste faire la queue.",
+      "en": "Everybody is queuing for {y:1}. For {x:1}, nobody. I hate queuing.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-75"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "maintenant",
+        "bientôt"
+      ],
+      "why": "only x is for now: 1 x",
+      "t": "Pour {x:1}, je suis sûr, et c’est maintenant. Pour {y:1}, c’est bientôt. Ou jamais. Ça vous va ?",
+      "en": "For {x:1} I’m sure, and it’s now. For {y:1}, it’s soon. Or never. Is that all right with you?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-76"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "ni … ni"
+      ],
+      "why": "neither y nor anyone, but x does: 1 x",
+      "t": "Ni {y:1} ni personne ne me fera danser. Avec {x:1}, je veux bien bouger un pied.",
+      "en": "Neither {y:1} nor anyone will make me dance. With {x:1}, I’m willing to move one foot.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-77"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "qui",
+        "personne"
+      ],
+      "why": "he wants x, nobody wants y: 1 x",
+      "t": "Qui veut {x:1} ? Moi. Qui veut {y:1} ? Personne. Qui rit à mes blagues ? Voir la réponse précédente.",
+      "en": "Who wants {x:1}? Me. Who wants {y:1}? Nobody. Who laughs at my jokes? See the previous answer.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-78"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "et",
+        "derrière"
+      ],
+      "why": "left, right and behind: 3",
+      "t": "Je veux {x:1} à gauche, {x:1} à droite et {x:1} derrière moi. Devant, il y a moi.",
+      "en": "I want {x:1} on the left, {x:1} on the right and {x:1} behind me. In front, there’s me.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-79"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "seulement",
+        "ou"
+      ],
+      "why": "it isn’t raining, so she needs one: 1",
+      "t": "Je suis contente seulement quand il pleut ou quand j’achète {x:1}. Aujourd’hui, il ne pleut pas.",
+      "en": "I’m only happy when it rains or when I buy {x:1}. Today it isn’t raining.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-80"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "tout à l’heure",
+        "maintenant"
+      ],
+      "why": "one a while ago, now double: 2",
+      "t": "Tout à l’heure, j’étais raisonnable et je voulais {x:1}. Maintenant, j’en veux le double. Dépêchez-vous, ça va passer.",
+      "en": "A while ago I was sensible and wanted {x:1}. Now I want double. Hurry, it’ll pass.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-81"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "depuis",
+        "par"
+      ],
+      "why": "the first, the second and the third of the month: 3",
+      "t": "Nous sommes le trois. Il me faut {x:1} par jour depuis le premier du mois. J’ai du retard.",
+      "en": "It’s the third. I’ve needed {x:1} per day since the first of the month. I’m behind.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-82"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "moi",
+        "non"
+      ],
+      "why": "he never changes: 1 x",
+      "t": "Parfois, les gens changent. Moi, non. C’était {x:1} l’an dernier, c’est {x:1} cette année. Pas {y:1}.",
+      "en": "Sometimes people change. Not me. It was {x:1} last year, it’s {x:1} this year. Not {y:1}.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-83"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "elle",
+        "aussi"
+      ],
+      "why": "Paul one, Léa one too: 2",
+      "t": "J’offre {x:1} à Paul. Et Léa, alors ? Elle va pleurer ? Bon, {x:1} pour elle aussi.",
+      "en": "I’m giving {x:1} to Paul. And what about Léa? Is she going to cry? All right, {x:1} for her too.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-84"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "si",
+        "ne … pas"
+      ],
+      "why": "he isn’t dancing, so he buys one: 1",
+      "t": "Un pari : si je danse, je gagne {x:3}. Si je ne danse pas, j’achète {x:1}. Je suis immobile.",
+      "en": "A bet: if I dance, I win {x:3}. If I don’t dance, I buy {x:1}. I’m standing still.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-85"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "d’habitude",
+        "plus"
+      ],
+      "why": "the usual one and three more: 4",
+      "t": "D’habitude, je prends {x:1}. Ce soir, ma rivale sera dans la salle. J’en prends trois de plus.",
+      "en": "Usually I take {x:1}. Tonight my rival will be in the audience. I’m taking three more.",
+      "ask": {
+        "x": 4
+      },
+      "id": "dna-86"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "moins",
+        "un peu"
+      ],
+      "why": "x bores her less: 1 x",
+      "t": "Avec {y:1}, je m’ennuie. Avec {x:1}, je m’ennuie un peu moins. Je prends le petit ennui.",
+      "en": "With {y:1} I get bored. With {x:1} I get a little less bored. I’ll take the small boredom.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-87"
+    },
+    {
+      "v": "fewwords@3",
+      "dna": [
+        "puis"
+      ],
+      "why": "the last wish counts: 1 x",
+      "t": "Ma fille a dit {y:1}. Puis {x:1}. Puis elle a dormi. J’écoute la fin.",
+      "en": "My daughter said {y:1}. Then {x:1}. Then she slept. I listen to the end.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-88"
+    },
+    {
+      "v": "polite@3",
+      "dna": [
+        "puis",
+        "moi"
+      ],
+      "why": "the man behind him one, then he one: 2",
+      "t": "Le monsieur derrière moi est pressé, il veut {x:1}. Servez-le d’abord, puis {x:1} pour moi, je vous prie.",
+      "en": "The gentleman behind me is in a hurry, he wants {x:1}. Serve him first, then {x:1} for me, please.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-89"
+    },
+    {
+      "v": "bigtalk@3",
+      "dna": [
+        "chaque",
+        "en"
+      ],
+      "why": "three chapters, one each: 3",
+      "t": "J’écris ma vie, et chaque chapitre commence par {x:1}. J’en ai prévu trois. J’ai déjà le titre.",
+      "en": "I’m writing my life story, and each chapter begins with {x:1}. I’ve planned three. I already have the title.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-90"
+    },
+    {
+      "v": "fussy@4",
+      "dna": [
+        "surtout"
+      ],
+      "why": "anything but y: 1 x",
+      "t": "Surtout pas {y:1} ! J’ai dit {x:1}, sur un ton très clair. Vous n’avez pas entendu le ton ?",
+      "en": "Definitely not {y:1}! I said {x:1}, in a very clear tone. Didn’t you hear the tone?",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-91"
+    },
+    {
+      "v": "whirlwind@4",
+      "dna": [
+        "pendant que"
+      ],
+      "why": "the volcano is still asleep: 3",
+      "t": "Pendant que le volcan dort, je prends {x:3}. S’il se réveille, je ne prends qu’{x:1}. Écoutez, il ronfle.",
+      "en": "While the volcano is asleep I’m taking {x:3}. If it wakes up, I’m only taking {x:1}. Listen, it’s snoring.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-92"
+    },
+    {
+      "v": "wit@3",
+      "dna": [
+        "jamais"
+      ],
+      "why": "he always gets it wrong, the wife said x: 1 x",
+      "t": "Ma femme a dit {x:1}. J’ai compris {y:1}. Je ne comprends jamais bien. Suivez ma femme.",
+      "en": "My wife said {x:1}. I understood {y:1}. I never understand properly. Follow my wife.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-93"
+    },
+    {
+      "v": "literal@4",
+      "dna": [
+        "seulement",
+        "par"
+      ],
+      "why": "only the triangle’s three sides: 3",
+      "t": "J’ai dessiné un carré et un triangle. Je veux {x:1} par côté, mais seulement pour le triangle.",
+      "en": "I’ve drawn a square and a triangle. I want {x:1} per side, but only for the triangle.",
+      "ask": {
+        "x": 3
+      },
+      "id": "dna-94"
+    },
+    {
+      "v": "cynic@4",
+      "dna": [
+        "pour",
+        "contre"
+      ],
+      "why": "he’s against his uncle, who is for y: 1 x",
+      "t": "Mon oncle est pour {y:1} et contre {x:1}. Moi, je suis contre mon oncle. Faites le calcul.",
+      "en": "My uncle is for {y:1} and against {x:1}. I’m against my uncle. Do the maths.",
+      "ask": {
+        "x": 1,
+        "y": 0
+      },
+      "id": "dna-95"
+    },
+    {
+      "v": "undecided@3",
+      "dna": [
+        "si",
+        "trop"
+      ],
+      "why": "one is too few, three too many: 2",
+      "t": "Si je prends {x:1}, je le regrette. Si je prends {x:3}, c’est trop. Et le milieu, c’est permis ?",
+      "en": "If I take {x:1}, I’ll regret it. If I take {x:3}, it’s too many. And the middle, is that allowed?",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-96"
+    },
+    {
+      "v": "deadpan@3",
+      "dna": [
+        "sans",
+        "rien"
+      ],
+      "why": "she and her sister, one each: 2",
+      "t": "Je ne pars jamais sans {x:1}. Ma sœur non plus. On part demain, et on n’a rien.",
+      "en": "I never leave without {x:1}. Neither does my sister. We’re leaving tomorrow, and we have nothing.",
+      "ask": {
+        "x": 2
+      },
+      "id": "dna-97"
+    },
+    {
+      "v": "joker@3",
+      "dna": [
+        "en",
+        "un peu"
+      ],
+      "why": "two in the lie, half in reality: 1",
+      "t": "J’ai dit à ma mère que j’avais {x:2}. J’ai un peu menti, j’en ai la moitié. Elle arrive.",
+      "en": "I told my mother that I had {x:2}. I lied a little, I have half that. She’s on her way.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-98"
+    },
+    {
+      "v": "star@3",
+      "dna": [
+        "rien",
+        "et"
+      ],
+      "why": "nothing left, nothing right, one in the middle: 1",
+      "t": "Rien à gauche, rien à droite. Au milieu, {x:1} et moi. Voilà tout le spectacle.",
+      "en": "Nothing on the left, nothing on the right. In the middle, {x:1} and me. That’s the whole show.",
+      "ask": {
+        "x": 1
+      },
+      "id": "dna-99"
+    }
+  ]
+}
