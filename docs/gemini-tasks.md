@@ -1042,19 +1042,24 @@ and `why` change with it). One PR for the language, branch `lang/<code>-no-puzzl
 
 **Read first:** "New orders (hard and DNA)" above, and what it tells you to read.
 
-**Do:** check every order in `languages/<code>/voiced/market-<shop>.json` with `"hard": 1` and `lv` chatty or decoy
-against "New orders (hard and DNA)":
-- If it already follows it, leave it.
-- If not, refit it: keep the voice, the idea and the joke where you can, and change the sentence until it follows the
-  rules. Don't throw it away and write a new one. Keep its `id` and `v`; change `items` only if the refit needs it; rewrite
-  `en` to match.
-- Leave every other order in the file as it is (the easy ones and the DNA ones).
+**Do (22 Dec 2026, up to the bar):** check every hard chatty, hard decoy and DNA order in
+`languages/<code>/voiced/market-<shop>.json` against "New orders (hard and DNA)": the bar, the reason check, no tell, no
+puzzles.
+- If it passes, leave it. A good order that doesn't sound much like its voice can stay, as long as most of the file does.
+- If not, refit it: keep the voice and the idea where they hold; if the idea is absurd or its reason doesn't hold, give it
+  a new idea in the same voice. Keep its `id`; rewrite `en` and `why` to match.
+- `star` orders (she is no longer used): give each another voice from the slot list (change `v`) and refit it in that voice.
+- Then the spread: until `node tools/voiced-check.js` has no errors for the file, refit more orders so that they have a
+  second thing, a number above 1, or a colour or size where the item takes one (the colours are in the pack's `col`, or in
+  the shop's own orders). Prefer small changes to good orders ("en hink" → "två röda hinkar") over new ideas, and make the
+  text say it plainly. Some orders stay one thing, one of it: the check only asks for the spread.
+- Leave the easy orders (no `"hard"`, not DNA) as they are.
 
-**Check before the PR:** as in "New orders (hard and DNA)", for the orders you changed, and the batch rules (20%, at least
-6 decoy ways) for all its hard chatty and hard decoy orders together.
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no
+"tell" or "stands on its own" warning. Then the three passes of "New orders (hard and DNA)" for every order you changed.
 
-**PR:** branch `lang/<code>-rework-hard-<shop>`. In the description: how many were refit, how many left as they were, and
-the decoy ways used.
+**PR:** branch `lang/<code>-rework-<shop>`. In the description: how many were left as they were, refit and given a new
+voice, and the check's last output.
 
 ## Recipe: Generic DNA orders
 
