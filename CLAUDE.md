@@ -239,7 +239,11 @@ and points instead of betting. The little runner and the side-scrolling are styl
   replaced the Customers band, Voiced only and the Chatty / Decoy switches (the ticket office keeps those two). Adaptive is
   the default: five kinds Single / Multi / C-D easy / C-D hard / DNA, a 9-step ladder written out for 4, 7, 12 and 20
   customers (her DNA numbers), up with at least 6 of 7 right and the hardest kind all right, down with 4 of 7 or fewer; the
-  first round sets the start (Starting Out 1, Fishing 2, Following 5, Wizard 7). By hand: Single / Combos / Chatty /
+  first round sets the start (Starting Out 1, Fishing 2, Following 5, Wizard 7).
+  Up (her rules, 22 Dec 2026, rules in the file's header): Starting Out and Fishing never step up by themselves, the report
+  asks "Want more of the difficult orders?" (never after XS; after 2 perfect 5–9 shifts in a row; after a 10+ shift with at
+  most 1 not served right); Following steps up as before but never after XS; Wizard as before. The step is per shop
+  (S.mk.ad.s): a new shop starts 2 below the shop it was earned in (the mixed market: below the highest). By hand: Single / Combos / Chatty /
   Complex together, split about equally; after 2 shifts in a row the report proposes harder (next type, then more of the
   hardest) or easier; a "no" stops it for the day. Labels' Auto: per word for Starting Out, off for others, with
   proposals. Missing kinds fall to the next easier one; the fixed shelf stays; every shift counts toward promotion.

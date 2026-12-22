@@ -4,9 +4,17 @@
 // Five kinds of customer: Single, Multi, C/D easy (chatty and decoy orders), C/D hard (hard chatty and decoy), DNA.
 // Adaptive: a ladder of 9 steps, written out for 4, 7, 12 and 20 customers (her numbers for DNA: from step 6 in every size;
 // at step 5 one in 12 and two in 20; in 20 one more each step; four at step 9 in 12). Other sizes ("?") use the nearest
-// of 7, 12 and 20, scaled. After a shift: up a step with at least 6 of 7 right (a shift of 4: all 4) and every customer
-// of the hardest kind right; down a step with 4 of 7 or fewer. Running out of patience counts neither way. The first
-// round sets the start: Starting Out 1, Fishing 2, Following 5, Wizard 7.
+// of 7, 12 and 20, scaled. Down a step after any shift with 4 of 7 or fewer (running out of patience counts neither
+// way). Up (her rules, 22 Dec 2026), by the first round's level:
+//   Starting Out and Fishing: never by itself; the shift report asks "Want more of the difficult orders?" (Yes = one
+//     step up; No = not again that day). XS never asks; a shift of 5–9 asks after 2 perfect ones in a row (every
+//     customer served right, so running out of patience spoils it; XS shifts neither count nor break the run); a
+//     shift of 10 or more asks with at most 1 customer not served right.
+//   Following: up by itself with at least 6 of 7 right and every customer of the hardest kind right; never after XS.
+//   Wizard: the same, and after XS with all 4 right.
+// The step is per shop (her call, 22 Dec 2026; S.mk.ad.s): a shop that has none yet uses S.mk.ad.lv (the first
+// round's start, or the one step everyone had before). The first round sets the start: Starting Out 1, Fishing 2,
+// Following 5, Wizard 7.
 // By hand: Single, Combos, Chatty (C/D easy) and Complex (C/D hard and DNA), picked together; the customers are split
 // about equally between them (a weight per type, 1 at first). After 2 shifts in a row that point the same way the shift
 // report proposes harder (first the next order type, then more of the hardest one) or easier (the other way round); a
@@ -14,9 +22,10 @@
 // Labels under the pictures: Auto = per word for Starting Out (as before), off for everyone else; the report proposes
 // turning them off after 2 good shifts with them on, and on after a weak shift without them (also in Adaptive).
 // A kind the shop has no orders of becomes the next easier one that it has. The fixed shelf stays: the written orders
-// are picked at the start and the shelf is set up around them. Every shift counts toward promotion. A promotion drops
-// Adaptive 2 steps unless the player is a Wizard or already knows the new shop's main pack (madPromoted).
-// Per language: the step, the proposals' counts and "no" days in S.mk.ad; the types picked in the setup (cfg.ot, cfg.ow).
+// are picked at the start and the shelf is set up around them. Every shift counts toward promotion. A promotion gives
+// the new shop the step of the shop it was earned in minus 2 (the mixed market: the highest step minus 2), unless the
+// player is a Wizard or already knows the new shop's main pack (madPromoted).
+// Per language: the steps, the proposals' counts and "no" days in S.mk.ad; the types picked in the setup (cfg.ot, cfg.ow).
 const MAD_KINDS = ['single', 'multi', 'cde', 'cdh', 'dna'];
 const MAD_STEPS = 9;
 const MAD_TABLE = {
@@ -83,11 +92,25 @@ const madSt = () => {
   m.ad.lv = Math.max(0, Math.min(MAD_STEPS - 1, m.ad.lv | 0));
   return m.ad;
 };
+// the step per shop; a shop without one uses ad.lv
+const madClamp = v => Math.max(0, Math.min(MAD_STEPS - 1, v | 0));
+const madLv = id => {
+  const st = madSt();
+  return id && st.s && id in st.s ? madClamp(st.s[id]) : st.lv;
+};
+const madSet = (id, v) => {
+  const st = madSt();
+  if (id) (st.s || (st.s = {}))[id] = madClamp(v);
+  else st.lv = madClamp(v);
+};
+const madTop = () => Math.max(madSt().lv, ...Object.values(madSt().s || {}).map(madClamp));
 // the first round sets where Adaptive starts (games/first-round.js)
 function madFromFirst(c) {
   if (!(c in MAD_FROM_FR)) return;
   const st = madSt();
   st.lv = MAD_FROM_FR[c];
+  delete st.s;
+  delete st.pk;
   delete st.last;
 }
 // a step for n customers: its own row for 4, 7, 12 and 20; otherwise the nearest of 7, 12, 20 scaled (largest remainders)
@@ -129,7 +152,7 @@ const madShuffle = a => {
 function madPlan(sh, cfg, n) {
   const c = kdCounts(sh, cfg),
     plan = [];
-  madCounts(madSt().lv, n).forEach((m, i) => {
+  madCounts(madLv(sh.id), n).forEach((m, i) => {
     for (let q = 0; q < m; q++) {
       const sub = madSub(c, i);
       plan.push({ k: madKindOf(sub), sub });
@@ -193,7 +216,8 @@ const madLabels = () => {
 function madAfter(s) {
   if (!s || !s.plan || !s.mres) return;
   const st = madSt(),
-    from = st.lv,
+    id = s.shop,
+    from = madLv(id),
     an = s.mres.filter(x => !x.to),
     right = an.filter(x => x.ok).length,
     p = an.length ? right / an.length : 0,
@@ -204,12 +228,39 @@ function madAfter(s) {
       top >= 0 &&
       an.filter(x => MAD_KINDS.indexOf(x.k) === top).every(x => x.ok),
     weak = an.length > 0 && p <= 4 / 7 + 1e-9,
-    day = today();
-  if (s.ad) {
-    if (good) st.lv = Math.min(MAD_STEPS - 1, st.lv + 1);
-    else if (weak) st.lv = Math.max(0, st.lv - 1);
-  }
+    day = today(),
+    n = s.mres.length,
+    miss = n - right, // not served right, running out of patience included
+    cls = (S.fr && S.fr.c) || 'noob';
   s.offers = [];
+  if (s.ad) {
+    let lv = from;
+    if (cls === 'noob' || cls === 'fishing') {
+      // Starting Out and Fishing: a question instead of a step (her rules, 22 Dec 2026)
+      const pk = st.pk || (st.pk = {});
+      let ask = false;
+      if (n >= 10) {
+        ask = miss <= 1;
+        if (!ask) pk[id] = 0;
+      } else if (n > 4) {
+        pk[id] = n > 0 && miss === 0 ? (pk[id] | 0) + 1 : 0;
+        ask = pk[id] >= 2;
+      }
+      if (weak) lv = from - 1;
+      else if (ask && from < MAD_STEPS - 1 && st.no !== day) {
+        pk[id] = 0;
+        s.offers.push({
+          q: 'Want more of the difficult orders?',
+          ok: () => {
+            madSet(id, madLv(id) + 1);
+            save();
+          }
+        });
+      }
+    } else if (good && !(n <= 4 && cls === 'following')) lv = from + 1;
+    else if (weak) lv = from - 1;
+    madSet(id, lv);
+  }
   // by hand: 2 shifts in a row the same way → propose harder / easier (not again that day after a "no")
   if (!s.ad) {
     st.up = good ? (st.up | 0) + 1 : 0;
@@ -239,26 +290,27 @@ function madAfter(s) {
     ok: madNum(s.mres, x => x.ok),
     to: madNum(s.mres, x => x.to),
     from,
-    lv: st.lv,
+    lv: madLv(id),
     ad: !!s.ad
   };
   save();
 }
-// a promotion (her rule, 22 Dec 2026; games/market-progress.js): in Adaptive the step drops 2 for the new shop's new
-// words, except for a Wizard (first round) and for players whose main word pack there (not Colours or Numbers) is
-// already Getting there or Solid. Order types picked by hand: no change.
+// a promotion (her rules, 22 Dec 2026; games/market-progress.js): in Adaptive the new shop starts 2 steps below the
+// shop it was earned in (the mixed market: below the highest step), for its new words; no drop for a Wizard (first
+// round) or for players whose main word pack there (not Colours or Numbers) is already Getting there or Solid. Order
+// types picked by hand: no change.
 function madPromoted(shopId, s) {
-  if (!s || otOf(s.cfg) !== 'adaptive' || (S.fr && S.fr.c === 'home')) return;
+  if (!s || otOf(s.cfg) !== 'adaptive') return;
   const sh = mkShop(shopId);
   if (!sh) return;
   const pk = [...(sh.groups || []), ...shopGroups(sh, new Set())]
-    .map(tPack)
-    .find(id => id && id !== 'col' && id !== 'num' && !(fam(id) || {}).dna);
-  if (pk && (status(pk) === 'getting' || status(pk) === 'solid')) return;
-  const st = madSt(),
-    from = st.lv;
-  st.lv = Math.max(0, st.lv - 2);
-  if (st.last) st.last.promo = from - st.lv;
+      .map(tPack)
+      .find(id => id && id !== 'col' && id !== 'num' && !(fam(id) || {}).dna),
+    keep = (S.fr && S.fr.c === 'home') || (pk && (status(pk) === 'getting' || status(pk) === 'solid')),
+    base = shopId === 'mix' ? madTop() : madLv(s.shop),
+    st = madSt();
+  madSet(shopId, keep ? base : base - 2);
+  if (st.last && !keep) st.last.promo = base - madLv(shopId);
   save();
 }
 // by hand: one step harder: first the next order type after the hardest picked, then more of the hardest one
@@ -348,22 +400,22 @@ const madTable = rows =>
 function madEnd(s) {
   const l = S.petTest && s && s.plan && madSt().last;
   if (!l) return '';
-  const st = madSt(),
-    mv = l.lv > l.from ? 'up a step' : l.lv < l.from ? 'down a step' : 'same step';
+  const mv = l.lv > l.from ? 'up a step' : l.lv < l.from ? 'down a step' : 'same step';
   return `<div class="madv mkmadv"><b>${l.ad ? 'Adaptive' : 'Order types'}</b> <span class="hh">${l.ad ? `step ${l.from + 1} → ${l.lv + 1} of ${MAD_STEPS} (${mv})${l.promo ? `, then ${l.promo} down for the new shop` : ''}` : 'picked by hand'}</span>${madTable(
     [
       ['This shift', l.n],
       ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
-    ].concat(l.ad ? [['Next', madCounts(st.lv, s.sn ? 7 : s.n)]] : [])
+    ].concat(l.ad ? [['Next', madCounts(madLv(s.shop), s.sn ? 7 : s.n)]] : [])
   )}</div>`;
 }
-function madView(cfg) {
+function madView(cfg, id) {
   if (!S.petTest) return '';
   const st = madSt(),
+    lv = madLv(id),
     l = st.last,
     ad = otOf(cfg) === 'adaptive';
-  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${st.lv + 1} of ${MAD_STEPS}${ad ? '' : ' (not in use: order types picked by hand)'}</span>${madTable(
-    [['Next', madCounts(st.lv, cfg.n || 7)]].concat(
+  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${lv + 1} of ${MAD_STEPS}${ad ? '' : ' (not in use: order types picked by hand)'}</span>${madTable(
+    [['Next', madCounts(lv, cfg.n || 7)]].concat(
       l
         ? [
             ['Just played', l.n],

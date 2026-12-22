@@ -81,13 +81,14 @@ const PRG_MKW = [
 function prgIdea6() {
   if (!gameIn('mkt') || !SHOPS.length) return '';
   const st = madSt(),
-    w = PRG_MKW.find(x => st.lv >= x[0] && st.lv <= x[1]) || PRG_MKW[0],
-    mix7 = madCounts(st.lv, 7),
+    lv = madTop(),
+    w = PRG_MKW.find(x => lv >= x[0] && lv <= x[1]) || PRG_MKW[0],
+    mix7 = madCounts(lv, 7),
     names = ['Single', 'Multi', 'C/D easy', 'C/D hard', 'DNA'],
     nx = prgNext();
   return `<section class="ps pidea pmk"><h3>Your Market level</h3><p class="pnm">${esc(w[2])}</p>
  <div class="pmix" role="img" aria-label="${esc(names.map((n, i) => `${n} ${mix7[i]}`).join(', '))}">${mix7.map((n, i) => (n ? `<i class="k${i}" style="flex:${n}"><span>${names[i]}</span></i>` : '')).join('')}</div>
- <p class="pnote">Step ${st.lv + 1} of ${MAD_LADDER.length}. ${st.last ? (st.last.lv > st.last.from ? 'Up a step after your last shift.' : st.last.lv < st.last.from ? 'A step back after your last shift.' : 'Same step as your last shift.') : 'It moves with how your shifts go.'}</p>
+ <p class="pnote">Step ${lv + 1} of ${MAD_LADDER.length}. ${st.last ? (st.last.lv > st.last.from ? 'Up a step after your last shift.' : st.last.lv < st.last.from ? 'A step back after your last shift.' : 'Same step as your last shift.') : 'It moves with how your shifts go.'}</p>
  ${nx && !nx.d.startsWith('Pick') ? `<div class="pmknx"><b>Next shop: ${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>` : ''}</section>`;
 }
 

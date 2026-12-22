@@ -216,7 +216,7 @@ const otCtl = cfg =>
 // the bar's state: what is picked, what the shop has none of (greyed out) or too few of (dotted); clicks change cfg.ot
 function otSync(sh, cfg) {
   const mv = $('#stage .madvw');
-  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg) : ''; // the test view (Test mode, games/market-adapt.js)
+  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg, sh.id) : ''; // the test view (Test mode, games/market-adapt.js)
   const box = $('#stage .otctl'),
     tk = $('#stage .lvtk');
   if (tk) tk.hidden = kdShop(sh); // the ticket office keeps its Chatty / Decoy switches

@@ -1390,6 +1390,7 @@ window.SV_STRINGS = {
   ' (not in use: order types picked by hand)': ' (används inte: sorterna är valda själv)',
   'You’re doing well. Want it a bit more challenging?': 'Det går bra för dig. Vill du ha det lite svårare?',
   'Want it a bit easier?': 'Vill du ha det lite lättare?',
+  'Want more of the difficult orders?': 'Vill du ha fler av de svåra beställningarna?',
   'Done. It’s set for your next shift.': 'Klart. Det gäller från nästa pass.',
   'OK, we won’t ask again today.': 'Okej, vi frågar inte igen i dag.',
   'You know these words well. Hide the labels under the pictures?':
