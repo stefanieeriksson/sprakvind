@@ -897,6 +897,9 @@ det inte finns askar med tre." (literal). Failed: "Hon får ett kuvert, och i ku
 nya datorer i måndags. De är långsammare än de gamla. Ett eget tangentbord, så att åtminstone något fungerar." (the
 reason doesn't hold: a keyboard doesn't make a computer faster).
 
+**The reason check:** for every order write in `why`, in one short line, what decides it and why the thing fits ("he
+already has a phone, the TV is for the evenings"). If you can't say it in one line, rewrite the order.
+
 **The test for all three:** cover everything except the shortest sentence that names an item. If you can still serve the
 right thing, the order is not hard: rewrite it.
 
@@ -912,7 +915,10 @@ on paper, rewrite it.
   Not because of rare words for the shop's items.
 - The talk matters: you need it to serve the right thing. The order can sit inside a longer sentence ("Te är för folk
   med små planer, så för mig får det bli en kaffe.") or be a plain sentence of its own, as long as the talk decides it.
-- 8 to 30 words. Mostly one item; at most 30% have two.
+- 8 to 30 words.
+- **Spread what lands on the counter** (each kind, in every batch): at least a third have two things, at least half have
+  a number above 1, and at least a third have a colour or size (`col`, `size`) where the item has them. A batch of single
+  things, one of each, with no colour, is not hard: the player only has to find one word.
 - Vary how they ask: it'll have to be, I'm leaning towards, she needs, could you pack, there's room for… No way in more
   than 20% of the batch. At most 20% say please or thank you, and never right beside the order.
 - Vary where it comes: about a third each early, in the middle and late.
@@ -953,6 +959,10 @@ on paper, rewrite it.
   - the item as a colour or a place name
   - something the item reminds them of
   - a shopping list someone else wrote, which they overrule
+
+  **No tell:** the decoy is said the same way as the wanted thing: both with en/ett (un/una, ein/eine…) or both with a
+  number, not "kniven" or "gafflarna" against "en sked". The decoy comes after the wanted thing as often as before it. A
+  decoy can also be a number or a colour: "the red one is for my sister, I want two blue ones".
 
   At least 6 ways in a batch, and none in more than 20%. Once you have seen the translation it must be plain that there
   was only one right answer.
