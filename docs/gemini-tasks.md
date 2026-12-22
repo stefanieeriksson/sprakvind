@@ -940,6 +940,9 @@ right thing, the order is not hard: rewrite it.
 - The voice suits the word: undecided for either / both, literal for sums, cynic for without and none, polite for others' orders,
   fewwords for same. Still by the slot list; swap places in it to get there.
 
+**Fresh ideas:** don’t translate another language’s orders, and keep most ideas new, also when another language’s file for the
+same shop is there to see. A shared idea now and then is fine.
+
 **Voices:** the 20-slot list of "Voiced sentences", in order, the three kinds mixed.
 
 **File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing.
@@ -1011,6 +1014,8 @@ recipe says otherwise), and the language's four DNA packs.
 - Nothing that belongs to another shop or service (a gate that was fixed, a table booked) and nothing unkind to an animal
   or a person: the thing may be a puppy.
 - People are clear: "han", "hon", "honom" (he, she, him…) point to one person only.
+- Fresh in each language: don't translate another language's orders, and keep most ideas new, also when another
+  language’s file is there to see. A shared idea now and then is fine.
 
 **File:** `languages/<code>/voiced/market-dna.json`, after what is there. Change and remove nothing.
 
