@@ -308,6 +308,7 @@ function frEnd() {
   s.hot = false;
   delete stageEl.dataset.hot;
   S.fr = Object.assign({}, S.fr, { c: c.id, t: Date.now(), via: s.m });
+  if (typeof madFromFirst === 'function') madFromFirst(c.id); // the Market's Adaptive start (games/market-adapt.js)
   frLastKeep(s);
   save();
   paint();

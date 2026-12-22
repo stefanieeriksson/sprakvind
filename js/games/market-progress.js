@@ -79,13 +79,15 @@ function mkPromote() {
 }
 // after a shift: remember a perfect one (by size, in any shop), then try a promotion
 function mkAfterShift(s) {
-  if (!s || !s.n || S.mopen || (s.kd && s.kd !== 'any')) return null; // Open all markets, one kind of customer: nothing counts
+  if (!s || !s.n || S.mopen) return null; // Open all markets: nothing counts
   if (s.right === s.n) {
     const p = mkP();
     (p.done[s.shop] = p.done[s.shop] || {})[s.sn ? 0 : s.n] = 1;
     save();
   }
-  return mkPromote();
+  const nx = mkPromote();
+  if (nx) madPromoted(nx, s); // Adaptive: 2 steps down for the new shop's words, unless… (games/market-adapt.js)
+  return nx;
 }
 const mkSizeName = n => (n === 0 ? '?' : n === 4 ? 'XS' : String(n));
 const mkWaitTxt = ms => {

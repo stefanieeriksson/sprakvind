@@ -854,6 +854,49 @@
 .lvctl[hidden] {
   display: none;
 }
+/* the Order type bar (games/market-harder.js); dotted = fewer orders than customers */
+.otctl[hidden],
+.lvtk[hidden] {
+  display: none;
+}
+.otctl {
+  display: contents;
+}
+.otseg {
+  flex-wrap: wrap;
+}
+.otseg button.few {
+  outline: 2px dotted #c7860e;
+  outline-offset: -3px;
+  background: #fdf0cf;
+  color: #6b4400;
+}
+.lvtk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  flex-basis: 100%;
+}
+.mkoffer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fdf3dc;
+}
+.mkoffer p {
+  margin: 0;
+  font-weight: 700;
+}
+.mkoffer span {
+  display: flex;
+  gap: 8px;
+}
 /* Test mode: Adaptive Market's test view (games/market-adapt.js) */
 .madvw {
   flex-basis: 100%;
@@ -881,19 +924,6 @@
 }
 .madv tbody tr + tr {
   border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-}
-/* Test mode: one kind of customer (games/market-harder.js); dotted = fewer orders than customers */
-.kdseg {
-  flex-wrap: wrap;
-}
-.kdseg[hidden] {
-  display: none;
-}
-.kdseg button.few {
-  outline: 2px dotted #c7860e;
-  outline-offset: -3px;
-  background: #fdf0cf;
-  color: #6b4400;
 }
 .hctl .hseg button:disabled {
   opacity: 0.45;

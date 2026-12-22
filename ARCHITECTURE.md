@@ -103,7 +103,7 @@ js/
     market-harder.js  Customer levels Basic / Chatty / Decoy (start-screen switches, per language): goods shops, the mixed
                         market, the ticket office; the generated small talk and decoy sentences.
                         office's More options (extras TXTRA, meals TMEAL) and its Chatty / Decoy versions.
-    market-adapt.js   Adaptive Market (Test mode): the mix of customers follows how you do; the ladder and the up/down rules.
+    market-adapt.js   The Market's Order type: Adaptive (the ladders, up/down) or types picked by hand, the proposals, labels' Auto.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
@@ -145,6 +145,7 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
+    order-review.js   Order review (Test mode, Admin): the Market's voiced orders one by one, to Approve or Drop.
     coverage.js         Coverage ("cov", Test mode, laptops): which language content exists per pack and language, and where it
                         is used. Counts read live from the language files; the constructs, where they are used and notes
                         from data/coverage.json (kept by Claude). Tabs: Summary, Activities, Words, Activity content.
@@ -200,7 +201,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.

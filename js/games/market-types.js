@@ -43,7 +43,7 @@ shopType('goods', {
   is: goodsIs,
   intro: introGoods,
   options: ['half', 'pick', 'order', 'levels'],
-  setUp: s => (s.shelf = pickShelf(s.shop, s.cfg.pk, s.cfg.tg)), // the same 12 for the whole shift
+  setUp: s => (s.shelf = pickShelf(s.shop, S.mpk ? 'weak' : 'rand', s.cfg.tg)), // the same 12 for the whole shift (Settings → Market: which items)
   generated: true,
   levels: true,
   answers: true

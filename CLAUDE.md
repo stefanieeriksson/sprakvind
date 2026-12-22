@@ -235,15 +235,19 @@ and points instead of betting. The little runner and the side-scrolling are styl
   switches per language add Chatty and/or Decoy (one on: 35% of customers, both: 65%); orders carry `"lv"` (none = basic;
   docs/shops-schema.md). Goods shops, the mixed market and the ticket office (its `hard` versions, More options stays its
   own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
-- Market, one kind of customer (Test mode, her design, 21 Dec 2026; `kdCtl`/`mkKind` in games/market-harder.js, setup
-  cfg.kd): Single, Multi, Chatty easy, Decoy easy, Chatty hard, Decoy hard, DNA, Any (= the switches, as before). Goods
-  shops and the mixed market. None of a kind: greyed out; fewer than the shift's customers: dotted, they come again. The
-  fixed shelf stays, set up around the kind's orders (kdShelf); the shift doesn't count toward promotion.
-- Adaptive Market (Test mode, Settings → Testing, S.mad; her design, 22 Dec 2026; games/market-adapt.js, rules in its
-  header): five kinds Single / Multi / C-D easy / C-D hard / DNA, a ladder of mixes for 7 customers starting at 5/1/1/0/0
-  (never easier). Up a step: at least 6 of 7 right and every customer of the hardest kind right; down: 4 of 7 or fewer.
-  Per language in S.mk.ad; promotions count as usual; the start screen and the shift report show the mix. The fixed
-  shelf stays: the written kinds are picked at the start and the shelf is set up around them (her rule, 22 Dec 2026).
+- Market Order type (her design, 22 Dec 2026; games/market-adapt.js, rules in its header; the bar in games/market-harder.js):
+  replaced the Customers band, Voiced only and the Chatty / Decoy switches (the ticket office keeps those two). Adaptive is
+  the default: five kinds Single / Multi / C-D easy / C-D hard / DNA, a 9-step ladder written out for 4, 7, 12 and 20
+  customers (her DNA numbers), up with at least 6 of 7 right and the hardest kind all right, down with 4 of 7 or fewer; the
+  first round sets the start (Starting Out 1, Fishing 2, Following 5, Wizard 7). By hand: Single / Combos / Chatty /
+  Complex together, split about equally; after 2 shifts in a row the report proposes harder (next type, then more of the
+  hardest) or easier; a "no" stops it for the day. Labels' Auto: per word for Starting Out, off for others, with
+  proposals. Missing kinds fall to the next easier one; the fixed shelf stays; every shift counts toward promotion.
+  A promotion drops Adaptive 2 steps, except for a Wizard or a player already Getting there / Solid in the new shop's
+  main pack (not Colours or Numbers); by hand: no change (her rule, 22 Dec 2026).
+  Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
+  Order review (Test mode, Admin; games/order-review.js): the voiced orders one by one, Approve / Drop.
+  Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

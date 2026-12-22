@@ -1,4 +1,5 @@
-// games/market-voiced.js: voiced orders (Test mode): customers who talk in the voices of docs/voices.md.
+// games/market-voiced.js: voiced orders: customers who talk in the voices of docs/voices.md (for everyone since 22 Dec 2026;
+// the Approve / Drop tags stay Test mode only, and dropped orders never come).
 //
 // Her trial (18 Dec 2026): languages/<code>/voiced/market-<shop>.json (recipe "Voiced orders", docs/gemini-tasks.md)
 // holds orders in the usual shape plus "v" (the voice and its version) and "id". With Test mode on, a goods shop's
@@ -7,17 +8,17 @@
 // Voiced only (Off / On / All / Unapproved, setup cfg.vo; core/voiced.js): On, every customer says a voiced order, the
 // ones not yet said this session first (MKV_SEEN); All / Unapproved, one shift with every one (no fixed shelf, so each
 // customer's shelf has the order's items). The speech bubble says who is talking, with Approve / Drop (core/voiced.js);
-// dropped orders never come. With Test mode off nothing changes. The file is fetched when a shift starts, once per
+// dropped orders never come. The file is fetched when a shift starts, once per
 // language and shop (a shop without one is remembered as empty).
 const MKV = {}, // 'sv:cafe' -> the voiced orders
   MKV_SEEN = new Set();
 const mkvKey = id => LANG.code + ':' + id;
 const mkvShops = id =>
   id === 'mix' ? SHOPS.filter(s => s.f && goodsShop(s)) : SHOPS.filter(s => s.id === id && goodsShop(s));
-const mkVoiced = id => (S.petTest && MKV[mkvKey(id)]) || [];
+const mkVoiced = id => MKV[mkvKey(id)] || []; // for everyone since 22 Dec 2026 (her call): Adaptive needs the hard and DNA orders
 // the ones this shift may use (never dropped ones; Unapproved: only unmarked ones)
 const mkvList = (id, s) => vrPick(mkVoiced(id), vrMode(s && s.cfg));
-const mkvNeed = id => !!S.petTest && mkvShops(id).some(s => !MKV[mkvKey(s.id)]);
+const mkvNeed = id => mkvShops(id).some(s => !MKV[mkvKey(s.id)]);
 const mkvOnly = s => !!s && vrMode(s.cfg) !== 'off' && mkvShops(s.shop).some(x => mkvList(x.id, s).length);
 function mkvAll(s) {
   const m = vrMode(s.cfg);

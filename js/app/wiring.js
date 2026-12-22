@@ -176,6 +176,16 @@ $('#mopb').onclick = () => {
   prefSync();
   if (mode === 'mkt' && !inProg) start();
 };
+// Market: shelf order and which items (moved here from the start screen, 22 Dec 2026)
+for (const [id, k] of [
+  ['msob', 'mso'],
+  ['mpkb', 'mpk']
+])
+  $('#' + id).onclick = () => {
+    S[k] = !S[k];
+    save();
+    prefSync();
+  };
 $('#mhdb').onclick = () => {
   S.mhard = !S.mhard;
   save();

@@ -52,8 +52,7 @@ function altRows() {
   el.innerHTML =
     `<div class="xrow"><span class="xlab" id="altl">Design buttons<small>The round 1 2 3 on screens with more than one design. What you picked stays when they are hidden.</small></span><button type="button" class="xsw" id="altb" role="switch" aria-checked="${!altS.off}" aria-labelledby="altl"><i></i></button></div>` +
     (S.petTest
-      ? `<div class="xrow"><span class="xlab" id="madl">Adaptive Market<small>The mix of customers in the goods shops follows how you do (games/market-adapt.js). The Chatty and Decoy switches are not used while it’s on.</small></span><button type="button" class="xsw" id="madb" role="switch" aria-checked="${!!S.mad}" aria-labelledby="madl"><i></i></button></div>` +
-        row('Welcome screen', 'As on a first visit.', btn('altwel', 'Show')) +
+      ? row('Welcome screen', 'As on a first visit.', btn('altwel', 'Show')) +
         (frHas()
           ? row(
               'Play the first round again',
@@ -74,11 +73,6 @@ function altRows() {
     if (stageEl.querySelector('.aft')) afterDraw();
   };
   if (!S.petTest) return;
-  $('#madb').onclick = () => {
-    S.mad = S.mad ? 0 : 1;
-    save();
-    altRows();
-  };
   // not over a running round: that one is left first
   const go = (id, f) => {
     const b = $('#' + id);
