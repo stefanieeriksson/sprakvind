@@ -169,9 +169,9 @@
         "wieder",
         "genau"
       ],
-      "why": "half of four given away, back to four: 2",
-      "t": "Ich hatte {x:4}, aber die Hälfte habe ich einem Kapitän geschenkt. Jetzt brauche ich wieder genau vier, sofort!",
-      "en": "I had {x:4}, but I gave half to a captain. Now I need exactly four again, right away!",
+      "why": "two of four given away, back to four: 2",
+      "t": "Ich hatte {x:4}, aber zwei habe ich einem Kapitän geschenkt. Jetzt brauche ich wieder genau vier, sofort!",
+      "en": "I had {x:4}, but I gave two to a captain. Now I need exactly four again, right away!",
       "ask": {
         "x": 2
       },
@@ -194,13 +194,14 @@
     {
       "v": "literal@4",
       "dna": [
-        "beide"
+        "beide",
+        "nichts"
       ],
-      "why": "two daughters with two each, the son one: 5",
-      "t": "Meine beiden Töchter bekommen je {x:2}. Mein Sohn bekommt {x:1}, denn er ist erst ein Jahr alt.",
-      "en": "My two daughters get {x:2} each. My son gets {x:1}, because he's only one year old.",
+      "why": "two daughters with two each, nothing for the son: 4",
+      "t": "Meine beiden Töchter bekommen je {x:2}. Mein Sohn bekommt noch nichts, denn er ist erst ein Jahr alt.",
+      "en": "My two daughters get {x:2} each. My son doesn't get anything yet, because he's only one year old.",
       "ask": {
-        "x": 5
+        "x": 4
       },
       "id": "dna-14"
     },
@@ -698,11 +699,11 @@
         "heute",
         "noch"
       ],
-      "why": "a third of six: 2",
-      "t": "Morgen bin ich berühmt und kaufe {x:6}. Heute bin ich noch bescheiden und nehme ein Drittel davon.",
-      "en": "Tomorrow I'll be famous and buy {x:6}. Today I'm still modest and I'll take a third of that.",
+      "why": "half of six: 3",
+      "t": "Morgen bin ich berühmt und kaufe {x:6}. Heute bin ich noch bescheiden und nehme die Hälfte davon.",
+      "en": "Tomorrow I'll be famous and buy {x:6}. Today I'm still modest and I'll take half of that.",
       "ask": {
-        "x": 2
+        "x": 3
       },
       "id": "dna-50"
     },
@@ -837,14 +838,13 @@
     {
       "v": "deadpan@3",
       "dna": [
-        "nichts",
-        "genau"
+        "wie"
       ],
-      "why": "the middle of two and nothing: 1",
-      "t": "Meine Oma hat {x:2}, meine Tante hat nichts. Ich will genau die Mitte. Nur nicht auffallen.",
-      "en": "My grandma has {x:2}, my aunt has nothing. I want exactly the middle. Just don't stand out.",
+      "why": "the same as Grandma, not the aunt: 2",
+      "t": "Meine Oma hat {x:2}, meine Tante hat nichts. Ich mache es lieber wie Oma. Nur nicht auffallen.",
+      "en": "My grandma has {x:2}, my aunt has nothing. I'd rather do it like Grandma. Just don't stand out.",
       "ask": {
-        "x": 1
+        "x": 2
       },
       "id": "dna-60"
     },
@@ -864,14 +864,14 @@
     {
       "v": "literal@4",
       "dna": [
-        "andere",
+        "und",
         "nichts"
       ],
-      "why": "seven days, nothing at the weekend, one on the others: 5",
-      "t": "Eine Woche hat sieben Tage. Am Wochenende brauche ich nichts, an jedem anderen Tag {x:1}.",
-      "en": "A week has seven days. At the weekend I need nothing, on every other day {x:1}.",
+      "why": "one today, one tomorrow, then nothing: 2",
+      "t": "Heute und morgen brauche ich je {x:1}. Übermorgen brauche ich nichts. Danach sehen wir weiter.",
+      "en": "Today and tomorrow I need {x:1} each day. The day after tomorrow I need nothing. After that we'll see.",
       "ask": {
-        "x": 5
+        "x": 2
       },
       "id": "dna-62"
     },
@@ -1279,11 +1279,11 @@
       "dna": [
         "jeder"
       ],
-      "why": "four explorers, three with one, one with two: 5",
-      "t": "In der Höhle warten vier Forscher. Jeder von ihnen will {x:1}, nur der Kleinste will {x:2}.",
-      "en": "Four explorers are waiting in the cave. Each of them wants {x:1}, only the smallest wants {x:2}.",
+      "why": "four explorers, one each, the smallest too: 4",
+      "t": "In der Höhle warten vier Forscher. Jeder von ihnen will {x:1}, sogar der Kleinste, und der schläft.",
+      "en": "Four explorers are waiting in the cave. Each of them wants {x:1}, even the smallest, and he's asleep.",
       "ask": {
-        "x": 5
+        "x": 4
       },
       "id": "dna-92"
     },
@@ -1307,9 +1307,9 @@
         "so",
         "wie viele"
       ],
-      "why": "a square has four corners: 4",
-      "t": "Sie fragen, wie viele {x:pl} ich brauche. So viele, wie ein Quadrat Ecken hat.",
-      "en": "You're asking how many {x:pl} I need. As many as a square has corners.",
+      "why": "as many as the neighbour, who has four: 4",
+      "t": "Sie fragen, wie viele {x:pl} ich brauche. So viele wie mein Nachbar, und der hat vier.",
+      "en": "You're asking how many {x:pl} I need. As many as my neighbour, and he has four.",
       "ask": {
         "x": 4
       },
