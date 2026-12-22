@@ -889,8 +889,12 @@ right thing, the order is not hard: rewrite it.
 - Vary where it comes: about a third each early, in the middle and late.
 - Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
   more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
-- **Hard chatty:** the talk around the order can't be mistaken for an order: no other item of the shop, and no other
-  number that could be served. It is hard because the order is hidden in the talk.
+- **Hard chatty:** the order is hidden in the talk, *and* a small word or a bit of logic decides how many or what:
+  "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs a pancake except the
+  pilot" → 3; "Une madeleine pèse vingt-cinq grammes… exactement cent grammes" → 4. Add `why` and `"keep": 1`, and
+  `dna` when a small word decides.
+- Hard chatty: no other food, drink or thing in the talk, from the shop or not, and no other number that could be
+  served; that is what decoys are for.
 - **Hard decoy:** something in the talk could be served by mistake. It doesn't have to be a refusal. Ways to do it (not a
   full list; new ways are welcome):
   - for later or somewhere else: "…och sedan tårta hemma"
@@ -949,7 +953,7 @@ right thing, the order is not hard: rewrite it.
 "the order stands on its own" for a new order. Then three separate passes:
 1. Language: natural, correct, how someone would really say it.
 2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.
-3. Shortcuts (hard chatty and hard decoy): could someone who knows only the shop's words, and none of the rest, still
+3. Shortcuts (hard decoy only): could someone who knows only the shop's words, and none of the rest, still
    serve it? Only the shop's word in the sentence, or the only item word with an article: rewrite it.
 
 **PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
@@ -959,9 +963,10 @@ used, and what in this recipe was unclear or hard to follow (that is what the pi
 
 **Why:** the hard chatty and hard decoy orders from 21 Dec 2026 (Café; sv, es, de, en, fr) were written before the recipe
 was fixed: most hard chatty orders were too easy, and many hard decoys could be solved by finding the one item with an
-article.
+article. The decoys came out well in the first rework; the chatty ones leaned on food the shop doesn't sell, so the hard
+chatty rule was changed again (22 Dec 2026) and they get a second pass with `Only: chatty`.
 
-**Inputs:** a language and a shop.
+**Inputs:** a language, a shop, and optionally `Only: chatty` (or `Only: decoy`): then check and refit only that kind.
 
 **Read first:** "New orders (hard and DNA)" above, and what it tells you to read.
 
