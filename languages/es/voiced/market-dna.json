@@ -439,11 +439,12 @@
     {
       "v": "fussy@4",
       "dna": [
-        "suficiente"
+        "suficiente",
+        "más"
       ],
-      "why": "four isn't enough, six is too many: 5",
-      "t": "Con {x:4} no hay suficiente, y con {x:6} me agobio. ¿De verdad tengo que decir el número?",
-      "en": "With {x:4} there isn't enough, and with {x:6} I get overwhelmed. Do I really have to say the number?",
+      "why": "four isn't enough, one more: 5",
+      "t": "Iba a pedir {x:4}, pero no es suficiente. Quiero {x:1} más. ¿De verdad tengo que decir el número?",
+      "en": "I was going to ask for {x:4}, but that isn't enough. I want {x:1} more. Do I really have to say the number?",
       "ask": {
         "x": 5
       },
@@ -588,12 +589,11 @@
     {
       "v": "literal@4",
       "dna": [
-        "más",
         "menos"
       ],
-      "why": "two plus two minus one: 3",
-      "t": "Quiero {x:2} más {x:2} menos {x:1}. Las matemáticas son la forma más educada de pedir.",
-      "en": "I want {x:2} plus {x:2} minus {x:1}. Maths is the most polite way to order.",
+      "why": "four minus one: 3",
+      "t": "Quiero {x:4} menos {x:1}. Las matemáticas son la forma más educada de pedir.",
+      "en": "I want {x:4} minus {x:1}. Maths is the most polite way to order.",
       "ask": {
         "x": 3
       },
@@ -871,12 +871,12 @@
     {
       "v": "literal@4",
       "dna": [
-        "entre",
-        "ni … ni"
+        "ni … ni",
+        "sino"
       ],
-      "why": "between four and six, neither of them: 5",
-      "t": "Quiero {x:pl}. La cantidad está entre cuatro y seis, y no es ni cuatro ni seis.",
-      "en": "I want {x:pl}. The number is between four and six, and it's neither four nor six.",
+      "why": "neither four nor six, but five: 5",
+      "t": "Quiero {x:pl}. La cantidad no es ni cuatro ni seis, sino cinco.",
+      "en": "I want {x:pl}. The number is neither four nor six, but five.",
       "ask": {
         "x": 5
       },
@@ -1392,9 +1392,9 @@
       "dna": [
         "siempre"
       ],
-      "why": "one, then two, always one added: 3",
-      "t": "En mi primera despedida pedí {x:1}. En la segunda, {x:2}. Siempre añado {x:1}. Hoy es la tercera.",
-      "en": "At my first farewell I ordered {x:1}. At the second, {x:2}. I always add {x:1}. Today is the third.",
+      "why": "always three, and today is another farewell: 3",
+      "t": "En mis despedidas siempre pido {x:3}. Hoy me despido otra vez, y esta es la definitiva, como todas.",
+      "en": "At my farewells I always ask for {x:3}. Today I'm saying farewell again, and this is the final one, like all of them.",
       "ask": {
         "x": 3
       },
