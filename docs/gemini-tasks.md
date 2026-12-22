@@ -1007,6 +1007,10 @@ recipe says otherwise), and the language's four DNA packs.
 - No word that points back to the thing ("soppan", "den", "it", "la", "ihn"): its form changes with the thing. Say it
   again with a gap, or build the sentence so it isn't needed.
 - The same small word in at most 20% of the batch; no two orders with the same build.
+- Something decides in every order: misread one small word or one bit of logic, and the answer comes out wrong.
+- Nothing that belongs to another shop or service (a gate that was fixed, a table booked) and nothing unkind to an animal
+  or a person: the thing may be a puppy.
+- People are clear: "han", "hon", "honom" (he, she, him…) point to one person only.
 
 **File:** `languages/<code>/voiced/market-dna.json`, after what is there. Change and remove nothing.
 
@@ -1020,7 +1024,7 @@ recipe says otherwise), and the language's four DNA packs.
 }
 ```
 
-**Check before the PR:** fill each order with three very different things from different shops, and read it: natural,
+**Check before the PR:** fill each order with three things: an animal, a piece of furniture and a food, and read it: natural,
 correct, and the same answer each time. Then the answers pass: read only `t`, work out `ask`, compare.
 
 **PR:** branch `lang/<code>-generic-dna`. In the description: how many, the DNA words used, and what was unclear.
