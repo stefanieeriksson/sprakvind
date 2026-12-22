@@ -51,7 +51,7 @@ voiced PR runs it; a merge can too. It doesn't judge the language: that stays a 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
 (es, fr…), use it, the same in every sentence of that voice.
 
-Weight 3 = written about three times as often as weight 1 (total 20). The description is exactly what goes into a
+Weight 3 = written about three times as often as weight 1 (total 18). The description is exactly what goes into a
 prompt. "From" is the number in ideas-personalities.md; "Test code" is its code in Tests 3 and 4.
 
 ### deadpan (v3, weight 3, she)
@@ -122,7 +122,10 @@ Changelog:
 - v2 (14 Dec): attention on himself.
 - v3 (Test 4): no catchphrase.
 
-### star (v3, weight 2, she)
+### star (v3, weight 0, she)
+
+**Not used for new writing** (her call, 22 Dec 2026): every line turned to fame and the limelight, so she doesn't
+work as a voice. Her existing sentences and orders stay; she is out of the slot lists.
 
 From 24; test code X8.
 
@@ -144,16 +147,17 @@ Changelog:
 - v2 (14 Dec): props out.
 - v3 (Test 3): kindness through actions is his core ("Fed your cat.").
 
-### polite (v3, weight 1, he)
+### polite (v4, weight 1, he)
 
 From 17; test code X6.
 
-Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
+Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Shows his politeness in what he does and how he puts things, not in set phrases: thank you, sorry, excuse me or "if that's all right" in at most one sentence in four, and never the same one twice in a row. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
 
 Changelog:
 - v1: spreadsheets, schedules.
 - v2 (14 Dec): order, helping.
 - v3 (Test 3): the strange past only now and then (it was in every line).
+- v4 (22 Dec): politeness in deeds, not stock phrases (of 94 Swedish orders, 68 said "tack", 25 "förlåt").
 
 ### bigtalk (v3, weight 1, he)
 
@@ -192,5 +196,6 @@ Changelog:
 
 ## Dropped
 
+- 24 (star): out of the slot lists on 22 Dec 2026 (see above); kept as a heading so her old lines still check.
 - 2 (Leslie), 8 (Phoebe), 19 (CJ), 26 (Ted): after Tests 1–2.
 - 10 (Homer): after Test 4; the model brings his food back even when the description has none.

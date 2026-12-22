@@ -596,11 +596,13 @@ languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat acr
 languages may run side by side.
 
 **Which voices, how many:** Per word sentences for every word (default 3; the pilot packs had 3 and 4 in turn). Take
-the voices from this list of 20 slots, in order, carrying on from word to word and starting again at the top when it
+the voices from this list of 18 slots, in order, carrying on from word to word and starting again at the top when it
 runs out:
 
-deadpan, wit, literal, cynic, undecided, joker, star, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
-literal, cynic, undecided, deadpan, joker, star
+deadpan, wit, literal, cynic, undecided, joker, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
+literal, cynic, undecided, deadpan, joker
+
+(`star` is no longer used, her call, 22 Dec 2026; `polite` uses stock phrases in at most one line in four, docs/voices.md.)
 
 A word never gets the same voice twice: if the next slot's voice is already on that word, swap it with the slot after.
 
@@ -609,7 +611,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - At most 12 words (Japanese: about as short), and it has a verb.
 - In the language itself, written fresh in that language: don't translate another language's voiced file.
 - Where words change with the speaker's gender (es, fr…), use the voice's gender from docs/voices.md, always.
-- Easy (A1–A2). `star` may use one harder word per sentence. Use the tense that sounds natural; mostly present.
+- Easy (A1–A2). Use the tense that sounds natural; mostly present.
 - Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show.
 - Shows the voice through how the person talks and reacts. No favourite object made up for them.
 - A voice's main trait shows in about half of its sentences; the others are ordinary sentences with a small touch.
@@ -620,8 +622,8 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - Skip the over-used jokes: goats, soup, borrowed coats, a curtain rising, a key in the fridge or freezer, the circus,
   Monday being asked to leave, "the world will learn my name", forgotten shoes, towels, "my face always looks like
   this", standing up to show excitement, Paris.
-- No formula within a voice: for example `literal` putting a word in quotes and correcting it, or `star` turning every
-  line to her fame. At most two sentences in ten of the same shape.
+- No formula within a voice: for example `literal` putting a word in quotes and correcting it, or `polite` saying thank you
+  every time. At most two sentences in ten of the same shape.
 - Also skip sentences marked `"drop"` in earlier files, and their jokes.
 - Not every sentence a joke: a small surprise or a real reaction is enough. Don't reuse a joke across voices.
 - With its translation into the course's base language (the same as the pack's `x`: for `en` that is Swedish, for the
@@ -711,7 +713,7 @@ they exist; never change or renumber what's there):
   translation and why in the course's base language (English; Swedish for `en`), natural.
 - **Built around the pack's words**: use as many different words as you can; no word gets a third question before
   every word has one.
-- **In the voices**, by weight: the 20-slot rotation in docs/voices.md, in order, carrying on through both types.
+- **In the voices**, by weight: the 18-slot rotation in docs/voices.md, in order, carrying on through both types.
   Two questions in a row never have the same voice.
 - **Subtext:** Fixed share fixed (meant-not-said lines whose point needs that exact word), the rest dynamic (choice
   questions: what's wanted, what's refused, with plugs, the answers built from the same plugs). **Every dynamic
@@ -774,7 +776,7 @@ the word's `s`; add the word's entry, `i` and `w`, if it has none yet; make the 
 there is none). Never change or remove the sentences already there.
 
 **Which words, which voices:** Count lines across the pack, at most 2 per word; pick the words that make natural short
-lines, and spread them over the pack. Voices: the 20-slot list of "Voiced sentences", in order, carrying on from the
+lines, and spread them over the pack. Voices: the 18-slot list of "Voiced sentences", in order, carrying on from the
 last voice used in the file (or from the top), and a line's voice not already on that word where possible (else take the slot after).
 
 **Each line:** every rule of "Voiced sentences" holds, except the length:
@@ -816,7 +818,7 @@ never name where a voice came from), the "Market orders" recipe above and `docs/
 rule there about items, numbers, colours, levels and checkable orders holds here too. Also read the shop's existing
 orders and every file already in `languages/<code>/voiced/`: don't repeat their jokes.
 
-**Voices:** the same 20-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
+**Voices:** the same 18-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
 down the list.
 
 **Each order:**
@@ -944,8 +946,6 @@ each on time" is three. If you have to work it out on paper, rewrite it.
 - Only one answer. "A couple of", "some" or "a few" without a number is not checkable.
 - `"keep": 1` always: the game changes numbers in other orders, and here that would break the sum.
 - 6 to 20 words. Short is good.
-- The voice suits the word: undecided for either / both, literal for sums, cynic for without and none, polite for others' orders,
-  fewwords for same. Still by the slot list; swap places in it to get there.
 
 **Fresh ideas:** don’t translate another language’s orders, and keep most ideas new, also when another language’s file for the
 same shop is there to see. A shared idea now and then is fine.
@@ -956,7 +956,7 @@ matches one there with only the names, the things or the numbers swapped is a re
 Karin." → "Tove behöver en anteckningsbok. Samma till Ali."; "the note says X, he means Y"; "they called me [thing] at
 school"; "last time I asked for X and got Y"). A player meets every shop in one language, so they would see it again.
 
-**Voices:** the 20-slot list of "Voiced sentences", in order, the three kinds mixed.
+**Voices:** the 18-slot list of "Voiced sentences", in order, the three kinds mixed.
 
 **File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing.
 
