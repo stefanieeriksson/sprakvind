@@ -6,7 +6,8 @@
 // Errors (the exit code is 1): bad JSON or format, a sentence's word not at its place in the pack, an unknown voice or
 // a version newer than docs/voices.md, a missing or repeated id (run tools/voiced-ids.js), a sentence or translation
 // missing, an order's item the shop doesn't sell, a number outside 1–6, a level that isn't chatty / decoy / dna, a DNA order
-// without "keep", "why" or a word from the DNA packs.
+// without "keep", "why" or a word from the DNA packs; in a generic DNA file (sprakvind-voiced-dna/1) a gap that doesn't
+// match "ask", or "ask" outside 0–6.
 // Warnings (worth a look, not wrong by themselves): a word without 1–4 sentences, a sentence over 12 words or an order
 // over 25, a semicolon, more than one "!" in three per voice, and a Chatty order that names another item of the shop
 // (that is a decoy), and a hard or DNA order that stands in a short sentence of its own. It checks the files, not the language: a language pass stays a separate job.
@@ -196,7 +197,63 @@ for (const file of files) {
         if (o.t.includes('!')) bang[v][1]++;
       }
     }
-  } else E.push(`format "${d.format}" isn't sprakvind-voiced/1 or sprakvind-voiced-orders/1`);
+  } else if (d.format === 'sprakvind-voiced-dna/1') {
+    // generic DNA orders (games/market-dna.js; docs/gemini-tasks.md, "Generic DNA orders"): gaps {x:1} {x:pl} {x:2}…{x:6}
+    const GAP = /\{([xy]):(1|pl|[2-6])\}/g,
+      known = dnaWords(code),
+      use = {},
+      all = d.orders || [];
+    for (const o of all) {
+      const at = `order ${o.id || '?'}`;
+      idOk(o.id, at);
+      const ve = voiceErr(o.v);
+      if (ve) E.push(`${at}: ${ve}`);
+      if (!o.t || !o.en) E.push(`${at}: text or translation missing`);
+      if (!o.why) E.push(`${at}: no "why"`);
+      if (!Array.isArray(o.dna) || !o.dna.length) E.push(`${at}: no "dna" words`);
+      for (const w of o.dna || []) {
+        if (!known.has(w)) E.push(`${at}: "${w}" isn't in the DNA packs`);
+        use[w] = (use[w] || 0) + 1;
+      }
+      const ask = o.ask && typeof o.ask === 'object' ? o.ask : null;
+      if (!ask) E.push(`${at}: no "ask"`);
+      else {
+        if (!Object.values(ask).some(n => +n > 0)) E.push(`${at}: "ask" wants nothing`);
+        for (const [k, n] of Object.entries(ask)) {
+          if (k !== 'x' && k !== 'y') E.push(`${at}: "ask" has "${k}" (only x and y)`);
+          if (!(Number.isInteger(+n) && +n >= 0 && +n <= 6)) E.push(`${at}: number ${n} for ${k} (0–6)`);
+        }
+      }
+      const gaps = t => [...String(t || '').matchAll(GAP)].map(m => m[1]),
+        gt = new Set(gaps(o.t)),
+        ge = new Set(gaps(o.en));
+      if (
+        String(o.t || '')
+          .replace(GAP, '')
+          .includes('{')
+      )
+        E.push(`${at}: a gap that isn't {x:1}, {x:pl} or {x:2}…{x:6}`);
+      for (const k of Object.keys(ask || {})) {
+        if (!gt.has(k)) E.push(`${at}: ${k} is in "ask" but has no gap in the text`);
+        if (!ge.has(k)) E.push(`${at}: ${k} is in "ask" but has no gap in the translation`);
+      }
+      for (const k of gt) if (!ask || !(k in ask)) E.push(`${at}: gap ${k} isn't in "ask"`);
+      if (o.t) {
+        if (code !== 'ja' && words(o.t) > 30) W.push(`${at}: ${words(o.t)} words`);
+        if (o.t.includes(';')) W.push(`${at}: semicolon`);
+        const v = String(o.v).split('@')[0];
+        bang[v] = bang[v] || [0, 0];
+        bang[v][0]++;
+        if (o.t.includes('!')) bang[v][1]++;
+      }
+    }
+    for (const [w, n] of Object.entries(use))
+      if (all.length >= 10 && n > all.length * 0.2)
+        W.push(`"${w}" decides in ${n} of ${all.length} (over 20%)`);
+  } else
+    E.push(
+      `format "${d.format}" isn't sprakvind-voiced/1, sprakvind-voiced-orders/1 or sprakvind-voiced-dna/1`
+    );
   for (const [v, [n, b]] of Object.entries(bang))
     if (b > Math.ceil(n / 3)) W.push(`${v}: "!" in ${b} of ${n}`);
   if (E.length) bad++;

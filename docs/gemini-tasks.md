@@ -1024,7 +1024,8 @@ recipe says otherwise), and the language's four DNA packs.
 }
 ```
 
-**Check before the PR:** fill each order with three things: an animal, a piece of furniture and a food, and read it: natural,
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors. Then fill
+each order with three things: an animal, a piece of furniture and a food, and read it: natural,
 correct, and the same answer each time. Then the answers pass: read only `t`, work out `ask`, compare.
 
 **PR:** branch `lang/<code>-generic-dna`. In the description: how many, the DNA words used, and what was unclear.
