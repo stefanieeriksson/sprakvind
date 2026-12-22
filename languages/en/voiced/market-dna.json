@@ -33,11 +33,11 @@
       "v": "literal@4",
       "dna": [
         "every",
-        "between"
+        "next to"
       ],
-      "why": "fem träd i rad har fyra mellanrum: 4",
-      "t": "I have five trees in a row. I need {x:1} in every gap between two trees.",
-      "en": "Jag har fem träd på rad. Jag behöver {x:1} i varje mellanrum mellan två träd.",
+      "why": "fyra träd, en bredvid varje: 4",
+      "t": "I have four trees in my garden. I need {x:1} next to every tree.",
+      "en": "Jag har fyra träd i trädgården. Jag behöver {x:1} bredvid varje träd.",
       "ask": {
         "x": 4
       },
@@ -309,12 +309,11 @@
     {
       "v": "literal@4",
       "dna": [
-        "every",
-        "above"
+        "every"
       ],
-      "why": "tio, elva och tolv är över nio: 3",
-      "t": "My clock has twelve numbers. I need {x:1} for every number above nine.",
-      "en": "Min klocka har tolv siffror. Jag behöver {x:1} för varje siffra över nio.",
+      "why": "klockan slog tre gånger, en för varje: 3",
+      "t": "I buy {x:1} every time my clock strikes. It has just struck three times.",
+      "en": "Jag köper {x:1} varje gång min klocka slår. Den slog precis tre gånger.",
       "ask": {
         "x": 3
       },
@@ -437,11 +436,11 @@
       "v": "fussy@4",
       "dna": [
         "exactly",
-        "not"
+        "yesterday"
       ],
-      "why": "fem fingrar utan tummen: 4",
-      "t": "I need {x:pl}. Exactly as many as one hand has fingers. The thumb is not a finger, please.",
-      "en": "Jag behöver {x:pl}. Precis så många som en hand har fingrar. Tummen är inget finger, snälla ni.",
+      "why": "lika många som i går, alltså fyra: 4",
+      "t": "I need {x:pl}. Exactly as many as yesterday, and yesterday it was four. Not roughly four, please.",
+      "en": "Jag behöver {x:pl}. Precis så många som i går, och i går var det fyra. Inte ungefär fyra, snälla ni.",
       "ask": {
         "x": 4
       },
@@ -481,11 +480,11 @@
         "every",
         "for"
       ],
-      "why": "var tredje månad i ett år: 4",
-      "t": "A year has twelve months. I need {x:1} every third month, for exactly one year.",
-      "en": "Ett år har tolv månader. Jag behöver {x:1} var tredje månad, i exakt ett år.",
+      "why": "en varje dag i två dagar: 2",
+      "t": "I need {x:1} every day. Today I'm shopping for two days, not for a year.",
+      "en": "Jag behöver {x:1} varje dag. I dag handlar jag för två dagar, inte för ett år.",
       "ask": {
-        "x": 4
+        "x": 2
       },
       "id": "dna-34"
     },
@@ -547,14 +546,14 @@
     {
       "v": "star@3",
       "dna": [
-        "mine",
+        "the same",
         "hers"
       ],
-      "why": "hennes två plus två är fyra, hon har redan en: 3",
-      "t": "Her dressing room has {x:2}. Mine has {x:1}. I'm not leaving until mine has two more than hers.",
-      "en": "I hennes loge finns {x:2}. I min finns {x:1}. Jag går inte förrän det finns två fler i min än i hennes.",
+      "why": "lika många som i hennes loge: 2",
+      "t": "Her dressing room has {x:2}. Mine has nothing. I'm not leaving until mine has the same as hers.",
+      "en": "I hennes loge finns {x:2}. I min finns ingenting. Jag går inte förrän det finns lika många i min som i hennes.",
       "ask": {
-        "x": 3
+        "x": 2
       },
       "id": "dna-39"
     },
@@ -591,13 +590,13 @@
       "v": "literal@4",
       "dna": [
         "every",
-        "on"
+        "except"
       ],
-      "why": "steg ett, tre och fem: 3",
-      "t": "My stairs have five steps. I need {x:1} on every second step, starting with the first.",
-      "en": "Min trappa har fem trappsteg. Jag behöver {x:1} på vartannat trappsteg, med början på det första.",
+      "why": "tre trappsteg, alla utom det första: 2",
+      "t": "My stairs have three steps. I need {x:1} on every step except the first.",
+      "en": "Min trappa har tre trappsteg. Jag behöver {x:1} på varje trappsteg utom det första.",
       "ask": {
-        "x": 3
+        "x": 2
       },
       "id": "dna-42"
     },
@@ -758,13 +757,14 @@
     {
       "v": "literal@4",
       "dna": [
-        "how many"
+        "for",
+        "and"
       ],
-      "why": "två personer har fyra ben: 4",
-      "t": "How many legs do two people have? That is how many {x:pl} I need. I've checked twice.",
-      "en": "Hur många ben har två personer? Så många {x:pl} behöver jag. Jag har kontrollerat två gånger.",
+      "why": "en till honom, två till frun: 3",
+      "t": "How many {x:pl} do I need? One for me and two for my wife. I've checked twice.",
+      "en": "Hur många {x:pl} behöver jag? En till mig och två till min fru. Jag har kontrollerat två gånger.",
       "ask": {
-        "x": 4
+        "x": 3
       },
       "id": "dna-54"
     },
@@ -868,11 +868,11 @@
       "v": "literal@4",
       "dna": [
         "yes",
-        "many"
+        "no"
       ],
-      "why": "ordet yes har tre bokstäver: 3",
-      "t": "Count the letters in the word yes. That is how many {x:pl} I need. Yes, really.",
-      "en": "Räkna bokstäverna i ordet yes. Så många {x:pl} behöver jag. Ja, faktiskt.",
+      "why": "ja till tre, nej till fyra: 3",
+      "t": "Did my wife say yes to {x:3}? Yes. Did she say yes to {x:4}? No. She was very clear.",
+      "en": "Sa min fru ja till {x:3}? Ja. Sa hon ja till {x:4}? Nej. Hon var mycket tydlig.",
       "ask": {
         "x": 3
       },
@@ -1312,13 +1312,13 @@
     {
       "v": "literal@4",
       "dna": [
-        "until"
+        "both … and"
       ],
-      "why": "onsdag, torsdag och fredag: 3",
-      "t": "I need {x:1} a day until Friday. Today is Wednesday. Both today and Friday are included.",
-      "en": "Jag behöver {x:1} om dagen till och med fredag. I dag är det onsdag. Både i dag och fredag räknas.",
+      "why": "en till i dag och en till fredag: 2",
+      "t": "I need {x:1} for today and {x:1} for Friday. Both today and Friday are included. The weekend is not.",
+      "en": "Jag behöver {x:1} till i dag och {x:1} till fredag. Både i dag och fredag räknas. Helgen räknas inte.",
       "ask": {
-        "x": 3
+        "x": 2
       },
       "id": "dna-94"
     },
@@ -1385,11 +1385,11 @@
       "dna": [
         "only"
       ],
-      "why": "en för första och två för andra extranumret: 3",
-      "t": "The first encore takes {x:1}, the second {x:2}, the third {x:3}. Sadly, they only clapped twice.",
-      "en": "Första extranumret kräver {x:1}, det andra {x:2}, det tredje {x:3}. Sorgligt nog applåderade de bara två gånger.",
+      "why": "bara ett extranummer, alltså en: 1",
+      "t": "For the first encore I need {x:1}, for the second {x:2}. Sadly, they only clapped once.",
+      "en": "Till det första extranumret behöver jag {x:1}, till det andra {x:2}. Sorgligt nog applåderade de bara en gång.",
       "ask": {
-        "x": 3
+        "x": 1
       },
       "id": "dna-99"
     }
