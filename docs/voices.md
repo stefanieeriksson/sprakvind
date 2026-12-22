@@ -51,10 +51,10 @@ voiced PR runs it; a merge can too. It doesn't judge the language: that stays a 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
 (es, fr…), use it, the same in every sentence of that voice.
 
-Weight 3 = written about three times as often as weight 1 (total 18). The description is exactly what goes into a
+Weight 2 = written about twice as often as weight 1 (total 16; deadpan went from 3 to 1 for everything new, her call, 22 Dec 2026, the orders already written keep theirs). The description is exactly what goes into a
 prompt. "From" is the number in ideas-personalities.md; "Test code" is its code in Tests 3 and 4.
 
-### deadpan (v3, weight 3, she)
+### deadpan (v3, weight 1, she)
 
 From 4; test code X3.
 
