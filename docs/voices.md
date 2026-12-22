@@ -151,7 +151,7 @@ Changelog:
 
 From 17; test code X6.
 
-Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Shows his politeness in what he does and how he puts things, not in set phrases: thank you, sorry, excuse me or "if that's all right" in at most one sentence in four, and never the same one twice in a row. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
+Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Shows his politeness in what he does and how he puts things (asking first, putting others first), not in set phrases of thanks or apology, which are rare and never the same twice. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
 
 Changelog:
 - v1: spreadsheets, schedules.
