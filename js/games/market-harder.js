@@ -182,22 +182,9 @@ function lvExtra(lv, lines, shelf) {
   const [t, en] = pick(HARD_TALK[L]);
   return { t, en, after: Math.random() < 0.5 };
 }
-// ---------- Test mode: one kind of customer only (her design, 21 Dec 2026; setup cfg.kd) ----------
-// To try out each kind of order: Single, Multi (basic orders, hand-written, voiced or generated), Chatty / Decoy easy
-// (hand-written and voiced orders of that level without "hard"), Chatty / Decoy hard ("hard": 1), DNA ("lv": "dna").
-// Any = the switches below, as without it. Goods shops and the mixed market. A kind the shop has no orders of is greyed
-// out; one with fewer orders than the shift has customers is marked (they come again). Such a shift keeps a fixed shelf
-// (kdShelf) and doesn't count toward promotion.
-const MK_KINDS = [
-  ['single', 'Single'],
-  ['multi', 'Multi'],
-  ['ce', 'Chatty easy'],
-  ['de', 'Decoy easy'],
-  ['ch', 'Chatty hard'],
-  ['dh', 'Decoy hard'],
-  ['dna', 'DNA'],
-  ['any', 'Any']
-];
+// ---------- the kinds of order, for the Order type (games/market-adapt.js) ----------
+// Single, Multi (basic orders, hand-written, voiced or generated), Chatty / Decoy easy (orders of that level without
+// "hard"), Chatty / Decoy hard ("hard": 1), DNA ("lv": "dna"). Goods shops and the mixed market.
 const ordKind = o => {
   const lv = ordLv(o);
   if (lv === 'dna') return 'dna';
@@ -217,52 +204,32 @@ function kdCounts(sh, cfg) {
   if (typeOf(sh).generated && genLang()) n.single = n.multi = Infinity;
   return n;
 }
-// Customers band: the fixed shelf stays (her rule, 22 Dec 2026). For a written kind (chatty, decoy, DNA) the shelf is set
-// up once around as many of its orders as fit in 12, topped up from the shop's own pick and sorted as usual; each
-// customer then gets one of the orders that fit it. Single and Multi keep the shop's own shelf.
-function kdShelf(s) {
-  if (!s.shelf || s.kd === 'any' || s.kd === 'single' || s.kd === 'multi') return;
-  const need = new Set(),
-    used = new Set();
-  for (let k = 0; k < s.n * 3 && need.size < 12; k++) {
-    const od = mkOrder(s.shop, k, false, used, null, null, 'kind:' + s.kd);
-    if (!od) break;
-    const cs = od.lines.map(l => l.c);
-    if (new Set([...need, ...cs]).size <= 12) cs.forEach(c => need.add(c));
-  }
-  if (!need.size) return;
-  const shelf = [...need];
-  for (const c of s.shelf) if (shelf.length < 12 && !need.has(c)) shelf.push(c);
-  s.shelf = shelfSort(s.shop, shelf);
-}
-// the kind a shift plays: Any outside Test mode, outside the goods shops, or for a kind the shop has none of
-const mkKind = (cfg, sh) =>
-  S.petTest && cfg && cfg.kd && cfg.kd !== 'any' && kdShop(sh) && kdCounts(sh, cfg)[cfg.kd] ? cfg.kd : 'any';
-const kdCtl = cfg =>
-  S.petTest
-    ? `<span class="hl" id="h-mkt-kd">Customers</span><span class="hseg kdseg" role="group" aria-labelledby="h-mkt-kd" data-k="kd">${MK_KINDS.map(
-        ([v, t]) =>
-          `<button type="button" data-v="${v}" aria-pressed="${(cfg.kd || 'any') === v}">${t}</button>`
-      ).join(
-        ''
-      )}</span><p class="hh">Test mode: only this kind of customer. Any: the switches below. Dotted: fewer orders than customers, so some come again. A shift like this doesn’t count toward promotion.</p>`
-    : '';
-// greys out the kinds the shop has none of, marks the ones with too few (start screen, games/market.js upd)
-function kdSync(sh, cfg) {
+// the Order type bar (her design, 22 Dec 2026): Adaptive, or Single / Combos / Chatty / Complex picked together
+const otCtl = cfg =>
+  `<div class="otctl"><span class="hl" id="h-mkt-ot">Order type</span><span class="hseg otseg" role="group" aria-labelledby="h-mkt-ot">${[
+    ['adaptive', 'Adaptive']
+  ]
+    .concat(OT.map(o => [o[0], o[1]]))
+    .map(([v, t]) => `<button type="button" data-ot="${v}" aria-pressed="false">${t}</button>`)
+    .join('')}</span><p class="hh otnote"></p></div>`;
+// the bar's state: what is picked, what the shop has none of (greyed out) or too few of (dotted); clicks change cfg.ot
+function otSync(sh, cfg) {
   const mv = $('#stage .madvw');
-  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg) : ''; // Adaptive Market's test view (games/market-adapt.js)
-  const g = $('#stage .kdseg');
-  if (!g) return;
-  const on = kdShop(sh);
-  g.hidden = !on;
-  const lab = $('#h-mkt-kd');
-  if (lab) lab.hidden = !on;
-  if (!on) return;
+  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg) : ''; // the test view (Test mode, games/market-adapt.js)
+  const box = $('#stage .otctl'),
+    tk = $('#stage .lvtk');
+  if (tk) tk.hidden = kdShop(sh); // the ticket office keeps its Chatty / Decoy switches
+  if (!box) return;
+  box.hidden = !kdShop(sh);
+  if (box.hidden) return;
   const c = kdCounts(sh, cfg),
-    need = cfg.n || 12;
-  g.querySelectorAll('button[data-v]').forEach(b => {
-    const v = b.dataset.v,
-      k = v === 'any' ? Infinity : c[v] || 0;
+    need = cfg.n || 12,
+    ts = otList(cfg);
+  box.querySelectorAll('[data-ot]').forEach(b => {
+    const v = b.dataset.ot,
+      t = OT.find(o => o[0] === v),
+      k = t ? t[2].reduce((a, x) => a + (c[x] || 0), 0) : Infinity;
+    b.setAttribute('aria-pressed', String(v === 'adaptive' ? !ts.length : ts.includes(v)));
     b.disabled = !k;
     b.classList.toggle('few', k > 0 && k < need);
     b.title = !k
@@ -271,9 +238,24 @@ function kdSync(sh, cfg) {
         ? tr(`Only ${k} here, so some come again.`)
         : '';
   });
-  if (mkvNeed(sh.id)) mkvLoad(sh.id).then(() => mode === 'mkt' && !inProg && kdSync(sh, cfg)); // voiced orders count too
+  box.querySelector('.otnote').textContent = tr(
+    ts.length
+      ? 'The customers are split about equally between the types you pick.'
+      : 'The orders adjust to how you play.'
+  );
+  box.querySelector('.otseg').onclick = e => {
+    const b = e.target.closest('[data-ot]');
+    if (!b || b.disabled) return;
+    const v = b.dataset.ot;
+    let nx = v === 'adaptive' ? [] : ts.includes(v) ? ts.filter(x => x !== v) : ts.concat(v);
+    nx = OT.map(o => o[0]).filter(id => nx.includes(id));
+    cfg.ot = nx.length ? nx.join('+') : 'adaptive';
+    otSync(sh, cfg);
+  };
+  if (mkvNeed(sh.id)) mkvLoad(sh.id).then(() => mode === 'mkt' && !inProg && otSync(sh, cfg)); // voiced orders count too
 }
-// the switches on the start screen (goods shops, the mixed market, the ticket office); Basic always comes
+// the customer settings on the start screen: the Order type (goods shops, the mixed market) and, for the ticket office
+// only, its Chatty / Decoy switches for the hard tickets
 function lvCtl(cfg) {
   const seg = (k, lab) =>
     `<span class="hl" id="h-mkt-${k}">${lab}</span><span class="hseg" role="group" aria-labelledby="h-mkt-${k}" data-k="${k}">${[
@@ -285,8 +267,7 @@ function lvCtl(cfg) {
           `<button type="button" data-v="${v}" aria-pressed="${(cfg[k] === 'on' ? 'on' : 'off') === v}">${t}</button>`
       )
       .join('')}</span>`;
-  const vo = vrSeg(cfg); // Test mode: Voiced only (core/voiced.js)
-  return `<div class="hctl lvctl" hidden>${kdCtl(cfg)}<div class="madvw"></div>${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
+  return `<div class="hctl lvctl" hidden>${otCtl(cfg)}<div class="madvw"></div><div class="lvtk">${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div></div>`;
 }
 // the ticket office: is there hard content of this level in the language?
 const tkLvHas = (sh, lv) =>

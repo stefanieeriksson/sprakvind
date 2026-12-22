@@ -4,7 +4,8 @@
 // tools/voiced-ids.js). On each one she can Approve, or Drop with a reason, and Undo. The marks are kept in their own
 // browser key (VR_KEY), not in the saved game, so they never sync. Export all (approved and dropped) or Export drops,
 // as sprakvind-voiced-review/1; Claude then writes "ok": 1 / "drop": "<why>" into the files. An item with "ok" or "drop"
-// in its file counts as marked already. Both games have Voiced only: Off / On / All / Unapproved (vrSeg; setup cfg.vo):
+// in its file counts as marked already. Trains has Voiced only: Off / On / All / Unapproved (vrSeg; setup cfg.vo); the
+// Market has Order review instead (games/order-review.js, 22 Dec 2026):
 // On = voiced items only, as many as the size picked; All = one round with every one; Unapproved = one round with every
 // one not marked yet (here or in the file).
 const VR_KEY = 'sprakvind-voiced-review',

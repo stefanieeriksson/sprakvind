@@ -249,8 +249,8 @@ window.SV_STRINGS = {
   Common: 'Vanligt',
   'Very common': 'Mycket vanligt',
   Essential: 'Viktigt',
-  'Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.':
-    'Auto: etiketterna syns tills du kan ett ord bra. Bara lyssna: beställningen läses upp när kunden kommer och visas när du har serverat.',
+  'Auto: for beginners, labels show until you know a word well; otherwise they are off. After a shift the game may suggest switching them on or off. Listen only: the order is read aloud when the customer arrives and shows after you serve.':
+    'Auto: för nybörjare syns etiketterna tills du kan ett ord bra, annars är de av. Efter ett pass kan spelet föreslå att slå på eller av dem. Bara lyssna: beställningen läses upp när kunden kommer och visas när du har serverat.',
   Auto: 'Auto',
   On: 'På',
   Off: 'Av',
@@ -1367,9 +1367,6 @@ window.SV_STRINGS = {
   'new flower this week': 'ny blomma den här veckan',
   'Next week you can compare with this one.': 'Nästa vecka kan du jämföra med den här.',
   // the Market's one kind of customer (Test mode, games/market-harder.js)
-  'Adaptive Market': 'Anpassad marknad',
-  'The mix of customers in the goods shops follows how you do (games/market-adapt.js). The Chatty and Decoy switches are not used while it’s on.':
-    'Blandningen av kunder i butikerna följer hur det går för dig (games/market-adapt.js). Reglagen Pratig och Lockbete används inte medan den är på.',
   Adaptive: 'Anpassad',
   'step # of #': 'steg # av #',
   'Just played': 'Nyss spelat',
@@ -1381,18 +1378,35 @@ window.SV_STRINGS = {
   'C/D hard': 'P/L svår',
   Customers: 'Kunder',
   Single: 'En sak',
-  Multi: 'Flera saker',
-  'Chatty easy': 'Pratig lätt',
-  'Decoy easy': 'Lockbete lätt',
-  'Chatty hard': 'Pratig svår',
-  'Decoy hard': 'Lockbete svår',
-  Any: 'Alla',
-  'Test mode: only this kind of customer. Any: the switches below. Dotted: fewer orders than customers, so some come again. A shift like this doesn’t count toward promotion.':
-    'Testläge: bara den här sortens kunder. Alla: reglagen nedanför. Prickad: färre beställningar än kunder, så några kommer igen. Ett sådant pass räknas inte för befordran.',
+  Combos: 'Kombinationer',
+  Complex: 'Kluriga',
+  'Order type': 'Beställningar',
+  'The orders adjust to how you play.': 'Beställningarna anpassas efter hur du spelar.',
+  'The customers are split about equally between the types you pick.':
+    'Kunderna delas ungefär lika mellan sorterna du väljer.',
+  'Order types': 'Beställningar',
+  'picked by hand': 'valda själv',
+  ' (not in use: order types picked by hand)': ' (används inte: sorterna är valda själv)',
+  'You’re doing well. *?': 'Det går bra för dig. *?',
+  'Want it a bit easier? *?': 'Vill du ha det lite lättare? *?',
+  'Add * customers': 'Lägga till kunder av sorten *',
+  'More * customers': 'Fler kunder av sorten *',
+  'Fewer * customers': 'Färre kunder av sorten *',
+  'Leave out * customers': 'Ta bort kunder av sorten *',
+  '* customers instead': 'Kunder av sorten * i stället',
+  'Done. It’s set for your next shift.': 'Klart. Det gäller från nästa pass.',
+  'OK, we won’t ask again today.': 'Okej, vi frågar inte igen i dag.',
+  'You know these words well. Hide the labels under the pictures?':
+    'Du kan de här orden bra. Ska etiketterna under bilderna döljas?',
+  'New words here? Show labels under the pictures?': 'Nya ord här? Ska etiketterna under bilderna visas?',
+  'Shelf in rows': 'Hyllan i rader',
+  'The sorted things fill the shelf left to right. Off: top to bottom, one column at a time.':
+    'De sorterade sakerna fyller hyllan från vänster till höger. Av: uppifrån och ned, en kolumn i taget.',
+  'Things you need to practise': 'Saker du behöver öva på',
+  'The shop puts out the 12 things you need most practice with. Off: 12 at random. Either way they stay in the same places for the whole shift.':
+    'Butiken ställer fram de 12 saker du behöver öva mest på. Av: 12 slumpvis. De står kvar på samma platser hela passet.',
   'No orders of this kind here in * yet.': 'Inga beställningar av den här sorten här på * än.',
   'Only # here, so some come again.': 'Bara # här, så några kommer igen.',
-  'One kind of customer only, so this shift didn’t count toward promotion.':
-    'Bara en sorts kunder, så det här passet räknades inte för befordran.',
   'Show the sentence without answering (Test mode)': 'Visa meningen utan att svara (testläge)',
   Skipped: 'Överhoppad',
   Approve: 'Godkänn',

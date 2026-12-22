@@ -1,33 +1,99 @@
-// games/market-adapt.js: Adaptive Market (Test mode, Settings → Testing; her design, 22 Dec 2026): the mix of customers follows how you do.
-// Five kinds: Single, Multi, Chatty/Decoy easy, Chatty/Decoy hard, DNA (as in the Customers band, games/market-harder.js).
-// A ladder of mixes, written for 7 customers and scaled to the shift's size; the first is the start and the easiest it ever gets.
-// After a shift: up one step with at least 6 of 7 right (a shift of 4: all 4) and every customer of the hardest kind in
-// that shift right; down one step with 4 of 7 or fewer right. Running out of patience doesn't count either way.
-// Per language (S.mk.ad); goods shops and the mixed market; a kind the shop has no orders of goes to the next easier
-// one. Promotions count as without it. A kind picked in the Customers band wins over it.
+// games/market-adapt.js: The Market's Order type (her design, 22 Dec 2026): Adaptive (the default) or order types picked by hand.
+// Goods shops and the mixed market; the ticket office keeps its own Chatty / Decoy switches (games/market-harder.js).
+//
+// Five kinds of customer: Single, Multi, C/D easy (chatty and decoy orders), C/D hard (hard chatty and decoy), DNA.
+// Adaptive: a ladder of 9 steps, written out for 4, 7, 12 and 20 customers (her numbers for DNA: from step 6 in every size;
+// at step 5 one in 12 and two in 20; in 20 one more each step; four at step 9 in 12). Other sizes ("?") use the nearest
+// of 7, 12 and 20, scaled. After a shift: up a step with at least 6 of 7 right (a shift of 4: all 4) and every customer
+// of the hardest kind right; down a step with 4 of 7 or fewer. Running out of patience counts neither way. The first
+// round sets the start: Starting Out 1, Fishing 2, Following 5, Wizard 7.
+// By hand: Single, Combos, Chatty (C/D easy) and Complex (C/D hard and DNA), picked together; the customers are split
+// about equally between them (a weight per type, 1 at first). After 2 shifts in a row that point the same way the shift
+// report proposes harder (first the next order type, then more of the hardest one) or easier (the other way round); a
+// "no" stops the asking for that day.
+// Labels under the pictures: Auto = per word for Starting Out (as before), off for everyone else; the report proposes
+// turning them off after 2 good shifts with them on, and on after a weak shift without them (also in Adaptive).
+// A kind the shop has no orders of becomes the next easier one that it has. The fixed shelf stays: the written orders
+// are picked at the start and the shelf is set up around them. Every shift counts toward promotion.
+// Per language: the step, the proposals' counts and "no" days in S.mk.ad; the types picked in the setup (cfg.ot, cfg.ow).
 const MAD_KINDS = ['single', 'multi', 'cde', 'cdh', 'dna'];
-const MAD_LADDER = [
-  [5, 1, 1, 0, 0],
-  [4, 1, 2, 0, 0],
-  [3, 1, 3, 0, 0],
-  [3, 1, 2, 1, 0],
-  [3, 0, 2, 2, 0],
-  [2, 0, 2, 3, 0],
-  [1, 0, 2, 3, 1],
-  [1, 0, 1, 4, 1],
-  [1, 0, 0, 4, 2]
+const MAD_STEPS = 9;
+const MAD_TABLE = {
+  4: [
+    [3, 0, 1, 0, 0],
+    [2, 1, 1, 0, 0],
+    [2, 0, 2, 0, 0],
+    [2, 0, 1, 1, 0],
+    [1, 0, 2, 1, 0],
+    [1, 0, 1, 1, 1],
+    [1, 0, 0, 2, 1],
+    [1, 0, 0, 1, 2],
+    [0, 0, 0, 2, 2]
+  ],
+  7: [
+    [5, 1, 1, 0, 0],
+    [4, 1, 2, 0, 0],
+    [3, 1, 3, 0, 0],
+    [3, 1, 2, 1, 0],
+    [3, 0, 2, 2, 0],
+    [2, 0, 2, 2, 1],
+    [1, 0, 2, 2, 2],
+    [1, 0, 1, 3, 2],
+    [1, 0, 0, 3, 3]
+  ],
+  12: [
+    [8, 2, 2, 0, 0],
+    [7, 2, 3, 0, 0],
+    [5, 2, 5, 0, 0],
+    [5, 2, 3, 2, 0],
+    [4, 1, 3, 3, 1],
+    [3, 1, 3, 3, 2],
+    [2, 0, 3, 4, 3],
+    [2, 0, 2, 5, 3],
+    [2, 0, 1, 5, 4]
+  ],
+  20: [
+    [14, 3, 3, 0, 0],
+    [11, 3, 6, 0, 0],
+    [9, 3, 8, 0, 0],
+    [8, 3, 6, 3, 0],
+    [7, 2, 5, 4, 2],
+    [5, 1, 5, 6, 3],
+    [3, 0, 5, 8, 4],
+    [3, 0, 4, 8, 5],
+    [3, 0, 2, 9, 6]
+  ]
+};
+const MAD_FROM_FR = { noob: 0, fishing: 1, following: 4, home: 6 }; // the first round's level → the start step
+// the order types picked by hand: [id, name, the kinds of customer they stand for]
+const OT = [
+  ['single', 'Single', ['single']],
+  ['combo', 'Combos', ['multi']],
+  ['chatty', 'Chatty', ['ce', 'de']],
+  ['complex', 'Complex', ['ch', 'dh', 'dna']]
 ];
-const madOn = () => !!(S.petTest && S.mad);
+const otOf = cfg => (cfg && cfg.ot && cfg.ot !== 'adaptive' ? cfg.ot : 'adaptive');
+const otList = cfg =>
+  otOf(cfg) === 'adaptive' ? [] : OT.map(o => o[0]).filter(id => otOf(cfg).split('+').includes(id));
+const otW = (cfg, id) => Math.max(1, Math.min(4, ((cfg && cfg.ow) || {})[id] | 0 || 1));
 const madSt = () => {
   const m = S.mk || (S.mk = {});
   if (!m.ad || typeof m.ad !== 'object') m.ad = { lv: 0 };
-  m.ad.lv = Math.max(0, Math.min(MAD_LADDER.length - 1, m.ad.lv | 0));
+  m.ad.lv = Math.max(0, Math.min(MAD_STEPS - 1, m.ad.lv | 0));
   return m.ad;
 };
-// a step of the ladder for n customers: its share of 7, rounded by the largest remainders
+// the first round sets where Adaptive starts (games/first-round.js)
+function madFromFirst(c) {
+  if (!(c in MAD_FROM_FR)) return;
+  const st = madSt();
+  st.lv = MAD_FROM_FR[c];
+  delete st.last;
+}
+// a step for n customers: its own row for 4, 7, 12 and 20; otherwise the nearest of 7, 12, 20 scaled (largest remainders)
 function madCounts(lv, n) {
-  const row = MAD_LADDER[lv],
-    raw = row.map(x => (x * n) / 7),
+  if (MAD_TABLE[n]) return MAD_TABLE[n][lv].slice();
+  const base = n <= 9 ? 7 : n <= 16 ? 12 : 20,
+    raw = MAD_TABLE[base][lv].map(x => (x * n) / base),
     out = raw.map(Math.floor);
   let left = n - out.reduce((a, b) => a + b, 0);
   raw
@@ -41,43 +107,68 @@ function madCounts(lv, n) {
     });
   return out;
 }
-// which of the band's kinds a mix kind can be, among those the shop has
-const madSubs = (k, c) =>
-  (k === 'cde' ? ['ce', 'de'] : k === 'cdh' ? ['ch', 'dh'] : [k]).filter(x => (c[x] || 0) > 0);
-// the shift's customers, in a random order: [{k: mix kind, sub: band kind}]
+// the kinds of customer in the order the fallback walks down: a missing kind becomes the next easier one the shop has
+const MAD_SUBS = [['single'], ['multi'], ['ce', 'de'], ['ch', 'dh'], ['dna']];
+const madKindOf = sub => (sub === 'ce' || sub === 'de' ? 'cde' : sub === 'ch' || sub === 'dh' ? 'cdh' : sub);
+function madSub(c, j) {
+  for (; j >= 0; j--) {
+    const subs = MAD_SUBS[j].filter(x => (c[x] || 0) > 0);
+    if (subs.length) return subs[Math.floor(Math.random() * subs.length)];
+  }
+  return 'single';
+}
+const madShuffle = a => {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+// Adaptive: the step's mix
 function madPlan(sh, cfg, n) {
   const c = kdCounts(sh, cfg),
     plan = [];
   madCounts(madSt().lv, n).forEach((m, i) => {
-    let j = i;
-    while (j > 0 && !madSubs(MAD_KINDS[j], c).length) j--;
-    const subs = madSubs(MAD_KINDS[j], c);
-    for (let q = 0; q < m; q++)
-      plan.push({ k: MAD_KINDS[j], sub: subs[Math.floor(Math.random() * subs.length)] || 'single' });
+    for (let q = 0; q < m; q++) {
+      const sub = madSub(c, i);
+      plan.push({ k: madKindOf(sub), sub });
+    }
   });
-  // a real shuffle (mix() barely moves short lists, so the easy customers kept coming first)
-  for (let i = plan.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [plan[i], plan[j]] = [plan[j], plan[i]];
-  }
-  return plan;
+  return madShuffle(plan);
 }
-// at the start of a shift (mktGo)
+// by hand: the types picked, about equally (by weight); each customer one of the type's kinds the shop has
+function otPlan(sh, cfg, n) {
+  const c = kdCounts(sh, cfg),
+    ts = otList(cfg),
+    bag = madShuffle(ts.flatMap(id => Array(otW(cfg, id)).fill(id))),
+    plan = [];
+  for (let i = 0; i < n; i++) {
+    const t = OT.find(o => o[0] === bag[i % bag.length]),
+      own = t[2].filter(x => (c[x] || 0) > 0),
+      sub = own.length
+        ? own[Math.floor(Math.random() * own.length)]
+        : madSub(c, MAD_SUBS.findIndex(g => g.includes(t[2][0])) - 1);
+    plan.push({ k: madKindOf(sub), sub });
+  }
+  return madShuffle(plan);
+}
+// at the start of a shift (mktGo): the plan, and the fixed shelf set up around the written orders
 function madStart(s, sh, cfg) {
   s.plan = s.mres = null;
-  if (!madOn() || s.kd !== 'any' || !kdShop(sh)) return;
-  s.plan = madPlan(sh, cfg, s.n);
+  if (!kdShop(sh)) return;
+  s.ad = otOf(cfg) === 'adaptive';
+  s.plan = s.ad ? madPlan(sh, cfg, s.n) : otPlan(sh, cfg, s.n);
   s.mres = [];
   if (!s.shelf) return; // a shop without a fixed shelf: each customer's shelf holds their order
-  // The fixed shelf stays (her rule: every item keeps its place for the whole shift). The written kinds (chatty, decoy,
-  // DNA) are picked now and the shelf is set up once around their items, topped up from the shop's own pick and sorted
-  // as usual; Single and Multi are then made from that shelf. An order that wouldn't fit in 12 becomes a Single.
+  // the written kinds (chatty, decoy, DNA) are picked now, the shelf is set up around them, topped up from the shop's
+  // own pick and sorted as usual; an order that wouldn't fit in 12 becomes a Single
   const need = new Set();
   s.plan.forEach((p, i) => {
     if (p.sub === 'single' || p.sub === 'multi') return;
     const od = mkOrder(s.shop, i, false, s.used, null, null, 'kind:' + p.sub),
       cs = od ? od.lines.map(l => l.c) : [];
-    if (!od || new Set([...need, ...cs]).size > 12) return void (p.sub = 'single');
+    if (!od || new Set([...need, ...cs]).size > 12)
+      return void Object.assign(p, { k: 'single', sub: 'single' });
     cs.forEach(c => need.add(c));
     p.od = od;
   });
@@ -91,7 +182,13 @@ function madServed(s, ok, timeout) {
   if (s.plan && s.plan[s.i]) s.mres.push({ k: s.plan[s.i].k, ok: !!ok, to: !!timeout });
 }
 const madNum = (a, f) => MAD_KINDS.map(k => a.filter(x => x.k === k && f(x)).length);
-// at the end of a shift (mktEnd): one step up or down, and what the test view shows
+// labels under the pictures: what Auto means now (games/market.js shelfLab)
+const madNoob = () => !S.fr || !S.fr.c || S.fr.c === 'noob';
+const madLabels = () => {
+  const v = hideOf('mkt', 'labels');
+  return v === 'on' ? 'on' : v === 'off' ? 'off' : madNoob() ? 'word' : 'off';
+};
+// at the end of a shift (mktEnd): Adaptive's step, the proposals, and what the report shows
 function madAfter(s) {
   if (!s || !s.plan || !s.mres) return;
   const st = madSt(),
@@ -100,42 +197,152 @@ function madAfter(s) {
     right = an.filter(x => x.ok).length,
     p = an.length ? right / an.length : 0,
     top = an.length ? Math.max(...an.map(x => MAD_KINDS.indexOf(x.k))) : -1,
-    topOk = top >= 0 && an.filter(x => MAD_KINDS.indexOf(x.k) === top).every(x => x.ok);
-  if (an.length && p >= 6 / 7 - 1e-9 && topOk) st.lv = Math.min(MAD_LADDER.length - 1, st.lv + 1);
-  else if (an.length && p <= 4 / 7 + 1e-9) st.lv = Math.max(0, st.lv - 1);
+    good =
+      an.length > 0 &&
+      p >= 6 / 7 - 1e-9 &&
+      top >= 0 &&
+      an.filter(x => MAD_KINDS.indexOf(x.k) === top).every(x => x.ok),
+    weak = an.length > 0 && p <= 4 / 7 + 1e-9,
+    day = today();
+  if (s.ad) {
+    if (good) st.lv = Math.min(MAD_STEPS - 1, st.lv + 1);
+    else if (weak) st.lv = Math.max(0, st.lv - 1);
+  }
+  s.offers = [];
+  // by hand: 2 shifts in a row the same way → propose harder / easier (not again that day after a "no")
+  if (!s.ad) {
+    st.up = good ? (st.up | 0) + 1 : 0;
+    st.dn = weak ? (st.dn | 0) + 1 : 0;
+    if (st.no !== day) {
+      const h = otHarder(s.cfg),
+        e = otEasier(s.cfg);
+      if (st.up >= 2 && h) s.offers.push({ q: `You’re doing well. ${h.say}?`, ok: h.ok });
+      else if (st.dn >= 2 && e) s.offers.push({ q: `Want it a bit easier? ${e.say}?`, ok: e.ok });
+      if (s.offers.length) st.up = st.dn = 0;
+    }
+  }
+  // labels: off after 2 good shifts with them on; on after a weak shift without them (in Adaptive too)
+  const lab = madLabels();
+  st.lup = good && lab !== 'off' ? (st.lup | 0) + 1 : 0;
+  if (st.lno !== day) {
+    if (st.lup >= 2) {
+      s.offers.push({ q: 'You know these words well. Hide the labels under the pictures?', lab: 'off' });
+      st.lup = 0;
+    } else if (weak && lab === 'off')
+      s.offers.push({ q: 'New words here? Show labels under the pictures?', lab: 'on' });
+  }
   st.last = {
     n: madNum(s.mres, () => true),
     ok: madNum(s.mres, x => x.ok),
     to: madNum(s.mres, x => x.to),
     from,
-    lv: st.lv
+    lv: st.lv,
+    ad: !!s.ad
   };
   save();
 }
+// by hand: one step harder: first the next order type after the hardest picked, then more of the hardest one
+function otHarder(cfg) {
+  const ts = otList(cfg),
+    ids = OT.map(o => o[0]),
+    hi = Math.max(...ts.map(t => ids.indexOf(t))),
+    nx = ids[hi + 1];
+  if (nx) return { say: `Add ${OT[hi + 1][1]} customers`, ok: () => otSet(ts.concat(nx), cfg.ow || {}) };
+  const w = otW(cfg, ids[hi]);
+  if (w >= 4) return null;
+  return {
+    say: `More ${OT[hi][1]} customers`,
+    ok: () => otSet(ts, Object.assign({}, cfg.ow, { [ids[hi]]: w + 1 }))
+  };
+}
+// one step easier: first fewer of the hardest one, then drop it (one type always stays), then the type below it
+function otEasier(cfg) {
+  const ts = otList(cfg),
+    ids = OT.map(o => o[0]),
+    hi = Math.max(...ts.map(t => ids.indexOf(t))),
+    w = otW(cfg, ids[hi]);
+  if (w > 1)
+    return {
+      say: `Fewer ${OT[hi][1]} customers`,
+      ok: () => otSet(ts, Object.assign({}, cfg.ow, { [ids[hi]]: w - 1 }))
+    };
+  if (ts.length > 1)
+    return {
+      say: `Leave out ${OT[hi][1]} customers`,
+      ok: () =>
+        otSet(
+          ts.filter(t => t !== ids[hi]),
+          cfg.ow || {}
+        )
+    };
+  if (hi > 0) return { say: `${OT[hi - 1][1]} customers instead`, ok: () => otSet([ids[hi - 1]], {}) };
+  return null;
+}
+function otSet(ts, ow) {
+  const su = S.setup.mkt || (S.setup.mkt = {});
+  su.ot = ts.length ? ts.join('+') : 'adaptive';
+  su.ow = ow;
+  save();
+}
+// the proposals on the shift report: Yes does it, No stops this kind of question for today
+function madOffers(s) {
+  if (!s || !s.offers || !s.offers.length) return '';
+  return s.offers
+    .map(
+      (o, i) =>
+        `<div class="mkoffer" data-of="${i}"><p>${esc(o.q)}</p><span><button type="button" class="pri" data-ofy>Yes</button><button type="button" class="sec" data-ofn>No</button></span></div>`
+    )
+    .join('');
+}
+function madOffersBind(el, s) {
+  if (!el || !s || !s.offers) return;
+  el.querySelectorAll('.mkoffer').forEach(d => {
+    const o = s.offers[+d.dataset.of],
+      st = madSt();
+    d.onclick = e => {
+      const y = e.target.closest('[data-ofy]'),
+        n = e.target.closest('[data-ofn]');
+      if (!y && !n) return;
+      if (y) {
+        if (o.ok) o.ok();
+        if (o.lab) {
+          const h = S.hide || (S.hide = {});
+          h.mkt = Object.assign({}, h.mkt, { labels: o.lab === 'off' ? 'off' : madNoob() ? 'auto' : 'on' });
+          save();
+        }
+        d.innerHTML = '<p>Done. It’s set for your next shift.</p>';
+      } else {
+        if (o.lab) st.lno = today();
+        else st.no = today();
+        save();
+        d.innerHTML = '<p>OK, we won’t ask again today.</p>';
+      }
+    };
+  });
+}
+// the test view (Test mode): the Market's start screen and the shift report
 const madTable = rows =>
   `<table><thead><tr><td></td><th>Single</th><th>Multi</th><th>C/D easy</th><th>C/D hard</th><th>DNA</th></tr></thead><tbody>${rows
     .map(([lab, a]) => `<tr><th scope="row">${lab}</th>${a.map(x => `<td>${x}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>`;
-// on the shift report: what this shift had, what was right, and the next shift's mix (same size)
 function madEnd(s) {
-  const l = s && s.plan && madSt().last;
+  const l = S.petTest && s && s.plan && madSt().last;
   if (!l) return '';
   const st = madSt(),
     mv = l.lv > l.from ? 'up a step' : l.lv < l.from ? 'down a step' : 'same step';
-  return `<div class="madv mkmadv"><b>Adaptive</b> <span class="hh">step ${l.from + 1} → ${l.lv + 1} of ${MAD_LADDER.length} (${mv})</span>${madTable(
+  return `<div class="madv mkmadv"><b>${l.ad ? 'Adaptive' : 'Order types'}</b> <span class="hh">${l.ad ? `step ${l.from + 1} → ${l.lv + 1} of ${MAD_STEPS} (${mv})` : 'picked by hand'}</span>${madTable(
     [
       ['This shift', l.n],
-      ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))],
-      ['Next', madCounts(st.lv, s.sn ? 7 : s.n)]
-    ]
+      ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
+    ].concat(l.ad ? [['Next', madCounts(st.lv, s.sn ? 7 : s.n)]] : [])
   )}</div>`;
 }
-// the test view on the Market's start screen: next / just played / right, by kind
 function madView(cfg) {
-  if (!madOn()) return '';
+  if (!S.petTest) return '';
   const st = madSt(),
-    l = st.last;
-  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${st.lv + 1} of ${MAD_LADDER.length}</span>${madTable(
+    l = st.last,
+    ad = otOf(cfg) === 'adaptive';
+  return `<div class="madv"><b>Adaptive</b> <span class="hh">step ${st.lv + 1} of ${MAD_STEPS}${ad ? '' : ' (not in use: order types picked by hand)'}</span>${madTable(
     [['Next', madCounts(st.lv, cfg.n || 7)]].concat(
       l
         ? [

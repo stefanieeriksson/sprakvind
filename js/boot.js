@@ -77,6 +77,7 @@ addEventListener('error', e => {
     'games/delivery-bus.js',
     'games/delivery-amb.js',
     'games/preview.js',
+    'games/order-review.js',
     'games/coverage.js',
     'ui/art.js',
     'ui/plants.js',
