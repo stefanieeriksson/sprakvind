@@ -602,7 +602,7 @@ runs out:
 deadpan, wit, literal, cynic, undecided, joker, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
 literal, cynic, undecided, deadpan, joker
 
-(`star` is no longer used, her call, 22 Dec 2026; `polite` shows politeness in what he does, not in set phrases, docs/voices.md.)
+(`star` is no longer used, her call, 22 Dec 2026; `polite` shows politeness in what he does and never leans on the same hedging phrase, docs/voices.md.)
 
 A word never gets the same voice twice: if the next slot's voice is already on that word, swap it with the slot after.
 
