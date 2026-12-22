@@ -1,10 +1,14 @@
-// games/order-review.js: Order review (Test mode, Admin; her design, 22 Dec 2026): every voiced order of the language being played, as a table to filter and mark.
+// games/order-review.js: Order review (Test mode, Admin; her design, 22 Dec 2026): every Market order of the language being played, as a table to filter and mark.
+// All of them (her call, 22 Dec 2026): the shops' voiced orders, the generic DNA orders (voiced/market-dna.json), the
+// hand-written orders in the language file (goods shops, pharmacy, bookings, tickets, fix-it jobs; keyed by shop and
+// text, as they have no ids) and the frames the generator fills (games/market-orders.js; the restaurant's openings).
 // One row per order: shop, kind, voice, the order and its translation, what it asks for, the DNA words, its batch, the
 // mark and her comment. Filters on all of them (and word count, number of things, a number above 1, colour or size, a
 // text search). Keys on the highlighted row: ↑ / ↓ the one before / the next, Enter the next, → Approve, ← Deny, Q hear it.
 // Approved is final (no undo; the recipes leave approved orders alone); a denied one can still be approved. The marks
 // are the shared ones of core/voiced.js (browser key, Export all / Export drops), with her comment in "c"; Claude
-// applies the export: denied orders go to languages/<code>/voiced/bad_examples/ (ids x_<id>_<date>), approved get "ok".
+// applies the export: denied orders go to languages/<code>/voiced/bad_examples/ (ids x_<id>_<date>; a hand-written one
+// to bad_examples/hand-<shop>.json), approved get "ok"; a denied frame is taken out of the code.
 const ORV = {
   i: 0,
   f: { shop: '', kind: '', voice: '', src: '', st: 'new', n: '', q: '', cs: '', wc: '', dna: '', s: '' }
@@ -16,26 +20,84 @@ const ORV_KIND = {
   de: 'Decoy easy',
   ch: 'Chatty hard',
   dh: 'Decoy hard',
-  dna: 'DNA'
+  dna: 'DNA',
+  fix: 'Fix-it job',
+  form: 'Booking or ticket',
+  frame: 'Generator frame'
 };
 const orvShops = () => SHOPS.filter(s => goodsShop(s));
+// a short fixed code from a text (the hand-written orders and the frames have no ids)
+const orvHash = t => {
+  let h = 5381;
+  for (const ch of String(t)) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
+  return h.toString(36);
+};
+const ORV_GAP = /\{[xy]:[^}]+\}|\{[xX]\}/g;
+// the hand-written orders and the frames, made once per language (the same objects each time, for the marks)
+const ORV_X = {};
+function orvExtra() {
+  const code = LANG.code;
+  if (ORV_X[code]) return ORV_X[code];
+  const hand = SHOPS.flatMap(s =>
+      (s.orders || [])
+        .filter(o => o && o.t)
+        .map(o => ({
+          ...o,
+          vs: s.id,
+          vf: 'language.json · ' + s.id,
+          id: 'h-' + s.id + '-' + orvHash(o.t),
+          src: 'hand'
+        }))
+    ),
+    frame = (t, en, vs, f) => ({ t, en, vs, vf: f, id: 'f-' + vs + '-' + orvHash(t), src: 'frame' }),
+    gen = genLang()
+      ? GEN_FRAMES[code].map(([t, en]) =>
+          frame(t.replace(ORV_GAP, '…'), en.replace(ORV_GAP, '…'), 'all', 'market-orders.js')
+        )
+      : [],
+    resto = SHOPS.filter(s => s.resto && s.resto.say && s.resto.say.open).flatMap(s =>
+      s.resto.say.open.map(op =>
+        frame(op[0] + '…' + op[1], op[2] + '…' + op[3], s.id, 'language.json · ' + s.id + ' (resto.say.open)')
+      )
+    );
+  return (ORV_X[code] = hand.concat(gen, resto));
+}
 const orvAll = () =>
-  orvShops().flatMap(s =>
-    (MKV[mkvKey(s.id)] || []).map(o => {
-      // the Market may have loaded a shop first: say which shop and file each order is from
-      if (!o.vs) o.vs = s.id;
-      if (!o.vf) o.vf = 'market-' + s.id;
-      return o;
-    })
-  );
+  orvShops()
+    .flatMap(s =>
+      (MKV[mkvKey(s.id)] || []).map(o => {
+        // the Market may have loaded a shop first: say which shop and file each order is from
+        if (!o.vs) o.vs = s.id;
+        if (!o.vf) o.vf = 'market-' + s.id;
+        return o;
+      })
+    )
+    .concat(
+      (MKD[LANG.code] || []).map(o => {
+        o.vs = 'all';
+        o.src = o.src || 'gdna';
+        return o;
+      }),
+      orvExtra()
+    );
+const orvKind = o =>
+  o.src === 'frame' ? 'frame' : o.room ? 'fix' : o.f && !(o.items || []).length ? 'form' : ordKind(o);
+const orvShopName = v => (v === 'all' ? 'Every goods shop' : (SHOPS.find(x => x.id === v) || {}).es || v);
 const orvVoice = o => String(o.v || '').split('@')[0];
 const orvWords = o =>
   String(o.t || '')
     .split(/\s+/)
     .filter(Boolean).length;
 // the batch an order came in (her call, 22 Dec 2026: numbered, with the date; a new batch becomes 4)
-const ORV_BATCH = { 1: 'Batch 1 · 18 Dec', 2: 'Batch 2 · 21–22 Dec', 3: 'Batch 3 · 22 Dec' };
-const orvBatch = o => (o.src === 'bar1' ? '3' : o.src === 'dec22' ? '2' : '1');
+const ORV_BATCH = {
+  1: 'Batch 1 · 18 Dec',
+  2: 'Batch 2 · 21–22 Dec',
+  3: 'Batch 3 · 22 Dec',
+  dna: 'Generic DNA · 22 Dec',
+  hand: 'Hand-written · before 18 Dec',
+  frame: 'Generator frames'
+};
+const orvBatch = o => ({ bar1: '3', dec22: '2', gdna: 'dna', hand: 'hand', frame: 'frame' })[o.src] || '1';
 const orvSt = o => {
   const m = vrMark(o);
   return !m ? 'new' : m.s === 'ok' ? 'ok' : 'drop';
@@ -49,15 +111,17 @@ function orvOpen() {
 // load every goods shop's file of this language once (MKV, shared with the Market)
 function orvLoad() {
   const need = orvShops().filter(s => !MKV[mkvKey(s.id)]);
-  if (!need.length) return null;
+  if (!need.length && !mkdNeed()) return null;
   return Promise.all(
-    need.map(s =>
-      window.palLoadVoiced(LANG.code, 'market-' + s.id).then(
-        d =>
-          (MKV[mkvKey(s.id)] = ((d && d.orders) || [])
-            .filter(o => o && o.t && !o.drop)
-            .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id, vs: s.id }))),
-        () => (MKV[mkvKey(s.id)] = [])
+    [mkdLoad()].concat(
+      need.map(s =>
+        window.palLoadVoiced(LANG.code, 'market-' + s.id).then(
+          d =>
+            (MKV[mkvKey(s.id)] = ((d && d.orders) || [])
+              .filter(o => o && o.t && !o.drop)
+              .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id, vs: s.id }))),
+          () => (MKV[mkvKey(s.id)] = [])
+        )
       )
     )
   );
@@ -70,8 +134,8 @@ const orvWc = o => {
 };
 const ORV_F = [
   ['st', 'Status', o => orvSt(o), v => ORV_ST[v]],
-  ['shop', 'Shop', o => o.vs, v => (SHOPS.find(x => x.id === v) || {}).es || v],
-  ['kind', 'Kind', o => ordKind(o), v => ORV_KIND[v] || v],
+  ['shop', 'Shop', o => o.vs, orvShopName],
+  ['kind', 'Kind', o => orvKind(o), v => ORV_KIND[v] || v],
   ['voice', 'Voice', o => orvVoice(o), v => v],
   ['batch', 'Batch', o => orvBatch(o), v => ORV_BATCH[v] || 'Batch ' + v],
   ['n', 'Things', o => ((o.items || []).length > 1 ? '2' : '1'), v => (v === '1' ? 'One' : 'Two or more')],
@@ -102,13 +166,29 @@ function orvList(skip) {
     return true;
   });
 }
-const orvAsks = o =>
-  (o.items || [])
+function orvAsks(o) {
+  if (o.src === 'frame') return 'Filled from the shelf';
+  if (o.ask)
+    return Object.entries(o.ask)
+      .map(([k, n]) => (+n ? `${n} × ${k}` : `${k}: mentioned, not wanted`))
+      .join(', ');
+  const items = (o.items || [])
     .map(
       it =>
-        `${+it.q || 1} × ${[it.col, it.size].filter(Boolean).join(' ')}${it.col || it.size ? ' ' : ''}${it.w}`
+        `${+it.q || 1} × ${[it.col, it.size].filter(Boolean).join(' ')}${it.col || it.size ? ' ' : ''}${it.w}${
+          it.alt && it.alt.length ? ' (or ' + it.alt.join(', ') + ')' : ''
+        }`
     )
     .join(', ');
+  if (o.room) return `${o.room} · ${o.thing} → ${items}`;
+  if (o.f && !items)
+    return Object.entries(o.f)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(', ');
+  return items;
+}
+// hear it: a gap is read as a pause
+const orvSay = o => o && say(String(o.t).replace(ORV_GAP, '…'));
 function orvSel([k, label, fn, name]) {
   const n = {};
   for (const o of orvList(k)) for (const v of orvVals(o, fn)) n[v] = (n[v] || 0) + 1;
@@ -139,7 +219,7 @@ function orvDraw() {
   ORV.i = Math.max(0, Math.min(ORV.i, L.length - 1));
   const o = L[ORV.i],
     m = o && vrMark(o);
-  stageEl.innerHTML = `<div class="orv" lang="en"><div class="orvh"><h3>Order review</h3><p class="hh">${esc(LANG.name)} · ${all.length} voiced orders, ${all.filter(vrNew).length} not reviewed · showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.</p></div>
+  stageEl.innerHTML = `<div class="orv" lang="en"><div class="orvh"><h3>Order review</h3><p class="hh">${esc(LANG.name)} · ${all.length} orders, ${all.filter(vrNew).length} not reviewed · showing ${L.length}. Keys: ↑ ↓ move · Enter next · → approve · ← deny · Q hear it.</p></div>
  <div class="orvfs">${ORV_F.map(orvSel).join('')}<label class="orvf orvq"><span>Search</span><input type="search" data-orvs value="${esc(ORV.f.s)}" placeholder="Words in the order or translation"></label></div>
  ${
    o
@@ -154,7 +234,7 @@ function orvDraw() {
  <div class="orvtw"><table class="orvtb"><thead><tr><th>Shop</th><th>Kind</th><th>Voice</th><th>Order</th><th>Asks for</th><th>DNA</th><th>Batch</th><th>Status</th><th>Comment</th></tr></thead><tbody>${L.map(
    (x, i) => {
      const mk = vrMark(x);
-     return `<tr data-orvr="${i}"${i === ORV.i ? ' class="on" aria-selected="true"' : ''}><td lang="${LANG.code}">${esc((SHOPS.find(s => s.id === x.vs) || {}).es || x.vs)}</td><td>${esc(ORV_KIND[ordKind(x)] || '')}</td><td>${esc(orvVoice(x))}</td><td><span lang="${LANG.code}">${esc(x.t)}</span><small>${esc(x.en || '')}</small></td><td lang="${LANG.code}">${esc(orvAsks(x))}</td><td lang="${LANG.code}">${esc((x.dna || []).join(', '))}</td><td>${esc(ORV_BATCH[orvBatch(x)])}</td><td class="orvs-${orvSt(x)}">${orvStTxt(x)}</td><td>${esc((mk && mk.c) || '')}</td></tr>`;
+     return `<tr data-orvr="${i}"${i === ORV.i ? ' class="on" aria-selected="true"' : ''}><td lang="${LANG.code}">${esc(orvShopName(x.vs))}</td><td>${esc(ORV_KIND[orvKind(x)] || '')}</td><td>${esc(orvVoice(x))}</td><td><span lang="${LANG.code}">${esc(x.t)}</span><small>${esc(x.en || '')}</small></td><td lang="${LANG.code}">${esc(orvAsks(x))}</td><td lang="${LANG.code}">${esc((x.dna || []).join(', '))}</td><td>${esc(ORV_BATCH[orvBatch(x)])}</td><td class="orvs-${orvSt(x)}">${orvStTxt(x)}</td><td>${esc((mk && mk.c) || '')}</td></tr>`;
    }
  ).join('')}</tbody></table>${L.length ? '' : '<p class="orvdone">No orders match these filters.</p>'}</div>
  <div class="orvfoot">${vrBar()}</div></div>`;
@@ -191,7 +271,7 @@ function orvDraw() {
     c = $('#orvc');
   if (yes) yes.onclick = () => orvMarkIt('ok');
   if (no) no.onclick = () => orvMarkIt('drop');
-  if (say1) say1.onclick = () => o && say(o.t);
+  if (say1) say1.onclick = () => orvSay(o);
   if (c)
     c.onchange = () => {
       const mk = o && vrMark(o);
@@ -236,7 +316,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'ArrowLeft') return void (e.preventDefault(), orvMarkIt('drop'));
   else if (k === 'q' || k === 'Q') {
     e.preventDefault();
-    if (L[ORV.i]) say(L[ORV.i].t);
+    orvSay(L[ORV.i]);
     return;
   } else done = false;
   if (done) {
@@ -255,7 +335,7 @@ game('orv', {
   // the header tile: a clipboard of orders with a tick and a cross
   art: '<rect width="64" height="64" fill="#2f5d62"/><rect x="15" y="12" width="34" height="42" rx="4" fill="#fff8ea"/><rect x="25" y="8" width="14" height="8" rx="2" fill="#c99a5b"/><path d="M21 26h14M21 35h14M21 44h10" stroke="#c7b8a0" stroke-width="2.4" stroke-linecap="round"/><path d="M38 25l3 3 5-6" stroke="#6f8f3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 33l6 6M45 33l-6 6" stroke="#e0473a" stroke-width="3" stroke-linecap="round"/>',
   icon: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/>',
-  tip: 'Go through the Market’s voiced orders in a table: filter, approve or deny',
+  tip: 'Go through all the Market’s orders in a table: filter, approve or deny',
   look: 'preview',
   open: () => orvOpen(),
   view: 'order_review'
