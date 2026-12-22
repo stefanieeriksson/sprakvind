@@ -1838,8 +1838,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "With the sun out and everyone being cheerful about it, I'm hiding indoors with a soup until six.",
-      "en": "När solen skiner och alla är så glada för det gömmer jag mig inomhus med en soppa till klockan sex.",
+      "t": "While everyone else eats strawberries in the sun and sounds happy about it, I'll be in your darkest corner with a soup.",
+      "en": "Medan alla andra äter jordgubbar i solen och låter glada för det sitter jag i ert mörkaste hörn med en soppa.",
       "items": [
         {
           "w": "a soup",
@@ -1852,8 +1852,8 @@
       "v": "wit@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Biscuits are for people who can stop after one, so pour me a soup and hide the tin.",
-      "en": "Kakor är för folk som kan sluta efter en, så häll upp en soppa åt mig och göm burken.",
+      "t": "A soup might stop me from thinking about a biscuit I've hidden from myself in a tin at home.",
+      "en": "En soppa kanske får mig att sluta tänka på en kaka som jag har gömt för mig själv i en burk hemma.",
       "items": [
         {
           "w": "a soup",
@@ -1884,14 +1884,19 @@
       "v": "cynic@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "A juice is the only thing nobody here can burn, and I'm trusting you with that.",
-      "en": "En juice är det enda som ingen här kan bränna vid, och det litar jag på att ni klarar.",
+      "t": "Nobody can burn a juice, not even here, which is why both my aunt and I want one.",
+      "en": "Ingen kan bränna vid en juice, inte ens här, och därför vill både min moster och jag ha en.",
       "items": [
         {
           "w": "a juice",
-          "q": 1
+          "q": 2
         }
       ],
+      "dna": [
+        "both"
+      ],
+      "keep": 1,
+      "why": "både mostern och han själv: 2",
       "id": "cafe-136"
     },
     {
@@ -1920,8 +1925,8 @@
       "v": "joker@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "A tea is safer for me than a coffee, because after coffee I tell strangers about my school photos.",
-      "en": "Ett te är säkrare för mig än en kaffe, för efter kaffe berättar jag om mina skolfoton för främlingar.",
+      "t": "A tea would be safer for everyone today, after last week, when a coffee made me show a stranger my school photos.",
+      "en": "Ett te vore säkrare för alla i dag, efter förra veckan, när en kaffe fick mig att visa mina skolfoton för en främling.",
       "items": [
         {
           "w": "a tea",
@@ -1934,26 +1939,32 @@
       "v": "star@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "When I walked in, the whole room went quiet, so bring a croissant and a coffee before they start clapping.",
-      "en": "När jag kom in blev det alldeles tyst i rummet, så kom med en croissant och en kaffe innan de börjar applådera.",
+      "t": "The room has gone quiet. Before the clapping starts, my pianist and I both need a croissant, and only he needs a coffee.",
+      "en": "Det har blivit tyst i rummet. Innan applåderna börjar behöver både min pianist och jag en croissant, och bara han behöver en kaffe.",
       "items": [
         {
           "w": "a croissant",
-          "q": 1
+          "q": 2
         },
         {
           "w": "a coffee",
           "q": 1
         }
       ],
+      "dna": [
+        "both",
+        "only"
+      ],
+      "keep": 1,
+      "why": "båda vill ha croissant: 2, bara pianisten vill ha kaffe: 1",
       "id": "cafe-139"
     },
     {
       "v": "deadpan@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "The ice cream comes with a little umbrella, and I don't do parties, so it'll have to be a sausage.",
-      "en": "Glassen kommer med ett litet paraply, och jag går inte på fester, så det får bli en korv.",
+      "t": "It'll have to be a sausage, after my sister got an ice cream here with a little umbrella in it. I don't do parties.",
+      "en": "Det får bli en korv, efter att min syster fick en glass här med ett litet paraply i. Jag går inte på fester.",
       "items": [
         {
           "w": "a sausage",
@@ -2007,8 +2018,8 @@
       "v": "bigtalk@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "The newspaper will want to know what I ate before I got famous, so write down two eggs.",
-      "en": "Tidningen kommer att vilja veta vad jag åt innan jag blev känd, så skriv upp två ägg.",
+      "t": "When the newspaper asks what I ate before I got famous, you can tell them about the two eggs you're boiling for me now.",
+      "en": "När tidningen frågar vad jag åt innan jag blev känd kan ni berätta om de två ägg som ni kokar åt mig nu.",
       "items": [
         {
           "w": "an egg",
@@ -2021,8 +2032,8 @@
       "v": "fussy@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "I'll trust you with a sandwich today, but not with a salad, because so many small things can go wrong.",
-      "en": "En smörgås litar jag på att ni klarar i dag, men inte en sallad, för där kan så många små saker gå fel.",
+      "t": "I'd trust you with a sandwich today, whereas a salad has far too many small things that can go wrong.",
+      "en": "En smörgås skulle jag lita på att ni klarar i dag, medan en sallad har alldeles för många små saker som kan gå fel.",
       "items": [
         {
           "w": "a sandwich",
@@ -2035,14 +2046,20 @@
       "v": "whirlwind@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Three pancakes should be enough for the trip, since the balloon is leaving now and I forgot to pack lunch.",
-      "en": "Tre pannkakor borde räcka för resan, för luftballongen åker nu och jag glömde att packa lunch.",
+      "t": "There are four of us in the balloon and we're leaving now. Everybody needs a pancake except the pilot, who forgot his teeth.",
+      "en": "Vi är fyra i luftballongen och vi åker nu. Alla behöver en pannkaka utom piloten, som glömde sina tänder.",
       "items": [
         {
           "w": "a pancake",
           "q": 3
         }
       ],
+      "dna": [
+        "everybody",
+        "except"
+      ],
+      "keep": 1,
+      "why": "fyra i ballongen, alla utom piloten: 3",
       "id": "cafe-145"
     },
     {
@@ -2067,8 +2084,8 @@
       "v": "literal@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "The menu calls the hamburger 'world famous', but my aunt hasn't heard of it, so I choose a scone.",
-      "en": "På menyn kallas hamburgaren ”världsberömd”, men min moster har inte hört talas om den, så jag väljer en scone.",
+      "t": "If a hamburger is 'world famous' but my aunt has never heard of it, I'd sooner order a scone, which claims nothing.",
+      "en": "Om en hamburgare är ”världsberömd” men min moster aldrig har hört talas om den, beställer jag hellre en scone, som inte påstår någonting.",
       "items": [
         {
           "w": "a scone",
@@ -2100,8 +2117,8 @@
       "v": "undecided@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Is it unkind to walk past the croissants and ask for a loaf of bread, when they look so hopeful?",
-      "en": "Är det elakt att gå förbi croissanterna och be om ett bröd, när de ser så hoppfulla ut?",
+      "t": "Would it be unkind to ask for a loaf of bread when a croissant is looking at me with so much hope?",
+      "en": "Vore det elakt att be om ett bröd när en croissant tittar på mig med så mycket hopp?",
       "items": [
         {
           "w": "a loaf of bread",
@@ -2114,22 +2131,28 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "The man outside is playing the flute again, and only a hamburger can make me forgive him.",
-      "en": "Mannen där ute spelar flöjt igen, och bara en hamburgare kan få mig att förlåta honom.",
+      "t": "If the man outside stops playing the flute, he gets a hamburger. If he doesn't, I get two. Listen. He's still playing.",
+      "en": "Om mannen där ute slutar spela flöjt får han en hamburgare. Om han inte gör det får jag två. Lyssna. Han spelar fortfarande.",
       "items": [
         {
           "w": "a hamburger",
-          "q": 1
+          "q": 2
         }
       ],
+      "dna": [
+        "if",
+        "still"
+      ],
+      "keep": 1,
+      "why": "han spelar fortfarande, alltså får hon två och han ingen: 2",
       "id": "cafe-150"
     },
     {
       "v": "joker@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "My friends say I can't order without a joke, so it'll have to be a salad, and now I'm sweating.",
-      "en": "Mina vänner säger att jag inte kan beställa utan att skämta, så det får bli en sallad, och nu svettas jag.",
+      "t": "My friends think I can't order a salad without making a joke, and look at me, I'm doing it, although I'm sweating.",
+      "en": "Mina vänner tror inte att jag kan beställa en sallad utan att skämta, och titta på mig, jag gör det, fast jag svettas.",
       "items": [
         {
           "w": "a salad",
@@ -2175,23 +2198,27 @@
       "v": "wit@3",
       "lv": "chatty",
       "hard": 1,
-      "keep": 1,
-      "t": "Two coffees might wake my brother up, and if they don't, I'll drink them both and feel clever.",
-      "en": "Två kaffe kanske kan väcka min bror, och om de inte gör det dricker jag båda och känner mig smart.",
+      "t": "My brother needs a coffee to wake up, and I need another to watch him do it.",
+      "en": "Min bror behöver en kaffe för att vakna, och jag behöver en till för att titta på när han gör det.",
       "items": [
         {
           "w": "a coffee",
           "q": 2
         }
       ],
+      "dna": [
+        "another"
+      ],
+      "keep": 1,
+      "why": "en till brodern och en till åt honom själv: 2",
       "id": "cafe-154"
     },
     {
       "v": "literal@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "You asked how I am, and the full answer takes an hour, so we should start with a tea.",
-      "en": "Ni frågade hur jag mår, och hela svaret tar en timme, så vi borde börja med ett te.",
+      "t": "Since you asked how I am, you should pour me a tea before I begin, as the full answer is long.",
+      "en": "Eftersom ni frågade hur jag mår borde ni hälla upp ett te åt mig innan jag börjar, för hela svaret är långt.",
       "items": [
         {
           "w": "a tea",
@@ -2204,8 +2231,8 @@
       "v": "cynic@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "Somebody called the salad fresh, which I doubt, so give me an egg, because an egg can't lie.",
-      "en": "Någon kallade salladen fräsch, vilket jag tvivlar på, så ge mig ett ägg, för ett ägg kan inte ljuga.",
+      "t": "Would you boil me an egg, which can't lie, unlike a salad I was once sold here as 'fresh'?",
+      "en": "Kan ni koka mig ett ägg, som inte kan ljuga, till skillnad från en sallad som jag en gång fick köpa här som ”fräsch”?",
       "items": [
         {
           "w": "an egg",
@@ -2270,8 +2297,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "A loaf of bread is all I need from the outside world this week, and then I'm closing the curtains.",
-      "en": "Ett bröd är allt jag behöver från omvärlden den här veckan, och sedan drar jag för gardinerna.",
+      "t": "A loaf of bread is the only thing I still need from the outside world, as I've got butter, cheese and thick curtains.",
+      "en": "Ett bröd är det enda jag fortfarande behöver från omvärlden, för jag har smör, ost och tjocka gardiner.",
       "items": [
         {
           "w": "a loaf of bread",
@@ -2284,8 +2311,8 @@
       "v": "fewwords@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Keep the cake, I'll carry a pizza over to the nurses, they're working all night.",
-      "en": "Behåll tårtan, jag går över med en pizza till sjuksköterskorna, de jobbar hela natten.",
+      "t": "The day nurses got a cake from somebody. The night nurses get a pizza from me, if you're quick.",
+      "en": "Sjuksköterskorna på dagen fick en tårta av någon. De på natten får en pizza av mig, om ni är snabba.",
       "items": [
         {
           "w": "a pizza",
@@ -2298,14 +2325,19 @@
       "v": "polite@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "My neighbour carried my sofa up four floors, so I was hoping you could wrap two cinnamon buns for him.",
-      "en": "Min granne bar upp min soffa fyra våningar, så jag hoppades att ni kunde slå in två kanelbullar åt honom.",
+      "t": "Could you wrap a cinnamon bun for my neighbour, who carried my sofa upstairs, and the same for his wife, who carried him?",
+      "en": "Skulle ni kunna slå in en kanelbulle till min granne, som bar upp min soffa, och samma sak till hans fru, som bar upp honom?",
       "items": [
         {
           "w": "a cinnamon bun",
           "q": 2
         }
       ],
+      "dna": [
+        "the same"
+      ],
+      "keep": 1,
+      "why": "en till grannen och samma till hans fru: 2",
       "id": "cafe-162"
     },
     {
@@ -2351,8 +2383,8 @@
       "v": "whirlwind@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "I'm off to find a waterfall, so throw me two hamburgers, because a soup is impossible on a horse.",
-      "en": "Jag ska leta efter ett vattenfall, så kasta hit två hamburgare, för en soppa är omöjlig på en häst.",
+      "t": "I lost a soup on a horse this morning, but if you pack two hamburgers, they might survive the ride to the waterfall.",
+      "en": "Jag tappade en soppa på en häst i morse, men om ni packar två hamburgare kanske de överlever ritten till vattenfallet.",
       "items": [
         {
           "w": "a hamburger",
@@ -2365,8 +2397,8 @@
       "v": "wit@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "My children voted for pizza, but I have the wallet, so the winners are a salad and a tea.",
-      "en": "Barnen röstade på pizza, men det är jag som har plånboken, så vinnarna är en sallad och ett te.",
+      "t": "My children voted for a pizza and three ice creams, but the person with the wallet has chosen a salad and a tea.",
+      "en": "Mina barn röstade på en pizza och tre glassar, men personen med plånboken har valt en sallad och ett te.",
       "items": [
         {
           "w": "a salad",
@@ -2401,8 +2433,8 @@
       "v": "cynic@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "My train is late again, so there's time for a sandwich and a coffee, and probably a whole book.",
-      "en": "Mitt tåg är sent igen, så jag hinner med en smörgås och en kaffe, och förmodligen en hel bok.",
+      "t": "With my train this late, there's time for a sandwich, a coffee and probably a whole book about people who can tell the time.",
+      "en": "När mitt tåg är så här sent hinner jag med en smörgås, en kaffe och förmodligen en hel bok om folk som kan klockan.",
       "items": [
         {
           "w": "a sandwich",
@@ -2419,8 +2451,8 @@
       "v": "undecided@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "I'm leaning towards a muffin, unless that looks greedy, because I've only been awake for an hour.",
-      "en": "Jag lutar åt en muffins, om det inte ser girigt ut, för jag har bara varit vaken i en timme.",
+      "t": "Is it greedy that I'm leaning towards a muffin when I've already had porridge and nobody else in here is eating?",
+      "en": "Är det girigt att jag lutar åt en muffins när jag redan har ätit gröt och ingen annan här inne äter?",
       "items": [
         {
           "w": "a muffin",
@@ -2433,8 +2465,8 @@
       "v": "deadpan@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Someone put a tiny flag in my muffin last time, so today I'm moving on to a pancake.",
-      "en": "Någon satte en liten flagga i min muffins förra gången, så i dag går jag över till en pannkaka.",
+      "t": "Until I understand why there's a muffin with a tiny flag in it on my desk, I'd rather eat a pancake.",
+      "en": "Tills jag förstår varför det står en muffins med en liten flagga i på mitt skrivbord äter jag hellre en pannkaka.",
       "items": [
         {
           "w": "a pancake",
@@ -2447,8 +2479,8 @@
       "v": "joker@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Hand me a cinnamon bun before I see the pancakes, because those make me dance, and you've suffered enough.",
-      "en": "Räck mig en kanelbulle innan jag får syn på pannkakorna, för de får mig att dansa, och ni har lidit nog.",
+      "t": "The man before me got a pancake. I'm already dancing a little, which will get worse unless you hand me a cinnamon bun.",
+      "en": "Mannen före mig fick en pannkaka. Jag dansar redan lite, och det blir värre om ni inte räcker mig en kanelbulle.",
       "items": [
         {
           "w": "a cinnamon bun",
@@ -2480,8 +2512,8 @@
       "v": "deadpan@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "I'll take an ice cream over the salad, mostly because nobody says 'good for you' about it.",
-      "en": "Jag tar hellre en glass än salladen, mest för att ingen säger ”vad duktig du är” om den.",
+      "t": "People say 'good for you' when I eat a salad. The quickest way to make them stop would be an ice cream.",
+      "en": "Folk säger ”vad duktig du är” när jag äter en sallad. Det snabbaste sättet att få dem att sluta vore en glass.",
       "items": [
         {
           "w": "an ice cream",
@@ -2550,8 +2582,8 @@
       "v": "undecided@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "My sister is coming home today, so I thought maybe a cake, but is that too much for a Tuesday?",
-      "en": "Min syster kommer hem i dag, så jag tänkte kanske en tårta, men är det för mycket för en tisdag?",
+      "t": "Is it too much for a Tuesday if I take a cake home to my sister, who has only asked for grapes?",
+      "en": "Är det för mycket för en tisdag om jag tar med en tårta hem till min syster, som bara har bett om vindruvor?",
       "items": [
         {
           "w": "a cake",
@@ -2564,8 +2596,8 @@
       "v": "joker@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "An ice cream might help, because I just said 'you too' to a man who wished me happy birthday.",
-      "en": "En glass kanske hjälper, för jag sa precis ”detsamma” till en man som gratulerade mig på födelsedagen.",
+      "t": "I just said 'you too' to a man who wished me happy birthday, and I'd like to hide behind an ice cream until he's gone.",
+      "en": "Jag sa precis ”detsamma” till en man som gratulerade mig på födelsedagen, och jag skulle vilja gömma mig bakom en glass tills han har gått.",
       "items": [
         {
           "w": "an ice cream",
@@ -2578,8 +2610,8 @@
       "v": "star@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "With a pizza and a candle, you can turn this little table into a theatre tonight, so let's begin.",
-      "en": "Med en pizza och ett stearinljus kan ni göra det här lilla bordet till en teater i kväll, så nu börjar vi.",
+      "t": "Put a candle on this little table and a pizza under the light, and you will have given the town a theatre tonight.",
+      "en": "Ställ ett stearinljus på det här lilla bordet och en pizza i ljuset, så har ni gett staden en teater i kväll.",
       "items": [
         {
           "w": "a pizza",
@@ -2615,26 +2647,32 @@
       "v": "fewwords@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "The gate's fixed, so I'll take a coffee and a biscuit out to the old man.",
-      "en": "Grinden är lagad, så jag går ut med en kaffe och en kaka till den gamle mannen.",
+      "t": "The gate's fixed. The old man gets a coffee and a biscuit. I get the same, without the biscuit.",
+      "en": "Grinden är lagad. Den gamle mannen får en kaffe och en kaka. Jag får samma, utan kakan.",
       "items": [
         {
           "w": "a coffee",
-          "q": 1
+          "q": 2
         },
         {
           "w": "a biscuit",
           "q": 1
         }
       ],
+      "dna": [
+        "the same",
+        "without"
+      ],
+      "keep": 1,
+      "why": "mannen får kaffe och kaka, han själv samma utan kaka: 2 kaffe, 1 kaka",
       "id": "cafe-181"
     },
     {
       "v": "polite@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Sorry, but I'd be happier with a biscuit, because I painted hamburgers for a king for nine years.",
-      "en": "Förlåt, men jag blir gladare av en kaka, för jag målade hamburgare åt en kung i nio år.",
+      "t": "Could I possibly have a biscuit, now that I no longer have to paint a hamburger every morning for a king?",
+      "en": "Skulle jag möjligen kunna få en kaka, nu när jag inte längre måste måla en hamburgare varje morgon åt en kung?",
       "items": [
         {
           "w": "a biscuit",
@@ -2647,8 +2685,8 @@
       "v": "bigtalk@3",
       "lv": "decoy",
       "hard": 1,
-      "t": "Soup was for my early years, but a man this famous expects a juice with his name on it.",
-      "en": "Soppa var för mina tidiga år, men en så känd man väntar sig en juice med sitt namn på.",
+      "t": "There will be a soup named after me one day. Until then, a man this famous needs a juice with his name on it.",
+      "en": "En dag kommer det att finnas en soppa som är uppkallad efter mig. Tills dess behöver en så känd man en juice med sitt namn på.",
       "items": [
         {
           "w": "a juice",
@@ -2661,8 +2699,8 @@
       "v": "fussy@4",
       "lv": "chatty",
       "hard": 1,
-      "t": "Someone has folded the napkins wrong, so while I fix them, you could pour me a juice, very slowly.",
-      "en": "Någon har vikt servetterna fel, så medan jag rättar till dem kan ni hälla upp en juice åt mig, väldigt långsamt.",
+      "t": "While I fold these napkins again, properly this time, would you pour a juice as slowly as you can and not look at me?",
+      "en": "Medan jag viker de här servetterna igen, ordentligt den här gången, kan ni hälla upp en juice så långsamt ni kan och inte titta på mig?",
       "items": [
         {
           "w": "a juice",
@@ -2694,14 +2732,20 @@
       "v": "wit@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "There's room for two scones in my bag, now that I've taken out my running shoes.",
-      "en": "Det finns plats för två scones i min väska, nu när jag har tagit ur löparskorna.",
+      "t": "My bag has room for one scone with my running shoes in it, or two without. The shoes are staying here.",
+      "en": "Min väska har plats för en scone med löparskorna i, eller två utan. Skorna stannar här.",
       "items": [
         {
           "w": "a scone",
           "q": 2
         }
       ],
+      "dna": [
+        "with",
+        "without"
+      ],
+      "keep": 1,
+      "why": "skorna stannar, alltså väskan utan skor: 2",
       "id": "cafe-186"
     },
     {
@@ -2722,8 +2766,8 @@
       "v": "cynic@4",
       "lv": "decoy",
       "hard": 1,
-      "t": "I'm going for a hamburger, since my cousin loves the cinnamon buns here, and he's wrong about everything.",
-      "en": "Jag satsar på en hamburgare, eftersom min kusin älskar kanelbullarna här, och han har fel om allt.",
+      "t": "I'm going for a hamburger, as my cousin recommended a cinnamon bun here and he's wrong about everything.",
+      "en": "Jag satsar på en hamburgare, eftersom min kusin rekommenderade en kanelbulle här och han har fel om allt.",
       "items": [
         {
           "w": "a hamburger",
@@ -2754,8 +2798,8 @@
       "v": "deadpan@3",
       "lv": "chatty",
       "hard": 1,
-      "t": "The party starts at seven and I'm leaving at half past, so six sausages will have to do.",
-      "en": "Festen börjar klockan sju och jag går halv åtta, så sex korvar får räcka.",
+      "t": "I'm leaving the party before the music starts, and whoever opens the door can have the six sausages you're about to give me.",
+      "en": "Jag går från festen innan musiken börjar, och den som öppnar dörren får de sex korvar som ni strax ger mig.",
       "items": [
         {
           "w": "a sausage",
