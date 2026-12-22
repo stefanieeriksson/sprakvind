@@ -216,8 +216,10 @@ function madAfter(s) {
     if (st.no !== day) {
       const h = otHarder(s.cfg),
         e = otEasier(s.cfg);
-      if (st.up >= 2 && h) s.offers.push({ q: `You’re doing well. ${h.say}?`, ok: h.ok });
-      else if (st.dn >= 2 && e) s.offers.push({ q: `Want it a bit easier? ${e.say}?`, ok: e.ok });
+      // the question doesn't name the order types (players needn't know them; her call): the game picks the change
+      if (st.up >= 2 && h)
+        s.offers.push({ q: 'You’re doing well. Want it a bit more challenging?', ok: h.ok });
+      else if (st.dn >= 2 && e) s.offers.push({ q: 'Want it a bit easier?', ok: e.ok });
       if (s.offers.length) st.up = st.dn = 0;
     }
   }
