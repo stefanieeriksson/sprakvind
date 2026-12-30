@@ -995,9 +995,60 @@
   display: grid;
   place-items: center;
 }
-.sntans.th-train .stile.ok {
-  border-color: var(--p-s-solid, #1fa64a);
-  background: #c9f0d5;
+/* right and wrong, on the carriages themselves: a full colour and a mark */
+.stage .sntans.th-train .stile.ok {
+  border-color: #0c5a26;
+  background: var(--p-s-solid, #1fa64a);
+  color: #fff;
+}
+.stage .sntans.th-train .stile.no {
+  border-color: #7c1414;
+  background: #d63c3c;
+  color: #fff;
+}
+.snm {
+  position: absolute;
+  top: -13px;
+  right: -9px;
+  z-index: 1;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+  color: #0c5a26;
+  font: 800 13px/1 sans-serif;
+}
+.stile.no .snm {
+  color: #b01e1e;
+}
+/* the retry: the others lose their colour, so the green one stands out */
+.stage .sntans.again .stile:not(.ok, .gap) {
+  background: #f1eff4;
+}
+/* the right train, on the grass under yours */
+.sntbank.fix {
+  display: block;
+}
+.sntbank.fix p {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0c5a26;
+  font-size: 14px;
+  font-weight: 800;
+}
+.sntbank.fix .sntans {
+  min-height: 78px;
+  margin: 0;
+  padding: 6px 0 16px;
+  gap: 10px;
+  overflow-x: auto;
+  background: linear-gradient(#8a6b4a, #8a6b4a) 0 calc(100% - 6px) / 100% 3px no-repeat;
 }
 .sntans.th-train .stile.gap {
   border-style: dashed;

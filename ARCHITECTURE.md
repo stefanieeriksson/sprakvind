@@ -147,7 +147,8 @@ js/
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
     trains-slots.js     Trains' slot swaps (Translate mode; docs/slots.md): a word's xs phrase swapped half the time
                         from its own list or languages/<code>/slots.json; the slot's other phrases as extra carriages.
-    trains-words.js     Trains' Word mode (Spanish): a word's letters and syllables as carriages (trwSylEs splits it), the wrong
+    trains-syllables.js Splits a word into syllables for Word mode: rules for es, de and sv, and TRW_FIX for compounds.
+    trains-words.js     Trains' Word mode (es, de, sv): a word's letters and syllables as carriages, the wrong
                         ones, its levels (S.trp.w); and the one retry after a miss that every mode has (sntRetry).
     trains-voices.js    Trains with the voiced sentences (Test mode; Voiced only in core/voiced.js): the played packs'
                         languages/<code>/voiced/<pack>.json, every length, who said it above the train, Approve / Drop.

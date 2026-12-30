@@ -2608,8 +2608,7 @@ window.SV_STRINGS = {
   'Three lives: a second miss on the same train costs one. The day goes by as you play. A chip for every 3 right.':
     'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar. En mark för var tredje rätt.',
   'Not quite. One more try.': 'Inte riktigt. Ett försök till.',
-  'The green carriage is in the right place.': 'Den gröna vagnen står på rätt plats.',
-  'None of the carriages is in the right place yet.': 'Ingen av vagnarna står på rätt plats än.',
+  'None of the carriages is in the correct place yet.': 'Ingen av vagnarna står på rätt plats än.',
   'Correct on the second try': 'Rätt på andra försöket',
   'A gap: the next crate goes here': 'En lucka: nästa låda hamnar här',
   'No words here start with *. Pick more packs.': 'Inga ord här börjar på *. Välj fler paket.',
@@ -2619,13 +2618,6 @@ window.SV_STRINGS = {
     '# ord börjar på *: # för få, så några kommer tillbaka. Välj fler paket för nya.',
   '# word to choose from.': '# ord att välja bland.',
   '# words to choose from.': '# ord att välja bland.',
-  'No options: type it': 'Inga alternativ: skriv det',
-  'On (1 extra chip)': 'På (1 extra mark)',
-  'Listen only: the word is read aloud and shows after you answer. English questions are not affected. No options is for the English ones: you type the word.':
-    'Bara lyssna: ordet läses upp och visas när du har svarat. Frågor på svenska påverkas inte. Inga alternativ gäller de svenska: du skriver ordet.',
-  'Bet first, then type the word.': 'Satsa först, skriv sedan ordet.',
-  'I don’t know': 'Jag vet inte',
-  'How do you want to study?': 'Hur vill du plugga?',
   'Read it': 'Läs',
   'Write it': 'Skriv',
   'New words are read. Words you know well are often written.':
@@ -2643,5 +2635,18 @@ window.SV_STRINGS = {
   'Enough words for this board.': 'Tillräckligt med ord för den här planen.',
   'First, or only these': 'Först, eller bara dessa',
   'Picked from all your open packs when you start.': 'Väljs bland alla dina öppna paket när du börjar.',
-  '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket'
+  '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket',
+  'No options': 'Inga alternativ',
+  'The green carriage with ✓ is in the correct place.': 'Den gröna vagnen med ✓ står på rätt plats.',
+  'The correct train': 'Rätt tåg',
+  'Really know this one?': 'Säker på det här?',
+  'Build the word from letters instead of picking an answer: 1 extra chip if you’re right.':
+    'Bygg ordet av bokstäver i stället för att välja ett svar: 1 extra mark om du har rätt.',
+  'Bet before the letters show.': 'Satsa innan bokstäverna visas.',
+  'Take one back': 'Ta tillbaka en',
+  'Your word': 'Ditt ord',
+  'Letters to pick': 'Bokstäver att välja',
+  'Listen only: the word is read aloud and shows after you answer. English questions are not affected. No options: on an English question you can choose to build the word from letters, for 1 extra chip.':
+    'Bara lyssna: ordet läses upp och visas när du har svarat. Frågor på svenska påverkas inte. Inga alternativ: på en svensk fråga kan du välja att bygga ordet av bokstäver, för 1 extra mark.',
+  'You built': 'Du byggde'
 };

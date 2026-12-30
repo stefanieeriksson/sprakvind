@@ -223,7 +223,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Trains (Dec 2026): Mode Translate / Question (questions in every pack of every language, ja since 13 Dec 2026 via Gemini) and How
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
-  12, 20 at your top level; Word mode (30 Dec 2026, Spanish only so far; games/trains-words.js, rules in its header: spell the
+  12, 20 at your top level; Word mode (30 Dec 2026; Spanish, German and Swedish so far; games/trains-words.js, rules in its header: spell the
   word out of letters and syllables) has levels of its own. Every mode has one retry after a miss; only first tries count.
   "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings.

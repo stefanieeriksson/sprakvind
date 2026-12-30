@@ -462,6 +462,11 @@ function sntDraw() {
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
+  // the answer is in: which carriages were right, and the right train under yours when it wasn't
+  const good = cu.done && !cu.right ? sntGood(cu) : null,
+    fix = good && (good.size < cu.toks.length || good.size < cu.picked.length),
+    end = ok => (ok ? ' ok' : ' no');
+  $('#sntans').classList.toggle('again', !!cu.tried && !cu.done);
   // the carriages, then the engine at the front (on the right): it moves along as the train grows
   $('#sntans').innerHTML =
     (cu.picked.length
@@ -470,18 +475,23 @@ function sntDraw() {
             k === null
               ? `<button type="button" class="stile gap" data-pk="${j}" style="--i:${j}" aria-label="A gap: the next crate goes here"></button>`
               : k === cu.hint && !cu.done
-                ? `<span class="stile ok" style="--i:${j}" lang="${L}">${esc(look(cu.all[k], j))}</span>`
-                : `<button type="button" class="stile${cu.done ? (cu.right || cu.all[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.all[k], j))}</button>`
+                ? `<span class="stile ok" style="--i:${j}" lang="${L}">${SNT_MARK(true)}${esc(look(cu.all[k], j))}</span>`
+                : `<button type="button" class="stile${cu.done ? end(!good || good.has(j)) : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${cu.done ? SNT_MARK(!good || good.has(j)) : ''}${esc(look(cu.all[k], j))}</button>`
           )
           .join('')
       : '') + SNT_ENGINE;
+  $('#sntbank').classList.toggle('fix', !!fix);
+  if (fix)
+    $('#sntbank').innerHTML =
+      `<p>The correct train</p><div class="sntans th-train">${cu.toks.map((t, j) => `<span class="stile ok" lang="${L}">${esc(look(t, j))}</span>`).join('')}${SNT_ENGINE}</div>`;
   // each tile keeps its number (its key) wherever the others go
-  $('#sntbank').innerHTML = cu.order
-    .map(
-      (k, n) =>
-        `<button type="button" class="stile" data-tk="${k}"${n < 9 ? ` data-n="${n + 1}" aria-keyshortcuts="${n + 1}"` : ''} lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${n < 9 ? `<kbd class="snk" aria-hidden="true">${n + 1}</kbd>` : ''}${esc(cu.all[k])}</button>`
-    )
-    .join('');
+  else
+    $('#sntbank').innerHTML = cu.order
+      .map(
+        (k, n) =>
+          `<button type="button" class="stile" data-tk="${k}"${n < 9 ? ` data-n="${n + 1}" aria-keyshortcuts="${n + 1}"` : ''} lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${n < 9 ? `<kbd class="snk" aria-hidden="true">${n + 1}</kbd>` : ''}${esc(cu.all[k])}</button>`
+      )
+      .join('');
   const ck = $('#sntck');
   if (ck) ck.disabled = !sntReady(cu);
 }

@@ -30,6 +30,12 @@ function keyEnter() {
     (nb.find(x => x.classList.contains('pri')) || nb[0]).click();
     return true;
   }
+  // the Casino's No options: check the word you built
+  const ck = stageEl.querySelector('.casbuild:not(.hid) #casok');
+  if (kvis(ck) && !ck.disabled) {
+    ck.click();
+    return true;
+  }
   if (stageEl.querySelector('.opts.tiles:not(.done)') || stageEl.querySelector('.bchips:not([data-bet])'))
     return false;
   const pr = kbtns('button.pri');

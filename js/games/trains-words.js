@@ -1,9 +1,9 @@
 // games/trains-words.js: Trains' Word mode: spell a word out of its letters and syllables, and the one retry every Trains mode has.
 //
-// Her design (30 Dec 2026): you get a word in English and build it in Spanish, so you have to produce it yourself.
+// Her design (30 Dec 2026): you get a word in English and build it in the language, so you have to produce it yourself.
 // - The words: the Library's picked packs, or every open pack. Due and weakest first. How long a train? isn't used.
-// - Easy: exactly the letters. Medium: syllables and 1–3 extra ones. Hard: syllables and letters mixed, 3–6 extras.
-//   Expert: the same with 6–12. A word of one syllable is always letters (one crate would be the whole answer).
+// - Easy: syllables and 1–3 extra ones. Medium: exactly the letters (the two were the other way round for a day). Hard: syllables and letters mixed, 3–6 extras.
+//   Expert: the same with 6–12. A word of one syllable is always letters (one crate would be the whole answer), on Easy without extras.
 // - The article is a carriage of its own; the other one ("la" for "el") is among the extras from Hard up.
 //   An adjective is asked in its first form ("frío/a" → "frío").
 // - What you get (S.hide.trn.ask): the English, only the sound, or both. The speaker stays away until you have answered
@@ -14,63 +14,17 @@
 // one. It stays put; a carriage you take out leaves a gap, and the next crate fills the first gap (a click on a gap closes
 // it). After a second miss the answer shows. Only a first try counts for the score, chips, levels and word progress; in
 // Survival a life goes after the second miss.
-// Only Spanish so far: splitting words into syllables needs rules per language (docs/language-gaps.md).
+// Spanish, German and Swedish: splitting words into syllables needs rules per language (games/trains-syllables.js).
 
-const TRW_SYL = { es: trwSylEs };
 const trwHas = () => !!TRW_SYL[LANG.code];
 const TRW_LV = {
-  e: 'Only the letters you need',
-  m: 'Syllables, with 1–3 extra',
+  e: 'Syllables, with 1–3 extra',
+  m: 'Exactly the letters you need',
   h: 'Syllables and letters, with 3–6 extra',
   x: 'Syllables and letters, with 6–12 extra'
 };
-const TRW_MORE = { e: [0, 0], m: [1, 3], h: [3, 6], x: [6, 12] };
-const TRW_MAX = 18; // letters at most: a longer one doesn't fit the screen on Easy
-
-// ---------- Spanish syllables ----------
-function trwSylEs(word) {
-  const w = word.toLowerCase(),
-    vow = 'aeiouáéíóúü',
-    strong = 'aeoáéó',
-    units = []; // {t: text, v: is it a vowel}
-  for (let i = 0; i < w.length; i++) {
-    const two = w.slice(i, i + 2),
-      ch = w[i];
-    if (['ch', 'll', 'rr'].includes(two) || (two === 'qu' && /[eiéí]/.test(w[i + 2] || '')))
-      (units.push({ t: two, v: false }), i++);
-    else if (two === 'gu' && /[eiéí]/.test(w[i + 2] || '')) (units.push({ t: two, v: false }), i++);
-    // y is a vowel only at the end of a word ("hoy")
-    else units.push({ t: ch, v: vow.includes(ch) || (ch === 'y' && i === w.length - 1) });
-  }
-  // vowels that belong together: two strong ones split, and so does an accented í or ú beside a strong one
-  const splits = (a, b) => {
-    const sa = strong.includes(a),
-      sb2 = strong.includes(b);
-    return (sa && sb2) || ('íú'.includes(a) && sb2) || (sa && 'íú'.includes(b)) || a === b;
-  };
-  const nuclei = []; // [first unit, last unit]
-  units.forEach((u, i) => {
-    if (!u.v) return;
-    const last = nuclei[nuclei.length - 1];
-    if (last && last[1] === i - 1 && !splits(units[i - 1].t, u.t)) last[1] = i;
-    else nuclei.push([i, i]);
-  });
-  if (nuclei.length < 2) return [w];
-  const pair = i => /^([pbfcgk][rl]|[td]r)$/.test(units[i].t + units[i + 1].t),
-    cuts = [];
-  for (let k = 1; k < nuclei.length; k++) {
-    const a = nuclei[k - 1][1] + 1,
-      b = nuclei[k][0],
-      n = b - a; // the consonants between two vowels
-    cuts.push(n < 2 ? a : pair(b - 2) ? b - 2 : b - 1);
-  }
-  return [0, ...cuts].map((c, k) =>
-    units
-      .slice(c, cuts[k])
-      .map(u => u.t)
-      .join('')
-  );
-}
+const TRW_MORE = { e: [1, 3], m: [0, 0], h: [3, 6], x: [6, 12] };
+const TRW_MAX = 18; // letters at most: a longer one doesn't fit the screen on Medium
 
 // ---------- a word as a train ----------
 // {art: its article or '', words: the rest}, or null for one that can't be spelled out ("o … o")
@@ -105,7 +59,7 @@ function trwTiles(c, d) {
     }),
     one = syl.length === 1;
   let body = syl;
-  if (d === 'e' || one) body = [...syl.join('')];
+  if (d === 'm' || one) body = [...syl.join('')];
   else if (d === 'h' || d === 'x') {
     // some syllables whole, some in letters: at least one of each
     const whole = mix(syl.map((s, i) => i)),
@@ -134,11 +88,30 @@ const TRW_LIKE = [
   'dt',
   'ei',
   'ou',
-  'ao'
+  'ao',
+  'aä',
+  'aå',
+  'oö',
+  'uü',
+  'sß',
+  'eä'
 ];
-const TRW_OTHER = { el: 'la', la: 'el', los: 'las', las: 'los' };
+// the other articles ("la" for "el"; "der" and "das" for "die")
+const trwArts = art => (!art ? [] : (ARTSG.includes(art) ? ARTSG : ARTPL).filter(a => a !== art));
+// every letter the language's words use, the common ones more likely to come first
+const trwAbc = () =>
+  uniq(
+    mix(C.slice())
+      .slice(0, 60)
+      .flatMap(x => [...x.es.toLowerCase()].filter(l => /\p{L}/u.test(l)))
+  );
+// a word with a capital (a German noun): some of the wrong pieces get one too, so it doesn't point at the first piece
+const trwCaps = (toks, more) =>
+  toks.some(t => /^\p{Lu}/u.test(t))
+    ? more.map((t, i) => (i % 2 || t[0] === 'ß' ? t : t[0].toUpperCase() + t.slice(1)))
+    : more;
 function trwExtra(c, toks, d, one, art) {
-  let k = trwRnd(TRW_MORE[d]);
+  const k = one && d === 'e' ? 0 : trwRnd(TRW_MORE[d]);
   if (!k) return [];
   const has = new Set(toks.map(t => t.toLowerCase())),
     out = [],
@@ -146,10 +119,14 @@ function trwExtra(c, toks, d, one, art) {
       if (t && out.length < k && !has.has(t) && !out.includes(t)) out.push(t);
     };
   const hard = d === 'h' || d === 'x';
-  if (hard && TRW_OTHER[art]) take(TRW_OTHER[art]);
+  if (hard) trwArts(art).forEach(take);
+  const arts = out.length;
   const text = trwFlat(trwText(c)),
     like = mix(TRW_LIKE.filter(g => [...g].some(l => text.includes(l))).flatMap(g => [...g])),
-    letters = uniq(like.concat(mix([...'aeiourstlncdmpbgvfjhz']))).filter(l => !has.has(l)),
+    abc = trwAbc(),
+    letters = uniq(like.concat(abc)).filter(
+      l => !has.has(l) && (abc.includes(l) || (LANG.letters || []).includes(l))
+    ),
     // syllables of other words: first the ones that start as one of this word's do
     first = new Set(toks.filter(t => t !== art).map(t => t[0].toLowerCase())),
     all = uniq(
@@ -165,7 +142,7 @@ function trwExtra(c, toks, d, one, art) {
       take(syls[i]);
       take(letters[i]);
     }
-  return out;
+  return out.slice(0, arts).concat(trwCaps(toks, out.slice(arts)));
 }
 // what counts as right: this word, or another word with exactly the same meaning
 const trwOk = c =>
@@ -206,6 +183,26 @@ function sntPlaced(cu) {
     })
     .filter(j => j >= 0);
 }
+// which of your carriages are right at the end: the longest run of them in the right order, so that one missing word
+// doesn't turn everything after it red
+function sntGood(cu) {
+  const low = t => t.toLocaleLowerCase(LANG.code),
+    a = sntText(cu),
+    b = cu.toks.map(low),
+    n = a.length,
+    m = b.length,
+    L = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = new Set();
+  for (let i = 0, j = 0; i < n && j < m;)
+    if (a[i] === b[j]) (out.add(i), i++, j++);
+    else if (L[i + 1][j] >= L[i][j + 1]) i++;
+    else j++;
+  return out;
+}
+const SNT_MARK = ok => `<i class="snm" aria-hidden="true">${ok ? '✓' : '✗'}</i>`;
 // can the train be checked: nothing left open, and not the same train that was just wrong
 function sntReady(cu) {
   if (cu.done || !cu.picked.length || cu.picked.includes(null)) return false;
@@ -243,5 +240,5 @@ function sntRetry(s) {
   void box.offsetWidth;
   box.classList.add('bump');
   $('#sntres').innerHTML =
-    `<p class="sntry" role="status"><b>Not quite. One more try.</b> <span>${cu.hint === null ? 'None of the carriages is in the right place yet.' : 'The green carriage is in the right place.'}</span></p>`;
+    `<p class="sntry" role="status"><b>Not quite. One more try.</b> <span>${cu.hint === null ? 'None of the carriages is in the correct place yet.' : 'The green carriage with ✓ is in the correct place.'}</span></p>`;
 }
