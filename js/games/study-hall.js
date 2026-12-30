@@ -1,5 +1,16 @@
 // games/study-hall.js: Study Hall: index cards with Leitner boxes, typing answers, judging them, the end card and review pass.
 
+// how the cards are asked (her idea, 30 Dec 2026; S.hide.cards.way): Auto is how it always was (dirOf in core/questions.js)
+const SH_WAYS = [
+  ['auto', 'Auto', 'New words are read. Words you know well are often written.'],
+  ['r', 'Read it', 'Every card: read the word and say what it means.'],
+  ['p', 'Write it', 'Every card: you get the English and type the word.']
+];
+const shDir = () => {
+  const w = hideOf('cards', 'way');
+  return w === 'r' || w === 'p' ? w : undefined;
+};
+
 // Study Hall: the quiet planner list on a lamp-lit desk
 SUI.cards = (cfg, D) => {
   const row = (v, cls, inner, lab) =>
@@ -14,6 +25,7 @@ SUI.cards = (cfg, D) => {
  <div class="pselc" id="pselc"></div>
  <div class="plist pfams"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
  ${D.map(d => row(d.id, '', `<span class="rn"><b>${esc(d.name)}${lvB(d.lv)}</b><small lang="${LANG.code}">${esc(d.sv)}</small></span><span class="rp"><span class="rbar"><i style="width:${d.n ? ((100 * d.sol) / d.n).toFixed(0) : 0}%"></i></span><small>${d.sol} of ${d.n}</small></span><span class="rs"><i class="sdot ${d.st}"></i>${STN[d.st]}</span><span class="rd"><b>${d.due}</b><span class="dl">to review</span></span>`, `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${STN[d.st]}, ${d.due} to review`)).join('')}</div></div>
+ <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="hseg shway" role="group" aria-labelledby="pw" data-hk="way">${SH_WAYS.map(([v, l]) => `<button type="button" data-hv="${v}" aria-pressed="${hideOf('cards', 'way') === v}">${l}</button>`).join('')}</div><ul class="shwn">${SH_WAYS.map(([, l, d]) => `<li><b>${l}</b> <span>${d}</span></li>`).join('')}</ul></div>
  <div class="segw"><h4 id="pz">Cards in the set</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${SIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} cards"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
@@ -190,7 +202,7 @@ function cardNext() {
     s = fs;
   if (s.i >= s.n) return cardsEnd();
   const card = s.q[s.i],
-    q = ask(card);
+    q = ask(card, shDir());
   look('hall');
   st.innerHTML =
     progHTML(s, setLabel(s)) +
@@ -325,6 +337,7 @@ game('cards', {
   go: 'cardsGo',
   words: true,
   sizeMap: { 10: 12 },
+  hide: { way: 'auto' },
   opts: [OPT_WORD],
   optsNote: NOTE_WORD,
   keys: [

@@ -47,6 +47,7 @@ SUI.bet = (cfg, D) => {
     html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  ${wkRow()}<h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
+ ${swHas() ? `<div class="cassw" id="cassw"><h4 id="tsw">Starts with</h4>${swRow(cfg.sw, 'tsw')}<p class="swnote" id="swnote" role="status"></p></div>` : ''}
  ${hideCtl('bet')}<div class="gofoot tfoot"><span class="gico cgico" aria-hidden="true">${chipStackSvg()}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
     upd: cfg => {
       $('#sgo').textContent = cfg.n ? `Deal ${cfg.n} questions` : 'Deal a surprise round';
@@ -64,6 +65,7 @@ SUI.bet = (cfg, D) => {
       if (!n) t += (t ? ' <!---->' : '') + 'The reels decide the length.';
       $('#sinfo').innerHTML = t;
       wkSync(cfg);
+      casShort(cfg);
     },
     // the kind of question changes what the start bar says
     bind: () => {
@@ -77,6 +79,68 @@ SUI.bet = (cfg, D) => {
     }
   };
 };
+
+// Starts with: how many words there are, and how many short of the set (they come back to fill it, so it can still start)
+function casShort(cfg) {
+  const row = $('#cassw');
+  if (!row) return;
+  row.hidden = wkOf(cfg.t) !== 'orig'; // the other kinds of question don't use it
+  const test = row.hidden ? null : swTest(cfg.sw),
+    ids = tIds(cfg.t),
+    have = test ? (ids.length ? openIn(ids) : openC()).filter(c => test(c.es)).length : 0,
+    short = test && cfg.t !== '*' ? Math.max(0, (cfg.n || 7) - have) : 0;
+  $('#swnote').textContent = !test
+    ? ''
+    : !have
+      ? `No words here start with ${swName(cfg.sw)}. Pick more packs.`
+      : short
+        ? `${pl(have, 'word')} start with ${swName(cfg.sw)}: ${short} short, so some come back. Pick more packs for new ones.`
+        : cfg.t === '*'
+          ? ''
+          : `${pl(have, 'word')} to choose from.`;
+  $('#sgo').disabled = !!test && !have;
+}
+// No options (a switch on the start screen, off at first; her idea, 30 Dec 2026): a word asked in English is typed, with the
+// Study Hall's box and its judging, for 1 extra chip on a won bet. How often a word is asked in English stays the same.
+const casTypes = c => c.dir === 'p' && !bs.wk && hideOf('bet', 'typ') === 'on';
+const CAS_TYPED = 1;
+function casType(c, onDone) {
+  const st = $('#stage');
+  st.insertAdjacentHTML(
+    'beforeend',
+    `<div class="castyp slot hid">${typeBox(c)}<div class="castb"><button type="button" id="tyno">I don’t know</button><button type="button" class="pri" id="tyok" disabled>Check</button></div></div>`
+  );
+  const inp = $('#ty'),
+    kana = LANG.script === 'kana',
+    end = r => {
+      if (inp.disabled) return;
+      st.querySelectorAll('.castyp input, .castyp button').forEach(x => (x.disabled = true));
+      onDone(r.ok, inp.value, r.note);
+    },
+    check = () => {
+      if (kana)
+        inp.value = romaToKana(inp.value, true, inp.dataset.kata === 'ti' ? 'ti' : inp.dataset.kata === '1');
+      const v = inp.value.trim();
+      if (v) end(judge(c, v));
+    },
+    ready = () => ($('#tyok').disabled = !inp.value.trim());
+  if (kana) kanaInput(inp, c);
+  inp.addEventListener('input', ready);
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    check();
+  };
+  st.querySelector('.castyp .acc').onclick = e => {
+    const b = e.target.closest('[data-ins]');
+    if (!b || inp.disabled) return;
+    inp.setRangeText(b.dataset.ins, inp.selectionStart, inp.selectionEnd, 'end');
+    inp.focus();
+    ready();
+  };
+  $('#tyok').onclick = check;
+  $('#tyno').onclick = () => end({ ok: false, note: '' });
+}
 
 // ---------- The Casino ----------
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
@@ -280,6 +344,8 @@ function betNext() {
   }
   const base = s.q[s.i],
     c = s.wk ? wkAsk(s, base) : ask(base, s.dirs && s.dirs[s.i]);
+  const typed = casTypes(c);
+  if (s.sw && c.dir === 'p') c.w = swWrong(c); // Starts with: the wrong answers share the letter
   look('table');
   hotLook(s);
   const fc = forCharity(),
@@ -296,77 +362,75 @@ function betNext() {
     (s.hot
       ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
-    betRow(note, lim);
+    betRow(note || (typed ? 'Bet first, then type the word.' : ''), lim);
   let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
-  options(
-    c,
-    (ok, t) => {
-      if (s.replay) {
-        s.rr.push({ c: base, ok });
-        beep(ok);
-        scored(s, ok);
-        betPot(ok, bet, WINS[bet] * mult);
-        fill(
-          res(
-            ok ? 'good' : 'bad',
-            ok ? 'Correct · practice, no chips' : 'Not quite · practice, nothing lost',
-            ok ? exp2(c) : theAns(c),
-            'Replay'
-          ),
-          rlBtn(base) + B('nx', 'Next', 1)
-        );
-        rlBind(s, base, c.dir);
-        $('#nx').onclick = () => {
-          s.i++;
-          betNext();
-        };
-        return;
-      }
-      const stake = bet * mult,
-        pay = casPay(ok, bet, mult),
-        win = pay.win || 0;
-      s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
-      s.cg += pay.cg || 0;
-      s.pg += pay.pend || 0;
-      s.blog.push({ c, bet, mult, ok, win });
-      // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
-      if (!s.wk || (ok && c.sn)) record(c, ok);
+  const done = (ok, t, note2) => {
+    const said = note2 ? `<p class="casnote">${note2}</p>` : '';
+    if (s.replay) {
+      s.rr.push({ c: base, ok });
+      beep(ok);
       scored(s, ok);
-      if (ok) {
-        s.streak++;
-        if (s.streak >= 3 && !s.hot) {
-          s.hot = true;
-          toast('Hot table! ' + s.streak + ' in a row');
-        }
-      } else {
-        if (s.hot) toast('The table cools down');
-        s.streak = 0;
-        s.hot = false;
-      }
-      hotLook(s);
-      betPot(ok, stake, win);
+      betPot(ok, bet, WINS[bet] * mult);
       fill(
         res(
           ok ? 'good' : 'bad',
-          payTitle(ok, pay, stake),
-          s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
-          mult > 1 ? 'Double or nothing' : ''
+          ok ? 'Correct · practice, no chips' : 'Not quite · practice, nothing lost',
+          said + (ok ? exp2(c) : theAns(c)),
+          'Replay'
         ),
-        (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
+        rlBtn(base) + B('nx', 'Next', 1)
       );
-      if (!s.wk) rlBind(s, base, c.dir);
+      rlBind(s, base, c.dir);
       $('#nx').onclick = () => {
         s.i++;
         betNext();
       };
-      paint();
-      save();
-      pickSoon(ok);
-    },
-    null,
-    true
-  );
+      return;
+    }
+    const stake = bet * mult,
+      pay = casPay(ok, bet, mult, typed ? CAS_TYPED : 0),
+      win = pay.win || 0;
+    s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
+    s.cg += pay.cg || 0;
+    s.pg += pay.pend || 0;
+    s.blog.push({ c, bet, mult, ok, win });
+    // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
+    if (!s.wk || (ok && c.sn)) record(c, ok);
+    scored(s, ok);
+    if (ok) {
+      s.streak++;
+      if (s.streak >= 3 && !s.hot) {
+        s.hot = true;
+        toast('Hot table! ' + s.streak + ' in a row');
+      }
+    } else {
+      if (s.hot) toast('The table cools down');
+      s.streak = 0;
+      s.hot = false;
+    }
+    hotLook(s);
+    betPot(ok, stake, win);
+    fill(
+      res(
+        ok ? 'good' : 'bad',
+        payTitle(ok, pay, stake),
+        s.wk ? wkBody(c, t) : said + (ok ? exp2(c) : theAns(c)),
+        mult > 1 ? 'Double or nothing' : ''
+      ),
+      (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
+    );
+    if (!s.wk) rlBind(s, base, c.dir);
+    $('#nx').onclick = () => {
+      s.i++;
+      betNext();
+    };
+    paint();
+    save();
+    pickSoon(ok);
+  };
+  if (typed) casType(c, done);
+  else options(c, done, null, true);
   actRow();
   fbSlot(
     res(
@@ -417,6 +481,7 @@ function betNext() {
     if (!s.replay && !forCharity()) $('#balv').textContent = S.chips - v * mult;
     chipsTo($('#pst'), v * mult, b.querySelector('.disc').getBoundingClientRect(), 'c' + (v - 1));
     st.querySelectorAll('.slot.hid').forEach(x => x.classList.remove('hid'));
+    if (typed) $('#ty').focus({ preventScroll: true });
   };
 }
 function betEnd() {
@@ -560,9 +625,21 @@ game('bet', {
   go: 'betGo',
   words: true,
   sizeMap: { 10: 12 },
-  opts: [OPT_WORD],
+  opts: [
+    OPT_WORD,
+    [
+      'typ',
+      'off',
+      [
+        ['off', 'Off'],
+        ['on', 'On (1 extra chip)']
+      ],
+      'No options: type it'
+    ]
+  ],
+  extra: d => ({ sw: swOf(d.sw).join('+') }), // Starts with (core/starts.js)
   hide: { kind: 'orig' }, // the kind of question (games/casino-sense.js)
-  optsNote: NOTE_WORD,
+  optsNote: NOTE_WORD + ' No options is for the English ones: you type the word.',
   keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',
   leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),

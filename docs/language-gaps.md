@@ -56,3 +56,6 @@ remove it.
 - Topic verb packs, Adjectives 4 and Adverbs 4 (20 Dec 2026): no voiced sentences in Japanese (it has no voiced files at all
   yet); the other five languages have them for every word.
 - Subtext and What fits? (docs/sense.md, 20 Dec 2026): never in Japanese (the Casino's row doesn't offer them there).
+- Trains' Word mode (30 Dec 2026): Spanish only. Splitting words into syllables needs rules per language (`TRW_SYL` in
+  `js/games/trains-words.js`); a language without them doesn't show the mode.
+- Starts with (Word Hunt and the Casino, 30 Dec 2026): not in Japanese.

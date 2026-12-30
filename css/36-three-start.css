@@ -635,3 +635,51 @@
   background: #fff;
   color: #1d1e24;
 }
+/* which words: Starts with and the words' levels (games/hunt.js) */
+.huf {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  text-align: center;
+}
+.huf[hidden],
+#stage .huf #huwo[hidden] {
+  display: none;
+}
+#stage .huf h4 {
+  margin: 0 0 9px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.huf .manyr,
+.huwl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+}
+.huf .manyr {
+  gap: 6px;
+}
+#stage .huf .manyr button,
+#stage .huf .thpills button {
+  min-height: 44px;
+  border: 0;
+  background: var(--quiet, #2d2f38);
+  color: #fff;
+}
+#stage .huf button[aria-pressed='true'] {
+  box-shadow: none;
+  background: #fff;
+  color: #1d1e24;
+}
+.hufn {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 15px;
+}
+.hufn.short {
+  font-weight: 800;
+}

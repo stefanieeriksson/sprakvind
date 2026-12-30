@@ -116,6 +116,7 @@ function keyQ() {
   if (SNTM.includes(mode)) {
     // Sentence builder: hear the sentence again
     if (!sb || !sb.cur || !inProg) return false;
+    if (sb.wm) return trwKeyQ();
     say(sb.cur.c.x[0]);
     return true;
   }

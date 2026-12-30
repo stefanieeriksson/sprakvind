@@ -15,8 +15,8 @@
 // next; either mode, any length. "Open all difficulties" (Settings, S.tdo) opens every level and nothing counts while
 // it's on. "Unlock per word pack" (S.tpp): with packs picked in the Library you play at the lowest level of those
 // packs and a perfect game ticks the picked packs that are at that level; with no pick the overall levels apply.
-// Progress is per language: S.trp = {at, d: {level: {size: 1}}, pk: {pack id: {at, d}}} (ticks kept per level, so
-// sync can merge it key by key).
+// Progress is per language: S.trp = {at, d: {level: {size: 1}}, pk: {pack id: {at, d}}, w: the same for Word mode, which has
+// its own levels (games/trains-words.js)} (ticks kept per level, so sync can merge it key by key).
 const TRLV = [
   ['e', 'Easy', 'Only the words you need'],
   ['m', 'Medium', 'Extra words that don’t belong'],
@@ -30,17 +30,19 @@ const trLv = d =>
     TRLV.findIndex(l => l[0] === d)
   );
 // ---------- unlocks ----------
-const trP = () => {
+// w: Word mode's own levels (S.trp.w); without it those of Translate and Question
+const trP = w => {
   if (!S.trp || typeof S.trp !== 'object') S.trp = {};
-  const p = S.trp;
+  if (w && (!S.trp.w || typeof S.trp.w !== 'object')) S.trp.w = {};
+  const p = w ? S.trp.w : S.trp;
   p.at = +p.at || 0;
   p.d = p.d && typeof p.d === 'object' ? p.d : {};
   p.pk = p.pk && typeof p.pk === 'object' ? p.pk : {};
   return p;
 };
 // the progress tracks that count now: each picked pack (per-pack on) or the overall one
-function trTracks(pk) {
-  const p = trP();
+function trTracks(pk, w) {
+  const p = trP(w);
   if (!(S.tpp && pk.length)) return [p];
   return [...new Set(pk.map(tPack))].map(id => {
     const t = (p.pk[id] = p.pk[id] && typeof p.pk[id] === 'object' ? p.pk[id] : {});
@@ -49,18 +51,18 @@ function trTracks(pk) {
     return t;
   });
 }
-const trTop = pk => Math.min(...trTracks(pk).map(t => Math.min(t.at, TRLV.length - 1)));
-const trOpen = pk => (S.tdo ? TRLV.length - 1 : trTop(pk));
+const trTop = (pk, w) => Math.min(...trTracks(pk, w).map(t => Math.min(t.at, TRLV.length - 1)));
+const trOpen = (pk, w) => (S.tdo ? TRLV.length - 1 : trTop(pk, w));
 // after a game: tick its size for every track at the level played; all four ticks open the next level.
 // Returns {up: the level just opened or null, tick: the size just ticked off (new) or 0}.
 function trAfter(s) {
   const no = { up: null, tick: 0 };
   if (S.tdo || s.endless || s.right !== s.n || !TR_SIZES.includes(s.n)) return no;
   const lv = trLv(s.cfg.d),
-    before = trTop(s.pk);
+    before = trTop(s.pk, s.wm);
   if (lv >= TRLV.length - 1) return no;
   let tick = 0;
-  for (const t of trTracks(s.pk)) {
+  for (const t of trTracks(s.pk, s.wm)) {
     if (t.at !== lv) continue;
     const d = (t.d[lv] = t.d[lv] || {});
     if (!d[s.n]) tick = s.n;
@@ -68,13 +70,13 @@ function trAfter(s) {
     if (TR_SIZES.every(n => d[n])) t.at = lv + 1;
   }
   save();
-  const now = trTop(s.pk);
+  const now = trTop(s.pk, s.wm);
   return { up: now > before ? now : null, tick };
 }
 // where the ticks stand: the top level, whether a size is ticked (for every lowest track), the packs at that level
-function trTicks(pk) {
-  const top = trTop(pk),
-    tr = trTracks(pk),
+function trTicks(pk, w) {
+  const top = trTop(pk, w),
+    tr = trTracks(pk, w),
     low = tr.filter(t => Math.min(t.at, TRLV.length - 1) === top);
   return {
     top,
@@ -85,7 +87,7 @@ function trTicks(pk) {
 // the end screen's line about levels (always shown: unlocks are rare, so it says what this game did for them)
 function trEndMsg(s, r) {
   const lv = trLv(s.cfg.d),
-    { top, has } = trTicks(s.pk),
+    { top, has } = trTicks(s.pk, s.wm),
     left = TR_SIZES.filter(n => !has(n)).length;
   if (S.tdo) return 'Open all difficulties is on, so this game didn’t count toward unlocking.';
   if (r.up !== null) return `${TRLV[r.up][1]} is open. Pick it under How tricky? next time.`;
@@ -97,16 +99,16 @@ function trEndMsg(s, r) {
   return `A perfect game ticks off its size. ${left} more to open ${TRLV[top + 1][1]}.`;
 }
 // the ticks as chips (the Market's .mkticks); the one just ticked pops
-const trTickList = (pk, tick) => {
-  const { top, has } = trTicks(pk);
+const trTickList = (pk, tick, w) => {
+  const { top, has } = trTicks(pk, w);
   if (top >= TRLV.length - 1) return '';
   return `<ul class="mkticks">${TR_SIZES.map(n => `<li class="${has(n) ? 'ok' : ''}${n === tick ? ' new' : ''}"><span aria-hidden="true">${has(n) ? '✓' : ''}</span>${n}</li>`).join('')}</ul>`;
 };
 // the start screen's "next level" box: the ticks toward it (the lowest pack's, with per-pack unlocks)
-function trNextHTML(pk) {
+function trNextHTML(pk, w) {
   if (S.tdo)
     return `<p class="hh trnote">Open all difficulties is on (Settings): every level is open, and perfect games don’t count toward unlocking.</p>`;
-  const { top, has, names } = trTicks(pk);
+  const { top, has, names } = trTicks(pk, w);
   if (top >= TRLV.length - 1) return '';
   return (
     `<div class="trprog" role="group" aria-label="Your next level"><h5>Next level: ${TRLV[top + 1][1]}</h5>` +

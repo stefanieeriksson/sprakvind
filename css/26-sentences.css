@@ -969,3 +969,47 @@
   font-weight: 700;
   vertical-align: middle;
 }
+/* Word mode (games/trains-words.js): the pieces are short, so the carriages are too, and a long word still fits */
+.trw .sntans.th-train {
+  gap: 7px;
+}
+.trw .sntans.th-train .stile {
+  min-width: 38px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.trw .sntans.th-train .stile::before {
+  left: 3px;
+}
+.trw .sntans.th-train .stile::after {
+  right: 3px;
+}
+.trwn {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+/* the retry after a miss (every mode): the green carriage stays, a gap takes the next crate */
+.sntans.th-train span.stile {
+  display: grid;
+  place-items: center;
+}
+.sntans.th-train .stile.ok {
+  border-color: var(--p-s-solid, #1fa64a);
+  background: #c9f0d5;
+}
+.sntans.th-train .stile.gap {
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.45);
+}
+.sntry {
+  margin: 8px 0 0;
+}
+.trgo .trmd {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+}
+#snlen[hidden] {
+  display: none;
+}

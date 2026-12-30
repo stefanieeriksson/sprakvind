@@ -30,7 +30,7 @@ function prgWeek() {
     };
   });
 }
-// the open pack or DNA group nearest to Solid (three quarters of its words right twice or more): {n: name, k: how far, left}
+// the open pack or DNA group nearest to Solid (SOLID of its words right three times or more): {n: name, k: how far, left}
 function prgClosest() {
   const cand = [];
   for (const f of openFAM())
@@ -39,11 +39,12 @@ function prgClosest() {
   let best = null;
   for (const [id, n] of cand) {
     const cs = C.filter(inT([id])),
-      need = Math.ceil(cs.length * 0.75),
-      hi = cs.filter(c => box(c.id).b >= 3).length,
-      half = cs.filter(c => box(c.id).b === 2).length;
+      need = Math.ceil(cs.length * SOLID),
+      hi = cs.filter(c => box(c.id).b >= 4).length,
+      // the words on their way: one right answer is a third of it, two are two thirds
+      part = cs.reduce((t, c) => t + ([0, 0, 1, 2][box(c.id).b] || 0) / 3, 0);
     if (!cs.length || hi >= need) continue;
-    const k = Math.min(0.99, (hi + half * 0.5) / need);
+    const k = Math.min(0.99, (hi + part) / need);
     if (k > 0 && (!best || k > best.k)) best = { id, n, k, left: need - hi };
   }
   return best;

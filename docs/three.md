@@ -27,6 +27,11 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   styles, each a block in its own style with its name on it, the picked one in a cyan ring (Enamel, Candy, Flat, Alien, Lab); Block colours (the palettes show only when it is on); Blocks show (Word, Symbol, Both); the
   palettes; the eight colour pickers in Test mode. No sample words, no preview.
 
+- **Which words** (30 Dec 2026, not in Match 3): Starts with (letters, several at once; `js/core/starts.js`, the Casino has it too) and the
+  words' own levels (Need, Emerging, Getting there, Solid), with Prioritize (those first, others fill up) or Only. The screen says how
+  many words you are short for the board, and Start stays off then. At most 8 packs a game, as before; with a letter on and
+  nothing picked they come from every open pack, not just the DNA groups. A letter and a level together often leave too few words: known.
+
 ## Themes and colours
 
 - One theme in all four games since 18 Dec 2026 (her choice): Lab v4, with no buttons under the game. Its faint, still picture is behind

@@ -51,6 +51,7 @@ js/
     games.js            The activities (GAMES): each game describes itself with game(id, {...}) in its own file
                         (tab, icon, sizes, options, keys, leave wording, analytics names); everything reads it.
     questions.js        Asking a word one way or the other, wrong options, speaking.
+    starts.js           Starts with (Word Hunt, Casino): keep a game to words with certain first letters; rows with several on.
     sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
     replay.js           The replay list in the Casino and Run.
@@ -146,6 +147,8 @@ js/
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
     trains-slots.js     Trains' slot swaps (Translate mode; docs/slots.md): a word's xs phrase swapped half the time
                         from its own list or languages/<code>/slots.json; the slot's other phrases as extra carriages.
+    trains-words.js     Trains' Word mode (Spanish): a word's letters and syllables as carriages (trwSylEs splits it), the wrong
+                        ones, its levels (S.trp.w); and the one retry after a miss that every mode has (sntRetry).
     trains-voices.js    Trains with the voiced sentences (Test mode; Voiced only in core/voiced.js): the played packs'
                         languages/<code>/voiced/<pack>.json, every length, who said it above the train, Approve / Drop.
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from

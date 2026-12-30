@@ -54,7 +54,7 @@ const thSlice = v => TH_SLICES.find(x => x[0] === v) || TH_SLICES[0];
 // {pair: word pairs?, all: how many there are, g: how many you get}
 const thGet = c => {
   const pair = c.hm === 'match3' && c.v === 'pair',
-    all = pair ? thPool().length : thAspects().length;
+    all = pair ? thPool().length : c.hm === 'match3' ? thAspects().length : huPool(c).length;
   return { pair, all, g: Math.min(all, TH_MOST) };
 };
 const TH_LEAST = { survival: 3, match3: 4 }; // with fewer, the blocks match by themselves; Tempo and Casual take any number
@@ -649,6 +649,7 @@ SUI.thr = cfg => {
    ['meaning', 'Meaning']
  ])}</div>
  <div class="hpgroups"><h4 id="thgn"></h4><p id="thfrom"></p><ul id="thnames"></ul><p id="thtip"></p><p class="hpwords"><span id="thwords"></span> <button type="button" id="thclear">Use everything</button></p></div></div>
+ ${huPickRows(cfg)}
  <details class="hpmore" id="hpmore"><summary>More options</summary><div class="hpopts">
  <section class="hpsec" id="hpgame"><h4 class="hpsech">Game</h4>
  <div class="hpopt" data-hm="sent"><div><h4 id="hp-hs">Sentence under the word</h4></div>${hpSw('hs')}</div>
@@ -721,13 +722,15 @@ SUI.thr = cfg => {
               : 'You play with all of these. Click one to take it out.'
             : pair
               ? `Picked at random from ${all} words when you start.`
-              : !on
-                ? dna >= g
-                  ? `Picked at random from your ${dna} DNA groups when you start.`
-                  : `Your ${pl(dna, 'DNA group')} and ${pl(g - dna, 'random pack')}.`
-                : surv && c.hx === 'on'
-                  ? `Picked at random from ${all} when you start. The others join along the way.`
-                  : `Picked at random from ${all} when you start.`;
+              : !on && c.sw
+                ? `Picked from all your open packs when you start.`
+                : !on
+                  ? dna >= g
+                    ? `Picked at random from your ${dna} DNA groups when you start.`
+                    : `Your ${pl(dna, 'DNA group')} and ${pl(g - dna, 'random pack')}.`
+                  : surv && c.hx === 'on'
+                    ? `Picked at random from ${all} when you start. The others join along the way.`
+                    : `Picked at random from ${all} when you start.`;
       // a pill per group in its Library colour; a click takes it out of the pick
       $('#thnames').innerHTML =
         pair || !(on || all <= 12)
@@ -753,7 +756,9 @@ SUI.thr = cfg => {
         ? 'This is your pick in the Library.'
         : 'Pick packs or groups in the Library to play with those.';
       $('#thclear').hidden = !on;
-      $('#sgo').disabled = few;
+      const short = !m3 && ready ? huShortUpd(c, g) : 0;
+      stageEl.querySelectorAll('.huf').forEach(x => (x.hidden = m3));
+      $('#sgo').disabled = few || short > 0;
       $('#huxn').textContent = !rest
         ? 'All your groups are already playing.'
         : c.hx === 'on'
@@ -1255,6 +1260,10 @@ game('thr', {
       hx: d.hx === 'off' ? 'off' : 'on',
       hd: d.hd === 'on' ? 'on' : 'off',
       ht: d.ht === 'meaning' ? 'meaning' : 'word',
+      // which words (games/hunt.js): Starts with, their levels, and first or only those
+      sw: swOf(d.sw).join('+'),
+      wl: manyOf(d.wl, TH_LV).join('+'),
+      wo: d.wo === 'only' ? 'only' : 'prio',
       hs: d.hs === 'off' ? 'off' : 'on',
       v: thSlice(d.v)[0],
       // out of Test mode only Until you're stuck, with no goal (her choice, 18 Dec 2026)

@@ -199,10 +199,14 @@ function newSet(m, cfg) {
   // the Casino's other kinds of question (games/casino-sense.js): only words that have them
   const k = m === 'bet' ? wkOf(cfg.t) : 'orig',
     wk = k === 'orig' ? '' : k;
+  // the Casino's Starts with (core/starts.js); its other kinds of question don't use it
+  const st0 = m === 'bet' && !wk && swTest(setupOf(m).sw),
+    sw = st0 && (c => st0(c.es));
   let t = cfg.t,
     st = false;
   if (t === '*') {
-    const ts = topics().filter(f => !wk || wkCards(f.id, wk).length);
+    const ts = topics().filter(f => (!wk || wkCards(f.id, wk).length) && (!sw || openIn([f.id]).some(sw)));
+    if (!ts.length) return { m, n: 0 };
     t = ts[Math.floor(Math.random() * ts.length)].id;
     st = true;
   }
@@ -215,7 +219,8 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkPool(t, wk) : t ? openIn(ids) : openC()), n);
+    from = wk ? wkPool(t, wk) : t ? openIn(ids) : openC(),
+    q = fillSet(orderCards(sw ? from.filter(sw) : from), n);
   return {
     m,
     wk,
@@ -230,6 +235,7 @@ function newSet(m, cfg) {
     sn,
     endless,
     miss: [],
+    sw: sw ? setupOf(m).sw : '',
     key: endless ? 'survival' : cfg.n ? String(cfg.n) : 's',
     reps: q.length > new Set(q.map(c => c.id)).size
   };
@@ -295,7 +301,7 @@ function tdata() {
       st: status(o.id),
       n: cs.length,
       due: cs.filter(toReview).length, // shown as "to review"; due() still picks the words
-      sol: cs.filter(c => box(c.id).b >= 3).length,
+      sol: cs.filter(c => box(c.id).b >= 4).length,
       ex: o.ex,
       reg: o.ic
     };
@@ -492,7 +498,7 @@ function setup(m) {
     st = $('#stage'),
     ui = SUI[m](cfg, tdata());
   pickCfg = PICKM.includes(m) ? { m, cfg, ui } : null;
-  setCfg = { m, cfg };
+  setCfg = { m, cfg, upd: c => ui.upd(c) };
   look(lookOf(m));
   delete stageEl.dataset.shop; // the Market's shop colour is for a shift only
   stageEl.style.removeProperty('--shopc');

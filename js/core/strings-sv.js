@@ -2597,5 +2597,51 @@ window.SV_STRINGS = {
   'Progress: most learned first': 'Framsteg: mest inlärda först',
   'Progress: weakest first': 'Framsteg: svagast först',
   'Sort by area': 'Sortera efter livsområde',
-  'Sort by kind of word': 'Sortera efter ordklass'
+  'Sort by kind of word': 'Sortera efter ordklass',
+  Any: 'Alla',
+  'Starts with': 'Börjar på',
+  'Which words': 'Vilka ord',
+  Prioritize: 'Först',
+  Only: 'Bara',
+  Sound: 'Ljud',
+  'What you get': 'Du får',
+  'Three lives: a second miss on the same train costs one. The day goes by as you play. A chip for every 3 right.':
+    'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar. En mark för var tredje rätt.',
+  'Not quite. One more try.': 'Inte riktigt. Ett försök till.',
+  'The green carriage is in the right place.': 'Den gröna vagnen står på rätt plats.',
+  'None of the carriages is in the right place yet.': 'Ingen av vagnarna står på rätt plats än.',
+  'Correct on the second try': 'Rätt på andra försöket',
+  'A gap: the next crate goes here': 'En lucka: nästa låda hamnar här',
+  'No words here start with *. Pick more packs.': 'Inga ord här börjar på *. Välj fler paket.',
+  '# word start with *: # short, so some come back. Pick more packs for new ones.':
+    '# ord börjar på *: # för få, så några kommer tillbaka. Välj fler paket för nya.',
+  '# words start with *: # short, so some come back. Pick more packs for new ones.':
+    '# ord börjar på *: # för få, så några kommer tillbaka. Välj fler paket för nya.',
+  '# word to choose from.': '# ord att välja bland.',
+  '# words to choose from.': '# ord att välja bland.',
+  'No options: type it': 'Inga alternativ: skriv det',
+  'On (1 extra chip)': 'På (1 extra mark)',
+  'Listen only: the word is read aloud and shows after you answer. English questions are not affected. No options is for the English ones: you type the word.':
+    'Bara lyssna: ordet läses upp och visas när du har svarat. Frågor på svenska påverkas inte. Inga alternativ gäller de svenska: du skriver ordet.',
+  'Bet first, then type the word.': 'Satsa först, skriv sedan ordet.',
+  'I don’t know': 'Jag vet inte',
+  'How do you want to study?': 'Hur vill du plugga?',
+  'Read it': 'Läs',
+  'Write it': 'Skriv',
+  'New words are read. Words you know well are often written.':
+    'Nya ord läser du. Ord du kan bra får du ofta skriva.',
+  'Every card: read the word and say what it means.': 'Varje kort: läs ordet och säg vad det betyder.',
+  'Every card: you get the English and type the word.': 'Varje kort: du får svenskan och skriver ordet.',
+  '# of # words: # short. Pick more packs in the Library.':
+    '# av # ord: # för få. Välj fler paket i biblioteket.',
+  '# of # words: # short. Pick more packs in the Library, or more kinds of words.':
+    '# av # ord: # för få. Välj fler paket i biblioteket, eller fler sorters ord.',
+  '# of # words: # short. Pick more packs in the Library, or a smaller board.':
+    '# av # ord: # för få. Välj fler paket i biblioteket, eller en mindre plan.',
+  '# of # words: # short. Pick more packs in the Library, or more kinds of words, or a smaller board.':
+    '# av # ord: # för få. Välj fler paket i biblioteket, fler sorters ord eller en mindre plan.',
+  'Enough words for this board.': 'Tillräckligt med ord för den här planen.',
+  'First, or only these': 'Först, eller bara dessa',
+  'Picked from all your open packs when you start.': 'Väljs bland alla dina öppna paket när du börjar.',
+  '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket'
 };

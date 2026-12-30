@@ -223,7 +223,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Trains (Dec 2026): Mode Translate / Question (questions in every pack of every language, ja since 13 Dec 2026 via Gemini) and How
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
-  12, 20 at your top level; "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
+  12, 20 at your top level; Word mode (30 Dec 2026, Spanish only so far; games/trains-words.js, rules in its header: spell the
+  word out of letters and syllables) has levels of its own. Every mode has one retry after a miss; only first tries count.
+  "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings.
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
@@ -279,7 +281,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   changes (without / extra / on the side, on the side only for sauces); sauces are colour dots, the brown one "sauce".
 - Word boxes and pack levels (core/state.js; her rules, 16 Dec 2026): right = one box up, wrong = one box down and due at
   once; a word has a plant from box 2 (right once). Emerging (was Shaky; `shaky` in the code) at 15% of a pack in box 2+,
-  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 75% in box 3+. Packs never fade with time. Names should encourage.
+  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 65% in box 4+ (30 Dec 2026, her rule; 75% in box 3+ came too early).
+  New packs still open at Solid. Packs never fade with time. Names should encourage. A darker green level above Solid comes
+  later (name ideas: Evergreen, Second nature, Rooted, Fluent); she doesn't want it to force typing or producing words.
 - She works in this chat: no background tasks or agents (she said so, 12 Dec 2026). Push to `main` with
   `git pull --rebase` (no merge commits).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
@@ -316,6 +320,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
 
 - New pet content and more pet sentences (pack the bag, look what I found, outings, hidden meanings): `docs/ideas-pet.md`
   (15 Dec 2026).
+- Trains: `docs/ideas-trains.md` (the missing carriage).
 - Charity milestone badges shown in the pet's room.
 - Ticket office "more options" and Chatty / Decoy versions (`hard`) for fr, sv and ja
   (es and de have them).
