@@ -104,16 +104,18 @@ function casShort(cfg) {
   $('#sgo').disabled = !!test && !have;
 }
 // The 4th chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
-// and do without the four answers: you build the word from syllables, with the same crates as Trains' Easy
+// and do without the four answers: you build the word from syllables, Easy with the crates of Trains' Easy,
+// Advanced with those of its Expert, as in the Study Hall
 // (bldOpen in games/trains-words.js; only the languages that has syllables).
-const casCan = c => c.dir === 'p' && !bs.wk && hideOf('bet', 'typ') === 'on' && bldCan(c);
+const CAS_4TH = { easy: 'e', adv: 'x' }; // the setting → the Trains level of the pieces
+const casCan = c => c.dir === 'p' && !bs.wk && !!CAS_4TH[hideOf('bet', 'typ')] && bldCan(c);
 function casBuild(c, onDone) {
   $('#stage .opts').insertAdjacentHTML(
     'afterend',
     `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" class="pri" id="casok">Check</button></div></div>`
   );
   const ok = $('#casok'),
-    b = bldOpen($('#stage .casbuild'), c, 'e', n => (ok.disabled = !n));
+    b = bldOpen($('#stage .casbuild'), c, CAS_4TH[hideOf('bet', 'typ')], n => (ok.disabled = !n));
   ok.onclick = () => {
     const x = b.check();
     ok.parentNode.style.visibility = 'hidden'; // Next is on the result card
@@ -614,7 +616,8 @@ game('bet', {
       'off',
       [
         ['off', 'Off'],
-        ['on', 'On']
+        ['easy', 'Easy'],
+        ['adv', 'Advanced']
       ],
       'The 4th chip'
     ]
@@ -624,7 +627,7 @@ game('bet', {
   optsNote: () =>
     NOTE_WORD +
     (trwHas()
-      ? ' The 4th chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from.'
+      ? ' The 4th chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from. Advanced has letters too, and many more pieces that don’t belong.'
       : ''),
   keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',
