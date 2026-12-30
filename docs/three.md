@@ -64,7 +64,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 ## Survival, Tempo and Casual
 
 `js/games/hunt.js`, `css/35-hunt.css`. The meaning or the word stands above the board, one at a time, and you click what belongs to
-it. The first time the start screen opens it shows Casual, 16 words, the word on top.
+it. The first time the start screen opens it shows Casual, 16 words, the meaning on top (31 Dec 2026; the word before that).
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
