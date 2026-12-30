@@ -1019,15 +1019,11 @@
 .sntans.th-train.fixed {
   overflow-x: auto;
 }
-/* the second try: a gap to fill (on = the next piece goes there); a filled one keeps a narrow slot for more */
+/* the second try: a slot for every missing piece (on = the next piece goes there) */
 #stage .stile.gap {
   min-width: 52px;
   border-style: dashed;
   background: rgba(255, 255, 255, 0.45);
-}
-#stage .stile.gap.more {
-  min-width: 22px;
-  padding-inline: 4px;
 }
 #stage .stile.gap.on {
   background: rgba(255, 255, 255, 0.85);

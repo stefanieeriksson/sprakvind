@@ -376,7 +376,7 @@ function huHud(s) {
   }
   if (s.c.hm === 'tempo') set('#hua', huTime(s.ms));
   else set('#hua', s.first);
-  set('#hual', s.c.hm === 'tempo' ? 'time' : 'correct the first time');
+  set('#hual', s.c.hm === 'tempo' ? 'time' : 'first time');
   set('#hur', s.round);
   set('#hus', s.turns); // the arrows, as on the end screen
   set('#husl', s.turns === 1 ? 'skip' : 'skips');

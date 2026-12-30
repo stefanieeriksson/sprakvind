@@ -11,8 +11,8 @@
 // - It has its own How tricky? levels (S.trp.w, games/trains-tricky.js).
 // - Word progress as in the other modes: half a step for right the first time, with packs picked; nothing is ever lost.
 // The second try (all modes, and where a word is built in the Casino and the Study Hall; her rules, 31 Dec 2026): what was
-// correct turns green and stays, everything else goes back to the crates, and a gap stands where something is missing (it
-// doesn't say how many pieces: "ta" can also be t + a). Correct means the longest run in the correct order (bldAlign); of
+// correct turns green and stays, everything else goes back to the crates, and there is one slot for every piece that is
+// missing. Correct means the longest run in the correct order (bldAlign); of
 // two that swapped places the one you put first stays. After a second miss the answer shows, in one row (fixHTML). Only a first
 // try counts for the score, chips, levels and word progress; in Survival a life goes after the second miss.
 // Spanish, German and Swedish: splitting words into syllables needs rules per language (games/trains-syllables.js).
@@ -273,18 +273,20 @@ const fixKey = kinds =>
     .join('')}</p>`;
 
 // ---------- building, and the second try ----------
-// segs: {k} a green piece that stays, or {ks} a stretch you fill (the first try is one stretch); on: the stretch the next piece
-// goes to
+// segs: {k} a green piece that stays, or {ks} what you fill: the first try is one open stretch, the second has a slot for each
+// missing piece. on: where the next piece goes
 const bldNew = () => ({ segs: [{ ks: [] }], on: 0, tried: false });
 const bldList = m =>
   m.segs.length === 1 && m.segs[0].ks ? m.segs[0].ks : m.segs.flatMap(x => x.ks || [x.k]);
 function bldAdd(m, k) {
-  const x = m.segs[m.on];
-  if (!x || !x.ks) return;
-  x.ks.push(k);
-  // on to the next gap that is still empty; a click on a gap goes back to it
-  const next = [...m.segs.keys()].filter(i => m.segs[i].ks && !m.segs[i].ks.length);
-  if (next.length) m.on = next.find(i => i > m.on) ?? next[0];
+  const free = i => m.segs[i] && m.segs[i].ks && !(m.tried && m.segs[i].ks.length);
+  if (!free(m.on)) m.on = [...m.segs.keys()].find(free) ?? -1;
+  if (m.on < 0) return; // every slot is full
+  m.segs[m.on].ks.push(k);
+  if (!m.tried) return;
+  // on to the next slot that is still empty; a click on a slot goes back to it
+  const next = [...m.segs.keys()].filter(free);
+  m.on = next.find(i => i > m.on) ?? next[0] ?? -1;
 }
 function bldOff(m, k) {
   const i = m.segs.findIndex(x => x.ks && x.ks.includes(k));
@@ -297,16 +299,46 @@ function bldWipe(m) {
   m.on = m.segs.findIndex(x => x.ks);
 }
 const bldFull = m => m.segs.every(x => !x.ks || x.ks.length);
-// after a miss: the correct pieces stay, the others go back, and a gap opens where something is missing
+// after a miss: the correct pieces stay, the others go back, and every missing piece gets a slot. A piece you had put together
+// from smaller ones (t + a for "ta") stays as the whole one, so that what fills the slots is always among the crates
 function bldRetry(m, toks, all, word) {
-  const at = bldList(m).slice();
+  const at = bldList(m).slice(),
+    low = t => t.toLocaleLowerCase(LANG.code),
+    row = bldAlign(
+      toks,
+      at.map(k => all[k]),
+      word
+    );
   m.was = at.map(k => all[k]).join('\u0001');
-  m.segs = bldAlign(
-    toks,
-    at.map(k => all[k]),
-    word
-  ).flatMap(x => (x.ok ? x.ok.map(i => ({ k: at[i] })) : x.miss.length ? [{ ks: [] }] : []));
-  m.on = m.segs.findIndex(x => x.ks);
+  const segs = [],
+    used = new Set();
+  row.forEach((x, n) => {
+    if (!x.ok) return x.miss.forEach(() => segs.push({ ks: [] }));
+    const next = row[n + 1],
+      to = next
+        ? next.ok
+          ? next.at
+          : next.miss.length
+            ? next.miss[0]
+            : row[n + 2]
+              ? row[n + 2].at
+              : toks.length
+        : toks.length;
+    if (to - x.at === x.ok.length)
+      x.ok.forEach((i, y) => {
+        const same = low(all[at[i]]) === low(toks[x.at + y]);
+        if (same) used.add(at[i]);
+        segs.push(same ? { k: at[i] } : { k: -1, t: toks[x.at + y] });
+      });
+    else for (let j = x.at; j < to; j++) segs.push({ k: -1, t: toks[j] });
+  });
+  segs.forEach(x => {
+    if (x.k !== -1) return;
+    x.k = all.findIndex((t, k) => low(t) === low(x.t) && !used.has(k));
+    used.add(x.k);
+  });
+  m.segs = segs;
+  m.on = segs.findIndex(x => x.ks);
   m.tried = true;
 }
 // what stands there now. text(k, j) = piece k as the j-th
@@ -322,9 +354,9 @@ const bldHTML = (m, text) => {
             `<button type="button" class="stile" data-pk="${k}" lang="${LANG.code}">${esc(text(k, ++j))}</button>`
         )
         .join('');
-      if (!m.tried) return own;
-      if (!x.ks.length) j++;
-      return `${own}<button type="button" class="stile gap${m.on === i ? ' on' : ''}${x.ks.length ? ' more' : ''}" data-gap="${i}" aria-label="${m.on === i ? 'The gap you fill now' : 'A gap: click to fill it'}"></button>`;
+      if (!m.tried || x.ks.length) return own;
+      j++;
+      return `<button type="button" class="stile gap${m.on === i ? ' on' : ''}" data-gap="${i}" aria-label="${m.on === i ? 'The gap you fill now' : 'A gap: click to fill it'}"></button>`;
     })
     .join('');
 };
