@@ -104,7 +104,8 @@ function casShort(cfg) {
   $('#sgo').disabled = !!test && !have;
 }
 // The 4th chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
-// and do without the four answers: you build the word from syllables, Easy with the crates of Trains' Easy,
+// and do without the four answers: you build the word from syllables, Easy with the crates of Trains' Easy
+// and a few more wrong ones,
 // Advanced with those of its Expert, as in the Study Hall
 // (bldOpen in games/trains-words.js; only the languages that has syllables).
 const CAS_4TH = { easy: 'e', adv: 'x' }; // the setting → the Trains level of the pieces
@@ -562,6 +563,21 @@ function slotReveal(s, then) {
   setTimeout(then, rm ? 1100 : 2300 + (reels.length - 1) * 500);
 }
 
+// the 4th chip: with a piece placed, a click on the table is the Check button (her wish, 31 Dec 2026). Not on a button or a piece,
+// nor between the pieces to pick, where a near miss would hand in the word. It listens before the one below (capture), and
+// keeps the click to itself, so that one click never both checks and goes on
+document.addEventListener(
+  'click',
+  e => {
+    const ok = mode === 'bet' && inProg === 'bet' && $('#stage .casbuild:not(.hid) #casok');
+    if (!ok || ok.disabled || ok.parentNode.style.visibility === 'hidden') return;
+    if (!e.target.closest || !e.target.closest('#stage')) return;
+    if (e.target.closest('button, a, input, .bldl, [data-say]')) return;
+    e.stopPropagation();
+    ok.click();
+  },
+  true
+);
 // phones: tapping the table moves on, like Next (the button stays in its row under the answers)
 document.addEventListener('click', e => {
   if (

@@ -49,7 +49,8 @@ function trwPool() {
 }
 const trwRnd = ([a, b]) => a + Math.floor(Math.random() * (b - a + 1));
 // the carriages of a word at a level, and the crates that don't belong
-function trwTiles(c, d) {
+// (more: another number of extra ones than the level's, [least, most])
+function trwTiles(c, d, more) {
   const { art, ws } = trwParts(c),
     split = TRW_SYL[LANG.code],
     // a name keeps its capital ("Francia")
@@ -68,7 +69,7 @@ function trwTiles(c, d) {
     body = syl.flatMap((s, i) => (keep.has(i) ? [s] : [...s]));
   }
   const toks = (art ? [art] : []).concat(body);
-  return { toks, extra: trwExtra(c, toks, d, one, art) };
+  return { toks, extra: trwExtra(c, toks, d, one, art, more) };
 }
 // letters that are easy to mix up: the wrong ones are worth thinking about
 const TRW_LIKE = [
@@ -110,8 +111,8 @@ const trwCaps = (toks, more) =>
   toks.some(t => /^\p{Lu}/u.test(t))
     ? more.map((t, i) => (i % 2 || t[0] === 'ß' ? t : t[0].toUpperCase() + t.slice(1)))
     : more;
-function trwExtra(c, toks, d, one, art) {
-  const k = one && d === 'e' ? 0 : trwRnd(TRW_MORE[d]);
+function trwExtra(c, toks, d, one, art, more) {
+  const k = one && d === 'e' && !more ? 0 : trwRnd(more || TRW_MORE[d]);
   if (!k) return [];
   const has = new Set(toks.map(t => t.toLowerCase())),
     out = [],
@@ -242,12 +243,13 @@ const fixKey = row =>
 // ---------- a word to build outside Trains: the Casino's 4 chip, the Study Hall's Write it ----------
 // can it be built (a language with syllables, a word that can be cut up)
 const bldCan = c => trwHas() && !!trwParts(c);
+const BLD_MORE = { e: [2, 5] }; // Easy has a few more wrong pieces here than in Trains (her choice, 31 Dec 2026)
 const BLD_HTML =
   '<div class="bldw" aria-label="Your word" aria-live="polite"></div><div class="bldl" role="group" aria-label="Pieces to pick"></div>';
 // in el (which holds BLD_HTML), with the crates of a Trains level; change(n) after every pick, n = how many are placed.
 // check() locks it and shows what was wrong: {ok, fix: that row, or ''}
 function bldOpen(el, c, d, change) {
-  const t = trwTiles(c, d),
+  const t = trwTiles(c, d, BLD_MORE[d]),
     all = mix(t.toks.concat(t.extra)),
     L = LANG.code,
     top = el.querySelector('.bldw'),
