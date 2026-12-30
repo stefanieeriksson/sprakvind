@@ -1,0 +1,460 @@
+/* 43-welcome-town.css: Welcome designs 6 (6a–6c) and 9, the town (ui/welcome-town.js). */
+.welt {
+  min-height: min(600px, calc(100dvh - 40px));
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+.wtart,
+.wtart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.welt > :not(.wtart):not(.welx) {
+  position: relative;
+}
+.wtbox {
+  justify-self: center;
+  width: min(600px, calc(100% - 32px));
+  margin-top: 56px;
+  text-align: center;
+}
+.welt .welhd {
+  padding: 0;
+}
+.welt .welhd h2 {
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.02;
+}
+.welt .welhd p {
+  margin-inline: auto;
+  max-width: 36ch;
+}
+.wtgo {
+  margin-top: 22px;
+  min-height: 62px;
+  padding: 0 44px;
+  border: 0;
+  border-radius: 18px;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: 26px;
+}
+.wtgo:active {
+  transform: translateY(3px);
+}
+.wtelse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 22px 0 4px;
+}
+.wtelse button {
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.welt .welft {
+  grid-row: 3;
+  padding-left: 28px;
+}
+.wtgo:focus-visible,
+.wtelse button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* 6: the map */
+.welt6 {
+  background: #f1e6cc;
+  color: #3b2a17;
+}
+.welt6 .wtbox {
+  padding: 26px 28px 22px;
+  border: 3px solid #8a6a3d;
+  border-radius: 10px;
+  background: #fffaf0;
+  box-shadow:
+    0 0 0 6px #fffaf0,
+    0 0 0 8px #8a6a3d,
+    0 18px 40px -16px rgba(59, 42, 23, 0.55);
+}
+.welt6 .wtbox::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: #b5452a;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2);
+}
+.welt6 .wtgo {
+  background: #b5452a;
+  color: #fff;
+  box-shadow: 0 5px 0 #7a2a12;
+}
+.welt6 .wtelse button {
+  background: #f1e6cc;
+  color: #3b2a17;
+}
+.welt6 .welft {
+  background: rgba(241, 230, 204, 0.92);
+}
+.wt6n text {
+  font:
+    italic 700 15px Manrope,
+    system-ui,
+    sans-serif;
+  fill: #8a6a3d;
+  letter-spacing: 0.06em;
+}
+
+/* 9: the postcard / travel poster */
+.welt9 {
+  border: 14px solid #f3ead6;
+  border-radius: 28px;
+  background: #f2c879;
+  color: #1d2a52;
+}
+.welt9 .welhd h2 {
+  font-size: clamp(30px, 4.8vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.welt9 .welhd p {
+  color: #1d2a52;
+  font-weight: 600;
+}
+.welt9 .wtgo {
+  position: relative;
+  border-radius: 6px;
+  background: #b5452a;
+  color: #fff;
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.welt9 .wtgo::after {
+  content: '';
+  position: absolute;
+  inset: 8px 22px;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.welt9 .wtelse button {
+  background: #f3ead6;
+  color: #1d2a52;
+}
+.welt9 .welft {
+  background: #2f6b7a;
+  color: #fff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wtgo:hover {
+    filter: brightness(1.08);
+  }
+  .wtelse button:hover {
+    filter: brightness(1.06);
+  }
+}
+@media (max-width: 760px) {
+  .wtbox {
+    margin-top: 48px;
+  }
+  .welt6 .wtbox {
+    padding: 20px 16px 16px;
+  }
+  .welt .welft {
+    padding: 10px 16px 16px;
+  }
+  .wtgo {
+    padding: 0 30px;
+  }
+}
+
+/* 6a–6c: built on the map (6). The other two ways in are cards (picture, name, one line); Find out shines. */
+.welt6x .wtbox {
+  width: min(640px, calc(100% - 32px));
+}
+.wtcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  text-align: left;
+}
+.wtc {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wtci svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+.wtct b {
+  display: block;
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.wtct small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+.wtc:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+/* Find out shines: a slow glow and a light sweeping across now and then */
+.wtshine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: wtglow 2.8s ease-in-out infinite;
+}
+.wtshine span {
+  position: relative;
+  z-index: 1;
+}
+.wtshine::after {
+  content: '';
+  position: absolute;
+  inset: -20% auto -20% -40%;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  animation: wtsweep 4.2s ease-in-out infinite;
+}
+@keyframes wtsweep {
+  0%,
+  55% {
+    left: -40%;
+  }
+  85%,
+  100% {
+    left: 120%;
+  }
+}
+@keyframes wtglow {
+  50% {
+    box-shadow:
+      0 5px 0 var(--wtsh, #7a2a12),
+      0 0 0 8px var(--wtgl, rgba(181, 69, 42, 0.18)),
+      0 0 34px 6px var(--wtgl, rgba(181, 69, 42, 0.35));
+  }
+}
+.welt6x .wtgo {
+  min-height: 70px;
+  padding: 0 56px;
+  font-size: 30px;
+}
+/* 6a: by day on old paper, the Café card in mustard (as in design 1), the Arcade card in teal */
+.welt6a .wtc-new {
+  background: #e8b44f;
+  color: #3b1f0c;
+}
+.welt6a .wtc-arcade {
+  background: #2f6b7a;
+  color: #fff;
+}
+/* 6b: the town in the evening, a dark wooden sign, lamp-yellow Find out */
+.welt6b {
+  background: #1f2a44;
+  color: #fdf6e3;
+}
+.welt6b .wtbox {
+  border-color: #c99a5b;
+  background: #3b2a1c;
+  box-shadow:
+    0 0 0 6px #3b2a1c,
+    0 0 0 8px #c99a5b,
+    0 22px 50px -16px rgba(0, 0, 0, 0.7);
+}
+.welt6b .welhd p {
+  color: #eadfc8;
+}
+.welt6b .wtgo {
+  --wtsh: #b88a22;
+  --wtgl: rgba(246, 196, 83, 0.35);
+  background: #f6c453;
+  color: #2a1a0c;
+  box-shadow: 0 5px 0 #b88a22;
+}
+.welt6b .wtc {
+  background: #fdf6e3;
+  color: #2a1a0c;
+  box-shadow: inset 0 0 0 2px #c99a5b;
+}
+.welt6b .wtc-new .wtci {
+  color: #b5452a;
+}
+.welt6b .wtc-arcade .wtci {
+  color: #2f6b7a;
+}
+.welt6b .welft {
+  background: rgba(22, 32, 58, 0.92);
+  color: #fdf6e3;
+}
+.welt6b .wt6n text {
+  font-style: normal;
+}
+/* 6c: soft watercolours, a folded paper map as the sign, the cards as tiles with the picture on top */
+.welt6c {
+  background: #fbf6ee;
+  color: #4a3550;
+}
+.welt6c .wtbox {
+  border: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 32.8%,
+      rgba(120, 90, 110, 0.07) 33.3%,
+      transparent 33.8%,
+      transparent 66.2%,
+      rgba(120, 90, 110, 0.07) 66.7%,
+      transparent 67.2%
+    ),
+    #fffdf9;
+  box-shadow: 0 20px 44px -18px rgba(90, 60, 80, 0.45);
+}
+.welt6c .wtbox::before {
+  display: none;
+}
+.welt6c .wtgo {
+  --wtsh: #9c4f72;
+  --wtgl: rgba(214, 110, 150, 0.3);
+  background: linear-gradient(135deg, #e07a9b, #b5839b 55%, #8f7fc4);
+  color: #fff;
+  box-shadow: 0 5px 0 #9c4f72;
+}
+.welt6c .wtc,
+.welt6d .wtc {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px;
+  padding: 16px 14px;
+  text-align: center;
+}
+.welt6c .wtc-new {
+  background: #fbe3b4;
+  color: #5a3608;
+}
+.welt6c .wtc-arcade {
+  background: #cfe6ee;
+  color: #1f4a5c;
+}
+.welt6c .welft {
+  background: rgba(251, 246, 238, 0.94);
+}
+/* 6d: 6b's evening town, with a light folded-paper sign as in 6c: navy, cream and lamp yellow (the cosy night room) */
+.welt6d {
+  background: #1f2a44;
+  color: #1d2a52;
+}
+.welt6d .wtbox {
+  border: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 32.8%,
+      rgba(29, 42, 82, 0.07) 33.3%,
+      transparent 33.8%,
+      transparent 66.2%,
+      rgba(29, 42, 82, 0.07) 66.7%,
+      transparent 67.2%
+    ),
+    #fdf8ee;
+  box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.7);
+}
+.welt6d .wtbox::before {
+  display: none;
+}
+.welt6d .welhd p {
+  color: #3a4566;
+}
+.welt6d .wtgo {
+  --wtsh: #b88a22;
+  --wtgl: rgba(246, 196, 83, 0.4);
+  background: #f6c453;
+  color: #1d2a52;
+  box-shadow: 0 5px 0 #b88a22;
+}
+.welt6d .wtc-new {
+  background: #f8e6bd;
+  color: #4a2c0c;
+}
+.welt6d .wtc-arcade {
+  background: #dfe6f2;
+  color: #1d2a52;
+}
+.welt6d .welft {
+  background: rgba(22, 32, 58, 0.92);
+  color: #fdf6e3;
+}
+/* 6e: 6a with other colours on the two cards: mustard and sage, no teal */
+.welt6e .wtc-new {
+  background: #e8b44f;
+  color: #3b1f0c;
+}
+.welt6e .wtc-arcade {
+  background: #a9c27f;
+  color: #22300f;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wtc:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+  }
+}
+@media (max-width: 760px) {
+  .welt6x .wtgo {
+    padding: 0 36px;
+    font-size: 26px;
+  }
+  .wtcards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .wtc {
+    padding: 10px 12px;
+  }
+  .welt6c .wtc,
+  .welt6d .wtc {
+    grid-template-columns: 40px minmax(0, 1fr);
+    justify-items: start;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wtshine,
+  .wtshine::after {
+    animation: none;
+  }
+}

@@ -690,13 +690,17 @@
     height: 38px;
   }
 }
-/* full-colour game tiles (games' art, Dec 2026): the drawing fills the square, background included */
+/* full-colour game tiles (games' art, Dec 2026): the drawing fills the square, background included.
+   The Garden's button group is also called .gart (css/15-garden.css): its padding, rounding and backing are undone here */
 #tabs .gi > svg.gart,
 .pnb .gi > svg.gart,
 .welj .wji > svg.gart {
   width: 100%;
   height: 100%;
   margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
   fill: #000;
   stroke: none;
   stroke-width: 1;

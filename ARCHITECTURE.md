@@ -14,11 +14,14 @@ index.html              The page shell: header, the game box (#stage), dialogs, 
                         Links the 25 style files and loads js/boot.js. No game code in here.
 languages/
   index.json            Which languages are built in, in picker order: ["es","de","fr","sv","ja","en"].
-  meta.json             Every language's meta + word count, loaded at start-up for the language pickers.
+  meta.json             Every language's meta + word count, loaded at start-up for the language pickers (and
+                        `sense`: which packs have Subtext / What fits? questions, window.PAL_META).
                         MADE by tools/check.js (it rewrites it when it is out of date; commit the change).
   <code>/language.json  One per language: meta, ui, shops, pet and witness lines, colours, sizes…; "packs" lists the
                         word pack ids in display order. THE SOURCE.
   <code>/first-round.json  The first round's questions, if the language has them ("firstRound": true in language.json).
+  <code>/sense/<pack>.json  Subtext and What fits? questions (docs/sense.md); <pack>.notes.json is for review only
+                        (never loaded, never copied to the web copy).
   <code>/packs/<id>.json  One word pack each: its group fields (id, t, en, native, ex, ic, hue, lv…) + "words".
                         How to add one: docs/adding-word-packs.md.
 products/                The products (docs/products-design.md): one engine, one product per deployment.
@@ -70,9 +73,15 @@ js/
     casino-sense.js     The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition,
                         clue, mix, from a word's `more` field. One row on the start screen (S.hide.bet.kind, s.wk); a
                         language gets it with a line in WKASK. Chips count, word progress doesn't; no replay list.
-    first-round.js      The first round (Test mode, docs/first-round.md): 7 questions on the Casino's table (betGo hands over
-                        when the set has `first`), which question comes next, the category (FR_CATS), the score card.
+                        Also Subtext and What fits? (kinds st, wf), whose questions come from casino-subtext.js.
+    casino-subtext.js   Subtext and What fits? (Test mode, docs/sense.md): fetches languages/<code>/sense/<pack>.json (the
+                        packs meta.json lists), puts the questions on their words' cards, fills plugs and slots, six
+                        answers; a right answer counts for its word (record), a wrong one does nothing.
+    first-round.js      The first round (docs/first-round.md): 7 questions on the Casino's table or the Arcade's track (betGo and
+                        runGo hand over when the set has `first`), which question comes next, the level (FR_CATS), saved in S.fr.
                         Started from the welcome screen; questions in languages/<code>/first-round.json, fetched then.
+    after-round.js      The screen after the first round: the level, the situations (FR_NEEDS, saved in S.fr.need, change nothing
+                        yet) and on to the Café (goCafe). Three designs.
     run.js              Run ("run"): the 8-bit side-scroller. Also holds GO = {cards, bet, run}. A random power-up
                         every 5 right in a row, a new world every 10 questions (RWORLDS), the optional ghost runner.
     market.js           El Mercado ("mkt"): shops with shelves, orders, tips. Goods shops get one fixed, sorted
@@ -83,6 +92,11 @@ js/
     market-vary.js    Hand-written goods orders with another colour or number each time (mkVary); what stays as written.
     market-voiced.js  Voiced orders (Test mode): a goods shop's languages/<code>/voiced/market-<shop>.json joins its orders;
                       Voiced only On / All / Unapproved; the bubble says who talks, with Approve / Drop (core/voiced.js).
+    (bad orders)      languages/<code>/voiced/bad_examples/market-<shop>.json: orders removed from the game (ids
+                      x_<id>_<yyyy_mm_dd>, reason in "drop"); never loaded (the build copies only voiced/*.json), kept as
+                      examples of what not to write. Never copy from them.
+    market-dna.js     Generic DNA orders: languages/<code>/voiced/market-dna.json, written once per language with gaps
+                      ({x:1}, {x:pl}, {x:3}) filled from the shelf; 35% of DNA customers in a shop with its own DNA orders.
     market-services.js  El Mercado services: booking desk and ticket office (forms), with the ticket
     market-fix.js     The fix-it service: WHERE / WHAT / (WHEN) rows and the 16-tool shelf; its check and words.
     market-fix-art.js The fix-it service's drawn pictures (rooms and things), shown for "@key" in fix.e.
@@ -94,6 +108,7 @@ js/
     market-harder.js  Customer levels Basic / Chatty / Decoy (start-screen switches, per language): goods shops, the mixed
                         market, the ticket office; the generated small talk and decoy sentences.
                         office's More options (extras TXTRA, meals TMEAL) and its Chatty / Decoy versions.
+    market-adapt.js   The Market's Order type: Adaptive (the ladders, up/down) or types picked by hand, the proposals, labels' Auto.
     pet-witness-common.js  Shared by pet and witness: recording words, tiles, hearing lines.
     pet.js              Pocket pet ("pet"): meters, growth, wardrobe (PITEMS), room colours,
                         the four "How tricky?" levels (PLV, petPool) and the Wishes meter.
@@ -137,6 +152,10 @@ js/
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported
                         as JSON (sprakvind-review/1) for Claude or Gemini (docs/gemini-tasks.md, "Preview feedback").
                         "New pictures": redrawn pictures, old / new / richer side by side (data/preview-art.json).
+    order-review.js   Order review (Test mode, Admin): the Market's voiced orders one by one, to Approve or Drop.
+    coverage.js         Coverage ("cov", Test mode, laptops): which language content exists per pack and language, and where it
+                        is used. Counts read live from the language files; the constructs, where they are used and notes
+                        from data/coverage.json (kept by Claude). Tabs: Summary, Activities, Words, Activity content.
     garden.js           The garden ("col"): a bed per pack with at least one plant (a word right once), best words first; sort switch.
                         Laptops: the left panel's pick and status chips steer it; phones: its own row of pack levels.
                         Back on phones since Dec 2026: a waiting pick shows at its top there.
@@ -154,7 +173,8 @@ js/
     art.js              Drawn creatures and people (seeded by the word).
     plants.js           The garden's plants, in two looks (Growing blooms, Growing plants), picked with the
                         switch at the top right of the Garden; kept on the device.
-    sidebar.js          The overview beside the game. It is the pack picker (One · Many) on every screen:
+    sidebar.js          The overview beside the game (the Library): View by on top, then the folders: DNA first (the same
+                        in every view), then the word packs by View by (Life area · Kind of word · Level; packFolders in core/sets.js). It is the pack picker (One · Many) on every screen:
                         on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere
                         (Market, Pet, Witness, Kiosk, rounds) it changes the shared pick (panelPick in core/sets.js),
                         which Market, Pet and Witness ignore; the Garden shows what is picked there.
@@ -165,12 +185,21 @@ js/
                         localStorage "sprakvind-palettes" (not in S), applied as CSS variables --p-<slot>.
     settings.js         The settings drawer: language picker, language files, switches,
                         and "Move your progress" (download / load a progress file, format palabritas-progress/1).
-    welcome.js          The welcome screen (first visit only, or click the Språkvind logo): language cards,
-                        "Start by meeting your pet", "Or jump straight in", "How it works". Also the garden
-                        panel folding to a slim strip with its round button (ovSync). Remembered in S: wel (seen), ovc (folded);
-                        the last activity S.lm is kept by noteMode/lastMode in header.js.
+    alts.js             The designs being tried out (try/ branches, preview): round 1 2 3 buttons on a screen (ALTS, altOf, altDots),
+                        kept on the device; hidden in Settings → Testing; never on the public address.
+    welcome-art.js      The welcome screen's drawings: the evening street, the card and the cartridge, the wind with words.
+    welcome-original.js The welcome screen as it was until 21 Dec 2026, whole, as design 0.
+    welcome-town.js     Welcome designs 6 (with 6a–6c) and 9, the town: a map and a postcard.
+    welcome.js          The welcome screen (first visit only): the first round in the Casino or the Arcade, or straight to the
+                        Café, and the other languages. Three designs. Also the garden panel folding to a slim strip with its
+                        round button (ovSync). Remembered in S: wel (seen), ovc (folded); the last activity S.lm is kept by
+                        noteMode/lastMode in header.js.
+    progress.js         The progress panel, opened from the logo on top of the game: streak and week (S.dy), flowers, the pack
+                        closest to Solid, what's next, the pet. Three designs.
+    progress-ideas.js   Progress panel designs 4–7 (concepts): situations you can handle, your town, Market level, this week vs last.
     focus.js            Focus mode (always on): during a round, class "focus" on <html> hides the side pane
-                        and the header's tabs and metrics; the logo then asks to leave (focusLeave) and goes back to the set-up screen.
+                        and the header's tabs and metrics; ✕ Leave (or Esc) goes back to the start screen (focusLeave);
+                        ✕ takes Settings' place, in Test mode it sits beside it.
     idle.js             Battery: pauses endless animations after 40 s untouched, starts them again at any touch.
   app/
     wiring.js           Start-up wiring: dialogs, observers, tab clicks, settings switches, reset.
@@ -179,16 +208,19 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
+docs/content-map.md      Where every game's sentences, orders and questions come from, live / Test / preview, per language.
+docs/sense.md            Subtext and What fits? (Casino question types, Following): the format, plugs, the notes file.
 docs/slots.md            Slots: example sentences with a swappable phrase (shared lists per language, xs in a word), her design.
 docs/ideas-words-and-characters.md  Ideas (not built): more per word, sentence tags, the house voice, the station-café cast, the assessment.
 docs/adding-word-packs.md  How to add a word pack or words (written so a Claude chat with no context can follow it).
 docs/pack-template.json A pack file to copy.
 docs/shops-schema.md    The format of shops and services in a language file (ticket office: more, hard).
 docs/market-art.md      The Market's drawing style (every shelf picture) and how to add a drawing.
+docs/tile-art.md        The header tiles' drawing style (each game's `art`), the colours taken and how to draw one.
 docs/pet-schema.md      The format of the pet part of a language file, with the full Spanish example.
 docs/language-gaps.md   What some languages still lack (Japanese most often, e.g. no generated Market orders).
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
@@ -200,7 +232,8 @@ tools/
   check.js              Validates every language (folder layout + the game's own checkPack) and keeps
                         languages/meta.json up to date. `node tools/check.js`
   voiced-ids.js         Gives every voiced sentence and order a stable id (docs/voices.md, "Codes").
-  voiced-check.js       Checks the voiced files (format, ids, voices, shop items…; not the language). Exit 1 on errors.
+  voiced-check.js       Checks the voiced files (format, ids, voices, shop items, the spread and tells of hard orders…; not the language). Exit 1 on errors.
+  sense-check.js        Checks the Subtext / What fits? files (docs/sense.md: answers, gaps, plugs per gender, notes). Exit 1 on errors.
   build-dist.js         Builds the web copy into dist/ (Netlify runs it): one JSON per language, versioned folders.
   serve.sh              Serves the folder locally: `tools/serve.sh` then open http://localhost:8000
 tests/
@@ -231,7 +264,8 @@ Every file starts with a one-line comment saying what it holds. To find somethin
    only in their products (`products` in `game()`, `gameIn()` in core/games.js; none = startgrind). Build one product
    with `PRODUCT=hp node tools/build-dist.js`; check.js covers every product's languages.
 3. boot.js fetches `<langRoot>/index.json` and `<langRoot>/meta.json` (every language's meta and word count), and
-   then only the language the player last used (Spanish for a new player): its `<code>/language.json` and the
+   then only the active language (?lang= in the link, else the last used one, else on a first visit English for a
+   Swedish browser and Swedish for any other): its `<code>/language.json` and the
    pack files it lists (`<code>/packs/<id>.json`), in parallel. It puts that language back together in the
    one-file shape (`groups` + `words`) in `window.PAL_LANGS` (core/languages.js reads it as `BUILTIN`). Every other
    language is a stub there, `{meta, stub: true, words: n}`, until it is picked: `setLang` (ui/settings.js) calls

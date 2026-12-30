@@ -68,7 +68,7 @@ let mode = 'cards'; // the open activity: cards (Study Hall), bet (Casino), run,
 // the last activity is remembered (S.lm), so a returning visitor lands where they left off
 const lastMode = () => {
   const ks = MODES().map(x => x[0]);
-  return ks.includes(S.lm) ? S.lm : 'cards';
+  return ks.includes(S.lm) ? S.lm : !S.wel && ks.includes('mkt') ? 'mkt' : 'cards'; // a newcomer: the Market
 };
 function noteMode() {
   if (mode && S.lm !== mode) {

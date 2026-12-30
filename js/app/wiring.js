@@ -108,6 +108,12 @@ $('#tabs').addEventListener('click', e => {
 $('#mini').addEventListener('click', e => {
   const x = e.target.closest('[data-exp]');
   if (x) return miniExp(x.dataset.exp); // a DNA pack opens to its groups
+  const fo = e.target.closest('[data-fold]');
+  if (fo) return miniFold(fo.dataset.fold); // a folder of the view
+  const vw = e.target.closest('[data-view]');
+  if (vw) return miniView(vw.dataset.view); // View by
+  const so = e.target.closest('[data-sort]');
+  if (so) return miniSort(so.dataset.sort); // the order inside the folders
   const k = e.target.closest('[data-lock]');
   if (k) return toast(lockWhy(k.dataset.lock)); // in play, but not open yet
   const b = e.target.closest('[data-f]');
@@ -170,6 +176,16 @@ $('#mopb').onclick = () => {
   prefSync();
   if (mode === 'mkt' && !inProg) start();
 };
+// Market: shelf order and which items (moved here from the start screen, 22 Dec 2026)
+for (const [id, k] of [
+  ['msob', 'mso'],
+  ['mpkb', 'mpk']
+])
+  $('#' + id).onclick = () => {
+    S[k] = !S[k];
+    save();
+    prefSync();
+  };
 $('#mhdb').onclick = () => {
   S.mhard = !S.mhard;
   save();
@@ -194,6 +210,8 @@ $('#ptmb').onclick = () => {
   prefSync();
   palSync();
   hgUI();
+  altRows();
+  focusSync();
   toast(
     S.petTest
       ? 'Test mode on: new games to switch on under Games in the header, and every pet item and room colour free'

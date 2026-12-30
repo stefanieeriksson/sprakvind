@@ -85,7 +85,9 @@ function mkAfterShift(s) {
     (p.done[s.shop] = p.done[s.shop] || {})[s.sn ? 0 : s.n] = 1;
     save();
   }
-  return mkPromote();
+  const nx = mkPromote();
+  if (nx) madPromoted(nx, s); // Adaptive: 2 steps down for the new shop's words, unless… (games/market-adapt.js)
+  return nx;
 }
 const mkSizeName = n => (n === 0 ? '?' : n === 4 ? 'XS' : String(n));
 const mkWaitTxt = ms => {

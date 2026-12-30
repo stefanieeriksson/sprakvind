@@ -65,7 +65,8 @@ Typographic quotes (’ “ ”) are fine *inside* the text.
 | `ex` | yes | How common these words are, 1–5: 1 rare, 3 useful, 5 essential. Weaker, more common packs come first in Smart mix. |
 | `ic` | yes | The icon (see below). |
 | `hue` | yes | The icon tile's colour as a hue, 0–360 (0 red, 30 orange, 55 yellow, 120 green, 180 teal, 205 blue, 265 purple, 320 pink). Pick one that differs from packs listed next to it. |
-| `lv` | no | CEFR level shown as a badge: `A1`, `A2`, `B1`, `B2`, `C1`, `C2`. Leave it out for A1. |
+| `lv` | no | The level: `A1` Starter (leave it out), `A2` Everyday, `B1` Confident, `B2` Advanced (`C1`, `C2` count as Advanced). The Library's Level view groups by it. Judge the words for an adult learner. |
+| `area` | yes, except DNA | Its life area, the Library's default view: `food` Food & drink, `home` Home, `shop` Shopping & money, `health` Body & health, `around` Getting around, `nature` Nature & animals, `free` Free time, `work` Work & society, `people` People, feelings & ideas, `core` Words for everything (pronouns, the verb/adjective/adverb series, prepositions, numbers, time…). The list is `PACK_AREAS` in js/core/languages.js. |
 | `overlap` | no | `true` only on the small-words packs (the DNA packs): their words may also be in other packs (see 5). |
 | `parts` | no | Groups inside the pack: `[{"id": "often", "en": "How often", "why": "from always to never"}]`. Every word then needs a `grp`. See docs/dna.md. |
 | `perk` | **no, leave it out** | The bonus text for completing a pack. Perks are built into the code for the original packs only. |
@@ -77,8 +78,10 @@ Use one of these names; anything else shows a plain card icon:
 `pron` person · `opron` person with arrow · `verb` arrow · `cafe` cup · `num` # · `gente` people ·
 `adv` clock · `adj` sparkle · `col` palette · `fruta` apple · `casa` house · `ropa` shirt · `ani` paw ·
 `cosas` bag · `idea` light bulb · `work` briefcase · `link` chain · `feel` heart · `body` health ·
-`care` plaster · `housing` key ·
-`nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card.
+`care` plaster · `housing` key · `outdoors` mountains · `society` town hall · `opinion` speech bubbles ·
+`nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card ·
+`vhealth` pulse · `vmoney` banknote · `bank` bank card · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
+`adv4` gauge.
 
 Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
 in js/core/sets.js. A new pack uses the backlog's stand-in icon and lists "a pack icon" under "Needs app work";
@@ -117,7 +120,7 @@ Claude draws it after her OK, then sets `ic` in every language's pack file and a
 | `t` | no | This word's type when it differs from the pack's `t`. |
 | `e` | no | An emoji. Only needed for things sold in the Market (with `sell`). |
 | `grp`, `ch` | small words only | `grp`: the word's group; `ch`: a short chunk with the word, `["vill inte", "don't want to"]`. See "Small words" and docs/dna.md. The game uses `grp` when the pack has `parts`; `ch` isn't used yet. |
-| `more` | no | Definition, synonyms, opposites and more, all in the language itself. See "The `more` field". The Casino uses it in Test mode (js/games/casino-sense.js). |
+| `extended` | no | The extended field: definition, synonyms, opposites and more, all in the language itself. See "The extended field" (called `more` until 18 Dec 2026). The Casino uses it in Test mode (js/games/casino-sense.js). |
 | `sell`, `col`, `plOnly`, `r` | no | Used by the Market and by pronouns. Leave them out in new packs unless you copy a pattern from an existing pack on purpose. |
 
 Copy the conventions of the existing packs in the same language: articles, capitals, kana, accents and the style of
@@ -131,7 +134,7 @@ hear (`gör`, not `göra`).
 They stay **last** in the `"packs"` list of `language.json`: the game looks words up by spelling and takes the first
 one, which must be the older card. A word that has a card elsewhere keeps that card's `en`, letter for letter.
 
-### The `more` field
+### The extended field (`extended`)
 
 In Swedish on every word in `feel`, `adj`, `verb2` and `adv2` (Dec 2026). Everything is in the language being learned.
 

@@ -22,7 +22,22 @@ Do the "Market orders" task in docs/gemini-tasks.md. Language: ja. Level: basic.
 Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 ```
-Do the "New pack" task in docs/gemini-tasks.md. Code: P01.
+Languages: en, es, de, fr, sv
+
+Do the "New pack" task in docs/gemini-tasks.md. Code: P01. Use the Languages above.
+```
+```
+Pack: feel
+Languages: en, es, de, fr, sv
+Questions: yes
+Verbs data: yes
+Slots: .45/.40/.15
+Local: 4
+Per word: 3
+Short: 30
+Extended: 0
+
+Do the "Pack backfill" task in docs/gemini-tasks.md. Use the settings above.
 ```
 ```
 Do the "Delivery" task in docs/gemini-tasks.md. Language: de.
@@ -44,6 +59,9 @@ Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: feel
 ```
 ```
 Do the "Voiced orders" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Chatty: 1. Decoy: 1. Items: .6/.3/.1.
+```
+```
+Do the "New orders (hard and DNA)" task in docs/gemini-tasks.md. Language: sv. Shop: cafe. Hard chatty: 10. Hard decoy: 10. DNA: 10.
 ```
 
 Slots (docs/slots.md): the shared lists first, one language per line, one at a time:
@@ -88,6 +106,43 @@ Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: sv.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: es.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: de.
 Do the "Slots: backfill" task in docs/gemini-tasks.md. Language: fr.
+```
+
+The extended field for a pack (`extended`: definitions, synonyms…; test in the Casino's other kinds; Swedish
+already has it in feel, adj, verb2 and adv2):
+
+```
+Pack: feel
+
+Do these one at a time, each its own PR. Use the Pack above for every line.
+
+Do the "Extended field" task in docs/gemini-tasks.md. Language: en.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: es.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: de.
+Do the "Extended field" task in docs/gemini-tasks.md. Language: fr.
+```
+
+Subtext and What fits? for one pack (docs/sense.md; Swedish first, one pack at a time):
+
+```
+Pack: feel
+
+Do the "Subtext and What fits?" task in docs/gemini-tasks.md. Language: sv. Use the Pack above.
+```
+
+Short voiced lines (3–6 words) for a pack:
+
+```
+Pack: feel
+Count: 30
+
+Do these one at a time, each its own PR. Use the Pack and Count above for every line.
+
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: en.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: sv.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: es.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: de.
+Do the "Voiced short lines" task in docs/gemini-tasks.md. Language: fr.
 ```
 
 The four "Verbs data" tasks, each language its own PR, English first (the others follow it). The four tasks touch
@@ -280,12 +335,18 @@ example, and anything that needs app work.
 a starting list of English words). The same pack exists in every language with the same id.
 
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
-(default `.45/.40/.15`; docs/slots.md) and `Local: <n>` (alternatives per local slot, default 4, up to 8). Do **all six languages, one
-after the other, in this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR.
+(default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `Extended: <n>` (how many
+of the pack's words get the extended field (`extended`), "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
+(short voiced lines, "Voiced short lines" recipe; default 30; not ja) and `Languages: <list>` (default `en, es, de, fr, sv`:
+every language but Japanese, which only runs when listed; her call, 18 Dec 2026). Do **the Languages one after the other, in
+this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR; en always first when listed.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
 
 **Do (English, `en`):**
 - Read `docs/adding-word-packs.md` (the files, every field, the steps) and the code's entry in `docs/pack-backlog.md`.
+- **Nouns only in a topic pack** (her rule, 20 Dec 2026): leave verbs out, even when the backlog list has them, and list
+  them in the PR under "Verbs for a verb pack". A pack that is itself a verb pack (a numbered Verbs pack, or a topic verb
+  pack such as "Verbs (Health)") holds only verbs.
 - Make `languages/en/packs/<id>.json` from the backlog words: keep the ones that are natural and useful at the level,
   drop any already in another `en` pack (search first), and **add the 5 best extra words** you can think of that fit
   the concept and aren't in any pack. List the 5 in the PR.
@@ -318,11 +379,39 @@ without `slots.json` yet gets no global slots (say so in the PR). Write each lan
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
 
-**Then the voiced sentences** (her plan, 18 Dec 2026): a new pack also gets voiced sentences, by the "Voiced sentences"
-recipe, once its pack PRs are in. End the last language's PR description with the prompt for it, ready to paste, one
-line per language (not ja), with Per word by the pack's kind: 4 for packs played a lot (verbs, the DNA packs,
-adjectives), 2 for B1–B2 topic packs, 3 for the rest. For example:
-`Do the "Voiced sentences" task in docs/gemini-tasks.md. Language: en. Pack: outdoors. Per word: 3.`
+**In the same PR, every language but ja** (her call, 18 Dec 2026: part of every new pack, no extra prompt): once the
+pack itself is done and checked, on the same branch,
+1. the voiced sentences, by the "Voiced sentences" recipe, with Per word 4 for packs played a lot (verbs, the DNA
+   packs, adjectives) and 3 for the rest, B1–B2 packs included (they are what the voiced sentences are for);
+2. the short voiced lines, by the "Voiced short lines" recipe, with Count = Short;
+3. when Extended isn't 0: the extended field (`extended`) on Extended words, by the "Extended field" recipe.
+Each step runs its own checks. The PR description lists each step's counts too.
+
+## Recipe: Pack backfill
+
+**Why:** bring an existing pack up to what a new pack gets, in every language, with one prompt (her plan, 18 Dec 2026).
+The Coverage page (Test mode) shows what each pack is missing.
+
+**Input:** `Pack: <id>`, `Languages: <list>` (default `en, es, de, fr, sv`: every language but Japanese, which only runs
+when listed; her call, 18 Dec 2026) and the same settings as "New pack", each with its default; `0` (or `no`) skips that step:
+- `Questions:` yes. A `q` for every word without one ("Trains questions").
+- `Verbs data:` yes. A `vb` for every word without one that fits a tag (the "Verbs data" recipes).
+- `Slots:` `.45/.40/.15`, `Local:` 4. Slots until the pack's `x` reach these shares, counting the slots already there
+  ("Slots: backfill"; not ja).
+- `Per word:` 3 (4 for verbs, the DNA packs and adjectives). Voiced sentences until every word has Per word
+  ("Voiced sentences"; not ja).
+- `Short:` 30. Short voiced lines until the pack has Short in all ("Voiced short lines"; not ja).
+- `Extended:` 0. The extended field on words without one until Extended words have it, `all` = every word
+  ("Extended field"; not ja).
+
+Do **the Languages that have the pack, one after the other, in this order: en, es, de, fr, sv, ja**, each on its own
+branch (made from `main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
+
+**Only fill what is missing:** never change, reorder or remove words, sentences, questions, slots or anything else
+already there (a slot backfill never changes `x`). A step with nothing missing is skipped; say so in the PR.
+
+**PR:** branch `lang/<code>-fill-<pack>-<yyyymmdd>`. In the description: per step what was added (counts), and the
+steps skipped and why.
 
 ## Recipes: Verbs data (nouns, adjectives, can-verbs, verb tables)
 
@@ -498,7 +587,7 @@ fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the
 them yet.
 
 **Input:** a language, one pack, and optionally `Per word: <n>` (how many voiced sentences each word gets, 1–4; default
-3). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
+3; 4 for verbs, the DNA packs and adjectives; never fewer for B1–B2 packs, her call, 18 Dec 2026). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
 as written there; never look up or name where a voice came from. Also read every file already in
@@ -507,11 +596,13 @@ languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat acr
 languages may run side by side.
 
 **Which voices, how many:** Per word sentences for every word (default 3; the pilot packs had 3 and 4 in turn). Take
-the voices from this list of 20 slots, in order, carrying on from word to word and starting again at the top when it
+the voices from this list of 16 slots, in order, carrying on from word to word and starting again at the top when it
 runs out:
 
-deadpan, wit, literal, cynic, undecided, joker, star, deadpan, fewwords, polite, bigtalk, fussy, whirlwind, wit,
-literal, cynic, undecided, deadpan, joker, star
+deadpan, wit, literal, cynic, undecided, joker, fewwords, polite, bigtalk, fussy, whirlwind, wit,
+literal, cynic, undecided, joker
+
+(`star` is no longer used, her call, 22 Dec 2026; `polite` shows politeness in what he does and never leans on the same hedging phrase, docs/voices.md.)
 
 A word never gets the same voice twice: if the next slot's voice is already on that word, swap it with the slot after.
 
@@ -520,7 +611,7 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - At most 12 words (Japanese: about as short), and it has a verb.
 - In the language itself, written fresh in that language: don't translate another language's voiced file.
 - Where words change with the speaker's gender (es, fr…), use the voice's gender from docs/voices.md, always.
-- Easy (A1–A2). `star` may use one harder word per sentence. Use the tense that sounds natural; mostly present.
+- Easy (A1–A2). Use the tense that sounds natural; mostly present.
 - Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show.
 - Shows the voice through how the person talks and reacts. No favourite object made up for them.
 - A voice's main trait shows in about half of its sentences; the others are ordinary sentences with a small touch.
@@ -531,8 +622,8 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - Skip the over-used jokes: goats, soup, borrowed coats, a curtain rising, a key in the fridge or freezer, the circus,
   Monday being asked to leave, "the world will learn my name", forgotten shoes, towels, "my face always looks like
   this", standing up to show excitement, Paris.
-- No formula within a voice: for example `literal` putting a word in quotes and correcting it, or `star` turning every
-  line to her fame. At most two sentences in ten of the same shape.
+- No formula within a voice: for example `literal` putting a word in quotes and correcting it, or `polite` saying thank you
+  every time. At most two sentences in ten of the same shape.
 - Also skip sentences marked `"drop"` in earlier files, and their jokes.
 - Not every sentence a joke: a small surprise or a real reaction is enough. Don't reuse a joke across voices.
 - With its translation into the course's base language (the same as the pack's `x`: for `en` that is Swedish, for the
@@ -572,6 +663,139 @@ a formula. Change nothing outside `languages/<code>/voiced/`.
 **PR:** branch `lang/<code>-voiced-<pack>`. In the description: the number of sentences per voice, and anything that
 was hard (a word whose meaning didn't fit a voice, a rule that couldn't be kept).
 
+## Recipe: Extended field
+
+**Why:** a word's extended field (`extended`; definition, fill in, clue, synonyms, near synonyms, opposites, easily confused,
+look-alikes; all in the language itself) feeds the Casino's other kinds of question (Test mode, games/casino-sense.js).
+Only Swedish has it so far; this fills other languages and packs so she can see whether the questions are interesting
+(her plan, 18 Dec 2026).
+
+**Input:** a language (not ja), one pack, and optionally `Words: <n>` (how many of the pack's words get one; default
+`all`). With fewer than all, take the words that give the best questions (clear meaning, good opposites or look-alikes).
+
+**Read first:** "The extended field" in `docs/adding-word-packs.md` (every key, its rules) and the Swedish packs that
+have it (`languages/sv/packs/feel.json`, `adj.json`, `verb2.json`, `adv2.json`) as examples of the style.
+
+**Do:** add `extended` to the chosen words of `languages/<code>/packs/<pack>.json`:
+- `df`, `gap` and `clue` on every chosen word; `syn`, `near`, `opp`, `look`, `close` only where there is something good
+  (leave a key out rather than force it).
+- Everything in the language being learned, at the pack's level or easier; `gap`'s answers in the form the sentence
+  needs, with exactly one that fits.
+- A word is in only one of the lists, and a definition or clue must not fit a word in `opp`, `look` or `gap`.
+- Change nothing else: never reorder, remove or rename words or other fields.
+
+**Check before the PR:** `node tools/check.js` (no errors). Then a separate review pass: read every `gap` and check
+that only one answer fits; replace anything doubtful.
+
+**PR:** branch `lang/<code>-more-<pack>-<yyyymmdd>`. In the description: how many words got `extended`, and per key how
+many have it.
+
+## Recipe: Subtext and What fits?
+
+**Why:** two Casino question types for players who are Following, middle to late: Subtext (a line, a question, six
+answers; meant but not said) and What fits? (a sentence with one or two gaps, six options; only one fits the
+meaning). Format, rules and examples: `docs/sense.md` (her design, 20 Dec 2026).
+
+**Input:** a language (not ja), one pack, and optionally:
+- `Count: <n>` per type. Default: 35, or the pack's word count when that is more.
+- `Types: subtext, fits` (default both).
+- `Fixed: <share>` of the Subtext questions that are fixed (default `.5`; the rest are dynamic, with plugs).
+- `Gaps: <one>/<two>`: the share of What fits? questions with one and with two gaps (default `.3/.7`).
+- `Variety: <n>`: the fewest words a plug must have for each gender it is used with (default 4).
+
+**Read first:** `docs/sense.md` (all of it), `docs/voices.md`, the pack (`languages/<code>/packs/<pack>.json`), the
+packs your plugs will draw from, `languages/<code>/slots.json`, and the language's voiced files
+(`languages/<code>/voiced/`) so the jokes don't repeat theirs.
+
+**Write** `languages/<code>/sense/<pack>.json` and `languages/<code>/sense/<pack>.notes.json` (append to them if
+they exist; never change or renumber what's there):
+- **Written fresh in the language**, never translated from another language's file. The question, answers,
+  translation and why in the course's base language (English; Swedish for `en`), natural.
+- **Built around the pack's words**: use as many different words as you can; no word gets a third question before
+  every word has one.
+- **In the voices**, by weight: the 16-slot rotation in docs/voices.md, in order, carrying on through both types.
+  Two questions in a row never have the same voice.
+- **Subtext:** Fixed share fixed (meant-not-said lines whose point needs that exact word), the rest dynamic (choice
+  questions: what's wanted, what's refused, with plugs, the answers built from the same plugs). **Every dynamic
+  question is its own template**: never reuse a line. Mix the kinds of no: clear no, hidden no (a fact rules it
+  out), meant but not said (irony, politeness). Answers short (up to 8 words), six, exactly one right, each wrong one
+  labelled with what it catches (`refused`, `added`, `literal`, `part`, `lost`).
+- **Vary the joke's shape** (after the Swedish pilot, 20 Dec 2026): the "I'm not X, I'm just…" denial at most once in
+  10 questions. Let each voice's own description decide how it lands (understatement, an oddly specific detail, a
+  boast that undercuts itself, dithering, a terse order, taking it literally, polite refusal, sarcasm…), so two
+  voices never tell the same joke.
+- **Ask what happens, not whether the word fits**: not "Is he jealous? → Yes", but what really happened, what they
+  will do, what they want, what they think of it. The answer must not simply restate the pack's word, and "yes" must
+  not be right more often than the other answers.
+- **Mix the question words** (after the second Swedish run, 20 Dec 2026): "What" in at most about half of the
+  questions; the rest a mix of Why, How, Which, When and Who. A yes / no answer only when it carries the reason ("No,
+  he's in the wrong city"), and at most about 1 in 8.
+- **Plugs: prefer their own word list** (`list`, docs/sense.md): words picked for that line, which don't have to be
+  in any word pack, each with its gender and its base-language form with its article. One kind of thing per list.
+- **No answer gives itself away by its kind:** all six answers are the same kind of thing as the right one (if it's
+  a piece of clothing, so are the others, never a pencil, an apple and a stapler).
+- **Plugs never cause a gender trip-up:** a `say` line for every gender the question takes, and every plug has at
+  least Variety fitting words for each of them. Write a line for every gender the word list allows (in Swedish both
+  `c` and `n`, not only `c`), so the question varies as much as it can. In English base-language fields never put
+  "a" or "an" before a plug (it would give "a apple"): use "the {A}", or rephrase. Read the line with three different words from each plug: if any
+  sounds wrong, narrow the plug with `words` / `not` / `tag`.
+- **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
+  option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
+  then", a tone). **One-gap questions:** every wrong option must make a sensible sentence if you read only the gap's
+  own clause, so the answer can't be found from the words right next to the gap ("Säg tack. Var ___." fails this).
+- **Wrong options are real competitors** (after the Swedish packs, 20 Dec 2026): every wrong option, and every wrong
+  word in a two-gap option, must be plausible on its own, the kind of thing a player could pick; no nonsense fillers
+  ("baklänges", "blå", "soffa" in a sentence about cleaning). No filler word or phrase in more than two questions of a
+  pack. Plugs and slots only outside the gaps. In the notes file, for every question, one short reason
+  per wrong option (`fails`).
+- Japanese: not this recipe.
+
+**Check before the PR:** `node tools/sense-check.js languages/<code>/sense/<pack>.json` (no errors). Then a
+separate review pass: read every question as a player would; for every What fits? check that truly only the first
+option fits; for every Subtext check there is only one defensible answer; replace anything doubtful, flat, or wrong
+in the language. Change nothing outside `languages/<code>/sense/`.
+
+**PR:** branch `lang/<code>-sense-<pack>-<yyyymmdd>`, one pack per PR. In the description: the counts per type
+(fixed / dynamic, one gap / two gaps), the words used and how many questions each got, and anything you were unsure
+of.
+
+## Recipe: Voiced short lines
+
+**Why:** the voiced sentences are 9–12 words, too long for Trains' Short and Medium trains and for newer learners
+(her plan, 18 Dec 2026). Short lines in the same voices fill that gap, and can later serve the first round and the
+DNA activities.
+
+**Input:** a language and one pack, optionally `Count: <n>` (default 30). Not Japanese.
+
+**Read first:** as in "Voiced sentences" (docs/voices.md, every file in `languages/<code>/voiced/`, the same pack in
+other languages), and the language's DNA packs (`languages/<code>/packs/dwho.json`, `dact.json`, `dptm.json`,
+`dplot.json`).
+
+**Where:** in the pack's voiced file, `languages/<code>/voiced/<pack>.json`, under the word each line uses (append to
+the word's `s`; add the word's entry, `i` and `w`, if it has none yet; make the file as in "Voiced sentences" if
+there is none). Never change or remove the sentences already there.
+
+**Which words, which voices:** Count lines across the pack, at most 2 per word; pick the words that make natural short
+lines, and spread them over the pack. Voices: the 16-slot list of "Voiced sentences", in order, carrying on from the
+last voice used in the file (or from the top), and a line's voice not already on that word where possible (else take the slot after).
+
+**Each line:** every rule of "Voiced sentences" holds, except the length:
+- 3 to 6 words (punctuation doesn't count): about half 3–4 words, half 5–6. Japanese: not this recipe.
+- A whole sentence that makes sense on its own, with a verb (an imperative counts). No "he said", no names.
+- Uses the word in the pack's meaning, and where it fits naturally one or two of the language's DNA words (small
+  words: who, what, here, always, again, too…), so newer learners meet them in context.
+- A1 (`lv` `1`); mostly present tense. The voice shows in the word choice or reaction, even in four words.
+- Its translation as in "Voiced sentences" (Swedish for `en`, English for the others), natural, not word for word.
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` (no errors; its "1–4 sentences"
+warning counts these lines too, so it may show on words that got one: that's fine). Count the lines: Count in all,
+none under 3 or over 6 words, at most 2 per word. The JSON is valid. Then a separate review pass: read each voice's
+lines together; replace any that are doubtful, wrong in the language, or a formula. Change nothing outside
+`languages/<code>/voiced/`.
+
+**PR:** branch `lang/<code>-short-<pack>-<yyyymmdd>`. In the description: the lines per voice and per length (3–4,
+5–6), and the DNA words used.
+
 ## Recipe: Voiced orders
 
 **Why:** a trial (her idea, 18 Dec 2026): Market customers who talk in the voices of `docs/voices.md`, for Chatty and
@@ -594,7 +818,7 @@ never name where a voice came from), the "Market orders" recipe above and `docs/
 rule there about items, numbers, colours, levels and checkable orders holds here too. Also read the shop's existing
 orders and every file already in `languages/<code>/voiced/`: don't repeat their jokes.
 
-**Voices:** the same 20-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
+**Voices:** the same 16-slot list as "Voiced sentences", one voice per order, in order from the top, the levels mixed
 down the list.
 
 **Each order:**
@@ -634,6 +858,267 @@ matches its text, the JSON is valid. Then a separate review pass for natural, co
 repeated ones. Change nothing outside `languages/<code>/voiced/`.
 
 **PR:** branch `lang/<code>-voiced-orders-<shop>`. In the description: orders per voice and level, and anything hard.
+
+## Recipe: New orders (hard and DNA)
+
+**Why:** in the voiced orders so far the order nearly always stands in a sentence of its own ("En pizza, tack."; 92% of the
+Swedish ones), so a player can find it and skip the rest. That is fine for the easy ones. These are the next steps up
+(Stefanie's design, 21 Dec 2026): **hard chatty**, **hard decoy** and **DNA** orders. In the Market they are kinds of customers in a
+mix: single, multi, chatty/decoy easy (every voiced order without `"hard"`), chatty/decoy hard, DNA.
+
+**Bad examples (22 Dec 2026):** `languages/<code>/voiced/bad_examples/market-<shop>.json` holds the orders removed in the
+22 Dec sort (ids `x_<id>_<yyyy_mm_dd>`: removed, and when, with the reason in `drop`). They are examples of what NOT to
+write: the game never loads them. Never copy from them, never reword one into a new order, never move one back.
+
+**After the pilot (21 Dec 2026):** the Café was done in sv, es, de, en and fr. The DNA orders worked best. Hard chatty
+orders were too easy (the item was the only food named) and hard decoys could often be solved by finding the one item
+with an article. The hard chatty and hard decoy rules were rewritten on 22 Dec 2026 (Stefanie): A2–B2, and decoys that
+are more than refusals. The pilot's orders are refit with "Rework hard orders" below. Don't do more than the prompt asks for.
+
+**Inputs:** a language, one goods shop, and how many: `Hard chatty: <n>`, `Hard decoy: <n>`, `DNA: <n>` (default 10 each).
+
+**Read first:** `docs/voices.md`, the "Voiced orders" recipe above (its rules about voices, items, numbers, jokes and
+language hold here, except where this recipe says otherwise), `docs/shops-schema.md` ("Item shops"), the shop's orders and
+its voiced file, and for DNA the language's own four packs (`packs/dwho.json`, `dact.json`, `dptm.json`, `dplot.json`).
+
+**The bar (22 Dec 2026, from Stefanie's test; every order passes all six):**
+1. **It sounds like its voice:** you could tell who said it without the tag. The voice shows in how the person talks and
+   what they notice, and its most obvious trait comes up in at most a third of that voice's orders.
+2. **Real and oddly specific, never absurd:** a detail from an ordinary life you can picture (a situation, a habit, a
+   place). No first names. Funny comes from the shop's own world (an exotic animal shop is odd by nature) or from how the
+   voice sees things, not invented on top. If you can't picture the moment happening, rewrite it.
+3. **The reason holds:** the thing ordered really fits or fixes what the customer describes. If the link needs
+   explaining, rewrite it.
+4. **Clear on first hearing and natural:** something a real person would say, and better than a language-school sentence.
+5. **Something decides it:** a small word, a step you can follow while listening, or a decoy (below).
+6. **Fresh:** a similar idea now and then is fine; the same idea in many shops is not.
+
+Passed her test (office supplies, sv; don't reuse them): "Vi delar en whiteboard på kontoret, och ingen av
+tuschpennorna fungerar. Så har det varit i ett år. Jag tar en svart, och den stannar i min väska." (cynic) · "Min dotter
+har prov på måndag. Behöver hon en miniräknare, eller räcker telefonen? Läraren sa nej till telefoner, tror jag. Då tar vi
+en miniräknare." (undecided) · "Min kollega bad mig köpa ”några gem”. Några betyder minst tre. Jag tar en ask, eftersom
+det inte finns askar med tre." (literal). Failed: "Hon får ett kuvert, och i kuvertet ligger ett nej." (absurd); "Vi fick
+nya datorer i måndags. De är långsammare än de gamla. Ett eget tangentbord, så att åtminstone något fungerar." (the
+reason doesn't hold: a keyboard doesn't make a computer faster).
+
+**The reason check:** for every order write in `why`, in one short line, what decides it and why the thing fits ("he
+already has a phone, the TV is for the evenings"). If you can't say it in one line, rewrite the order.
+
+**The test for all three:** cover everything except the shortest sentence that names an item. If you can still serve the
+right thing, the order is not hard: rewrite it.
+
+**No puzzles (all kinds, 22 Dec 2026):** a customer orders, they don't set a riddle. No weights, measures, prices or
+facts the player must know (how many legs a dog has, litres per fish, kilos per horse); no "between four and six", "count
+the letters", gaps between trees or rows to fill; no fractions beyond "half" (at most 10% of a batch). Steps are fine when
+each is something a customer would naturally say and you can follow them while listening: "four of us, all except me";
+"my two aunts won't share plates, so two each, one for the main course and one for dessert". If you have to work it out
+on paper, rewrite it.
+
+**Hard chatty** (`"lv": "chatty", "hard": 1`) and **hard decoy** (`"lv": "decoy", "hard": 1`):
+- Level A2–B2. Hard because of how it is said: longer clauses, conditions, word order, the order late in the sentence.
+  Not because of rare words for the shop's items.
+- The talk matters: you need it to serve the right thing. The order can sit inside a longer sentence ("Te är för folk
+  med små planer, så för mig får det bli en kaffe.") or be a plain sentence of its own, as long as the talk decides it.
+- 8 to 30 words.
+- **Spread what lands on the counter** (each kind, in every batch): at least a third have two things, at least half have
+  a number above 1, and at least a third have a colour or size (`col`, `size`) where the item has them. A batch of single
+  things, one of each, with no colour, is not hard: the player only has to find one word.
+- Vary how they ask: it'll have to be, I'm leaning towards, she needs, could you pack, there's room for… No way in more
+  than 20% of the batch. At most 20% say please or thank you, and never right beside the order.
+- Vary where it comes: about a third each early, in the middle and late.
+- Vary how the sentence is built, not only the words: no joining word (för, så, men / porque, así que / denn, also…) in
+  more than 20%. Use questions, two short sentences, a condition (om…), the order first or last.
+- **Hard chatty:** the talk carries the order, *and* a small word from the DNA packs or one simple step of logic
+  decides how many or what: "…en smörgås åt henne och samma sak åt mig" → 2; "Four of us in the balloon… everybody needs
+  a pancake except the pilot" → 3; "Är det grymt att skilja två körsbär som hänger ihop på samma kvist? De får följa med
+  tillsammans." → 2. Logic is fine; puzzles are not (see "No puzzles"). Add `why` and `"keep": 1`, and `dna` when a
+  small word decides.
+- Hard chatty: no other food, drink or thing in the talk, from the shop or not, and no other number that could be
+  served; that is what decoys are for.
+- **Hard decoy:** something in the talk could be served by mistake. It doesn't have to be a refusal. Ways to do it (not a
+  full list; new ways are welcome):
+  - for later or somewhere else: "…och sedan tårta hemma"
+  - someone else's food: "min bror åt pizza i går"
+  - last time: "i går tog jag en korv"
+  - something they already have: "jag har redan ett bröd hemma"
+  - what the person before them ordered: "han framför mig tog tre korvar"
+  - a question about one thing, then an order for another: "Är tårtan färsk? Då tar jag en kaka."
+  - something sold out: "ni har visst slut på glass"
+  - the shop's word inside another word: glassbil, kaffekopp, tårtkalas
+  - the word as a name: "min katt heter Muffin"
+  - an idiom with the word: "det är inte min kopp te", "kaka på kaka"
+  - the word as a size or a comparison: "en hund stor som en pizza"
+  - a price comparison: "tårtan kostar lika mycket som tre kakor"
+  - a wish they won't act on: "jag drömmer om pizza, men…"
+  - advice they ignore: "mamma säger att jag ska äta sallad"
+  - a number about something else: the time, an age, a price, a bus line
+  - food for an animal, or a use other than eating: "korven är till hunden"
+  - a mistake last time: "förra gången fick jag en muffin av misstag"
+  - a refusal: the refused thing gets as much room as the wanted one, and the no can be said without the word "no"
+  - they correct themselves mid-order: "två, nej, en"
+  - a gift they were given
+  - an allergy, or someone at home who won't eat or use it
+  - a plan that got cancelled
+  - a word with a second meaning (avocado, the lawyer)
+  - the item as a colour or a place name
+  - something the item reminds them of
+  - a shopping list someone else wrote, which they overrule
+
+  **No tell:** the decoy is said the same way as the wanted thing: both with en/ett (un/una, ein/eine…) or both with a
+  number, not "kniven" or "gafflarna" against "en sked". The decoy comes after the wanted thing as often as before it. A
+  decoy can also be a number or a colour: "the red one is for my sister, I want two blue ones".
+
+  At least 6 ways in a batch, and none in more than 20%. Once you have seen the translation it must be plain that there
+  was only one right answer.
+- **A good way for either:** a small word from any DNA pack decides inside the talk: "Vi har gått hela vägen från
+  stationen i regnet, och nu vill alla fyra ha en varm soppa, utom min dotter, som aldrig fryser." → 3 soppor. Then also
+  add `dna`, `why` and `"keep": 1`, as in DNA orders.
+
+**DNA** (`"lv": "dna"`, `"dna": ["utom", "alla"]`, `"keep": 1`):
+- A small word decides what to serve, or how many. Take it away or misread it, and the wrong thing lands on the counter:
+  - "Vi är fyra. Alla vill ha en glass, utom jag. Jag har principer." → 3 glass (alla, utom)
+  - "Antingen ett te eller en kaffe. Nej, vänta. Både och. Man lever bara en gång." → 1 te, 1 kaffe (antingen … eller, både … och)
+  - "Min syster vill ha en kaka. Jag vill ha samma, fast två. Hon behöver inte få veta." → 3 kakor (samma)
+- `dna`: the small word or words that decide, written exactly as in the language's DNA packs. At least one must be there.
+- Good for this (English names; use the language's own words from its DNA packs, and spread them):
+  - how many: both, every, everybody, nobody, except, without, the same, another, again, enough, only, either … or,
+    neither … nor, both … and, also, me neither
+  - who it's for: me, him, her, us, them, mine, yours, theirs, for, instead of
+  - now or not now: already, still, yet, later, tomorrow, before, until, unless, if, otherwise
+  - a change of mind: actually, instead, anyway, but, although, not
+  - habit or today: always, usually, never, rarely, used to, did / didn't
+  - maybe or sure: would, could, should, might, maybe, definitely
+- Not: this one / that one (nobody can point), and words for time or place that change nothing on the counter.
+- The same small word decides in at most 20% of the batch, and no two orders have the same build.
+- A small word deciding inside longer talk is written as a hard chatty or hard decoy order (see above).
+- Do the sum yourself and write it in `why`, in the language's base language, short: "four people, all except one: 3". `items` is the
+  answer: 1 to 6 of each thing, at most 3 things.
+- Only one answer. "A couple of", "some" or "a few" without a number is not checkable.
+- `"keep": 1` always: the game changes numbers in other orders, and here that would break the sum.
+- 6 to 20 words. Short is good.
+
+**Fresh ideas:** don’t translate another language’s orders, and keep most ideas new, also when another language’s file for the
+same shop is there to see. A shared idea now and then is fine.
+
+**No reuse across shops (22 Dec 2026):** before you write, read the hard and DNA orders in the language’s other
+`voiced/market-*.json` files and in `voiced/market-dna.json`. A similar idea now and then is fine; the same idea or build
+coming back shop after shop is not: an order that
+matches one there with only the names, the things or the numbers swapped is a reuse ("Nisse ska ha en get. Samma till
+Karin." → "Tove behöver en anteckningsbok. Samma till Ali."; "the note says X, he means Y"; "they called me [thing] at
+school"; "last time I asked for X and got Y"). A player meets every shop in one language, so they would see it again.
+
+**Voices:** the 16-slot list of "Voiced sentences", in order, the three kinds mixed.
+
+**File:** add to `languages/<code>/voiced/market-<shop>.json`, after what is there. Change and remove nothing. Every new
+order gets `"src": "bar1"` (written to the bar, from 22 Dec 2026): that is how they are told apart from the older ones,
+and the check's spread counts only these.
+
+```json
+{ "v": "wit@3", "src": "bar1", "lv": "decoy", "hard": 1, "t": "…", "en": "…", "items": [{ "w": "en pizza", "q": 1 }] },
+{ "v": "literal@4", "src": "bar1", "lv": "dna", "dna": ["alla", "utom"], "keep": 1, "why": "four people, all except one: 3", "t": "…", "en": "…", "items": [{ "w": "en glass", "q": 3 }] }
+```
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no warning
+"the order stands on its own" or "tell" for a new order. The spread errors (two things, numbers above 1, colours, per
+kind) mean the batch isn't hard enough: fix the orders. Then three separate passes:
+1. Language: natural, correct, how someone would really say it.
+2. Answers: read only `t`, write down what you would serve, and compare with `items`. Any difference: rewrite the order.
+3. Shortcuts (hard decoy only): could someone who knows only the shop's words, and none of the rest, still
+   serve it? Only the shop's word in the sentence, or the only item word with an article: rewrite it.
+
+**PR:** branch `lang/<code>-new-orders-<shop>`. In the description: how many of each kind, the ways of asking used, the DNA words
+used, and what in this recipe was unclear or hard to follow.
+
+## Recipe: Rework hard orders
+
+**Why:** the hard chatty, hard decoy and DNA orders written before 22 Dec 2026 were too easy (nearly all one thing,
+one of it, no colour, and decoys with a tell), and some were absurd or in the `star` voice. This brings a shop's file up to
+"New orders (hard and DNA)" while keeping every order that already passes.
+
+**Inputs:** a language, a shop, and how many of each kind the file should have: `Hard chatty: <n>`, `Hard decoy: <n>`,
+`DNA: <n>` (Stefanie gives them; a kind left out keeps the number it has). Where the file has fewer, write new ones by
+"New orders (hard and DNA)" up to that number; never remove orders to get down to it. Optionally `Only: chatty` (or
+`Only: decoy`): then check and refit only that kind.
+Or `Only: variety` (22 Dec 2026), with a language and no shop: read every hard chatty, hard decoy and DNA order in all of
+the language’s `voiced/market-*.json` files and in `voiced/market-dna.json`, find the ones that reuse an idea or a
+build from another shop (see "No reuse across shops"), keep the first and refit the others with ideas of their own,
+by every rule of "New orders (hard and DNA)", the no-puzzles rule included. One PR for the language, branch
+`lang/<code>-variety`; in the description, how many were refit and which ideas were repeated.
+Or `Only: puzzles` (22 Dec 2026), with a language and no shop: check every hard chatty, hard decoy and DNA order in all
+of the language's `voiced/market-*.json` files, and every order in `voiced/market-dna.json`, against "No puzzles"
+in "New orders (hard and DNA)", and refit only the ones that break it (for a generic DNA order: its gaps, `ask`, `dna`
+and `why` change with it). One PR for the language, branch `lang/<code>-no-puzzles`.
+
+**Read first:** "New orders (hard and DNA)" above, and what it tells you to read. Leave `voiced/bad_examples/` alone.
+
+**Do (22 Dec 2026, up to the bar):** check every hard chatty, hard decoy and DNA order in
+`languages/<code>/voiced/market-<shop>.json` against "New orders (hard and DNA)": the bar, the reason check, no tell, no
+puzzles.
+- If it passes, leave it. A good order that doesn't sound much like its voice can stay, as long as most of the file does.
+- If not, refit it: keep the voice and the idea where they hold; if the idea is absurd or its reason doesn't hold, give it
+  a new idea in the same voice. Keep its `id`; rewrite `en` and `why` to match.
+- `star` orders (she is no longer used): give each another voice from the slot list (change `v`) and refit it in that voice.
+- Then the spread: until `node tools/voiced-check.js` has no errors for the file, refit more orders so that they have a
+  second thing, a number above 1, or a colour or size where the item takes one (the colours are in the pack's `col`, or in
+  the shop's own orders). Prefer small changes to good orders ("en hink" → "två röda hinkar") over new ideas, and make the
+  text say it plainly. Some orders stay one thing, one of it: the check only asks for the spread. In a DNA or hard chatty
+  order the small word or the step must still decide after the change: check the sum, and update `why`.
+- Leave the easy orders (no `"hard"`, not DNA) as they are.
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors, and no
+"tell" or "stands on its own" warning. Then the three passes of "New orders (hard and DNA)" for every order you changed.
+
+**PR:** branch `lang/<code>-rework-<shop>`. In the description: how many were left as they were, refit and given a new
+voice, and the check's last output.
+
+## Recipe: Generic DNA orders
+
+**Why:** DNA orders worked best in the pilot, but they are written for one shop. Generic ones are written once per
+language with gaps for the things; the game fills them from the shift's shelf, so every goods shop (and the mixed market)
+gets DNA customers. In a shop with its own DNA orders about 35% of the DNA customers say a generic one (her choice). The
+game uses them through games/market-dna.js.
+
+**Inputs:** a language and how many: `Generic DNA: <n>`.
+
+**Read first:** `docs/voices.md`, the DNA part of "New orders (hard and DNA)" (its rules hold here, except where this
+recipe says otherwise), and the language's four DNA packs.
+
+**Each order:**
+- `t` and `en` hold gaps for one or two things, `x` and `y`:
+  - `{x:1}` one, with its article: "en kaka", "a cake", "una manzana", "einen Apfel" (German: the accusative)
+  - `{x:pl}` the plural without a number: "kakor", "cakes"
+  - `{x:2}` … `{x:6}` that many: "tre kakor", "three cakes"
+- `ask`: how many of each the customer wants, the answer: `{"x": 3}`, or `{"x": 1, "y": 0}` (0: mentioned, not wanted).
+- `dna` and `why`, as in DNA orders, and a voice `v` by the slot list.
+- It must work for any thing in any goods shop: no eating or drinking words, nothing that fits only food, animals or toys.
+- No word that points back to the thing ("soppan", "den", "it", "la", "ihn"): its form changes with the thing. Say it
+  again with a gap, or build the sentence so it isn't needed.
+- The same small word in at most 20% of the batch; no two orders with the same build.
+- Something decides in every order: misread one small word or one bit of logic, and the answer comes out wrong.
+- Nothing that belongs to another shop or service (a gate that was fixed, a table booked) and nothing unkind to an animal
+  or a person: the thing may be a puppy.
+- People are clear: "han", "hon", "honom" (he, she, him…) point to one person only.
+- No puzzles, as in "New orders (hard and DNA)": no weights, measures or facts to know, no riddles, at most one step.
+- Fresh in each language: don't translate another language's orders, and keep most ideas new, also when another
+  language’s file is there to see. A shared idea now and then is fine.
+
+**File:** `languages/<code>/voiced/market-dna.json`, after what is there. Change and remove nothing.
+
+```json
+{
+  "format": "sprakvind-voiced-dna/1",
+  "lang": "sv",
+  "orders": [
+    { "v": "literal@4", "dna": ["alla", "utom"], "why": "four people, all except one: 3", "t": "Vi är fyra. Alla vill ha {x:1}, utom jag. Jag har principer.", "en": "There are four of us. Everyone wants {x:1}, except me. I have principles.", "ask": { "x": 3 } }
+  ]
+}
+```
+
+**Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` on the file: no errors. Then fill
+each order with three things: an animal, a piece of furniture and a food, and read it: natural,
+correct, and the same answer each time. Then the answers pass: read only `t`, work out `ask`, compare.
+
+**PR:** branch `lang/<code>-generic-dna`. In the description: how many, the DNA words used, and what was unclear.
 
 ## Recipe: First round questions
 

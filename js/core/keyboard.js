@@ -2,7 +2,7 @@
 
 // ---------- keyboard shortcuts ----------
 // Every multiple-choice question: 1 2 3 4 = the tiles, left to right, top to bottom (answers at once).
-// The Casino: before the bet 1 2 3 = bet that many chips, D = double or nothing (D again takes it back).
+// The Casino: before the bet 0 1 2 3 = bet that many chips (0 = no bet), D = double or nothing (D again takes it back).
 // Enter = Next / Continue (Run and the Casino: also 1–4 once answered, without waiting for the animation), Start on a set-up screen, the highlighted button on an end screen.
 // Q = hear the word (once it's on screen), A = hear the example sentence (once it's shown).
 // Study Hall: Space or Enter shows the answer (or checks what you typed); then 1 = Not yet, 2 = I knew it.
@@ -48,6 +48,7 @@ function keySpace() {
   return false;
 }
 function keyDigit(k) {
+  if (!k && !(mode === 'bet' && stageEl.querySelector('.bchips:not([data-bet])'))) return false; // 0 is only a bet
   if (mode === 'sgn') return sgKey(k); // Signs: the sign or the guest with that number
   if (mode === 'drop') {
     // Letter drop: the number of the column
@@ -148,6 +149,12 @@ function keyQ() {
   }
   const q = curQ;
   if (!q || !stageEl.querySelector('.q')) return false;
+  if (q.sn) {
+    // Subtext: the line; What fits?: the whole sentence, once answered (games/casino-subtext.js)
+    if (q.wk === 'wf' && !answered()) toast('You’ll hear the sentence after you answer', true);
+    else say(q.wk === 'wf' ? snFull(q) : q.sn.say);
+    return true;
+  }
   if (q.dir === 'p' && !answered()) {
     toast('You’ll hear the word after you answer', true);
     return true;
@@ -156,7 +163,7 @@ function keyQ() {
   return true;
 }
 function keyA() {
-  if (frOn()) return keyQ(); // the first round: the question is the sentence
+  if (frOn() || (mode === 'bet' && curQ && curQ.sn)) return keyQ(); // the first round, Subtext, What fits?: the sentence
   if (mode === 'mkt' || mode === 'wit') return false;
   if (mode === 'thr') return huKeys('a');
   if (mode === 'vrb') return vbKeyA(); // Verbs: the whole sentence
@@ -221,7 +228,7 @@ document.addEventListener('keydown', e => {
   if (!isRound(mode) || !stageEl.firstChild) return;
   const k = e.key,
     arrow = (mode === 'thr' || mode === 'vrb') && /^Arrow(Left|Right)$/.test(k), // Word Hunt, Verbs: the one before / the next one
-    ours = arrow || /^[1-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
+    ours = arrow || /^[0-9 ]$|^[dDqQaArRlLhH]$|^Enter$|^Backspace$/.test(k);
   if (!ours) return;
   if (e.repeat) {
     if (k !== ' ') e.preventDefault();
@@ -247,7 +254,7 @@ document.addEventListener('keydown', e => {
     done = !!b;
   } else if (k === 'Enter') done = keyEnter();
   else if (k === ' ') done = mode === 'cards' && keySpace();
-  else if (/^[1-9]$/.test(k)) done = keyDigit(+k);
+  else if (/^[0-9]$/.test(k)) done = keyDigit(+k);
   else if (k === 'd' || k === 'D') done = mode === 'bet' && keyD();
   else if (arrow) done = mode === 'vrb' ? vbArrow(k) : huKeys(k);
   else if (k === 'q' || k === 'Q') done = keyQ();

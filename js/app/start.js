@@ -5,6 +5,20 @@ try {
   const l = localStorage.getItem(LS);
   if (l) load(l);
 } catch (e) {}
+// the language of the link, or the guess on a first visit (js/boot.js); the link's own ?lang= then leaves the address,
+// so a reload doesn't switch back
+if (window.PAL_LANG_LINK && window.PAL_LANG_LINK !== S.lang) {
+  if (S.wel || Object.keys(S.b).length) stash();
+  if (!S.wel) S.lang = window.PAL_LANG_LINK;
+  unstash(window.PAL_LANG_LINK);
+  save();
+} else if (window.PAL_LANG_FIRST && !S.wel) S.lang = window.PAL_LANG_FIRST;
+if (window.PAL_LANG_LINK)
+  try {
+    const u = new URL(location.href);
+    u.searchParams.delete('lang');
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  } catch (e) {}
 applyLang();
 mode = lastMode();
 const bootMode = mode;

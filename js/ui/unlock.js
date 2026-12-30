@@ -24,6 +24,19 @@ function unlockRowHTML(li) {
   return li ? `<li class="munl">${inner}</li>` : inner;
 }
 let unlSel = '';
+// the packs in the Library's folders (core/sets.js), the ones to pick before the ones that come later
+function unlGroups(can, later, card) {
+  const off = new Set(later),
+    hd = t => `<h4 class="unlgh">${esc(t)}</h4>`,
+    all = can.concat(later),
+    d = all.filter(f => f.dna);
+  return (
+    (d.length ? hd('DNA') + d.map(f => card(f, off.has(f))).join('') : '') +
+    packFolders(all.filter(f => !f.dna))
+      .map(g => hd(g.name) + g.fs.map(f => card(f, off.has(f))).join(''))
+      .join('')
+  );
+}
 function unlockHTML() {
   const n = picksWaiting(),
     can = pickable(),
@@ -34,7 +47,7 @@ function unlockHTML() {
     return `<button type="button" class="unlc${unlSel === f.id ? ' sel' : ''}" data-unp="${f.id}"${off ? ' disabled' : ''} aria-pressed="${unlSel === f.id}"><span class="mic" style="--h:${f.hue}">${rico(f.ic)}</span><span class="unln"><b>${esc(f.en)}</b><small><span lang="${LANG.code}">${esc(f.es)}</span> · ${pl(cnt, 'word')}</small>${off ? `<small class="unlo">After ${esc(fam(PREQ[f.id]).en)}</small>` : ops.length ? `<small class="unlo">Opens more of: ${ops.join(' · ')}</small>` : ''}</span></button>`;
   };
   return `<h3 id="unlh">Pick a new word pack</h3><p>You reached Solid, so you can unlock one more pack${n > 1 ? ` (${n} picks waiting)` : ''}. It joins Smart mix, Surprise, the Library and the Garden.</p>
- <div class="unlg" role="group" aria-labelledby="unlh">${can.map(f => card(f)).join('')}${later.map(f => card(f, true)).join('')}</div>
+ <div class="unlg" role="group" aria-labelledby="unlh">${unlGroups(can, later, card)}</div>
  <div class="btns"><button type="button" id="unllater">Later</button><button type="button" class="pri" id="unlgo"${unlSel ? '' : ' disabled'}>${unlSel ? 'Unlock ' + esc(fam(unlSel).en) : 'Pick a pack'}</button></div>`;
 }
 function unlockOffer() {

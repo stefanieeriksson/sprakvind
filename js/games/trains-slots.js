@@ -5,7 +5,6 @@
 // slot; fetched when a Translate game starts, once per language). The meaning, the carriages, read aloud, the result
 // card and "To look at again" follow the swap. Question mode and Voiced only never swap. On Medium, Hard and Expert up
 // to half of the extra carriages are words of the slot's other phrases (trExtras in games/trains-tricky.js).
-// The preview build shows "swapped: <kind>" on a swapped train's answer (to come out before it goes to main).
 const TSL = {}; // language code -> {kind: [[phrase, meaning], ...]}
 const tslNeed = () => !TSL[LANG.code];
 function tslLoad() {
@@ -48,5 +47,3 @@ const tslWords = c =>
         .slice(0, 3)
         .flatMap(a => sntToks(a[0]))
     : [];
-// the preview tag on a swapped train's answer
-const tslTag = c => (c && c.sl ? `<span class="sntvoice">swapped: ${esc(c.sl.k)}</span>` : '');

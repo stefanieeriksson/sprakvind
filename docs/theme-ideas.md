@@ -25,7 +25,11 @@ it is. A removed one can be read with `git show <commit>:<file>`.
 
 ## Word Hunt's icon (18 Dec 2026)
 
-Lab v2's round flask with blue liquid and a bent glass tube, on the lab's stone wall (`HP_ICON` in js/games/hunt-art.js), drawn
+Replaced on 20 Dec 2026 (her pick): a 4 × 4 grid of word blocks in Lagoon colours (white and aqua, one coral block, three just
+cleared) on deep plum, in the `art` of Word Hunt's `game()` call in js/games/three.js; how tiles are drawn: docs/tile-art.md.
+The flask below was the icon until then.
+
+Lab v2's round flask with blue liquid and a bent glass tube, on the lab's stone wall (`HP_ICON`, removed), drawn
 from her crop of Lab v2. Before it, a ringed planet (alien theme) that she dropped when she turned to the lab theme. Turned down on
 the way: anything with a letter (a W), eyes, tentacles, a beam, blocks in a row, an object and a block together, a scene behind
 the thing, a frame round the tile, gloss and shine. What worked: one thing, drawn like the game's own picture, filling the tile.

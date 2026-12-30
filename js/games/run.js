@@ -1,4 +1,6 @@
 // games/run.js: Run: an 8-bit side-scroller with lives, combos and power-ups; one best and high-score table for every length; Survival plays until the lives run out.
+// No timer (her words, 20 Dec 2026): it plays almost like the Casino, with lives and points instead of betting; the runner,
+// the scrolling and the ghost are styling only.
 // Dec 2026: a random power-up every 5 right in a row (shield, double points for 5 questions, extra life), a new
 // world every 10 questions (RWORLDS: its own sky, skyline and ground; the best run remembers the furthest world),
 // and an optional ghost runner (Advanced options, off by default) that runs at the pace of your best run.
@@ -415,11 +417,11 @@ function hudHTML() {
       (run.shield ? '<span class="hchip">Shield on</span>' : '') +
       (run.dbl ? `<span class="hchip dbl">×2 points · ${run.dbl} left</span>` : '') +
       (run.ghost ? ghostChip() : '');
-  const hi = s.t || s.shift ? null : Math.max(runHS().best, run.score),
+  const hi = s.t || s.shift || s.first ? null : Math.max(runHS().best, run.score),
     p5 = n => String(n).padStart(5, '0'),
     w = WORLD[LANG.code] || 'WORLD';
   return (
-    lifeHTML(run.lives) +
+    (s.first ? '' : lifeHTML(run.lives)) +
     `<span class="hv hw">${esc(w)} <b>${rWorld(s.i) + 1}-${(s.i % 10) + 1}</b></span><span class="hv">SCORE <b>${p5(run.score)}</b></span><span class="hv">COMBO <b>×${m}</b></span>${hi != null ? `<span class="hv hi">HI <b>${p5(hi)}</b></span>` : ''}` +
     sh
   );
@@ -644,6 +646,7 @@ function scWrong(shield, dead, then) {
 }
 let run = null;
 function runGo(s) {
+  if (s.first) return frRunGo(s); // the first round (games/first-round.js)
   const gtl = Array.isArray(S.bests.allg) ? S.bests.allg : [];
   run = {
     s,
@@ -840,18 +843,21 @@ game('run', {
     ]
   ],
   optsNote: NOTE_WORD + ' Ghost runner: a see-through runner at the pace of your best run.',
-  keys: [
-    ['1 2 | 3 4', 'answer: left column | right column'],
-    ['↵', 'next'],
-    ['H', 'hear only'],
-    ['L', 'replay list'],
-    ['Q', 'hear word'],
-    ['A', 'hear sentence']
-  ],
+  keys: () =>
+    frOn()
+      ? frKeys()
+      : [
+          ['1 2 | 3 4', 'answer: left column | right column'],
+          ['↵', 'next'],
+          ['H', 'hear only'],
+          ['L', 'replay list'],
+          ['Q', 'hear word'],
+          ['A', 'hear sentence']
+        ],
   leave: 'Leave this run?',
   state: () => run && run.s,
   track: 'run',
   view: 'run',
   play: 'run',
-  params: (p, a) => wordParams(p, a, 'run')
+  params: (p, a) => (a.first ? frParams(p, a) : wordParams(p, a, 'run'))
 });

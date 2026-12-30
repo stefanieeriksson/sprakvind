@@ -55,6 +55,7 @@ per file, how the page loads, and recipes for common changes.
 | `docs/adding-word-packs.md` | **How to add a word pack or words** (no programming) |
 | `docs/shops-schema.md` | Format of the shop and service content in a language file |
 | `docs/market-art.md` | The Market's drawing style, for new shelf pictures |
+| `docs/tile-art.md` | The header tiles' drawing style, for a new game's tile |
 | `ARCHITECTURE.md` | The map of the code |
 | `WORKFLOW.md` | How we work: when to commit to `main`, when to use a PR |
 | `CLAUDE.md` | Notes for any Claude working on the project |

@@ -1,0 +1,4007 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "time",
+  "subtext": [
+    {
+      "id": "time-st-1",
+      "i": 0,
+      "w": "Monday",
+      "v": "deadpan@3",
+      "say": "I love Mondays. Everyone is so tired that nobody talks to me.",
+      "en": "Jag älskar måndagar. Alla är så trötta att ingen pratar med mig.",
+      "ask": "Varför gillar hon måndagar?",
+      "answers": [
+        {
+          "t": "Då slipper hon prata med folk",
+          "r": "right"
+        },
+        {
+          "t": "Alla är trötta",
+          "r": "literal"
+        },
+        {
+          "t": "Hon är ledig då",
+          "r": "lost"
+        },
+        {
+          "t": "Det är tårta på jobbet",
+          "r": "lost"
+        },
+        {
+          "t": "Hon gillar att vara trött",
+          "r": "part"
+        },
+        {
+          "t": "Hon träffar sina vänner",
+          "r": "lost"
+        }
+      ],
+      "why": "Trötta kollegor pratar inte, och det är precis vad hon vill."
+    },
+    {
+      "id": "time-st-2",
+      "i": 24,
+      "w": "a weekend",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a long breakfast",
+              "en": "en lång frukost"
+            },
+            {
+              "w": "a nap",
+              "en": "en tupplur"
+            },
+            {
+              "w": "a film",
+              "en": "en film"
+            },
+            {
+              "w": "a hot bath",
+              "en": "ett varmt bad"
+            },
+            {
+              "w": "a takeaway",
+              "en": "hämtmat"
+            },
+            {
+              "w": "a crossword",
+              "en": "ett korsord"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a long breakfast",
+              "en": "en lång frukost"
+            },
+            {
+              "w": "a nap",
+              "en": "en tupplur"
+            },
+            {
+              "w": "a film",
+              "en": "en film"
+            },
+            {
+              "w": "a hot bath",
+              "en": "ett varmt bad"
+            },
+            {
+              "w": "a takeaway",
+              "en": "hämtmat"
+            },
+            {
+              "w": "a crossword",
+              "en": "ett korsord"
+            }
+          ]
+        }
+      },
+      "say": "The perfect weekend: {A+} on Saturday, {B+} on Sunday, and nothing in between. Mostly nothing.",
+      "en": "Den perfekta helgen: {A+} på lördag, {B+} på söndag, och ingenting däremellan. Mest ingenting.",
+      "ask": "Vad gör han på söndagen?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Mest ingenting",
+          "r": "literal"
+        },
+        {
+          "t": "Han jobbar",
+          "r": "lost"
+        },
+        {
+          "t": "Han städar",
+          "r": "lost"
+        }
+      ],
+      "why": "Lördag {A}, söndag {B}, och resten ingenting."
+    },
+    {
+      "id": "time-st-3",
+      "i": 36,
+      "w": "a minute",
+      "v": "literal@4",
+      "say": "You said \"just a minute\". I timed it. It was eleven minutes. Eleven.",
+      "en": "Du sa \"bara en minut\". Jag tog tid. Det var elva minuter. Elva.",
+      "ask": "Vad tycker han om väntan?",
+      "answers": [
+        {
+          "t": "Att den var alldeles för lång",
+          "r": "right"
+        },
+        {
+          "t": "Att den var exakt en minut",
+          "r": "literal"
+        },
+        {
+          "t": "Att den var kort",
+          "r": "lost"
+        },
+        {
+          "t": "Att den var lite lång",
+          "r": "part"
+        },
+        {
+          "t": "Att han inte väntade",
+          "r": "lost"
+        },
+        {
+          "t": "Att klockan är fel",
+          "r": "lost"
+        }
+      ],
+      "why": "Elva minuter i stället för en: han tycker att du drog över rejält."
+    },
+    {
+      "id": "time-st-4",
+      "i": 30,
+      "w": "an appointment",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a dentist",
+              "en": "en tandläkare"
+            },
+            {
+              "w": "a doctor",
+              "en": "en läkare"
+            },
+            {
+              "w": "a plumber",
+              "en": "en rörmokare"
+            },
+            {
+              "w": "a hairdresser",
+              "en": "en frisör"
+            },
+            {
+              "w": "a bank adviser",
+              "en": "en bankrådgivare"
+            },
+            {
+              "w": "an electrician",
+              "en": "en elektriker"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a dentist",
+              "en": "en tandläkare"
+            },
+            {
+              "w": "a doctor",
+              "en": "en läkare"
+            },
+            {
+              "w": "a plumber",
+              "en": "en rörmokare"
+            },
+            {
+              "w": "a hairdresser",
+              "en": "en frisör"
+            },
+            {
+              "w": "a bank adviser",
+              "en": "en bankrådgivare"
+            },
+            {
+              "w": "an electrician",
+              "en": "en elektriker"
+            }
+          ]
+        }
+      },
+      "say": "I have {A+} at nine and {B+} at ten. The first is always forty minutes late, so I'll see the second one first.",
+      "en": "Jag har {A+} klockan nio och {B+} klockan tio. Den första är alltid fyrtio minuter sen, så jag träffar den andra först.",
+      "ask": "Vem träffar han först?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda samtidigt",
+          "r": "added"
+        },
+        {
+          "t": "Den som kommer klockan nio",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Sin chef",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är alltid sen, så {B} hinner före."
+    },
+    {
+      "id": "time-st-5",
+      "i": 41,
+      "w": "a slot",
+      "v": "undecided@3",
+      "say": "The dentist has a slot at eight or at four. At eight I'm sleepy. At four I've been nervous all day. Is there a slot at never?",
+      "en": "Tandläkaren har en ledig tid klockan åtta eller klockan fyra. Klockan åtta är jag sömnig. Klockan fyra har jag varit nervös hela dagen. Finns det en tid som heter aldrig?",
+      "ask": "Vilken tid vill han helst ha?",
+      "answers": [
+        {
+          "t": "Ingen alls, egentligen",
+          "r": "right"
+        },
+        {
+          "t": "Klockan åtta",
+          "r": "literal"
+        },
+        {
+          "t": "Klockan fyra",
+          "r": "lost"
+        },
+        {
+          "t": "Mitt emellan",
+          "r": "part"
+        },
+        {
+          "t": "Nästa år",
+          "r": "lost"
+        },
+        {
+          "t": "Tidigt i morgon",
+          "r": "lost"
+        }
+      ],
+      "why": "\"A slot at never\": han vill inte gå alls."
+    },
+    {
+      "id": "time-st-6",
+      "i": 31,
+      "w": "morning",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "eleven",
+              "en": "elva"
+            },
+            {
+              "w": "noon",
+              "en": "tolv"
+            },
+            {
+              "w": "half past ten",
+              "en": "halv elva"
+            },
+            {
+              "w": "a quarter past eleven",
+              "en": "kvart över elva"
+            },
+            {
+              "w": "half past eleven",
+              "en": "halv tolv"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "six",
+              "en": "sex"
+            },
+            {
+              "w": "five",
+              "en": "fem"
+            },
+            {
+              "w": "half past five",
+              "en": "halv sex"
+            },
+            {
+              "w": "seven",
+              "en": "sju"
+            },
+            {
+              "w": "a quarter to six",
+              "en": "kvart i sex"
+            }
+          ]
+        }
+      },
+      "say": "I'm a morning person. I just prefer to start my morning at {A}. Some people start at {B}. Those people are monsters.",
+      "en": "Jag är en morgonmänniska. Jag föredrar bara att börja min morgon klockan {A}. Vissa börjar klockan {B}. De människorna är monster.",
+      "ask": "När börjar hans morgon?",
+      "answers": [
+        {
+          "t": "Klockan {A}",
+          "r": "right"
+        },
+        {
+          "t": "Klockan {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Klockan {B}, sedan {A}",
+          "r": "added"
+        },
+        {
+          "t": "På morgonen, som alla",
+          "r": "literal"
+        },
+        {
+          "t": "Mitt i natten",
+          "r": "lost"
+        },
+        {
+          "t": "Efter lunch",
+          "r": "lost"
+        }
+      ],
+      "why": "Hans \"morgon\" börjar klockan {A}; {B} är för monster."
+    },
+    {
+      "id": "time-st-7",
+      "i": 18,
+      "w": "December",
+      "v": "star@3",
+      "say": "In December I give my fans the best present: a calendar with twelve photos of me. Last year I sold four.",
+      "en": "I december ger jag mina fans den bästa presenten: en kalender med tolv bilder på mig. Förra året sålde jag fyra.",
+      "ask": "Hur populär var kalendern?",
+      "answers": [
+        {
+          "t": "Inte särskilt",
+          "r": "right"
+        },
+        {
+          "t": "Väldigt populär",
+          "r": "literal"
+        },
+        {
+          "t": "Den sålde slut",
+          "r": "lost"
+        },
+        {
+          "t": "Ganska populär",
+          "r": "part"
+        },
+        {
+          "t": "Den var gratis",
+          "r": "lost"
+        },
+        {
+          "t": "Den kom aldrig ut",
+          "r": "lost"
+        }
+      ],
+      "why": "Fyra sålda: \"the best present\" var inte så efterfrågad."
+    },
+    {
+      "id": "time-st-8",
+      "i": 22,
+      "w": "winter",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a blanket",
+              "en": "en filt"
+            },
+            {
+              "w": "a book",
+              "en": "en bok"
+            },
+            {
+              "w": "a pot of tea",
+              "en": "en kanna te"
+            },
+            {
+              "w": "a jigsaw puzzle",
+              "en": "ett pussel"
+            },
+            {
+              "w": "a hot-water bottle",
+              "en": "en varmvattenflaska"
+            },
+            {
+              "w": "a bowl of soup",
+              "en": "en skål soppa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a blanket",
+              "en": "en filt"
+            },
+            {
+              "w": "a book",
+              "en": "en bok"
+            },
+            {
+              "w": "a pot of tea",
+              "en": "en kanna te"
+            },
+            {
+              "w": "a jigsaw puzzle",
+              "en": "ett pussel"
+            },
+            {
+              "w": "a hot-water bottle",
+              "en": "en varmvattenflaska"
+            },
+            {
+              "w": "a bowl of soup",
+              "en": "en skål soppa"
+            }
+          ]
+        }
+      },
+      "say": "Winter is fine. I stay in with {A+} and {B+}. People call it hiding. I call it winter.",
+      "en": "Vintern är okej. Jag stannar inne med {A+} och {B+}. Folk kallar det att gömma sig. Jag kallar det vinter.",
+      "ask": "Vad har hon med sig i soffan?",
+      "answers": [
+        {
+          "t": "{A+} och {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A+}",
+          "r": "part"
+        },
+        {
+          "t": "{A+}, {B+} och vänner",
+          "r": "added"
+        },
+        {
+          "t": "Vintern",
+          "r": "literal"
+        },
+        {
+          "t": "Sina vänner",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} och {B} är hennes vinter."
+    },
+    {
+      "id": "time-st-9",
+      "i": 33,
+      "w": "evening",
+      "v": "fewwords@3",
+      "say": "Your evening shift's long. Left soup on the stove.",
+      "en": "Ditt kvällspass är långt. Lämnade soppa på spisen.",
+      "ask": "Varför lämnade han soppan?",
+      "answers": [
+        {
+          "t": "Så att du har mat sedan",
+          "r": "right"
+        },
+        {
+          "t": "Spisen var ledig",
+          "r": "literal"
+        },
+        {
+          "t": "Han tycker inte om soppa",
+          "r": "lost"
+        },
+        {
+          "t": "Han glömde den",
+          "r": "lost"
+        },
+        {
+          "t": "Han lagade för mycket",
+          "r": "part"
+        },
+        {
+          "t": "Du bad honom",
+          "r": "lost"
+        }
+      ],
+      "why": "Ett långt pass för dig, så han ser till att det finns mat."
+    },
+    {
+      "id": "time-st-10",
+      "i": 6,
+      "w": "Sunday",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a long walk",
+              "en": "en lång promenad"
+            },
+            {
+              "w": "a picnic",
+              "en": "en picknick"
+            },
+            {
+              "w": "a family lunch",
+              "en": "en familjelunch"
+            },
+            {
+              "w": "a bike ride",
+              "en": "en cykeltur"
+            },
+            {
+              "w": "a trip to the museum",
+              "en": "ett museibesök"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cup of tea",
+              "en": "en kopp te"
+            },
+            {
+              "w": "a short phone call",
+              "en": "ett kort telefonsamtal"
+            },
+            {
+              "w": "a quiet game of chess",
+              "en": "ett lugnt parti schack"
+            },
+            {
+              "w": "a slow breakfast",
+              "en": "en lugn frukost"
+            },
+            {
+              "w": "a little walk",
+              "en": "en liten promenad"
+            }
+          ]
+        }
+      },
+      "say": "Would Sunday suit you for {A+}? Or perhaps just {B+}, if Sunday is your quiet day. I once kept Sundays silent in a monastery for a year.",
+      "en": "Skulle söndag passa för {A+}? Eller kanske bara {B+}, om söndag är din lugna dag. Jag höll söndagarna tysta i ett kloster ett år.",
+      "ask": "Vad föreslår han om söndag är din lugna dag?",
+      "answers": [
+        {
+          "t": "Bara {B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ett år i kloster",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "En annan dag",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är det stora förslaget; för en lugn dag räcker {B}."
+    },
+    {
+      "id": "time-st-11",
+      "i": 26,
+      "w": "a year",
+      "v": "bigtalk@3",
+      "say": "Give me one year and I'll be famous. I said that last year. So: give me one more year.",
+      "en": "Ge mig ett år så blir jag känd. Det sa jag förra året. Så: ge mig ett år till.",
+      "ask": "Hur gick det förra året?",
+      "answers": [
+        {
+          "t": "Han blev inte känd",
+          "r": "right"
+        },
+        {
+          "t": "Han blev känd",
+          "r": "literal"
+        },
+        {
+          "t": "Han slutade försöka",
+          "r": "lost"
+        },
+        {
+          "t": "Han blev lite känd",
+          "r": "part"
+        },
+        {
+          "t": "Han flyttade",
+          "r": "lost"
+        },
+        {
+          "t": "Han vann ett pris",
+          "r": "lost"
+        }
+      ],
+      "why": "Han behöver ett år till, alltså blev det inget förra året."
+    },
+    {
+      "id": "time-st-12",
+      "i": 39,
+      "w": "o’clock",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a soup",
+              "en": "en soppa"
+            },
+            {
+              "w": "a risotto",
+              "en": "en risotto"
+            },
+            {
+              "w": "a sauce",
+              "en": "en sås"
+            },
+            {
+              "w": "a soufflé",
+              "en": "en sufflé"
+            },
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cake",
+              "en": "en tårta"
+            },
+            {
+              "w": "a pavlova",
+              "en": "en pavlova"
+            },
+            {
+              "w": "a cheesecake",
+              "en": "en cheesecake"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "en citronpaj"
+            },
+            {
+              "w": "a mousse",
+              "en": "en mousse"
+            }
+          ]
+        }
+      },
+      "say": "Dinner is at seven o'clock. If you come at a quarter past, the {A} will be cold and the {B} will be gone. I've planned it to the minute.",
+      "en": "Middagen är klockan sju. Kommer du kvart över blir {A+} kall och {B+} borta. Jag har planerat det på minuten.",
+      "ask": "Vad händer om du kommer kvart över sju?",
+      "answers": [
+        {
+          "t": "Kall {A} och ingen {B}",
+          "r": "right"
+        },
+        {
+          "t": "Varm {A} och {B} kvar",
+          "r": "refused"
+        },
+        {
+          "t": "Bara {A} blir kall",
+          "r": "part"
+        },
+        {
+          "t": "Han planerar om allt",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Han väntar med maten",
+          "r": "lost"
+        }
+      ],
+      "why": "Han har planerat på minuten: en kvart för sent ger kall {A} och ingen {B}."
+    },
+    {
+      "id": "time-st-13",
+      "i": 13,
+      "w": "July",
+      "v": "whirlwind@4",
+      "say": "In July I fell asleep on a lilo near the beach and woke up near another country. The coastguard was very kind. Again.",
+      "en": "I juli somnade jag på en luftmadrass nära stranden och vaknade nära ett annat land. Kustbevakningen var väldigt snäll. Igen.",
+      "ask": "Hur många gånger har det hänt?",
+      "answers": [
+        {
+          "t": "Minst två gånger",
+          "r": "right"
+        },
+        {
+          "t": "Bara en gång",
+          "r": "literal"
+        },
+        {
+          "t": "Aldrig förut",
+          "r": "lost"
+        },
+        {
+          "t": "Nästan en gång",
+          "r": "part"
+        },
+        {
+          "t": "Varje dag",
+          "r": "lost"
+        },
+        {
+          "t": "Han minns inte",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Again\" avslöjar att kustbevakningen har räddat honom förut."
+    },
+    {
+      "id": "time-st-14",
+      "i": 32,
+      "w": "afternoon",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a tax return",
+              "en": "en deklaration"
+            },
+            {
+              "w": "a pile of emails",
+              "en": "en hög mejl"
+            },
+            {
+              "w": "a big shop",
+              "en": "en storhandling"
+            },
+            {
+              "w": "a garden to dig",
+              "en": "en trädgård att gräva"
+            },
+            {
+              "w": "a report",
+              "en": "en rapport"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a nap",
+              "en": "en tupplur"
+            },
+            {
+              "w": "a film",
+              "en": "en film"
+            },
+            {
+              "w": "a cup of tea",
+              "en": "en kopp te"
+            },
+            {
+              "w": "a crossword",
+              "en": "ett korsord"
+            },
+            {
+              "w": "a bath",
+              "en": "ett bad"
+            }
+          ]
+        }
+      },
+      "say": "In the afternoon I could do {A+} or {B+}. The {B} involves a sofa. Afternoons are short.",
+      "en": "I eftermiddag kan jag ta itu med {A+} eller {B+}. Det andra innebär en soffa. Eftermiddagar är korta.",
+      "ask": "Vad gör han i eftermiddag?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Han köper en soffa",
+          "r": "literal"
+        },
+        {
+          "t": "Han jobbar över",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        }
+      ],
+      "why": "Eftermiddagen är kort och soffan väntar: {B}."
+    },
+    {
+      "id": "time-st-15",
+      "i": 37,
+      "w": "a quarter",
+      "v": "literal@4",
+      "say": "You said you'd be a quarter of an hour. That is fifteen minutes. It has been a quarter of a day.",
+      "en": "Du sa att du skulle vara borta en kvart. Det är femton minuter. Det har gått en fjärdedels dag.",
+      "ask": "Hur länge har han väntat?",
+      "answers": [
+        {
+          "t": "Ungefär sex timmar",
+          "r": "right"
+        },
+        {
+          "t": "En kvart",
+          "r": "literal"
+        },
+        {
+          "t": "En timme",
+          "r": "lost"
+        },
+        {
+          "t": "Femton sekunder",
+          "r": "lost"
+        },
+        {
+          "t": "Två timmar",
+          "r": "part"
+        },
+        {
+          "t": "En hel dag",
+          "r": "lost"
+        }
+      ],
+      "why": "En fjärdedels dag är sex timmar, inte femton minuter."
+    },
+    {
+      "id": "time-st-16",
+      "i": 4,
+      "w": "Friday",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a printer",
+              "en": "en skrivare"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "en kaffemaskin"
+            },
+            {
+              "w": "a lift",
+              "en": "en hiss"
+            },
+            {
+              "w": "a photocopier",
+              "en": "en kopiator"
+            },
+            {
+              "w": "a fridge",
+              "en": "ett kylskåp"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "coffee",
+              "en": "kaffe"
+            },
+            {
+              "w": "milk",
+              "en": "mjölk"
+            },
+            {
+              "w": "paper",
+              "en": "papper"
+            },
+            {
+              "w": "sugar",
+              "en": "socker"
+            },
+            {
+              "w": "tea",
+              "en": "te"
+            }
+          ]
+        }
+      },
+      "say": "Everyone loves Friday. On Friday the {A} breaks, the {B} runs out and the boss wants a meeting at five.",
+      "en": "Alla älskar fredagar. På fredagar går {A+} sönder, {B} tar slut och chefen vill ha ett möte klockan fem.",
+      "ask": "Vad tar slut på fredagar?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Veckan",
+          "r": "literal"
+        },
+        {
+          "t": "Chefens tålamod",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} går sönder och {B} tar slut: så mycket för fredagar."
+    },
+    {
+      "id": "time-st-17",
+      "i": 28,
+      "w": "the day after tomorrow",
+      "v": "undecided@3",
+      "say": "I'll call her the day after tomorrow. Or tomorrow. Today feels too soon. Is the day after tomorrow too late?",
+      "en": "Jag ringer henne i övermorgon. Eller i morgon. I dag känns för tidigt. Är i övermorgon för sent?",
+      "ask": "När ringer han?",
+      "answers": [
+        {
+          "t": "Han vet inte",
+          "r": "right"
+        },
+        {
+          "t": "I övermorgon",
+          "r": "literal"
+        },
+        {
+          "t": "I dag",
+          "r": "lost"
+        },
+        {
+          "t": "I morgon",
+          "r": "part"
+        },
+        {
+          "t": "Aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "Han har redan ringt",
+          "r": "lost"
+        }
+      ],
+      "why": "Han hoppar mellan dagarna: han har inte bestämt sig."
+    },
+    {
+      "id": "time-st-18",
+      "i": 7,
+      "w": "January",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a diet",
+              "en": "en diet"
+            },
+            {
+              "w": "a new gym card",
+              "en": "ett nytt gymkort"
+            },
+            {
+              "w": "a running plan",
+              "en": "ett löpschema"
+            },
+            {
+              "w": "a plan to save money",
+              "en": "en sparplan"
+            },
+            {
+              "w": "a plan to read more",
+              "en": "en läsplan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cooking course",
+              "en": "en matlagningskurs"
+            },
+            {
+              "w": "a language class",
+              "en": "en språkkurs"
+            },
+            {
+              "w": "a yoga plan",
+              "en": "ett yogaschema"
+            },
+            {
+              "w": "a reading list",
+              "en": "en läslista"
+            },
+            {
+              "w": "a guitar course",
+              "en": "en gitarrkurs"
+            }
+          ]
+        }
+      },
+      "say": "January is for {A+}. February is for {B+}. I start both on the first of March.",
+      "en": "Januari är till för {A+}. Februari är till för {B+}. Jag börjar med båda den första mars.",
+      "ask": "När börjar hon med {A+}?",
+      "answers": [
+        {
+          "t": "Den första mars",
+          "r": "right"
+        },
+        {
+          "t": "I januari",
+          "r": "literal"
+        },
+        {
+          "t": "I februari",
+          "r": "lost"
+        },
+        {
+          "t": "Någon gång i vår",
+          "r": "part"
+        },
+        {
+          "t": "Aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "I morgon",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon skjuter upp både {A} och {B} till mars."
+    },
+    {
+      "id": "time-st-19",
+      "i": 29,
+      "w": "the day before yesterday",
+      "v": "joker@3",
+      "say": "My cousin's birthday was the day before yesterday. I've sent him a card that says \"Happy early birthday for next year\".",
+      "en": "Min kusins födelsedag var i förrgår. Jag har skickat ett kort till honom där det står \"Grattis i förskott till nästa år\".",
+      "ask": "Varför skrev han så på kortet?",
+      "answers": [
+        {
+          "t": "Han missade dagen och skämtar bort det",
+          "r": "right"
+        },
+        {
+          "t": "Han tror att det är nästa år",
+          "r": "literal"
+        },
+        {
+          "t": "Kusinen bad om det",
+          "r": "lost"
+        },
+        {
+          "t": "Han fyller själv år",
+          "r": "lost"
+        },
+        {
+          "t": "Han ville vara tidig",
+          "r": "part"
+        },
+        {
+          "t": "Det var det enda kortet",
+          "r": "lost"
+        }
+      ],
+      "why": "Han glömde dagen och gör ett skämt av det."
+    },
+    {
+      "id": "time-st-20",
+      "i": 20,
+      "w": "summer",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a villa in Italy",
+              "en": "en villa i Italien"
+            },
+            {
+              "w": "a yacht in Monaco",
+              "en": "en jakt i Monaco"
+            },
+            {
+              "w": "a castle in France",
+              "en": "ett slott i Frankrike"
+            },
+            {
+              "w": "a spa in Switzerland",
+              "en": "ett spa i Schweiz"
+            },
+            {
+              "w": "an island in Greece",
+              "en": "en ö i Grekland"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a campsite near the motorway",
+              "en": "en camping vid motorvägen"
+            },
+            {
+              "w": "my sister's sofa",
+              "en": "min systers soffa"
+            },
+            {
+              "w": "a caravan in the rain",
+              "en": "en husvagn i regnet"
+            },
+            {
+              "w": "a tent in the garden",
+              "en": "ett tält i trädgården"
+            },
+            {
+              "w": "a youth hostel",
+              "en": "ett vandrarhem"
+            }
+          ]
+        }
+      },
+      "say": "Every summer I go to {A+}, darling. This summer, for a change, {B+}. My bank chose it.",
+      "en": "Varje sommar åker jag till {A+}, älskling. I sommar, för omväxlings skull, {B+}. Min bank valde det.",
+      "ask": "Vart åker hon i sommar?",
+      "answers": [
+        {
+          "t": "Till {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Till {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Till {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Till banken",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenstans",
+          "r": "lost"
+        },
+        {
+          "t": "Till en filmfestival",
+          "r": "lost"
+        }
+      ],
+      "why": "\"My bank chose it\": pengarna räcker bara till {B}."
+    },
+    {
+      "id": "time-st-21",
+      "i": 21,
+      "w": "autumn",
+      "v": "deadpan@3",
+      "say": "Autumn is my favourite season. Everything dies quietly and nobody asks me to go to the beach.",
+      "en": "Hösten är min favoritårstid. Allt dör i tysthet och ingen ber mig följa med till stranden.",
+      "ask": "Varför gillar hon hösten?",
+      "answers": [
+        {
+          "t": "Ingen försöker få ut henne",
+          "r": "right"
+        },
+        {
+          "t": "Hon gillar att saker dör",
+          "r": "literal"
+        },
+        {
+          "t": "Hon älskar färgerna",
+          "r": "lost"
+        },
+        {
+          "t": "Hon fyller år då",
+          "r": "lost"
+        },
+        {
+          "t": "Hon gillar regn",
+          "r": "part"
+        },
+        {
+          "t": "Stranden är stängd",
+          "r": "lost"
+        }
+      ],
+      "why": "Ingen strand och inga förväntningar: hösten låter henne vara ifred."
+    },
+    {
+      "id": "time-st-22",
+      "i": 5,
+      "w": "Saturday",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a shelf",
+              "en": "en hylla"
+            },
+            {
+              "w": "a tap",
+              "en": "en kran"
+            },
+            {
+              "w": "a gate",
+              "en": "en grind"
+            },
+            {
+              "w": "a bike",
+              "en": "en cykel"
+            },
+            {
+              "w": "a door handle",
+              "en": "ett dörrhandtag"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a football match",
+              "en": "en fotbollsmatch"
+            },
+            {
+              "w": "a film",
+              "en": "en film"
+            },
+            {
+              "w": "a TV series",
+              "en": "en tv-serie"
+            },
+            {
+              "w": "a cooking show",
+              "en": "ett matlagningsprogram"
+            },
+            {
+              "w": "a tennis final",
+              "en": "en tennisfinal"
+            }
+          ]
+        }
+      },
+      "say": "On Saturday I'll either fix {A+} or watch {B+}. It's been broken for a year. It can wait one more Saturday.",
+      "en": "På lördag ska jag antingen laga {A+} eller titta på {B+}. Det har varit trasigt i ett år. Det kan vänta en lördag till.",
+      "ask": "Vad gör han på lördag?",
+      "answers": [
+        {
+          "t": "Tittar på {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Lagar {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Lagar och tittar",
+          "r": "added"
+        },
+        {
+          "t": "Väntar ett år",
+          "r": "literal"
+        },
+        {
+          "t": "Jobbar",
+          "r": "lost"
+        },
+        {
+          "t": "Sover hela dagen",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} har väntat ett år och får vänta en lördag till."
+    },
+    {
+      "id": "time-st-23",
+      "i": 38,
+      "w": "half",
+      "v": "literal@4",
+      "say": "You said I could have half of your sandwich. You cut it in two. One piece is clearly bigger. You gave me the other one.",
+      "en": "Du sa att jag fick hälften av din smörgås. Du delade den i två. En bit är tydligt större. Du gav mig den andra.",
+      "ask": "Fick han hälften?",
+      "answers": [
+        {
+          "t": "Nej, han fick den mindre biten",
+          "r": "right"
+        },
+        {
+          "t": "Ja, det var en halva",
+          "r": "literal"
+        },
+        {
+          "t": "Nej, han fick ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Ja, och lite till",
+          "r": "lost"
+        },
+        {
+          "t": "Ungefär",
+          "r": "part"
+        },
+        {
+          "t": "Han fick hela",
+          "r": "lost"
+        }
+      ],
+      "why": "Två bitar, men den större behöll du: det var ingen riktig hälft."
+    },
+    {
+      "id": "time-st-24",
+      "i": 23,
+      "w": "a week",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a kitchen",
+              "en": "ett kök"
+            },
+            {
+              "w": "a bathroom",
+              "en": "ett badrum"
+            },
+            {
+              "w": "a new roof",
+              "en": "ett nytt tak"
+            },
+            {
+              "w": "a garden wall",
+              "en": "en trädgårdsmur"
+            },
+            {
+              "w": "an extension",
+              "en": "en tillbyggnad"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a small shelf",
+              "en": "en liten hylla"
+            },
+            {
+              "w": "a new tap",
+              "en": "en ny kran"
+            },
+            {
+              "w": "a door handle",
+              "en": "ett dörrhandtag"
+            },
+            {
+              "w": "a light switch",
+              "en": "en strömbrytare"
+            },
+            {
+              "w": "a letterbox",
+              "en": "ett brevinkast"
+            }
+          ]
+        }
+      },
+      "say": "The builder said the {A} would take a week. That was in April. The {B}, which he promised in two days, is also still waiting.",
+      "en": "Byggaren sa att {A+} skulle ta en vecka. Det var i april. {B+}, som han lovade på två dagar, väntar också fortfarande.",
+      "ask": "Vad är klart nu?",
+      "answers": [
+        {
+          "t": "Ingenting",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{B+}",
+          "r": "part"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "En vecka",
+          "r": "literal"
+        },
+        {
+          "t": "Allt utom målningen",
+          "r": "lost"
+        }
+      ],
+      "why": "Varken {A} eller {B} är klart; \"a week\" var en dröm."
+    },
+    {
+      "id": "time-st-25",
+      "i": 34,
+      "w": "tonight",
+      "v": "undecided@3",
+      "say": "Are we still meeting tonight? You said \"maybe\". Was that a yes-maybe or a no-maybe? I've ironed two shirts, just in case.",
+      "en": "Ses vi fortfarande i kväll? Du sa \"kanske\". Var det ett ja-kanske eller ett nej-kanske? Jag har strukit två skjortor, för säkerhets skull.",
+      "ask": "Vad har han förberett sig på?",
+      "answers": [
+        {
+          "t": "Att ni ses i kväll",
+          "r": "right"
+        },
+        {
+          "t": "Att svaret är nej",
+          "r": "literal"
+        },
+        {
+          "t": "Att han ska på jobbintervju",
+          "r": "lost"
+        },
+        {
+          "t": "Att han kanske ska tvätta",
+          "r": "part"
+        },
+        {
+          "t": "Att det ska regna",
+          "r": "lost"
+        },
+        {
+          "t": "Att du kommer i morgon",
+          "r": "lost"
+        }
+      ],
+      "why": "Två strukna skjortor: han hoppas att det blir av."
+    },
+    {
+      "id": "time-st-26",
+      "i": 8,
+      "w": "February",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a dentist visit",
+              "en": "ett tandläkarbesök"
+            },
+            {
+              "w": "a birthday party",
+              "en": "ett födelsedagskalas"
+            },
+            {
+              "w": "a job interview",
+              "en": "en anställningsintervju"
+            },
+            {
+              "w": "a house move",
+              "en": "en flytt"
+            },
+            {
+              "w": "a driving test",
+              "en": "en uppkörning"
+            },
+            {
+              "w": "a wedding",
+              "en": "ett bröllop"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a dentist visit",
+              "en": "ett tandläkarbesök"
+            },
+            {
+              "w": "a birthday party",
+              "en": "ett födelsedagskalas"
+            },
+            {
+              "w": "a job interview",
+              "en": "en anställningsintervju"
+            },
+            {
+              "w": "a house move",
+              "en": "en flytt"
+            },
+            {
+              "w": "a driving test",
+              "en": "en uppkörning"
+            },
+            {
+              "w": "a wedding",
+              "en": "ett bröllop"
+            }
+          ]
+        }
+      },
+      "say": "February is short, so I squeeze everything in: {A+}, {B+} and a small breakdown.",
+      "en": "Februari är kort, så jag klämmer in allt: {A+}, {B+} och ett litet sammanbrott.",
+      "ask": "Vad har han i februari?",
+      "answers": [
+        {
+          "t": "{A+}, {B+} och lite panik",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A+}",
+          "r": "part"
+        },
+        {
+          "t": "Bara {B+}",
+          "r": "part"
+        },
+        {
+          "t": "En kort månad, inget mer",
+          "r": "literal"
+        },
+        {
+          "t": "Semester",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "Kort månad, mycket att göra: {A}, {B} och ett \"litet sammanbrott\"."
+    },
+    {
+      "id": "time-st-27",
+      "i": 11,
+      "w": "May",
+      "v": "star@3",
+      "say": "In May I opened a flower show, darling. Everyone said the flowers were lovely. I think they meant me.",
+      "en": "I maj öppnade jag en blomsterutställning, älskling. Alla sa att blommorna var underbara. Jag tror att de menade mig.",
+      "ask": "Vad var det folk berömde?",
+      "answers": [
+        {
+          "t": "Blommorna",
+          "r": "right"
+        },
+        {
+          "t": "Henne",
+          "r": "literal"
+        },
+        {
+          "t": "Vädret",
+          "r": "lost"
+        },
+        {
+          "t": "Både henne och blommorna",
+          "r": "part"
+        },
+        {
+          "t": "Maten",
+          "r": "lost"
+        },
+        {
+          "t": "Hennes tal",
+          "r": "lost"
+        }
+      ],
+      "why": "Folk berömde blommorna; att de menade henne tror bara hon."
+    },
+    {
+      "id": "time-st-28",
+      "i": 35,
+      "w": "an hour",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a big plant",
+              "en": "en stor växt"
+            },
+            {
+              "w": "a bowl of crisps",
+              "en": "en skål chips"
+            },
+            {
+              "w": "a quiet dog",
+              "en": "en lugn hund"
+            },
+            {
+              "w": "a bookshelf",
+              "en": "en bokhylla"
+            },
+            {
+              "w": "a coat rack",
+              "en": "en klädhängare"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hot bath",
+              "en": "ett varmt bad"
+            },
+            {
+              "w": "a good book",
+              "en": "en bra bok"
+            },
+            {
+              "w": "a cup of tea",
+              "en": "en kopp te"
+            },
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a quiet flat",
+              "en": "en tyst lägenhet"
+            }
+          ]
+        }
+      },
+      "say": "I gave the party an hour. I spent it next to {A+}. Then I went home to {B+}.",
+      "en": "Jag gav festen en timme. Jag tillbringade den bredvid {A+}. Sedan gick jag hem till {B+}.",
+      "ask": "Vem pratade hon med på festen?",
+      "answers": [
+        {
+          "t": "Ingen alls",
+          "r": "right"
+        },
+        {
+          "t": "Med {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "Med alla",
+          "r": "lost"
+        },
+        {
+          "t": "Med värden",
+          "r": "part"
+        },
+        {
+          "t": "Med en ny vän",
+          "r": "lost"
+        },
+        {
+          "t": "Med sin syster",
+          "r": "lost"
+        }
+      ],
+      "why": "En timme bredvid {A} och sedan hem: hon pratade inte med någon."
+    },
+    {
+      "id": "time-st-29",
+      "i": 27,
+      "w": "a day",
+      "v": "fewwords@3",
+      "say": "Took a day off. Fixed your roof.",
+      "en": "Tog ledigt en dag. Lagade ditt tak.",
+      "ask": "Varför tog han ledigt?",
+      "answers": [
+        {
+          "t": "För att laga ditt tak",
+          "r": "right"
+        },
+        {
+          "t": "Han behövde vila",
+          "r": "literal"
+        },
+        {
+          "t": "Han var sjuk",
+          "r": "lost"
+        },
+        {
+          "t": "Det var en helgdag",
+          "r": "lost"
+        },
+        {
+          "t": "För att vara hemma",
+          "r": "part"
+        },
+        {
+          "t": "Chefen bad honom",
+          "r": "lost"
+        }
+      ],
+      "why": "Hans lediga dag gick till ditt tak, och han säger det med fyra ord."
+    },
+    {
+      "id": "time-st-30",
+      "i": 2,
+      "w": "Wednesday",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "Thursday",
+              "en": "torsdag"
+            },
+            {
+              "w": "Friday",
+              "en": "fredag"
+            },
+            {
+              "w": "Saturday",
+              "en": "lördag"
+            },
+            {
+              "w": "Monday",
+              "en": "måndag"
+            },
+            {
+              "w": "Tuesday",
+              "en": "tisdag"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "Thursday",
+              "en": "torsdag"
+            },
+            {
+              "w": "Friday",
+              "en": "fredag"
+            },
+            {
+              "w": "Saturday",
+              "en": "lördag"
+            },
+            {
+              "w": "Monday",
+              "en": "måndag"
+            },
+            {
+              "w": "Tuesday",
+              "en": "tisdag"
+            }
+          ]
+        }
+      },
+      "say": "If Wednesday doesn't suit you, we could do {A} instead. Or {B}. I'm free every day, really, since I retired from the trapeze.",
+      "en": "Om onsdag inte passar kan vi ta {A} i stället. Eller {B}. Jag är ledig varje dag, faktiskt, sedan jag slutade med trapetsen.",
+      "ask": "Vilka dagar kan han?",
+      "answers": [
+        {
+          "t": "Alla dagar",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A} och {B}",
+          "r": "literal"
+        },
+        {
+          "t": "Bara onsdag",
+          "r": "lost"
+        },
+        {
+          "t": "Bara {A}",
+          "r": "part"
+        },
+        {
+          "t": "Inga dagar",
+          "r": "lost"
+        },
+        {
+          "t": "Bara helger",
+          "r": "lost"
+        }
+      ],
+      "why": "Han föreslår {A} och {B}, men är ledig varje dag."
+    },
+    {
+      "id": "time-st-31",
+      "i": 25,
+      "w": "a month",
+      "v": "bigtalk@3",
+      "say": "In one month I learned French. Well, I bought the book. The rest is in there somewhere.",
+      "en": "På en månad lärde jag mig franska. Ja, jag köpte boken. Resten finns där någonstans.",
+      "ask": "Hur bra är hans franska?",
+      "answers": [
+        {
+          "t": "Han kan nästan ingen",
+          "r": "right"
+        },
+        {
+          "t": "Han är flytande",
+          "r": "literal"
+        },
+        {
+          "t": "Han kan läsa men inte tala",
+          "r": "lost"
+        },
+        {
+          "t": "Ganska bra",
+          "r": "part"
+        },
+        {
+          "t": "Han har tappat boken",
+          "r": "lost"
+        },
+        {
+          "t": "Han är fransman",
+          "r": "lost"
+        }
+      ],
+      "why": "Att köpa boken är inte att lära sig franska."
+    },
+    {
+      "id": "time-st-32",
+      "i": 1,
+      "w": "Tuesday",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a rug",
+              "en": "en matta"
+            },
+            {
+              "w": "a big chair",
+              "en": "en stor stol"
+            },
+            {
+              "w": "a bed",
+              "en": "en säng"
+            },
+            {
+              "w": "a cushion",
+              "en": "en kudde"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a fridge",
+              "en": "ett kylskåp"
+            },
+            {
+              "w": "an oven",
+              "en": "en ugn"
+            },
+            {
+              "w": "a window",
+              "en": "ett fönster"
+            },
+            {
+              "w": "a bathroom",
+              "en": "ett badrum"
+            },
+            {
+              "w": "a cupboard",
+              "en": "ett skåp"
+            }
+          ]
+        }
+      },
+      "say": "On Tuesdays I clean {A+}. On Thursdays, {B+}. Today is Tuesday, and you're sitting on it.",
+      "en": "På tisdagar städar jag {A+}. På torsdagar {B+}. I dag är det tisdag, och du sitter på det.",
+      "ask": "Vad vill han att du gör?",
+      "answers": [
+        {
+          "t": "Flyttar på dig",
+          "r": "right"
+        },
+        {
+          "t": "Städar {B+}",
+          "r": "literal"
+        },
+        {
+          "t": "Kommer tillbaka på torsdag",
+          "r": "lost"
+        },
+        {
+          "t": "Sitter stilla",
+          "r": "part"
+        },
+        {
+          "t": "Hjälper till i köket",
+          "r": "lost"
+        },
+        {
+          "t": "Går hem",
+          "r": "lost"
+        }
+      ],
+      "why": "Det är tisdag, dags för {A}, och du sitter på det."
+    },
+    {
+      "id": "time-st-33",
+      "i": 19,
+      "w": "spring",
+      "v": "whirlwind@4",
+      "say": "Every spring I plant seeds. This spring something came up that wasn't on the packet. It's three metres tall and it waves.",
+      "en": "Varje vår sår jag frön. I vår kom det upp något som inte stod på paketet. Det är tre meter högt och det vinkar.",
+      "ask": "Vad har vuxit upp?",
+      "answers": [
+        {
+          "t": "Något helt annat än han sådde",
+          "r": "right"
+        },
+        {
+          "t": "Det som stod på paketet",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Lite tomater",
+          "r": "part"
+        },
+        {
+          "t": "Gräs",
+          "r": "lost"
+        },
+        {
+          "t": "En vanlig blomma",
+          "r": "lost"
+        }
+      ],
+      "why": "Något tre meter högt som \"vinkar\": inte det han sådde."
+    },
+    {
+      "id": "time-st-34",
+      "i": 14,
+      "w": "August",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a fan",
+              "en": "en fläkt"
+            },
+            {
+              "w": "a cold drink",
+              "en": "en kall dryck"
+            },
+            {
+              "w": "an ice cream",
+              "en": "en glass"
+            },
+            {
+              "w": "a hammock",
+              "en": "en hängmatta"
+            },
+            {
+              "w": "a paddling pool",
+              "en": "en plaskpool"
+            }
+          ]
+        }
+      },
+      "say": "In August the whole town goes to the beach. I stay home with {A+}. The beach has sand. {A+} doesn't.",
+      "en": "I augusti åker hela stan till stranden. Jag stannar hemma med {A+}. Stranden har sand. Det har inte det här.",
+      "ask": "Var är han i augusti?",
+      "answers": [
+        {
+          "t": "Hemma med {A+}",
+          "r": "right"
+        },
+        {
+          "t": "På stranden med alla",
+          "r": "literal"
+        },
+        {
+          "t": "På jobbet",
+          "r": "lost"
+        },
+        {
+          "t": "Hemma, men utan {A+}",
+          "r": "part"
+        },
+        {
+          "t": "I sanden",
+          "r": "lost"
+        },
+        {
+          "t": "Utomlands",
+          "r": "lost"
+        }
+      ],
+      "why": "Ingen sand, bara {A}: han stannar hemma."
+    },
+    {
+      "id": "time-st-35",
+      "i": 3,
+      "w": "Thursday",
+      "v": "literal@4",
+      "say": "You said we'd meet next Thursday. Today is Wednesday. Is that tomorrow, or the Thursday after? I have prepared for both.",
+      "en": "Du sa att vi ses nästa torsdag. I dag är det onsdag. Är det i morgon, eller torsdagen efter? Jag har förberett mig för båda.",
+      "ask": "Vad är oklart för honom?",
+      "answers": [
+        {
+          "t": "Vilken torsdag du menade",
+          "r": "right"
+        },
+        {
+          "t": "Vad dag det är i dag",
+          "r": "literal"
+        },
+        {
+          "t": "Var ni ska ses",
+          "r": "lost"
+        },
+        {
+          "t": "Vilken tid ni ses",
+          "r": "part"
+        },
+        {
+          "t": "Om ni ses alls",
+          "r": "lost"
+        },
+        {
+          "t": "Vem som kommer",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Next Thursday\" kan betyda i morgon eller om en vecka, och han vill veta exakt."
+    },
+    {
+      "id": "time-st-36",
+      "i": 16,
+      "w": "October",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a Christmas tree",
+              "en": "en julgran"
+            },
+            {
+              "w": "an advent calendar",
+              "en": "en adventskalender"
+            },
+            {
+              "w": "a box of gingerbread",
+              "en": "en ask pepparkakor"
+            },
+            {
+              "w": "a Santa hat",
+              "en": "en tomteluva"
+            },
+            {
+              "w": "a pack of Christmas cards",
+              "en": "en bunt julkort"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an Easter egg",
+              "en": "ett påskägg"
+            },
+            {
+              "w": "a Valentine's card",
+              "en": "ett alla hjärtans kort"
+            },
+            {
+              "w": "a summer hat",
+              "en": "en sommarhatt"
+            },
+            {
+              "w": "a garden chair",
+              "en": "en trädgårdsstol"
+            },
+            {
+              "w": "a box of fireworks",
+              "en": "en låda fyrverkerier"
+            }
+          ]
+        }
+      },
+      "say": "In October the shops start selling {A+}. In November, {B+}. By December I've stopped going to shops.",
+      "en": "I oktober börjar affärerna sälja {A+}. I november {B+}. I december har jag slutat gå i affärer.",
+      "ask": "Vad tycker han om att det säljs i oktober?",
+      "answers": [
+        {
+          "t": "Att det är alldeles för tidigt",
+          "r": "right"
+        },
+        {
+          "t": "Att oktober är perfekt",
+          "r": "literal"
+        },
+        {
+          "t": "Att det är för sent",
+          "r": "lost"
+        },
+        {
+          "t": "Att det är lite tidigt",
+          "r": "part"
+        },
+        {
+          "t": "Att det är billigt",
+          "r": "lost"
+        },
+        {
+          "t": "Att han vill köpa mer",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} i oktober och {B} i november: han tycker att allt kommer för tidigt."
+    },
+    {
+      "id": "time-st-37",
+      "i": 9,
+      "w": "March",
+      "v": "undecided@3",
+      "say": "Should I book the holiday for March? It might rain. It might snow. It might be lovely. I'll book it for March next year, to be safe.",
+      "en": "Borde jag boka semestern till mars? Det kanske regnar. Det kanske snöar. Det kanske blir underbart. Jag bokar den till mars nästa år, för säkerhets skull.",
+      "ask": "När blir det semester?",
+      "answers": [
+        {
+          "t": "Om mer än ett år",
+          "r": "right"
+        },
+        {
+          "t": "I mars i år",
+          "r": "literal"
+        },
+        {
+          "t": "I sommar",
+          "r": "lost"
+        },
+        {
+          "t": "Snart",
+          "r": "part"
+        },
+        {
+          "t": "Aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "I morgon",
+          "r": "lost"
+        }
+      ],
+      "why": "Han skjuter upp den ett år, och vädret kan bli lika osäkert då."
+    },
+    {
+      "id": "time-st-38",
+      "i": 17,
+      "w": "November",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a book",
+              "en": "en bok"
+            },
+            {
+              "w": "a cup of tea",
+              "en": "en kopp te"
+            },
+            {
+              "w": "a hot-water bottle",
+              "en": "en varmvattenflaska"
+            },
+            {
+              "w": "a blanket",
+              "en": "en filt"
+            },
+            {
+              "w": "a bowl of soup",
+              "en": "en skål soppa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a neighbour",
+              "en": "en granne"
+            },
+            {
+              "w": "a cat",
+              "en": "en katt"
+            },
+            {
+              "w": "a postman",
+              "en": "en brevbärare"
+            },
+            {
+              "w": "a mother",
+              "en": "en mamma"
+            },
+            {
+              "w": "a goldfish",
+              "en": "en guldfisk"
+            }
+          ]
+        }
+      },
+      "say": "November is perfect. It's dark at four, so I can go to bed with {A+} at five and nobody judges me. Except {B+}.",
+      "en": "November är perfekt. Det är mörkt klockan fyra, så jag kan gå och lägga mig med {A+} klockan fem utan att någon dömer mig. Utom {B+}.",
+      "ask": "Vem dömer henne?",
+      "answers": [
+        {
+          "t": "Bara {B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen alls",
+          "r": "literal"
+        },
+        {
+          "t": "Hela stan",
+          "r": "lost"
+        },
+        {
+          "t": "Hennes chef",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Except {B+}\": bara {B} har något att säga om sängdags klockan fem."
+    },
+    {
+      "id": "time-st-39",
+      "i": 10,
+      "w": "April",
+      "v": "joker@3",
+      "say": "On the first of April I told everyone I was moving to Australia. Nobody laughed. Two people offered to help me pack.",
+      "en": "Den första april sa jag till alla att jag skulle flytta till Australien. Ingen skrattade. Två personer erbjöd sig att hjälpa mig packa.",
+      "ask": "Vad tyckte folk om att han skulle flytta?",
+      "answers": [
+        {
+          "t": "De verkade nästan glada",
+          "r": "right"
+        },
+        {
+          "t": "De blev lurade och ledsna",
+          "r": "literal"
+        },
+        {
+          "t": "De förstod att det var ett skämt",
+          "r": "lost"
+        },
+        {
+          "t": "De brydde sig inte",
+          "r": "part"
+        },
+        {
+          "t": "De ville följa med",
+          "r": "lost"
+        },
+        {
+          "t": "De blev arga",
+          "r": "lost"
+        }
+      ],
+      "why": "Ingen skrattade, och två ville hjälpa honom packa: skämtet visade något annat."
+    },
+    {
+      "id": "time-st-40",
+      "i": 12,
+      "w": "June",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a new theatre",
+              "en": "en ny teater"
+            },
+            {
+              "w": "a flower show",
+              "en": "en blomsterutställning"
+            },
+            {
+              "w": "a film festival",
+              "en": "en filmfestival"
+            },
+            {
+              "w": "a hospital wing",
+              "en": "en sjukhusflygel"
+            },
+            {
+              "w": "a museum",
+              "en": "ett museum"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a supermarket",
+              "en": "en mataffär"
+            },
+            {
+              "w": "a car park",
+              "en": "en parkering"
+            },
+            {
+              "w": "a public toilet",
+              "en": "en offentlig toalett"
+            },
+            {
+              "w": "a garden centre",
+              "en": "ett plantcenter"
+            },
+            {
+              "w": "a bus stop",
+              "en": "en busshållplats"
+            }
+          ]
+        }
+      },
+      "say": "In June I'm opening {A+}, darling. Last June I opened {B+}. Things are looking up.",
+      "en": "I juni öppnar jag {A+}, älskling. Förra juni öppnade jag {B+}. Det går uppåt.",
+      "ask": "Vad öppnade hon förra juni?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, det går uppåt",
+          "r": "literal"
+        },
+        {
+          "t": "En egen teater",
+          "r": "lost"
+        },
+        {
+          "t": "Sin egen show",
+          "r": "lost"
+        }
+      ],
+      "why": "Förra året {B}, i år {A}: hon ser det som ett lyft."
+    },
+    {
+      "id": "time-st-41",
+      "i": 40,
+      "w": "this evening",
+      "v": "deadpan@3",
+      "say": "I'm busy this evening. I'm staying in to not go out. It takes all evening.",
+      "en": "Jag är upptagen i kväll. Jag stannar inne för att inte gå ut. Det tar hela kvällen.",
+      "ask": "Vad gör hon i kväll?",
+      "answers": [
+        {
+          "t": "Ingenting, hon stannar hemma",
+          "r": "right"
+        },
+        {
+          "t": "Hon är väldigt upptagen",
+          "r": "literal"
+        },
+        {
+          "t": "Hon jobbar över",
+          "r": "lost"
+        },
+        {
+          "t": "Hon går ut en stund",
+          "r": "part"
+        },
+        {
+          "t": "Hon har fest",
+          "r": "lost"
+        },
+        {
+          "t": "Hon reser bort",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Busy\" med att inte gå ut betyder att hon gör ingenting."
+    },
+    {
+      "id": "time-st-42",
+      "i": 15,
+      "w": "September",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a diet",
+              "en": "en diet"
+            },
+            {
+              "w": "an evening class",
+              "en": "en kvällskurs"
+            },
+            {
+              "w": "a running club",
+              "en": "en löparklubb"
+            },
+            {
+              "w": "a choir",
+              "en": "en kör"
+            },
+            {
+              "w": "a strict routine",
+              "en": "en strikt rutin"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "naps",
+              "en": "tupplurar"
+            },
+            {
+              "w": "pizza",
+              "en": "pizza"
+            },
+            {
+              "w": "films",
+              "en": "filmer"
+            },
+            {
+              "w": "cake",
+              "en": "tårta"
+            },
+            {
+              "w": "lie-ins",
+              "en": "sovmorgnar"
+            }
+          ]
+        }
+      },
+      "say": "In September I go back to {A+}. Not straight away. First a week of {B}, to prepare.",
+      "en": "I september går jag tillbaka till {A+}. Inte direkt. Först en vecka med {B}, för att förbereda mig.",
+      "ask": "Vad gör han första veckan i september?",
+      "answers": [
+        {
+          "t": "En vecka med {B}",
+          "r": "right"
+        },
+        {
+          "t": "Börjar med {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Förbereder sig på riktigt",
+          "r": "literal"
+        },
+        {
+          "t": "Jobbar",
+          "r": "lost"
+        },
+        {
+          "t": "Reser bort",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} får vänta; först en lat vecka med {B}."
+    }
+  ],
+  "fits": [
+    {
+      "id": "time-wf-1",
+      "i": 39,
+      "w": "o’clock",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "It is now three ___. Not \"about three\". Not \"three-ish\". Exactly three. I have been waiting since two fifty-nine.",
+      "en": "Klockan är nu tre. Inte \"ungefär tre\". Inte \"treish\". Exakt tre. Jag har väntat sedan två femtionio.",
+      "options": [
+        [
+          "o'clock"
+        ],
+        [
+          "minutes"
+        ],
+        [
+          "hours"
+        ],
+        [
+          "days"
+        ],
+        [
+          "weeks"
+        ],
+        [
+          "years"
+        ]
+      ],
+      "why": "Väntan sedan 2.59 visar att han menar klockslaget: exakt tre."
+    },
+    {
+      "id": "time-wf-2",
+      "i": 0,
+      "w": "Monday",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Nothing good happens on a ___. The coffee machine knows it, and it breaks every ___ at nine.",
+      "en": "Inget bra händer på en måndag. Kaffemaskinen vet det, och den går sönder varje måndag klockan nio.",
+      "options": [
+        [
+          "Monday",
+          "Monday"
+        ],
+        [
+          "Friday",
+          "Monday"
+        ],
+        [
+          "Monday",
+          "Friday"
+        ],
+        [
+          "holiday",
+          "Monday"
+        ],
+        [
+          "Monday",
+          "year"
+        ],
+        [
+          "birthday",
+          "decade"
+        ]
+      ],
+      "why": "Samma dag två gånger: måndagen är otursdagen, och maskinen håller med."
+    },
+    {
+      "id": "time-wf-3",
+      "i": 41,
+      "w": "a slot",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "The hairdresser has one free ___ on Thursday. If I take it, I lose my ___ with the dentist. Do I need hair or teeth more?",
+      "en": "Frisören har en ledig tid på torsdag. Om jag tar den förlorar jag min tid hos tandläkaren. Behöver jag hår eller tänder mest?",
+      "options": [
+        [
+          "slot",
+          "appointment"
+        ],
+        [
+          "slot",
+          "tooth"
+        ],
+        [
+          "week",
+          "appointment"
+        ],
+        [
+          "slot",
+          "holiday"
+        ],
+        [
+          "hat",
+          "appointment"
+        ],
+        [
+          "slot",
+          "birthday"
+        ]
+      ],
+      "why": "En ledig tid hos frisören krockar med tandläkartiden."
+    },
+    {
+      "id": "time-wf-4",
+      "i": 31,
+      "w": "morning",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I'm not a ___ person. My alarm goes off at seven, and I go off at eleven.",
+      "en": "Jag är ingen morgonmänniska. Min väckarklocka ringer klockan sju, och jag kommer igång klockan elva.",
+      "options": [
+        [
+          "morning"
+        ],
+        [
+          "night"
+        ],
+        [
+          "summer"
+        ],
+        [
+          "weekend"
+        ],
+        [
+          "winter"
+        ],
+        [
+          "party"
+        ]
+      ],
+      "why": "Väckarklocka sju, vaken elva: han är ingen morgonmänniska."
+    },
+    {
+      "id": "time-wf-5",
+      "i": 18,
+      "w": "December",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Every ___ I host a Christmas party, darling. Last year it was in ___, because the caterers were busy.",
+      "en": "Varje december har jag en julfest, älskling. Förra året var den i januari, eftersom cateringfirman var upptagen.",
+      "options": [
+        [
+          "December",
+          "January"
+        ],
+        [
+          "July",
+          "January"
+        ],
+        [
+          "December",
+          "December"
+        ],
+        [
+          "summer",
+          "January"
+        ],
+        [
+          "December",
+          "the sea"
+        ],
+        [
+          "April",
+          "March"
+        ]
+      ],
+      "why": "Julfesten hör till december, men förra året fick den flyttas till januari."
+    },
+    {
+      "id": "time-wf-6",
+      "i": 22,
+      "w": "winter",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I like ___. Everyone stays indoors, so the streets are finally ___.",
+      "en": "Jag gillar vintern. Alla stannar inne, så gatorna är äntligen tomma.",
+      "options": [
+        [
+          "winter",
+          "empty"
+        ],
+        [
+          "summer",
+          "empty"
+        ],
+        [
+          "winter",
+          "crowded"
+        ],
+        [
+          "winter",
+          "hot"
+        ],
+        [
+          "spring",
+          "empty"
+        ],
+        [
+          "lunchtime",
+          "empty"
+        ]
+      ],
+      "why": "Kylan håller folk inne, och tomma gator är precis vad hon vill ha."
+    },
+    {
+      "id": "time-wf-7",
+      "i": 33,
+      "w": "evening",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Long day for you. I'll cook this ___. Be home by seven.",
+      "en": "Lång dag för dig. Jag lagar mat i kväll. Var hemma till sju.",
+      "options": [
+        [
+          "evening"
+        ],
+        [
+          "morning"
+        ],
+        [
+          "year"
+        ],
+        [
+          "month"
+        ],
+        [
+          "summer"
+        ],
+        [
+          "winter"
+        ]
+      ],
+      "why": "Efter din långa dag lagar han middag till klockan sju."
+    },
+    {
+      "id": "time-wf-8",
+      "i": 6,
+      "w": "Sunday",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "The picnic is on Saturday, but might we move it to the next day, ___? I'm painting my neighbour's boat all ___. I once painted a lighthouse, so I'm quick.",
+      "en": "Picknicken är på lördag, men kanske vi kunde flytta den till dagen efter, söndag? Jag målar min grannes båt hela lördagen. Jag målade en gång en fyr, så jag är snabb.",
+      "options": [
+        [
+          "Sunday",
+          "Saturday"
+        ],
+        [
+          "Friday",
+          "Saturday"
+        ],
+        [
+          "Sunday",
+          "Sunday"
+        ],
+        [
+          "Monday",
+          "Saturday"
+        ],
+        [
+          "Sunday",
+          "winter"
+        ],
+        [
+          "Saturday",
+          "Sunday"
+        ]
+      ],
+      "why": "Dagen efter lördag är söndag, och lördagen går till båten."
+    },
+    {
+      "id": "time-wf-9",
+      "i": 26,
+      "w": "a year",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Give me ___ and I'll be the most famous man in town. I said that ten ___ ago.",
+      "en": "Ge mig ett år så blir jag den mest kända mannen i stan. Det sa jag för tio år sedan.",
+      "options": [
+        [
+          "a year",
+          "years"
+        ],
+        [
+          "a year",
+          "minutes"
+        ],
+        [
+          "a sandwich",
+          "years"
+        ],
+        [
+          "a year",
+          "metres"
+        ],
+        [
+          "a hat",
+          "years"
+        ],
+        [
+          "a year",
+          "kilos"
+        ]
+      ],
+      "why": "Ett år har blivit tio, och han är fortfarande inte känd."
+    },
+    {
+      "id": "time-wf-10",
+      "i": 30,
+      "w": "an appointment",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "I have ___ at the dentist at nine, so I'll leave at 8:12, arrive at 8:47 and sit in the car until 8:58.",
+      "en": "Jag har en tid hos tandläkaren klockan nio, så jag åker 8.12, kommer fram 8.47 och sitter i bilen till 8.58.",
+      "options": [
+        [
+          "an appointment"
+        ],
+        [
+          "a dream"
+        ],
+        [
+          "a week"
+        ],
+        [
+          "a coffee"
+        ],
+        [
+          "a cold"
+        ],
+        [
+          "an idea"
+        ]
+      ],
+      "why": "Han planerar på minuten för sin tid hos tandläkaren."
+    },
+    {
+      "id": "time-wf-11",
+      "i": 13,
+      "w": "July",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "In ___ I went skiing. In ___ I went swimming in the sea. Australia is very confusing.",
+      "en": "I juli åkte jag skidor. I januari badade jag i havet. Australien är väldigt förvirrande.",
+      "options": [
+        [
+          "July",
+          "January"
+        ],
+        [
+          "January",
+          "July"
+        ],
+        [
+          "July",
+          "July"
+        ],
+        [
+          "July",
+          "the bath"
+        ],
+        [
+          "August",
+          "August"
+        ],
+        [
+          "July",
+          "bed"
+        ]
+      ],
+      "why": "I Australien är juli vinter och januari sommar: därav förvirringen."
+    },
+    {
+      "id": "time-wf-12",
+      "i": 32,
+      "w": "afternoon",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I do my best work in the ___. Then I reward myself with an early-evening ___.",
+      "en": "Jag gör mitt bästa arbete på eftermiddagen. Sedan belönar jag mig med en tupplur tidigt på kvällen.",
+      "options": [
+        [
+          "afternoon",
+          "nap"
+        ],
+        [
+          "night",
+          "nap"
+        ],
+        [
+          "afternoon",
+          "run"
+        ],
+        [
+          "winter",
+          "nap"
+        ],
+        [
+          "afternoon",
+          "meeting"
+        ],
+        [
+          "year",
+          "nap"
+        ]
+      ],
+      "why": "Arbete på eftermiddagen, belöning direkt efter: en tupplur."
+    },
+    {
+      "id": "time-wf-13",
+      "i": 37,
+      "w": "a quarter",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "You said the film is two and ___ hours long. It is two hours and fifteen minutes. So you were correct.",
+      "en": "Du sa att filmen är två och en kvarts timme lång. Den är två timmar och femton minuter. Så du hade rätt.",
+      "options": [
+        [
+          "a quarter"
+        ],
+        [
+          "a half"
+        ],
+        [
+          "a third"
+        ],
+        [
+          "a bit"
+        ],
+        [
+          "three-quarters"
+        ],
+        [
+          "one"
+        ]
+      ],
+      "why": "Femton minuter är en kvart, så du hade rätt, enligt honom."
+    },
+    {
+      "id": "time-wf-14",
+      "i": 4,
+      "w": "Friday",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Everyone loves ___. Then the boss sends an email at 4:59 that starts: \"One ___ thing before the weekend…\"",
+      "en": "Alla älskar fredagar. Sedan skickar chefen ett mejl 16.59 som börjar: \"En snabb grej före helgen…\"",
+      "options": [
+        [
+          "Friday",
+          "quick"
+        ],
+        [
+          "Monday",
+          "quick"
+        ],
+        [
+          "Friday",
+          "slow"
+        ],
+        [
+          "Sunday",
+          "quick"
+        ],
+        [
+          "Friday",
+          "sad"
+        ],
+        [
+          "winter",
+          "quick"
+        ]
+      ],
+      "why": "Fredagen förstörs av den klassiska \"snabba grejen\" före helgen."
+    },
+    {
+      "id": "time-wf-15",
+      "i": 28,
+      "w": "the day after tomorrow",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Should I tell her today, tomorrow or ___? Today she's busy, tomorrow she's tired, and ___ she'll have heard it from someone else.",
+      "en": "Ska jag säga det i dag, i morgon eller i övermorgon? I dag är hon upptagen, i morgon är hon trött, och då har hon hört det från någon annan.",
+      "options": [
+        [
+          "the day after tomorrow",
+          "by then"
+        ],
+        [
+          "yesterday",
+          "by then"
+        ],
+        [
+          "the day before yesterday",
+          "by then"
+        ],
+        [
+          "the day after tomorrow",
+          "last week"
+        ],
+        [
+          "the day after tomorrow",
+          "at birth"
+        ],
+        [
+          "this morning",
+          "by then"
+        ]
+      ],
+      "why": "Tre dagar i rad, och den tredje är redan för sen."
+    },
+    {
+      "id": "time-wf-16",
+      "i": 7,
+      "w": "January",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Every ___ people promise to go to the gym. By February the gym is mine again.",
+      "en": "Varje januari lovar folk att gå till gymmet. I februari är gymmet mitt igen.",
+      "options": [
+        [
+          "January"
+        ],
+        [
+          "July"
+        ],
+        [
+          "August"
+        ],
+        [
+          "summer"
+        ],
+        [
+          "evening"
+        ],
+        [
+          "Sunday"
+        ]
+      ],
+      "why": "Nyårslöften i januari är glömda i februari."
+    },
+    {
+      "id": "time-wf-17",
+      "i": 29,
+      "w": "the day before yesterday",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My sister's birthday was ___. I've sent her a card that says \"Happy birthday for ___ year\".",
+      "en": "Min systers födelsedag var i förrgår. Jag har skickat ett kort där det står \"Grattis på födelsedagen till nästa år\".",
+      "options": [
+        [
+          "the day before yesterday",
+          "next"
+        ],
+        [
+          "the day after tomorrow",
+          "next"
+        ],
+        [
+          "next week",
+          "next"
+        ],
+        [
+          "tonight",
+          "next"
+        ],
+        [
+          "the day before yesterday",
+          "Monday"
+        ],
+        [
+          "the day before yesterday",
+          "every"
+        ]
+      ],
+      "why": "Han missade dagen, så kortet gäller för nästa år."
+    },
+    {
+      "id": "time-wf-18",
+      "i": 20,
+      "w": "summer",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "This ___ I'm not going to Monaco, darling. I'm resting at home, in the ___, where no photographers can see me.",
+      "en": "I sommar åker jag inte till Monaco, älskling. Jag vilar hemma, i trädgården, där inga fotografer kan se mig.",
+      "options": [
+        [
+          "summer",
+          "garden"
+        ],
+        [
+          "summer",
+          "newspaper"
+        ],
+        [
+          "summer",
+          "spotlight"
+        ],
+        [
+          "summer",
+          "street"
+        ],
+        [
+          "morning",
+          "garden"
+        ],
+        [
+          "minute",
+          "garden"
+        ]
+      ],
+      "why": "Ingen Monaco i sommar; hon gömmer sig i trädgården, säger hon."
+    },
+    {
+      "id": "time-wf-19",
+      "i": 21,
+      "w": "autumn",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "The leaves fall, the days get shorter, and nobody asks me to go to the beach. ___ is my season.",
+      "en": "Löven faller, dagarna blir kortare och ingen ber mig följa med till stranden. Hösten är min årstid.",
+      "options": [
+        [
+          "Autumn"
+        ],
+        [
+          "Summer"
+        ],
+        [
+          "Spring"
+        ],
+        [
+          "July"
+        ],
+        [
+          "Morning"
+        ],
+        [
+          "Lunch"
+        ]
+      ],
+      "why": "Fallande löv och kortare dagar: hösten."
+    },
+    {
+      "id": "time-wf-20",
+      "i": 5,
+      "w": "Saturday",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "This weekend I'll fix the shelf: on ___, or the day after, on ___. It's been broken since March.",
+      "en": "I helgen ska jag laga hyllan: på lördag, eller dagen efter, på söndag. Den har varit trasig sedan mars.",
+      "options": [
+        [
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          "Sunday",
+          "Monday"
+        ],
+        [
+          "Friday",
+          "Saturday"
+        ],
+        [
+          "Saturday",
+          "Saturday"
+        ],
+        [
+          "Saturday",
+          "Monday"
+        ],
+        [
+          "Monday",
+          "Tuesday"
+        ]
+      ],
+      "why": "Helgen och \"the day after\": lördag och söndag."
+    },
+    {
+      "id": "time-wf-21",
+      "i": 38,
+      "w": "half",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said you'd eat ___ the pizza. There were eight slices. You ate five. That is one more than ___.",
+      "en": "Du sa att du skulle äta hälften av pizzan. Det fanns åtta bitar. Du åt fem. Det är en mer än hälften.",
+      "options": [
+        [
+          "half",
+          "half"
+        ],
+        [
+          "half",
+          "three"
+        ],
+        [
+          "a quarter",
+          "half"
+        ],
+        [
+          "all",
+          "half"
+        ],
+        [
+          "half",
+          "six"
+        ],
+        [
+          "half",
+          "all"
+        ]
+      ],
+      "why": "Hälften av åtta är fyra; fem är en bit för mycket."
+    },
+    {
+      "id": "time-wf-22",
+      "i": 23,
+      "w": "a week",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "The builder said the job would take ___. That was in April. It is now November.",
+      "en": "Byggaren sa att jobbet skulle ta en vecka. Det var i april. Nu är det november.",
+      "options": [
+        [
+          "a week"
+        ],
+        [
+          "a year"
+        ],
+        [
+          "a decade"
+        ],
+        [
+          "two years"
+        ],
+        [
+          "forever"
+        ],
+        [
+          "ten years"
+        ]
+      ],
+      "why": "En vecka som har blivit sju månader."
+    },
+    {
+      "id": "time-wf-23",
+      "i": 34,
+      "w": "tonight",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Should I call her ___ or wait until ___? Tonight feels too eager. Tomorrow feels too late.",
+      "en": "Ska jag ringa henne i kväll eller vänta till i morgon? I kväll känns för ivrigt. I morgon känns för sent.",
+      "options": [
+        [
+          "tonight",
+          "tomorrow"
+        ],
+        [
+          "tomorrow",
+          "tonight"
+        ],
+        [
+          "tonight",
+          "tonight"
+        ],
+        [
+          "last night",
+          "tomorrow"
+        ],
+        [
+          "tonight",
+          "yesterday"
+        ],
+        [
+          "in July",
+          "tomorrow"
+        ]
+      ],
+      "why": "I kväll eller i morgon, och båda känns fel för honom."
+    },
+    {
+      "id": "time-wf-24",
+      "i": 8,
+      "w": "February",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My birthday is on the twenty-ninth of ___, so I've only had ___ real birthdays. I'm basically eleven.",
+      "en": "Min födelsedag är den tjugonionde februari, så jag har bara haft elva riktiga födelsedagar. Jag är i princip elva.",
+      "options": [
+        [
+          "February",
+          "eleven"
+        ],
+        [
+          "March",
+          "eleven"
+        ],
+        [
+          "February",
+          "forty-four"
+        ],
+        [
+          "December",
+          "eleven"
+        ],
+        [
+          "February",
+          "two"
+        ],
+        [
+          "June",
+          "three"
+        ]
+      ],
+      "why": "Den 29 februari kommer bara vart fjärde år: elva riktiga födelsedagar."
+    },
+    {
+      "id": "time-wf-25",
+      "i": 11,
+      "w": "May",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "In ___, when the flowers are out, I open my garden to the public, darling. Last year three people came. One was the postman.",
+      "en": "I maj, när blommorna slår ut, öppnar jag min trädgård för allmänheten, älskling. Förra året kom tre personer. En var brevbäraren.",
+      "options": [
+        [
+          "May"
+        ],
+        [
+          "December"
+        ],
+        [
+          "November"
+        ],
+        [
+          "February"
+        ],
+        [
+          "January"
+        ],
+        [
+          "winter"
+        ]
+      ],
+      "why": "Blommorna slår ut på våren: i maj."
+    },
+    {
+      "id": "time-wf-26",
+      "i": 35,
+      "w": "an hour",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I stayed at the party for ___. I spoke to nobody and ate four ___. It was the best hour of my month.",
+      "en": "Jag stannade på festen i en timme. Jag pratade inte med någon och åt fyra smörgåsar. Det var månadens bästa timme.",
+      "options": [
+        [
+          "an hour",
+          "sandwiches"
+        ],
+        [
+          "a week",
+          "sandwiches"
+        ],
+        [
+          "an hour",
+          "people"
+        ],
+        [
+          "a minute",
+          "sandwiches"
+        ],
+        [
+          "an hour",
+          "chairs"
+        ],
+        [
+          "a year",
+          "sandwiches"
+        ]
+      ],
+      "why": "En timme, inga samtal och fyra smörgåsar: hennes bästa timme."
+    },
+    {
+      "id": "time-wf-27",
+      "i": 27,
+      "w": "a day",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Took ___ off work. Painted your fence. Took the ___ back.",
+      "en": "Tog ledigt en dag. Målade ditt staket. Lämnade tillbaka penslarna.",
+      "options": [
+        [
+          "a day",
+          "brushes"
+        ],
+        [
+          "a day",
+          "fence"
+        ],
+        [
+          "a year",
+          "brushes"
+        ],
+        [
+          "a minute",
+          "brushes"
+        ],
+        [
+          "a day",
+          "cat"
+        ],
+        [
+          "a slot",
+          "brushes"
+        ]
+      ],
+      "why": "En ledig dag, ett målat staket och lånade penslar tillbaka."
+    },
+    {
+      "id": "time-wf-28",
+      "i": 2,
+      "w": "Wednesday",
+      "v": "polite@3",
+      "gaps": 1,
+      "say": "I'm free on Monday, Tuesday, ___ and Thursday, so any of those would be lovely. I'm only busy on Fridays, when I feed the swans.",
+      "en": "Jag är ledig på måndag, tisdag, onsdag och torsdag, så vilken som helst av dem går utmärkt. Jag är bara upptagen på fredagar, då matar jag svanarna.",
+      "options": [
+        [
+          "Wednesday"
+        ],
+        [
+          "Friday"
+        ],
+        [
+          "July"
+        ],
+        [
+          "morning"
+        ],
+        [
+          "spring"
+        ],
+        [
+          "lunchtime"
+        ]
+      ],
+      "why": "Måndag till torsdag i rad: onsdag saknas, och fredag är svanarnas."
+    },
+    {
+      "id": "time-wf-29",
+      "i": 25,
+      "w": "a month",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "In just ___ I'll learn Japanese. I've already bought the ___. Well, I've ordered it.",
+      "en": "På bara en månad ska jag lära mig japanska. Jag har redan köpt boken. Ja, jag har beställt den.",
+      "options": [
+        [
+          "a month",
+          "book"
+        ],
+        [
+          "a month",
+          "country"
+        ],
+        [
+          "a century",
+          "book"
+        ],
+        [
+          "an hour",
+          "book"
+        ],
+        [
+          "a month",
+          "mountain"
+        ],
+        [
+          "a month",
+          "airport"
+        ]
+      ],
+      "why": "En månad och en beställd bok: mer prat än verkstad."
+    },
+    {
+      "id": "time-wf-30",
+      "i": 1,
+      "w": "Tuesday",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "I clean the bathroom on ___ and the kitchen on Thursday. If you want a bath on a ___, please wait until after ten.",
+      "en": "Jag städar badrummet på tisdagar och köket på torsdagar. Om du vill bada en tisdag, vänta till efter tio.",
+      "options": [
+        [
+          "Tuesday",
+          "Tuesday"
+        ],
+        [
+          "Thursday",
+          "Tuesday"
+        ],
+        [
+          "Tuesday",
+          "Thursday"
+        ],
+        [
+          "Sunday",
+          "Tuesday"
+        ],
+        [
+          "Tuesday",
+          "Monday"
+        ],
+        [
+          "Tuesday",
+          "holiday"
+        ]
+      ],
+      "why": "Badrummet städas på tisdagar, så då får badet vänta."
+    },
+    {
+      "id": "time-wf-31",
+      "i": 19,
+      "w": "spring",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Every ___ I plant tomatoes. This year something else came up. It's two metres tall and it has a face.",
+      "en": "Varje vår planterar jag tomater. I år kom något annat upp. Det är två meter högt och har ett ansikte.",
+      "options": [
+        [
+          "spring"
+        ],
+        [
+          "winter"
+        ],
+        [
+          "December"
+        ],
+        [
+          "night"
+        ],
+        [
+          "Christmas"
+        ],
+        [
+          "birthday"
+        ]
+      ],
+      "why": "Tomater planteras på våren."
+    },
+    {
+      "id": "time-wf-32",
+      "i": 14,
+      "w": "August",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "In ___ everyone goes to the beach. I go in ___, when it's cold and nobody makes me swim.",
+      "en": "I augusti åker alla till stranden. Jag åker i november, när det är kallt och ingen tvingar mig att bada.",
+      "options": [
+        [
+          "August",
+          "November"
+        ],
+        [
+          "August",
+          "July"
+        ],
+        [
+          "November",
+          "August"
+        ],
+        [
+          "August",
+          "August"
+        ],
+        [
+          "winter",
+          "November"
+        ],
+        [
+          "Christmas",
+          "November"
+        ]
+      ],
+      "why": "Alla åker i augusti; han åker när det är kallt och tomt."
+    },
+    {
+      "id": "time-wf-33",
+      "i": 3,
+      "w": "Thursday",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said \"see you next ___\". Today is Wednesday. Tomorrow is Thursday. Is tomorrow next Thursday, or ___ Thursday?",
+      "en": "Du sa \"vi ses nästa torsdag\". I dag är det onsdag. I morgon är det torsdag. Är i morgon nästa torsdag, eller denna torsdag?",
+      "options": [
+        [
+          "Thursday",
+          "this"
+        ],
+        [
+          "Monday",
+          "this"
+        ],
+        [
+          "Thursday",
+          "every"
+        ],
+        [
+          "Thursday",
+          "last"
+        ],
+        [
+          "week",
+          "this"
+        ],
+        [
+          "Thursday",
+          "Friday"
+        ]
+      ],
+      "why": "\"Next Thursday\" eller \"this Thursday\": han vill veta vilken."
+    },
+    {
+      "id": "time-wf-34",
+      "i": 16,
+      "w": "October",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "The shops start selling Christmas cards in ___. By December I've seen enough of them to last a lifetime.",
+      "en": "Affärerna börjar sälja julkort i oktober. I december har jag sett tillräckligt många för resten av livet.",
+      "options": [
+        [
+          "October"
+        ],
+        [
+          "December"
+        ],
+        [
+          "January"
+        ],
+        [
+          "February"
+        ],
+        [
+          "March"
+        ],
+        [
+          "the evening"
+        ]
+      ],
+      "why": "Julkort redan i oktober: i december är han trött på dem."
+    },
+    {
+      "id": "time-wf-35",
+      "i": 9,
+      "w": "March",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Should I book the holiday for ___? It might rain, it might snow, or it might be lovely. Maybe ___ next year is safer.",
+      "en": "Borde jag boka semestern till mars? Det kanske regnar, snöar eller blir underbart. Kanske är mars nästa år säkrare.",
+      "options": [
+        [
+          "March",
+          "March"
+        ],
+        [
+          "July",
+          "March"
+        ],
+        [
+          "August",
+          "March"
+        ],
+        [
+          "March",
+          "lunch"
+        ],
+        [
+          "March",
+          "midnight"
+        ],
+        [
+          "birthday",
+          "March"
+        ]
+      ],
+      "why": "Samma osäkra månad, bara ett år senare: han skjuter bara upp beslutet."
+    },
+    {
+      "id": "time-wf-36",
+      "i": 17,
+      "w": "November",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I like ___. It gets dark at four, so I can be in bed by five, and nobody can say I missed the ___.",
+      "en": "Jag gillar november. Det blir mörkt klockan fyra, så jag kan ligga i sängen klockan fem, och ingen kan säga att jag missade dagen.",
+      "options": [
+        [
+          "November",
+          "day"
+        ],
+        [
+          "June",
+          "day"
+        ],
+        [
+          "November",
+          "night"
+        ],
+        [
+          "July",
+          "day"
+        ],
+        [
+          "morning",
+          "day"
+        ],
+        [
+          "November",
+          "moon"
+        ]
+      ],
+      "why": "Mörker klockan fyra i november: dagen är redan slut när hon lägger sig."
+    },
+    {
+      "id": "time-wf-37",
+      "i": 10,
+      "w": "April",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "On the first of ___ I told my boss I was quitting. He said \"great\". I'm still not sure if he knew it was a joke.",
+      "en": "Den första april sa jag till min chef att jag skulle sluta. Han sa \"toppen\". Jag är fortfarande inte säker på om han visste att det var ett skämt.",
+      "options": [
+        [
+          "April"
+        ],
+        [
+          "May"
+        ],
+        [
+          "June"
+        ],
+        [
+          "March"
+        ],
+        [
+          "January"
+        ],
+        [
+          "August"
+        ]
+      ],
+      "why": "Ett skämt den första april, och chefen verkade nöjd."
+    },
+    {
+      "id": "time-wf-38",
+      "i": 12,
+      "w": "June",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "In ___ I'll be on the cover of a magazine, darling. The ___ magazine, but still.",
+      "en": "I juni kommer jag att vara på omslaget till en tidning, älskling. Gratistidningen, men ändå.",
+      "options": [
+        [
+          "June",
+          "free"
+        ],
+        [
+          "June",
+          "famous"
+        ],
+        [
+          "June",
+          "best"
+        ],
+        [
+          "June",
+          "biggest"
+        ],
+        [
+          "the past",
+          "free"
+        ],
+        [
+          "June",
+          "gold"
+        ]
+      ],
+      "why": "\"But still\": det är gratistidningen, inte den stora."
+    },
+    {
+      "id": "time-wf-39",
+      "i": 40,
+      "w": "this evening",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I can't come out ___. I have plans. The plans are a bath, a book and ___ else.",
+      "en": "Jag kan inte komma ut i kväll. Jag har planer. Planerna är ett bad, en bok och ingen annan.",
+      "options": [
+        [
+          "this evening",
+          "nobody"
+        ],
+        [
+          "this evening",
+          "everybody"
+        ],
+        [
+          "yesterday",
+          "nobody"
+        ],
+        [
+          "next year",
+          "nobody"
+        ],
+        [
+          "this evening",
+          "the band"
+        ],
+        [
+          "last week",
+          "nobody"
+        ]
+      ],
+      "why": "I kväll är det bad, bok och ingen annan."
+    },
+    {
+      "id": "time-wf-40",
+      "i": 24,
+      "w": "a weekend",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "I had a busy ___: two naps on Saturday, and on Sunday I watched other people go jogging.",
+      "en": "Jag hade en hektisk helg: två tupplurar på lördagen, och på söndagen tittade jag på när andra joggade.",
+      "options": [
+        [
+          "weekend"
+        ],
+        [
+          "Monday"
+        ],
+        [
+          "morning"
+        ],
+        [
+          "evening"
+        ],
+        [
+          "Tuesday"
+        ],
+        [
+          "minute"
+        ]
+      ],
+      "why": "Lördag och söndag: en \"hektisk\" helg, på hans sätt."
+    },
+    {
+      "id": "time-wf-41",
+      "i": 36,
+      "w": "a minute",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said \"wait ___\". I waited sixty seconds. You came back after ___ minutes.",
+      "en": "Du sa \"vänta en minut\". Jag väntade sextio sekunder. Du kom tillbaka efter tjugo minuter.",
+      "options": [
+        [
+          "a minute",
+          "twenty"
+        ],
+        [
+          "an hour",
+          "twenty"
+        ],
+        [
+          "a minute",
+          "one"
+        ],
+        [
+          "a year",
+          "twenty"
+        ],
+        [
+          "a minute",
+          "zero"
+        ],
+        [
+          "a week",
+          "two"
+        ]
+      ],
+      "why": "Han väntade exakt en minut; du var borta i tjugo."
+    },
+    {
+      "id": "time-wf-42",
+      "i": 15,
+      "w": "September",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "In ___ the children go back to school and the parents go back to ___. Everyone looks equally sad.",
+      "en": "I september går barnen tillbaka till skolan och föräldrarna tillbaka till jobbet. Alla ser lika ledsna ut.",
+      "options": [
+        [
+          "September",
+          "work"
+        ],
+        [
+          "July",
+          "work"
+        ],
+        [
+          "September",
+          "bed"
+        ],
+        [
+          "September",
+          "school"
+        ],
+        [
+          "December",
+          "work"
+        ],
+        [
+          "September",
+          "the beach"
+        ]
+      ],
+      "why": "September: skola för barnen och jobb för föräldrarna, alla lika glada."
+    }
+  ]
+}

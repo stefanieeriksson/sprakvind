@@ -34,13 +34,16 @@ addEventListener('error', e => {
     'core/economy.js',
     'games/casino.js',
     'games/casino-sense.js',
+    'games/casino-subtext.js',
     'games/first-round.js',
+    'games/after-round.js',
     'games/run.js',
     'games/market-orders.js',
     'games/market-types.js',
     'games/market-vary.js',
     'games/market.js',
     'games/market-voiced.js',
+    'games/market-dna.js',
     'games/market-services.js',
     'games/market-fix-art.js',
     'games/market-art.js',
@@ -49,6 +52,7 @@ addEventListener('error', e => {
     'games/market-fix.js',
     'games/market-resto.js',
     'games/market-harder.js',
+    'games/market-adapt.js',
     'games/market-progress.js',
     'games/pet-witness-common.js',
     'games/pet-pictures.js',
@@ -75,6 +79,8 @@ addEventListener('error', e => {
     'games/delivery-bus.js',
     'games/delivery-amb.js',
     'games/preview.js',
+    'games/order-review.js',
+    'games/coverage.js',
     'ui/art.js',
     'ui/plants.js',
     'games/garden.js',
@@ -89,7 +95,13 @@ addEventListener('error', e => {
     'core/sync.js',
     'app/wiring.js',
     'ui/settings.js',
+    'ui/alts.js',
+    'ui/welcome-art.js',
+    'ui/welcome-original.js',
+    'ui/welcome-town.js',
     'ui/welcome.js',
+    'ui/progress-ideas.js',
+    'ui/progress.js',
     'ui/focus.js',
     'ui/idle.js',
     'app/start.js',
@@ -169,12 +181,21 @@ addEventListener('error', e => {
   // (languages/meta.json: names, speech, word counts) and the ONE language the player last used.
   // Every other language is a small stub ({meta, stub: true, words: n}) until it is picked:
   // palLoadLang(code) fetches it then (js/core/languages.js: ensureLang).
+  // Which one (21 Dec 2026): ?lang= in the link (the website's buttons) → PAL_LANG_LINK; the saved one; on a first visit a
+  // Swedish browser gets English and any other Swedish → PAL_LANG_FIRST. app/start.js puts them in S.
   const startCode = codes => {
-    let k = null;
+    let k = null,
+      saved = null;
     try {
-      const st = JSON.parse(localStorage.getItem(window.PAL_PRODUCT.storageKey) || 'null');
-      k = st && typeof st.lang === 'string' ? st.lang : null;
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && codes.includes(q)) return (window.PAL_LANG_LINK = q);
+      saved = JSON.parse(localStorage.getItem(window.PAL_PRODUCT.storageKey) || 'null');
+      k = saved && typeof saved.lang === 'string' ? saved.lang : null;
     } catch (e) {}
+    if (!saved) {
+      const g = /^sv\b/i.test(navigator.language || '') ? 'en' : 'sv';
+      if (codes.includes(g)) return (window.PAL_LANG_FIRST = g);
+    }
     return k && codes.includes(k) ? k : null;
   };
   // a language's first-round questions (games/first-round.js), fetched when a round starts
@@ -183,7 +204,9 @@ addEventListener('error', e => {
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
   window.palLoadSlots = c => get(ROOT + c + '/slots.json'); // the slot lists (games/trains-slots.js)
-  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences / orders (Test mode)
+  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences (Test mode) and orders (everyone)
+  // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js, Test mode)
+  window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {
@@ -205,6 +228,7 @@ addEventListener('error', e => {
   getProduct()
     .then(() => Promise.all([get(ROOT + 'index.json'), get(ROOT + 'meta.json')]))
     .then(([codes, meta]) => {
+      window.PAL_META = meta; // also says which packs have Subtext / What fits? questions (games/casino-subtext.js)
       const first = startCode(codes),
         // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too
         need = first ? [first] : codes.includes('es') ? ['es'] : codes.slice(0, 1);

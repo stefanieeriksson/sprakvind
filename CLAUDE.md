@@ -1,5 +1,9 @@
 **STOP: no coding before Stefanie has said OK (her rule, 15 Dec 2026). This wins over everything else in this repo.**
 
+- Any message that starts with ! means that you may not commit ANYTHING to github until a message appears that starts with !END.
+- When !MODE is active. Claude needs to begin every reply with !MODE and should NOT put additional words related to that and not make further reference to !MODE in the replies themselves. It is sufficient with !MODE for Claude to demonstrate its understanding.
+- If Claude every violates this I will cancel my subscription.
+
 - **"Rogue" in this file is not meant in a charming way.** It means Claude is doing something Stefanie has strictly
   prohibited. Don't do it, whatever the reason; if it seems needed, stop and ask her first.
 - Starting to code needs her clear OK in the chat for that piece of work. That includes editing files, commits, pushes
@@ -53,6 +57,9 @@ pet clothes are bought in the Pet's Dress up, like room colours.)
 - Shop/service data format: `docs/shops-schema.md`. Market pictures (every shelf is drawn, no emoji): the style and
   how to add one are in `docs/market-art.md`; a new shop item gets a drawing.
 - When a feature skips a language (often Japanese), add a line to `docs/language-gaps.md` (from 12 Dec 2026).
+- Coverage (Test mode, games/coverage.js; her rule, 18 Dec 2026): its counts come live from the language files, the rest from
+  `data/coverage.json`. When a construct (a kind of language content), a game's use of one, or a recipe in
+  `docs/gemini-tasks.md` changes, update `data/coverage.json` in the same change (constructs, `where`, notes, `recipes`).
 - Language content can come from Gemini (Antigravity, 13 Dec 2026): it works on `lang/...` branches and opens PRs, by
   `GEMINI.md`; the `lane` check (.github/workflows/lane.yml) fails a lang/ PR that changes anything outside
   `languages/`, `tests/card_ids/` and `docs/language-gaps.md`. Its PRs list "Needs app work" for Claude to pick up.
@@ -70,6 +77,8 @@ The game is called **Språkvind** (shown to players) / **sprakvind** (repo, URLs
 Game names (Dec 2026): players see **Arcade** (was Run), **Casino** and **Witness** (no "The"), and **Market** as the
 English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names changed: the ids (`run`, `bet`,
 `wit`), file names, state keys and analytics names stay, so older notes saying "Run" mean the Arcade.
+**The Arcade has no timer** (her words, 20 Dec 2026; it keeps being assumed): it plays almost like the Casino, with lives
+and points instead of betting. The little runner and the side-scrolling are styling only.
 
 ## Rules
 
@@ -95,7 +104,9 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
    ignore`), so pushes and PR merges never deploy, on either project (Språkvind, HP); she deploys by hand from
    Netlify. Keep `[skip netlify]` in commit messages anyway (belt and braces), never remove the ignore rule, and
    batch work into as few pushes as possible.
-   Free preview: when she asks to "update preview", `git push origin main:preview --force` (or a `try/` branch);
+   Free preview: when she asks to "update preview", push `main` (or a `try/` branch) to `preview` WITH a commit on top that has
+   no `[skip netlify]` (Netlify skips the build otherwise, and our commits carry it):
+   `git push origin $(git commit-tree HEAD^{tree} -p HEAD -m "Preview build"):refs/heads/preview --force`;
    Netlify builds preview--sprakvind.netlify.app as a branch deploy (no credits). See WORKFLOW.md.
 6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
    is done and the checks pass.
@@ -186,10 +197,26 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
 - Phones and tablets get no mouse-overs: every `:hover` rule sits in `@media (hover:hover) and (pointer:fine)`.
 - Phones have the Garden again (Dec 2026, for pack picks). Run and Casino cards show no "due" counts. Study Hall (laptops/tablets): Smart mix,
   Surprise me, Selected packs (picked in the left panel, removable chips there); phones keep the family list.
+- Library views (her design, 20 Dec 2026; `packFolders` in js/core/sets.js): View by sits on top of the list (no "Word
+  packs" heading). DNA is always the first folder and the same in every view; its four packs open to their groups by a
+  chevron on the left (closed at first, remembered: S.mDna). The word packs sit in the other folders, by **Life area** (default; the pack's `area`), **Kind of word** (its `t`: Nouns, Verbs, Adjectives, Adverbs,
+  Pronouns, Other) or **Level** (its `lv`: Starter, Everyday, Confident, Advanced; no A1–B2 tags shown). The view is
+  remembered (S.mView), folders are closed at first except the one with the current pick, then as they were left
+  (S.mFold); a status chip or In play opens them all. The Garden (sorted as in the Library) and the pack picker follow
+  the view. Order inside the folders (`packSorted`, S.mSort; four round buttons right of View by, no dropdowns): ↓ progress
+  most learned first, ↑ weakest first (default; both then by area), 1 by area, 2 by kind of word (both then most learned
+  first); a series (Verbs, Verbs 2, Verbs 3) stays together in order. DNA keeps its fixed order.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
   or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
-- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind + Settings.
+- Focus mode is always on (js/ui/focus.js, no setting): during a round only the game and a header with Språkvind and ✕, in Settings' place
+  (in Test mode ✕ sits beside Settings; her call, 21 Dec 2026).
+  Leaving is the same in every game (21 Dec 2026, her call): ✕ (no word on it) or Esc, back to that game's start screen, with a question only
+  when something has been answered. The logo never takes anyone out of the game: between rounds it opens the progress panel
+  (ui/progress.js), during a round it does nothing.
+- New start (21 Dec 2026, `try/new-start`): the welcome screen shows on a first visit only; the language comes from ?lang= in the
+  link, else the browser. Designs being tried out have the same content in the same place and only look different, picked with
+  round 1 2 3 buttons on the screen (ui/alts.js), as in syv.
 - Market goods shops: one fixed, sorted 12-item shelf per shift (orders must fit it; `tools/market-coverage.js` shows
   where more orders would help). She likes hand-written orders: longer ones, a bit silly, with oddly specific inane details, are welcome (55 added
   12 Dec 2026, all six languages). "Next customer" sits in the speech bubble
@@ -210,6 +237,26 @@ English market name; in Swedish Arkaden, Kasinot, Vittnet. Only the shown names 
   switches per language add Chatty and/or Decoy (one on: 35% of customers, both: 65%); orders carry `"lv"` (none = basic;
   docs/shops-schema.md). Goods shops, the mixed market and the ticket office (its `hard` versions, More options stays its
   own switch). Decoys: mostly other shelf items with varied excuses (allergic, kids don't like it…), some numbers.
+- Market Order type (her design, 22 Dec 2026; games/market-adapt.js, rules in its header; the bar in games/market-harder.js):
+  replaced the Customers band, Voiced only and the Chatty / Decoy switches (the ticket office keeps those two). Adaptive is
+  the default: five kinds Single / Multi / C-D easy / C-D hard / DNA, a 9-step ladder written out for 4, 7, 12 and 20
+  customers (her DNA numbers), up with at least 6 of 7 right and the hardest kind all right, down with 4 of 7 or fewer; the
+  first round sets the start (Starting Out 1, Fishing 2, Following 5, Wizard 7).
+  Up (her rules, 22 Dec 2026, rules in the file's header): Starting Out and Fishing never step up by themselves, the report
+  asks "Want more of the difficult orders?" (never after XS; after 2 perfect 5–9 shifts in a row; after a 10+ shift with at
+  most 1 not served right); Following steps up as before but never after XS; Wizard as before. The step is per shop
+  (S.mk.ad.s): a new shop starts 2 below the shop it was earned in (the mixed market: below the highest). By hand: Single / Combos / Chatty /
+  Complex together, split about equally; after 2 shifts in a row the report proposes harder (next type, then more of the
+  hardest) or easier; a "no" stops it for the day. Labels' Auto: per word for Starting Out, off for others, with
+  proposals. Missing kinds fall to the next easier one; the fixed shelf stays; every shift counts toward promotion.
+  A promotion drops Adaptive 2 steps, except for a Wizard or a player already Getting there / Solid in the new shop's
+  main pack (not Colours or Numbers); by hand: no change (her rule, 22 Dec 2026).
+  Shelf order and Which items are in Settings → Market (S.mso, S.mpk). The adaptive table shows in Test mode.
+  Order review (Test mode, Admin; games/order-review.js): the voiced orders one by one, Approve / Drop.
+  Voiced orders come up for everyone (her call, 22 Dec 2026); the Approve / Drop tags stay Test mode only.
+  Generic DNA orders (games/market-dna.js, voiced/market-dna.json): written once per language with gaps for the
+  things, filled from the shelf; every goods shop and the mixed market gets DNA customers, 35% generic where the shop has
+  its own DNA orders (her choice, 22 Dec 2026).
 - Market answers (Dec 2026, every shop and service): Serve stays greyed out (no pop-up) until something is picked
   (`mkCan`/`mkServeUp` in games/market.js); running out of patience still serves. A wrong answer shows what was
   served as chips (`vChips` in ui/answers.js): green ✓ right, red ✗ wrong → the right one, red "not asked for", grey

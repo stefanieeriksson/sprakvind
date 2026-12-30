@@ -584,6 +584,8 @@ function prefSync() {
       ['apkb', 'apk'],
       ['mopb', 'mopen'],
       ['mhdb', 'mhard'],
+      ['msob', 'mso'],
+      ['mpkb', 'mpk'],
       ['trob', 'tdo'],
       ['trpb', 'tpp'],
       ['dvmb', 'dvo'],

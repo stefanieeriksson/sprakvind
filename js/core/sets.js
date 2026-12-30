@@ -215,7 +215,7 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkCards(t, wk) : t ? openIn(ids) : openC()), n);
+    q = fillSet(orderCards(wk ? wkPool(t, wk) : t ? openIn(ids) : openC()), n);
   return {
     m,
     wk,
@@ -349,6 +349,8 @@ const RIC = {
   cafe: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1.5 1.5 1.5 1.5 3M12 3.5c0 1.5 1.5 1.5 1.5 3"/>',
   num: '<path d="M9.5 4 8 20M16.5 4 15 20M4.5 9h16M3.5 15h16"/>',
   gente: '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/>',
+  society:
+    '<path d="M3.5 9 12 4.5l8.5 4.5Z"/><path d="M6.5 11.5v5.5M12 11.5v5.5M17.5 11.5v5.5M3.5 19.5h17"/>',
   adv: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   adj: '<path d="M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/>',
   col: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 2-2 0-1.4-1.3-1.7-1.3-3s1-2 2.3-2h2.2c1.8 0 3.3-1.5 3.3-3.4C20.5 6.6 16.8 3.5 12 3.5z"/><circle cx="7.8" cy="11" r="1.2"/><circle cx="10.5" cy="7.3" r="1.2"/><circle cx="15" cy="7.6" r="1.2"/>',
@@ -357,6 +359,7 @@ const RIC = {
   casa: '<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
   housing:
     '<circle cx="8" cy="15.5" r="4.5"/><circle cx="8" cy="15.5" r="1.2"/><path d="M11.2 12.3 19.5 4M16.2 7.3l2.4 2.4M18.5 5l2 2"/>',
+  bank: '<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M3.5 10h17"/><path d="M7 14.5h4"/>',
   ropa: '<path d="M8.5 3.5 4 6l1.8 4 2.2-1V20h8V9l2.2 1L20 6l-4.5-2.5c-.5 1.5-1.8 2.5-3.5 2.5S9 5 8.5 3.5z"/>',
   ani: '<circle cx="7" cy="9.5" r="1.8"/><circle cx="10.5" cy="6" r="1.8"/><circle cx="14.5" cy="6.2" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 11c-3 0-5.5 3.5-5.5 6 0 1.7 1.3 2.5 2.7 2.5 1.2 0 1.8-.6 2.8-.6s1.6.6 2.8.6c1.4 0 2.7-.8 2.7-2.5 0-2.5-2.5-6-5.5-6z"/>',
   cosas: '<path d="M5 9h14l-1.2 11H6.2z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
@@ -367,18 +370,109 @@ const RIC = {
   idea: '<path d="M9.5 18h5M10.3 21h3.4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
   work: '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3.5 12.5h17M11 12.5v1.5h2v-1.5"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  opinion:
+    '<path d="M3.5 5.5h10a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-3 2.5v-2.5H3.5V5.5Z"/><path d="M17.5 9.5h1.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H19v2.5l-3-2.5h-4.5a1.5 1.5 0 0 1-1.5-1.5v-.5"/>',
   feel: '<path d="M12 19.5s-7.5-4.4-7.5-9.7A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z"/>',
   body: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 7.8v8.4M7.8 12h8.4"/>',
   care: '<g transform="rotate(-45 12 12)"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M9 8.5v7M15 8.5v7"/></g>',
   nature:
     '<path d="M5 19.5c0-8.3 5.2-13.5 14.5-14.5-.4 9.4-5.7 14.5-14.5 14.5z"/><path d="M5 19.5 14 10.5"/>',
+  outdoors: '<path d="M3.5 19.5 9.5 9.5l4 6.5 2.5-4 4.5 7.5Z"/><circle cx="17.5" cy="5.8" r="2.2"/>',
   country:
     '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/>',
   travel:
     '<path d="M21 4.2c-.7-.7-2.2-.2-3.2.8L14.2 8.6 5.6 6.4 4 8l7 3.8-3.3 3.3-2.6-.4L4 15.8l3.3 1.5L8.8 20.6l1.1-1.1-.4-2.6 3.3-3.3L16.6 20.6l1.6-1.6-2.2-8.6 3.6-3.6c1-1 1.5-2.5.8-3.2z"/>',
   time: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2"/>',
+  vhealth: '<path d="M3.5 12.5h4l2.5-7.5 4.5 14 2.5-6.5h3.5"/>',
+  vmoney:
+    '<rect x="3.5" y="7.5" width="12" height="9" rx="1.5"/><circle cx="9.5" cy="12" r="2.2"/><path d="M17.5 12h3"/><path d="m18.8 10 2 2-2 2"/>',
+  vtalk: '<path d="M4 10v4h3.5l7 4.5v-13L7.5 10Z"/><path d="M17.5 9a4 4 0 0 1 0 6"/>',
+  vsoc: '<path d="M9 11.5H4V20h16v-8.5h-5"/><path d="M9.5 14V4h5v10"/>',
+  vtravel: '<path d="M12 3.5v17"/><path d="M12 6h6.5l2 2-2 2H12"/><path d="M12 12.5H5.5l-2 2 2 2H12"/>',
+  adj4: '<path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2-8.8 8.8z"/><circle cx="8" cy="8" r="1.4"/>',
+  adv4: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4.2-5.5"/><path d="M4 20.5h16"/>',
   x: '<rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'
 };
+// the Library's views of the word packs (ui/sidebar.js; the Garden and the pack picker follow it, her choice,
+// 20 Dec 2026): by life area (the pack's "area", PACK_AREAS in core/languages.js), kind of word (its t) or level (its lv).
+// The DNA packs are in none of them: they keep their own block. The view is remembered (S.mView).
+const PACK_VIEWS = [
+  ['area', 'Life area'],
+  ['kind', 'Kind of word'],
+  ['level', 'Level']
+];
+const PACK_KINDS = [
+  ['n', 'Nouns'],
+  ['v', 'Verbs'],
+  ['a', 'Adjectives'],
+  ['d', 'Adverbs'],
+  ['p', 'Pronouns'],
+  ['o', 'Other']
+];
+const PACK_LEVELS = [
+  ['A1', 'Starter'],
+  ['A2', 'Everyday'],
+  ['B1', 'Confident'],
+  ['B2', 'Advanced']
+];
+const packView = () => (PACK_VIEWS.some(v => v[0] === S.mView) ? S.mView : 'area');
+// the folder a pack is in, in a view (C1 and C2 go with Advanced; numbers and linking words are Other)
+function packFolderKey(f, v) {
+  if (v === 'kind') return 'nvadp'.includes(f.t) ? f.t : 'o';
+  if (v === 'level') return ['A1', 'A2', 'B1'].includes(f.lv) ? f.lv : 'B2';
+  return f.area;
+}
+// the order inside the folders (her design, 20 Dec 2026), remembered (S.mSort): progress most learned first or weakest
+// first (then by area), or by area or by kind of word (then most learned first). Progress = the pack's level, then how
+// full its bar is. A series (Verbs, Verbs 2, Verbs 3) stays together, in order, where its first pack sorts.
+const PACK_SORTS = [
+  ['down', '↓', 'Progress: most learned first'],
+  ['up', '↑', 'Progress: weakest first'],
+  ['area', '1', 'Sort by area'],
+  ['kind', '2', 'Sort by kind of word']
+];
+const packSort = () => (PACK_SORTS.some(s => s[0] === S.mSort) ? S.mSort : 'up');
+function packProgress(f) {
+  const cs = C.filter(c => c.o === f.id),
+    w = { need: 0, shaky: 1, getting: 2, solid: 3 },
+    fill = cs.length ? cs.reduce((n, c) => n + w[wordLv(c)], 0) / (3 * cs.length) : 0;
+  return w[status(f.id)] + 0.99 * fill;
+}
+function packSorted(fs, by = packSort()) {
+  const ix = (list, k) => list.findIndex(x => x[0] === k),
+    area = f => ix(PACK_AREAS, f.area),
+    kind = f => ix(PACK_KINDS, packFolderKey(f, 'kind')),
+    pr = new Map(fs.map(f => [f.id, packProgress(f)])),
+    file = f => FAM.indexOf(f),
+    cmp = (a, b) =>
+      by === 'down'
+        ? pr.get(b.id) - pr.get(a.id) || area(a) - area(b)
+        : by === 'up'
+          ? pr.get(a.id) - pr.get(b.id) || area(a) - area(b)
+          : (by === 'kind' ? kind(a) - kind(b) : area(a) - area(b)) || pr.get(b.id) - pr.get(a.id);
+  // a series: an id that is another pack's id plus a digit (verb2 after verb); the first pack counts as 1
+  const ser = f => {
+    const m = /^(.*\D)(\d)$/.exec(f.id);
+    return m && FAM.some(x => x.id === m[1]) ? [m[1], +m[2]] : [f.id, 1];
+  };
+  const blocks = new Map();
+  for (const f of fs) {
+    const [k] = ser(f);
+    if (!blocks.has(k)) blocks.set(k, []);
+    blocks.get(k).push(f);
+  }
+  return [...blocks.values()]
+    .map(b => b.sort((x, y) => ser(x)[1] - ser(y)[1]))
+    .sort((a, b) => cmp(a[0], b[0]) || file(a[0]) - file(b[0]))
+    .flat();
+}
+// the packs fs in the view's folders, in the view's order, the packs in the order given; empty folders left out
+function packFolders(fs, v = packView()) {
+  const list = v === 'kind' ? PACK_KINDS : v === 'level' ? PACK_LEVELS : PACK_AREAS;
+  return list
+    .map(([key, name]) => ({ key, name, fs: fs.filter(f => packFolderKey(f, v) === key) }))
+    .filter(x => x.fs.length);
+}
 const rico = r =>
   `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RIC[r] || RIC.x}</svg>`;
 const segH = (m, k, opts, lab) =>

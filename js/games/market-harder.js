@@ -151,7 +151,8 @@ const hardFill = (f, x, L, A) => {
 };
 // the shops with customer levels, and an order's level
 const lvShop = sh => !!typeOf(sh).levels;
-const ordLv = o => (o && (o.lv === 'chatty' || o.lv === 'decoy') ? o.lv : 'basic');
+// 'dna': the small word decides what to serve (docs/gemini-tasks.md, "New orders"); so far only with Voiced only
+const ordLv = o => (o && ['chatty', 'decoy', 'dna'].includes(o.lv) ? o.lv : 'basic');
 const hardLv = h => (h && h.lv === 'decoy' ? 'decoy' : 'chatty'); // a ticket's hard version: chatty unless marked
 // this customer's level
 function lvPick(cfg) {
@@ -181,7 +182,81 @@ function lvExtra(lv, lines, shelf) {
   const [t, en] = pick(HARD_TALK[L]);
   return { t, en, after: Math.random() < 0.5 };
 }
-// the switches on the start screen (goods shops, the mixed market, the ticket office); Basic always comes
+// ---------- the kinds of order, for the Order type (games/market-adapt.js) ----------
+// Single, Multi (basic orders, hand-written, voiced or generated), Chatty / Decoy easy (orders of that level without
+// "hard"), Chatty / Decoy hard ("hard": 1), DNA ("lv": "dna"). Goods shops and the mixed market.
+const ordKind = o => {
+  const lv = ordLv(o);
+  if (lv === 'dna') return 'dna';
+  if (lv === 'chatty') return o.hard ? 'ch' : 'ce';
+  if (lv === 'decoy') return o.hard ? 'dh' : 'de';
+  return (o.items || []).length > 1 ? 'multi' : 'single';
+};
+const kdShop = sh => !!sh && (goodsShop(sh) || sh.id === 'mix');
+// how many orders of each kind the shop has ({kind: n}; Infinity where the generator makes them)
+function kdCounts(sh, cfg) {
+  const own = sh.id === 'mix' ? SHOPS.filter(s => s.f) : [sh],
+    n = {};
+  for (const s of own)
+    for (const o of (s.orders || []).concat(vrPick(mkVoiced(s.id), vrMode(cfg))))
+      if (o && o.t && (o.items || []).length && o.items.every(it => itemOf(it.w)))
+        n[ordKind(o)] = (n[ordKind(o)] || 0) + 1;
+  if (typeOf(sh).generated && genLang()) n.single = n.multi = Infinity;
+  if (mkdList().length) n.dna = (n.dna || 0) + mkdList().length; // generic DNA orders fit every goods shop (games/market-dna.js)
+  return n;
+}
+// the Order type bar (her design, 22 Dec 2026): Adaptive, or Single / Combos / Chatty / Complex picked together
+const otCtl = cfg =>
+  `<div class="otctl"><span class="hl" id="h-mkt-ot">Order type</span><span class="hseg otseg" role="group" aria-labelledby="h-mkt-ot">${[
+    ['adaptive', 'Adaptive']
+  ]
+    .concat(OT.map(o => [o[0], o[1]]))
+    .map(([v, t]) => `<button type="button" data-ot="${v}" aria-pressed="false">${t}</button>`)
+    .join('')}</span><p class="hh otnote"></p></div>`;
+// the bar's state: what is picked, what the shop has none of (greyed out) or too few of (dotted); clicks change cfg.ot
+function otSync(sh, cfg) {
+  const mv = $('#stage .madvw');
+  if (mv) mv.innerHTML = kdShop(sh) ? madView(cfg, sh.id) : ''; // the test view (Test mode, games/market-adapt.js)
+  const box = $('#stage .otctl'),
+    tk = $('#stage .lvtk');
+  if (tk) tk.hidden = kdShop(sh); // the ticket office keeps its Chatty / Decoy switches
+  if (!box) return;
+  box.hidden = !kdShop(sh);
+  if (box.hidden) return;
+  const c = kdCounts(sh, cfg),
+    need = cfg.n || 12,
+    ts = otList(cfg);
+  box.querySelectorAll('[data-ot]').forEach(b => {
+    const v = b.dataset.ot,
+      t = OT.find(o => o[0] === v),
+      k = t ? t[2].reduce((a, x) => a + (c[x] || 0), 0) : Infinity;
+    b.setAttribute('aria-pressed', String(v === 'adaptive' ? !ts.length : ts.includes(v)));
+    b.disabled = !k;
+    b.classList.toggle('few', k > 0 && k < need);
+    b.title = !k
+      ? tr(`No orders of this kind here in ${LANG.name} yet.`)
+      : k < need
+        ? tr(`Only ${k} here, so some come again.`)
+        : '';
+  });
+  box.querySelector('.otnote').textContent = tr(
+    ts.length
+      ? 'The customers are split about equally between the types you pick.'
+      : 'The orders adjust to how you play.'
+  );
+  box.querySelector('.otseg').onclick = e => {
+    const b = e.target.closest('[data-ot]');
+    if (!b || b.disabled) return;
+    const v = b.dataset.ot;
+    let nx = v === 'adaptive' ? [] : ts.includes(v) ? ts.filter(x => x !== v) : ts.concat(v);
+    nx = OT.map(o => o[0]).filter(id => nx.includes(id));
+    cfg.ot = nx.length ? nx.join('+') : 'adaptive';
+    otSync(sh, cfg);
+  };
+  if (mkvNeed(sh.id)) mkvLoad(sh.id).then(() => mode === 'mkt' && !inProg && otSync(sh, cfg)); // voiced orders count too
+}
+// the customer settings on the start screen: the Order type (goods shops, the mixed market) and, for the ticket office
+// only, its Chatty / Decoy switches for the hard tickets
 function lvCtl(cfg) {
   const seg = (k, lab) =>
     `<span class="hl" id="h-mkt-${k}">${lab}</span><span class="hseg" role="group" aria-labelledby="h-mkt-${k}" data-k="${k}">${[
@@ -193,8 +268,7 @@ function lvCtl(cfg) {
           `<button type="button" data-v="${v}" aria-pressed="${(cfg[k] === 'on' ? 'on' : 'off') === v}">${t}</button>`
       )
       .join('')}</span>`;
-  const vo = vrSeg(cfg); // Test mode: Voiced only (core/voiced.js)
-  return `<div class="hctl lvctl" hidden>${vo}${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div>`;
+  return `<div class="hctl lvctl" hidden>${otCtl(cfg)}<div class="madvw"></div><div class="lvtk">${seg('ch', 'Chatty')}${seg('dc', 'Decoy')}<p class="hh">Basic customers always come. Chatty: small talk and reasons. Decoy: they mention things they don’t want. One on: about 1 in 3 customers; both: about 2 in 3. Only the order counts.</p></div></div>`;
 }
 // the ticket office: is there hard content of this level in the language?
 const tkLvHas = (sh, lv) =>

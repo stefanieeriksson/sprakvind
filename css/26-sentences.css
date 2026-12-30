@@ -521,6 +521,9 @@
   background: none;
   padding: 0;
 }
+.stage[data-look='trn'] .sntix[data-k='t']:has(> :nth-child(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
 .stage[data-look='trn'] .sntix[data-k='n'] {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }

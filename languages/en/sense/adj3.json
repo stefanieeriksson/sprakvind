@@ -1,0 +1,4941 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "adj3",
+  "subtext": [
+    {
+      "id": "adj3-st-1",
+      "i": 34,
+      "w": "asleep",
+      "v": "deadpan@3",
+      "say": "The cat is asleep on my coat. I'll go to the party in a jumper. In January.",
+      "en": "Katten sover på min kappa. Jag går på festen i en tröja. I januari.",
+      "ask": "Varför tar hon inte på sig kappan?",
+      "answers": [
+        {
+          "t": "Hon vill inte väcka katten",
+          "r": "right"
+        },
+        {
+          "t": "Hon gillar att frysa",
+          "r": "literal"
+        },
+        {
+          "t": "Kappan är trasig",
+          "r": "lost"
+        },
+        {
+          "t": "Festen är inomhus",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hittar den inte",
+          "r": "part"
+        },
+        {
+          "t": "Katten har ätit upp den",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon hellre fryser i januari än väcker katten: hennes hemliga mjuka sida."
+    },
+    {
+      "id": "adj3-st-2",
+      "i": 22,
+      "w": "delicious",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a curry",
+              "en": "en curry"
+            },
+            {
+              "w": "a lasagne",
+              "en": "en lasagne"
+            },
+            {
+              "w": "a fish pie",
+              "en": "en fiskpaj"
+            },
+            {
+              "w": "an omelette",
+              "en": "en omelett"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a curry",
+              "en": "en curry"
+            },
+            {
+              "w": "a lasagne",
+              "en": "en lasagne"
+            },
+            {
+              "w": "a fish pie",
+              "en": "en fiskpaj"
+            },
+            {
+              "w": "an omelette",
+              "en": "en omelett"
+            }
+          ]
+        }
+      },
+      "say": "The {A} was delicious. I know because I watched you eat it. All of it. I had the {B}.",
+      "en": "Din {A} var utsökt. Det vet jag för att jag såg dig äta den. Allt. Jag fick {B+}.",
+      "ask": "Vad åt han själv?",
+      "answers": [
+        {
+          "t": "Han åt {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Han åt {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Han åt {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Han åt allt",
+          "r": "literal"
+        },
+        {
+          "t": "Han åt ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Han åt din efterrätt",
+          "r": "lost"
+        }
+      ],
+      "why": "Han såg dig äta upp {A}; själv fick han nöja sig med {B}."
+    },
+    {
+      "id": "adj3-st-3",
+      "i": 25,
+      "w": "normal",
+      "v": "literal@4",
+      "say": "You asked if this is normal. Eleven out of twelve people wear shoes to a wedding. So, statistically, no.",
+      "en": "Du frågade om det här är normalt. Elva av tolv personer har skor på ett bröllop. Så, statistiskt sett, nej.",
+      "ask": "Vad har personen gjort?",
+      "answers": [
+        {
+          "t": "Kommit barfota till bröllopet",
+          "r": "right"
+        },
+        {
+          "t": "Räknat gästerna",
+          "r": "literal"
+        },
+        {
+          "t": "Glömt presenten",
+          "r": "lost"
+        },
+        {
+          "t": "Gift sig i hemlighet",
+          "r": "lost"
+        },
+        {
+          "t": "Haft fel skor",
+          "r": "part"
+        },
+        {
+          "t": "Kommit för sent",
+          "r": "lost"
+        }
+      ],
+      "why": "Svaret om skor avslöjar vad det gäller: personen har inga skor på sig."
+    },
+    {
+      "id": "adj3-st-4",
+      "i": 16,
+      "w": "crowded",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a beach",
+              "en": "en strand"
+            },
+            {
+              "w": "a market",
+              "en": "en marknad"
+            },
+            {
+              "w": "a pizza place",
+              "en": "en pizzeria"
+            },
+            {
+              "w": "a sushi bar",
+              "en": "en sushibar"
+            },
+            {
+              "w": "a bar",
+              "en": "en bar"
+            },
+            {
+              "w": "a food hall",
+              "en": "en saluhall"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a beach",
+              "en": "en strand"
+            },
+            {
+              "w": "a market",
+              "en": "en marknad"
+            },
+            {
+              "w": "a pizza place",
+              "en": "en pizzeria"
+            },
+            {
+              "w": "a sushi bar",
+              "en": "en sushibar"
+            },
+            {
+              "w": "a bar",
+              "en": "en bar"
+            },
+            {
+              "w": "a food hall",
+              "en": "en saluhall"
+            }
+          ]
+        }
+      },
+      "say": "The {A} is always crowded on Saturdays. The {B} is empty. There's a reason the {B} is empty.",
+      "en": "{A+}: alltid full av folk på lördagar. {B+}: tom. Det finns en anledning till att den är tom.",
+      "ask": "Vart tycker han att man ska gå?",
+      "answers": [
+        {
+          "t": "Till {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Till {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både till {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Dit där det är tomt",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenstans alls",
+          "r": "lost"
+        },
+        {
+          "t": "Hem till honom",
+          "r": "lost"
+        }
+      ],
+      "why": "\"There's a reason\" betyder att {B} är tom för att den är dålig; {A} är värd trängseln."
+    },
+    {
+      "id": "adj3-st-5",
+      "i": 31,
+      "w": "similar",
+      "v": "undecided@3",
+      "say": "The two flats are very similar. One has a balcony. The other is next door to my mother. Very similar. I can't choose.",
+      "en": "De två lägenheterna är väldigt lika. Den ena har balkong. Den andra ligger vägg i vägg med min mamma. Väldigt lika. Jag kan inte välja.",
+      "ask": "Hur lika är lägenheterna egentligen?",
+      "answers": [
+        {
+          "t": "Inte särskilt lika",
+          "r": "right"
+        },
+        {
+          "t": "Nästan exakt likadana",
+          "r": "literal"
+        },
+        {
+          "t": "Båda har balkong",
+          "r": "lost"
+        },
+        {
+          "t": "Båda ligger nära mamma",
+          "r": "lost"
+        },
+        {
+          "t": "Lika, utom balkongen",
+          "r": "part"
+        },
+        {
+          "t": "Han har inte sett dem",
+          "r": "lost"
+        }
+      ],
+      "why": "Balkong eller mamma vägg i vägg: det är stora skillnader, inte \"very similar\"."
+    },
+    {
+      "id": "adj3-st-6",
+      "i": 7,
+      "w": "spicy",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a vindaloo",
+              "en": "en vindaloo"
+            },
+            {
+              "w": "a chilli soup",
+              "en": "en chilisoppa"
+            },
+            {
+              "w": "a plate of hot wings",
+              "en": "en tallrik heta vingar"
+            },
+            {
+              "w": "a jalapeño pizza",
+              "en": "en jalapeñopizza"
+            },
+            {
+              "w": "a bowl of spicy noodles",
+              "en": "en skål starka nudlar"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cheese sandwich",
+              "en": "en ostsmörgås"
+            },
+            {
+              "w": "a bowl of rice",
+              "en": "en skål ris"
+            },
+            {
+              "w": "a plain omelette",
+              "en": "en vanlig omelett"
+            },
+            {
+              "w": "a tomato soup",
+              "en": "en tomatsoppa"
+            },
+            {
+              "w": "a jacket potato",
+              "en": "en bakad potatis"
+            }
+          ]
+        }
+      },
+      "say": "I said I like spicy food. That was a lie to impress her. Now I'm eating {A+} with tears in my eyes. Next time I'm ordering {B+}.",
+      "en": "Jag sa att jag gillar kryddstark mat. Det var en lögn för att imponera på henne. Nu äter jag {A+} med tårar i ögonen. Nästa gång beställer jag {B+}.",
+      "ask": "Vad beställer han nästa gång?",
+      "answers": [
+        {
+          "t": "Han tar {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Han tar {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Han tar {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Något som imponerar",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Något ännu starkare",
+          "r": "lost"
+        }
+      ],
+      "why": "Lögnen gav honom tårar; nästa gång blir det {B}."
+    },
+    {
+      "id": "adj3-st-7",
+      "i": 37,
+      "w": "ancient",
+      "v": "star@3",
+      "say": "This dress is from my first premiere. It isn't ancient, darling. It's vintage. Like me.",
+      "en": "Den här klänningen är från min första premiär. Den är inte uråldrig, älskling. Den är vintage. Precis som jag.",
+      "ask": "Hur gammal är klänningen?",
+      "answers": [
+        {
+          "t": "Väldigt gammal",
+          "r": "right"
+        },
+        {
+          "t": "Helt ny",
+          "r": "literal"
+        },
+        {
+          "t": "Ett par år",
+          "r": "lost"
+        },
+        {
+          "t": "Lite gammal, inte mer",
+          "r": "part"
+        },
+        {
+          "t": "Den är lånad",
+          "r": "lost"
+        },
+        {
+          "t": "Från förra veckan",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Vintage\" är hennes fina ord för väldigt gammal, både om klänningen och om sig själv."
+    },
+    {
+      "id": "adj3-st-8",
+      "i": 23,
+      "w": "disgusting",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a fish soup",
+              "en": "en fisksoppa"
+            },
+            {
+              "w": "a cold pizza",
+              "en": "en kall pizza"
+            },
+            {
+              "w": "a plate of herring",
+              "en": "en tallrik sill"
+            },
+            {
+              "w": "a curry",
+              "en": "en curry"
+            },
+            {
+              "w": "a tuna sandwich",
+              "en": "en tonfisksmörgås"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a croissant",
+              "en": "en croissant"
+            },
+            {
+              "w": "a boiled egg",
+              "en": "ett kokt ägg"
+            },
+            {
+              "w": "a bowl of porridge",
+              "en": "en skål gröt"
+            },
+            {
+              "w": "a piece of toast",
+              "en": "en bit rostat bröd"
+            },
+            {
+              "w": "a yoghurt",
+              "en": "en yoghurt"
+            }
+          ]
+        }
+      },
+      "say": "{A+} for breakfast? Disgusting. I'll have {B+}. And some of your {A}. Just to check it's still disgusting.",
+      "en": "{A+} till frukost? Äckligt. Jag tar {B+}. Och lite av din. Bara för att kolla att det fortfarande är äckligt.",
+      "ask": "Vad äter hon till slut?",
+      "answers": [
+        {
+          "t": "Både {B+} och lite av {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {B+}",
+          "r": "part"
+        },
+        {
+          "t": "Bara {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Ingenting, allt är äckligt",
+          "r": "literal"
+        },
+        {
+          "t": "Frukost på stan",
+          "r": "lost"
+        },
+        {
+          "t": "Bara kaffe",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Just to check\" är hennes ursäkt: hon äter {B} och smakar på {A} också."
+    },
+    {
+      "id": "adj3-st-9",
+      "i": 19,
+      "w": "broken",
+      "v": "fewwords@3",
+      "say": "Saw the broken chair. Took it home. Bring it back Friday.",
+      "en": "Såg den trasiga stolen. Tog med den hem. Lämnar tillbaka den på fredag.",
+      "ask": "Vad ska hända med stolen?",
+      "answers": [
+        {
+          "t": "Han lagar den",
+          "r": "right"
+        },
+        {
+          "t": "Han behåller den",
+          "r": "literal"
+        },
+        {
+          "t": "Han slänger den",
+          "r": "lost"
+        },
+        {
+          "t": "Han säljer den",
+          "r": "lost"
+        },
+        {
+          "t": "Du ska köpa en ny",
+          "r": "lost"
+        },
+        {
+          "t": "Han tittar på den",
+          "r": "part"
+        }
+      ],
+      "why": "Han tar hem en trasig stol och lämnar tillbaka den på fredag: han lagar den, utan att säga det."
+    },
+    {
+      "id": "adj3-st-10",
+      "i": 11,
+      "w": "fragile",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a vase",
+              "en": "en vas"
+            },
+            {
+              "w": "a glass bowl",
+              "en": "en glasskål"
+            },
+            {
+              "w": "a china teapot",
+              "en": "en porslinstekanna"
+            },
+            {
+              "w": "a mirror",
+              "en": "en spegel"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a box of books",
+              "en": "en låda böcker"
+            },
+            {
+              "w": "a bag of potatoes",
+              "en": "en påse potatis"
+            },
+            {
+              "w": "a chair",
+              "en": "en stol"
+            },
+            {
+              "w": "a suitcase",
+              "en": "en resväska"
+            },
+            {
+              "w": "a rolled-up rug",
+              "en": "en hoprullad matta"
+            }
+          ]
+        }
+      },
+      "say": "Could you possibly carry the {A}? It's fragile. I'll take the {B}. I once dropped a wedding cake in Vienna, and I've never quite recovered.",
+      "en": "Skulle du möjligen kunna bära {A+}? Den är ömtålig. Jag tar {B+}. Jag tappade en gång en bröllopstårta i Wien, och jag har aldrig riktigt hämtat mig.",
+      "ask": "Vad ska du bära?",
+      "answers": [
+        {
+          "t": "Du bär {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Du bär {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Du bär {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Du bär en bröllopstårta",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Allt själv",
+          "r": "lost"
+        }
+      ],
+      "why": "Efter tårtan i Wien vågar han inte bära något ömtåligt, så du får {A}."
+    },
+    {
+      "id": "adj3-st-11",
+      "i": 45,
+      "w": "valuable",
+      "v": "bigtalk@3",
+      "say": "My autograph will be very valuable one day. That's why I sign everything. The bill. The menu. The waiter's hand.",
+      "en": "Min autograf kommer att vara väldigt värdefull en dag. Därför skriver jag på allt. Notan. Menyn. Servitörens hand.",
+      "ask": "Hur mycket är hans autograf värd i dag?",
+      "answers": [
+        {
+          "t": "Ingenting",
+          "r": "right"
+        },
+        {
+          "t": "Väldigt mycket",
+          "r": "literal"
+        },
+        {
+          "t": "Lika mycket som notan",
+          "r": "lost"
+        },
+        {
+          "t": "Lite grann",
+          "r": "part"
+        },
+        {
+          "t": "Mer än menyn",
+          "r": "lost"
+        },
+        {
+          "t": "Den går inte att köpa",
+          "r": "lost"
+        }
+      ],
+      "why": "\"One day\" avslöjar det: i dag är autografen inte värd något."
+    },
+    {
+      "id": "adj3-st-12",
+      "i": 17,
+      "w": "tidy",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a stapler",
+              "en": "en häftapparat"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            },
+            {
+              "w": "a mug",
+              "en": "en mugg"
+            },
+            {
+              "w": "a notebook",
+              "en": "ett anteckningsblock"
+            },
+            {
+              "w": "a plant",
+              "en": "en växt"
+            },
+            {
+              "w": "a calendar",
+              "en": "en kalender"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a stapler",
+              "en": "en häftapparat"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            },
+            {
+              "w": "a mug",
+              "en": "en mugg"
+            },
+            {
+              "w": "a notebook",
+              "en": "ett anteckningsblock"
+            },
+            {
+              "w": "a plant",
+              "en": "en växt"
+            },
+            {
+              "w": "a calendar",
+              "en": "en kalender"
+            }
+          ]
+        }
+      },
+      "say": "I tidied your desk. The {A} is now on the left, where it should be. The {B} I threw away. You'll thank me.",
+      "en": "Jag städade ditt skrivbord. {A+} står nu till vänster, på sin rätta plats. {B+} slängde jag. Du kommer att tacka mig.",
+      "ask": "Vad finns kvar på skrivbordet?",
+      "answers": [
+        {
+          "t": "Bara {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ett tack",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Allt som förut",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} fick en ny plats; {B} åkte i soporna."
+    },
+    {
+      "id": "adj3-st-13",
+      "i": 50,
+      "w": "muddy",
+      "v": "whirlwind@4",
+      "say": "I took the short way home across the field. It had rained all night. I'm muddy up to my knees and one boot short.",
+      "en": "Jag tog genvägen hem över fältet. Det hade regnat hela natten. Jag är lerig upp till knäna och har en känga för lite.",
+      "ask": "Vad hände med den andra kängan?",
+      "answers": [
+        {
+          "t": "Den fastnade i leran",
+          "r": "right"
+        },
+        {
+          "t": "Han gick hem i en enda",
+          "r": "literal"
+        },
+        {
+          "t": "Han glömde den hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Någon stal den",
+          "r": "lost"
+        },
+        {
+          "t": "Den gick sönder",
+          "r": "lost"
+        },
+        {
+          "t": "Den är på foten",
+          "r": "part"
+        }
+      ],
+      "why": "Ett lerigt fält efter regn: kängan sitter kvar i leran."
+    },
+    {
+      "id": "adj3-st-14",
+      "i": 41,
+      "w": "cosy",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a bed",
+              "en": "en säng"
+            },
+            {
+              "w": "a desk",
+              "en": "ett skrivbord"
+            },
+            {
+              "w": "a washing machine",
+              "en": "en tvättmaskin"
+            },
+            {
+              "w": "a bike",
+              "en": "en cykel"
+            },
+            {
+              "w": "a piano",
+              "en": "ett piano"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a bed",
+              "en": "en säng"
+            },
+            {
+              "w": "a desk",
+              "en": "ett skrivbord"
+            },
+            {
+              "w": "a washing machine",
+              "en": "en tvättmaskin"
+            },
+            {
+              "w": "a bike",
+              "en": "en cykel"
+            },
+            {
+              "w": "a piano",
+              "en": "ett piano"
+            }
+          ]
+        }
+      },
+      "say": "My flat is very cosy. That's what you call it when the {A} is in the kitchen and the {B} is in the bathroom.",
+      "en": "Min lägenhet är väldigt mysig. Så kallar man det när {A+} står i köket och {B+} står i badrummet.",
+      "ask": "Hur stor är lägenheten?",
+      "answers": [
+        {
+          "t": "Väldigt liten",
+          "r": "right"
+        },
+        {
+          "t": "Stor och mysig",
+          "r": "literal"
+        },
+        {
+          "t": "Lagom stor",
+          "r": "lost"
+        },
+        {
+          "t": "Den har tre sovrum",
+          "r": "lost"
+        },
+        {
+          "t": "Liten, men med stort kök",
+          "r": "part"
+        },
+        {
+          "t": "Den är tom",
+          "r": "lost"
+        }
+      ],
+      "why": "När {A} står i köket och {B} i badrummet är \"cosy\" ett fint ord för trångt."
+    },
+    {
+      "id": "adj3-st-15",
+      "i": 12,
+      "w": "steep",
+      "v": "literal@4",
+      "say": "You said the walk was \"a bit steep\". It is a mountain. I counted four hundred and twelve steps and one goat.",
+      "en": "Du sa att promenaden var \"lite brant\". Det är ett berg. Jag räknade fyrahundratolv trappsteg och en get.",
+      "ask": "Hur var promenaden egentligen?",
+      "answers": [
+        {
+          "t": "Mycket brantare än du sa",
+          "r": "right"
+        },
+        {
+          "t": "Lite brant",
+          "r": "literal"
+        },
+        {
+          "t": "Helt platt",
+          "r": "lost"
+        },
+        {
+          "t": "Kort och lätt",
+          "r": "lost"
+        },
+        {
+          "t": "Brant bara i början",
+          "r": "part"
+        },
+        {
+          "t": "Full av getter",
+          "r": "lost"
+        }
+      ],
+      "why": "\"A bit steep\" om ett berg med fyrahundratolv steg: du underdrev rejält."
+    },
+    {
+      "id": "adj3-st-16",
+      "i": 39,
+      "w": "terrible",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a curry",
+              "en": "en curry"
+            },
+            {
+              "w": "a lasagne",
+              "en": "en lasagne"
+            },
+            {
+              "w": "a fish pie",
+              "en": "en fiskpaj"
+            },
+            {
+              "w": "an omelette",
+              "en": "en omelett"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a curry",
+              "en": "en curry"
+            },
+            {
+              "w": "a lasagne",
+              "en": "en lasagne"
+            },
+            {
+              "w": "a fish pie",
+              "en": "en fiskpaj"
+            },
+            {
+              "w": "an omelette",
+              "en": "en omelett"
+            }
+          ]
+        }
+      },
+      "say": "Skip the {A}. It's terrible. The {B} is the only thing here they can't ruin. I've checked.",
+      "en": "Hoppa över {A}. Den är hemsk. {B+} är det enda här som de inte kan förstöra. Jag har kollat.",
+      "ask": "Vad ska du beställa?",
+      "answers": [
+        {
+          "t": "Du tar {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Du tar {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Du tar {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt är förstört",
+          "r": "literal"
+        },
+        {
+          "t": "Något utanför menyn",
+          "r": "lost"
+        },
+        {
+          "t": "Det kocken föreslår",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är hemsk; {B} är det enda köket inte förstör."
+    },
+    {
+      "id": "adj3-st-17",
+      "i": 28,
+      "w": "complicated",
+      "v": "undecided@3",
+      "say": "It's complicated. I like her. She likes my brother. My brother likes her sister. Her sister likes me. Should I draw a chart?",
+      "en": "Det är komplicerat. Jag gillar henne. Hon gillar min bror. Min bror gillar hennes syster. Hennes syster gillar mig. Borde jag rita ett diagram?",
+      "ask": "Varför är det så komplicerat?",
+      "answers": [
+        {
+          "t": "Ingen gillar den som gillar dem",
+          "r": "right"
+        },
+        {
+          "t": "Han behöver ett diagram",
+          "r": "literal"
+        },
+        {
+          "t": "Brodern är arg på honom",
+          "r": "lost"
+        },
+        {
+          "t": "Systern ska flytta",
+          "r": "lost"
+        },
+        {
+          "t": "Bara brodern är olycklig",
+          "r": "part"
+        },
+        {
+          "t": "Hon har redan en pojkvän",
+          "r": "lost"
+        }
+      ],
+      "why": "Alla gillar någon som gillar någon annan: ingen får tillbaka det de känner."
+    },
+    {
+      "id": "adj3-st-18",
+      "i": 4,
+      "w": "sour",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a grapefruit",
+              "en": "en grapefrukt"
+            },
+            {
+              "w": "a lemon",
+              "en": "en citron"
+            },
+            {
+              "w": "a lime",
+              "en": "en lime"
+            },
+            {
+              "w": "a green mango",
+              "en": "en grön mango"
+            },
+            {
+              "w": "a rhubarb stick",
+              "en": "en rabarberstjälk"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a banana",
+              "en": "en banan"
+            },
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "a piece of chocolate",
+              "en": "en bit choklad"
+            },
+            {
+              "w": "a pear",
+              "en": "ett päron"
+            },
+            {
+              "w": "a cookie",
+              "en": "en kaka"
+            }
+          ]
+        }
+      },
+      "say": "This {A} is sour. I'll finish it anyway. I'm not giving it the satisfaction. Pass me {B+} for afterwards.",
+      "en": "{A+} är sur. Jag äter upp den ändå. Jag tänker inte ge den den glädjen. Ge mig {B+} till efteråt.",
+      "ask": "Vad äter hon sedan?",
+      "answers": [
+        {
+          "t": "Hon äter {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Hon äter en till {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Hon äter {A+} och {B+} igen",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting surt alls",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "En hel citron",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon äter envist upp {A}, och sedan {B} för att få bort smaken."
+    },
+    {
+      "id": "adj3-st-19",
+      "i": 44,
+      "w": "tight",
+      "v": "joker@3",
+      "say": "These jeans are a bit tight. I'm fine. I just can't sit, bend or laugh. Please don't tell any jokes.",
+      "en": "De här jeansen är lite trånga. Det är ingen fara. Jag kan bara inte sitta, böja mig eller skratta. Snälla, berätta inga skämt.",
+      "ask": "Hur sitter jeansen egentligen?",
+      "answers": [
+        {
+          "t": "Alldeles för trångt",
+          "r": "right"
+        },
+        {
+          "t": "Bara lite trångt",
+          "r": "literal"
+        },
+        {
+          "t": "Lite för löst",
+          "r": "lost"
+        },
+        {
+          "t": "Helt perfekt",
+          "r": "lost"
+        },
+        {
+          "t": "Trångt bara när han skrattar",
+          "r": "part"
+        },
+        {
+          "t": "De är för långa",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som inte kan sitta, böja sig eller skratta har alldeles för trånga jeans."
+    },
+    {
+      "id": "adj3-st-20",
+      "i": 49,
+      "w": "shiny",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a gold dress",
+              "en": "en guldklänning"
+            },
+            {
+              "w": "a silver jacket",
+              "en": "en silverjacka"
+            },
+            {
+              "w": "a sequinned gown",
+              "en": "en paljettklänning"
+            },
+            {
+              "w": "a glittery cape",
+              "en": "en glittrig cape"
+            },
+            {
+              "w": "a mirrored jumpsuit",
+              "en": "en jumpsuit med speglar"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cotton dress",
+              "en": "en bomullsklänning"
+            },
+            {
+              "w": "a grey cardigan",
+              "en": "en grå kofta"
+            },
+            {
+              "w": "a linen shirt",
+              "en": "en linneskjorta"
+            },
+            {
+              "w": "a wool coat",
+              "en": "en yllekappa"
+            },
+            {
+              "w": "a plain skirt",
+              "en": "en enkel kjol"
+            }
+          ]
+        }
+      },
+      "say": "I'll wear the {A} tonight, darling. It's shiny. The {B} is merely lovely, and lovely is for daytime.",
+      "en": "Jag har {A+} i kväll, älskling. Den glänser. {B+} är bara fin, och fint är för dagtid.",
+      "ask": "Vad har hon på sig i kväll?",
+      "answers": [
+        {
+          "t": "Hon har {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Hon har {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Hon har {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Något för dagtid",
+          "r": "literal"
+        },
+        {
+          "t": "Hon stannar hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Något lånat",
+          "r": "lost"
+        }
+      ],
+      "why": "Kvällen kräver glans: {A}. {B} är \"merely lovely\"."
+    },
+    {
+      "id": "adj3-st-21",
+      "i": 18,
+      "w": "messy",
+      "v": "deadpan@3",
+      "say": "My room isn't messy. Everything is on the floor, where I can see it.",
+      "en": "Mitt rum är inte stökigt. Allt ligger på golvet, där jag kan se det.",
+      "ask": "Hur försvarar hon sitt rum?",
+      "answers": [
+        {
+          "t": "Hon kallar golvet ett ordningssystem",
+          "r": "right"
+        },
+        {
+          "t": "Hon säger att hon har städat",
+          "r": "literal"
+        },
+        {
+          "t": "Hon skyller på katten",
+          "r": "lost"
+        },
+        {
+          "t": "Hon lovar att städa i morgon",
+          "r": "lost"
+        },
+        {
+          "t": "Hon erkänner att det är stökigt",
+          "r": "part"
+        },
+        {
+          "t": "Hon säger att rummet är tomt",
+          "r": "lost"
+        }
+      ],
+      "why": "Allt på golvet är stök för alla andra; för henne är det ett system."
+    },
+    {
+      "id": "adj3-st-22",
+      "i": 47,
+      "w": "crispy",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a piece of toast",
+              "en": "en bit rostat bröd"
+            },
+            {
+              "w": "a roast potato",
+              "en": "en ugnspotatis"
+            },
+            {
+              "w": "a waffle",
+              "en": "en våffla"
+            },
+            {
+              "w": "a pie",
+              "en": "en paj"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a piece of toast",
+              "en": "en bit rostat bröd"
+            },
+            {
+              "w": "a roast potato",
+              "en": "en ugnspotatis"
+            },
+            {
+              "w": "a waffle",
+              "en": "en våffla"
+            },
+            {
+              "w": "a pie",
+              "en": "en paj"
+            }
+          ]
+        }
+      },
+      "say": "The {A} was supposed to be crispy. It's black. The {B} is fine. I'll have the {B} and call the {A} charcoal.",
+      "en": "{A+} skulle vara krispig. Den är svart. {B+} är bra. Jag tar den och kallar den första för grillkol.",
+      "ask": "Vad äter han?",
+      "answers": [
+        {
+          "t": "Han äter {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Han äter {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Han äter {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Han äter grillkol",
+          "r": "literal"
+        },
+        {
+          "t": "Han äter ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Han beställer pizza",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är bränd svart; han tar {B}."
+    },
+    {
+      "id": "adj3-st-23",
+      "i": 13,
+      "w": "shallow",
+      "v": "literal@4",
+      "say": "The sign says the pool is shallow. It is one metre twenty. I am one metre sixty-five. My little brother is ninety centimetres.",
+      "en": "Skylten säger att bassängen är grund. Den är en meter tjugo. Jag är en meter sextiofem. Min lillebror är nittio centimeter.",
+      "ask": "Är bassängen grund för lillebror?",
+      "answers": [
+        {
+          "t": "Nej, den är för djup för honom",
+          "r": "right"
+        },
+        {
+          "t": "Ja, det står ju på skylten",
+          "r": "literal"
+        },
+        {
+          "t": "Ja, han når botten",
+          "r": "lost"
+        },
+        {
+          "t": "Nästan, han når till hakan",
+          "r": "part"
+        },
+        {
+          "t": "Han får inte bada där",
+          "r": "lost"
+        },
+        {
+          "t": "Den är tom",
+          "r": "lost"
+        }
+      ],
+      "why": "Nittio centimeter i en meter tjugo vatten: grund för storebror, inte för lillebror."
+    },
+    {
+      "id": "adj3-st-24",
+      "i": 0,
+      "w": "loud",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a drum kit",
+              "en": "ett trumset"
+            },
+            {
+              "w": "a dog",
+              "en": "en hund"
+            },
+            {
+              "w": "a baby",
+              "en": "en bebis"
+            },
+            {
+              "w": "a parrot",
+              "en": "en papegoja"
+            },
+            {
+              "w": "a washing machine",
+              "en": "en tvättmaskin"
+            },
+            {
+              "w": "a karaoke machine",
+              "en": "en karaokemaskin"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a drum kit",
+              "en": "ett trumset"
+            },
+            {
+              "w": "a dog",
+              "en": "en hund"
+            },
+            {
+              "w": "a baby",
+              "en": "en bebis"
+            },
+            {
+              "w": "a parrot",
+              "en": "en papegoja"
+            },
+            {
+              "w": "a washing machine",
+              "en": "en tvättmaskin"
+            },
+            {
+              "w": "a karaoke machine",
+              "en": "en karaokemaskin"
+            }
+          ]
+        }
+      },
+      "say": "The {A} upstairs is loud. The {B} downstairs is louder. I live in the middle. I've stopped buying music.",
+      "en": "{A+} på övervåningen låter mycket. {B+} på undervåningen låter ännu mer. Jag bor i mitten. Jag har slutat köpa musik.",
+      "ask": "Vad stör honom mest?",
+      "answers": [
+        {
+          "t": "{B+} där nere",
+          "r": "right"
+        },
+        {
+          "t": "{A+} där uppe",
+          "r": "part"
+        },
+        {
+          "t": "Båda exakt lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Musiken han köper",
+          "r": "literal"
+        },
+        {
+          "t": "Tystnaden",
+          "r": "lost"
+        },
+        {
+          "t": "Grannarna mittemot",
+          "r": "lost"
+        }
+      ],
+      "why": "Båda låter, men {B} där nere är värst."
+    },
+    {
+      "id": "adj3-st-25",
+      "i": 29,
+      "w": "necessary",
+      "v": "undecided@3",
+      "say": "Is it really necessary to bring a gift? It's only a small party. Forty people. Is forty small? I'll bring two gifts.",
+      "en": "Är det verkligen nödvändigt att ta med en present? Det är bara en liten fest. Fyrtio personer. Är fyrtio litet? Jag tar med två presenter.",
+      "ask": "Hur liten är festen egentligen?",
+      "answers": [
+        {
+          "t": "Inte alls liten",
+          "r": "right"
+        },
+        {
+          "t": "Väldigt liten",
+          "r": "literal"
+        },
+        {
+          "t": "Bara han och värden",
+          "r": "lost"
+        },
+        {
+          "t": "Liten, men med många barn",
+          "r": "part"
+        },
+        {
+          "t": "Den är inställd",
+          "r": "lost"
+        },
+        {
+          "t": "Tio personer",
+          "r": "lost"
+        }
+      ],
+      "why": "Fyrtio gäster är ingen liten fest, och det anar han själv."
+    },
+    {
+      "id": "adj3-st-26",
+      "i": 6,
+      "w": "salty",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "water",
+              "en": "vatten"
+            },
+            {
+              "w": "milk",
+              "en": "mjölk"
+            },
+            {
+              "w": "juice",
+              "en": "juice"
+            },
+            {
+              "w": "lemonade",
+              "en": "lemonad"
+            },
+            {
+              "w": "cola",
+              "en": "cola"
+            },
+            {
+              "w": "iced tea",
+              "en": "iste"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "water",
+              "en": "vatten"
+            },
+            {
+              "w": "milk",
+              "en": "mjölk"
+            },
+            {
+              "w": "juice",
+              "en": "juice"
+            },
+            {
+              "w": "lemonade",
+              "en": "lemonad"
+            },
+            {
+              "w": "cola",
+              "en": "cola"
+            },
+            {
+              "w": "iced tea",
+              "en": "iste"
+            }
+          ]
+        }
+      },
+      "say": "The soup was so salty that I drank three glasses of {A}. Then a jug of {B}. Then I just stood in the rain with my mouth open.",
+      "en": "Soppan var så salt att jag drack tre glas {A}. Sedan en kanna {B}. Sedan stod jag bara i regnet med öppen mun.",
+      "ask": "Vad drack han först?",
+      "answers": [
+        {
+          "t": "Tre glas {A}",
+          "r": "right"
+        },
+        {
+          "t": "Tre glas {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B} samtidigt",
+          "r": "added"
+        },
+        {
+          "t": "Regnvatten",
+          "r": "literal"
+        },
+        {
+          "t": "Mer soppa",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "Först tre glas {A}, sedan {B}, och sist regnet."
+    },
+    {
+      "id": "adj3-st-27",
+      "i": 38,
+      "w": "perfect",
+      "v": "star@3",
+      "say": "My performance was perfect, darling. Except for the second act. And the singing. The costumes were perfect.",
+      "en": "Min föreställning var perfekt, älskling. Förutom andra akten. Och sången. Kostymerna var perfekta.",
+      "ask": "Vad var egentligen perfekt?",
+      "answers": [
+        {
+          "t": "Bara kostymerna",
+          "r": "right"
+        },
+        {
+          "t": "Hela föreställningen",
+          "r": "literal"
+        },
+        {
+          "t": "Sången",
+          "r": "lost"
+        },
+        {
+          "t": "Andra akten",
+          "r": "lost"
+        },
+        {
+          "t": "Allt utom kostymerna",
+          "r": "part"
+        },
+        {
+          "t": "Publiken",
+          "r": "lost"
+        }
+      ],
+      "why": "Efter alla undantag är det bara kostymerna som var perfekta."
+    },
+    {
+      "id": "adj3-st-28",
+      "i": 10,
+      "w": "rotten",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a mango",
+              "en": "en mango"
+            },
+            {
+              "w": "a tomato",
+              "en": "en tomat"
+            },
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "a cucumber",
+              "en": "en gurka"
+            },
+            {
+              "w": "a lemon",
+              "en": "en citron"
+            },
+            {
+              "w": "a banana",
+              "en": "en banan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a mango",
+              "en": "en mango"
+            },
+            {
+              "w": "a tomato",
+              "en": "en tomat"
+            },
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "a cucumber",
+              "en": "en gurka"
+            },
+            {
+              "w": "a lemon",
+              "en": "en citron"
+            },
+            {
+              "w": "a banana",
+              "en": "en banan"
+            }
+          ]
+        }
+      },
+      "say": "The {A} in the fridge is rotten. The {B} is fine. I'll have the {B}. Leave the {A}. It's become a pet.",
+      "en": "{A+} i kylen är rutten. {B+} är fin. Jag tar den. Låt den andra ligga. Den har blivit ett husdjur.",
+      "ask": "Vad äter hon?",
+      "answers": [
+        {
+          "t": "Hon äter {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Hon äter {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Hon äter {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Hon äter sitt husdjur",
+          "r": "literal"
+        },
+        {
+          "t": "Hon äter ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Hon köper nytt",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är rutten, så hon tar {B}."
+    },
+    {
+      "id": "adj3-st-29",
+      "i": 21,
+      "w": "slippery",
+      "v": "fewwords@3",
+      "say": "Steps are slippery. Salted them. Mind the third one.",
+      "en": "Trappan är hal. Saltade den. Se upp med tredje steget.",
+      "ask": "Varför ska du se upp med tredje steget?",
+      "answers": [
+        {
+          "t": "Det är fortfarande halt",
+          "r": "right"
+        },
+        {
+          "t": "Det är saltat",
+          "r": "literal"
+        },
+        {
+          "t": "Det är trasigt",
+          "r": "lost"
+        },
+        {
+          "t": "Det är högre än de andra",
+          "r": "lost"
+        },
+        {
+          "t": "Det är nymålat",
+          "r": "lost"
+        },
+        {
+          "t": "Det saknar salt",
+          "r": "part"
+        }
+      ],
+      "why": "Han har saltat, men varnar ändå: det tredje steget är fortfarande halt."
+    },
+    {
+      "id": "adj3-st-30",
+      "i": 36,
+      "w": "available",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a room with a sea view",
+              "en": "ett rum med havsutsikt"
+            },
+            {
+              "w": "a quiet room",
+              "en": "ett tyst rum"
+            },
+            {
+              "w": "a double room",
+              "en": "ett dubbelrum"
+            },
+            {
+              "w": "a room on the top floor",
+              "en": "ett rum högst upp"
+            },
+            {
+              "w": "a room near the lift",
+              "en": "ett rum nära hissen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a room with a sea view",
+              "en": "ett rum med havsutsikt"
+            },
+            {
+              "w": "a quiet room",
+              "en": "ett tyst rum"
+            },
+            {
+              "w": "a double room",
+              "en": "ett dubbelrum"
+            },
+            {
+              "w": "a room on the top floor",
+              "en": "ett rum högst upp"
+            },
+            {
+              "w": "a room near the lift",
+              "en": "ett rum nära hissen"
+            }
+          ]
+        }
+      },
+      "say": "Is {A+} available? No? Then {B+}, please, if it isn't too much trouble. I once slept in a hammock for a whole winter.",
+      "en": "Finns det {A+} ledigt? Inte? Då {B+}, tack, om det inte är för mycket besvär. Jag sov en gång i en hängmatta en hel vinter.",
+      "ask": "Vilket rum får han?",
+      "answers": [
+        {
+          "t": "Han får {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Han får {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Han får båda rummen",
+          "r": "added"
+        },
+        {
+          "t": "Han får en hängmatta",
+          "r": "literal"
+        },
+        {
+          "t": "Han får inget rum",
+          "r": "lost"
+        },
+        {
+          "t": "Han byter hotell",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} var inte ledigt, så han tar {B}, utan att klaga."
+    },
+    {
+      "id": "adj3-st-31",
+      "i": 24,
+      "w": "wise",
+      "v": "bigtalk@3",
+      "say": "People say I'm wise. Well, I say it, and people nod. Usually they're on the phone.",
+      "en": "Folk säger att jag är klok. Ja, jag säger det, och folk nickar. Oftast pratar de i telefon.",
+      "ask": "Vem kallar honom klok?",
+      "answers": [
+        {
+          "t": "Bara han själv",
+          "r": "right"
+        },
+        {
+          "t": "Folk i allmänhet",
+          "r": "literal"
+        },
+        {
+          "t": "Hans vänner",
+          "r": "lost"
+        },
+        {
+          "t": "Hans lärare",
+          "r": "lost"
+        },
+        {
+          "t": "De som nickar",
+          "r": "part"
+        },
+        {
+          "t": "Ingen, han säger det aldrig",
+          "r": "lost"
+        }
+      ],
+      "why": "Han säger det själv, och de som nickar pratar i telefon."
+    },
+    {
+      "id": "adj3-st-32",
+      "i": 48,
+      "w": "dusty",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bookshelf",
+              "en": "en bokhylla"
+            },
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a fireplace",
+              "en": "en öppen spis"
+            },
+            {
+              "w": "a curtain",
+              "en": "en gardin"
+            },
+            {
+              "w": "a big plant",
+              "en": "en stor växt"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bookshelf",
+              "en": "en bokhylla"
+            },
+            {
+              "w": "a sofa",
+              "en": "en soffa"
+            },
+            {
+              "w": "a fireplace",
+              "en": "en öppen spis"
+            },
+            {
+              "w": "a curtain",
+              "en": "en gardin"
+            },
+            {
+              "w": "a big plant",
+              "en": "en stor växt"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            }
+          ]
+        }
+      },
+      "say": "I can't eat next to the {A}. It's dusty. Seat me by the {B}. Or anywhere the {A} can't see me.",
+      "en": "Jag kan inte äta bredvid {A+}. Den är dammig. Placera mig vid {B+}. Eller var som helst där den första inte ser mig.",
+      "ask": "Var vill han sitta?",
+      "answers": [
+        {
+          "t": "Bredvid {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Bredvid {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Mellan {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Där {A+} kan se honom",
+          "r": "literal"
+        },
+        {
+          "t": "Utomhus",
+          "r": "lost"
+        },
+        {
+          "t": "Vid dörren",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är dammig; han vill sitta vid {B}."
+    },
+    {
+      "id": "adj3-st-33",
+      "i": 33,
+      "w": "alive",
+      "v": "whirlwind@4",
+      "say": "My plant looked dead, so I put it outside for the bin men. Today it has three new flowers. I've brought it back in and apologised.",
+      "en": "Min växt såg död ut, så jag ställde ut den till sopgubbarna. I dag har den tre nya blommor. Jag har tagit in den igen och bett om ursäkt.",
+      "ask": "Varför bad han om ursäkt?",
+      "answers": [
+        {
+          "t": "Han hade nästan slängt den",
+          "r": "right"
+        },
+        {
+          "t": "Den hade sagt något elakt",
+          "r": "literal"
+        },
+        {
+          "t": "Han hade glömt att vattna",
+          "r": "lost"
+        },
+        {
+          "t": "Den hade tappat blommor",
+          "r": "lost"
+        },
+        {
+          "t": "Sopgubbarna blev arga",
+          "r": "lost"
+        },
+        {
+          "t": "Han ställde den i solen",
+          "r": "part"
+        }
+      ],
+      "why": "Den levde trots allt, och han hade nästan låtit soporna ta den."
+    },
+    {
+      "id": "adj3-st-34",
+      "i": 9,
+      "w": "ripe",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an avocado",
+              "en": "en avokado"
+            },
+            {
+              "w": "a kiwi",
+              "en": "en kiwi"
+            },
+            {
+              "w": "a mango",
+              "en": "en mango"
+            },
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "a banana",
+              "en": "en banan"
+            },
+            {
+              "w": "a melon",
+              "en": "en melon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an avocado",
+              "en": "en avokado"
+            },
+            {
+              "w": "a kiwi",
+              "en": "en kiwi"
+            },
+            {
+              "w": "a mango",
+              "en": "en mango"
+            },
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "a banana",
+              "en": "en banan"
+            },
+            {
+              "w": "a melon",
+              "en": "en melon"
+            }
+          ]
+        }
+      },
+      "say": "Wait for the {A} to be ripe? Or eat the {B}, which is ripe now? I'm lazy, not patient.",
+      "en": "Vänta tills {A} är mogen? Eller äta {B}, som är mogen nu? Jag är lat, inte tålmodig.",
+      "ask": "Vilken frukt äter han?",
+      "answers": [
+        {
+          "t": "{B+}, som är mogen nu",
+          "r": "right"
+        },
+        {
+          "t": "{A+}, efter en väntan",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, han väntar",
+          "r": "literal"
+        },
+        {
+          "t": "En kaka i stället",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        }
+      ],
+      "why": "Att vänta kräver tålamod, och det har han inte: det blir {B}."
+    },
+    {
+      "id": "adj3-st-35",
+      "i": 30,
+      "w": "obvious",
+      "v": "literal@4",
+      "say": "You said the answer was obvious. It took me nineteen minutes. That is not obvious. That is a quarter of an hour plus four minutes.",
+      "en": "Du sa att svaret var uppenbart. Det tog mig nitton minuter. Det är inte uppenbart. Det är en kvart plus fyra minuter.",
+      "ask": "Hur lätt var uppgiften för honom?",
+      "answers": [
+        {
+          "t": "Inte alls så lätt",
+          "r": "right"
+        },
+        {
+          "t": "Uppenbart lätt",
+          "r": "literal"
+        },
+        {
+          "t": "Omöjlig",
+          "r": "lost"
+        },
+        {
+          "t": "Lätt, efter en kvart",
+          "r": "part"
+        },
+        {
+          "t": "Han löste den inte",
+          "r": "lost"
+        },
+        {
+          "t": "Han fuskade",
+          "r": "lost"
+        }
+      ],
+      "why": "Nitton minuter är inte \"obvious\": det var svårare än du sa."
+    },
+    {
+      "id": "adj3-st-36",
+      "i": 5,
+      "w": "bitter",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a coffee",
+              "en": "ett kaffe"
+            },
+            {
+              "w": "a tea",
+              "en": "ett te"
+            },
+            {
+              "w": "a hot chocolate",
+              "en": "en varm choklad"
+            },
+            {
+              "w": "a lemonade",
+              "en": "en lemonad"
+            },
+            {
+              "w": "an orange juice",
+              "en": "en apelsinjuice"
+            },
+            {
+              "w": "a smoothie",
+              "en": "en smoothie"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a coffee",
+              "en": "ett kaffe"
+            },
+            {
+              "w": "a tea",
+              "en": "ett te"
+            },
+            {
+              "w": "a hot chocolate",
+              "en": "en varm choklad"
+            },
+            {
+              "w": "a lemonade",
+              "en": "en lemonad"
+            },
+            {
+              "w": "an orange juice",
+              "en": "en apelsinjuice"
+            },
+            {
+              "w": "a smoothie",
+              "en": "en smoothie"
+            }
+          ]
+        }
+      },
+      "say": "Don't order the {A}. It's bitter. The {B} is merely bad, which is a step up.",
+      "en": "Beställ inte {A}. Det är beskt. {B+}? Bara dåligt, vilket är ett steg upp.",
+      "ask": "Vad tycker han att du ska ta?",
+      "answers": [
+        {
+          "t": "Hellre {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Hellre {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Något som är bra",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Vatten",
+          "r": "lost"
+        }
+      ],
+      "why": "Båda är dåliga, men {B} är \"a step up\" från {A}."
+    },
+    {
+      "id": "adj3-st-37",
+      "i": 42,
+      "w": "careful",
+      "v": "undecided@3",
+      "say": "I'm careful with money. I've been thinking about buying an umbrella since March. It rains a lot. Is an umbrella a need or a want?",
+      "en": "Jag är försiktig med pengar. Jag har funderat på att köpa ett paraply sedan i mars. Det regnar mycket. Är ett paraply ett behov eller en lyx?",
+      "ask": "Vad borde han redan ha gjort?",
+      "answers": [
+        {
+          "t": "Köpt ett paraply för länge sedan",
+          "r": "right"
+        },
+        {
+          "t": "Sparat mer pengar",
+          "r": "literal"
+        },
+        {
+          "t": "Flyttat till ett torrare land",
+          "r": "lost"
+        },
+        {
+          "t": "Lånat ett paraply",
+          "r": "lost"
+        },
+        {
+          "t": "Funderat lite längre",
+          "r": "part"
+        },
+        {
+          "t": "Köpt en regnrock",
+          "r": "lost"
+        }
+      ],
+      "why": "Sedan i mars, och det regnar mycket: han borde ha köpt paraplyet för länge sedan."
+    },
+    {
+      "id": "adj3-st-38",
+      "i": 15,
+      "w": "tiny",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a piece of cake",
+              "en": "en bit tårta"
+            },
+            {
+              "w": "a portion of chips",
+              "en": "en portion pommes"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a sandwich",
+              "en": "en smörgås"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a piece of cake",
+              "en": "en bit tårta"
+            },
+            {
+              "w": "a portion of chips",
+              "en": "en portion pommes"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a pizza",
+              "en": "en pizza"
+            },
+            {
+              "w": "a sandwich",
+              "en": "en smörgås"
+            }
+          ]
+        }
+      },
+      "say": "You call it a tiny {A}. I call it {A+} for ants. I'll have {B+}. A normal one. Please.",
+      "en": "Du kallar det en pytteliten {A}. Jag kallar det {A+} för myror. Jag tar {B+}. En vanlig. Tack.",
+      "ask": "Vad vill hon ha i stället?",
+      "answers": [
+        {
+          "t": "{B+}, i vanlig storlek",
+          "r": "right"
+        },
+        {
+          "t": "{A+}, den pyttelilla",
+          "r": "refused"
+        },
+        {
+          "t": "Båda två",
+          "r": "added"
+        },
+        {
+          "t": "Något för myror",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Dubbel portion av allt",
+          "r": "lost"
+        }
+      ],
+      "why": "Den pyttelilla {A} duger inte; hon vill ha {B} i normal storlek."
+    },
+    {
+      "id": "adj3-st-39",
+      "i": 43,
+      "w": "loose",
+      "v": "joker@3",
+      "say": "My trousers were a bit loose, so I held them up all through the job interview. They asked if I had any questions. I had one hand free, so I said no.",
+      "en": "Mina byxor var lite för vida, så jag höll upp dem under hela anställningsintervjun. De frågade om jag hade några frågor. Jag hade en hand fri, så jag sa nej.",
+      "ask": "Hur gick intervjun nog?",
+      "answers": [
+        {
+          "t": "Inte särskilt bra",
+          "r": "right"
+        },
+        {
+          "t": "Mycket bra, han hade en hand fri",
+          "r": "literal"
+        },
+        {
+          "t": "Han fick jobbet direkt",
+          "r": "lost"
+        },
+        {
+          "t": "Den blev inställd",
+          "r": "lost"
+        },
+        {
+          "t": "Bra, men han glömde frågorna",
+          "r": "part"
+        },
+        {
+          "t": "Byxorna föll av",
+          "r": "lost"
+        }
+      ],
+      "why": "En hand på byxorna hela intervjun: knappast hans bästa."
+    },
+    {
+      "id": "adj3-st-40",
+      "i": 14,
+      "w": "huge",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bouquet",
+              "en": "en bukett"
+            },
+            {
+              "w": "a cake",
+              "en": "en tårta"
+            },
+            {
+              "w": "a teddy bear",
+              "en": "en teddybjörn"
+            },
+            {
+              "w": "a box of chocolates",
+              "en": "en ask choklad"
+            },
+            {
+              "w": "a basket of fruit",
+              "en": "en fruktkorg"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bouquet",
+              "en": "en bukett"
+            },
+            {
+              "w": "a cake",
+              "en": "en tårta"
+            },
+            {
+              "w": "a teddy bear",
+              "en": "en teddybjörn"
+            },
+            {
+              "w": "a box of chocolates",
+              "en": "en ask choklad"
+            },
+            {
+              "w": "a basket of fruit",
+              "en": "en fruktkorg"
+            }
+          ]
+        }
+      },
+      "say": "My fans sent {A+}. A huge one, darling. My sister got {B+}. A small one. As it should be.",
+      "en": "Mina fans skickade {A+}. En enorm, älskling. Min syster fick {B+}. En liten. Som det ska vara.",
+      "ask": "Vem fick det största?",
+      "answers": [
+        {
+          "t": "Hon själv, {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Systern, {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "De fick lika stora",
+          "r": "added"
+        },
+        {
+          "t": "Fansen",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Systerns fans",
+          "r": "lost"
+        }
+      ],
+      "why": "Den enorma {A} gick till stjärnan; systern fick en liten {B}."
+    },
+    {
+      "id": "adj3-st-41",
+      "i": 26,
+      "w": "rare",
+      "v": "deadpan@3",
+      "say": "A rare bird landed on my windowsill this morning. I didn't tell anyone. It's mine now.",
+      "en": "En sällsynt fågel landade på min fönsterbräda i morse. Jag berättade inte för någon. Den är min nu.",
+      "ask": "Varför berättade hon inte för någon?",
+      "answers": [
+        {
+          "t": "Hon vill ha fågeln för sig själv",
+          "r": "right"
+        },
+        {
+          "t": "Fågeln bad henne",
+          "r": "literal"
+        },
+        {
+          "t": "Hon visste inte vad det var",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen bryr sig om fåglar",
+          "r": "lost"
+        },
+        {
+          "t": "Hon glömde det",
+          "r": "lost"
+        },
+        {
+          "t": "Hon skulle ringa senare",
+          "r": "part"
+        }
+      ],
+      "why": "\"It's mine now\": hon bryr sig mer än hon visar."
+    },
+    {
+      "id": "adj3-st-42",
+      "i": 46,
+      "w": "juicy",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a peach",
+              "en": "en persika"
+            },
+            {
+              "w": "an orange",
+              "en": "en apelsin"
+            },
+            {
+              "w": "a burger",
+              "en": "en hamburgare"
+            },
+            {
+              "w": "a mango",
+              "en": "en mango"
+            },
+            {
+              "w": "a slice of watermelon",
+              "en": "en skiva vattenmelon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a crispbread",
+              "en": "en knäckebrödsskiva"
+            },
+            {
+              "w": "a bread roll",
+              "en": "en fralla"
+            },
+            {
+              "w": "a rice cake",
+              "en": "en riskaka"
+            },
+            {
+              "w": "a granola bar",
+              "en": "en müslibar"
+            },
+            {
+              "w": "a slice of toast",
+              "en": "en skiva rostat bröd"
+            }
+          ]
+        }
+      },
+      "say": "The {A} was so juicy it went down my shirt. The {B} was dry, but it stayed in my mouth. I'm choosing the {B}. I own one shirt.",
+      "en": "{A+} var så saftig att den rann ner på skjortan. {B+} var torr, men den stannade i munnen. Jag väljer den. Jag äger en skjorta.",
+      "ask": "Vad väljer han?",
+      "answers": [
+        {
+          "t": "Han väljer {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Han väljer {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Han väljer {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Han väljer en ny skjorta",
+          "r": "literal"
+        },
+        {
+          "t": "Han väljer ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Han väljer ett förkläde",
+          "r": "lost"
+        }
+      ],
+      "why": "En enda skjorta gör saken klar: det blir den torra {B}."
+    },
+    {
+      "id": "adj3-st-43",
+      "i": 32,
+      "w": "whole",
+      "v": "literal@4",
+      "say": "You said you ate the whole pizza. There is one slice left in the box. You ate seven eighths of the pizza.",
+      "en": "Du sa att du åt upp hela pizzan. Det finns en bit kvar i kartongen. Du åt sju åttondelar av pizzan.",
+      "ask": "Hur mycket av pizzan åt du?",
+      "answers": [
+        {
+          "t": "Nästan hela",
+          "r": "right"
+        },
+        {
+          "t": "Hela",
+          "r": "literal"
+        },
+        {
+          "t": "Hälften",
+          "r": "lost"
+        },
+        {
+          "t": "En enda bit",
+          "r": "lost"
+        },
+        {
+          "t": "Sju bitar och lite till",
+          "r": "part"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "En bit kvar: du åt nästan hela, inte hela."
+    },
+    {
+      "id": "adj3-st-44",
+      "i": 27,
+      "w": "common",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a pigeon",
+              "en": "en duva"
+            },
+            {
+              "w": "a seagull",
+              "en": "en mås"
+            },
+            {
+              "w": "a squirrel",
+              "en": "en ekorre"
+            },
+            {
+              "w": "a crow",
+              "en": "en kråka"
+            },
+            {
+              "w": "a fox",
+              "en": "en räv"
+            },
+            {
+              "w": "a magpie",
+              "en": "en skata"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a pigeon",
+              "en": "en duva"
+            },
+            {
+              "w": "a seagull",
+              "en": "en mås"
+            },
+            {
+              "w": "a squirrel",
+              "en": "en ekorre"
+            },
+            {
+              "w": "a crow",
+              "en": "en kråka"
+            },
+            {
+              "w": "a fox",
+              "en": "en räv"
+            },
+            {
+              "w": "a magpie",
+              "en": "en skata"
+            }
+          ]
+        }
+      },
+      "say": "The {A} is common here. You'll see a hundred today. The {B} is rare. You'll see one, and it will be eating your lunch.",
+      "en": "{A+} är vanlig här. Du kommer att se hundra i dag. {B+} är sällsynt. Du kommer att se en, och den kommer att äta din lunch.",
+      "ask": "Vilket djur äter upp din lunch?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Hundra stycken",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen alls",
+          "r": "lost"
+        },
+        {
+          "t": "En hund",
+          "r": "lost"
+        }
+      ],
+      "why": "Den sällsynta {B} är den du ser, just när den tar din lunch."
+    },
+    {
+      "id": "adj3-st-45",
+      "i": 35,
+      "w": "familiar",
+      "v": "undecided@3",
+      "say": "Your face looks familiar. Were we at school together? Or do you work at the bakery? Or are you on the news? Sorry, which one?",
+      "en": "Ditt ansikte ser bekant ut. Gick vi i skolan ihop? Eller jobbar du på bageriet? Eller är du med på nyheterna? Förlåt, vilket?",
+      "ask": "Hur väl känner han igen personen?",
+      "answers": [
+        {
+          "t": "Han vet inte varifrån",
+          "r": "right"
+        },
+        {
+          "t": "Mycket väl",
+          "r": "literal"
+        },
+        {
+          "t": "Från skolan",
+          "r": "lost"
+        },
+        {
+          "t": "Från bageriet",
+          "r": "lost"
+        },
+        {
+          "t": "Från nyheterna",
+          "r": "lost"
+        },
+        {
+          "t": "Han minns namnet",
+          "r": "part"
+        }
+      ],
+      "why": "Tre gissningar och ett \"which one?\": han har ingen aning."
+    },
+    {
+      "id": "adj3-st-46",
+      "i": 20,
+      "w": "sticky",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a lollipop",
+              "en": "en klubba"
+            },
+            {
+              "w": "a jam sandwich",
+              "en": "en syltmacka"
+            },
+            {
+              "w": "an ice cream",
+              "en": "en glass"
+            },
+            {
+              "w": "a toffee apple",
+              "en": "ett kolaäpple"
+            },
+            {
+              "w": "a stick of candy floss",
+              "en": "en sockervadd"
+            },
+            {
+              "w": "a honey sandwich",
+              "en": "en honungsmacka"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a lollipop",
+              "en": "en klubba"
+            },
+            {
+              "w": "a jam sandwich",
+              "en": "en syltmacka"
+            },
+            {
+              "w": "an ice cream",
+              "en": "en glass"
+            },
+            {
+              "w": "a toffee apple",
+              "en": "ett kolaäpple"
+            },
+            {
+              "w": "a stick of candy floss",
+              "en": "en sockervadd"
+            },
+            {
+              "w": "a honey sandwich",
+              "en": "en honungsmacka"
+            }
+          ]
+        }
+      },
+      "say": "My little sister hugged me with {A+} in one hand and {B+} in the other. I'm now very sticky. Mostly on the {A} side.",
+      "en": "Min lillasyster kramade mig med {A+} i ena handen och {B+} i den andra. Nu är jag väldigt kladdig. Mest på den första sidan.",
+      "ask": "Vad kladdade mest?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Själva kramen",
+          "r": "literal"
+        },
+        {
+          "t": "Hans egna händer",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Mostly on the {A} side\": det var {A} som kladdade mest."
+    },
+    {
+      "id": "adj3-st-47",
+      "i": 40,
+      "w": "excellent",
+      "v": "star@3",
+      "say": "The critics called my show \"excellent\". Well, one critic. My nephew. He's twelve.",
+      "en": "Kritikerna kallade min show \"utmärkt\". Ja, en kritiker. Min brorson. Han är tolv.",
+      "ask": "Hur mycket är recensionen värd?",
+      "answers": [
+        {
+          "t": "Inte mycket",
+          "r": "right"
+        },
+        {
+          "t": "Väldigt mycket",
+          "r": "literal"
+        },
+        {
+          "t": "Den vann ett pris",
+          "r": "lost"
+        },
+        {
+          "t": "Lite, han är ju ärlig",
+          "r": "part"
+        },
+        {
+          "t": "Den finns inte",
+          "r": "lost"
+        },
+        {
+          "t": "Den var negativ",
+          "r": "lost"
+        }
+      ],
+      "why": "\"The critics\" är en tolvårig brorson: recensionen säger inte mycket."
+    },
+    {
+      "id": "adj3-st-48",
+      "i": 8,
+      "w": "raw",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a carrot",
+              "en": "en morot"
+            },
+            {
+              "w": "a pepper",
+              "en": "en paprika"
+            },
+            {
+              "w": "a mushroom",
+              "en": "en svamp"
+            },
+            {
+              "w": "a courgette",
+              "en": "en squash"
+            },
+            {
+              "w": "a beetroot",
+              "en": "en rödbeta"
+            },
+            {
+              "w": "a cauliflower",
+              "en": "en blomkål"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a carrot",
+              "en": "en morot"
+            },
+            {
+              "w": "a pepper",
+              "en": "en paprika"
+            },
+            {
+              "w": "a mushroom",
+              "en": "en svamp"
+            },
+            {
+              "w": "a courgette",
+              "en": "en squash"
+            },
+            {
+              "w": "a beetroot",
+              "en": "en rödbeta"
+            },
+            {
+              "w": "a cauliflower",
+              "en": "en blomkål"
+            }
+          ]
+        }
+      },
+      "say": "You can have the {A}, raw, now. Or the {B}, cooked, in an hour. I know which one I'm having.",
+      "en": "Du kan få {A+}, rå, nu. Eller {B+}, tillagad, om en timme. Jag vet vilken jag tar.",
+      "ask": "Vad äter hon?",
+      "answers": [
+        {
+          "t": "{A+}, rå",
+          "r": "right"
+        },
+        {
+          "t": "{B+}, tillagad",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting på en timme",
+          "r": "literal"
+        },
+        {
+          "t": "Båda råa",
+          "r": "lost"
+        },
+        {
+          "t": "Något helt annat",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon vill inte vänta en timme: det blir {A}, rå."
+    },
+    {
+      "id": "adj3-st-49",
+      "i": 1,
+      "w": "sharp",
+      "v": "fewwords@3",
+      "say": "Knife's sharp. Cut the bread for you.",
+      "en": "Kniven är vass. Skar brödet åt dig.",
+      "ask": "Varför skar han brödet åt dig?",
+      "answers": [
+        {
+          "t": "Så att du inte skär dig",
+          "r": "right"
+        },
+        {
+          "t": "Brödet var vasst",
+          "r": "literal"
+        },
+        {
+          "t": "Han var hungrig",
+          "r": "lost"
+        },
+        {
+          "t": "Kniven var hans",
+          "r": "lost"
+        },
+        {
+          "t": "Du bad honom",
+          "r": "lost"
+        },
+        {
+          "t": "Han ville prova kniven",
+          "r": "part"
+        }
+      ],
+      "why": "En vass kniv och en tyst omtanke: han ville inte att du skulle skära dig."
+    },
+    {
+      "id": "adj3-st-50",
+      "i": 2,
+      "w": "smooth",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a tomato soup",
+              "en": "en tomatsoppa"
+            },
+            {
+              "w": "a pea soup",
+              "en": "en ärtsoppa"
+            },
+            {
+              "w": "a mushroom soup",
+              "en": "en svampsoppa"
+            },
+            {
+              "w": "a carrot soup",
+              "en": "en morotssoppa"
+            },
+            {
+              "w": "a lentil soup",
+              "en": "en linssoppa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a tomato soup",
+              "en": "en tomatsoppa"
+            },
+            {
+              "w": "a pea soup",
+              "en": "en ärtsoppa"
+            },
+            {
+              "w": "a mushroom soup",
+              "en": "en svampsoppa"
+            },
+            {
+              "w": "a carrot soup",
+              "en": "en morotssoppa"
+            },
+            {
+              "w": "a lentil soup",
+              "en": "en linssoppa"
+            }
+          ]
+        }
+      },
+      "say": "Might I suggest the {A}? It's beautifully smooth. The {B} is a little… textured. I once made paper by hand in a monastery, so I notice these things.",
+      "en": "Får jag föreslå {A}? Den är underbart len. {B+} är lite… strukturerad. Jag tillverkade en gång papper för hand i ett kloster, så jag märker sådant.",
+      "ask": "Vilken soppa rekommenderar han?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Papper från klostret",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Den som är dagens",
+          "r": "lost"
+        }
+      ],
+      "why": "\"A little… textured\" är hans artiga sätt att avråda från {B}."
+    },
+    {
+      "id": "adj3-st-51",
+      "i": 3,
+      "w": "rough",
+      "v": "bigtalk@3",
+      "say": "My hands are rough from years of hard work. Well, from one afternoon of gardening. Last spring.",
+      "en": "Mina händer är sträva efter år av hårt arbete. Ja, efter en eftermiddag i trädgården. I våras.",
+      "ask": "Hur mycket har han jobbat egentligen?",
+      "answers": [
+        {
+          "t": "Nästan ingenting",
+          "r": "right"
+        },
+        {
+          "t": "I många år",
+          "r": "literal"
+        },
+        {
+          "t": "Varje dag i trädgården",
+          "r": "lost"
+        },
+        {
+          "t": "En hel vår",
+          "r": "part"
+        },
+        {
+          "t": "Mer än alla andra",
+          "r": "lost"
+        },
+        {
+          "t": "Han har aldrig jobbat",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Years of hard work\" krymper till en enda eftermiddag."
+    }
+  ],
+  "fits": [
+    {
+      "id": "adj3-wf-1",
+      "i": 17,
+      "w": "tidy",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Someone has put my books in alphabetical order, so for once my shelf looks ___. I hate it. My order was by colour.",
+      "en": "Någon har ställt mina böcker i bokstavsordning, så för en gångs skull ser min hylla prydlig ut. Jag hatar det. Min ordning var efter färg.",
+      "options": [
+        [
+          "tidy"
+        ],
+        [
+          "messy"
+        ],
+        [
+          "dusty"
+        ],
+        [
+          "broken"
+        ],
+        [
+          "empty"
+        ],
+        [
+          "sticky"
+        ]
+      ],
+      "why": "Bokstavsordning ser prydligt ut, men han hade sin egen ordning."
+    },
+    {
+      "id": "adj3-wf-2",
+      "i": 21,
+      "w": "slippery",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "The ice on the lake was so ___ that I slid all the way to the other side and ___ in a snowman's arms.",
+      "en": "Isen på sjön var så hal att jag gled ända till andra sidan och landade i armarna på en snögubbe.",
+      "options": [
+        [
+          "slippery",
+          "landed"
+        ],
+        [
+          "rough",
+          "landed"
+        ],
+        [
+          "slippery",
+          "swam"
+        ],
+        [
+          "sticky",
+          "landed"
+        ],
+        [
+          "muddy",
+          "landed"
+        ],
+        [
+          "slippery",
+          "cooked"
+        ]
+      ],
+      "why": "Han gled hela vägen över: isen var hal, och han landade hos snögubben."
+    },
+    {
+      "id": "adj3-wf-3",
+      "i": 41,
+      "w": "cosy",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "On rainy days the café by the station is warm and ___, so I stay for hours and ___ one coffee.",
+      "en": "Regniga dagar är kaféet vid stationen varmt och mysigt, så jag stannar i timmar och beställer en kaffe.",
+      "options": [
+        [
+          "cosy",
+          "order"
+        ],
+        [
+          "crowded",
+          "order"
+        ],
+        [
+          "cosy",
+          "spill"
+        ],
+        [
+          "terrible",
+          "order"
+        ],
+        [
+          "loud",
+          "sell"
+        ],
+        [
+          "dusty",
+          "steal"
+        ]
+      ],
+      "why": "Varmt och mysigt, så han blir kvar i timmar på en enda kaffe."
+    },
+    {
+      "id": "adj3-wf-4",
+      "i": 25,
+      "w": "normal",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "You asked if my temperature is ___. It is thirty-seven degrees exactly. So yes. I checked three times.",
+      "en": "Du frågade om min temperatur är normal. Den är exakt trettiosju grader. Så ja. Jag kollade tre gånger.",
+      "options": [
+        [
+          "normal"
+        ],
+        [
+          "high"
+        ],
+        [
+          "low"
+        ],
+        [
+          "dangerous"
+        ],
+        [
+          "rare"
+        ],
+        [
+          "broken"
+        ]
+      ],
+      "why": "Trettiosju grader är normal kroppstemperatur, och han svarar \"yes\" med exakthet."
+    },
+    {
+      "id": "adj3-wf-5",
+      "i": 16,
+      "w": "crowded",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "The beach was so ___ that I couldn't see the sand. The car park was just as ___.",
+      "en": "Stranden var så full av folk att jag inte kunde se sanden. Parkeringen var lika full.",
+      "options": [
+        [
+          "crowded",
+          "full"
+        ],
+        [
+          "empty",
+          "full"
+        ],
+        [
+          "crowded",
+          "empty"
+        ],
+        [
+          "quiet",
+          "busy"
+        ],
+        [
+          "clean",
+          "dirty"
+        ],
+        [
+          "huge",
+          "tiny"
+        ]
+      ],
+      "why": "Folk överallt: stranden och parkeringen var lika fulla."
+    },
+    {
+      "id": "adj3-wf-6",
+      "i": 31,
+      "w": "similar",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "The two jobs are very ___: the same pay, the same hours, the same boring ___. How do people choose?",
+      "en": "De två jobben är väldigt lika: samma lön, samma tider, samma tråkiga kontor. Hur väljer folk?",
+      "options": [
+        [
+          "similar",
+          "office"
+        ],
+        [
+          "different",
+          "office"
+        ],
+        [
+          "similar",
+          "holiday"
+        ],
+        [
+          "rare",
+          "office"
+        ],
+        [
+          "obvious",
+          "office"
+        ],
+        [
+          "huge",
+          "smile"
+        ]
+      ],
+      "why": "Allt är samma, så jobben är lika och valet omöjligt."
+    },
+    {
+      "id": "adj3-wf-7",
+      "i": 34,
+      "w": "asleep",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "My grandfather says he never sleeps in the afternoon. Every day at three he is ___ in his chair, and he snores.",
+      "en": "Min morfar säger att han aldrig sover på eftermiddagen. Varje dag klockan tre sover han i sin stol, och han snarkar.",
+      "options": [
+        [
+          "asleep"
+        ],
+        [
+          "awake"
+        ],
+        [
+          "careful"
+        ],
+        [
+          "angry"
+        ],
+        [
+          "hungry"
+        ],
+        [
+          "busy"
+        ]
+      ],
+      "why": "Snarkningarna avslöjar honom: han sover varje eftermiddag."
+    },
+    {
+      "id": "adj3-wf-8",
+      "i": 7,
+      "w": "spicy",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "The menu said \"a little ___\", so I ordered it. Twenty minutes later I was crying, and the waiter brought me a glass of ___.",
+      "en": "Menyn sa \"lite kryddstark\", så jag beställde den. Tjugo minuter senare grät jag, och servitören kom med ett glas mjölk.",
+      "options": [
+        [
+          "spicy",
+          "milk"
+        ],
+        [
+          "sweet",
+          "milk"
+        ],
+        [
+          "spicy",
+          "chilli"
+        ],
+        [
+          "salty",
+          "sand"
+        ],
+        [
+          "bitter",
+          "milk"
+        ],
+        [
+          "crispy",
+          "soup"
+        ]
+      ],
+      "why": "Tårar och ett glas mjölk: \"a little spicy\" var en underdrift."
+    },
+    {
+      "id": "adj3-wf-9",
+      "i": 37,
+      "w": "ancient",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "This necklace is ___, darling. It once belonged to a Roman queen. Or so the woman at the ___ market said.",
+      "en": "Det här halsbandet är uråldrigt, älskling. Det tillhörde en gång en romersk drottning. Eller så sa kvinnan på loppmarknaden.",
+      "options": [
+        [
+          "ancient",
+          "flea"
+        ],
+        [
+          "new",
+          "flea"
+        ],
+        [
+          "modern",
+          "flea"
+        ],
+        [
+          "plastic",
+          "flea"
+        ],
+        [
+          "ancient",
+          "stock"
+        ],
+        [
+          "shiny",
+          "space"
+        ]
+      ],
+      "why": "Uråldrigt enligt försäljaren på loppis, vilket säger det mesta."
+    },
+    {
+      "id": "adj3-wf-10",
+      "i": 23,
+      "w": "disgusting",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "My brother puts ketchup on ice cream. He says it's delicious. I say it's ___, and then I try a little more, just to be sure.",
+      "en": "Min bror har ketchup på glass. Han säger att det är gott. Jag säger att det är äckligt, och sedan smakar jag lite till, för säkerhets skull.",
+      "options": [
+        [
+          "disgusting"
+        ],
+        [
+          "delicious"
+        ],
+        [
+          "perfect"
+        ],
+        [
+          "excellent"
+        ],
+        [
+          "cosy"
+        ],
+        [
+          "wise"
+        ]
+      ],
+      "why": "Hon säger emot brodern, men smakar ändå lite till: hennes hemliga nyfikenhet."
+    },
+    {
+      "id": "adj3-wf-11",
+      "i": 22,
+      "w": "delicious",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "The cake was so ___ that I ate three pieces, and so ___ that I had to lie down afterwards.",
+      "en": "Tårtan var så god att jag åt tre bitar, och så mäktig att jag fick lägga mig efteråt.",
+      "options": [
+        [
+          "delicious",
+          "heavy"
+        ],
+        [
+          "disgusting",
+          "heavy"
+        ],
+        [
+          "delicious",
+          "light"
+        ],
+        [
+          "dry",
+          "heavy"
+        ],
+        [
+          "tiny",
+          "loud"
+        ],
+        [
+          "rare",
+          "rough"
+        ]
+      ],
+      "why": "God nog för tre bitar, mäktig nog för en tupplur."
+    },
+    {
+      "id": "adj3-wf-12",
+      "i": 12,
+      "w": "steep",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said the hill was not ___. It rises sixty metres in two hundred. That is a gradient of thirty percent. I walked up it ___.",
+      "en": "Du sa att backen inte var brant. Den stiger sextio meter på tvåhundra. Det är en lutning på trettio procent. Jag gick uppför den långsamt.",
+      "options": [
+        [
+          "steep",
+          "slowly"
+        ],
+        [
+          "flat",
+          "slowly"
+        ],
+        [
+          "steep",
+          "quickly"
+        ],
+        [
+          "shallow",
+          "slowly"
+        ],
+        [
+          "tidy",
+          "slowly"
+        ],
+        [
+          "steep",
+          "asleep"
+        ]
+      ],
+      "why": "Han rättar dig med siffror: trettio procent är brant, och han gick sakta."
+    },
+    {
+      "id": "adj3-wf-13",
+      "i": 39,
+      "w": "terrible",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "The hotel had no hot water, the lift was broken and breakfast was cold. The website called it \"charming\". I would call it ___.",
+      "en": "Hotellet hade inget varmvatten, hissen var trasig och frukosten var kall. Webbsidan kallade det \"charmigt\". Jag skulle kalla det hemskt.",
+      "options": [
+        [
+          "terrible"
+        ],
+        [
+          "excellent"
+        ],
+        [
+          "perfect"
+        ],
+        [
+          "cosy"
+        ],
+        [
+          "lovely"
+        ],
+        [
+          "normal"
+        ]
+      ],
+      "why": "Allt var fel; \"charming\" är reklam, hans ord är hemskt."
+    },
+    {
+      "id": "adj3-wf-14",
+      "i": 28,
+      "w": "complicated",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "The instructions for the new table are very ___. I've built it twice, and both times I had four ___ left over.",
+      "en": "Instruktionerna till det nya bordet är väldigt krångliga. Jag har byggt det två gånger, och båda gångerna hade jag fyra skruvar över.",
+      "options": [
+        [
+          "complicated",
+          "screws"
+        ],
+        [
+          "simple",
+          "screws"
+        ],
+        [
+          "complicated",
+          "chairs"
+        ],
+        [
+          "obvious",
+          "screws"
+        ],
+        [
+          "loud",
+          "screws"
+        ],
+        [
+          "tidy",
+          "friends"
+        ]
+      ],
+      "why": "Två försök och skruvar över: instruktionerna är krångliga."
+    },
+    {
+      "id": "adj3-wf-15",
+      "i": 44,
+      "w": "tight",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My new shoes are so ___ that I can't feel my toes. The shop assistant said they would get ___ after a year.",
+      "en": "Mina nya skor är så trånga att jag inte känner tårna. Expediten sa att de skulle bli lösare efter ett år.",
+      "options": [
+        [
+          "tight",
+          "looser"
+        ],
+        [
+          "loose",
+          "looser"
+        ],
+        [
+          "tight",
+          "tighter"
+        ],
+        [
+          "huge",
+          "smaller"
+        ],
+        [
+          "cosy",
+          "looser"
+        ],
+        [
+          "shiny",
+          "duller"
+        ]
+      ],
+      "why": "Trånga skor, och ett år att vänta på att de töjer sig."
+    },
+    {
+      "id": "adj3-wf-16",
+      "i": 49,
+      "w": "shiny",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "I polished my old award until it was ___ enough to see my face in it. Then I looked at my face for an hour.",
+      "en": "Jag putsade mitt gamla pris tills det var så blankt att jag kunde se mitt ansikte i det. Sedan tittade jag på mitt ansikte i en timme.",
+      "options": [
+        [
+          "shiny"
+        ],
+        [
+          "dusty"
+        ],
+        [
+          "broken"
+        ],
+        [
+          "ancient"
+        ],
+        [
+          "tiny"
+        ],
+        [
+          "rough"
+        ]
+      ],
+      "why": "Den som kan spegla sig i något har putsat det blankt."
+    },
+    {
+      "id": "adj3-wf-17",
+      "i": 18,
+      "w": "messy",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "My desk is ___, but I know where everything is. Under the third pile there's a ___ from last Tuesday.",
+      "en": "Mitt skrivbord är stökigt, men jag vet var allt är. Under tredje högen ligger en smörgås från i tisdags.",
+      "options": [
+        [
+          "messy",
+          "sandwich"
+        ],
+        [
+          "tidy",
+          "sandwich"
+        ],
+        [
+          "empty",
+          "sandwich"
+        ],
+        [
+          "messy",
+          "rainbow"
+        ],
+        [
+          "clean",
+          "banana"
+        ],
+        [
+          "smooth",
+          "cat"
+        ]
+      ],
+      "why": "Högar och en gammal smörgås: skrivbordet är stökigt, men hon har koll."
+    },
+    {
+      "id": "adj3-wf-18",
+      "i": 19,
+      "w": "broken",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Your fence was ___. Fixed it. Sent you the ___. Joking.",
+      "en": "Ditt staket var trasigt. Lagade det. Skickade fakturan till dig. Skämtar.",
+      "options": [
+        [
+          "broken",
+          "bill"
+        ],
+        [
+          "new",
+          "bill"
+        ],
+        [
+          "tidy",
+          "bill"
+        ],
+        [
+          "broken",
+          "flowers"
+        ],
+        [
+          "shiny",
+          "cake"
+        ],
+        [
+          "broken",
+          "fence"
+        ]
+      ],
+      "why": "Han lagade det trasiga staketet gratis; fakturan är ett skämt."
+    },
+    {
+      "id": "adj3-wf-19",
+      "i": 11,
+      "w": "fragile",
+      "v": "polite@3",
+      "gaps": 1,
+      "say": "Please be gentle with that box, it's ___. It holds my grandmother's teacups, and a small glass swan I won in a circus raffle.",
+      "en": "Var försiktig med den lådan, den är ömtålig. Den innehåller min mormors tekoppar och en liten glassvan jag vann på ett cirkuslotteri.",
+      "options": [
+        [
+          "fragile"
+        ],
+        [
+          "heavy"
+        ],
+        [
+          "empty"
+        ],
+        [
+          "sticky"
+        ],
+        [
+          "dusty"
+        ],
+        [
+          "huge"
+        ]
+      ],
+      "why": "Tekoppar och glas: lådan är ömtålig."
+    },
+    {
+      "id": "adj3-wf-20",
+      "i": 45,
+      "w": "valuable",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "My ideas are so ___ that I never write them down. Someone might ___ them.",
+      "en": "Mina idéer är så värdefulla att jag aldrig skriver ner dem. Någon kanske stjäl dem.",
+      "options": [
+        [
+          "valuable",
+          "steal"
+        ],
+        [
+          "worthless",
+          "steal"
+        ],
+        [
+          "valuable",
+          "ignore"
+        ],
+        [
+          "boring",
+          "steal"
+        ],
+        [
+          "tiny",
+          "cook"
+        ],
+        [
+          "valuable",
+          "enjoy"
+        ]
+      ],
+      "why": "Han tycker att idéerna är för värdefulla för att riskera stöld; så de finns ingenstans."
+    },
+    {
+      "id": "adj3-wf-21",
+      "i": 48,
+      "w": "dusty",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "The piano hasn't been played for ten years, so it's very ___. I cleaned every key with a ___ brush. Twice.",
+      "en": "Pianot har inte spelats på tio år, så det är väldigt dammigt. Jag rengjorde varje tangent med en mjuk borste. Två gånger.",
+      "options": [
+        [
+          "dusty",
+          "soft"
+        ],
+        [
+          "shiny",
+          "soft"
+        ],
+        [
+          "dusty",
+          "dirty"
+        ],
+        [
+          "new",
+          "soft"
+        ],
+        [
+          "loud",
+          "tiny"
+        ],
+        [
+          "dusty",
+          "huge"
+        ]
+      ],
+      "why": "Tio år orört ger damm, och han tar bort det noggrant med en mjuk borste."
+    },
+    {
+      "id": "adj3-wf-22",
+      "i": 50,
+      "w": "muddy",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "I fell in the river, climbed out on the wrong side and walked home across three fields. My dog was thrilled, because I was even more ___ than he was.",
+      "en": "Jag ramlade i floden, klättrade upp på fel sida och gick hem över tre fält. Min hund var överlycklig, för jag var ännu lerigare än han.",
+      "options": [
+        [
+          "muddy"
+        ],
+        [
+          "tidy"
+        ],
+        [
+          "clean"
+        ],
+        [
+          "dry"
+        ],
+        [
+          "shiny"
+        ],
+        [
+          "tired"
+        ]
+      ],
+      "why": "Flod och tre fält: han blev lerigare än hunden, som tyckte att det var underbart."
+    },
+    {
+      "id": "adj3-wf-23",
+      "i": 9,
+      "w": "ripe",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Don't eat the bananas yet, they aren't ___. Or wait a week too long and make banana ___.",
+      "en": "Ät inte bananerna än, de är inte mogna. Eller vänta en vecka för länge och gör bananbröd.",
+      "options": [
+        [
+          "ripe",
+          "bread"
+        ],
+        [
+          "rotten",
+          "bread"
+        ],
+        [
+          "green",
+          "bread"
+        ],
+        [
+          "crispy",
+          "bread"
+        ],
+        [
+          "ripe",
+          "shoes"
+        ],
+        [
+          "ripe",
+          "soup"
+        ]
+      ],
+      "why": "Han ger två lata alternativ: vänta tills de är mogna, eller låt dem bli bananbröd."
+    },
+    {
+      "id": "adj3-wf-24",
+      "i": 13,
+      "w": "shallow",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "The sign says the water is ___. It is forty centimetres deep. You can ___ across. I measured.",
+      "en": "Skylten säger att vattnet är grunt. Det är fyrtio centimeter djupt. Man kan gå över. Jag mätte.",
+      "options": [
+        [
+          "shallow",
+          "walk"
+        ],
+        [
+          "deep",
+          "walk"
+        ],
+        [
+          "shallow",
+          "swim"
+        ],
+        [
+          "warm",
+          "walk"
+        ],
+        [
+          "dangerous",
+          "walk"
+        ],
+        [
+          "shallow",
+          "fly"
+        ]
+      ],
+      "why": "Han bekräftar skylten med måttband: grunt nog att gå över."
+    },
+    {
+      "id": "adj3-wf-25",
+      "i": 0,
+      "w": "loud",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "My neighbour says his new speakers are \"not that ___\". My cup of coffee moves across the table every time the bass comes in.",
+      "en": "Min granne säger att hans nya högtalare \"inte är så högljudda\". Min kaffekopp vandrar över bordet varje gång basen kommer in.",
+      "options": [
+        [
+          "loud"
+        ],
+        [
+          "expensive"
+        ],
+        [
+          "new"
+        ],
+        [
+          "quiet"
+        ],
+        [
+          "bright"
+        ],
+        [
+          "old"
+        ]
+      ],
+      "why": "En kopp som vandrar av basen motbevisar \"not that loud\"."
+    },
+    {
+      "id": "adj3-wf-26",
+      "i": 29,
+      "w": "necessary",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Is a suit really ___ for the party? The invitation says \"___\", but what does that even mean?",
+      "en": "Är kostym verkligen nödvändig till festen? Inbjudan säger \"smart casual\", men vad betyder det ens?",
+      "options": [
+        [
+          "necessary",
+          "smart casual"
+        ],
+        [
+          "necessary",
+          "Saturday"
+        ],
+        [
+          "rare",
+          "smart casual"
+        ],
+        [
+          "delicious",
+          "smart casual"
+        ],
+        [
+          "shiny",
+          "8 pm"
+        ],
+        [
+          "necessary",
+          "RSVP"
+        ]
+      ],
+      "why": "Han undrar om kostym krävs, och klädkoden hjälper inte."
+    },
+    {
+      "id": "adj3-wf-27",
+      "i": 10,
+      "w": "rotten",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "There's a ___ apple at the bottom of the bowl. It has started to grow fur. I'm leaving it. It's the most ___ thing in the kitchen.",
+      "en": "Det ligger ett ruttet äpple i botten av skålen. Det har börjat växa päls. Jag låter det ligga. Det är det mest intressanta i köket.",
+      "options": [
+        [
+          "rotten",
+          "interesting"
+        ],
+        [
+          "ripe",
+          "interesting"
+        ],
+        [
+          "rotten",
+          "delicious"
+        ],
+        [
+          "fresh",
+          "interesting"
+        ],
+        [
+          "crispy",
+          "boring"
+        ],
+        [
+          "shiny",
+          "ordinary"
+        ]
+      ],
+      "why": "Ett äpple med päls är ruttet, och hon tycker att det är fascinerande."
+    },
+    {
+      "id": "adj3-wf-28",
+      "i": 6,
+      "w": "salty",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I used sugar instead of salt in the soup, so it wasn't ___ at all. It tasted like a sad dessert.",
+      "en": "Jag använde socker i stället för salt i soppan, så den var inte salt alls. Den smakade som en sorglig efterrätt.",
+      "options": [
+        [
+          "salty"
+        ],
+        [
+          "sweet"
+        ],
+        [
+          "hot"
+        ],
+        [
+          "thick"
+        ],
+        [
+          "spicy"
+        ],
+        [
+          "cold"
+        ]
+      ],
+      "why": "Utan salt blev soppan inte salt, bara söt och sorglig."
+    },
+    {
+      "id": "adj3-wf-29",
+      "i": 38,
+      "w": "perfect",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "My entrance was ___, darling. Except I came on in the wrong ___.",
+      "en": "Min entré var perfekt, älskling. Förutom att jag kom in i fel pjäs.",
+      "options": [
+        [
+          "perfect",
+          "play"
+        ],
+        [
+          "terrible",
+          "play"
+        ],
+        [
+          "normal",
+          "play"
+        ],
+        [
+          "perfect",
+          "ice cream"
+        ],
+        [
+          "huge",
+          "car"
+        ],
+        [
+          "tiny",
+          "bed"
+        ]
+      ],
+      "why": "\"Except\" ändrar allt: en perfekt entré, i fel pjäs."
+    },
+    {
+      "id": "adj3-wf-30",
+      "i": 4,
+      "w": "sour",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "The lemon cake is very ___. I've had four slices to be sure. My face is now permanently ___.",
+      "en": "Citronkakan är väldigt sur. Jag har ätit fyra bitar för att vara säker. Mitt ansikte är nu permanent surt.",
+      "options": [
+        [
+          "sour",
+          "sour"
+        ],
+        [
+          "sweet",
+          "sour"
+        ],
+        [
+          "sour",
+          "sweet"
+        ],
+        [
+          "salty",
+          "sour"
+        ],
+        [
+          "crispy",
+          "crispy"
+        ],
+        [
+          "cosy",
+          "tidy"
+        ]
+      ],
+      "why": "Fyra bitar sur kaka, och ansiktet har fastnat i grimasen."
+    },
+    {
+      "id": "adj3-wf-31",
+      "i": 47,
+      "w": "crispy",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "I left the chips in the oven for an hour, so they're nicely ___. And black. Mostly black.",
+      "en": "Jag lät pommesen stå i ugnen en timme, så de är fint krispiga. Och svarta. Mest svarta.",
+      "options": [
+        [
+          "crispy"
+        ],
+        [
+          "soft"
+        ],
+        [
+          "raw"
+        ],
+        [
+          "juicy"
+        ],
+        [
+          "soggy"
+        ],
+        [
+          "cold"
+        ]
+      ],
+      "why": "En timme i ugnen: krispigt, och lite för mycket av det."
+    },
+    {
+      "id": "adj3-wf-32",
+      "i": 30,
+      "w": "obvious",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said the answer was ___. It took me forty minutes and two ___ of paper.",
+      "en": "Du sa att svaret var uppenbart. Det tog mig fyrtio minuter och två ark papper.",
+      "options": [
+        [
+          "obvious",
+          "sheets"
+        ],
+        [
+          "complicated",
+          "sheets"
+        ],
+        [
+          "obvious",
+          "cups"
+        ],
+        [
+          "rare",
+          "sheets"
+        ],
+        [
+          "delicious",
+          "sheets"
+        ],
+        [
+          "loud",
+          "slices"
+        ]
+      ],
+      "why": "Fyrtio minuter och två ark papper motbevisar \"obvious\"."
+    },
+    {
+      "id": "adj3-wf-33",
+      "i": 5,
+      "w": "bitter",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "The coffee is ___ and the service is slow. People still ___ for half an hour to get in.",
+      "en": "Kaffet är beskt och servicen är långsam. Folk köar ändå i en halvtimme för att komma in.",
+      "options": [
+        [
+          "bitter",
+          "queue"
+        ],
+        [
+          "delicious",
+          "queue"
+        ],
+        [
+          "bitter",
+          "leave"
+        ],
+        [
+          "cosy",
+          "queue"
+        ],
+        [
+          "perfect",
+          "run"
+        ],
+        [
+          "bitter",
+          "sing"
+        ]
+      ],
+      "why": "Beskt och långsamt, och ändå kö: han förstår inte folk."
+    },
+    {
+      "id": "adj3-wf-34",
+      "i": 42,
+      "w": "careful",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I read the contract four times, checked every number and asked two friends. Maybe I'm too ___?",
+      "en": "Jag läste kontraktet fyra gånger, kollade varje siffra och frågade två vänner. Kanske är jag för noggrann?",
+      "options": [
+        [
+          "careful"
+        ],
+        [
+          "careless"
+        ],
+        [
+          "quick"
+        ],
+        [
+          "lazy"
+        ],
+        [
+          "brave"
+        ],
+        [
+          "loud"
+        ]
+      ],
+      "why": "Fyra genomläsningar och två vänner: han är kanske för noggrann."
+    },
+    {
+      "id": "adj3-wf-35",
+      "i": 43,
+      "w": "loose",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I lost so much weight that my trousers are ___. I'll keep them, though. They make me look ___.",
+      "en": "Jag gick ner så mycket i vikt att mina byxor är för vida. Jag behåller dem ändå. De får mig att se smal ut.",
+      "options": [
+        [
+          "loose",
+          "thin"
+        ],
+        [
+          "tight",
+          "thin"
+        ],
+        [
+          "loose",
+          "fat"
+        ],
+        [
+          "shiny",
+          "thin"
+        ],
+        [
+          "tiny",
+          "thin"
+        ],
+        [
+          "loose",
+          "old"
+        ]
+      ],
+      "why": "Byxorna sitter löst nu, och han gillar att de visar viktnedgången."
+    },
+    {
+      "id": "adj3-wf-36",
+      "i": 14,
+      "w": "huge",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "My dressing room had a ___ mirror, darling, and my ___ still didn't fit in it.",
+      "en": "Min loge hade en enorm spegel, älskling, och mitt hår fick ändå inte plats i den.",
+      "options": [
+        [
+          "huge",
+          "hair"
+        ],
+        [
+          "tiny",
+          "hair"
+        ],
+        [
+          "huge",
+          "shoe"
+        ],
+        [
+          "dusty",
+          "hair"
+        ],
+        [
+          "smooth",
+          "tea"
+        ],
+        [
+          "cosy",
+          "car"
+        ]
+      ],
+      "why": "\"Still\": spegeln var enorm, men håret ännu större."
+    },
+    {
+      "id": "adj3-wf-37",
+      "i": 26,
+      "w": "rare",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "I said something nice to my sister yesterday. She wrote down the date. Apparently it's ___.",
+      "en": "Jag sa något snällt till min syster i går. Hon skrev upp datumet. Tydligen är det sällsynt.",
+      "options": [
+        [
+          "rare"
+        ],
+        [
+          "common"
+        ],
+        [
+          "normal"
+        ],
+        [
+          "obvious"
+        ],
+        [
+          "perfect"
+        ],
+        [
+          "delicious"
+        ]
+      ],
+      "why": "Att systern skriver upp datumet visar att det inte händer ofta."
+    },
+    {
+      "id": "adj3-wf-38",
+      "i": 1,
+      "w": "sharp",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Sharpened the knife. It's ___ now. Mind your ___.",
+      "en": "Slipade kniven. Den är vass nu. Akta fingrarna.",
+      "options": [
+        [
+          "sharp",
+          "fingers"
+        ],
+        [
+          "blunt",
+          "fingers"
+        ],
+        [
+          "sharp",
+          "head"
+        ],
+        [
+          "soft",
+          "fingers"
+        ],
+        [
+          "loose",
+          "feet"
+        ],
+        [
+          "sharp",
+          "manners"
+        ]
+      ],
+      "why": "Slipad kniv: vass, så akta fingrarna."
+    },
+    {
+      "id": "adj3-wf-39",
+      "i": 36,
+      "w": "available",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "If the window seat isn't ___, any seat would be ___. I once sat in a lighthouse for a month, so I'm used to small spaces.",
+      "en": "Om fönsterplatsen inte är ledig går vilken plats som helst bra. Jag satt en gång i en fyr i en månad, så jag är van vid trånga utrymmen.",
+      "options": [
+        [
+          "available",
+          "lovely"
+        ],
+        [
+          "available",
+          "terrible"
+        ],
+        [
+          "crowded",
+          "lovely"
+        ],
+        [
+          "available",
+          "impossible"
+        ],
+        [
+          "broken",
+          "lovely"
+        ],
+        [
+          "delicious",
+          "tidy"
+        ]
+      ],
+      "why": "Han önskar fönsterplatsen men är nöjd med vad som helst; fyren har vant honom."
+    },
+    {
+      "id": "adj3-wf-40",
+      "i": 24,
+      "w": "wise",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "I've read the first page of every great book, so naturally people think I'm very ___.",
+      "en": "Jag har läst första sidan i varje stor bok, så självklart tror folk att jag är väldigt klok.",
+      "options": [
+        [
+          "wise"
+        ],
+        [
+          "careless"
+        ],
+        [
+          "tiny"
+        ],
+        [
+          "rough"
+        ],
+        [
+          "quiet"
+        ],
+        [
+          "rare"
+        ]
+      ],
+      "why": "En första sida räcker för honom för att räknas som klok."
+    },
+    {
+      "id": "adj3-wf-41",
+      "i": 2,
+      "w": "smooth",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "The sauce must be ___. If I find one ___, I start again from the beginning.",
+      "en": "Såsen måste vara len. Om jag hittar en enda klump börjar jag om från början.",
+      "options": [
+        [
+          "smooth",
+          "lump"
+        ],
+        [
+          "lumpy",
+          "lump"
+        ],
+        [
+          "smooth",
+          "spoon"
+        ],
+        [
+          "salty",
+          "lump"
+        ],
+        [
+          "thick",
+          "lump"
+        ],
+        [
+          "sticky",
+          "cook"
+        ]
+      ],
+      "why": "Len sås utan en enda klump, annars börjar han om."
+    },
+    {
+      "id": "adj3-wf-42",
+      "i": 33,
+      "w": "alive",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "The \"stone\" I picked up on the beach was ___. It opened one eye and ___ at me.",
+      "en": "\"Stenen\" jag plockade upp på stranden var levande. Den öppnade ett öga och blinkade åt mig.",
+      "options": [
+        [
+          "alive",
+          "winked"
+        ],
+        [
+          "dead",
+          "winked"
+        ],
+        [
+          "shiny",
+          "winked"
+        ],
+        [
+          "alive",
+          "barked"
+        ],
+        [
+          "ancient",
+          "read"
+        ],
+        [
+          "smooth",
+          "cooked"
+        ]
+      ],
+      "why": "En sten som blinkar är inte en sten: den levde."
+    },
+    {
+      "id": "adj3-wf-43",
+      "i": 46,
+      "w": "juicy",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "The peach was so ___ that I had to eat it over the sink, and I still needed a new shirt.",
+      "en": "Persikan var så saftig att jag fick äta den över diskhon, och jag behövde ändå en ny skjorta.",
+      "options": [
+        [
+          "juicy"
+        ],
+        [
+          "dry"
+        ],
+        [
+          "hard"
+        ],
+        [
+          "tiny"
+        ],
+        [
+          "crispy"
+        ],
+        [
+          "rough"
+        ]
+      ],
+      "why": "Diskhon och den förstörda skjortan: persikan var väldigt saftig."
+    },
+    {
+      "id": "adj3-wf-44",
+      "i": 32,
+      "w": "whole",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "You said you'd read the ___ book. You stopped on page two hundred. It has two hundred and one ___.",
+      "en": "Du sa att du hade läst hela boken. Du slutade på sidan tvåhundra. Den har tvåhundraen sidor.",
+      "options": [
+        [
+          "whole",
+          "pages"
+        ],
+        [
+          "whole",
+          "chapters"
+        ],
+        [
+          "new",
+          "pages"
+        ],
+        [
+          "boring",
+          "pages"
+        ],
+        [
+          "whole",
+          "readers"
+        ],
+        [
+          "tiny",
+          "covers"
+        ]
+      ],
+      "why": "En sida kvar: du läste inte hela boken, och han räknade."
+    },
+    {
+      "id": "adj3-wf-45",
+      "i": 27,
+      "w": "common",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Common sense isn't as ___ as people think. Today a man asked me if the ___ was wet.",
+      "en": "Sunt förnuft är inte så vanligt som folk tror. I dag frågade en man mig om havet var blött.",
+      "options": [
+        [
+          "common",
+          "sea"
+        ],
+        [
+          "rare",
+          "sea"
+        ],
+        [
+          "common",
+          "desert"
+        ],
+        [
+          "expensive",
+          "sea"
+        ],
+        [
+          "cosy",
+          "sea"
+        ],
+        [
+          "complicated",
+          "bread"
+        ]
+      ],
+      "why": "Frågan om havet är blött visar hur ovanligt sunt förnuft är."
+    },
+    {
+      "id": "adj3-wf-46",
+      "i": 35,
+      "w": "familiar",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I'm sure I've been to this town before. The church, the bakery, the bridge: everything looks ___. Or do all towns look like this?",
+      "en": "Jag är säker på att jag har varit i den här staden förut. Kyrkan, bageriet, bron: allt ser bekant ut. Eller ser alla städer ut så här?",
+      "options": [
+        [
+          "familiar"
+        ],
+        [
+          "strange"
+        ],
+        [
+          "new"
+        ],
+        [
+          "empty"
+        ],
+        [
+          "broken"
+        ],
+        [
+          "muddy"
+        ]
+      ],
+      "why": "Han tycker sig känna igen allt, men undrar om alla städer bara är lika."
+    },
+    {
+      "id": "adj3-wf-47",
+      "i": 15,
+      "w": "tiny",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "The hotel room was ___. I could open the door, the window and the fridge without ___.",
+      "en": "Hotellrummet var pyttelitet. Jag kunde öppna dörren, fönstret och kylskåpet utan att resa mig.",
+      "options": [
+        [
+          "tiny",
+          "standing up"
+        ],
+        [
+          "huge",
+          "standing up"
+        ],
+        [
+          "tiny",
+          "breathing"
+        ],
+        [
+          "tidy",
+          "standing up"
+        ],
+        [
+          "shiny",
+          "shoes"
+        ],
+        [
+          "loud",
+          "music"
+        ]
+      ],
+      "why": "Allt inom räckhåll utan att resa sig: rummet var pyttelitet."
+    },
+    {
+      "id": "adj3-wf-48",
+      "i": 20,
+      "w": "sticky",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I made toffee for the first time. Now the spoon, the pan and my ___ are all ___. I'm calling it a family.",
+      "en": "Jag gjorde kola för första gången. Nu är skeden, kastrullen och mina fingrar kladdiga. Jag kallar det en familj.",
+      "options": [
+        [
+          "fingers",
+          "sticky"
+        ],
+        [
+          "fingers",
+          "clean"
+        ],
+        [
+          "ideas",
+          "sticky"
+        ],
+        [
+          "fingers",
+          "crispy"
+        ],
+        [
+          "hands",
+          "loose"
+        ],
+        [
+          "dreams",
+          "tidy"
+        ]
+      ],
+      "why": "Kola klistrar ihop allt till en \"familj\": allt är kladdigt."
+    },
+    {
+      "id": "adj3-wf-49",
+      "i": 40,
+      "w": "excellent",
+      "v": "star@3",
+      "gaps": 1,
+      "say": "My new film has had one review. It says the costumes were ___, but everything else was \"unforgettable, for the wrong reasons\".",
+      "en": "Min nya film har fått en recension. Den säger att kostymerna var utmärkta, men att allt annat var \"oförglömligt, av fel skäl\".",
+      "options": [
+        [
+          "excellent"
+        ],
+        [
+          "terrible"
+        ],
+        [
+          "cheap"
+        ],
+        [
+          "boring"
+        ],
+        [
+          "ugly"
+        ],
+        [
+          "dusty"
+        ]
+      ],
+      "why": "\"But\" visar att kostymerna var det enda bra."
+    },
+    {
+      "id": "adj3-wf-50",
+      "i": 8,
+      "w": "raw",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "The steak was so ___ that I heard it moo. I sent it back and asked for something ___.",
+      "en": "Biffen var så rå att jag hörde den råma. Jag skickade tillbaka den och bad om något tystare.",
+      "options": [
+        [
+          "raw",
+          "quieter"
+        ],
+        [
+          "burnt",
+          "quieter"
+        ],
+        [
+          "raw",
+          "louder"
+        ],
+        [
+          "crispy",
+          "quieter"
+        ],
+        [
+          "tiny",
+          "quieter"
+        ],
+        [
+          "raw",
+          "rawer"
+        ]
+      ],
+      "why": "En biff som råmar är rå; hon vill ha något \"tystare\", alltså mer stekt."
+    },
+    {
+      "id": "adj3-wf-51",
+      "i": 3,
+      "w": "rough",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "The sea was so ___ that half the passengers stayed in their ___. I stayed in mine anyway, but for different reasons.",
+      "en": "Havet var så grovt att hälften av passagerarna stannade i sina hytter. Jag stannade i min ändå, men av andra skäl.",
+      "options": [
+        [
+          "rough",
+          "cabins"
+        ],
+        [
+          "calm",
+          "cabins"
+        ],
+        [
+          "smooth",
+          "cabins"
+        ],
+        [
+          "rough",
+          "pools"
+        ],
+        [
+          "shallow",
+          "cabins"
+        ],
+        [
+          "rough",
+          "cars"
+        ]
+      ],
+      "why": "Grov sjö höll folk i hytterna; han själv stannade där av vana."
+    }
+  ]
+}

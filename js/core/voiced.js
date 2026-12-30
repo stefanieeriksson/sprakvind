@@ -4,7 +4,8 @@
 // tools/voiced-ids.js). On each one she can Approve, or Drop with a reason, and Undo. The marks are kept in their own
 // browser key (VR_KEY), not in the saved game, so they never sync. Export all (approved and dropped) or Export drops,
 // as sprakvind-voiced-review/1; Claude then writes "ok": 1 / "drop": "<why>" into the files. An item with "ok" or "drop"
-// in its file counts as marked already. Both games have Voiced only: Off / On / All / Unapproved (vrSeg; setup cfg.vo):
+// in its file counts as marked already. Trains has Voiced only: Off / On / All / Unapproved (vrSeg; setup cfg.vo); the
+// Market has Order review instead (games/order-review.js, 22 Dec 2026):
 // On = voiced items only, as many as the size picked; All = one round with every one; Unapproved = one round with every
 // one not marked yet (here or in the file).
 const VR_KEY = 'sprakvind-voiced-review',
@@ -55,7 +56,7 @@ const vrSetup = d => (['on', 'all', 'new'].includes(d.vo) ? d.vo : 'off');
 // who is talking, with Approve / Drop / Undo (Test mode); file and t say where it is, for the export
 function vrTag(it, f) {
   if (!S.petTest || !it || !it.v) return '';
-  return `<span class="vrtag" data-vr="${esc(vrCode(it))}" data-vf="${esc(f || '')}"><small>${esc(String(it.v).split('@')[0])}${it.lv === 'P' ? ' · harder' : ''}</small><span class="vrb">${vrBtns(it)}</span></span>`;
+  return `<span class="vrtag" data-vr="${esc(vrCode(it))}" data-vf="${esc(f || '')}"><small>${esc(String(it.v).split('@')[0])}${it.lv === 'P' ? ' · harder' : it.lv === 'dna' ? ' · DNA' : it.hard ? ' · hard ' + it.lv : ''}</small><span class="vrb">${vrBtns(it)}</span></span>`;
 }
 function vrBtns(it) {
   const m = vrMark(it);

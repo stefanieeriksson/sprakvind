@@ -82,6 +82,9 @@ let leaveDlg = null,
   leaveNo = null,
   leaveM = '';
 function askLeave(m, yes, no) {
+  // nothing answered yet: nothing to lose, so no question
+  const rs = gv(gameOf(m).state);
+  if (rs && rs.ans === 0 && !parked) return yes();
   leaveM = m;
   leaveYes = yes;
   leaveNo = no;

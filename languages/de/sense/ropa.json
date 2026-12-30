@@ -1,0 +1,4801 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "de",
+  "pack": "ropa",
+  "subtext": [
+    {
+      "id": "ropa-st-1",
+      "i": 20,
+      "w": "der Schlafanzug",
+      "v": "deadpan@3",
+      "say": "Um sieben beginnt die Party. Um halb sieben habe ich meinen Schlafanzug gebügelt. Nur so. Als Plan B.",
+      "en": "The party starts at seven. At half past six I ironed my pyjamas. Just because. As plan B.",
+      "ask": "What is her plan B?",
+      "answers": [
+        {
+          "t": "Going home early to bed",
+          "r": "right"
+        },
+        {
+          "t": "Wearing pyjamas to the party",
+          "r": "literal"
+        },
+        {
+          "t": "Skipping it for a film",
+          "r": "lost"
+        },
+        {
+          "t": "Ironing her dress",
+          "r": "lost"
+        },
+        {
+          "t": "Sleeping at the party",
+          "r": "lost"
+        },
+        {
+          "t": "Staying until morning",
+          "r": "lost"
+        }
+      ],
+      "why": "Ironed pyjamas before a party are the escape route: she expects to leave early."
+    },
+    {
+      "id": "ropa-st-2",
+      "i": 31,
+      "w": "die Krawatte",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Rollkragenpullover",
+              "g": "m",
+              "en": "a polo neck"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            },
+            {
+              "w": "die Regenjacke",
+              "g": "f",
+              "en": "a rain jacket"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Jackett",
+              "g": "n",
+              "en": "a jacket"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Cape",
+              "g": "n",
+              "en": "a cape"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Zur Hochzeit binde ich die Krawatte um, die mir Oma geschenkt hat. Und darüber ziehe ich den {A}. Den ganzen Abend.",
+        "f": "Zur Hochzeit binde ich die Krawatte um, die mir Oma geschenkt hat. Und darüber ziehe ich die {A}. Den ganzen Abend.",
+        "n": "Zur Hochzeit binde ich die Krawatte um, die mir Oma geschenkt hat. Und darüber ziehe ich das {A}. Den ganzen Abend."
+      },
+      "en": "For the wedding I'm putting on the tie Grandma gave me. And over it I'm wearing the {A}. All evening.",
+      "ask": "How does he feel about Grandma's tie?",
+      "answers": [
+        {
+          "t": "He thinks it's ugly",
+          "r": "right"
+        },
+        {
+          "t": "He loves it",
+          "r": "literal"
+        },
+        {
+          "t": "He's never seen it",
+          "r": "lost"
+        },
+        {
+          "t": "It's too short for him",
+          "r": "lost"
+        },
+        {
+          "t": "It's his lucky tie",
+          "r": "lost"
+        },
+        {
+          "t": "He wears it to please her",
+          "r": "part"
+        }
+      ],
+      "why": "He wears it for Grandma's sake, then hides it under the {A} all evening."
+    },
+    {
+      "id": "ropa-st-3",
+      "i": 24,
+      "w": "die Uhr",
+      "v": "literal@4",
+      "say": "Eine Frau hat mich gefragt: \"Haben Sie eine Uhr?\" Ich habe gesagt: \"Ja, eine sehr genaue.\" Dann ist sie weitergegangen. Seltsam.",
+      "en": "A woman asked me: \"Do you have a watch?\" I said: \"Yes, a very accurate one.\" Then she walked on. Strange.",
+      "ask": "What did the woman want to know?",
+      "answers": [
+        {
+          "t": "The time",
+          "r": "right"
+        },
+        {
+          "t": "Whether he owns a watch",
+          "r": "literal"
+        },
+        {
+          "t": "Where to buy a watch",
+          "r": "lost"
+        },
+        {
+          "t": "If his watch was expensive",
+          "r": "lost"
+        },
+        {
+          "t": "The way to the station",
+          "r": "lost"
+        },
+        {
+          "t": "If his watch is accurate",
+          "r": "part"
+        }
+      ],
+      "why": "\"Haben Sie eine Uhr?\" asks the time; he answered the words, not the question."
+    },
+    {
+      "id": "ropa-st-4",
+      "i": 32,
+      "w": "die Sonnenbrille",
+      "v": "cynic@4",
+      "say": "Er trägt seine Sonnenbrille auch im Kino, damit ihn keiner erkennt. Das klappt hervorragend. Es kennt ihn ja auch keiner.",
+      "en": "He wears his sunglasses in the cinema too, so nobody recognises him. It works brilliantly. Then again, nobody knows him.",
+      "ask": "Why does nobody recognise him?",
+      "answers": [
+        {
+          "t": "He isn't famous at all",
+          "r": "right"
+        },
+        {
+          "t": "The sunglasses work",
+          "r": "literal"
+        },
+        {
+          "t": "The cinema is dark",
+          "r": "part"
+        },
+        {
+          "t": "He sits at the back",
+          "r": "lost"
+        },
+        {
+          "t": "He never goes out",
+          "r": "lost"
+        },
+        {
+          "t": "He also wears a hat",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Es kennt ihn ja auch keiner\": the disguise hides nobody famous."
+    },
+    {
+      "id": "ropa-st-5",
+      "i": 6,
+      "w": "der Pullover",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Handschuh",
+              "g": "m",
+              "en": "a glove"
+            },
+            {
+              "w": "der Poncho",
+              "g": "m",
+              "en": "a poncho"
+            },
+            {
+              "w": "der Beinwärmer",
+              "g": "m",
+              "en": "a leg warmer"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Socke",
+              "g": "f",
+              "en": "a sock"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ich wollte dir einen Pullover stricken. Dann dachte ich, ein {A} geht vielleicht schneller. Jetzt hat das Ding einen Ärmel und sieht aus wie gar nichts.",
+        "f": "Ich wollte dir einen Pullover stricken. Dann dachte ich, eine {A} geht vielleicht schneller. Jetzt hat das Ding einen Ärmel und sieht aus wie gar nichts."
+      },
+      "en": "I wanted to knit you a jumper. Then I thought {A+} might be quicker. Now the thing has one sleeve and looks like nothing at all.",
+      "ask": "What has he made?",
+      "answers": [
+        {
+          "t": "Something that's neither",
+          "r": "right"
+        },
+        {
+          "t": "A jumper",
+          "r": "part"
+        },
+        {
+          "t": "The {A}",
+          "r": "part"
+        },
+        {
+          "t": "A jumper and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something for himself",
+          "r": "lost"
+        }
+      ],
+      "why": "He switched halfway: one sleeve and \"wie gar nichts\" means neither a jumper nor the {A}."
+    },
+    {
+      "id": "ropa-st-6",
+      "i": 14,
+      "w": "die Socke",
+      "v": "joker@3",
+      "say": "Meine Waschmaschine frisst nur linke Socken. Ich habe jetzt elf rechte. Falls jemand einen Fuß zu viel hat: Ich hätte da was.",
+      "en": "My washing machine only eats left socks. I now have eleven right ones. If anyone has a foot too many: I've got something for you.",
+      "ask": "What is he offering?",
+      "answers": [
+        {
+          "t": "His odd right socks",
+          "r": "right"
+        },
+        {
+          "t": "A spare foot",
+          "r": "literal"
+        },
+        {
+          "t": "His washing machine",
+          "r": "lost"
+        },
+        {
+          "t": "New pairs of socks",
+          "r": "lost"
+        },
+        {
+          "t": "His left socks",
+          "r": "lost"
+        },
+        {
+          "t": "Eleven pairs of socks",
+          "r": "part"
+        }
+      ],
+      "why": "Eleven right socks with no partner: the joke offers them to anyone with an extra foot."
+    },
+    {
+      "id": "ropa-st-7",
+      "i": 33,
+      "w": "der Stöckelschuh",
+      "v": "star@3",
+      "say": "Ich bin in Stöckelschuhen durch den Wald gewandert, Darling. Zehn Meter. Dann hat mich mein Fahrer getragen.",
+      "en": "I hiked through the forest in high heels, darling. Ten metres. Then my driver carried me.",
+      "ask": "How far did she walk?",
+      "answers": [
+        {
+          "t": "Only ten metres",
+          "r": "right"
+        },
+        {
+          "t": "Through the whole forest",
+          "r": "literal"
+        },
+        {
+          "t": "Ten kilometres",
+          "r": "lost"
+        },
+        {
+          "t": "Back to the car",
+          "r": "lost"
+        },
+        {
+          "t": "Not a single step",
+          "r": "lost"
+        },
+        {
+          "t": "Halfway through the forest",
+          "r": "part"
+        }
+      ],
+      "why": "\"Durch den Wald gewandert\" sounds grand; \"zehn Meter\" is the truth."
+    },
+    {
+      "id": "ropa-st-8",
+      "i": 26,
+      "w": "der Regenschirm",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Regenmantel",
+              "g": "m",
+              "en": "a raincoat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Anorak",
+              "g": "m",
+              "en": "an anorak"
+            },
+            {
+              "w": "der Parka",
+              "g": "m",
+              "en": "a parka"
+            },
+            {
+              "w": "die Regenjacke",
+              "g": "f",
+              "en": "a rain jacket"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Kapuzenjacke",
+              "g": "f",
+              "en": "a hooded jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Du kannst meinen Regenschirm haben. Oder meinen {A}. Der Schirm hat übrigens drei Löcher. Ich sag's nur.",
+        "f": "Du kannst meinen Regenschirm haben. Oder meine {A}. Der Schirm hat übrigens drei Löcher. Ich sag's nur."
+      },
+      "en": "You can have my umbrella. Or my {A}. The umbrella has three holes, by the way. Just saying.",
+      "ask": "Which should you take?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The umbrella",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither",
+          "r": "lost"
+        },
+        {
+          "t": "Your own umbrella",
+          "r": "lost"
+        },
+        {
+          "t": "The umbrella with holes",
+          "r": "literal"
+        }
+      ],
+      "why": "She offers the umbrella, then mentions its three holes: take the {A}."
+    },
+    {
+      "id": "ropa-st-9",
+      "i": 13,
+      "w": "der Handschuh",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Regenschirm",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Brille",
+              "g": "f",
+              "en": "a pair of glasses"
+            },
+            {
+              "w": "die Uhr",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "die Handtasche",
+              "g": "f",
+              "en": "a handbag"
+            },
+            {
+              "w": "die Sonnenbrille",
+              "g": "f",
+              "en": "a pair of sunglasses"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            },
+            {
+              "w": "das Armband",
+              "g": "n",
+              "en": "a bracelet"
+            },
+            {
+              "w": "das Haarband",
+              "g": "n",
+              "en": "a hairband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Regenschirm",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Brille",
+              "g": "f",
+              "en": "a pair of glasses"
+            },
+            {
+              "w": "die Uhr",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "die Handtasche",
+              "g": "f",
+              "en": "a handbag"
+            },
+            {
+              "w": "die Sonnenbrille",
+              "g": "f",
+              "en": "a pair of sunglasses"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            },
+            {
+              "w": "das Armband",
+              "g": "n",
+              "en": "a bracelet"
+            },
+            {
+              "w": "das Haarband",
+              "g": "n",
+              "en": "a hairband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Dein Handschuh lag im Bus. Dein {A} auch. Hab beides mitgenommen. Den {B} daneben nicht. War nicht deiner.",
+        "f": "Dein Handschuh lag im Bus. Deine {A} auch. Hab beides mitgenommen. Die {B} daneben nicht. War nicht deine.",
+        "n": "Dein Handschuh lag im Bus. Dein {A} auch. Hab beides mitgenommen. Das {B} daneben nicht. War nicht deins."
+      },
+      "en": "Your glove was on the bus. Your {A} too. Took both. Not the {B} next to them. Wasn't yours.",
+      "ask": "What did he bring back?",
+      "answers": [
+        {
+          "t": "Your glove and the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Only your glove",
+          "r": "part"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The glove, the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Only the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "He took what was yours and left the {B}: \"war nicht deins\"."
+    },
+    {
+      "id": "ropa-st-10",
+      "i": 5,
+      "w": "das Kleid",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Das Kleid steht Ihnen wunderbar. Wirklich. Vielleicht probieren Sie trotzdem noch kurz den {A}? Nur so. Ich war früher Hofschneider in Monaco.",
+        "f": "Das Kleid steht Ihnen wunderbar. Wirklich. Vielleicht probieren Sie trotzdem noch kurz die {A}? Nur so. Ich war früher Hofschneider in Monaco.",
+        "n": "Das Kleid steht Ihnen wunderbar. Wirklich. Vielleicht probieren Sie trotzdem noch kurz das {A}? Nur so. Ich war früher Hofschneider in Monaco."
+      },
+      "en": "The dress looks wonderful on you. Really. Maybe you could still quickly try the {A}? Just so. I used to be a court tailor in Monaco.",
+      "ask": "How does he really like the dress?",
+      "answers": [
+        {
+          "t": "It doesn't suit her",
+          "r": "right"
+        },
+        {
+          "t": "It looks wonderful",
+          "r": "literal"
+        },
+        {
+          "t": "It's too expensive",
+          "r": "lost"
+        },
+        {
+          "t": "It's from Monaco",
+          "r": "lost"
+        },
+        {
+          "t": "She should buy two",
+          "r": "lost"
+        },
+        {
+          "t": "The {A} goes with it",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Wirklich\" plus \"trotzdem\" try the {A}: his polite way of saying no to the dress."
+    },
+    {
+      "id": "ropa-st-11",
+      "i": 28,
+      "w": "der Anzug",
+      "v": "bigtalk@3",
+      "say": "Mein neuer Anzug ist so elegant, die Leute werden mich für einen Präsidenten halten. Ich muss ihn nur noch abholen. Und bezahlen. Und aussuchen.",
+      "en": "My new suit is so elegant, people will take me for a president. I just have to collect it. And pay for it. And choose it.",
+      "ask": "How far has he got with the suit?",
+      "answers": [
+        {
+          "t": "He hasn't even chosen it",
+          "r": "right"
+        },
+        {
+          "t": "He's already wearing it",
+          "r": "literal"
+        },
+        {
+          "t": "It's paid for at the tailor's",
+          "r": "lost"
+        },
+        {
+          "t": "He only needs to collect it",
+          "r": "part"
+        },
+        {
+          "t": "He's selling it",
+          "r": "lost"
+        },
+        {
+          "t": "It's at the cleaner's",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Und aussuchen\" comes last: there is no suit yet."
+    },
+    {
+      "id": "ropa-st-12",
+      "i": 1,
+      "w": "das Hemd",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Das Hemd bügle ich selbst. Den {A} darfst du bügeln. Und den {B}? Lass mal. Ich habe gesehen, was mit meinem letzten Hemd passiert ist.",
+        "f": "Das Hemd bügle ich selbst. Die {A} darfst du bügeln. Und die {B}? Lass mal. Ich habe gesehen, was mit meinem letzten Hemd passiert ist.",
+        "n": "Das Hemd bügle ich selbst. Das {A} darfst du bügeln. Und das {B}? Lass mal. Ich habe gesehen, was mit meinem letzten Hemd passiert ist."
+      },
+      "en": "I'll iron the shirt myself. You may iron the {A}. And the {B}? Leave it. I saw what happened to my last shirt.",
+      "ask": "What may you iron?",
+      "answers": [
+        {
+          "t": "Only the {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The shirt",
+          "r": "refused"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Everything in the basket",
+          "r": "lost"
+        }
+      ],
+      "why": "Only the {A} is allowed; \"lass mal\" keeps you away from the {B}."
+    },
+    {
+      "id": "ropa-st-13",
+      "i": 19,
+      "w": "der Badeanzug",
+      "v": "whirlwind@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Meine Schwester hatte ihren Badeanzug vergessen, also ist sie in ihrem {A} ins Meer gesprungen. Ein Delfin ist neben ihr hergeschwommen. Er sah neidisch aus.",
+        "f": "Meine Schwester hatte ihren Badeanzug vergessen, also ist sie in ihrer {A} ins Meer gesprungen. Ein Delfin ist neben ihr hergeschwommen. Er sah neidisch aus.",
+        "n": "Meine Schwester hatte ihren Badeanzug vergessen, also ist sie in ihrem {A} ins Meer gesprungen. Ein Delfin ist neben ihr hergeschwommen. Er sah neidisch aus."
+      },
+      "en": "My sister had forgotten her swimsuit, so she jumped into the sea in her {A}. A dolphin swam along beside her. It looked jealous.",
+      "ask": "What did his sister swim in?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "Her swimsuit",
+          "r": "literal"
+        },
+        {
+          "t": "A borrowed swimsuit",
+          "r": "lost"
+        },
+        {
+          "t": "The {A} over her swimsuit",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A wetsuit",
+          "r": "lost"
+        }
+      ],
+      "why": "No swimsuit, so in she went in the {A}."
+    },
+    {
+      "id": "ropa-st-14",
+      "i": 16,
+      "w": "der Turnschuh",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Muffin",
+              "g": "m",
+              "en": "a muffin"
+            },
+            {
+              "w": "der Donut",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "der Berliner",
+              "g": "m",
+              "en": "a jam doughnut"
+            },
+            {
+              "w": "die Torte",
+              "g": "f",
+              "en": "a gateau"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon roll"
+            },
+            {
+              "w": "die Erdbeertorte",
+              "g": "f",
+              "en": "a strawberry tart"
+            },
+            {
+              "w": "die Nussecke",
+              "g": "f",
+              "en": "a nut triangle"
+            },
+            {
+              "w": "das Croissant",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Brötchen",
+              "g": "n",
+              "en": "a bread roll"
+            },
+            {
+              "w": "das Eis",
+              "g": "n",
+              "en": "an ice cream"
+            },
+            {
+              "w": "das Törtchen",
+              "g": "n",
+              "en": "a little tart"
+            },
+            {
+              "w": "das Rosinenbrötchen",
+              "g": "n",
+              "en": "a raisin bun"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Laufen ist gesund, sagt der Arzt. Also habe ich Turnschuhe gekauft. Und einen {A} für die Pause danach. Der {A} ist schon weg.",
+        "f": "Laufen ist gesund, sagt der Arzt. Also habe ich Turnschuhe gekauft. Und eine {A} für die Pause danach. Die {A} ist schon weg.",
+        "n": "Laufen ist gesund, sagt der Arzt. Also habe ich Turnschuhe gekauft. Und ein {A} für die Pause danach. Das {A} ist schon weg."
+      },
+      "en": "Running is healthy, says the doctor. So I bought trainers. And {A+} for the break afterwards. The {A} has already gone.",
+      "ask": "What has he done so far?",
+      "answers": [
+        {
+          "t": "Eaten the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Gone running a lot",
+          "r": "literal"
+        },
+        {
+          "t": "Taken the trainers back",
+          "r": "lost"
+        },
+        {
+          "t": "Bought trainers",
+          "r": "part"
+        },
+        {
+          "t": "Given the {A} away",
+          "r": "lost"
+        },
+        {
+          "t": "Saved the {A} for later",
+          "r": "lost"
+        }
+      ],
+      "why": "The break came first: the {A} is gone and the trainers are unused."
+    },
+    {
+      "id": "ropa-st-15",
+      "i": 2,
+      "w": "die Hose",
+      "v": "literal@4",
+      "say": "\"Zieh dich warm an\", hast du gesagt. Also habe ich die Hose zehn Minuten auf die Heizung gelegt und dann angezogen.",
+      "en": "\"Dress warmly\", you said. So I put the trousers on the radiator for ten minutes and then put them on.",
+      "ask": "How did he follow the advice?",
+      "answers": [
+        {
+          "t": "He heated his trousers first",
+          "r": "right"
+        },
+        {
+          "t": "He wore extra layers",
+          "r": "lost"
+        },
+        {
+          "t": "He put on a thick coat",
+          "r": "lost"
+        },
+        {
+          "t": "He got dressed",
+          "r": "part"
+        },
+        {
+          "t": "He ignored it",
+          "r": "lost"
+        },
+        {
+          "t": "He stayed indoors",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Warm anziehen\" means warm clothes; he made the trousers warm instead."
+    },
+    {
+      "id": "ropa-st-16",
+      "i": 21,
+      "w": "der Gürtel",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Sie fragt, ob der {A} oder der {B} besser zu dem Gürtel passt. Der Gürtel ist neongrün. Keins von beiden. Und auch sonst nichts.",
+        "f": "Sie fragt, ob die {A} oder die {B} besser zu dem Gürtel passt. Der Gürtel ist neongrün. Keins von beiden. Und auch sonst nichts.",
+        "n": "Sie fragt, ob das {A} oder das {B} besser zu dem Gürtel passt. Der Gürtel ist neongrün. Keins von beiden. Und auch sonst nichts."
+      },
+      "en": "She asks whether the {A} or the {B} goes better with the belt. The belt is neon green. Neither. And nothing else either.",
+      "ask": "What goes with the belt, in his view?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Something neon green",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever she likes",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Neongrün\", then \"auch sonst nichts\": the belt is the problem."
+    },
+    {
+      "id": "ropa-st-17",
+      "i": 10,
+      "w": "die Kappe",
+      "v": "undecided@3",
+      "say": "Kappe oder Mütze? Die Mütze ist wärmer, die Kappe sieht besser aus. Es sind minus zehn Grad. Ich nehme die Kappe. Und die Mütze in die Tasche, falls ich vernünftig werde.",
+      "en": "Cap or woolly hat? The woolly hat is warmer, the cap looks better. It's minus ten. I'll take the cap. And the woolly hat in my bag, in case I come to my senses.",
+      "ask": "What will probably end up on his head?",
+      "answers": [
+        {
+          "t": "The woolly hat, before long",
+          "r": "right"
+        },
+        {
+          "t": "The cap, all day",
+          "r": "literal"
+        },
+        {
+          "t": "Both at once",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A hood",
+          "r": "lost"
+        },
+        {
+          "t": "A borrowed hat",
+          "r": "lost"
+        }
+      ],
+      "why": "At minus ten, \"falls ich vernünftig werde\" won't take long: the woolly hat goes on."
+    },
+    {
+      "id": "ropa-st-18",
+      "i": 25,
+      "w": "der Ring",
+      "v": "deadpan@3",
+      "say": "Er hat mir einen Ring geschenkt. Aus einem Kaugummiautomaten. Ich trage ihn jeden Tag. Er soll das bloß nicht wissen.",
+      "en": "He gave me a ring. From a chewing-gum machine. I wear it every day. He'd better not know that.",
+      "ask": "How does she feel about the ring?",
+      "answers": [
+        {
+          "t": "She treasures it",
+          "r": "right"
+        },
+        {
+          "t": "She thinks it's cheap rubbish",
+          "r": "literal"
+        },
+        {
+          "t": "She's lost it",
+          "r": "lost"
+        },
+        {
+          "t": "She gave it back",
+          "r": "lost"
+        },
+        {
+          "t": "She's allergic to it",
+          "r": "lost"
+        },
+        {
+          "t": "She wears it to please him",
+          "r": "lost"
+        }
+      ],
+      "why": "Every day, and secretly: the cheap ring means a lot to her."
+    },
+    {
+      "id": "ropa-st-19",
+      "i": 35,
+      "w": "die Unterhose",
+      "v": "joker@3",
+      "say": "Vor dem Vorstellungsgespräch habe ich mir gesagt: Stell dir alle in Unterhose vor. Hat super funktioniert. Ich musste so lachen, dass sie mich gebeten haben zu gehen.",
+      "en": "Before the interview I told myself: imagine everyone in their underpants. Worked brilliantly. I laughed so much that they asked me to leave.",
+      "ask": "How did the interview go?",
+      "answers": [
+        {
+          "t": "Badly: he had to leave",
+          "r": "right"
+        },
+        {
+          "t": "Brilliantly, the trick worked",
+          "r": "literal"
+        },
+        {
+          "t": "He got the job",
+          "r": "lost"
+        },
+        {
+          "t": "They wore underpants",
+          "r": "lost"
+        },
+        {
+          "t": "He felt calm all along",
+          "r": "part"
+        },
+        {
+          "t": "It was cancelled",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Hat super funktioniert\" is the joke: the trick worked so well he was sent out."
+    },
+    {
+      "id": "ropa-st-20",
+      "i": 22,
+      "w": "die Handtasche",
+      "v": "star@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Lippenstift",
+              "g": "m",
+              "en": "a lipstick"
+            },
+            {
+              "w": "der Spiegel",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "der Kamm",
+              "g": "m",
+              "en": "a comb"
+            },
+            {
+              "w": "der Schlüssel",
+              "g": "m",
+              "en": "a key"
+            },
+            {
+              "w": "der Fächer",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "die Puderdose",
+              "g": "f",
+              "en": "a powder compact"
+            },
+            {
+              "w": "die Bürste",
+              "g": "f",
+              "en": "a hairbrush"
+            },
+            {
+              "w": "die Geldbörse",
+              "g": "f",
+              "en": "a purse"
+            },
+            {
+              "w": "die Haarspange",
+              "g": "f",
+              "en": "a hair clip"
+            },
+            {
+              "w": "das Handy",
+              "g": "n",
+              "en": "a mobile phone"
+            },
+            {
+              "w": "das Parfüm",
+              "g": "n",
+              "en": "a perfume"
+            },
+            {
+              "w": "das Taschentuch",
+              "g": "n",
+              "en": "a handkerchief"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Lippenstift",
+              "g": "m",
+              "en": "a lipstick"
+            },
+            {
+              "w": "der Spiegel",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "der Kamm",
+              "g": "m",
+              "en": "a comb"
+            },
+            {
+              "w": "der Schlüssel",
+              "g": "m",
+              "en": "a key"
+            },
+            {
+              "w": "der Fächer",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "die Puderdose",
+              "g": "f",
+              "en": "a powder compact"
+            },
+            {
+              "w": "die Bürste",
+              "g": "f",
+              "en": "a hairbrush"
+            },
+            {
+              "w": "die Geldbörse",
+              "g": "f",
+              "en": "a purse"
+            },
+            {
+              "w": "die Haarspange",
+              "g": "f",
+              "en": "a hair clip"
+            },
+            {
+              "w": "das Handy",
+              "g": "n",
+              "en": "a mobile phone"
+            },
+            {
+              "w": "das Parfüm",
+              "g": "n",
+              "en": "a perfume"
+            },
+            {
+              "w": "das Taschentuch",
+              "g": "n",
+              "en": "a handkerchief"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Meine Handtasche ist winzig, Darling. Da passt nur der {A} hinein. Den {B} trägt mein Assistent.",
+        "f": "Meine Handtasche ist winzig, Darling. Da passt nur die {A} hinein. Die {B} trägt mein Assistent.",
+        "n": "Meine Handtasche ist winzig, Darling. Da passt nur das {A} hinein. Das {B} trägt mein Assistent."
+      },
+      "en": "My handbag is tiny, darling. Only the {A} fits in it. My assistant carries the {B}.",
+      "ask": "Who carries the {B}?",
+      "answers": [
+        {
+          "t": "Her assistant",
+          "r": "right"
+        },
+        {
+          "t": "She does, in the bag",
+          "r": "literal"
+        },
+        {
+          "t": "Her driver",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody",
+          "r": "lost"
+        },
+        {
+          "t": "Her and her assistant",
+          "r": "part"
+        },
+        {
+          "t": "A fan",
+          "r": "lost"
+        }
+      ],
+      "why": "Only the {A} goes in the handbag; the {B} is the assistant's job."
+    },
+    {
+      "id": "ropa-st-21",
+      "i": 11,
+      "w": "die Mütze",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Handschuh",
+              "g": "m",
+              "en": "a glove"
+            },
+            {
+              "w": "der Poncho",
+              "g": "m",
+              "en": "a poncho"
+            },
+            {
+              "w": "der Beinwärmer",
+              "g": "m",
+              "en": "a leg warmer"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Socke",
+              "g": "f",
+              "en": "a sock"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Oma hat mir einen {A} gestrickt. Mit einem Elch drauf. Ich trage ihn nur, wenn mich niemand sieht. Also zu Hause. Immer.",
+        "f": "Oma hat mir eine {A} gestrickt. Mit einem Elch drauf. Ich trage sie nur, wenn mich niemand sieht. Also zu Hause. Immer."
+      },
+      "en": "Grandma knitted me {A+}. With a moose on it. I only wear it when nobody can see me. So at home. Always.",
+      "ask": "How often does she wear it?",
+      "answers": [
+        {
+          "t": "All the time at home",
+          "r": "right"
+        },
+        {
+          "t": "Never",
+          "r": "literal"
+        },
+        {
+          "t": "Only outside",
+          "r": "lost"
+        },
+        {
+          "t": "Only at Grandma's",
+          "r": "lost"
+        },
+        {
+          "t": "Only when it's cold",
+          "r": "part"
+        },
+        {
+          "t": "Once a year",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Nur, wenn mich niemand sieht\" sounds rare, then \"immer\": she loves it."
+    },
+    {
+      "id": "ropa-st-22",
+      "i": 8,
+      "w": "der Mantel",
+      "v": "wit@3",
+      "say": "Ich habe mir einen sehr teuren Mantel gekauft. Seitdem hoffe ich jeden Morgen auf schlechtes Wetter.",
+      "en": "I bought a very expensive coat. Since then I've been hoping for bad weather every morning.",
+      "ask": "Why does he hope for bad weather?",
+      "answers": [
+        {
+          "t": "To get his money's worth",
+          "r": "right"
+        },
+        {
+          "t": "He loves rain",
+          "r": "literal"
+        },
+        {
+          "t": "He hates summer",
+          "r": "lost"
+        },
+        {
+          "t": "To stay indoors",
+          "r": "lost"
+        },
+        {
+          "t": "To wear the coat",
+          "r": "part"
+        },
+        {
+          "t": "To sell umbrellas",
+          "r": "lost"
+        }
+      ],
+      "why": "An expensive coat only pays off if it's cold and wet."
+    },
+    {
+      "id": "ropa-st-23",
+      "i": 23,
+      "w": "die Brille",
+      "v": "literal@4",
+      "say": "Ich suche seit zwanzig Minuten meine Brille. Seltsam ist nur: Seit ich suche, sehe ich alles ganz scharf.",
+      "en": "I've been looking for my glasses for twenty minutes. The only strange thing is: since I started looking, I can see everything quite sharply.",
+      "ask": "Where are his glasses?",
+      "answers": [
+        {
+          "t": "On his nose",
+          "r": "right"
+        },
+        {
+          "t": "Lost somewhere",
+          "r": "literal"
+        },
+        {
+          "t": "In the car",
+          "r": "lost"
+        },
+        {
+          "t": "Under the sofa",
+          "r": "lost"
+        },
+        {
+          "t": "At the optician's",
+          "r": "lost"
+        },
+        {
+          "t": "Somewhere close by",
+          "r": "part"
+        }
+      ],
+      "why": "If he sees sharply while searching, he's wearing them."
+    },
+    {
+      "id": "ropa-st-24",
+      "i": 17,
+      "w": "der Stiefel",
+      "v": "cynic@4",
+      "say": "Sie hat Stiefel für 400 Euro gekauft. Wasserdicht, sagt sie. Draußen regnet es. Sie nimmt den Bus.",
+      "en": "She bought boots for 400 euros. Waterproof, she says. It's raining outside. She's taking the bus.",
+      "ask": "Why is she taking the bus?",
+      "answers": [
+        {
+          "t": "She won't risk the boots",
+          "r": "right"
+        },
+        {
+          "t": "Because they're waterproof",
+          "r": "literal"
+        },
+        {
+          "t": "She's late",
+          "r": "lost"
+        },
+        {
+          "t": "The boots hurt",
+          "r": "lost"
+        },
+        {
+          "t": "It's a long way",
+          "r": "lost"
+        },
+        {
+          "t": "Because it's raining",
+          "r": "part"
+        }
+      ],
+      "why": "Waterproof boots and still the bus: she won't let them meet the rain."
+    },
+    {
+      "id": "ropa-st-25",
+      "i": 30,
+      "w": "die Shorts",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Kilt",
+              "g": "m",
+              "en": "a kilt"
+            },
+            {
+              "w": "der Overall",
+              "g": "m",
+              "en": "a pair of overalls"
+            },
+            {
+              "w": "der Jogginganzug",
+              "g": "m",
+              "en": "a tracksuit"
+            },
+            {
+              "w": "die Hose",
+              "g": "f",
+              "en": "a pair of trousers"
+            },
+            {
+              "w": "die Jogginghose",
+              "g": "f",
+              "en": "a pair of tracksuit bottoms"
+            },
+            {
+              "w": "die Latzhose",
+              "g": "f",
+              "en": "a pair of dungarees"
+            },
+            {
+              "w": "die Cordhose",
+              "g": "f",
+              "en": "a pair of cords"
+            },
+            {
+              "w": "die Lederhose",
+              "g": "f",
+              "en": "a pair of lederhosen"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Shorts oder der {A}? Die Wetter-App sagt 19 Grad, mein Nachbar trägt eine Daunenjacke, und meine Knie sagen gar nichts. Ich warte, bis ich sehe, was der Briefträger anhat.",
+        "f": "Shorts oder die {A}? Die Wetter-App sagt 19 Grad, mein Nachbar trägt eine Daunenjacke, und meine Knie sagen gar nichts. Ich warte, bis ich sehe, was der Briefträger anhat."
+      },
+      "en": "Shorts or the {A}? The weather app says 19 degrees, my neighbour is wearing a down jacket and my knees aren't saying anything. I'll wait until I see what the postman's wearing.",
+      "ask": "Who will really decide what he wears?",
+      "answers": [
+        {
+          "t": "The postman",
+          "r": "right"
+        },
+        {
+          "t": "His knees",
+          "r": "literal"
+        },
+        {
+          "t": "The weather app",
+          "r": "lost"
+        },
+        {
+          "t": "His neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "He'll decide himself",
+          "r": "lost"
+        },
+        {
+          "t": "His mother",
+          "r": "lost"
+        }
+      ],
+      "why": "Every source disagrees, so the postman's outfit will choose for him."
+    },
+    {
+      "id": "ropa-st-26",
+      "i": 0,
+      "w": "das T-Shirt",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Zum Geburtstag habe ich einen {A}, einen {B} und ein T-Shirt mit meinem eigenen Gesicht drauf bekommen. Ratet mal, was ich nie anziehe.",
+        "f": "Zum Geburtstag habe ich eine {A}, eine {B} und ein T-Shirt mit meinem eigenen Gesicht drauf bekommen. Ratet mal, was ich nie anziehe.",
+        "n": "Zum Geburtstag habe ich ein {A}, ein {B} und ein T-Shirt mit meinem eigenen Gesicht drauf bekommen. Ratet mal, was ich nie anziehe."
+      },
+      "en": "For my birthday I got {A+}, {B+} and a T-shirt with my own face on it. Guess what I'll never wear.",
+      "ask": "What will he never wear?",
+      "answers": [
+        {
+          "t": "The T-shirt with his face",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "lost"
+        },
+        {
+          "t": "The {B}",
+          "r": "lost"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "All three presents",
+          "r": "lost"
+        },
+        {
+          "t": "A T-shirt with a friend's face",
+          "r": "lost"
+        }
+      ],
+      "why": "Self-mocking as ever: his own face on a T-shirt is the one present he'll leave in the drawer."
+    },
+    {
+      "id": "ropa-st-27",
+      "i": 36,
+      "w": "der Zylinder",
+      "v": "star@3",
+      "say": "Ich trage meinen Zylinder auch beim Bäcker, Darling. Die Leute sollen sehen, dass heute ein besonderer Tag ist. Und jeder Tag ist ein besonderer Tag.",
+      "en": "I wear my top hat at the baker's too, darling. People should see that today is a special day. And every day is a special day.",
+      "ask": "How often does she wear the top hat?",
+      "answers": [
+        {
+          "t": "Every day",
+          "r": "right"
+        },
+        {
+          "t": "Only on special days",
+          "r": "literal"
+        },
+        {
+          "t": "Never in shops",
+          "r": "lost"
+        },
+        {
+          "t": "Only at premieres",
+          "r": "lost"
+        },
+        {
+          "t": "Once a year",
+          "r": "lost"
+        },
+        {
+          "t": "Only at the baker's",
+          "r": "part"
+        }
+      ],
+      "why": "Special days only, and every day is one: the top hat is always on."
+    },
+    {
+      "id": "ropa-st-28",
+      "i": 4,
+      "w": "der Rock",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Zur Feier soll ich den {A} anziehen, sagt Mama. Ich ziehe den {B} an. Mama sagt jetzt gar nichts mehr. Mein Lieblingsgeräusch.",
+        "f": "Zur Feier soll ich die {A} anziehen, sagt Mama. Ich ziehe die {B} an. Mama sagt jetzt gar nichts mehr. Mein Lieblingsgeräusch.",
+        "n": "Zur Feier soll ich das {A} anziehen, sagt Mama. Ich ziehe das {B} an. Mama sagt jetzt gar nichts mehr. Mein Lieblingsgeräusch."
+      },
+      "en": "Mum says I should wear the {A} to the party. I'm wearing the {B}. Now Mum isn't saying anything at all. My favourite sound.",
+      "ask": "What does she wear to the party?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever Mum says",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing new",
+          "r": "lost"
+        },
+        {
+          "t": "A borrowed {A}",
+          "r": "lost"
+        }
+      ],
+      "why": "Mum wants the {A}; she wears the {B} and enjoys the silence."
+    },
+    {
+      "id": "ropa-st-29",
+      "i": 15,
+      "w": "der Schuh",
+      "v": "fewwords@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Handschuh",
+              "g": "m",
+              "en": "a glove"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Brille",
+              "g": "f",
+              "en": "a pair of glasses"
+            },
+            {
+              "w": "die Uhr",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "die Handtasche",
+              "g": "f",
+              "en": "a handbag"
+            },
+            {
+              "w": "die Sonnenbrille",
+              "g": "f",
+              "en": "a pair of sunglasses"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            },
+            {
+              "w": "das Armband",
+              "g": "n",
+              "en": "a bracelet"
+            },
+            {
+              "w": "das Haarband",
+              "g": "n",
+              "en": "a hairband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Es hat geregnet. Deine Schuhe standen draußen. Hab sie reingeholt. Deinen {A} auch. Lag daneben.",
+        "f": "Es hat geregnet. Deine Schuhe standen draußen. Hab sie reingeholt. Deine {A} auch. Lag daneben.",
+        "n": "Es hat geregnet. Deine Schuhe standen draußen. Hab sie reingeholt. Dein {A} auch. Lag daneben."
+      },
+      "en": "It rained. Your shoes were outside. Brought them in. Your {A} too. Was lying next to them.",
+      "ask": "What did he bring in from the rain?",
+      "answers": [
+        {
+          "t": "Your shoes and the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Only your shoes",
+          "r": "part"
+        },
+        {
+          "t": "Only the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "The washing",
+          "r": "lost"
+        },
+        {
+          "t": "His own shoes",
+          "r": "lost"
+        }
+      ],
+      "why": "Short and kind: the shoes, and the {A} lying next to them."
+    },
+    {
+      "id": "ropa-st-30",
+      "i": 29,
+      "w": "die Bluse",
+      "v": "polite@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Anorak",
+              "g": "m",
+              "en": "an anorak"
+            },
+            {
+              "w": "der Parka",
+              "g": "m",
+              "en": "a parka"
+            },
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "die Regenjacke",
+              "g": "f",
+              "en": "a rain jacket"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Fleecejacke",
+              "g": "f",
+              "en": "a fleece jacket"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Jackett",
+              "g": "n",
+              "en": "a jacket"
+            },
+            {
+              "w": "das Cape",
+              "g": "n",
+              "en": "a cape"
+            },
+            {
+              "w": "das Fleece",
+              "g": "n",
+              "en": "a fleece"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Die Bluse ist wirklich hübsch. Nur, wenn ich darf: Zum Bergwandern würde ich vielleicht doch den {A} nehmen. Ich war früher Bergführer in Nepal, nur so nebenbei.",
+        "f": "Die Bluse ist wirklich hübsch. Nur, wenn ich darf: Zum Bergwandern würde ich vielleicht doch die {A} nehmen. Ich war früher Bergführer in Nepal, nur so nebenbei.",
+        "n": "Die Bluse ist wirklich hübsch. Nur, wenn ich darf: Zum Bergwandern würde ich vielleicht doch das {A} nehmen. Ich war früher Bergführer in Nepal, nur so nebenbei."
+      },
+      "en": "The blouse is really pretty. Only, if I may: for hiking in the mountains I'd perhaps take the {A} after all. I used to be a mountain guide in Nepal, just by the way.",
+      "ask": "What does he suggest for the hike?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The blouse",
+          "r": "literal"
+        },
+        {
+          "t": "The blouse and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "Staying at home",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever she likes",
+          "r": "lost"
+        },
+        {
+          "t": "A trip to Nepal",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Nur, wenn ich darf\" softens it: not the blouse, the {A}."
+    },
+    {
+      "id": "ropa-st-31",
+      "i": 27,
+      "w": "die Kleidung",
+      "v": "bigtalk@3",
+      "say": "Bald gibt es meine eigene Kleidung in jedem Laden. Der Name steht schon fest, das Logo auch. Nähen lernen dann andere für mich.",
+      "en": "Soon my own clothes will be in every shop. The name is already decided, and the logo too. Other people will learn to sew for me.",
+      "ask": "What does he actually have so far?",
+      "answers": [
+        {
+          "t": "Just a name and a logo",
+          "r": "right"
+        },
+        {
+          "t": "A clothing line in every shop",
+          "r": "literal"
+        },
+        {
+          "t": "A shop in the city",
+          "r": "lost"
+        },
+        {
+          "t": "A sewing machine",
+          "r": "lost"
+        },
+        {
+          "t": "Famous customers",
+          "r": "lost"
+        },
+        {
+          "t": "A name, a logo and a tailor",
+          "r": "part"
+        }
+      ],
+      "why": "Name and logo, and nothing to sell: the clothes exist only in his talk."
+    },
+    {
+      "id": "ropa-st-32",
+      "i": 37,
+      "w": "die Schleife",
+      "v": "fussy@4",
+      "say": "Die Schleife am Geschenk ist schief. Ja, ich weiß, gleich wird sie zerrissen. Trotzdem. Ich binde sie noch einmal. Und noch einmal.",
+      "en": "The bow on the present is crooked. Yes, I know it'll be torn off in a minute. Still. I'll tie it again. And again.",
+      "ask": "Why does he keep retying the bow?",
+      "answers": [
+        {
+          "t": "It has to be just right for him",
+          "r": "right"
+        },
+        {
+          "t": "It will be torn off",
+          "r": "literal"
+        },
+        {
+          "t": "The present is for him",
+          "r": "lost"
+        },
+        {
+          "t": "It came undone",
+          "r": "lost"
+        },
+        {
+          "t": "He's learning to tie bows",
+          "r": "lost"
+        },
+        {
+          "t": "It's crooked",
+          "r": "part"
+        }
+      ],
+      "why": "He knows it won't last; \"trotzdem\" shows it's about getting it right."
+    },
+    {
+      "id": "ropa-st-33",
+      "i": 18,
+      "w": "die Sandale",
+      "v": "whirlwind@4",
+      "say": "Ich bin in Sandalen auf den Berg gestiegen. Oben lag Schnee. Ein Mann hat mir seine Socken geschenkt. Wir schreiben uns jetzt Briefe.",
+      "en": "I climbed the mountain in sandals. There was snow at the top. A man gave me his socks. We write each other letters now.",
+      "ask": "How did he keep his feet warm?",
+      "answers": [
+        {
+          "t": "A stranger gave him socks",
+          "r": "right"
+        },
+        {
+          "t": "His sandals kept them warm",
+          "r": "literal"
+        },
+        {
+          "t": "He walked back down fast",
+          "r": "lost"
+        },
+        {
+          "t": "He borrowed boots",
+          "r": "lost"
+        },
+        {
+          "t": "He wrote letters",
+          "r": "lost"
+        },
+        {
+          "t": "He sat by a fire",
+          "r": "lost"
+        }
+      ],
+      "why": "Sandals in the snow; a stranger's socks saved him, and a friendship began."
+    },
+    {
+      "id": "ropa-st-34",
+      "i": 34,
+      "w": "der Ballettschuh",
+      "v": "wit@3",
+      "say": "Meine Tochter will Ballettschuhe. Ich habe gesagt, wir fangen klein an. Jetzt tanzt sie in Socken über den Küchenboden, und ich spare.",
+      "en": "My daughter wants ballet shoes. I said we'd start small. Now she dances across the kitchen floor in socks, and I'm saving money.",
+      "ask": "Why did he say they'd start small?",
+      "answers": [
+        {
+          "t": "He doesn't want to buy the shoes yet",
+          "r": "right"
+        },
+        {
+          "t": "Small shoes are cheaper",
+          "r": "literal"
+        },
+        {
+          "t": "She has small feet",
+          "r": "lost"
+        },
+        {
+          "t": "The kitchen is small",
+          "r": "lost"
+        },
+        {
+          "t": "She's too young for ballet",
+          "r": "lost"
+        },
+        {
+          "t": "He wants her to practise",
+          "r": "part"
+        }
+      ],
+      "why": "\"Klein anfangen\" sounds wise; \"und ich spare\" is the real reason."
+    },
+    {
+      "id": "ropa-st-35",
+      "i": 9,
+      "w": "der Hut",
+      "v": "literal@4",
+      "say": "Mein Chef hat \"Hut ab!\" zu meiner Präsentation gesagt. Ich trage gar keinen Hut. Ich habe ihn darauf hingewiesen.",
+      "en": "My boss said \"Hats off!\" about my presentation. I don't even wear a hat. I pointed that out to him.",
+      "ask": "What did the boss mean?",
+      "answers": [
+        {
+          "t": "Well done",
+          "r": "right"
+        },
+        {
+          "t": "Take off your hat",
+          "r": "literal"
+        },
+        {
+          "t": "Put on a hat",
+          "r": "lost"
+        },
+        {
+          "t": "You're fired",
+          "r": "lost"
+        },
+        {
+          "t": "It's cold in here",
+          "r": "lost"
+        },
+        {
+          "t": "Do it again",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Hut ab!\" is praise; he answered it as an instruction."
+    },
+    {
+      "id": "ropa-st-36",
+      "i": 12,
+      "w": "der Schal",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "der Rock",
+              "g": "m",
+              "en": "a skirt"
+            },
+            {
+              "w": "der Gürtel",
+              "g": "m",
+              "en": "a belt"
+            },
+            {
+              "w": "der Anzug",
+              "g": "m",
+              "en": "a suit"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "die Krawatte",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "die Kappe",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das T-Shirt",
+              "g": "n",
+              "en": "a T-shirt"
+            },
+            {
+              "w": "das Top",
+              "g": "n",
+              "en": "a top"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Stirnband",
+              "g": "n",
+              "en": "a headband"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Der {A} ist reduziert, der {B} nicht. Sie kauft den {B}. Weil der {A} reduziert ist.",
+        "f": "Die {A} ist reduziert, die {B} nicht. Sie kauft die {B}. Weil die {A} reduziert ist.",
+        "n": "Das {A} ist reduziert, das {B} nicht. Sie kauft das {B}. Weil das {A} reduziert ist."
+      },
+      "en": "The {A} is reduced, the {B} isn't. She buys the {B}. Because the {A} is reduced.",
+      "ask": "Which one does she buy?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "The cheaper one",
+          "r": "literal"
+        },
+        {
+          "t": "A third one",
+          "r": "lost"
+        }
+      ],
+      "why": "She distrusts the sale: the {B} at full price it is."
+    },
+    {
+      "id": "ropa-st-37",
+      "i": 7,
+      "w": "die Jacke",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Mantel",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "der Anorak",
+              "g": "m",
+              "en": "an anorak"
+            },
+            {
+              "w": "der Parka",
+              "g": "m",
+              "en": "a parka"
+            },
+            {
+              "w": "der Pullover",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "die Regenjacke",
+              "g": "f",
+              "en": "a rain jacket"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Fleecejacke",
+              "g": "f",
+              "en": "a fleece jacket"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            },
+            {
+              "w": "das Jackett",
+              "g": "n",
+              "en": "a jacket"
+            },
+            {
+              "w": "das Cape",
+              "g": "n",
+              "en": "a cape"
+            },
+            {
+              "w": "das Fleece",
+              "g": "n",
+              "en": "a fleece"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Die rote Jacke oder der {A}? Die Jacke ist praktischer, aber der {A} war ein Geschenk von dir. Wäre es unhöflich, die Jacke zu nehmen?",
+        "f": "Die rote Jacke oder die {A}? Die Jacke ist praktischer, aber die {A} war ein Geschenk von dir. Wäre es unhöflich, die Jacke zu nehmen?",
+        "n": "Die rote Jacke oder das {A}? Die Jacke ist praktischer, aber das {A} war ein Geschenk von dir. Wäre es unhöflich, die Jacke zu nehmen?"
+      },
+      "en": "The red jacket or the {A}? The jacket is more practical, but the {A} was a present from you. Would it be rude to take the jacket?",
+      "ask": "Why doesn't he just take the jacket?",
+      "answers": [
+        {
+          "t": "The {A} was your present",
+          "r": "right"
+        },
+        {
+          "t": "The jacket isn't practical",
+          "r": "literal"
+        },
+        {
+          "t": "It's red",
+          "r": "lost"
+        },
+        {
+          "t": "It's too warm for it",
+          "r": "lost"
+        },
+        {
+          "t": "He's lost the jacket",
+          "r": "lost"
+        },
+        {
+          "t": "He likes the {A} better",
+          "r": "part"
+        }
+      ],
+      "why": "\"Aber\" brings the catch: the {A} came from you, and he worries about hurting you."
+    },
+    {
+      "id": "ropa-st-38",
+      "i": 3,
+      "w": "die Jeans",
+      "v": "deadpan@3",
+      "say": "Meine Jeans habe ich seit 2009. Meine Mutter hat sie zweimal in den Müll geworfen. Zweimal habe ich sie wieder herausgeholt.",
+      "en": "I've had my jeans since 2009. My mother has thrown them in the bin twice. Twice I've taken them back out.",
+      "ask": "What will happen to the jeans?",
+      "answers": [
+        {
+          "t": "She'll keep wearing them",
+          "r": "right"
+        },
+        {
+          "t": "They'll end up in the bin",
+          "r": "literal"
+        },
+        {
+          "t": "She'll sew them up",
+          "r": "lost"
+        },
+        {
+          "t": "She'll sell them",
+          "r": "lost"
+        },
+        {
+          "t": "Her mother will wear them",
+          "r": "lost"
+        },
+        {
+          "t": "She'll buy a new pair",
+          "r": "lost"
+        }
+      ],
+      "why": "Rescued from the bin twice: she isn't letting go of them."
+    }
+  ],
+  "fits": [
+    {
+      "id": "ropa-wf-1",
+      "i": 31,
+      "w": "die Krawatte",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Zum Vorstellungsgespräch trug ich ___. Beim Mittagessen davor hing sie mir in ___. Ich habe gesagt, das Muster sei Absicht.",
+      "en": "I wore a tie to the job interview. At lunch beforehand it hung in my soup. I said the pattern was on purpose.",
+      "options": [
+        [
+          "eine Krawatte",
+          "der Suppe"
+        ],
+        [
+          "eine Mütze",
+          "der Suppe"
+        ],
+        [
+          "eine Uhr",
+          "der Suppe"
+        ],
+        [
+          "eine Krawatte",
+          "dem Himmel"
+        ],
+        [
+          "eine Socke",
+          "der Suppe"
+        ],
+        [
+          "eine Brille",
+          "dem Schrank"
+        ]
+      ],
+      "why": "Only a tie hangs down into your soup and leaves a \"pattern\"."
+    },
+    {
+      "id": "ropa-wf-2",
+      "i": 19,
+      "w": "der Badeanzug",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Ich habe mir ___ mit Pailletten gekauft, Darling. Schwimmen kann ich darin leider nicht, die Pailletten sind zu ___.",
+      "en": "I've bought myself a swimsuit with sequins, darling. Sadly I can't swim in it, the sequins are too heavy.",
+      "options": [
+        [
+          "einen Badeanzug",
+          "schwer"
+        ],
+        [
+          "einen Badeanzug",
+          "leicht"
+        ],
+        [
+          "einen Schlafanzug",
+          "schwer"
+        ],
+        [
+          "einen Hut",
+          "schwer"
+        ],
+        [
+          "einen Badeanzug",
+          "glänzend"
+        ],
+        [
+          "einen Schal",
+          "klein"
+        ]
+      ],
+      "why": "\"Leider\" only makes sense for something meant for swimming: the sequins weigh it down."
+    },
+    {
+      "id": "ropa-wf-3",
+      "i": 14,
+      "w": "die Socke",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "In meiner Schublade liegen 23 einzelne ___. Ich warte noch auf die anderen. Seit 2017.",
+      "en": "There are 23 single socks in my drawer. I'm still waiting for the others. Since 2017.",
+      "options": [
+        [
+          "Socken"
+        ],
+        [
+          "Mützen"
+        ],
+        [
+          "Krawatten"
+        ],
+        [
+          "Gürtel"
+        ],
+        [
+          "Schals"
+        ],
+        [
+          "Hemden"
+        ]
+      ],
+      "why": "\"Einzelne\" and waiting for \"die anderen\": only socks come in pairs."
+    },
+    {
+      "id": "ropa-wf-4",
+      "i": 21,
+      "w": "der Gürtel",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Nach dem Weihnachtsessen habe ich ___ ein Loch weiter gemacht. Nicht ich bin ___ geworden, der Gürtel ist eingelaufen.",
+      "en": "After Christmas dinner I let my belt out a notch. It's not that I've got fatter, the belt has shrunk.",
+      "options": [
+        [
+          "den Gürtel",
+          "dicker"
+        ],
+        [
+          "den Gürtel",
+          "dünner"
+        ],
+        [
+          "den Schal",
+          "dicker"
+        ],
+        [
+          "die Uhr",
+          "dicker"
+        ],
+        [
+          "den Hut",
+          "kleiner"
+        ],
+        [
+          "den Schuh",
+          "schneller"
+        ]
+      ],
+      "why": "A notch looser after dinner; blaming the belt hides that he got fatter."
+    },
+    {
+      "id": "ropa-wf-5",
+      "i": 24,
+      "w": "die Uhr",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Ich habe immer ___ dabei. Deshalb weiß ich, dass dein Bus vor vier Minuten und zwölf Sekunden abgefahren ist.",
+      "en": "I always have my watch with me. That's how I know your bus left four minutes and twelve seconds ago.",
+      "options": [
+        [
+          "meine Uhr"
+        ],
+        [
+          "meinen Regenschirm"
+        ],
+        [
+          "meine Brille"
+        ],
+        [
+          "meinen Schal"
+        ],
+        [
+          "meine Handtasche"
+        ],
+        [
+          "meine Mütze"
+        ]
+      ],
+      "why": "Knowing it to the second needs something that tells the time."
+    },
+    {
+      "id": "ropa-wf-6",
+      "i": 22,
+      "w": "die Handtasche",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Ihre ___ ist so groß, dass sie darin letzte Woche ___ wiedergefunden hat.",
+      "en": "Her handbag is so big that last week she found a whole umbrella in it again.",
+      "options": [
+        [
+          "Handtasche",
+          "einen ganzen Regenschirm"
+        ],
+        [
+          "Handtasche",
+          "eine Haarnadel"
+        ],
+        [
+          "Uhr",
+          "einen ganzen Regenschirm"
+        ],
+        [
+          "Brille",
+          "ihre Katze"
+        ],
+        [
+          "Sonnenbrille",
+          "einen Stuhl"
+        ],
+        [
+          "Handtasche",
+          "einen Krümel"
+        ]
+      ],
+      "why": "\"So groß, dass\" needs something big to get lost in a bag."
+    },
+    {
+      "id": "ropa-wf-7",
+      "i": 8,
+      "w": "der Mantel",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Soll ich ___ mitnehmen? Es ist warm, aber im Radio sagen sie, am Abend wird es ___.",
+      "en": "Should I take the coat? It's warm, but they say on the radio it'll get cold in the evening.",
+      "options": [
+        [
+          "den Mantel",
+          "kalt"
+        ],
+        [
+          "den Mantel",
+          "heiß"
+        ],
+        [
+          "die Sonnenbrille",
+          "kalt"
+        ],
+        [
+          "den Badeanzug",
+          "kalt"
+        ],
+        [
+          "den Mantel",
+          "sonnig"
+        ],
+        [
+          "die Shorts",
+          "windig"
+        ]
+      ],
+      "why": "\"Es ist warm, aber\" needs a change for the worse that a coat solves."
+    },
+    {
+      "id": "ropa-wf-8",
+      "i": 35,
+      "w": "die Unterhose",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Beim Hochsprung in der Schule ist meine Sporthose gerissen. Seitdem kennt die ganze Klasse meine ___ mit den kleinen Dinosauriern.",
+      "en": "At school, my PE shorts split during the high jump. Since then the whole class has known my underpants with the little dinosaurs.",
+      "options": [
+        [
+          "Unterhose"
+        ],
+        [
+          "Mütze"
+        ],
+        [
+          "Jacke"
+        ],
+        [
+          "Krawatte"
+        ],
+        [
+          "Brille"
+        ],
+        [
+          "Kappe"
+        ]
+      ],
+      "why": "Split shorts show what's underneath: the underpants."
+    },
+    {
+      "id": "ropa-wf-9",
+      "i": 33,
+      "w": "der Stöckelschuh",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Zum Bäcker gehe ich nur in ___, Darling. Deshalb brauche ich für die zweihundert Meter ___.",
+      "en": "I only go to the baker's in high heels, darling. That's why I need half an hour for the two hundred metres.",
+      "options": [
+        [
+          "Stöckelschuhen",
+          "eine halbe Stunde"
+        ],
+        [
+          "Turnschuhen",
+          "eine halbe Stunde"
+        ],
+        [
+          "Stöckelschuhen",
+          "zwei Minuten"
+        ],
+        [
+          "Hausschuhen",
+          "ein Taxi"
+        ],
+        [
+          "Sandalen",
+          "einen Regenschirm"
+        ],
+        [
+          "Socken",
+          "eine Sekunde"
+        ]
+      ],
+      "why": "\"Deshalb\" needs shoes that slow her down: high heels and half an hour."
+    },
+    {
+      "id": "ropa-wf-10",
+      "i": 20,
+      "w": "der Schlafanzug",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ich arbeite von zu Hause. Oben trage ich ___ für die Videokonferenz, unten ___.",
+      "en": "I work from home. On top I wear a blouse for the video call, on the bottom my pyjamas.",
+      "options": [
+        [
+          "eine Bluse",
+          "den Schlafanzug"
+        ],
+        [
+          "den Schlafanzug",
+          "eine Bluse"
+        ],
+        [
+          "eine Bluse",
+          "den Wintermantel"
+        ],
+        [
+          "einen Badeanzug",
+          "die Krawatte"
+        ],
+        [
+          "eine Mütze",
+          "den Schal"
+        ],
+        [
+          "die Sonnenbrille",
+          "die Uhr"
+        ]
+      ],
+      "why": "The camera only sees the top half: blouse up there, pyjamas below."
+    },
+    {
+      "id": "ropa-wf-11",
+      "i": 13,
+      "w": "der Handschuh",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Deine Hände waren kalt. Hab dir ___ gekauft. Zieh sie an.",
+      "en": "Your hands were cold. Bought you gloves. Put them on.",
+      "options": [
+        [
+          "Handschuhe"
+        ],
+        [
+          "Socken"
+        ],
+        [
+          "Mützen"
+        ],
+        [
+          "Schals"
+        ],
+        [
+          "Sonnenbrillen"
+        ],
+        [
+          "Gummistiefel"
+        ]
+      ],
+      "why": "Cold hands need gloves."
+    },
+    {
+      "id": "ropa-wf-12",
+      "i": 29,
+      "w": "die Bluse",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Darf ich etwas sagen? ___ ist wirklich hübsch. Nur der Knopf hier ist ___, ich nähe ihn gern an. Ich war früher Schneider auf einem Kreuzfahrtschiff.",
+      "en": "May I say something? The blouse is really pretty. Only this button is loose, I'll gladly sew it on. I used to be a tailor on a cruise ship.",
+      "options": [
+        [
+          "Die Bluse",
+          "lose"
+        ],
+        [
+          "Die Bluse",
+          "neu"
+        ],
+        [
+          "Die Socke",
+          "lose"
+        ],
+        [
+          "Die Brille",
+          "lose"
+        ],
+        [
+          "Die Bluse",
+          "gerade"
+        ],
+        [
+          "Die Mütze",
+          "schön"
+        ]
+      ],
+      "why": "A button that needs sewing on must be loose, and blouses have buttons."
+    },
+    {
+      "id": "ropa-wf-13",
+      "i": 28,
+      "w": "der Anzug",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Ich trage meinen neuen ___ nur bei wichtigen Anlässen: Hochzeiten, Preisverleihungen und wenn ich Brötchen hole.",
+      "en": "I only wear my new suit on important occasions: weddings, award ceremonies and when I go for bread rolls.",
+      "options": [
+        [
+          "Anzug"
+        ],
+        [
+          "Badeanzug"
+        ],
+        [
+          "Schlafanzug"
+        ],
+        [
+          "Bademantel"
+        ],
+        [
+          "Jogginganzug"
+        ],
+        [
+          "Regenmantel"
+        ]
+      ],
+      "why": "Weddings and award ceremonies call for a suit (and in his world, so does the bakery)."
+    },
+    {
+      "id": "ropa-wf-14",
+      "i": 1,
+      "w": "das Hemd",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Das weiße ___ hast du mit ___ gewaschen? Jetzt ist es rosa. Ich brauche einen Moment.",
+      "en": "You washed the white shirt with the red T-shirt? Now it's pink. I need a moment.",
+      "options": [
+        [
+          "Hemd",
+          "dem roten T-Shirt"
+        ],
+        [
+          "Hemd",
+          "dem weißen T-Shirt"
+        ],
+        [
+          "Hemd",
+          "viel Liebe"
+        ],
+        [
+          "Kleid",
+          "dem weißen Handtuch"
+        ],
+        [
+          "T-Shirt",
+          "kaltem Wasser"
+        ],
+        [
+          "Hemd",
+          "dem schwarzen Pullover"
+        ]
+      ],
+      "why": "White turns pink only with something red in the wash."
+    },
+    {
+      "id": "ropa-wf-15",
+      "i": 16,
+      "w": "der Turnschuh",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich bin mit meinen neuen ___ durch den Matsch gerannt, weil ein Hund meinen Hut geklaut hat. Die Schuhe sind jetzt ___, aber der Hund und ich sind Freunde.",
+      "en": "I ran through the mud in my new trainers because a dog stole my hat. The shoes are brown now, but the dog and I are friends.",
+      "options": [
+        [
+          "Turnschuhen",
+          "braun"
+        ],
+        [
+          "Turnschuhen",
+          "sauber"
+        ],
+        [
+          "Handschuhen",
+          "braun"
+        ],
+        [
+          "Turnschuhen",
+          "neu"
+        ],
+        [
+          "Sandalen",
+          "weiß"
+        ],
+        [
+          "Stiefeln",
+          "glänzend"
+        ]
+      ],
+      "why": "Running through mud turns new shoes brown."
+    },
+    {
+      "id": "ropa-wf-16",
+      "i": 26,
+      "w": "der Regenschirm",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Den ___ habe ich immer dabei. Deshalb regnet es bei mir nie. Ich werde ihn an die Stadt vermieten.",
+      "en": "I always carry my umbrella. That's why it never rains on me. I'm going to rent it out to the city.",
+      "options": [
+        [
+          "Regenschirm"
+        ],
+        [
+          "Schal"
+        ],
+        [
+          "Gürtel"
+        ],
+        [
+          "Ring"
+        ],
+        [
+          "Handschuh"
+        ],
+        [
+          "Turnschuh"
+        ]
+      ],
+      "why": "The old joke: carry an umbrella and the rain stays away."
+    },
+    {
+      "id": "ropa-wf-17",
+      "i": 23,
+      "w": "die Brille",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Ich kann ohne ___ nicht lesen. Deshalb habe ich sie ___ auf der Nase, auch beim Schlafen.",
+      "en": "I can't read without my glasses. That's why I always have them on my nose, even when I'm asleep.",
+      "options": [
+        [
+          "Brille",
+          "immer"
+        ],
+        [
+          "Uhr",
+          "immer"
+        ],
+        [
+          "Brille",
+          "nie"
+        ],
+        [
+          "Mütze",
+          "immer"
+        ],
+        [
+          "Brille",
+          "selten"
+        ],
+        [
+          "Kappe",
+          "manchmal"
+        ]
+      ],
+      "why": "Reading needs glasses; \"auch beim Schlafen\" means always."
+    },
+    {
+      "id": "ropa-wf-18",
+      "i": 32,
+      "w": "die Sonnenbrille",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Er trägt ___ auch abends in der U-Bahn. Er glaubt, so sieht er geheimnisvoll aus. Er sieht aus wie jemand, der gleich gegen eine Tür läuft.",
+      "en": "He wears sunglasses even in the underground at night. He thinks it makes him look mysterious. He looks like someone about to walk into a door.",
+      "options": [
+        [
+          "eine Sonnenbrille"
+        ],
+        [
+          "einen Hut"
+        ],
+        [
+          "einen Mantel"
+        ],
+        [
+          "einen Schal"
+        ],
+        [
+          "eine Mütze"
+        ],
+        [
+          "eine Kappe"
+        ]
+      ],
+      "why": "Walking into doors at night: he can't see, so sunglasses."
+    },
+    {
+      "id": "ropa-wf-19",
+      "i": 6,
+      "w": "der Pullover",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Den roten ___ oder den blauen? Der rote ist ___, aber der blaue war ein Geschenk von dir. Vielleicht ziehe ich einfach beide an.",
+      "en": "The red jumper or the blue one? The red one is warmer, but the blue one was a present from you. Maybe I'll just put both on.",
+      "options": [
+        [
+          "Pullover",
+          "wärmer"
+        ],
+        [
+          "Pullover",
+          "ein Geschenk"
+        ],
+        [
+          "Gürtel",
+          "wärmer"
+        ],
+        [
+          "Pullover",
+          "hässlicher"
+        ],
+        [
+          "Ring",
+          "schwerer"
+        ],
+        [
+          "Pullover",
+          "kaputt"
+        ]
+      ],
+      "why": "\"Aber\" needs a plus for the red one against the gift: warmer."
+    },
+    {
+      "id": "ropa-wf-20",
+      "i": 11,
+      "w": "die Mütze",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Im Winter ziehe ich ___ bis über die Ohren. Dann höre ich ___, und das ist das Beste am Winter.",
+      "en": "In winter I pull my woolly hat down over my ears. Then I hear nobody, and that's the best thing about winter.",
+      "options": [
+        [
+          "die Mütze",
+          "niemanden"
+        ],
+        [
+          "die Mütze",
+          "alles"
+        ],
+        [
+          "die Sonnenbrille",
+          "niemanden"
+        ],
+        [
+          "die Socke",
+          "niemanden"
+        ],
+        [
+          "die Kappe",
+          "niemanden"
+        ],
+        [
+          "die Uhr",
+          "Vögel"
+        ]
+      ],
+      "why": "A woolly hat over the ears shuts people out, which she loves."
+    },
+    {
+      "id": "ropa-wf-21",
+      "i": 9,
+      "w": "der Hut",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Ich habe ___ verloren. Seitdem friert mein Kopf, und Fremde loben meine Glatze.",
+      "en": "I've lost my hat. Since then my head has been cold, and strangers praise my bald head.",
+      "options": [
+        [
+          "meinen Hut"
+        ],
+        [
+          "meinen Schal"
+        ],
+        [
+          "meinen Handschuh"
+        ],
+        [
+          "meinen Regenschirm"
+        ],
+        [
+          "meinen Gürtel"
+        ],
+        [
+          "meinen Ring"
+        ]
+      ],
+      "why": "A cold head and a visible bald patch: the hat is gone."
+    },
+    {
+      "id": "ropa-wf-22",
+      "i": 36,
+      "w": "der Zylinder",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Zur Gala trage ich ___, Darling. Leider passt er nicht ins Taxi, also gehe ich ___.",
+      "en": "I'm wearing my top hat to the gala, darling. Sadly it doesn't fit in the taxi, so I'm going on foot.",
+      "options": [
+        [
+          "meinen Zylinder",
+          "zu Fuß"
+        ],
+        [
+          "meinen Ring",
+          "zu Fuß"
+        ],
+        [
+          "meinen Zylinder",
+          "mit dem Taxi"
+        ],
+        [
+          "meinen Schal",
+          "zu Fuß"
+        ],
+        [
+          "meinen Gürtel",
+          "ins Kino"
+        ],
+        [
+          "meinen Zylinder",
+          "schlafen"
+        ]
+      ],
+      "why": "Only a tall top hat is too big for a taxi, so she walks."
+    },
+    {
+      "id": "ropa-wf-23",
+      "i": 5,
+      "w": "das Kleid",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Alle tragen bei der Hochzeit bunte ___. Ich trage Schwarz. Es passt ___ zu meiner Laune.",
+      "en": "Everyone is wearing colourful dresses at the wedding. I'm wearing black. It goes perfectly with my mood.",
+      "options": [
+        [
+          "Kleider",
+          "perfekt"
+        ],
+        [
+          "Kleider",
+          "gar nicht"
+        ],
+        [
+          "Regenschirme",
+          "perfekt"
+        ],
+        [
+          "Badeanzüge",
+          "perfekt"
+        ],
+        [
+          "Brillen",
+          "schlecht"
+        ],
+        [
+          "Ringe",
+          "kaum"
+        ]
+      ],
+      "why": "Black against everyone's colour, and it suits her gloom perfectly."
+    },
+    {
+      "id": "ropa-wf-24",
+      "i": 30,
+      "w": "die Shorts",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Mein Nachbar trägt ___ Shorts, auch bei Schnee. Er sagt, seine Knie brauchen ___.",
+      "en": "My neighbour always wears shorts, even in the snow. He says his knees need fresh air.",
+      "options": [
+        [
+          "immer",
+          "frische Luft"
+        ],
+        [
+          "nie",
+          "frische Luft"
+        ],
+        [
+          "immer",
+          "eine Jacke"
+        ],
+        [
+          "selten",
+          "Wärme"
+        ],
+        [
+          "immer",
+          "Schatten"
+        ],
+        [
+          "manchmal",
+          "Socken"
+        ]
+      ],
+      "why": "\"Auch bei Schnee\" means always; bare knees in snow means they want air."
+    },
+    {
+      "id": "ropa-wf-25",
+      "i": 15,
+      "w": "der Schuh",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "\"Bitte zieh an der Tür die ___ aus\", hat sie gesagt. Das habe ich gemacht. Jetzt stehe ich in Socken auf ihrem Teppich, mit Mantel und Mütze.",
+      "en": "\"Please take your shoes off at the door\", she said. I did. Now I'm standing on her carpet in socks, with coat and woolly hat.",
+      "options": [
+        [
+          "Schuhe"
+        ],
+        [
+          "Handschuhe"
+        ],
+        [
+          "Jacke"
+        ],
+        [
+          "Mütze"
+        ],
+        [
+          "Brille"
+        ],
+        [
+          "Krawatte"
+        ]
+      ],
+      "why": "Standing in socks means the shoes came off, and nothing else."
+    },
+    {
+      "id": "ropa-wf-26",
+      "i": 25,
+      "w": "der Ring",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Er hat beim Abwaschen seinen ___ verloren. Jetzt sucht er ihn im ___. Seit drei Stunden. Mit einem Löffel.",
+      "en": "He lost his ring while washing up. Now he's looking for it in the drain. For three hours. With a spoon.",
+      "options": [
+        [
+          "Ring",
+          "Abfluss"
+        ],
+        [
+          "Hut",
+          "Abfluss"
+        ],
+        [
+          "Ring",
+          "Kühlschrank"
+        ],
+        [
+          "Schal",
+          "Briefkasten"
+        ],
+        [
+          "Gürtel",
+          "Garten"
+        ],
+        [
+          "Ring",
+          "Kleiderschrank"
+        ]
+      ],
+      "why": "Something small slips off while washing up and down the drain: a ring."
+    },
+    {
+      "id": "ropa-wf-27",
+      "i": 10,
+      "w": "die Kappe",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Soll ich ___ aufsetzen? Die Sonne ist stark, aber ich mag nicht, wie meine Haare danach aussehen.",
+      "en": "Should I put the cap on? The sun is strong, but I don't like how my hair looks afterwards.",
+      "options": [
+        [
+          "die Kappe"
+        ],
+        [
+          "die Brille"
+        ],
+        [
+          "die Sonnenbrille"
+        ],
+        [
+          "den Helm"
+        ],
+        [
+          "die Lesebrille"
+        ],
+        [
+          "die Taucherbrille"
+        ]
+      ],
+      "why": "Something against strong sun that flattens your hair: the cap."
+    },
+    {
+      "id": "ropa-wf-28",
+      "i": 0,
+      "w": "das T-Shirt",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Auf meinem ___ steht \"Ich bin entspannt\". Ich habe es für das Vorstellungsgespräch gekauft, weil ich so ___ bin.",
+      "en": "My T-shirt says \"I'm relaxed\". I bought it for the job interview because I'm so nervous.",
+      "options": [
+        [
+          "T-Shirt",
+          "nervös"
+        ],
+        [
+          "T-Shirt",
+          "ruhig"
+        ],
+        [
+          "T-Shirt",
+          "entspannt"
+        ],
+        [
+          "Stirnband",
+          "müde"
+        ],
+        [
+          "Kleid",
+          "faul"
+        ],
+        [
+          "Halstuch",
+          "mutig"
+        ]
+      ],
+      "why": "The slogan covers up the opposite: he's nervous."
+    },
+    {
+      "id": "ropa-wf-29",
+      "i": 37,
+      "w": "die Schleife",
+      "v": "star@3",
+      "gaps": 2,
+      "say": "Im Haar trage ich eine riesige ___, Darling. Im Theater sieht die Frau hinter mir deshalb ___.",
+      "en": "In my hair I wear a huge bow, darling. That's why the woman behind me at the theatre sees nothing.",
+      "options": [
+        [
+          "Schleife",
+          "nichts"
+        ],
+        [
+          "Schleife",
+          "alles"
+        ],
+        [
+          "Uhr",
+          "nichts"
+        ],
+        [
+          "Socke",
+          "nichts"
+        ],
+        [
+          "Schleife",
+          "besser"
+        ],
+        [
+          "Brille",
+          "gut"
+        ]
+      ],
+      "why": "A huge bow in her hair blocks the view of whoever sits behind her."
+    },
+    {
+      "id": "ropa-wf-30",
+      "i": 4,
+      "w": "der Rock",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ich trage einen ___ zur Feier. Er ist schwarz, lang und hat ___ Taschen. Das Wichtigste an jedem Rock.",
+      "en": "I'm wearing a skirt to the party. It's black, long and has big pockets. The most important thing about any skirt.",
+      "options": [
+        [
+          "Rock",
+          "große"
+        ],
+        [
+          "Rock",
+          "keine"
+        ],
+        [
+          "Hut",
+          "große"
+        ],
+        [
+          "Gürtel",
+          "große"
+        ],
+        [
+          "Schal",
+          "keine"
+        ],
+        [
+          "Rock",
+          "kaputte"
+        ]
+      ],
+      "why": "\"Das Wichtigste an jedem Rock\" is the pockets, and they're on a skirt."
+    },
+    {
+      "id": "ropa-wf-31",
+      "i": 17,
+      "w": "der Stiefel",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "Draußen liegt Schnee. Hab deine ___ an die Heizung gestellt. Sind jetzt warm.",
+      "en": "There's snow outside. Put your boots by the radiator. They're warm now.",
+      "options": [
+        [
+          "Stiefel"
+        ],
+        [
+          "Sandalen"
+        ],
+        [
+          "Badeanzüge"
+        ],
+        [
+          "Sonnenbrillen"
+        ],
+        [
+          "Shorts"
+        ],
+        [
+          "Ballettschuhe"
+        ]
+      ],
+      "why": "Snow outside: warm boots by the radiator."
+    },
+    {
+      "id": "ropa-wf-32",
+      "i": 12,
+      "w": "der Schal",
+      "v": "polite@3",
+      "gaps": 2,
+      "say": "Möchten Sie meinen ___ haben? Sie zittern ja. Ich habe früher in der Antarktis Pinguine gezählt, mir ist nie ___.",
+      "en": "Would you like my scarf? You're shivering. I used to count penguins in Antarctica, I'm never cold.",
+      "options": [
+        [
+          "Schal",
+          "kalt"
+        ],
+        [
+          "Schal",
+          "warm"
+        ],
+        [
+          "Regenschirm",
+          "kalt"
+        ],
+        [
+          "Ring",
+          "kalt"
+        ],
+        [
+          "Gürtel",
+          "langweilig"
+        ],
+        [
+          "Schal",
+          "heiß"
+        ]
+      ],
+      "why": "Shivering calls for a scarf, and an old penguin counter is never cold."
+    },
+    {
+      "id": "ropa-wf-33",
+      "i": 27,
+      "w": "die Kleidung",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Meine eigene ___ wird bald in Paris gezeigt. Entworfen habe ich sie ___, aber der Name ist großartig.",
+      "en": "My own clothing will soon be shown in Paris. I haven't designed it yet, but the name is magnificent.",
+      "options": [
+        [
+          "Kleidung",
+          "noch nicht"
+        ],
+        [
+          "Kleidung",
+          "sorgfältig"
+        ],
+        [
+          "Kleidung",
+          "wunderbar"
+        ],
+        [
+          "Socke",
+          "noch nicht"
+        ],
+        [
+          "Kleidung",
+          "mit Liebe"
+        ],
+        [
+          "Brille",
+          "sorgfältig"
+        ]
+      ],
+      "why": "\"Aber der Name ist großartig\" covers a gap: nothing is designed yet."
+    },
+    {
+      "id": "ropa-wf-34",
+      "i": 7,
+      "w": "die Jacke",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Du hängst ___ über den Stuhl? Über den Stuhl? Sie bekommt so ___ an den Schultern. Hier ist ein Bügel.",
+      "en": "You're hanging the jacket over the chair? Over the chair? It'll get bumps at the shoulders like that. Here's a hanger.",
+      "options": [
+        [
+          "die Jacke",
+          "Beulen"
+        ],
+        [
+          "die Socke",
+          "Beulen"
+        ],
+        [
+          "die Jacke",
+          "Glanz"
+        ],
+        [
+          "die Brille",
+          "Falten"
+        ],
+        [
+          "die Uhr",
+          "Beulen"
+        ],
+        [
+          "die Jacke",
+          "Farbe"
+        ]
+      ],
+      "why": "A jacket has shoulders, and a chair back pushes bumps into them."
+    },
+    {
+      "id": "ropa-wf-35",
+      "i": 18,
+      "w": "die Sandale",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Beim Wandern ist mir eine ___ gerissen. Ich bin den Rest des Weges barfuß gegangen und habe dabei einen alten Schatz gefunden.",
+      "en": "While hiking, one of my sandals broke. I walked the rest of the way barefoot and found an old treasure on the way.",
+      "options": [
+        [
+          "Sandale"
+        ],
+        [
+          "Socke"
+        ],
+        [
+          "Jacke"
+        ],
+        [
+          "Mütze"
+        ],
+        [
+          "Handtasche"
+        ],
+        [
+          "Kappe"
+        ]
+      ],
+      "why": "Going barefoot means his footwear broke: a sandal."
+    },
+    {
+      "id": "ropa-wf-36",
+      "i": 3,
+      "w": "die Jeans",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Die Oper hat keine Kleiderordnung, sagt das Internet. Also bin ich in ___ hingegangen. Ich war der Einzige, aber ich saß sehr ___.",
+      "en": "The opera has no dress code, says the internet. So I went in jeans. I was the only one, but I sat very comfortably.",
+      "options": [
+        [
+          "Jeans",
+          "bequem"
+        ],
+        [
+          "Jeans",
+          "unbequem"
+        ],
+        [
+          "einem Anzug",
+          "bequem"
+        ],
+        [
+          "einem Frack",
+          "eng"
+        ],
+        [
+          "Jeans",
+          "schlecht"
+        ],
+        [
+          "einem Smoking",
+          "steif"
+        ]
+      ],
+      "why": "No dress code, the only one in jeans, \"aber\" brings the upside: comfort."
+    },
+    {
+      "id": "ropa-wf-37",
+      "i": 2,
+      "w": "die Hose",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Du hast gesagt, ich soll eine lange ___ anziehen, weil es kalt ist. Diese ist 108 Zentimeter lang. Mir ist trotzdem ___.",
+      "en": "You said I should wear long trousers because it's cold. These are 108 centimetres long. I'm still cold.",
+      "options": [
+        [
+          "Hose",
+          "kalt"
+        ],
+        [
+          "Hose",
+          "warm"
+        ],
+        [
+          "Krawatte",
+          "kalt"
+        ],
+        [
+          "Socke",
+          "kalt"
+        ],
+        [
+          "Hose",
+          "langweilig"
+        ],
+        [
+          "Uhr",
+          "warm"
+        ]
+      ],
+      "why": "Long trousers, but only trousers: \"trotzdem\" means he's still cold."
+    },
+    {
+      "id": "ropa-wf-38",
+      "i": 34,
+      "w": "der Ballettschuh",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Sie hat sich ___ gekauft. Seit drei Monaten will sie zum Tanzkurs gehen. Bisher trägt sie sie nur als Hausschuhe.",
+      "en": "She bought herself ballet shoes. She's been meaning to go to the dance class for three months. So far she only wears them as slippers.",
+      "options": [
+        [
+          "Ballettschuhe"
+        ],
+        [
+          "Wanderschuhe"
+        ],
+        [
+          "Gummistiefel"
+        ],
+        [
+          "Skistiefel"
+        ],
+        [
+          "Sandalen"
+        ],
+        [
+          "Badeschuhe"
+        ]
+      ],
+      "why": "Bought for a dance class that never happens: ballet shoes."
+    }
+  ]
+}

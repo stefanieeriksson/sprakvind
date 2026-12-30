@@ -44,26 +44,7 @@ SUI.mkt = cfg => {
   return {
     html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
- <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div>${lvCtl(cfg)}<details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}<div class="hctl pkctl" data-hm="mkt"><span class="hl" id="h-mkt-pk">Which items</span><span class="hseg" role="group" aria-labelledby="h-mkt-pk" data-k="pk">${[
-   ['rand', 'Random'],
-   ['weak', 'Need most practice']
- ]
-   .map(
-     ([v, t]) =>
-       `<button type="button" data-v="${v}" aria-pressed="${(cfg.pk || 'rand') === v}">${t}</button>`
-   )
-   .join(
-     ''
-   )}</span><p class="hh">The shop puts out 12 things for the whole shift, always in the same places.</p></div><div class="hctl soctl" data-hm="mkt"><span class="hl" id="h-mkt-so">Shelf order</span><span class="hseg" role="group" aria-labelledby="h-mkt-so" data-k="so">${[
-   ['col', 'Columns'],
-   ['row', 'Rows']
- ]
-   .map(
-     ([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${(cfg.so || 'col') === v}">${t}</button>`
-   )
-   .join(
-     ''
-   )}</span><p class="hh">Columns: the sorted things fill the shelf top to bottom, one column at a time. Rows: left to right.</p></div>${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
+ <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div>${lvCtl(cfg)}<details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
  ]
    .concat(SIZES)
@@ -80,8 +61,6 @@ SUI.mkt = cfg => {
         uses = k => (T.options || []).includes(k);
       const tk = $('#stage .tkctl');
       if (tk) tk.hidden = !uses('ticket');
-      const pk = $('#stage .pkctl');
-      if (pk) pk.hidden = !uses('pick');
       // a two-pack shop (toys & sports): its halves, or both
       const tgc = $('#stage .tgctl');
       if (tgc) {
@@ -113,10 +92,9 @@ SUI.mkt = cfg => {
           });
         });
       }
+      otSync(s, cfg); // the Order type (games/market-harder.js, games/market-adapt.js)
       const fxc = $('#stage .fxctl');
       if (fxc) fxc.hidden = !uses('when');
-      const so = $('#stage .soctl');
-      if (so) so.hidden = !uses('order');
       $('#sgo').textContent = cfg.n ? `Open ${s.es} · ${cfg.n} customers` : `Open ${s.es}`;
       $('#sinfo').innerHTML =
         (T.intro ? T.intro(s, cfg) : '') +
@@ -347,15 +325,40 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   // customer levels (games/market-harder.js): a Chatty / Decoy customer says a hand-written order of that level half
   // the time (always without a generator); otherwise, and for Basic customers, a Basic order
   let gen = typeOf(sh).generated && genLang();
-  if (lv === 'voiced') {
+  if (lv && lv.startsWith('kind:')) {
+    // Test mode: one kind of customer (games/market-harder.js); with Voiced only on, voiced ones when there are any
+    const kd = lv.slice(5);
+    all = all.filter(x => ordKind(x.o) === kd);
+    if (vrMode(sv && sv.cfg) !== 'off' && all.some(x => x.o.v)) all = all.filter(x => x.o.v);
+    const ns = all.filter(x => !x.o.vt || !MKV_SEEN.has(x.o.vt));
+    if (ns.length) all = ns;
+    // a DNA customer: the shop's own order, or a generic one filled from the shelf (games/market-dna.js)
+    if (kd === 'dna' && mkdTurn(all.length)) {
+      const g = mkdMake(shop, shelf ? [...shelf] : sv && sv.shop === shop ? sv.shelf : null);
+      if (g) {
+        used.add(g.o.t);
+        used.last = g.o.t;
+        return g;
+      }
+    }
+    if (kd === 'single') n = 1;
+    else if (kd === 'multi') n = Math.max(2, n);
+    else gen = false;
+  } else if (lv === 'voiced') {
     // Test mode, Voiced only (games/market-voiced.js): only voiced orders, the ones not yet said this session first
     all = all.filter(x => x.o.v);
     const ns = all.filter(x => !MKV_SEEN.has(x.o.vt));
     if (ns.length) all = ns;
+    const nw = all.filter(x => x.o.hard || x.o.lv === 'dna'); // the new kinds first, while she tries them out
+    if (nw.length) all = nw;
     gen = false;
   } else if (lvShop(sh)) {
-    const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [];
-    if (own.length && (!gen || Math.random() < 0.5)) {
+    const own = lv && lv !== 'basic' ? all.filter(x => ordLv(x.o) === lv) : [],
+      vo = own.filter(x => x.o.v); // voiced orders (Test mode): 9 in 10 such customers say one (her choice, 18 Dec 2026)
+    if (vo.length && Math.random() < 0.9) {
+      all = vo;
+      gen = false;
+    } else if (own.length && (!gen || Math.random() < 0.5)) {
       all = own;
       gen = false;
     } else {
@@ -390,8 +393,9 @@ function mkOrder(shop, k, grumpy, used, shelf, things, lv) {
   used.last = pick.o.t;
   return typeOf(sh).generated ? mkVary(pick) : pick; // another colour or number (games/market-vary.js)
 }
+// Auto (her rule, 22 Dec 2026): per word for Starting Out (until you know it well), off for everyone else (games/market-adapt.js)
 const shelfLab = c => {
-  const v = hideOf('mkt', 'labels');
+  const v = madLabels();
   return v === 'on' ? true : v === 'off' ? false : wordLv(c) === 'need' || wordLv(c) === 'shaky';
 };
 const patMul = shop => 1 + (shop === 'mix' ? (perkOn('adv') ? 0.1 : 0) : perkOn(shop) ? 0.1 : 0);
@@ -458,6 +462,7 @@ function mktGo(cfg) {
   const T = typeOf(sh);
   if (T.setUp) T.setUp(sv);
   mkvAll(sv); // Test mode, Voiced only: All / Unapproved (games/market-voiced.js)
+  madStart(sv, sh, cfg); // Test mode: Adaptive Market (games/market-adapt.js)
   inProg = 'mkt';
   look('market');
   const sc = shopCol(sh);
@@ -494,10 +499,22 @@ function mktNext() {
   const T = typeOf(s.sh);
   if (T.next) return T.next(customer());
   const cu = customer(),
-    lv = mkvOnly(s) ? 'voiced' : T.levels ? lvPick(s.cfg) : 'basic',
-    od = T.order
-      ? T.order(s)
-      : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv);
+    lv =
+      s.plan && s.plan[s.i]
+        ? 'kind:' + s.plan[s.i].sub
+        : mkvOnly(s)
+          ? 'voiced'
+          : T.levels
+            ? lvPick(s.cfg)
+            : 'basic',
+    od =
+      (s.plan && s.plan[s.i] && s.plan[s.i].od) || // Adaptive Market: picked at the start (games/market-adapt.js)
+      (T.order
+        ? T.order(s)
+        : mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, lv) ||
+          (s.plan
+            ? mkOrder(s.shop, s.i, cu.grumpy, s.used, s.shelf ? new Set(s.shelf) : null, s.fxset, 'basic')
+            : null));
   if (od && od.o && od.o.vt) MKV_SEEN.add(od.o.vt);
   if (!od) {
     toast('This shop has no orders in this language file');
@@ -530,7 +547,8 @@ function mktNext() {
           .concat(lines.map(l => l.c));
   shelf = s.shelf ? shelf : T.sorted ? shelfSort(s.shop, shelf) : mix(shelf);
   // a Chatty / Decoy customer with a Basic order says one more thing (games/market-harder.js), before or after it
-  const hx = ordLv(od.o) === 'basic' && lv !== 'voiced' ? lvExtra(lv, lines, shelf) : null;
+  const hx =
+    ordLv(od.o) === 'basic' && lv !== 'voiced' && !lv.startsWith('kind:') ? lvExtra(lv, lines, shelf) : null;
   if (hx) {
     txt = hx.after ? txt + ' ' + hx.t : hx.t + ' ' + txt;
     ten = ten ? (hx.after ? ten + ' ' + hx.en : hx.en + ' ' + ten) : ten;
@@ -817,10 +835,16 @@ function mkServe(timeout) {
     }),
     ok
   );
-  if (!ok)
+  if (!ok) {
     asked.forEach(g => {
       if (g.k !== 'ok' && !s.missW.includes(g.l.c)) s.missW.push(g.l.c);
     });
+    // something served that wasn't asked for is a word to look at again too (every kind of order alike)
+    grade.forEach(g => {
+      if (g.k === 'extra' && g.t.c && !s.missW.includes(g.t.c)) s.missW.push(g.t.c);
+    });
+  }
+  madServed(s, ok, timeout); // Adaptive Market (games/market-adapt.js)
   scored(s, ok);
   let tip = 0;
   let nice = '';
@@ -907,7 +931,7 @@ function mkArrange(s) {
   const kids = [...g.children];
   kids.forEach((k, i) => (k.dataset.k = k.dataset.k || i));
   const byK = kids.slice().sort((a, b) => a.dataset.k - b.dataset.k);
-  if ((s.cfg && s.cfg.so) === 'row') return byK.forEach(k => g.appendChild(k));
+  if (S.mso) return byK.forEach(k => g.appendChild(k)); // Settings → Market: shelf in rows
   const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 4,
     rows = Math.ceil(byK.length / cols);
   byK
@@ -943,12 +967,13 @@ function mktEnd() {
     paint();
     save();
   }
+  madAfter(s); // Adaptive Market: one step up or down (games/market-adapt.js)
   const d = new Date(),
     promo = mkAfterShift(s);
   st.innerHTML =
     (promo ? mkBadge(promo) : '') +
     `<div class="mkend"><div class="mkendh" style="--a1:${s.sh.aw[0]};--a2:${s.sh.aw[1]}"><span class="mkaw" aria-hidden="true"></span><b lang="${LANG.code}">${esc(s.sh.es)}</b><span>Shift report · ${d.getDate()} ${d.toLocaleString('en', { month: 'short' })}</span></div>
- <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : ''}
+ <div class="mkendb"><div class="big"><b>${s.right} of ${s.n}</b><span>customers happy · ${pct(s)}%</span></div>${madOffers(s)}${madEnd(s)}${S.mopen ? '<p class="hh">Open all markets is on, so this shift didn’t count toward promotion.</p>' : ''}
  <dl class="rstats mkst"><div><dt>Tips</dt><dd>+${s.tips} chips${bonus ? ' · +1 bonus' : ''}</dd></div><div><dt>Shop</dt><dd lang="${LANG.code}">${esc(s.sh.es)}</dd></div><div><dt>Patience bonus</dt><dd>${patMul(s.shop) > 1 ? '+10%' : '–'}</dd></div></dl>
  ${
    s.missW.length
@@ -962,11 +987,14 @@ function mktEnd() {
              `<button type="button" class="pnb g-${m}" data-pn="${m}" title="Practise these ${pl(s.missW.length, 'word')} in ${n}" aria-label="Practise these ${pl(s.missW.length, 'word')} in ${n}"><span class="gi" aria-hidden="true">${gameSVG(m)}</span></button>`
          )
          .join('')}</div>`
-     : `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
+     : s.right === s.n
+       ? `<p>Every order spot on. <span lang="${LANG.code}">${esc(UIX.nice)}</span></p>`
+       : ''
  }${mkvEnd()}</div></div>` +
     endBtns(s);
   bindEnd(s);
   mkvEndBind(st);
+  madOffersBind(st, s); // harder / easier, labels on / off (games/market-adapt.js)
   st.querySelectorAll('[data-pn]').forEach(b => (b.onclick = () => practiseShift(b.dataset.pn, s.missW)));
 }
 
@@ -1000,12 +1028,14 @@ game('mkt', {
     // customer levels (games/market-harder.js), per language; the old shared "Harder sentences" switch seeds both
     ch: d.ch === 'on' || (d.ch === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
     dc: d.dc === 'on' || (d.dc === undefined && ((S.hide || {}).mkt || {}).hard === 'on') ? 'on' : 'off',
-    vo: vrSetup(d) // Test mode: Voiced only (core/voiced.js)
+    // the Order type (games/market-adapt.js): Adaptive, or the types picked by hand and their weights
+    ot: typeof d.ot === 'string' && d.ot ? d.ot : 'adaptive',
+    ow: d.ow && typeof d.ow === 'object' ? d.ow : {}
   }),
   opts: [
     [
       'labels',
-      'off',
+      'auto',
       [
         ['auto', 'Auto'],
         ['on', 'On'],
@@ -1024,7 +1054,7 @@ game('mkt', {
     ]
   ],
   optsNote:
-    'Auto: labels show until you know a word well. Listen only: the order is read aloud when the customer arrives and shows after you serve.',
+    'Auto: for beginners, labels show until you know a word well; otherwise they are off. After a shift the game may suggest switching them on or off. Listen only: the order is read aloud when the customer arrives and shows after you serve.',
   hide: { more: 'off', when: 'off' }, // the ticket office's own options (games/market-services.js); when: the fix-it service (games/market-fix.js)
   keys: [
     ['Q', 'hear the order'],

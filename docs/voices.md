@@ -28,7 +28,7 @@ it never changes an id that is there): sentences `<pack>-<word place>-<n>` (`fee
 (`cafe-37`). With the language it is the item's code, `sv:feel-12-2`, the same way in Trains and the Market.
 
 `node tools/voiced-check.js` checks the files (format, places in the pack, voices and versions, ids, items the shop
-sells, numbers, levels; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
+sells, numbers, levels, the spread of hard and DNA orders: two things, numbers above 1, colours; warnings for length, semicolons, "!" and a Chatty order that names another shelf item). Every
 voiced PR runs it; a merge can too. It doesn't judge the language: that stays a separate pass.
 
 ## Her review in the game (Test mode; core/voiced.js)
@@ -51,10 +51,10 @@ voiced PR runs it; a merge can too. It doesn't judge the language: that stays a 
 Each voice has a gender (he / she after the weight). In languages where words change with the speaker's gender
 (es, fr…), use it, the same in every sentence of that voice.
 
-Weight 3 = written about three times as often as weight 1 (total 20). The description is exactly what goes into a
+Weight 2 = written about twice as often as weight 1 (total 16; deadpan went from 3 to 1 for everything new, her call, 22 Dec 2026, the orders already written keep theirs). The description is exactly what goes into a
 prompt. "From" is the number in ideas-personalities.md; "Test code" is its code in Tests 3 and 4.
 
-### deadpan (v3, weight 3, she)
+### deadpan (v3, weight 1, she)
 
 From 4; test code X3.
 
@@ -122,7 +122,10 @@ Changelog:
 - v2 (14 Dec): attention on himself.
 - v3 (Test 4): no catchphrase.
 
-### star (v3, weight 2, she)
+### star (v3, weight 0, she)
+
+**Not used for new writing** (her call, 22 Dec 2026): every line turned to fame and the limelight, so she doesn't
+work as a voice. Her existing sentences and orders stay; she is out of the slot lists.
 
 From 24; test code X8.
 
@@ -144,16 +147,17 @@ Changelog:
 - v2 (14 Dec): props out.
 - v3 (Test 3): kindness through actions is his core ("Fed your cat.").
 
-### polite (v3, weight 1, he)
+### polite (v4, weight 1, he)
 
 From 17; test code X6.
 
-Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
+Gentle, endlessly supportive and over-polite. Puts others first, asks permission for small things, and now and then mentions a very strange part of his past as if it were normal. Irritated by: conflict, anyone feeling left out. Excited by: helping, someone saying yes, team spirit. Shows his politeness in what he does and how he puts things (asking first, putting others first), not in set phrases. Ordinary please, thank you and sorry are fine; what tires is leaning on the same hedging phrase line after line, so he varies how he asks. Vibe: soft, careful, oddly specific. In one line: the kindest helper, with a past nobody asks about. Type: INFJ, Green.
 
 Changelog:
 - v1: spreadsheets, schedules.
 - v2 (14 Dec): order, helping.
 - v3 (Test 3): the strange past only now and then (it was in every line).
+- v4 (22 Dec): politeness in deeds, not stock phrases (of 94 Swedish orders, 68 said "tack", 25 "förlåt").
 
 ### bigtalk (v3, weight 1, he)
 
@@ -192,5 +196,6 @@ Changelog:
 
 ## Dropped
 
+- 24 (star): out of the slot lists on 22 Dec 2026 (see above); kept as a heading so her old lines still check.
 - 2 (Leslie), 8 (Phoebe), 19 (CJ), 26 (Ted): after Tests 1–2.
 - 10 (Homer): after Test 4; the model brings his food back even when the description has none.

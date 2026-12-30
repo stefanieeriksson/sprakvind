@@ -11,7 +11,9 @@
 //   Every DNA group Solid once: ONE pick. DNA gives no other picks, and neither picks nor the Market open DNA groups.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
-//   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2).
+//   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2,
+//   Adjectives 4 needs Adjectives 3, Adverbs 4 needs Adverbs 3). The five topic verb packs need Verbs 1 Solid once
+//   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors); her rule, 20 Dec 2026).
 //   The Study Hall never opens anything, not on its end screen and not when it is left (her rule, 17 Dec 2026): its words
 //   count, so a group or pack that got Solid there opens the next one at the end of the next other activity.
 //   Losing Solid takes nothing away; getting it back earns nothing.
@@ -28,7 +30,19 @@
 // - A language with none of the starter packs (a custom language file) has every pack open.
 const PSTART = ['cafe', 'num', 'col', 'adj', 'adv', 'gente', 'ani', 'ciudad', 'fruta', 'verb', 'pron'];
 const PSTART_DNA = ['cafe', 'num'];
-const PREQ = { verb2: 'verb', verb3: 'verb2', adj2: 'adj', adv2: 'adv', adj3: 'adj2', adv3: 'adv2' };
+const PREQ = {
+  verb2: 'verb',
+  verb3: 'verb2',
+  adj2: 'adj',
+  adv2: 'adv',
+  adj3: 'adj2',
+  adv3: 'adv2',
+  adj4: 'adj3',
+  adv4: 'adv3'
+};
+// packs that can only be picked once another pack has been Solid (its first Solid counts; losing it takes nothing)
+const PSOL = { vhealth: 'verb', vmoney: 'verb', vtalk: 'verb', vsoc: 'verb', vtravel: 'verb' };
+const psolOk = id => !PSOL[id] || !FAM.some(x => x.id === PSOL[id]) || !!pg().sol[PSOL[id]];
 const progOn = () => FAM.some(f => PSTART.includes(f.id));
 const dnaFams = () => FAM.filter(f => f.dna && f.parts.length);
 // the groups of a DNA pack in steps: [[the first ones], [the next], …]
@@ -123,6 +137,7 @@ function lockWhy(id) {
   }
   const f = fam(id),
     q = PREQ[id];
+  if (!psolOk(id)) return `${f.en}: you can pick it once ${fam(PSOL[id]).en} is Solid`;
   return q && FAM.some(x => x.id === q) && !packOwn(q)
     ? `${f.en}: you can pick it after ${fam(q).en}`
     : `${f.en}: you can pick it when one of your packs turns Solid`;
@@ -130,7 +145,10 @@ function lockWhy(id) {
 // the packs a player can pick now: locked, with their prerequisite (if the language has it) unlocked
 const pickable = () =>
   FAM.filter(
-    f => !packOwn(f.id) && (!PREQ[f.id] || !FAM.some(x => x.id === PREQ[f.id]) || packOwn(PREQ[f.id]))
+    f =>
+      !packOwn(f.id) &&
+      (!PREQ[f.id] || !FAM.some(x => x.id === PREQ[f.id]) || packOwn(PREQ[f.id])) &&
+      psolOk(f.id)
   );
 const picksWaiting = () => (progOn() && pickable().length ? pg().pk : 0);
 // the packs a list of words comes from that are not open now (for the Pet's and the Witness's levels)

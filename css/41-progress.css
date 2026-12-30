@@ -1,0 +1,548 @@
+/* 41-progress.css: The progress panel (ui/progress.js), opened from the logo: one content, three designs (.prg1 – .prg3), and 4–7 with other content (.pidea). */
+.prgc {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 28px 28px 24px;
+}
+.prgc h2 {
+  grid-column: 1/-1;
+  padding-right: 44px;
+  font-size: clamp(32px, 4.6vw, 44px);
+  line-height: 1.05;
+}
+.ps {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: 20px;
+}
+.ps p {
+  margin: 0;
+}
+.ps h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+.pbig {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pbig b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 0.95;
+}
+.pbig span {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pnm {
+  margin-top: 6px !important;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.pnote {
+  margin-top: 10px !important;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.pnote:empty {
+  display: none;
+}
+.pwk {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 16px 0 0;
+  padding: 0;
+  text-align: center;
+}
+.pwk span:not(.sr) {
+  font-size: 13px;
+  font-weight: 700;
+}
+.pwk i {
+  display: block;
+  margin: 0 auto 6px;
+}
+.pbed {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+}
+.pbed svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prgbar {
+  display: block;
+  height: 14px;
+  margin-top: 12px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.prgbar i {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+}
+.ppetc {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 14px;
+  grid-column: 1/-1;
+}
+.prgpic {
+  grid-row: 1/3;
+}
+.prgpic svg {
+  display: block;
+  width: 96px;
+  height: auto;
+  overflow: visible;
+}
+.plink {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prgfoot {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.prgfoot .pri {
+  min-height: 58px;
+  padding: 6px 28px;
+  border: 0;
+  border-radius: 16px;
+  text-align: left;
+}
+.prgfoot .pri > span {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.prgfoot .pri small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 1: evening: a street lamp for every day played */
+.prg1 {
+  background: #1a2747;
+  color: #fff3df;
+}
+.prg1 .ps {
+  background: #243459;
+}
+.prg1 .pnote {
+  color: #cdd6ee;
+}
+.prg1 .pbig b {
+  color: #ffd36b;
+}
+.prg1 .pstreak {
+  grid-column: 1/-1;
+  padding-bottom: 18px;
+  background: #2c3654;
+}
+.prg1 .pwk {
+  padding-bottom: 0;
+}
+.prg1 .pwk i {
+  height: 66px;
+  background:
+    radial-gradient(circle at 50% 13px, var(--lamp, #3f4d78) 0 11px, transparent 11.5px),
+    linear-gradient(#56638f, #56638f) 50% 100%/4px 44px no-repeat;
+}
+.prg1 .pwk .on {
+  --lamp: #ffd36b;
+}
+.prg1 .pwk .on i {
+  filter: drop-shadow(0 0 8px rgba(255, 211, 107, 0.7));
+}
+.prg1 .pwk li:not(.on) span {
+  color: #a9b5d6;
+}
+.prg1 .pwk .now span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prg1 .pbed {
+  padding: 8px 8px 0;
+  border-bottom: 12px solid #8a4a35;
+  border-radius: 0 0 6px 6px;
+}
+.prg1 .pflow {
+  grid-row: span 2; /* beside Closest to Solid and Next up */
+}
+.prg1 .prgbar {
+  background: #16203c;
+}
+.prg1 .prgbar i {
+  background: #ffd36b;
+}
+.prg1 .prgfoot .pri {
+  background: #ffd36b;
+  color: #2a1a05;
+}
+
+/* 2: big and bold: coloured blocks with huge numbers */
+.prg2 {
+  gap: 0;
+  padding: 0;
+  background: #fff6ea;
+}
+.prg2 h2 {
+  padding: 28px 70px 18px 30px;
+}
+.prg2 .ps {
+  padding: 24px 30px;
+  border-radius: 0;
+}
+.prg2 .pbig {
+  display: block;
+}
+.prg2 .pbig b {
+  display: block;
+  font-size: clamp(92px, 15vw, 136px);
+  line-height: 0.84;
+}
+.prg2 .pbig span {
+  display: block;
+  margin-top: 10px;
+  font-size: 20px;
+}
+.prg2 .pstreak {
+  background: #b5452a;
+  color: #fff6ea;
+}
+.prg2 .pstreak .pnote {
+  color: #ffe3d2;
+}
+.prg2 .pwk i {
+  width: 100%;
+  height: 26px;
+  border-radius: 6px;
+  background: #8e3019;
+}
+.prg2 .pwk .on i {
+  background: #f2b134;
+}
+.prg2 .pwk .now i {
+  box-shadow: 0 0 0 3px #fff6ea;
+}
+.prg2 .pflow {
+  background: #6f8f3a;
+  color: #fbfff0;
+}
+.prg2 .pflow .pnote {
+  color: #f1f8dc;
+}
+.prg2 .pclose {
+  background: #f2b134;
+  color: #3b1a0c;
+}
+.prg2 .pnext {
+  background: #f7e3cd;
+}
+.prg2 .pnm {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+}
+.prg2 .prgbar {
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.prg2 .prgbar i {
+  background: #7a2a12;
+}
+.prg2 .ppetc {
+  background: #fff6ea;
+}
+.prg2 .prgfoot {
+  margin: 0;
+  padding: 18px 30px 24px;
+}
+.prg2 .prgfoot .pri {
+  background: #7a2a12;
+  color: #fff;
+}
+
+/* 3: light: a branch with a leaf for every day, and the flowers in a bed */
+.prg3 {
+  background: #fffaf3;
+}
+.prg3 h2 {
+  color: #1f4a5c;
+}
+.prg3 .ps {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #dbe8ec;
+}
+.prg3 .pnote {
+  color: var(--mute);
+}
+.prg3 .pstreak {
+  background: #cfe6ee;
+  box-shadow: none;
+  color: #1f4a5c;
+}
+.prg3 .pstreak .pnote {
+  color: #2d5a6d;
+}
+.prg3 .pwk {
+  position: relative;
+}
+.prg3 .pwk::before {
+  content: '';
+  position: absolute;
+  inset: 30px 0 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: #7d5a3c;
+}
+.prg3 .pwk i {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
+  border-radius: 100% 3px 100% 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2.5px #8fb3c0;
+}
+.prg3 .pwk .on i {
+  background: #6f8f3a;
+  box-shadow: none;
+}
+.prg3 .pwk .now i {
+  box-shadow: inset 0 0 0 3px #b5452a;
+}
+.prg3 .pwk .now.on i {
+  background: #b5452a;
+}
+.prg3 .pflow {
+  background: #e3eed0;
+  box-shadow: none;
+  color: #2f431a;
+}
+.prg3 .pflow .pnote {
+  color: #4a6230;
+}
+.prg3 .prgbar {
+  background: #e8f2f5;
+}
+.prg3 .prgbar i {
+  background: #1f4a5c;
+}
+.prg3 .prgfoot .pri {
+  background: #1f4a5c;
+  color: #fff;
+}
+/* designs 4–7 (ui/progress-ideas.js): one idea across the panel, in design 3's look */
+.pidea {
+  grid-column: 1/-1;
+}
+.pidea h3 {
+  margin-bottom: 4px;
+}
+.psits ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.psits li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+}
+.psits li b {
+  font-size: 15.5px;
+}
+.psits li small {
+  grid-column: 2;
+  color: var(--mute);
+  font-size: 13px;
+}
+.psits .lv3 small {
+  color: #4a6230;
+  font-weight: 700;
+}
+.pdots {
+  grid-row: span 2;
+  display: flex;
+  gap: 3px;
+}
+.pdots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 100% 2px 100% 2px;
+  box-shadow: inset 0 0 0 2px #8fb3c0;
+}
+.pdots i.on {
+  background: #6f8f3a;
+  box-shadow: none;
+}
+.ptown svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+}
+.ptown text {
+  font:
+    700 13px Manrope,
+    system-ui,
+    sans-serif;
+  fill: #2b2a3a;
+}
+.pmix {
+  display: flex;
+  gap: 3px;
+  height: 34px;
+  margin: 12px 0 8px;
+}
+.pmix i {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 8px;
+  color: #fff;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.pmix .k0 {
+  background: #8fb3c0;
+  color: #1f4a5c;
+}
+.pmix .k1 {
+  background: #6f8ca3;
+}
+.pmix .k2 {
+  background: #d9a441;
+  color: #3b1f0c;
+}
+.pmix .k3 {
+  background: #c9704f;
+}
+.pmix .k4 {
+  background: #1f4a5c;
+}
+.pmknx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #dbe8ec;
+}
+.pmknx span {
+  color: var(--mute);
+}
+.pcmp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 30px;
+  margin: 6px 0 12px;
+}
+.pcmp p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.pcmp b {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 40px;
+  color: #1f4a5c;
+}
+.pcmp .was b {
+  color: #8fb3c0;
+}
+.pbars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.pbars .bb {
+  position: relative;
+  display: block;
+  height: 90px;
+}
+.pbars .bb i {
+  position: absolute;
+  bottom: 0;
+  border-radius: 6px 6px 2px 2px;
+}
+.pbars .lw {
+  left: 8%;
+  width: 52%;
+  background: #dbe8ec;
+}
+.pbars .tw {
+  right: 8%;
+  width: 52%;
+  background: #1f4a5c;
+}
+.pbars .now small {
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .prgc {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 22px 14px 16px;
+  }
+  .psits ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prg1 .pflow {
+    grid-row: auto;
+  }
+  .prg2 {
+    gap: 0;
+    padding: 0;
+  }
+  .prg2 h2 {
+    padding: 22px 60px 14px 20px;
+  }
+  .prg2 .ps {
+    padding: 20px;
+  }
+  .prg2 .pbig b {
+    font-size: 84px;
+  }
+}
