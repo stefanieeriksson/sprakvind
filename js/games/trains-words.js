@@ -165,13 +165,87 @@ function trwKeyQ() {
 }
 const trwAnswer = c => `${es1(c.es)}${spk(c.es, 0, 'Q')} <span class="muted">· ${esc(c.en)}</span>${exp2(c)}`;
 
+// ---------- what was wrong: one row, as the Market's counter shows it (her choice, 31 Dec 2026) ----------
+// The correct answer in its order, with what you did to it: ok = green ✓; move = amber, the right piece in the wrong place
+// (it stands where it belongs); miss = dashed grey, put in for you; bad = red and struck out, it doesn't belong (it stands
+// where you put it). toks: the correct pieces, got: yours. A word can be cut in other ways (t + a for "ta"): word = true
+// lets such a group count as the same.
+function fixRow(toks, got, word) {
+  const low = t => t.toLocaleLowerCase(LANG.code),
+    a = got.map(low),
+    b = toks.map(low),
+    n = a.length,
+    m = b.length,
+    most = word ? 9 : 1,
+    // B[i][j]: the best match of a from i with b from j: {v: letters right, i, j: how many pieces of each go together}
+    B = Array.from({ length: n + 1 }, () => Array.from({ length: m + 1 }, () => ({ v: 0, i: 0, j: 0 })));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--) {
+      let best =
+        B[i + 1][j].v >= B[i][j + 1].v ? { v: B[i + 1][j].v, i: 1, j: 0 } : { v: B[i][j + 1].v, i: 0, j: 1 };
+      for (let x = 1; x <= most && i + x <= n; x++)
+        for (let y = 1; y <= most && j + y <= m; y++) {
+          const p = a.slice(i, i + x).join('');
+          if (p !== b.slice(j, j + y).join('')) continue;
+          const v = B[i + x][j + y].v + p.length;
+          if (v > best.v) best = { v, i: x, j: y };
+        }
+      B[i][j] = best;
+    }
+  const out = [];
+  let i = 0,
+    j = 0;
+  while (i < n || j < m) {
+    const s = i < n && j < m ? B[i][j] : { i: i < n ? 1 : 0, j: i < n ? 0 : 1 };
+    if (s.i && s.j)
+      for (let x = 0; x < s.i; x++)
+        out.push({ k: 'ok', t: s.i === s.j ? toks[j + x] : got[i + x], at: j + x });
+    else if (s.i) out.push({ k: 'bad', t: got[i] });
+    else out.push({ k: 'miss', t: toks[j], at: j });
+    i += s.i;
+    j += s.j;
+  }
+  // a missing piece that you did use somewhere else: only its place was wrong
+  for (const x of out) {
+    if (x.k !== 'miss') continue;
+    const y = out.findIndex(z => z.k === 'bad' && low(z.t) === low(x.t));
+    if (y < 0) continue;
+    x.k = 'move';
+    out[y].gone = true;
+  }
+  return out.filter(x => !x.gone);
+}
+const SNT_MARK = '<i class="snm" aria-hidden="true">✓</i>';
+const FIX_SIGN = {
+  ok: ['✓', 'Correct'],
+  move: ['⇄', 'Wrong place'],
+  miss: ['+', 'Missing'],
+  bad: ['✗', 'Doesn’t belong']
+};
+// the pieces; text(x) = how one is written (a sentence's first word has its capital)
+const fixHTML = (row, text = x => x.t) =>
+  row
+    .map(
+      (x, i) =>
+        `<span class="stile fx-${x.k}" style="--i:${i}" lang="${LANG.code}"><i class="snm" aria-hidden="true">${FIX_SIGN[x.k][0]}</i>${x.k === 'bad' ? `<s>${esc(text(x))}</s>` : esc(text(x))}</span>`
+    )
+    .join('');
+// what the colours mean, only the ones there are
+const fixKey = row =>
+  `<p class="fxkey">${Object.keys(FIX_SIGN)
+    .filter(k => row.some(x => x.k === k))
+    .map(
+      k => `<span class="fx-${k}"><i aria-hidden="true">${FIX_SIGN[k][0]}</i> <b>${FIX_SIGN[k][1]}</b></span>`
+    )
+    .join('')}</p>`;
+
 // ---------- a word to build outside Trains: the Casino's 4 chip, the Study Hall's Write it ----------
 // can it be built (a language with syllables, a word that can be cut up)
 const bldCan = c => trwHas() && !!trwParts(c);
 const BLD_HTML =
   '<div class="bldw" aria-label="Your word" aria-live="polite"></div><div class="bldl" role="group" aria-label="Pieces to pick"></div>';
 // in el (which holds BLD_HTML), with the crates of a Trains level; change(n) after every pick, n = how many are placed.
-// check() locks it: {ok, note}; back() takes the last one off
+// check() locks it and shows what was wrong: {ok, fix: that row, or ''}
 function bldOpen(el, c, d, change) {
   const t = trwTiles(c, d),
     all = mix(t.toks.concat(t.extra)),
@@ -197,14 +271,22 @@ function bldOpen(el, c, d, change) {
   };
   draw();
   return {
-    back: () => (at.pop(), draw()),
     check: () => {
       const got = at.map(k => all[k]).join(''),
         ok = trwOk(c).has(trwFlat(got));
       done = true;
       el.querySelectorAll('.stile').forEach(x => (x.disabled = true));
       top.classList.add(ok ? 'ok' : 'bad');
-      return { ok, note: ok ? '' : `You built <b>${es1(got)}</b>` };
+      if (ok) return { ok, fix: '' };
+      const row = fixRow(
+          t.toks,
+          at.map(k => all[k]),
+          true
+        ),
+        html = fixHTML(row);
+      top.innerHTML = html;
+      low.innerHTML = fixKey(row);
+      return { ok, fix: `<div class="bldw fixed">${html}</div>${fixKey(row)}` };
     }
   };
 }
@@ -227,26 +309,6 @@ function sntPlaced(cu) {
     })
     .filter(j => j >= 0);
 }
-// which of your carriages are right at the end: the longest run of them in the right order, so that one missing word
-// doesn't turn everything after it red
-function sntGood(cu) {
-  const low = t => t.toLocaleLowerCase(LANG.code),
-    a = sntText(cu),
-    b = cu.toks.map(low),
-    n = a.length,
-    m = b.length,
-    L = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0));
-  for (let i = n - 1; i >= 0; i--)
-    for (let j = m - 1; j >= 0; j--)
-      L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  const out = new Set();
-  for (let i = 0, j = 0; i < n && j < m;)
-    if (a[i] === b[j]) (out.add(i), i++, j++);
-    else if (L[i + 1][j] >= L[i][j + 1]) i++;
-    else j++;
-  return out;
-}
-const SNT_MARK = ok => `<i class="snm" aria-hidden="true">${ok ? '✓' : '✗'}</i>`;
 // can the train be checked: nothing left open, and not the same train that was just wrong
 function sntReady(cu) {
   if (cu.done || !cu.picked.length || cu.picked.includes(null)) return false;

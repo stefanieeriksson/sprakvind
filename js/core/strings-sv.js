@@ -2637,11 +2637,13 @@ window.SV_STRINGS = {
   'Picked from all your open packs when you start.': 'Väljs bland alla dina öppna paket när du börjar.',
   '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket',
   'The green carriage with ✓ is in the correct place.': 'Den gröna vagnen med ✓ står på rätt plats.',
-  'The correct train': 'Rätt tåg',
   'Every word, first time, no skips!': 'Alla ord direkt, utan att hoppa över!',
   'first time, without skipping': 'direkt, utan att hoppa över',
   'skip with ‹ ›': 'överhoppat med ‹ ›',
   'skips with ‹ ›': 'överhoppade med ‹ ›',
   skips: 'överhoppade',
-  '# of # correct the first time, in # rounds': '# av # rätt direkt, på # rundor'
+  '# of # correct the first time, in # rounds': '# av # rätt direkt, på # rundor',
+  Correct: 'Rätt',
+  'Wrong place': 'Fel plats',
+  'Doesn’t belong': 'Hör inte hit'
 };

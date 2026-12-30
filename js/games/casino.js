@@ -103,23 +103,21 @@ function casShort(cfg) {
           : `${pl(have, 'word')} to choose from.`;
   $('#sgo').disabled = !!test && !have;
 }
-// The 4 chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
+// The 4th chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
 // and do without the four answers: you build the word from syllables, with the same crates as Trains' Easy
 // (bldOpen in games/trains-words.js; only the languages that has syllables).
 const casCan = c => c.dir === 'p' && !bs.wk && hideOf('bet', 'typ') === 'on' && bldCan(c);
 function casBuild(c, onDone) {
   $('#stage .opts').insertAdjacentHTML(
     'afterend',
-    `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" id="casun">Take one back</button><button type="button" class="pri" id="casok">Check</button></div></div>`
+    `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" class="pri" id="casok">Check</button></div></div>`
   );
-  const un = $('#casun'),
-    ok = $('#casok'),
-    b = bldOpen($('#stage .casbuild'), c, 'e', n => (un.disabled = ok.disabled = !n));
-  un.onclick = b.back;
+  const ok = $('#casok'),
+    b = bldOpen($('#stage .casbuild'), c, 'e', n => (ok.disabled = !n));
   ok.onclick = () => {
     const x = b.check();
-    un.disabled = ok.disabled = true;
-    onDone(x.ok, '', x.note);
+    ok.parentNode.style.visibility = 'hidden'; // Next is on the result card
+    onDone(x.ok, '');
   };
 }
 
@@ -346,8 +344,7 @@ function betNext() {
     betRow(note || (can ? 'Bet 4 to build the word yourself, with no answers to pick from.' : ''), lim, can);
   let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
-  const done = (ok, t, note2) => {
-    const said = note2 ? `<p class="casnote">${note2}</p>` : '';
+  const done = (ok, t) => {
     if (s.replay) {
       s.rr.push({ c: base, ok });
       beep(ok);
@@ -357,7 +354,7 @@ function betNext() {
         res(
           ok ? 'good' : 'bad',
           ok ? 'Correct · practice, no chips' : 'Not quite · practice, nothing lost',
-          said + (ok ? exp2(c) : theAns(c)),
+          ok ? exp2(c) : theAns(c),
           'Replay'
         ),
         rlBtn(base) + B('nx', 'Next', 1)
@@ -396,7 +393,7 @@ function betNext() {
       res(
         ok ? 'good' : 'bad',
         payTitle(ok, pay, stake),
-        s.wk ? wkBody(c, t) : said + (ok ? exp2(c) : theAns(c)),
+        s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
         mult > 1 ? 'Double or nothing' : ''
       ),
       (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
@@ -619,7 +616,7 @@ game('bet', {
         ['off', 'Off'],
         ['on', 'On']
       ],
-      'The 4 chip'
+      'The 4th chip'
     ]
   ],
   extra: d => ({ sw: swOf(d.sw).join('+') }), // Starts with (core/starts.js)
@@ -627,7 +624,7 @@ game('bet', {
   optsNote: () =>
     NOTE_WORD +
     (trwHas()
-      ? ' The 4 chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from.'
+      ? ' The 4th chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from.'
       : ''),
   keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',

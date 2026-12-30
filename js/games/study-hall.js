@@ -247,7 +247,7 @@ function cardNext() {
   const judged = r => {
     flipCard();
     $('#jr').innerHTML =
-      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}`;
+      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}${r.fix || ''}`;
     fill('', B('nx', 'Next', 1));
     $('#nx').onclick = () => grade(r.ok);
     $('#nx').focus({ preventScroll: true });
@@ -264,7 +264,8 @@ function cardNext() {
     const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', k => (n = k));
     $('#show').onclick = () => {
       if (!n) return selfGrade();
-      judged(b.check());
+      const x = b.check();
+      judged({ ok: x.ok, note: '', fix: x.fix });
     };
     return;
   }

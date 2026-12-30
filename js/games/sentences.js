@@ -462,29 +462,35 @@ function sntDraw() {
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
-  // the answer is in: which carriages were right, and the right train under yours when it wasn't
-  const good = cu.done && !cu.right ? sntGood(cu) : null,
-    fix = good && (good.size < cu.toks.length || good.size < cu.picked.length),
-    end = ok => (ok ? ' ok' : ' no');
+  // the answer is in and wrong: what was right, misplaced, missing or too much, in one train (fixRow in games/trains-words.js)
+  const fix =
+    cu.done && !cu.right
+      ? fixRow(
+          cu.toks,
+          cu.picked.map(k => cu.all[k]),
+          cu.w
+        )
+      : null;
   $('#sntans').classList.toggle('again', !!cu.tried && !cu.done);
   // the carriages, then the engine at the front (on the right): it moves along as the train grows
-  $('#sntans').innerHTML =
-    (cu.picked.length
-      ? cu.picked
-          .map((k, j) =>
-            k === null
-              ? `<button type="button" class="stile gap" data-pk="${j}" style="--i:${j}" aria-label="A gap: the next crate goes here"></button>`
-              : k === cu.hint && !cu.done
-                ? `<span class="stile ok" style="--i:${j}" lang="${L}">${SNT_MARK(true)}${esc(look(cu.all[k], j))}</span>`
-                : `<button type="button" class="stile${cu.done ? end(!good || good.has(j)) : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${cu.done ? SNT_MARK(!good || good.has(j)) : ''}${esc(look(cu.all[k], j))}</button>`
-          )
-          .join('')
-      : '') + SNT_ENGINE;
-  $('#sntbank').classList.toggle('fix', !!fix);
+  $('#sntans').classList.toggle('fixed', !!fix);
   if (fix)
-    $('#sntbank').innerHTML =
-      `<p>The correct train</p><div class="sntans th-train">${cu.toks.map((t, j) => `<span class="stile ok" lang="${L}">${esc(look(t, j))}</span>`).join('')}${SNT_ENGINE}</div>`;
-  // each tile keeps its number (its key) wherever the others go
+    $('#sntans').innerHTML = fixHTML(fix, x => (x.at === undefined ? x.t : look(x.t, x.at))) + SNT_ENGINE;
+  else
+    $('#sntans').innerHTML =
+      (cu.picked.length
+        ? cu.picked
+            .map((k, j) =>
+              k === null
+                ? `<button type="button" class="stile gap" data-pk="${j}" style="--i:${j}" aria-label="A gap: the next crate goes here"></button>`
+                : k === cu.hint && !cu.done
+                  ? `<span class="stile ok" style="--i:${j}" lang="${L}">${SNT_MARK}${esc(look(cu.all[k], j))}</span>`
+                  : `<button type="button" class="stile${cu.done ? ' ok' : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${cu.done ? SNT_MARK : ''}${esc(look(cu.all[k], j))}</button>`
+            )
+            .join('')
+        : '') + SNT_ENGINE;
+  // each tile keeps its number (its key) wherever the others go; at the end what the colours mean stands there
+  if (fix) $('#sntbank').innerHTML = fixKey(fix);
   else
     $('#sntbank').innerHTML = cu.order
       .map(
