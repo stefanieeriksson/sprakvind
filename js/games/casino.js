@@ -66,6 +66,9 @@ SUI.bet = (cfg, D) => {
       $('#sinfo').innerHTML = t;
       wkSync(cfg);
       casShort(cfg);
+      // the 4 chip needs syllables: only the languages that have them
+      if (!trwHas())
+        for (const e of [$('#h-bet-typ'), $('#stage [data-hk="typ"]')]) if (e) e.style.display = 'none';
     },
     // the kind of question changes what the start bar says
     bind: () => {
@@ -100,76 +103,31 @@ function casShort(cfg) {
           : `${pl(have, 'word')} to choose from.`;
   $('#sgo').disabled = !!test && !have;
 }
-// No options (a switch on the start screen, off at first; her design, 30 Dec 2026): when a word is asked in English you can
-// choose, before you bet, to do without the four answers and build the word from letters, for 1 extra chip on a won bet.
-// The crates: the article, the word's letters, the other article and 3 letters that don't belong.
-const casCan = c => c.dir === 'p' && !bs.wk && hideOf('bet', 'typ') === 'on' && !!trwParts(c);
-const CAS_MORE = 1;
-const casAsk = () =>
-  `<div class="casno"><button type="button" id="casno" aria-pressed="false">No options</button><p><b>Really know this one?</b> Build the word from letters instead of picking an answer: ${pl(CAS_MORE, 'extra chip')} if you’re right.</p></div>`;
-function casTiles(c) {
-  const { art, ws } = trwParts(c),
-    toks = (art ? [art] : []).concat([...ws.join('')]),
-    has = new Set(toks.map(t => t.toLowerCase())),
-    abc = trwAbc(),
-    like = uniq(TRW_LIKE.filter(g => [...g].some(l => has.has(l))).flatMap(g => [...g])).filter(l =>
-      abc.includes(l)
-    ),
-    more = uniq(mix(like).slice(0, 2).concat(mix(abc)))
-      .filter(l => !has.has(l))
-      .slice(0, 3);
-  return mix(toks.concat(trwArts(art), trwCaps(toks, more)));
-}
+// The 4 chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
+// and do without the four answers: you build the word from syllables, with the same crates as Trains' Easy
+// (bldOpen in games/trains-words.js; only the languages that has syllables).
+const casCan = c => c.dir === 'p' && !bs.wk && hideOf('bet', 'typ') === 'on' && bldCan(c);
 function casBuild(c, onDone) {
-  const st = $('#stage'),
-    all = casTiles(c),
-    L = LANG.code;
-  let at = [];
-  st.querySelector('.opts').insertAdjacentHTML(
+  $('#stage .opts').insertAdjacentHTML(
     'afterend',
-    `<div class="casbuild slot hid" style="display:none"><div class="casw" id="casw" aria-label="Your word" aria-live="polite"></div><div class="casl" id="casl" role="group" aria-label="Letters to pick"></div><div class="castb"><button type="button" id="casun">Take one back</button><button type="button" class="pri" id="casok">Check</button></div></div>`
+    `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" id="casun">Take one back</button><button type="button" class="pri" id="casok">Check</button></div></div>`
   );
-  const box2 = st.querySelector('.casbuild');
-  const draw = () => {
-    $('#casw').innerHTML = at.length
-      ? at
-          .map(
-            (k, j) => `<button type="button" class="stile" data-cu="${j}" lang="${L}">${esc(all[k])}</button>`
-          )
-          .join('')
-      : '<span>Your word</span>';
-    $('#casl').innerHTML = all
-      .map(
-        (t, k) =>
-          `<button type="button" class="stile" data-ct="${k}" lang="${L}"${at.includes(k) ? ' disabled' : ''}>${esc(t)}</button>`
-      )
-      .join('');
-    $('#casok').disabled = $('#casun').disabled = !at.length;
+  const un = $('#casun'),
+    ok = $('#casok'),
+    b = bldOpen($('#stage .casbuild'), c, 'e', n => (un.disabled = ok.disabled = !n));
+  un.onclick = b.back;
+  ok.onclick = () => {
+    const x = b.check();
+    un.disabled = ok.disabled = true;
+    onDone(x.ok, '', x.note);
   };
-  box2.onclick = e => {
-    const b = e.target.closest('button');
-    if (!b || b.disabled || box2.classList.contains('hid') || box2.dataset.done) return;
-    if (b.dataset.ct) at.push(+b.dataset.ct);
-    else if (b.dataset.cu) at.splice(+b.dataset.cu, 1);
-    else if (b.id === 'casun') at.pop();
-    else if (b.id === 'casok') {
-      const got = at.map(k => all[k]).join(''),
-        ok = trwOk(c).has(trwFlat(got));
-      box2.dataset.done = 1;
-      box2.querySelectorAll('button').forEach(x => (x.disabled = true));
-      $('#casw').classList.add(ok ? 'ok' : 'bad');
-      return onDone(ok, got, ok ? '' : `You built <b>${es1(at.map(k => all[k]).join(''))}</b>`);
-    }
-    draw();
-  };
-  draw();
 }
 
 // ---------- The Casino ----------
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
 // them back doubled, a loss gets raked away. Three right in a row heats the table up and offers double or nothing.
 let bs = null;
-const BETL = ['Hunch', 'Fairly sure', 'Confident'];
+const BETL = ['Hunch', 'Fairly sure', 'Confident', 'Build it']; // the 4 chip's name is a first try
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLAME =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.5c.4 3.3 2.7 5 4.3 7.2A8 8 0 0 1 19 13.4 7 7 0 0 1 5 13.6c0-2.9 1.4-4.9 3-6.3.1 2 1 3.3 2.3 3.9-.3-3.6 1.1-6.9 2.9-9.7z"/><path d="M12 22a3.9 3.9 0 0 1-3.9-4c0-2 1.3-3.2 2.4-4.4.3 1.3 1 2 1.9 2.4.6-1.1.6-2.4.4-3.6 1.8 1.4 3.1 3.2 3.1 5.6A3.9 3.9 0 0 1 12 22z" fill="#fff5fa"/></svg>';
@@ -312,9 +270,9 @@ function houseSpot(s) {
 }
 // the bet row: the question, no bet or one of the three chips, and the pot (lim() = the most you can bet).
 // 0 = "No bet" (21 Dec 2026, her idea): the word counts as usual, no chips move.
-const betRow = (note, lim) =>
+const betRow = (note, lim, four) =>
   `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
-  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
+  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${(four ? [1, 2, 3, 4] : [1, 2, 3]).map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
   <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
 // the result card's title: what the answer did to your chips (pay: casPay's answer)
 function payTitle(ok, pay, stake) {
@@ -367,8 +325,7 @@ function betNext() {
   }
   const base = s.q[s.i],
     c = s.wk ? wkAsk(s, base) : ask(base, s.dirs && s.dirs[s.i]);
-  const can = casCan(c); // No options is on offer
-  let bare = false; // … and picked
+  const can = casCan(c); // the 4 chip is on the table
   if (s.sw && c.dir === 'p') c.w = swWrong(c); // Starts with: the wrong answers share the letter
   look('table');
   hotLook(s);
@@ -386,8 +343,7 @@ function betNext() {
     (s.hot
       ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
-    (can ? casAsk() : '') +
-    betRow(note, lim);
+    betRow(note || (can ? 'Bet 4 to build the word yourself, with no answers to pick from.' : ''), lim, can);
   let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
   const done = (ok, t, note2) => {
@@ -414,7 +370,7 @@ function betNext() {
       return;
     }
     const stake = bet * mult,
-      pay = casPay(ok, bet, mult, bare ? CAS_MORE : 0),
+      pay = casPay(ok, bet, mult),
       win = pay.win || 0;
     s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
     s.cg += pay.cg || 0;
@@ -455,19 +411,7 @@ function betNext() {
     pickSoon(ok);
   };
   options(c, done, null, true);
-  if (can) {
-    casBuild(c, done);
-    $('#casno').onclick = () => {
-      if (bet !== null) return;
-      bare = !bare;
-      $('#casno').setAttribute('aria-pressed', bare);
-      st.querySelector('.opts').style.display = bare ? 'none' : '';
-      st.querySelector('.casbuild').style.display = bare ? '' : 'none';
-      st.querySelector('.bask span').textContent = bare
-        ? 'Bet before the letters show.'
-        : note || 'Bet before the options show.';
-    };
-  }
+  if (can) casBuild(c, done);
   actRow();
   fbSlot(
     res(
@@ -517,9 +461,12 @@ function betNext() {
     }
     if (!s.replay && !forCharity()) $('#balv').textContent = S.chips - v * mult;
     chipsTo($('#pst'), v * mult, b.querySelector('.disc').getBoundingClientRect(), 'c' + (v - 1));
-    if (can) $('#casno').disabled = true;
-    // only what you chose: the answers, or the letters
-    st.querySelector(bare ? '.casbuild' : '.opts').classList.remove('hid');
+    // the 4 chip: the pieces of the word instead of the answers
+    if (v === 4) {
+      st.querySelector('.opts').style.display = 'none';
+      st.querySelector('.casbuild').style.display = '';
+    }
+    st.querySelector(v === 4 ? '.casbuild' : '.opts').classList.remove('hid');
   };
 }
 function betEnd() {
@@ -549,7 +496,7 @@ function betEnd() {
     chn && (cgot || blog.length)
       ? `<div class="schar" style="--cc:${chn.c}" role="group" aria-label="${esc(chn.n)}: ${sg(cgot)} chips this round, ${cc.pot} today">${chIcon(chn)}<span class="scn">${esc(chn.n)}</span><span class="scr"><b${cgot < 0 ? ' class="neg"' : ''}>${sg(cgot)}</b><small>this round</small></span><span class="sct">Today: <b>${pl(cc.pot, 'chip')}</b> · ${equiv(chn, cc.pot)}</span>${s.pg && s.cap0 < CAP ? `<p class="scp">You hit today’s ${CAP}-chip cap this round: your own chips got the part up to the cap, the rest went to ${esc(chn.n)}.</p>` : cgot < 0 ? `<p class="scp">Misses came out of today’s pot, not your own chips.</p>` : !cgot ? `<p class="scp">Nothing changed in the pot this round.</p>` : ''}</div>`
       : '';
-  const bad = blog.filter(x => !x.ok && (x.bet === 3 || x.mult > 1)),
+  const bad = blog.filter(x => !x.ok && (x.bet >= 3 || x.mult > 1)),
     slp = blog.filter(x => x.ok && x.bet === 1 && x.mult === 1);
   const tally = a => {
     const m = new Map();
@@ -630,7 +577,7 @@ document.addEventListener('click', e => {
 });
 
 const BETKEYS = [
-  ['0–3', 'bet'],
+  ['0–4', 'bet'],
   ['D', 'double'],
   ['1 2 | 3 4', 'answer: left column | right column'],
   ['↵', 'next'],
@@ -672,14 +619,16 @@ game('bet', {
         ['off', 'Off'],
         ['on', 'On']
       ],
-      'No options'
+      'The 4 chip'
     ]
   ],
   extra: d => ({ sw: swOf(d.sw).join('+') }), // Starts with (core/starts.js)
   hide: { kind: 'orig' }, // the kind of question (games/casino-sense.js)
-  optsNote:
+  optsNote: () =>
     NOTE_WORD +
-    ' No options: on an English question you can choose to build the word from letters, for 1 extra chip.',
+    (trwHas()
+      ? ' The 4 chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from.'
+      : ''),
   keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',
   leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),

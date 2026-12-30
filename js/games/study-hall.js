@@ -1,15 +1,26 @@
 // games/study-hall.js: Study Hall: index cards with Leitner boxes, typing answers, judging them, the end card and review pass.
 
-// how the cards are asked (her idea, 30 Dec 2026; S.hide.cards.way): Auto is how it always was (dirOf in core/questions.js)
-const SH_WAYS = [
-  ['auto', 'Auto', 'New words are read. Words you know well are often written.'],
-  ['r', 'Read it', 'Every card: read the word and say what it means.'],
-  ['p', 'Write it', 'Every card: you get the English and type the word.']
-];
-const shDir = () => {
+// how the cards are asked (her idea, 30 Dec 2026; S.hide.cards.way): Auto is dirOf in core/questions.js. A word asked in
+// English is built from syllables (31 Dec 2026), as in Trains: like its Easy, or with Write it advanced like its Expert.
+// Where a word can't be cut up (a language without syllables), it is typed, as it always was; no advanced there.
+const shWays = () =>
+  trwHas()
+    ? [
+        ['auto', 'Auto', 'New words are read. Words you know well are often written, the easy way.'],
+        ['r', 'Read it', 'Every card: read the word and say what it means.'],
+        ['p', 'Write it', 'Every card: you get the English and build the word from syllables.'],
+        ['px', 'Write it advanced', 'The same, with letters too and many more pieces that don’t belong.']
+      ]
+    : [
+        ['auto', 'Auto', 'New words are read. Words you know well are often written.'],
+        ['r', 'Read it', 'Every card: read the word and say what it means.'],
+        ['p', 'Write it', 'Every card: you get the English and type the word.']
+      ];
+const shWay = () => {
   const w = hideOf('cards', 'way');
-  return w === 'r' || w === 'p' ? w : undefined;
+  return w === 'px' && !trwHas() ? 'p' : w;
 };
+const shDir = () => ({ r: 'r', p: 'p', px: 'p' })[shWay()];
 
 // Study Hall: the quiet planner list on a lamp-lit desk
 SUI.cards = (cfg, D) => {
@@ -17,7 +28,7 @@ SUI.cards = (cfg, D) => {
     `<button class="prow ${cls}" data-v="${esc(v)}" aria-pressed="${v === cfg.t}"${lab ? ` aria-label="${lab}"` : ''}><span class="rad" aria-hidden="true"></span>${inner}</button>`;
   const w = weakest();
   return {
-    html: `<div class="hh"><div><h3>Study Hall</h3><p class="lede">Pull up a chair. New words go ${esc(LANG.name)} → English: say the meaning in your head, then flip. Words you know well come back the other way, and you type them in ${esc(LANG.name)}.</p></div>${LAMP}</div>
+    html: `<div class="hh"><div><h3>Study Hall</h3><p class="lede">Pull up a chair. New words go ${esc(LANG.name)} → English: say the meaning in your head, then flip. Words you know well come back the other way, and you ${trwHas() ? 'write' : 'type'} them in ${esc(LANG.name)}.</p></div>${LAMP}</div>
  <div data-k="t" role="group" aria-label="Family">
  <div class="plist">${row('', 'wide', `<span class="rn"><b>Smart mix</b><small>${w.length ? `Starts with ${esc(w.join(' and '))}: your weakest families among the words you’ll use most.` : 'Your weakest, most common words first.'}</small></span>${reviewAll() ? `<span class="rd"><b>${reviewAll()}</b>to review</span>` : ''}`)}
  ${row('*', 'wide', '<span class="rn"><b>Surprise me</b><small>A random family, shown when the set starts.</small></span><span class="rd"></span>')}
@@ -25,7 +36,11 @@ SUI.cards = (cfg, D) => {
  <div class="pselc" id="pselc"></div>
  <div class="plist pfams"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
  ${D.map(d => row(d.id, '', `<span class="rn"><b>${esc(d.name)}${lvB(d.lv)}</b><small lang="${LANG.code}">${esc(d.sv)}</small></span><span class="rp"><span class="rbar"><i style="width:${d.n ? ((100 * d.sol) / d.n).toFixed(0) : 0}%"></i></span><small>${d.sol} of ${d.n}</small></span><span class="rs"><i class="sdot ${d.st}"></i>${STN[d.st]}</span><span class="rd"><b>${d.due}</b><span class="dl">to review</span></span>`, `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${STN[d.st]}, ${d.due} to review`)).join('')}</div></div>
- <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="hseg shway" role="group" aria-labelledby="pw" data-hk="way">${SH_WAYS.map(([v, l]) => `<button type="button" data-hv="${v}" aria-pressed="${hideOf('cards', 'way') === v}">${l}</button>`).join('')}</div><ul class="shwn">${SH_WAYS.map(([, l, d]) => `<li><b>${l}</b> <span>${d}</span></li>`).join('')}</ul></div>
+ <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="hseg shway" role="group" aria-labelledby="pw" data-hk="way">${shWays()
+   .map(([v, l]) => `<button type="button" data-hv="${v}" aria-pressed="${shWay() === v}">${l}</button>`)
+   .join('')}</div><ul class="shwn">${shWays()
+   .map(([, l, d]) => `<li><b>${l}</b> <span>${d}</span></li>`)
+   .join('')}</ul></div>
  <div class="segw"><h4 id="pz">Cards in the set</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${SIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} cards"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
@@ -98,7 +113,7 @@ const typeBox = q =>
     ? `<div class="tyw"><label for="ty" class="tyl">Type it in ${esc(LANG.name)}${LANG.script === 'kana' ? ': type romaji and it turns into kana as you type (- makes ー, nn makes ん)' : ''}${artIn(q) ? ', with ' + ARTSG.join(ARTSG.length > 2 ? ', ' : ' or ').replace(/, ([^,]*)$/, ' or $1') : ''}</label><div class="tyr"><input id="ty" lang="${LANG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LANG.script === 'kana' ? 'romaji → かな' : artIn(q) ? ARTSG.join(' / ') + ' …' : '…'}"><span class="acc" role="group" aria-label="Special letters">${(LANG.letters || []).map(a => `<button type="button" data-ins="${a}" tabindex="-1">${a}</button>`).join('')}</span></div></div>`
     : '';
 const icardHTML = (q, topL, backL) =>
-  `<div class="icard" id="icard"><div class="iin"><section class="if ifr"><div class="itop"><span>${topL}</span>${boxPips(box(q.id).b)}</div><div class="ibody">${head(q)}${typeBox(q)}</div></section>` +
+  `<div class="icard" id="icard"><div class="iin"><section class="if ifr"><div class="itop"><span>${topL}</span>${boxPips(box(q.id).b)}</div><div class="ibody">${head(q)}${q.dir === 'p' && bldCan(q) ? `<div class="shbuild">${BLD_HTML}</div>` : typeBox(q)}</div></section>` +
   `<section class="if ibk" aria-hidden="true" inert><div class="itop"><span>${backL || 'Back'}</span>${boxPips(box(q.id).b)}</div><div class="ibody"><div class="jr" id="jr"></div><div class="al">Answer</div><div class="aa">${ansName(q)}</div>${exp2(q)}</div></section></div></div>`;
 function flipCard() {
   const k = $('#icard');
@@ -228,12 +243,31 @@ function cardNext() {
     $('#y').onclick = () => grade(true);
     $('#n').onclick = () => grade(false);
   };
+  // checked by the game: the answer with what was right or wrong, then Next
+  const judged = r => {
+    flipCard();
+    $('#jr').innerHTML =
+      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}`;
+    fill('', B('nx', 'Next', 1));
+    $('#nx').onclick = () => grade(r.ok);
+    $('#nx').focus({ preventScroll: true });
+  };
   if (q.dir === 'r') {
     fbSlot('', B('show', 'Show answer', 1), yn);
     $('#show').onclick = selfGrade;
     return;
   }
   fbSlot('', B('show', 'Check', 1), yn);
+  if (bldCan(q)) {
+    // built from pieces; with none picked, Check shows the answer and you judge yourself, as with an empty box
+    let n = 0;
+    const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', k => (n = k));
+    $('#show').onclick = () => {
+      if (!n) return selfGrade();
+      judged(b.check());
+    };
+    return;
+  }
   const inp = $('#ty');
   if (LANG.script === 'kana') kanaInput(inp, q);
   st.querySelector('.acc').onclick = e => {
@@ -252,13 +286,7 @@ function cardNext() {
     const v = inp.value.trim();
     if (!v) return selfGrade();
     inp.disabled = true;
-    const r = judge(q, v);
-    flipCard();
-    $('#jr').innerHTML =
-      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Right' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}`;
-    fill('', B('nx', 'Next', 1));
-    $('#nx').onclick = () => grade(r.ok);
-    $('#nx').focus({ preventScroll: true });
+    judged(judge(q, v));
   };
   $('#show').onclick = check;
   inp.onkeydown = e => {
@@ -332,7 +360,7 @@ game('cards', {
   short: 'Study',
   art: '<rect width="64" height="64" fill="#5a3820"/><circle cx="54" cy="6" r="22" fill="#ffce7a" opacity=".25"/><path d="M10 22c7-3 15-3 22 2 7-5 15-5 22-2v24c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#fff4dc" stroke="#ffd27a" stroke-width="1.5"/><path d="M32 24v24" stroke="#c9a26a" stroke-width="1.5"/>',
   icon: '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
-  tip: 'Flashcards: flip new words, type the ones you know',
+  tip: 'Flashcards: flip new words, write the ones you know',
   look: 'hall',
   go: 'cardsGo',
   words: true,

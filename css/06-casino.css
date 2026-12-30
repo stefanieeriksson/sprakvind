@@ -1785,63 +1785,14 @@ dialog#chpick .chnr {
 .stage:has(.snq) {
   overflow-x: clip;
 }
-/* No options: the word is built from letters (games/casino.js casBuild) */
-.casno {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 12px 0;
-}
-.casno p {
-  margin: 0;
-  font-size: 14px;
-}
-.casno button {
-  flex: none;
-  margin: 0;
-}
-.casno button[aria-pressed='true'] {
-  background: var(--p-cs-mag, #f25cab);
-  color: #1c1830;
+/* the 4 chip: the word is built from syllables (games/casino.js casBuild) */
+.pch.c3 {
+  --cc: #14705f;
+  --cd: #093f35;
 }
 .casbuild {
   max-width: 760px;
   margin-top: 14px;
-}
-.casw,
-.casl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.casw {
-  align-items: center;
-  min-height: 64px;
-  margin-bottom: 10px;
-  padding: 8px 10px;
-  border: 2px dashed rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-}
-.casw > span {
-  opacity: 0.7;
-}
-.casw.ok {
-  border: 3px solid #3fd07a;
-}
-.casw.bad {
-  border: 3px solid #ff7b7b;
-}
-.casbuild .stile {
-  min-width: 42px;
-  padding: 6px 10px;
-  background: #fff;
-  color: #1c1830;
-}
-.casl .stile:disabled {
-  visibility: hidden;
-}
-.casw .stile:disabled {
-  opacity: 1;
 }
 .castb {
   display: flex;

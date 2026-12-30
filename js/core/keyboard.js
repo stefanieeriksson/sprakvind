@@ -30,7 +30,7 @@ function keyEnter() {
     (nb.find(x => x.classList.contains('pri')) || nb[0]).click();
     return true;
   }
-  // the Casino's No options: check the word you built
+  // the Casino's 4 chip: check the word you built
   const ck = stageEl.querySelector('.casbuild:not(.hid) #casok');
   if (kvis(ck) && !ck.disabled) {
     ck.click();
@@ -71,8 +71,8 @@ function keyDigit(k) {
   if (mode === 'bet') {
     const ch = stageEl.querySelector('.bchips');
     if (ch && !ch.dataset.bet) {
-      if (k > 3) return true;
       const b = ch.querySelector(`.bchip[data-b="${k}"]`);
+      if (!b) return true; // 4 is only there on some questions (the Casino's 4 chip)
       if (b && !b.disabled) b.click();
       else toast(`Not enough chips to bet ${k}`, true);
       return true;

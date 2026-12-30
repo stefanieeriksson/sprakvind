@@ -2,7 +2,7 @@
 
 // ---------- chip economy: the Casino pays smaller wins, at most CAP chips a day; past that, he plays for a made-up charity ----------
 const CAP = 50,
-  WINS = [0, 1, 1, 2];
+  WINS = [0, 1, 1, 2, 3];
 const CHAR = [
   {
     id: 'wander',
@@ -103,11 +103,10 @@ function balHTML() {
     : `<span class="mini" aria-hidden="true"></span><span><span><b id="balv">${S.chips}</b> chips</span><small class="capm">Today’s winnings ${c.won} / ${CAP}</small></span>`;
 }
 // a right answer pays WINS[bet]×mult; a wrong one costs bet×mult. Past the cap, wins go to the day's pending pot.
-// more: extra chips on a win (a typed answer: 1)
-function casPay(ok, bet, mult, more = 0) {
+function casPay(ok, bet, mult) {
   const c = cas(),
     stake = bet * mult,
-    win = WINS[bet] * mult + (bet ? more : 0);
+    win = WINS[bet] * mult;
   if (ok) {
     if (c.ch) {
       c.pot += win;

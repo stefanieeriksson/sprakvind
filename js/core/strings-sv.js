@@ -909,7 +909,7 @@ window.SV_STRINGS = {
   'I knew it': 'Jag kunde det',
   'Show answer': 'Visa svaret',
   Check: 'Rätta',
-  '✓ Right': '✓ Rätt',
+  '✓ Correct': '✓ Rätt',
   '✗ Not quite': '✗ Inte riktigt',
   'Study Hall · *': 'Läsesalen · *',
   ', some repeated': ', några upprepade',
@@ -1042,7 +1042,7 @@ window.SV_STRINGS = {
   Study: 'Plugga',
   'the language': 'språket',
   'Look after your pet: tell it what to do, in *': 'Ta hand om ditt djur: säg vad det ska göra, på *',
-  'Flashcards: flip new words, type the ones you know': 'Glosor: vänd nya ord, skriv dem du kan',
+  'Flashcards: flip new words, write the ones you know': 'Glosor: vänd nya ord, skriv dem du kan',
   'Arcade run: three lives, combos and power-ups': 'Arkadlopp: tre liv, kombos och power-ups',
   'Bet chips on how sure you are of each word': 'Satsa marker på hur säker du är på varje ord',
   'Work a shift: serve customers who order in *': 'Jobba ett pass: servera kunder som beställer på *',
@@ -2636,17 +2636,12 @@ window.SV_STRINGS = {
   'First, or only these': 'Först, eller bara dessa',
   'Picked from all your open packs when you start.': 'Väljs bland alla dina öppna paket när du börjar.',
   '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket',
-  'No options': 'Inga alternativ',
   'The green carriage with ✓ is in the correct place.': 'Den gröna vagnen med ✓ står på rätt plats.',
   'The correct train': 'Rätt tåg',
-  'Really know this one?': 'Säker på det här?',
-  'Build the word from letters instead of picking an answer: 1 extra chip if you’re right.':
-    'Bygg ordet av bokstäver i stället för att välja ett svar: 1 extra mark om du har rätt.',
-  'Bet before the letters show.': 'Satsa innan bokstäverna visas.',
-  'Take one back': 'Ta tillbaka en',
-  'Your word': 'Ditt ord',
-  'Letters to pick': 'Bokstäver att välja',
-  'Listen only: the word is read aloud and shows after you answer. English questions are not affected. No options: on an English question you can choose to build the word from letters, for 1 extra chip.':
-    'Bara lyssna: ordet läses upp och visas när du har svarat. Frågor på svenska påverkas inte. Inga alternativ: på en svensk fråga kan du välja att bygga ordet av bokstäver, för 1 extra mark.',
-  'You built': 'Du byggde'
+  'Every word, first time, no skips!': 'Alla ord direkt, utan att hoppa över!',
+  'first time, without skipping': 'direkt, utan att hoppa över',
+  'skip with ‹ ›': 'överhoppat med ‹ ›',
+  'skips with ‹ ›': 'överhoppade med ‹ ›',
+  skips: 'överhoppade',
+  '# of # correct the first time, in # rounds': '# av # rätt direkt, på # rundor'
 };

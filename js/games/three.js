@@ -1254,19 +1254,12 @@ game('thr', {
     const of = (list, v, df) => (list.includes(Number(v)) ? Number(v) : df),
       old = d.act !== undefined; // a set-up from when Three in a row was a game of its own: Play until starts afresh
     return {
-      // the first time: Casual, 16 words (her defaults, 17 Dec 2026), the meaning on top
+      // the first time: Casual, 16 words, the word on top (her defaults, 17 Dec 2026)
       hm: d.act === 'three' ? 'match3' : huMode(d.hm)[0],
       hz: huSize(d.hz)[0],
       hx: d.hx === 'off' ? 'off' : 'on',
       hd: d.hd === 'on' ? 'on' : 'off',
-      // the meaning on top, so the board has the words to tell apart (her choice, 31 Dec 2026; it was the word). htv: the choice
-      // was made since then; an older one starts over once
-      ht: d.htv && d.ht === 'word' ? 'word' : 'meaning',
-      htv: 1,
-      // which words (games/hunt.js): Starts with, their levels, and first or only those
-      sw: swOf(d.sw).join('+'),
-      wl: manyOf(d.wl, TH_LV).join('+'),
-      wo: d.wo === 'only' ? 'only' : 'prio',
+      ht: d.ht === 'meaning' ? 'meaning' : 'word',
       hs: d.hs === 'off' ? 'off' : 'on',
       v: thSlice(d.v)[0],
       // out of Test mode only Until you're stuck, with no goal (her choice, 18 Dec 2026)

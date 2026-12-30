@@ -864,3 +864,43 @@ html[lang='sv'] .rx .yo::before {
 .cassw[hidden] {
   display: none;
 }
+/* a word to build from pieces (bldOpen in games/trains-words.js): the Casino's 4 chip, the Study Hall's Write it */
+.bldw,
+.bldl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bldw {
+  align-items: center;
+  min-height: 64px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 12px;
+}
+.bldw > span {
+  opacity: 0.7;
+}
+.bldw.ok {
+  border: 3px solid #3fd07a;
+}
+.bldw.bad {
+  border: 3px solid #ff7b7b;
+}
+.bldw .stile,
+.bldl .stile {
+  min-width: 42px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #1c1830;
+}
+.bldl .stile:disabled {
+  visibility: hidden;
+}
+.bldw .stile:disabled {
+  opacity: 1;
+}
+.shbuild {
+  margin-top: 16px;
+}

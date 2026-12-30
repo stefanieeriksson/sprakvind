@@ -2,8 +2,8 @@
 //
 // Her design (30 Dec 2026): you get a word in English and build it in the language, so you have to produce it yourself.
 // - The words: the Library's picked packs, or every open pack. Due and weakest first. How long a train? isn't used.
-// - Easy: syllables and 1–3 extra ones. Medium: exactly the letters (the two were the other way round for a day). Hard: syllables and letters mixed, 3–6 extras.
-//   Expert: the same with 6–12. A word of one syllable is always letters (one crate would be the whole answer), on Easy without extras.
+// - Easy: syllables and 1–3 extra ones. Medium: the same with 3–5. Hard: syllables and letters mixed, 3–6 extras.
+//   Expert: the same with 6–12. A word of one syllable is always letters (one crate would be the whole answer), on Easy without extra ones.
 // - The article is a carriage of its own; the other one ("la" for "el") is among the extras from Hard up.
 //   An adjective is asked in its first form ("frío/a" → "frío").
 // - What you get (S.hide.trn.ask): the English, only the sound, or both. The speaker stays away until you have answered
@@ -19,12 +19,12 @@
 const trwHas = () => !!TRW_SYL[LANG.code];
 const TRW_LV = {
   e: 'Syllables, with 1–3 extra',
-  m: 'Exactly the letters you need',
+  m: 'Syllables, with 3–5 extra',
   h: 'Syllables and letters, with 3–6 extra',
   x: 'Syllables and letters, with 6–12 extra'
 };
-const TRW_MORE = { e: [1, 3], m: [0, 0], h: [3, 6], x: [6, 12] };
-const TRW_MAX = 18; // letters at most: a longer one doesn't fit the screen on Medium
+const TRW_MORE = { e: [1, 3], m: [3, 5], h: [3, 6], x: [6, 12] };
+const TRW_MAX = 18; // letters at most: a longer one doesn't fit the screen in letters
 
 // ---------- a word as a train ----------
 // {art: its article or '', words: the rest}, or null for one that can't be spelled out ("o … o")
@@ -59,7 +59,7 @@ function trwTiles(c, d) {
     }),
     one = syl.length === 1;
   let body = syl;
-  if (d === 'm' || one) body = [...syl.join('')];
+  if (one) body = [...syl.join('')];
   else if (d === 'h' || d === 'x') {
     // some syllables whole, some in letters: at least one of each
     const whole = mix(syl.map((s, i) => i)),
@@ -164,6 +164,50 @@ function trwKeyQ() {
   return true;
 }
 const trwAnswer = c => `${es1(c.es)}${spk(c.es, 0, 'Q')} <span class="muted">· ${esc(c.en)}</span>${exp2(c)}`;
+
+// ---------- a word to build outside Trains: the Casino's 4 chip, the Study Hall's Write it ----------
+// can it be built (a language with syllables, a word that can be cut up)
+const bldCan = c => trwHas() && !!trwParts(c);
+const BLD_HTML =
+  '<div class="bldw" aria-label="Your word" aria-live="polite"></div><div class="bldl" role="group" aria-label="Pieces to pick"></div>';
+// in el (which holds BLD_HTML), with the crates of a Trains level; change(n) after every pick, n = how many are placed.
+// check() locks it: {ok, note}; back() takes the last one off
+function bldOpen(el, c, d, change) {
+  const t = trwTiles(c, d),
+    all = mix(t.toks.concat(t.extra)),
+    L = LANG.code,
+    top = el.querySelector('.bldw'),
+    low = el.querySelector('.bldl'),
+    tile = (k, a) => `<button type="button" class="stile" lang="${L}" ${a}>${esc(all[k])}</button>`;
+  let at = [],
+    done = false;
+  const draw = () => {
+    top.innerHTML = at.length
+      ? at.map((k, j) => tile(k, `data-off="${j}"`)).join('')
+      : '<span>Your word</span>';
+    low.innerHTML = all.map((x, k) => tile(k, `data-on="${k}"${at.includes(k) ? ' disabled' : ''}`)).join('');
+    change(at.length);
+  };
+  top.onclick = low.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled || done || b.closest('.hid')) return;
+    if (b.dataset.on) at.push(+b.dataset.on);
+    else at.splice(+b.dataset.off, 1);
+    draw();
+  };
+  draw();
+  return {
+    back: () => (at.pop(), draw()),
+    check: () => {
+      const got = at.map(k => all[k]).join(''),
+        ok = trwOk(c).has(trwFlat(got));
+      done = true;
+      el.querySelectorAll('.stile').forEach(x => (x.disabled = true));
+      top.classList.add(ok ? 'ok' : 'bad');
+      return { ok, note: ok ? '' : `You built <b>${es1(got)}</b>` };
+    }
+  };
+}
 
 // ---------- right or wrong, and the retry (every mode) ----------
 const sntText = cu => cu.picked.map(k => (k === null ? '\u0002' : cu.all[k].toLocaleLowerCase(LANG.code)));

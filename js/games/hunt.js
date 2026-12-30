@@ -14,6 +14,8 @@
 //   gone, a new group takes its place and its colour.
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
 //   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
+// - Score (Tempo, Casual; 31 Dec 2026): the words right the first time that you never went past with the arrows, and how often
+//   you used the arrows. Leaving a hard word until few blocks are left makes it easier, so the aim is no skips.
 // - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
 // - After a game: the same words again (on other places), or new words.
 // - Which words (30 Dec 2026): Starts with (core/starts.js) and the words' own levels (Need, Emerging, Getting there, Solid;
@@ -299,6 +301,9 @@ function huGo(cfg) {
       round: 1,
       total: 0,
       first: 0, // right the first time
+      clean: 0, // … and never gone past with the arrows (Tempo, Casual)
+      turns: 0, // the arrows, how many times
+      past: new Set(), // the words gone past in round 1
       right: 0,
       ans: 0,
       pts: 0,
@@ -462,7 +467,13 @@ function huTurn(s, d) {
   if (d === 'skip') {
     if (!s.skips) return;
     s.skips--;
-  } else s.k += Number(d);
+  } else {
+    if (s.q.length < 2) return;
+    // how often you went past a word, and which ones: the end screen's score
+    s.turns++;
+    if (s.round === 1) s.past.add(s.ask);
+    s.k += Number(d);
+  }
   huNext(s);
 }
 // keys: left / right = the arrows, Enter (and right) = go on after a miss, Q = hear the word, A = hear its sentence
@@ -573,7 +584,10 @@ function huAnswer(s, i) {
   s.ans++;
   if (ok) {
     s.right++;
-    if (s.round === 1) s.first++;
+    if (s.round === 1) {
+      s.first++;
+      if (!s.past.has(t.w)) s.clean++;
+    }
     if (s.round === 1) s.streak = Math.max(s.streak, ++s.run);
     huRecord(s, t.w, true);
     if (s.face === 'w') thSay(t.w);
@@ -737,27 +751,38 @@ async function huOver(s) {
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
     perfect = !s.surv && s.first === s.total,
-    firsts = `${s.first} of ${s.total} correct the first time`;
+    flawless = perfect && !s.turns,
+    firsts = `${s.first} of ${s.total} correct the first time`,
+    // Tempo and Casual: words found at once, without going past them (her idea, 31 Dec 2026)
+    skips = s.turns ? `<b>${s.turns}</b> ${s.turns === 1 ? 'skip' : 'skips'} with ‹ ›` : '<b>0</b> skips';
   thxView({
-    head: s.surv ? 'Out of lives' : perfect ? 'Every word, first time!' : 'The board is clear!',
-    big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.first} of ${s.total}`,
-    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'correct the first time',
+    head: s.surv
+      ? 'Out of lives'
+      : flawless
+        ? 'Every word, first time, no skips!'
+        : perfect
+          ? 'Every word, first time!'
+          : 'The board is clear!',
+    big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.clean} of ${s.total}`,
+    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'first time, without skipping',
     sub: s.surv
       ? `${s.right} ${s.right === 1 ? 'word' : 'words'} found`
       : hm === 'tempo'
         ? firsts
-        : s.round > 1
-          ? `In ${s.round} rounds`
-          : '',
+        : firsts + (s.round > 1 ? `, in ${s.round} rounds` : ''),
     best:
       rec && was
         ? `New best! It was ${show(was)}.`
         : was && !rec && hm !== 'casual'
           ? `Your best is ${show(was)}.`
           : '',
-    fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.first / s.total : 0,
+    fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.clean / s.total : 0,
     rec: rec && !!was,
-    news: s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : [],
+    news: (s.surv ? [] : [skips])
+      .concat(
+        !s.surv && hm === 'tempo' ? [`<b>${s.clean} of ${s.total}</b> first time, without skipping`] : []
+      )
+      .concat(s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : []),
     ups: thUp(s.gr.now.concat(s.gr.wait), s.lv),
     wordsH: 'Missed words',
     words: [...s.missed.values()],

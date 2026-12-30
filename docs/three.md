@@ -64,13 +64,15 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 ## Survival, Tempo and Casual
 
 `js/games/hunt.js`, `css/35-hunt.css`. The meaning or the word stands above the board, one at a time, and you click what belongs to
-it. The first time the start screen opens it shows Casual, 16 words, the meaning on top (31 Dec 2026; the word before that).
+it. The first time the start screen opens it shows Casual, 16 words, the word on top.
 
 - **Tempo**: a right word goes and leaves a hole, nothing falls. A missed word (the one that was asked, not the one that was
   clicked) flashes and goes to the stack while the next question is already up. When the board is empty the stack is laid out
   again, until it stays empty. The arrows before the question (and the left / right keys) go to another one, as often as you like (Casual too).
   The stack keeps its size, ends where the board ends and scrolls; its blocks show the word | what it means. The
   score is the time; best time per board size (16, 30 or 56 words).
+- **Score** (Tempo and Casual, 31 Dec 2026): words right the first time that you never went past with the arrows, and the number of times
+  you used the arrows, on the end screen.
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
 - **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).
