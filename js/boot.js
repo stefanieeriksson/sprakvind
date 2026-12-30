@@ -60,6 +60,7 @@ addEventListener('error', e => {
     'games/witness.js',
     'games/trains-tricky.js',
     'games/trains-voices.js',
+    'games/trains-slots.js',
     'games/sentences.js',
     'games/letterdrop.js',
     'games/signs-art.js',
@@ -206,7 +207,6 @@ addEventListener('error', e => {
   window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences (Test mode) and orders (everyone)
   // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js, Test mode)
   window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
-  window.palLoadSlots = c => get(ROOT + c + '/slots.json');
   const loading = {};
   let startLangs = [];
   window.palLoadLang = c => {
