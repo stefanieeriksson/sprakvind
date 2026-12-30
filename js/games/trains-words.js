@@ -10,10 +10,11 @@
 //   when it is English only, as it would give the word away.
 // - It has its own How tricky? levels (S.trp.w, games/trains-tricky.js).
 // - Word progress as in the other modes: half a step for right the first time, with packs picked; nothing is ever lost.
-// The retry (all modes): after a first miss the carriages stay and one that is in the right place turns green, if there is
-// one. It stays put; a carriage you take out leaves a gap, and the next crate fills the first gap (a click on a gap closes
-// it). After a second miss the answer shows. Only a first try counts for the score, chips, levels and word progress; in
-// Survival a life goes after the second miss.
+// The second try (all modes, and where a word is built in the Casino and the Study Hall; her rules, 31 Dec 2026): what was
+// correct turns green and stays, everything else goes back to the crates, and a gap stands where something is missing (it
+// doesn't say how many pieces: "ta" can also be t + a). Correct means the longest run in the correct order (bldAlign); of
+// two that swapped places the one you put first stays. After a second miss the answer shows, in one row (fixHTML). Only a first
+// try counts for the score, chips, levels and word progress; in Survival a life goes after the second miss.
 // Spanish, German and Swedish: splitting words into syllables needs rules per language (games/trains-syllables.js).
 
 const trwHas = () => !!TRW_SYL[LANG.code];
@@ -166,180 +167,265 @@ function trwKeyQ() {
 }
 const trwAnswer = c => `${es1(c.es)}${spk(c.es, 0, 'Q')} <span class="muted">· ${esc(c.en)}</span>${exp2(c)}`;
 
-// ---------- what was wrong: one row, as the Market's counter shows it (her choice, 31 Dec 2026) ----------
-// The correct answer in its order, with what you did to it: ok = green ✓; move = amber, the right piece in the wrong place
-// (it stands where it belongs); miss = dashed grey, put in for you; bad = red and struck out, it doesn't belong (it stands
-// where you put it). toks: the correct pieces, got: yours. A word can be cut in other ways (t + a for "ta"): word = true
-// lets such a group count as the same.
-function fixRow(toks, got, word) {
+// ---------- what was correct ----------
+// lines your pieces up with the correct ones: [{ok: yours that are correct, at: where the first one stands} or, for a stretch
+// between those, {bad: yours that don't fit there, miss: the correct ones that are missing}] (all numbers in got / toks).
+// A word can be cut in other ways (t + a for "ta"): with word = true such a group counts as the same.
+function bldAlign(toks, got, word) {
   const low = t => t.toLocaleLowerCase(LANG.code),
     a = got.map(low),
     b = toks.map(low),
     n = a.length,
     m = b.length,
     most = word ? 9 : 1,
-    // B[i][j]: the best match of a from i with b from j: {v: letters right, i, j: how many pieces of each go together}
-    B = Array.from({ length: n + 1 }, () => Array.from({ length: m + 1 }, () => ({ v: 0, i: 0, j: 0 })));
+    // the best from piece i of yours and piece j of the correct ones on: v = how many correct ones are covered
+    B = Array.from({ length: n + 1 }, () => Array(m + 1).fill({ v: 0 }));
   for (let i = n - 1; i >= 0; i--)
     for (let j = m - 1; j >= 0; j--) {
+      // as good either way: hold on to yours, so the one you put first stays
       let best =
-        B[i + 1][j].v >= B[i][j + 1].v ? { v: B[i + 1][j].v, i: 1, j: 0 } : { v: B[i][j + 1].v, i: 0, j: 1 };
+          B[i][j + 1].v >= B[i + 1][j].v
+            ? { v: B[i][j + 1].v, i: 0, j: 1 }
+            : { v: B[i + 1][j].v, i: 1, j: 0 },
+        hit = false;
       for (let x = 1; x <= most && i + x <= n; x++)
         for (let y = 1; y <= most && j + y <= m; y++) {
-          const p = a.slice(i, i + x).join('');
-          if (p !== b.slice(j, j + y).join('')) continue;
-          const v = B[i + x][j + y].v + p.length;
-          if (v > best.v) best = { v, i: x, j: y };
+          if (a.slice(i, i + x).join('') !== b.slice(j, j + y).join('')) continue;
+          const v = B[i + x][j + y].v + y;
+          if (v > best.v || (v === best.v && !hit)) {
+            best = { v, i: x, j: y };
+            hit = true;
+          }
         }
       B[i][j] = best;
     }
-  const out = [];
-  let i = 0,
-    j = 0;
-  while (i < n || j < m) {
-    const s = i < n && j < m ? B[i][j] : { i: i < n ? 1 : 0, j: i < n ? 0 : 1 };
-    if (s.i && s.j)
-      for (let x = 0; x < s.i; x++)
-        out.push({ k: 'ok', t: s.i === s.j ? toks[j + x] : got[i + x], at: j + x });
-    else if (s.i) out.push({ k: 'bad', t: got[i] });
-    else out.push({ k: 'miss', t: toks[j], at: j });
+  const out = [],
+    open = () => {
+      const last = out[out.length - 1];
+      if (last && last.bad) return last;
+      out.push({ bad: [], miss: [] });
+      return out[out.length - 1];
+    };
+  for (let i = 0, j = 0; i < n || j < m;) {
+    const s = i < n && j < m ? B[i][j] : i < n ? { i: 1, j: 0 } : { i: 0, j: 1 };
+    if (s.i && s.j) out.push({ ok: Array.from({ length: s.i }, (_, x) => i + x), at: j });
+    else if (s.i) open().bad.push(i);
+    else open().miss.push(j);
     i += s.i;
     j += s.j;
   }
-  // a missing piece that you did use somewhere else: only its place was wrong
-  for (const x of out) {
-    if (x.k !== 'miss') continue;
-    const y = out.findIndex(z => z.k === 'bad' && low(z.t) === low(x.t));
-    if (y < 0) continue;
-    x.k = 'move';
-    out[y].gone = true;
-  }
-  return out.filter(x => !x.gone);
+  return out;
 }
 const SNT_MARK = '<i class="snm" aria-hidden="true">✓</i>';
+// The answer when it was wrong, in one row that reads as the correct answer (her pick, 31 Dec 2026): green = you had it, dashed
+// grey = it was missing. What you put there stands small above it: red and struck out = it isn't in the answer, amber = it is, but
+// somewhere else. text(t, at) = how a piece is written (a sentence's first word has its capital)
+function fixHTML(toks, got, word, text = t => t) {
+  const row = bldAlign(toks, got, word),
+    low = t => t.toLocaleLowerCase(LANG.code),
+    miss = row.flatMap(x => (x.miss || []).map(j => low(toks[j]))),
+    kinds = new Set(),
+    note = i => {
+      const at = miss.indexOf(low(got[i])),
+        k = at < 0 ? 'bad' : 'move';
+      if (at >= 0) miss.splice(at, 1);
+      kinds.add(k);
+      return `<small class="fx-${k}" lang="${LANG.code}">${k === 'bad' ? `<s>${esc(got[i])}</s>` : esc(got[i])}</small>`;
+    },
+    col = (notes, tile) => `<span class="fxc"><span class="fxn">${notes}</span>${tile}</span>`,
+    tile = (k, t) => {
+      kinds.add(k);
+      return `<span class="stile fx-${k}" lang="${LANG.code}">${k === 'ok' ? SNT_MARK : '<i class="snm" aria-hidden="true">+</i>'}${esc(t)}</span>`;
+    },
+    html = row
+      .map(x => {
+        if (x.ok)
+          return x.ok
+            .map((i, n) => col('', tile('ok', text(got[i], x.ok.length === 1 || !n ? x.at : -1))))
+            .join('');
+        const ns = x.bad.map(note);
+        if (!x.miss.length) return col(ns.join(''), ''); // nothing was missing there: it only had to go
+        return x.miss
+          .map((j, n) =>
+            col(
+              (n < x.miss.length - 1 ? ns.slice(n, n + 1) : ns.slice(n)).join(''),
+              tile('miss', text(toks[j], j))
+            )
+          )
+          .join('');
+      })
+      .join('');
+  return { html, key: fixKey(kinds) };
+}
 const FIX_SIGN = {
   ok: ['✓', 'Correct'],
-  move: ['⇄', 'Wrong place'],
   miss: ['+', 'Missing'],
+  move: ['↔', 'Wrong place'],
   bad: ['✗', 'Doesn’t belong']
 };
-// the pieces; text(x) = how one is written (a sentence's first word has its capital)
-const fixHTML = (row, text = x => x.t) =>
-  row
-    .map(
-      (x, i) =>
-        `<span class="stile fx-${x.k}" style="--i:${i}" lang="${LANG.code}"><i class="snm" aria-hidden="true">${FIX_SIGN[x.k][0]}</i>${x.k === 'bad' ? `<s>${esc(text(x))}</s>` : esc(text(x))}</span>`
-    )
-    .join('');
 // what the colours mean, only the ones there are
-const fixKey = row =>
+const fixKey = kinds =>
   `<p class="fxkey">${Object.keys(FIX_SIGN)
-    .filter(k => row.some(x => x.k === k))
+    .filter(k => kinds.has(k))
     .map(
       k => `<span class="fx-${k}"><i aria-hidden="true">${FIX_SIGN[k][0]}</i> <b>${FIX_SIGN[k][1]}</b></span>`
     )
     .join('')}</p>`;
+
+// ---------- building, and the second try ----------
+// segs: {k} a green piece that stays, or {ks} a stretch you fill (the first try is one stretch); on: the stretch the next piece
+// goes to
+const bldNew = () => ({ segs: [{ ks: [] }], on: 0, tried: false });
+const bldList = m =>
+  m.segs.length === 1 && m.segs[0].ks ? m.segs[0].ks : m.segs.flatMap(x => x.ks || [x.k]);
+function bldAdd(m, k) {
+  const x = m.segs[m.on];
+  if (!x || !x.ks) return;
+  x.ks.push(k);
+  // on to the next gap that is still empty; a click on a gap goes back to it
+  const next = [...m.segs.keys()].filter(i => m.segs[i].ks && !m.segs[i].ks.length);
+  if (next.length) m.on = next.find(i => i > m.on) ?? next[0];
+}
+function bldOff(m, k) {
+  const i = m.segs.findIndex(x => x.ks && x.ks.includes(k));
+  if (i < 0) return;
+  m.segs[i].ks = m.segs[i].ks.filter(x => x !== k);
+  m.on = i;
+}
+function bldWipe(m) {
+  m.segs.forEach(x => x.ks && (x.ks = []));
+  m.on = m.segs.findIndex(x => x.ks);
+}
+const bldFull = m => m.segs.every(x => !x.ks || x.ks.length);
+// after a miss: the correct pieces stay, the others go back, and a gap opens where something is missing
+function bldRetry(m, toks, all, word) {
+  const at = bldList(m).slice();
+  m.was = at.map(k => all[k]).join('\u0001');
+  m.segs = bldAlign(
+    toks,
+    at.map(k => all[k]),
+    word
+  ).flatMap(x => (x.ok ? x.ok.map(i => ({ k: at[i] })) : x.miss.length ? [{ ks: [] }] : []));
+  m.on = m.segs.findIndex(x => x.ks);
+  m.tried = true;
+}
+// what stands there now. text(k, j) = piece k as the j-th
+const bldHTML = (m, text) => {
+  let j = -1;
+  return m.segs
+    .map((x, i) => {
+      if (!x.ks)
+        return `<span class="stile fx-ok" lang="${LANG.code}">${SNT_MARK}${esc(text(x.k, ++j))}</span>`;
+      const own = x.ks
+        .map(
+          k =>
+            `<button type="button" class="stile" data-pk="${k}" lang="${LANG.code}">${esc(text(k, ++j))}</button>`
+        )
+        .join('');
+      if (!m.tried) return own;
+      if (!x.ks.length) j++;
+      return `${own}<button type="button" class="stile gap${m.on === i ? ' on' : ''}${x.ks.length ? ' more' : ''}" data-gap="${i}" aria-label="${m.on === i ? 'The gap you fill now' : 'A gap: click to fill it'}"></button>`;
+    })
+    .join('');
+};
+const bldSay = m =>
+  `<b>Not quite. One more try.</b> <span>${
+    !m.segs.some(x => !x.ks)
+      ? 'None of it is correct yet.'
+      : m.segs.some(x => x.ks)
+        ? 'Green is correct and stays. Fill the gaps.'
+        : 'Green is correct, and the rest didn’t belong. Check it again.'
+  }</span>`;
 
 // ---------- a word to build outside Trains: the Casino's 4 chip, the Study Hall's Write it ----------
 // can it be built (a language with syllables, a word that can be cut up)
 const bldCan = c => trwHas() && !!trwParts(c);
 const BLD_MORE = { e: [2, 5] }; // Easy has a few more wrong pieces here than in Trains (her choice, 31 Dec 2026)
 const BLD_HTML =
-  '<div class="bldw" aria-label="Your word" aria-live="polite"></div><div class="bldl" role="group" aria-label="Pieces to pick"></div>';
-// in el (which holds BLD_HTML), with the crates of a Trains level; change(n) after every pick, n = how many are placed.
-// check() locks it and shows what was wrong: {ok, fix: that row, or ''}
+  '<div class="bldw" aria-label="Your word" aria-live="polite"></div><div class="bldl" role="group" aria-label="Pieces to pick"></div><p class="bldn" aria-live="polite"></p>';
+// in el (which holds BLD_HTML), with the crates of a Trains level; change(ready, n) after every pick: can it be checked, how
+// many are placed. check(): null = a first miss, the second try has begun; or {ok, second, fix: the row that shows what was wrong}
 function bldOpen(el, c, d, change) {
   const t = trwTiles(c, d, BLD_MORE[d]),
     all = mix(t.toks.concat(t.extra)),
-    L = LANG.code,
+    m = bldNew(),
     top = el.querySelector('.bldw'),
     low = el.querySelector('.bldl'),
-    tile = (k, a) => `<button type="button" class="stile" lang="${L}" ${a}>${esc(all[k])}</button>`;
-  let at = [],
-    done = false;
+    text = k => all[k],
+    now = () => bldList(m).map(text).join('\u0001');
+  let done = false;
   const draw = () => {
-    top.innerHTML = at.length
-      ? at.map((k, j) => tile(k, `data-off="${j}"`)).join('')
-      : '<span>Your word</span>';
-    low.innerHTML = all.map((x, k) => tile(k, `data-on="${k}"${at.includes(k) ? ' disabled' : ''}`)).join('');
-    change(at.length);
+    const at = bldList(m);
+    top.innerHTML = bldHTML(m, text) || '<span>Your word</span>';
+    low.innerHTML = all
+      .map(
+        (x, k) =>
+          `<button type="button" class="stile" lang="${LANG.code}" data-on="${k}"${at.includes(k) ? ' disabled' : ''}>${esc(x)}</button>`
+      )
+      .join('');
+    change(at.length > 0 && bldFull(m) && now() !== m.was, at.length);
   };
   top.onclick = low.onclick = e => {
     const b = e.target.closest('button');
     if (!b || b.disabled || done || b.closest('.hid')) return;
-    if (b.dataset.on) at.push(+b.dataset.on);
-    else at.splice(+b.dataset.off, 1);
+    if (b.dataset.on) bldAdd(m, +b.dataset.on);
+    else if (b.dataset.gap) m.on = +b.dataset.gap;
+    else bldOff(m, +b.dataset.pk);
     draw();
   };
   draw();
   return {
+    tried: () => m.tried,
     check: () => {
-      const got = at.map(k => all[k]).join(''),
-        ok = trwOk(c).has(trwFlat(got));
+      const got = bldList(m).map(text),
+        ok = trwOk(c).has(trwFlat(got.join('')));
+      if (!ok && !m.tried) {
+        bldRetry(m, t.toks, all, true);
+        beep(false);
+        el.querySelector('.bldn').innerHTML = bldSay(m);
+        draw();
+        return null;
+      }
       done = true;
-      el.querySelectorAll('.stile').forEach(x => (x.disabled = true));
+      const x = fixHTML(ok ? got : t.toks, got, true);
+      top.innerHTML = x.html;
       top.classList.add(ok ? 'ok' : 'bad');
-      if (ok) return { ok, fix: '' };
-      const row = fixRow(
-          t.toks,
-          at.map(k => all[k]),
-          true
-        ),
-        html = fixHTML(row);
-      top.innerHTML = html;
-      low.innerHTML = fixKey(row);
-      return { ok, fix: `<div class="bldw fixed">${html}</div>${fixKey(row)}` };
+      low.innerHTML = ok ? '' : x.key;
+      el.querySelector('.bldn').innerHTML = '';
+      return { ok, second: m.tried, fix: ok ? '' : `<div class="bldw fixed">${x.html}</div>${x.key}` };
     }
   };
 }
 
 // ---------- right or wrong, and the retry (every mode) ----------
-const sntText = cu => cu.picked.map(k => (k === null ? '\u0002' : cu.all[k].toLocaleLowerCase(LANG.code)));
+// what is being built (s.cur); picked = the crates in the train, in order
+const sntCur = o => ({
+  ...o,
+  m: bldNew(),
+  get tried() {
+    return this.m.tried;
+  },
+  get picked() {
+    return bldList(this.m);
+  },
+  set picked(ks) {
+    this.m.segs = [{ ks }];
+    this.m.on = 0;
+  }
+});
+const sntText = cu => cu.picked.map(k => cu.all[k].toLocaleLowerCase(LANG.code));
 const sntRight = cu => cu.ok.has(sntText(cu).join(cu.w ? '' : '\u0001'));
-// the carriages that stand where they should: by letter in Word mode (its pieces can be cut in several ways)
-function sntPlaced(cu) {
-  const low = t => t.toLocaleLowerCase(LANG.code),
-    got = sntText(cu);
-  if (!cu.w) return got.map((t, j) => j).filter(j => j < cu.toks.length && got[j] === low(cu.toks[j]));
-  const goal = trwFlat(trwText(cu.c));
-  let at = 0;
-  return got
-    .map((t, j) => {
-      const here = goal.slice(at, at + t.length) === t;
-      at += t.length;
-      return here ? j : -1;
-    })
-    .filter(j => j >= 0);
-}
-// can the train be checked: nothing left open, and not the same train that was just wrong
+// can the train be checked: no gap left open, and not the same train that was just wrong
 function sntReady(cu) {
-  if (cu.done || !cu.picked.length || cu.picked.includes(null)) return false;
-  if (cu.all.length === cu.toks.length && cu.picked.length !== cu.toks.length) return false;
-  return sntText(cu).join('\u0001') !== cu.was;
+  const n = cu.picked.length;
+  if (cu.done || !n || !bldFull(cu.m)) return false;
+  if (cu.all.length === cu.toks.length && n !== cu.toks.length) return false;
+  return cu.picked.map(k => cu.all[k]).join('\u0001') !== cu.m.was;
 }
-function sntAdd(cu, k) {
-  const gap = cu.picked.indexOf(null);
-  if (gap >= 0) cu.picked[gap] = k;
-  else cu.picked.push(k);
-}
-function sntTake(cu, j) {
-  if (cu.picked[j] === cu.hint) return;
-  if (!cu.tried || cu.picked[j] === null) cu.picked.splice(j, 1);
-  else cu.picked[j] = null;
-  while (cu.picked.length && cu.picked[cu.picked.length - 1] === null) cu.picked.pop();
-}
-// Clear: everything but the green one, which keeps its place
-function sntWipe(cu) {
-  const j = cu.hint == null ? -1 : cu.picked.indexOf(cu.hint);
-  cu.picked = j < 0 ? [] : Array(j).fill(null).concat(cu.hint);
-}
-// the first miss: one carriage that is right lights up, and you go again
+// the first miss: what was correct stays, the rest goes back, and you go again
 function sntRetry(s) {
-  const cu = s.cur,
-    at = sntPlaced(cu);
-  cu.tried = true;
-  cu.was = sntText(cu).join('\u0001');
-  cu.hint = at.length ? cu.picked[at[Math.floor(Math.random() * at.length)]] : null;
+  const cu = s.cur;
+  bldRetry(cu.m, cu.toks, cu.all, cu.w);
   s.miss.push(cu.c);
   beep(false);
   sntDraw();
@@ -347,6 +433,5 @@ function sntRetry(s) {
   box.classList.remove('bump');
   void box.offsetWidth;
   box.classList.add('bump');
-  $('#sntres').innerHTML =
-    `<p class="sntry" role="status"><b>Not quite. One more try.</b> <span>${cu.hint === null ? 'None of the carriages is in the correct place yet.' : 'The green carriage with ✓ is in the correct place.'}</span></p>`;
+  $('#sntres').innerHTML = `<p class="sntry" role="status">${bldSay(cu.m)}</p>`;
 }

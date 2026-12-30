@@ -2607,10 +2607,7 @@ window.SV_STRINGS = {
   'What you get': 'Du får',
   'Three lives: a second miss on the same train costs one. The day goes by as you play. A chip for every 3 right.':
     'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar. En mark för var tredje rätt.',
-  'Not quite. One more try.': 'Inte riktigt. Ett försök till.',
-  'None of the carriages is in the correct place yet.': 'Ingen av vagnarna står på rätt plats än.',
   'Correct on the second try': 'Rätt på andra försöket',
-  'A gap: the next crate goes here': 'En lucka: nästa låda hamnar här',
   'No words here start with *. Pick more packs.': 'Inga ord här börjar på *. Välj fler paket.',
   '# word start with *: # short, so some come back. Pick more packs for new ones.':
     '# ord börjar på *: # för få, så några kommer tillbaka. Välj fler paket för nya.',
@@ -2636,7 +2633,6 @@ window.SV_STRINGS = {
   'First, or only these': 'Först, eller bara dessa',
   'Picked from all your open packs when you start.': 'Väljs bland alla dina öppna paket när du börjar.',
   '# words short for this board: pick more packs': '# ord för få för den här planen: välj fler paket',
-  'The green carriage with ✓ is in the correct place.': 'Den gröna vagnen med ✓ står på rätt plats.',
   'Every word, first time, no skips!': 'Alla ord direkt, utan att hoppa över!',
   'first time, without skipping': 'direkt, utan att hoppa över',
   'skip with ‹ ›': 'överhoppat med ‹ ›',
@@ -2645,5 +2641,12 @@ window.SV_STRINGS = {
   '# of # correct the first time, in # rounds': '# av # rätt direkt, på # rundor',
   Correct: 'Rätt',
   'Wrong place': 'Fel plats',
-  'Doesn’t belong': 'Hör inte hit'
+  'Doesn’t belong': 'Hör inte hit',
+  'Not quite. One more try.': 'Inte riktigt. Ett försök till.',
+  'None of it is correct yet.': 'Inget är rätt än.',
+  'Green is correct and stays. Fill the gaps.': 'Grönt är rätt och ligger kvar. Fyll luckorna.',
+  'Green is correct, and the rest didn’t belong. Check it again.':
+    'Grönt är rätt och resten hörde inte hit. Rätta igen.',
+  'The gap you fill now': 'Luckan du fyller nu',
+  'A gap: click to fill it': 'En lucka: klicka för att fylla den'
 };

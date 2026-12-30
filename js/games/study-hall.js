@@ -228,9 +228,11 @@ function cardNext() {
     '<p class="vh" role="status" id="icres"></p>';
   actRow();
   const yn = B('n', 'Not yet') + B('y', 'I knew it', 1);
-  const grade = ok => {
+  // late: correct on the second try. The word stays where it was, and it is one to look at again
+  const grade = (ok, late) => {
     if (s.q[s.i] !== card) return;
-    record(card, ok);
+    if (late) ok = false;
+    else record(card, ok);
     scored(s, ok);
     s.res.push(ok);
     if (!ok && !s.miss.includes(card)) s.miss.push(card);
@@ -247,9 +249,9 @@ function cardNext() {
   const judged = r => {
     flipCard();
     $('#jr').innerHTML =
-      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}${r.fix || ''}`;
+      `<span class="${r.ok ? 'jok' : 'jno'}">${r.late ? '✓ Correct on the second try' : r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}${r.fix || ''}`;
     fill('', B('nx', 'Next', 1));
-    $('#nx').onclick = () => grade(r.ok);
+    $('#nx').onclick = () => grade(r.ok, r.late);
     $('#nx').focus({ preventScroll: true });
   };
   if (q.dir === 'r') {
@@ -261,11 +263,15 @@ function cardNext() {
   if (bldCan(q)) {
     // built from pieces; with none picked, Check shows the answer and you judge yourself, as with an empty box
     let n = 0;
-    const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', k => (n = k));
+    const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', (_, k) => {
+      n = k;
+    });
     $('#show').onclick = () => {
-      if (!n) return selfGrade();
-      const x = b.check();
-      judged({ ok: x.ok, note: '', fix: x.fix });
+      if (!n && !b.tried()) return selfGrade();
+      const x = b.check(); // on the second try with a gap still open: it gives the answer
+      if (!x) return;
+      if (x.ok && x.second) beep(true);
+      judged({ ok: x.ok, late: x.ok && x.second, note: '', fix: x.fix });
     };
     return;
   }

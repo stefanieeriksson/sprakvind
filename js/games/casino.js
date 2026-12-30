@@ -116,11 +116,12 @@ function casBuild(c, onDone) {
     `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" class="pri" id="casok">Check</button></div></div>`
   );
   const ok = $('#casok'),
-    b = bldOpen($('#stage .casbuild'), c, CAS_4TH[hideOf('bet', 'typ')], n => (ok.disabled = !n));
+    b = bldOpen($('#stage .casbuild'), c, CAS_4TH[hideOf('bet', 'typ')], ready => (ok.disabled = !ready));
   ok.onclick = () => {
     const x = b.check();
+    if (!x) return; // a first miss: the second try
     ok.parentNode.style.visibility = 'hidden'; // Next is on the result card
-    onDone(x.ok, '');
+    onDone(x.ok, '', x.second);
   };
 }
 
@@ -347,16 +348,22 @@ function betNext() {
     betRow(note || (can ? 'Bet 4 to build the word yourself, with no answers to pick from.' : ''), lim, can);
   let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
-  const done = (ok, t) => {
+  // second: correct on the second try (the 4th chip): your chips come back, nothing is won, and the word stays where it was
+  const done = (ok, t, second) => {
+    const late = ok && !!second;
     if (s.replay) {
-      s.rr.push({ c: base, ok });
+      s.rr.push({ c: base, ok: ok && !late });
       beep(ok);
-      scored(s, ok);
-      betPot(ok, bet, WINS[bet] * mult);
+      scored(s, ok && !late);
+      betPot(ok, bet, late ? 0 : WINS[bet] * mult);
       fill(
         res(
           ok ? 'good' : 'bad',
-          ok ? 'Correct · practice, no chips' : 'Not quite · practice, nothing lost',
+          late
+            ? 'Correct on the second try'
+            : ok
+              ? 'Correct · practice, no chips'
+              : 'Not quite · practice, nothing lost',
           ok ? exp2(c) : theAns(c),
           'Replay'
         ),
@@ -370,16 +377,17 @@ function betNext() {
       return;
     }
     const stake = bet * mult,
-      pay = casPay(ok, bet, mult),
+      pay = late ? {} : casPay(ok, bet, mult),
       win = pay.win || 0;
     s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
     s.cg += pay.cg || 0;
     s.pg += pay.pend || 0;
     s.blog.push({ c, bet, mult, ok, win });
     // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
-    if (!s.wk || (ok && c.sn)) record(c, ok);
-    scored(s, ok);
-    if (ok) {
+    if (late) beep(true);
+    else if (!s.wk || (ok && c.sn)) record(c, ok);
+    scored(s, ok && !late);
+    if (ok && !late) {
       s.streak++;
       if (s.streak >= 3 && !s.hot) {
         s.hot = true;
@@ -395,7 +403,7 @@ function betNext() {
     fill(
       res(
         ok ? 'good' : 'bad',
-        payTitle(ok, pay, stake),
+        late ? 'Correct on the second try · you keep your chips' : payTitle(ok, pay, stake),
         s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
         mult > 1 ? 'Double or nothing' : ''
       ),

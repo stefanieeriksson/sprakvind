@@ -1794,6 +1794,17 @@ dialog#chpick .chnr {
   max-width: 760px;
   margin-top: 14px;
 }
+/* Check: the pink of Next, so it doesn't look like one of the pieces */
+#stage .castb button.pri {
+  min-height: 48px;
+  padding-inline: 26px;
+  border-color: var(--p-cs-mag, #f25cab);
+  background: var(--p-cs-mag, #f25cab);
+  color: #1c1830;
+}
+#stage .castb button.pri:disabled {
+  opacity: 0.45;
+}
 .castb {
   display: flex;
   gap: 10px;

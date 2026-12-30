@@ -225,8 +225,10 @@ and points instead of betting. The little runner and the side-scrolling are styl
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
   12, 20 at your top level; Word mode (30 Dec 2026; Spanish, German and Swedish so far; games/trains-words.js, rules in its header: spell the
   word out of letters and syllables) has levels of its own. Every mode has one retry after a miss; only first tries count.
-  A wrong answer shows as in the Market, in one row (fixRow): green right, amber wrong place, dashed grey missing, red doesn't belong;
-  the same where a word is built in the Casino (the 4th chip) and the Study Hall (Write it) (her choice, 31 Dec 2026).
+  Second try (her rules, 31 Dec 2026; rules in the header of trains-words.js): correct pieces turn green and stay, the rest goes back, gaps show
+  where something is missing. After a second miss the answer shows in one row (fixHTML): green correct, dashed grey missing, small above it
+  what you put there (red doesn't belong, amber wrong place). The same where a word is built in the Casino (the 4th chip; second
+  try: chips back, no win, no word progress) and the Study Hall (Write it; second try: no progress either way).
   "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings.
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one

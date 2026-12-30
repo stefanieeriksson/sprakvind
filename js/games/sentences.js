@@ -376,7 +376,7 @@ function sntNext() {
   }
   const trOn = hideOf('trn', 'tr') === 'on',
     ask = s.qm ? c.q : c.x; // what's shown and read aloud: the question, or the sentence to rebuild
-  s.cur = { c, toks, all, order, picked: [], lead, end, ask, ok: w ? trwOk(c) : sntOrders(c, toks), w: !!w };
+  s.cur = sntCur({ c, toks, all, order, lead, end, ask, ok: w ? trwOk(c) : sntOrders(c, toks), w: !!w });
   $('#stage').innerHTML =
     progHTML(
       s,
@@ -393,20 +393,21 @@ function sntNext() {
     `<div class="act"><div class="nx"><div class="na">${c.vr ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
-    const b = e.target.closest('[data-pk]');
+    const b = e.target.closest('[data-pk], [data-gap]');
     if (!b || s.cur.done) return;
-    sntTake(s.cur, +b.dataset.pk);
+    if (b.dataset.gap) s.cur.m.on = +b.dataset.gap;
+    else bldOff(s.cur.m, +b.dataset.pk);
     sntDraw();
   };
   $('#stage .sntbank').onclick = e => {
     const b = e.target.closest('[data-tk]');
     if (!b || s.cur.done || b.disabled) return;
-    sntAdd(s.cur, +b.dataset.tk);
+    bldAdd(s.cur.m, +b.dataset.tk);
     sntDraw();
   };
   $('#sntclr').onclick = () => {
     if (s.cur.done) return;
-    sntWipe(s.cur);
+    bldWipe(s.cur.m);
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
@@ -462,35 +463,20 @@ function sntDraw() {
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
-  // the answer is in and wrong: what was right, misplaced, missing or too much, in one train (fixRow in games/trains-words.js)
-  const fix =
-    cu.done && !cu.right
-      ? fixRow(
-          cu.toks,
-          cu.picked.map(k => cu.all[k]),
-          cu.w
-        )
-      : null;
-  $('#sntans').classList.toggle('again', !!cu.tried && !cu.done);
-  // the carriages, then the engine at the front (on the right): it moves along as the train grows
+  // the answer is in: the row that shows what was wrong (fixHTML in games/trains-words.js); all green when it was correct
+  const fix = cu.done
+    ? fixHTML(
+        cu.right ? cu.picked.map(k => cu.all[k]) : cu.toks,
+        cu.picked.map(k => cu.all[k]),
+        cu.w,
+        look
+      )
+    : null;
   $('#sntans').classList.toggle('fixed', !!fix);
-  if (fix)
-    $('#sntans').innerHTML = fixHTML(fix, x => (x.at === undefined ? x.t : look(x.t, x.at))) + SNT_ENGINE;
-  else
-    $('#sntans').innerHTML =
-      (cu.picked.length
-        ? cu.picked
-            .map((k, j) =>
-              k === null
-                ? `<button type="button" class="stile gap" data-pk="${j}" style="--i:${j}" aria-label="A gap: the next crate goes here"></button>`
-                : k === cu.hint && !cu.done
-                  ? `<span class="stile ok" style="--i:${j}" lang="${L}">${SNT_MARK}${esc(look(cu.all[k], j))}</span>`
-                  : `<button type="button" class="stile${cu.done ? ' ok' : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${cu.done ? SNT_MARK : ''}${esc(look(cu.all[k], j))}</button>`
-            )
-            .join('')
-        : '') + SNT_ENGINE;
+  // the carriages, then the engine at the front (on the right): it moves along as the train grows
+  $('#sntans').innerHTML = (fix ? fix.html : bldHTML(cu.m, (k, j) => look(cu.all[k], j))) + SNT_ENGINE;
   // each tile keeps its number (its key) wherever the others go; at the end what the colours mean stands there
-  if (fix) $('#sntbank').innerHTML = fixKey(fix);
+  if (fix) $('#sntbank').innerHTML = cu.right || cu.right === undefined ? '' : fix.key;
   else
     $('#sntbank').innerHTML = cu.order
       .map(

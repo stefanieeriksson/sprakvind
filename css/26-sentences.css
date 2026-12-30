@@ -1016,57 +1016,74 @@
   color: #0c5a26;
   font: 800 13px/1 sans-serif;
 }
-/* the retry: the others lose their colour, so the green one stands out */
-.stage .sntans.again .stile:not(.ok, .gap) {
-  background: #f1eff4;
-}
 .sntans.th-train.fixed {
   overflow-x: auto;
 }
-.sntans.th-train .stile.gap {
+/* the second try: a gap to fill (on = the next piece goes there); a filled one keeps a narrow slot for more */
+#stage .stile.gap {
+  min-width: 52px;
   border-style: dashed;
   background: rgba(255, 255, 255, 0.45);
 }
-.sntry {
+#stage .stile.gap.more {
+  min-width: 22px;
+  padding-inline: 4px;
+}
+#stage .stile.gap.on {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 3px #ffd23f;
+}
+.sntry,
+.bldn {
   margin: 8px 0 0;
 }
-.trgo .trmd {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-}
-#snlen[hidden] {
+.bldn:empty {
   display: none;
 }
-/* what was wrong (fixRow in games/trains-words.js), in the Market's colours: green right, amber in the wrong place, dashed grey
-   missing, red doesn't belong. In Trains, the Casino's 4th chip and the Study Hall */
+/* the answer (fixHTML in games/trains-words.js), in the Market's colours: green correct, dashed grey missing; small above it what
+   you put there: amber in the wrong place, red doesn't belong. In Trains, the Casino's 4th chip and the Study Hall */
 #stage .stile.fx-ok {
   border: 2.5px solid #0c5a26;
   background: var(--p-s-solid, #1fa64a);
   color: #fff;
-}
-#stage .stile.fx-move {
-  border: 2.5px solid #8a5a00;
-  background: #ffc23a;
-  color: #2b2233;
 }
 #stage .stile.fx-miss {
   border: 2.5px dashed #6d6a76;
   background: #e9e7ee;
   color: #3a3644;
 }
-#stage .stile.fx-bad {
-  border: 2.5px solid #7c1414;
-  background: #d63c3c;
-  color: #fff;
-}
-.fx-move .snm {
-  color: #8a5a00;
-}
 .fx-miss .snm {
   color: #55515f;
 }
-.fx-bad .snm {
-  color: #b01e1e;
+.fxc {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+/* a note with no piece under it (it only had to go) stands at the height of the others */
+.fxc:not(:has(.stile)) {
+  padding-bottom: 66px;
+}
+.fxn {
+  display: flex;
+  gap: 4px;
+}
+.fxn small {
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fxn .fx-bad {
+  background: #fde3e3;
+  color: #8f1717;
+}
+.fxn .fx-move {
+  background: #ffe2a0;
+  color: #6b4500;
 }
 .bldw .stile {
   position: relative;
@@ -1077,6 +1094,7 @@
   opacity: 1;
 }
 .bldw:has(.snm) {
+  align-items: flex-end;
   gap: 10px;
   padding-top: 16px;
 }
