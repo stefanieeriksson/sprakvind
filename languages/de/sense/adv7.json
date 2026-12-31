@@ -341,38 +341,38 @@
         }
       },
       "say": {
-        "m": "Alle haben für den {A} gestimmt, wie rührend. In der Praxis schüttet es, also buche ich den {B}.",
-        "f": "Alle haben für die {A} gestimmt, wie rührend. In der Praxis schüttet es, also buche ich die {B}."
+        "m": "Alle haben für den {A} gestimmt. Ich habe mitgezählt. In der Praxis habe aber ich den Autoschlüssel, und der kennt nur den Weg zum {B}.",
+        "f": "Alle haben für die {A} gestimmt. Ich habe mitgezählt. In der Praxis habe aber ich den Autoschlüssel, und der kennt nur den Weg zur {B}."
       },
-      "en": "Everyone voted for the {A}, how touching. In practice it is pouring, so I am booking the {B}.",
-      "ask": "What does he end up booking?",
+      "en": "Everybody voted for the {A}. I counted the votes. In practice, though, I'm the one with the car keys, and they only know the way to the {B}.",
+      "ask": "Where will they end up?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "At the {B}",
           "r": "right"
         },
         {
-          "t": "The {A}",
-          "r": "refused"
+          "t": "At the {A}",
+          "r": "literal"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "At the {A} and then the {B}",
           "r": "added"
         },
         {
-          "t": "Nothing, he cancels the weekend",
+          "t": "At home, without the car",
           "r": "lost"
         },
         {
-          "t": "A fresh vote for Sunday",
+          "t": "In a traffic jam, voting again",
           "r": "lost"
         },
         {
-          "t": "The {A} for next year",
-          "r": "part"
+          "t": "Wherever they like",
+          "r": "lost"
         }
       ],
-      "why": "The downpour makes him override the vote and book the {B}."
+      "why": "They may vote as much as they like: he's driving, and he's driving to the {B}."
     },
     {
       "id": "adv7-st-5",
@@ -958,19 +958,19 @@
         }
       },
       "say": {
-        "m": "Idealerweise bliebe der {A} am Fenster, aber er beißt sich furchtbar mit der Wand, also stell den {B} dorthin.",
-        "f": "Idealerweise bliebe die {A} am Fenster, aber sie beißt sich furchtbar mit der Wand, also stell die {B} dorthin.",
-        "n": "Idealerweise bliebe das {A} am Fenster, aber es beißt sich furchtbar mit der Wand, also stell das {B} dorthin."
+        "m": "Idealerweise stünde der {A} am Fenster. Aber dann sieht ihn die Nachbarin, und die hat Geschmack. Stell den {B} dorthin.",
+        "f": "Idealerweise stünde die {A} am Fenster. Aber dann sieht sie die Nachbarin, und die hat Geschmack. Stell die {B} dorthin.",
+        "n": "Idealerweise stünde das {A} am Fenster. Aber dann sieht es die Nachbarin, und die hat Geschmack. Stell das {B} dorthin."
       },
-      "en": "Ideally the {A} would stay by the window, yet it clashes dreadfully with the wall, so put the {B} there.",
-      "ask": "Which piece should go by the window?",
+      "en": "Ideally, the {A} would stand by the window. But then the neighbour would see it, and she has taste. Put the {B} there.",
+      "ask": "Which one is he ashamed of?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -978,19 +978,19 @@
           "r": "added"
         },
         {
-          "t": "Nothing, keep the space empty",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "He wants to repaint the wall first",
+          "t": "The window",
           "r": "lost"
         },
         {
-          "t": "The {A} facing backwards",
-          "r": "part"
+          "t": "The neighbour's taste",
+          "r": "literal"
         }
       ],
-      "why": "He rejects the {A} for clashing and orders the {B} moved there."
+      "why": "The neighbour with taste mustn't see the {A}; the {B} can be seen."
     },
     {
       "id": "adv7-st-11",
@@ -1741,12 +1741,12 @@
         }
       },
       "say": {
-        "m": "Der {A} wiegt gefühlt eine Tonne. Ich nehme den {B}, der ist relativ tragbar.",
-        "f": "Die {A} wiegt gefühlt eine Tonne. Ich nehme die {B}, die ist relativ tragbar.",
-        "n": "Das {A} wiegt gefühlt eine Tonne. Ich nehme das {B}, das ist relativ tragbar."
+        "m": "Im {A} sehe ich aus wie ein Sofa. Im {B} sehe ich relativ gut aus. Relativ zum Sofa.",
+        "f": "In der {A} sehe ich aus wie ein Sofa. In der {B} sehe ich relativ gut aus. Relativ zum Sofa.",
+        "n": "Im {A} sehe ich aus wie ein Sofa. Im {B} sehe ich relativ gut aus. Relativ zum Sofa."
       },
-      "en": "The {A} feels like it weighs a ton. I will take the {B}, which is relatively wearable.",
-      "ask": "What does he choose to wear?",
+      "en": "In the {A} I look like a sofa. In the {B} I look relatively good. Relative to the sofa.",
+      "ask": "Which one is the better choice?",
       "answers": [
         {
           "t": "The {B}",
@@ -1757,23 +1757,23 @@
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "Both, one over the other",
           "r": "added"
         },
         {
-          "t": "No extra layer at all",
+          "t": "Neither, he looks great in both",
           "r": "lost"
         },
         {
-          "t": "He stays indoors instead",
-          "r": "lost"
+          "t": "The one that matches the sofa",
+          "r": "literal"
         },
         {
-          "t": "The {A} only if it snows",
+          "t": "The {A}, but only at home",
           "r": "part"
         }
       ],
-      "why": "He rejects the heavy {A} and picks the {B}."
+      "why": "He isn't thrilled with the {B} either, but it beats looking like a sofa."
     },
     {
       "id": "adv7-st-19",
@@ -2237,11 +2237,11 @@
         }
       },
       "say": {
-        "m": "Soweit ich weiß, verträgt deine Schwester den {A} nicht gut, deshalb habe ich ihr den {B} mitgebracht.",
-        "f": "Soweit ich weiß, verträgt deine Schwester die {A} nicht gut, deshalb habe ich ihr die {B} mitgebracht."
+        "m": "Soweit ich weiß, niest Ihre Schwester nur beim {A}. Ich habe den {B} mitgebracht. Und den {A} im Flur habe ich vorsichtshalber umarmt und hinausgetragen.",
+        "f": "Soweit ich weiß, niest Ihre Schwester nur bei der {A}. Ich habe die {B} mitgebracht. Und die {A} im Flur habe ich vorsichtshalber umarmt und hinausgetragen."
       },
-      "en": "As far as I know, your sister reacts badly to the {A}, so I brought her the {B} instead.",
-      "ask": "Which plant did he bring as a gift?",
+      "en": "As far as I know, your sister only sneezes at the {A}. I've brought the {B}. And I hugged the {A} in the hall and carried it outside, just to be safe.",
+      "ask": "Which plant can the sister have near her?",
       "answers": [
         {
           "t": "The {B}",
@@ -2256,19 +2256,19 @@
           "r": "added"
         },
         {
-          "t": "He came empty-handed",
+          "t": "No plants at all",
           "r": "lost"
         },
         {
-          "t": "He kept the {B} for himself",
-          "r": "lost"
+          "t": "The {A}, if somebody hugs it",
+          "r": "literal"
         },
         {
-          "t": "He plans to buy the {A} later",
+          "t": "Only the one in the hall",
           "r": "lost"
         }
       ],
-      "why": "Her sensitivity rules out the {A}, so he thoughtfully brought the {B}."
+      "why": "The {A} makes her sneeze, so it's outside now; the {B} is safe."
     },
     {
       "id": "adv7-st-25",
@@ -2773,18 +2773,18 @@
         }
       },
       "say": {
-        "m": "Der {A} ist hier nicht unbedingt hilfreich. Reich mir den {B}, bevor der Schrank ganz zusammenbricht.",
-        "f": "Die {A} ist hier nicht unbedingt hilfreich. Reich mir die {B}, bevor der Schrank ganz zusammenbricht."
+        "m": "Der {A} ist nicht unbedingt das richtige Werkzeug für eine Uhr. Das hättest du merken können, als sie schrie. Gib mir den {B}.",
+        "f": "Die {A} ist nicht unbedingt das richtige Werkzeug für eine Uhr. Das hättest du merken können, als sie schrie. Gib mir die {B}."
       },
-      "en": "The {A} is not necessarily helpful here. Hand me the {B} before the cupboard collapses completely.",
-      "ask": "Which tool does he want?",
+      "en": "The {A} isn't necessarily the correct tool for a clock. You might have noticed when it screamed. Give me the {B}.",
+      "ask": "What has the clock already suffered from?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -2792,19 +2792,19 @@
           "r": "added"
         },
         {
-          "t": "Tape and glue instead",
+          "t": "Old age",
           "r": "lost"
         },
         {
-          "t": "He gives up fixing the cupboard",
+          "t": "A fall from the wall",
           "r": "lost"
         },
         {
-          "t": "He calls a carpenter instead",
-          "r": "lost"
+          "t": "The noise",
+          "r": "literal"
         }
       ],
-      "why": "He dryly dismisses the {A} and asks for the {B}."
+      "why": "You had already tried the {A}; now he wants to rescue the clock with the {B}."
     },
     {
       "id": "adv7-st-31",
@@ -3107,39 +3107,39 @@
         }
       },
       "say": {
-        "m": "So viel Zuckerguss auf dem {A} erschöpft mich. Ich bin mit dem {B} vollständig zufrieden.",
-        "f": "So viel Zuckerguss auf der {A} erschöpft mich. Ich bin mit der {B} vollständig zufrieden.",
-        "n": "So viel Zuckerguss auf dem {A} erschöpft mich. Ich bin mit dem {B} vollständig zufrieden."
+        "m": "Auf dem {A} steht mein Name, in Zuckerguss, mit Herz. Kann den jemand anders essen? Ich bin mit dem {B} vollständig zufrieden.",
+        "f": "Auf der {A} steht mein Name, in Zuckerguss, mit Herz. Kann die jemand anders essen? Ich bin mit der {B} vollständig zufrieden.",
+        "n": "Auf dem {A} steht mein Name, in Zuckerguss, mit Herz. Kann das jemand anders essen? Ich bin mit dem {B} vollständig zufrieden."
       },
-      "en": "All that icing on the {A} exhausts me. I am entirely happy with the {B}.",
-      "ask": "Which pastry does she want?",
+      "en": "My name is on the {A}, in icing, with a heart. Can somebody else eat it? I'm entirely happy with the {B}.",
+      "ask": "Why doesn't she want the {A}?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "It's far too sweet a gesture",
           "r": "right"
         },
         {
-          "t": "The {A}",
-          "r": "refused"
-        },
-        {
-          "t": "Both the {A} and the {B}",
-          "r": "added"
-        },
-        {
-          "t": "Neither, she only wants tea",
+          "t": "She can't stand icing",
           "r": "lost"
         },
         {
-          "t": "A tiny corner of the {A}",
-          "r": "part"
+          "t": "It belongs to somebody else",
+          "r": "literal"
         },
         {
-          "t": "Something savoury instead",
+          "t": "Her name is misspelt",
+          "r": "lost"
+        },
+        {
+          "t": "The {B} is bigger",
+          "r": "lost"
+        },
+        {
+          "t": "She isn't hungry",
           "r": "lost"
         }
       ],
-      "why": "She declines the sugary {A} and settles happily for the {B}."
+      "why": "A heart and her own name are too much attention, so she hides behind the {B}."
     },
     {
       "id": "adv7-st-34",
@@ -3355,89 +3355,101 @@
       "w": "im Grunde",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Trotz neuem Lack und blanker Klingel ist es ___ dasselbe klapprige Fahrrad vom letzten Sommer.",
-      "en": "Despite fresh paint and a shiny bell, it is basically the same rickety bike from last summer.",
+      "say": "Die Besprechung war im Grunde nur eine E-Mail, aber mit ___. Ich nehme noch einen.",
+      "en": "The meeting was basically just an email, but with biscuits. I'll have another one.",
       "options": [
         [
-          "im Grunde"
+          "Keksen"
         ],
         [
-          "kaum"
+          "Servietten"
         ],
         [
-          "keineswegs"
+          "Unterlagen"
         ],
         [
-          "idealerweise"
+          "Musik"
         ],
         [
-          "nicht mehr"
+          "Tagesordnung"
         ],
         [
-          "vorübergehend"
+          "Tischdecke"
         ]
       ],
-      "why": "\"Despite fresh paint\" shows it is still fundamentally the same bike."
+      "why": "The biscuits are the only reason he's still there."
     },
     {
       "id": "adv7-wf-2",
       "i": 1,
       "w": "technisch gesehen",
       "v": "undecided@3",
-      "gaps": 1,
-      "say": "Laut Kalender haben wir ___ noch Sommer, obwohl heute die Heizung läuft und alle dicke Schals tragen.",
-      "en": "According to the calendar it is technically still summer, even though the heating is on today and everyone wears thick scarves.",
+      "gaps": 2,
+      "say": "___ habe ich den Berg bezwungen. Es gab eine ___. Darf ich oben trotzdem ein Foto mit Fahne machen?",
+      "en": "Technically, I conquered the mountain. There was a cable car. Am I still allowed to take a photo with a flag at the top?",
       "options": [
         [
-          "technisch gesehen"
+          "Technisch gesehen",
+          "Seilbahn"
         ],
         [
-          "keineswegs"
+          "Technisch gesehen",
+          "Aussicht"
         ],
         [
-          "persönlich"
+          "Technisch gesehen",
+          "Berghütte"
         ],
         [
-          "zunehmend"
+          "Ganz aus eigener Kraft",
+          "Seilbahn"
         ],
         [
-          "nicht unbedingt"
+          "Zu Fuß",
+          "Seilbahn"
         ],
         [
-          "bei Weitem"
+          "Ganz aus eigener Kraft",
+          "Aussicht"
         ]
       ],
-      "why": "\"According to the calendar\" against cold weather means only on paper."
+      "why": "He was at the top, but his legs had nothing to do with it."
     },
     {
       "id": "adv7-wf-3",
       "i": 4,
       "w": "streng genommen",
       "v": "joker@3",
-      "gaps": 1,
-      "say": "___ darf man am Brunnen nicht parken, aber der Kontrolleur kommt nur freitags vorbei.",
-      "en": "Strictly speaking you are not allowed to park by the fountain, yet the warden only checks on Fridays.",
+      "gaps": 2,
+      "say": "___ spreche ich fünf Sprachen. In vieren davon kann ich nur ___.",
+      "en": "Strictly speaking, I speak five languages. In four of them I can only order beer.",
       "options": [
         [
-          "Streng genommen"
+          "Streng genommen",
+          "Bier bestellen"
         ],
         [
-          "In der Praxis"
+          "Streng genommen",
+          "Verträge verhandeln"
         ],
         [
-          "Nur freitags"
+          "Streng genommen",
+          "Romane schreiben"
         ],
         [
-          "Wenn möglich"
+          "Leider",
+          "Bier bestellen"
         ],
         [
-          "Allmählich"
+          "Auf keinen Fall",
+          "Bier bestellen"
         ],
         [
-          "Bestenfalls"
+          "Leider",
+          "Romane schreiben"
         ]
       ],
-      "why": "The official rule is set against lax enforcement — strictly speaking."
+      "why": "'Streng genommen' is doing a lot of work in this sentence."
     },
     {
       "id": "adv7-wf-4",
@@ -3475,119 +3487,137 @@
       "w": "vermutlich",
       "v": "polite@4",
       "gaps": 1,
-      "say": "Sein Mantel hängt nicht mehr am Haken und der Kaffee dampft noch, also ist er ___ erst vor zwei Minuten losgegangen.",
-      "en": "His coat is no longer on the hook and the coffee is still steaming, so he presumably left just two minutes ago.",
+      "say": "Ihre Schildkröte steht vor meiner Tür. Vermutlich ist sie schon im ___ losgegangen. Darf ich ihr einen Stuhl anbieten?",
+      "en": "Your tortoise is standing at my door. Presumably she set out back in spring. May I offer her a chair?",
       "options": [
         [
-          "vermutlich"
+          "Frühling"
         ],
         [
-          "keineswegs"
+          "Galopp"
         ],
         [
-          "absichtlich"
+          "Laufschritt"
         ],
         [
-          "angeblich"
+          "Eiltempo"
         ],
         [
-          "idealerweise"
+          "letzten Augenblick"
         ],
         [
-          "seltsamerweise"
+          "selben Moment wie ich"
         ]
       ],
-      "why": "Missing coat and steaming coffee lead to a logical inference (presumably)."
+      "why": "A tortoise takes her time, so she deserves a chair."
     },
     {
       "id": "adv7-wf-6",
       "i": 10,
       "w": "seltsamerweise",
       "v": "bigtalk@3",
-      "gaps": 1,
-      "say": "Ich rechnete am Sonntagabend mit einem überfüllten Zug, doch ___ hatte ich das ganze Abteil für mich allein.",
-      "en": "I expected a packed train on Sunday evening, yet strangely enough I had the whole compartment to myself.",
+      "gaps": 2,
+      "say": "Ich habe der Zeitung mein ganzes Leben erzählt. ___ haben sie nur meinen ___ gedruckt. Mit Tippfehler.",
+      "en": "I told the newspaper my whole life story. Strangely enough, they only printed my name. With a typo.",
       "options": [
         [
-          "seltsamerweise"
+          "Seltsamerweise",
+          "Namen"
         ],
         [
-          "wie erwartet"
+          "Seltsamerweise",
+          "Heldenmut"
         ],
         [
-          "im Allgemeinen"
+          "Seltsamerweise",
+          "ganzen Lebenslauf"
         ],
         [
-          "bestenfalls"
+          "Wie erwartet",
+          "Namen"
         ],
         [
-          "ungefähr"
+          "Zu Recht",
+          "Namen"
         ],
         [
-          "vermutlich"
+          "Zu Recht",
+          "ganzen Lebenslauf"
         ]
       ],
-      "why": "Having the compartment alone directly contradicts expectations."
+      "why": "It doesn't occur to him that his life was too boring for them."
     },
     {
       "id": "adv7-wf-7",
       "i": 11,
       "w": "ungefähr",
       "v": "fussy@4",
-      "gaps": 1,
-      "say": "Ich habe die Stühle nicht einzeln gezählt, also sind es ___ vierzig. Ja, das stört mich auch.",
-      "en": "I haven't counted the chairs one by one, so there are roughly forty. Yes, it bothers me too.",
+      "gaps": 2,
+      "say": "Das Bild hängt ___ in der Mitte. Gib mir bitte das ___. Und sag für heute alle Termine ab.",
+      "en": "The picture is hanging roughly in the middle. Please give me the ruler. And cancel all my appointments for today.",
       "options": [
         [
-          "ungefähr"
+          "ungefähr",
+          "Lineal"
         ],
         [
-          "genau"
+          "ungefähr",
+          "Salz"
         ],
         [
-          "exakt"
+          "ungefähr",
+          "Kopfkissen"
         ],
         [
-          "zweifellos"
+          "genau",
+          "Lineal"
         ],
         [
-          "ganze"
+          "exakt",
+          "Lineal"
         ],
         [
-          "bereits"
+          "genau",
+          "Kopfkissen"
         ]
       ],
-      "why": "Not counting individually means the number is an estimate (roughly)."
+      "why": "For him, 'roughly' is an emergency."
     },
     {
       "id": "adv7-wf-8",
       "i": 15,
       "w": "erheblich",
       "v": "whirlwind@4",
-      "gaps": 1,
-      "say": "Über die Küstenstraße sparten wir volle zwei Stunden, also ging die Fahrt ___ schneller als im Vorjahr.",
-      "en": "Via the coastal road we saved a full two hours, so the drive was considerably faster than the previous year.",
+      "gaps": 2,
+      "say": "Rückwärts ist die Rutsche ___ schneller! Ich habe unterwegs zwei ___ überholt! Eins davon war im Schwimmkurs!",
+      "en": "Backwards, the slide is considerably faster! I overtook two children on the way! One of them was in the swimming class!",
       "options": [
         [
-          "erheblich"
+          "erheblich",
+          "Kinder"
         ],
         [
-          "leicht"
+          "erheblich",
+          "Handtücher"
         ],
         [
-          "teilweise"
+          "erheblich",
+          "Bäume"
         ],
         [
-          "kaum"
+          "kaum",
+          "Kinder"
         ],
         [
-          "keineswegs"
+          "keineswegs",
+          "Kinder"
         ],
         [
-          "ungefähr"
+          "kaum",
+          "Handtücher"
         ]
       ],
-      "why": "Two whole hours faster is a large margin — considerably."
+      "why": "Whoever overtakes others on a slide is really fast."
     },
     {
       "id": "adv7-wf-9",
@@ -3595,125 +3625,131 @@
       "w": "relativ",
       "v": "wit@3",
       "gaps": 1,
-      "say": "Verglichen mit dem steilen Bergpfad von gestern ist dieser Wiesenweg ___ leicht.",
-      "en": "Compared with yesterday's steep mountain trail, this meadow path is relatively easy.",
+      "say": "Verglichen mit ___ ist mein Auto relativ neu.",
+      "en": "Compared with Cologne Cathedral, my car is relatively new.",
       "options": [
         [
-          "relativ"
+          "dem Kölner Dom"
         ],
         [
-          "keineswegs"
+          "einem Neuwagen"
         ],
         [
-          "kaum"
+          "dem Modell von nächstem Jahr"
         ],
         [
-          "nicht unbedingt"
+          "dem Auto aus der Werbung"
         ],
         [
-          "selten"
+          "einem Wagen frisch aus der Fabrik"
         ],
         [
-          "gerade noch"
+          "dem Prototyp auf der Messe"
         ]
       ],
-      "why": "\"Compared with\" directly sets up a relative judgement."
+      "why": "You have to go back almost eight hundred years to make his car look good."
     },
     {
       "id": "adv7-wf-10",
       "i": 23,
       "w": "soweit ich weiß",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "___ hat die Stadtbücherei samstags noch offen, aber ich war seit Februar nicht mehr dort.",
-      "en": "As far as I know the town library is still open on Saturdays, though I have not been there since February.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "___ haben Fische keine Meinung. Ich habe trotzdem ___. Ein Karpfen hat den Kopf geschüttelt.",
+      "en": "As far as I know, fish have no opinions. I asked anyway. A carp shook its head.",
       "options": [
         [
-          "Soweit ich weiß"
+          "Soweit ich weiß",
+          "gefragt"
         ],
         [
-          "Ohne Zweifel"
+          "Soweit ich weiß",
+          "geschwiegen"
         ],
         [
-          "Vor allem"
+          "Soweit ich weiß",
+          "gewunken"
         ],
         [
-          "Wie ich gestern sah"
+          "Nur heute",
+          "gefragt"
         ],
         [
-          "Keineswegs"
+          "Leider nie",
+          "gefragt"
         ],
         [
-          "Seit gestern"
+          "Leider nie",
+          "geschwiegen"
         ]
       ],
-      "why": "Not having visited since February limits certainty to \"as far as I know\"."
+      "why": "He's careful: he only says what he knows, and then he checks."
     },
     {
       "id": "adv7-wf-11",
       "i": 27,
       "w": "bei Weitem",
       "v": "cynic@4",
-      "gaps": 1,
-      "say": "Alle fünf Kuchen schmeckten gut, aber der Pflaumenkuchen gewann mit vierzig von fünfzig Stimmen und war ___ der beliebteste.",
-      "en": "All five cakes tasted good, but the plum cake won with forty votes out of fifty and was by far the most popular.",
+      "gaps": 2,
+      "say": "Das war ___ die kürzeste Rede des Abends, und sie bekam den ___ Applaus. Daraus könnten die anderen etwas lernen. Tun sie nicht.",
+      "en": "That was by far the shortest speech of the evening, and it got the longest applause. The others could learn something from that. They won't.",
       "options": [
         [
-          "bei Weitem"
+          "bei Weitem",
+          "längsten"
         ],
         [
-          "höchstens"
+          "bei Weitem",
+          "kürzesten"
         ],
         [
-          "gerade noch"
+          "bei Weitem",
+          "müdesten"
         ],
         [
-          "keineswegs"
+          "keineswegs",
+          "längsten"
         ],
         [
-          "angeblich"
+          "höchstens",
+          "längsten"
         ],
         [
-          "teilweise"
+          "keineswegs",
+          "müdesten"
         ]
       ],
-      "why": "Forty votes out of fifty is a huge margin."
+      "why": "People were clapping because it was over."
     },
     {
       "id": "adv7-wf-12",
       "i": 2,
       "w": "in der Theorie",
       "v": "undecided@3",
-      "gaps": 2,
-      "say": "___ spart die Abkürzung zehn Minuten, aber ___ kostet der Schlamm eine halbe Stunde.",
-      "en": "In theory the shortcut saves ten minutes, yet in practice the mud costs half an hour.",
+      "gaps": 1,
+      "say": "In der Theorie liebe ich Überraschungen. In der Praxis habe ich dein Paket ___. Soll ich es wieder zukleben?",
+      "en": "In theory I love surprises. In practice I opened your parcel. Should I tape it up again?",
       "options": [
         [
-          "In der Theorie",
-          "in der Praxis"
+          "geöffnet"
         ],
         [
-          "In der Praxis",
-          "in der Theorie"
+          "nicht angerührt"
         ],
         [
-          "In der Theorie",
-          "keineswegs"
+          "brav weggelegt"
         ],
         [
-          "Alles in allem",
-          "immerhin"
+          "nur angeschaut"
         ],
         [
-          "Vor allem",
-          "in der Theorie"
+          "ungeöffnet versteckt"
         ],
         [
-          "Wenn möglich",
-          "in der Praxis"
+          "der Nachbarin gegeben"
         ]
       ],
-      "why": "Expected time savings (in theory) clash with real mud (in practice)."
+      "why": "He couldn't wait, and now he can't decide what to do about it."
     },
     {
       "id": "adv7-wf-13",
@@ -3721,71 +3757,65 @@
       "w": "in der Praxis",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Auf dem Papier wollten alle um sechs aufstehen, doch ___ war nur der Hund vor acht ___ wach.",
-      "en": "On paper everyone wanted to get up at six, yet in practice only the dog was entirely awake before eight.",
+      "say": "Das Zelt ist in zwei Minuten aufgebaut, sagt der Mann im Video. ___ schlafen wir heute im ___.",
+      "en": "The tent goes up in two minutes, says the man in the video. In practice, we're sleeping in the car tonight.",
       "options": [
         [
-          "in der Praxis",
-          "vollständig"
+          "In der Praxis",
+          "Auto"
         ],
         [
-          "in der Theorie",
-          "vollständig"
+          "In der Praxis",
+          "fertigen Zelt"
         ],
         [
-          "in der Praxis",
-          "keineswegs"
+          "In der Theorie",
+          "Auto"
         ],
         [
-          "keineswegs",
-          "teilweise"
+          "Idealerweise",
+          "Auto"
         ],
         [
-          "vor allem",
-          "ungefähr"
+          "Wie versprochen",
+          "Auto"
         ],
         [
-          "idealerweise",
-          "zunehmend"
+          "In der Theorie",
+          "Bus"
         ]
       ],
-      "why": "\"On paper\" contrasts with \"in practice\", where only the dog was fully awake."
+      "why": "The man in the video had probably practised."
     },
     {
       "id": "adv7-wf-14",
       "i": 5,
       "w": "zugegeben",
       "v": "deadpan@3",
-      "gaps": 2,
-      "say": "___ tropft das Dach der alten Hütte, doch ___ bleibt sie das gemütlichste Haus im Tal.",
-      "en": "Admittedly the old cottage's roof drips, yet on the whole it remains the cosiest house in the valley.",
+      "gaps": 1,
+      "say": "Zugegeben, ich mag deinen Hund. Wenn du das jemandem ___, streite ich alles ab.",
+      "en": "Admittedly, I like your dog. If you tell anyone, I'll deny everything.",
       "options": [
         [
-          "Zugegeben",
-          "alles in allem"
+          "erzählst"
         ],
         [
-          "Zugegeben",
-          "keineswegs"
+          "verschweigst"
         ],
         [
-          "Idealerweise",
-          "bestenfalls"
+          "verheimlichst"
         ],
         [
-          "Keineswegs",
-          "alles in allem"
+          "ersparst"
         ],
         [
-          "Idealerweise",
-          "alles in allem"
+          "vorenthältst"
         ],
         [
-          "Wenn möglich",
-          "keineswegs"
+          "verbietest"
         ]
       ],
-      "why": "Conceding a real flaw (admittedly) before giving a positive overall judgement (on the whole)."
+      "why": "Her soft spot is a secret, and she wants to keep it that way."
     },
     {
       "id": "adv7-wf-15",
@@ -3793,107 +3823,101 @@
       "w": "zweifellos",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Sie ist ___ die schnellste Schwimmerin im Verein, obwohl sie ___ mit ihren Medaillen prahlt.",
-      "en": "She is undoubtedly the fastest swimmer in the club, though she rarely brags about her medals.",
+      "say": "Mein Bruder ist ___ ein guter Verlierer. Beim Kartenspielen hatte er jahrelang ___.",
+      "en": "My brother is undoubtedly a good loser. He has had years of practice at cards.",
       "options": [
         [
           "zweifellos",
-          "selten"
-        ],
-        [
-          "gerade noch",
-          "selten"
+          "Übung"
         ],
         [
           "zweifellos",
-          "ständig"
-        ],
-        [
-          "teilweise",
-          "immer"
+          "Glück"
         ],
         [
           "zweifellos",
-          "gern"
+          "die besten Karten"
         ],
         [
           "keineswegs",
-          "selten"
+          "Übung"
+        ],
+        [
+          "kaum",
+          "Übung"
+        ],
+        [
+          "keineswegs",
+          "die besten Karten"
         ]
       ],
-      "why": "\"Obwohl\" contrasts clear superiority (undoubtedly) with modesty (rarely)."
+      "why": "It sounds like praise, but it means that he always loses."
     },
     {
       "id": "adv7-wf-16",
       "i": 9,
       "w": "idealerweise",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "___ fahren wir vor dem Berufsverkehr los, ___ stehen wir zwei Stunden im Stau.",
-      "en": "Ideally we set off before rush hour, otherwise we will sit two hours in a traffic jam.",
+      "say": "___ prüft man ___ dem Sprung, ob Wasser im Becken ist. Ich schreibe das vom Boden des Beckens.",
+      "en": "Ideally, you check before you dive whether there's water in the pool. I'm writing this from the bottom of the pool.",
       "options": [
         [
           "Idealerweise",
-          "sonst"
-        ],
-        [
-          "Sonst",
-          "idealerweise"
+          "vor"
         ],
         [
           "Idealerweise",
-          "zum Glück"
+          "nach"
         ],
         [
-          "Gerade noch",
-          "sonst"
+          "Idealerweise",
+          "während"
         ],
         [
-          "Teilweise",
-          "außerdem"
+          "Auf keinen Fall",
+          "vor"
         ],
         [
-          "Keineswegs",
-          "sonst"
+          "Überflüssigerweise",
+          "vor"
+        ],
+        [
+          "Auf keinen Fall",
+          "während"
         ]
       ],
-      "why": "First the preferred plan (ideally), then the consequence of missing it (otherwise)."
+      "why": "Now he knows why the order matters."
     },
     {
       "id": "adv7-wf-17",
       "i": 12,
       "w": "gerade noch",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "Ich erwischte ___ die letzte Bahn, und ___ blieb sie nach zwei Minuten im Tunnel stehen.",
-      "en": "I just about caught the last train, and then after two minutes it stopped in the tunnel.",
+      "gaps": 1,
+      "say": "Er kam gerade noch rechtzeitig zum Umzug: Das Klavier stand schon ___, und die Pizza war noch warm.",
+      "en": "He came just in time for the move: the piano was already upstairs, and the pizza was still warm.",
       "options": [
         [
-          "gerade noch",
-          "dann"
+          "oben im vierten Stock"
         ],
         [
-          "keineswegs",
-          "dann"
+          "unten auf der Straße"
         ],
         [
-          "gerade noch",
-          "idealerweise"
+          "hinten im Lastwagen"
         ],
         [
-          "gerade noch",
-          "vorher"
+          "in der alten Wohnung"
         ],
         [
-          "teilweise",
-          "dann"
+          "zum Tragen bereit"
         ],
         [
-          "leider nicht",
-          "dann"
+          "im Treppenhaus fest"
         ]
       ],
-      "why": "He only just made it, and the reward is a dark tunnel."
+      "why": "He has perfect timing: the work was done, the food wasn't gone."
     },
     {
       "id": "adv7-wf-18",
@@ -3937,71 +3961,71 @@
       "w": "teilweise",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Wir kamen ___ wegen des Nebels zu spät und ___ wegen der fehlenden Autoschlüssel.",
-      "en": "We arrived late partly because of the fog and partly because of the missing car keys.",
+      "say": "Mein Lebenslauf ist ___ wahr. Der ___ stimmt zum Beispiel.",
+      "en": "My CV is partly true. The name is correct, for example.",
       "options": [
         [
           "teilweise",
-          "teilweise"
+          "Name"
+        ],
+        [
+          "teilweise",
+          "komplette Rest"
+        ],
+        [
+          "teilweise",
+          "gesamte Inhalt"
         ],
         [
           "vollständig",
-          "vollständig"
+          "Name"
         ],
         [
-          "gerade noch",
-          "teilweise"
+          "leider kein bisschen",
+          "Name"
         ],
         [
-          "idealerweise",
-          "tatsächlich"
-        ],
-        [
-          "bestenfalls",
-          "bestenfalls"
-        ],
-        [
-          "zunehmend",
-          "relativ"
+          "vollständig",
+          "komplette Rest"
         ]
       ],
-      "why": "Two partial reasons pair cleanly with \"teilweise … teilweise\"."
+      "why": "If the name is his best example, the rest is probably invented."
     },
     {
       "id": "adv7-wf-20",
       "i": 16,
       "w": "zunehmend",
-      "v": "fewwords@3",
+      "v": "fewwords@4",
       "gaps": 2,
-      "say": "Die alte Brücke wird im Sommer ___ voller, deshalb nehmen wir ___ die ruhige Fähre.",
-      "en": "The old bridge gets increasingly crowded in summer, so nowadays we take the quiet ferry.",
+      "say": "Die Treppe wird ___ gefährlich. Stufe vier ist ___. Spring.",
+      "en": "The stairs are getting increasingly dangerous. Step four is gone. Jump.",
       "options": [
         [
           "zunehmend",
-          "heutzutage"
-        ],
-        [
-          "gerade noch",
-          "heutzutage"
+          "weg"
         ],
         [
           "zunehmend",
-          "keineswegs"
-        ],
-        [
-          "kaum",
-          "heutzutage"
-        ],
-        [
-          "keineswegs",
-          "heutzutage"
+          "stabil"
         ],
         [
           "zunehmend",
-          "niemals"
+          "neu"
+        ],
+        [
+          "immer weniger",
+          "weg"
+        ],
+        [
+          "kaum noch",
+          "weg"
+        ],
+        [
+          "immer weniger",
+          "stabil"
         ]
       ],
-      "why": "Growing summer crowds (increasingly) explain their present-day switch (nowadays)."
+      "why": "He doesn't complain, he gives instructions."
     },
     {
       "id": "adv7-wf-21",
@@ -4009,35 +4033,35 @@
       "w": "vor allem",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Pack warme Socken ein, nimm eine Karte mit und prüfe ___ die Lampe, bevor du ___ losgehst.",
-      "en": "Pack warm socks, take a map and above all check the torch before heading out alone.",
+      "say": "Nehmen Sie Tee, nehmen Sie Kuchen und nehmen Sie ___ die Füße vom Teppich. Das ist ___.",
+      "en": "Have some tea, have some cake and, above all, take your feet off the rug. That's the dog.",
       "options": [
         [
           "vor allem",
-          "allein"
-        ],
-        [
-          "immerhin",
-          "allein"
+          "der Hund"
         ],
         [
           "vor allem",
-          "niemals"
+          "ein Teppich"
         ],
         [
-          "bestenfalls",
-          "zusammen"
+          "vor allem",
+          "reine Wolle"
         ],
         [
-          "keineswegs",
-          "allein"
+          "irgendwann",
+          "der Hund"
         ],
         [
-          "alles in allem",
-          "spät"
+          "wenn Sie Lust haben",
+          "der Hund"
+        ],
+        [
+          "irgendwann",
+          "ein Teppich"
         ]
       ],
-      "why": "The most crucial item in a packing list (above all) before going out alone."
+      "why": "He says the most important thing last, so as not to embarrass you."
     },
     {
       "id": "adv7-wf-22",
@@ -4081,35 +4105,35 @@
       "w": "gewissermaßen",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Ich stimme deinem Plan ___ zu, obwohl ich ___ immer noch einen größeren Tisch möchte.",
-      "en": "I agree with your plan to some extent, although personally I still want a bigger table.",
+      "say": "Du hast ___ aufgeräumt. Jetzt liegt alles auf ___. Ich atme. Ich atme.",
+      "en": "You have tidied up, in a way. Now everything is in one big pile. I'm breathing. I'm breathing.",
       "options": [
         [
           "gewissermaßen",
-          "persönlich"
-        ],
-        [
-          "keineswegs",
-          "persönlich"
+          "einem großen Haufen"
         ],
         [
           "gewissermaßen",
-          "keineswegs"
+          "seinem Platz"
         ],
         [
-          "vollständig",
-          "gerade noch"
+          "gewissermaßen",
+          "dem richtigen Regal"
         ],
         [
-          "bestenfalls",
-          "ungefähr"
+          "vorbildlich",
+          "einem großen Haufen"
         ],
         [
-          "vor allem",
-          "angeblich"
+          "perfekt",
+          "einem großen Haufen"
+        ],
+        [
+          "vorbildlich",
+          "seinem Platz"
         ]
       ],
-      "why": "Qualified agreement (to some extent) prepares a personal preference (personally)."
+      "why": "One pile is tidier than ten, but not much."
     },
     {
       "id": "adv7-wf-24",
@@ -4117,35 +4141,35 @@
       "w": "wenn möglich",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Bringst du ___ Klappstühle mit, weil auf unseren Balkon ___ vier Leute passen?",
-      "en": "Could you bring folding chairs if possible, because four people barely fit on our balcony?",
+      "say": "Leg ___ eine Matratze unter den Baum! Am besten ___! Der Ast hat gerade etwas gesagt!",
+      "en": "Put a mattress under the tree, if possible! Preferably now! The branch has just said something!",
       "options": [
         [
           "wenn möglich",
-          "gerade noch"
-        ],
-        [
-          "bei Weitem",
-          "gerade noch"
+          "jetzt"
         ],
         [
           "wenn möglich",
-          "keineswegs"
+          "nächste Woche"
         ],
         [
-          "immerhin",
-          "vollständig"
+          "wenn möglich",
+          "im Herbst"
         ],
         [
-          "alles in allem",
-          "erheblich"
+          "auf keinen Fall",
+          "jetzt"
         ],
         [
-          "streng genommen",
-          "locker"
+          "irgendwann einmal",
+          "jetzt"
+        ],
+        [
+          "auf keinen Fall",
+          "im Herbst"
         ]
       ],
-      "why": "A polite request (if possible) backed up by barely having room."
+      "why": "The branch said 'crack'."
     },
     {
       "id": "adv7-wf-25",
@@ -4153,71 +4177,71 @@
       "w": "keineswegs",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Der verschneite Grat ist ___ leicht, also pack ___ feste Stiefel und Handschuhe ein.",
-      "en": "The snowy ridge is by no means easy, so above all pack sturdy boots and gloves.",
+      "say": "Ich bin ___ neugierig. Ich stehe nur ganz zufällig ___ am Fenster, mit dem Fernglas.",
+      "en": "I'm by no means nosy. I just happen to be standing at the window every evening, with my binoculars.",
       "options": [
         [
           "keineswegs",
-          "vor allem"
-        ],
-        [
-          "zweifellos",
-          "vor allem"
+          "jeden Abend"
         ],
         [
           "keineswegs",
-          "gerade noch"
+          "nie"
         ],
         [
-          "relativ",
-          "angeblich"
+          "keineswegs",
+          "mit geschlossenen Augen"
         ],
         [
-          "etwas",
-          "seltsamerweise"
+          "furchtbar",
+          "jeden Abend"
         ],
         [
-          "erheblich",
-          "teilweise"
+          "zugegeben sehr",
+          "jeden Abend"
+        ],
+        [
+          "furchtbar",
+          "mit geschlossenen Augen"
         ]
       ],
-      "why": "A snowy ridge is not easy at all (by no means), making proper boots top priority (above all)."
+      "why": "The binoculars don't believe him."
     },
     {
       "id": "adv7-wf-26",
       "i": 24,
       "w": "alles in allem",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Wir verloren ein Paddel und verbrannten das Brot, aber ___ lief das Wochenende ___ gut.",
-      "en": "We lost a paddle and burnt the bread, yet on the whole the weekend went surprisingly well.",
+      "say": "___ ist das Experiment gelungen. Meine ___ wachsen in etwa acht Wochen wieder nach.",
+      "en": "On the whole, the experiment was a success. My eyebrows will grow back in about eight weeks.",
       "options": [
         [
-          "alles in allem",
-          "überraschenderweise"
+          "Alles in allem",
+          "Augenbrauen"
         ],
         [
-          "bestenfalls",
-          "überraschenderweise"
+          "Alles in allem",
+          "Notizen"
         ],
         [
-          "alles in allem",
-          "kaum"
+          "Alles in allem",
+          "Schutzbrillen"
         ],
         [
-          "keineswegs",
-          "relativ"
+          "Ohne den kleinsten Fehler",
+          "Augenbrauen"
         ],
         [
-          "in der Theorie",
-          "gerade noch"
+          "Leider ganz und gar nicht",
+          "Augenbrauen"
         ],
         [
-          "wenn möglich",
-          "recht"
+          "Ohne den kleinsten Fehler",
+          "Notizen"
         ]
       ],
-      "why": "Despite mishaps, the overall verdict (on the whole) was unexpectedly good (surprisingly)."
+      "why": "He adds up the results: one success, minus two eyebrows."
     },
     {
       "id": "adv7-wf-27",
@@ -4261,35 +4285,35 @@
       "w": "überraschenderweise",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "___ rollte das rostige Rad geräuschlos, obwohl es zehn Jahre lang ___ unberührt im Keller stand.",
-      "en": "Surprisingly the rusty bike rolled silently, even though it had stood completely untouched in the cellar for ten years.",
+      "say": "___ hat mir gleich der erste Hut gepasst. Ich habe danach noch ___ anprobiert. War das übertrieben?",
+      "en": "Surprisingly, the very first hat fitted me. I tried on forty more after that. Was that over the top?",
       "options": [
         [
           "Überraschenderweise",
-          "komplett"
-        ],
-        [
-          "Wie erwartet",
-          "komplett"
+          "vierzig"
         ],
         [
           "Überraschenderweise",
-          "kaum"
+          "keinen"
         ],
         [
-          "Idealerweise",
-          "oft"
+          "Überraschenderweise",
+          "nichts mehr"
         ],
         [
-          "Keineswegs",
-          "komplett"
+          "Leider",
+          "vierzig"
         ],
         [
-          "Idealerweise",
-          "kaum"
+          "Bedauerlicherweise",
+          "vierzig"
+        ],
+        [
+          "Leider",
+          "keinen"
         ]
       ],
-      "why": "A rusty bike untouched for ten whole years rolling silently is genuinely surprising."
+      "why": "Finding it straight away was too easy for someone who likes to be unsure."
     },
     {
       "id": "adv7-wf-29",
@@ -4297,35 +4321,35 @@
       "w": "bestenfalls",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Mit zwei platten Reifen schaffst du es ___ in einer Stunde zum Hafen, und ___ erst nach Sonnenuntergang.",
-      "en": "With two flat tyres you will make it to the harbour in an hour at best, and presumably only after sunset.",
+      "say": "Mein Gesang ist ___ mutig. Beim letzten Mal hat jemand den ___ gerufen.",
+      "en": "My singing is brave at best. Last time somebody called the ambulance.",
       "options": [
         [
           "bestenfalls",
-          "vermutlich"
-        ],
-        [
-          "bei Weitem",
-          "vermutlich"
+          "Krankenwagen"
         ],
         [
           "bestenfalls",
-          "idealerweise"
+          "Musikverlag"
         ],
         [
-          "immerhin",
-          "überraschenderweise"
+          "bestenfalls",
+          "Fanclub"
         ],
         [
-          "in der Praxis",
-          "bald"
+          "himmlisch und",
+          "Krankenwagen"
         ],
         [
-          "alles in allem",
-          "früher"
+          "wunderschön und",
+          "Krankenwagen"
+        ],
+        [
+          "himmlisch und",
+          "Fanclub"
         ]
       ],
-      "why": "One hour is the optimistic best case (at best), and arriving after sunset is likely (presumably)."
+      "why": "'Brave' is the kindest word he could find for it."
     },
     {
       "id": "adv7-wf-30",
@@ -4333,107 +4357,101 @@
       "w": "nicht unbedingt",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Ein teureres Gasthaus kocht ___ besser, und ___ schlägt die kleine Suppenküche nebenan es jedes Mal.",
-      "en": "A pricier inn does not necessarily cook better, and in practice the little soup kitchen next door beats it every time.",
+      "say": "Wenn ich nicke, heißt das ___, dass ich zuhöre. Es kann auch heißen, dass ich gerade ___.",
+      "en": "If I nod, it doesn't necessarily mean that I'm listening. It can also mean that I'm listening to music.",
       "options": [
         [
           "nicht unbedingt",
-          "in der Praxis"
-        ],
-        [
-          "keineswegs",
-          "in der Theorie"
+          "Musik höre"
         ],
         [
           "nicht unbedingt",
-          "bestenfalls"
+          "gut aufpasse"
         ],
         [
-          "zunehmend",
-          "angeblich"
+          "nicht unbedingt",
+          "sehr interessiert bin"
+        ],
+        [
+          "immer",
+          "Musik höre"
         ],
         [
           "zweifellos",
-          "immerhin"
+          "Musik höre"
         ],
         [
-          "streng genommen",
-          "ungefähr"
+          "immer",
+          "gut aufpasse"
         ]
       ],
-      "why": "Higher prices do not guarantee better food (not necessarily), as proven in reality (in practice)."
+      "why": "She's nodding to the beat, not to your story."
     },
     {
       "id": "adv7-wf-31",
       "i": 2,
       "w": "in der Theorie",
       "v": "wit@3",
-      "gaps": 2,
-      "say": "___ passen zwölf Mäntel in diesen Schrank, aber ___ klemmt die Tür schon nach dem vierten.",
-      "en": "In theory twelve coats fit in this wardrobe, yet in practice the door jams after the fourth.",
+      "gaps": 1,
+      "say": "In der Theorie teilen wir uns die Hausarbeit. In der Praxis teilen wir uns ___.",
+      "en": "In theory we share the housework. In practice we share the guilty conscience.",
       "options": [
         [
-          "In der Theorie",
-          "in der Praxis"
+          "das schlechte Gewissen"
         ],
         [
-          "In der Praxis",
-          "in der Theorie"
+          "das Putzen"
         ],
         [
-          "Bestenfalls",
-          "bei Weitem"
+          "den Abwasch"
         ],
         [
-          "Zugegeben",
-          "wenn möglich"
+          "das Bügeln"
         ],
         [
-          "Vor allem",
-          "immerhin"
+          "das Staubsaugen"
         ],
         [
-          "Persönlich",
-          "gewissermaßen"
+          "die Wäsche"
         ]
       ],
-      "why": "Advertised capacity (in theory) clashes with the door jamming (in practice)."
+      "why": "Nobody does it, and both of them know it."
     },
     {
       "id": "adv7-wf-32",
       "i": 12,
       "w": "gerade noch",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Die Taschenlampe beleuchtete das Schild ___, sodass wir die Abzweigung ins Dorf ___ verpasst hätten.",
-      "en": "The torch barely lit the sign, so we nearly missed the turn-off into the village.",
+      "say": "Sie sagten, der Schrank passt ___ durch die Tür. Das ist korrekt. Die ___ passt seitdem allerdings nicht mehr in den Rahmen.",
+      "en": "You said that the wardrobe just about fits through the door. That is correct. Since then, however, the door no longer fits its frame.",
       "options": [
         [
           "gerade noch",
-          "beinahe"
-        ],
-        [
-          "vollständig",
-          "beinahe"
+          "Tür"
         ],
         [
           "gerade noch",
-          "keineswegs"
-        ],
-        [
-          "hell",
-          "beinahe"
+          "Lampe"
         ],
         [
           "gerade noch",
-          "niemals"
+          "Treppe"
         ],
         [
-          "zunehmend",
-          "fast"
+          "mühelos",
+          "Tür"
+        ],
+        [
+          "auf keinen Fall",
+          "Tür"
+        ],
+        [
+          "mühelos",
+          "Lampe"
         ]
       ],
-      "why": "Barely lighting the sign explains nearly missing the turn-off."
+      "why": "The wardrobe is in the room, and he reports the damage as a detail."
     },
     {
       "id": "adv7-wf-33",
@@ -4441,35 +4459,35 @@
       "w": "erheblich",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Im November ist das Hotel ___ günstiger. Statt 200 Euro zahlt man nur noch 40. Das Hallenbad ist dann allerdings ___.",
-      "en": "In November the hotel is considerably cheaper. Instead of 200 euros you only pay 40. The indoor pool is closed then, though.",
+      "say": "Seit der Renovierung ist die Miete ___ gestiegen, ganz anders als der ___. Der steht seit März.",
+      "en": "Since the renovation the rent has gone up considerably, quite unlike the lift. That hasn't moved since March.",
       "options": [
         [
           "erheblich",
-          "geschlossen"
+          "Aufzug"
+        ],
+        [
+          "erheblich",
+          "Vermieter"
+        ],
+        [
+          "erheblich",
+          "Hausflur"
         ],
         [
           "kaum",
-          "geschlossen"
-        ],
-        [
-          "erheblich",
-          "geöffnet"
-        ],
-        [
-          "geringfügig",
-          "geschlossen"
-        ],
-        [
-          "erheblich",
-          "beheizt"
+          "Aufzug"
         ],
         [
           "keineswegs",
-          "geschlossen"
+          "Aufzug"
+        ],
+        [
+          "kaum",
+          "Hausflur"
         ]
       ],
-      "why": "From 200 to 40 is a big drop, and \"allerdings\" brings the catch."
+      "why": "Only one of the two is going up, and it's the wrong one."
     },
     {
       "id": "adv7-wf-34",
@@ -4513,35 +4531,35 @@
       "w": "bei Weitem",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Das Häuschen am Hafen war ___ das älteste Gebäude der Straße, doch ___ hatte es die wärmste Küche.",
-      "en": "The little house by the harbour was by far the oldest building on the street, yet surprisingly it had the warmest kitchen.",
+      "say": "In meinem Freundeskreis bin ich ___ der Lustigste. Alle anderen sind ___.",
+      "en": "In my circle of friends I'm by far the funniest. All the others are tax advisers.",
       "options": [
         [
           "bei Weitem",
-          "überraschenderweise"
-        ],
-        [
-          "bestenfalls",
-          "überraschenderweise"
+          "Steuerberater"
         ],
         [
           "bei Weitem",
-          "erwartungsgemäß"
+          "Komiker"
         ],
         [
-          "in der Theorie",
-          "zugegeben"
+          "bei Weitem",
+          "Clowns"
         ],
         [
-          "wenn möglich",
-          "ungefähr"
+          "keineswegs",
+          "Steuerberater"
         ],
         [
-          "vor allem",
-          "gerade noch"
+          "leider nie",
+          "Steuerberater"
+        ],
+        [
+          "bei Weitem",
+          "viel witziger"
         ]
       ],
-      "why": "Being oldest by a huge margin (by far) makes having the warmest kitchen unexpected (surprisingly)."
+      "why": "It isn't hard to win when nobody else is competing."
     }
   ]
 }
