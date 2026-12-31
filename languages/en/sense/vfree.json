@@ -1,0 +1,3441 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "vfree",
+  "subtext": [
+    {
+      "id": "vfree-st-1",
+      "i": 23,
+      "w": "to do yoga",
+      "v": "deadpan@3",
+      "say": "My sister made me do yoga for an hour. At the end you lie on the floor in the dark. That part I'd do again.",
+      "en": "Min syster tvingade mig att yoga i en timme. På slutet ligger man på golvet i mörkret. Den delen gör jag gärna om.",
+      "ask": "Vad tyckte hon om med passet?",
+      "answers": [
+        {
+          "t": "Att få ligga still på slutet",
+          "r": "right"
+        },
+        {
+          "t": "Hela timmen, från början till slut",
+          "r": "literal"
+        },
+        {
+          "t": "Att träna med sin syster",
+          "r": "lost"
+        },
+        {
+          "t": "Musiken",
+          "r": "lost"
+        },
+        {
+          "t": "Att lära sig något nytt",
+          "r": "lost"
+        },
+        {
+          "t": "Läraren",
+          "r": "lost"
+        }
+      ],
+      "why": "Bara \"that part\" vill hon göra om: den då man ligger på golvet och inte gör någonting."
+    },
+    {
+      "id": "vfree-st-2",
+      "i": 0,
+      "w": "to knit",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            },
+            {
+              "w": "a cap",
+              "en": "mössan"
+            },
+            {
+              "w": "a shawl",
+              "en": "sjalen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            },
+            {
+              "w": "a cap",
+              "en": "mössan"
+            },
+            {
+              "w": "a shawl",
+              "en": "sjalen"
+            }
+          ]
+        }
+      },
+      "say": "My aunt knitted me the {A} and the {B}. I wear the {A} whenever she visits. I wear the {B} when I'm cold.",
+      "en": "Min moster har stickat {A+} och {B+} åt mig. {A+} har jag på mig när hon hälsar på. {B+} har jag på mig när jag fryser.",
+      "ask": "Vilket plagg använder han för sin egen skull?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Allt som mostern stickar",
+          "r": "literal"
+        },
+        {
+          "t": "Inget, han fryser aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "Bara det han köper själv",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} tar han på sig för att göra mostern glad. {B+} är det han faktiskt vill ha på sig."
+    },
+    {
+      "id": "vfree-st-3",
+      "i": 22,
+      "w": "to sing along",
+      "v": "literal@5",
+      "say": "My neighbour says I have the perfect voice for silent films. I thanked him. I sing along to the radio every morning.",
+      "en": "Min granne säger att jag har den perfekta rösten för stumfilm. Jag tackade honom. Jag sjunger med till radion varje morgon.",
+      "ask": "Vad menade grannen egentligen?",
+      "answers": [
+        {
+          "t": "Han borde sjunga mindre",
+          "r": "right"
+        },
+        {
+          "t": "Han borde bli skådespelare",
+          "r": "literal"
+        },
+        {
+          "t": "Han har en vacker röst",
+          "r": "literal"
+        },
+        {
+          "t": "Han pratar för tyst",
+          "r": "lost"
+        },
+        {
+          "t": "Han borde köpa en ny radio",
+          "r": "lost"
+        },
+        {
+          "t": "Han borde se fler gamla filmer",
+          "r": "lost"
+        }
+      ],
+      "why": "I en stumfilm hörs ingen röst. Grannen önskar att det var så på morgnarna också."
+    },
+    {
+      "id": "vfree-st-4",
+      "i": 15,
+      "w": "to collect",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "old coins",
+              "en": "gamla mynt"
+            },
+            {
+              "w": "postcards",
+              "en": "vykort"
+            },
+            {
+              "w": "stamps",
+              "en": "frimärken"
+            },
+            {
+              "w": "teaspoons",
+              "en": "teskedar"
+            },
+            {
+              "w": "seashells",
+              "en": "snäckor"
+            },
+            {
+              "w": "buttons",
+              "en": "knappar"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "old coins",
+              "en": "gamla mynt"
+            },
+            {
+              "w": "postcards",
+              "en": "vykort"
+            },
+            {
+              "w": "stamps",
+              "en": "frimärken"
+            },
+            {
+              "w": "teaspoons",
+              "en": "teskedar"
+            },
+            {
+              "w": "seashells",
+              "en": "snäckor"
+            },
+            {
+              "w": "buttons",
+              "en": "knappar"
+            }
+          ]
+        }
+      },
+      "say": "He collects {A}. He tells everyone. He also collects {B}, but he only mentions those when the door is closed.",
+      "en": "Han samlar på {A}. Det berättar han för alla. Han samlar också på {B}, men dem nämner han bara när dörren är stängd.",
+      "ask": "Vilken samling skäms han för?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, han berättar för alla",
+          "r": "literal"
+        },
+        {
+          "t": "Sina gamla böcker",
+          "r": "lost"
+        },
+        {
+          "t": "Sina nycklar",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} får alla höra om. Det man bara nämner bakom en stängd dörr är man inte stolt över."
+    },
+    {
+      "id": "vfree-st-5",
+      "i": 17,
+      "w": "to go out",
+      "v": "undecided@3",
+      "say": "Should I go out tonight? I have my coat on. I've had it on since six. It's nearly ten.",
+      "en": "Ska jag gå ut i kväll? Jag har jackan på mig. Jag har haft den på mig sedan sex. Klockan är nästan tio.",
+      "ask": "Hur slutar kvällen troligen?",
+      "answers": [
+        {
+          "t": "Han blir kvar hemma",
+          "r": "right"
+        },
+        {
+          "t": "Han går ut klockan tio",
+          "r": "literal"
+        },
+        {
+          "t": "Han köper en ny jacka",
+          "r": "lost"
+        },
+        {
+          "t": "Han kommer hem väldigt sent",
+          "r": "lost"
+        },
+        {
+          "t": "Han bjuder hem sina vänner",
+          "r": "lost"
+        },
+        {
+          "t": "Han träffar någon på bussen",
+          "r": "lost"
+        }
+      ],
+      "why": "Fyra timmar i jackan och fortfarande en fråga: han kommer inte iväg."
+    },
+    {
+      "id": "vfree-st-6",
+      "i": 8,
+      "w": "to play an instrument",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a harp",
+              "en": "harpan"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a harp",
+              "en": "harpan"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        }
+      },
+      "say": "I wanted to play an instrument, and I wanted it to be the {A}. We didn't have one. We had a grandpa with a loud laugh and {B+}. So that's what I play.",
+      "en": "Jag ville spela ett instrument, och jag ville att det skulle vara {A+}. Det hade vi inte. Vi hade en farfar med ett högt skratt och {B+}. Så det är det jag spelar.",
+      "ask": "Vilket instrument lärde han sig?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, de hade inget hemma",
+          "r": "literal"
+        },
+        {
+          "t": "Farfars piano",
+          "r": "lost"
+        },
+        {
+          "t": "Triangeln i skolan",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} var bara en dröm. Farfar hade {B+}, och då blev det {B+}."
+    },
+    {
+      "id": "vfree-st-7",
+      "i": 28,
+      "w": "to whistle",
+      "v": "fewwords@4",
+      "say": "Dog ran off. Didn't shout. Whistled twice and opened the cheese. Door's shut now.",
+      "en": "Hunden stack. Skrek inte. Visslade två gånger och öppnade osten. Dörren är stängd nu.",
+      "ask": "Hur gick det med hunden?",
+      "answers": [
+        {
+          "t": "Den kom hem",
+          "r": "right"
+        },
+        {
+          "t": "Den är fortfarande borta",
+          "r": "literal"
+        },
+        {
+          "t": "Den tog osten och sprang",
+          "r": "lost"
+        },
+        {
+          "t": "Den blev rädd för visslingen",
+          "r": "lost"
+        },
+        {
+          "t": "En granne hittade den",
+          "r": "lost"
+        },
+        {
+          "t": "Den sover hos någon annan",
+          "r": "lost"
+        }
+      ],
+      "why": "Dörren stängs när alla är inne. Osten gjorde sitt jobb."
+    },
+    {
+      "id": "vfree-st-8",
+      "i": 25,
+      "w": "to have a picnic",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            }
+          ]
+        }
+      },
+      "say": "What a lovely picnic. I'll leave the {A} for someone who really loves it. But is anyone looking after that {B}?",
+      "en": "Vilken härlig picknick. {A+} lämnar jag till någon som verkligen älskar sådant. Men är det någon som tar hand om {B+}?",
+      "ask": "Vad vill han helst äta?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han tänker på andra",
+          "r": "literal"
+        },
+        {
+          "t": "En smörgås",
+          "r": "lost"
+        },
+        {
+          "t": "Lite frukt",
+          "r": "lost"
+        }
+      ],
+      "why": "Han säger nej till {A+} på ett artigt sätt och frågar lika artigt om han får ta {B+}."
+    },
+    {
+      "id": "vfree-st-9",
+      "i": 6,
+      "w": "to dive",
+      "v": "bigtalk@3",
+      "say": "I dived from the highest board. Well, I climbed up. The view was excellent. The stairs down were also very nice.",
+      "en": "Jag dök från det högsta hopptornet. Nåja, jag klättrade upp. Utsikten var utmärkt. Trappan ner var också väldigt fin.",
+      "ask": "Hur kom han ner?",
+      "answers": [
+        {
+          "t": "Han gick nerför trappan",
+          "r": "right"
+        },
+        {
+          "t": "Han dök från toppen",
+          "r": "literal"
+        },
+        {
+          "t": "Han ramlade i vattnet",
+          "r": "lost"
+        },
+        {
+          "t": "Någon bar ner honom",
+          "r": "lost"
+        },
+        {
+          "t": "Han hoppade med fötterna först",
+          "r": "lost"
+        },
+        {
+          "t": "Han dök från det lägsta tornet",
+          "r": "lost"
+        }
+      ],
+      "why": "Han berömmer \"the stairs down\". Den som dyker ser aldrig trappan ner."
+    },
+    {
+      "id": "vfree-st-10",
+      "i": 3,
+      "w": "to skate",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a ski jacket",
+              "en": "skidjackan"
+            },
+            {
+              "w": "a wool coat",
+              "en": "yllekappan"
+            },
+            {
+              "w": "a tracksuit",
+              "en": "träningsoverallen"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a ski jacket",
+              "en": "skidjackan"
+            },
+            {
+              "w": "a wool coat",
+              "en": "yllekappan"
+            },
+            {
+              "w": "a tracksuit",
+              "en": "träningsoverallen"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            }
+          ]
+        }
+      },
+      "say": "Nobody skates in the {A}. Look at it! Put on the {B}, and then we can talk about the ice.",
+      "en": "Ingen åker skridskor i {A+}. Titta på den! Ta på dig {B+}, så kan vi prata om isen sedan.",
+      "ask": "Vad vill han att man har på sig?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} under {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Vad som helst, isen är viktigast",
+          "r": "literal"
+        },
+        {
+          "t": "Något lånat av honom",
+          "r": "lost"
+        },
+        {
+          "t": "En hjälm och inget mer",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} duger inte åt honom. Först {B+}, sedan isen."
+    },
+    {
+      "id": "vfree-st-11",
+      "i": 7,
+      "w": "to row",
+      "v": "whirlwind@4",
+      "say": "We rowed all night! In the morning I saw the rope. We were still tied to the jetty. What a strong rope!",
+      "en": "Vi rodde hela natten! På morgonen såg jag repet. Vi satt fortfarande fast i bryggan. Vilket starkt rep!",
+      "ask": "Hur långt kom de?",
+      "answers": [
+        {
+          "t": "Ingenstans",
+          "r": "right"
+        },
+        {
+          "t": "Hela vägen över sjön",
+          "r": "literal"
+        },
+        {
+          "t": "Till en okänd ö",
+          "r": "lost"
+        },
+        {
+          "t": "Halvvägs, sedan vände de",
+          "r": "lost"
+        },
+        {
+          "t": "Ett varv runt sjön",
+          "r": "lost"
+        },
+        {
+          "t": "Till nästa by",
+          "r": "lost"
+        }
+      ],
+      "why": "Båten satt fast i bryggan hela natten. Det enda som imponerar på honom är repet."
+    },
+    {
+      "id": "vfree-st-12",
+      "i": 20,
+      "w": "to do a jigsaw",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a lighthouse",
+              "en": "en fyr"
+            },
+            {
+              "w": "a windmill",
+              "en": "en väderkvarn"
+            },
+            {
+              "w": "a castle",
+              "en": "ett slott"
+            },
+            {
+              "w": "a steam train",
+              "en": "ett ånglok"
+            },
+            {
+              "w": "a waterfall",
+              "en": "ett vattenfall"
+            },
+            {
+              "w": "a harbour",
+              "en": "en hamn"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a lighthouse",
+              "en": "en fyr"
+            },
+            {
+              "w": "a windmill",
+              "en": "en väderkvarn"
+            },
+            {
+              "w": "a castle",
+              "en": "ett slott"
+            },
+            {
+              "w": "a steam train",
+              "en": "ett ånglok"
+            },
+            {
+              "w": "a waterfall",
+              "en": "ett vattenfall"
+            },
+            {
+              "w": "a harbour",
+              "en": "en hamn"
+            }
+          ]
+        }
+      },
+      "say": "We did two jigsaws this winter. The one with {A+} is framed on the wall. The one with {B+} met the vacuum cleaner.",
+      "en": "Vi la två pussel i vintras. Det med {A+} hänger inramat på väggen. Det med {B+} träffade dammsugaren.",
+      "ask": "Vilket pussel saknar bitar?",
+      "answers": [
+        {
+          "t": "Det med {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Det med {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda två",
+          "r": "added"
+        },
+        {
+          "t": "Inget, båda blev klara",
+          "r": "literal"
+        },
+        {
+          "t": "Det som de aldrig öppnade",
+          "r": "lost"
+        },
+        {
+          "t": "Det som de gav bort",
+          "r": "lost"
+        }
+      ],
+      "why": "Att pusslet \"met the vacuum cleaner\" betyder att några bitar försvann. Det andra är helt och hänger på väggen."
+    },
+    {
+      "id": "vfree-st-13",
+      "i": 29,
+      "w": "to juggle",
+      "v": "literal@5",
+      "say": "My friend said he was juggling three jobs and a baby. I told him to put the baby down first.",
+      "en": "Min vän sa att han jonglerade med tre jobb och en bebis. Jag sa åt honom att lägga ner bebisen först.",
+      "ask": "Vad menade vännen?",
+      "answers": [
+        {
+          "t": "Han har väldigt mycket att göra",
+          "r": "right"
+        },
+        {
+          "t": "Han övar på ett farligt trick",
+          "r": "literal"
+        },
+        {
+          "t": "Han kastar upp bebisen i luften",
+          "r": "literal"
+        },
+        {
+          "t": "Han söker ett nytt jobb",
+          "r": "lost"
+        },
+        {
+          "t": "Han har tappat något",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill lära sig jonglera",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Juggling three jobs\" är ett sätt att säga att man försöker hinna med allt. Bebisen är helt säker."
+    },
+    {
+      "id": "vfree-st-14",
+      "i": 12,
+      "w": "to work out",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a rowing machine",
+              "en": "roddmaskinen"
+            },
+            {
+              "w": "an exercise bike",
+              "en": "motionscykeln"
+            },
+            {
+              "w": "a treadmill",
+              "en": "löpbandet"
+            },
+            {
+              "w": "a weight bench",
+              "en": "träningsbänken"
+            },
+            {
+              "w": "a step machine",
+              "en": "trappmaskinen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a rowing machine",
+              "en": "roddmaskinen"
+            },
+            {
+              "w": "an exercise bike",
+              "en": "motionscykeln"
+            },
+            {
+              "w": "a treadmill",
+              "en": "löpbandet"
+            },
+            {
+              "w": "a weight bench",
+              "en": "träningsbänken"
+            },
+            {
+              "w": "a step machine",
+              "en": "trappmaskinen"
+            }
+          ]
+        }
+      },
+      "say": "He bought the {A} and the {B} to work out at home. The {A} squeaks at six every morning. The {B} is where his shirts dry.",
+      "en": "Han köpte {A+} och {B+} för att träna hemma. {A+} gnisslar klockan sex varje morgon. {B+} är platsen där hans skjortor torkar.",
+      "ask": "Vad tränar han på?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Allt han har köpt till hemmet",
+          "r": "literal"
+        },
+        {
+          "t": "Mattan i vardagsrummet",
+          "r": "lost"
+        },
+        {
+          "t": "Maskinerna på gymmet",
+          "r": "lost"
+        }
+      ],
+      "why": "Det som gnisslar varje morgon används. {B+} har blivit en torkställning."
+    },
+    {
+      "id": "vfree-st-15",
+      "i": 24,
+      "w": "to have fun",
+      "v": "undecided@3",
+      "say": "Did you have fun at my party? You looked at your watch nine times. Is it a new watch?",
+      "en": "Hade du roligt på min fest? Du tittade på klockan nio gånger. Är den ny?",
+      "ask": "Varför frågar han om klockan?",
+      "answers": [
+        {
+          "t": "Han är rädd att gästen hade tråkigt",
+          "r": "right"
+        },
+        {
+          "t": "Han vill köpa en likadan",
+          "r": "literal"
+        },
+        {
+          "t": "Han tror att den går fel",
+          "r": "lost"
+        },
+        {
+          "t": "Han har tappat sin egen",
+          "r": "lost"
+        },
+        {
+          "t": "Han gillar gamla klockor",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill veta vad den kostade",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som tittar på klockan nio gånger har sällan roligt. Han hoppas på en snällare förklaring."
+    },
+    {
+      "id": "vfree-st-16",
+      "i": 26,
+      "w": "to dress up",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a pirate",
+              "en": "en pirat"
+            },
+            {
+              "w": "a ghost",
+              "en": "ett spöke"
+            },
+            {
+              "w": "a lobster",
+              "en": "en hummer"
+            },
+            {
+              "w": "a cowboy",
+              "en": "en cowboy"
+            },
+            {
+              "w": "an astronaut",
+              "en": "en astronaut"
+            },
+            {
+              "w": "a penguin",
+              "en": "en pingvin"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a pirate",
+              "en": "en pirat"
+            },
+            {
+              "w": "a ghost",
+              "en": "ett spöke"
+            },
+            {
+              "w": "a lobster",
+              "en": "en hummer"
+            },
+            {
+              "w": "a cowboy",
+              "en": "en cowboy"
+            },
+            {
+              "w": "an astronaut",
+              "en": "en astronaut"
+            },
+            {
+              "w": "a penguin",
+              "en": "en pingvin"
+            }
+          ]
+        }
+      },
+      "say": "My wife dressed up as {A+} and I dressed up as {B+}. She won a prize. I was asked to park a car.",
+      "en": "Min fru klädde ut sig till {A+} och jag klädde ut mig till {B+}. Hon vann ett pris. Jag blev ombedd att parkera en bil.",
+      "ask": "Vilken dräkt blev en succé?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Parkeringsvaktens kläder",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen, de fick gå hem",
+          "r": "lost"
+        },
+        {
+          "t": "Värdens dräkt",
+          "r": "lost"
+        }
+      ],
+      "why": "Frun vann ett pris som {A+}. Ingen förstod ens att han var utklädd till {B+}."
+    },
+    {
+      "id": "vfree-st-17",
+      "i": 19,
+      "w": "to throw a party",
+      "v": "deadpan@3",
+      "say": "They threw a party for my birthday. Forty people, a band and a speech. I've made a list of everyone who knew.",
+      "en": "De ordnade fest på min födelsedag. Fyrtio personer, ett band och ett tal. Jag har gjort en lista på alla som visste om det.",
+      "ask": "Hur kändes festen för henne?",
+      "answers": [
+        {
+          "t": "Hon hade hellre sluppit den",
+          "r": "right"
+        },
+        {
+          "t": "Hon vill tacka alla på listan",
+          "r": "literal"
+        },
+        {
+          "t": "Den var för liten",
+          "r": "lost"
+        },
+        {
+          "t": "Hon ville ha ett längre tal",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hade väntat sig fler gäster",
+          "r": "lost"
+        },
+        {
+          "t": "Den slutade för tidigt",
+          "r": "lost"
+        }
+      ],
+      "why": "Listan är inte till för tackkort. Någon har gett henne en stor fest, och det ska inte hända igen."
+    },
+    {
+      "id": "vfree-st-18",
+      "i": 14,
+      "w": "to sketch",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a horse",
+              "en": "en häst"
+            },
+            {
+              "w": "a dog",
+              "en": "en hund"
+            },
+            {
+              "w": "a cat",
+              "en": "en katt"
+            },
+            {
+              "w": "a cow",
+              "en": "en ko"
+            },
+            {
+              "w": "a pig",
+              "en": "en gris"
+            },
+            {
+              "w": "a donkey",
+              "en": "en åsna"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a horse",
+              "en": "en häst"
+            },
+            {
+              "w": "a dog",
+              "en": "en hund"
+            },
+            {
+              "w": "a cat",
+              "en": "en katt"
+            },
+            {
+              "w": "a cow",
+              "en": "en ko"
+            },
+            {
+              "w": "a pig",
+              "en": "en gris"
+            },
+            {
+              "w": "a donkey",
+              "en": "en åsna"
+            }
+          ]
+        }
+      },
+      "say": "I sketched my neighbour's {A}. He thanked me and said it was a lovely picture of his {B}. He doesn't have one.",
+      "en": "Jag skissade min grannes {A}. Han tackade och sa att det var en fin bild av hans {B}. Han har ingen.",
+      "ask": "Vilket djur försökte han rita?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Grannen själv",
+          "r": "literal"
+        },
+        {
+          "t": "En fågel",
+          "r": "lost"
+        },
+        {
+          "t": "Ett djur han hittade på",
+          "r": "lost"
+        }
+      ],
+      "why": "Han skissade {A+}. Att grannen såg {B+} säger en del om skissen."
+    },
+    {
+      "id": "vfree-st-19",
+      "i": 27,
+      "w": "to bet",
+      "v": "literal@5",
+      "say": "He said, \"I bet you can't sit still for an hour.\" I sat still. He watched his film. I have not been paid.",
+      "en": "Han sa: \"Jag slår vad om att du inte kan sitta still i en timme.\" Jag satt still. Han såg sin film. Jag har inte fått betalt.",
+      "ask": "Varför ville vännen slå vad?",
+      "answers": [
+        {
+          "t": "Han ville se filmen i lugn och ro",
+          "r": "right"
+        },
+        {
+          "t": "Han ville förlora pengar",
+          "r": "literal"
+        },
+        {
+          "t": "Han var nyfiken på resultatet",
+          "r": "literal"
+        },
+        {
+          "t": "Han ville ha sällskap",
+          "r": "lost"
+        },
+        {
+          "t": "Han behövde låna pengar",
+          "r": "lost"
+        },
+        {
+          "t": "Han ville testa sin nya klocka",
+          "r": "lost"
+        }
+      ],
+      "why": "Vadet var bara ett sätt att få det tyst i en timme. Det fungerade."
+    },
+    {
+      "id": "vfree-st-20",
+      "i": 9,
+      "w": "to practise",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a harp",
+              "en": "harpan"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a harp",
+              "en": "harpan"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        }
+      },
+      "say": "The boy upstairs practises the {A}. His sister practises the {B}. I open the window for the {A}. I bought earplugs for the {B}.",
+      "en": "Pojken där uppe övar på {A+}. Hans syster övar på {B+}. För {A+} öppnar jag fönstret. För {B+} har jag köpt öronproppar.",
+      "ask": "Vilket instrument lyssnar han gärna på?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, han hatar musik",
+          "r": "literal"
+        },
+        {
+          "t": "Pianot på nedervåningen",
+          "r": "lost"
+        },
+        {
+          "t": "Gitarren på gatan",
+          "r": "lost"
+        }
+      ],
+      "why": "Han öppnar fönstret för att höra bättre när pojken övar. Öronpropparna är till systern."
+    },
+    {
+      "id": "vfree-st-21",
+      "i": 16,
+      "w": "to stay in",
+      "v": "undecided@3",
+      "say": "We could stay in. Or we could go to your mother's. I'm just saying that the sofa never asks when we'll have children.",
+      "en": "Vi kan stanna hemma. Eller så kan vi åka till din mamma. Jag säger bara att soffan aldrig frågar när vi ska skaffa barn.",
+      "ask": "Vad vill han helst göra?",
+      "answers": [
+        {
+          "t": "Stanna hemma",
+          "r": "right"
+        },
+        {
+          "t": "Åka till svärmor",
+          "r": "refused"
+        },
+        {
+          "t": "Prata om barn",
+          "r": "literal"
+        },
+        {
+          "t": "Köpa en ny soffa",
+          "r": "lost"
+        },
+        {
+          "t": "Gå på bio",
+          "r": "lost"
+        },
+        {
+          "t": "Bjuda hem svärmor",
+          "r": "lost"
+        }
+      ],
+      "why": "Han låtsas att han inte har valt, men soffan ställer inga jobbiga frågor. Det gör svärmor."
+    },
+    {
+      "id": "vfree-st-22",
+      "i": 1,
+      "w": "to fish",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a boot",
+              "en": "en stövel"
+            },
+            {
+              "w": "a frying pan",
+              "en": "en stekpanna"
+            },
+            {
+              "w": "a saucepan",
+              "en": "en kastrull"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            },
+            {
+              "w": "a suitcase",
+              "en": "en resväska"
+            },
+            {
+              "w": "a bucket",
+              "en": "en hink"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a boot",
+              "en": "en stövel"
+            },
+            {
+              "w": "a frying pan",
+              "en": "en stekpanna"
+            },
+            {
+              "w": "a saucepan",
+              "en": "en kastrull"
+            },
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            },
+            {
+              "w": "a suitcase",
+              "en": "en resväska"
+            },
+            {
+              "w": "a bucket",
+              "en": "en hink"
+            }
+          ]
+        }
+      },
+      "say": "I fished for three hours and caught {A+}. I threw it back. Then I caught {B+}. My wife says it looks great in the hall.",
+      "en": "Jag fiskade i tre timmar och fick upp {A+}. Den kastade jag tillbaka. Sedan fick jag upp {B+}. Min fru säger att den gör sig bra i hallen.",
+      "ask": "Vad fick han med sig hem?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "En stor fisk",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting, allt fick ligga kvar",
+          "r": "lost"
+        },
+        {
+          "t": "Ett trasigt metspö",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} åkte tillbaka i vattnet. {B+} fick följa med hem till hallen."
+    },
+    {
+      "id": "vfree-st-23",
+      "i": 13,
+      "w": "to sew",
+      "v": "fewwords@4",
+      "say": "Her teddy lost an ear on Monday. She's four. I can sew. On Tuesday it had two ears. Must have grown back.",
+      "en": "Hennes nalle tappade ett öra i måndags. Hon är fyra. Jag kan sy. I tisdags hade den två öron. Det måste ha växt ut igen.",
+      "ask": "Vem lagade nallen?",
+      "answers": [
+        {
+          "t": "Han själv",
+          "r": "right"
+        },
+        {
+          "t": "Ingen, örat växte ut",
+          "r": "literal"
+        },
+        {
+          "t": "Flickans mamma",
+          "r": "lost"
+        },
+        {
+          "t": "Flickan",
+          "r": "lost"
+        },
+        {
+          "t": "En leksaksaffär",
+          "r": "lost"
+        },
+        {
+          "t": "Hennes storebror",
+          "r": "lost"
+        }
+      ],
+      "why": "\"I can sew\" är allt han avslöjar. Han vill inte ha något tack."
+    },
+    {
+      "id": "vfree-st-24",
+      "i": 10,
+      "w": "to hang out",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a café",
+              "en": "kaféet"
+            },
+            {
+              "w": "a pizzeria",
+              "en": "pizzerian"
+            },
+            {
+              "w": "a bowling alley",
+              "en": "bowlinghallen"
+            },
+            {
+              "w": "a night market",
+              "en": "nattmarknaden"
+            },
+            {
+              "w": "an ice rink",
+              "en": "isbanan"
+            },
+            {
+              "w": "a beach bar",
+              "en": "strandbaren"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a café",
+              "en": "kaféet"
+            },
+            {
+              "w": "a pizzeria",
+              "en": "pizzerian"
+            },
+            {
+              "w": "a bowling alley",
+              "en": "bowlinghallen"
+            },
+            {
+              "w": "a night market",
+              "en": "nattmarknaden"
+            },
+            {
+              "w": "an ice rink",
+              "en": "isbanan"
+            },
+            {
+              "w": "a beach bar",
+              "en": "strandbaren"
+            }
+          ]
+        }
+      },
+      "say": "We can hang out at the {A}, of course. It's so cosy when nobody hears a word. Or would the {B} be too quiet for you?",
+      "en": "Vi kan ses på {A+}, så klart. Det är så mysigt när ingen hör ett ord. Eller skulle {B+} vara för tyst för dig?",
+      "ask": "Var vill han helst ses?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Först {A+}, sedan {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Där det är mest ljud",
+          "r": "literal"
+        },
+        {
+          "t": "Hemma hos honom",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenstans, han är upptagen",
+          "r": "lost"
+        }
+      ],
+      "why": "Han är för artig för att säga att {A+} är för högljutt. {B+} är tystare, och det är dit han vill."
+    },
+    {
+      "id": "vfree-st-25",
+      "i": 11,
+      "w": "to train",
+      "v": "bigtalk@3",
+      "say": "I've been training for the city race in secret. So secret that not even my shoes know about it.",
+      "en": "Jag har tränat i hemlighet inför stadsloppet. Så hemligt att inte ens mina skor vet om det.",
+      "ask": "Hur mycket har han tränat?",
+      "answers": [
+        {
+          "t": "Inte alls",
+          "r": "right"
+        },
+        {
+          "t": "Mer än alla andra",
+          "r": "literal"
+        },
+        {
+          "t": "Så mycket att skorna är slitna",
+          "r": "literal"
+        },
+        {
+          "t": "Varannan dag",
+          "r": "lost"
+        },
+        {
+          "t": "Bara på nätterna",
+          "r": "lost"
+        },
+        {
+          "t": "En gång i veckan",
+          "r": "lost"
+        }
+      ],
+      "why": "Om skorna inte vet om det har de aldrig varit ute och sprungit."
+    },
+    {
+      "id": "vfree-st-26",
+      "i": 18,
+      "w": "to have a barbecue",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a corn cob",
+              "en": "majskolven"
+            },
+            {
+              "w": "a sausage",
+              "en": "korven"
+            },
+            {
+              "w": "a burger",
+              "en": "hamburgaren"
+            },
+            {
+              "w": "an aubergine",
+              "en": "auberginen"
+            },
+            {
+              "w": "a chicken skewer",
+              "en": "kycklingspettet"
+            },
+            {
+              "w": "a pepper",
+              "en": "paprikan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a corn cob",
+              "en": "majskolven"
+            },
+            {
+              "w": "a sausage",
+              "en": "korven"
+            },
+            {
+              "w": "a burger",
+              "en": "hamburgaren"
+            },
+            {
+              "w": "an aubergine",
+              "en": "auberginen"
+            },
+            {
+              "w": "a chicken skewer",
+              "en": "kycklingspettet"
+            },
+            {
+              "w": "a pepper",
+              "en": "paprikan"
+            }
+          ]
+        }
+      },
+      "say": "We had a barbecue. He turned the {A} with his fingers. His fingers! Nobody had touched the {B}, so that was my dinner.",
+      "en": "Vi hade grillkväll. Han vände på {A+} med fingrarna. Fingrarna! Ingen hade rört {B+}, så det blev min middag.",
+      "ask": "Vad åt han på grillkvällen?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han tappade aptiten",
+          "r": "literal"
+        },
+        {
+          "t": "Bara bröd",
+          "r": "lost"
+        },
+        {
+          "t": "Det som värden åt",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} var förstörd för honom när värden tog i den. {B+} hade ingen rört."
+    },
+    {
+      "id": "vfree-st-27",
+      "i": 21,
+      "w": "to binge-watch",
+      "v": "whirlwind@4",
+      "say": "I only binge-watched a little! Just until the birds started singing. Now I know who stole the painting!",
+      "en": "Jag sträcktittade bara lite! Bara tills fåglarna började sjunga. Nu vet jag vem som stal tavlan!",
+      "ask": "När slutade han titta?",
+      "answers": [
+        {
+          "t": "Tidigt på morgonen",
+          "r": "right"
+        },
+        {
+          "t": "Efter en liten stund",
+          "r": "literal"
+        },
+        {
+          "t": "Vid middagstid",
+          "r": "lost"
+        },
+        {
+          "t": "Strax före midnatt",
+          "r": "lost"
+        },
+        {
+          "t": "När strömmen gick",
+          "r": "lost"
+        },
+        {
+          "t": "Efter första avsnittet",
+          "r": "lost"
+        }
+      ],
+      "why": "Fåglarna börjar sjunga när det blir ljust. \"A little\" var alltså hela natten."
+    },
+    {
+      "id": "vfree-st-28",
+      "i": 2,
+      "w": "to garden",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a spade",
+              "en": "spaden"
+            },
+            {
+              "w": "a rake",
+              "en": "krattan"
+            },
+            {
+              "w": "a hoe",
+              "en": "hackan"
+            },
+            {
+              "w": "a shovel",
+              "en": "skyffeln"
+            },
+            {
+              "w": "a broom",
+              "en": "kvasten"
+            },
+            {
+              "w": "a pitchfork",
+              "en": "grepen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a spade",
+              "en": "spaden"
+            },
+            {
+              "w": "a rake",
+              "en": "krattan"
+            },
+            {
+              "w": "a hoe",
+              "en": "hackan"
+            },
+            {
+              "w": "a shovel",
+              "en": "skyffeln"
+            },
+            {
+              "w": "a broom",
+              "en": "kvasten"
+            },
+            {
+              "w": "a pitchfork",
+              "en": "grepen"
+            }
+          ]
+        }
+      },
+      "say": "My wife gardens with the {A}. I garden with the {B}. You can lean on it for hours.",
+      "en": "Min fru arbetar i trädgården med {A+}. Jag arbetar i trädgården med {B+}. Den kan man luta sig mot i timmar.",
+      "ask": "Vilket redskap gör minst nytta?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}, lika lite",
+          "r": "added"
+        },
+        {
+          "t": "Inget, båda används i timmar",
+          "r": "literal"
+        },
+        {
+          "t": "Vattenkannan",
+          "r": "lost"
+        },
+        {
+          "t": "Grannens gräsklippare",
+          "r": "lost"
+        }
+      ],
+      "why": "Han lutar sig mot {B+}. Arbetet gör hans fru, med {A+}."
+    },
+    {
+      "id": "vfree-st-29",
+      "i": 5,
+      "w": "to surf",
+      "v": "literal@5",
+      "say": "I went to learn to surf. The teacher called my style \"very safe\". I never left the sand. I think she is correct.",
+      "en": "Jag skulle lära mig surfa. Läraren kallade min stil \"väldigt säker\". Jag lämnade aldrig sanden. Jag tror att hon har rätt.",
+      "ask": "Vad menade läraren?",
+      "answers": [
+        {
+          "t": "Han vågade sig inte ut i vattnet",
+          "r": "right"
+        },
+        {
+          "t": "Han är en skicklig surfare",
+          "r": "literal"
+        },
+        {
+          "t": "Han följer alla säkerhetsregler",
+          "r": "literal"
+        },
+        {
+          "t": "Han hade en bra flytväst",
+          "r": "lost"
+        },
+        {
+          "t": "Han borde bli livräddare",
+          "r": "lost"
+        },
+        {
+          "t": "Han behöver en större bräda",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Very safe\" var ett snällt skämt: på sanden kan ingenting hända."
+    },
+    {
+      "id": "vfree-st-30",
+      "i": 4,
+      "w": "to ski",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "Norway",
+              "en": "Norge"
+            },
+            {
+              "w": "Austria",
+              "en": "Österrike"
+            },
+            {
+              "w": "Italy",
+              "en": "Italien"
+            },
+            {
+              "w": "Switzerland",
+              "en": "Schweiz"
+            },
+            {
+              "w": "Canada",
+              "en": "Kanada"
+            },
+            {
+              "w": "Finland",
+              "en": "Finland"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "Norway",
+              "en": "Norge"
+            },
+            {
+              "w": "Austria",
+              "en": "Österrike"
+            },
+            {
+              "w": "Italy",
+              "en": "Italien"
+            },
+            {
+              "w": "Switzerland",
+              "en": "Schweiz"
+            },
+            {
+              "w": "Canada",
+              "en": "Kanada"
+            },
+            {
+              "w": "Finland",
+              "en": "Finland"
+            }
+          ]
+        }
+      },
+      "say": "They went to {A} to ski and sent forty photos of the food. We went to {B} and sent none. We were on the mountain.",
+      "en": "De åkte till {A} för att åka skidor och skickade fyrtio bilder på maten. Vi åkte till {B} och skickade inga. Vi var på berget.",
+      "ask": "Var åktes det mest skidor?",
+      "answers": [
+        {
+          "t": "I {B}",
+          "r": "right"
+        },
+        {
+          "t": "I {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Lika mycket i {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenstans, alla åt",
+          "r": "literal"
+        },
+        {
+          "t": "I backen där hemma",
+          "r": "lost"
+        },
+        {
+          "t": "På tv",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som är på berget hinner inte fotografera. I {A} satt de mest på restaurang."
+    },
+    {
+      "id": "vfree-st-31",
+      "i": 25,
+      "w": "to have a picnic",
+      "v": "undecided@3",
+      "say": "Shall we have the picnic now? The clouds look friendly. Dark, but friendly. Did you also feel a drop?",
+      "en": "Ska vi ha picknicken nu? Molnen ser snälla ut. Mörka, men snälla. Kände du också en droppe?",
+      "ask": "Varför tvekar han?",
+      "answers": [
+        {
+          "t": "Det börjar regna",
+          "r": "right"
+        },
+        {
+          "t": "Molnen är så vackra",
+          "r": "literal"
+        },
+        {
+          "t": "Han är inte hungrig än",
+          "r": "lost"
+        },
+        {
+          "t": "De har glömt filten",
+          "r": "lost"
+        },
+        {
+          "t": "Parken är full av folk",
+          "r": "lost"
+        },
+        {
+          "t": "Han väntar på fler gäster",
+          "r": "lost"
+        }
+      ],
+      "why": "Mörka moln och en droppe: han hoppas fortfarande, men picknicken blir blöt."
+    },
+    {
+      "id": "vfree-st-32",
+      "i": 22,
+      "w": "to sing along",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a frog",
+              "en": "grodan"
+            },
+            {
+              "w": "a duck",
+              "en": "ankan"
+            },
+            {
+              "w": "a crocodile",
+              "en": "krokodilen"
+            },
+            {
+              "w": "a spider",
+              "en": "spindeln"
+            },
+            {
+              "w": "a bear",
+              "en": "björnen"
+            },
+            {
+              "w": "an elephant",
+              "en": "elefanten"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a frog",
+              "en": "grodan"
+            },
+            {
+              "w": "a duck",
+              "en": "ankan"
+            },
+            {
+              "w": "a crocodile",
+              "en": "krokodilen"
+            },
+            {
+              "w": "a spider",
+              "en": "spindeln"
+            },
+            {
+              "w": "a bear",
+              "en": "björnen"
+            },
+            {
+              "w": "an elephant",
+              "en": "elefanten"
+            }
+          ]
+        }
+      },
+      "say": "In the car we sing along to the song about the {A}. The CD with the song about the {B} got lost. I know exactly where I lost it.",
+      "en": "I bilen sjunger vi med i sången om {A+}. Skivan med sången om {B+} försvann. Jag vet exakt var jag tappade bort den.",
+      "ask": "Vilken sång vill han slippa?",
+      "answers": [
+        {
+          "t": "Den om {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Den om {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda två",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, skivan är bara borta",
+          "r": "literal"
+        },
+        {
+          "t": "Den som barnen har hittat på",
+          "r": "lost"
+        },
+        {
+          "t": "Den som alltid går på radion",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som vet exakt var skivan försvann har slängt den. Sången om {A+} sjunger han fortfarande med i."
+    },
+    {
+      "id": "vfree-st-33",
+      "i": 24,
+      "w": "to have fun",
+      "v": "deadpan@3",
+      "say": "I was having fun. Then somebody brought out a microphone and a list of names.",
+      "en": "Jag hade roligt. Sedan kom någon fram med en mikrofon och en namnlista.",
+      "ask": "Vad är hon rädd för?",
+      "answers": [
+        {
+          "t": "Att hon ska ropas upp på scenen",
+          "r": "right"
+        },
+        {
+          "t": "Att festen ska bli ännu roligare",
+          "r": "literal"
+        },
+        {
+          "t": "Att mikrofonen är trasig",
+          "r": "lost"
+        },
+        {
+          "t": "Att musiken ska ta slut",
+          "r": "lost"
+        },
+        {
+          "t": "Att listan är för kort",
+          "r": "lost"
+        },
+        {
+          "t": "Att maten blir kall",
+          "r": "lost"
+        }
+      ],
+      "why": "\"I was having fun. Then…\": en mikrofon och en namnlista betyder att gästerna ska upp och göra något, en i taget."
+    },
+    {
+      "id": "vfree-st-34",
+      "i": 19,
+      "w": "to throw a party",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a candle",
+              "en": "ljuset"
+            },
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a photo frame",
+              "en": "fotoramen"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a candle",
+              "en": "ljuset"
+            },
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a photo frame",
+              "en": "fotoramen"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            }
+          ]
+        }
+      },
+      "say": "I threw a party and got the {A} and the {B}. The {A} was a surprise. The {B} I gave to my brother last Christmas.",
+      "en": "Jag ordnade fest och fick {A+} och {B+}. {A+} var en överraskning. {B+} gav jag till min bror i julas.",
+      "ask": "Vilken present fick han av sin bror?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, brodern fick en i julas",
+          "r": "literal"
+        },
+        {
+          "t": "Broderns gamla klocka",
+          "r": "lost"
+        },
+        {
+          "t": "Ett kort från hela familjen",
+          "r": "lost"
+        }
+      ],
+      "why": "Han känner igen {B+}: brodern gav helt enkelt tillbaka julklappen."
+    },
+    {
+      "id": "vfree-st-35",
+      "i": 28,
+      "w": "to whistle",
+      "v": "literal@5",
+      "say": "My brother always whistles when he walks out of the kitchen. I asked why. \"No reason,\" he said. There are now two biscuits fewer.",
+      "en": "Min bror visslar alltid när han går ut ur köket. Jag frågade varför. \"Ingen särskild anledning\", sa han. Nu finns det två kakor färre.",
+      "ask": "Varför visslar brodern?",
+      "answers": [
+        {
+          "t": "Han vill se oskyldig ut",
+          "r": "right"
+        },
+        {
+          "t": "Utan någon särskild anledning",
+          "r": "literal"
+        },
+        {
+          "t": "Han övar på en ny låt",
+          "r": "lost"
+        },
+        {
+          "t": "Han kallar på hunden",
+          "r": "lost"
+        },
+        {
+          "t": "Han är glad över middagen",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill varna någon",
+          "r": "lost"
+        }
+      ],
+      "why": "Två kakor är borta. Den som har tagit dem går därifrån och visslar."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vfree-wf-1",
+      "i": 12,
+      "w": "to work out",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He pays for the gym every month but only works out there in ___. That makes each visit very ___.",
+      "en": "Han betalar för gymmet varje månad men tränar bara där i januari. Då blir varje besök väldigt dyrt.",
+      "options": [
+        [
+          "January",
+          "expensive"
+        ],
+        [
+          "January",
+          "cheap"
+        ],
+        [
+          "silence",
+          "cheap"
+        ],
+        [
+          "the evenings",
+          "quick"
+        ],
+        [
+          "summer",
+          "free"
+        ],
+        [
+          "pairs",
+          "short"
+        ]
+      ],
+      "why": "Tolv månaders avgift för en enda månads träning gör varje besök dyrt."
+    },
+    {
+      "id": "vfree-wf-2",
+      "i": 17,
+      "w": "to go out",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I wanted to go out, but I stood in the hall choosing a jacket for so long that I ___.",
+      "en": "Jag ville gå ut, men jag stod i hallen och valde jacka så länge att jag stannade hemma.",
+      "options": [
+        [
+          "stayed at home"
+        ],
+        [
+          "danced all night"
+        ],
+        [
+          "arrived much too early"
+        ],
+        [
+          "caught the first bus"
+        ],
+        [
+          "met my friends in town"
+        ],
+        [
+          "got the best table"
+        ]
+      ],
+      "why": "\"Wanted to… but\" och all tid i hallen: han kom aldrig ut."
+    },
+    {
+      "id": "vfree-wf-3",
+      "i": 8,
+      "w": "to play an instrument",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My neighbours love music, but whenever I play an instrument they ___ and come home when it's ___.",
+      "en": "Mina grannar älskar musik, men när jag spelar ett instrument går de ut och kommer hem när det är tyst.",
+      "options": [
+        [
+          "go for a walk",
+          "quiet"
+        ],
+        [
+          "go for a walk",
+          "loud"
+        ],
+        [
+          "sit down to listen",
+          "quiet"
+        ],
+        [
+          "ask for more",
+          "over"
+        ],
+        [
+          "open the door",
+          "louder"
+        ],
+        [
+          "invite friends",
+          "louder"
+        ]
+      ],
+      "why": "\"But\" visar att de flyr från just hans musik och väntar tills den är slut."
+    },
+    {
+      "id": "vfree-wf-4",
+      "i": 7,
+      "w": "to row",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Engine's dead. Doesn't matter. I'll ___. You sit down and ___.",
+      "en": "Motorn är död. Gör inget. Jag ror. Sätt dig ner och vila.",
+      "options": [
+        [
+          "row",
+          "rest"
+        ],
+        [
+          "row",
+          "jump in"
+        ],
+        [
+          "start the engine",
+          "rest"
+        ],
+        [
+          "turn up the speed",
+          "rest"
+        ],
+        [
+          "row",
+          "stand still"
+        ],
+        [
+          "drive",
+          "hold on"
+        ]
+      ],
+      "why": "Utan motor får någon ro, och han låter den andra ta det lugnt."
+    },
+    {
+      "id": "vfree-wf-5",
+      "i": 20,
+      "w": "to do a jigsaw",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "You put in the last piece of the jigsaw. No, really, I insist. I've already ___ the other nine hundred and ninety-nine.",
+      "en": "Lägg den sista biten i pusslet, du. Nej, jag insisterar. Jag har redan lagt de andra niohundranittionio.",
+      "options": [
+        [
+          "put in"
+        ],
+        [
+          "lost"
+        ],
+        [
+          "sold"
+        ],
+        [
+          "given away"
+        ],
+        [
+          "broken"
+        ],
+        [
+          "dropped"
+        ]
+      ],
+      "why": "Det kan bara finnas en sista bit om alla de andra redan ligger på plats."
+    },
+    {
+      "id": "vfree-wf-6",
+      "i": 29,
+      "w": "to juggle",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "I juggled our five plates last night and only dropped ___. So now we have ___ plates and a great story.",
+      "en": "Jag jonglerade med våra fem tallrikar i går kväll och tappade bara en. Så nu har vi fyra tallrikar och en bra historia.",
+      "options": [
+        [
+          "one",
+          "four"
+        ],
+        [
+          "one",
+          "six"
+        ],
+        [
+          "two",
+          "five"
+        ],
+        [
+          "three",
+          "four"
+        ],
+        [
+          "four",
+          "five"
+        ],
+        [
+          "two",
+          "six"
+        ]
+      ],
+      "why": "Fem tallrikar minus en är fyra. Det gäller att räkna med honom."
+    },
+    {
+      "id": "vfree-wf-7",
+      "i": 13,
+      "w": "to sew",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "You sewed my pocket so beautifully, but you forgot the ___. My keys go in at the top and come ___ at my knee.",
+      "en": "Du sydde min ficka så fint, men du glömde botten. Mina nycklar åker in där uppe och kommer ut vid knät.",
+      "options": [
+        [
+          "bottom",
+          "out"
+        ],
+        [
+          "colour",
+          "out"
+        ],
+        [
+          "button",
+          "in"
+        ],
+        [
+          "bottom",
+          "in"
+        ],
+        [
+          "size",
+          "back"
+        ],
+        [
+          "thread",
+          "in"
+        ]
+      ],
+      "why": "En ficka utan botten är bara ett rör: det som åker in kommer ut längre ner."
+    },
+    {
+      "id": "vfree-wf-8",
+      "i": 5,
+      "w": "to surf",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "I came into the café straight from surfing, water everywhere! The waiter smiled, thought of his floor and asked me to sit ___.",
+      "en": "Jag kom in på kaféet direkt från surfingen, vatten överallt! Servitören log, tänkte på sitt golv och bad mig att sitta utomhus.",
+      "options": [
+        [
+          "outside"
+        ],
+        [
+          "by the window"
+        ],
+        [
+          "at the bar"
+        ],
+        [
+          "on the new sofa"
+        ],
+        [
+          "in the corner"
+        ],
+        [
+          "upstairs"
+        ]
+      ],
+      "why": "Servitören tänker på golvet. Bara ute kan det droppa hur mycket som helst."
+    },
+    {
+      "id": "vfree-wf-9",
+      "i": 2,
+      "w": "to garden",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "My neighbour gardens every day and has three roses. I ___ and have a whole ___. Nature has a sense of humour.",
+      "en": "Min granne arbetar i trädgården varje dag och har tre rosor. Jag gör ingenting och har en hel äng. Naturen har humor.",
+      "options": [
+        [
+          "do nothing",
+          "meadow"
+        ],
+        [
+          "work twice as hard",
+          "meadow"
+        ],
+        [
+          "do nothing",
+          "desert"
+        ],
+        [
+          "plant flowers daily",
+          "field of roses"
+        ],
+        [
+          "never rest",
+          "jungle"
+        ],
+        [
+          "do nothing",
+          "pile of dead leaves"
+        ]
+      ],
+      "why": "Det roliga är att den som inte gör något får mest blommor."
+    },
+    {
+      "id": "vfree-wf-10",
+      "i": 0,
+      "w": "to knit",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "I lost my left glove. She kindly knitted a new one, but for my ___ hand. Now I have two right gloves and one ___ hand.",
+      "en": "Jag tappade min vänstra vante. Hon stickade snällt en ny, men till min högra hand. Nu har jag två högervantar och en kall hand.",
+      "options": [
+        [
+          "right",
+          "cold"
+        ],
+        [
+          "left",
+          "cold"
+        ],
+        [
+          "left",
+          "warm"
+        ],
+        [
+          "right",
+          "broken"
+        ],
+        [
+          "left",
+          "dirty"
+        ],
+        [
+          "right",
+          "busy"
+        ]
+      ],
+      "why": "\"But\" visar att den nya vanten blev fel. Vänster hand är fortfarande utan."
+    },
+    {
+      "id": "vfree-wf-11",
+      "i": 10,
+      "w": "to hang out",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "They hang out here every day, five friends and five phones. It's so quiet that I can ___.",
+      "en": "De hänger här varje dag, fem vänner och fem telefoner. Det är så tyst att jag kan höra klockan på väggen.",
+      "options": [
+        [
+          "hear the clock on the wall"
+        ],
+        [
+          "see the street"
+        ],
+        [
+          "taste the coffee"
+        ],
+        [
+          "read their messages"
+        ],
+        [
+          "join them for lunch"
+        ],
+        [
+          "order another cake"
+        ]
+      ],
+      "why": "Bara tystnad gör att man hör klockan. Ingen av dem pratar."
+    },
+    {
+      "id": "vfree-wf-12",
+      "i": 27,
+      "w": "to bet",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I bet him five euros that I'd decide before ___. It's Tuesday, I'm still thinking, and he's five euros ___.",
+      "en": "Jag slog vad med honom om fem euro att jag skulle bestämma mig före måndag. Det är tisdag, jag funderar fortfarande, och han är fem euro rikare.",
+      "options": [
+        [
+          "Monday",
+          "richer"
+        ],
+        [
+          "Monday",
+          "poorer"
+        ],
+        [
+          "Friday",
+          "richer"
+        ],
+        [
+          "Thursday",
+          "poorer"
+        ],
+        [
+          "Friday",
+          "older"
+        ],
+        [
+          "Wednesday",
+          "poorer"
+        ]
+      ],
+      "why": "Tiden är ute och han har inte bestämt sig, så vännen vann."
+    },
+    {
+      "id": "vfree-wf-13",
+      "i": 26,
+      "w": "to dress up",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "The invitation said \"dress up\", so I came as a banana. Everyone else wore ___. It turned out to be a ___.",
+      "en": "Det stod \"klä dig fin\" i inbjudan, så jag kom som en banan. Alla andra hade svart slips. Det visade sig vara ett bröllop.",
+      "options": [
+        [
+          "black ties",
+          "wedding"
+        ],
+        [
+          "funny masks",
+          "wedding"
+        ],
+        [
+          "black ties",
+          "children's party"
+        ],
+        [
+          "pirate hats",
+          "funeral"
+        ],
+        [
+          "animal costumes",
+          "job interview"
+        ],
+        [
+          "black ties",
+          "beach party"
+        ]
+      ],
+      "why": "\"Dress up\" kan vara både klä ut sig och klä sig fin. Han valde fel."
+    },
+    {
+      "id": "vfree-wf-14",
+      "i": 24,
+      "w": "to have fun",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "I was having fun until somebody shouted, \"Now let's all get to know each other!\" Then I remembered that I had to ___.",
+      "en": "Jag hade roligt tills någon ropade: \"Nu ska alla lära känna varandra!\" Då kom jag på att jag måste gå hem.",
+      "options": [
+        [
+          "go home"
+        ],
+        [
+          "stay until midnight"
+        ],
+        [
+          "make new friends"
+        ],
+        [
+          "tell everyone about myself"
+        ],
+        [
+          "shake every hand"
+        ],
+        [
+          "learn all the names"
+        ]
+      ],
+      "why": "\"Until\" visar att det roliga tog slut. Hon hittar på en ursäkt för att slippa."
+    },
+    {
+      "id": "vfree-wf-15",
+      "i": 4,
+      "w": "to ski",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I can ski down any hill, as long as it's ___. On a real mountain, my best sport is ___.",
+      "en": "Jag kan åka skidor nerför vilken backe som helst, så länge den är platt. På ett riktigt berg är min bästa sport att dricka choklad.",
+      "options": [
+        [
+          "flat",
+          "drinking cocoa"
+        ],
+        [
+          "flat",
+          "skiing fast"
+        ],
+        [
+          "steep",
+          "drinking cocoa"
+        ],
+        [
+          "dangerous",
+          "sitting down"
+        ],
+        [
+          "steep",
+          "falling over"
+        ],
+        [
+          "icy",
+          "waiting in the café"
+        ]
+      ],
+      "why": "En platt backe är ingen backe. På ett riktigt berg håller han sig till kaféet."
+    },
+    {
+      "id": "vfree-wf-16",
+      "i": 21,
+      "w": "to binge-watch",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "You said \"just one episode\". You binge-watched ___. It is now ___, and the birds are singing.",
+      "en": "Du sa \"bara ett avsnitt\". Du sträcktittade på hela serien. Klockan är nu fem på morgonen, och fåglarna sjunger.",
+      "options": [
+        [
+          "the whole series",
+          "five in the morning"
+        ],
+        [
+          "the whole series",
+          "nine in the evening"
+        ],
+        [
+          "one episode",
+          "five in the morning"
+        ],
+        [
+          "half an episode",
+          "midnight"
+        ],
+        [
+          "one episode",
+          "time for bed"
+        ],
+        [
+          "the whole series",
+          "the middle of the night"
+        ]
+      ],
+      "why": "Fåglar som sjunger betyder morgon, och så lång tid tar bara hela serien."
+    },
+    {
+      "id": "vfree-wf-17",
+      "i": 19,
+      "w": "to throw a party",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He threw a party and ordered cake for fifty. There were ___ of us. I'm still eating ___ for breakfast.",
+      "en": "Han ordnade fest och beställde tårta till femtio. Vi var sex. Jag äter fortfarande tårta till frukost.",
+      "options": [
+        [
+          "six",
+          "cake"
+        ],
+        [
+          "ninety",
+          "cake"
+        ],
+        [
+          "six",
+          "bread"
+        ],
+        [
+          "fifty",
+          "cake"
+        ],
+        [
+          "a hundred",
+          "crumbs"
+        ],
+        [
+          "fifty",
+          "eggs"
+        ]
+      ],
+      "why": "Få gäster och mycket tårta: därför räcker den fortfarande."
+    },
+    {
+      "id": "vfree-wf-18",
+      "i": 16,
+      "w": "to stay in",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "We're staying in, I've decided. I've already ___, so it would be strange to go out now.",
+      "en": "Vi stannar hemma, det har jag bestämt. Jag har redan tagit på mig pyjamasen, så det vore konstigt att gå ut nu.",
+      "options": [
+        [
+          "put on my pyjamas"
+        ],
+        [
+          "called a taxi"
+        ],
+        [
+          "booked a table"
+        ],
+        [
+          "bought the tickets"
+        ],
+        [
+          "ironed my best shirt"
+        ],
+        [
+          "polished my shoes"
+        ]
+      ],
+      "why": "Bara pyjamasen gör det konstigt att gå ut."
+    },
+    {
+      "id": "vfree-wf-19",
+      "i": 22,
+      "w": "to sing along",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "The singer held out the microphone, and we all sang along. Then she heard ___ and quickly ___ it back.",
+      "en": "Sångerskan höll fram mikrofonen, och alla sjöng med. Sedan hörde hon mig och tog snabbt tillbaka den.",
+      "options": [
+        [
+          "me",
+          "took"
+        ],
+        [
+          "me",
+          "gave"
+        ],
+        [
+          "the crowd",
+          "handed"
+        ],
+        [
+          "my wife",
+          "sold"
+        ],
+        [
+          "the band",
+          "gave"
+        ],
+        [
+          "nobody",
+          "sent"
+        ]
+      ],
+      "why": "Hon höll fram mikrofonen, så hon kan bara ta tillbaka den. Hans sång var orsaken."
+    },
+    {
+      "id": "vfree-wf-20",
+      "i": 1,
+      "w": "to fish",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Fished since five. Caught ___. Good day anyway. ___ was quiet.",
+      "en": "Fiskade sedan fem. Fick ingenting. Bra dag ändå. Allt var tyst.",
+      "options": [
+        [
+          "nothing",
+          "Everything"
+        ],
+        [
+          "twelve",
+          "Everything"
+        ],
+        [
+          "a big one",
+          "Everything"
+        ],
+        [
+          "plenty",
+          "Nobody"
+        ],
+        [
+          "dinner",
+          "Nobody"
+        ],
+        [
+          "six",
+          "Nothing"
+        ]
+      ],
+      "why": "\"Anyway\" visar att fisket gick dåligt. Lugnet var det han ville ha."
+    },
+    {
+      "id": "vfree-wf-21",
+      "i": 25,
+      "w": "to have a picnic",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Do sit on the blanket, everyone. The picnic is for you. I'm quite ___ on the grass. It's only a little ___.",
+      "en": "Sätt er på filten, allihop. Picknicken är för er. Jag har det bra på gräset. Det är bara lite blött.",
+      "options": [
+        [
+          "comfortable",
+          "wet"
+        ],
+        [
+          "comfortable",
+          "dry"
+        ],
+        [
+          "miserable",
+          "wet"
+        ],
+        [
+          "unhappy",
+          "soft"
+        ],
+        [
+          "cold",
+          "warm"
+        ],
+        [
+          "sad",
+          "green"
+        ]
+      ],
+      "why": "Han säger att allt är bra för att de andra ska få filten, och erkänner lite försiktigt att det är blött."
+    },
+    {
+      "id": "vfree-wf-22",
+      "i": 11,
+      "w": "to train",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "I would have won the race, of course. But I had trained so hard the day before that I ___.",
+      "en": "Jag hade förstås vunnit loppet. Men jag hade tränat så hårt dagen innan att jag sov hela dagen.",
+      "options": [
+        [
+          "slept all day"
+        ],
+        [
+          "came first"
+        ],
+        [
+          "broke the record"
+        ],
+        [
+          "was full of energy"
+        ],
+        [
+          "ran faster than ever"
+        ],
+        [
+          "passed everyone"
+        ]
+      ],
+      "why": "\"Would have won… but\" betyder att han inte vann. Han var inte ens där."
+    },
+    {
+      "id": "vfree-wf-23",
+      "i": 15,
+      "w": "to collect",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "You collect teapots, and you let ___ play in here? Put the blue one ___, now, before I faint.",
+      "en": "Du samlar på tekannor, och du låter barn leka här inne? Ställ den blå högre upp, nu, innan jag svimmar.",
+      "options": [
+        [
+          "children",
+          "higher up"
+        ],
+        [
+          "children",
+          "on the floor"
+        ],
+        [
+          "puppies",
+          "on the edge"
+        ],
+        [
+          "children",
+          "near the ball"
+        ],
+        [
+          "puppies",
+          "by the door"
+        ],
+        [
+          "children",
+          "within reach"
+        ]
+      ],
+      "why": "Lekande barn och porslin: tekannan måste upp dit där ingen når den."
+    },
+    {
+      "id": "vfree-wf-24",
+      "i": 6,
+      "w": "to dive",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "I dived in to save a hat, and under it there was a ___! He thanked me kindly, but he was only ___.",
+      "en": "Jag dök i för att rädda en hatt, och under den fanns en man! Han tackade mig vänligt, men han var bara ute och simmade.",
+      "options": [
+        [
+          "man",
+          "swimming"
+        ],
+        [
+          "man",
+          "drowning"
+        ],
+        [
+          "fish",
+          "swimming"
+        ],
+        [
+          "stone",
+          "resting"
+        ],
+        [
+          "man",
+          "sinking"
+        ],
+        [
+          "duck",
+          "sleeping"
+        ]
+      ],
+      "why": "Mannen behövde ingen hjälp: han simmade med hatten på."
+    },
+    {
+      "id": "vfree-wf-25",
+      "i": 14,
+      "w": "to sketch",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I like to sketch people on the train, but only when they're ___. Otherwise they ask if they can ___ it.",
+      "en": "Jag gillar att skissa folk på tåget, men bara när de sover. Annars frågar de om de får se bilden.",
+      "options": [
+        [
+          "asleep",
+          "see"
+        ],
+        [
+          "awake",
+          "see"
+        ],
+        [
+          "curious",
+          "see"
+        ],
+        [
+          "talkative",
+          "buy"
+        ],
+        [
+          "awake",
+          "keep"
+        ],
+        [
+          "bored",
+          "have"
+        ]
+      ],
+      "why": "Den som sover frågar ingenting. \"Otherwise\" gäller alla som är vakna."
+    },
+    {
+      "id": "vfree-wf-26",
+      "i": 23,
+      "w": "to do yoga",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "We were doing yoga. The teacher said \"breathe in\", and then her phone rang. I waited for the next word until I was ___.",
+      "en": "Vi yogade. Läraren sa \"andas in\", och sedan ringde hennes telefon. Jag väntade på nästa ord tills jag var nästan lila.",
+      "options": [
+        [
+          "almost purple"
+        ],
+        [
+          "nicely relaxed"
+        ],
+        [
+          "perfectly calm"
+        ],
+        [
+          "full of energy"
+        ],
+        [
+          "well rested"
+        ],
+        [
+          "a little stronger"
+        ]
+      ],
+      "why": "Han fick aldrig höra \"breathe out\", så han höll andan hela tiden."
+    },
+    {
+      "id": "vfree-wf-27",
+      "i": 28,
+      "w": "to whistle",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He whistles when he has done something ___. This morning he whistled for an hour, so I went out and ___ the car.",
+      "en": "Han visslar när han har gjort något dumt. I morse visslade han i en timme, så jag gick ut och kontrollerade bilen.",
+      "options": [
+        [
+          "stupid",
+          "checked"
+        ],
+        [
+          "kind",
+          "hid"
+        ],
+        [
+          "stupid",
+          "sold"
+        ],
+        [
+          "clever",
+          "locked"
+        ],
+        [
+          "nice",
+          "searched"
+        ],
+        [
+          "funny",
+          "started"
+        ]
+      ],
+      "why": "Visslingen är ett varningstecken, så han letar efter skadan."
+    },
+    {
+      "id": "vfree-wf-28",
+      "i": 3,
+      "w": "to skate",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I can skate forwards, I think. It's the ___ that worries me. So far I've always used a ___.",
+      "en": "Jag kan åka skridskor framåt, tror jag. Det är att stanna som oroar mig. Hittills har jag alltid använt en vägg.",
+      "options": [
+        [
+          "stopping",
+          "wall"
+        ],
+        [
+          "stopping",
+          "song"
+        ],
+        [
+          "starting",
+          "wall"
+        ],
+        [
+          "music",
+          "map"
+        ],
+        [
+          "weather",
+          "wall"
+        ],
+        [
+          "turning",
+          "newspaper"
+        ]
+      ],
+      "why": "Den som inte kan bromsa åker rakt in i väggen."
+    },
+    {
+      "id": "vfree-wf-29",
+      "i": 9,
+      "w": "to practise",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I practised my speech on the dog, and he loved it. The wedding guests were ___. Nobody had given them ___.",
+      "en": "Jag övade på mitt tal inför hunden, och han älskade det. Bröllopsgästerna var svårare att få med sig. Ingen hade gett dem hundkex.",
+      "options": [
+        [
+          "harder to please",
+          "dog biscuits"
+        ],
+        [
+          "easier to please",
+          "dog biscuits"
+        ],
+        [
+          "harder to please",
+          "a bad speech"
+        ],
+        [
+          "even happier",
+          "dog biscuits"
+        ],
+        [
+          "harder to please",
+          "toothache"
+        ],
+        [
+          "delighted",
+          "a chair"
+        ]
+      ],
+      "why": "Hunden fick kex medan han övade. Det var kexen han älskade, inte talet."
+    },
+    {
+      "id": "vfree-wf-30",
+      "i": 18,
+      "w": "to have a barbecue",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "They're having a barbecue in the rain. They're ___ and laughing. I'm dry, ___ and winning.",
+      "en": "De grillar i regnet. De är blöta och skrattar. Jag är torr, ensam och vinner.",
+      "options": [
+        [
+          "wet",
+          "alone"
+        ],
+        [
+          "dry",
+          "alone"
+        ],
+        [
+          "wet",
+          "soaked"
+        ],
+        [
+          "fast asleep",
+          "indoors"
+        ],
+        [
+          "dry",
+          "singing with them"
+        ],
+        [
+          "silent",
+          "upstairs"
+        ]
+      ],
+      "why": "De står i regnet, hon sitter inne för sig själv och tycker att hon har valt rätt."
+    },
+    {
+      "id": "vfree-wf-31",
+      "i": 16,
+      "w": "to stay in",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "I love staying in. The food is good, the music is mine, and the host never hints that it's time to ___.",
+      "en": "Jag älskar att stanna hemma. Maten är god, musiken är min, och värden antyder aldrig att det är dags att gå hem.",
+      "options": [
+        [
+          "leave"
+        ],
+        [
+          "sit down"
+        ],
+        [
+          "relax"
+        ],
+        [
+          "eat"
+        ],
+        [
+          "have another drink"
+        ],
+        [
+          "put my feet up"
+        ]
+      ],
+      "why": "Hemma är han sin egen värd, så ingen vill att han ska gå."
+    },
+    {
+      "id": "vfree-wf-32",
+      "i": 1,
+      "w": "to fish",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "He said he had caught a fish \"this big\" and held his hands ___. I looked in the bucket. He no longer ___ with me.",
+      "en": "Han sa att han hade fått en \"så här stor\" fisk och höll händerna långt isär. Jag tittade i hinken. Han fiskar inte längre med mig.",
+      "options": [
+        [
+          "far apart",
+          "fishes"
+        ],
+        [
+          "close together",
+          "fishes"
+        ],
+        [
+          "in his pockets",
+          "talks"
+        ],
+        [
+          "far apart",
+          "disagrees"
+        ],
+        [
+          "close together",
+          "argues"
+        ],
+        [
+          "behind him",
+          "eats"
+        ]
+      ],
+      "why": "Händerna visade en jättefisk, hinken visade sanningen. Det blev han sur över."
+    },
+    {
+      "id": "vfree-wf-33",
+      "i": 17,
+      "w": "to go out",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "She says she never goes out any more. Strange, because I've met her three times this week at ___.",
+      "en": "Hon säger att hon aldrig går ut längre. Konstigt, för jag har träffat henne tre gånger den här veckan på nattklubben.",
+      "options": [
+        [
+          "the nightclub"
+        ],
+        [
+          "her front door"
+        ],
+        [
+          "her kitchen table"
+        ],
+        [
+          "her garden gate"
+        ],
+        [
+          "her bedside"
+        ],
+        [
+          "her own dinner table"
+        ]
+      ],
+      "why": "\"Strange\" visar att platsen säger emot henne. Alla de andra ställena är hemma hos henne."
+    },
+    {
+      "id": "vfree-wf-34",
+      "i": 21,
+      "w": "to binge-watch",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "If I binge-watch the last season tonight, it'll be ___. If I don't, somebody will ___ me the ending.",
+      "en": "Om jag sträcktittar på sista säsongen i kväll är den slut. Om jag inte gör det berättar någon slutet för mig.",
+      "options": [
+        [
+          "over",
+          "tell"
+        ],
+        [
+          "over",
+          "spare"
+        ],
+        [
+          "longer",
+          "tell"
+        ],
+        [
+          "new again",
+          "tell"
+        ],
+        [
+          "longer",
+          "spare"
+        ],
+        [
+          "easier",
+          "refuse"
+        ]
+      ],
+      "why": "Båda valen är dåliga: antingen tar serien slut eller så får han slutet förstört."
+    },
+    {
+      "id": "vfree-wf-35",
+      "i": 5,
+      "w": "to surf",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I surf like a submarine. My teacher says most people prefer to stay ___ the water.",
+      "en": "Jag surfar som en ubåt. Min lärare säger att de flesta föredrar att hålla sig ovanför vattnet.",
+      "options": [
+        [
+          "above"
+        ],
+        [
+          "under"
+        ],
+        [
+          "deep in"
+        ],
+        [
+          "at the bottom of"
+        ],
+        [
+          "inside"
+        ],
+        [
+          "below"
+        ]
+      ],
+      "why": "En ubåt är under vattnet. Läraren påminner honom om att man ska stå på brädan."
+    }
+  ]
+}
