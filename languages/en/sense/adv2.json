@@ -1,0 +1,3329 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "adv2",
+  "subtext": [
+    {
+      "id": "adv2-st-1",
+      "i": 0,
+      "w": "rarely",
+      "v": "deadpan@3",
+      "say": "I rarely cry at films. The one with the lost penguin was different. And the one before it. And the adverts.",
+      "en": "Jag gråter sällan på bio. Den med den vilsna pingvinen var annorlunda. Och den innan. Och reklamen.",
+      "ask": "Hur är hon egentligen på bio?",
+      "answers": [
+        {
+          "t": "Hon gråter åt nästan allt",
+          "r": "right"
+        },
+        {
+          "t": "Hon gråter sällan",
+          "r": "literal"
+        },
+        {
+          "t": "Hon gråter bara åt pingviner",
+          "r": "part"
+        },
+        {
+          "t": "Hon somnar mitt i",
+          "r": "lost"
+        },
+        {
+          "t": "Hon går före slutet",
+          "r": "lost"
+        },
+        {
+          "t": "Hon skrattar högt",
+          "r": "lost"
+        }
+      ],
+      "why": "Undantagen är fler än regeln: till och med reklamen får henne att gråta."
+    },
+    {
+      "id": "adv2-st-2",
+      "i": 1,
+      "w": "hardly ever",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bike",
+              "en": "cykeln"
+            },
+            {
+              "w": "a car",
+              "en": "bilen"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a van",
+              "en": "skåpbilen"
+            },
+            {
+              "w": "a scooter",
+              "en": "mopeden"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bike",
+              "en": "cykeln"
+            },
+            {
+              "w": "a car",
+              "en": "bilen"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a van",
+              "en": "skåpbilen"
+            },
+            {
+              "w": "a scooter",
+              "en": "mopeden"
+            }
+          ]
+        }
+      },
+      "say": "I hardly ever use the {A}. It looks so happy in the garage. And the {B} doesn’t mind the rain.",
+      "en": "Jag använder nästan aldrig {A}. Den ser så lycklig ut i garaget. Och {B} har inget emot regn.",
+      "ask": "Vilket fordon tar han för det mesta?",
+      "answers": [
+        {
+          "t": "Oftast {B}",
+          "r": "right"
+        },
+        {
+          "t": "Oftast {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}, lika ofta",
+          "r": "added"
+        },
+        {
+          "t": "Det som ser gladast ut",
+          "r": "literal"
+        },
+        {
+          "t": "Han tar bussen",
+          "r": "lost"
+        },
+        {
+          "t": "Han går hellre",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} får stå i garaget, så det är {B} som är ute i regnet."
+    },
+    {
+      "id": "adv2-st-3",
+      "i": 2,
+      "w": "of course",
+      "v": "literal@5",
+      "say": "You asked if I could pass the salt. Of course I can. I am still waiting for the next question.",
+      "en": "Du frågade om jag kunde skicka saltet. Självklart kan jag det. Jag väntar fortfarande på nästa fråga.",
+      "ask": "Varför står saltet kvar?",
+      "answers": [
+        {
+          "t": "Ingen bad honom faktiskt skicka det",
+          "r": "right"
+        },
+        {
+          "t": "Han kan inte skicka det",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill ha det själv",
+          "r": "lost"
+        },
+        {
+          "t": "Saltet är slut",
+          "r": "lost"
+        },
+        {
+          "t": "Han är sur på dig",
+          "r": "lost"
+        },
+        {
+          "t": "Han hörde inte frågan",
+          "r": "lost"
+        }
+      ],
+      "why": "Han svarade på exakt det du frågade: om han kunde. Du bad honom aldrig göra det."
+    },
+    {
+      "id": "adv2-st-4",
+      "i": 3,
+      "w": "luckily",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "en fåtölj"
+            },
+            {
+              "w": "a bookcase",
+              "en": "en bokhylla"
+            },
+            {
+              "w": "a mirror",
+              "en": "en spegel"
+            },
+            {
+              "w": "a rug",
+              "en": "en matta"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "en golvlampa"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "en garderob"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "en fåtölj"
+            },
+            {
+              "w": "a bookcase",
+              "en": "en bokhylla"
+            },
+            {
+              "w": "a mirror",
+              "en": "en spegel"
+            },
+            {
+              "w": "a rug",
+              "en": "en matta"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "en golvlampa"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "en garderob"
+            }
+          ]
+        }
+      },
+      "say": "My uncle wanted to give us {A+}. Luckily, it didn’t fit in his car. We got {B+} instead, and that’s bad enough.",
+      "en": "Min morbror ville ge oss {A+}. Som tur var fick den inte plats i hans bil. Vi fick {B+} i stället, och det är illa nog.",
+      "ask": "Vad har de hemma från morbrodern nu?",
+      "answers": [
+        {
+          "t": "Bara {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, som tur var",
+          "r": "literal"
+        },
+        {
+          "t": "Två likadana möbler",
+          "r": "lost"
+        },
+        {
+          "t": "{A+}, fast i garaget",
+          "r": "lost"
+        }
+      ],
+      "why": "Bilen räddade dem från {A}, men inte från {B}."
+    },
+    {
+      "id": "adv2-st-5",
+      "i": 4,
+      "w": "suddenly",
+      "v": "undecided@3",
+      "say": "Suddenly everyone looked at me. Had they asked me something? I said “Tuesday”. It seemed safe.",
+      "en": "Plötsligt tittade alla på mig. Hade de frågat mig något? Jag sa ”tisdag”. Det kändes säkert.",
+      "ask": "Varför sa han ”tisdag”?",
+      "answers": [
+        {
+          "t": "Han hade inte hört frågan",
+          "r": "right"
+        },
+        {
+          "t": "De frågade vilken dag det var",
+          "r": "literal"
+        },
+        {
+          "t": "Han ville byta dag",
+          "r": "lost"
+        },
+        {
+          "t": "Han fyller år på tisdag",
+          "r": "lost"
+        },
+        {
+          "t": "Han skämtade med dem",
+          "r": "lost"
+        },
+        {
+          "t": "Han kunde inte på onsdag",
+          "r": "lost"
+        }
+      ],
+      "why": "Han undrar själv om de frågade något: ”tisdag” var en ren chansning."
+    },
+    {
+      "id": "adv2-st-6",
+      "i": 5,
+      "w": "immediately",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a rabbit",
+              "en": "en kanin"
+            },
+            {
+              "w": "a hamster",
+              "en": "en hamster"
+            },
+            {
+              "w": "a parrot",
+              "en": "en papegoja"
+            },
+            {
+              "w": "a tortoise",
+              "en": "en sköldpadda"
+            },
+            {
+              "w": "a kitten",
+              "en": "en kattunge"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a rabbit",
+              "en": "en kanin"
+            },
+            {
+              "w": "a hamster",
+              "en": "en hamster"
+            },
+            {
+              "w": "a parrot",
+              "en": "en papegoja"
+            },
+            {
+              "w": "a tortoise",
+              "en": "en sköldpadda"
+            },
+            {
+              "w": "a kitten",
+              "en": "en kattunge"
+            }
+          ]
+        }
+      },
+      "say": "She asked if we should get {A+} or {B+}. I immediately said {A+}. Then I saw her face. So, the {B} arrives on Saturday.",
+      "en": "Hon frågade om vi skulle skaffa {A+} eller {B+}. Jag sa genast {A+}. Sedan såg jag hennes min. Så på lördag kommer det {B+}.",
+      "ask": "Vilket djur får de?",
+      "answers": [
+        {
+          "t": "De får {B+}",
+          "r": "right"
+        },
+        {
+          "t": "De får {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "De får {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "De får två likadana",
+          "r": "lost"
+        },
+        {
+          "t": "Inget djur alls",
+          "r": "lost"
+        },
+        {
+          "t": "{A+} nu, och {B+} nästa år",
+          "r": "part"
+        }
+      ],
+      "why": "Han svarade snabbt, men hennes min avgjorde: det blir {B+}."
+    },
+    {
+      "id": "adv2-st-7",
+      "i": 6,
+      "w": "finally",
+      "v": "fewwords@4",
+      "say": "Finally quiet. Good party. Same time next year.",
+      "en": "Äntligen tyst. Bra fest. Samma tid nästa år.",
+      "ask": "Vad tycker han om festen?",
+      "answers": [
+        {
+          "t": "Han gillade den, och att den slutade",
+          "r": "right"
+        },
+        {
+          "t": "Den var för tyst",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill aldrig ha fest igen",
+          "r": "lost"
+        },
+        {
+          "t": "Han var inte där",
+          "r": "lost"
+        },
+        {
+          "t": "Han gillade bara tystnaden",
+          "r": "part"
+        },
+        {
+          "t": "Den var för kort",
+          "r": "lost"
+        }
+      ],
+      "why": "Han är glad att det är tyst igen, men han vill göra om det nästa år."
+    },
+    {
+      "id": "adv2-st-8",
+      "i": 7,
+      "w": "first",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            },
+            {
+              "w": "a backpack",
+              "en": "ryggsäcken"
+            },
+            {
+              "w": "a picnic basket",
+              "en": "picknickkorgen"
+            },
+            {
+              "w": "a toolbox",
+              "en": "verktygslådan"
+            },
+            {
+              "w": "a sleeping bag",
+              "en": "sovsäcken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            },
+            {
+              "w": "a backpack",
+              "en": "ryggsäcken"
+            },
+            {
+              "w": "a picnic basket",
+              "en": "picknickkorgen"
+            },
+            {
+              "w": "a toolbox",
+              "en": "verktygslådan"
+            },
+            {
+              "w": "a sleeping bag",
+              "en": "sovsäcken"
+            }
+          ]
+        }
+      },
+      "say": "Let me carry the {A} up first. Do rest here with the {B}. Then I’ll come back for it, and for you.",
+      "en": "Låt mig bära upp {A} först. Vila du här med {B}. Sedan kommer jag tillbaka efter den, och efter dig.",
+      "ask": "Vad bär han i första vändan?",
+      "answers": [
+        {
+          "t": "Bara {A}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han går upp och vilar",
+          "r": "lost"
+        },
+        {
+          "t": "Halva {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Allt, i en enda vända",
+          "r": "lost"
+        }
+      ],
+      "why": "”First” gäller {A}. {B} får vänta på nästa vända."
+    },
+    {
+      "id": "adv2-st-9",
+      "i": 8,
+      "w": "meanwhile",
+      "v": "bigtalk@3",
+      "say": "My book will change the world. Meanwhile, could you lend me twenty pounds?",
+      "en": "Min bok kommer att förändra världen. Kan du låna mig tjugo pund under tiden?",
+      "ask": "Hur går det för hans bok?",
+      "answers": [
+        {
+          "t": "Den har inte gett några pengar",
+          "r": "right"
+        },
+        {
+          "t": "Den förändrar redan världen",
+          "r": "literal"
+        },
+        {
+          "t": "Den säljer bra",
+          "r": "lost"
+        },
+        {
+          "t": "Den kostar tjugo pund",
+          "r": "lost"
+        },
+        {
+          "t": "Den blir film",
+          "r": "lost"
+        },
+        {
+          "t": "Den är översatt till många språk",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som måste låna tjugo pund har knappast tjänat något på sin bok än."
+    },
+    {
+      "id": "adv2-st-10",
+      "i": 9,
+      "w": "inside",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cactus",
+              "en": "kaktusen"
+            },
+            {
+              "w": "a rose",
+              "en": "rosen"
+            },
+            {
+              "w": "an orchid",
+              "en": "orkidén"
+            },
+            {
+              "w": "a palm",
+              "en": "palmen"
+            },
+            {
+              "w": "a fern",
+              "en": "ormbunken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cactus",
+              "en": "kaktusen"
+            },
+            {
+              "w": "a rose",
+              "en": "rosen"
+            },
+            {
+              "w": "an orchid",
+              "en": "orkidén"
+            },
+            {
+              "w": "a palm",
+              "en": "palmen"
+            },
+            {
+              "w": "a fern",
+              "en": "ormbunken"
+            }
+          ]
+        }
+      },
+      "say": "No, the {A} stays inside. It hates the wind. The {B} may go out on the balcony, but only until four.",
+      "en": "Nej, {A} stannar inne. Den hatar blåst. Men {B} får stå på balkongen, fast bara till fyra.",
+      "ask": "Vilken växt får komma ut?",
+      "answers": [
+        {
+          "t": "Bara {B}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Den som är störst",
+          "r": "lost"
+        },
+        {
+          "t": "{A}, men först efter fyra",
+          "r": "part"
+        }
+      ],
+      "why": "{A} stannar inne; {B} får komma ut en stund."
+    },
+    {
+      "id": "adv2-st-11",
+      "i": 10,
+      "w": "outside",
+      "v": "whirlwind@4",
+      "say": "I only went outside to get the post. That was on Monday. Does anyone here speak Norwegian?",
+      "en": "Jag gick bara ut för att hämta posten. Det var i måndags. Är det någon här som pratar norska?",
+      "ask": "Var är han nu?",
+      "answers": [
+        {
+          "t": "Långt hemifrån",
+          "r": "right"
+        },
+        {
+          "t": "Vid brevlådan",
+          "r": "literal"
+        },
+        {
+          "t": "Hemma igen",
+          "r": "lost"
+        },
+        {
+          "t": "Ute i trädgården",
+          "r": "part"
+        },
+        {
+          "t": "På posten",
+          "r": "lost"
+        },
+        {
+          "t": "Hos grannen",
+          "r": "lost"
+        }
+      ],
+      "why": "Han gick ut i måndags, och nu behöver han någon som kan norska."
+    },
+    {
+      "id": "adv2-st-12",
+      "i": 11,
+      "w": "upstairs",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a guitar",
+              "en": "gitarren"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a guitar",
+              "en": "gitarren"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            }
+          ]
+        }
+      },
+      "say": "The {A} is upstairs and the {B} is right here. What a coincidence. I’ve always preferred the {B}.",
+      "en": "Där uppe ligger {A}, och här ligger {B}. Vilket sammanträffande. Jag har alltid föredragit {B}.",
+      "ask": "Varför väljer han {B}?",
+      "answers": [
+        {
+          "t": "Han slipper gå i trappan",
+          "r": "right"
+        },
+        {
+          "t": "Han har alltid gillat den bäst",
+          "r": "literal"
+        },
+        {
+          "t": "Han kan inte spela på {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Den låter bättre",
+          "r": "lost"
+        },
+        {
+          "t": "Någon har lånat {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Den är nyare än {A}",
+          "r": "lost"
+        }
+      ],
+      "why": "”What a coincidence”: han föredrar det som ligger närmast."
+    },
+    {
+      "id": "adv2-st-13",
+      "i": 12,
+      "w": "downstairs",
+      "v": "literal@5",
+      "say": "You said breakfast is “downstairs”. I have been downstairs. There is a kitchen, an egg and you, asleep.",
+      "en": "Du sa att frukosten finns ”på nedervåningen”. Jag har varit där. Där finns ett kök, ett ägg och du, sovande.",
+      "ask": "Varför har han inte ätit?",
+      "answers": [
+        {
+          "t": "Ingen har lagat någon frukost",
+          "r": "right"
+        },
+        {
+          "t": "Han hittade inte köket",
+          "r": "literal"
+        },
+        {
+          "t": "Han gillar inte ägg",
+          "r": "lost"
+        },
+        {
+          "t": "Äggen var slut",
+          "r": "lost"
+        },
+        {
+          "t": "Han har redan ätit",
+          "r": "lost"
+        },
+        {
+          "t": "Dörren till köket var låst",
+          "r": "lost"
+        }
+      ],
+      "why": "Allt fanns där nere utom själva frukosten: kocken sov."
+    },
+    {
+      "id": "adv2-st-14",
+      "i": 13,
+      "w": "everywhere",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a comb",
+              "en": "kammen"
+            },
+            {
+              "w": "a pen",
+              "en": "pennan"
+            },
+            {
+              "w": "a ring",
+              "en": "ringen"
+            },
+            {
+              "w": "a phone",
+              "en": "mobilen"
+            },
+            {
+              "w": "a key",
+              "en": "nyckeln"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a newspaper",
+              "en": "tidningen"
+            },
+            {
+              "w": "a cushion",
+              "en": "kudden"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a jacket",
+              "en": "jackan"
+            }
+          ]
+        }
+      },
+      "say": "She has looked everywhere for the {A}. It’s under the {B}. The {B} is in the middle of the table.",
+      "en": "Hon har letat överallt efter {A}. Den ligger under {B}. Och {B} ligger mitt på bordet.",
+      "ask": "Hur noga har hon letat?",
+      "answers": [
+        {
+          "t": "Inte särskilt noga",
+          "r": "right"
+        },
+        {
+          "t": "Hon har verkligen letat överallt",
+          "r": "literal"
+        },
+        {
+          "t": "Hon har lyft på {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Överallt utom i trädgården",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hittade {A} direkt",
+          "r": "lost"
+        },
+        {
+          "t": "Så noga att {A} gick sönder",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon säger ”everywhere”, men hon har inte ens lyft på {B}."
+    },
+    {
+      "id": "adv2-st-15",
+      "i": 14,
+      "w": "nowhere",
+      "v": "undecided@3",
+      "say": "There’s nowhere to sit. Well, there’s the red chair, the blue chair and the sofa. So, nowhere.",
+      "en": "Det finns ingenstans att sitta. Jo, den röda stolen, den blå stolen och soffan. Så, ingenstans.",
+      "ask": "Varför står han fortfarande upp?",
+      "answers": [
+        {
+          "t": "Han kan inte välja plats",
+          "r": "right"
+        },
+        {
+          "t": "Det finns inga stolar",
+          "r": "literal"
+        },
+        {
+          "t": "Soffan är upptagen",
+          "r": "lost"
+        },
+        {
+          "t": "Han har ont i ryggen",
+          "r": "lost"
+        },
+        {
+          "t": "Han är på väg hem",
+          "r": "lost"
+        },
+        {
+          "t": "Stolarna är nymålade",
+          "r": "lost"
+        }
+      ],
+      "why": "Det finns tre platser. För honom är det tre för många."
+    },
+    {
+      "id": "adv2-st-16",
+      "i": 15,
+      "w": "somewhere",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a hammer",
+              "en": "hammaren"
+            },
+            {
+              "w": "a saw",
+              "en": "sågen"
+            },
+            {
+              "w": "a screwdriver",
+              "en": "skruvmejseln"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a ladder",
+              "en": "stegen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hammer",
+              "en": "hammaren"
+            },
+            {
+              "w": "a saw",
+              "en": "sågen"
+            },
+            {
+              "w": "a screwdriver",
+              "en": "skruvmejseln"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a ladder",
+              "en": "stegen"
+            }
+          ]
+        }
+      },
+      "say": "I put the {A} somewhere safe. So safe that not even I can find it. Can we use the {B}?",
+      "en": "Jag la {A} någonstans där den är säker. Så säker att inte ens jag hittar den. Kan vi ta {B}?",
+      "ask": "Vad har hänt med {A}?",
+      "answers": [
+        {
+          "t": "Han har tappat bort den",
+          "r": "right"
+        },
+        {
+          "t": "Den ligger tryggt inlåst",
+          "r": "literal"
+        },
+        {
+          "t": "Han har lånat ut den",
+          "r": "lost"
+        },
+        {
+          "t": "Han tänker använda den nu",
+          "r": "refused"
+        },
+        {
+          "t": "Den är trasig",
+          "r": "lost"
+        },
+        {
+          "t": "Han har bytt den mot {B}",
+          "r": "lost"
+        }
+      ],
+      "why": "”Somewhere safe” är ett snyggare sätt att säga att den är borta."
+    },
+    {
+      "id": "adv2-st-17",
+      "i": 16,
+      "w": "carefully",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a candlestick",
+              "en": "ljusstaken"
+            },
+            {
+              "w": "a fruit bowl",
+              "en": "fruktskålen"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a candlestick",
+              "en": "ljusstaken"
+            },
+            {
+              "w": "a fruit bowl",
+              "en": "fruktskålen"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            }
+          ]
+        }
+      },
+      "say": "Put the {A} down carefully. The {B} you can drop. My aunt chose the {B}.",
+      "en": "Ställ ner {A} försiktigt. Du får gärna tappa {B}. Det var min faster som valde {B}.",
+      "ask": "Vilken sak vill hon helst bli av med?",
+      "answers": [
+        {
+          "t": "Bara {B}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Den som är dyrast",
+          "r": "lost"
+        },
+        {
+          "t": "{A}, om den redan är trasig",
+          "r": "part"
+        }
+      ],
+      "why": "Man säger inte ”you can drop it” om något man vill ha kvar."
+    },
+    {
+      "id": "adv2-st-18",
+      "i": 17,
+      "w": "especially",
+      "v": "wit@3",
+      "say": "I love your whole family. Especially when they wave from the car.",
+      "en": "Jag älskar hela din familj. Särskilt när de vinkar från bilen.",
+      "ask": "När tycker han bäst om familjen?",
+      "answers": [
+        {
+          "t": "När de åker hem",
+          "r": "right"
+        },
+        {
+          "t": "När alla är samlade",
+          "r": "literal"
+        },
+        {
+          "t": "När de kommer på besök",
+          "r": "lost"
+        },
+        {
+          "t": "När han får köra bilen",
+          "r": "lost"
+        },
+        {
+          "t": "När de lagar mat",
+          "r": "lost"
+        },
+        {
+          "t": "När de ringer",
+          "r": "lost"
+        }
+      ],
+      "why": "De vinkar från bilen när besöket är slut."
+    },
+    {
+      "id": "adv2-st-19",
+      "i": 18,
+      "w": "exactly",
+      "v": "literal@5",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a jumper",
+              "en": "en tröja"
+            },
+            {
+              "w": "a jacket",
+              "en": "en jacka"
+            },
+            {
+              "w": "a cap",
+              "en": "en keps"
+            },
+            {
+              "w": "a scarf",
+              "en": "en halsduk"
+            },
+            {
+              "w": "a raincoat",
+              "en": "en regnrock"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a jumper",
+              "en": "en tröja"
+            },
+            {
+              "w": "a jacket",
+              "en": "en jacka"
+            },
+            {
+              "w": "a cap",
+              "en": "en keps"
+            },
+            {
+              "w": "a scarf",
+              "en": "en halsduk"
+            },
+            {
+              "w": "a raincoat",
+              "en": "en regnrock"
+            }
+          ]
+        }
+      },
+      "say": "You wanted exactly the same {A} as your brother. So I took your brother’s {A}. He can have {B+}.",
+      "en": "Du ville ha exakt samma {A} som din bror. Så jag tog din brors {A}. Han kan få {B+}.",
+      "ask": "Vems {A} är det du får?",
+      "answers": [
+        {
+          "t": "Din brors",
+          "r": "right"
+        },
+        {
+          "t": "En ny, precis likadan",
+          "r": "literal"
+        },
+        {
+          "t": "Hans egen",
+          "r": "lost"
+        },
+        {
+          "t": "Hans pappas",
+          "r": "lost"
+        },
+        {
+          "t": "Ingens, du får {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "En okänd persons",
+          "r": "lost"
+        }
+      ],
+      "why": "Exakt samma är exakt samma: han tog den som din bror hade."
+    },
+    {
+      "id": "adv2-st-20",
+      "i": 19,
+      "w": "probably",
+      "v": "cynic@4",
+      "say": "“The kitchen will probably be ready in May,” they said. They didn’t say which May.",
+      "en": "”Köket är förmodligen klart i maj”, sa de. De sa inte vilken maj.",
+      "ask": "När tror han att köket blir klart?",
+      "answers": [
+        {
+          "t": "Långt senare än de säger",
+          "r": "right"
+        },
+        {
+          "t": "I maj i år",
+          "r": "literal"
+        },
+        {
+          "t": "Redan i april",
+          "r": "lost"
+        },
+        {
+          "t": "Nästa vecka",
+          "r": "lost"
+        },
+        {
+          "t": "I slutet av maj",
+          "r": "part"
+        },
+        {
+          "t": "Det är redan klart",
+          "r": "lost"
+        }
+      ],
+      "why": "”Which May” betyder att det kan dröja flera år."
+    },
+    {
+      "id": "adv2-st-21",
+      "i": 20,
+      "w": "alone",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a teddy bear",
+              "en": "nallen"
+            },
+            {
+              "w": "a doll",
+              "en": "dockan"
+            },
+            {
+              "w": "a toy robot",
+              "en": "leksaksroboten"
+            },
+            {
+              "w": "a rocking horse",
+              "en": "gunghästen"
+            },
+            {
+              "w": "a puppet",
+              "en": "handdockan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a teddy bear",
+              "en": "nallen"
+            },
+            {
+              "w": "a doll",
+              "en": "dockan"
+            },
+            {
+              "w": "a toy robot",
+              "en": "leksaksroboten"
+            },
+            {
+              "w": "a rocking horse",
+              "en": "gunghästen"
+            },
+            {
+              "w": "a puppet",
+              "en": "handdockan"
+            }
+          ]
+        }
+      },
+      "say": "The {A} looks so alone on the shelf. But if I take it, then the {B} is alone. I’ll come back tomorrow.",
+      "en": "Så ensam {A} ser ut på hyllan. Men om jag tar den blir {B} ensam. Jag kommer tillbaka i morgon.",
+      "ask": "Hur många leksaker köper han i dag?",
+      "answers": [
+        {
+          "t": "Ingen",
+          "r": "right"
+        },
+        {
+          "t": "En, och det är {A}",
+          "r": "refused"
+        },
+        {
+          "t": "En, och det är {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Två, {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Alla på hyllan",
+          "r": "lost"
+        },
+        {
+          "t": "Den ensammaste",
+          "r": "literal"
+        }
+      ],
+      "why": "Han vill inte lämna någon ensam, så han går därifrån utan att köpa något."
+    },
+    {
+      "id": "adv2-st-22",
+      "i": 21,
+      "w": "abroad",
+      "v": "joker@3",
+      "say": "My jokes work much better abroad. People smile, nod and ask if I need a doctor.",
+      "en": "Mina skämt fungerar mycket bättre utomlands. Folk ler, nickar och frågar om jag behöver en läkare.",
+      "ask": "Hur går hans skämt hem utomlands?",
+      "answers": [
+        {
+          "t": "Ingen förstår att det är skämt",
+          "r": "right"
+        },
+        {
+          "t": "Mycket bättre än hemma",
+          "r": "literal"
+        },
+        {
+          "t": "Läkarna skrattar mest",
+          "r": "lost"
+        },
+        {
+          "t": "Folk ber honom berätta fler",
+          "r": "lost"
+        },
+        {
+          "t": "Folk har redan hört dem",
+          "r": "lost"
+        },
+        {
+          "t": "Han vågar inte berätta dem",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som frågar om du behöver en läkare har inte uppfattat ett skämt."
+    },
+    {
+      "id": "adv2-st-23",
+      "i": 22,
+      "w": "recently",
+      "v": "fewwords@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a clock",
+              "en": "klockan"
+            },
+            {
+              "w": "a radio",
+              "en": "radion"
+            },
+            {
+              "w": "a toaster",
+              "en": "brödrosten"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a kettle",
+              "en": "vattenkokaren"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a clock",
+              "en": "klockan"
+            },
+            {
+              "w": "a radio",
+              "en": "radion"
+            },
+            {
+              "w": "a toaster",
+              "en": "brödrosten"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a kettle",
+              "en": "vattenkokaren"
+            }
+          ]
+        }
+      },
+      "say": "Fixed the {A} recently. The {B}’s next. Don’t thank me.",
+      "en": "Lagade {A} nyligen. Sedan är det dags för {B}. Tacka mig inte.",
+      "ask": "Vad är trasigt nu?",
+      "answers": [
+        {
+          "t": "Bara {B}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting längre",
+          "r": "literal"
+        },
+        {
+          "t": "Allt i huset",
+          "r": "lost"
+        },
+        {
+          "t": "Något annat än {A} och {B}",
+          "r": "lost"
+        }
+      ],
+      "why": "{A} är redan lagad; {B} står på tur."
+    },
+    {
+      "id": "adv2-st-24",
+      "i": 23,
+      "w": "once",
+      "v": "polite@4",
+      "say": "I once said, very quietly, that it was a little cold. Now I have four blankets and a stranger’s dog.",
+      "en": "Jag sa en gång, väldigt tyst, att det var lite kallt. Nu har jag fyra filtar och en främlings hund.",
+      "ask": "Hur tar de hand om honom?",
+      "answers": [
+        {
+          "t": "Alldeles för väl",
+          "r": "right"
+        },
+        {
+          "t": "Inte alls",
+          "r": "lost"
+        },
+        {
+          "t": "De låter honom frysa",
+          "r": "literal"
+        },
+        {
+          "t": "De ber honom gå",
+          "r": "lost"
+        },
+        {
+          "t": "De tar betalt för filtarna",
+          "r": "lost"
+        },
+        {
+          "t": "De har glömt att han är där",
+          "r": "lost"
+        }
+      ],
+      "why": "Ett enda litet ”lite kallt” gav fyra filtar och en hund."
+    },
+    {
+      "id": "adv2-st-25",
+      "i": 24,
+      "w": "twice",
+      "v": "bigtalk@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a guitar",
+              "en": "gitarren"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a guitar",
+              "en": "gitarren"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            }
+          ]
+        }
+      },
+      "say": "I’ve played the {A} twice. The second time, people stayed in the room. Tomorrow I’ll teach you the {B}.",
+      "en": "Jag har spelat på {A} två gånger. Andra gången stannade folk kvar i rummet. I morgon lär jag dig spela på {B}.",
+      "ask": "Hur bra är han på {A}?",
+      "answers": [
+        {
+          "t": "Han är nybörjare",
+          "r": "right"
+        },
+        {
+          "t": "Så bra att folk stannar",
+          "r": "literal"
+        },
+        {
+          "t": "Lika bra som ett proffs",
+          "r": "lost"
+        },
+        {
+          "t": "Bra nog att ge konserter",
+          "r": "lost"
+        },
+        {
+          "t": "Han kan bara spela på {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Han har spelat sedan han var liten",
+          "r": "lost"
+        }
+      ],
+      "why": "Två gånger är inte mycket, och första gången gick folk därifrån."
+    },
+    {
+      "id": "adv2-st-26",
+      "i": 16,
+      "w": "carefully",
+      "v": "fussy@4",
+      "say": "I packed your glasses carefully. Each one in two socks. Please unpack them when I have left the country.",
+      "en": "Jag har packat dina glas försiktigt. Vart och ett i två strumpor. Packa upp dem när jag har lämnat landet, tack.",
+      "ask": "Varför vill han inte vara med när du packar upp?",
+      "answers": [
+        {
+          "t": "Han tror att du är slarvig",
+          "r": "right"
+        },
+        {
+          "t": "Han ska ut och resa",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill ha tillbaka strumporna",
+          "r": "lost"
+        },
+        {
+          "t": "Han har glömt ett glas",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill inte hjälpa till",
+          "r": "lost"
+        },
+        {
+          "t": "Han har redan packat upp dem",
+          "r": "lost"
+        }
+      ],
+      "why": "Han orkar inte se på: ingen är lika försiktig som han."
+    },
+    {
+      "id": "adv2-st-27",
+      "i": 10,
+      "w": "outside",
+      "v": "whirlwind@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a canoe",
+              "en": "kanoten"
+            },
+            {
+              "w": "a kayak",
+              "en": "kajaken"
+            },
+            {
+              "w": "a rowing boat",
+              "en": "roddbåten"
+            },
+            {
+              "w": "a dinghy",
+              "en": "jollen"
+            },
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a canoe",
+              "en": "kanoten"
+            },
+            {
+              "w": "a kayak",
+              "en": "kajaken"
+            },
+            {
+              "w": "a rowing boat",
+              "en": "roddbåten"
+            },
+            {
+              "w": "a dinghy",
+              "en": "jollen"
+            },
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            }
+          ]
+        }
+      },
+      "say": "The {A} is still outside. A swan is sitting in it. Take the {B}, quick, before he invites his friends!",
+      "en": "Där ute ligger {A} kvar. Det sitter en svan i den. Ta {B}, fort, innan han bjuder hit sina kompisar!",
+      "ask": "Varför tar de inte {A}?",
+      "answers": [
+        {
+          "t": "En svan har tagit den",
+          "r": "right"
+        },
+        {
+          "t": "Den läcker",
+          "r": "lost"
+        },
+        {
+          "t": "Den är långsammare än {B}",
+          "r": "lost"
+        },
+        {
+          "t": "Svanen vill åka med",
+          "r": "literal"
+        },
+        {
+          "t": "Någon har lånat den",
+          "r": "lost"
+        },
+        {
+          "t": "Den är för liten",
+          "r": "lost"
+        }
+      ],
+      "why": "Svanen har flyttat in, så det får bli {B}."
+    },
+    {
+      "id": "adv2-st-28",
+      "i": 18,
+      "w": "exactly",
+      "v": "wit@3",
+      "say": "Dinner was exactly like my mother’s. I moved out at seventeen.",
+      "en": "Middagen var precis som min mammas. Jag flyttade hemifrån när jag var sjutton.",
+      "ask": "Hur smakade middagen?",
+      "answers": [
+        {
+          "t": "Inte särskilt gott",
+          "r": "right"
+        },
+        {
+          "t": "Underbart, som hemma",
+          "r": "literal"
+        },
+        {
+          "t": "Bättre än mammas",
+          "r": "lost"
+        },
+        {
+          "t": "Han hann inte smaka",
+          "r": "lost"
+        },
+        {
+          "t": "Så gott att han tog mer",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen lagade någon middag",
+          "r": "lost"
+        }
+      ],
+      "why": "Han antyder att det var maten som fick honom att flytta."
+    },
+    {
+      "id": "adv2-st-29",
+      "i": 6,
+      "w": "finally",
+      "v": "literal@5",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a rug",
+              "en": "mattan"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "golvlampan"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a rug",
+              "en": "mattan"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "golvlampan"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            }
+          ]
+        }
+      },
+      "say": "You said you would finally choose between the {A} and the {B}. You chose “both”. That is not choosing. I put the {A} back.",
+      "en": "Du sa att du äntligen skulle välja mellan {A} och {B}. Du valde ”båda”. Det är inte att välja. Jag ställde tillbaka {A}.",
+      "ask": "Vad får du med dig hem?",
+      "answers": [
+        {
+          "t": "Bara {B}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        },
+        {
+          "t": "Det som var billigast",
+          "r": "lost"
+        },
+        {
+          "t": "Något helt annat",
+          "r": "lost"
+        }
+      ],
+      "why": "Han ställde tillbaka {A}, så bara {B} är kvar."
+    },
+    {
+      "id": "adv2-st-30",
+      "i": 4,
+      "w": "suddenly",
+      "v": "cynic@4",
+      "say": "The neighbour suddenly loves my cooking. His oven broke on Monday.",
+      "en": "Grannen älskar plötsligt min mat. Hans ugn gick sönder i måndags.",
+      "ask": "Varför är grannen så förtjust?",
+      "answers": [
+        {
+          "t": "Han kan inte laga mat hemma",
+          "r": "right"
+        },
+        {
+          "t": "Han tycker verkligen att den är god",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill öppna restaurang",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill lära sig laga mat",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill sälja sin ugn",
+          "r": "lost"
+        },
+        {
+          "t": "Han är kär i kocken",
+          "r": "lost"
+        }
+      ],
+      "why": "”Suddenly” och en trasig ugn: det är hungern som talar."
+    },
+    {
+      "id": "adv2-st-31",
+      "i": 14,
+      "w": "nowhere",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a museum",
+              "en": "museet"
+            },
+            {
+              "w": "a castle",
+              "en": "slottet"
+            },
+            {
+              "w": "a lighthouse",
+              "en": "fyren"
+            },
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a museum",
+              "en": "museet"
+            },
+            {
+              "w": "a castle",
+              "en": "slottet"
+            },
+            {
+              "w": "a lighthouse",
+              "en": "fyren"
+            },
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            }
+          ]
+        }
+      },
+      "say": "We could see the {A}. Or the {B}. Now it’s five o’clock, they’re both closed, and we’ve got nowhere.",
+      "en": "Vi kunde se {A}. Eller {B}. Nu är klockan fem, båda har stängt, och vi har inte kommit någonstans.",
+      "ask": "Hur blev utflykten?",
+      "answers": [
+        {
+          "t": "De hann inte se något",
+          "r": "right"
+        },
+        {
+          "t": "De hann bara se {A}",
+          "r": "refused"
+        },
+        {
+          "t": "De hann bara se {B}",
+          "r": "lost"
+        },
+        {
+          "t": "De såg både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "De gick vilse på vägen",
+          "r": "literal"
+        },
+        {
+          "t": "De ska dit i kväll i stället",
+          "r": "lost"
+        }
+      ],
+      "why": "De funderade så länge att båda hann stänga."
+    },
+    {
+      "id": "adv2-st-32",
+      "i": 24,
+      "w": "twice",
+      "v": "joker@3",
+      "say": "I’ve been to the gym twice. Once to join, and once to ask how you leave.",
+      "en": "Jag har varit på gymmet två gånger. En gång för att bli medlem och en gång för att fråga hur man slutar.",
+      "ask": "Hur många gånger har han tränat?",
+      "answers": [
+        {
+          "t": "Inte en enda",
+          "r": "right"
+        },
+        {
+          "t": "Två gånger",
+          "r": "literal"
+        },
+        {
+          "t": "En gång",
+          "r": "lost"
+        },
+        {
+          "t": "Varje vecka i ett år",
+          "r": "lost"
+        },
+        {
+          "t": "Bara när han blev medlem",
+          "r": "part"
+        },
+        {
+          "t": "Fler än han vill säga",
+          "r": "lost"
+        }
+      ],
+      "why": "Båda besöken gällde medlemskapet; han har aldrig rört en vikt."
+    },
+    {
+      "id": "adv2-st-33",
+      "i": 12,
+      "w": "downstairs",
+      "v": "deadpan@3",
+      "say": "The neighbours downstairs are singing again. I’ve opened my window. For the air.",
+      "en": "Grannarna på nedervåningen sjunger igen. Jag har öppnat fönstret. För luftens skull.",
+      "ask": "Varför öppnade hon fönstret?",
+      "answers": [
+        {
+          "t": "Hon vill höra dem bättre",
+          "r": "right"
+        },
+        {
+          "t": "Hon behövde frisk luft",
+          "r": "literal"
+        },
+        {
+          "t": "Hon ska be dem sluta",
+          "r": "lost"
+        },
+        {
+          "t": "Hon ska ringa polisen",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hade bränt maten",
+          "r": "lost"
+        },
+        {
+          "t": "Hon skulle vattna blommorna",
+          "r": "lost"
+        }
+      ],
+      "why": "”For the air” är en ursäkt: i hemlighet tycker hon om sången."
+    },
+    {
+      "id": "adv2-st-34",
+      "i": 20,
+      "w": "alone",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a croissant",
+              "en": "croissanten"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a croissant",
+              "en": "croissanten"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            }
+          ]
+        }
+      },
+      "say": "I’ll take the {A} and sit alone in the corner, thanks. The {B} and the screaming children are all yours.",
+      "en": "Jag tar {A} och sätter mig ensam i hörnet, tack. Du får {B} och de skrikande barnen.",
+      "ask": "Vad lämnar han kvar åt dig?",
+      "answers": [
+        {
+          "t": "Barnen och {B}",
+          "r": "right"
+        },
+        {
+          "t": "Barnen och {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Bara {B}",
+          "r": "part"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Bara platsen i hörnet",
+          "r": "lost"
+        },
+        {
+          "t": "En tom tallrik",
+          "r": "lost"
+        }
+      ],
+      "why": "Han tar {A} och friden; du får resten."
+    },
+    {
+      "id": "adv2-st-35",
+      "i": 22,
+      "w": "recently",
+      "v": "literal@5",
+      "say": "You said you cleaned the car recently. There is a plant growing in it. It has flowers.",
+      "en": "Du sa att du städade bilen nyligen. Det växer en planta i den. Den har blommor.",
+      "ask": "När städade du bilen egentligen?",
+      "answers": [
+        {
+          "t": "För väldigt länge sedan",
+          "r": "right"
+        },
+        {
+          "t": "Helt nyligen",
+          "r": "literal"
+        },
+        {
+          "t": "I går kväll",
+          "r": "lost"
+        },
+        {
+          "t": "I morse",
+          "r": "lost"
+        },
+        {
+          "t": "Förra helgen",
+          "r": "lost"
+        },
+        {
+          "t": "När du köpte blommorna",
+          "r": "part"
+        }
+      ],
+      "why": "En planta hinner inte växa upp och blomma i en bil som nyss blev städad."
+    }
+  ],
+  "fits": [
+    {
+      "id": "adv2-wf-1",
+      "i": 0,
+      "w": "rarely",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "He talks about honesty all evening, but he ___ gives you a straight answer himself.",
+      "en": "Han pratar om ärlighet hela kvällen, men själv ger han sällan ett rakt svar.",
+      "options": [
+        [
+          "rarely"
+        ],
+        [
+          "always"
+        ],
+        [
+          "gladly"
+        ],
+        [
+          "often"
+        ],
+        [
+          "usually"
+        ],
+        [
+          "proudly"
+        ]
+      ],
+      "why": "”Men” visar motsatsen: han pratar om ärlighet men är sällan rak."
+    },
+    {
+      "id": "adv2-wf-2",
+      "i": 7,
+      "w": "first",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I wanted to think about it ___, so I asked for a day. That was in March, and I still haven’t ___.",
+      "en": "Jag ville tänka på det först, så jag bad om en dag. Det var i mars, och jag har fortfarande inte svarat.",
+      "options": [
+        [
+          "first",
+          "answered"
+        ],
+        [
+          "first",
+          "asked"
+        ],
+        [
+          "first",
+          "waited"
+        ],
+        [
+          "aloud",
+          "waited"
+        ],
+        [
+          "together",
+          "asked"
+        ],
+        [
+          "aloud",
+          "begged"
+        ]
+      ],
+      "why": "Han ville tänka först, och han tänker fortfarande."
+    },
+    {
+      "id": "adv2-wf-3",
+      "i": 14,
+      "w": "nowhere",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "There was ___ to hide when they all started ___ “Happy Birthday”, so I clapped along for someone else.",
+      "en": "Det fanns ingenstans att gömma sig när alla började sjunga ”Happy Birthday”, så jag klappade med för någon annan.",
+      "options": [
+        [
+          "nowhere",
+          "singing"
+        ],
+        [
+          "plenty of time",
+          "singing"
+        ],
+        [
+          "a good place",
+          "singing"
+        ],
+        [
+          "nowhere",
+          "cooking"
+        ],
+        [
+          "somewhere",
+          "forgetting"
+        ],
+        [
+          "a good place",
+          "forgetting"
+        ]
+      ],
+      "why": "Han hatar uppmärksamhet men hade ingenstans att ta vägen."
+    },
+    {
+      "id": "adv2-wf-4",
+      "i": 21,
+      "w": "abroad",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "She lives ___ now. Two flights and a boat. Worth it.",
+      "en": "Hon bor utomlands nu. Två flyg och en båt. Värt det.",
+      "options": [
+        [
+          "abroad"
+        ],
+        [
+          "next door"
+        ],
+        [
+          "upstairs"
+        ],
+        [
+          "around the corner"
+        ],
+        [
+          "in our street"
+        ],
+        [
+          "with me"
+        ]
+      ],
+      "why": "Två flyg och en båt: hon bor inte precis i närheten."
+    },
+    {
+      "id": "adv2-wf-5",
+      "i": 3,
+      "w": "luckily",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "I stepped on a stranger’s foot. ___, he was wearing ski boots, so he didn’t ___ a thing.",
+      "en": "Jag trampade en främling på foten. Som tur var hade han pjäxor, så han kände ingenting.",
+      "options": [
+        [
+          "Luckily",
+          "feel"
+        ],
+        [
+          "Sadly",
+          "feel"
+        ],
+        [
+          "Luckily",
+          "buy"
+        ],
+        [
+          "Luckily",
+          "win"
+        ],
+        [
+          "Sadly",
+          "buy"
+        ],
+        [
+          "Unfortunately",
+          "feel"
+        ]
+      ],
+      "why": "Pjäxorna skyddade foten, och det var tur."
+    },
+    {
+      "id": "adv2-wf-6",
+      "i": 10,
+      "w": "outside",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "I gave my speech ___, in the car park. In the dining room they had asked me to ___.",
+      "en": "Jag höll mitt tal ute, på parkeringen. I matsalen hade de bett mig sluta.",
+      "options": [
+        [
+          "outside",
+          "stop"
+        ],
+        [
+          "outside",
+          "continue"
+        ],
+        [
+          "in the kitchen",
+          "stop"
+        ],
+        [
+          "outside",
+          "begin"
+        ],
+        [
+          "on stage",
+          "continue"
+        ],
+        [
+          "in bed",
+          "stop"
+        ]
+      ],
+      "why": "Han fick inte fortsätta i matsalen, så talet fortsatte ute."
+    },
+    {
+      "id": "adv2-wf-7",
+      "i": 17,
+      "w": "especially",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "I worry about all the glasses, ___ the blue one. It was my grandmother’s, so nobody else washes it.",
+      "en": "Jag oroar mig för alla glasen, särskilt det blå. Det var min mormors, så ingen annan diskar det.",
+      "options": [
+        [
+          "especially"
+        ],
+        [
+          "except"
+        ],
+        [
+          "but not"
+        ],
+        [
+          "apart from"
+        ],
+        [
+          "unlike"
+        ],
+        [
+          "not so much"
+        ]
+      ],
+      "why": "Mormors glas är det han är allra räddast om."
+    },
+    {
+      "id": "adv2-wf-8",
+      "i": 24,
+      "w": "twice",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "I’ve fallen into that fountain ___: once by accident, and once to get my ___ back.",
+      "en": "Jag har ramlat i den fontänen två gånger: en gång av misstag och en gång för att få tillbaka hatten.",
+      "options": [
+        [
+          "twice",
+          "hat"
+        ],
+        [
+          "three times",
+          "hat"
+        ],
+        [
+          "only once",
+          "hat"
+        ],
+        [
+          "twice",
+          "sleep"
+        ],
+        [
+          "ten times",
+          "hat"
+        ],
+        [
+          "only once",
+          "sleep"
+        ]
+      ],
+      "why": "En gång plus en gång är två, och hatten låg kvar i vattnet."
+    },
+    {
+      "id": "adv2-wf-9",
+      "i": 6,
+      "w": "finally",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "The plumber ___ came today. We’d waited so long that the leak had ___ a name.",
+      "en": "Rörmokaren kom äntligen i dag. Vi hade väntat så länge att läckan hade fått ett namn.",
+      "options": [
+        [
+          "finally",
+          "got"
+        ],
+        [
+          "immediately",
+          "got"
+        ],
+        [
+          "finally",
+          "lost"
+        ],
+        [
+          "finally",
+          "forgotten"
+        ],
+        [
+          "promptly",
+          "got"
+        ],
+        [
+          "promptly",
+          "lost"
+        ]
+      ],
+      "why": "Så lång väntan att läckan blev en i familjen: äntligen kom han."
+    },
+    {
+      "id": "adv2-wf-10",
+      "i": 13,
+      "w": "everywhere",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "You looked ___ for the scissors? No. You looked in one drawer. There are eleven other drawers.",
+      "en": "Letade du överallt efter saxen? Nej. Du letade i en låda. Det finns elva lådor till.",
+      "options": [
+        [
+          "everywhere"
+        ],
+        [
+          "for a second"
+        ],
+        [
+          "in one place"
+        ],
+        [
+          "lazily"
+        ],
+        [
+          "in a drawer"
+        ],
+        [
+          "only briefly"
+        ]
+      ],
+      "why": "Han protesterar mot ”everywhere”: en låda av tolv är inte överallt."
+    },
+    {
+      "id": "adv2-wf-11",
+      "i": 20,
+      "w": "alone",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "I prefer to eat ___. Other people ask what you’re ___, and then they want half of it.",
+      "en": "Jag äter helst ensam. Andra frågar vad man äter, och sedan vill de ha hälften.",
+      "options": [
+        [
+          "alone",
+          "having"
+        ],
+        [
+          "together",
+          "having"
+        ],
+        [
+          "alone",
+          "wearing"
+        ],
+        [
+          "in company",
+          "having"
+        ],
+        [
+          "with friends",
+          "wearing"
+        ],
+        [
+          "alone",
+          "singing"
+        ]
+      ],
+      "why": "Ensam slipper han dela med sig."
+    },
+    {
+      "id": "adv2-wf-12",
+      "i": 2,
+      "w": "of course",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "___ you can borrow my umbrella. But what if it ___? Should we both have one? Could we share?",
+      "en": "Självklart får du låna mitt paraply. Men tänk om det regnar? Borde vi båda ha ett? Kan vi dela?",
+      "options": [
+        [
+          "Of course",
+          "rains"
+        ],
+        [
+          "Of course",
+          "clears up"
+        ],
+        [
+          "Strangely",
+          "rains"
+        ],
+        [
+          "Of course",
+          "stays dry"
+        ],
+        [
+          "Suddenly",
+          "clears up"
+        ],
+        [
+          "Perhaps",
+          "stays dry"
+        ]
+      ],
+      "why": "Han säger ja direkt och börjar sedan oroa sig för regnet."
+    },
+    {
+      "id": "adv2-wf-13",
+      "i": 9,
+      "w": "inside",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I waited ___ because of the storm. The shop assistant now knows my whole life story.",
+      "en": "Jag väntade inne på grund av stormen. Expediten kan nu hela min livshistoria.",
+      "options": [
+        [
+          "inside"
+        ],
+        [
+          "at home"
+        ],
+        [
+          "in my car"
+        ],
+        [
+          "in bed"
+        ],
+        [
+          "on the train"
+        ],
+        [
+          "at a friend’s house"
+        ]
+      ],
+      "why": "Expediten avslöjar att han väntade inne i affären."
+    },
+    {
+      "id": "adv2-wf-14",
+      "i": 16,
+      "w": "carefully",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I wrapped the present very ___. It took ___. But he tore the paper off in two seconds.",
+      "en": "Jag slog in presenten väldigt försiktigt. Det tog en timme. Men han rev av papperet på två sekunder.",
+      "options": [
+        [
+          "carefully",
+          "an hour"
+        ],
+        [
+          "carefully",
+          "a second"
+        ],
+        [
+          "badly",
+          "no time"
+        ],
+        [
+          "carelessly",
+          "a second"
+        ],
+        [
+          "quickly",
+          "no time"
+        ],
+        [
+          "quickly",
+          "an hour"
+        ]
+      ],
+      "why": "Hennes timme mot hans två sekunder."
+    },
+    {
+      "id": "adv2-wf-15",
+      "i": 23,
+      "w": "once",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I tried jogging ___. The dog enjoyed it so much that I now ___ when he fetches his lead.",
+      "en": "Jag provade att jogga en gång. Hunden tyckte så mycket om det att jag nu gömmer mig när han hämtar kopplet.",
+      "options": [
+        [
+          "once",
+          "hide"
+        ],
+        [
+          "alone",
+          "hide"
+        ],
+        [
+          "once",
+          "cheer"
+        ],
+        [
+          "without the dog",
+          "hide"
+        ],
+        [
+          "alone",
+          "applaud"
+        ],
+        [
+          "once",
+          "celebrate"
+        ]
+      ],
+      "why": "En gång räckte för honom, men inte för hunden."
+    },
+    {
+      "id": "adv2-wf-16",
+      "i": 5,
+      "w": "immediately",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "You said “come ___”, so I left my bath as it was. That is why the floor is wet.",
+      "en": "Du sa ”kom genast”, så jag lämnade badet som det var. Det är därför golvet är vått.",
+      "options": [
+        [
+          "immediately"
+        ],
+        [
+          "later"
+        ],
+        [
+          "tomorrow"
+        ],
+        [
+          "prepared"
+        ],
+        [
+          "when you’re dry"
+        ],
+        [
+          "in an hour"
+        ]
+      ],
+      "why": "Genast betyder genast, även för en våt person."
+    },
+    {
+      "id": "adv2-wf-17",
+      "i": 12,
+      "w": "downstairs",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "The boy ___ is learning the drums. I now know exactly how ___ our floor is.",
+      "en": "Pojken på nedervåningen håller på att lära sig spela trummor. Nu vet jag exakt hur tunt vårt golv är.",
+      "options": [
+        [
+          "downstairs",
+          "thin"
+        ],
+        [
+          "downstairs",
+          "thick"
+        ],
+        [
+          "in France",
+          "thin"
+        ],
+        [
+          "downstairs",
+          "clean"
+        ],
+        [
+          "on TV",
+          "thick"
+        ],
+        [
+          "in France",
+          "clean"
+        ]
+      ],
+      "why": "Trummorna hörs genom golvet, så pojken bor under honom."
+    },
+    {
+      "id": "adv2-wf-18",
+      "i": 19,
+      "w": "probably",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "It’s ___ the right bus. The number is right, the street is right, so why am I still ___?",
+      "en": "Det är förmodligen rätt buss. Numret stämmer, gatan stämmer, så varför tvekar jag fortfarande?",
+      "options": [
+        [
+          "probably",
+          "hesitating"
+        ],
+        [
+          "hardly",
+          "hesitating"
+        ],
+        [
+          "probably",
+          "boarding"
+        ],
+        [
+          "not",
+          "hesitating"
+        ],
+        [
+          "hardly",
+          "boarding"
+        ],
+        [
+          "not",
+          "driving"
+        ]
+      ],
+      "why": "Allt stämmer, men ”förmodligen” räcker inte för honom."
+    },
+    {
+      "id": "adv2-wf-19",
+      "i": 1,
+      "w": "hardly ever",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I ___ win at bingo, so when they called my number, I looked behind me for the real winner.",
+      "en": "Jag vinner nästan aldrig på bingo, så när de ropade upp mitt nummer vände jag mig om efter den riktiga vinnaren.",
+      "options": [
+        [
+          "hardly ever"
+        ],
+        [
+          "regularly"
+        ],
+        [
+          "constantly"
+        ],
+        [
+          "easily"
+        ],
+        [
+          "always"
+        ],
+        [
+          "usually"
+        ]
+      ],
+      "why": "Bara den som aldrig vinner letar efter någon annan."
+    },
+    {
+      "id": "adv2-wf-20",
+      "i": 8,
+      "w": "meanwhile",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "You slept. ___, I ___ the car. It starts now.",
+      "en": "Du sov. Under tiden lagade jag bilen. Den startar nu.",
+      "options": [
+        [
+          "Meanwhile",
+          "fixed"
+        ],
+        [
+          "Meanwhile",
+          "sold"
+        ],
+        [
+          "Otherwise",
+          "fixed"
+        ],
+        [
+          "Meanwhile",
+          "crashed"
+        ],
+        [
+          "Otherwise",
+          "sold"
+        ],
+        [
+          "Meanwhile",
+          "lost"
+        ]
+      ],
+      "why": "Han lagade bilen medan du sov, utan att göra något väsen av det."
+    },
+    {
+      "id": "adv2-wf-21",
+      "i": 15,
+      "w": "somewhere",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "I’m sure your hat is ___ in this room. Shall I look under the sofa while you ___? I once found a crown that way.",
+      "en": "Jag är säker på att din hatt är någonstans i det här rummet. Ska jag titta under soffan medan du vilar? Jag hittade en krona så en gång.",
+      "options": [
+        [
+          "somewhere",
+          "rest"
+        ],
+        [
+          "no longer",
+          "rest"
+        ],
+        [
+          "somewhere",
+          "move out"
+        ],
+        [
+          "somewhere",
+          "drive"
+        ],
+        [
+          "no longer",
+          "drive"
+        ],
+        [
+          "nowhere",
+          "rest"
+        ]
+      ],
+      "why": "Han är säker på att hatten finns där och gör jobbet medan du vilar."
+    },
+    {
+      "id": "adv2-wf-22",
+      "i": 22,
+      "w": "recently",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "I’ve ___ learned to ski. Yesterday, in fact. Next week I’ll open a school.",
+      "en": "Jag har nyligen lärt mig åka skidor. I går, faktiskt. Nästa vecka öppnar jag en skola.",
+      "options": [
+        [
+          "recently"
+        ],
+        [
+          "never"
+        ],
+        [
+          "long since"
+        ],
+        [
+          "hardly"
+        ],
+        [
+          "gradually"
+        ],
+        [
+          "patiently"
+        ]
+      ],
+      "why": "I går är verkligen nyligen, och han känner sig redan som lärare."
+    },
+    {
+      "id": "adv2-wf-23",
+      "i": 4,
+      "w": "suddenly",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "You can’t ___ change the music in the middle of dinner. My fork had a ___, and now it’s gone.",
+      "en": "Du kan inte plötsligt byta musik mitt i middagen. Min gaffel hade en rytm, och nu är den borta.",
+      "options": [
+        [
+          "suddenly",
+          "rhythm"
+        ],
+        [
+          "suddenly",
+          "handle"
+        ],
+        [
+          "gradually",
+          "rhythm"
+        ],
+        [
+          "suddenly",
+          "knife"
+        ],
+        [
+          "gradually",
+          "stain"
+        ],
+        [
+          "suddenly",
+          "shadow"
+        ]
+      ],
+      "why": "Bytet kom för plötsligt, och han åt i takt."
+    },
+    {
+      "id": "adv2-wf-24",
+      "i": 11,
+      "w": "upstairs",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "My bed is ___, so I slid down the banister at ___ and landed in the postman’s arms.",
+      "en": "Min säng står på övervåningen, så jag gled nerför ledstången klockan nio på morgonen och landade i brevbärarens famn.",
+      "options": [
+        [
+          "upstairs",
+          "nine in the morning"
+        ],
+        [
+          "upstairs",
+          "midnight"
+        ],
+        [
+          "in the cellar",
+          "nine in the morning"
+        ],
+        [
+          "downstairs",
+          "nine in the morning"
+        ],
+        [
+          "in the garden",
+          "midnight"
+        ],
+        [
+          "downstairs",
+          "three at night"
+        ]
+      ],
+      "why": "Man glider ner från övervåningen, och posten kommer på morgonen."
+    },
+    {
+      "id": "adv2-wf-25",
+      "i": 18,
+      "w": "exactly",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "The shop calls this chair new. It’s ___ as old as I am: we share a birthday, and the year.",
+      "en": "Affären säger att stolen är ny. Den är precis lika gammal som jag: vi har samma födelsedag, och samma år.",
+      "options": [
+        [
+          "exactly"
+        ],
+        [
+          "nearly"
+        ],
+        [
+          "twice"
+        ],
+        [
+          "half"
+        ],
+        [
+          "not quite"
+        ],
+        [
+          "hardly"
+        ]
+      ],
+      "why": "Samma dag och samma år: precis lika gamla."
+    },
+    {
+      "id": "adv2-wf-26",
+      "i": 1,
+      "w": "hardly ever",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "You ___ water this plant, and then you wonder why it is ___. Plants need water. I can say it again.",
+      "en": "Du vattnar nästan aldrig den här växten, och sedan undrar du varför den är brun. Växter behöver vatten. Jag kan säga det igen.",
+      "options": [
+        [
+          "hardly ever",
+          "brown"
+        ],
+        [
+          "constantly",
+          "brown"
+        ],
+        [
+          "hardly ever",
+          "green"
+        ],
+        [
+          "carefully",
+          "brown"
+        ],
+        [
+          "hardly ever",
+          "wet"
+        ],
+        [
+          "regularly",
+          "brown"
+        ]
+      ],
+      "why": "Den får nästan aldrig vatten, så det är inte konstigt att den är brun."
+    },
+    {
+      "id": "adv2-wf-27",
+      "i": 3,
+      "w": "luckily",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He wanted to read us his poems. I already had my coat on. ___, there were only two, and both were ___.",
+      "en": "Han ville läsa sina dikter för oss. Jag hade redan rocken på mig. Som tur var fanns det bara två, och båda var korta.",
+      "options": [
+        [
+          "Luckily",
+          "short"
+        ],
+        [
+          "Sadly",
+          "short"
+        ],
+        [
+          "Luckily",
+          "endless"
+        ],
+        [
+          "Unfortunately",
+          "short"
+        ],
+        [
+          "Sadly",
+          "endless"
+        ],
+        [
+          "Luckily",
+          "very long"
+        ]
+      ],
+      "why": "Med rocken på är man glad åt korta dikter."
+    },
+    {
+      "id": "adv2-wf-28",
+      "i": 5,
+      "w": "immediately",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "She wanted an answer ___, so I said yes and no in the same breath.",
+      "en": "Hon ville ha ett svar genast, så jag sa ja och nej i samma andetag.",
+      "options": [
+        [
+          "immediately"
+        ],
+        [
+          "next week"
+        ],
+        [
+          "in writing"
+        ],
+        [
+          "one day"
+        ],
+        [
+          "by post"
+        ],
+        [
+          "when I was ready"
+        ]
+      ],
+      "why": "Utan tid att tänka fick hon båda svaren."
+    },
+    {
+      "id": "adv2-wf-29",
+      "i": 7,
+      "w": "first",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I always laugh ___ at my own jokes. Someone has to ___, and nobody else volunteers.",
+      "en": "Jag skrattar alltid först åt mina egna skämt. Någon måste börja, och ingen annan anmäler sig.",
+      "options": [
+        [
+          "first",
+          "start"
+        ],
+        [
+          "last",
+          "start"
+        ],
+        [
+          "first",
+          "stop"
+        ],
+        [
+          "first",
+          "leave"
+        ],
+        [
+          "last",
+          "pay"
+        ],
+        [
+          "first",
+          "pay"
+        ]
+      ],
+      "why": "Han börjar skratta själv, eftersom ingen annan gör det."
+    },
+    {
+      "id": "adv2-wf-30",
+      "i": 9,
+      "w": "inside",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "It’s thirty degrees and everyone’s at the beach. I’m ___, with the curtains ___. Perfect.",
+      "en": "Det är trettio grader och alla är på stranden. Jag är inne, med gardinerna fördragna. Perfekt.",
+      "options": [
+        [
+          "inside",
+          "closed"
+        ],
+        [
+          "swimming",
+          "closed"
+        ],
+        [
+          "inside",
+          "on fire"
+        ],
+        [
+          "in the sand",
+          "closed"
+        ],
+        [
+          "sunbathing",
+          "open"
+        ],
+        [
+          "inside",
+          "soaking wet"
+        ]
+      ],
+      "why": "Hon trivs bäst när alla andra är ute i solen."
+    },
+    {
+      "id": "adv2-wf-31",
+      "i": 13,
+      "w": "everywhere",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "My flatmate leaves his socks ___. I found one in the teapot and one in the fruit bowl.",
+      "en": "Min rumskompis lämnar sina strumpor överallt. Jag hittade en i tekannan och en i fruktskålen.",
+      "options": [
+        [
+          "everywhere"
+        ],
+        [
+          "in the wardrobe"
+        ],
+        [
+          "in his drawer"
+        ],
+        [
+          "in the washing machine"
+        ],
+        [
+          "on the balcony"
+        ],
+        [
+          "in his shoes"
+        ]
+      ],
+      "why": "Tekannan och fruktskålen: det finns inga gränser."
+    },
+    {
+      "id": "adv2-wf-32",
+      "i": 15,
+      "w": "somewhere",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "There must be a mistake ___. The recipe says “serves four”. I ate it alone and I am still ___.",
+      "en": "Det måste finnas ett fel någonstans. I receptet står det ”fyra portioner”. Jag åt allt själv och är fortfarande hungrig.",
+      "options": [
+        [
+          "somewhere",
+          "hungry"
+        ],
+        [
+          "somewhere",
+          "full"
+        ],
+        [
+          "in the weather report",
+          "hungry"
+        ],
+        [
+          "somewhere",
+          "satisfied"
+        ],
+        [
+          "in my passport",
+          "hungry"
+        ],
+        [
+          "in the weather report",
+          "full"
+        ]
+      ],
+      "why": "Fyra portioner borde räcka, alltså är det något som inte stämmer."
+    },
+    {
+      "id": "adv2-wf-33",
+      "i": 17,
+      "w": "especially",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "I don’t trust anyone who says “trust me”, ___ when he is also ___ a car.",
+      "en": "Jag litar inte på någon som säger ”lita på mig”, särskilt inte när han dessutom säljer en bil.",
+      "options": [
+        [
+          "especially",
+          "selling"
+        ],
+        [
+          "except",
+          "selling"
+        ],
+        [
+          "especially",
+          "washing"
+        ],
+        [
+          "apart from",
+          "selling"
+        ],
+        [
+          "except",
+          "washing"
+        ],
+        [
+          "especially",
+          "drawing"
+        ]
+      ],
+      "why": "Bilförsäljaren är den han litar minst på."
+    },
+    {
+      "id": "adv2-wf-34",
+      "i": 19,
+      "w": "probably",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I’ll ___ wear the green jacket. Or is green too ___ for a picnic? I’d disappear in the grass.",
+      "en": "Jag tar förmodligen den gröna jackan. Eller är grönt för riskabelt på en picknick? Jag skulle försvinna i gräset.",
+      "options": [
+        [
+          "probably",
+          "risky"
+        ],
+        [
+          "certainly",
+          "risky"
+        ],
+        [
+          "probably",
+          "bright"
+        ],
+        [
+          "never",
+          "risky"
+        ],
+        [
+          "definitely",
+          "bright"
+        ],
+        [
+          "probably",
+          "easy to see"
+        ]
+      ],
+      "why": "Han har nästan bestämt sig, tills han kommer att tänka på gräset."
+    },
+    {
+      "id": "adv2-wf-35",
+      "i": 21,
+      "w": "abroad",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I only speak one language, so ___ I mostly point and ___. That’s how I got a haircut instead of a sandwich.",
+      "en": "Jag pratar bara ett språk, så utomlands pekar jag mest och ler. Det var så jag blev klippt i stället för att få en smörgås.",
+      "options": [
+        [
+          "abroad",
+          "smile"
+        ],
+        [
+          "at home",
+          "smile"
+        ],
+        [
+          "abroad",
+          "translate"
+        ],
+        [
+          "abroad",
+          "explain"
+        ],
+        [
+          "at home",
+          "discuss"
+        ],
+        [
+          "on the phone",
+          "smile"
+        ]
+      ],
+      "why": "Utomlands räcker inte hans enda språk, och då kan det bli fel."
+    }
+  ]
+}
