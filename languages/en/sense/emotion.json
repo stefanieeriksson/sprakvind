@@ -1,0 +1,3449 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "emotion",
+  "subtext": [
+    {
+      "id": "emotion-st-1",
+      "i": 16,
+      "w": "homesickness",
+      "v": "deadpan@3",
+      "say": "I've been at summer camp for two days. This is not homesickness. I've only drawn our hall from memory. With all the coats.",
+      "en": "Jag har varit på sommarläger i två dagar. Det här är inte hemlängtan. Jag har bara ritat vår hall ur minnet. Med alla kapporna.",
+      "ask": "Hur har hon det på lägret?",
+      "answers": [
+        {
+          "t": "Hon vill hem",
+          "r": "right"
+        },
+        {
+          "t": "Hon trivs bättre än hemma",
+          "r": "literal"
+        },
+        {
+          "t": "Hon har blivit sjuk",
+          "r": "lost"
+        },
+        {
+          "t": "Hon saknar bara sin kappa",
+          "r": "part"
+        },
+        {
+          "t": "Hon är arg på ledarna",
+          "r": "lost"
+        },
+        {
+          "t": "Hon vill byta till ett annat läger",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som ritar hallen med alla kapporna tänker på hemmet hela tiden, vad hon än säger."
+    },
+    {
+      "id": "emotion-st-2",
+      "i": 22,
+      "w": "affection",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        }
+      },
+      "say": "Dad shows affection through food. He put the {A} on my plate without a word. The {B}, he said, was for people who call more often.",
+      "en": "Pappa visar ömhet med mat. Han la {A+} på min tallrik utan ett ord. {B+}, sa han, var till folk som ringer oftare.",
+      "ask": "Vad fick han av sin pappa?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han ringer för sällan",
+          "r": "literal"
+        },
+        {
+          "t": "Resterna av middagen",
+          "r": "lost"
+        },
+        {
+          "t": "Bara en kopp kaffe",
+          "r": "lost"
+        }
+      ],
+      "why": "Pappa gav honom {A+}. {B+} var en liten pik om att han borde ringa oftare."
+    },
+    {
+      "id": "emotion-st-3",
+      "i": 18,
+      "w": "a mood",
+      "v": "literal@5",
+      "say": "My brother said he was in a good mood. He said it through a closed door. Then he turned the key.",
+      "en": "Min bror sa att han var på gott humör. Han sa det genom en stängd dörr. Sedan vred han om nyckeln.",
+      "ask": "Varför låste brodern dörren?",
+      "answers": [
+        {
+          "t": "Han ville vara i fred",
+          "r": "right"
+        },
+        {
+          "t": "Han ville fira något",
+          "r": "literal"
+        },
+        {
+          "t": "Han ville testa låset",
+          "r": "lost"
+        },
+        {
+          "t": "Han ville byta rum",
+          "r": "lost"
+        },
+        {
+          "t": "Han var rädd för tjuvar",
+          "r": "lost"
+        },
+        {
+          "t": "Han ville sova middag",
+          "r": "part"
+        }
+      ],
+      "why": "Stängd dörr och en nyckel i låset: humöret är inte så gott som han säger, och han vill vara ensam."
+    },
+    {
+      "id": "emotion-st-4",
+      "i": 8,
+      "w": "disappointment",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a stew",
+              "en": "grytan"
+            },
+            {
+              "w": "an omelette",
+              "en": "omeletten"
+            },
+            {
+              "w": "a lasagne",
+              "en": "lasagnen"
+            },
+            {
+              "w": "a burger",
+              "en": "hamburgaren"
+            },
+            {
+              "w": "a fish pie",
+              "en": "fiskpajen"
+            },
+            {
+              "w": "a pizza",
+              "en": "pizzan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a stew",
+              "en": "grytan"
+            },
+            {
+              "w": "an omelette",
+              "en": "omeletten"
+            },
+            {
+              "w": "a lasagne",
+              "en": "lasagnen"
+            },
+            {
+              "w": "a burger",
+              "en": "hamburgaren"
+            },
+            {
+              "w": "a fish pie",
+              "en": "fiskpajen"
+            },
+            {
+              "w": "a pizza",
+              "en": "pizzan"
+            }
+          ]
+        }
+      },
+      "say": "The place has two famous dishes. The {A} was a disappointment. The {B} was worse, but at least there was very little of it.",
+      "en": "Stället har två berömda rätter. {A+} var en besvikelse. {B+} var värre, men det var i alla fall väldigt lite på tallriken.",
+      "ask": "Vilken rätt var minst dålig?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+} var lika bra",
+          "r": "added"
+        },
+        {
+          "t": "Den med minst portion",
+          "r": "literal"
+        },
+        {
+          "t": "Den som bordet bredvid fick",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen av dem gick att äta",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} var en besvikelse, men {B+} var \"worse\". Den lilla portionen är bara en elak tröst."
+    },
+    {
+      "id": "emotion-st-5",
+      "i": 4,
+      "w": "shame",
+      "v": "undecided@3",
+      "say": "I clapped in the middle of a song once. Only me. I still feel the shame. Do you think the singer remembers? It was in 2009.",
+      "en": "Jag applåderade mitt i en låt en gång. Bara jag. Jag känner fortfarande skammen. Tror du att sångaren minns det? Det var 2009.",
+      "ask": "Hur allvarligt var det egentligen?",
+      "answers": [
+        {
+          "t": "En småsak som alla har glömt",
+          "r": "right"
+        },
+        {
+          "t": "Sångaren är fortfarande arg",
+          "r": "literal"
+        },
+        {
+          "t": "Konserten fick avbrytas",
+          "r": "lost"
+        },
+        {
+          "t": "Han blev utkastad",
+          "r": "lost"
+        },
+        {
+          "t": "Publiken pratar om det än",
+          "r": "literal"
+        },
+        {
+          "t": "Sångaren slutade sjunga",
+          "r": "lost"
+        }
+      ],
+      "why": "En enda applåd för många år sedan: den enda som minns den är han själv."
+    },
+    {
+      "id": "emotion-st-6",
+      "i": 23,
+      "w": "passion",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "en fiol"
+            },
+            {
+              "w": "a trumpet",
+              "en": "en trumpet"
+            },
+            {
+              "w": "a tuba",
+              "en": "en tuba"
+            },
+            {
+              "w": "a flute",
+              "en": "en flöjt"
+            },
+            {
+              "w": "an accordion",
+              "en": "ett dragspel"
+            },
+            {
+              "w": "a harp",
+              "en": "en harpa"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "en fiol"
+            },
+            {
+              "w": "a trumpet",
+              "en": "en trumpet"
+            },
+            {
+              "w": "a tuba",
+              "en": "en tuba"
+            },
+            {
+              "w": "a flute",
+              "en": "en flöjt"
+            },
+            {
+              "w": "an accordion",
+              "en": "ett dragspel"
+            },
+            {
+              "w": "a harp",
+              "en": "en harpa"
+            }
+          ]
+        }
+      },
+      "say": "My passion is music. I play the {A} when I'm alone, and the {B} when I want to be alone.",
+      "en": "Min passion är musik. Jag spelar {A} när jag är ensam, och {B} när jag vill bli ensam.",
+      "ask": "Vilket instrument får folk att gå?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, alla älskar hans musik",
+          "r": "literal"
+        },
+        {
+          "t": "Grannens piano",
+          "r": "lost"
+        },
+        {
+          "t": "Hans gamla gitarr",
+          "r": "lost"
+        }
+      ],
+      "why": "Han tar fram {B} \"when I want to be alone\": då går alla andra hem."
+    },
+    {
+      "id": "emotion-st-7",
+      "i": 7,
+      "w": "relief",
+      "v": "fewwords@4",
+      "say": "Long drive. Four hours of my cousin's singing. Then the radio came back on and he went quiet. What a relief.",
+      "en": "Lång bilresa. Fyra timmar med min kusins sång. Sedan gick radion i gång igen och han blev tyst. Vilken lättnad.",
+      "ask": "Varför blev han glad för radion?",
+      "answers": [
+        {
+          "t": "Kusinen slutade sjunga",
+          "r": "right"
+        },
+        {
+          "t": "Han ville höra nyheterna",
+          "r": "lost"
+        },
+        {
+          "t": "Den spelade kusinens favoritlåt",
+          "r": "literal"
+        },
+        {
+          "t": "Han hade lagat den själv",
+          "r": "lost"
+        },
+        {
+          "t": "De var nästan framme",
+          "r": "lost"
+        },
+        {
+          "t": "Kusinen somnade äntligen",
+          "r": "lost"
+        }
+      ],
+      "why": "Fyra timmars sång och sedan tyst kusin: det var tystnaden han var så glad för."
+    },
+    {
+      "id": "emotion-st-8",
+      "i": 13,
+      "w": "gratitude",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a blanket",
+              "en": "filten"
+            },
+            {
+              "w": "a wall clock",
+              "en": "väggklockan"
+            },
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a cushion",
+              "en": "kudden"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a blanket",
+              "en": "filten"
+            },
+            {
+              "w": "a wall clock",
+              "en": "väggklockan"
+            },
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a cushion",
+              "en": "kudden"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            }
+          ]
+        }
+      },
+      "say": "You want to show your gratitude? You really don't need to. The {A} is far too much. I do look at the {B} sometimes, but only on Sundays.",
+      "en": "Vill ni visa er tacksamhet? Det behövs verkligen inte. {A+} är alldeles för mycket. Jag tittar på {B+} ibland, men bara på söndagar.",
+      "ask": "Vad skulle han bli glad för?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, det behövs inte",
+          "r": "literal"
+        },
+        {
+          "t": "En blombukett",
+          "r": "lost"
+        },
+        {
+          "t": "Ett tackkort",
+          "r": "lost"
+        }
+      ],
+      "why": "Han säger artigt nej, men att han \"look at the {B} sometimes\" är en försiktig önskan."
+    },
+    {
+      "id": "emotion-st-9",
+      "i": 29,
+      "w": "surprise",
+      "v": "bigtalk@3",
+      "say": "To my great surprise, the prize went to someone else. I had already thanked everybody. On stage. For nine minutes.",
+      "en": "Till min stora förvåning gick priset till någon annan. Jag hade redan tackat alla. På scenen. I nio minuter.",
+      "ask": "Vad gjorde han på scenen?",
+      "answers": [
+        {
+          "t": "Tackade för ett pris han inte fick",
+          "r": "right"
+        },
+        {
+          "t": "Tog emot priset",
+          "r": "literal"
+        },
+        {
+          "t": "Delade ut priset",
+          "r": "lost"
+        },
+        {
+          "t": "Gratulerade vinnaren",
+          "r": "lost"
+        },
+        {
+          "t": "Presenterade kvällens gäster",
+          "r": "lost"
+        },
+        {
+          "t": "Bad om ursäkt för talet",
+          "r": "lost"
+        }
+      ],
+      "why": "Han höll sitt tacktal innan någon hade sagt vem som vann, och det var inte han."
+    },
+    {
+      "id": "emotion-st-10",
+      "i": 12,
+      "w": "disgust",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a toaster",
+              "en": "brödrosten"
+            },
+            {
+              "w": "a frying pan",
+              "en": "stekpannan"
+            },
+            {
+              "w": "a cheese grater",
+              "en": "rivjärnet"
+            },
+            {
+              "w": "a saucepan",
+              "en": "kastrullen"
+            },
+            {
+              "w": "a kettle",
+              "en": "vattenkokaren"
+            },
+            {
+              "w": "a rolling pin",
+              "en": "kaveln"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a globe",
+              "en": "jordgloben"
+            },
+            {
+              "w": "a candle",
+              "en": "ljuset"
+            },
+            {
+              "w": "a photo album",
+              "en": "fotoalbumet"
+            },
+            {
+              "w": "an alarm clock",
+              "en": "väckarklockan"
+            },
+            {
+              "w": "a music box",
+              "en": "speldosan"
+            },
+            {
+              "w": "a dictionary",
+              "en": "ordboken"
+            }
+          ]
+        }
+      },
+      "say": "Somebody put the {A} next to the {B}. I looked at that shelf with disgust. Then I carried the {A} back to the kitchen, where such things belong.",
+      "en": "Någon ställde {A+} bredvid {B+}. Jag tittade på hyllan med avsky. Sedan bar jag tillbaka {A+} till köket, där sådant hör hemma.",
+      "ask": "Vad står kvar på hyllan?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, hyllan är tom",
+          "r": "lost"
+        },
+        {
+          "t": "En skål från köket",
+          "r": "lost"
+        },
+        {
+          "t": "Allt, han bara tittade",
+          "r": "literal"
+        }
+      ],
+      "why": "{A+} åkte tillbaka till köket, så bara {B+} blev kvar."
+    },
+    {
+      "id": "emotion-st-11",
+      "i": 17,
+      "w": "panic",
+      "v": "whirlwind@4",
+      "say": "There's no reason for panic! The boat is only a little wet inside. I've found a bucket, and everybody gets a turn. Can you swim?",
+      "en": "Det finns ingen anledning till panik! Båten är bara lite blöt inuti. Jag har hittat en hink, och alla får prova. Kan du simma?",
+      "ask": "Vad är det för fel på båten?",
+      "answers": [
+        {
+          "t": "Den läcker",
+          "r": "right"
+        },
+        {
+          "t": "Den har ingen motor",
+          "r": "lost"
+        },
+        {
+          "t": "Den behöver bara torkas av",
+          "r": "literal"
+        },
+        {
+          "t": "Den är för liten för alla",
+          "r": "lost"
+        },
+        {
+          "t": "Den åker åt fel håll",
+          "r": "lost"
+        },
+        {
+          "t": "Den sitter fast i en sten",
+          "r": "lost"
+        }
+      ],
+      "why": "En hink till alla och frågan \"Can you swim?\" säger mer än \"a little wet\"."
+    },
+    {
+      "id": "emotion-st-12",
+      "i": 3,
+      "w": "envy",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            },
+            {
+              "w": "a hot tub",
+              "en": "badtunnan"
+            },
+            {
+              "w": "a greenhouse",
+              "en": "växthuset"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a treehouse",
+              "en": "trädkojan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            },
+            {
+              "w": "a hot tub",
+              "en": "badtunnan"
+            },
+            {
+              "w": "a greenhouse",
+              "en": "växthuset"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a treehouse",
+              "en": "trädkojan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            }
+          ]
+        }
+      },
+      "say": "My neighbour bought the {A} and the {B} in the same week. The {A}? No envy at all. The {B} I visit in my dreams.",
+      "en": "Min granne köpte {A+} och {B+} samma vecka. {A+}? Ingen avund alls. {B+} besöker jag i drömmen.",
+      "ask": "Vad skulle han själv vilja ha?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han är nöjd",
+          "r": "literal"
+        },
+        {
+          "t": "Grannens trädgård",
+          "r": "lost"
+        },
+        {
+          "t": "Ett större garage",
+          "r": "lost"
+        }
+      ],
+      "why": "Han bryr sig inte om {A+}, men {B+} drömmer han om."
+    },
+    {
+      "id": "emotion-st-13",
+      "i": 14,
+      "w": "sympathy",
+      "v": "literal@5",
+      "say": "My friend is losing his hair. He asked for a little sympathy. I showed him a chart. He did not thank me.",
+      "en": "Min vän håller på att tappa håret. Han bad om lite medkänsla. Jag visade honom ett diagram. Han tackade mig inte.",
+      "ask": "Vad hade vännen behövt?",
+      "answers": [
+        {
+          "t": "Några vänliga ord",
+          "r": "right"
+        },
+        {
+          "t": "Ett tydligare diagram",
+          "r": "literal"
+        },
+        {
+          "t": "Mer fakta om hår",
+          "r": "literal"
+        },
+        {
+          "t": "En bra frisör",
+          "r": "lost"
+        },
+        {
+          "t": "En varm mössa",
+          "r": "lost"
+        },
+        {
+          "t": "En ny hårborste",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som ber om \"sympathy\" vill ha tröst, inte statistik."
+    },
+    {
+      "id": "emotion-st-14",
+      "i": 24,
+      "w": "enthusiasm",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an exercise bike",
+              "en": "motionscykeln"
+            },
+            {
+              "w": "a rowing machine",
+              "en": "roddmaskinen"
+            },
+            {
+              "w": "a sewing machine",
+              "en": "symaskinen"
+            },
+            {
+              "w": "a bread maker",
+              "en": "bakmaskinen"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "an ice cream maker",
+              "en": "glassmaskinen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an exercise bike",
+              "en": "motionscykeln"
+            },
+            {
+              "w": "a rowing machine",
+              "en": "roddmaskinen"
+            },
+            {
+              "w": "a sewing machine",
+              "en": "symaskinen"
+            },
+            {
+              "w": "a bread maker",
+              "en": "bakmaskinen"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "an ice cream maker",
+              "en": "glassmaskinen"
+            }
+          ]
+        }
+      },
+      "say": "He talks about the {A} with enthusiasm. It has been in the garage since May. He uses the {B} every day and never mentions it.",
+      "en": "Han pratar om {A+} med entusiasm. Den har stått i garaget sedan maj. {B+} använder han varje dag och nämner den aldrig.",
+      "ask": "Vad har han verkligen nytta av?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Det han pratar mest om",
+          "r": "literal"
+        },
+        {
+          "t": "Bara garaget",
+          "r": "lost"
+        },
+        {
+          "t": "Inget av det han har köpt",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} står i garaget; {B+} används varje dag. Entusiasmen säger inget om nyttan."
+    },
+    {
+      "id": "emotion-st-15",
+      "i": 25,
+      "w": "a smile",
+      "v": "undecided@3",
+      "say": "She gave me a smile on the train. Do I smile back tomorrow, or is that too soon? It was only three weeks ago.",
+      "en": "Hon gav mig ett leende på tåget. Ska jag le tillbaka i morgon, eller är det för tidigt? Det var bara tre veckor sedan.",
+      "ask": "Vad händer troligen i morgon?",
+      "answers": [
+        {
+          "t": "Han funderar vidare",
+          "r": "right"
+        },
+        {
+          "t": "Han ler tillbaka direkt",
+          "r": "literal"
+        },
+        {
+          "t": "Han bjuder henne på middag",
+          "r": "lost"
+        },
+        {
+          "t": "Han tar bussen i stället",
+          "r": "lost"
+        },
+        {
+          "t": "Hon ber om ursäkt",
+          "r": "lost"
+        },
+        {
+          "t": "De firar tre veckor ihop",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som har tänkt i tre veckor och undrar om det är \"too soon\" kommer att tänka lite till."
+    },
+    {
+      "id": "emotion-st-16",
+      "i": 27,
+      "w": "nostalgia",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a toy drum",
+              "en": "leksakstrumman"
+            },
+            {
+              "w": "a talking robot",
+              "en": "den pratande roboten"
+            },
+            {
+              "w": "a plastic trumpet",
+              "en": "plasttrumpeten"
+            },
+            {
+              "w": "a singing bear",
+              "en": "den sjungande björnen"
+            },
+            {
+              "w": "a whistle",
+              "en": "visselpipan"
+            },
+            {
+              "w": "a toy fire engine",
+              "en": "brandbilen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a toy drum",
+              "en": "leksakstrumman"
+            },
+            {
+              "w": "a talking robot",
+              "en": "den pratande roboten"
+            },
+            {
+              "w": "a plastic trumpet",
+              "en": "plasttrumpeten"
+            },
+            {
+              "w": "a singing bear",
+              "en": "den sjungande björnen"
+            },
+            {
+              "w": "a whistle",
+              "en": "visselpipan"
+            },
+            {
+              "w": "a toy fire engine",
+              "en": "brandbilen"
+            }
+          ]
+        }
+      },
+      "say": "Nostalgia made me open the toy box. I kept the {A}. My brother's kids got the {B}. He hasn't called me since.",
+      "en": "Nostalgin fick mig att öppna leksakslådan. Jag behöll {A+}. Min brors barn fick {B+}. Han har inte ringt mig sedan dess.",
+      "ask": "Vad hörs hela dagen hos brodern?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, det är helt tyst",
+          "r": "literal"
+        },
+        {
+          "t": "Telefonen",
+          "r": "lost"
+        },
+        {
+          "t": "Hans egen gamla speldosa",
+          "r": "lost"
+        }
+      ],
+      "why": "Barnen fick {B+}, och broderns tystnad visar hur mycket den låter."
+    },
+    {
+      "id": "emotion-st-17",
+      "i": 10,
+      "w": "boredom",
+      "v": "deadpan@3",
+      "say": "The wedding speech was long. I won't call it boredom. I simply know that the ceiling has ninety-four lamps.",
+      "en": "Bröllopstalet var långt. Jag tänker inte kalla det tristess. Jag vet bara att taket har nittiofyra lampor.",
+      "ask": "Hur var talet?",
+      "answers": [
+        {
+          "t": "Långt och tråkigt",
+          "r": "right"
+        },
+        {
+          "t": "Fint, särskilt delen om lamporna",
+          "r": "literal"
+        },
+        {
+          "t": "Så rörande att hon grät",
+          "r": "lost"
+        },
+        {
+          "t": "Så tyst att ingen hörde",
+          "r": "lost"
+        },
+        {
+          "t": "Roligt men för kort",
+          "r": "lost"
+        },
+        {
+          "t": "Långt men spännande",
+          "r": "part"
+        }
+      ],
+      "why": "Man räknar inte alla lampor i taket när någon håller ett bra tal."
+    },
+    {
+      "id": "emotion-st-18",
+      "i": 6,
+      "w": "pride",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            },
+            {
+              "w": "a shelf",
+              "en": "hyllan"
+            },
+            {
+              "w": "a candlestick",
+              "en": "ljusstaken"
+            },
+            {
+              "w": "a jewellery box",
+              "en": "smyckeskrinet"
+            },
+            {
+              "w": "a stool",
+              "en": "pallen"
+            },
+            {
+              "w": "a picture frame",
+              "en": "tavelramen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            },
+            {
+              "w": "a shelf",
+              "en": "hyllan"
+            },
+            {
+              "w": "a candlestick",
+              "en": "ljusstaken"
+            },
+            {
+              "w": "a jewellery box",
+              "en": "smyckeskrinet"
+            },
+            {
+              "w": "a stool",
+              "en": "pallen"
+            },
+            {
+              "w": "a picture frame",
+              "en": "tavelramen"
+            }
+          ]
+        }
+      },
+      "say": "I made two things in woodwork. Mum showed everyone the {A} with pride. The {B} lives in the garage, under a blanket.",
+      "en": "Jag gjorde två saker i slöjden. Mamma visade alla {A+} med stolthet. {B+} bor i garaget, under en filt.",
+      "ask": "Vilket arbete blev mindre lyckat?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, mamma är stolt över allt",
+          "r": "literal"
+        },
+        {
+          "t": "Garagedörren",
+          "r": "lost"
+        },
+        {
+          "t": "Något som han aldrig gjorde klart",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} visades upp för alla. Det som göms under en filt i garaget är {B+}."
+    },
+    {
+      "id": "emotion-st-19",
+      "i": 11,
+      "w": "curiosity",
+      "v": "literal@5",
+      "say": "A man asked what my bicycle costs, where I keep it and when I sleep. He said it was pure curiosity. I answered all three.",
+      "en": "En man frågade vad min cykel kostar, var jag har den och när jag sover. Han sa att det var ren nyfikenhet. Jag svarade på alla tre.",
+      "ask": "Vad är mannen troligen ute efter?",
+      "answers": [
+        {
+          "t": "Cykeln",
+          "r": "right"
+        },
+        {
+          "t": "Lite kunskap om cyklar",
+          "r": "literal"
+        },
+        {
+          "t": "Någon att cykla med",
+          "r": "lost"
+        },
+        {
+          "t": "Ett bra cykelställ",
+          "r": "lost"
+        },
+        {
+          "t": "Tips för att sova bättre",
+          "r": "lost"
+        },
+        {
+          "t": "Adressen till cykelaffären",
+          "r": "lost"
+        }
+      ],
+      "why": "Pris, plats och sovtider: det är en tjuvs frågor, inte en nyfiken persons."
+    },
+    {
+      "id": "emotion-st-20",
+      "i": 2,
+      "w": "sadness",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        }
+      },
+      "say": "There is a quiet sadness in this bakery. The {A} has been in the window since Monday. The {B} came an hour ago and already looks tired.",
+      "en": "Det finns ett stilla vemod i det här bageriet. {A+} har legat i fönstret sedan i måndags. {B+} kom för en timme sedan och ser redan trött ut.",
+      "ask": "Vilket bakverk är färskast?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+} är lika färska",
+          "r": "added"
+        },
+        {
+          "t": "Inget, allt är gammalt",
+          "r": "literal"
+        },
+        {
+          "t": "Det som ligger under disken",
+          "r": "lost"
+        },
+        {
+          "t": "Det som nyss tog slut",
+          "r": "lost"
+        }
+      ],
+      "why": "{B+} ser trött ut men kom för en timme sedan. {A+} har legat där i dagar."
+    },
+    {
+      "id": "emotion-st-21",
+      "i": 26,
+      "w": "goosebumps",
+      "v": "undecided@3",
+      "say": "Did you open the window? I have goosebumps. No, it's closed. Could you play that last part again?",
+      "en": "Öppnade du fönstret? Jag har gåshud. Nej, det är stängt. Kan du spela den sista biten en gång till?",
+      "ask": "Varför har han gåshud?",
+      "answers": [
+        {
+          "t": "Musiken berör honom",
+          "r": "right"
+        },
+        {
+          "t": "Det drar från fönstret",
+          "r": "literal"
+        },
+        {
+          "t": "Han håller på att bli sjuk",
+          "r": "lost"
+        },
+        {
+          "t": "Han är rädd för mörkret",
+          "r": "lost"
+        },
+        {
+          "t": "Han har just badat",
+          "r": "lost"
+        },
+        {
+          "t": "Värmen är avstängd",
+          "r": "lost"
+        }
+      ],
+      "why": "Fönstret är stängt, och han vill höra slutet igen: det var musiken, inte kylan."
+    },
+    {
+      "id": "emotion-st-22",
+      "i": 28,
+      "w": "frustration",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a bed",
+              "en": "sängen"
+            },
+            {
+              "w": "a desk",
+              "en": "skrivbordet"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            },
+            {
+              "w": "a bench",
+              "en": "bänken"
+            },
+            {
+              "w": "a chest of drawers",
+              "en": "byrån"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a bed",
+              "en": "sängen"
+            },
+            {
+              "w": "a bench",
+              "en": "bänken"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            },
+            {
+              "w": "a bunk bed",
+              "en": "våningssängen"
+            },
+            {
+              "w": "a chest of drawers",
+              "en": "byrån"
+            }
+          ]
+        }
+      },
+      "say": "I built the {A} and the {B} this weekend. The {A} stands. The {B} is now modern art. I call it \"Frustration\".",
+      "en": "Jag byggde {A+} och {B+} i helgen. {A+} står. {B+} är numera modern konst. Jag kallar verket \"Frustration\".",
+      "ask": "Vilken möbel gick det fel med?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, han är konstnär",
+          "r": "literal"
+        },
+        {
+          "t": "Bordet som han lånade",
+          "r": "lost"
+        },
+        {
+          "t": "Stolen som han stod på",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} står stadigt. Att kalla {B+} konst är ett sätt att säga att den inte blev som på bilden."
+    },
+    {
+      "id": "emotion-st-23",
+      "i": 9,
+      "w": "loneliness",
+      "v": "fewwords@4",
+      "say": "The old man next door. Here for sugar. Third time today. He doesn't bake. Nobody says loneliness. I put the kettle on.",
+      "en": "Den gamle mannen bredvid. Här för att låna socker. Tredje gången i dag. Han bakar inte. Ingen säger ensamhet. Jag sätter på tevatten.",
+      "ask": "Varför kommer grannen?",
+      "answers": [
+        {
+          "t": "Han vill ha sällskap",
+          "r": "right"
+        },
+        {
+          "t": "Han behöver mer socker",
+          "r": "literal"
+        },
+        {
+          "t": "Han ska baka en tårta",
+          "r": "lost"
+        },
+        {
+          "t": "Hans vattenkokare är trasig",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill klaga på något",
+          "r": "lost"
+        },
+        {
+          "t": "Han har gått fel",
+          "r": "lost"
+        }
+      ],
+      "why": "Tre gånger på en dag, och han bakar inte: sockret är bara en ursäkt för att få prata."
+    },
+    {
+      "id": "emotion-st-24",
+      "i": 0,
+      "w": "joy",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a tie",
+              "en": "slipsen"
+            },
+            {
+              "w": "a cap",
+              "en": "kepsen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a tie",
+              "en": "slipsen"
+            },
+            {
+              "w": "a cap",
+              "en": "kepsen"
+            }
+          ]
+        }
+      },
+      "say": "Two presents, what joy! The {A} is so unusual. I'll keep it safe in the attic. And the {B}, may I put it on right away?",
+      "en": "Två presenter, vilken glädje! {A+} är så ovanlig. Jag ska förvara den säkert på vinden. Och {B+}, får jag ta på mig den med en gång?",
+      "ask": "Vilken present tycker han om?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}, lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Den som han förvarar så säkert",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Bara pappret de låg i",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} hamnar på vinden, artigt nog. {B+} vill han ha på sig genast."
+    },
+    {
+      "id": "emotion-st-25",
+      "i": 1,
+      "w": "anger",
+      "v": "bigtalk@3",
+      "say": "My critics are full of anger. Well, one critic. He wrote \"quite nice\". I have sent him eleven pages.",
+      "en": "Mina kritiker är fulla av ilska. Nåja, en kritiker. Han skrev \"ganska trevligt\". Jag har skickat honom elva sidor.",
+      "ask": "Vem är egentligen arg?",
+      "answers": [
+        {
+          "t": "Han själv",
+          "r": "right"
+        },
+        {
+          "t": "Kritikern",
+          "r": "literal"
+        },
+        {
+          "t": "Alla som har läst boken",
+          "r": "literal"
+        },
+        {
+          "t": "Tidningens chef",
+          "r": "lost"
+        },
+        {
+          "t": "Hans förlag",
+          "r": "lost"
+        },
+        {
+          "t": "Brevbäraren",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Quite nice\" är vänligt. Den som svarar med elva sidor är den som är arg."
+    },
+    {
+      "id": "emotion-st-26",
+      "i": 20,
+      "w": "laughter",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a wig",
+              "en": "peruken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a dressing gown",
+              "en": "morgonrocken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a wig",
+              "en": "peruken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a dressing gown",
+              "en": "morgonrocken"
+            }
+          ]
+        }
+      },
+      "say": "I heard laughter from the hall and went to look. Somebody had put the {A} on the dog. The {B} was still on its hook, thank goodness.",
+      "en": "Jag hörde skratt från hallen och gick för att titta. Någon hade satt {A+} på hunden. {B+} hängde kvar på sin krok, tack och lov.",
+      "ask": "Vad skrattade gästerna åt?",
+      "answers": [
+        {
+          "t": "Hunden i {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Hunden i {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Hunden i {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Värdens nya krok",
+          "r": "lost"
+        },
+        {
+          "t": "En gäst som ramlade",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting, de var bara glada",
+          "r": "literal"
+        }
+      ],
+      "why": "Hunden hade {A+} på sig. {B+} hängde fortfarande där den skulle."
+    },
+    {
+      "id": "emotion-st-27",
+      "i": 19,
+      "w": "a tear",
+      "v": "whirlwind@4",
+      "say": "I shed one tear when we sold the old van. Then I looked in the envelope. We're buying two motorbikes and a parrot!",
+      "en": "Jag fällde en tår när vi sålde den gamla skåpbilen. Sedan tittade jag i kuvertet. Vi ska köpa två motorcyklar och en papegoja!",
+      "ask": "Varför blev det bara en tår?",
+      "answers": [
+        {
+          "t": "Pengarna räckte till något roligare",
+          "r": "right"
+        },
+        {
+          "t": "Han tyckte aldrig om bilen",
+          "r": "literal"
+        },
+        {
+          "t": "Köparen ångrade sig",
+          "r": "lost"
+        },
+        {
+          "t": "Kuvertet var tomt",
+          "r": "lost"
+        },
+        {
+          "t": "Papegojan började sjunga",
+          "r": "lost"
+        },
+        {
+          "t": "De fick behålla bilen",
+          "r": "lost"
+        }
+      ],
+      "why": "I kuvertet låg så mycket pengar att sorgen genast blev till nya planer."
+    },
+    {
+      "id": "emotion-st-28",
+      "i": 5,
+      "w": "guilt",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a muffin",
+              "en": "muffinen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a brownie",
+              "en": "brownien"
+            },
+            {
+              "w": "a doughnut",
+              "en": "munken"
+            },
+            {
+              "w": "a pancake",
+              "en": "pannkakan"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            }
+          ]
+        }
+      },
+      "say": "I was alone with the {A} and the {B} for ten minutes. The {A} is fine, don't worry. My guilt is exactly the size of the {B}.",
+      "en": "Jag var ensam med {A+} och {B+} i tio minuter. {A+} mår bra, oroa er inte. Min skuld är precis lika stor som {B+}.",
+      "ask": "Vad har han ätit upp?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt är som det ska",
+          "r": "literal"
+        },
+        {
+          "t": "Bara några smulor",
+          "r": "lost"
+        },
+        {
+          "t": "Middagen som stod i ugnen",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} är orörd. Att skulden är lika stor som {B+} betyder att {B+} är borta."
+    },
+    {
+      "id": "emotion-st-29",
+      "i": 15,
+      "w": "longing",
+      "v": "literal@5",
+      "say": "She looked at my chips with longing. I asked if she wanted one. She said no, so I finished them. Now she is very quiet.",
+      "en": "Hon tittade på mina pommes frites med längtan. Jag frågade om hon ville ha en. Hon sa nej, så jag åt upp dem. Nu är hon väldigt tyst.",
+      "ask": "Varför är hon tyst?",
+      "answers": [
+        {
+          "t": "Hon ville egentligen smaka",
+          "r": "right"
+        },
+        {
+          "t": "Hon är mätt och nöjd",
+          "r": "literal"
+        },
+        {
+          "t": "Hon tycker inte om pommes frites",
+          "r": "literal"
+        },
+        {
+          "t": "Hon väntar på notan",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har ont i halsen",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har glömt sin plånbok",
+          "r": "lost"
+        }
+      ],
+      "why": "Blicken sa ja när munnen sa nej. Han lyssnade bara på munnen."
+    },
+    {
+      "id": "emotion-st-30",
+      "i": 21,
+      "w": "a sigh",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a mattress",
+              "en": "madrassen"
+            },
+            {
+              "w": "a television",
+              "en": "teven"
+            },
+            {
+              "w": "a carpet",
+              "en": "mattan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a mattress",
+              "en": "madrassen"
+            },
+            {
+              "w": "a television",
+              "en": "teven"
+            },
+            {
+              "w": "a carpet",
+              "en": "mattan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            }
+          ]
+        }
+      },
+      "say": "One long sigh, and then she carried the {A} up four floors herself. He is still looking for the right way to hold the {B}.",
+      "en": "En lång suck, och sedan bar hon själv upp {A+} fyra våningar. Han letar fortfarande efter rätt sätt att hålla i {B+}.",
+      "ask": "Vad står kvar där nere?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt är uppe",
+          "r": "literal"
+        },
+        {
+          "t": "Hennes handväska",
+          "r": "lost"
+        },
+        {
+          "t": "Lådan med böcker",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon har burit upp {A+}. Han \"letar efter rätt sätt\", alltså har {B+} inte flyttat sig alls."
+    },
+    {
+      "id": "emotion-st-31",
+      "i": 18,
+      "w": "a mood",
+      "v": "undecided@3",
+      "say": "Is Grandma in a good mood? Has she had her coffee? Both cups? Then maybe I'll tell her about the vase on Thursday.",
+      "en": "Är mormor på gott humör? Har hon druckit sitt kaffe? Båda kopparna? Då kanske jag berättar om vasen på torsdag.",
+      "ask": "När får mormor veta vad som hände?",
+      "answers": [
+        {
+          "t": "Inte i dag i alla fall",
+          "r": "right"
+        },
+        {
+          "t": "Så fort kaffet är slut",
+          "r": "literal"
+        },
+        {
+          "t": "Om en liten stund",
+          "r": "lost"
+        },
+        {
+          "t": "Hon vet det redan",
+          "r": "lost"
+        },
+        {
+          "t": "Innan hon har druckit kaffe",
+          "r": "lost"
+        },
+        {
+          "t": "Direkt, humöret är ju bra",
+          "r": "literal"
+        }
+      ],
+      "why": "Trots kaffe och gott humör skjuter han på det. Vasen är nog trasig, och han vågar inte."
+    },
+    {
+      "id": "emotion-st-32",
+      "i": 17,
+      "w": "panic",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a toothbrush",
+              "en": "tandborsten"
+            },
+            {
+              "w": "a sun hat",
+              "en": "solhatten"
+            },
+            {
+              "w": "an umbrella",
+              "en": "paraplyet"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnjackan"
+            },
+            {
+              "w": "a phone charger",
+              "en": "mobilladdaren"
+            },
+            {
+              "w": "a swimsuit",
+              "en": "baddräkten"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a toothbrush",
+              "en": "tandborsten"
+            },
+            {
+              "w": "a sun hat",
+              "en": "solhatten"
+            },
+            {
+              "w": "an umbrella",
+              "en": "paraplyet"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnjackan"
+            },
+            {
+              "w": "a phone charger",
+              "en": "mobilladdaren"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            }
+          ]
+        }
+      },
+      "say": "My panic always packs for me. I have the {A}. I have it twice. The {B} is at home on the bed.",
+      "en": "Det är alltid min panik som packar. {A+} har jag. Jag har två. {B+} ligger hemma på sängen.",
+      "ask": "Vad måste han köpa på resan?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han har allt dubbelt",
+          "r": "literal"
+        },
+        {
+          "t": "En större resväska",
+          "r": "lost"
+        },
+        {
+          "t": "En biljett hem",
+          "r": "lost"
+        }
+      ],
+      "why": "Av {A+} har han två, men {B+} glömde han på sängen."
+    },
+    {
+      "id": "emotion-st-33",
+      "i": 24,
+      "w": "enthusiasm",
+      "v": "deadpan@3",
+      "say": "They wanted volunteers for the folk dance. I felt my enthusiasm leave through the back door. I followed it.",
+      "en": "De ville ha frivilliga till folkdansen. Jag kände hur min entusiasm gick ut genom bakdörren. Jag följde efter.",
+      "ask": "Var är hon nu?",
+      "answers": [
+        {
+          "t": "Utomhus, långt från dansen",
+          "r": "right"
+        },
+        {
+          "t": "Mitt på dansgolvet",
+          "r": "literal"
+        },
+        {
+          "t": "Bredvid musikerna",
+          "r": "lost"
+        },
+        {
+          "t": "I kön av frivilliga",
+          "r": "lost"
+        },
+        {
+          "t": "Vid ett bord nära scenen",
+          "r": "lost"
+        },
+        {
+          "t": "I köket och hjälper till",
+          "r": "lost"
+        }
+      ],
+      "why": "Entusiasmen försvann ut genom bakdörren, och hon gick samma väg: hon smet."
+    },
+    {
+      "id": "emotion-st-34",
+      "i": 11,
+      "w": "curiosity",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a football",
+              "en": "fotbollen"
+            },
+            {
+              "w": "a jigsaw puzzle",
+              "en": "pusslet"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a mug",
+              "en": "muggen"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a football",
+              "en": "fotbollen"
+            },
+            {
+              "w": "a jigsaw puzzle",
+              "en": "pusslet"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a mug",
+              "en": "muggen"
+            },
+            {
+              "w": "a drum",
+              "en": "trumman"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            }
+          ]
+        }
+      },
+      "say": "Curiosity is a terrible thing. I've shaken my present, and it isn't the {A}. On Saturday I'll be very surprised by the {B}.",
+      "en": "Nyfikenhet är en hemsk sak. Jag har skakat på min present, och det är inte {A+}. På lördag ska jag bli väldigt överraskad av {B+}.",
+      "ask": "Vad får han i present?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Han har ingen aning",
+          "r": "literal"
+        },
+        {
+          "t": "En tom låda",
+          "r": "lost"
+        },
+        {
+          "t": "Något som inte går att skaka",
+          "r": "lost"
+        }
+      ],
+      "why": "Han vet redan att det är {B+}. På lördag spelar han bara överraskad."
+    },
+    {
+      "id": "emotion-st-35",
+      "i": 7,
+      "w": "relief",
+      "v": "literal@5",
+      "say": "You said it would be a relief if I stopped explaining. I agree. The word \"relief\" has several meanings. I will begin with the first.",
+      "en": "Du sa att det vore en lättnad om jag slutade förklara. Jag håller med. Ordet \"relief\" har flera betydelser. Jag börjar med den första.",
+      "ask": "Vad har han inte förstått?",
+      "answers": [
+        {
+          "t": "Att han ska sluta prata",
+          "r": "right"
+        },
+        {
+          "t": "Vad ordet betyder",
+          "r": "literal"
+        },
+        {
+          "t": "Vem som ska börja",
+          "r": "lost"
+        },
+        {
+          "t": "Hur mycket klockan är",
+          "r": "lost"
+        },
+        {
+          "t": "Att den andra gärna lyssnar",
+          "r": "lost"
+        },
+        {
+          "t": "Vilken betydelse som är vanligast",
+          "r": "part"
+        }
+      ],
+      "why": "Han håller med om att det vore skönt med tystnad, och börjar genast på en ny förklaring."
+    }
+  ],
+  "fits": [
+    {
+      "id": "emotion-wf-1",
+      "i": 7,
+      "w": "relief",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He promised a ___ speech, but after an hour there was great ___ when the microphone broke. Somebody even cheered.",
+      "en": "Han lovade ett kort tal, men efter en timme blev det stor lättnad när mikrofonen gick sönder. Någon till och med jublade.",
+      "options": [
+        [
+          "short",
+          "relief"
+        ],
+        [
+          "short",
+          "envy"
+        ],
+        [
+          "long",
+          "sadness"
+        ],
+        [
+          "short",
+          "homesickness"
+        ],
+        [
+          "short",
+          "disappointment"
+        ],
+        [
+          "long",
+          "disappointment"
+        ]
+      ],
+      "why": "\"But after an hour\" visar att löftet var ett kort tal. Då blir alla glada när det tar slut."
+    },
+    {
+      "id": "emotion-wf-2",
+      "i": 5,
+      "w": "guilt",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I gave the last seat to a man with a newspaper. Then I saw the old lady. Can you feel ___ for being polite?",
+      "en": "Jag gav den sista platsen till en man med en tidning. Sedan såg jag den gamla damen. Kan man känna skuld för att man är artig?",
+      "options": [
+        [
+          "guilt"
+        ],
+        [
+          "pride"
+        ],
+        [
+          "joy"
+        ],
+        [
+          "relief"
+        ],
+        [
+          "happiness"
+        ],
+        [
+          "enthusiasm"
+        ]
+      ],
+      "why": "Han var artig mot fel person: den gamla damen hade behövt platsen mer."
+    },
+    {
+      "id": "emotion-wf-3",
+      "i": 20,
+      "w": "laughter",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My friends still love me, but the ___ after my joke lasted one second and the ___ lasted all evening.",
+      "en": "Mina vänner tycker fortfarande om mig, men skrattet efter mitt skämt varade i en sekund och tystnaden varade hela kvällen.",
+      "options": [
+        [
+          "laughter",
+          "silence"
+        ],
+        [
+          "silence",
+          "laughter"
+        ],
+        [
+          "applause",
+          "laughter"
+        ],
+        [
+          "silence",
+          "joy"
+        ],
+        [
+          "confusion",
+          "laughter"
+        ],
+        [
+          "laughter",
+          "applause"
+        ]
+      ],
+      "why": "\"Still love me, but\" lovar dåliga nyheter: skämtet föll platt."
+    },
+    {
+      "id": "emotion-wf-4",
+      "i": 14,
+      "w": "sympathy",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "The boy lost by one second. I showed my ___. Carried his bag home. Said nothing.",
+      "en": "Pojken förlorade med en sekund. Jag visade min medkänsla. Bar hem hans väska. Sa ingenting.",
+      "options": [
+        [
+          "sympathy"
+        ],
+        [
+          "joy"
+        ],
+        [
+          "envy"
+        ],
+        [
+          "disgust"
+        ],
+        [
+          "boredom"
+        ],
+        [
+          "anger"
+        ]
+      ],
+      "why": "Han hjälper pojken utan ord: så visar han att han känner med honom."
+    },
+    {
+      "id": "emotion-wf-5",
+      "i": 29,
+      "w": "surprise",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "To my ___, everybody remembered my birthday. I had bought my own cake, just ___ nobody did.",
+      "en": "Till min förvåning kom alla ihåg min födelsedag. Jag hade köpt en egen tårta, ifall ingen gjorde det.",
+      "options": [
+        [
+          "surprise",
+          "in case"
+        ],
+        [
+          "surprise",
+          "because"
+        ],
+        [
+          "disgust",
+          "in case"
+        ],
+        [
+          "anger",
+          "because"
+        ],
+        [
+          "sadness",
+          "so that"
+        ],
+        [
+          "disgust",
+          "because"
+        ]
+      ],
+      "why": "Han räknade inte med att någon skulle minnas och hade en reservtårta."
+    },
+    {
+      "id": "emotion-wf-6",
+      "i": 6,
+      "w": "pride",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "I look at my new fence with ___. Unfortunately, the neighbours look at it with ___ and have planted a very tall hedge.",
+      "en": "Jag tittar på mitt nya staket med stolthet. Tyvärr tittar grannarna på det med avsky och har planterat en väldigt hög häck.",
+      "options": [
+        [
+          "pride",
+          "disgust"
+        ],
+        [
+          "disgust",
+          "pride"
+        ],
+        [
+          "pride",
+          "affection"
+        ],
+        [
+          "shame",
+          "joy"
+        ],
+        [
+          "pride",
+          "gratitude"
+        ],
+        [
+          "boredom",
+          "enthusiasm"
+        ]
+      ],
+      "why": "Den höga häcken visar vad grannarna tycker: de vill slippa se staketet."
+    },
+    {
+      "id": "emotion-wf-7",
+      "i": 12,
+      "w": "disgust",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "He dried the wine glasses with the floor cloth. I watched with ___ and washed them all again.",
+      "en": "Han torkade vinglasen med golvtrasan. Jag såg på med avsky och diskade alla en gång till.",
+      "options": [
+        [
+          "disgust"
+        ],
+        [
+          "envy"
+        ],
+        [
+          "homesickness"
+        ],
+        [
+          "affection"
+        ],
+        [
+          "nostalgia"
+        ],
+        [
+          "boredom"
+        ]
+      ],
+      "why": "En golvtrasa på vinglasen, och allt måste diskas om."
+    },
+    {
+      "id": "emotion-wf-8",
+      "i": 17,
+      "w": "panic",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "There was a short ___ when the tent flew away, but the night under the stars was pure ___, and nobody wants to go home now.",
+      "en": "Det blev en kort panik när tältet flög iväg, men natten under stjärnorna var ren glädje, och nu vill ingen åka hem.",
+      "options": [
+        [
+          "panic",
+          "joy"
+        ],
+        [
+          "panic",
+          "boredom"
+        ],
+        [
+          "panic",
+          "sadness"
+        ],
+        [
+          "laugh",
+          "sadness"
+        ],
+        [
+          "party",
+          "misery"
+        ],
+        [
+          "laugh",
+          "disappointment"
+        ]
+      ],
+      "why": "\"But\" vänder från något dåligt till något bra, så bra att ingen vill hem."
+    },
+    {
+      "id": "emotion-wf-9",
+      "i": 3,
+      "w": "envy",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "He has a swimming pool, and I feel no ___. That is ___ true in winter.",
+      "en": "Han har en pool, och jag känner ingen avund. Det är bara sant på vintern.",
+      "options": [
+        [
+          "envy",
+          "only"
+        ],
+        [
+          "envy",
+          "never"
+        ],
+        [
+          "homesickness",
+          "only"
+        ],
+        [
+          "envy",
+          "hardly"
+        ],
+        [
+          "panic",
+          "always"
+        ],
+        [
+          "homesickness",
+          "never"
+        ]
+      ],
+      "why": "På vintern vill ingen bada. På sommaren är det en annan sak."
+    },
+    {
+      "id": "emotion-wf-10",
+      "i": 11,
+      "w": "curiosity",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "You opened my letter, read it twice and asked what happened next. I think it was ___.",
+      "en": "Du öppnade mitt brev, läste det två gånger och frågade vad som hände sedan. Jag tror att det var nyfikenhet.",
+      "options": [
+        [
+          "curiosity"
+        ],
+        [
+          "disgust"
+        ],
+        [
+          "guilt"
+        ],
+        [
+          "envy"
+        ],
+        [
+          "shame"
+        ],
+        [
+          "panic"
+        ]
+      ],
+      "why": "Två gånger, och en fråga om fortsättningen: hen ville verkligen veta."
+    },
+    {
+      "id": "emotion-wf-11",
+      "i": 24,
+      "w": "enthusiasm",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "His ___ lasted for one run. Now he takes the ___ to the first floor again.",
+      "en": "Hans entusiasm höll i sig en löprunda. Nu tar han hissen till första våningen igen.",
+      "options": [
+        [
+          "enthusiasm",
+          "lift"
+        ],
+        [
+          "enthusiasm",
+          "stairs"
+        ],
+        [
+          "laziness",
+          "lift"
+        ],
+        [
+          "boredom",
+          "lift"
+        ],
+        [
+          "homesickness",
+          "stairs"
+        ],
+        [
+          "shame",
+          "stairs"
+        ]
+      ],
+      "why": "Han sprang en enda gång. Sedan blev allt som förut: hissen, en våning."
+    },
+    {
+      "id": "emotion-wf-12",
+      "i": 18,
+      "w": "a mood",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "She says she's in a ___ mood, but she has just closed three doors very ___. Should I ask again?",
+      "en": "Hon säger att hon är på gott humör, men hon stängde just tre dörrar väldigt högljutt. Ska jag fråga igen?",
+      "options": [
+        [
+          "good",
+          "loudly"
+        ],
+        [
+          "bad",
+          "loudly"
+        ],
+        [
+          "good",
+          "quietly"
+        ],
+        [
+          "terrible",
+          "angrily"
+        ],
+        [
+          "good",
+          "politely"
+        ],
+        [
+          "bad",
+          "angrily"
+        ]
+      ],
+      "why": "\"But\": orden och dörrarna säger olika saker, och han tror mest på dörrarna."
+    },
+    {
+      "id": "emotion-wf-13",
+      "i": 23,
+      "w": "passion",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "My band threw me out and my guitar has one string left, but music is still my ___.",
+      "en": "Mitt band kastade ut mig och min gitarr har en sträng kvar, men musik är fortfarande min passion.",
+      "options": [
+        [
+          "passion"
+        ],
+        [
+          "nightmare"
+        ],
+        [
+          "enemy"
+        ],
+        [
+          "punishment"
+        ],
+        [
+          "problem"
+        ],
+        [
+          "disappointment"
+        ]
+      ],
+      "why": "\"But still\": trots allt som har gått fel älskar han musiken."
+    },
+    {
+      "id": "emotion-wf-14",
+      "i": 10,
+      "w": "boredom",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "At first I counted the doorknobs out of ___. By number forty I felt real ___ for them. I said good night to each one before I left.",
+      "en": "Först räknade jag dörrhandtagen av ren tristess. Vid nummer fyrtio kände jag verklig ömhet för dem. Jag sa god natt till vart och ett innan jag gick.",
+      "options": [
+        [
+          "boredom",
+          "affection"
+        ],
+        [
+          "boredom",
+          "disgust"
+        ],
+        [
+          "passion",
+          "hatred"
+        ],
+        [
+          "passion",
+          "disgust"
+        ],
+        [
+          "boredom",
+          "hatred"
+        ],
+        [
+          "affection",
+          "disgust"
+        ]
+      ],
+      "why": "Den som säger god natt till dörrhandtag har börjat tycka om dem, även om det började med tristess."
+    },
+    {
+      "id": "emotion-wf-15",
+      "i": 28,
+      "w": "frustration",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "There are people who read the ___ first, and people with a crooked bookcase and a lot of ___.",
+      "en": "Det finns folk som läser instruktionerna först, och folk med en sned bokhylla och mycket frustration.",
+      "options": [
+        [
+          "instructions",
+          "frustration"
+        ],
+        [
+          "newspaper",
+          "frustration"
+        ],
+        [
+          "instructions",
+          "gratitude"
+        ],
+        [
+          "menu",
+          "relief"
+        ],
+        [
+          "newspaper",
+          "gratitude"
+        ],
+        [
+          "menu",
+          "frustration"
+        ]
+      ],
+      "why": "Den som hoppar över instruktionerna får en sned hylla, och mår därefter."
+    },
+    {
+      "id": "emotion-wf-16",
+      "i": 19,
+      "w": "a tear",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "You say you are not crying. There is a ___ on your cheek. It is not raining in here.",
+      "en": "Du säger att du inte gråter. Det finns en tår på din kind. Det regnar inte här inne.",
+      "options": [
+        [
+          "tear"
+        ],
+        [
+          "crumb"
+        ],
+        [
+          "kiss"
+        ],
+        [
+          "spider"
+        ],
+        [
+          "raindrop"
+        ],
+        [
+          "leaf"
+        ]
+      ],
+      "why": "Något blött på kinden, och det regnar inte: då återstår bara en sak."
+    },
+    {
+      "id": "emotion-wf-17",
+      "i": 4,
+      "w": "shame",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He parked across two ___ without a trace of ___. Then he complained about bad drivers.",
+      "en": "Han parkerade över två platser utan ett spår av skam. Sedan klagade han på dåliga förare.",
+      "options": [
+        [
+          "spaces",
+          "shame"
+        ],
+        [
+          "spaces",
+          "anger"
+        ],
+        [
+          "days",
+          "shame"
+        ],
+        [
+          "spaces",
+          "frustration"
+        ],
+        [
+          "weeks",
+          "shame"
+        ],
+        [
+          "days",
+          "anger"
+        ]
+      ],
+      "why": "Han gör själv fel och klagar på andra: han skäms inte det minsta."
+    },
+    {
+      "id": "emotion-wf-18",
+      "i": 16,
+      "w": "homesickness",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Every time I smell fresh ___, I feel a touch of homesickness. Did I ever tell you that I grew up on a ___?",
+      "en": "Varje gång jag känner lukten av nytt hö får jag lite hemlängtan. Har jag berättat att jag växte upp på en bondgård?",
+      "options": [
+        [
+          "hay",
+          "farm"
+        ],
+        [
+          "hay",
+          "boat"
+        ],
+        [
+          "ink",
+          "farm"
+        ],
+        [
+          "ink",
+          "boat"
+        ],
+        [
+          "hay",
+          "lighthouse"
+        ],
+        [
+          "asphalt",
+          "farm"
+        ]
+      ],
+      "why": "Lukten och platsen måste höra ihop: hö finns på en bondgård."
+    },
+    {
+      "id": "emotion-wf-19",
+      "i": 25,
+      "w": "a smile",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "There is no ___ in my passport photo. The officer looked at it, then at me laughing, and asked if I had a twin.",
+      "en": "Det finns inget leende på mitt passfoto. Polisen tittade på det, sedan på mig som skrattade, och frågade om jag hade en tvilling.",
+      "options": [
+        [
+          "smile"
+        ],
+        [
+          "mistake"
+        ],
+        [
+          "signature"
+        ],
+        [
+          "colour"
+        ],
+        [
+          "date"
+        ],
+        [
+          "background"
+        ]
+      ],
+      "why": "Mannen på bilden är allvarlig, men den som står där skrattar: det kan inte vara samma person."
+    },
+    {
+      "id": "emotion-wf-20",
+      "i": 8,
+      "w": "disappointment",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Rain all week. No fish. Good company, though. Not a ___ trip, so no ___.",
+      "en": "Regn hela veckan. Ingen fisk. Men gott sällskap. Ingen bortkastad resa, så ingen besvikelse.",
+      "options": [
+        [
+          "wasted",
+          "disappointment"
+        ],
+        [
+          "perfect",
+          "disappointment"
+        ],
+        [
+          "wasted",
+          "joy"
+        ],
+        [
+          "bad",
+          "laughter"
+        ],
+        [
+          "perfect",
+          "anger"
+        ],
+        [
+          "cheap",
+          "disappointment"
+        ]
+      ],
+      "why": "\"Good company, though\": resan var värd det ändå."
+    },
+    {
+      "id": "emotion-wf-21",
+      "i": 13,
+      "w": "gratitude",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "You ___ my bags up five floors. May I show my ___ with a cake? It is small, but it tries.",
+      "en": "Du bar mina väskor fem våningar upp. Får jag visa min tacksamhet med en tårta? Den är liten, men den gör sitt bästa.",
+      "options": [
+        [
+          "carried",
+          "gratitude"
+        ],
+        [
+          "threw",
+          "gratitude"
+        ],
+        [
+          "carried",
+          "anger"
+        ],
+        [
+          "dragged",
+          "disgust"
+        ],
+        [
+          "carried",
+          "envy"
+        ],
+        [
+          "threw",
+          "joy"
+        ]
+      ],
+      "why": "En tårta är ett tack för hjälpen."
+    },
+    {
+      "id": "emotion-wf-22",
+      "i": 1,
+      "w": "anger",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "The judges gave me last place. I slammed the door and left the building in ___. History will apologise.",
+      "en": "Domarna gav mig sista plats. Jag smällde igen dörren och lämnade byggnaden i vredesmod. Historien kommer att be om ursäkt.",
+      "options": [
+        [
+          "anger"
+        ],
+        [
+          "joy"
+        ],
+        [
+          "love"
+        ],
+        [
+          "gratitude"
+        ],
+        [
+          "boredom"
+        ],
+        [
+          "comfort"
+        ]
+      ],
+      "why": "En smälld dörr och en sista plats: det var ingen glad man som gick."
+    },
+    {
+      "id": "emotion-wf-23",
+      "i": 22,
+      "w": "affection",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "I iron his shirts with ___, one button at a time. And then I find them on the ___, with a footprint on the collar.",
+      "en": "Jag stryker hans skjortor med ömhet, en knapp i taget. Och sedan hittar jag dem på golvet, med ett fotavtryck på kragen.",
+      "options": [
+        [
+          "affection",
+          "floor"
+        ],
+        [
+          "affection",
+          "hanger"
+        ],
+        [
+          "haste",
+          "floor"
+        ],
+        [
+          "haste",
+          "hanger"
+        ],
+        [
+          "disgust",
+          "hanger"
+        ],
+        [
+          "panic",
+          "floor"
+        ]
+      ],
+      "why": "En knapp i taget är kärlek. Golvet är motsatsen."
+    },
+    {
+      "id": "emotion-wf-24",
+      "i": 0,
+      "w": "joy",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "We missed the last ___ and walked all night. I've never felt such ___, and I've never met so many owls!",
+      "en": "Vi missade sista bussen och gick hela natten. Jag har aldrig känt en sådan glädje, och jag har aldrig träffat så många ugglor!",
+      "options": [
+        [
+          "bus",
+          "joy"
+        ],
+        [
+          "bus",
+          "boredom"
+        ],
+        [
+          "dance",
+          "boredom"
+        ],
+        [
+          "bus",
+          "disgust"
+        ],
+        [
+          "film",
+          "joy"
+        ],
+        [
+          "dance",
+          "sadness"
+        ]
+      ],
+      "why": "De fick gå för att bussen hade åkt, och ugglorna gjorde natten fantastisk."
+    },
+    {
+      "id": "emotion-wf-25",
+      "i": 9,
+      "w": "loneliness",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Four hundred contacts and not one message. Modern ___ has excellent reception.",
+      "en": "Fyrahundra kontakter och inte ett enda meddelande. Modern ensamhet har utmärkt täckning.",
+      "options": [
+        [
+          "loneliness"
+        ],
+        [
+          "anger"
+        ],
+        [
+          "guilt"
+        ],
+        [
+          "disgust"
+        ],
+        [
+          "travel"
+        ],
+        [
+          "medicine"
+        ]
+      ],
+      "why": "Telefonen fungerar, men ingen hör av sig."
+    },
+    {
+      "id": "emotion-wf-26",
+      "i": 15,
+      "w": "longing",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "You look at the photo of the beach with ___. The real beach is ___, and it is free.",
+      "en": "Du tittar på bilden av stranden med längtan. Den riktiga stranden ligger nära, och den är gratis.",
+      "options": [
+        [
+          "longing",
+          "close"
+        ],
+        [
+          "disgust",
+          "close"
+        ],
+        [
+          "longing",
+          "closed"
+        ],
+        [
+          "boredom",
+          "closed"
+        ],
+        [
+          "anger",
+          "close"
+        ],
+        [
+          "longing",
+          "gone"
+        ]
+      ],
+      "why": "Han löser problemet: det du drömmer om finns alldeles i närheten."
+    },
+    {
+      "id": "emotion-wf-27",
+      "i": 21,
+      "w": "a sigh",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He ___ to tell the boat story again. The whole table answered with a ___ and looked for their coats.",
+      "en": "Han började berätta historien om båten igen. Hela bordet svarade med en suck och letade efter sina kappor.",
+      "options": [
+        [
+          "began",
+          "sigh"
+        ],
+        [
+          "began",
+          "cheer"
+        ],
+        [
+          "began",
+          "kiss"
+        ],
+        [
+          "began",
+          "hug"
+        ],
+        [
+          "refused",
+          "kiss"
+        ],
+        [
+          "forgot",
+          "hug"
+        ]
+      ],
+      "why": "De har hört historien förut och vill hem."
+    },
+    {
+      "id": "emotion-wf-28",
+      "i": 26,
+      "w": "goosebumps",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I got goosebumps during her song. It was ___ degrees in there, so it can't be the ___. Is this love?",
+      "en": "Jag fick gåshud under hennes sång. Det var trettio grader där inne, så det kan inte vara kylan. Är det här kärlek?",
+      "options": [
+        [
+          "thirty",
+          "cold"
+        ],
+        [
+          "five",
+          "cold"
+        ],
+        [
+          "thirty",
+          "music"
+        ],
+        [
+          "five",
+          "wind"
+        ],
+        [
+          "thirty",
+          "heat"
+        ],
+        [
+          "five",
+          "music"
+        ]
+      ],
+      "why": "Trettio grader utesluter kylan. Kvar är sången, eller sångerskan."
+    },
+    {
+      "id": "emotion-wf-29",
+      "i": 27,
+      "w": "nostalgia",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I found my old diary and felt a wave of ___. Then I read it, and the lovely feeling was gone.",
+      "en": "Jag hittade min gamla dagbok och kände en våg av nostalgi. Sedan läste jag den, och den härliga känslan var borta.",
+      "options": [
+        [
+          "nostalgia"
+        ],
+        [
+          "shame"
+        ],
+        [
+          "panic"
+        ],
+        [
+          "disgust"
+        ],
+        [
+          "guilt"
+        ],
+        [
+          "anger"
+        ]
+      ],
+      "why": "\"The lovely feeling was gone\": först kändes det fint, tills han läste."
+    },
+    {
+      "id": "emotion-wf-30",
+      "i": 2,
+      "w": "sadness",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "They cut down the old oak today. I looked at the empty place with ___. Then I went home and kept one ___.",
+      "en": "De högg ner den gamla eken i dag. Jag tittade på den tomma platsen med vemod. Sedan gick jag hem och sparade ett löv.",
+      "options": [
+        [
+          "sadness",
+          "leaf"
+        ],
+        [
+          "envy",
+          "leaf"
+        ],
+        [
+          "sadness",
+          "secret"
+        ],
+        [
+          "panic",
+          "leaf"
+        ],
+        [
+          "envy",
+          "secret"
+        ],
+        [
+          "panic",
+          "secret"
+        ]
+      ],
+      "why": "Hon sparar ett minne av trädet, så hon tyckte om det, även om hon inte säger det."
+    },
+    {
+      "id": "emotion-wf-31",
+      "i": 25,
+      "w": "a smile",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "A waiter with a ___ smile has a free table. A waiter with a ___ smile has just dropped your fish.",
+      "en": "En servitör med ett varmt leende har ett ledigt bord. En servitör med ett nervöst leende har just tappat din fisk.",
+      "options": [
+        [
+          "warm",
+          "nervous"
+        ],
+        [
+          "nervous",
+          "warm"
+        ],
+        [
+          "warm",
+          "sleepy"
+        ],
+        [
+          "sad",
+          "happy"
+        ],
+        [
+          "nervous",
+          "sleepy"
+        ],
+        [
+          "sad",
+          "relaxed"
+        ]
+      ],
+      "why": "Goda nyheter ger ett varmt leende, en fisk på golvet ett nervöst."
+    },
+    {
+      "id": "emotion-wf-32",
+      "i": 27,
+      "w": "nostalgia",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "You feel ___ for the time before phones. And yet you ___ me twice today to ask where the bread is.",
+      "en": "Du känner nostalgi för tiden före telefonerna. Och ändå ringde du mig två gånger i dag för att fråga var brödet är.",
+      "options": [
+        [
+          "nostalgia",
+          "called"
+        ],
+        [
+          "disgust",
+          "called"
+        ],
+        [
+          "nostalgia",
+          "visited"
+        ],
+        [
+          "hatred",
+          "called"
+        ],
+        [
+          "affection",
+          "visited"
+        ],
+        [
+          "sympathy",
+          "visited"
+        ]
+      ],
+      "why": "\"And yet\" visar på motsägelsen: hen längtar till en tid utan telefon men ringer två gånger om dagen."
+    },
+    {
+      "id": "emotion-wf-33",
+      "i": 3,
+      "w": "envy",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "She says my coat is \"interesting\". She has asked three times where I bought it, and if they had it in blue. That is ___.",
+      "en": "Hon säger att min kappa är \"intressant\". Hon har frågat tre gånger var jag köpte den, och om den fanns i blått. Det är avund.",
+      "options": [
+        [
+          "envy"
+        ],
+        [
+          "disgust"
+        ],
+        [
+          "boredom"
+        ],
+        [
+          "sympathy"
+        ],
+        [
+          "shame"
+        ],
+        [
+          "panic"
+        ]
+      ],
+      "why": "\"Interesting\" låter svalt, men tre frågor visar att hon vill ha en likadan."
+    },
+    {
+      "id": "emotion-wf-34",
+      "i": 20,
+      "w": "laughter",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I heard ___ through the door. When I came in, there was complete ___. Should I ask what was so funny?",
+      "en": "Jag hörde skratt genom dörren. När jag kom in blev det helt tyst. Ska jag fråga vad som var så roligt?",
+      "options": [
+        [
+          "laughter",
+          "silence"
+        ],
+        [
+          "crying",
+          "silence"
+        ],
+        [
+          "snoring",
+          "silence"
+        ],
+        [
+          "crying",
+          "panic"
+        ],
+        [
+          "laughter",
+          "happiness"
+        ],
+        [
+          "snoring",
+          "chaos"
+        ]
+      ],
+      "why": "\"What was so funny\": de skrattade, och slutade när han kom."
+    },
+    {
+      "id": "emotion-wf-35",
+      "i": 0,
+      "w": "joy",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "We lost eleven–nil, but I jumped with ___ when we got our first ___ of the season.",
+      "en": "Vi förlorade med elva–noll, men jag hoppade av glädje när vi fick säsongens första hörna.",
+      "options": [
+        [
+          "joy",
+          "corner"
+        ],
+        [
+          "joy",
+          "goal"
+        ],
+        [
+          "anger",
+          "corner"
+        ],
+        [
+          "joy",
+          "win"
+        ],
+        [
+          "anger",
+          "goal"
+        ],
+        [
+          "sadness",
+          "win"
+        ]
+      ],
+      "why": "Inget mål, ingen vinst, men en hörna är också en början."
+    }
+  ]
+}
