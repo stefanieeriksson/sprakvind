@@ -192,9 +192,9 @@
               "en": "a bowl"
             },
             {
-              "w": "el cazo",
+              "w": "el jarrón",
               "g": "m",
-              "en": "a saucepan"
+              "en": "a vase"
             },
             {
               "w": "la tetera",
@@ -202,9 +202,9 @@
               "en": "a teapot"
             },
             {
-              "w": "la sartén",
+              "w": "la taza",
               "g": "f",
-              "en": "a frying pan"
+              "en": "a cup"
             },
             {
               "w": "la jarra",
@@ -236,9 +236,9 @@
               "en": "a bowl"
             },
             {
-              "w": "el cazo",
+              "w": "el jarrón",
               "g": "m",
-              "en": "a saucepan"
+              "en": "a vase"
             },
             {
               "w": "la tetera",
@@ -246,9 +246,9 @@
               "en": "a teapot"
             },
             {
-              "w": "la sartén",
+              "w": "la taza",
               "g": "f",
-              "en": "a frying pan"
+              "en": "a cup"
             },
             {
               "w": "la jarra",
@@ -264,38 +264,38 @@
         }
       },
       "say": {
-        "m": "Hay que apoyar el {A} suavemente porque es de cristal. El {B} es de metal y resiste todo.",
-        "f": "Hay que apoyar la {A} suavemente porque es de cristal. La {B} es de metal y resiste todo."
+        "m": "Dijiste: «Suavemente». He dejado el {A} suavemente en la mesa. Del {B} no dijiste nada. ¿Dónde guardas la escoba?",
+        "f": "Dijiste: «Suavemente». He dejado la {A} suavemente en la mesa. De la {B} no dijiste nada. ¿Dónde guardas la escoba?"
       },
-      "en": "You must put the {A} down gently because it's glass. The {B} is metal and survives anything.",
-      "ask": "Which item needs careful handling?",
+      "en": "You said, 'Gently.' I put the {A} down gently on the table. You said nothing about the {B}. Where do you keep the broom?",
+      "ask": "What is in pieces now?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither item can break",
-          "r": "lost"
-        },
-        {
-          "t": "Only metal items",
+          "t": "Nothing, he was gentle",
           "r": "literal"
         },
         {
-          "t": "Everything in the kitchen",
-          "r": "part"
+          "t": "The broom",
+          "r": "lost"
+        },
+        {
+          "t": "The table",
+          "r": "lost"
         }
       ],
-      "why": "Only the {A} is glass and needs to be set down gently."
+      "why": "He needs a broom: nobody told him to be gentle with the {B}."
     },
     {
       "id": "adv5-st-4",
@@ -429,10 +429,10 @@
         }
       },
       "say": {
-        "m": "¿Escondo el {A} en secreto para su fiesta? Bueno, el {B} ya lo vio en la bolsa.",
-        "f": "¿Escondo la {A} en secreto para su fiesta? Bueno, la {B} ya la vio en la bolsa."
+        "m": "He comprado el {A} y el {B} en secreto. Pero ya me ha dado las gracias por el {B}. ¿Todavía es una sorpresa? ¿O solo media?",
+        "f": "He comprado la {A} y la {B} en secreto. Pero ya me ha dado las gracias por la {B}. ¿Todavía es una sorpresa? ¿O solo media?"
       },
-      "en": "Should I hide the {A} secretly for her party? Well, she already saw the {B} in the bag.",
+      "en": "I bought the {A} and the {B} secretly. But she has already thanked me for the {B}. Is it still a surprise? Or only half of one?",
       "ask": "Which gift is still a surprise?",
       "answers": [
         {
@@ -452,15 +452,15 @@
           "r": "lost"
         },
         {
-          "t": "There is no party",
+          "t": "She has forgotten about the presents",
           "r": "lost"
         },
         {
-          "t": "He forgot to buy gifts",
+          "t": "He never bought anything",
           "r": "lost"
         }
       ],
-      "why": "She already saw the {B}, so only the {A} can still be hidden secretly."
+      "why": "She has found out about the {B}, so only the {A} can still surprise her."
     },
     {
       "id": "adv5-st-6",
@@ -594,38 +594,38 @@
         }
       },
       "say": {
-        "m": "Sirvió el {A} con orgullo. El {B} se le quemó y fue a la basura.",
-        "f": "Sirvió la {A} con orgullo. La {B} se le quemó y fue a la basura."
+        "m": "Sirvió el {A} con orgullo. Del {B} no dijo nada. Abrí la ventana.",
+        "f": "Sirvió la {A} con orgullo. De la {B} no dijo nada. Abrí la ventana."
       },
-      "en": "He served the {A} proudly. The {B} burnt and went in the bin.",
-      "ask": "What ended up on the table?",
+      "en": "He served the {A} proudly. He said nothing about the {B}. I opened the window.",
+      "ask": "What got burnt?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Nothing was served",
-          "r": "lost"
+          "t": "Nothing, he was proud",
+          "r": "literal"
         },
         {
-          "t": "Only burnt crumbs",
+          "t": "Only the edges of the {A}",
           "r": "part"
         },
         {
-          "t": "A shop-bought cake",
+          "t": "The tablecloth",
           "r": "lost"
         }
       ],
-      "why": "The {B} burnt and went in the bin; only the {A} was served."
+      "why": "You open a window because of the smoke. Nobody mentions the {B}, and that says it all."
     },
     {
       "id": "adv5-st-8",
@@ -795,10 +795,10 @@
         }
       },
       "say": {
-        "m": "El {A} está a salvo en el armario, pero alguien dejó el {B} bajo la lluvia.",
-        "f": "La {A} está a salvo en el armario, pero alguien dejó la {B} bajo la lluvia."
+        "m": "El {A} está a salvo en el armario. El {B} pasó la noche en el balcón. Con tormenta. Necesito sentarme.",
+        "f": "La {A} está a salvo en el armario. La {B} pasó la noche en el balcón. Con tormenta. Necesito sentarme."
       },
-      "en": "The {A} is safely in the wardrobe, but someone left the {B} out in the rain.",
+      "en": "The {A} is safely in the wardrobe. The {B} spent the night on the balcony. In a storm. I need to sit down.",
       "ask": "Which garment got wet?",
       "answers": [
         {
@@ -826,7 +826,7 @@
           "r": "lost"
         }
       ],
-      "why": "The {A} stayed safe inside; the {B} was left out in the rain."
+      "why": "The {A} is safe indoors; the {B} was outside all night in a storm."
     },
     {
       "id": "adv5-st-11",
@@ -924,38 +924,38 @@
         }
       },
       "say": {
-        "m": "Pinté el {A} a mano esta mañana y decidí dejar el {B} tal como estaba.",
-        "f": "Pinté la {A} a mano esta mañana y decidí dejar la {B} tal como estaba."
+        "m": "¡Quería pintar el {A} a mano, pero se me cayó el bote encima del {B}! ¡Ha quedado precioso!",
+        "f": "¡Quería pintar la {A} a mano, pero se me cayó el bote encima de la {B}! ¡Ha quedado preciosa!"
       },
-      "en": "I painted the {A} by hand this morning and decided to leave the {B} as it was.",
-      "ask": "What did he paint?",
+      "en": "I wanted to paint the {A} by hand, but I dropped the tin of paint all over the {B}! It looks gorgeous!",
+      "ask": "What has a new colour now?",
       "answers": [
         {
-          "t": "He painted the {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He painted the {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He painted both items",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He ran out of paint first",
+          "t": "Nothing, he lost the paint",
+          "r": "literal"
+        },
+        {
+          "t": "The whole ceiling",
           "r": "lost"
         },
         {
-          "t": "He hired a painter",
-          "r": "lost"
-        },
-        {
-          "t": "He bought new furniture",
+          "t": "The front door",
           "r": "lost"
         }
       ],
-      "why": "He painted the {A} by hand and left the {B} untouched."
+      "why": "He meant to paint the {A}, but the paint landed on the {B}, and he likes it."
     },
     {
       "id": "adv5-st-12",
@@ -1002,14 +1002,14 @@
         "A": {
           "list": [
             {
-              "w": "el cactus",
+              "w": "el geranio",
               "g": "m",
-              "en": "a cactus"
+              "en": "a geranium"
             },
             {
-              "w": "el helecho",
+              "w": "el limonero",
               "g": "m",
-              "en": "a fern"
+              "en": "a lemon tree"
             },
             {
               "w": "el jazmín",
@@ -1017,9 +1017,9 @@
               "en": "a jasmine"
             },
             {
-              "w": "el romero",
+              "w": "el tulipán",
               "g": "m",
-              "en": "a rosemary bush"
+              "en": "a tulip"
             },
             {
               "w": "la rosa",
@@ -1032,9 +1032,9 @@
               "en": "a daisy"
             },
             {
-              "w": "la lavanda",
+              "w": "la begonia",
               "g": "f",
-              "en": "a lavender plant"
+              "en": "a begonia"
             },
             {
               "w": "la orquídea",
@@ -1046,14 +1046,14 @@
         "B": {
           "list": [
             {
-              "w": "el cactus",
+              "w": "el geranio",
               "g": "m",
-              "en": "a cactus"
+              "en": "a geranium"
             },
             {
-              "w": "el helecho",
+              "w": "el limonero",
               "g": "m",
-              "en": "a fern"
+              "en": "a lemon tree"
             },
             {
               "w": "el jazmín",
@@ -1061,9 +1061,9 @@
               "en": "a jasmine"
             },
             {
-              "w": "el romero",
+              "w": "el tulipán",
               "g": "m",
-              "en": "a rosemary bush"
+              "en": "a tulip"
             },
             {
               "w": "la rosa",
@@ -1076,9 +1076,9 @@
               "en": "a daisy"
             },
             {
-              "w": "la lavanda",
+              "w": "la begonia",
               "g": "f",
-              "en": "a lavender plant"
+              "en": "a begonia"
             },
             {
               "w": "la orquídea",
@@ -1089,38 +1089,38 @@
         }
       },
       "say": {
-        "m": "Puse el {A} y el {B} lado a lado al sol. Al {A} le encanta; el {B} prefirió la sombra.",
-        "f": "Puse la {A} y la {B} lado a lado al sol. A la {A} le encanta; la {B} prefirió la sombra."
+        "m": "Puse el {A} y el {B} lado a lado al sol. El {A} tiene una flor nueva. El {B} tiene una hoja. Antes tenía siete.",
+        "f": "Puse la {A} y la {B} lado a lado al sol. La {A} tiene una flor nueva. La {B} tiene una hoja. Antes tenía siete."
       },
-      "en": "I put the {A} and the {B} side by side in the sun. The {A} loves it; the {B} preferred the shade.",
-      "ask": "Which plant stays in the sunny spot?",
+      "en": "I put the {A} and the {B} side by side in the sun. The {A} has a new flower. The {B} has one leaf. It used to have seven.",
+      "ask": "Which plant should move to the shade?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither plant likes sun",
+          "t": "Neither, they like the sun",
+          "r": "literal"
+        },
+        {
+          "t": "Every plant in the house",
           "r": "lost"
         },
         {
-          "t": "Both went into the shade",
-          "r": "lost"
-        },
-        {
-          "t": "He gave both plants away",
+          "t": "None, he gave them away",
           "r": "lost"
         }
       ],
-      "why": "The {A} thrives in the sun, while the {B} needs shade."
+      "why": "From seven leaves to one: the sun is good for the {A}, but not for the {B}."
     },
     {
       "id": "adv5-st-14",
@@ -1254,11 +1254,11 @@
         }
       },
       "say": {
-        "m": "Seguí el vídeo paso a paso: usé el {A} y dejé el {B} dentro de la caja.",
-        "f": "Seguí el vídeo paso a paso: usé la {A} y dejé la {B} dentro de la caja."
+        "m": "Seguí el vídeo paso a paso con el {A}. Al final decía: «Y por eso nunca se usa un {A}». ¿Empiezo otra vez con el {B}?",
+        "f": "Seguí el vídeo paso a paso con la {A}. Al final decía: «Y por eso nunca se usa una {A}». ¿Empiezo otra vez con la {B}?"
       },
-      "en": "I followed the video step by step: I used the {A} and left the {B} inside the box.",
-      "ask": "Which tool stayed unused?",
+      "en": "I followed the video step by step with the {A}. At the end it said, 'And that's why you never use {A+}.' Do I start again with the {B}?",
+      "ask": "Which tool should he have used?",
       "answers": [
         {
           "t": "The {B}",
@@ -1269,23 +1269,23 @@
           "r": "refused"
         },
         {
-          "t": "Both tools stayed in the box",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He used both tools",
+          "t": "Exactly what he used",
+          "r": "literal"
+        },
+        {
+          "t": "None, only his hands",
           "r": "lost"
         },
         {
-          "t": "He lost the toolbox",
+          "t": "His neighbour's toolbox",
           "r": "lost"
-        },
-        {
-          "t": "He stopped watching the video",
-          "r": "part"
         }
       ],
-      "why": "He used the {A} and left the {B} inside the box."
+      "why": "The video shows how not to do it: the {A} was the bad example, so it has to be the {B}."
     },
     {
       "id": "adv5-st-16",
@@ -1455,11 +1455,11 @@
         }
       },
       "say": {
-        "m": "Busqué el {A} en vano por toda la casa y al final salí con el {B}.",
-        "f": "Busqué la {A} en vano por toda la casa y al final salí con la {B}."
+        "m": "Busqué el {A} en vano por toda la casa. Al final fui a la boda con el {B}. En las fotos estoy detrás de un árbol.",
+        "f": "Busqué la {A} en vano por toda la casa. Al final fui a la boda con la {B}. En las fotos estoy detrás de un árbol."
       },
-      "en": "I looked in vain for the {A} all over the house and ended up leaving with the {B}.",
-      "ask": "What did he take when he left?",
+      "en": "I looked in vain for the {A} all over the house. In the end I went to the wedding with the {B}. In the photos I'm behind a tree.",
+      "ask": "What did he take to the wedding?",
       "answers": [
         {
           "t": "He took the {B}",
@@ -1749,11 +1749,11 @@
         }
       },
       "say": {
-        "m": "Nos vemos cara a cara para cenar: tú pide el {A} y yo seguro que pido el {B}.",
-        "f": "Nos vemos cara a cara para cenar: tú pide la {A} y yo seguro que pido la {B}."
+        "m": "Por fin cenamos cara a cara. ¿Pido el {A} o el {B}? El {A} mancha mucho. El {B} también, pero menos. ¿Y si me miras mientras como?",
+        "f": "Por fin cenamos cara a cara. ¿Pido la {A} o la {B}? La {A} mancha mucho. La {B} también, pero menos. ¿Y si me miras mientras como?"
       },
-      "en": "Let's meet face to face for dinner: you order the {A} and I'll definitely order the {B}.",
-      "ask": "What is the speaker planning to eat?",
+      "en": "At last we're having dinner face to face. Do I order the {A} or the {B}? The {A} is very messy. So is the {B}, but less. What if you look at me while I'm eating?",
+      "ask": "Which dish is safer for his shirt?",
       "answers": [
         {
           "t": "The {B}",
@@ -1776,11 +1776,11 @@
           "r": "lost"
         },
         {
-          "t": "He is eating at home",
+          "t": "He has already eaten at home",
           "r": "lost"
         }
       ],
-      "why": "He suggests the {A} for his friend and picks the {B} for himself."
+      "why": "Face to face, every stain shows, and the {B} makes less of a mess than the {A}."
     },
     {
       "id": "adv5-st-22",
@@ -2043,10 +2043,10 @@
         }
       },
       "say": {
-        "m": "Fui directamente a la tienda por el {A}, pero al final te traje el {B} porque parecía más cómodo.",
-        "f": "Fui directamente a la tienda por la {A}, pero al final te traje la {B} porque parecía más cómoda."
+        "m": "Fui directamente a la tienda a por el {A}, pero una señora lo miraba con tanto cariño que se lo dejé. Espero que le guste el {B}.",
+        "f": "Fui directamente a la tienda a por la {A}, pero una señora la miraba con tanto cariño que se la dejé. Espero que le guste la {B}."
       },
-      "en": "I went directly to the shop for the {A}, yet in the end I brought you the {B} because it looked comfier.",
+      "en": "I went directly to the shop for the {A}, but a lady was looking at it so fondly that I let her have it. I hope you like the {B}.",
       "ask": "What did he bring back?",
       "answers": [
         {
@@ -2074,7 +2074,7 @@
           "r": "lost"
         }
       ],
-      "why": "He went for the {A} but switched to the {B} at the shop."
+      "why": "He was too kind to take the {A} from the lady, so he came back with the {B}."
     },
     {
       "id": "adv5-st-25",
@@ -2502,38 +2502,38 @@
         }
       },
       "say": {
-        "m": "El {A} esperó con paciencia junto al cuenco, mientras el {B} se escondió detrás del sofá.",
-        "f": "La {A} esperó con paciencia junto al cuenco, mientras la {B} se escondió detrás del sofá."
+        "m": "El {A} esperó con paciencia junto al cuenco. El {B} no esperó. El cuenco está vacío.",
+        "f": "La {A} esperó con paciencia junto al cuenco. La {B} no esperó. El cuenco está vacío."
       },
-      "en": "The {A} waited patiently by the bowl, while the {B} hid behind the sofa.",
-      "ask": "Which pet stayed by the food bowl?",
+      "en": "The {A} waited patiently by the bowl. The {B} did not wait. The bowl is empty.",
+      "ask": "Who ate the food?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both pets waited by the bowl",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Both pets hid behind the sofa",
+          "t": "Nobody, the bowl was always empty",
+          "r": "literal"
+        },
+        {
+          "t": "The speaker",
           "r": "lost"
         },
         {
-          "t": "The bowl was outside",
-          "r": "lost"
-        },
-        {
-          "t": "Neither pet was hungry",
+          "t": "A visitor",
           "r": "lost"
         }
       ],
-      "why": "Only the {A} waited by the bowl; the {B} hid behind the sofa."
+      "why": "The {A} was still waiting when the {B} emptied the bowl."
     },
     {
       "id": "adv5-st-30",
@@ -2667,38 +2667,38 @@
         }
       },
       "say": {
-        "m": "Todos aceptaron el {A} con alegría; en cambio, nadie quiso sacar el {B}.",
-        "f": "Todos aceptaron la {A} con alegría; en cambio, nadie quiso sacar la {B}."
+        "m": "Propuse el {A} y todos dijeron que sí con alegría. Propuse el {B} y todos miraron el reloj. ¿Era muy tarde?",
+        "f": "Propuse la {A} y todos dijeron que sí con alegría. Propuse la {B} y todos miraron el reloj. ¿Era muy tarde?"
       },
-      "en": "Everyone accepted the {A} happily; on the other hand, nobody wanted to get out the {B}.",
-      "ask": "What will the group play?",
+      "en": "I suggested the {A} and everybody happily said yes. I suggested the {B} and everybody looked at the clock. Was it very late?",
+      "ask": "What would the group like to play?",
       "answers": [
         {
-          "t": "They will play the {A}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "They will play the {B}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
-          "t": "They will play both games",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "They decided to watch a film",
+          "t": "Nothing, it was too late",
+          "r": "literal"
+        },
+        {
+          "t": "Something with a ball",
           "r": "lost"
         },
         {
-          "t": "Nobody wanted to play anything",
-          "r": "lost"
-        },
-        {
-          "t": "They lost the pieces of the {A}",
+          "t": "Whatever he chooses",
           "r": "lost"
         }
       ],
-      "why": "Everyone happily chose the {A} and skipped the {B}."
+      "why": "Looking at the clock is a polite no to the {B}."
     },
     {
       "id": "adv5-st-32",
@@ -2852,29 +2852,29 @@
       "w": "con paciencia",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Aunque la cola apenas avanzaba, la señora esperó ___ sin quejarse.",
-      "en": "Although the queue was barely moving, the lady waited patiently without complaining.",
+      "say": "Esperé ___ a que terminara su discurso. Luego le dije que el micrófono estaba apagado.",
+      "en": "I waited patiently for him to finish his speech. Then I told him that the microphone was off.",
       "options": [
         [
           "con paciencia"
         ],
         [
-          "con prisa"
-        ],
-        [
-          "furiosa"
-        ],
-        [
-          "nerviosa"
+          "en vano"
         ],
         [
           "gritando"
         ],
         [
-          "descalza"
+          "con prisa"
+        ],
+        [
+          "dormido"
+        ],
+        [
+          "en otra ciudad"
         ]
       ],
-      "why": "\"Aunque\" and \"sin quejarse\" show she kept calm and waited patiently."
+      "why": "He could have said it at the start, but he waited until the very end."
     },
     {
       "id": "adv5-wf-2",
@@ -2882,35 +2882,35 @@
       "w": "educadamente",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Rechazó el segundo plato ___ porque ya estaba ___.",
-      "en": "She refused the second course politely because she was already full.",
+      "say": "Dije ___ que la sopa estaba ___. Ahora me ponen otro plato. ¿Y si digo la verdad?",
+      "en": "I politely said that the soup was delicious. Now they're giving me another plate. What if I tell the truth?",
       "options": [
         [
           "educadamente",
-          "llena"
+          "riquísima"
         ],
         [
           "educadamente",
-          "hambrienta"
+          "fría"
         ],
         [
-          "bruscamente",
-          "llena"
+          "con enfado",
+          "riquísima"
         ],
         [
           "educadamente",
-          "dormida"
+          "salada"
         ],
         [
-          "rápidamente",
-          "vacía"
+          "abiertamente",
+          "malísima"
         ],
         [
-          "fríamente",
-          "llena"
+          "con enfado",
+          "fría"
         ]
       ],
-      "why": "When someone is already full, they refuse more food politely."
+      "why": "The praise was only politeness, and now he has to eat a second plate."
     },
     {
       "id": "adv5-wf-3",
@@ -2918,35 +2918,35 @@
       "w": "suavemente",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Deja la ___ de cristal ___ sobre la mesa para que no se rompa.",
-      "en": "Set the glass jug down gently on the table so it doesn't break.",
+      "say": "Para no romperla, dejé la jarra de la abuela ___ sobre la mesa. La mesa estaba veinte centímetros más allá. Ahora la jarra es un ___.",
+      "en": "So as not to break it, I put Grandma's jug down gently on the table. The table was twenty centimetres further away. Now the jug is a jigsaw puzzle.",
       "options": [
         [
-          "jarra",
-          "suavemente"
+          "suavemente",
+          "puzle"
         ],
         [
-          "jarra",
-          "fuerte"
+          "suavemente",
+          "florero"
         ],
         [
-          "almohada",
-          "suavemente"
+          "con fuerza",
+          "puzle"
         ],
         [
-          "jarra",
-          "lejos"
+          "suavemente",
+          "regalo"
         ],
         [
-          "manta",
-          "suavemente"
+          "con enfado",
+          "puzle"
         ],
         [
-          "jarra",
-          "encima"
+          "con fuerza",
+          "florero"
         ]
       ],
-      "why": "A glass jug must be set down gently so it does not break."
+      "why": "He was very careful, but he missed the table, so the jug is in pieces."
     },
     {
       "id": "adv5-wf-4",
@@ -2954,29 +2954,29 @@
       "w": "con calma",
       "v": "fewwords@3",
       "gaps": 1,
-      "say": "Mientras todos corrían buscando las llaves, mi abuela se sentó ___ a tomar té.",
-      "en": "While everyone ran around looking for the keys, my grandma sat calmly drinking tea.",
+      "say": "Todos corrían buscando las llaves. Mi abuela no. Terminó el té ___ y las sacó del bolsillo.",
+      "en": "Everybody was running around looking for the keys. Not my grandma. She finished her tea calmly and took them out of her pocket.",
       "options": [
         [
           "con calma"
         ],
         [
-          "en pánico"
+          "con prisa"
         ],
         [
-          "asustada"
+          "nerviosamente"
         ],
         [
-          "de prisa"
+          "en vano"
         ],
         [
-          "enfadada"
+          "con enfado"
         ],
         [
-          "a ciegas"
+          "llorando"
         ]
       ],
-      "why": "\"Mientras todos corrían\" contrasts with sitting down calmly."
+      "why": "\"Not my grandma\": she had the keys all the time and saw no reason to hurry."
     },
     {
       "id": "adv5-wf-5",
@@ -2984,8 +2984,8 @@
       "w": "en secreto",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Organizaron la fiesta sorpresa ___ para que él no ___ nada.",
-      "en": "They organised the surprise party secretly so that he wouldn't suspect anything.",
+      "say": "Organizaron la fiesta sorpresa ___ para que él no ___ nada. Solo lo sabían las ciento veinte personas del chat.",
+      "en": "They organised the surprise party secretly so that he wouldn't suspect anything. Only the hundred and twenty people in the chat knew.",
       "options": [
         [
           "en secreto",
@@ -2997,7 +2997,7 @@
         ],
         [
           "en secreto",
-          "comiera"
+          "olvidara"
         ],
         [
           "en voz alta",
@@ -3005,7 +3005,7 @@
         ],
         [
           "en secreto",
-          "durmiera"
+          "disfrutara"
         ],
         [
           "sin querer",
@@ -3020,35 +3020,35 @@
       "w": "nerviosamente",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Antes del examen oral, miraba el ___ ___ cada diez segundos.",
-      "en": "Before the oral exam, he checked his watch nervously every ten seconds.",
+      "say": "Los exámenes no me ponen nada nervioso. Se lo dije al profesor ___, mirando el ___ cada diez segundos.",
+      "en": "Exams don't make me nervous at all. I told the teacher so nervously, looking at the clock every ten seconds.",
       "options": [
         [
-          "reloj",
-          "nerviosamente"
+          "nerviosamente",
+          "reloj"
         ],
         [
-          "reloj",
-          "alegremente"
+          "con calma",
+          "reloj"
         ],
         [
-          "techo",
-          "orgullosamente"
+          "nerviosamente",
+          "menú"
         ],
         [
-          "reloj",
-          "tranquilamente"
+          "con alegría",
+          "reloj"
         ],
         [
-          "suelo",
-          "cómodamente"
+          "nerviosamente",
+          "mar"
         ],
         [
-          "zapato",
-          "felizmente"
+          "con calma",
+          "menú"
         ]
       ],
-      "why": "Checking a watch every ten seconds before an oral exam shows nervousness."
+      "why": "His words say one thing, his eyes on the clock say another."
     },
     {
       "id": "adv5-wf-7",
@@ -3056,8 +3056,8 @@
       "w": "con orgullo",
       "v": "fussy@4",
       "gaps": 1,
-      "say": "Al terminar su primer pastel casero, lo llevó al centro de la mesa ___.",
-      "en": "After finishing his first homemade cake, he carried it to the middle of the table proudly.",
+      "say": "Colocó su primer pastel ___ en el centro de la mesa. Le hizo doce fotos y no dejó que nadie lo tocara.",
+      "en": "He proudly placed his first cake in the middle of the table. He took twelve photos of it and didn't let anybody touch it.",
       "options": [
         [
           "con orgullo"
@@ -3069,16 +3069,16 @@
           "a escondidas"
         ],
         [
-          "con tristeza"
+          "por error"
         ],
         [
           "sin ganas"
         ],
         [
-          "con miedo"
+          "con enfado"
         ]
       ],
-      "why": "Placing a first homemade cake in the middle of the table shows pride."
+      "why": "Twelve photos and nobody may touch it: he is very proud of that cake."
     },
     {
       "id": "adv5-wf-8",
@@ -3086,35 +3086,35 @@
       "w": "con enfado",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Cerró el cuaderno ___ cuando se borró el texto por ___ vez.",
-      "en": "He shut the notebook angrily when the text disappeared for the fourth time.",
+      "say": "El loro se ha comido mi poema por ___ vez. He cerrado la jaula ___. Las tres primeras me hizo gracia.",
+      "en": "The parrot has eaten my poem for the fourth time. I closed the cage angrily. The first three times I found it funny.",
       "options": [
         [
-          "con enfado",
-          "cuarta"
+          "cuarta",
+          "con enfado"
         ],
         [
-          "con cariño",
-          "cuarta"
+          "primera",
+          "con enfado"
         ],
         [
-          "con enfado",
-          "primera"
+          "cuarta",
+          "con cariño"
         ],
         [
-          "con dulzura",
-          "cuarta"
+          "segunda",
+          "con enfado"
         ],
         [
-          "con alivio",
-          "segunda"
+          "cuarta",
+          "con alegría"
         ],
         [
-          "con risa",
-          "tercera"
+          "primera",
+          "con alegría"
         ]
       ],
-      "why": "Losing the text for the fourth time leads to shutting the notebook angrily."
+      "why": "Three times it was funny; the fourth time he has had enough."
     },
     {
       "id": "adv5-wf-9",
@@ -3122,35 +3122,35 @@
       "w": "con alegría",
       "v": "wit@3",
       "gaps": 2,
-      "say": "El perro saltó ___ en cuanto oyó el sonido de la ___.",
-      "en": "The dog jumped happily as soon as it heard the sound of the leash.",
+      "say": "El perro duerme como una piedra. Pero si suena la ___, salta ___ y ya está en la puerta.",
+      "en": "The dog sleeps like a log. But if the lead rattles, he jumps up happily and he's already at the door.",
       "options": [
         [
-          "con alegría",
-          "correa"
+          "correa",
+          "con alegría"
         ],
         [
-          "con tristeza",
-          "correa"
+          "correa",
+          "con tristeza"
         ],
         [
-          "con alegría",
-          "aspiradora"
+          "lluvia",
+          "con alegría"
         ],
         [
-          "con rabia",
-          "correa"
+          "correa",
+          "con enfado"
         ],
         [
-          "con pena",
-          "correa"
+          "aspiradora",
+          "con alegría"
         ],
         [
-          "con duda",
-          "correa"
+          "lluvia",
+          "con tristeza"
         ]
       ],
-      "why": "Dogs jump happily when they hear the leash for a walk."
+      "why": "The sound of the lead means a walk, and no dog sleeps through that."
     },
     {
       "id": "adv5-wf-10",
@@ -3158,29 +3158,29 @@
       "w": "a salvo",
       "v": "literal@4",
       "gaps": 1,
-      "say": "Escríbeme cuando llegues ___ porque hoy hay mucha niebla en la carretera.",
-      "en": "Text me when you arrive safely because there is thick fog on the road today.",
+      "say": "Escríbeme cuando llegues ___. Ayer escribiste «he llegado». Lo escribiste desde una grúa.",
+      "en": "Text me when you arrive safely. Yesterday you wrote 'I have arrived'. You wrote it from a tow truck.",
       "options": [
         [
           "a salvo"
         ],
         [
-          "tarde"
-        ],
-        [
-          "solo"
-        ],
-        [
-          "pronto"
-        ],
-        [
-          "hambriento"
+          "a pie"
         ],
         [
           "deprisa"
+        ],
+        [
+          "con hambre"
+        ],
+        [
+          "sin avisar"
+        ],
+        [
+          "en secreto"
         ]
       ],
-      "why": "With thick fog on the road, you want to know they arrived safely."
+      "why": "Arriving in a tow truck is arriving, but it is not what he meant."
     },
     {
       "id": "adv5-wf-11",
@@ -3188,8 +3188,8 @@
       "w": "a mano",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "El jersey de lana encogió porque usé la ___ en lugar de lavarlo ___.",
-      "en": "The wool jumper shrank because I used the washing machine instead of washing it by hand.",
+      "say": "El jersey de lana encogió porque usé la ___ en lugar de lavarlo ___. Ahora el gato va muy elegante.",
+      "en": "The wool jumper shrank because I used the washing machine instead of washing it by hand. Now the cat looks very elegant.",
       "options": [
         [
           "lavadora",
@@ -3201,15 +3201,15 @@
         ],
         [
           "lavadora",
-          "al azar"
+          "en público"
         ],
         [
-          "plancha",
+          "percha",
           "a mano"
         ],
         [
           "lavadora",
-          "en fila"
+          "en secreto"
         ],
         [
           "esponja",
@@ -3224,8 +3224,8 @@
       "w": "en persona",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "No aceptan correos para este trámite: hay que acudir ___ a la ___.",
-      "en": "They don't accept emails for this paperwork: you have to go in person to the office.",
+      "say": "No aceptan correos para este trámite: hay que acudir ___ a la ___. ¿Me peino?",
+      "en": "They don't accept emails for this paperwork: you have to go in person to the office. Do I comb my hair?",
       "options": [
         [
           "en persona",
@@ -3237,7 +3237,7 @@
         ],
         [
           "en persona",
-          "playa"
+          "fiesta"
         ],
         [
           "en línea",
@@ -3249,7 +3249,7 @@
         ],
         [
           "en persona",
-          "cama"
+          "piscina"
         ]
       ],
       "why": "When email is not accepted, you must go in person to the office."
@@ -3260,29 +3260,29 @@
       "w": "lado a lado",
       "v": "joker@3",
       "gaps": 1,
-      "say": "El sendero era tan estrecho que dos bicicletas no cabían ___.",
-      "en": "The path was so narrow that two bikes couldn't fit side by side.",
+      "say": "El sendero era tan estrecho que el burro y yo no cabíamos ___. Uno tenía que ir delante. Fue él.",
+      "en": "The path was so narrow that the donkey and I didn't fit side by side. One of us had to go first. He did.",
       "options": [
         [
           "lado a lado"
         ],
         [
-          "una tras otra"
+          "uno por uno"
         ],
         [
-          "hacia atrás"
+          "por separado"
         ],
         [
           "en silencio"
         ],
         [
-          "al revés"
+          "de puntillas"
         ],
         [
-          "sin ruido"
+          "descalzos"
         ]
       ],
-      "why": "On a narrow path two bikes cannot fit side by side."
+      "why": "One in front and one behind: there was no room next to each other."
     },
     {
       "id": "adv5-wf-14",
@@ -3306,7 +3306,7 @@
           "solos"
         ],
         [
-          "de dos en dos",
+          "a saltos",
           "juntos"
         ],
         [
@@ -3326,35 +3326,35 @@
       "w": "paso a paso",
       "v": "wit@3",
       "gaps": 2,
-      "say": "No te ___ los primeros temas; aprende la receta ___.",
-      "en": "Don't skip the first lessons; learn the recipe step by step.",
+      "say": "Te explico mi tortilla ___. Paso uno: llamar a mi ___. Paso dos: poner la mesa.",
+      "en": "I'll explain my omelette step by step. Step one: call my mother. Step two: lay the table.",
       "options": [
         [
-          "saltes",
-          "paso a paso"
+          "paso a paso",
+          "madre"
         ],
         [
-          "leas",
-          "paso a paso"
+          "de golpe",
+          "madre"
         ],
         [
-          "saltes",
-          "de golpe"
+          "paso a paso",
+          "dentista"
         ],
         [
-          "estudies",
-          "paso a paso"
+          "en silencio",
+          "madre"
         ],
         [
-          "saltes",
-          "en broma"
+          "paso a paso",
+          "gato"
         ],
         [
-          "escribas",
-          "paso a paso"
+          "de golpe",
+          "dentista"
         ]
       ],
-      "why": "To learn well, do not skip lessons; go step by step."
+      "why": "Two steps, and neither is cooking: his mother makes the omelette."
     },
     {
       "id": "adv5-wf-16",
@@ -3362,35 +3362,35 @@
       "w": "de un lado a otro",
       "v": "literal@4",
       "gaps": 2,
-      "say": "El perro caminaba ___ delante de la puerta ___.",
-      "en": "The dog walked back and forth in front of the closed door.",
+      "say": "El perro camina ___ delante de la puerta. He contado cuarenta vueltas. Quiere ___.",
+      "en": "The dog is walking back and forth in front of the door. I have counted forty turns. It wants to go out.",
       "options": [
         [
           "de un lado a otro",
-          "cerrada"
+          "salir"
         ],
         [
           "de un lado a otro",
-          "rota"
+          "dormir"
         ],
         [
-          "hacia arriba",
-          "cerrada"
-        ],
-        [
-          "directamente",
-          "cerrada"
+          "en línea recta",
+          "salir"
         ],
         [
           "de un lado a otro",
-          "sabrosa"
+          "sentarse"
         ],
         [
-          "de lado",
-          "cerrada"
+          "en vano",
+          "dormir"
+        ],
+        [
+          "en línea recta",
+          "dormir"
         ]
       ],
-      "why": "In front of a closed door, a restless dog paces back and forth."
+      "why": "Forty turns in front of the door are a very clear request."
     },
     {
       "id": "adv5-wf-17",
@@ -3398,29 +3398,29 @@
       "w": "palabra por palabra",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "No me hizo un resumen corto: me leyó la carta entera ___.",
-      "en": "She didn't give me a short summary: she read me the whole letter word for word.",
+      "say": "No me hizo un resumen: me leyó la carta entera ___, incluidas las comas.",
+      "en": "She didn't give me a summary: she read me the whole letter word for word, commas included.",
       "options": [
         [
           "palabra por palabra"
         ],
         [
+          "por encima"
+        ],
+        [
+          "a medias"
+        ],
+        [
+          "con prisa"
+        ],
+        [
+          "en silencio"
+        ],
+        [
           "de memoria"
-        ],
-        [
-          "por error"
-        ],
-        [
-          "a tiempo"
-        ],
-        [
-          "en privado"
-        ],
-        [
-          "por suerte"
         ]
       ],
-      "why": "The opposite of a short summary is reading the whole letter word for word."
+      "why": "Even the commas: she left nothing out."
     },
     {
       "id": "adv5-wf-18",
@@ -3428,8 +3428,8 @@
       "w": "en vano",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Gritamos ___ desde el muelle porque el barco ya estaba demasiado ___.",
-      "en": "We shouted in vain from the pier because the boat was already too far away.",
+      "say": "Gritamos ___ desde el muelle: el barco ya estaba muy ___. ¿Y si era el siguiente?",
+      "en": "We shouted in vain from the pier: the boat was already very far away. What if it was the next one?",
       "options": [
         [
           "en vano",
@@ -3440,7 +3440,7 @@
           "cerca"
         ],
         [
-          "bajito",
+          "con éxito",
           "lejos"
         ],
         [
@@ -3448,12 +3448,12 @@
           "limpio"
         ],
         [
-          "en serio",
+          "en secreto",
           "lejos"
         ],
         [
-          "en paz",
-          "lejos"
+          "en secreto",
+          "cerca"
         ]
       ],
       "why": "When the boat is too far away, shouting is in vain."
@@ -3464,8 +3464,8 @@
       "w": "descalzo",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Dejó las ___ en la arena seca y caminó ___ por la orilla.",
-      "en": "He left his sandals on the dry sand and walked barefoot along the shore.",
+      "say": "Dejé las ___ en la orilla y volví al hotel ___. El mar usa ahora un cuarenta y dos.",
+      "en": "I left my sandals at the water's edge and went back to the hotel barefoot. The sea now takes a size forty-two.",
       "options": [
         [
           "sandalias",
@@ -3477,7 +3477,7 @@
         ],
         [
           "sandalias",
-          "vestido"
+          "calzado"
         ],
         [
           "llaves",
@@ -3485,14 +3485,14 @@
         ],
         [
           "sandalias",
-          "dormido"
+          "con botas"
         ],
         [
-          "monedas",
-          "descalzo"
+          "toallas",
+          "calzado"
         ]
       ],
-      "why": "Leaving your sandals behind means walking barefoot along the shore."
+      "why": "Forty-two is a shoe size: the sea took his sandals."
     },
     {
       "id": "adv5-wf-20",
@@ -3530,8 +3530,8 @@
       "w": "cara a cara",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Después de meses de ___, por fin pudieron hablar ___.",
-      "en": "After months of messages, they could finally speak face to face.",
+      "say": "Después de meses de ___, por fin pudieron hablar ___. Ninguno supo qué decir.",
+      "en": "After months of messages, they could finally speak face to face. Neither of them knew what to say.",
       "options": [
         [
           "mensajes",
@@ -3543,7 +3543,7 @@
         ],
         [
           "mensajes",
-          "descalzos"
+          "por escrito"
         ],
         [
           "visitas",
@@ -3566,35 +3566,35 @@
       "w": "del revés",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Se ven todas las ___ porque te pusiste la camiseta ___.",
-      "en": "All the seams are showing because you put your T-shirt on inside out.",
+      "say": "No me he puesto la camiseta ___. Es moda. Dentro de un año, todos llevaréis las ___ por fuera.",
+      "en": "My T-shirt isn't on inside out. It's fashion. In a year you'll all be wearing your seams on the outside.",
       "options": [
         [
-          "costuras",
-          "del revés"
+          "del revés",
+          "costuras"
         ],
         [
-          "mangas",
-          "del revés"
+          "del revés",
+          "mangas"
         ],
         [
-          "costuras",
-          "a tiempo"
+          "a tiempo",
+          "costuras"
         ],
         [
-          "rayas",
-          "del revés"
+          "del revés",
+          "zapatillas"
         ],
         [
-          "costuras",
-          "de memoria"
+          "en público",
+          "costuras"
         ],
         [
-          "letras",
-          "sin querer"
+          "a tiempo",
+          "mangas"
         ]
       ],
-      "why": "Seams show on the outside when a T-shirt is on inside out."
+      "why": "You can see the seams, so it is inside out. He just won't admit it."
     },
     {
       "id": "adv5-wf-23",
@@ -3602,26 +3602,26 @@
       "w": "sin parar",
       "v": "fussy@4",
       "gaps": 1,
-      "say": "No hicimos ni una parada para café: condujimos cinco horas ___.",
-      "en": "We didn't make a single stop for coffee: we drove five hours non-stop.",
+      "say": "No hicimos ni una parada: condujimos cinco horas ___. Yo había pedido cuatro, con baño.",
+      "en": "We didn’t make a single stop: we drove five hours non-stop. I had asked for four, with a toilet.",
       "options": [
         [
           "sin parar"
         ],
         [
-          "por casualidad"
+          "a ratos"
         ],
         [
-          "a pie"
+          "con descansos"
         ],
         [
-          "de sobra"
+          "paso a paso"
         ],
         [
-          "por turnos"
+          "de puntillas"
         ],
         [
-          "de paso"
+          "uno por uno"
         ]
       ],
       "why": "Making no stops in five hours means driving non-stop."
@@ -3632,35 +3632,35 @@
       "w": "directamente",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Este autobús va ___ al aeropuerto sin hacer ___.",
-      "en": "This bus goes directly to the airport without making stops.",
+      "say": "¡Este autobús va ___ al aeropuerto! ¡Sin una sola ___! ¡Qué pena, yo iba al zoo!",
+      "en": "This bus goes directly to the airport! Without a single stop! What a pity, I was going to the zoo!",
       "options": [
         [
           "directamente",
-          "paradas"
+          "parada"
         ],
         [
           "directamente",
-          "ruido"
+          "rueda"
         ],
         [
-          "despacio",
-          "paradas"
+          "de un lado a otro",
+          "parada"
         ],
         [
           "directamente",
-          "billetes"
+          "ventana"
         ],
         [
-          "lejos",
-          "paradas"
+          "en vano",
+          "parada"
         ],
         [
-          "siempre",
-          "paradas"
+          "de un lado a otro",
+          "rueda"
         ]
       ],
-      "why": "A bus going directly does not make intermediate stops."
+      "why": "No stops on the way, so he can't get off at the zoo."
     },
     {
       "id": "adv5-wf-25",
@@ -3668,8 +3668,8 @@
       "w": "por separado",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Lava las camisas blancas y los calcetines rojos ___ o todo quedará ___.",
-      "en": "Wash white shirts and red socks separately or everything will turn pink.",
+      "say": "Lava las camisas blancas y los calcetines rojos ___ o todo quedará ___. Te lo digo con esta camisa puesta.",
+      "en": "Wash the white shirts and the red socks separately or everything will turn pink. I'm telling you this with this shirt on.",
       "options": [
         [
           "por separado",
@@ -3681,15 +3681,15 @@
         ],
         [
           "por separado",
-          "seco"
+          "limpio"
         ],
         [
-          "a mano",
-          "verde"
+          "juntos",
+          "limpio"
         ],
         [
           "por separado",
-          "frío"
+          "seco"
         ],
         [
           "en casa",
@@ -3783,13 +3783,13 @@
           "en voz baja"
         ],
         [
-          "por gusto"
+          "con disimulo"
         ],
         [
           "a solas"
         ],
         [
-          "de broma"
+          "entre dientes"
         ]
       ],
       "why": "The opposite of whispering behind his back is speaking openly."
@@ -3800,35 +3800,35 @@
       "w": "con paciencia",
       "v": "joker@3",
       "gaps": 2,
-      "say": "El profesor explicó el ejercicio tres veces ___ hasta que todos lo ___.",
-      "en": "The teacher explained the exercise three times patiently until everyone understood it.",
+      "say": "El profesor me lo explicó seis veces ___, sonriendo. Al final lo ___. Bueno, al final sonó el timbre.",
+      "en": "The teacher explained it to me six times patiently, with a smile. In the end I understood it. Well, in the end the bell rang.",
       "options": [
         [
           "con paciencia",
-          "entendieron"
-        ],
-        [
-          "con paciencia",
-          "olvidaron"
+          "entendí"
         ],
         [
           "con enfado",
-          "entendieron"
+          "entendí"
         ],
         [
           "con paciencia",
-          "rompieron"
+          "vendí"
         ],
         [
           "a gritos",
-          "entendieron"
+          "entendí"
         ],
         [
-          "con sueño",
-          "entendieron"
+          "con paciencia",
+          "rompí"
+        ],
+        [
+          "con enfado",
+          "vendí"
         ]
       ],
-      "why": "Explaining an exercise three times until everyone understands takes patience."
+      "why": "Six times with a smile is real patience. Whether it helped is another matter."
     },
     {
       "id": "adv5-wf-30",
@@ -3836,8 +3836,8 @@
       "w": "con calma",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Cuando se fue la ___, el abuelo encendió dos velas ___.",
-      "en": "When the power went out, Granddad lit two candles calmly.",
+      "say": "Se fue la ___ en mitad de la cena. Todos gritaron. Yo seguí comiendo ___. Conozco mi plato.",
+      "en": "The lights went out in the middle of dinner. Everybody screamed. I went on eating calmly. I know my plate.",
       "options": [
         [
           "luz",
@@ -3849,22 +3849,22 @@
         ],
         [
           "luz",
-          "furioso"
-        ],
-        [
-          "silla",
-          "con calma"
-        ],
-        [
-          "luz",
-          "en vano"
+          "nerviosamente"
         ],
         [
           "música",
           "con calma"
+        ],
+        [
+          "luz",
+          "con miedo"
+        ],
+        [
+          "lluvia",
+          "con miedo"
         ]
       ],
-      "why": "When the power goes out, lighting candles calmly shows composure."
+      "why": "Everybody else panics in the dark; she can find her food without looking."
     },
     {
       "id": "adv5-wf-31",
@@ -3872,8 +3872,8 @@
       "w": "en persona",
       "v": "wit@3",
       "gaps": 2,
-      "say": "En vez de llamar, vino a traer la buena ___ ___.",
-      "en": "Instead of calling, she came over to bring the good news in person.",
+      "say": "En vez de llamar, vino a darme la ___ ___. Quería ver mi cara.",
+      "en": "Instead of calling, he came to give me the news in person. He wanted to see my face.",
       "options": [
         [
           "noticia",
@@ -3881,23 +3881,23 @@
         ],
         [
           "noticia",
-          "a mano"
-        ],
-        [
-          "maleta",
-          "en persona"
+          "por teléfono"
         ],
         [
           "noticia",
-          "sin parar"
-        ],
-        [
-          "tarta",
-          "en persona"
+          "por escrito"
         ],
         [
           "noticia",
           "por separado"
+        ],
+        [
+          "lluvia",
+          "en persona"
+        ],
+        [
+          "lluvia",
+          "por teléfono"
         ]
       ],
       "why": "Good news is brought in person instead of over the phone."
@@ -3908,32 +3908,32 @@
       "w": "en vano",
       "v": "literal@4",
       "gaps": 2,
-      "say": "Apreté el botón del ascensor ___ porque estaba ___ desde ayer.",
-      "en": "I pressed the lift button in vain because it had been out of order since yesterday.",
+      "say": "Apreté el botón del ascensor ___ durante seis minutos. Luego leí el cartel: «___ desde ayer».",
+      "en": "I pressed the lift button in vain for six minutes. Then I read the sign: 'Out of order since yesterday.'",
       "options": [
         [
           "en vano",
-          "averiado"
+          "Averiado"
         ],
         [
           "en vano",
-          "libre"
+          "Limpio"
         ],
         [
-          "con orgullo",
-          "averiado"
-        ],
-        [
-          "en vano",
-          "limpio"
-        ],
-        [
-          "de puntillas",
-          "averiado"
+          "con éxito",
+          "Averiado"
         ],
         [
           "en vano",
-          "rápido"
+          "Gratis"
+        ],
+        [
+          "con éxito",
+          "Limpio"
+        ],
+        [
+          "en vano",
+          "Abierto"
         ]
       ],
       "why": "If the lift is out of order, pressing the button is in vain."
@@ -3944,8 +3944,8 @@
       "w": "directamente",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Al terminar la clase, fuimos ___ a la estación para no ___ el tren.",
-      "en": "When class ended, we went directly to the station so we wouldn't miss the train.",
+      "say": "Al terminar la clase, fuimos ___ a la estación para no ___ el tren. El tren llegó dos horas después.",
+      "en": "When class ended, we went directly to the station so we wouldn't miss the train. The train came two hours later.",
       "options": [
         [
           "directamente",
@@ -3953,23 +3953,23 @@
         ],
         [
           "directamente",
-          "construir"
+          "coger"
         ],
         [
-          "de lado",
+          "despacio",
           "perder"
         ],
         [
           "directamente",
-          "limpiar"
+          "ver"
         ],
         [
-          "al revés",
+          "de puntillas",
           "perder"
         ],
         [
-          "tarde",
-          "perder"
+          "despacio",
+          "coger"
         ]
       ],
       "why": "To avoid missing the train, you head directly to the station."
@@ -4016,8 +4016,8 @@
       "w": "en efectivo",
       "v": "joker@3",
       "gaps": 1,
-      "say": "Saqué billetes del cajero porque el puesto de frutas solo cobra ___.",
-      "en": "I took notes out of the cash machine because the fruit stall only charges in cash.",
+      "say": "El puesto de frutas solo cobra ___. Pagué un limón con un billete de cincuenta. Todavía estoy contando las monedas.",
+      "en": "The fruit stall only takes payment in cash. I paid for a lemon with a fifty-euro note. I'm still counting the coins.",
       "options": [
         [
           "en efectivo"
@@ -4032,13 +4032,13 @@
           "a plazos"
         ],
         [
-          "sin recibo"
+          "por transferencia"
         ],
         [
           "a crédito"
         ]
       ],
-      "why": "Withdrawing notes from an ATM is needed when the stall only takes cash."
+      "why": "A banknote and a pile of coins: no cards at this stall."
     }
   ]
 }
