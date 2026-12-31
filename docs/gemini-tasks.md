@@ -630,7 +630,8 @@ literal, cynic, undecided, joker
 A word never gets the same voice twice: if the next slot's voice is already on that word, swap it with the slot after.
 
 **Each sentence:**
-- Uses the word (any natural form) in the meaning the pack gives it (its translation shows which).
+- Uses the word (any natural form) in the meaning the pack gives it (its translation shows which). **Very important**: the
+  player is learning this word from the line. Not another meaning, not a different word from the same family, never left out.
 - At most 12 words (Japanese: about as short), and it has a verb.
 - In the language itself, and it must sound like something people really say in it. Borrowing the best ideas from
   another language's voiced file is fine when they work very well in this one (her call, 31 Dec 2026), but never
@@ -684,7 +685,8 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 She marks rejects later with `"drop": "<why>"`; never delete a sentence that has one.
 
 **Check before the PR:** run `node tools/voiced-ids.js` (every sentence gets its `id`), then `node tools/voiced-check.js` (no errors; read its warnings); every word of the pack is there with Per word sentences; the counts per voice follow the slot
-list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then a separate review pass: read
+list; no sentence over 12 words; the JSON is valid (`python3 -m json.tool <file>`). Then **the word check**, line by line, short
+lines too: is the pack's word in the line, does it mean there what the pack says, and is it used the way people use it? Then a separate review pass: read
 each voice's sentences together and replace any that are doubtful, wrong in the language, repeat a joke, or sound like
 a formula. Change nothing outside `languages/<code>/voiced/`.
 
@@ -818,6 +820,8 @@ last voice used in the file (or from the top), and a line's voice not already on
 **Each line:** every rule of "Voiced sentences" holds, except the length:
 - 3 to 6 words (punctuation doesn't count): about half 3–4 words, half 5–6. Japanese: not this recipe.
 - A whole sentence that makes sense on its own, with a verb (an imperative counts). No "he said", no names.
+- **It needs a point too** (31 Dec 2026): a small surprise, a reaction or something true, never just the word in an empty
+  sentence. Not "I will help happily.", but "Panic is for after breakfast."
 - Uses the word in the pack's meaning, and where it fits naturally one or two of the language's DNA words (small
   words: who, what, here, always, again, too…), so newer learners meet them in context.
 - A1 (`lv` `1`); mostly present tense. The voice shows in the word choice or reaction, even in four words.
@@ -825,7 +829,7 @@ last voice used in the file (or from the top), and a line's voice not already on
 
 **Check before the PR:** `node tools/voiced-ids.js`, then `node tools/voiced-check.js` (no errors; its "1–4 sentences"
 warning counts these lines too, so it may show on words that got one: that's fine). Count the lines: Count in all,
-none under 3 or over 6 words, at most 2 per word. The JSON is valid. Then a separate review pass: read each voice's
+none under 3 or over 6 words, at most 2 per word. The JSON is valid. Then the word check of "Voiced sentences", and a separate review pass: read each voice's
 lines together; replace any that are doubtful, wrong in the language, or a formula. Change nothing outside
 `languages/<code>/voiced/`.
 
@@ -1202,12 +1206,16 @@ have goosebumps." / "I have no shame. Or rhythm." / "Big surprise. You're early.
 3. **Fix** (the smallest change that solves it):
    - wrong or unnatural language, in the line or its translation: grammar, gender, prepositions, word order, a word
      nobody uses, a sentence that sounds translated;
-   - a translation that says something else than the line, or a line that uses another meaning of the word than the pack's;
+   - **the pack's word used wrongly or missing** (the most important one: the player learns the word from the line). Check every
+     line for it: is the word there, in the pack's meaning, used the way people use it? If not, rewrite the line;
+   - a translation that says something else than the line;
    - jokes about weight, dieting or calories, and anything mean, sad or scary;
    - a voice that is a formula: Literal with a number or counting in more than about 1 line in 6, Fewwords quietly doing
-     something for someone in more than about 1 line in 5, any other voice with the same sentence shape again and again.
+     something for someone in more than about 1 line in 5, Literal quoting someone or starting with "You said" in more than
+     two lines per pack, any other voice with the same sentence shape again and again.
      Rewrite the weakest of those lines, with ideas from the voice's list that the pack hasn't used, and keep the best;
-   - a line with no point at all: nothing funny, surprising or true in it;
+   - a line with no point at all: nothing funny, surprising or true in it. Short lines too: "I will help happily." is just the
+     word in an empty sentence;
    - voiced lines without an `id`: run `node tools/voiced-ids.js` and keep only this PR's file.
 4. **Leave alone:** jokes that resemble a joke somewhere else, ideas borrowed from another language that work well in this
    one, and lines you would only have written differently. When in doubt, leave it. Most lines should stay as they are.
