@@ -259,6 +259,46 @@
   flex-direction: column;
   padding: 11px 10px;
 }
+/* Sort, Shuffle and Zoom under the stack: there, but quiet */
+.hutools {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.hutools button {
+  display: grid;
+  width: 48px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: none;
+  color: #c3c6d0;
+  cursor: pointer;
+}
+.hutools svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hutools button[hidden] {
+  display: none;
+}
+.hutools button:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hutools button:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+  }
+}
 .hustack b {
   font-size: 14.5px;
 }
@@ -325,6 +365,9 @@
 @media (max-width: 960px) {
   .hustack {
     height: 200px;
+    grid-column: 1 / -1;
+  }
+  .hutools {
     grid-column: 1 / -1;
   }
   .th {
