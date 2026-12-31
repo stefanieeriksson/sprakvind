@@ -27,7 +27,7 @@ pack does **not** appear in those, and that is fine.
    same language and the same kind of word. Example: `languages/es/packs/casa.json` for nouns,
    `languages/es/packs/verb2.json` for verbs.
 2. Add `<id>` to the `"packs"` list in `languages/<code>/language.json`, where it should appear (usually at the end).
-3. Run the checks (section 6). `python3 tests/smoke.py --update-ids` records the new card ids.
+3. Run the checks (section 6).
 4. Ask the owner whether the same pack should also be made for the other languages. Each language has its own
    files, and a pack only exists where it was added.
 5. Put it in a pull request (section 8).
@@ -81,7 +81,8 @@ Use one of these names; anything else shows a plain card icon:
 `care` plaster · `housing` key · `outdoors` mountains · `society` town hall · `opinion` speech bubbles ·
 `nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card ·
 `vhealth` pulse · `vmoney` banknote · `bank` bank card · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
-`adv4` gauge.
+`adv4` gauge · `vcook` frying pan · `vroutine` alarm clock · `relat` two people and a heart · `vrelat` envelope with a heart ·
+`person` theatre mask · `emotion` smiling face · `vtech` phone · `vfree` kite.
 
 Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
 in js/core/sets.js. A new pack uses the backlog's stand-in icon and lists "a pack icon" under "Needs app work";
@@ -161,7 +162,6 @@ a digit, the id gets a `_`, e.g. `verb2_3`). So:
 - **Only append** new words at the **end** of the `words` list.
 - **Never** reorder, remove or insert words in the middle, and never rename a pack id. Fixing a typo or a
   translation in place is fine.
-- Then run `python3 tests/smoke.py --update-ids`. It refuses if an existing id disappeared.
 - Moving words to another pack (splitting a pack) is possible, but only with a move list in `language.json`
   (`"moves"`, see js/core/moves.js): every old card id → its new id, so saved progress follows. The Dec 2026 split of
   Animals and Home (tools are in the git history of that change) is the example; tests/card_ids are rewritten with it.
@@ -182,11 +182,9 @@ adjective pack and an adverb pack; its meaning says which one the card is (31 De
 node tools/check.js                       # every language and pack is valid (also: listed in "packs", id = file name, examples present);
                                           # it also rewrites languages/meta.json (word counts): leave that file out of a
                                           # PR; GitHub updates it on main after the merge
-npm install --no-save acorn               # once
-python3 tests/smoke.py --update-ids       # records the new card ids (appends to tests/card_ids/<code>.txt)
 ```
 
-The smoke test needs Python Playwright with Chromium (`pip install playwright` then `playwright install chromium`).
+No card ids to record any more (31 Dec 2026): only the switched-off smoke test read `tests/card_ids/`.
 GitHub runs `tools/check.js` by itself when word files reach `main` (`.github/workflows/words.yml`).
 
 ## 7. The English pack for Swedish speakers (`languages/en`)
