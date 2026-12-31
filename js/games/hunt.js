@@ -406,7 +406,10 @@ function huClock(s) {
     was = now;
     if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
     s.ms += d;
-    $('#hua').textContent = huTime(s.ms);
+    // written once a second, not at every tick (battery)
+    const el = $('#hua'),
+      v = huTime(s.ms);
+    if (el.textContent !== v) el.textContent = v;
   }, 200);
 }
 
