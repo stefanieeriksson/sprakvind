@@ -702,111 +702,111 @@
     {
       "id": "adv5-st-10",
       "i": 9,
-      "w": "en sécurité",
+      "w": "à contrecœur",
       "v": "fussy@4",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "le pull",
+              "w": "le mixeur",
               "g": "m",
-              "en": "a jumper"
+              "en": "a blender"
             },
             {
-              "w": "le manteau",
+              "w": "le plateau",
               "g": "m",
-              "en": "a coat"
+              "en": "a tray"
             },
             {
-              "w": "le pantalon",
+              "w": "le saladier",
               "g": "m",
-              "en": "a pair of trousers"
+              "en": "a salad bowl"
             },
             {
-              "w": "le gilet",
+              "w": "le grille-pain",
               "g": "m",
-              "en": "a cardigan"
+              "en": "a toaster"
             },
             {
-              "w": "la chemise",
+              "w": "la casserole",
               "g": "f",
-              "en": "a shirt"
+              "en": "a saucepan"
             },
             {
-              "w": "la veste",
+              "w": "la théière",
               "g": "f",
-              "en": "a jacket"
+              "en": "a teapot"
             },
             {
-              "w": "la jupe",
+              "w": "la passoire",
               "g": "f",
-              "en": "a skirt"
+              "en": "a colander"
             },
             {
-              "w": "la robe",
+              "w": "la spatule",
               "g": "f",
-              "en": "a dress"
+              "en": "a spatula"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "le pull",
+              "w": "le mixeur",
               "g": "m",
-              "en": "a jumper"
+              "en": "a blender"
             },
             {
-              "w": "le manteau",
+              "w": "le plateau",
               "g": "m",
-              "en": "a coat"
+              "en": "a tray"
             },
             {
-              "w": "le pantalon",
+              "w": "le saladier",
               "g": "m",
-              "en": "a pair of trousers"
+              "en": "a salad bowl"
             },
             {
-              "w": "le gilet",
+              "w": "le grille-pain",
               "g": "m",
-              "en": "a cardigan"
+              "en": "a toaster"
             },
             {
-              "w": "la chemise",
+              "w": "la casserole",
               "g": "f",
-              "en": "a shirt"
+              "en": "a saucepan"
             },
             {
-              "w": "la veste",
+              "w": "la théière",
               "g": "f",
-              "en": "a jacket"
+              "en": "a teapot"
             },
             {
-              "w": "la jupe",
+              "w": "la passoire",
               "g": "f",
-              "en": "a skirt"
+              "en": "a colander"
             },
             {
-              "w": "la robe",
+              "w": "la spatule",
               "g": "f",
-              "en": "a dress"
+              "en": "a spatula"
             }
           ]
         }
       },
       "say": {
-        "m": "Le {A} est en sécurité dans l'armoire, mais quelqu'un a oublié le {B} sous la pluie.",
-        "f": "La {A} est en sécurité dans l'armoire, mais quelqu'un a oublié la {B} sous la pluie."
+        "m": "J'ai prêté le {A} à contrecœur, avec une notice. Le {B}, personne n'y touche. Personne !",
+        "f": "J'ai prêté la {A} à contrecœur, avec une notice. La {B}, personne n'y touche. Personne !"
       },
-      "en": "The {A} is safely in the wardrobe, yet someone left the {B} out in the rain.",
-      "ask": "Which item got soaked?",
+      "en": "I reluctantly lent out the {A}, with instructions. Nobody touches the {B}. Nobody!",
+      "ask": "Which thing has left the kitchen?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -814,19 +814,19 @@
           "r": "added"
         },
         {
-          "t": "Neither item got wet",
-          "r": "lost"
+          "t": "Neither, he said no",
+          "r": "literal"
         },
         {
-          "t": "Everything inside the wardrobe",
-          "r": "lost"
+          "t": "Only the instructions",
+          "r": "part"
         },
         {
-          "t": "It didn't rain at all",
+          "t": "Everything in the cupboard",
           "r": "lost"
         }
       ],
-      "why": "The {A} is safe indoors; the {B} was left in the rain."
+      "why": "Reluctantly or not, the {A} was lent out. The {B} stays where it is."
     },
     {
       "id": "adv5-st-11",
@@ -1326,45 +1326,45 @@
     {
       "id": "adv5-st-17",
       "i": 16,
-      "w": "d'avant en arrière",
+      "w": "à toute vitesse",
       "v": "deadpan@3",
-      "say": "Nous avons marché d'avant en arrière devant la même boulangerie quatre fois avant d'avouer que personne n'avait l'adresse.",
-      "en": "We walked back and forth past the same bakery four times before admitting nobody had the address.",
-      "ask": "What was going on during their walk?",
+      "say": "On m'a invitée à danser. J'ai traversé la salle à toute vitesse. La porte était de l'autre côté.",
+      "en": "Somebody asked me to dance. I crossed the room at full speed. The door was on the other side.",
+      "ask": "Why was she in such a hurry?",
       "answers": [
         {
-          "t": "They were completely lost",
+          "t": "To get out before the dance",
           "r": "right"
         },
         {
-          "t": "They were waiting for fresh bread",
+          "t": "She couldn't wait to dance",
           "r": "literal"
         },
         {
-          "t": "They were exercising outside",
+          "t": "To reach the best dancer first",
+          "r": "literal"
+        },
+        {
+          "t": "To close the door, it was cold",
           "r": "lost"
         },
         {
-          "t": "The bakery had moved streets",
+          "t": "To let a friend in",
           "r": "lost"
         },
         {
-          "t": "They knew the exact house number",
-          "r": "lost"
-        },
-        {
-          "t": "They bought four loaves",
+          "t": "To fetch her coat and come back",
           "r": "part"
         }
       ],
-      "why": "Pacing past the same bakery four times without the address means they were lost."
+      "why": "It wasn't the dance floor she was running to, it was the door."
     },
     {
       "id": "adv5-st-18",
       "i": 17,
-      "w": "mot à mot",
+      "w": "mot pour mot",
       "v": "wit@3",
-      "say": "Il a recopié mon excuse mot à mot quand il est arrivé en retard le jeudi suivant.",
+      "say": "Il a recopié mon excuse mot pour mot quand il est arrivé en retard le jeudi suivant.",
       "en": "He copied my excuse word for word when he turned up late the following Thursday.",
       "ask": "What did his friend do on Thursday?",
       "answers": [
@@ -1821,38 +1821,38 @@
     {
       "id": "adv5-st-23",
       "i": 22,
-      "w": "à l'envers",
-      "v": "fewwords@3",
-      "say": "J'ai gardé mon pull à l'envers deux heures au café. Mes amis m'ont dit « très original ».",
-      "en": "I wore my jumper inside out for two hours at the café. My friends said 'very original'.",
-      "ask": "What were his friends doing?",
+      "w": "à voix basse",
+      "v": "fewwords@4",
+      "say": "Il a parlé de moi à voix basse. Toute la table a arrêté de manger.",
+      "en": "He talked about me in a low voice. The whole table stopped eating.",
+      "ask": "Who heard him?",
       "answers": [
         {
-          "t": "Teasing him about his inside-out jumper",
+          "t": "Everybody at the table",
           "r": "right"
         },
         {
-          "t": "Admiring a designer jumper",
+          "t": "Nobody, he was too quiet",
           "r": "literal"
         },
         {
-          "t": "Buying the same jumper",
-          "r": "lost"
-        },
-        {
-          "t": "Not noticing the seams",
-          "r": "lost"
-        },
-        {
-          "t": "Complaining about the café",
-          "r": "lost"
-        },
-        {
-          "t": "Leaving after five minutes",
+          "t": "Only the person next to him",
           "r": "part"
+        },
+        {
+          "t": "Only the cook",
+          "r": "lost"
+        },
+        {
+          "t": "The people at the next table",
+          "r": "lost"
+        },
+        {
+          "t": "His mother, on the phone",
+          "r": "lost"
         }
       ],
-      "why": "Calling an inside-out jumper 'very original' is dry teasing."
+      "why": "They all stopped eating to listen, so the low voice didn't hide much."
     },
     {
       "id": "adv5-st-24",
@@ -3155,32 +3155,32 @@
     {
       "id": "adv5-wf-10",
       "i": 9,
-      "w": "en sécurité",
-      "v": "literal@4",
+      "w": "à contrecœur",
+      "v": "literal@5",
       "gaps": 1,
-      "say": "Envoie-moi un message quand tu rentres ___, les routes sont verglacées ce soir.",
-      "en": "Send me a message when you get home safely, the roads are icy tonight.",
+      "say": "Je t'ai laissé la dernière part ___. Je l'ai regardée jusqu'à ta dernière bouchée.",
+      "en": "I left you the last slice reluctantly. I watched it until your last bite.",
       "options": [
         [
-          "en sécurité"
+          "à contrecœur"
         ],
         [
-          "en retard"
+          "avec plaisir"
         ],
         [
-          "tout seul"
+          "sans regret"
         ],
         [
-          "très tôt"
+          "joyeusement"
         ],
         [
-          "affamé"
+          "sans y penser"
         ],
         [
-          "très vite"
+          "de bon cœur"
         ]
       ],
-      "why": "Icy roads make you want to know someone got home safely."
+      "why": "Someone who watches the slice to the end didn't want to give it away."
     },
     {
       "id": "adv5-wf-11",
@@ -3395,68 +3395,68 @@
     {
       "id": "adv5-wf-17",
       "i": 16,
-      "w": "d'avant en arrière",
+      "w": "à toute vitesse",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "L'ours agité marchait ___ devant la grille ___.",
-      "en": "The restless bear walked back and forth in front of the closed gate.",
+      "say": "Il était pressé : il nous a doublés ___. On l'a retrouvé au feu ___, juste devant nous.",
+      "en": "He was in a hurry: he overtook us at full speed. We met him again at the red light, just in front of us.",
       "options": [
         [
-          "d'avant en arrière",
-          "fermée"
+          "à toute vitesse",
+          "rouge"
         ],
         [
-          "d'avant en arrière",
-          "absente"
+          "à toute vitesse",
+          "vert"
         ],
         [
-          "vers le haut",
-          "fermée"
+          "avec prudence",
+          "rouge"
         ],
         [
-          "directement",
-          "fermée"
+          "tranquillement",
+          "rouge"
         ],
         [
-          "d'avant en arrière",
-          "délicieuse"
+          "avec prudence",
+          "vert"
         ],
         [
-          "de travers",
-          "fermée"
+          "tranquillement",
+          "vert"
         ]
       ],
-      "why": "A restless bear paces back and forth before a closed gate."
+      "why": "All that hurry got him as far as the same red light."
     },
     {
       "id": "adv5-wf-18",
       "i": 17,
-      "w": "mot à mot",
+      "w": "mot pour mot",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "Elle n'a pas résumé la lettre ; elle a lu toute la page ___.",
-      "en": "She didn't summarise the letter; she read the whole page word for word.",
+      "say": "Elle a vraiment dit ça, ___ ? Ou est-ce que tu as un peu résumé ?",
+      "en": "Did she really say that, word for word? Or did you summarise a bit?",
       "options": [
         [
-          "mot à mot"
+          "mot pour mot"
         ],
         [
-          "par cœur"
+          "en public"
         ],
         [
-          "par hasard"
+          "hier soir"
         ],
         [
-          "à l'heure"
+          "sans rire"
         ],
         [
-          "en privé"
+          "à voix haute"
         ],
         [
-          "trop vite"
+          "au téléphone"
         ]
       ],
-      "why": "Reading word for word is the direct contrast to summarising."
+      "why": "\"Or did you summarise?\" asks whether those were her exact words."
     },
     {
       "id": "adv5-wf-19",
@@ -3599,38 +3599,38 @@
     {
       "id": "adv5-wf-23",
       "i": 22,
-      "w": "à l'envers",
+      "w": "à voix basse",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "On voit toutes les ___ parce que ton t-shirt est mis ___.",
-      "en": "You can see all the seams because your T-shirt is on inside out.",
+      "say": "Le bébé dort enfin ! Parlez ___ et marchez ___.",
+      "en": "The baby is asleep at last! Talk in a low voice and walk on tiptoe.",
       "options": [
         [
-          "coutures",
-          "à l'envers"
+          "à voix basse",
+          "sur la pointe des pieds"
         ],
         [
-          "manches",
-          "à l'envers"
+          "à voix haute",
+          "sur la pointe des pieds"
         ],
         [
-          "coutures",
-          "à l'heure"
+          "à voix basse",
+          "en grosses bottes"
         ],
         [
-          "rayures",
-          "à l'envers"
+          "sans arrêt",
+          "sur la pointe des pieds"
         ],
         [
-          "coutures",
-          "par cœur"
+          "à voix haute",
+          "en grosses bottes"
         ],
         [
-          "poches",
-          "à moitié"
+          "sans arrêt",
+          "en grosses bottes"
         ]
       ],
-      "why": "Seams show on the outside when a T-shirt is on inside out."
+      "why": "A baby who's asleep at last needs quiet voices and quiet feet."
     },
     {
       "id": "adv5-wf-24",
