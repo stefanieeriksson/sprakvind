@@ -688,6 +688,7 @@ window.SV_STRINGS = {
   Forest: 'Skog',
   Sunny: 'Solig',
   Original: 'Original',
+  Confetti: 'Konfetti',
   'Part of the room': 'Del av rummet',
   '* colour': 'Färg: *',
   'Whole looks': 'Hela stilar',

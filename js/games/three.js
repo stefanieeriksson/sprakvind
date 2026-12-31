@@ -22,19 +22,21 @@ const TW = 8,
 const TH_MOST = 8; // the most tile groups in a game: the palettes have 8 colours
 // The palettes: [id, name, 8 colours]. A game gives its groups the colours from the left, so the order matters: the first 3, 4, 5…
 // are always the ones that differ most, for colour-blind eyes too (worked out with numbers, 17 Dec 2026). Berry is the one for
-// Blocks (her pick), Original is her first one, and every theme has one of its own.
+// Blocks (her pick), Original is her first one, and every theme has one of its own. Confetti is hers too, for the Haunted house: the
+// colours and their order are her pick (31 Dec 2026), so not sorted by numbers.
 const TH_PALS = [
   ['berry', 'Berry', '#6a3385 #b99ff2 #cdd94f #4c9a68 #efe5d6 #93cbf3 #ffb48c #d8407f'],
   ['original', 'Original', '#97221a #f5c070 #393ff5 #e6679f #79e5fa #866ac3 #7db674 #d2d0d0'],
   ['alien', 'Alien', '#4b2fa8 #b8f07c #b79be8 #7fe6fb #4a7be6 #c63f95 #ff7d9c #f9cdb6'], // the colours of its start page
-  ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c']
+  ['lab', 'Lab', '#2f7df0 #ffa63a #b52a3c #d8eef8 #f0559a #bf9dff #e6ee4e #4fc79c'],
+  ['confetti', 'Confetti', '#669d34 #0587c8 #814ea6 #bf3b84 #c4bc00 #61187c #7db674 #ffab01']
 ];
 // The themes of the games: [id, name, the palette and the block style it starts with]. Without Test mode only the Lab, in Lab v4
 // (her choice, 18 Dec 2026). In Test mode the start page's look decides (thTheme), and the buttons under a game change both.
 // The pictures behind a game: HP_ROOMS in games/hunt-art.js; the rest: css/34-three.css. Your palette and blocks are kept per theme.
 const TH_THEMES = [
   ['blocks', 'Blocks', 'berry', 'plain'],
-  ['haunted', 'Haunted house', 'alien', 'plain'],
+  ['haunted', 'Haunted house', 'confetti', 'plain'],
   ['alien', 'Alien', 'alien', 'screen'],
   ['lab', 'Lab', 'alien', 'glass']
 ];

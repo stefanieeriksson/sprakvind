@@ -40,7 +40,8 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`).
 - Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood (Haunted house) went on 18 Dec 2026.
 - Themes that were tried and put away: docs/theme-ideas.md.
-- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick) and Lab. Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
+- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick), Lab and Confetti (31 Dec 2026, her colours in her
+  order; the Haunted house starts with it). Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
   on 18 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
   colour-blind eyes. A new palette: try all orders and keep the one with the biggest smallest difference (OKLab, with protan and deutan).
