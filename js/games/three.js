@@ -1269,6 +1269,10 @@ game('thr', {
       hd: d.hd === 'on' ? 'on' : 'off',
       ht: d.ht === 'meaning' ? 'meaning' : 'word',
       hs: d.hs === 'off' ? 'off' : 'on',
+      // Starts with and Which words stay as they were picked, per language (her wish, 31 Dec 2026)
+      sw: swOf(d.sw).join('+'),
+      wl: manyOf(d.wl, TH_LV).join('+'),
+      wo: d.wo === 'only' ? 'only' : 'prio',
       v: thSlice(d.v)[0],
       // out of Test mode only Until you're stuck, with no goal (her choice, 18 Dec 2026)
       e: old || !S.petTest ? 'stuck' : thEnd(d.e)[0],
