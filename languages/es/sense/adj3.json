@@ -1,0 +1,6529 @@
+{
+ "format": "sprakvind-sense/1",
+ "lang": "es",
+ "pack": "adj3",
+ "subtext": [
+  {
+   "id": "adj3-st-1",
+   "i": 0,
+   "w": "ruidoso/a",
+   "v": "deadpan@3",
+   "say": "Fui a la fiesta. Era ruidosa. Conocí muy bien al perro, detrás del sofá.",
+   "en": "I went to the party. It was loud. I got to know the dog very well, behind the sofa.",
+   "ask": "Where did she spend the party?",
+   "answers": [
+    {
+     "t": "Hiding with the dog",
+     "r": "right"
+    },
+    {
+     "t": "Dancing in the middle of the room",
+     "r": "lost"
+    },
+    {
+     "t": "Cooking in the kitchen",
+     "r": "lost"
+    },
+    {
+     "t": "Walking the dog outside",
+     "r": "part"
+    },
+    {
+     "t": "Getting to know the guests",
+     "r": "literal"
+    },
+    {
+     "t": "At home, in bed",
+     "r": "lost"
+    }
+   ],
+   "why": "She only got to know the dog, and behind the sofa: she was hiding from the noise."
+  },
+  {
+   "id": "adj3-st-2",
+   "i": 22,
+   "w": "delicioso/a",
+   "v": "wit@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el flan",
+       "g": "m",
+       "en": "a crème caramel"
+      },
+      {
+       "w": "el pastel",
+       "g": "m",
+       "en": "a cake"
+      },
+      {
+       "w": "el helado",
+       "g": "m",
+       "en": "an ice cream"
+      },
+      {
+       "w": "el cruasán",
+       "g": "m",
+       "en": "a croissant"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la ensalada",
+       "g": "f",
+       "en": "a salad"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el flan",
+       "g": "m",
+       "en": "a crème caramel"
+      },
+      {
+       "w": "el pastel",
+       "g": "m",
+       "en": "a cake"
+      },
+      {
+       "w": "el helado",
+       "g": "m",
+       "en": "an ice cream"
+      },
+      {
+       "w": "el cruasán",
+       "g": "m",
+       "en": "a croissant"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la ensalada",
+       "g": "f",
+       "en": "a salad"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Preparé un {A} y un {B}. El {B} desapareció en un minuto. El {A} sigue entero, pero todos dicen que está delicioso.",
+    "f": "Preparé una {A} y una {B}. La {B} desapareció en un minuto. La {A} sigue entera, pero todos dicen que está deliciosa."
+   },
+   "en": "I made {A+} and {B+}. The {B} disappeared in a minute. The {A} is still whole, but everyone says it's delicious.",
+   "ask": "Which one did people really like?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "literal"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "Half of the {A}",
+     "r": "part"
+    },
+    {
+     "t": "Something he didn't make",
+     "r": "lost"
+    }
+   ],
+   "why": "What disappears in a minute is what people like. \"Delicious\" is just politeness: nobody has touched the {A}."
+  },
+  {
+   "id": "adj3-st-3",
+   "i": 1,
+   "w": "afilado/a",
+   "v": "literal@5",
+   "say": "Preguntaste si el cuchillo estaba afilado. El tomate dice que sí. La tabla también. El mantel, también.",
+   "en": "You asked if the knife was sharp. The tomato says yes. So does the chopping board. So does the tablecloth.",
+   "ask": "What went wrong?",
+   "answers": [
+    {
+     "t": "He cut the tablecloth too",
+     "r": "right"
+    },
+    {
+     "t": "He only cut the tomato",
+     "r": "part"
+    },
+    {
+     "t": "The knife was blunt",
+     "r": "lost"
+    },
+    {
+     "t": "He cut his finger",
+     "r": "lost"
+    },
+    {
+     "t": "The tomato was rotten",
+     "r": "lost"
+    },
+    {
+     "t": "Nobody answered the question",
+     "r": "literal"
+    }
+   ],
+   "why": "The knife was so sharp that it went through the tomato, the board and the tablecloth."
+  },
+  {
+   "id": "adj3-st-4",
+   "i": 16,
+   "w": "abarrotado/a",
+   "v": "cynic@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el bar",
+       "g": "m",
+       "en": "a bar"
+      },
+      {
+       "w": "el restaurante",
+       "g": "m",
+       "en": "a restaurant"
+      },
+      {
+       "w": "el parque",
+       "g": "m",
+       "en": "a park"
+      },
+      {
+       "w": "el mercado",
+       "g": "m",
+       "en": "a market"
+      },
+      {
+       "w": "el museo",
+       "g": "m",
+       "en": "a museum"
+      },
+      {
+       "w": "la cafetería",
+       "g": "f",
+       "en": "a café"
+      },
+      {
+       "w": "la playa",
+       "g": "f",
+       "en": "a beach"
+      },
+      {
+       "w": "la piscina",
+       "g": "f",
+       "en": "a swimming pool"
+      },
+      {
+       "w": "la plaza",
+       "g": "f",
+       "en": "a square"
+      },
+      {
+       "w": "la biblioteca",
+       "g": "f",
+       "en": "a library"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el bar",
+       "g": "m",
+       "en": "a bar"
+      },
+      {
+       "w": "el restaurante",
+       "g": "m",
+       "en": "a restaurant"
+      },
+      {
+       "w": "el parque",
+       "g": "m",
+       "en": "a park"
+      },
+      {
+       "w": "el mercado",
+       "g": "m",
+       "en": "a market"
+      },
+      {
+       "w": "el museo",
+       "g": "m",
+       "en": "a museum"
+      },
+      {
+       "w": "la cafetería",
+       "g": "f",
+       "en": "a café"
+      },
+      {
+       "w": "la playa",
+       "g": "f",
+       "en": "a beach"
+      },
+      {
+       "w": "la piscina",
+       "g": "f",
+       "en": "a swimming pool"
+      },
+      {
+       "w": "la plaza",
+       "g": "f",
+       "en": "a square"
+      },
+      {
+       "w": "la biblioteca",
+       "g": "f",
+       "en": "a library"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} está abarrotado de gente con prisa. El {B}, no. Nadie se ha enterado todavía. No digas nada.",
+    "f": "La {A} está abarrotada de gente con prisa. La {B}, no. Nadie se ha enterado todavía. No digas nada."
+   },
+   "en": "The {A} is packed with people in a hurry. The {B} isn't. Nobody has noticed yet. Don't say anything.",
+   "ask": "Where will he go this afternoon?",
+   "answers": [
+    {
+     "t": "To the {B}",
+     "r": "right"
+    },
+    {
+     "t": "To the {A}",
+     "r": "refused"
+    },
+    {
+     "t": "To the {A} and then the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nowhere, he's staying at home",
+     "r": "lost"
+    },
+    {
+     "t": "Wherever everyone else goes",
+     "r": "literal"
+    },
+    {
+     "t": "To another town",
+     "r": "lost"
+    }
+   ],
+   "why": "He wants the quiet {B} to stay a secret, because that's where he's going."
+  },
+  {
+   "id": "adj3-st-5",
+   "i": 11,
+   "w": "frágil",
+   "v": "undecided@3",
+   "say": "En la caja pone «frágil». ¿La dejo en el suelo? ¿Y si el suelo es demasiado duro? Llevo así desde las nueve.",
+   "en": "The box says \"fragile\". Do I put it on the floor? What if the floor is too hard? I've been like this since nine.",
+   "ask": "Where is the box now?",
+   "answers": [
+    {
+     "t": "Still in his arms",
+     "r": "right"
+    },
+    {
+     "t": "On the floor",
+     "r": "lost"
+    },
+    {
+     "t": "On a soft cushion",
+     "r": "literal"
+    },
+    {
+     "t": "Back at the post office",
+     "r": "lost"
+    },
+    {
+     "t": "At the neighbour's",
+     "r": "lost"
+    },
+    {
+     "t": "In the car",
+     "r": "lost"
+    }
+   ],
+   "why": "He can't decide where to put it down, so he has been holding it since nine."
+  },
+  {
+   "id": "adj3-st-6",
+   "i": 44,
+   "w": "apretado/a",
+   "v": "joker@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el traje",
+       "g": "m",
+       "en": "a suit"
+      },
+      {
+       "w": "el polo",
+       "g": "m",
+       "en": "a polo shirt"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la camisa",
+       "g": "f",
+       "en": "a shirt"
+      },
+      {
+       "w": "la camiseta",
+       "g": "f",
+       "en": "a T-shirt"
+      },
+      {
+       "w": "la blusa",
+       "g": "f",
+       "en": "a blouse"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el traje",
+       "g": "m",
+       "en": "a suit"
+      },
+      {
+       "w": "el polo",
+       "g": "m",
+       "en": "a polo shirt"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la camisa",
+       "g": "f",
+       "en": "a shirt"
+      },
+      {
+       "w": "la camiseta",
+       "g": "f",
+       "en": "a T-shirt"
+      },
+      {
+       "w": "la blusa",
+       "g": "f",
+       "en": "a blouse"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} me queda apretado, pero parezco elegante. Con el {B} puedo respirar. Soy muy fan del oxígeno.",
+    "f": "La {A} me queda apretada, pero parezco elegante. Con la {B} puedo respirar. Soy muy fan del oxígeno."
+   },
+   "en": "The {A} is tight on me, but I look elegant. In the {B} I can breathe. I'm a big fan of oxygen.",
+   "ask": "Which one will he wear?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} over the {B}",
+     "r": "added"
+    },
+    {
+     "t": "The {A}, holding his breath",
+     "r": "literal"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "The {B}, but only at home",
+     "r": "lost"
+    }
+   ],
+   "why": "\"A big fan of oxygen\" is his way of saying he'd rather breathe: the {B}."
+  },
+  {
+   "id": "adj3-st-7",
+   "i": 19,
+   "w": "roto/a",
+   "v": "fewwords@4",
+   "say": "Grifo roto. Ya no.",
+   "en": "Tap's broken. Not any more.",
+   "ask": "Who fixed the tap?",
+   "answers": [
+    {
+     "t": "He did",
+     "r": "right"
+    },
+    {
+     "t": "A plumber",
+     "r": "lost"
+    },
+    {
+     "t": "The neighbour",
+     "r": "lost"
+    },
+    {
+     "t": "Nobody, it's still broken",
+     "r": "literal"
+    },
+    {
+     "t": "You did, last week",
+     "r": "lost"
+    },
+    {
+     "t": "His brother",
+     "r": "lost"
+    }
+   ],
+   "why": "\"Not any more\" is all he says about it: he fixed it himself and doesn't want any fuss."
+  },
+  {
+   "id": "adj3-st-8",
+   "i": 36,
+   "w": "disponible",
+   "v": "polite@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el flan",
+       "g": "m",
+       "en": "a crème caramel"
+      },
+      {
+       "w": "el pastel",
+       "g": "m",
+       "en": "a cake"
+      },
+      {
+       "w": "el helado",
+       "g": "m",
+       "en": "an ice cream"
+      },
+      {
+       "w": "el cruasán",
+       "g": "m",
+       "en": "a croissant"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la ensalada",
+       "g": "f",
+       "en": "a salad"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el flan",
+       "g": "m",
+       "en": "a crème caramel"
+      },
+      {
+       "w": "el pastel",
+       "g": "m",
+       "en": "a cake"
+      },
+      {
+       "w": "el helado",
+       "g": "m",
+       "en": "an ice cream"
+      },
+      {
+       "w": "el cruasán",
+       "g": "m",
+       "en": "a croissant"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la ensalada",
+       "g": "f",
+       "en": "a salad"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "¿Queda algún {A} disponible? Ah, es el último, y esa señora también lo mira. Entonces un {B} me vendrá muy bien.",
+    "f": "¿Queda alguna {A} disponible? Ah, es la última, y esa señora también la mira. Entonces una {B} me vendrá muy bien."
+   },
+   "en": "Is there {A+} still available? Oh, it's the last one, and that lady is looking at it too. Then {B+} will suit me very well.",
+   "ask": "What does he end up with?",
+   "answers": [
+    {
+     "t": "{B+}",
+     "r": "right"
+    },
+    {
+     "t": "{A+}",
+     "r": "refused"
+    },
+    {
+     "t": "{A+} and {B+}",
+     "r": "added"
+    },
+    {
+     "t": "Half of the lady's {A}",
+     "r": "part"
+    },
+    {
+     "t": "Nothing at all",
+     "r": "lost"
+    },
+    {
+     "t": "{A+}, but tomorrow",
+     "r": "lost"
+    }
+   ],
+   "why": "He leaves the last one to the lady and takes {B+} instead."
+  },
+  {
+   "id": "adj3-st-9",
+   "i": 14,
+   "w": "enorme",
+   "v": "bigtalk@3",
+   "say": "Mi discurso fue un éxito enorme. La gente se levantó en el minuto dos. Algunos hasta corrieron.",
+   "en": "My speech was a huge success. People got up in minute two. Some even ran.",
+   "ask": "How did the speech really go?",
+   "answers": [
+    {
+     "t": "Badly, people walked out",
+     "r": "right"
+    },
+    {
+     "t": "So well that they stood up",
+     "r": "literal"
+    },
+    {
+     "t": "Nobody came to hear it",
+     "r": "lost"
+    },
+    {
+     "t": "He forgot what to say",
+     "r": "lost"
+    },
+    {
+     "t": "Well, but it was too short",
+     "r": "part"
+    },
+    {
+     "t": "Someone else gave it",
+     "r": "lost"
+    }
+   ],
+   "why": "They didn't stand up to clap: they were leaving, and some of them ran."
+  },
+  {
+   "id": "adj3-st-10",
+   "i": 48,
+   "w": "polvoriento/a",
+   "v": "fussy@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Me gustan los dos. Pero el {A} está polvoriento y el {B}, impecable. Cóbreme antes de que estornude.",
+    "f": "Me gustan las dos. Pero la {A} está polvorienta y la {B}, impecable. Cóbreme antes de que estornude."
+   },
+   "en": "I like them both. But the {A} is dusty and the {B} is spotless. Take my money before I sneeze.",
+   "ask": "What is he buying?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither, he's allergic",
+     "r": "literal"
+    },
+    {
+     "t": "The {A}, once it's clean",
+     "r": "lost"
+    },
+    {
+     "t": "Something for the dust",
+     "r": "lost"
+    }
+   ],
+   "why": "Dust is a no for him; the {B} is spotless, so he pays at once."
+  },
+  {
+   "id": "adj3-st-11",
+   "i": 21,
+   "w": "resbaladizo/a",
+   "v": "whirlwind@4",
+   "say": "El puente estaba resbaladizo, así que conocí el río. ¡Qué río tan simpático!",
+   "en": "The bridge was slippery, so I got to know the river. What a friendly river!",
+   "ask": "What happened on the bridge?",
+   "answers": [
+    {
+     "t": "He fell into the water",
+     "r": "right"
+    },
+    {
+     "t": "He chatted with a fisherman",
+     "r": "literal"
+    },
+    {
+     "t": "He crossed it without a problem",
+     "r": "lost"
+    },
+    {
+     "t": "He turned back",
+     "r": "lost"
+    },
+    {
+     "t": "He waited for it to dry",
+     "r": "lost"
+    },
+    {
+     "t": "He lost his hat",
+     "r": "lost"
+    }
+   ],
+   "why": "On a slippery bridge you \"get to know\" the river by falling into it."
+  },
+  {
+   "id": "adj3-st-12",
+   "i": 41,
+   "w": "acogedor/a",
+   "v": "wit@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el sofá",
+       "g": "m",
+       "en": "a sofa"
+      },
+      {
+       "w": "el sillón",
+       "g": "m",
+       "en": "an armchair"
+      },
+      {
+       "w": "el banco",
+       "g": "m",
+       "en": "a bench"
+      },
+      {
+       "w": "el taburete",
+       "g": "m",
+       "en": "a stool"
+      },
+      {
+       "w": "el puf",
+       "g": "m",
+       "en": "a pouffe"
+      },
+      {
+       "w": "la silla",
+       "g": "f",
+       "en": "a chair"
+      },
+      {
+       "w": "la mecedora",
+       "g": "f",
+       "en": "a rocking chair"
+      },
+      {
+       "w": "la hamaca",
+       "g": "f",
+       "en": "a hammock"
+      },
+      {
+       "w": "la tumbona",
+       "g": "f",
+       "en": "a sunlounger"
+      },
+      {
+       "w": "la banqueta",
+       "g": "f",
+       "en": "a footstool"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el sofá",
+       "g": "m",
+       "en": "a sofa"
+      },
+      {
+       "w": "el sillón",
+       "g": "m",
+       "en": "an armchair"
+      },
+      {
+       "w": "el banco",
+       "g": "m",
+       "en": "a bench"
+      },
+      {
+       "w": "el taburete",
+       "g": "m",
+       "en": "a stool"
+      },
+      {
+       "w": "el puf",
+       "g": "m",
+       "en": "a pouffe"
+      },
+      {
+       "w": "la silla",
+       "g": "f",
+       "en": "a chair"
+      },
+      {
+       "w": "la mecedora",
+       "g": "f",
+       "en": "a rocking chair"
+      },
+      {
+       "w": "la hamaca",
+       "g": "f",
+       "en": "a hammock"
+      },
+      {
+       "w": "la tumbona",
+       "g": "f",
+       "en": "a sunlounger"
+      },
+      {
+       "w": "la banqueta",
+       "g": "f",
+       "en": "a footstool"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} es el sitio más acogedor de la casa. Lo sabe hasta el gato, que madruga. El {B} también me quiere, a su manera.",
+    "f": "La {A} es el sitio más acogedor de la casa. Lo sabe hasta el gato, que madruga. La {B} también me quiere, a su manera."
+   },
+   "en": "The {A} is the cosiest place in the house. Even the cat knows it, and he gets up early. The {B} loves me too, in its own way.",
+   "ask": "Which seat does he usually get?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "literal"
+    },
+    {
+     "t": "The {A}, next to the cat",
+     "r": "part"
+    },
+    {
+     "t": "The {A} and the {B}, in turns",
+     "r": "added"
+    },
+    {
+     "t": "None, he stands",
+     "r": "lost"
+    },
+    {
+     "t": "The {A}, but only in the mornings",
+     "r": "lost"
+    }
+   ],
+   "why": "The cat gets up early and takes the {A}, so he is left with the {B}."
+  },
+  {
+   "id": "adj3-st-13",
+   "i": 27,
+   "w": "común",
+   "v": "literal@5",
+   "say": "Dijiste: «Es un error común». He buscado otros casos. Nadie más ha planchado un helado.",
+   "en": "You said, \"It's a common mistake.\" I have looked for other cases. Nobody else has ironed an ice cream.",
+   "ask": "Why does he disagree?",
+   "answers": [
+    {
+     "t": "The mistake isn't common at all",
+     "r": "right"
+    },
+    {
+     "t": "He makes it all the time",
+     "r": "literal"
+    },
+    {
+     "t": "He doesn't like ice cream",
+     "r": "lost"
+    },
+    {
+     "t": "He can't use an iron",
+     "r": "lost"
+    },
+    {
+     "t": "He thinks it wasn't a mistake",
+     "r": "lost"
+    },
+    {
+     "t": "Everybody has done it",
+     "r": "lost"
+    }
+   ],
+   "why": "He took the kind phrase literally and checked: only one person has ever done it."
+  },
+  {
+   "id": "adj3-st-14",
+   "i": 5,
+   "w": "amargo/a",
+   "v": "cynic@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el café",
+       "g": "m",
+       "en": "a coffee"
+      },
+      {
+       "w": "el té",
+       "g": "m",
+       "en": "a tea"
+      },
+      {
+       "w": "el zumo",
+       "g": "m",
+       "en": "a juice"
+      },
+      {
+       "w": "el batido",
+       "g": "m",
+       "en": "a milkshake"
+      },
+      {
+       "w": "el vermut",
+       "g": "m",
+       "en": "a vermouth"
+      },
+      {
+       "w": "la limonada",
+       "g": "f",
+       "en": "a lemonade"
+      },
+      {
+       "w": "la cerveza",
+       "g": "f",
+       "en": "a beer"
+      },
+      {
+       "w": "la infusión",
+       "g": "f",
+       "en": "a herbal tea"
+      },
+      {
+       "w": "la sidra",
+       "g": "f",
+       "en": "a cider"
+      },
+      {
+       "w": "la naranjada",
+       "g": "f",
+       "en": "an orangeade"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el café",
+       "g": "m",
+       "en": "a coffee"
+      },
+      {
+       "w": "el té",
+       "g": "m",
+       "en": "a tea"
+      },
+      {
+       "w": "el zumo",
+       "g": "m",
+       "en": "a juice"
+      },
+      {
+       "w": "el batido",
+       "g": "m",
+       "en": "a milkshake"
+      },
+      {
+       "w": "el vermut",
+       "g": "m",
+       "en": "a vermouth"
+      },
+      {
+       "w": "la limonada",
+       "g": "f",
+       "en": "a lemonade"
+      },
+      {
+       "w": "la cerveza",
+       "g": "f",
+       "en": "a beer"
+      },
+      {
+       "w": "la infusión",
+       "g": "f",
+       "en": "a herbal tea"
+      },
+      {
+       "w": "la sidra",
+       "g": "f",
+       "en": "a cider"
+      },
+      {
+       "w": "la naranjada",
+       "g": "f",
+       "en": "an orangeade"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Aquí todos piden el {A}, que es amargo y caro. Luego miran mi {B} y se callan. Se les nota en la cara.",
+    "f": "Aquí todos piden la {A}, que es amarga y cara. Luego miran mi {B} y se callan. Se les nota en la cara."
+   },
+   "en": "Everyone here orders the {A}, which is bitter and expensive. Then they look at my {B} and go quiet. You can see it in their faces.",
+   "ask": "What are the others thinking?",
+   "answers": [
+    {
+     "t": "They wish they had {B+}",
+     "r": "right"
+    },
+    {
+     "t": "They love the {A}",
+     "r": "literal"
+    },
+    {
+     "t": "The {B} looks disgusting",
+     "r": "lost"
+    },
+    {
+     "t": "They want another {A}",
+     "r": "lost"
+    },
+    {
+     "t": "He should have paid more",
+     "r": "lost"
+    },
+    {
+     "t": "They don't like him",
+     "r": "lost"
+    }
+   ],
+   "why": "They regret the bitter {A} and envy his {B}."
+  },
+  {
+   "id": "adj3-st-15",
+   "i": 31,
+   "w": "parecido/a",
+   "v": "undecided@3",
+   "say": "Las dos puertas eran muy parecidas. En una ponía «salida». En la otra, «boda privada». ¿Debería haber llevado un regalo?",
+   "en": "The two doors were very similar. One said \"exit\". The other said \"private wedding\". Should I have brought a present?",
+   "ask": "Which door did he go through?",
+   "answers": [
+    {
+     "t": "The one to the wedding",
+     "r": "right"
+    },
+    {
+     "t": "The exit",
+     "r": "lost"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "The one with the present",
+     "r": "literal"
+    },
+    {
+     "t": "A third door",
+     "r": "lost"
+    },
+    {
+     "t": "Both at once",
+     "r": "lost"
+    }
+   ],
+   "why": "He's wondering about a present, so he must be at the wedding."
+  },
+  {
+   "id": "adj3-st-16",
+   "i": 7,
+   "w": "picante",
+   "v": "joker@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el taco",
+       "g": "m",
+       "en": "a taco"
+      },
+      {
+       "w": "el burrito",
+       "g": "m",
+       "en": "a burrito"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el perrito caliente",
+       "g": "m",
+       "en": "a hot dog"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la tostada",
+       "g": "f",
+       "en": "a slice of toast"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el taco",
+       "g": "m",
+       "en": "a taco"
+      },
+      {
+       "w": "el burrito",
+       "g": "m",
+       "en": "a burrito"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el perrito caliente",
+       "g": "m",
+       "en": "a hot dog"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la tostada",
+       "g": "f",
+       "en": "a slice of toast"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Pedí un {A} muy picante para impresionar. Ahora se lo come mi hermana, y yo me como su {B}. Todos estamos impresionados.",
+    "f": "Pedí una {A} muy picante para impresionar. Ahora se la come mi hermana, y yo me como su {B}. Todos estamos impresionados."
+   },
+   "en": "I ordered a very spicy {A} to impress people. Now my sister is eating it, and I'm eating her {B}. We're all impressed.",
+   "ask": "Why did they swap?",
+   "answers": [
+    {
+     "t": "His {A} was too spicy for him",
+     "r": "right"
+    },
+    {
+     "t": "His sister was still hungry",
+     "r": "lost"
+    },
+    {
+     "t": "The {B} was spicier",
+     "r": "lost"
+    },
+    {
+     "t": "He wanted to impress his sister",
+     "r": "literal"
+    },
+    {
+     "t": "His {A} was cold",
+     "r": "lost"
+    },
+    {
+     "t": "She doesn't like the {B}",
+     "r": "lost"
+    }
+   ],
+   "why": "He wanted to look brave, but couldn't eat it. His sister could."
+  },
+  {
+   "id": "adj3-st-17",
+   "i": 50,
+   "w": "embarrado/a",
+   "v": "deadpan@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Mi {A} está embarrado. Ha sido el perro. Salgo con el {B}. El perro me ha pedido perdón. Creo.",
+    "f": "Mi {A} está embarrada. Ha sido el perro. Salgo con la {B}. El perro me ha pedido perdón. Creo."
+   },
+   "en": "My {A} is muddy. It was the dog. I'm going out in the {B}. The dog has said sorry. I think.",
+   "ask": "What is she wearing today?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} under the {B}",
+     "r": "added"
+    },
+    {
+     "t": "The {A}, mud and all",
+     "r": "literal"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "Something of her sister's",
+     "r": "lost"
+    }
+   ],
+   "why": "The {A} is covered in mud, so she takes the {B}, and she isn't even angry with the dog."
+  },
+  {
+   "id": "adj3-st-18",
+   "i": 29,
+   "w": "necesario/a",
+   "v": "wit@3",
+   "say": "¿Es necesario que vaya yo? Puedo ayudaros desde el sofá. Tengo mucha experiencia.",
+   "en": "Is it necessary for me to come? I can help you from the sofa. I have a lot of experience.",
+   "ask": "Why does he offer to help from the sofa?",
+   "answers": [
+    {
+     "t": "He doesn't feel like going",
+     "r": "right"
+    },
+    {
+     "t": "He works better sitting down",
+     "r": "literal"
+    },
+    {
+     "t": "His leg hurts",
+     "r": "lost"
+    },
+    {
+     "t": "Nobody has invited him",
+     "r": "lost"
+    },
+    {
+     "t": "The sofa needs to be moved",
+     "r": "lost"
+    },
+    {
+     "t": "He's waiting for a phone call",
+     "r": "lost"
+    }
+   ],
+   "why": "The \"experience\" is in sitting on the sofa: he's asking to stay at home."
+  },
+  {
+   "id": "adj3-st-19",
+   "i": 9,
+   "w": "maduro/a",
+   "v": "literal@5",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el melón",
+       "g": "m",
+       "en": "a melon"
+      },
+      {
+       "w": "el mango",
+       "g": "m",
+       "en": "a mango"
+      },
+      {
+       "w": "el melocotón",
+       "g": "m",
+       "en": "a peach"
+      },
+      {
+       "w": "el kiwi",
+       "g": "m",
+       "en": "a kiwi"
+      },
+      {
+       "w": "el pomelo",
+       "g": "m",
+       "en": "a grapefruit"
+      },
+      {
+       "w": "la pera",
+       "g": "f",
+       "en": "a pear"
+      },
+      {
+       "w": "la manzana",
+       "g": "f",
+       "en": "an apple"
+      },
+      {
+       "w": "la naranja",
+       "g": "f",
+       "en": "an orange"
+      },
+      {
+       "w": "la piña",
+       "g": "f",
+       "en": "a pineapple"
+      },
+      {
+       "w": "la ciruela",
+       "g": "f",
+       "en": "a plum"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el melón",
+       "g": "m",
+       "en": "a melon"
+      },
+      {
+       "w": "el mango",
+       "g": "m",
+       "en": "a mango"
+      },
+      {
+       "w": "el melocotón",
+       "g": "m",
+       "en": "a peach"
+      },
+      {
+       "w": "el kiwi",
+       "g": "m",
+       "en": "a kiwi"
+      },
+      {
+       "w": "el pomelo",
+       "g": "m",
+       "en": "a grapefruit"
+      },
+      {
+       "w": "la pera",
+       "g": "f",
+       "en": "a pear"
+      },
+      {
+       "w": "la manzana",
+       "g": "f",
+       "en": "an apple"
+      },
+      {
+       "w": "la naranja",
+       "g": "f",
+       "en": "an orange"
+      },
+      {
+       "w": "la piña",
+       "g": "f",
+       "en": "a pineapple"
+      },
+      {
+       "w": "la ciruela",
+       "g": "f",
+       "en": "a plum"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Dijiste: «Come algo maduro». A este {A} le faltan tres días. A este {B}, ninguno. He seguido la instrucción.",
+    "f": "Dijiste: «Come algo maduro». A esta {A} le faltan tres días. A esta {B}, ninguno. He seguido la instrucción."
+   },
+   "en": "You said, \"Eat something ripe.\" This {A} needs three more days. This {B} needs none. I have followed the instruction.",
+   "ask": "What did he eat?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nothing yet",
+     "r": "lost"
+    },
+    {
+     "t": "Something three days old",
+     "r": "literal"
+    },
+    {
+     "t": "Half of the {A}",
+     "r": "lost"
+    }
+   ],
+   "why": "\"Needs none\" means the {B} is ripe now, so that's the one he ate."
+  },
+  {
+   "id": "adj3-st-20",
+   "i": 24,
+   "w": "sabio/a",
+   "v": "cynic@4",
+   "say": "Dice que es un hombre sabio. Lo dice mucho. Los sabios que conozco suelen escuchar.",
+   "en": "He says he's a wise man. He says it a lot. The wise people I know usually listen.",
+   "ask": "How wise is the man, in his opinion?",
+   "answers": [
+    {
+     "t": "Not wise at all",
+     "r": "right"
+    },
+    {
+     "t": "Very wise",
+     "r": "literal"
+    },
+    {
+     "t": "Wise, but a bit shy",
+     "r": "part"
+    },
+    {
+     "t": "Wiser than all the others",
+     "r": "lost"
+    },
+    {
+     "t": "Wiser than he says",
+     "r": "lost"
+    },
+    {
+     "t": "As wise as himself",
+     "r": "lost"
+    }
+   ],
+   "why": "Wise people listen; this one only talks about himself."
+  },
+  {
+   "id": "adj3-st-21",
+   "i": 38,
+   "w": "perfecto/a",
+   "v": "undecided@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "¿El {A} o el {B}? Los dos son perfectos. Compré el {A}, lo cambié por el {B} y esta mañana he vuelto a cambiarlo. El vendedor ya me saluda por mi nombre.",
+    "f": "¿La {A} o la {B}? Las dos son perfectas. Compré la {A}, la cambié por la {B} y esta mañana he vuelto a cambiarla. El vendedor ya me saluda por mi nombre."
+   },
+   "en": "The {A} or the {B}? They're both perfect. I bought the {A}, swapped it for the {B} and this morning I swapped it back. The shop assistant already greets me by name.",
+   "ask": "What does he have at home now?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "part"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "A second {B}",
+     "r": "lost"
+    },
+    {
+     "t": "Only the receipt",
+     "r": "lost"
+    }
+   ],
+   "why": "He bought the {A}, changed to the {B} and swapped back: he has the {A} again, for now."
+  },
+  {
+   "id": "adj3-st-22",
+   "i": 34,
+   "w": "dormido/a",
+   "v": "joker@3",
+   "say": "No estaba dormido en el concierto. Escuchaba con los ojos cerrados. Y la boca abierta. Y el señor de al lado se reía.",
+   "en": "I wasn't asleep at the concert. I was listening with my eyes closed. And my mouth open. And the man next to me was laughing.",
+   "ask": "Why was the man laughing?",
+   "answers": [
+    {
+     "t": "He was asleep, whatever he says",
+     "r": "right"
+    },
+    {
+     "t": "The song was funny",
+     "r": "literal"
+    },
+    {
+     "t": "He had told a joke",
+     "r": "lost"
+    },
+    {
+     "t": "The singer had fallen over",
+     "r": "lost"
+    },
+    {
+     "t": "He was singing along badly",
+     "r": "lost"
+    },
+    {
+     "t": "He was wearing odd shoes",
+     "r": "lost"
+    }
+   ],
+   "why": "Eyes closed, mouth open: he was asleep, and everyone could see it."
+  },
+  {
+   "id": "adj3-st-23",
+   "i": 32,
+   "w": "entero/a",
+   "v": "fewwords@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el taco",
+       "g": "m",
+       "en": "a taco"
+      },
+      {
+       "w": "el burrito",
+       "g": "m",
+       "en": "a burrito"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el perrito caliente",
+       "g": "m",
+       "en": "a hot dog"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la tostada",
+       "g": "f",
+       "en": "a slice of toast"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el bocadillo",
+       "g": "m",
+       "en": "a sandwich"
+      },
+      {
+       "w": "el taco",
+       "g": "m",
+       "en": "a taco"
+      },
+      {
+       "w": "el burrito",
+       "g": "m",
+       "en": "a burrito"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el perrito caliente",
+       "g": "m",
+       "en": "a hot dog"
+      },
+      {
+       "w": "la tortilla",
+       "g": "f",
+       "en": "an omelette"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la tostada",
+       "g": "f",
+       "en": "a slice of toast"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A}, para ti. Entero. El {B} se ha quemado. Me gusta así.",
+    "f": "La {A}, para ti. Entera. La {B} se ha quemado. Me gusta así."
+   },
+   "en": "The {A}'s for you. The whole thing. The {B} got burnt. I like it that way.",
+   "ask": "Why does he take the {B}?",
+   "answers": [
+    {
+     "t": "So that you get the good one",
+     "r": "right"
+    },
+    {
+     "t": "He loves burnt food",
+     "r": "literal"
+    },
+    {
+     "t": "He isn't hungry",
+     "r": "lost"
+    },
+    {
+     "t": "The {A} is too small",
+     "r": "lost"
+    },
+    {
+     "t": "You asked for the {A}",
+     "r": "lost"
+    },
+    {
+     "t": "He made the {B} for himself",
+     "r": "lost"
+    }
+   ],
+   "why": "Nobody likes it burnt: he gives you the good one and doesn't want any thanks."
+  },
+  {
+   "id": "adj3-st-24",
+   "i": 28,
+   "w": "complicado/a",
+   "v": "polite@4",
+   "say": "No es complicado, de verdad. Buscaba su calcetín, y ahora la lavadora está en el pasillo. Y en la cocina.",
+   "en": "It isn't complicated, really. I was looking for your sock, and now the washing machine is in the hall. And in the kitchen.",
+   "ask": "What has he done to the washing machine?",
+   "answers": [
+    {
+     "t": "Taken it to pieces",
+     "r": "right"
+    },
+    {
+     "t": "Moved it to the hall",
+     "r": "literal"
+    },
+    {
+     "t": "Bought a second one",
+     "r": "lost"
+    },
+    {
+     "t": "Flooded the kitchen with it",
+     "r": "lost"
+    },
+    {
+     "t": "Washed it by hand",
+     "r": "lost"
+    },
+    {
+     "t": "Lent it to a neighbour",
+     "r": "lost"
+    }
+   ],
+   "why": "It can only be in two rooms at once if it is in pieces."
+  },
+  {
+   "id": "adj3-st-25",
+   "i": 45,
+   "w": "valioso/a",
+   "v": "bigtalk@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Mi {A} será muy valioso cuando yo sea famoso. Mi {B} también, pero lo vendí por cinco euros. El comprador no sabe la suerte que tiene.",
+    "f": "Mi {A} será muy valiosa cuando yo sea famoso. Mi {B} también, pero la vendí por cinco euros. El comprador no sabe la suerte que tiene."
+   },
+   "en": "My {A} will be very valuable when I'm famous. So will my {B}, but I sold it for five euros. The buyer doesn't know how lucky he is.",
+   "ask": "What does he still have?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "Something worth a fortune",
+     "r": "literal"
+    },
+    {
+     "t": "The {B}, but it's broken",
+     "r": "lost"
+    }
+   ],
+   "why": "He sold the {B} for five euros; only the {A} is left to become \"valuable\"."
+  },
+  {
+   "id": "adj3-st-26",
+   "i": 18,
+   "w": "desordenado/a",
+   "v": "fussy@4",
+   "say": "Tu cocina no está desordenada, no. Es que las cucharas viven con las velas, y las velas viven con el arroz. Estoy bien. ¿Puedo sentarme?",
+   "en": "Your kitchen isn't messy, no. It's just that the spoons live with the candles, and the candles live with the rice. I'm fine. May I sit down?",
+   "ask": "How does he really feel about the kitchen?",
+   "answers": [
+    {
+     "t": "He can hardly bear the mess",
+     "r": "right"
+    },
+    {
+     "t": "He thinks it's fine",
+     "r": "literal"
+    },
+    {
+     "t": "He finds it too small",
+     "r": "lost"
+    },
+    {
+     "t": "He'd like to cook there",
+     "r": "lost"
+    },
+    {
+     "t": "He's proud of it",
+     "r": "lost"
+    },
+    {
+     "t": "He wants to buy it",
+     "r": "lost"
+    }
+   ],
+   "why": "He says it isn't messy, but he has to sit down when he thinks of the drawers."
+  },
+  {
+   "id": "adj3-st-27",
+   "i": 33,
+   "w": "vivo/a",
+   "v": "whirlwind@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "¡El {A} está vivo! Yo creía que era de peluche. El {B}, en cambio, tiene etiqueta y no parpadea.",
+    "f": "¡La {A} está viva! Yo creía que era de peluche. La {B}, en cambio, tiene etiqueta y no parpadea."
+   },
+   "en": "The {A} is alive! I thought it was a cuddly toy. The {B}, on the other hand, has a label and doesn't blink.",
+   "ask": "Which one is a toy?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "He bought neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "He can't tell yet",
+     "r": "lost"
+    }
+   ],
+   "why": "The {A} moved; the one with a label that never blinks is the toy."
+  },
+  {
+   "id": "adj3-st-28",
+   "i": 30,
+   "w": "obvio/a",
+   "v": "wit@3",
+   "say": "Era obvio que iba a llover. Por eso dejé el paraguas en casa: no quería que se mojara.",
+   "en": "It was obvious that it was going to rain. That's why I left my umbrella at home: I didn't want it to get wet.",
+   "ask": "Why did he get wet?",
+   "answers": [
+    {
+     "t": "His umbrella was at home",
+     "r": "right"
+    },
+    {
+     "t": "His umbrella broke",
+     "r": "lost"
+    },
+    {
+     "t": "He didn't expect any rain",
+     "r": "lost"
+    },
+    {
+     "t": "Someone took his umbrella",
+     "r": "lost"
+    },
+    {
+     "t": "He fell into a fountain",
+     "r": "lost"
+    },
+    {
+     "t": "He was washing the umbrella",
+     "r": "literal"
+    }
+   ],
+   "why": "He protected the umbrella from the rain instead of the other way round."
+  },
+  {
+   "id": "adj3-st-29",
+   "i": 26,
+   "w": "poco frecuente",
+   "v": "literal@5",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Es poco frecuente ver un {A} en el metro. Hoy he visto uno. No pagó. El {B} que iba delante, tampoco.",
+    "f": "Es poco frecuente ver una {A} en el metro. Hoy he visto una. No pagó. La {B} que iba delante, tampoco."
+   },
+   "en": "It's rare to see {A+} on the metro. Today I saw one. It didn't pay. Neither did the {B} in front of it.",
+   "ask": "Who travelled without a ticket?",
+   "answers": [
+    {
+     "t": "The {A} and the {B}",
+     "r": "right"
+    },
+    {
+     "t": "Only the {A}",
+     "r": "part"
+    },
+    {
+     "t": "Only the {B}",
+     "r": "part"
+    },
+    {
+     "t": "He did",
+     "r": "lost"
+    },
+    {
+     "t": "Everyone in the carriage",
+     "r": "lost"
+    },
+    {
+     "t": "Nobody",
+     "r": "lost"
+    }
+   ],
+   "why": "\"Neither did\" adds the {B}: two animals, no tickets."
+  },
+  {
+   "id": "adj3-st-30",
+   "i": 40,
+   "w": "excelente",
+   "v": "cynic@4",
+   "say": "Excelente hotel. Mi ventana da a otra ventana. El señor de enfrente desayuna a las siete. Tostadas.",
+   "en": "Excellent hotel. My window looks onto another window. The man opposite has breakfast at seven. Toast.",
+   "ask": "How good is the view?",
+   "answers": [
+    {
+     "t": "There's no real view",
+     "r": "right"
+    },
+    {
+     "t": "It's excellent",
+     "r": "literal"
+    },
+    {
+     "t": "It's lovely, over the sea",
+     "r": "lost"
+    },
+    {
+     "t": "It's good, but only at seven",
+     "r": "lost"
+    },
+    {
+     "t": "It's nice, over a café",
+     "r": "part"
+    },
+    {
+     "t": "He hasn't looked yet",
+     "r": "lost"
+    }
+   ],
+   "why": "All he can see is a neighbour eating toast: \"excellent\" is sarcastic."
+  },
+  {
+   "id": "adj3-st-31",
+   "i": 3,
+   "w": "áspero/a",
+   "v": "undecided@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} es suave, pero muy fino. El {B} es áspero, pero abriga. ¿Está nevando? Ay, está nevando.",
+    "f": "La {A} es suave, pero muy fina. La {B} es áspera, pero abriga. ¿Está nevando? Ay, está nevando."
+   },
+   "en": "The {A} is soft, but very thin. The {B} is rough, but warm. Is it snowing? Oh dear, it's snowing.",
+   "ask": "Which one should he take?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "Neither, he should decide tomorrow",
+     "r": "literal"
+    },
+    {
+     "t": "The {A}, because it's softer",
+     "r": "lost"
+    },
+    {
+     "t": "The {A}, and walk fast",
+     "r": "lost"
+    },
+    {
+     "t": "Something thinner",
+     "r": "lost"
+    }
+   ],
+   "why": "It's snowing, so warm beats soft: the {B}, rough or not."
+  },
+  {
+   "id": "adj3-st-32",
+   "i": 47,
+   "w": "crujiente",
+   "v": "joker@3",
+   "say": "Mi bizcocho ha quedado crujiente. Los bizcochos no son crujientes. El perro lo está enterrando.",
+   "en": "My sponge cake came out crispy. Sponge cakes aren't crispy. The dog is burying it.",
+   "ask": "How did the cake turn out?",
+   "answers": [
+    {
+     "t": "As hard as a bone",
+     "r": "right"
+    },
+    {
+     "t": "Crispy and perfect",
+     "r": "literal"
+    },
+    {
+     "t": "Far too sweet",
+     "r": "lost"
+    },
+    {
+     "t": "Still raw inside",
+     "r": "lost"
+    },
+    {
+     "t": "Soft and light",
+     "r": "lost"
+    },
+    {
+     "t": "Too small for everyone",
+     "r": "lost"
+    }
+   ],
+   "why": "The dog is burying it like a bone: that's how hard it is."
+  },
+  {
+   "id": "adj3-st-33",
+   "i": 4,
+   "w": "agrio/a",
+   "v": "deadpan@3",
+   "say": "Este vino está agrio. Lo ha hecho mi suegra. Me he servido otra copa y he dicho «mmm».",
+   "en": "This wine is sour. My mother-in-law made it. I poured myself another glass and said \"mmm\".",
+   "ask": "Why does she have another glass?",
+   "answers": [
+    {
+     "t": "To please her mother-in-law",
+     "r": "right"
+    },
+    {
+     "t": "Because the wine is so good",
+     "r": "literal"
+    },
+    {
+     "t": "Because she's thirsty",
+     "r": "lost"
+    },
+    {
+     "t": "Because it isn't sour",
+     "r": "lost"
+    },
+    {
+     "t": "By mistake",
+     "r": "lost"
+    },
+    {
+     "t": "To finish the bottle quickly",
+     "r": "lost"
+    }
+   ],
+   "why": "She doesn't like the wine; she likes her mother-in-law, but she'd never admit it."
+  },
+  {
+   "id": "adj3-st-34",
+   "i": 46,
+   "w": "jugoso/a",
+   "v": "wit@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el melón",
+       "g": "m",
+       "en": "a melon"
+      },
+      {
+       "w": "el mango",
+       "g": "m",
+       "en": "a mango"
+      },
+      {
+       "w": "el melocotón",
+       "g": "m",
+       "en": "a peach"
+      },
+      {
+       "w": "el kiwi",
+       "g": "m",
+       "en": "a kiwi"
+      },
+      {
+       "w": "el pomelo",
+       "g": "m",
+       "en": "a grapefruit"
+      },
+      {
+       "w": "la pera",
+       "g": "f",
+       "en": "a pear"
+      },
+      {
+       "w": "la manzana",
+       "g": "f",
+       "en": "an apple"
+      },
+      {
+       "w": "la naranja",
+       "g": "f",
+       "en": "an orange"
+      },
+      {
+       "w": "la piña",
+       "g": "f",
+       "en": "a pineapple"
+      },
+      {
+       "w": "la ciruela",
+       "g": "f",
+       "en": "a plum"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el melón",
+       "g": "m",
+       "en": "a melon"
+      },
+      {
+       "w": "el mango",
+       "g": "m",
+       "en": "a mango"
+      },
+      {
+       "w": "el melocotón",
+       "g": "m",
+       "en": "a peach"
+      },
+      {
+       "w": "el kiwi",
+       "g": "m",
+       "en": "a kiwi"
+      },
+      {
+       "w": "el pomelo",
+       "g": "m",
+       "en": "a grapefruit"
+      },
+      {
+       "w": "la pera",
+       "g": "f",
+       "en": "a pear"
+      },
+      {
+       "w": "la manzana",
+       "g": "f",
+       "en": "an apple"
+      },
+      {
+       "w": "la naranja",
+       "g": "f",
+       "en": "an orange"
+      },
+      {
+       "w": "la piña",
+       "g": "f",
+       "en": "a pineapple"
+      },
+      {
+       "w": "la ciruela",
+       "g": "f",
+       "en": "a plum"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Te cambio mi {A}, que es muy jugoso, por tu {B}. No, no le pasa nada. Solo tiene un inquilino.",
+    "f": "Te cambio mi {A}, que es muy jugosa, por tu {B}. No, no le pasa nada. Solo tiene un inquilino."
+   },
+   "en": "I'll swap you my {A}, which is very juicy, for your {B}. No, there's nothing wrong with it. It just has a tenant.",
+   "ask": "Why does he want to swap?",
+   "answers": [
+    {
+     "t": "There's a worm in the {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {A} is too juicy",
+     "r": "literal"
+    },
+    {
+     "t": "The {B} is bigger",
+     "r": "lost"
+    },
+    {
+     "t": "He wants to be generous",
+     "r": "lost"
+    },
+    {
+     "t": "The {A} isn't ripe",
+     "r": "lost"
+    },
+    {
+     "t": "He has never tried {B+}",
+     "r": "lost"
+    }
+   ],
+   "why": "The \"tenant\" living in the {A} is a worm."
+  },
+  {
+   "id": "adj3-st-35",
+   "i": 15,
+   "w": "diminuto/a",
+   "v": "literal@5",
+   "say": "El anuncio decía: «Piso diminuto con encanto». He medido el piso: once metros. El encanto no lo he encontrado.",
+   "en": "The advert said, \"Tiny flat with charm.\" I have measured the flat: eleven square metres. I haven't found the charm.",
+   "ask": "How was the flat?",
+   "answers": [
+    {
+     "t": "Tiny, with no charm",
+     "r": "right"
+    },
+    {
+     "t": "Tiny and charming",
+     "r": "literal"
+    },
+    {
+     "t": "Charming, but not tiny",
+     "r": "part"
+    },
+    {
+     "t": "Bigger than in the advert",
+     "r": "lost"
+    },
+    {
+     "t": "Already taken",
+     "r": "lost"
+    },
+    {
+     "t": "Too expensive for him",
+     "r": "lost"
+    }
+   ],
+   "why": "Half of the advert was true: the size."
+  },
+  {
+   "id": "adj3-st-36",
+   "i": 37,
+   "w": "antiguo/a",
+   "v": "cynic@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} es antiguo. El {B} es viejo. La diferencia son trescientos euros.",
+    "f": "La {A} es antigua. La {B} es vieja. La diferencia son trescientos euros."
+   },
+   "en": "The {A} is antique. The {B} is old. The difference is three hundred euros.",
+   "ask": "Which one costs more?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "lost"
+    },
+    {
+     "t": "They cost the same",
+     "r": "literal"
+    },
+    {
+     "t": "The newer one",
+     "r": "lost"
+    },
+    {
+     "t": "Neither is for sale",
+     "r": "lost"
+    },
+    {
+     "t": "The {B}, because it's older",
+     "r": "lost"
+    }
+   ],
+   "why": "Shops say \"antique\" when they want more money; \"old\" is the cheap word for the same thing."
+  },
+  {
+   "id": "adj3-st-37",
+   "i": 35,
+   "w": "conocido/a",
+   "v": "undecided@3",
+   "say": "Su cara me resulta muy conocida. ¿La saludo? Me está diciendo que me ponga una chaqueta y que coma más fruta. ¿Quién será?",
+   "en": "Her face looks very familiar. Do I say hello? She's telling me to put a jacket on and eat more fruit. Who can she be?",
+   "ask": "Who is she, most likely?",
+   "answers": [
+    {
+     "t": "His mother",
+     "r": "right"
+    },
+    {
+     "t": "A famous actress",
+     "r": "lost"
+    },
+    {
+     "t": "An old school friend",
+     "r": "part"
+    },
+    {
+     "t": "A shop assistant",
+     "r": "lost"
+    },
+    {
+     "t": "A complete stranger",
+     "r": "lost"
+    },
+    {
+     "t": "The bus driver",
+     "r": "lost"
+    }
+   ],
+   "why": "Jackets and fruit: only a mother talks like that."
+  },
+  {
+   "id": "adj3-st-38",
+   "i": 20,
+   "w": "pegajoso/a",
+   "v": "joker@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el plato",
+       "g": "m",
+       "en": "a plate"
+      },
+      {
+       "w": "el vaso",
+       "g": "m",
+       "en": "a glass"
+      },
+      {
+       "w": "el tenedor",
+       "g": "m",
+       "en": "a fork"
+      },
+      {
+       "w": "el cucharón",
+       "g": "m",
+       "en": "a ladle"
+      },
+      {
+       "w": "la taza",
+       "g": "f",
+       "en": "a cup"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la cuchara",
+       "g": "f",
+       "en": "a spoon"
+      },
+      {
+       "w": "la jarra",
+       "g": "f",
+       "en": "a jug"
+      },
+      {
+       "w": "la fiambrera",
+       "g": "f",
+       "en": "a lunch box"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el plato",
+       "g": "m",
+       "en": "a plate"
+      },
+      {
+       "w": "el vaso",
+       "g": "m",
+       "en": "a glass"
+      },
+      {
+       "w": "el tenedor",
+       "g": "m",
+       "en": "a fork"
+      },
+      {
+       "w": "el cucharón",
+       "g": "m",
+       "en": "a ladle"
+      },
+      {
+       "w": "la taza",
+       "g": "f",
+       "en": "a cup"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la cuchara",
+       "g": "f",
+       "en": "a spoon"
+      },
+      {
+       "w": "la jarra",
+       "g": "f",
+       "en": "a jug"
+      },
+      {
+       "w": "la fiambrera",
+       "g": "f",
+       "en": "a lunch box"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Mi sobrino me ha devuelto el {A} y el {B}. El {A} está como nuevo. El {B} está pegajoso y huele a fresa. Soy detective.",
+    "f": "Mi sobrino me ha devuelto la {A} y la {B}. La {A} está como nueva. La {B} está pegajosa y huele a fresa. Soy detective."
+   },
+   "en": "My nephew has given me back the {A} and the {B}. The {A} is like new. The {B} is sticky and smells of strawberry. I'm a detective.",
+   "ask": "Which one did the boy use?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "The {A}, but he washed it",
+     "r": "lost"
+    },
+    {
+     "t": "A strawberry-shaped one",
+     "r": "literal"
+    }
+   ],
+   "why": "The strawberry jam gives him away: only the {B} was used."
+  },
+  {
+   "id": "adj3-st-39",
+   "i": 12,
+   "w": "empinado/a",
+   "v": "fewwords@4",
+   "say": "Cuesta empinada. Tu maleta ya está arriba.",
+   "en": "Steep slope. Your suitcase is already at the top.",
+   "ask": "How did the suitcase get up there?",
+   "answers": [
+    {
+     "t": "He carried it",
+     "r": "right"
+    },
+    {
+     "t": "A taxi took it",
+     "r": "lost"
+    },
+    {
+     "t": "You left it there yesterday",
+     "r": "lost"
+    },
+    {
+     "t": "The neighbours took it",
+     "r": "lost"
+    },
+    {
+     "t": "It was sent there by mistake",
+     "r": "lost"
+    },
+    {
+     "t": "It went up by itself",
+     "r": "literal"
+    }
+   ],
+   "why": "He carried it up without a word, so that you wouldn't have to."
+  },
+  {
+   "id": "adj3-st-40",
+   "i": 8,
+   "w": "crudo/a",
+   "v": "polite@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el filete",
+       "g": "m",
+       "en": "a steak"
+      },
+      {
+       "w": "el pastel de carne",
+       "g": "m",
+       "en": "a meat pie"
+      },
+      {
+       "w": "el pescado",
+       "g": "m",
+       "en": "a fish"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el pollo",
+       "g": "m",
+       "en": "a chicken"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la salchicha",
+       "g": "f",
+       "en": "a sausage"
+      },
+      {
+       "w": "la croqueta",
+       "g": "f",
+       "en": "a croquette"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el filete",
+       "g": "m",
+       "en": "a steak"
+      },
+      {
+       "w": "el pastel de carne",
+       "g": "m",
+       "en": "a meat pie"
+      },
+      {
+       "w": "el pescado",
+       "g": "m",
+       "en": "a fish"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el pollo",
+       "g": "m",
+       "en": "a chicken"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la salchicha",
+       "g": "f",
+       "en": "a sausage"
+      },
+      {
+       "w": "la croqueta",
+       "g": "f",
+       "en": "a croquette"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} está un poquito crudo, pero no se preocupe, me encanta masticar. Bueno, si el {B} está hecho, no diré que no.",
+    "f": "La {A} está un poquito cruda, pero no se preocupe, me encanta masticar. Bueno, si la {B} está hecha, no diré que no."
+   },
+   "en": "The {A} is a tiny bit raw, but don't worry, I love chewing. Well, if the {B} is cooked, I won't say no.",
+   "ask": "What would he rather eat?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "literal"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nothing at all",
+     "r": "lost"
+    },
+    {
+     "t": "An even rarer {A}",
+     "r": "lost"
+    },
+    {
+     "t": "Whatever takes longest to chew",
+     "r": "lost"
+    }
+   ],
+   "why": "He's too polite to complain, but \"I won't say no\" is a yes to the {B}."
+  },
+  {
+   "id": "adj3-st-41",
+   "i": 39,
+   "w": "terrible",
+   "v": "bigtalk@3",
+   "say": "Dicen que mi novela es terrible. No la han entendido. Yo tampoco, y la escribí yo.",
+   "en": "They say my novel is terrible. They didn't understand it. Neither did I, and I wrote it.",
+   "ask": "Who understands the novel?",
+   "answers": [
+    {
+     "t": "Nobody",
+     "r": "right"
+    },
+    {
+     "t": "Only he does",
+     "r": "literal"
+    },
+    {
+     "t": "Only the critics",
+     "r": "lost"
+    },
+    {
+     "t": "Everyone except him",
+     "r": "lost"
+    },
+    {
+     "t": "Only his mother",
+     "r": "lost"
+    },
+    {
+     "t": "Clever people do",
+     "r": "lost"
+    }
+   ],
+   "why": "The readers didn't understand it, and he admits that he didn't either."
+  },
+  {
+   "id": "adj3-st-42",
+   "i": 49,
+   "w": "brillante",
+   "v": "fussy@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jersey",
+       "g": "m",
+       "en": "a jumper"
+      },
+      {
+       "w": "el abrigo",
+       "g": "m",
+       "en": "a coat"
+      },
+      {
+       "w": "el chaleco",
+       "g": "m",
+       "en": "a waistcoat"
+      },
+      {
+       "w": "el poncho",
+       "g": "m",
+       "en": "a poncho"
+      },
+      {
+       "w": "el gorro",
+       "g": "m",
+       "en": "a woolly hat"
+      },
+      {
+       "w": "la chaqueta",
+       "g": "f",
+       "en": "a jacket"
+      },
+      {
+       "w": "la bufanda",
+       "g": "f",
+       "en": "a scarf"
+      },
+      {
+       "w": "la capa",
+       "g": "f",
+       "en": "a cape"
+      },
+      {
+       "w": "la sudadera",
+       "g": "f",
+       "en": "a sweatshirt"
+      },
+      {
+       "w": "la rebeca",
+       "g": "f",
+       "en": "a cardigan"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "¿Un {A} brillante para un bautizo? ¿A las once de la mañana? No. Dame el {B}. Y dime que esos zapatos son una broma.",
+    "f": "¿Una {A} brillante para un bautizo? ¿A las once de la mañana? No. Dame la {B}. Y dime que esos zapatos son una broma."
+   },
+   "en": "A shiny one, for a christening? At eleven in the morning? The {A}? No. Give me the {B}. And tell me those shoes are a joke.",
+   "ask": "What does he approve of?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "The shoes",
+     "r": "lost"
+    },
+    {
+     "t": "The {A}, but after lunch",
+     "r": "lost"
+    },
+    {
+     "t": "Nothing you've shown him",
+     "r": "literal"
+    }
+   ],
+   "why": "The {A} is too shiny and the shoes are \"a joke\": only the {B} is good enough."
+  },
+  {
+   "id": "adj3-st-43",
+   "i": 10,
+   "w": "podrido/a",
+   "v": "whirlwind@4",
+   "say": "El suelo de la cabaña estaba podrido. ¡Así descubrí que tiene sótano!",
+   "en": "The floor of the cabin was rotten. That's how I discovered that it has a cellar!",
+   "ask": "How did he find the cellar?",
+   "answers": [
+    {
+     "t": "He fell through the floor",
+     "r": "right"
+    },
+    {
+     "t": "He read about it",
+     "r": "literal"
+    },
+    {
+     "t": "He opened a secret door",
+     "r": "lost"
+    },
+    {
+     "t": "The owner showed it to him",
+     "r": "lost"
+    },
+    {
+     "t": "He followed a cat",
+     "r": "lost"
+    },
+    {
+     "t": "He saw it from outside",
+     "r": "lost"
+    }
+   ],
+   "why": "A rotten floor and a sudden cellar: he went straight through."
+  },
+  {
+   "id": "adj3-st-44",
+   "i": 43,
+   "w": "suelto/a",
+   "v": "wit@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el gato",
+       "g": "m",
+       "en": "a cat"
+      },
+      {
+       "w": "el hámster",
+       "g": "m",
+       "en": "a hamster"
+      },
+      {
+       "w": "el loro",
+       "g": "m",
+       "en": "a parrot"
+      },
+      {
+       "w": "el conejo",
+       "g": "m",
+       "en": "a rabbit"
+      },
+      {
+       "w": "el burro",
+       "g": "m",
+       "en": "a donkey"
+      },
+      {
+       "w": "la tortuga",
+       "g": "f",
+       "en": "a tortoise"
+      },
+      {
+       "w": "la oveja",
+       "g": "f",
+       "en": "a sheep"
+      },
+      {
+       "w": "la gallina",
+       "g": "f",
+       "en": "a hen"
+      },
+      {
+       "w": "la vaca",
+       "g": "f",
+       "en": "a cow"
+      },
+      {
+       "w": "la ardilla",
+       "g": "f",
+       "en": "a squirrel"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Mi vecino tiene un {A} y un {B}. Uno anda suelto por mi jardín. El {B} lo mira todo desde la ventana del vecino. Con envidia.",
+    "f": "Mi vecino tiene una {A} y una {B}. Una anda suelta por mi jardín. La {B} lo mira todo desde la ventana del vecino. Con envidia."
+   },
+   "en": "My neighbour has {A+} and {B+}. One of them is loose in my garden. The {B} is watching it all from the neighbour's window. With envy.",
+   "ask": "Which animal is in his garden?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "part"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Neither of them",
+     "r": "lost"
+    },
+    {
+     "t": "His neighbour",
+     "r": "literal"
+    },
+    {
+     "t": "His own pet",
+     "r": "lost"
+    }
+   ],
+   "why": "The {B} is behind the neighbour's window, so the loose one is the {A}."
+  },
+  {
+   "id": "adj3-st-45",
+   "i": 6,
+   "w": "salado/a",
+   "v": "literal@5",
+   "say": "Dijiste: «Añade una pizca de sal». No dijiste cuánto mide una pizca. El arroz está muy salado.",
+   "en": "You said, \"Add a pinch of salt.\" You did not say how big a pinch is. The rice is very salty.",
+   "ask": "How much salt did he add?",
+   "answers": [
+    {
+     "t": "Far too much",
+     "r": "right"
+    },
+    {
+     "t": "Exactly one pinch",
+     "r": "literal"
+    },
+    {
+     "t": "None at all",
+     "r": "lost"
+    },
+    {
+     "t": "Just enough",
+     "r": "lost"
+    },
+    {
+     "t": "Too little",
+     "r": "lost"
+    },
+    {
+     "t": "Half of what you said",
+     "r": "lost"
+    }
+   ],
+   "why": "He didn't know what a pinch was, and the rice paid for it."
+  },
+  {
+   "id": "adj3-st-46",
+   "i": 23,
+   "w": "asqueroso/a",
+   "v": "cynic@4",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el filete",
+       "g": "m",
+       "en": "a steak"
+      },
+      {
+       "w": "el pastel de carne",
+       "g": "m",
+       "en": "a meat pie"
+      },
+      {
+       "w": "el pescado",
+       "g": "m",
+       "en": "a fish"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el pollo",
+       "g": "m",
+       "en": "a chicken"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la salchicha",
+       "g": "f",
+       "en": "a sausage"
+      },
+      {
+       "w": "la croqueta",
+       "g": "f",
+       "en": "a croquette"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el filete",
+       "g": "m",
+       "en": "a steak"
+      },
+      {
+       "w": "el pastel de carne",
+       "g": "m",
+       "en": "a meat pie"
+      },
+      {
+       "w": "el pescado",
+       "g": "m",
+       "en": "a fish"
+      },
+      {
+       "w": "el kebab",
+       "g": "m",
+       "en": "a kebab"
+      },
+      {
+       "w": "el pollo",
+       "g": "m",
+       "en": "a chicken"
+      },
+      {
+       "w": "la hamburguesa",
+       "g": "f",
+       "en": "a burger"
+      },
+      {
+       "w": "la pizza",
+       "g": "f",
+       "en": "a pizza"
+      },
+      {
+       "w": "la empanada",
+       "g": "f",
+       "en": "a pasty"
+      },
+      {
+       "w": "la salchicha",
+       "g": "f",
+       "en": "a sausage"
+      },
+      {
+       "w": "la croqueta",
+       "g": "f",
+       "en": "a croquette"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El {A} de aquí es asqueroso. El {B}, cada día una sorpresa. Prefiero lo asqueroso.",
+    "f": "La {A} de aquí es asquerosa. La {B}, cada día una sorpresa. Prefiero lo asqueroso."
+   },
+   "en": "The {A} here is disgusting. The {B} is a surprise every day. I prefer disgusting.",
+   "ask": "What does he order?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nothing, he leaves",
+     "r": "literal"
+    },
+    {
+     "t": "Only a glass of water",
+     "r": "lost"
+    },
+    {
+     "t": "Whatever the waiter chooses",
+     "r": "lost"
+    }
+   ],
+   "why": "With the {A} he at least knows what he gets; the {B}'s \"surprises\" are worse."
+  },
+  {
+   "id": "adj3-st-47",
+   "i": 2,
+   "w": "suave",
+   "v": "undecided@3",
+   "say": "La crema promete «piel suave en siete días». ¿Cuento el día de hoy? ¿Empiezo mañana? Tengo el tubo en la mano desde agosto.",
+   "en": "The cream promises \"smooth skin in seven days\". Do I count today? Do I start tomorrow? I've had the tube in my hand since August.",
+   "ask": "When did he start using the cream?",
+   "answers": [
+    {
+     "t": "He hasn't started yet",
+     "r": "right"
+    },
+    {
+     "t": "In August",
+     "r": "literal"
+    },
+    {
+     "t": "This morning",
+     "r": "lost"
+    },
+    {
+     "t": "Seven days ago",
+     "r": "lost"
+    },
+    {
+     "t": "Yesterday",
+     "r": "lost"
+    },
+    {
+     "t": "As soon as he bought it",
+     "r": "lost"
+    }
+   ],
+   "why": "He's still wondering when to begin; since August he has only held the tube."
+  },
+  {
+   "id": "adj3-st-48",
+   "i": 17,
+   "w": "ordenado/a",
+   "v": "joker@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Mi cuarto está ordenado. El {A} está en su sitio. El {B} también tendrá su sitio, cuando lo encuentre.",
+    "f": "Mi cuarto está ordenado. La {A} está en su sitio. La {B} también tendrá su sitio, cuando la encuentre."
+   },
+   "en": "My room is tidy. The {A} is in its place. The {B} will have its place too, once I find it.",
+   "ask": "What is he still looking for?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "A place for the {A}",
+     "r": "literal"
+    },
+    {
+     "t": "Nothing at all",
+     "r": "lost"
+    },
+    {
+     "t": "The key to his room",
+     "r": "lost"
+    }
+   ],
+   "why": "\"Once I find it\": the {B} is still lost somewhere in his \"tidy\" room."
+  },
+  {
+   "id": "adj3-st-49",
+   "i": 13,
+   "w": "poco profundo/a",
+   "v": "deadpan@3",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "El estanque es poco profundo. Aun así, el {A} se ha hundido y el {B} flota. No preguntes qué hacía yo allí con un {A}.",
+    "f": "El estanque es poco profundo. Aun así, la {A} se ha hundido y la {B} flota. No preguntes qué hacía yo allí con una {A}."
+   },
+   "en": "The pond is shallow. Even so, the {A} has sunk and the {B} is floating. Don't ask what I was doing there with {A+}.",
+   "ask": "What is at the bottom of the pond?",
+   "answers": [
+    {
+     "t": "The {A}",
+     "r": "right"
+    },
+    {
+     "t": "The {B}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nothing at all",
+     "r": "lost"
+    },
+    {
+     "t": "She is, up to her knees",
+     "r": "lost"
+    },
+    {
+     "t": "Only the answer to your question",
+     "r": "literal"
+    }
+   ],
+   "why": "The {B} floats, the {A} has sunk, and she isn't going to explain."
+  },
+  {
+   "id": "adj3-st-50",
+   "i": 25,
+   "w": "normal",
+   "v": "wit@3",
+   "say": "¿Dormir diez horas? No, eso no es normal en mí. Lo normal son once.",
+   "en": "Sleeping ten hours? No, that's not normal for me. Eleven is normal.",
+   "ask": "How long does he usually sleep?",
+   "answers": [
+    {
+     "t": "Eleven hours",
+     "r": "right"
+    },
+    {
+     "t": "Much less than ten hours",
+     "r": "literal"
+    },
+    {
+     "t": "Ten hours",
+     "r": "lost"
+    },
+    {
+     "t": "Eight hours",
+     "r": "lost"
+    },
+    {
+     "t": "He hardly ever sleeps",
+     "r": "lost"
+    },
+    {
+     "t": "One hour",
+     "r": "lost"
+    }
+   ],
+   "why": "It sounds as if ten were too much, but for him it's too little."
+  },
+  {
+   "id": "adj3-st-51",
+   "i": 42,
+   "w": "cuidadoso/a",
+   "v": "literal@5",
+   "plugs": {
+    "A": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    },
+    "B": {
+     "list": [
+      {
+       "w": "el jarrón",
+       "g": "m",
+       "en": "a vase"
+      },
+      {
+       "w": "el espejo",
+       "g": "m",
+       "en": "a mirror"
+      },
+      {
+       "w": "el reloj",
+       "g": "m",
+       "en": "a clock"
+      },
+      {
+       "w": "el cuenco",
+       "g": "m",
+       "en": "a bowl"
+      },
+      {
+       "w": "el candelabro",
+       "g": "m",
+       "en": "a candlestick"
+      },
+      {
+       "w": "la lámpara",
+       "g": "f",
+       "en": "a lamp"
+      },
+      {
+       "w": "la tetera",
+       "g": "f",
+       "en": "a teapot"
+      },
+      {
+       "w": "la radio",
+       "g": "f",
+       "en": "a radio"
+      },
+      {
+       "w": "la bandeja",
+       "g": "f",
+       "en": "a tray"
+      },
+      {
+       "w": "la maceta",
+       "g": "f",
+       "en": "a flowerpot"
+      }
+     ]
+    }
+   },
+   "say": {
+    "m": "Dijiste: «Sé cuidadoso con el {A}». Lo fui. No dijiste nada del {B}.",
+    "f": "Dijiste: «Sé cuidadoso con la {A}». Lo fui. No dijiste nada de la {B}."
+   },
+   "en": "You said, \"Be careful with the {A}.\" I was. You said nothing about the {B}.",
+   "ask": "What did he break?",
+   "answers": [
+    {
+     "t": "The {B}",
+     "r": "right"
+    },
+    {
+     "t": "The {A}",
+     "r": "refused"
+    },
+    {
+     "t": "The {A} and the {B}",
+     "r": "added"
+    },
+    {
+     "t": "Nothing, he was careful",
+     "r": "literal"
+    },
+    {
+     "t": "His promise",
+     "r": "lost"
+    },
+    {
+     "t": "The {A}, but only a little",
+     "r": "lost"
+    }
+   ],
+   "why": "He followed the instruction exactly, and only for the {A}."
+  }
+ ],
+ "fits": [
+  {
+   "id": "adj3-wf-1",
+   "i": 0,
+   "w": "ruidoso/a",
+   "v": "cynic@4",
+   "gaps": 1,
+   "say": "Duermo con tapones en los oídos, y aun así oigo roncar al vecino. No vuelvo a un hotel tan ___.",
+   "en": "I sleep with earplugs in, and I can still hear the neighbour snoring. I'm not coming back to such a loud hotel.",
+   "options": [
+    [
+     "ruidoso"
+    ],
+    [
+     "silencioso"
+    ],
+    [
+     "acogedor"
+    ],
+    [
+     "céntrico"
+    ],
+    [
+     "tranquilo"
+    ],
+    [
+     "bonito"
+    ]
+   ],
+   "why": "Snoring through earplugs: the problem is the noise."
+  },
+  {
+   "id": "adj3-wf-2",
+   "i": 19,
+   "w": "roto/a",
+   "v": "undecided@3",
+   "gaps": 2,
+   "say": "¿La tele está ___ o solo ___? No sé si llamar al técnico o buscar el enchufe.",
+   "en": "Is the TV broken, or just unplugged? I don't know whether to call the repairman or look for the socket.",
+   "options": [
+    [
+     "rota",
+     "desenchufada"
+    ],
+    [
+     "nueva",
+     "desenchufada"
+    ],
+    [
+     "rota",
+     "sucia"
+    ],
+    [
+     "encendida",
+     "desenchufada"
+    ],
+    [
+     "rota",
+     "torcida"
+    ],
+    [
+     "moderna",
+     "desenchufada"
+    ]
+   ],
+   "why": "The repairman is for \"broken\", the socket for \"unplugged\"."
+  },
+  {
+   "id": "adj3-wf-3",
+   "i": 39,
+   "w": "terrible",
+   "v": "joker@3",
+   "gaps": 1,
+   "say": "Canto en la ducha y el gato pide salir. Canto en el coche y el coche se para. Debo de tener una voz ___.",
+   "en": "I sing in the shower and the cat asks to be let out. I sing in the car and the car stops. I must have a terrible voice.",
+   "options": [
+    [
+     "terrible"
+    ],
+    [
+     "preciosa"
+    ],
+    [
+     "excelente"
+    ],
+    [
+     "perfecta"
+    ],
+    [
+     "agradable"
+    ],
+    [
+     "suave"
+    ]
+   ],
+   "why": "Even the cat and the car can't stand it."
+  },
+  {
+   "id": "adj3-wf-4",
+   "i": 11,
+   "w": "frágil",
+   "v": "fewwords@4",
+   "gaps": 2,
+   "say": "Caja ___. La llevo yo. Tú lleva los ___.",
+   "en": "Fragile box. I'll take it. You take the cushions.",
+   "options": [
+    [
+     "frágil",
+     "cojines"
+    ],
+    [
+     "frágil",
+     "espejos"
+    ],
+    [
+     "vacía",
+     "cojines"
+    ],
+    [
+     "frágil",
+     "jarrones"
+    ],
+    [
+     "ligera",
+     "cojines"
+    ],
+    [
+     "frágil",
+     "vasos"
+    ]
+   ],
+   "why": "He takes the risky box and leaves you what can't break."
+  },
+  {
+   "id": "adj3-wf-5",
+   "i": 7,
+   "w": "picante",
+   "v": "polite@4",
+   "gaps": 2,
+   "say": "Si la salsa es demasiado ___ para usted, le traigo un vaso de ___. Yo cuidé de un dragón, en el teatro.",
+   "en": "If the sauce is too spicy for you, I'll bring you a glass of milk. I used to look after a dragon, at the theatre.",
+   "options": [
+    [
+     "picante",
+     "leche"
+    ],
+    [
+     "picante",
+     "vinagre"
+    ],
+    [
+     "fría",
+     "leche"
+    ],
+    [
+     "picante",
+     "tequila"
+    ],
+    [
+     "barata",
+     "leche"
+    ],
+    [
+     "roja",
+     "leche"
+    ]
+   ],
+   "why": "Milk puts out the fire, as anyone who looks after dragons knows."
+  },
+  {
+   "id": "adj3-wf-6",
+   "i": 14,
+   "w": "enorme",
+   "v": "bigtalk@3",
+   "gaps": 2,
+   "say": "Mi próximo proyecto es tan ___ que no me cabe en la cabeza. Por eso todavía no lo he ___.",
+   "en": "My next project is so huge that it doesn't fit in my head. That's why I haven't started it yet.",
+   "options": [
+    [
+     "enorme",
+     "empezado"
+    ],
+    [
+     "diminuto",
+     "empezado"
+    ],
+    [
+     "enorme",
+     "olvidado"
+    ],
+    [
+     "sencillo",
+     "empezado"
+    ],
+    [
+     "enorme",
+     "perdido"
+    ],
+    [
+     "corto",
+     "empezado"
+    ]
+   ],
+   "why": "Too big for his head, so, as always, he hasn't begun."
+  },
+  {
+   "id": "adj3-wf-7",
+   "i": 18,
+   "w": "desordenado/a",
+   "v": "fussy@4",
+   "gaps": 1,
+   "say": "He contado las cucharas, he doblado las servilletas y he alineado los vasos. ¿Cómo puedes decir que este cajón sigue ___?",
+   "en": "I've counted the spoons, folded the napkins and lined up the glasses. How can you say this drawer is still messy?",
+   "options": [
+    [
+     "desordenado"
+    ],
+    [
+     "ordenado"
+    ],
+    [
+     "perfecto"
+    ],
+    [
+     "impecable"
+    ],
+    [
+     "precioso"
+    ],
+    [
+     "bonito"
+    ]
+   ],
+   "why": "He's offended: after all that work, someone still finds it messy."
+  },
+  {
+   "id": "adj3-wf-8",
+   "i": 33,
+   "w": "vivo/a",
+   "v": "whirlwind@4",
+   "gaps": 2,
+   "say": "El tronco estaba ___: abrió un ojo, bostezó y se fue nadando. Era un ___.",
+   "en": "The log was alive: it opened one eye, yawned and swam away. It was a crocodile.",
+   "options": [
+    [
+     "vivo",
+     "cocodrilo"
+    ],
+    [
+     "vivo",
+     "barco"
+    ],
+    [
+     "podrido",
+     "cocodrilo"
+    ],
+    [
+     "vivo",
+     "árbol"
+    ],
+    [
+     "hueco",
+     "cocodrilo"
+    ],
+    [
+     "roto",
+     "cocodrilo"
+    ]
+   ],
+   "why": "Things that yawn and swim away aren't logs."
+  },
+  {
+   "id": "adj3-wf-9",
+   "i": 34,
+   "w": "dormido/a",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "El despertador sonó a las siete, pero yo seguí ___ hasta las diez. Menos mal que hoy es ___.",
+   "en": "The alarm went off at seven, but I stayed asleep until ten. Luckily, today is Sunday.",
+   "options": [
+    [
+     "dormido",
+     "domingo"
+    ],
+    [
+     "despierto",
+     "domingo"
+    ],
+    [
+     "dormido",
+     "lunes"
+    ],
+    [
+     "dormido",
+     "martes"
+    ],
+    [
+     "levantado",
+     "domingo"
+    ],
+    [
+     "dormido",
+     "tarde"
+    ]
+   ],
+   "why": "Three extra hours of sleep are only lucky on a Sunday."
+  },
+  {
+   "id": "adj3-wf-10",
+   "i": 32,
+   "w": "entero/a",
+   "v": "literal@5",
+   "gaps": 1,
+   "say": "Dijiste que te habías comido la pizza ___. Queda un trozo en la caja. Por lo tanto, no es verdad.",
+   "en": "You said you had eaten the whole pizza. There is one slice left in the box. Therefore, it isn't true.",
+   "options": [
+    [
+     "entera"
+    ],
+    [
+     "fría"
+    ],
+    [
+     "deprisa"
+    ],
+    [
+     "anoche"
+    ],
+    [
+     "sin tenedor"
+    ],
+    [
+     "en el sofá"
+    ]
+   ],
+   "why": "One slice left means it wasn't the whole pizza."
+  },
+  {
+   "id": "adj3-wf-11",
+   "i": 40,
+   "w": "excelente",
+   "v": "cynic@4",
+   "gaps": 2,
+   "say": "El camarero es lento, el pan está duro y la silla cojea. Volveré mañana. El café es ___ y lo demás me da ___.",
+   "en": "The waiter is slow, the bread is hard and the chair wobbles. I'll be back tomorrow. The coffee is excellent and I don't mind the rest.",
+   "options": [
+    [
+     "excelente",
+     "igual"
+    ],
+    [
+     "asqueroso",
+     "igual"
+    ],
+    [
+     "excelente",
+     "miedo"
+    ],
+    [
+     "malísimo",
+     "igual"
+    ],
+    [
+     "excelente",
+     "asco"
+    ],
+    [
+     "aguado",
+     "igual"
+    ]
+   ],
+   "why": "One good thing is enough for him, and it's the coffee."
+  },
+  {
+   "id": "adj3-wf-12",
+   "i": 31,
+   "w": "parecido/a",
+   "v": "undecided@3",
+   "gaps": 2,
+   "say": "Los gemelos son tan ___ que siempre saludo al ___. ¿Sería más educado saludar a los dos a la vez?",
+   "en": "The twins are so similar that I always greet the wrong one. Would it be more polite to greet them both at once?",
+   "options": [
+    [
+     "parecidos",
+     "equivocado"
+    ],
+    [
+     "distintos",
+     "equivocado"
+    ],
+    [
+     "parecidos",
+     "correcto"
+    ],
+    [
+     "simpáticos",
+     "equivocado"
+    ],
+    [
+     "altos",
+     "equivocado"
+    ],
+    [
+     "parecidos",
+     "mío"
+    ]
+   ],
+   "why": "They look the same, so he always gets it wrong."
+  },
+  {
+   "id": "adj3-wf-13",
+   "i": 21,
+   "w": "resbaladizo/a",
+   "v": "joker@3",
+   "gaps": 1,
+   "say": "El suelo estaba ___, así que entré en la boda de rodillas y muy rápido.",
+   "en": "The floor was slippery, so I came into the wedding on my knees and very fast.",
+   "options": [
+    [
+     "resbaladizo"
+    ],
+    [
+     "pegajoso"
+    ],
+    [
+     "áspero"
+    ],
+    [
+     "seco"
+    ],
+    [
+     "alfombrado"
+    ],
+    [
+     "blando"
+    ]
+   ],
+   "why": "On his knees and very fast: he slipped."
+  },
+  {
+   "id": "adj3-wf-14",
+   "i": 38,
+   "w": "perfecto/a",
+   "v": "deadpan@3",
+   "gaps": 2,
+   "say": "Me encanta cuando no viene nadie. Hoy no ha venido nadie. Ha sido una fiesta ___, y pienso ___ otra.",
+   "en": "I love it when nobody comes. Today nobody came. It was a perfect party, and I'm going to have another one.",
+   "options": [
+    [
+     "perfecta",
+     "organizar"
+    ],
+    [
+     "terrible",
+     "organizar"
+    ],
+    [
+     "abarrotada",
+     "organizar"
+    ],
+    [
+     "perfecta",
+     "prohibir"
+    ],
+    [
+     "ruidosa",
+     "organizar"
+    ],
+    [
+     "perfecta",
+     "olvidar"
+    ]
+   ],
+   "why": "No guests is what she loves, so she'll do it again."
+  },
+  {
+   "id": "adj3-wf-15",
+   "i": 12,
+   "w": "empinado/a",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "La cuesta es tan ___ que hasta el autobús ___ a mitad de camino. Yo ya subiré mañana.",
+   "en": "The hill is so steep that even the bus takes a rest halfway up. I'll go up tomorrow.",
+   "options": [
+    [
+     "empinada",
+     "descansa"
+    ],
+    [
+     "corta",
+     "descansa"
+    ],
+    [
+     "empinada",
+     "acelera"
+    ],
+    [
+     "llana",
+     "descansa"
+    ],
+    [
+     "ancha",
+     "descansa"
+    ],
+    [
+     "empinada",
+     "corre"
+    ]
+   ],
+   "why": "If the hill is too much for the bus, he's certainly not going up today."
+  },
+  {
+   "id": "adj3-wf-16",
+   "i": 27,
+   "w": "común",
+   "v": "literal@5",
+   "gaps": 2,
+   "say": "Es un error ___ llamar insecto a una araña. Las arañas tienen ocho ___. Los insectos, seis.",
+   "en": "It is a common mistake to call a spider an insect. Spiders have eight legs. Insects have six.",
+   "options": [
+    [
+     "común",
+     "patas"
+    ],
+    [
+     "común",
+     "alas"
+    ],
+    [
+     "valioso",
+     "patas"
+    ],
+    [
+     "común",
+     "antenas"
+    ],
+    [
+     "necesario",
+     "patas"
+    ],
+    [
+     "común",
+     "colas"
+    ]
+   ],
+   "why": "Many people get it wrong; you only have to count the legs."
+  },
+  {
+   "id": "adj3-wf-17",
+   "i": 35,
+   "w": "conocido/a",
+   "v": "cynic@4",
+   "gaps": 2,
+   "say": "Es un actor muy ___. En el bar nadie lo mira, y todos se esfuerzan mucho en ___.",
+   "en": "He's a very well-known actor. In the bar nobody looks at him, and they're all trying very hard to hide that they know.",
+   "options": [
+    [
+     "conocido",
+     "disimular"
+    ],
+    [
+     "desconocido",
+     "disimular"
+    ],
+    [
+     "conocido",
+     "saludarlo"
+    ],
+    [
+     "normal",
+     "disimular"
+    ],
+    [
+     "conocido",
+     "fotografiarlo"
+    ],
+    [
+     "poco conocido",
+     "disimular"
+    ]
+   ],
+   "why": "Not looking is hard work: they all recognised him."
+  },
+  {
+   "id": "adj3-wf-18",
+   "i": 41,
+   "w": "acogedor/a",
+   "v": "undecided@3",
+   "gaps": 1,
+   "say": "Había chimenea, mantas y un gato en el sillón. ¿Por qué me fui de un sitio tan ___?",
+   "en": "There was a fireplace, blankets and a cat in the armchair. Why did I leave such a cosy place?",
+   "options": [
+    [
+     "acogedor"
+    ],
+    [
+     "frío"
+    ],
+    [
+     "ruidoso"
+    ],
+    [
+     "feo"
+    ],
+    [
+     "húmedo"
+    ],
+    [
+     "abarrotado"
+    ]
+   ],
+   "why": "Fire, blankets, cat: he regrets leaving somewhere so cosy."
+  },
+  {
+   "id": "adj3-wf-19",
+   "i": 44,
+   "w": "apretado/a",
+   "v": "joker@3",
+   "gaps": 2,
+   "say": "Este traje me queda tan ___ que no puedo agacharme. Si se me cae la cartera, es ___.",
+   "en": "This suit is so tight on me that I can't bend down. If I drop my wallet, it's yours.",
+   "options": [
+    [
+     "apretado",
+     "tuya"
+    ],
+    [
+     "ancho",
+     "tuya"
+    ],
+    [
+     "apretado",
+     "mía"
+    ],
+    [
+     "suelto",
+     "tuya"
+    ],
+    [
+     "apretado",
+     "cara"
+    ],
+    [
+     "cómodo",
+     "tuya"
+    ]
+   ],
+   "why": "He can't pick it up, so you can keep it."
+  },
+  {
+   "id": "adj3-wf-20",
+   "i": 20,
+   "w": "pegajoso/a",
+   "v": "fewwords@4",
+   "gaps": 2,
+   "say": "Mesa ___. Pasé un trapo. Ahora puedes ___ tu libro encima.",
+   "en": "The table was sticky. I wiped it. Now you can put your book on it.",
+   "options": [
+    [
+     "pegajosa",
+     "dejar"
+    ],
+    [
+     "limpia",
+     "dejar"
+    ],
+    [
+     "pegajosa",
+     "mojar"
+    ],
+    [
+     "impecable",
+     "dejar"
+    ],
+    [
+     "pegajosa",
+     "perder"
+    ],
+    [
+     "pegajosa",
+     "cocinar"
+    ]
+   ],
+   "why": "He cleaned it so that your book wouldn't stick."
+  },
+  {
+   "id": "adj3-wf-21",
+   "i": 36,
+   "w": "disponible",
+   "v": "polite@4",
+   "gaps": 2,
+   "say": "Si el asiento de la ventana no está ___, el del pasillo me parece ___. Una vez crucé Francia dentro de un contrabajo.",
+   "en": "If the window seat isn't available, the aisle seat seems wonderful to me. I once crossed France inside a double bass.",
+   "options": [
+    [
+     "disponible",
+     "estupendo"
+    ],
+    [
+     "ocupado",
+     "estupendo"
+    ],
+    [
+     "disponible",
+     "terrible"
+    ],
+    [
+     "roto",
+     "estupendo"
+    ],
+    [
+     "disponible",
+     "imposible"
+    ],
+    [
+     "sucio",
+     "estupendo"
+    ]
+   ],
+   "why": "He's happy with any seat; he has travelled in worse."
+  },
+  {
+   "id": "adj3-wf-22",
+   "i": 45,
+   "w": "valioso/a",
+   "v": "bigtalk@3",
+   "gaps": 1,
+   "say": "He firmado todas mis camisetas viejas. Dentro de diez años, cuando todos me conozcan, serán muy ___.",
+   "en": "I've signed all my old T-shirts. In ten years, when everybody knows me, they'll be very valuable.",
+   "options": [
+    [
+     "valiosas"
+    ],
+    [
+     "baratas"
+    ],
+    [
+     "comunes"
+    ],
+    [
+     "feas"
+    ],
+    [
+     "inútiles"
+    ],
+    [
+     "normales"
+    ]
+   ],
+   "why": "He's sure his signature will be worth a fortune."
+  },
+  {
+   "id": "adj3-wf-23",
+   "i": 1,
+   "w": "afilado/a",
+   "v": "fussy@4",
+   "gaps": 2,
+   "say": "Un cuchillo bien ___ corta el pan. El tuyo lo ___. Mira esas pobres migas.",
+   "en": "A properly sharpened knife cuts bread. Yours crushes it. Look at those poor crumbs.",
+   "options": [
+    [
+     "afilado",
+     "aplasta"
+    ],
+    [
+     "afilado",
+     "corta"
+    ],
+    [
+     "guardado",
+     "aplasta"
+    ],
+    [
+     "afilado",
+     "mejora"
+    ],
+    [
+     "escondido",
+     "aplasta"
+    ],
+    [
+     "afilado",
+     "respeta"
+    ]
+   ],
+   "why": "A good knife cuts; yours has flattened the bread."
+  },
+  {
+   "id": "adj3-wf-24",
+   "i": 13,
+   "w": "poco profundo/a",
+   "v": "whirlwind@4",
+   "gaps": 2,
+   "say": "¡Crucé el lago andando! Era tan ___ que solo se me mojaron los ___. Y encontré una bici.",
+   "en": "I walked across the lake! It was so shallow that only my ankles got wet. And I found a bike.",
+   "options": [
+    [
+     "poco profundo",
+     "tobillos"
+    ],
+    [
+     "profundo",
+     "tobillos"
+    ],
+    [
+     "poco profundo",
+     "hombros"
+    ],
+    [
+     "hondo",
+     "tobillos"
+    ],
+    [
+     "poco profundo",
+     "ojos"
+    ],
+    [
+     "inmenso",
+     "tobillos"
+    ]
+   ],
+   "why": "You can only walk across, with wet ankles, if it's shallow."
+  },
+  {
+   "id": "adj3-wf-25",
+   "i": 22,
+   "w": "delicioso/a",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "La tarta estaba tan ___ que me ofrecí a ___ los platos, solo por estar cerca de lo que sobraba.",
+   "en": "The cake was so delicious that I offered to wash the plates, just to be near the leftovers.",
+   "options": [
+    [
+     "deliciosa",
+     "fregar"
+    ],
+    [
+     "asquerosa",
+     "fregar"
+    ],
+    [
+     "deliciosa",
+     "romper"
+    ],
+    [
+     "quemada",
+     "fregar"
+    ],
+    [
+     "deliciosa",
+     "tirar"
+    ],
+    [
+     "agria",
+     "fregar"
+    ]
+   ],
+   "why": "He's lazy, so the cake must have been very good."
+  },
+  {
+   "id": "adj3-wf-26",
+   "i": 26,
+   "w": "poco frecuente",
+   "v": "literal@5",
+   "gaps": 1,
+   "say": "El folleto dice: «Nieve en agosto». Aquí ha nevado en agosto una vez en cien años. Eso es ___.",
+   "en": "The brochure says, \"Snow in August.\" Here it has snowed in August once in a hundred years. That is rare.",
+   "options": [
+    [
+     "poco frecuente"
+    ],
+    [
+     "frecuente"
+    ],
+    [
+     "normal"
+    ],
+    [
+     "habitual"
+    ],
+    [
+     "seguro"
+    ],
+    [
+     "común"
+    ]
+   ],
+   "why": "He has checked the numbers: once in a century."
+  },
+  {
+   "id": "adj3-wf-27",
+   "i": 23,
+   "w": "asqueroso/a",
+   "v": "cynic@4",
+   "gaps": 2,
+   "say": "El café de esa máquina está ___. Aun así, siempre hay cola, porque es ___.",
+   "en": "The coffee from that machine is disgusting. Even so, there's always a queue, because it's free.",
+   "options": [
+    [
+     "asqueroso",
+     "gratis"
+    ],
+    [
+     "delicioso",
+     "gratis"
+    ],
+    [
+     "asqueroso",
+     "carísimo"
+    ],
+    [
+     "riquísimo",
+     "gratis"
+    ],
+    [
+     "asqueroso",
+     "horrible"
+    ],
+    [
+     "buenísimo",
+     "gratis"
+    ]
+   ],
+   "why": "People will drink anything if they don't have to pay."
+  },
+  {
+   "id": "adj3-wf-28",
+   "i": 25,
+   "w": "normal",
+   "v": "undecided@3",
+   "gaps": 1,
+   "say": "Mi vecino da las buenas noches a las farolas. Me dicen que no me preocupe, que es completamente ___. ¿Lo es?",
+   "en": "My neighbour says good night to the street lamps. They tell me not to worry, that it's completely normal. Is it?",
+   "options": [
+    [
+     "normal"
+    ],
+    [
+     "raro"
+    ],
+    [
+     "absurdo"
+    ],
+    [
+     "peligroso"
+    ],
+    [
+     "grave"
+    ],
+    [
+     "sospechoso"
+    ]
+   ],
+   "why": "\"Don't worry\" only goes with \"normal\", but he isn't convinced."
+  },
+  {
+   "id": "adj3-wf-29",
+   "i": 42,
+   "w": "cuidadoso/a",
+   "v": "joker@3",
+   "gaps": 2,
+   "say": "Soy tan ___ con mi móvil nuevo que todavía lleva el ___ puesto. Y el lazo.",
+   "en": "I'm so careful with my new phone that it still has its plastic on. And the bow.",
+   "options": [
+    [
+     "cuidadoso",
+     "plástico"
+    ],
+    [
+     "descuidado",
+     "plástico"
+    ],
+    [
+     "cuidadoso",
+     "golpe"
+    ],
+    [
+     "torpe",
+     "plástico"
+    ],
+    [
+     "cuidadoso",
+     "barro"
+    ],
+    [
+     "bruto",
+     "plástico"
+    ]
+   ],
+   "why": "He hasn't dared to unwrap it."
+  },
+  {
+   "id": "adj3-wf-30",
+   "i": 17,
+   "w": "ordenado/a",
+   "v": "deadpan@3",
+   "gaps": 1,
+   "say": "He metido en el armario todo lo que había en el suelo. La habitación está ___. El armario no opina.",
+   "en": "I've put everything that was on the floor into the wardrobe. The room is tidy. The wardrobe has no comment.",
+   "options": [
+    [
+     "ordenada"
+    ],
+    [
+     "desordenada"
+    ],
+    [
+     "abarrotada"
+    ],
+    [
+     "caótica"
+    ],
+    [
+     "llena"
+    ],
+    [
+     "inundada"
+    ]
+   ],
+   "why": "The room looks tidy because the mess has moved into the wardrobe."
+  },
+  {
+   "id": "adj3-wf-31",
+   "i": 47,
+   "w": "crujiente",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "Mi bocadillo era tan ___ que todo el cine se ___ cuando lo mordí.",
+   "en": "My sandwich was so crunchy that the whole cinema turned round when I bit into it.",
+   "options": [
+    [
+     "crujiente",
+     "giró"
+    ],
+    [
+     "blando",
+     "giró"
+    ],
+    [
+     "crujiente",
+     "durmió"
+    ],
+    [
+     "tierno",
+     "giró"
+    ],
+    [
+     "crujiente",
+     "relajó"
+    ],
+    [
+     "dulce",
+     "giró"
+    ]
+   ],
+   "why": "One loud bite, and everyone was looking at him."
+  },
+  {
+   "id": "adj3-wf-32",
+   "i": 4,
+   "w": "agrio/a",
+   "v": "literal@5",
+   "gaps": 2,
+   "say": "La leche caducó el día tres. Hoy es día ___. Está ___, como estaba previsto.",
+   "en": "The milk went out of date on the third. Today is the nineteenth. It is sour, as expected.",
+   "options": [
+    [
+     "diecinueve",
+     "agria"
+    ],
+    [
+     "diecinueve",
+     "fresca"
+    ],
+    [
+     "dos",
+     "agria"
+    ],
+    [
+     "diecinueve",
+     "deliciosa"
+    ],
+    [
+     "uno",
+     "agria"
+    ],
+    [
+     "diecinueve",
+     "perfecta"
+    ]
+   ],
+   "why": "Sixteen days too late, the milk is behaving exactly as it should."
+  },
+  {
+   "id": "adj3-wf-33",
+   "i": 49,
+   "w": "brillante",
+   "v": "cynic@4",
+   "gaps": 2,
+   "say": "Lleva unos zapatos tan ___ que se ve la cara en ellos. Por eso siempre anda mirando hacia ___.",
+   "en": "He wears shoes so shiny that he can see his face in them. That's why he always walks looking down.",
+   "options": [
+    [
+     "brillantes",
+     "abajo"
+    ],
+    [
+     "sucios",
+     "abajo"
+    ],
+    [
+     "brillantes",
+     "arriba"
+    ],
+    [
+     "viejos",
+     "abajo"
+    ],
+    [
+     "brillantes",
+     "atrás"
+    ],
+    [
+     "embarrados",
+     "abajo"
+    ]
+   ],
+   "why": "The shoes are his mirror, so he looks down."
+  },
+  {
+   "id": "adj3-wf-34",
+   "i": 29,
+   "w": "necesario/a",
+   "v": "undecided@3",
+   "gaps": 1,
+   "say": "Vamos a la playa en agosto, y he traído tres abrigos y un trineo. Empiezo a pensar que no era ___.",
+   "en": "We're going to the beach in August, and I've brought three coats and a sledge. I'm starting to think it wasn't necessary.",
+   "options": [
+    [
+     "necesario"
+    ],
+    [
+     "exagerado"
+    ],
+    [
+     "absurdo"
+    ],
+    [
+     "inútil"
+    ],
+    [
+     "ridículo"
+    ],
+    [
+     "demasiado"
+    ]
+   ],
+   "why": "He over-prepared, and he's slowly realising it."
+  },
+  {
+   "id": "adj3-wf-35",
+   "i": 50,
+   "w": "embarrado/a",
+   "v": "joker@3",
+   "gaps": 2,
+   "say": "Me caí en un charco. Estaba tan ___ que un perro me ___ como a un viejo amigo.",
+   "en": "I fell into a puddle. I was so muddy that a dog greeted me like an old friend.",
+   "options": [
+    [
+     "embarrado",
+     "saludó"
+    ],
+    [
+     "limpio",
+     "saludó"
+    ],
+    [
+     "embarrado",
+     "ignoró"
+    ],
+    [
+     "elegante",
+     "saludó"
+    ],
+    [
+     "embarrado",
+     "atacó"
+    ],
+    [
+     "arreglado",
+     "saludó"
+    ]
+   ],
+   "why": "Covered in mud, he looked like one of the family."
+  },
+  {
+   "id": "adj3-wf-36",
+   "i": 10,
+   "w": "podrido/a",
+   "v": "fewwords@4",
+   "gaps": 1,
+   "say": "No pises ese escalón. Está ___. Usa el otro.",
+   "en": "Don't step on that stair. It's rotten. Use the other one.",
+   "options": [
+    [
+     "podrido"
+    ],
+    [
+     "barnizado"
+    ],
+    [
+     "resistente"
+    ],
+    [
+     "firme"
+    ],
+    [
+     "nuevo"
+    ],
+    [
+     "restaurado"
+    ]
+   ],
+   "why": "He only warns you when something could break under you."
+  },
+  {
+   "id": "adj3-wf-37",
+   "i": 6,
+   "w": "salado/a",
+   "v": "polite@4",
+   "gaps": 2,
+   "say": "El arroz no está ___, qué va. Me he bebido la jarra entera y ahora miro el florero. ¿Le queda más ___?",
+   "en": "The rice isn't salty, not at all. I've drunk the whole jug and now I'm eyeing the flower vase. Do you have any more water?",
+   "options": [
+    [
+     "salado",
+     "agua"
+    ],
+    [
+     "salado",
+     "sal"
+    ],
+    [
+     "soso",
+     "agua"
+    ],
+    [
+     "salado",
+     "arroz"
+    ],
+    [
+     "quemado",
+     "agua"
+    ],
+    [
+     "soso",
+     "arroz"
+    ]
+   ],
+   "why": "He's too polite to complain, but he's dying of thirst."
+  },
+  {
+   "id": "adj3-wf-38",
+   "i": 28,
+   "w": "complicado/a",
+   "v": "bigtalk@3",
+   "gaps": 2,
+   "say": "Mi invento es tan ___ que nadie lo entiende. Bueno, tampoco funciona, pero eso es un ___.",
+   "en": "My invention is so complicated that nobody understands it. Well, it doesn't work either, but that's a detail.",
+   "options": [
+    [
+     "complicado",
+     "detalle"
+    ],
+    [
+     "sencillo",
+     "detalle"
+    ],
+    [
+     "complicado",
+     "desastre"
+    ],
+    [
+     "claro",
+     "detalle"
+    ],
+    [
+     "complicado",
+     "problema"
+    ],
+    [
+     "obvio",
+     "detalle"
+    ]
+   ],
+   "why": "For him, whether it works is a minor point."
+  },
+  {
+   "id": "adj3-wf-39",
+   "i": 48,
+   "w": "polvoriento/a",
+   "v": "fussy@4",
+   "gaps": 2,
+   "say": "¿Ves esa estantería tan ___? He escrito mi nombre con el ___. Y la fecha. Y una queja.",
+   "en": "Do you see that very dusty shelf? I've written my name with my finger. And the date. And a complaint.",
+   "options": [
+    [
+     "polvorienta",
+     "dedo"
+    ],
+    [
+     "limpia",
+     "dedo"
+    ],
+    [
+     "polvorienta",
+     "codo"
+    ],
+    [
+     "brillante",
+     "dedo"
+    ],
+    [
+     "polvorienta",
+     "talón"
+    ],
+    [
+     "reluciente",
+     "dedo"
+    ]
+   ],
+   "why": "There's so much dust that he can write in it."
+  },
+  {
+   "id": "adj3-wf-40",
+   "i": 37,
+   "w": "antiguo/a",
+   "v": "whirlwind@4",
+   "gaps": 2,
+   "say": "¡He encontrado una moneda ___ en el jardín! Tiene la cara de un emperador ___.",
+   "en": "I've found an ancient coin in the garden! It has the face of a Roman emperor on it.",
+   "options": [
+    [
+     "antigua",
+     "romano"
+    ],
+    [
+     "nueva",
+     "romano"
+    ],
+    [
+     "antigua",
+     "actual"
+    ],
+    [
+     "moderna",
+     "romano"
+    ],
+    [
+     "antigua",
+     "futuro"
+    ],
+    [
+     "reciente",
+     "romano"
+    ]
+   ],
+   "why": "A Roman emperor means the coin is two thousand years old."
+  },
+  {
+   "id": "adj3-wf-41",
+   "i": 46,
+   "w": "jugoso/a",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "El melocotón era tan ___ que tuve que comérmelo en la ___, vestido.",
+   "en": "The peach was so juicy that I had to eat it in the shower, with my clothes on.",
+   "options": [
+    [
+     "jugoso",
+     "ducha"
+    ],
+    [
+     "seco",
+     "ducha"
+    ],
+    [
+     "jugoso",
+     "biblioteca"
+    ],
+    [
+     "duro",
+     "ducha"
+    ],
+    [
+     "jugoso",
+     "cama"
+    ],
+    [
+     "pequeño",
+     "ducha"
+    ]
+   ],
+   "why": "With that much juice, the shower was the only safe place."
+  },
+  {
+   "id": "adj3-wf-42",
+   "i": 15,
+   "w": "diminuto/a",
+   "v": "literal@5",
+   "gaps": 2,
+   "say": "La habitación es ___. Si abro la maleta, no puedo abrir la ___. He elegido la maleta.",
+   "en": "The room is tiny. If I open my suitcase, I can't open the door. I have chosen the suitcase.",
+   "options": [
+    [
+     "diminuta",
+     "puerta"
+    ],
+    [
+     "enorme",
+     "puerta"
+    ],
+    [
+     "diminuta",
+     "boca"
+    ],
+    [
+     "espaciosa",
+     "puerta"
+    ],
+    [
+     "diminuta",
+     "carta"
+    ],
+    [
+     "amplia",
+     "puerta"
+    ]
+   ],
+   "why": "There's only room for one open thing at a time."
+  },
+  {
+   "id": "adj3-wf-43",
+   "i": 24,
+   "w": "sabio/a",
+   "v": "cynic@4",
+   "gaps": 1,
+   "say": "Nunca da consejos, nunca interrumpe y se va antes del karaoke. Por fin un hombre ___.",
+   "en": "He never gives advice, never interrupts and leaves before the karaoke. At last, a wise man.",
+   "options": [
+    [
+     "sabio"
+    ],
+    [
+     "pesado"
+    ],
+    [
+     "ruidoso"
+    ],
+    [
+     "grosero"
+    ],
+    [
+     "maleducado"
+    ],
+    [
+     "desesperado"
+    ]
+   ],
+   "why": "For the cynic, that's what wisdom looks like."
+  },
+  {
+   "id": "adj3-wf-44",
+   "i": 9,
+   "w": "maduro/a",
+   "v": "undecided@3",
+   "gaps": 2,
+   "say": "El mango está ___ hoy, pero mi madre viene dentro de una ___. ¿Se lo guardo, o me lo como y miento?",
+   "en": "The mango is ripe today, but my mother is coming in a week. Do I keep it for her, or eat it and lie?",
+   "options": [
+    [
+     "maduro",
+     "semana"
+    ],
+    [
+     "verde",
+     "semana"
+    ],
+    [
+     "maduro",
+     "hora"
+    ],
+    [
+     "duro",
+     "semana"
+    ],
+    [
+     "maduro",
+     "media hora"
+    ],
+    [
+     "podrido",
+     "semana"
+    ]
+   ],
+   "why": "Ripe today is too late in a week, so he has a real problem."
+  },
+  {
+   "id": "adj3-wf-45",
+   "i": 43,
+   "w": "suelto/a",
+   "v": "joker@3",
+   "gaps": 2,
+   "say": "Tenía un hilo ___ en el jersey. Tiré un poquito. Ahora llevo un ___.",
+   "en": "I had a loose thread on my jumper. I pulled it a little. Now I'm wearing a waistcoat.",
+   "options": [
+    [
+     "suelto",
+     "chaleco"
+    ],
+    [
+     "suelto",
+     "abrigo"
+    ],
+    [
+     "bien cosido",
+     "chaleco"
+    ],
+    [
+     "suelto",
+     "traje"
+    ],
+    [
+     "firme",
+     "chaleco"
+    ],
+    [
+     "suelto",
+     "pijama"
+    ]
+   ],
+   "why": "The sleeves are gone: a jumper without sleeves is a waistcoat."
+  },
+  {
+   "id": "adj3-wf-46",
+   "i": 16,
+   "w": "abarrotado/a",
+   "v": "deadpan@3",
+   "gaps": 2,
+   "say": "El ascensor estaba ___, así que subí por la ___. Ocho pisos. Nadie. Maravilloso.",
+   "en": "The lift was packed, so I took the stairs. Eight floors. Nobody. Wonderful.",
+   "options": [
+    [
+     "abarrotado",
+     "escalera"
+    ],
+    [
+     "vacío",
+     "escalera"
+    ],
+    [
+     "abarrotado",
+     "ventana"
+    ],
+    [
+     "libre",
+     "escalera"
+    ],
+    [
+     "abarrotado",
+     "fachada"
+    ],
+    [
+     "silencioso",
+     "escalera"
+    ]
+   ],
+   "why": "She walks eight floors to avoid people, and enjoys it."
+  },
+  {
+   "id": "adj3-wf-47",
+   "i": 5,
+   "w": "amargo/a",
+   "v": "wit@3",
+   "gaps": 2,
+   "say": "Mi cuñado hace un café tan ___ que le echo cuatro cucharadas de ___. Le digo que soy goloso.",
+   "en": "My brother-in-law makes coffee so bitter that I put four spoonfuls of sugar in it. I tell him I have a sweet tooth.",
+   "options": [
+    [
+     "amargo",
+     "azúcar"
+    ],
+    [
+     "dulce",
+     "azúcar"
+    ],
+    [
+     "amargo",
+     "sal"
+    ],
+    [
+     "aguado",
+     "azúcar"
+    ],
+    [
+     "amargo",
+     "café"
+    ],
+    [
+     "amargo",
+     "vinagre"
+    ]
+   ],
+   "why": "The sweet tooth is a kind excuse: the coffee is terrible."
+  },
+  {
+   "id": "adj3-wf-48",
+   "i": 2,
+   "w": "suave",
+   "v": "literal@5",
+   "gaps": 2,
+   "say": "Hoy he tocado una serpiente. No está mojada: es seca y muy ___. La gente la imagina ___.",
+   "en": "Today I touched a snake. It isn't wet: it's dry and very smooth. People imagine it slimy.",
+   "options": [
+    [
+     "suave",
+     "viscosa"
+    ],
+    [
+     "húmeda",
+     "viscosa"
+    ],
+    [
+     "suave",
+     "seca"
+    ],
+    [
+     "pegajosa",
+     "viscosa"
+    ],
+    [
+     "suave",
+     "limpia"
+    ],
+    [
+     "mojada",
+     "viscosa"
+    ]
+   ],
+   "why": "He corrects a mistake: snakes are dry and smooth, not slimy."
+  },
+  {
+   "id": "adj3-wf-49",
+   "i": 30,
+   "w": "obvio/a",
+   "v": "cynic@4",
+   "gaps": 1,
+   "say": "Preguntó muy serio quién se había comido la tarta. Tenía nata en la nariz. La respuesta era bastante ___.",
+   "en": "Very seriously, he asked who had eaten the cake. He had cream on his nose. The answer was quite obvious.",
+   "options": [
+    [
+     "obvia"
+    ],
+    [
+     "misteriosa"
+    ],
+    [
+     "difícil"
+    ],
+    [
+     "complicada"
+    ],
+    [
+     "dudosa"
+    ],
+    [
+     "secreta"
+    ]
+   ],
+   "why": "The cream on his nose answers his own question."
+  },
+  {
+   "id": "adj3-wf-50",
+   "i": 3,
+   "w": "áspero/a",
+   "v": "undecided@3",
+   "gaps": 2,
+   "say": "Este jersey es precioso, pero muy ___. ¿Lo llevo con una camiseta ___, o sufro en silencio?",
+   "en": "This jumper is beautiful, but very rough. Do I wear it with a T-shirt underneath, or suffer in silence?",
+   "options": [
+    [
+     "áspero",
+     "debajo"
+    ],
+    [
+     "suave",
+     "debajo"
+    ],
+    [
+     "áspero",
+     "encima"
+    ],
+    [
+     "cómodo",
+     "debajo"
+    ],
+    [
+     "áspero",
+     "en la mano"
+    ],
+    [
+     "esponjoso",
+     "debajo"
+    ]
+   ],
+   "why": "A T-shirt underneath keeps the rough wool off his skin."
+  },
+  {
+   "id": "adj3-wf-51",
+   "i": 8,
+   "w": "crudo/a",
+   "v": "joker@3",
+   "gaps": 1,
+   "say": "El pollo todavía estaba ___, así que cenamos cereales. Nadie ha preguntado por el postre.",
+   "en": "The chicken was still raw, so we had cereal for dinner. Nobody has asked about dessert.",
+   "options": [
+    [
+     "crudo"
+    ],
+    [
+     "caliente"
+    ],
+    [
+     "jugoso"
+    ],
+    [
+     "crujiente"
+    ],
+    [
+     "delicioso"
+    ],
+    [
+     "tierno"
+    ]
+   ],
+   "why": "You can't serve raw chicken, so cereal it was."
+  }
+ ]
+}
