@@ -20,10 +20,12 @@
 // [question, meaning]) and you answer it with the words given; the word's example sentence is the answer (every pack in
 // every language). Test mode adds Voices: the voiced sentences (games/trains-voices.js). How tricky? (Easy, Medium,
 // Hard, Expert: extra word carriages) and
-// how the levels unlock are in games/trains-tricky.js.
+// how the levels unlock are in games/trains-tricky.js. Word mode (30 Dec 2026) and the one retry after a miss, in every mode:
+// games/trains-words.js.
 const SNTMODE = [
   ['tr', 'Translate'],
-  ['q', 'Question']
+  ['q', 'Question'],
+  ['w', 'Word'] // spell a word: games/trains-words.js (only the languages it has)
 ];
 const sntHasQ = () => C.some(c => c.q);
 // Other right word orders (Dec 2026): the word's "xa" (the same words in another order, e.g. a time phrase moved:
@@ -120,8 +122,13 @@ function sntPool(len, qm, vm) {
   let [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2);
   const pk = sntPicked(),
     open = pk.length ? openIn(pk) : openC(),
-    from = vm ? tvoPool(open, vm) : qm ? open : open.map(tslSwap), // Translate: slot swaps (games/trains-slots.js)
-    // Voiced only (Test mode): the voiced sentences, every length (games/trains-voices.js)
+    fits = c => {
+      const k = sntToks((c.x || [])[0]).length;
+      return k >= lo && k <= hi;
+    },
+    // Voiced only (Test mode): the voiced sentences, every length. Translate: slot swaps (games/trains-slots.js) and
+    // voiced sentences mixed in (games/trains-voices.js)
+    from = vm ? tvoPool(open, vm) : qm ? open : tvoMix(open.map(tslSwap), fits),
     seen = new Set(),
     out = [];
   // Voiced only: every length, but the ones that fit the length picked come first (her wish, 18 Dec 2026)
@@ -158,22 +165,25 @@ function sntHero(words) {
   }).join('');
   return `<svg class="snhero" viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="snsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fff1d6"/></linearGradient></defs><rect width="800" height="230" fill="url(#snsky)"/><circle cx="690" cy="58" r="44" fill="#ffe7a3" opacity=".6"/><circle cx="690" cy="58" r="30" fill="#ffd166"/><g class="cloud" fill="#fff"><ellipse cx="120" cy="50" rx="44" ry="15"/><ellipse cx="150" cy="40" rx="28" ry="14"/></g><g class="cloud c2" fill="#fff" opacity=".85"><ellipse cx="420" cy="34" rx="36" ry="12"/><ellipse cx="444" cy="27" rx="22" ry="11"/></g><path d="M0 150c90-60 190-70 300-34s200 20 300-20 160-20 200 0v134H0z" fill="#b7e0a8"/><path d="M0 182c120-34 240-40 380-18s260 10 420-10v76H0z" fill="#8fcf86"/><g fill="#5fae5a" stroke="#3c7d3a" stroke-width="2"><circle cx="90" cy="150" r="16"/><circle cx="240" cy="142" r="12"/><circle cx="330" cy="152" r="14"/></g><g stroke="#2b2233" stroke-width="3" stroke-linejoin="round"><path d="M612 196V120h160v76z" fill="#fff4e0"/><path d="M600 122l92-36 92 36z" fill="#e5413b"/><rect x="636" y="140" width="30" height="30" rx="3" fill="#bfe6ff"/><rect x="718" y="140" width="30" height="56" rx="3" fill="#c98b5a"/><circle cx="692" cy="108" r="11" fill="#fff"/><path d="M692 101v7l5 3" fill="none" stroke-width="2.5"/></g><text class="snsign" x="692" y="134" text-anchor="middle">${esc(LANG.native || LANG.name)}</text><path d="M0 198h800" stroke="#9e9a92" stroke-width="10"/><path d="M0 214h800" stroke="#8a6b4a" stroke-width="4"/><path d="${Array.from({ length: 40 }, (_, i) => `M${i * 20 + 4} 218h10`).join('')}" stroke="#a5876a" stroke-width="6"/><g class="herotrain">${cars}<g transform="translate(${front} 132) scale(1.05)">${SNT_ENGINE_G}</g><g class="puffs" fill="#fff"><circle class="puff" cx="${front + 70}" cy="122" r="9"/><circle class="puff p2" cx="${front + 64}" cy="112" r="7"/><circle class="puff p3" cx="${front + 72}" cy="104" r="5"/></g></g></svg>`;
 }
-// the start screen's "Today's cargo" line: the Library pick, or all unlocked packs (kept up to date by onPick)
-const sntFrom = pk =>
-  pk.length
-    ? `Today’s cargo: sentences from your Library pick, ${esc(tName(pk.join('+')))}.`
-    : 'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.';
+// what the trains carry: the picked packs as pills, or all your open packs (kept up to date by onPick)
+const sntFrom = (pk, w) =>
+  `<span>${w ? 'Words from' : 'Sentences from'}</span><ul class="pkpills">${pk.length ? packPills(pk) : '<li><span class="pkall">All your open packs</span></li>'}</ul>` +
+  (pk.length
+    ? ''
+    : `<small>${w ? 'Words count for progress when you pick packs in the Library.' : 'Pick packs in the Library to practise those.'}</small>`);
 function sntSetup(cfg) {
   const pk = sntPicked(),
     hasQ = sntHasQ(),
-    open = trOpen(pk);
-  if (cfg.md !== 'q' || !hasQ) cfg.md = 'tr';
+    wm = cfg.md === 'w' && trwHas(),
+    open = trOpen(pk, wm);
+  if (!wm && (cfg.md !== 'q' || !hasQ)) cfg.md = 'tr';
+  cfg.wm = wm; // the levels that are shown
   if (cfg.t === 'xl' && LANG.script === 'kana') cfg.t = 'l';
   if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<h3 class="snttl">Trains</h3><div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><p>Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${sntFrom(pk)}</p></div></div>
- <div class="sntrow"><div><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
+    html: `<h3 class="snttl">Trains</h3><div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><p id="snlede">Every word is a carriage. Put them in the correct order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><div class="snfrom">${sntFrom(pk, wm)}</div></div></div>
+ <div class="sntrow"><div id="snlen"><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
    .filter(([v]) => v !== 'xl' || LANG.script !== 'kana')
@@ -183,27 +193,69 @@ function sntSetup(cfg) {
    )
    .join('')}</div></div>
  <div><h4 id="snz">How many questions?</h4><div class="seg sntix" role="group" aria-labelledby="snz" data-k="n">${SNTSIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${v < 0 ? 'Survival: play until you lose all three lives' : `${v} questions`}"><b>${v < 0 ? '∞' : v}</b>${v < 0 ? `<span>${l}</span>` : ''}</button>`).join('')}</div></div></div>
- <h4 id="sntd">How tricky?</h4><div class="seg sntix trlv" role="group" aria-labelledby="sntd" data-k="d">${TRLV.map(
-   ([v, l, d], i) =>
-     `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : d}" title="${i > open ? 'Locked' : d}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`
- ).join('')}</div>${trNextHTML(pk)}${S.petTest ? `<div class="hctl trvo">${vrSeg(cfg)}</div>` : ''}
- ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.map(
-   ([v, l]) =>
-     `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`
- ).join('')}</div><button class="pri go" id="sgo"></button></div>`,
+ <h4 id="sntd">How tricky?</h4><div class="seg sntix trlv" role="group" aria-labelledby="sntd" data-k="d">${sntLevels(cfg, open)}</div><p class="hh trnote" id="trlvn"></p><div id="trnext">${trNextHTML(pk, wm)}</div>${S.petTest ? `<div class="hctl trvo">${vrSeg(cfg)}</div>` : ''}
+ ${hideCtl('trn')}<div class="gofoot trgo"><span class="gico trgico" aria-hidden="true"><svg viewBox="0 0 92 60">${SNT_ENGINE_G}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="seg trmd" role="group" aria-label="Mode" data-k="md">${SNTMODE.filter(
+   ([v]) => v !== 'w' || trwHas()
+ )
+   .map(
+     ([v, l]) =>
+       `<button data-v="${v}" aria-pressed="${cfg.md === v}"${v === 'q' && !hasQ ? ` disabled title="Question mode is coming later for ${esc(LANG.name)}"` : ''}>${l}</button>`
+   )
+   .join('')}</div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
       const n = cfg.n;
+      sntModeUpd(cfg);
+      if (cfg.md === 'tr') {
+        const pk = sntPicked();
+        sntAhead(pk.length ? openIn(pk) : openC());
+      }
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Survival');
       $('#dsum').textContent =
         n > 0
-          ? `${n} questions, about ${minsRange(n, 20, 35)} minutes`
+          ? `${n} questions, about ${cfg.md === 'w' ? minsRange(n, 12, 25) : minsRange(n, 20, 35)} minutes`
           : 'Survival, as long as your lives last';
       $('#sinfo').textContent =
-        n > 0
-          ? 'A chip for every 3 right.'
-          : 'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.';
+        n > 0 ? '' : 'Three lives: a second miss on the same train costs one. The day goes by as you play.';
     }
   };
+}
+// the four tickets of How tricky?
+const sntLevels = (cfg, open) =>
+  TRLV.map(([v, l, d], i) => {
+    const what = cfg.wm ? TRW_LV[v] : d;
+    return `<button data-v="${v}" aria-pressed="${cfg.d === v}"${i > open ? ' disabled' : ''} aria-label="${l}: ${i > open ? 'locked' : what}" title="${i > open ? 'Locked' : what}"><b>${i > open ? '🔒' : i + 1}</b><span>${l}</span></button>`;
+  }).join('');
+// Word mode has levels and options of its own: swap them when the mode changes (od: the level of the other kind)
+function sntModeUpd(cfg) {
+  const w = cfg.md === 'w',
+    pk = sntPicked();
+  if (w !== cfg.wm) {
+    [cfg.d, cfg.od] = [cfg.od || 'e', cfg.d];
+    cfg.wm = w;
+    const open = trOpen(pk, w);
+    if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
+    $('#stage [data-k="d"]').innerHTML = sntLevels(cfg, open);
+    $('#trnext').innerHTML = trNextHTML(pk, w);
+  }
+  $('#snlen').hidden = w;
+  $('#trlvn').textContent = w ? TRW_LV[cfg.d] + '.' : '';
+  $('#snlede').textContent = w
+    ? `Every carriage is a piece of a word. Put them in the correct order to spell the word in ${LANG.name}, and the engine pulls your train out of the station.`
+    : `Every word is a carriage. Put them in the correct order to make a sentence in ${LANG.name}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.`;
+  const from = $('#stage .snfrom');
+  if (from) from.innerHTML = sntFrom(pk, w);
+  // the options: What you get belongs to Word mode, the other two to the sentences
+  for (const [k, on] of [
+    ['say', !w],
+    ['tr', !w],
+    ['ask', w && canSpeak()]
+  ])
+    for (const e of [$('#h-trn-' + k), $(`#stage [data-hk="${k}"]`)])
+      if (e) e.style.display = on ? '' : 'none';
+  const note = $('#stage .hctl[data-hm] .hh');
+  if (note) note.style.display = w ? 'none' : '';
+  const vo = $('#stage .trvo');
+  if (vo) vo.style.display = w ? 'none' : '';
 }
 SUI.trn = cfg => sntSetup(cfg);
 // the engine at the front of the train (on the right): it moves along as the sentence grows
@@ -214,27 +266,36 @@ let sb = null;
 function trnGo(cfg) {
   sntGo(cfg, 'trn');
 }
+// what a Translate game needs, fetched ahead
+const sntAhead = open => Promise.all([tslNeed() ? tslLoad() : 0, tvoNeed(open) ? tvoLoad(open) : 0]);
 function sntGo(cfg, m) {
   let endless = cfg.n === -1,
     n = endless ? 20 : cfg.n;
-  const qm = cfg.md === 'q' && sntHasQ(),
-    vm = tvoOn(cfg) && vrMode(cfg), // Voiced only (Test mode): fetch the voiced files first (games/trains-voices.js)
+  const wm = cfg.md === 'w' && trwHas(),
+    qm = cfg.md === 'q' && sntHasQ(),
+    vm = !wm && tvoOn(cfg) && vrMode(cfg), // Voiced only (Test mode): fetch the voiced files first (games/trains-voices.js)
     pk = sntPicked();
   if (vm) {
     const open = pk.length ? openIn(pk) : openC();
     if (tvoNeed(open)) return void tvoLoad(open).then(() => sntGo(cfg, m));
-  } else if (!qm && tslNeed()) return void tslLoad().then(() => sntGo(cfg, m)); // the slot lists first
-  if (trLv(cfg.d) > trOpen(pk)) cfg.d = TRLV[trOpen(pk)][0];
-  const pool = sntPool(cfg.t, qm && !vm, vm);
+  } else if (!qm && !wm) {
+    // the slot lists and the voiced sentences first (usually there already: sntAhead)
+    const open = pk.length ? openIn(pk) : openC();
+    if (tslNeed() || tvoNeed(open)) return void sntAhead(open).then(() => sntGo(cfg, m));
+  }
+  if (trLv(cfg.d) > trOpen(pk, wm)) cfg.d = TRLV[trOpen(pk, wm)][0];
+  const pool = wm ? trwPool() : sntPool(cfg.t, qm && !vm, vm);
   if (!pool.length)
     return toast(
-      vm === 'new'
-        ? 'Every voiced sentence here is marked already'
-        : vm
-          ? 'No voiced sentences in these packs yet'
-          : qm
-            ? 'No questions in these packs yet'
-            : 'No sentences in your packs yet'
+      wm
+        ? 'No words in your packs yet'
+        : vm === 'new'
+          ? 'Every voiced sentence here is marked already'
+          : vm
+            ? 'No voiced sentences in these packs yet'
+            : qm
+              ? 'No questions in these packs yet'
+              : 'No sentences in your packs yet'
     );
   if (vm === 'all' || vm === 'new') [n, endless] = [pool.length, false]; // one game with every one
   // Voiced only keeps the pool's order (the ones that fit the length first, each group already shuffled)
@@ -242,7 +303,7 @@ function sntGo(cfg, m) {
     vm && pool.length >= n
       ? pool.slice(0, n)
       : fillSet(pool.slice(0, Math.max(n, Math.min(pool.length, n * 2))), n);
-  sntSeen(q);
+  if (!wm) sntSeen(q);
   sb = {
     m,
     cfg,
@@ -256,6 +317,7 @@ function sntGo(cfg, m) {
     pick: pk.length > 0,
     pk,
     qm: qm && !vm,
+    wm,
     vm,
     endless
   };
@@ -275,6 +337,14 @@ function sntSeen(q) {
 // Endless: more sentences before the queue runs out (the ones not just played first)
 function sntTopUp(s) {
   if (s.i < s.q.length - 3) return;
+  if (s.wm) {
+    const was = new Set(s.q.slice(-20).map(c => c.id)),
+      all = trwPool(),
+      next = all.filter(c => !was.has(c.id)).slice(0, 20);
+    s.q.push(...(next.length ? mix(next) : fillSet(all, 10)));
+    s.n = s.q.length;
+    return;
+  }
   const last = new Set(s.q.slice(-30).map(c => c.ox || c.x[0])),
     pool = sntPool(s.cfg.t, s.qm),
     b = pool.filter(c => !last.has(c.ox || c.x[0])).slice(0, 20);
@@ -297,16 +367,17 @@ function sntNext() {
   if (s.i >= s.n) return sntEnd();
   stageEl.dataset.tod = SNTTOD[s.tod][0];
   const c = s.q[s.i],
-    raw = sntToks(c.x[0]),
+    w = s.wm ? trwTiles(c, s.cfg.d) : null, // Word mode: the pieces of a word (games/trains-words.js)
+    raw = w ? w.toks : sntToks(c.x[0]),
     lead = (raw[0].match(/^[¿¡]+/) || [''])[0],
     end = (raw[raw.length - 1].match(SNTEND) || [''])[0],
     toks = raw.slice();
   // the tiles: no opening ¿ ¡, no capital on the first word, no end mark (the sentence shows them when placed)
   toks[0] = toks[0].slice(lead.length);
-  if (LANG.script !== 'kana') toks[0] = sntCase(toks[0]);
+  if (LANG.script !== 'kana' && !w) toks[0] = sntCase(toks[0]);
   toks[toks.length - 1] = toks[toks.length - 1].slice(0, toks[toks.length - 1].length - end.length);
   // the extra words for this level (games/trains-tricky.js); the tiles are the sentence's words, then the extras
-  const all = toks.concat(trExtras(toks, s.cfg.d, s.qm, c));
+  const all = toks.concat(w ? w.extra : trExtras(toks, s.cfg.d, s.qm, c));
   // shuffle until the order differs from the sentence (when it can)
   let order = all.map((t, k) => k);
   for (let k = 0; k < 12; k++) {
@@ -315,7 +386,7 @@ function sntNext() {
   }
   const trOn = hideOf('trn', 'tr') === 'on',
     ask = s.qm ? c.q : c.x; // what's shown and read aloud: the question, or the sentence to rebuild
-  s.cur = { c, toks, all, order, picked: [], lead, end, ask, ok: sntOrders(c, toks) };
+  s.cur = sntCur({ c, toks, all, order, lead, end, ask, ok: w ? trwOk(c) : sntOrders(c, toks), w: !!w });
   $('#stage').innerHTML =
     progHTML(
       s,
@@ -324,34 +395,37 @@ function sntNext() {
         : 'Trains',
       'Train'
     ) +
-    `<div class="sntq${s.qm ? ' sntqq' : ''}">${c.vr ? tvoTag(c) : ''}${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>` +
-    `<div class="sntscene">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="Your sentence" aria-live="polite"></div>` +
-    `<div class="sntbank th-train" id="sntbank" role="group" aria-label="Words to place"></div></div>` +
-    `<div class="act"><div class="nx"><div class="na">${c.vr ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
+    (w
+      ? trwHead(c)
+      : `<div class="sntq${s.qm ? ' sntqq' : ''}">${c.vr ? tvoTag(c) : ''}${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>`) +
+    `<div class="sntscene${w ? ' trw' : ''}">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="${w ? 'Your word' : 'Your sentence'}" aria-live="polite"></div>` +
+    `<div class="sntbank th-train" id="sntbank" role="group" aria-label="${w ? 'Pieces to place' : 'Words to place'}"></div></div>` +
+    `<div class="act"><div class="nx"><div class="na">${tvoRev(c) ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
-    const b = e.target.closest('[data-pk]');
+    const b = e.target.closest('[data-pk], [data-gap]');
     if (!b || s.cur.done) return;
-    s.cur.picked.splice(+b.dataset.pk, 1);
+    if (b.dataset.gap) s.cur.m.on = +b.dataset.gap;
+    else bldOff(s.cur.m, +b.dataset.pk);
     sntDraw();
   };
   $('#stage .sntbank').onclick = e => {
     const b = e.target.closest('[data-tk]');
     if (!b || s.cur.done || b.disabled) return;
-    s.cur.picked.push(+b.dataset.tk);
+    bldAdd(s.cur.m, +b.dataset.tk);
     sntDraw();
   };
   $('#sntclr').onclick = () => {
     if (s.cur.done) return;
-    s.cur.picked = [];
+    bldWipe(s.cur.m);
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
-  if (c.vr) {
+  if (tvoRev(c)) {
     vrBind($('#stage .sntq'), [c.vr], sntOnFor(s.cur)); // Approve / Drop above the train: marks it and goes on (core/voiced.js)
     $('#sntskip').onclick = sntSkip;
   }
-  if (hideOf('trn', 'say') === 'on') say(ask[0]);
+  if (w ? trwAsk() !== 'en' : hideOf('trn', 'say') === 'on') say(w ? c.es : ask[0]);
 }
 // after Approve or Drop (Test mode): on to the next train, answered or not (it counts neither way if not)
 function sntOn() {
@@ -379,7 +453,7 @@ function sntSkip() {
     'Skipped',
     `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
   );
-  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
+  if (tvoRev(cu.c)) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {
     s.i++;
     sntNext();
@@ -394,29 +468,34 @@ function sntDraw() {
     full = xtra ? cu.done : cu.picked.length === cu.toks.length, // with extras the end mark would give the length away
     look = (t, j) => {
       // how the word looks in the sentence: a capital (and ¿ ¡) on the first, the end mark after the last
+      if (cu.w) return t;
       if (j === 0) t = cu.lead + (LANG.script === 'kana' ? t : sntCase(t, true));
       if (full && j === cu.toks.length - 1) t += cu.end;
       return t;
     };
+  // the answer is in: the row that shows what was wrong (fixHTML in games/trains-words.js); all green when it was correct
+  const fix = cu.done
+    ? fixHTML(
+        cu.right ? cu.picked.map(k => cu.all[k]) : cu.toks,
+        cu.picked.map(k => cu.all[k]),
+        cu.w,
+        look
+      )
+    : null;
+  $('#sntans').classList.toggle('fixed', !!fix);
   // the carriages, then the engine at the front (on the right): it moves along as the train grows
-  $('#sntans').innerHTML =
-    (cu.picked.length
-      ? cu.picked
-          .map(
-            (k, j) =>
-              `<button type="button" class="stile${cu.done ? (cu.right || cu.all[k] === cu.toks[j] ? ' ok' : ' no') : ''}" data-pk="${j}" style="--i:${j}" lang="${L}"${cu.done ? ' disabled' : ''}>${esc(look(cu.all[k], j))}</button>`
-          )
-          .join('')
-      : '') + SNT_ENGINE;
-  // each tile keeps its number (its key) wherever the others go
-  $('#sntbank').innerHTML = cu.order
-    .map(
-      (k, n) =>
-        `<button type="button" class="stile" data-tk="${k}"${n < 9 ? ` data-n="${n + 1}" aria-keyshortcuts="${n + 1}"` : ''} lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${n < 9 ? `<kbd class="snk" aria-hidden="true">${n + 1}</kbd>` : ''}${esc(cu.all[k])}</button>`
-    )
-    .join('');
+  $('#sntans').innerHTML = (fix ? fix.html : bldHTML(cu.m, (k, j) => look(cu.all[k], j))) + SNT_ENGINE;
+  // each tile keeps its number (its key) wherever the others go; at the end what the colours mean stands there
+  if (fix) $('#sntbank').innerHTML = cu.right || cu.right === undefined ? '' : fix.key;
+  else
+    $('#sntbank').innerHTML = cu.order
+      .map(
+        (k, n) =>
+          `<button type="button" class="stile" data-tk="${k}"${n < 9 ? ` data-n="${n + 1}" aria-keyshortcuts="${n + 1}"` : ''} lang="${L}"${cu.picked.includes(k) || cu.done ? ' disabled' : ''}>${n < 9 ? `<kbd class="snk" aria-hidden="true">${n + 1}</kbd>` : ''}${esc(cu.all[k])}</button>`
+      )
+      .join('');
   const ck = $('#sntck');
-  if (ck) ck.disabled = cu.done || (xtra ? !cu.picked.length : cu.picked.length !== cu.toks.length);
+  if (ck) ck.disabled = !sntReady(cu);
 }
 // half a right answer: the second half moves the word up like a right answer anywhere else (record in core/state.js)
 function sntHalf(c) {
@@ -431,19 +510,22 @@ function sntHalf(c) {
 function sntCheck() {
   const s = sb,
     cu = s.cur;
-  const xtra = cu.all.length > cu.toks.length;
-  if (cu.done || (xtra ? !cu.picked.length : cu.picked.length !== cu.toks.length)) return;
-  const ok = cu.ok.has(cu.picked.map(k => cu.all[k].toLocaleLowerCase(LANG.code)).join('\u0001'));
-  cu.right = ok;
+  if (!sntReady(cu)) return;
+  const got = sntRight(cu), // right now
+    ok = got && !cu.tried; // … and the first time: only that counts
+  if (!got && !cu.tried) return sntRetry(s); // one more try (games/trains-words.js)
+  cu.right = got;
   cu.done = true;
-  beep(ok);
-  if (!ok) s.miss.push(cu.c);
-  if (!ok && s.endless) s.lives--;
+  beep(got);
+  if (!got && s.endless) s.lives--;
   if (ok && s.pick) sntHalf(cu.c);
   scored(s, ok);
   sntDraw();
-  $('#sntans').classList.add(ok ? 'go' : 'bump'); // the train drives off; a wrong order jolts
-  $('#stage .sntt').innerHTML = esc(cu.ask[1]);
+  $('#sntans').classList.remove('bump');
+  void $('#sntans').offsetWidth;
+  $('#sntans').classList.add(got ? 'go' : 'bump'); // the train drives off; a wrong order jolts
+  $('#stage .sntt').innerHTML = esc(cu.w ? cu.c.en : cu.ask[1]);
+  if (cu.w && autoSay !== 'none' && canSpeak()) say(cu.c.es);
   const over = s.endless ? s.lives <= 0 : s.i + 1 >= s.n;
   $('#stage .act .na').innerHTML = B('nx', over ? (s.endless ? 'Game over' : 'See results') : 'Next', 1);
   if (s.endless) {
@@ -452,11 +534,19 @@ function sntCheck() {
     lv.setAttribute('aria-label', `${s.lives} of 3 lives`);
   }
   $('#sntres').innerHTML = res(
-    ok ? 'good' : 'bad',
-    ok ? 'Correct' : s.endless ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}` : 'Not quite',
-    `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
+    got ? 'good' : 'bad',
+    got
+      ? ok
+        ? 'Correct'
+        : 'Correct on the second try'
+      : s.endless
+        ? `Not quite · ${s.lives ? '−1 life' : 'out of lives'}`
+        : 'Not quite',
+    cu.w
+      ? trwAnswer(cu.c)
+      : `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
   );
-  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
+  if (tvoRev(cu.c)) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {
     s.i++;
     if (s.endless && s.lives <= 0) s.n = s.i; // the game ends here
@@ -493,14 +583,14 @@ function sntEndHTML(s) {
     p = pct(s),
     lv = TRLV[trLv(s.cfg.d)],
     title = s.endless ? 'Out of lives' : perfect ? 'Perfect run!' : 'All trains have left',
-    kicker = `${s.qm ? 'Question' : 'Translate'} · ${lv[1]}`,
+    kicker = `${s.wm ? 'Word' : s.qm ? 'Question' : 'Translate'} · ${lv[1]}`,
     digits = t => [...String(t)].map(ch => `<i>${esc(ch)}</i>`).join(''),
     score = s.endless
-      ? `<b class="sesn">${digits(s.right)}</b><span>trains right</span>`
+      ? `<b class="sesn">${digits(s.right)}</b><span>trains correct</span>`
       : `<b class="sesn">${digits(s.right)}<em>/</em>${digits(s.n)}</b><span>correct the first time</span>`,
     stats = [
       ['Chips', `+${earned}`, 'chips'],
-      ['Right', `${p}%`, 'pct'],
+      ['Correct', `${p}%`, 'pct'],
       ...(s.endless
         ? [
             ['Best', best ? 'New best!' : String(S.bests.trn || 0), 'best'],
@@ -512,9 +602,9 @@ function sntEndHTML(s) {
       r.up !== null
         ? `<div class="seup" role="status"><span class="seburst" aria-hidden="true"></span><span class="sestar" aria-hidden="true">★</span><div><small>New level unlocked</small><b>${TRLV[r.up][1]}</b><span>${esc(TRLV[r.up][2])}.</span></div></div>`
         : '',
-    lvl = `<div class="selv"><h5><span>How tricky?</span> ${lv[1]}</h5><p>${esc(trEndMsg(s, r))}</p>${S.tdo ? '' : trTickList(s.pk, r.up === null ? r.tick : 0)}</div>`,
+    lvl = `<div class="selv"><h5><span>How tricky?</span> ${lv[1]}</h5><p>${esc(trEndMsg(s, r))}</p>${S.tdo ? '' : trTickList(s.pk, r.up === null ? r.tick : 0, s.wm)}</div>`,
     miss = s.miss.length
-      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small>${tvoWho(c)}</li>`).join('')}</ul>`
+      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => (s.wm ? `<li><span lang="${LANG.code}">${esc(c.es)}</span> ${spk(c.es)}<small>${esc(c.en)}</small></li>` : `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small>${tvoWho(c)}</li>`)).join('')}</ul>`
       : '';
   return (
     up + // what opened goes first, as on every end screen
@@ -533,10 +623,10 @@ function sntEndHTML(s) {
 game('trn', {
   onPick: () => {
     const e = $('#stage .snfrom');
-    if (e) e.innerHTML = sntFrom(sntPicked());
+    if (e) e.innerHTML = sntFrom(sntPicked(), setCfg && setCfg.cfg.md === 'w');
   },
   withNew: (s, ids) =>
-    playWith(ids, () => sntPool(s.cfg.t, s.qm).length > 3)
+    playWith(ids, () => (s.wm ? trwPool() : sntPool(s.cfg.t, s.qm)).length > 3)
       ? () => playWith(ids, () => trnGo(Object.assign({}, s.cfg)))
       : null,
   tab: 50,
@@ -550,8 +640,9 @@ game('trn', {
   sizes: [[4, 7, 12, 20, -1], 7],
   topic: t => (['s', 'm', 'l'].includes(t) ? t : 'm'),
   extra: d => ({
-    md: d.md === 'q' ? 'q' : 'tr',
+    md: d.md === 'q' || d.md === 'w' ? d.md : 'tr',
     d: TRLV.some(l => l[0] === d.d) ? d.d : 'e',
+    od: TRLV.some(l => l[0] === d.od) ? d.od : 'e', // the level of the other kind (Word mode, or the sentences)
     vo: d.md === 'v' ? 'on' : vrSetup(d) // Test mode: Voiced only (core/voiced.js; 'v' was the first try, as a mode)
   }),
   opts: [
@@ -572,6 +663,16 @@ game('trn', {
         ['off', 'Off']
       ],
       'Show the translation'
+    ],
+    [
+      'ask',
+      'en',
+      [
+        ['en', 'English'],
+        ['ear', 'Sound'],
+        ['both', 'Both']
+      ],
+      'What you get'
     ]
   ],
   optsNote:
@@ -596,9 +697,11 @@ game('trn', {
       ';mode=' +
       (a.vm || (a.cfg && vrMode(a.cfg) !== 'off')
         ? 'voices'
-        : a.md === 'q' || a.qm
-          ? 'question'
-          : 'translate') +
+        : a.md === 'w' || a.wm
+          ? 'word'
+          : a.md === 'q' || a.qm
+            ? 'question'
+            : 'translate') +
       ';tricky=' +
       (a.d || (a.cfg && a.cfg.d) || 'e');
   }

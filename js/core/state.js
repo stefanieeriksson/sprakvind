@@ -164,15 +164,17 @@ const today = () => {
 };
 // A word's box (her rules, 16 Dec 2026): a right answer goes up one box (a new word: to box 2), a wrong one down one and the
 // word is due at once. Box 2 = right once, 3 = twice, 4 and 5 = three times or more. Box 1 = never right, or lost again.
-// A pack's level, by the share of its words: Solid = 75% in box 3 or higher; Getting there = 50% in box 2 or higher and 15%
+// A pack's level, by the share of its words: Solid = 65% in box 4 or higher, so words that are Solid themselves (30 Dec 2026;
+// it was 75% in box 3, which came too early); Getting there = 50% in box 2 or higher and 15%
 // (of all the words) in box 3 or higher; Emerging ('shaky' in the code) = 15% in box 2 or higher. Time lowers nothing.
+const SOLID = 0.65;
 function status(oid) {
   const cs = C.filter(inT([oid])); // a pack, or a group inside one
   if (!cs.length) return 'need';
   const from = b => cs.filter(c => box(c.id).b >= b).length / cs.length,
     up = from(2),
     hi = from(3);
-  if (hi >= 0.75) return 'solid';
+  if (from(4) >= SOLID) return 'solid';
   if (up >= 0.5 && hi >= 0.15) return 'getting';
   return up >= 0.15 ? 'shaky' : 'need';
 }

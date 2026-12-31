@@ -27,6 +27,11 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   styles, each a block in its own style with its name on it, the picked one in a cyan ring (Enamel, Candy, Flat, Alien, Lab); Block colours (the palettes show only when it is on); Blocks show (Word, Symbol, Both); the
   palettes; the eight colour pickers in Test mode. No sample words, no preview.
 
+- **Which words** (30 Dec 2026, not in Match 3): Starts with (letters, several at once; `js/core/starts.js`, the Casino has it too) and the
+  words' own levels (Need, Emerging, Getting there, Solid), with Prioritize (those first, others fill up) or Only. The screen says how
+  many words you are short for the board, and Start stays off then. At most 8 packs a game, as before; with a letter on and
+  nothing picked they come from every open pack, not just the DNA groups. A letter and a level together often leave too few words: known.
+
 ## Themes and colours
 
 - One theme in all four games since 18 Dec 2026 (her choice): Lab v4, with no buttons under the game. Its faint, still picture is behind
@@ -66,6 +71,8 @@ it. The first time the start screen opens it shows Casual, 16 words, the word on
   again, until it stays empty. The arrows before the question (and the left / right keys) go to another one, as often as you like (Casual too).
   The stack keeps its size, ends where the board ends and scrolls; its blocks show the word | what it means. The
   score is the time; best time per board size (16, 30 or 56 words).
+- **Score** (Tempo and Casual, 31 Dec 2026): words right the first time that you never went past with the arrows, and the number of times
+  you used the arrows, on the end screen.
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
 - **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).

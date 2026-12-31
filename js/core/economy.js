@@ -2,7 +2,7 @@
 
 // ---------- chip economy: the Casino pays smaller wins, at most CAP chips a day; past that, he plays for a made-up charity ----------
 const CAP = 50,
-  WINS = [0, 1, 1, 2];
+  WINS = [0, 1, 1, 2, 3];
 const CHAR = [
   {
     id: 'wander',

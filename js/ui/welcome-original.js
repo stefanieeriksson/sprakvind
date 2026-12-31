@@ -59,7 +59,7 @@ function wel0HTML() {
     .join('')}</div></section>
  ${S.petTest && frHas() ? `<section class="welsec"><button type="button" class="welj" id="welfr"><span class="wji" aria-hidden="true">${gameSVG('bet')}</span><span><b>First round</b><small>7 questions at the Casino (Test mode)</small></span></button></section>` : ''}
  <details class="welhow"><summary>How it works</summary><ul>
-  <li><span class="whi wh-plant">${ic('plant')}</span><span><b>Your words grow in a garden.</b> Every new word is a seed. Get it right a few times and it sprouts, grows and flowers.</span></li>
+  <li><span class="whi wh-plant">${ic('plant')}</span><span><b>Your words grow in a garden.</b> Every new word is a seed. Get it correct a few times and it sprouts, grows and flowers.</span></li>
   <li><span class="whi wh-chip">${ic('chip')}</span><span><b>Earn chips as you play.</b> Spend them on helpers, and on hats, scarves and more to dress up your pet.</span></li>
   <li><span class="whi wh-flame">${ic('flame')}</span><span><b>Practise a little every day.</b> Your streak grows, and words come back just before you forget them.</span></li>
  </ul></details>

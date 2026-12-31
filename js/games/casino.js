@@ -44,9 +44,10 @@ SUI.bet = (cfg, D) => {
     )
   );
   return {
-    html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
+    html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A correct answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  ${wkRow()}<h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
+ ${swHas() ? `<div class="cassw" id="cassw"><h4 id="tsw">Starts with</h4>${swRow(cfg.sw, 'tsw')}<p class="swnote" id="swnote" role="status"></p></div>` : ''}
  ${hideCtl('bet')}<div class="gofoot tfoot"><span class="gico cgico" aria-hidden="true">${chipStackSvg()}</span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="deal" id="sgo"></button></div>`,
     upd: cfg => {
       $('#sgo').textContent = cfg.n ? `Deal ${cfg.n} questions` : 'Deal a surprise round';
@@ -64,6 +65,10 @@ SUI.bet = (cfg, D) => {
       if (!n) t += (t ? ' <!---->' : '') + 'The reels decide the length.';
       $('#sinfo').innerHTML = t;
       wkSync(cfg);
+      casShort(cfg);
+      // the 4 chip needs syllables: only the languages that have them
+      if (!trwHas())
+        for (const e of [$('#h-bet-typ'), $('#stage [data-hk="typ"]')]) if (e) e.style.display = 'none';
     },
     // the kind of question changes what the start bar says
     bind: () => {
@@ -78,11 +83,53 @@ SUI.bet = (cfg, D) => {
   };
 };
 
+// Starts with: how many words there are, and how many short of the set (they come back to fill it, so it can still start)
+function casShort(cfg) {
+  const row = $('#cassw');
+  if (!row) return;
+  row.hidden = wkOf(cfg.t) !== 'orig'; // the other kinds of question don't use it
+  const test = row.hidden ? null : swTest(cfg.sw),
+    ids = tIds(cfg.t),
+    have = test ? (ids.length ? openIn(ids) : openC()).filter(c => test(c.es)).length : 0,
+    short = test && cfg.t !== '*' ? Math.max(0, (cfg.n || 7) - have) : 0;
+  $('#swnote').textContent = !test
+    ? ''
+    : !have
+      ? `No words here start with ${swName(cfg.sw)}. Pick more packs.`
+      : short
+        ? `${pl(have, 'word')} start with ${swName(cfg.sw)}: ${short} short, so some come back. Pick more packs for new ones.`
+        : cfg.t === '*'
+          ? ''
+          : `${pl(have, 'word')} to choose from.`;
+  $('#sgo').disabled = !!test && !have;
+}
+// The 4th chip (a switch on the start screen, off at first; her design, 31 Dec 2026): on a word asked in English you can bet 4
+// and do without the four answers: you build the word from syllables, Easy with the crates of Trains' Easy
+// and a few more wrong ones,
+// Advanced with those of its Expert, as in the Study Hall
+// (bldOpen in games/trains-words.js; only the languages that has syllables).
+const CAS_4TH = { easy: 'e', adv: 'x' }; // the setting → the Trains level of the pieces
+const casCan = c => c.dir === 'p' && !bs.wk && !!CAS_4TH[hideOf('bet', 'typ')] && bldCan(c);
+function casBuild(c, onDone) {
+  $('#stage .opts').insertAdjacentHTML(
+    'afterend',
+    `<div class="casbuild slot hid" style="display:none">${BLD_HTML}<div class="castb"><button type="button" class="pri" id="casok">Check</button></div></div>`
+  );
+  const ok = $('#casok'),
+    b = bldOpen($('#stage .casbuild'), c, CAS_4TH[hideOf('bet', 'typ')], ready => (ok.disabled = !ready));
+  ok.onclick = () => {
+    const x = b.check();
+    if (!x) return; // a first miss: the second try
+    ok.parentNode.style.visibility = 'hidden'; // Next is on the result card
+    onDone(x.ok, '', x.second);
+  };
+}
+
 // ---------- The Casino ----------
 // A back-room table where he bets chips on the words he knows. Chips go onto the table when he bets; a win slides
 // them back doubled, a loss gets raked away. Three right in a row heats the table up and offers double or nothing.
 let bs = null;
-const BETL = ['Hunch', 'Fairly sure', 'Confident'];
+const BETL = ['Hunch', 'Fairly sure', 'Confident', 'Build it']; // the 4 chip's name is a first try
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FLAME =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.5c.4 3.3 2.7 5 4.3 7.2A8 8 0 0 1 19 13.4 7 7 0 0 1 5 13.6c0-2.9 1.4-4.9 3-6.3.1 2 1 3.3 2.3 3.9-.3-3.6 1.1-6.9 2.9-9.7z"/><path d="M12 22a3.9 3.9 0 0 1-3.9-4c0-2 1.3-3.2 2.4-4.4.3 1.3 1 2 1.9 2.4.6-1.1.6-2.4.4-3.6 1.8 1.4 3.1 3.2 3.1 5.6A3.9 3.9 0 0 1 12 22z" fill="#fff5fa"/></svg>';
@@ -225,9 +272,9 @@ function houseSpot(s) {
 }
 // the bet row: the question, no bet or one of the three chips, and the pot (lim() = the most you can bet).
 // 0 = "No bet" (21 Dec 2026, her idea): the word counts as usual, no chips move.
-const betRow = (note, lim) =>
+const betRow = (note, lim, four) =>
   `<div class="betrow"><div class="bask"><b>How sure are you?</b><span>${note || 'Bet before the options show.'}</span></div>
-  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${[1, 2, 3].map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
+  <div class="bchips" role="group" aria-label="Your bet"><button class="bchip none" data-b="0" aria-label="No bet: no chips move"><span class="disc c9" aria-hidden="true"><b>0</b></span><span class="pl">No bet</span></button>${(four ? [1, 2, 3, 4] : [1, 2, 3]).map(b => `<button class="bchip" data-b="${b}" ${b > lim() ? 'disabled' : ''} aria-label="Bet ${pl(b, 'chip')}: ${BETL[b - 1]}"><span class="disc c${b - 1}" aria-hidden="true"><b>${b}</b></span><span class="pl">${BETL[b - 1]}</span></button>`).join('')}</div>
   <div class="pot" id="pot" aria-hidden="true"><span class="potl" id="potl">Your bet</span><div class="pst" id="pst"></div><div class="pst" id="pwin"></div><i class="rake" id="rake"></i></div></div>`;
 // the result card's title: what the answer did to your chips (pay: casPay's answer)
 function payTitle(ok, pay, stake) {
@@ -280,6 +327,8 @@ function betNext() {
   }
   const base = s.q[s.i],
     c = s.wk ? wkAsk(s, base) : ask(base, s.dirs && s.dirs[s.i]);
+  const can = casCan(c); // the 4 chip is on the table
+  if (s.sw && c.dir === 'p') c.w = swWrong(c); // Starts with: the wrong answers share the letter
   look('table');
   hotLook(s);
   const fc = forCharity(),
@@ -294,79 +343,83 @@ function betNext() {
     casHead(s) +
     (s.wk ? wkHead(c) : head(c)) +
     (s.hot
-      ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
+      ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} correct in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
-    betRow(note, lim);
+    betRow(note || (can ? 'Bet 4 to build the word yourself, with no answers to pick from.' : ''), lim, can);
   let bet = null, // null = not picked yet, 0 = no bet
     mult = 1;
-  options(
-    c,
-    (ok, t) => {
-      if (s.replay) {
-        s.rr.push({ c: base, ok });
-        beep(ok);
-        scored(s, ok);
-        betPot(ok, bet, WINS[bet] * mult);
-        fill(
-          res(
-            ok ? 'good' : 'bad',
-            ok ? 'Correct · practice, no chips' : 'Not quite · practice, nothing lost',
-            ok ? exp2(c) : theAns(c),
-            'Replay'
-          ),
-          rlBtn(base) + B('nx', 'Next', 1)
-        );
-        rlBind(s, base, c.dir);
-        $('#nx').onclick = () => {
-          s.i++;
-          betNext();
-        };
-        return;
-      }
-      const stake = bet * mult,
-        pay = casPay(ok, bet, mult),
-        win = pay.win || 0;
-      s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
-      s.cg += pay.cg || 0;
-      s.pg += pay.pend || 0;
-      s.blog.push({ c, bet, mult, ok, win });
-      // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
-      if (!s.wk || (ok && c.sn)) record(c, ok);
-      scored(s, ok);
-      if (ok) {
-        s.streak++;
-        if (s.streak >= 3 && !s.hot) {
-          s.hot = true;
-          toast('Hot table! ' + s.streak + ' in a row');
-        }
-      } else {
-        if (s.hot) toast('The table cools down');
-        s.streak = 0;
-        s.hot = false;
-      }
-      hotLook(s);
-      betPot(ok, stake, win);
+  // second: correct on the second try (the 4th chip): your chips come back, nothing is won, and the word stays where it was
+  const done = (ok, t, second) => {
+    const late = ok && !!second;
+    if (s.replay) {
+      s.rr.push({ c: base, ok: ok && !late });
+      beep(ok);
+      scored(s, ok && !late);
+      betPot(ok, bet, late ? 0 : WINS[bet] * mult);
       fill(
         res(
           ok ? 'good' : 'bad',
-          payTitle(ok, pay, stake),
-          s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
-          mult > 1 ? 'Double or nothing' : ''
+          late
+            ? 'Correct on the second try'
+            : ok
+              ? 'Correct · practice, no chips'
+              : 'Not quite · practice, nothing lost',
+          ok ? exp2(c) : theAns(c),
+          'Replay'
         ),
-        (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
+        rlBtn(base) + B('nx', 'Next', 1)
       );
-      if (!s.wk) rlBind(s, base, c.dir);
+      rlBind(s, base, c.dir);
       $('#nx').onclick = () => {
         s.i++;
         betNext();
       };
-      paint();
-      save();
-      pickSoon(ok);
-    },
-    null,
-    true
-  );
+      return;
+    }
+    const stake = bet * mult,
+      pay = late ? {} : casPay(ok, bet, mult),
+      win = pay.win || 0;
+    s.wn += (pay.w || 0) - (ok || pay.fromPot ? 0 : stake);
+    s.cg += pay.cg || 0;
+    s.pg += pay.pend || 0;
+    s.blog.push({ c, bet, mult, ok, win });
+    // Subtext / What fits? (games/casino-subtext.js): a right answer counts for its word, a wrong one does nothing
+    if (late) beep(true);
+    else if (!s.wk || (ok && c.sn)) record(c, ok);
+    scored(s, ok && !late);
+    if (ok && !late) {
+      s.streak++;
+      if (s.streak >= 3 && !s.hot) {
+        s.hot = true;
+        toast('Hot table! ' + s.streak + ' in a row');
+      }
+    } else {
+      if (s.hot) toast('The table cools down');
+      s.streak = 0;
+      s.hot = false;
+    }
+    hotLook(s);
+    betPot(ok, stake, win);
+    fill(
+      res(
+        ok ? 'good' : 'bad',
+        late ? 'Correct on the second try · you keep your chips' : payTitle(ok, pay, stake),
+        s.wk ? wkBody(c, t) : ok ? exp2(c) : theAns(c),
+        mult > 1 ? 'Double or nothing' : ''
+      ),
+      (s.wk ? '' : rlBtn(base)) + B('nx', 'Next', 1)
+    );
+    if (!s.wk) rlBind(s, base, c.dir);
+    $('#nx').onclick = () => {
+      s.i++;
+      betNext();
+    };
+    paint();
+    save();
+    pickSoon(ok);
+  };
+  options(c, done, null, true);
+  if (can) casBuild(c, done);
   actRow();
   fbSlot(
     res(
@@ -416,7 +469,12 @@ function betNext() {
     }
     if (!s.replay && !forCharity()) $('#balv').textContent = S.chips - v * mult;
     chipsTo($('#pst'), v * mult, b.querySelector('.disc').getBoundingClientRect(), 'c' + (v - 1));
-    st.querySelectorAll('.slot.hid').forEach(x => x.classList.remove('hid'));
+    // the 4 chip: the pieces of the word instead of the answers
+    if (v === 4) {
+      st.querySelector('.opts').style.display = 'none';
+      st.querySelector('.casbuild').style.display = '';
+    }
+    st.querySelector(v === 4 ? '.casbuild' : '.opts').classList.remove('hid');
   };
 }
 function betEnd() {
@@ -446,7 +504,7 @@ function betEnd() {
     chn && (cgot || blog.length)
       ? `<div class="schar" style="--cc:${chn.c}" role="group" aria-label="${esc(chn.n)}: ${sg(cgot)} chips this round, ${cc.pot} today">${chIcon(chn)}<span class="scn">${esc(chn.n)}</span><span class="scr"><b${cgot < 0 ? ' class="neg"' : ''}>${sg(cgot)}</b><small>this round</small></span><span class="sct">Today: <b>${pl(cc.pot, 'chip')}</b> · ${equiv(chn, cc.pot)}</span>${s.pg && s.cap0 < CAP ? `<p class="scp">You hit today’s ${CAP}-chip cap this round: your own chips got the part up to the cap, the rest went to ${esc(chn.n)}.</p>` : cgot < 0 ? `<p class="scp">Misses came out of today’s pot, not your own chips.</p>` : !cgot ? `<p class="scp">Nothing changed in the pot this round.</p>` : ''}</div>`
       : '';
-  const bad = blog.filter(x => !x.ok && (x.bet === 3 || x.mult > 1)),
+  const bad = blog.filter(x => !x.ok && (x.bet >= 3 || x.mult > 1)),
     slp = blog.filter(x => x.ok && x.bet === 1 && x.mult === 1);
   const tally = a => {
     const m = new Map();
@@ -463,12 +521,12 @@ function betEnd() {
   st.innerHTML =
     `<div class="slipw"><div class="slip" role="group" aria-label="Payout slip">
  <div class="sh"><b>Payout slip</b><span>Back room, mesa 3 · ${when}</span></div>
- <dl class="srw"><div><dt>Round</dt><dd>${setLabel(s)}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.n} · ${pct(s)}%</dd></div><div><dt>Chips in</dt><dd>${s.bstart}</dd></div><div><dt>Chips out</dt><dd>${S.chips}</dd></div><div><dt>Biggest win</dt><dd>${big ? '+' + big : '–'}</dd></div>${bonus ? '<div><dt>People bonus</dt><dd>+1</dd></div>' : ''}<div><dt>Today’s winnings</dt><dd>${cc.won} / ${CAP}</dd></div></dl>
+ <dl class="srw"><div><dt>Round</dt><dd>${setLabel(s)}</dd></div><div><dt>Correct</dt><dd>${s.right} of ${s.n} · ${pct(s)}%</dd></div><div><dt>Chips in</dt><dd>${s.bstart}</dd></div><div><dt>Chips out</dt><dd>${S.chips}</dd></div><div><dt>Biggest win</dt><dd>${big ? '+' + big : '–'}</dd></div>${bonus ? '<div><dt>People bonus</dt><dd>+1</dd></div>' : ''}<div><dt>Today’s winnings</dt><dd>${cc.won} / ${CAP}</dd></div></dl>
  ${charBlock}
  <div class="snet ${net >= 0 ? 'up' : 'down'}"><span>${charBlock ? 'Your own chips' : 'Net'}</span><b>${net > 0 ? '+' : net < 0 ? '−' : ''}${Math.abs(net)}</b></div>
  <div class="sx"><h4>Bad beats</h4>${bad.length ? `<p>Bet big and missed. Words to revisit:</p><ul>${tally(bad)}</ul>` : '<p>None. Every big bet you made, you could back up.</p>'}</div>
- <div class="sx"><h4>Sleepers</h4>${slp.length ? `<p>Bet 1 and got it right. You know more than you think:</p><ul>${tally(slp)}</ul>` : '<p>None this round. Your small bets were small for a reason.</p>'}</div>
- <p class="sfoot">${chn ? `Playing for ${esc(chn.n)} until midnight. ${NOREAL}` : 'La casa le da las gracias. Chips have no cash value. Right answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to ' + CAP + ' chips a day.'}</p></div></div>` +
+ <div class="sx"><h4>Sleepers</h4>${slp.length ? `<p>Bet 1 and got it correct. You know more than you think:</p><ul>${tally(slp)}</ul>` : '<p>None this round. Your small bets were small for a reason.</p>'}</div>
+ <p class="sfoot">${chn ? `Playing for ${esc(chn.n)} until midnight. ${NOREAL}` : 'La casa le da las gracias. Chips have no cash value. Correct answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to ' + CAP + ' chips a day.'}</p></div></div>` +
     rlListHTML() +
     endBtns(s, rlOffer());
   bindEnd(s);
@@ -513,6 +571,21 @@ function slotReveal(s, then) {
   setTimeout(then, rm ? 1100 : 2300 + (reels.length - 1) * 500);
 }
 
+// the 4th chip: with a piece placed, a click on the table is the Check button (her wish, 31 Dec 2026). Not on a button or a piece,
+// nor between the pieces to pick, where a near miss would hand in the word. It listens before the one below (capture), and
+// keeps the click to itself, so that one click never both checks and goes on
+document.addEventListener(
+  'click',
+  e => {
+    const ok = mode === 'bet' && inProg === 'bet' && $('#stage .casbuild:not(.hid) #casok');
+    if (!ok || ok.disabled || ok.parentNode.style.visibility === 'hidden') return;
+    if (!e.target.closest || !e.target.closest('#stage')) return;
+    if (e.target.closest('button, a, input, .bldl, [data-say]')) return;
+    e.stopPropagation();
+    ok.click();
+  },
+  true
+);
 // phones: tapping the table moves on, like Next (the button stays in its row under the answers)
 document.addEventListener('click', e => {
   if (
@@ -527,7 +600,7 @@ document.addEventListener('click', e => {
 });
 
 const BETKEYS = [
-  ['0–3', 'bet'],
+  ['0–4', 'bet'],
   ['D', 'double'],
   ['1 2 | 3 4', 'answer: left column | right column'],
   ['↵', 'next'],
@@ -560,9 +633,26 @@ game('bet', {
   go: 'betGo',
   words: true,
   sizeMap: { 10: 12 },
-  opts: [OPT_WORD],
+  opts: [
+    OPT_WORD,
+    [
+      'typ',
+      'off',
+      [
+        ['off', 'Off'],
+        ['easy', 'Easy'],
+        ['adv', 'Advanced']
+      ],
+      'The 4th chip'
+    ]
+  ],
+  extra: d => ({ sw: swOf(d.sw).join('+') }), // Starts with (core/starts.js)
   hide: { kind: 'orig' }, // the kind of question (games/casino-sense.js)
-  optsNote: NOTE_WORD,
+  optsNote: () =>
+    NOTE_WORD +
+    (trwHas()
+      ? ' The 4th chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from. Advanced has letters too, and many more pieces that don’t belong.'
+      : ''),
   keys: () => (frOn() ? frKeys() : wkOn() ? wkKeys() : BETKEYS),
   leave: 'Leave the table?',
   leaveNote: () => (frOn() ? 'The chips you’ve won or lost so far stay that way.' : ''),

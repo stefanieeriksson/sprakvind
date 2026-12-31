@@ -1,19 +1,59 @@
 // games/study-hall.js: Study Hall: index cards with Leitner boxes, typing answers, judging them, the end card and review pass.
 
+// how the cards are asked (her idea, 30 Dec 2026; S.hide.cards.way): Auto is dirOf in core/questions.js. A word asked in
+// English is built from syllables (31 Dec 2026), as in Trains: like its Easy, or with Write it advanced like its Expert.
+// Where a word can't be cut up (a language without syllables), it is typed, as it always was; no advanced there.
+const shWays = () =>
+  trwHas()
+    ? [
+        ['auto', 'Auto', 'New words are read. Words you know well are often written, the easy way.'],
+        ['r', 'Read it', 'Every card: read the word and say what it means.'],
+        ['p', 'Write it', 'Every card: you get the English and build the word from syllables.'],
+        ['px', 'Write it advanced', 'The same, with letters too and many more pieces that don’t belong.']
+      ]
+    : [
+        ['auto', 'Auto', 'New words are read. Words you know well are often written.'],
+        ['r', 'Read it', 'Every card: read the word and say what it means.'],
+        ['p', 'Write it', 'Every card: you get the English and type the word.']
+      ];
+// a small line drawing for each: turning arrows, an open book, a pencil, a pencil with loose pieces
+const SH_PEN =
+  '<path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.8 6.8l3.4 3.4"/>';
+const SH_ART = {
+  auto: '<path d="M5 10a7.5 7.5 0 0 1 13-3l2 2.2M19 14a7.5 7.5 0 0 1-13 3l-2-2.2"/><path d="M20 4.6v4.6h-4.6M4 19.4v-4.6h4.6"/>',
+  r: '<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.500V5C17 4.6 14 5 12 6.500zM12 6.500v13"/>',
+  p: SH_PEN,
+  px:
+    SH_PEN +
+    '<rect x="3" y="4" width="4.5" height="4.5" rx="1"/><rect x="16" y="15.5" width="4.5" height="4.5" rx="1"/>'
+};
+const shWay = () => {
+  const w = hideOf('cards', 'way');
+  return w === 'px' && !trwHas() ? 'p' : w;
+};
+const SH_WAIT = 900; // ms
+const shDir = () => ({ r: 'r', p: 'p', px: 'p' })[shWay()];
+
 // Study Hall: the quiet planner list on a lamp-lit desk
 SUI.cards = (cfg, D) => {
   const row = (v, cls, inner, lab) =>
     `<button class="prow ${cls}" data-v="${esc(v)}" aria-pressed="${v === cfg.t}"${lab ? ` aria-label="${lab}"` : ''}><span class="rad" aria-hidden="true"></span>${inner}</button>`;
   const w = weakest();
   return {
-    html: `<div class="hh"><div><h3>Study Hall</h3><p class="lede">Pull up a chair. New words go ${esc(LANG.name)} → English: say the meaning in your head, then flip. Words you know well come back the other way, and you type them in ${esc(LANG.name)}.</p></div>${LAMP}</div>
+    html: `<div class="hh"><div><h3>Study Hall</h3><p class="lede">Pull up a chair. New words go ${esc(LANG.name)} → English: say the meaning in your head, then flip. Words you know well come back the other way, and you ${trwHas() ? 'write' : 'type'} them in ${esc(LANG.name)}.</p></div>${LAMP}</div>
  <div data-k="t" role="group" aria-label="Family">
  <div class="plist">${row('', 'wide', `<span class="rn"><b>Smart mix</b><small>${w.length ? `Starts with ${esc(w.join(' and '))}: your weakest families among the words you’ll use most.` : 'Your weakest, most common words first.'}</small></span>${reviewAll() ? `<span class="rd"><b>${reviewAll()}</b>to review</span>` : ''}`)}
  ${row('*', 'wide', '<span class="rn"><b>Surprise me</b><small>A random family, shown when the set starts.</small></span><span class="rd"></span>')}
  <button class="prow wide psel" id="pselr" data-v="" aria-pressed="false"><span class="rad" aria-hidden="true"></span><span class="rn"><b>Selected packs</b><small id="pselx"></small></span><span class="rd"></span></button></div>
- <div class="pselc" id="pselc"></div>
+ <ul class="pkpills pselc" id="pselc"></ul>
  <div class="plist pfams"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
  ${D.map(d => row(d.id, '', `<span class="rn"><b>${esc(d.name)}${lvB(d.lv)}</b><small lang="${LANG.code}">${esc(d.sv)}</small></span><span class="rp"><span class="rbar"><i style="width:${d.n ? ((100 * d.sol) / d.n).toFixed(0) : 0}%"></i></span><small>${d.sol} of ${d.n}</small></span><span class="rs"><i class="sdot ${d.st}"></i>${STN[d.st]}</span><span class="rd"><b>${d.due}</b><span class="dl">to review</span></span>`, `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${STN[d.st]}, ${d.due} to review`)).join('')}</div></div>
+ <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="shway" role="group" aria-labelledby="pw" data-hk="way">${shWays()
+   .map(
+     ([v, l, d]) =>
+       `<button type="button" data-hv="${v}" aria-pressed="${shWay() === v}"><svg viewBox="0 0 24 24" aria-hidden="true">${SH_ART[v]}</svg><b>${l}</b><span>${d}</span></button>`
+   )
+   .join('')}</div></div>
  <div class="segw"><h4 id="pz">Cards in the set</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${SIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} cards"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
@@ -29,8 +69,7 @@ SUI.cards = (cfg, D) => {
       $('#sgo').textContent = n ? `Start ${n} cards` : 'Start a surprise set';
       // laptops and tablets: the packs are picked in the left panel; this row stands for them (phones keep the list)
       const ids = tIds(cfg.t),
-        r = $('#pselr'),
-        names = ids.map(oName);
+        r = $('#pselr');
       if (r) {
         r.dataset.v = ids.length ? cfg.t : '#none';
         r.classList.toggle('none', !ids.length);
@@ -43,27 +82,11 @@ SUI.cards = (cfg, D) => {
           }
         };
         r.setAttribute('aria-pressed', !!ids.length);
-        $('#pselx').textContent = ids.length ? names.join(', ') : 'Pick packs in the panel on the left.';
+        $('#pselx').textContent = ids.length
+          ? `${pl(ids.length, 'pack')}. Click one to take it out.`
+          : 'Pick packs in the panel on the left.';
       }
-      const c = $('#pselc');
-      if (c) {
-        c.innerHTML = ids
-          .map(
-            (id, i) =>
-              `<button type="button" class="pchip" data-rm="${esc(id)}" aria-label="Remove ${esc(names[i])}">${esc(names[i])}<span aria-hidden="true">×</span></button>`
-          )
-          .join('');
-        c.querySelectorAll('[data-rm]').forEach(
-          b =>
-            (b.onclick = () => {
-              const rest = tIds(cfg.t).filter(x => x !== b.dataset.rm);
-              cfg.t = rest.join('+');
-              shareT(cfg.t);
-              pickSync();
-              SUI.cards && $('#pselr') && pickCfg && pickCfg.ui.upd(cfg);
-            })
-        );
-      }
+      $('#pselc').innerHTML = packPills(ids);
     }
   };
 };
@@ -86,7 +109,7 @@ const typeBox = q =>
     ? `<div class="tyw"><label for="ty" class="tyl">Type it in ${esc(LANG.name)}${LANG.script === 'kana' ? ': type romaji and it turns into kana as you type (- makes ー, nn makes ん)' : ''}${artIn(q) ? ', with ' + ARTSG.join(ARTSG.length > 2 ? ', ' : ' or ').replace(/, ([^,]*)$/, ' or $1') : ''}</label><div class="tyr"><input id="ty" lang="${LANG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${LANG.script === 'kana' ? 'romaji → かな' : artIn(q) ? ARTSG.join(' / ') + ' …' : '…'}"><span class="acc" role="group" aria-label="Special letters">${(LANG.letters || []).map(a => `<button type="button" data-ins="${a}" tabindex="-1">${a}</button>`).join('')}</span></div></div>`
     : '';
 const icardHTML = (q, topL, backL) =>
-  `<div class="icard" id="icard"><div class="iin"><section class="if ifr"><div class="itop"><span>${topL}</span>${boxPips(box(q.id).b)}</div><div class="ibody">${head(q)}${typeBox(q)}</div></section>` +
+  `<div class="icard" id="icard"><div class="iin"><section class="if ifr"><div class="itop"><span>${topL}</span>${boxPips(box(q.id).b)}</div><div class="ibody">${head(q)}${q.dir === 'p' && bldCan(q) ? `<div class="shbuild">${BLD_HTML}</div>` : typeBox(q)}</div></section>` +
   `<section class="if ibk" aria-hidden="true" inert><div class="itop"><span>${backL || 'Back'}</span>${boxPips(box(q.id).b)}</div><div class="ibody"><div class="jr" id="jr"></div><div class="al">Answer</div><div class="aa">${ansName(q)}</div>${exp2(q)}</div></section></div></div>`;
 function flipCard() {
   const k = $('#icard');
@@ -166,7 +189,7 @@ function judge(q, val) {
           };
         return {
           ok: false,
-          note: `Right word, wrong gender: <b>${es1(q.es)}</b> is ${esc(gn)} (${esc(el[q.g] || '')} → ${esc(m[1])})`
+          note: `Correct word, wrong gender: <b>${es1(q.es)}</b> is ${esc(gn)} (${esc(el[q.g] || '')} → ${esc(m[1])})`
         };
       }
     }
@@ -181,7 +204,7 @@ function judge(q, val) {
       };
     if (cv === cw && !Object.keys(LANG.genders || {}).length)
       return { ok: true, note: `Remember the article: <b>${es1(q.es)}</b>` }; // no genders (English): the other article is a slip, not a wrong word
-    if (cv === cw) return { ok: false, note: `Right word, wrong article: it’s <b>${es1(q.es)}</b>` };
+    if (cv === cw) return { ok: false, note: `Correct word, wrong article: it’s <b>${es1(q.es)}</b>` };
   }
   return { ok: false, note: `You wrote <b>${es1(val)}</b>` };
 }
@@ -190,7 +213,7 @@ function cardNext() {
     s = fs;
   if (s.i >= s.n) return cardsEnd();
   const card = s.q[s.i],
-    q = ask(card);
+    q = ask(card, shDir());
   look('hall');
   st.innerHTML =
     progHTML(s, setLabel(s)) +
@@ -201,9 +224,11 @@ function cardNext() {
     '<p class="vh" role="status" id="icres"></p>';
   actRow();
   const yn = B('n', 'Not yet') + B('y', 'I knew it', 1);
-  const grade = ok => {
+  // late: correct on the second try. The word stays where it was, and it is one to look at again
+  const grade = (ok, late) => {
     if (s.q[s.i] !== card) return;
-    record(card, ok);
+    if (late) ok = false;
+    else record(card, ok);
     scored(s, ok);
     s.res.push(ok);
     if (!ok && !s.miss.includes(card)) s.miss.push(card);
@@ -216,12 +241,46 @@ function cardNext() {
     $('#y').onclick = () => grade(true);
     $('#n').onclick = () => grade(false);
   };
+  // checked by the game: the answer with what was right or wrong, then Next
+  const judged = r => {
+    flipCard();
+    $('#jr').innerHTML =
+      `<span class="${r.ok ? 'jok' : 'jno'}">${r.late ? '✓ Correct on the second try' : r.ok ? '✓ Correct' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}${r.fix || ''}`;
+    fill('', B('nx', 'Next', 1));
+    $('#nx').onclick = () => grade(r.ok, r.late);
+    $('#nx').focus({ preventScroll: true });
+  };
   if (q.dir === 'r') {
     fbSlot('', B('show', 'Show answer', 1), yn);
     $('#show').onclick = selfGrade;
     return;
   }
   fbSlot('', B('show', 'Check', 1), yn);
+  if (bldCan(q)) {
+    // built from pieces; with none picked, Check shows the answer and you judge yourself, as with an empty box
+    let n = 0,
+      over = false;
+    const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', (_, k) => {
+      n = k;
+    });
+    $('#show').onclick = () => {
+      if (!n && !b.tried()) return selfGrade();
+      if (over) return;
+      const x = b.check(); // on the second try with a gap still open: it gives the answer
+      if (!x) return;
+      over = true;
+      if (x.ok && x.second) beep(true);
+      const go = () =>
+        fs === s &&
+        s.q[s.i] === card &&
+        $('#icard') &&
+        judged({ ok: x.ok, late: x.ok && x.second, note: '', fix: x.fix });
+      // correct: a moment to see the word in green before the card turns (her wish, 31 Dec 2026)
+      if (x.ok) setTimeout(go, SH_WAIT);
+      else go();
+    };
+    return;
+  }
   const inp = $('#ty');
   if (LANG.script === 'kana') kanaInput(inp, q);
   st.querySelector('.acc').onclick = e => {
@@ -240,13 +299,7 @@ function cardNext() {
     const v = inp.value.trim();
     if (!v) return selfGrade();
     inp.disabled = true;
-    const r = judge(q, v);
-    flipCard();
-    $('#jr').innerHTML =
-      `<span class="${r.ok ? 'jok' : 'jno'}">${r.ok ? '✓ Right' : '✗ Not quite'}</span>${r.note ? ' · ' + r.note : ''}`;
-    fill('', B('nx', 'Next', 1));
-    $('#nx').onclick = () => grade(r.ok);
-    $('#nx').focus({ preventScroll: true });
+    judged(judge(q, v));
   };
   $('#show').onclick = check;
   inp.onkeydown = e => {
@@ -320,11 +373,12 @@ game('cards', {
   short: 'Study',
   art: '<rect width="64" height="64" fill="#5a3820"/><circle cx="54" cy="6" r="22" fill="#ffce7a" opacity=".25"/><path d="M10 22c7-3 15-3 22 2 7-5 15-5 22-2v24c-7-3-15-3-22 2-7-5-15-5-22-2z" fill="#fff4dc" stroke="#ffd27a" stroke-width="1.5"/><path d="M32 24v24" stroke="#c9a26a" stroke-width="1.5"/>',
   icon: '<path d="M3 5.6c3-1.1 6-1 9 1 3-2 6-2.1 9-1V19c-3-1.1-6-1-9 1-3-2-6-2.1-9-1z"/><path d="M12 6.6V20"/>',
-  tip: 'Flashcards: flip new words, type the ones you know',
+  tip: 'Flashcards: flip new words, write the ones you know',
   look: 'hall',
   go: 'cardsGo',
   words: true,
   sizeMap: { 10: 12 },
+  hide: { way: 'auto' },
   opts: [OPT_WORD],
   optsNote: NOTE_WORD,
   keys: [

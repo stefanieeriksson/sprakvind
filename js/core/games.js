@@ -13,7 +13,7 @@
 //   art        the full-colour tile that replaces icon where it is set (Dec 2026): SVG markup for a 64×64 viewBox,
 //              its own background included (text or function). gameSVG(id) gives art, or icon when there is none.
 //   tabClass   () => extra class on the tab.
-//   onPick     () => … when the Library pick changes while its start screen is open (Trains' "Today's cargo").
+//   onPick     () => … when the Library pick changes while its start screen is open (Trains' picked packs).
 //   withNew    (s, ids) => what starts a round like s with packs that have just opened (the end screen's "Play it now"), or
 //              null. Leave it out when the game can't choose its packs; word sets (words) have it by themselves.
 //   look       the stage's data-look while it is open (text or function).

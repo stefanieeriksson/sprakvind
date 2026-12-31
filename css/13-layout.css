@@ -832,3 +832,77 @@ html[lang='sv'] .rx .yo::before {
 .setup.many .prow .rad {
   border-radius: 5px;
 }
+/* a row where several can be on (core/starts.js): Starts with, and Word Hunt's Which words */
+.manyr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.manyr button {
+  min-width: 42px;
+  min-height: 40px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.manyr button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-weight: 800;
+}
+.swnote {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.cassw[hidden] {
+  display: none;
+}
+/* a word to build from pieces (bldOpen in games/trains-words.js): the Casino's 4 chip, the Study Hall's Write it */
+.bldw,
+.bldl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bldw {
+  align-items: center;
+  min-height: 76px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 12px;
+}
+.bldw > span:not([class]) {
+  opacity: 0.7;
+}
+.bldw.ok {
+  border: 3px solid #3fd07a;
+}
+.bldw.bad {
+  border: 3px solid #ff7b7b;
+}
+.bldw .stile,
+.bldl .stile {
+  min-width: 52px;
+  min-height: 54px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #1c1830;
+  font-size: 20px;
+}
+.bldl .stile:disabled {
+  visibility: hidden;
+}
+.bldw .stile:disabled {
+  opacity: 1;
+}
+.shbuild {
+  margin-top: 16px;
+}

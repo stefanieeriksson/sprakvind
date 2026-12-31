@@ -1785,3 +1785,28 @@ dialog#chpick .chnr {
 .stage:has(.snq) {
   overflow-x: clip;
 }
+/* the 4 chip: the word is built from syllables (games/casino.js casBuild) */
+.pch.c3 {
+  --cc: #14705f;
+  --cd: #093f35;
+}
+.casbuild {
+  max-width: 760px;
+  margin-top: 14px;
+}
+/* Check: the pink of Next, so it doesn't look like one of the pieces */
+#stage .castb button.pri {
+  min-height: 48px;
+  padding-inline: 26px;
+  border-color: var(--p-cs-mag, #f25cab);
+  background: var(--p-cs-mag, #f25cab);
+  color: #1c1830;
+}
+#stage .castb button.pri:disabled {
+  opacity: 0.45;
+}
+.castb {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}

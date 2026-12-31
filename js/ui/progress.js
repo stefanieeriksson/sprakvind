@@ -30,7 +30,7 @@ function prgWeek() {
     };
   });
 }
-// the open pack or DNA group nearest to Solid (three quarters of its words right twice or more): {n: name, k: how far, left}
+// the open pack or DNA group nearest to Solid (SOLID of its words right three times or more): {n: name, k: how far, left}
 function prgClosest() {
   const cand = [];
   for (const f of openFAM())
@@ -39,11 +39,12 @@ function prgClosest() {
   let best = null;
   for (const [id, n] of cand) {
     const cs = C.filter(inT([id])),
-      need = Math.ceil(cs.length * 0.75),
-      hi = cs.filter(c => box(c.id).b >= 3).length,
-      half = cs.filter(c => box(c.id).b === 2).length;
+      need = Math.ceil(cs.length * SOLID),
+      hi = cs.filter(c => box(c.id).b >= 4).length,
+      // the words on their way: one right answer is a third of it, two are two thirds
+      part = cs.reduce((t, c) => t + ([0, 0, 1, 2][box(c.id).b] || 0) / 3, 0);
     if (!cs.length || hi >= need) continue;
-    const k = Math.min(0.99, (hi + half * 0.5) / need);
+    const k = Math.min(0.99, (hi + part) / need);
     if (k > 0 && (!best || k > best.k)) best = { id, n, k, left: need - hi };
   }
   return best;
@@ -95,7 +96,7 @@ function prgHTML() {
   <p class="pnote">${today ? 'Today is done. Anything more is a bonus.' : st ? 'One round today keeps it going.' : 'One round starts a new streak.'}</p></section>
  <section class="ps pflow"><p class="pbig"><b>${fl.length}</b><span>${fl.length === 1 ? 'flower grown' : 'flowers grown'}</span></p>
   ${show.length ? `<div class="pbed" aria-hidden="true">${show.map(c => `<svg viewBox="0 0 60 70">${plantArt(c, wordLv(c), false)}</svg>`).join('')}</div>` : ''}
-  <p class="pnote">${gr.length ? `${pl(gr.length, 'more word')} growing` : fl.length ? '' : 'A word flowers when you get it right three times.'}</p></section>
+  <p class="pnote">${gr.length ? `${pl(gr.length, 'more word')} growing` : fl.length ? '' : 'A word flowers when you get it correct three times.'}</p></section>
  ${idea ? idea() : ''}
  ${!idea && cl ? `<section class="ps pclose"><h3>Closest to Solid</h3><p class="pnm">${esc(cl.n)}</p>${bar(cl.k, Math.round(cl.k * 100) + '%')}<p class="pnote">${pl(cl.left, 'word')} to go</p></section>` : ''}
  ${!idea && nx ? `<section class="ps pnext"><h3>Next up</h3><p class="pnm">${esc(nx.t)}</p>${bar(nx.k, Math.round(nx.k * 100) + '%')}<p class="pnote">${esc(nx.d)}</p></section>` : ''}

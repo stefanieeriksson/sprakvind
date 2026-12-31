@@ -405,7 +405,7 @@ function madEnd(s) {
   return `<div class="madv mkmadv"><b>${l.ad ? 'Adaptive' : 'Order types'}</b> <span class="hh">${l.ad ? `step ${l.from + 1} → ${l.lv + 1} of ${MAD_STEPS} (${mv})${l.promo ? `, then ${l.promo} down for the new shop` : ''}` : 'picked by hand'}</span>${madTable(
     [
       ['This shift', l.n],
-      ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
+      ['Correct', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
     ].concat(l.ad ? [['Next', madCounts(madLv(s.shop), s.sn ? 7 : s.n)]] : [])
   )}</div>`;
 }
@@ -420,7 +420,7 @@ function madView(cfg, id) {
       l
         ? [
             ['Just played', l.n],
-            ['Right', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
+            ['Correct', l.n.map((x, i) => (x ? l.ok[i] : '–'))]
           ]
         : []
     )

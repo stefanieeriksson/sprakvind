@@ -1156,7 +1156,7 @@ function petNext() {
     A = yes ? 'yes' : 'no';
     claim = (yes ? line.yes : line.no).replace(/\{name\}/g, petName());
     list = [
-      ['yes', 'Yes, that’s right'],
+      ['yes', 'Yes, that’s correct'],
       ['no', 'No, that’s not it']
     ];
   } else {
@@ -1199,7 +1199,7 @@ function petNext() {
       'Round'
     ) +
     `<div class="petrow">${roomHTML(p, face, '')}<div class="pbub"><div class="pbw">${ear ? earCard(txt, 'what your pet says') : `<p class="ptxt" lang="${LANG.code}" data-sayq="${esc(txt)}">${esc(txt)}</p>${spk(txt, 1, 'Q')}`}</div>` +
-    `<p class="pq">${isBonus ? `${esc(petName())} tells you about its day. Is this right? <b>“${esc(claim)}”</b>` : `What should ${esc(petName())} do?`}${ear0 && !ear ? ' <span class="muted">(No voice here, so the words are shown.)</span>' : ''}</p></div></div>`;
+    `<p class="pq">${isBonus ? `${esc(petName())} tells you about its day. Is this correct? <b>“${esc(claim)}”</b>` : `What should ${esc(petName())} do?`}${ear0 && !ear ? ' <span class="muted">(No voice here, so the words are shown.)</span>' : ''}</p></div></div>`;
   speakNew(txt, ear);
   tiles4(
     list,
@@ -1251,7 +1251,7 @@ function petAnswer(ok) {
     fill(
       res(
         ok ? 'good' : 'bad',
-        ok ? 'Right' : 'Not quite',
+        ok ? 'Correct' : 'Not quite',
         `${ln}<p>${esc(petName())} ${s.A === 'yes' ? 'really did' : 'didn’t do'} that: the sentence says “${esc(s.line.en)}”</p>`
       ),
       B('nx', 'Next', 1)
@@ -1261,7 +1261,7 @@ function petAnswer(ok) {
       res(
         ok ? 'good' : 'bad',
         ok
-          ? `Right · ${esc(V.w)}: ${esc(V.en)}`
+          ? `Correct · ${esc(V.w)}: ${esc(V.en)}`
           : `Not quite · ${esc(petName())} wanted to ${esc(needEn(s.need))}`,
         `${ln}${ok ? '' : `<p>The answer: <b lang="${LANG.code}">${esc(V.w)}</b> <span class="muted">(${esc(V.en)})</span></p>`}`
       ),
@@ -1291,7 +1291,7 @@ function petEnd() {
     nx = pnext(p.days);
   $('#stage').innerHTML =
     `<div class="pend">${roomHTML(p, mood === 'sulk' ? 'sulk' : 'happy', mood === 'happy' ? 'play' : '', '', true)}<div class="pendb"><h3>${mood === 'happy' ? `${esc(petName())} is very happy` : mood === 'sulk' ? `${esc(petName())} still needs a little care` : `${esc(petName())} is doing fine`}</h3>` +
-    `<div class="big"><b>${s.right} of ${s.n}</b><span>right · ${pct(s)}%</span></div><dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div><div><dt>Day</dt><dd>${p.days || 1}</dd></div></dl>` +
+    `<div class="big"><b>${s.right} of ${s.n}</b><span>correct · ${pct(s)}%</span></div><dl class="rstats"><div><dt>Chips</dt><dd>+${earned}</dd></div><div><dt>Day</dt><dd>${p.days || 1}</dd></div></dl>` +
     `<p class="muted">The meters drift down slowly between visits. Come back tomorrow and ${esc(petName())} will be a day older${nx ? `: ${nx[2].toLowerCase()} on day ${nx[0]}` : ''}.</p></div></div>` +
     endBtns(s);
   bindEnd(s);

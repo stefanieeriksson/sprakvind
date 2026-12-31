@@ -77,8 +77,32 @@ function panelPick(v) {
   if (pickActive()) return pickTopic(v);
   shareT(tPick(sharedT(), v, pickMany('cards')));
   paintMini();
-  if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' "Today's cargo")
+  if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' picked packs)
 }
+// the packs you picked, shown the same way everywhere: a pill in the pack's Library colour, and a click takes it out
+// (her standard, 31 Dec 2026; Word Hunt has its own data-thout, its groups are taken out in another way)
+const packPill = (id, name, out = 'pkout') => {
+  const st = status(id);
+  return `<li><button type="button" class="${st}" data-${out}="${esc(id)}" title="${STN[st]}"><span>${esc(name)}</span><i aria-hidden="true">×</i></button></li>`;
+};
+const packPills = ids => ids.map(id => packPill(id, oName(id))).join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pkout]');
+  if (!b) return;
+  const P = pickActive() ? pickCfg : null,
+    t = tIds(P ? P.cfg.t : sharedT())
+      .filter(x => x !== b.dataset.pkout)
+      .join('+');
+  shareT(t);
+  if (P) {
+    P.cfg.t = t;
+    pickSync();
+    P.ui.upd(P.cfg);
+  } else {
+    paintMini();
+    if (!inProg) gv(gameOf(mode).onPick);
+  }
+});
 function setPickMany(on) {
   const P = pickActive() ? pickCfg : null;
   S.pickMany = Object.assign({}, S.pickMany);
@@ -199,10 +223,14 @@ function newSet(m, cfg) {
   // the Casino's other kinds of question (games/casino-sense.js): only words that have them
   const k = m === 'bet' ? wkOf(cfg.t) : 'orig',
     wk = k === 'orig' ? '' : k;
+  // the Casino's Starts with (core/starts.js); its other kinds of question don't use it
+  const st0 = m === 'bet' && !wk && swTest(setupOf(m).sw),
+    sw = st0 && (c => st0(c.es));
   let t = cfg.t,
     st = false;
   if (t === '*') {
-    const ts = topics().filter(f => !wk || wkCards(f.id, wk).length);
+    const ts = topics().filter(f => (!wk || wkCards(f.id, wk).length) && (!sw || openIn([f.id]).some(sw)));
+    if (!ts.length) return { m, n: 0 };
     t = ts[Math.floor(Math.random() * ts.length)].id;
     st = true;
   }
@@ -215,7 +243,8 @@ function newSet(m, cfg) {
     sn = true;
   }
   const ids = tIds(t),
-    q = fillSet(orderCards(wk ? wkPool(t, wk) : t ? openIn(ids) : openC()), n);
+    from = wk ? wkPool(t, wk) : t ? openIn(ids) : openC(),
+    q = fillSet(orderCards(sw ? from.filter(sw) : from), n);
   return {
     m,
     wk,
@@ -230,6 +259,7 @@ function newSet(m, cfg) {
     sn,
     endless,
     miss: [],
+    sw: sw ? setupOf(m).sw : '',
     key: endless ? 'survival' : cfg.n ? String(cfg.n) : 's',
     reps: q.length > new Set(q.map(c => c.id)).size
   };
@@ -295,7 +325,7 @@ function tdata() {
       st: status(o.id),
       n: cs.length,
       due: cs.filter(toReview).length, // shown as "to review"; due() still picks the words
-      sol: cs.filter(c => box(c.id).b >= 3).length,
+      sol: cs.filter(c => box(c.id).b >= 4).length,
       ex: o.ex,
       reg: o.ic
     };
@@ -492,7 +522,7 @@ function setup(m) {
     st = $('#stage'),
     ui = SUI[m](cfg, tdata());
   pickCfg = PICKM.includes(m) ? { m, cfg, ui } : null;
-  setCfg = { m, cfg };
+  setCfg = { m, cfg, upd: c => ui.upd(c) };
   look(lookOf(m));
   delete stageEl.dataset.shop; // the Market's shop colour is for a shift only
   stageEl.style.removeProperty('--shopc');

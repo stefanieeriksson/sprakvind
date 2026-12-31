@@ -124,7 +124,7 @@ function colStart() {
       ? `<p class="gpick">Your pick in the Library: <b>${esc(names.slice(0, 4).join(', '))}${names.length > 4 ? ` + ${names.length - 4}` : ''}</b> <button type="button" class="linkb" data-gall>Show all my plants</button></p>`
       : '';
   const body = !any
-    ? '<div class="gempty"><p><b>Nothing is growing here yet.</b> Every word you get right gets a plant.</p><button type="button" class="pri" data-ggo>Go to the Study Hall</button></div>'
+    ? '<div class="gempty"><p><b>Nothing is growing here yet.</b> Every word you get correct gets a plant.</p><button type="button" class="pri" data-ggo>Go to the Study Hall</button></div>'
     : packs +
       pick +
       (fs.length
@@ -136,7 +136,7 @@ function colStart() {
         : `<p class="gfnone">${ids.length && !all.length ? 'Nothing is growing in the packs you picked yet.' : 'No packs match. Pick another status or show all.'}${ids.length ? '' : ' <button type="button" class="linkb" data-gall>Show all my plants</button>'}</p>`) +
       `<div class="beds">${gdBeds(fs)}</div>`;
   st.innerHTML =
-    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>${styles}</div>` +
+    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it correct and grows as you keep getting it correct. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it correct and grows as you keep getting it correct. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>${styles}</div>` +
     `${body}</div>`;
   st.querySelector('.colw').onclick = gdClick;
 }

@@ -42,7 +42,7 @@ SUI.mkt = cfg => {
   if (phoneServOff() && (SHOPS.find(x => x.id === cfg.t) || {}).cat === 'service' && shopsA.length)
     cfg.t = shopsA[0].id;
   return {
-    html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
+    html: `<div class="mh"><div><h3 lang="${LANG.code}">${esc(UIX.market)}</h3><p>Work a shift behind the counter. Customers order in ${esc(LANG.name)}; read (or listen), put the correct things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.</p></div><div class="mstall" aria-hidden="true"><span></span></div></div>
  ${promo ? mkBadge(promo) : ''}<h4 id="ma">Where do you work today?</h4><div class="shopwrap" role="group" aria-labelledby="ma" data-k="t">${servA.length ? '<h5>Shops</h5>' : ''}<div class="shopg">${shopsA.map(shop).join('')}</div>${servA.length ? `<h5>Services</h5><div class="shopg">${servA.map(shop).join('')}</div>` : ''}</div>${S.mopen ? '' : mkNextHTML(x => locked(shop(x)))}
  <div class="hctl tgctl" hidden><span class="hl" id="h-mkt-tg">On sale</span><span class="hseg" role="group" aria-labelledby="h-mkt-tg" data-k="tg" id="tgseg"></span></div>${lvCtl(cfg)}<details class="mkadv"><summary>Advanced options</summary>${hideCtl('mkt')}${tkCtl()}${fixCtl()}</details><p class="mkinfo" id="sinfo" hidden></p><div class="gofoot mkgo"><div class="mksz"><h4 id="mb">How many customers?</h4><div class="seg mseg" role="group" aria-labelledby="mb" data-k="n">${[
    [4, 'Extra small']
@@ -747,8 +747,8 @@ function mkAnswer(s, grade) {
         : `<span class="tab no"><s>${got}</s><span class="vto" aria-label="should be">→</span>${want}</span>`,
     row = (g, c, bits, note) => {
       const [sign, say] = {
-        ok: ['✓', 'Right'],
-        part: ['!', 'Partly right'],
+        ok: ['✓', 'Correct'],
+        part: ['!', 'Partly correct'],
         extra: ['✗', 'Wrong'],
         miss: ['+', 'Missing']
       }[g.k];

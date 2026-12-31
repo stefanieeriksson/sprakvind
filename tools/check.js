@@ -256,6 +256,16 @@ for (const r of roots) {
         } catch (e) {}
       }
     if (Object.keys(sense).length) want[c].sense = sense;
+    // which packs have voiced sentences (docs/voices.md), so Trains only fetches those (games/trains-voices.js)
+    const vo = path.join(dir, r, c, 'voiced'),
+      voiced = fs.existsSync(vo)
+        ? fs
+            .readdirSync(vo)
+            .filter(f => f.endsWith('.json') && !f.startsWith('market-'))
+            .map(f => f.slice(0, -5))
+            .sort()
+        : [];
+    if (voiced.length) want[c].voiced = voiced;
   }
   const txt = JSON.stringify(want, null, 1) + '\n';
   let have = '';

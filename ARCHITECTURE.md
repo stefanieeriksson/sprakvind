@@ -51,7 +51,8 @@ js/
     games.js            The activities (GAMES): each game describes itself with game(id, {...}) in its own file
                         (tab, icon, sizes, options, keys, leave wording, analytics names); everything reads it.
     questions.js        Asking a word one way or the other, wrong options, speaking.
-    sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
+    starts.js           Starts with (Word Hunt, Casino): keep a game to words with certain first letters; rows with several on.
+    sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons, the picked packs as pills (packPills).
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
     replay.js           The replay list in the Casino and Run.
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
@@ -70,11 +71,11 @@ js/
   games/                One file per game. Each adds its set-up screen (SUI.<mode>) and its play loop.
     study-hall.js       Study Hall (mode "cards"): index cards, typing, end card, review pass.
     casino.js           The Casino ("bet"): bets, hot table, double or nothing, payout slip, reels.
-    casino-sense.js     The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition,
+    casino-sense.js     The Casino's other kinds of question (Test mode, but Subtext and What fits? are for everyone): fill in the blank, synonym, opposite, definition,
                         clue, mix, from a word's `more` field. One row on the start screen (S.hide.bet.kind, s.wk); a
                         language gets it with a line in WKASK. Chips count, word progress doesn't; no replay list.
                         Also Subtext and What fits? (kinds st, wf), whose questions come from casino-subtext.js.
-    casino-subtext.js   Subtext and What fits? (Test mode, docs/sense.md): fetches languages/<code>/sense/<pack>.json (the
+    casino-subtext.js   Subtext and What fits? (docs/sense.md): fetches languages/<code>/sense/<pack>.json (the
                         packs meta.json lists), puts the questions on their words' cards, fills plugs and slots, six
                         answers; a right answer counts for its word (record), a wrong one does nothing.
     first-round.js      The first round (docs/first-round.md): 7 questions on the Casino's table or the Arcade's track (betGo and
@@ -146,7 +147,10 @@ js/
                         forms from TR_SETS and word paradigms) and the level unlocks (S.trp; Settings: S.tdo, S.tpp).
     trains-slots.js     Trains' slot swaps (Translate mode; docs/slots.md): a word's xs phrase swapped half the time
                         from its own list or languages/<code>/slots.json; the slot's other phrases as extra carriages.
-    trains-voices.js    Trains with the voiced sentences (Test mode; Voiced only in core/voiced.js): the played packs'
+    trains-syllables.js Splits a word into syllables for Word mode: rules for es, de and sv, and TRW_FIX for compounds.
+    trains-words.js     Trains' Word mode (es, de, sv): a word's letters and syllables as carriages, the wrong
+                        ones, its levels (S.trp.w); and the one retry after a miss that every mode has (sntRetry).
+    trains-voices.js    The voiced sentences in Trains (mixed into Translate; Voiced only in Test mode, core/voiced.js): the played packs'
                         languages/<code>/voiced/<pack>.json, every length, who said it above the train, Approve / Drop.
     preview.js          Preview ("pvw", Test mode, laptops first): every Market word with its picture and sentences, read straight from
                         any language's files; Change / Redo / Note marks kept for the session (sessionStorage), exported

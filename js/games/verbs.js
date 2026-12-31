@@ -397,7 +397,7 @@ const vbAdjust = () =>
   vbPick('Pieces', 'shape', VB_SHAPES) +
   vbPick('Safe place', 'side', [
     ['left', 'Left'],
-    ['right', 'Right']
+    ['right', 'Correct']
   ]) +
   vbPick('Endings', 'ends', [
     ['on', 'On'],

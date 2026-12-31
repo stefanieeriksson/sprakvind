@@ -151,6 +151,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
   to find them), and don't view screenshots unless a visual bug needs it.
+- Player-facing text says "correct", never "right", for an answer (her rule, 31 Dec 2026).
 - Player-facing text around the game (welcome, tooltips, settings) is in English,
   except for the Svenska → English pack (`languages/en.json`, `meta.base: "sv"`):
   with that pack active the whole game is in Swedish via js/core/i18n.js and
@@ -206,6 +207,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   the view. Order inside the folders (`packSorted`, S.mSort; four round buttons right of View by, no dropdowns): ↓ progress
   most learned first, ↑ weakest first (default; both then by area), 1 by area, 2 by kind of word (both then most learned
   first); a series (Verbs, Verbs 2, Verbs 3) stays together in order. DNA keeps its fixed order.
+- Picked packs look the same everywhere (her standard, 31 Dec 2026): Word Hunt's pills in the Library's stage colours, a click
+  takes one out (`packPill` / `packPills` in core/sets.js, `.pkpills` in 05-game-common.css). Used in Word Hunt, Study Hall
+  (laptops/tablets) and Trains; the Casino and Arcade keep their own pack grids.
 - The left pack panel only picks packs (shared by Study Hall, Casino and Run; Market, Pet and Witness ignore it);
   it never navigates to the Garden. On the Garden page it steers what is shown (her design, 16 Dec 2026): the picked packs,
   or every pack you have started; never seeds or packs without a started word. Phones have pack-level chips there instead.
@@ -223,8 +227,17 @@ and points instead of betting. The little runner and the side-scrolling are styl
   (laptops/tablets); the shop's colour is on its buttons and progress bar during a shift. Shelf labels default Off.
 - Trains (Dec 2026): Mode Translate / Question (questions in every pack of every language, ja since 13 Dec 2026 via Gemini) and How
   tricky? Easy/Medium/Hard/Expert (games/trains-tricky.js, rules in its header): unlock with one perfect game of 4, 7,
-  12, 20 at your top level; "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
+  12, 20 at your top level; Word mode (30 Dec 2026; Spanish, German and Swedish so far; games/trains-words.js, rules in its header: spell the
+  word out of letters and syllables) has levels of its own. Every mode has one retry after a miss; only first tries count.
+  Second try (her rules, 31 Dec 2026; rules in the header of trains-words.js): correct pieces turn green and stay, the rest goes back, with
+  one slot for every missing piece; if an extra piece was the only mistake, a correct one beside it goes back too, so there is
+  always a slot to fill. After a second miss the answer shows in one row (fixHTML): green correct, dashed grey missing, small above it
+  what you put there (red doesn't belong, amber wrong place). The same where a word is built in the Casino (the 4th chip; second
+  try: chips back, no win, no word progress) and the Study Hall (Write it; second try: no progress either way).
+  "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings.
+- Out of Test mode since 31 Dec 2026 (her call): the voiced sentences in Trains (Translate: about half the time for a word that has
+  them; Approve / Drop, Skip and Voiced only stay in Test mode) and the Casino's Subtext and What fits? (its other kinds stay).
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
   shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"
@@ -279,7 +292,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   changes (without / extra / on the side, on the side only for sauces); sauces are colour dots, the brown one "sauce".
 - Word boxes and pack levels (core/state.js; her rules, 16 Dec 2026): right = one box up, wrong = one box down and due at
   once; a word has a plant from box 2 (right once). Emerging (was Shaky; `shaky` in the code) at 15% of a pack in box 2+,
-  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 75% in box 3+. Packs never fade with time. Names should encourage.
+  Getting there at 50% in box 2+ and 15% in box 3+, Solid at 65% in box 4+ (30 Dec 2026, her rule; 75% in box 3+ came too early).
+  New packs still open at Solid. Packs never fade with time. Names should encourage. A darker green level above Solid comes
+  later (name ideas: Evergreen, Second nature, Rooted, Fluent); she doesn't want it to force typing or producing words.
 - She works in this chat: no background tasks or agents (she said so, 12 Dec 2026). Push to `main` with
   `git pull --rebase` (no merge commits).
 - Market shifts (laptops/tablets): "Serve", then "Next customer" (or "End shift" for the last customer) sit in the
@@ -316,6 +331,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
 
 - New pet content and more pet sentences (pack the bag, look what I found, outings, hidden meanings): `docs/ideas-pet.md`
   (15 Dec 2026).
+- Trains: `docs/ideas-trains.md` (the missing carriage).
 - Charity milestone badges shown in the pet's room.
 - Ticket office "more options" and Chatty / Decoy versions (`hard`) for fr, sv and ja
   (es and de have them).

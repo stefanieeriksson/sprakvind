@@ -62,12 +62,12 @@ function lwords(k) {
 function lprog(k) {
   const b = lbox(k),
     n = lwords(k),
-    sol = b.filter(x => x && x.b >= 3).length;
+    sol = b.filter(x => x && x.b >= 4).length;
   return b.length ? `${sol} of ${n} words solid` : `${n} words · not started`;
 }
 function lpct(k) {
   const n = lwords(k);
-  return n ? Math.round((100 * lbox(k).filter(x => x && x.b >= 3).length) / n) : 0;
+  return n ? Math.round((100 * lbox(k).filter(x => x && x.b >= 4).length) / n) : 0;
 }
 let langWant = null; // the language last asked for while it is being fetched (a later click wins)
 function langUI() {

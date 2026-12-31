@@ -14,8 +14,13 @@
 //   gone, a new group takes its place and its colour.
 // - On top (all three): the meaning, with the words on the board; or the word, with the meanings on the board (easier, so it
 //   keeps its own bests). With the word on top, its example sentence can stand under it, with the word lit up.
+// - Score (Tempo, Casual; 31 Dec 2026): the words right the first time that you never went past with the arrows, and how often
+//   you used the arrows. Leaving a hard word until few blocks are left makes it easier, so the aim is no skips.
 // - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
 // - After a game: the same words again (on other places), or new words.
+// - Which words (30 Dec 2026): Starts with (core/starts.js) and the words' own levels (Need, Emerging, Getting there, Solid;
+//   several at once), Prioritize (those first, others fill up) or Only. When there are too few words for the board, the
+//   start screen says how many you are short, and Start stays off.
 // The asked words count for word progress (not the stack's rounds); no chips. Words, colours, looks: games/three.js.
 
 // the ways to play, in her order (17 Dec 2026): [id, name, what you do, in a few words]
@@ -93,22 +98,90 @@ const huKey = c =>
 const HU_HEART =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500 4.200 12.800a4.900 4.900 0 0 1 7-6.900l.8.800.8-.800a4.900 4.900 0 0 1 7 6.900z"/></svg>';
 
+// ---------- which words: letters and levels ----------
+const huLv = w => {
+  const c = huCard(w);
+  return c ? wordLv(c) : 'need';
+};
+// the test for the levels picked (null: any)
+const huWl = c => {
+  const on = manyOf(c.wl, TH_LV);
+  return on.length ? w => on.includes(huLv(w)) : null;
+};
+const huStrict = c => !!swTest(c.sw) || (!!huWl(c) && c.wo === 'only');
+// the groups with the words that may be on the board. A group needs three words to make a match in Survival; in the other
+// two a filtered group can be smaller
+function huPool(c) {
+  const sw = swTest(c.sw),
+    wl = c.wo === 'only' ? huWl(c) : null;
+  if (!sw && !wl) return thAspects();
+  return thAspects()
+    .map(x => Object.assign({}, x, { w: x.w.filter(w => (!sw || sw(thBare(w))) && (!wl || wl(w))) }))
+    .filter(x => x.w.length >= (c.hm === 'survival' ? 3 : 1));
+}
+// the words a board needs: Survival without duplicates also needs a few to fall in
+const huNeed = c => Number(c.hz) + (c.hm === 'survival' && c.hd !== 'on' ? 6 : 0);
+// the most words a game can have: its biggest groups together
+const huMost = (gs, n) =>
+  gs
+    .map(x => x.w.length)
+    .sort((a, b) => b - a)
+    .slice(0, n)
+    .reduce((t, x) => t + x, 0);
+const huShort = c => (huStrict(c) ? Math.max(0, huNeed(c) - huMost(huPool(c), TH_MOST)) : 0);
+// the two rows on the start screen, and what they leave you with
+const huPickRows = cfg =>
+  `<div class="huf">${swHas() ? `<div><h4 id="hp-sw">Starts with</h4>${swRow(cfg.sw, 'hp-sw')}</div>` : ''}<div><h4 id="hp-wl">Which words</h4><div class="huwl">${manyRow(
+    'wl',
+    TH_LV.map(l => [l, STN[l]]),
+    cfg.wl,
+    'hp-wl'
+  )}<div class="thpills" id="huwo" role="group" aria-label="First, or only these" data-k="wo">${[
+    ['prio', 'Prioritize'],
+    ['only', 'Only']
+  ]
+    .map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${cfg.wo === v}">${t}</button>`)
+    .join('')}</div></div></div><p class="hufn" id="hufn" role="status"></p></div>`;
+function huShortUpd(c) {
+  const wl = !!huWl(c),
+    note = $('#hufn'),
+    need = huNeed(c),
+    have = huMost(huPool(c), TH_MOST),
+    short = huShort(c);
+  $('#huwo').hidden = !wl;
+  note.classList.toggle('short', short > 0);
+  note.textContent = short
+    ? `${have} of ${need} words: ${short} short. Pick more packs in the Library${wl && c.wo === 'only' ? ', or more kinds of words' : ''}${Number(c.hz) > 16 ? ', or a smaller board' : ''}.`
+    : huStrict(c)
+      ? `Enough words for this board.`
+      : '';
+  return short;
+}
+
 // ---------- the words on the board ----------
 // the groups in play and the ones waiting: by aspect, from the Library pick (or everything)
 // need: how many words they should have together; of a dozen draws, the first that has them, or else the one with the most
-function huGroups(n, need) {
-  const gs = thAspects(),
-    sum = a => a.slice(0, n).reduce((k, x) => k + x.w.length, 0),
+function huGroups(n, need, c) {
+  const strict = huStrict(c),
+    first = huWl(c),
+    gs = huPool(c),
+    // words asked for first (Prioritize) weigh the most
+    sum = a =>
+      a.slice(0, n).reduce((k, x) => k + x.w.length + (first ? 100 * x.w.filter(first).length : 0), 0),
+    goal = need * (first ? 101 : 1),
     must = thNew(), // a new pack ("Play it now") is always in
     deal = () => {
-      const a = thFirst(frShuffle(gs));
+      const a = strict || first ? frShuffle(gs) : thFirst(frShuffle(gs)); // letters or levels: from every open pack
       return a.filter(x => must.includes(x.k)).concat(a.filter(x => !must.includes(x.k)));
     };
   let all = deal();
-  for (let k = 0; k < 12 && sum(all) < need; k++) {
+  for (let k = 0; k < 12 && sum(all) < goal; k++) {
     const next = deal();
     if (sum(next) > sum(all)) all = next;
   }
+  // a letter with few words: the biggest groups, when luck didn't find enough
+  if (strict && all.slice(0, n).reduce((k, x) => k + x.w.length, 0) < need)
+    all = all.slice().sort((a, b) => b.w.length - a.w.length);
   return { now: all.slice(0, n), wait: all.slice(n) };
 }
 const huDress = (x, i) => thGroup(i, { n: x.n, w: x.w });
@@ -119,7 +192,11 @@ function huFill(s) {
   if (s.same) return frShuffle(s.same.start).map(x => huBlock(x.w, x.g, s.face));
   const all = s.G.flatMap((g, i) => g.w.map(w => [w, i])),
     list = [];
-  while (list.length < s.W * s.H) list.push(...frShuffle(all));
+  const first = huWl(s.c); // Prioritize: those words before the others
+  while (list.length < s.W * s.H) {
+    const next = frShuffle(all);
+    list.push(...(first ? next.sort((a, b) => first(b[0]) - first(a[0])) : next));
+  }
   return frShuffle(list.slice(0, s.W * s.H)).map(([w, g]) => huBlock(w, g, s.face));
 }
 // Survival: one new block for board b; ban = groups it may not be
@@ -153,8 +230,11 @@ function huDeal(s, b, ban = []) {
   let hit;
   if (s.c.hd === 'on' && again.length && twice < (HU_TWICE * s.W * s.H) / 56 && Math.random() < 0.15)
     hit = pick(again);
-  else if (once.length) hit = pick(once);
-  else if (again.length) hit = pick(again);
+  else if (once.length) {
+    const wl = huWl(s.c),
+      first = wl ? once.filter(x => wl(x[0])) : []; // Prioritize
+    hit = pick(first.length ? first : once);
+  } else if (again.length) hit = pick(again);
   else hit = pick(from.flatMap(i => s.G[i].w.map(w => [w, i]))); // a very small pick: more than twice then
   return huBlock(...hit, s.face);
 }
@@ -186,10 +266,14 @@ function huGo(cfg) {
   const hm = huMode(cfg.hm)[0],
     surv = hm === 'survival',
     { g } = thGet(cfg);
-  if (g < thLeast(hm)) return toast('Pick more groups in the Library first.');
+  if (!same && g < thLeast(hm)) return toast('Pick more groups in the Library first.');
+  // words can have moved up a level since the start screen
+  if (!same && huShort(cfg)) return toast(`${huShort(cfg)} words short for this board: pick more packs`);
   const [n, W, H] = huSize(cfg.hz),
     c = Object.assign({}, cfg, { hm, hz: n, hg: g }),
-    gr = same ? same.gr : huGroups(c.hg, surv && cfg.hd !== 'on' ? n + 6 : 0), // the blocks and a few to fall in
+    gr = same
+      ? same.gr
+      : huGroups(c.hg, huStrict(c) || huWl(c) || (surv && cfg.hd !== 'on') ? huNeed(c) : 0, c), // the blocks and a few to fall in
     s = (tr3 = {
       m: 'thr',
       cfg: Object.assign({}, cfg),
@@ -217,6 +301,9 @@ function huGo(cfg) {
       round: 1,
       total: 0,
       first: 0, // right the first time
+      clean: 0, // … and never gone past with the arrows (Tempo, Casual)
+      turns: 0, // the arrows, how many times
+      past: new Set(), // the words gone past in round 1
       right: 0,
       ans: 0,
       pts: 0,
@@ -245,7 +332,7 @@ function huGo(cfg) {
   $('#stage').innerHTML =
     `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
-    `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
+    `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div><div class="hurnd"><b id="hus"></b><span id="husl"></span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
     `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>${thLooks()}`;
   thDress();
   huPlace(s, Array(W).fill(H + 1));
@@ -289,8 +376,10 @@ function huHud(s) {
   }
   if (s.c.hm === 'tempo') set('#hua', huTime(s.ms));
   else set('#hua', s.first);
-  set('#hual', s.c.hm === 'tempo' ? 'time' : 'correct the first time');
+  set('#hual', s.c.hm === 'tempo' ? 'time' : 'first time');
   set('#hur', s.round);
+  set('#hus', s.turns); // the arrows, as on the end screen
+  set('#husl', s.turns === 1 ? 'skip' : 'skips');
   set('#hub', left);
   set('#hubl', left === 1 ? 'word left' : 'words left');
   const of = s.round === 1 ? s.total : s.laid || 1;
@@ -380,7 +469,14 @@ function huTurn(s, d) {
   if (d === 'skip') {
     if (!s.skips) return;
     s.skips--;
-  } else s.k += Number(d);
+  } else {
+    if (s.q.length < 2) return;
+    // how often you went past a word, and which ones: the end screen's score
+    s.turns++;
+    if (s.round === 1) s.past.add(s.ask);
+    s.k += Number(d);
+    huHud(s);
+  }
   huNext(s);
 }
 // keys: left / right = the arrows, Enter (and right) = go on after a miss, Q = hear the word, A = hear its sentence
@@ -491,7 +587,10 @@ function huAnswer(s, i) {
   s.ans++;
   if (ok) {
     s.right++;
-    if (s.round === 1) s.first++;
+    if (s.round === 1) {
+      s.first++;
+      if (!s.past.has(t.w)) s.clean++;
+    }
     if (s.round === 1) s.streak = Math.max(s.streak, ++s.run);
     huRecord(s, t.w, true);
     if (s.face === 'w') thSay(t.w);
@@ -655,27 +754,38 @@ async function huOver(s) {
   look('thr');
   const show = v => (s.surv ? v.toLocaleString(LOC()) + ' points' : huTime(v)),
     perfect = !s.surv && s.first === s.total,
-    firsts = `${s.first} of ${s.total} correct the first time`;
+    flawless = perfect && !s.turns,
+    firsts = `${s.first} of ${s.total} correct the first time`,
+    // Tempo and Casual: words found at once, without going past them (her idea, 31 Dec 2026)
+    skips = s.turns ? `<b>${s.turns}</b> ${s.turns === 1 ? 'skip' : 'skips'} with ‹ ›` : '<b>0</b> skips';
   thxView({
-    head: s.surv ? 'Out of lives' : perfect ? 'Every word, first time!' : 'The board is clear!',
-    big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.first} of ${s.total}`,
-    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'correct the first time',
+    head: s.surv
+      ? 'Out of lives'
+      : flawless
+        ? 'Every word, first time, no skips!'
+        : perfect
+          ? 'Every word, first time!'
+          : 'The board is clear!',
+    big: s.surv ? s.pts.toLocaleString(LOC()) : hm === 'tempo' ? huTime(s.ms) : `${s.clean} of ${s.total}`,
+    label: s.surv ? 'points' : hm === 'tempo' ? 'to clear the board' : 'first time, without skipping',
     sub: s.surv
       ? `${s.right} ${s.right === 1 ? 'word' : 'words'} found`
       : hm === 'tempo'
         ? firsts
-        : s.round > 1
-          ? `In ${s.round} rounds`
-          : '',
+        : firsts + (s.round > 1 ? `, in ${s.round} rounds` : ''),
     best:
       rec && was
         ? `New best! It was ${show(was)}.`
         : was && !rec && hm !== 'casual'
           ? `Your best is ${show(was)}.`
           : '',
-    fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.first / s.total : 0,
+    fill: s.surv ? (s.ans ? s.right / s.ans : 0) : s.total ? s.clean / s.total : 0,
     rec: rec && !!was,
-    news: s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : [],
+    news: (s.surv ? [] : [skips])
+      .concat(
+        !s.surv && hm === 'tempo' ? [`<b>${s.clean} of ${s.total}</b> first time, without skipping`] : []
+      )
+      .concat(s.streak >= 3 ? [`<b>${s.streak}</b> correct in a row`] : []),
     ups: thUp(s.gr.now.concat(s.gr.wait), s.lv),
     wordsH: 'Missed words',
     words: [...s.missed.values()],

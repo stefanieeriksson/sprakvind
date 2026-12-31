@@ -1088,3 +1088,59 @@ html[lang='sv'] #pw:empty::before {
   background: #fbe7e2;
   color: #b8432f;
 }
+
+/* the packs you picked, the same everywhere (packPills in core/sets.js; Word Hunt, Study Hall, Trains): a pill per pack in its
+   Library colour (need, emerging, getting there, solid); a click takes it out */
+.pkpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+#stage .pkpills li button,
+#stage .pkpills li .pkall {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 3px 11px 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #d5cdc4;
+  color: #26211c;
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .pkpills li .shaky {
+  background: var(--s-shaky);
+  color: #2b1300;
+}
+#stage .pkpills li .getting {
+  background: var(--s-get);
+  color: #1f2606;
+}
+#stage .pkpills li .solid {
+  background: var(--s-solid);
+  color: #fff;
+}
+.pkpills li i {
+  font-size: 17px;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0.7;
+}
+.pkpills:empty {
+  display: none;
+}
+#stage .pkpills li .pkall {
+  display: inline-flex;
+  padding-right: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #stage .pkpills li button:hover i {
+    opacity: 1;
+  }
+}
