@@ -1,0 +1,2343 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "es",
+  "pack": "verb",
+  "subtext": [
+    {
+      "id": "verb-st-1",
+      "i": 3,
+      "w": "ir",
+      "v": "deadpan@3",
+      "say": "¿Una cena con karaoke? Qué bien. Voy. Voy a casa, voy a la cama y voy a dormir.",
+      "en": "A dinner with karaoke? How nice. I'm going. I'm going home, I'm going to bed and I'm going to sleep.",
+      "ask": "What will she do about the karaoke dinner?",
+      "answers": [
+        {
+          "t": "Stay away from it",
+          "r": "right"
+        },
+        {
+          "t": "Go and enjoy it",
+          "r": "literal"
+        },
+        {
+          "t": "Go, but not sing",
+          "r": "part"
+        },
+        {
+          "t": "Hold it at her house",
+          "r": "lost"
+        },
+        {
+          "t": "Arrive a little late",
+          "r": "lost"
+        },
+        {
+          "t": "Ask to sing first",
+          "r": "lost"
+        }
+      ],
+      "why": "She says \"voy\" three times, but never to the dinner."
+    },
+    {
+      "id": "verb-st-2",
+      "i": 6,
+      "w": "querer",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un solomillo",
+              "g": "m",
+              "en": "a sirloin steak"
+            },
+            {
+              "w": "un cochinillo",
+              "g": "m",
+              "en": "a roast suckling pig"
+            },
+            {
+              "w": "un rodaballo",
+              "g": "m",
+              "en": "a turbot"
+            },
+            {
+              "w": "un pulpo a la brasa",
+              "g": "m",
+              "en": "a grilled octopus"
+            },
+            {
+              "w": "una langosta",
+              "g": "f",
+              "en": "a lobster"
+            },
+            {
+              "w": "una lubina",
+              "g": "f",
+              "en": "a sea bass"
+            },
+            {
+              "w": "una mariscada",
+              "g": "f",
+              "en": "a seafood platter"
+            },
+            {
+              "w": "una paella de marisco",
+              "g": "f",
+              "en": "a seafood paella"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un bocadillo",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "un gazpacho",
+              "g": "m",
+              "en": "a gazpacho"
+            },
+            {
+              "w": "un huevo frito",
+              "g": "m",
+              "en": "a fried egg"
+            },
+            {
+              "w": "un plato de lentejas",
+              "g": "m",
+              "en": "a plate of lentils"
+            },
+            {
+              "w": "una ensalada",
+              "g": "f",
+              "en": "a salad"
+            },
+            {
+              "w": "una sopa",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "una tortilla",
+              "g": "f",
+              "en": "an omelette"
+            },
+            {
+              "w": "una croqueta",
+              "g": "f",
+              "en": "a croquette"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Quiero {A+}. Mi cartera quiere {B+}. Hoy decide mi cartera.",
+        "f": "Quiero {A+}. Mi cartera quiere {B+}. Hoy decide mi cartera."
+      },
+      "en": "I want {A+}. My wallet wants {B+}. Today my wallet decides.",
+      "ask": "What does he order?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever the waiter decides",
+          "r": "literal"
+        },
+        {
+          "t": "Half of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "He'd love the {A}, but he only has money for the {B}."
+    },
+    {
+      "id": "verb-st-3",
+      "i": 10,
+      "w": "saber",
+      "v": "literal@5",
+      "say": "Una señora me pregunta: «¿Sabe qué hora es?». Digo que sí y leo mi libro. La señora no se va.",
+      "en": "A lady asks me, \"Do you know what time it is?\" I say yes and read my book. The lady doesn't leave.",
+      "ask": "Why doesn't the lady leave?",
+      "answers": [
+        {
+          "t": "She still doesn't know the time",
+          "r": "right"
+        },
+        {
+          "t": "She wants to thank him",
+          "r": "literal"
+        },
+        {
+          "t": "She likes his book",
+          "r": "lost"
+        },
+        {
+          "t": "Her bus is late",
+          "r": "lost"
+        },
+        {
+          "t": "She wants his seat",
+          "r": "lost"
+        },
+        {
+          "t": "She thinks his watch is wrong",
+          "r": "part"
+        }
+      ],
+      "why": "He answered the question, but he never told her the time."
+    },
+    {
+      "id": "verb-st-4",
+      "i": 8,
+      "w": "ver",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el retrato del rey",
+              "g": "m",
+              "en": "the portrait of the king"
+            },
+            {
+              "w": "el mapa antiguo",
+              "g": "m",
+              "en": "the old map"
+            },
+            {
+              "w": "el casco romano",
+              "g": "m",
+              "en": "the Roman helmet"
+            },
+            {
+              "w": "el barco vikingo",
+              "g": "m",
+              "en": "the Viking ship"
+            },
+            {
+              "w": "la corona de oro",
+              "g": "f",
+              "en": "the gold crown"
+            },
+            {
+              "w": "la espada",
+              "g": "f",
+              "en": "the sword"
+            },
+            {
+              "w": "la momia",
+              "g": "f",
+              "en": "the mummy"
+            },
+            {
+              "w": "la estatua sin brazos",
+              "g": "f",
+              "en": "the statue with no arms"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el jarrón azul",
+              "g": "m",
+              "en": "the blue vase"
+            },
+            {
+              "w": "el plato roto",
+              "g": "m",
+              "en": "the broken plate"
+            },
+            {
+              "w": "el reloj de madera",
+              "g": "m",
+              "en": "the wooden clock"
+            },
+            {
+              "w": "el cuadro pequeño",
+              "g": "m",
+              "en": "the small painting"
+            },
+            {
+              "w": "la moneda",
+              "g": "f",
+              "en": "the coin"
+            },
+            {
+              "w": "la cuchara",
+              "g": "f",
+              "en": "the spoon"
+            },
+            {
+              "w": "la puerta vieja",
+              "g": "f",
+              "en": "the old door"
+            },
+            {
+              "w": "la piedra gris",
+              "g": "f",
+              "en": "the grey stone"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "En el museo, todos quieren ver {A+} y hacer una foto. Yo prefiero {B+}. Allí hay una silla.",
+        "f": "En el museo, todos quieren ver {A+} y hacer una foto. Yo prefiero {B+}. Allí hay una silla."
+      },
+      "en": "In the museum everyone wants to see {A+} and take a photo. I prefer {B+}. There's a chair there.",
+      "ask": "Why does he prefer the {B}?",
+      "answers": [
+        {
+          "t": "He can sit down there",
+          "r": "right"
+        },
+        {
+          "t": "It's the finest thing there",
+          "r": "literal"
+        },
+        {
+          "t": "The {A} is ugly",
+          "r": "refused"
+        },
+        {
+          "t": "Photos aren't allowed there",
+          "r": "lost"
+        },
+        {
+          "t": "It's the one on the postcards",
+          "r": "part"
+        },
+        {
+          "t": "He has seen the {A} before",
+          "r": "lost"
+        }
+      ],
+      "why": "He gives one reason, and it has nothing to do with art: a chair."
+    },
+    {
+      "id": "verb-st-5",
+      "i": 23,
+      "w": "escribir",
+      "v": "undecided@3",
+      "say": "Le escribo un mensaje: «Hola». ¿Con punto o sin punto? ¿Con sol o sin sol? Son las dos de la mañana. Mejor mañana.",
+      "en": "I'm writing her a message: \"Hello\". With a full stop or without? With a sun or without? It's two in the morning. Better tomorrow.",
+      "ask": "What did he send that night?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "\"Hello\" with a full stop",
+          "r": "literal"
+        },
+        {
+          "t": "\"Hello\" with a sun",
+          "r": "part"
+        },
+        {
+          "t": "A long letter",
+          "r": "lost"
+        },
+        {
+          "t": "Two suns",
+          "r": "lost"
+        },
+        {
+          "t": "A voice message",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Better tomorrow\": after all that thinking, the message stays on his phone."
+    },
+    {
+      "id": "verb-st-6",
+      "i": 36,
+      "w": "necesitar",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un traje gris",
+              "g": "m",
+              "en": "a grey suit"
+            },
+            {
+              "w": "un chaleco",
+              "g": "m",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "un abrigo elegante",
+              "g": "m",
+              "en": "a smart coat"
+            },
+            {
+              "w": "un cinturón nuevo",
+              "g": "m",
+              "en": "a new belt"
+            },
+            {
+              "w": "una corbata",
+              "g": "f",
+              "en": "a tie"
+            },
+            {
+              "w": "una camisa blanca",
+              "g": "f",
+              "en": "a white shirt"
+            },
+            {
+              "w": "una chaqueta azul",
+              "g": "f",
+              "en": "a blue jacket"
+            },
+            {
+              "w": "una pajarita",
+              "g": "f",
+              "en": "a bow tie"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un sombrero de vaquero",
+              "g": "m",
+              "en": "a cowboy hat"
+            },
+            {
+              "w": "un jersey de rayas",
+              "g": "m",
+              "en": "a striped jumper"
+            },
+            {
+              "w": "un pantalón rojo",
+              "g": "m",
+              "en": "a pair of red trousers"
+            },
+            {
+              "w": "un pañuelo de flores",
+              "g": "m",
+              "en": "a flowery scarf"
+            },
+            {
+              "w": "una capa",
+              "g": "f",
+              "en": "a cape"
+            },
+            {
+              "w": "una camisa hawaiana",
+              "g": "f",
+              "en": "a Hawaiian shirt"
+            },
+            {
+              "w": "una gorra",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "una camiseta de fútbol",
+              "g": "f",
+              "en": "a football shirt"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "«Necesitas {A+} para la boda», dice mi madre. Yo digo que necesito {B+}. Paga ella, así que adivina.",
+        "f": "«Necesitas {A+} para la boda», dice mi madre. Yo digo que necesito {B+}. Paga ella, así que adivina."
+      },
+      "en": "\"You need {A+} for the wedding,\" says my mother. I say I need {B+}. She's paying, so guess.",
+      "ask": "What will he wear to the wedding?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Something he pays for himself",
+          "r": "literal"
+        },
+        {
+          "t": "Something old of his mother's",
+          "r": "part"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        }
+      ],
+      "why": "His mother pays, so his mother chooses: the {A}."
+    },
+    {
+      "id": "verb-st-7",
+      "i": 47,
+      "w": "ayudar",
+      "v": "fewwords@4",
+      "say": "¿Que quién te ayuda con el jardín por la noche? No sé. ¿Café? Perdona, tengo las manos sucias.",
+      "en": "Who helps you with your garden at night? I don't know. Coffee? Sorry, my hands are dirty.",
+      "ask": "Who looks after the garden at night?",
+      "answers": [
+        {
+          "t": "The man who is speaking",
+          "r": "right"
+        },
+        {
+          "t": "Somebody he doesn't know",
+          "r": "literal"
+        },
+        {
+          "t": "A gardener they both pay",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour's children",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody who drinks coffee",
+          "r": "part"
+        },
+        {
+          "t": "Nobody at all",
+          "r": "lost"
+        }
+      ],
+      "why": "His dirty hands give him away. He just doesn't want to be thanked."
+    },
+    {
+      "id": "verb-st-8",
+      "i": 15,
+      "w": "comer",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el hígado",
+              "g": "m",
+              "en": "the liver"
+            },
+            {
+              "w": "el queso azul",
+              "g": "m",
+              "en": "the blue cheese"
+            },
+            {
+              "w": "el pulpo",
+              "g": "m",
+              "en": "the octopus"
+            },
+            {
+              "w": "el conejo",
+              "g": "m",
+              "en": "the rabbit"
+            },
+            {
+              "w": "la morcilla",
+              "g": "f",
+              "en": "the black pudding"
+            },
+            {
+              "w": "la lengua",
+              "g": "f",
+              "en": "the tongue"
+            },
+            {
+              "w": "la sardina",
+              "g": "f",
+              "en": "the sardine"
+            },
+            {
+              "w": "la anguila",
+              "g": "f",
+              "en": "the eel"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el pan",
+              "g": "m",
+              "en": "the bread"
+            },
+            {
+              "w": "el arroz",
+              "g": "m",
+              "en": "the rice"
+            },
+            {
+              "w": "el tomate",
+              "g": "m",
+              "en": "the tomato"
+            },
+            {
+              "w": "el melón",
+              "g": "m",
+              "en": "the melon"
+            },
+            {
+              "w": "la tortilla",
+              "g": "f",
+              "en": "the omelette"
+            },
+            {
+              "w": "la ensalada",
+              "g": "f",
+              "en": "the salad"
+            },
+            {
+              "w": "la sopa",
+              "g": "f",
+              "en": "the soup"
+            },
+            {
+              "w": "la patata",
+              "g": "f",
+              "en": "the potato"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Muchas gracias por {A+}. Yo como de todo, de verdad. Hoy, si es posible, solo {B+}.",
+        "f": "Muchas gracias por {A+}. Yo como de todo, de verdad. Hoy, si es posible, solo {B+}."
+      },
+      "en": "Thank you so much for {A+}. I eat everything, really. Today, if possible, just {B+}.",
+      "ask": "What does he think of the {A}?",
+      "answers": [
+        {
+          "t": "He'd rather not eat it",
+          "r": "right"
+        },
+        {
+          "t": "He can't wait to try it",
+          "r": "literal"
+        },
+        {
+          "t": "It goes well with the {B}",
+          "r": "added"
+        },
+        {
+          "t": "It needs more salt",
+          "r": "lost"
+        },
+        {
+          "t": "It's too small for him",
+          "r": "lost"
+        },
+        {
+          "t": "He'll have it for dessert",
+          "r": "part"
+        }
+      ],
+      "why": "He says he eats everything, and then he asks for just the {B}."
+    },
+    {
+      "id": "verb-st-9",
+      "i": 20,
+      "w": "trabajar",
+      "v": "bigtalk@3",
+      "say": "Trabajo en mi gran novela desde hace siete años. Ya tengo la foto para la portada. Salgo muy guapo.",
+      "en": "I've been working on my great novel for seven years. I already have the photo for the cover. I look very handsome in it.",
+      "ask": "How much of the novel is written?",
+      "answers": [
+        {
+          "t": "Not a word",
+          "r": "right"
+        },
+        {
+          "t": "Nearly all of it",
+          "r": "literal"
+        },
+        {
+          "t": "The first chapter",
+          "r": "part"
+        },
+        {
+          "t": "About half",
+          "r": "lost"
+        },
+        {
+          "t": "Everything but the ending",
+          "r": "lost"
+        },
+        {
+          "t": "Seven chapters",
+          "r": "lost"
+        }
+      ],
+      "why": "After seven years, all he has to show is a photo of himself."
+    },
+    {
+      "id": "verb-st-10",
+      "i": 31,
+      "w": "pensar",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el armario",
+              "g": "m",
+              "en": "the cupboard"
+            },
+            {
+              "w": "el cajón",
+              "g": "m",
+              "en": "the drawer"
+            },
+            {
+              "w": "el papel",
+              "g": "m",
+              "en": "the paper"
+            },
+            {
+              "w": "el plato",
+              "g": "m",
+              "en": "the dish"
+            },
+            {
+              "w": "la nevera",
+              "g": "f",
+              "en": "the fridge"
+            },
+            {
+              "w": "la caja",
+              "g": "f",
+              "en": "the box"
+            },
+            {
+              "w": "la despensa",
+              "g": "f",
+              "en": "the pantry"
+            },
+            {
+              "w": "la bolsa",
+              "g": "f",
+              "en": "the bag"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el armario",
+              "g": "m",
+              "en": "the cupboard"
+            },
+            {
+              "w": "el cajón",
+              "g": "m",
+              "en": "the drawer"
+            },
+            {
+              "w": "el papel",
+              "g": "m",
+              "en": "the paper"
+            },
+            {
+              "w": "el plato",
+              "g": "m",
+              "en": "the dish"
+            },
+            {
+              "w": "la nevera",
+              "g": "f",
+              "en": "the fridge"
+            },
+            {
+              "w": "la caja",
+              "g": "f",
+              "en": "the box"
+            },
+            {
+              "w": "la despensa",
+              "g": "f",
+              "en": "the pantry"
+            },
+            {
+              "w": "la bolsa",
+              "g": "f",
+              "en": "the bag"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "¿El queso en {A+}? Pienso en el pobre queso y no puedo dormir. El queso va en {B+}.",
+        "f": "¿El queso en {A+}? Pienso en el pobre queso y no puedo dormir. El queso va en {B+}."
+      },
+      "en": "The cheese in {A+}? I think of the poor cheese and I can't sleep. Cheese goes in {B+}.",
+      "ask": "Where should the cheese be?",
+      "answers": [
+        {
+          "t": "In the {B}",
+          "r": "right"
+        },
+        {
+          "t": "In the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "First the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Beside his bed",
+          "r": "literal"
+        },
+        {
+          "t": "On the table",
+          "r": "lost"
+        },
+        {
+          "t": "Back in the shop",
+          "r": "lost"
+        }
+      ],
+      "why": "He feels sorry for the cheese in the {A}. He wants it in the {B}."
+    },
+    {
+      "id": "verb-st-11",
+      "i": 33,
+      "w": "volver",
+      "v": "whirlwind@4",
+      "say": "¡Vuelvo en diez minutos! Solo voy a comprar pan. Por cierto, ¿dónde está mi pasaporte?",
+      "en": "I'll be back in ten minutes! I'm only going to buy bread. By the way, where's my passport?",
+      "ask": "When will he really be back?",
+      "answers": [
+        {
+          "t": "In several days",
+          "r": "right"
+        },
+        {
+          "t": "In ten minutes",
+          "r": "literal"
+        },
+        {
+          "t": "When the baker opens",
+          "r": "part"
+        },
+        {
+          "t": "Before lunch",
+          "r": "lost"
+        },
+        {
+          "t": "In half an hour",
+          "r": "lost"
+        },
+        {
+          "t": "Just after dark",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody needs a passport to buy bread."
+    },
+    {
+      "id": "verb-st-12",
+      "i": 45,
+      "w": "viajar",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el violín",
+              "g": "m",
+              "en": "the violin"
+            },
+            {
+              "w": "el acordeón",
+              "g": "m",
+              "en": "the accordion"
+            },
+            {
+              "w": "el ukelele",
+              "g": "m",
+              "en": "the ukulele"
+            },
+            {
+              "w": "el tambor",
+              "g": "m",
+              "en": "the drum"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "the guitar"
+            },
+            {
+              "w": "la flauta",
+              "g": "f",
+              "en": "the flute"
+            },
+            {
+              "w": "la gaita",
+              "g": "f",
+              "en": "the bagpipes"
+            },
+            {
+              "w": "la trompeta",
+              "g": "f",
+              "en": "the trumpet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el violín",
+              "g": "m",
+              "en": "the violin"
+            },
+            {
+              "w": "el acordeón",
+              "g": "m",
+              "en": "the accordion"
+            },
+            {
+              "w": "el ukelele",
+              "g": "m",
+              "en": "the ukulele"
+            },
+            {
+              "w": "el tambor",
+              "g": "m",
+              "en": "the drum"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "the guitar"
+            },
+            {
+              "w": "la flauta",
+              "g": "f",
+              "en": "the flute"
+            },
+            {
+              "w": "la gaita",
+              "g": "f",
+              "en": "the bagpipes"
+            },
+            {
+              "w": "la trompeta",
+              "g": "f",
+              "en": "the trumpet"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Viajo con {A+} porque a mi mujer le gusta. {B+} se queda en casa. La casa está triste y yo también.",
+        "f": "Viajo con {A+} porque a mi mujer le gusta. {B+} se queda en casa. La casa está triste y yo también."
+      },
+      "en": "I'm travelling with {A+} because my wife likes it. {B+} is staying at home. The house is sad and so am I.",
+      "ask": "Which one did he want to bring?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whichever his wife likes",
+          "r": "literal"
+        },
+        {
+          "t": "Neither, he hates noise",
+          "r": "part"
+        },
+        {
+          "t": "Another, brand new one",
+          "r": "lost"
+        }
+      ],
+      "why": "He's sad about leaving the {B} at home. The {A} was his wife's choice."
+    },
+    {
+      "id": "verb-st-13",
+      "i": 48,
+      "w": "llamar",
+      "v": "literal@5",
+      "say": "Mi amigo dice: «Llámame loco, pero me gusta la pizza con piña». Lo llamo loco. Ya no me habla.",
+      "en": "My friend says, \"Call me crazy, but I like pizza with pineapple.\" I call him crazy. He doesn't talk to me any more.",
+      "ask": "Why isn't his friend talking to him?",
+      "answers": [
+        {
+          "t": "It was only a way of speaking",
+          "r": "right"
+        },
+        {
+          "t": "He wanted to be called sooner",
+          "r": "literal"
+        },
+        {
+          "t": "The pizza had no pineapple",
+          "r": "lost"
+        },
+        {
+          "t": "He was called the wrong name",
+          "r": "lost"
+        },
+        {
+          "t": "They don't like the same pizza",
+          "r": "part"
+        },
+        {
+          "t": "He was told to be quiet",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Llámame loco\" is just something people say. You aren't supposed to do it."
+    },
+    {
+      "id": "verb-st-14",
+      "i": 11,
+      "w": "conocer",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "the ball"
+            },
+            {
+              "w": "el robot",
+              "g": "m",
+              "en": "the robot"
+            },
+            {
+              "w": "el reloj",
+              "g": "m",
+              "en": "the watch"
+            },
+            {
+              "w": "el patinete",
+              "g": "m",
+              "en": "the scooter"
+            },
+            {
+              "w": "la bici",
+              "g": "f",
+              "en": "the bike"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "the camera"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "the guitar"
+            },
+            {
+              "w": "la raqueta",
+              "g": "f",
+              "en": "the racket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "the ball"
+            },
+            {
+              "w": "el robot",
+              "g": "m",
+              "en": "the robot"
+            },
+            {
+              "w": "el reloj",
+              "g": "m",
+              "en": "the watch"
+            },
+            {
+              "w": "el patinete",
+              "g": "m",
+              "en": "the scooter"
+            },
+            {
+              "w": "la bici",
+              "g": "f",
+              "en": "the bike"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "the camera"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "the guitar"
+            },
+            {
+              "w": "la raqueta",
+              "g": "f",
+              "en": "the racket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi hermano me da {A+} y se queda con {B+}. «Para ti, lo mejor», me dice. Yo conozco a mi hermano.",
+        "f": "Mi hermano me da {A+} y se queda con {B+}. «Para ti, lo mejor», me dice. Yo conozco a mi hermano."
+      },
+      "en": "My brother gives me {A+} and keeps {B+}. \"The best one for you,\" he tells me. I know my brother.",
+      "ask": "Which one is really the better one?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "They're equally good",
+          "r": "part"
+        },
+        {
+          "t": "Whichever his brother gave him",
+          "r": "literal"
+        },
+        {
+          "t": "Neither, both are broken",
+          "r": "lost"
+        },
+        {
+          "t": "One that is still in the shop",
+          "r": "lost"
+        }
+      ],
+      "why": "He knows his brother: if he keeps the {B}, that's the good one."
+    },
+    {
+      "id": "verb-st-15",
+      "i": 1,
+      "w": "estar",
+      "v": "undecided@3",
+      "say": "¿Estoy enfadado? No, no. ¿Oyes los platos? Los lavo con mucho ruido, pero es normal, ¿no?",
+      "en": "Am I angry? No, no. Can you hear the plates? I'm washing them very loudly, but that's normal, isn't it?",
+      "ask": "How does he feel?",
+      "answers": [
+        {
+          "t": "Rather angry",
+          "r": "right"
+        },
+        {
+          "t": "Perfectly calm",
+          "r": "literal"
+        },
+        {
+          "t": "Proud of his kitchen",
+          "r": "lost"
+        },
+        {
+          "t": "Tired and sleepy",
+          "r": "lost"
+        },
+        {
+          "t": "Worried about the bill",
+          "r": "lost"
+        },
+        {
+          "t": "Happy to help",
+          "r": "part"
+        }
+      ],
+      "why": "He says no, but the plates say yes."
+    },
+    {
+      "id": "verb-st-16",
+      "i": 5,
+      "w": "poder",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el barco pirata",
+              "g": "m",
+              "en": "the pirate ship"
+            },
+            {
+              "w": "el tren fantasma",
+              "g": "m",
+              "en": "the ghost train"
+            },
+            {
+              "w": "el ascensor gigante",
+              "g": "m",
+              "en": "the giant drop"
+            },
+            {
+              "w": "el martillo gigante",
+              "g": "m",
+              "en": "the giant hammer"
+            },
+            {
+              "w": "la montaña rusa",
+              "g": "f",
+              "en": "the roller coaster"
+            },
+            {
+              "w": "la torre negra",
+              "g": "f",
+              "en": "the black tower"
+            },
+            {
+              "w": "la casa del terror",
+              "g": "f",
+              "en": "the house of horrors"
+            },
+            {
+              "w": "la noria gigante",
+              "g": "f",
+              "en": "the giant wheel"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el tiovivo",
+              "g": "m",
+              "en": "the merry-go-round"
+            },
+            {
+              "w": "el trenecito",
+              "g": "m",
+              "en": "the little train"
+            },
+            {
+              "w": "el tobogán",
+              "g": "m",
+              "en": "the slide"
+            },
+            {
+              "w": "el castillo hinchable",
+              "g": "m",
+              "en": "the bouncy castle"
+            },
+            {
+              "w": "la piscina de bolas",
+              "g": "f",
+              "en": "the ball pit"
+            },
+            {
+              "w": "la barca de los patos",
+              "g": "f",
+              "en": "the duck boat"
+            },
+            {
+              "w": "la cama elástica",
+              "g": "f",
+              "en": "the trampoline"
+            },
+            {
+              "w": "la pista de coches",
+              "g": "f",
+              "en": "the toy car track"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "{A+} no me da miedo, puedo ir solo. Pero en {B+} hay muchos niños y me necesitan.",
+        "f": "{A+} no me da miedo, puedo ir solo. Pero en {B+} hay muchos niños y me necesitan."
+      },
+      "en": "{A+} doesn't scare me, I can go on it alone. But there are lots of children on {B+} and they need me.",
+      "ask": "Why does he choose the {B}?",
+      "answers": [
+        {
+          "t": "He's scared of the {A}",
+          "r": "right"
+        },
+        {
+          "t": "The children can't manage alone",
+          "r": "literal"
+        },
+        {
+          "t": "It's cheaper than the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "He works there",
+          "r": "lost"
+        },
+        {
+          "t": "He doesn't want to go alone",
+          "r": "part"
+        },
+        {
+          "t": "The {A} is closed today",
+          "r": "lost"
+        }
+      ],
+      "why": "He says he isn't scared, and then he finds an excuse to stay with the small children."
+    },
+    {
+      "id": "verb-st-17",
+      "i": 17,
+      "w": "hablar",
+      "v": "deadpan@3",
+      "say": "Un chico me habla en la cola del supermercado. Habla veinte minutos. Ahora hago la compra en otra ciudad.",
+      "en": "A guy talks to me in the supermarket queue. He talks for twenty minutes. Now I do my shopping in another city.",
+      "ask": "Why does she shop in another city now?",
+      "answers": [
+        {
+          "t": "To keep away from him",
+          "r": "right"
+        },
+        {
+          "t": "To see him more often",
+          "r": "literal"
+        },
+        {
+          "t": "To save some money",
+          "r": "lost"
+        },
+        {
+          "t": "Because she has moved",
+          "r": "lost"
+        },
+        {
+          "t": "Because the queues are shorter",
+          "r": "part"
+        },
+        {
+          "t": "To find better bread",
+          "r": "lost"
+        }
+      ],
+      "why": "One chat was enough: she'd rather travel than meet him again."
+    },
+    {
+      "id": "verb-st-18",
+      "i": 46,
+      "w": "aprender",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un cocido",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "un arroz negro",
+              "g": "m",
+              "en": "a squid ink rice"
+            },
+            {
+              "w": "un pastel de carne",
+              "g": "m",
+              "en": "a meat pie"
+            },
+            {
+              "w": "un pulpo a la gallega",
+              "g": "m",
+              "en": "a Galician octopus"
+            },
+            {
+              "w": "una empanada",
+              "g": "f",
+              "en": "a pasty"
+            },
+            {
+              "w": "una fabada",
+              "g": "f",
+              "en": "a bean stew"
+            },
+            {
+              "w": "una paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "una tortilla",
+              "g": "f",
+              "en": "an omelette"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un bocadillo",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "un pollo asado",
+              "g": "m",
+              "en": "a roast chicken"
+            },
+            {
+              "w": "un gazpacho",
+              "g": "m",
+              "en": "a gazpacho"
+            },
+            {
+              "w": "un kebab",
+              "g": "m",
+              "en": "a kebab"
+            },
+            {
+              "w": "una pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "una ensalada",
+              "g": "f",
+              "en": "a salad"
+            },
+            {
+              "w": "una hamburguesa",
+              "g": "f",
+              "en": "a hamburger"
+            },
+            {
+              "w": "una lasaña",
+              "g": "f",
+              "en": "a lasagne"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Aprendo a hacer {A+} desde enero. Por eso hoy comemos {B+} del supermercado.",
+        "f": "Aprendo a hacer {A+} desde enero. Por eso hoy comemos {B+} del supermercado."
+      },
+      "en": "I've been learning to make {A+} since January. That's why today we're eating {B+} from the supermarket.",
+      "ask": "What went wrong today?",
+      "answers": [
+        {
+          "t": "His {A} didn't turn out well",
+          "r": "right"
+        },
+        {
+          "t": "The {B} took too long to make",
+          "r": "literal"
+        },
+        {
+          "t": "Nobody liked the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "There was no {A} at the supermarket",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot to go shopping",
+          "r": "part"
+        },
+        {
+          "t": "They ate the {A} yesterday",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Por eso\" gives it away: after months of practice, they still have to buy their food."
+    },
+    {
+      "id": "verb-st-19",
+      "i": 16,
+      "w": "beber",
+      "v": "literal@5",
+      "say": "La doctora me pregunta si bebo. Digo que sí: dos litros todos los días, como ella me dijo en mayo. Ahora quiere hablar con mi familia.",
+      "en": "The doctor asks me if I drink. I say yes: two litres every day, as she told me to in May. Now she wants to talk to my family.",
+      "ask": "What does he drink every day?",
+      "answers": [
+        {
+          "t": "Water",
+          "r": "right"
+        },
+        {
+          "t": "Wine",
+          "r": "literal"
+        },
+        {
+          "t": "Coffee",
+          "r": "lost"
+        },
+        {
+          "t": "Beer",
+          "r": "literal"
+        },
+        {
+          "t": "Hot chocolate",
+          "r": "lost"
+        },
+        {
+          "t": "Cider",
+          "r": "lost"
+        }
+      ],
+      "why": "The doctor meant alcohol. He was talking about the water she told him to drink."
+    },
+    {
+      "id": "verb-st-20",
+      "i": 18,
+      "w": "vivir",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el microondas",
+              "g": "m",
+              "en": "the microwave"
+            },
+            {
+              "w": "el secador",
+              "g": "m",
+              "en": "the hairdryer"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "the fan"
+            },
+            {
+              "w": "el hervidor",
+              "g": "m",
+              "en": "the kettle"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "the coffee maker"
+            },
+            {
+              "w": "la tostadora",
+              "g": "f",
+              "en": "the toaster"
+            },
+            {
+              "w": "la plancha",
+              "g": "f",
+              "en": "the iron"
+            },
+            {
+              "w": "la batidora",
+              "g": "f",
+              "en": "the blender"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el microondas",
+              "g": "m",
+              "en": "the microwave"
+            },
+            {
+              "w": "el secador",
+              "g": "m",
+              "en": "the hairdryer"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "the fan"
+            },
+            {
+              "w": "el hervidor",
+              "g": "m",
+              "en": "the kettle"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "the coffee maker"
+            },
+            {
+              "w": "la tostadora",
+              "g": "f",
+              "en": "the toaster"
+            },
+            {
+              "w": "la plancha",
+              "g": "f",
+              "en": "the iron"
+            },
+            {
+              "w": "la batidora",
+              "g": "f",
+              "en": "the blender"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi hijo ya vive solo. El domingo vino a comer y se llevó {A+}. {B+} está debajo de mi cama.",
+        "f": "Mi hijo ya vive solo. El domingo vino a comer y se llevó {A+}. {B+} está debajo de mi cama."
+      },
+      "en": "My son lives on his own now. On Sunday he came for lunch and took {A+} with him. {B+} is under my bed.",
+      "ask": "Why is the {B} under the bed?",
+      "answers": [
+        {
+          "t": "So the son won't take it",
+          "r": "right"
+        },
+        {
+          "t": "So the father can use it at night",
+          "r": "literal"
+        },
+        {
+          "t": "The son left it there",
+          "r": "refused"
+        },
+        {
+          "t": "It doesn't work any more",
+          "r": "lost"
+        },
+        {
+          "t": "It's a present for the son",
+          "r": "part"
+        },
+        {
+          "t": "There's no room in the kitchen",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is gone already. He's hiding the {B} before the next Sunday lunch."
+    }
+  ],
+  "fits": [
+    {
+      "id": "verb-wf-1",
+      "i": 19,
+      "w": "comprar",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "La lotería no me ___, pero compro un número con mis compañeros todos los años. ¿Y si ___ ellos, y el lunes estoy yo solo en la oficina?",
+      "en": "I don't like the lottery, but I buy a number with my colleagues every year. What if they win, and on Monday I'm all alone in the office?",
+      "options": [
+        [
+          "gusta",
+          "ganan"
+        ],
+        [
+          "gusta",
+          "pierden"
+        ],
+        [
+          "gusta",
+          "vuelven"
+        ],
+        [
+          "aburre",
+          "ganan"
+        ],
+        [
+          "aburre",
+          "pierden"
+        ],
+        [
+          "aburre",
+          "vuelven"
+        ]
+      ],
+      "why": "He doesn't buy hope. He buys it so he isn't the only one left at work."
+    },
+    {
+      "id": "verb-wf-2",
+      "i": 13,
+      "w": "poner",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Mi padre ___ la sombrilla en la playa a las siete de la mañana y vuelve a casa a ___. La almohada todavía está caliente, y a las doce tenemos el mejor sitio.",
+      "en": "My father puts up the parasol on the beach at seven in the morning and goes back home to sleep. The pillow is still warm, and at twelve we have the best spot.",
+      "options": [
+        [
+          "pone",
+          "dormir"
+        ],
+        [
+          "pone",
+          "desayunar"
+        ],
+        [
+          "cierra",
+          "dormir"
+        ],
+        [
+          "cierra",
+          "cocinar"
+        ],
+        [
+          "compra",
+          "desayunar"
+        ],
+        [
+          "compra",
+          "cocinar"
+        ]
+      ],
+      "why": "He gets up early only to save the place. The pillow tells you what he does next."
+    },
+    {
+      "id": "verb-wf-3",
+      "i": 29,
+      "w": "cerrar",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "___ la persiana y no ___. Fuera hay cuarenta grados y todo el pueblo duerme.",
+      "en": "Close the blind and don't sing. It's forty degrees outside and the whole village is asleep.",
+      "options": [
+        [
+          "Cierra",
+          "cantes"
+        ],
+        [
+          "Cierra",
+          "leas"
+        ],
+        [
+          "Cierra",
+          "descanses"
+        ],
+        [
+          "Abre",
+          "cantes"
+        ],
+        [
+          "Abre",
+          "leas"
+        ],
+        [
+          "Abre",
+          "descanses"
+        ]
+      ],
+      "why": "Siesta rules: keep the heat out and the noise down."
+    },
+    {
+      "id": "verb-wf-4",
+      "i": 49,
+      "w": "esperar",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Pase usted primero. Yo ___ muy bien. En mi pueblo estuvimos once años en la parada, y el autobús no llegó nunca.",
+      "en": "You go first. I'm very good at waiting. In my village we stood at the stop for eleven years, and the bus never came.",
+      "options": [
+        [
+          "espero"
+        ],
+        [
+          "conduzco"
+        ],
+        [
+          "veo"
+        ],
+        [
+          "canto"
+        ],
+        [
+          "cocino"
+        ],
+        [
+          "escucho"
+        ]
+      ],
+      "why": "Eleven years at a bus stop is very good practice for a queue."
+    },
+    {
+      "id": "verb-wf-5",
+      "i": 44,
+      "w": "nadar",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Mañana nado hasta África. Hoy el mar está muy ___, así que solo ___ los pies. Diez dedos mojados. Los otros catorce kilómetros, mañana.",
+      "en": "Tomorrow I'm swimming to Africa. Today the sea is very cold, so I'm only putting my feet in. Ten wet toes. The other fourteen kilometres, tomorrow.",
+      "options": [
+        [
+          "frío",
+          "meto"
+        ],
+        [
+          "frío",
+          "miro"
+        ],
+        [
+          "tranquilo",
+          "meto"
+        ],
+        [
+          "tranquilo",
+          "seco"
+        ],
+        [
+          "limpio",
+          "miro"
+        ],
+        [
+          "limpio",
+          "seco"
+        ]
+      ],
+      "why": "The great swim to Africa stops at his toes, because of the cold."
+    },
+    {
+      "id": "verb-wf-6",
+      "i": 40,
+      "w": "cocinar",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Mi vecino cocina la paella con chorizo. No ___ a la policía porque es mi amigo, pero ya no ___ bien. Cuento ovejas y veo chorizos.",
+      "en": "My neighbour cooks paella with chorizo. I don't call the police because he's my friend, but I don't sleep well any more. I count sheep and I see chorizos.",
+      "options": [
+        [
+          "llamo",
+          "duermo"
+        ],
+        [
+          "llamo",
+          "como"
+        ],
+        [
+          "conozco",
+          "duermo"
+        ],
+        [
+          "conozco",
+          "cocino"
+        ],
+        [
+          "espero",
+          "como"
+        ],
+        [
+          "espero",
+          "cocino"
+        ]
+      ],
+      "why": "For him, chorizo in a paella is a crime, and it keeps him awake."
+    },
+    {
+      "id": "verb-wf-7",
+      "i": 43,
+      "w": "correr",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "¡Qué ciudad tan simpática! Son las ocho y todos corren por la calle. Yo corro también. ¿Adónde vamos? Miro atrás y ya no tengo ___. Son seis, y tienen cuernos.",
+      "en": "What a friendly city! It's eight o'clock and everyone is running down the street. I'm running too. Where are we going? I look back and I have no more questions. There are six of them, and they have horns.",
+      "options": [
+        [
+          "preguntas"
+        ],
+        [
+          "prisa"
+        ],
+        [
+          "miedo"
+        ],
+        [
+          "problemas"
+        ],
+        [
+          "compañía"
+        ],
+        [
+          "dinero"
+        ]
+      ],
+      "why": "He has joined the bull run in Pamplona without knowing it. Now he knows why everybody is running."
+    },
+    {
+      "id": "verb-wf-8",
+      "i": 14,
+      "w": "salir",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Digo «adiós» a las seis. A las ocho todavía estoy en la puerta, con el ___ puesto. Mi tía siempre ___ la historia de su vida cuando salgo, y ahora va por 1962.",
+      "en": "I say \"goodbye\" at six. At eight I'm still at the door with my coat on. My aunt always starts the story of her life when I'm leaving, and now she has got to 1962.",
+      "options": [
+        [
+          "abrigo",
+          "empieza"
+        ],
+        [
+          "abrigo",
+          "olvida"
+        ],
+        [
+          "pijama",
+          "empieza"
+        ],
+        [
+          "pijama",
+          "termina"
+        ],
+        [
+          "bañador",
+          "olvida"
+        ],
+        [
+          "bañador",
+          "termina"
+        ]
+      ],
+      "why": "In a Spanish family, \"adiós\" is only the beginning."
+    },
+    {
+      "id": "verb-wf-9",
+      "i": 30,
+      "w": "empezar",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Son las dos y media y todavía digo «buenos días». En España la ___ no empieza a las doce: empieza después de ___. Hoy el camarero es muy lento.",
+      "en": "It's half past two and I'm still saying \"good morning\". In Spain the afternoon doesn't start at twelve: it starts after lunch. Today the waiter is very slow.",
+      "options": [
+        [
+          "tarde",
+          "comer"
+        ],
+        [
+          "tarde",
+          "trabajar"
+        ],
+        [
+          "noche",
+          "comer"
+        ],
+        [
+          "noche",
+          "dormir"
+        ],
+        [
+          "mañana",
+          "dormir"
+        ],
+        [
+          "mañana",
+          "trabajar"
+        ]
+      ],
+      "why": "\"Buenas tardes\" comes after lunch, and his lunch hasn't arrived."
+    },
+    {
+      "id": "verb-wf-10",
+      "i": 39,
+      "w": "pagar",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Mi cuñado siempre dice: «Esta noche ___ yo». Luego viene el camarero con la cuenta, y él está en el baño. Vuelve veinte minutos después, con la cartera en la mano.",
+      "en": "My brother-in-law always says: \"Tonight I'm paying.\" Then the waiter comes with the bill, and he's in the toilet. He comes back twenty minutes later, with his wallet in his hand.",
+      "options": [
+        [
+          "pago"
+        ],
+        [
+          "bailo"
+        ],
+        [
+          "conduzco"
+        ],
+        [
+          "elijo"
+        ],
+        [
+          "canto"
+        ],
+        [
+          "empiezo"
+        ]
+      ],
+      "why": "A very generous man, until the bill arrives."
+    },
+    {
+      "id": "verb-wf-11",
+      "i": 24,
+      "w": "escuchar",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "En el mercado ___ los melones, como mi padre. Doy un golpe, pongo la oreja y cierro los ojos. ¿Qué tiene que ___ un buen melón? Este ha contestado «toc». ¿Eso es un sí?",
+      "en": "At the market I listen to the melons, like my father. I knock, I put my ear to them and I close my eyes. What is a good melon supposed to say? This one answered \"knock\". Is that a yes?",
+      "options": [
+        [
+          "escucho",
+          "decir"
+        ],
+        [
+          "escucho",
+          "enseñar"
+        ],
+        [
+          "miro",
+          "decir"
+        ],
+        [
+          "miro",
+          "enseñar"
+        ],
+        [
+          "pruebo",
+          "decir"
+        ],
+        [
+          "pruebo",
+          "enseñar"
+        ]
+      ],
+      "why": "Everyone in Spain knocks on melons. Nobody knows what the melon should answer."
+    },
+    {
+      "id": "verb-wf-12",
+      "i": 9,
+      "w": "dar",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "En España damos dos besos. La madre de mi novia empieza por un lado y yo por el otro. Ahora conozco muy bien su ___. Todavía está un poco roja.",
+      "en": "In Spain we give two kisses. My girlfriend's mother starts on one side and I start on the other. Now I know her nose very well. It's still a bit red.",
+      "options": [
+        [
+          "nariz"
+        ],
+        [
+          "mano"
+        ],
+        [
+          "casa"
+        ],
+        [
+          "historia"
+        ],
+        [
+          "espalda"
+        ],
+        [
+          "familia"
+        ]
+      ],
+      "why": "Two people, two directions: their faces met in the middle."
+    },
+    {
+      "id": "verb-wf-13",
+      "i": 42,
+      "w": "cantar",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Ahora tengo las piernas muy ___. Vivo en el séptimo piso, y mi vecino canta en el ascensor. Con las dos manos en el corazón.",
+      "en": "Now I have very strong legs. I live on the seventh floor, and my neighbour sings in the lift. With both hands on his heart.",
+      "options": [
+        [
+          "fuertes"
+        ],
+        [
+          "largas"
+        ],
+        [
+          "cortas"
+        ],
+        [
+          "blancas"
+        ],
+        [
+          "sucias"
+        ],
+        [
+          "frías"
+        ]
+      ],
+      "why": "She takes the stairs every day, seven floors, just to avoid the concert."
+    },
+    {
+      "id": "verb-wf-14",
+      "i": 26,
+      "w": "jugar",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Juego al parchís con mi sobrina y siempre la dejo ___. Bueno, eso le digo a la gente. Tiene cinco años y juega mucho ___ que yo.",
+      "en": "I play ludo with my niece and I always let her win. Well, that's what I tell people. She's five and she plays much better than I do.",
+      "options": [
+        [
+          "ganar",
+          "mejor"
+        ],
+        [
+          "ganar",
+          "menos"
+        ],
+        [
+          "perder",
+          "mejor"
+        ],
+        [
+          "perder",
+          "peor"
+        ],
+        [
+          "empezar",
+          "menos"
+        ],
+        [
+          "empezar",
+          "peor"
+        ]
+      ],
+      "why": "He never lets her win. She just wins."
+    },
+    {
+      "id": "verb-wf-15",
+      "i": 4,
+      "w": "hacer",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Dices que haces la cama todos los días. No es verdad: la ___ un carpintero hace veinte años. Tú solo pones la ___.",
+      "en": "You say you make the bed every day. That isn't true: a carpenter made it twenty years ago. You only put the blanket on.",
+      "options": [
+        [
+          "hizo",
+          "manta"
+        ],
+        [
+          "hizo",
+          "mesa"
+        ],
+        [
+          "compró",
+          "manta"
+        ],
+        [
+          "compró",
+          "radio"
+        ],
+        [
+          "rompió",
+          "mesa"
+        ],
+        [
+          "rompió",
+          "radio"
+        ]
+      ],
+      "why": "He takes \"hacer la cama\" word for word: somebody built it with wood."
+    },
+    {
+      "id": "verb-wf-16",
+      "i": 12,
+      "w": "venir",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Vivo a dos minutos de la ___. En enero no viene nadie a verme. En agosto vienen once primos, todos en bañador.",
+      "en": "I live two minutes from the beach. In January nobody comes to see me. In August eleven cousins come, all in swimwear.",
+      "options": [
+        [
+          "playa"
+        ],
+        [
+          "estación"
+        ],
+        [
+          "montaña"
+        ],
+        [
+          "iglesia"
+        ],
+        [
+          "farmacia"
+        ],
+        [
+          "escuela"
+        ]
+      ],
+      "why": "They aren't coming to see him."
+    },
+    {
+      "id": "verb-wf-17",
+      "i": 35,
+      "w": "llevar",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "En marzo, por la mañana ___ el abrigo y por la tarde lo ___. ¿Dónde? ¿En el bar? ¿En el autobús? Ya voy por el tercero.",
+      "en": "In March I wear my coat in the morning and lose it in the afternoon. Where? In the bar? On the bus? I'm on my third one now.",
+      "options": [
+        [
+          "llevo",
+          "pierdo"
+        ],
+        [
+          "llevo",
+          "lavo"
+        ],
+        [
+          "vendo",
+          "pierdo"
+        ],
+        [
+          "vendo",
+          "compro"
+        ],
+        [
+          "busco",
+          "lavo"
+        ],
+        [
+          "busco",
+          "compro"
+        ]
+      ],
+      "why": "Cold mornings, warm afternoons, and a new coat every time."
+    },
+    {
+      "id": "verb-wf-18",
+      "i": 41,
+      "w": "bailar",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Por la noche ___ un poco en mi cocina para estar tranquilo. El vecino de abajo no está tranquilo, y ya ___ otro piso. ¿Es por mis zapatos de flamenco?",
+      "en": "At night I dance a little in my kitchen to relax. The neighbour below isn't relaxed, and he's already looking for another flat. Is it because of my flamenco shoes?",
+      "options": [
+        [
+          "bailo",
+          "busca"
+        ],
+        [
+          "bailo",
+          "limpia"
+        ],
+        [
+          "leo",
+          "busca"
+        ],
+        [
+          "leo",
+          "pinta"
+        ],
+        [
+          "ceno",
+          "limpia"
+        ],
+        [
+          "ceno",
+          "pinta"
+        ]
+      ],
+      "why": "Very relaxing, if you don't live underneath."
+    },
+    {
+      "id": "verb-wf-19",
+      "i": 25,
+      "w": "mirar",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Mi abuelo ___ las obras de la calle. Ocho horas al día, gratis. Los obreros ya le ___ a él. Siempre tiene razón.",
+      "en": "My grandfather watches the roadworks. Eight hours a day, for free. The workers ask him now. He's always right.",
+      "options": [
+        [
+          "mira",
+          "preguntan"
+        ],
+        [
+          "mira",
+          "pagan"
+        ],
+        [
+          "paga",
+          "preguntan"
+        ],
+        [
+          "paga",
+          "gritan"
+        ],
+        [
+          "dibuja",
+          "gritan"
+        ],
+        [
+          "dibuja",
+          "pagan"
+        ]
+      ],
+      "why": "A Spanish classic: the pensioner who watches every building site."
+    },
+    {
+      "id": "verb-wf-20",
+      "i": 2,
+      "w": "tener",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Vecina, su tortilla huele muy bien. No tengo ___, de verdad. Solo llevo este ___ vacío por si acaso. Media tortilla cabe muy bien.",
+      "en": "Neighbour, your tortilla smells wonderful. I'm not hungry, really. I'm only carrying this empty plate just in case. Half a tortilla fits on it very well.",
+      "options": [
+        [
+          "hambre",
+          "plato"
+        ],
+        [
+          "hambre",
+          "vaso"
+        ],
+        [
+          "miedo",
+          "plato"
+        ],
+        [
+          "miedo",
+          "bolso"
+        ],
+        [
+          "sueño",
+          "vaso"
+        ],
+        [
+          "sueño",
+          "bolso"
+        ]
+      ],
+      "why": "He says he isn't hungry. The plate says something else."
+    }
+  ]
+}
