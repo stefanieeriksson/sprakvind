@@ -292,38 +292,38 @@
     {
       "id": "vroutine-st-5",
       "i": 24,
-      "w": "apagar",
+      "w": "madrugar",
       "v": "undecided@3",
-      "say": "¿Apago la música? La gente baila. Pero el vecino de abajo da golpes en su techo. ¿Será el ritmo?",
-      "en": "Should I turn off the music? People are dancing. But the man downstairs is banging on his ceiling. Is it the rhythm?",
-      "ask": "Why is the neighbour banging?",
+      "say": "El vuelo de las seis es más barato, pero hay que madrugar. ¿Cuánto vale una hora de sueño? ¿Alguien lo sabe?",
+      "en": "The six o’clock flight is cheaper, but you have to get up early. What’s an hour of sleep worth? Does anybody know?",
+      "ask": "Why hasn’t he booked the cheap flight?",
       "answers": [
         {
-          "t": "He thinks it’s too loud",
+          "t": "He’d like to stay in bed longer",
           "r": "right"
         },
         {
-          "t": "He’s playing along",
+          "t": "He can’t find the price",
           "r": "literal"
         },
         {
-          "t": "He’s repairing the ceiling",
+          "t": "He’s afraid of flying",
           "r": "lost"
         },
         {
-          "t": "He wants to come up and dance",
+          "t": "The flight is full",
           "r": "lost"
         },
         {
-          "t": "He has lost his keys",
+          "t": "He’d rather take the train",
           "r": "lost"
         },
         {
-          "t": "He wants another song",
+          "t": "His suitcase is too heavy",
           "r": "lost"
         }
       ],
-      "why": "When a neighbour bangs on the ceiling, he wants some quiet."
+      "why": "He is weighing the cheap ticket against his sleep, and the sleep is winning."
     },
     {
       "id": "vroutine-st-6",
@@ -2055,104 +2055,104 @@
     {
       "id": "vroutine-st-28",
       "i": 24,
-      "w": "apagar",
+      "w": "madrugar",
       "v": "wit@3",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "el ordenador",
+              "w": "el casco de bici",
               "g": "m",
-              "en": "the computer"
+              "en": "the bike helmet"
             },
             {
-              "w": "el timbre",
+              "w": "el gorro de natación",
               "g": "m",
-              "en": "the doorbell"
+              "en": "the swimming cap"
             },
             {
-              "w": "el horno",
+              "w": "el chándal",
               "g": "m",
-              "en": "the oven"
+              "en": "the tracksuit"
             },
             {
-              "w": "el equipo de música",
+              "w": "el libro de yoga",
               "g": "m",
-              "en": "the stereo"
+              "en": "the yoga book"
             },
             {
-              "w": "la lámpara",
+              "w": "la caña de pescar",
               "g": "f",
-              "en": "the lamp"
+              "en": "the fishing rod"
             },
             {
-              "w": "la radio",
+              "w": "la comba",
               "g": "f",
-              "en": "the radio"
+              "en": "the skipping rope"
             },
             {
-              "w": "la impresora",
+              "w": "la raqueta de tenis",
               "g": "f",
-              "en": "the printer"
+              "en": "the tennis racket"
             },
             {
-              "w": "la alarma",
+              "w": "la mochila de senderismo",
               "g": "f",
-              "en": "the alarm"
+              "en": "the hiking rucksack"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "el televisor",
+              "w": "el cojín",
               "g": "m",
-              "en": "the TV"
+              "en": "the cushion"
             },
             {
-              "w": "el ventilador",
+              "w": "el edredón",
               "g": "m",
-              "en": "the fan"
+              "en": "the duvet"
             },
             {
-              "w": "el calefactor",
+              "w": "el antifaz para dormir",
               "g": "m",
-              "en": "the heater"
+              "en": "the sleep mask"
             },
             {
-              "w": "el aire acondicionado",
+              "w": "el osito de peluche",
               "g": "m",
-              "en": "the air conditioner"
+              "en": "the teddy bear"
             },
             {
-              "w": "la tele",
+              "w": "la almohada",
               "g": "f",
-              "en": "the TV"
+              "en": "the pillow"
             },
             {
-              "w": "la estufa",
+              "w": "la manta",
               "g": "f",
-              "en": "the heater"
+              "en": "the blanket"
             },
             {
-              "w": "la cafetera",
+              "w": "la bolsa de agua caliente",
               "g": "f",
-              "en": "the coffee machine"
+              "en": "the hot-water bottle"
             },
             {
-              "w": "la manta eléctrica",
+              "w": "la novela",
               "g": "f",
-              "en": "the electric blanket"
+              "en": "the novel"
             }
           ]
         }
       },
       "say": {
-        "m": "Apaga el {A}, si quieres. Si tocas el {B}, tendré que levantarme, y eso no lo quiere nadie.",
-        "f": "Apaga la {A}, si quieres. Si tocas la {B}, tendré que levantarme, y eso no lo quiere nadie."
+        "m": "El {A} se lo doy a mi hermana, que madruga por gusto. Nadie es perfecto. El {B} ya tiene sitio en mi cama.",
+        "f": "La {A} se la doy a mi hermana, que madruga por gusto. Nadie es perfecto. La {B} ya tiene sitio en mi cama."
       },
-      "en": "Turn off the {A}, if you like. If you touch the {B}, I’ll have to get up, and nobody wants that.",
-      "ask": "What has to stay on?",
+      "en": "I’m giving the {A} to my sister, who gets up early for fun. Nobody’s perfect. The {B} already has a place in my bed.",
+      "ask": "Which one does he keep?",
       "answers": [
         {
           "t": "The {B}",
@@ -2167,19 +2167,19 @@
           "r": "added"
         },
         {
-          "t": "Nothing",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "Only the alarm clock",
+          "t": "The alarm clock",
+          "r": "lost"
+        },
+        {
+          "t": "The breakfast tray",
           "r": "literal"
-        },
-        {
-          "t": "The vacuum cleaner",
-          "r": "lost"
         }
       ],
-      "why": "The mild threat is about the {B}: it stays on."
+      "why": "The {A} goes to the sister who likes early mornings. The {B} is already in his bed, so it stays."
     },
     {
       "id": "vroutine-st-29",
@@ -2775,38 +2775,38 @@
     {
       "id": "vroutine-wf-4",
       "i": 24,
-      "w": "apagar",
+      "w": "madrugar",
       "v": "fewwords@4",
       "gaps": 2,
-      "say": "No apagues la lámpara. Ella ___, y la escalera está ___.",
-      "en": "Don’t turn off the lamp. She’s coming home late, and the stairs are dark.",
+      "say": "Madrugué. Todos ___, por eso me puse los zapatos ___.",
+      "en": "I got up early. Everybody was asleep, so I put my shoes on out in the street.",
       "options": [
         [
-          "llega tarde",
-          "oscura"
+          "dormían",
+          "en la calle"
         ],
         [
-          "ya está aquí",
-          "oscura"
+          "dormían",
+          "cantando"
         ],
         [
-          "llega tarde",
-          "iluminada"
+          "dormían",
+          "en su dormitorio"
         ],
         [
-          "duerme arriba",
-          "oscura"
+          "estaban despiertos",
+          "en la calle"
         ],
         [
-          "ya está aquí",
-          "iluminada"
+          "estaban despiertos",
+          "en silencio"
         ],
         [
-          "duerme arriba",
-          "iluminada"
+          "estaban despiertos",
+          "a oscuras"
         ]
       ],
-      "why": "The lamp is for somebody who still has to climb dark stairs."
+      "why": "He didn’t want to wake anybody, so the shoes had to wait until he was outside."
     },
     {
       "id": "vroutine-wf-5",
@@ -3531,32 +3531,32 @@
     {
       "id": "vroutine-wf-26",
       "i": 24,
-      "w": "apagar",
+      "w": "madrugar",
       "v": "literal@5",
       "gaps": 1,
-      "say": "Apagué todas las luces, pero la habitación seguía ___. Se llama «día».",
-      "en": "I turned off all the lights, but the room was still bright. It’s called ‘day’.",
+      "say": "Madrugué para ser el primero en el museo. Fui el primero. Estaba ___, así que esperé cuatro horas.",
+      "en": "I got up early to be the first one at the museum. I was the first. It was closed, so I waited four hours.",
       "options": [
         [
-          "iluminada"
+          "cerrado"
         ],
         [
-          "oscura"
+          "abierto"
         ],
         [
-          "vacía"
+          "lleno"
         ],
         [
-          "fría"
+          "lejos"
         ],
         [
-          "cerrada"
+          "iluminado"
         ],
         [
-          "en silencio"
+          "limpio"
         ]
       ],
-      "why": "In the daytime it’s bright without lamps too."
+      "why": "He was so early that the museum wasn’t open yet."
     },
     {
       "id": "vroutine-wf-27",
