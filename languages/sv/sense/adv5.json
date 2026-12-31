@@ -135,38 +135,38 @@
         }
       },
       "say": {
-        "c": "Det bageriet gör en {A} riktigt dåligt, så jag köper alltid en {B} där i stället.",
-        "n": "Det bageriet gör ett {A} riktigt dåligt, så jag köper alltid ett {B} där i stället."
+        "c": "Den som bakade min {A} måste ha sovit dåligt. Min {B} är däremot perfekt, så den äter jag upp.",
+        "n": "Den som bakade mitt {A} måste ha sovit dåligt. Mitt {B} är däremot perfekt, så det äter jag upp."
       },
-      "en": "That bakery makes {A+} really badly, so I always buy {B+} there instead.",
-      "ask": "What does he buy at the bakery?",
+      "en": "Whoever baked my {A} must have slept badly. My {B}, though, is perfect, so that's the one I'll finish.",
+      "ask": "What does he eat up?",
       "answers": [
         {
-          "t": "He buys {B+}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He buys {A+}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He buys both of them",
+          "t": "Both of them",
           "r": "added"
         },
         {
-          "t": "He stopped visiting that bakery",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "He bakes everything himself",
-          "r": "lost"
+          "t": "Half of each",
+          "r": "part"
         },
         {
-          "t": "He only buys milk",
+          "t": "Something from another bakery",
           "r": "lost"
         }
       ],
-      "why": "Because they make the {A} badly, he always chooses the {B}."
+      "why": "He blames a tired baker for the {A}; only the {B} is good enough to finish."
     },
     {
       "id": "adv5-st-3",
@@ -429,10 +429,10 @@
         }
       },
       "say": {
-        "c": "Ska jag slå in min {A} varsamt? Nej, den är av plast; bara min {B} tål inte stötar.",
-        "n": "Ska jag slå in mitt {A} varsamt? Nej, det är av plast; bara mitt {B} tål inte stötar."
+        "c": "Ska jag slå in min {A} varsamt? Nej, den är av plast; det är bara min {B} som inte tål stötar.",
+        "n": "Ska jag slå in mitt {A} varsamt? Nej, det är av plast; det är bara mitt {B} som inte tål stötar."
       },
-      "en": "Should I wrap my {A} gently? No, that's plastic; only my {B} can't take knocks.",
+      "en": "Should I wrap my {A} gently? No, that's plastic; it's only my {B} that can't take knocks.",
       "ask": "Which item needs careful wrapping?",
       "answers": [
         {
@@ -728,9 +728,9 @@
               "en": "a shirt"
             },
             {
-              "w": "ett skärp",
+              "w": "ett linne",
               "g": "n",
-              "en": "a belt"
+              "en": "a vest top"
             },
             {
               "w": "ett förkläde",
@@ -743,9 +743,9 @@
               "en": "a nightshirt"
             },
             {
-              "w": "ett par vantar",
+              "w": "ett underställ",
               "g": "n",
-              "en": "a pair of mittens"
+              "en": "a set of thermals"
             }
           ]
         },
@@ -772,9 +772,9 @@
               "en": "a shirt"
             },
             {
-              "w": "ett skärp",
+              "w": "ett linne",
               "g": "n",
-              "en": "a belt"
+              "en": "a vest top"
             },
             {
               "w": "ett förkläde",
@@ -787,9 +787,9 @@
               "en": "a nightshirt"
             },
             {
-              "w": "ett par vantar",
+              "w": "ett underställ",
               "g": "n",
-              "en": "a pair of mittens"
+              "en": "a set of thermals"
             }
           ]
         }
@@ -842,9 +842,9 @@
               "en": "a pack of cards"
             },
             {
-              "w": "en tärning",
+              "w": "en frågesport",
               "g": "c",
-              "en": "a dice set"
+              "en": "a quiz game"
             },
             {
               "w": "en boll",
@@ -886,9 +886,9 @@
               "en": "a pack of cards"
             },
             {
-              "w": "en tärning",
+              "w": "en frågesport",
               "g": "c",
-              "en": "a dice set"
+              "en": "a quiz game"
             },
             {
               "w": "en boll",
@@ -1238,9 +1238,9 @@
               "en": "a foal"
             },
             {
-              "w": "ett rådjur",
+              "w": "ett får",
               "g": "n",
-              "en": "a deer"
+              "en": "a sheep"
             }
           ]
         },
@@ -1282,18 +1282,18 @@
               "en": "a foal"
             },
             {
-              "w": "ett rådjur",
+              "w": "ett får",
               "g": "n",
-              "en": "a deer"
+              "en": "a sheep"
             }
           ]
         }
       },
       "say": {
-        "c": "Vi ställde vår {A} och vår {B} sida vid sida, och nu vaktar vår {A} båda matskålarna.",
-        "n": "Vi ställde vårt {A} och vårt {B} sida vid sida, och nu vaktar vårt {A} båda matskålarna."
+        "c": "Vi ställde matskålarna sida vid sida, en till vår {A} och en till vår {B}. Nu vaktar vår {A} båda.",
+        "n": "Vi ställde matskålarna sida vid sida, en till vårt {A} och en till vårt {B}. Nu vaktar vårt {A} båda."
       },
-      "en": "We put our {A} and our {B} side by side, and now our {A} guards both food bowls.",
+      "en": "We put the food bowls side by side, one for our {A} and one for our {B}. Now our {A} guards both.",
       "ask": "Which animal took over the food?",
       "answers": [
         {
@@ -1398,9 +1398,9 @@
               "en": "a spirit level"
             },
             {
-              "w": "ett verktyg",
+              "w": "ett stämjärn",
               "g": "n",
-              "en": "a tool"
+              "en": "a chisel"
             },
             {
               "w": "ett sandpapper",
@@ -1442,9 +1442,9 @@
               "en": "a spirit level"
             },
             {
-              "w": "ett verktyg",
+              "w": "ett stämjärn",
               "g": "n",
-              "en": "a tool"
+              "en": "a chisel"
             },
             {
               "w": "ett sandpapper",
@@ -1455,11 +1455,11 @@
         }
       },
       "say": {
-        "c": "Guiden visar steg för steg: börja med en {A} och låt en {B} ligga kvar i lådan.",
-        "n": "Guiden visar steg för steg: börja med ett {A} och låt ett {B} ligga kvar i lådan."
+        "c": "Jag bygger hyllan steg för steg. I dag hittade jag en {A}. I morgon letar jag efter en {B}.",
+        "n": "Jag bygger hyllan steg för steg. I dag hittade jag ett {A}. I morgon letar jag efter ett {B}."
       },
-      "en": "The guide shows step by step: start with {A+} and leave {B+} inside the box.",
-      "ask": "Which tool should he pick up?",
+      "en": "I'm building the shelf step by step. Today I found {A+}. Tomorrow I'll look for {B+}.",
+      "ask": "What has he got so far?",
       "answers": [
         {
           "t": "The {A}",
@@ -1470,23 +1470,23 @@
           "r": "refused"
         },
         {
-          "t": "Both tools together",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "No tools are needed",
+          "t": "Half a shelf",
+          "r": "literal"
+        },
+        {
+          "t": "A finished shelf",
           "r": "lost"
         },
         {
-          "t": "Start with the {B}",
-          "r": "part"
-        },
-        {
-          "t": "The box is empty",
+          "t": "Nothing at all",
           "r": "lost"
         }
       ],
-      "why": "The steps say to use the {A} and leave the {B} in the box."
+      "why": "Very small steps: one day, one {A}. The {B} is for tomorrow, and the shelf is a long way off."
     },
     {
       "id": "adv5-st-19",
@@ -1589,24 +1589,24 @@
               "en": "a handbag"
             },
             {
-              "w": "ett paket",
+              "w": "ett paraply",
               "g": "n",
-              "en": "a parcel"
+              "en": "an umbrella"
             },
             {
-              "w": "ett fodral",
+              "w": "ett regnställ",
               "g": "n",
-              "en": "a case"
+              "en": "a rain suit"
             },
             {
-              "w": "ett knyte",
+              "w": "ett tält",
               "g": "n",
-              "en": "a bundle"
+              "en": "a tent"
             },
             {
-              "w": "ett skrin",
+              "w": "ett liggunderlag",
               "g": "n",
-              "en": "a box"
+              "en": "a sleeping mat"
             }
           ]
         },
@@ -1633,24 +1633,24 @@
               "en": "a handbag"
             },
             {
-              "w": "ett paket",
+              "w": "ett paraply",
               "g": "n",
-              "en": "a parcel"
+              "en": "an umbrella"
             },
             {
-              "w": "ett fodral",
+              "w": "ett regnställ",
               "g": "n",
-              "en": "a case"
+              "en": "a rain suit"
             },
             {
-              "w": "ett knyte",
+              "w": "ett tält",
               "g": "n",
-              "en": "a bundle"
+              "en": "a tent"
             },
             {
-              "w": "ett skrin",
+              "w": "ett liggunderlag",
               "g": "n",
-              "en": "a box"
+              "en": "a sleeping mat"
             }
           ]
         }
@@ -1734,125 +1734,125 @@
         "A": {
           "list": [
             {
-              "w": "en hall",
+              "w": "hallen",
               "g": "c",
-              "en": "a hallway"
+              "en": "the hallway"
             },
             {
-              "w": "en balkong",
+              "w": "källaren",
               "g": "c",
-              "en": "a balcony"
+              "en": "the cellar"
             },
             {
-              "w": "en källare",
+              "w": "tvättstugan",
               "g": "c",
-              "en": "a cellar"
+              "en": "the laundry room"
             },
             {
-              "w": "en veranda",
+              "w": "matsalen",
               "g": "c",
-              "en": "a porch"
+              "en": "the dining room"
             },
             {
-              "w": "ett kök",
+              "w": "köket",
               "g": "n",
-              "en": "a kitchen"
+              "en": "the kitchen"
             },
             {
-              "w": "ett vardagsrum",
+              "w": "vardagsrummet",
               "g": "n",
-              "en": "a living room"
+              "en": "the living room"
             },
             {
-              "w": "ett sovrum",
+              "w": "sovrummet",
               "g": "n",
-              "en": "a bedroom"
+              "en": "the bedroom"
             },
             {
-              "w": "ett badrum",
+              "w": "badrummet",
               "g": "n",
-              "en": "a bathroom"
+              "en": "the bathroom"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "en hall",
+              "w": "hallen",
               "g": "c",
-              "en": "a hallway"
+              "en": "the hallway"
             },
             {
-              "w": "en balkong",
+              "w": "källaren",
               "g": "c",
-              "en": "a balcony"
+              "en": "the cellar"
             },
             {
-              "w": "en källare",
+              "w": "tvättstugan",
               "g": "c",
-              "en": "a cellar"
+              "en": "the laundry room"
             },
             {
-              "w": "en veranda",
+              "w": "matsalen",
               "g": "c",
-              "en": "a porch"
+              "en": "the dining room"
             },
             {
-              "w": "ett kök",
+              "w": "köket",
               "g": "n",
-              "en": "a kitchen"
+              "en": "the kitchen"
             },
             {
-              "w": "ett vardagsrum",
+              "w": "vardagsrummet",
               "g": "n",
-              "en": "a living room"
+              "en": "the living room"
             },
             {
-              "w": "ett sovrum",
+              "w": "sovrummet",
               "g": "n",
-              "en": "a bedroom"
+              "en": "the bedroom"
             },
             {
-              "w": "ett badrum",
+              "w": "badrummet",
               "g": "n",
-              "en": "a bathroom"
+              "en": "the bathroom"
             }
           ]
         }
       },
       "say": {
-        "c": "De smög på tå genom en {A}. Märkte inte att lampan lyste i en {B}.",
-        "n": "De smög på tå genom ett {A}. Märkte inte att lampan lyste i ett {B}."
+        "c": "De smög på tå genom {A+}. Lampan lyste i {B+}. Jag låtsades läsa.",
+        "n": "De smög på tå genom {A+}. Lampan lyste i {B+}. Jag låtsades läsa."
       },
-      "en": "They crept on tiptoe through {A+}. Didn't notice the light was on in {B+}.",
-      "ask": "Where was someone clearly still awake?",
+      "en": "They crept on tiptoe through {A+}. The light was on in {B+}. I pretended to read.",
+      "ask": "Where was the speaker?",
       "answers": [
         {
-          "t": "In the {B}",
+          "t": "In {B+}",
           "r": "right"
         },
         {
-          "t": "In the {A}",
+          "t": "In {A+}",
           "r": "refused"
         },
         {
-          "t": "In both rooms",
-          "r": "added"
+          "t": "Right behind them",
+          "r": "literal"
         },
         {
-          "t": "Everyone was fast asleep",
-          "r": "literal"
+          "t": "In bed, asleep",
+          "r": "lost"
         },
         {
           "t": "Out in the garden",
           "r": "lost"
         },
         {
-          "t": "The power was out",
-          "r": "lost"
+          "t": "On his way home",
+          "r": "part"
         }
       ],
-      "why": "The light in the {B} showed someone was still awake there."
+      "why": "The light in {B+} was his reading lamp. He heard them and didn't say so."
     },
     {
       "id": "adv5-st-24",
@@ -1883,9 +1883,9 @@
               "en": "a sandwich"
             },
             {
-              "w": "ett bröd",
+              "w": "ett rundstycke",
               "g": "n",
-              "en": "a loaf of bread"
+              "en": "a bread roll"
             },
             {
               "w": "ett kokt ägg",
@@ -1927,9 +1927,9 @@
               "en": "a sandwich"
             },
             {
-              "w": "ett bröd",
+              "w": "ett rundstycke",
               "g": "n",
-              "en": "a loaf of bread"
+              "en": "a bread roll"
             },
             {
               "w": "ett kokt ägg",
@@ -1950,10 +1950,10 @@
         }
       },
       "say": {
-        "c": "Vi ses öga mot öga över lunch! Ta gärna en {A}, själv är jag sugen på en {B}.",
-        "n": "Vi ses öga mot öga över lunch! Ta gärna ett {A}, själv är jag sugen på ett {B}."
+        "c": "Så fint att äntligen ses öga mot öga över lunch! Ta gärna en {A}, själv är jag sugen på en {B}.",
+        "n": "Så fint att äntligen ses öga mot öga över lunch! Ta gärna ett {A}, själv är jag sugen på ett {B}."
       },
-      "en": "Let's meet face to face over lunch! Feel free to have {A+}, I fancy {B+} myself.",
+      "en": "How nice to finally meet face to face over lunch! Feel free to have {A+}, I fancy {B+} myself.",
       "ask": "What does the speaker feel like eating?",
       "answers": [
         {
@@ -2574,10 +2574,10 @@
         }
       },
       "say": {
-        "c": "Borde jag erkänna öppet att jag ogillar en {A}? Ja, jag tar bara en {B} ur skålen.",
-        "n": "Borde jag erkänna öppet att jag ogillar ett {A}? Ja, jag tar bara ett {B} ur skålen."
+        "c": "Borde jag säga öppet att jag inte vill ha någon {A}, eller är det ohyfsat? Jag tar nog bara en {B} ur skålen.",
+        "n": "Borde jag säga öppet att jag inte vill ha något {A}, eller är det ohyfsat? Jag tar nog bara ett {B} ur skålen."
       },
-      "en": "Should I admit openly that I dislike {A+}? Yes, I'll just take {B+} from the bowl.",
+      "en": "Should I say openly that I don't want {A+}, or is that rude? I think I'll just take {B+} from the bowl.",
       "ask": "Which fruit does he choose?",
       "answers": [
         {
@@ -2605,7 +2605,7 @@
           "r": "lost"
         }
       ],
-      "why": "He dislikes the {A} and takes the {B} instead."
+      "why": "He doesn't want the {A}, worries about saying so, and takes the {B}."
     },
     {
       "id": "adv5-st-32",
@@ -2813,12 +2813,12 @@
       "i": 26,
       "w": "direkt",
       "v": "literal@5",
-      "say": "Skylten sa ”Direkt till stranden”, men stigen gick först två kilometer uppför en brant backe. Båda kan inte stämma.",
+      "say": "På skylten stod det ”Direkt till stranden”, men stigen gick först två kilometer uppför en brant backe. Båda kan inte stämma.",
       "en": "The sign said 'Directly to the beach', yet the path first climbed a steep hill for two kilometres. Both can't be true.",
       "ask": "What was wrong with the sign?",
       "answers": [
         {
-          "t": "The path was much longer than promised",
+          "t": "There was a long climb before the beach",
           "r": "right"
         },
         {
@@ -2882,32 +2882,32 @@
       "w": "dåligt",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Han spelade fiol så ___ att grannarna stängde sina ___.",
-      "en": "He played the violin so badly that the neighbours closed their windows.",
+      "say": "Han spelade fiol så ___ att grannarna stängde fönstren och bad honom att ___.",
+      "en": "He played the violin so badly that the neighbours closed their windows and asked him to stop.",
       "options": [
         [
           "dåligt",
-          "fönster"
+          "sluta"
         ],
         [
           "bra",
-          "fönster"
+          "sluta"
         ],
         [
           "dåligt",
-          "paraplyer"
-        ],
-        [
-          "tyst",
-          "fönster"
+          "fortsätta"
         ],
         [
           "vackert",
-          "dörrar"
+          "fortsätta"
+        ],
+        [
+          "tyst",
+          "sluta"
         ],
         [
           "dåligt",
-          "böcker"
+          "spela högre"
         ]
       ],
       "why": "Playing the violin badly drives neighbours to shut their windows."
@@ -2960,20 +2960,20 @@
           "mätt"
         ],
         [
-          "artigt",
-          "sovande"
-        ],
-        [
-          "kallt",
-          "trött"
+          "glupskt",
+          "hungrig"
         ],
         [
           "artigt",
-          "borta"
+          "illamående"
         ],
         [
           "snabbt",
-          "sjuk"
+          "proppmätt"
+        ],
+        [
+          "glupskt",
+          "mätt"
         ]
       ],
       "why": "Refusing politely even though still hungry creates the exact contrast."
@@ -2997,10 +2997,10 @@
         ],
         [
           "tunga",
-          "fort"
+          "hårt"
         ],
         [
-          "spruckna",
+          "okrossbara",
           "varsamt"
         ],
         [
@@ -3008,8 +3008,8 @@
           "vårdslöst"
         ],
         [
-          "mjuka",
-          "varsamt"
+          "okrossbara",
+          "hårt"
         ]
       ],
       "why": "A thin glass bowl must be set down gently to avoid cracking."
@@ -3063,18 +3063,18 @@
         ],
         [
           "i hemlighet",
-          "vädret"
+          "sig själv"
         ],
         [
           "stolt",
           "katten"
         ],
         [
-          "i hemlighet",
-          "lampan"
+          "inför alla",
+          "katten"
         ],
         [
-          "högljutt",
+          "demonstrativt",
           "katten"
         ]
       ],
@@ -3086,35 +3086,35 @@
       "w": "nervöst",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Före sin första uppkörning trummade hon ___ med ___ på ratten.",
-      "en": "Before her first driving test, she drummed nervously with her fingers on the wheel.",
+      "say": "Hon trummade ___ på ratten, på dörren och på förarprövaren, och andades ut först när uppkörningen var ___!",
+      "en": "She drummed nervously on the wheel, the door and the examiner, and only breathed out once the driving test was over!",
       "options": [
         [
           "nervöst",
-          "fingrarna"
+          "över"
         ],
         [
-          "stolt",
-          "fingrarna"
+          "avslappnat",
+          "över"
         ],
         [
           "nervöst",
-          "stövlarna"
+          "på väg att börja"
         ],
         [
-          "fridfullt",
-          "fingrarna"
+          "lugnt",
+          "över"
         ],
         [
-          "muntert",
-          "nycklarna"
+          "nervöst",
+          "försenad"
         ],
         [
-          "slött",
-          "armbågarna"
+          "sömnigt",
+          "försenad"
         ]
       ],
-      "why": "Drumming your fingers on the steering wheel before a first driving test shows nerves."
+      "why": "Drumming on everything, and \"breathed out\" only at the end: she was nervous until it was over."
     },
     {
       "id": "adv5-wf-9",
@@ -3122,8 +3122,8 @@
       "w": "stolt",
       "v": "wit@3",
       "gaps": 1,
-      "say": "När han hade bakat sitt allra första bröd ställde han det ___ mitt på bordet.",
-      "en": "When he had baked his very first loaf of bread, he proudly placed it right in the middle of the table.",
+      "say": "När han hade bakat sitt allra första bröd ställde han det ___ mitt på bordet och väntade på applåder.",
+      "en": "When he had baked his very first loaf of bread, he proudly placed it right in the middle of the table and waited for applause.",
       "options": [
         [
           "stolt"
@@ -3138,13 +3138,13 @@
           "sorgset"
         ],
         [
-          "slarvigt"
+          "diskret"
         ],
         [
           "skamset"
         ]
       ],
-      "why": "Placing your very first homemade loaf centre stage shows pride."
+      "why": "The middle of the table and waiting for applause show pride."
     },
     {
       "id": "adv5-wf-10",
@@ -3152,8 +3152,8 @@
       "w": "argt",
       "v": "literal@5",
       "gaps": 2,
-      "say": "Han slog igen datorn ___ när skärmen frös för ___ gången.",
-      "en": "He slammed the computer shut angrily when the screen froze for the fifth time.",
+      "say": "Han slog igen datorn ___ när skärmen frös för ___ gången. De fyra första gångerna hade han bara suckat.",
+      "en": "He slammed the computer shut angrily when the screen froze for the fifth time. The first four times he had only sighed.",
       "options": [
         [
           "argt",
@@ -3165,22 +3165,22 @@
         ],
         [
           "argt",
-          "sista"
+          "tredje"
         ],
         [
           "varsamt",
           "femte"
         ],
         [
-          "tacksamt",
-          "tredje"
+          "argt",
+          "första"
         ],
         [
-          "ömt",
-          "enda"
+          "lugnt",
+          "tredje"
         ]
       ],
-      "why": "A screen freezing for the fifth time explains slamming the laptop shut angrily."
+      "why": "After four sighs comes the fifth time, and that is when he gets angry."
     },
     {
       "id": "adv5-wf-11",
@@ -3188,20 +3188,20 @@
       "w": "glatt",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Valpen plaskade ___ genom varje lerig ___ på stigen.",
-      "en": "The puppy splashed happily through every muddy puddle on the path.",
+      "say": "Valpen plaskade ___ genom varje lerig ___ på stigen och viftade på svansen hela vägen hem till min vita soffa.",
+      "en": "The puppy splashed happily through every muddy puddle on the path and wagged its tail all the way home to my white sofa.",
       "options": [
         [
           "glatt",
           "pöl"
         ],
         [
-          "bittert",
+          "motvilligt",
           "pöl"
         ],
         [
           "glatt",
-          "bänk"
+          "sten"
         ],
         [
           "skrämt",
@@ -3209,14 +3209,14 @@
         ],
         [
           "glatt",
-          "bro"
+          "stubbe"
         ],
         [
           "dystert",
-          "pöl"
+          "sten"
         ]
       ],
-      "why": "Puppies love splashing happily through muddy puddles."
+      "why": "You splash through a puddle, and the wagging tail says how it felt."
     },
     {
       "id": "adv5-wf-12",
@@ -3262,24 +3262,24 @@
           "för hand"
         ],
         [
+          "händerna",
+          "för hand"
+        ],
+        [
+          "tvättmaskinen",
+          "i maskin"
+        ],
+        [
+          "kallt vatten",
+          "för hand"
+        ],
+        [
+          "tvättmaskinen",
+          "för varmt"
+        ],
+        [
           "handfatet",
-          "för hand"
-        ],
-        [
-          "tvättmaskinen",
-          "slumpmässigt"
-        ],
-        [
-          "strykjärnet",
-          "för hand"
-        ],
-        [
-          "tvättmaskinen",
-          "utomhus"
-        ],
-        [
-          "tvålen",
-          "för hand"
+          "i maskin"
         ]
       ],
       "why": "Wool shrinks in the washing machine instead of being washed by hand."
@@ -3303,7 +3303,7 @@
         ],
         [
           "personligen",
-          "stranden"
+          "brevlådan"
         ],
         [
           "digitalt",
@@ -3315,7 +3315,7 @@
         ],
         [
           "personligen",
-          "köket"
+          "webbsidan"
         ]
       ],
       "why": "When email isn't accepted for a passport, you must go in person to the office."
@@ -3326,35 +3326,35 @@
       "w": "i tystnad",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Efter det stora grälet körde de sista timmen ___ utan ett enda ___.",
-      "en": "After the big argument they drove the last hour in silence without a single word.",
+      "say": "Efter det stora grälet körde de sista timmen ___. Till och med gps:en ___.",
+      "en": "After the big argument they drove the last hour in silence. Even the satnav kept quiet.",
       "options": [
         [
           "i tystnad",
-          "ord"
+          "höll tyst"
+        ],
+        [
+          "pratande",
+          "höll tyst"
         ],
         [
           "i tystnad",
-          "hjul"
+          "pratade på"
         ],
         [
-          "högljutt",
-          "ord"
+          "sjungande",
+          "höll tyst"
         ],
         [
           "i tystnad",
-          "mål"
+          "skrek"
         ],
         [
-          "varmt",
-          "ord"
-        ],
-        [
-          "parvis",
-          "ord"
+          "skrattande",
+          "gav råd"
         ]
       ],
-      "why": "Driving in silence without a single word follows a big argument."
+      "why": "\"Till och med\" says the satnav did the same as they did: it kept quiet."
     },
     {
       "id": "adv5-wf-16",
@@ -3413,7 +3413,7 @@
         ],
         [
           "en i taget",
-          "snabbt"
+          "var för sig"
         ],
         [
           "springande",
@@ -3441,7 +3441,7 @@
         ],
         [
           "inte",
-          "ut och in"
+          "alla på en gång"
         ],
         [
           "genast",
@@ -3449,7 +3449,7 @@
         ],
         [
           "inte",
-          "förgäves"
+          "i slumpvis ordning"
         ],
         [
           "ofta",
@@ -3464,8 +3464,8 @@
       "w": "fram och tillbaka",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Den oroliga björnen vandrade ___ framför den ___ grinden.",
-      "en": "The restless bear paced back and forth in front of the closed gate.",
+      "say": "Björnen gick ___ vid den ___ grinden och kom ingenstans. Det var det bästa med grinden.",
+      "en": "The bear walked back and forth by the closed gate and got nowhere. That was the best thing about the gate.",
       "options": [
         [
           "fram och tillbaka",
@@ -3473,26 +3473,26 @@
         ],
         [
           "fram och tillbaka",
-          "saknade"
+          "öppna"
         ],
         [
-          "uppåt",
+          "rakt ut",
           "stängda"
         ],
         [
-          "direkt",
-          "stängda"
+          "rakt ut",
+          "öppna"
         ],
         [
           "fram och tillbaka",
-          "utsökta"
+          "trasiga"
         ],
         [
-          "i sidled",
+          "sin väg",
           "stängda"
         ]
       ],
-      "why": "A restless bear paces back and forth in front of a closed gate."
+      "why": "A bear that gets nowhere is walking back and forth behind a closed gate."
     },
     {
       "id": "adv5-wf-20",
@@ -3507,19 +3507,19 @@
           "ord för ord"
         ],
         [
-          "utantill"
+          "i korthet"
         ],
         [
-          "av misstag"
+          "i stora drag"
         ],
         [
-          "i tid"
+          "med egna ord"
         ],
         [
-          "i enrum"
+          "utan ett ljud"
         ],
         [
-          "för fort"
+          "till hälften"
         ]
       ],
       "why": "Reading word for word is the direct contrast to giving a short summary."
@@ -3547,14 +3547,14 @@
         ],
         [
           "förgäves",
-          "ren"
+          "tidig"
         ],
         [
-          "ivrigt",
+          "viskande",
           "långt bort"
         ],
         [
-          "stilla",
+          "diskret",
           "långt bort"
         ]
       ],
@@ -3566,8 +3566,8 @@
       "w": "barfota",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Han lämnade sina ___ vid dörren och gick ___ ut i den varma sanden.",
-      "en": "He left his sandals by the door and walked barefoot out onto the warm sand.",
+      "say": "Han lämnade sina ___ vid dörren och gick ___ ut i den heta sanden. Fem steg senare brände det, och han skickade någon att hämta dem.",
+      "en": "He left his sandals by the door and walked barefoot out onto the hot sand. Five steps later it burned, and he sent someone to fetch them.",
       "options": [
         [
           "sandaler",
@@ -3579,22 +3579,22 @@
         ],
         [
           "sandaler",
-          "påklädd"
-        ],
-        [
-          "glasögon",
-          "barfota"
-        ],
-        [
-          "sandaler",
-          "ut och in"
+          "i stövlar"
         ],
         [
           "nycklar",
           "barfota"
+        ],
+        [
+          "sandaler",
+          "i skor"
+        ],
+        [
+          "handskar",
+          "i stövlar"
         ]
       ],
-      "why": "Leaving your sandals behind means walking barefoot onto the sand."
+      "why": "It burns under bare feet, and what he sends for is his sandals."
     },
     {
       "id": "adv5-wf-23",
@@ -3615,10 +3615,10 @@
           "tungt"
         ],
         [
-          "ivrigt"
+          "i träskor"
         ],
         [
-          "raskt"
+          "högljutt"
         ],
         [
           "klumpigt"
@@ -3645,7 +3645,7 @@
         ],
         [
           "telefonsamtal",
-          "barfota"
+          "i telefon"
         ],
         [
           "besök",
@@ -3681,19 +3681,19 @@
         ],
         [
           "sömmar",
-          "steg för steg"
+          "perfekt"
         ],
         [
-          "fickor",
-          "upp och ner"
+          "ärmar",
+          "åt rätt håll"
         ],
         [
           "ärmar",
           "ut och in"
         ],
         [
-          "ränder",
-          "halvvägs"
+          "sömmar",
+          "åt rätt håll"
         ]
       ],
       "why": "Seams show on the outside when a T-shirt is worn inside out."
@@ -3711,19 +3711,19 @@
           "utan paus"
         ],
         [
-          "av en slump"
+          "då och då"
         ],
         [
-          "i all hast"
+          "i etapper"
         ],
         [
-          "till fots"
+          "med en rast i mitten"
         ],
         [
-          "för gott"
+          "i omgångar"
         ],
         [
-          "i förväg"
+          "med täta stopp"
         ]
       ],
       "why": "Driving six hours without a single stop means driving non-stop."
@@ -3734,32 +3734,32 @@
       "w": "direkt",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Det här tåget går ___ till flygplatsen helt utan ___.",
-      "en": "This train goes directly to the airport completely without changes.",
+      "say": "Det här tåget går ___ till flygplatsen, så du ___ byta. Det är allt gott jag kan säga om det.",
+      "en": "This train goes directly to the airport, so you don't have to change. That's all the good I can say about it.",
       "options": [
         [
           "direkt",
-          "byten"
+          "slipper"
         ],
         [
           "direkt",
-          "säten"
+          "måste"
         ],
         [
-          "långsamt",
-          "byten"
+          "inte",
+          "slipper"
         ],
         [
-          "baklänges",
-          "byten"
+          "bara halvvägs",
+          "slipper"
         ],
         [
           "direkt",
-          "biljetter"
+          "får gärna"
         ],
         [
-          "indirekt",
-          "byten"
+          "inte",
+          "behöver aldrig"
         ]
       ],
       "why": "A direct train to the airport requires no changes."
@@ -3783,19 +3783,19 @@
         ],
         [
           "var för sig",
-          "torrt"
+          "vitt"
         ],
         [
-          "för hand",
-          "grönt"
+          "i samma maskin",
+          "rosa"
         ],
         [
           "var för sig",
-          "kallt"
+          "rent"
         ],
         [
-          "i smyg",
-          "rosa"
+          "tillsammans",
+          "vitt"
         ]
       ],
       "why": "Red dye turns white laundry pink unless washed separately."
@@ -3816,16 +3816,16 @@
           "hemma"
         ],
         [
-          "utantill"
+          "i badrummet"
         ],
         [
           "stående"
         ],
         [
-          "i tid"
+          "när han är ensam"
         ],
         [
-          "med flit"
+          "bakom stängd dörr"
         ]
       ],
       "why": "The contrast to singing alone in the shower is doing it in public."
@@ -3856,11 +3856,11 @@
           "kontant"
         ],
         [
-          "trasig",
-          "med check"
+          "avstängd",
+          "med kort"
         ],
         [
-          "ledig",
+          "inkopplad",
           "kontant"
         ]
       ],
@@ -3888,10 +3888,10 @@
           "i enrum"
         ],
         [
-          "förgäves"
+          "bakom hans rygg"
         ],
         [
-          "artigt"
+          "i smyg"
         ]
       ],
       "why": "The opposite of whispering behind his back is disagreeing openly."
@@ -3902,35 +3902,35 @@
       "w": "dåligt",
       "v": "literal@5",
       "gaps": 2,
-      "say": "Jag sov ___ på nattåget och vaknade med stel ___.",
-      "en": "I slept badly on the night train and woke up with a stiff neck.",
+      "say": "Jag sov ___ på nattåget, totalt elva minuter, och var ___ när vi kom fram.",
+      "en": "I slept badly on the night train, eleven minutes in total, and was tired when we arrived.",
       "options": [
         [
           "dåligt",
-          "nacke"
-        ],
-        [
-          "bra",
-          "nacke"
-        ],
-        [
-          "dåligt",
-          "biljett"
-        ],
-        [
-          "djupt",
-          "nacke"
-        ],
-        [
-          "dåligt",
-          "station"
+          "trött"
         ],
         [
           "gott",
-          "nacke"
+          "trött"
+        ],
+        [
+          "dåligt",
+          "utvilad"
+        ],
+        [
+          "djupt",
+          "utvilad"
+        ],
+        [
+          "bra",
+          "trött"
+        ],
+        [
+          "dåligt",
+          "pigg"
         ]
       ],
-      "why": "Sleeping badly on a night train leads to waking up with a stiff neck."
+      "why": "Eleven minutes of sleep is bad, and it leaves you tired."
     },
     {
       "id": "adv5-wf-33",
@@ -3938,35 +3938,35 @@
       "w": "lugnt",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "När ___ gick tände mormor ___ tre stearinljus.",
-      "en": "When the power went out, Grandma calmly lit three candles.",
+      "say": "När det blev ___ i huset skrek alla utom mormor. Hon tände ___ tre stearinljus.",
+      "en": "When the house went dark, everyone screamed except Grandma. She calmly lit three candles.",
       "options": [
         [
-          "strömmen",
+          "mörkt",
           "lugnt"
         ],
         [
-          "regnet",
+          "ljust",
           "lugnt"
         ],
         [
-          "strömmen",
-          "argt"
+          "mörkt",
+          "skrikande"
         ],
         [
-          "bussen",
+          "mörkt",
+          "panikslaget"
+        ],
+        [
+          "varmt",
           "lugnt"
         ],
         [
-          "strömmen",
-          "hastigt"
-        ],
-        [
-          "vinden",
-          "lugnt"
+          "ljust",
+          "hysteriskt"
         ]
       ],
-      "why": "When the electricity goes out, calmly lighting candles shows composure."
+      "why": "Candles are for the dark, and Grandma is the one who stays calm."
     },
     {
       "id": "adv5-wf-34",
@@ -3986,23 +3986,23 @@
           "med post"
         ],
         [
-          "väskan",
+          "paketet",
           "personligen"
         ],
         [
           "beskedet",
-          "kontant"
-        ],
-        [
-          "stolen",
-          "personligen"
+          "digitalt"
         ],
         [
           "beskedet",
-          "utan paus"
+          "per telefon"
+        ],
+        [
+          "paketet",
+          "med post"
         ]
       ],
-      "why": "Good news is delivered in person rather than over the phone."
+      "why": "She could have sent a text, but she drove over and said it in person."
     },
     {
       "id": "adv5-wf-35",
@@ -4030,12 +4030,12 @@
           "kontant"
         ],
         [
-          "gaffel",
-          "var för sig"
+          "tallrik",
+          "tillsammans"
         ],
         [
           "nota",
-          "öppet"
+          "gemensamt"
         ]
       ],
       "why": "One single bill contradicts asking to pay separately."
