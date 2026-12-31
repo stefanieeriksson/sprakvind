@@ -389,7 +389,17 @@ without `slots.json` yet gets no global slots (say so in the PR). Write each lan
 (or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js`.
 No card ids to record (31 Dec 2026): leave `tests/card_ids/` alone.
 
-**X01 and other additions:** append the words at the end of the named pack (never reorder or remove words).
+**X01 and other additions:** append the words at the end of the named pack (never reorder, remove or change the words that are there).
+The backlog's list is the list: no 5 extra words, unless its entry says so. Several codes in one prompt (`Codes: X07, X08, X09`) go in **one PR
+per language**: all the packs in English first, then all of them in the next language (her call, 31 Dec 2026). Branch
+`lang/<code>-add-<yyyymmdd>`, named in the PR title. For the new words only:
+- everything a word in a new pack gets (`x`, `q`, `vb`, slots), and the same checks: no word that is already in another pack of the
+  language, no two words that turn out the same in it;
+- the voiced sentences and short voiced lines, added to the pack's own voiced file: new entries after the last one, `i` = the word's
+  place in the pack; the lines that are there stay exactly as they are. Short = that many short lines per pack. Read the pack's old lines first, so
+  the jokes don't repeat them;
+- no change in `language.json` (the pack is already listed). Subtext and What fits? only with Sense: yes.
+Before the PR, read every new line once more as an editor, by the "Fix" list in "Review packs".
 
 **PR:** branch `lang/<code>-<pack id>` (for example `lang/en-outdoors`). In the description: the words, the 5 extra
 words (English), anything left out and why. "Needs app work": a pack icon for the new id.
