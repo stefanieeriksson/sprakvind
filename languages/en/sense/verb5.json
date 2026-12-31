@@ -416,30 +416,30 @@
     {
       "id": "verb5-st-8",
       "i": 25,
-      "w": "to add",
+      "w": "to get worse",
       "v": "polite@4",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "a cheese pie",
-              "en": "en ostpaj"
+              "w": "a hot curry",
+              "en": "en stark curry"
             },
             {
-              "w": "a nut cake",
-              "en": "en nötkaka"
+              "w": "a pepper steak",
+              "en": "en pepparbiff"
             },
             {
-              "w": "an egg salad",
-              "en": "en äggsallad"
+              "w": "a chilli stew",
+              "en": "en chiligryta"
             },
             {
-              "w": "a prawn sandwich",
-              "en": "en räksmörgås"
+              "w": "a spicy pizza",
+              "en": "en stark pizza"
             },
             {
-              "w": "a chocolate cake",
-              "en": "en chokladkaka"
+              "w": "a spicy sausage",
+              "en": "en stark korv"
             }
           ]
         },
@@ -450,27 +450,27 @@
               "en": "en melon"
             },
             {
-              "w": "a bag of crisps",
-              "en": "en påse chips"
+              "w": "a boiled potato",
+              "en": "en kokt potatis"
             },
             {
-              "w": "a fruit salad",
-              "en": "en fruktsallad"
+              "w": "a banana",
+              "en": "en banan"
             },
             {
-              "w": "a loaf of bread",
-              "en": "ett bröd"
+              "w": "a bowl of rice",
+              "en": "en skål ris"
             },
             {
-              "w": "a bowl of strawberries",
-              "en": "en skål jordgubbar"
+              "w": "a slice of toast",
+              "en": "en skiva rostat bröd"
             }
           ]
         }
       },
-      "say": "Shall I add {A+} to the picnic basket? I only ask because your nephew can’t eat it. {B+} would make everyone happy.",
-      "en": "Ska jag lägga till {A+} i picknickkorgen? Jag frågar bara för att din brorson inte tål det. {B+} skulle göra alla glada.",
-      "ask": "Vilken mat vill han ta med?",
+      "say": "My stomach ache gets worse after {A+}, but please don’t change your plans for me. {B+} would be more than enough, if there is one.",
+      "en": "Min magvärk blir värre av {A+}, men ändra inte era planer för min skull. {B+} skulle räcka mer än väl, om det finns.",
+      "ask": "Vilken mat vill han helst ha?",
       "answers": [
         {
           "t": "{B+}",
@@ -485,19 +485,19 @@
           "r": "added"
         },
         {
-          "t": "{A+}, han erbjöd sig ju",
+          "t": "{A+}, planen ska ju inte ändras",
           "r": "literal"
         },
         {
-          "t": "{B+}, men bara till brorsonen",
+          "t": "{B+}, men bara som efterrätt",
           "r": "part"
         },
         {
-          "t": "Ingen, alla har egen mat",
+          "t": "Ingen, han fastar",
           "r": "lost"
         }
       ],
-      "why": "Han frågar artigt om {A+}, men föreslår det som brorsonen också kan äta: {B+}."
+      "why": "Han är för artig för att säga nej till {A+}, men magen klarar bara {B+}."
     },
     {
       "id": "verb5-st-9",
@@ -2266,38 +2266,38 @@
     {
       "id": "verb5-wf-5",
       "i": 25,
-      "w": "to add",
+      "w": "to get worse",
       "v": "polite@4",
       "gaps": 2,
-      "say": "May I ___ one more candle to the cake? You’re ___ today, not forty-nine.",
-      "en": "Får jag lägga till ett ljus till på tårtan? Du fyller femtio i dag, inte fyrtionio.",
+      "say": "That noise in the lift is getting ___. Would you mind if we took the ___? I’ll carry your bags, of course.",
+      "en": "Det där ljudet i hissen blir värre. Har du något emot att vi tar trapporna? Jag bär dina väskor, förstås.",
       "options": [
         [
-          "add",
-          "fifty"
+          "worse",
+          "stairs"
         ],
         [
-          "add",
-          "forty"
+          "better",
+          "stairs"
         ],
         [
-          "show",
-          "fifty"
+          "worse",
+          "lift"
         ],
         [
-          "lend",
-          "fifty"
+          "quieter",
+          "stairs"
         ],
         [
-          "add",
-          "forty-eight"
+          "better",
+          "lift"
         ],
         [
-          "show",
-          "forty"
+          "worse",
+          "train"
         ]
       ],
-      "why": "Det fattas ett ljus: fyrtionio plus ett är femtio."
+      "why": "Ljudet oroar honom, men han frågar artigt och erbjuder sig att bära i trapporna."
     },
     {
       "id": "verb5-wf-6",
@@ -3154,32 +3154,32 @@
     {
       "id": "verb5-wf-31",
       "i": 25,
-      "w": "to add",
+      "w": "to get worse",
       "v": "wit@3",
       "gaps": 1,
-      "say": "The recipe told me to ___ garlic. It said so in three places, so I did it three times. Nobody will sit next to me now.",
-      "en": "I receptet stod det att jag skulle tillsätta vitlök. Det stod på tre ställen, så jag gjorde det tre gånger. Nu vill ingen sitta bredvid mig.",
+      "say": "The film ___ after the first hour, so I bought more popcorn and watched the audience instead.",
+      "en": "Filmen blev sämre efter den första timmen, så jag köpte mer popcorn och tittade på publiken i stället.",
       "options": [
         [
-          "add"
+          "got worse"
         ],
         [
-          "avoid"
+          "got better"
         ],
         [
-          "remove"
+          "started"
         ],
         [
-          "buy"
+          "ended"
         ],
         [
-          "skip"
+          "got funnier"
         ],
         [
-          "hide"
+          "got exciting"
         ]
       ],
-      "why": "Tre gånger så mycket vitlök, och alla håller avstånd."
+      "why": "När publiken är roligare än filmen har det gått utför."
     },
     {
       "id": "verb5-wf-32",
