@@ -81,7 +81,8 @@ Use one of these names; anything else shows a plain card icon:
 `care` plaster · `housing` key · `outdoors` mountains · `society` town hall · `opinion` speech bubbles ·
 `nature` leaf · `country` globe · `travel` plane · `time` calendar · `esc` pencil · `x` card ·
 `vhealth` pulse · `vmoney` banknote · `bank` bank card · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
-`adv4` gauge.
+`adv4` gauge · `vcook` frying pan · `vroutine` alarm clock · `relat` two people and a heart · `vrelat` envelope with a heart ·
+`person` theatre mask · `emotion` smiling face · `vtech` phone · `vfree` kite.
 
 Icons may repeat across packs (Verbs, Verbs 2 and Verbs 3 all use `verb`). A new icon means a code change in `RIC`
 in js/core/sets.js. A new pack uses the backlog's stand-in icon and lists "a pack icon" under "Needs app work";
