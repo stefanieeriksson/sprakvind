@@ -55,7 +55,7 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P24 | `adv4` | Adverbs 4 | B2 | 25 | 2026-12-20 |  |
 | P25 | `vrelat` | Verbs (Relationships) | B1 | 25 | 2026-12-31 |  |
 | P26 | `vtech` | Verbs (Media & tech) | B1 | 25 | 2026-12-31 |  |
-| P27 | `vwork` | Verbs (Work) | B2 | 25 |  |  |
+| P27 | `vwork` | Verbs (Work) | B2 | 27 | 2026-12-31 |  |
 | P28 | `vfree` | Verbs (Free time) | A2 | 25 | 2026-12-31 |  |
 | P29 | `verb4` | Verbs 4 | A2 | 30 | 2026-12-31 |  |
 | P30 | `verb5` | Verbs 5 | B1 | 30 | 2026-12-31 |  |
