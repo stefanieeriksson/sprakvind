@@ -40,7 +40,8 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
   Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`).
 - Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood (Haunted house) went on 18 Dec 2026.
 - Themes that were tried and put away: docs/theme-ideas.md.
-- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick) and Lab. Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
+- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick), Lab and Confetti (31 Dec 2026, her colours in her
+  order; the Haunted house starts with it). Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
   on 18 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
   colour-blind eyes. A new palette: try all orders and keep the one with the biggest smallest difference (OKLab, with protan and deutan).
@@ -57,6 +58,7 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 - The translations flash on a match.
 - Play until (More options, Test mode only; without it always until you're stuck, with no goal): until you're stuck, with no goal (at first: you can't win, only get stuck or press End game) or with 20, 40
   or 60 matches to reach first; or a number of moves or minutes, where a stuck board is mixed again.
+- Starts with and Which words (letters, levels, Prioritize / Only) are saved with the set-up, per language (31 Dec 2026).
 - Choices about the look and the best scores are kept on the device (`sprakvind-three` in localStorage).
 - The words you match show above the board.
 - No chips and no word progress.
@@ -74,6 +76,10 @@ it. The first time the start screen opens it shows Casual, 16 words, the word on
 - **Score** (Tempo and Casual, 31 Dec 2026): words right the first time that you never went past with the arrows, and the number of times
   you used the arrows, on the end screen.
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
+- **Sort, Shuffle, Zoom** (Tempo and Casual; her design, 31 Dec 2026): three quiet icon buttons under the stack. Sort: the colours in
+  columns, in the order of the list, each in columns of its own when there is room, else one after the other. Shuffle: the blocks and the
+  holes. Zoom shows only when the words left fit a smaller board (30 or 16) and goes to the smallest that fits; no way back out. Every
+  round starts on the board the game started on. Best times count as always.
 - **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).
 - **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the big board has 56
