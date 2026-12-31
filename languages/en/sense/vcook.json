@@ -174,8 +174,8 @@
               "en": "en morot"
             },
             {
-              "w": "an apple",
-              "en": "ett äpple"
+              "w": "a courgette",
+              "en": "en zucchini"
             },
             {
               "w": "a cucumber",
@@ -198,8 +198,8 @@
               "en": "en morot"
             },
             {
-              "w": "an apple",
-              "en": "ett äpple"
+              "w": "a courgette",
+              "en": "en zucchini"
             },
             {
               "w": "a cucumber",
@@ -1154,10 +1154,6 @@
         "A": {
           "list": [
             {
-              "w": "a carrot juice",
-              "en": "en morotsjuice"
-            },
-            {
               "w": "a milkshake",
               "en": "en milkshake"
             },
@@ -1166,22 +1162,22 @@
               "en": "ett iste"
             },
             {
+              "w": "a smoothie",
+              "en": "en smoothie"
+            },
+            {
               "w": "a lemonade",
               "en": "en lemonad"
             },
             {
-              "w": "a tomato juice",
-              "en": "en tomatjuice"
+              "w": "a fruit punch",
+              "en": "en fruktbål"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "a carrot juice",
-              "en": "en morotsjuice"
-            },
-            {
               "w": "a milkshake",
               "en": "en milkshake"
             },
@@ -1190,18 +1186,22 @@
               "en": "ett iste"
             },
             {
+              "w": "a smoothie",
+              "en": "en smoothie"
+            },
+            {
               "w": "a lemonade",
               "en": "en lemonad"
             },
             {
-              "w": "a tomato juice",
-              "en": "en tomatjuice"
+              "w": "a fruit punch",
+              "en": "en fruktbål"
             }
           ]
         }
       },
-      "say": "He ordered {A+}, mixed it with a straw for ten minutes and left it full. Then he ordered {B+}. That glass is empty.",
-      "en": "Han beställde {A+}, blandade med ett sugrör i tio minuter och lämnade glaset fullt. Sedan beställde han {B+}. Det glaset är tomt.",
+      "say": "The barman mixed him {A+}. He looked at it for ten minutes and left it full. Then he ordered {B+}. That glass is empty.",
+      "en": "Bartendern blandade {A+} åt honom. Han tittade på glaset i tio minuter och lämnade det fullt. Sedan beställde han {B+}. Det glaset är tomt.",
       "ask": "Vilken dryck tyckte han om?",
       "answers": [
         {
@@ -1217,7 +1217,7 @@
           "r": "added"
         },
         {
-          "t": "Den han blandade längst",
+          "t": "Den han tittade längst på",
           "r": "literal"
         },
         {
@@ -2207,7 +2207,7 @@
           "is broken"
         ],
         [
-          "late",
+          "spicy",
           "works"
         ],
         [
@@ -2261,8 +2261,8 @@
       "w": "to set the table",
       "v": "polite@4",
       "gaps": 2,
-      "say": "I've ___ for seven, and eight are coming. I'll happily ___ in the kitchen.",
-      "en": "Jag har dukat för sju, och det kommer åtta. Jag äter gärna i köket.",
+      "say": "I've ___ for seven, and eight are coming. I'll happily ___ standing up.",
+      "en": "Jag har dukat för sju, och det kommer åtta. Jag äter gärna stående.",
       "options": [
         [
           "set the table",
@@ -2270,7 +2270,7 @@
         ],
         [
           "set the table",
-          "complain"
+          "sleep"
         ],
         [
           "washed up",
@@ -2278,7 +2278,7 @@
         ],
         [
           "set the table",
-          "sleep"
+          "drive"
         ],
         [
           "paid",
@@ -2289,7 +2289,7 @@
           "wait"
         ]
       ],
-      "why": "En plats saknas, och han ger bort sin egen och äter i köket."
+      "why": "En stol saknas, och han ger bort sin egen och äter stående."
     },
     {
       "id": "vcook-wf-6",
@@ -2297,8 +2297,8 @@
       "w": "to serve",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "I ___ my famous pancakes to forty people. Thirty-nine ___. Only my mother asked for more.",
-      "en": "Jag serverade mina berömda pannkakor till fyrtio personer. Trettionio klagade. Bara min mamma ville ha mer.",
+      "say": "I ___ my famous pancakes to forty people. Thirty-nine ___, but my mother asked for more. One out of forty is a good start.",
+      "en": "Jag serverade mina berömda pannkakor till fyrtio personer. Trettionio klagade, men min mamma ville ha mer. En av fyrtio är en bra början.",
       "options": [
         [
           "served",
@@ -2325,7 +2325,7 @@
           "ate"
         ]
       ],
-      "why": "\"Only my mother\" säger att de andra trettionio inte var lika nöjda."
+      "why": "\"But\" och \"one out of forty\" säger att de andra trettionio inte var nöjda."
     },
     {
       "id": "vcook-wf-7",
@@ -2372,7 +2372,7 @@
         ],
         [
           "sprinkled",
-          "puddles"
+          "flowers"
         ],
         [
           "sprinkled",
@@ -2388,7 +2388,7 @@
         ],
         [
           "sprinkled",
-          "stains"
+          "candles"
         ]
       ],
       "why": "I mjöl syns spår, och små spår får honom att gissa på en igelkott."
@@ -2548,10 +2548,10 @@
         ],
         [
           "baked",
-          "ate"
+          "remembered"
         ],
         [
-          "owe",
+          "drew",
           "bought"
         ],
         [
@@ -2610,7 +2610,7 @@
           "grate"
         ],
         [
-          "buy"
+          "photograph"
         ],
         [
           "order"
@@ -2622,7 +2622,7 @@
           "hide"
         ],
         [
-          "weigh"
+          "describe"
         ]
       ],
       "why": "Den som river osten kan smaka hela vägen till skålen."
@@ -2715,7 +2715,7 @@
           "avoid"
         ],
         [
-          "grate"
+          "return"
         ],
         [
           "hide"
@@ -2850,7 +2850,7 @@
         ],
         [
           "whisked",
-          "menu"
+          "calendar"
         ],
         [
           "peeled",
@@ -2928,7 +2928,7 @@
         ],
         [
           "slept",
-          "followed"
+          "ignored"
         ]
       ],
       "why": "Måsen stal korven från grillen, och han sprang efter."
@@ -3005,8 +3005,8 @@
       "w": "to sip",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "He ___ his 'wine' slowly, closes his eyes and says 'cherries'. It's ___ juice.",
-      "en": "Han smuttar långsamt på sitt 'vin', blundar och säger 'körsbär'. Det är äppeljuice.",
+      "say": "He ___ his 'wine' slowly, closes his eyes and says 'cherries'. Wrong again. It's ___ juice.",
+      "en": "Han smuttar långsamt på sitt 'vin', blundar och säger 'körsbär'. Fel igen. Det är äppeljuice.",
       "options": [
         [
           "sips",
@@ -3022,7 +3022,7 @@
         ],
         [
           "sips",
-          "red"
+          "black cherry"
         ],
         [
           "hides",
@@ -3126,7 +3126,7 @@
         ],
         [
           "roasting",
-          "seeds"
+          "biggest piece"
         ],
         [
           "watering",
@@ -3257,8 +3257,8 @@
       "w": "to grate",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Half the cheese, or all of it? I ___ while I thought about it, and now there's ___ left to decide.",
-      "en": "Halva osten, eller hela? Jag rev medan jag funderade, och nu finns det inget kvar att bestämma.",
+      "say": "Half the cheese, or all of it? I ___ while I thought about it. The bowl is full now, so there's ___ left to decide.",
+      "en": "Halva osten, eller hela? Jag rev medan jag funderade. Skålen är full nu, så det finns inget kvar att bestämma.",
       "options": [
         [
           "grated",
@@ -3305,7 +3305,7 @@
           "when"
         ],
         [
-          "bought",
+          "sold",
           "how"
         ],
         [
@@ -3313,8 +3313,8 @@
           "who"
         ],
         [
-          "drew",
-          "why"
+          "lost",
+          "how"
         ],
         [
           "bought",
