@@ -579,6 +579,8 @@ function prefSync() {
     if (b) b.setAttribute('aria-checked', on);
     const t = document.getElementById('ptmb');
     if (t) t.setAttribute('aria-checked', !!(S && S.petTest));
+    const h = document.getElementById('thsrow'); // Word Hunt's themes: Test mode only
+    if (h) h.hidden = !(S && S.petTest);
     if (typeof vrSettings === 'function') vrSettings(); // the voiced review line (core/voiced.js)
     for (const [id, k] of [
       ['apkb', 'apk'],
@@ -589,7 +591,8 @@ function prefSync() {
       ['trob', 'tdo'],
       ['trpb', 'tpp'],
       ['dvmb', 'dvo'],
-      ['dvjb', 'dvj']
+      ['dvjb', 'dvj'],
+      ['thsb', 'thsel']
     ]) {
       const x = document.getElementById(id);
       if (x) x.setAttribute('aria-checked', !!(S && S[k]));
