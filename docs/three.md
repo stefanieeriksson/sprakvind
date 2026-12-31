@@ -75,6 +75,10 @@ it. The first time the start screen opens it shows Casual, 16 words, the word on
 - **Score** (Tempo and Casual, 31 Dec 2026): words right the first time that you never went past with the arrows, and the number of times
   you used the arrows, on the end screen.
 - **Casual**: the same without a clock. After a miss the right word stays lit until you click.
+- **Sort, Shuffle, Zoom** (Tempo and Casual; her design, 31 Dec 2026): three quiet buttons under the stack. Sort: the colours in
+  columns, in the order of the list, each in columns of its own when there is room, else one after the other. Shuffle: the blocks and the
+  holes. Zoom shows only when the words left fit a smaller board (30 or 16) and goes to the smallest that fits; no way back out. The next
+  round stays on the board you are on, or goes up to the smallest that fits when the stack is too big for it. Best times count as always.
 - **Survival**: 3 lives and 7 skips per game, on 16, 30 or 56 words (4 x 4, 6 x 5, 8 x 7). The column falls, three of a group (colour) in a line is a match: points and a life, 5
   at most. Every match gives a life (her choice, to try it out).
 - **Duplicates** (Survival, off at first): off, every word is on the board once, as long as there are enough (the big board has 56
