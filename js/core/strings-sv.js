@@ -2648,5 +2648,41 @@ window.SV_STRINGS = {
   'A gap: click to fill it': 'En lucka: klicka för att fylla den',
   'first time': 'direkt',
   'Your packs only have Original questions. The others are in *.':
-    'Dina paket har bara Original-frågor. De andra finns i *.'
+    'Dina paket har bara Original-frågor. De andra finns i *.',
+  'Every carriage is a piece of a word. Put them in the correct order to spell the word in *, and the engine pulls your train out of the station.':
+    'Varje vagn är en bit av ett ord. Sätt dem i rätt ordning så att ordet stavas på *, så drar loket ut tåget från stationen.',
+  'Words from': 'Ord från',
+  'Words count for progress when you pick packs in the Library.':
+    'Orden räknas när du väljer paket i Biblioteket.',
+  'Syllables, with 1–3 extra': 'Orddelar, med 1–3 extra',
+  'Syllables, with 1–3 extra.': 'Orddelar, med 1–3 extra.',
+  'Syllables, with 3–5 extra': 'Orddelar, med 3–5 extra',
+  'Syllables, with 3–5 extra.': 'Orddelar, med 3–5 extra.',
+  'Syllables and letters, with 3–6 extra': 'Orddelar och bokstäver, med 3–6 extra',
+  'Syllables and letters, with 3–6 extra.': 'Orddelar och bokstäver, med 3–6 extra.',
+  'Syllables and letters, with 6–12 extra': 'Orddelar och bokstäver, med 6–12 extra',
+  'Syllables and letters, with 6–12 extra.': 'Orddelar och bokstäver, med 6–12 extra.',
+  'Your word': 'Ditt ord',
+  'Pieces to place': 'Bitar att sätta ut',
+  'Pieces to pick': 'Bitar att välja bland',
+  'Listen, then build the word.': 'Lyssna och bygg sedan ordet.',
+  'Pull up a chair. New words go * → English: say the meaning in your head, then flip. Words you know well come back the other way, and you write them in *.':
+    'Dra fram en stol. Nya ord går * → svenska: säg betydelsen i huvudet och vänd sedan kortet. Ord du kan bra kommer tillbaka åt andra hållet, och då skriver du dem på *.',
+  'New words are read. Words you know well are often written, the easy way.':
+    'Nya ord läser du. Ord du kan bra får du ofta skriva, på det lätta sättet.',
+  'Every card: you get the English and build the word from syllables.':
+    'Varje kort: du får svenskan och bygger ordet av orddelar.',
+  'Write it advanced': 'Skriv, avancerat',
+  'The same, with letters too and many more pieces that don’t belong.':
+    'Samma sak, men med bokstäver också och många fler bitar som inte hör dit.',
+  'The 4th chip': 'Fjärde marken',
+  'Build it': 'Bygg det',
+  'Correct on the second try · you keep your chips': 'Rätt på andra försöket · du behåller dina marker',
+  '✓ Correct on the second try': '✓ Rätt på andra försöket',
+  'Listen only: the word is read aloud and shows after you answer. English questions are not affected. The 4th chip: on an English question you can bet 4 and build the word from syllables, with no answers to pick from. Advanced has letters too, and many more pieces that don’t belong.':
+    'Bara lyssna: ordet läses upp och visas när du har svarat. Frågor på svenska påverkas inte. Fjärde marken: på en svensk fråga kan du satsa 4 och bygga ordet av orddelar, utan svar att välja på. Avancerat har bokstäver också och många fler bitar som inte hör dit.',
+  'Easy: Syllables, with 1–3 extra': 'Lätt: Orddelar, med 1–3 extra',
+  'Medium: Syllables, with 3–5 extra': 'Medel: Orddelar, med 3–5 extra',
+  'Hard: Syllables and letters, with 3–6 extra': 'Svår: Orddelar och bokstäver, med 3–6 extra',
+  'Expert: Syllables and letters, with 6–12 extra': 'Expert: Orddelar och bokstäver, med 6–12 extra'
 };

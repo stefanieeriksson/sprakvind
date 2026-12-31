@@ -252,6 +252,9 @@ function sntModeUpd(cfg) {
   ])
     for (const e of [$('#h-trn-' + k), $(`#stage [data-hk="${k}"]`)])
       if (e) e.style.display = on ? '' : 'none';
+  // with Swedish as the base language, what you get is the Swedish
+  const en = $('#stage [data-hk="ask"] [data-hv="en"]');
+  if (en && uiSv()) en.textContent = 'Svenska';
   const note = $('#stage .hctl[data-hm] .hh');
   if (note) note.style.display = w ? 'none' : '';
   const vo = $('#stage .trvo');
