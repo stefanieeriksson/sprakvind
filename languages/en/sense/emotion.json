@@ -398,8 +398,8 @@
       "i": 7,
       "w": "relief",
       "v": "fewwords@4",
-      "say": "Long drive. Four hours of my cousin's singing. Then the radio woke up and he went quiet. What a relief.",
-      "en": "Lång bilresa. Fyra timmar med min kusins sång. Sedan vaknade radion och han blev tyst. Vilken lättnad.",
+      "say": "Long drive. Four hours of my cousin's singing. Then the radio came back on and he went quiet. What a relief.",
+      "en": "Lång bilresa. Fyra timmar med min kusins sång. Sedan gick radion i gång igen och han blev tyst. Vilken lättnad.",
       "ask": "Varför blev han glad för radion?",
       "answers": [
         {
@@ -2257,15 +2257,11 @@
       "w": "relief",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "He promised a ___ speech, but after an hour there was great ___ when the microphone broke.",
-      "en": "Han lovade ett kort tal, men efter en timme blev det stor lättnad när mikrofonen gick sönder.",
+      "say": "He promised a ___ speech, but after an hour there was great ___ when the microphone broke. Somebody even cheered.",
+      "en": "Han lovade ett kort tal, men efter en timme blev det stor lättnad när mikrofonen gick sönder. Någon till och med jublade.",
       "options": [
         [
           "short",
-          "relief"
-        ],
-        [
-          "long",
           "relief"
         ],
         [
@@ -2281,8 +2277,12 @@
           "homesickness"
         ],
         [
+          "short",
+          "disappointment"
+        ],
+        [
           "long",
-          "gratitude"
+          "disappointment"
         ]
       ],
       "why": "\"But after an hour\" visar att löftet var ett kort tal. Då blir alla glada när det tar slut."
@@ -2425,8 +2425,8 @@
       "w": "pride",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "I look at my new fence with ___. The neighbours look at it with ___ and have planted a very tall hedge.",
-      "en": "Jag tittar på mitt nya staket med stolthet. Grannarna tittar på det med avsky och har planterat en väldigt hög häck.",
+      "say": "I look at my new fence with ___. Unfortunately, the neighbours look at it with ___ and have planted a very tall hedge.",
+      "en": "Jag tittar på mitt nya staket med stolthet. Tyvärr tittar grannarna på det med avsky och har planterat en väldigt hög häck.",
       "options": [
         [
           "pride",
@@ -2468,19 +2468,19 @@
           "disgust"
         ],
         [
-          "joy"
+          "envy"
         ],
         [
-          "pride"
+          "homesickness"
         ],
         [
           "affection"
         ],
         [
-          "gratitude"
+          "nostalgia"
         ],
         [
-          "relief"
+          "boredom"
         ]
       ],
       "why": "En golvtrasa på vinglasen, och allt måste diskas om."
@@ -2508,7 +2508,7 @@
         ],
         [
           "laugh",
-          "joy"
+          "sadness"
         ],
         [
           "party",
@@ -2573,7 +2573,7 @@
           "disgust"
         ],
         [
-          "boredom"
+          "guilt"
         ],
         [
           "envy"
@@ -2695,8 +2695,8 @@
       "w": "boredom",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "At first I counted the doorknobs out of ___. By number forty I felt real ___ for them. I'm a member of the museum now.",
-      "en": "Först räknade jag dörrhandtagen av ren tristess. Vid nummer fyrtio kände jag verklig ömhet för dem. Nu är jag medlem i museet.",
+      "say": "At first I counted the doorknobs out of ___. By number forty I felt real ___ for them. I said good night to each one before I left.",
+      "en": "Först räknade jag dörrhandtagen av ren tristess. Vid nummer fyrtio kände jag verklig ömhet för dem. Jag sa god natt till vart och ett innan jag gick.",
       "options": [
         [
           "boredom",
@@ -2723,7 +2723,7 @@
           "disgust"
         ]
       ],
-      "why": "Hon blev medlem, alltså slutade det med kärlek, även om det började med tristess."
+      "why": "Den som säger god natt till dörrhandtag har börjat tycka om dem, även om det började med tristess."
     },
     {
       "id": "emotion-wf-15",
@@ -2783,7 +2783,7 @@
           "spider"
         ],
         [
-          "stamp"
+          "raindrop"
         ],
         [
           "leaf"
@@ -2805,24 +2805,24 @@
           "shame"
         ],
         [
+          "spaces",
+          "anger"
+        ],
+        [
           "days",
           "shame"
         ],
         [
           "spaces",
-          "homesickness"
+          "frustration"
         ],
         [
-          "streets",
-          "gratitude"
+          "weeks",
+          "shame"
         ],
         [
           "days",
-          "fear"
-        ],
-        [
-          "spaces",
-          "nostalgia"
+          "anger"
         ]
       ],
       "why": "Han gör själv fel och klagar på andra: han skäms inte det minsta."
@@ -2833,7 +2833,7 @@
       "w": "homesickness",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Every time I smell fresh ___, I get a little homesickness. Did I ever tell you that I grew up on a ___?",
+      "say": "Every time I smell fresh ___, I feel a touch of homesickness. Did I ever tell you that I grew up on a ___?",
       "en": "Varje gång jag känner lukten av nytt hö får jag lite hemlängtan. Har jag berättat att jag växte upp på en bondgård?",
       "options": [
         [
@@ -2845,11 +2845,11 @@
           "boat"
         ],
         [
-          "popcorn",
+          "ink",
           "farm"
         ],
         [
-          "popcorn",
+          "ink",
           "boat"
         ],
         [
@@ -2857,7 +2857,7 @@
           "lighthouse"
         ],
         [
-          "seaweed",
+          "asphalt",
           "farm"
         ]
       ],
@@ -2876,16 +2876,16 @@
           "smile"
         ],
         [
-          "beard"
+          "mistake"
         ],
         [
-          "hat"
+          "signature"
         ],
         [
           "colour"
         ],
         [
-          "scarf"
+          "date"
         ],
         [
           "background"
@@ -2987,7 +2987,7 @@
           "gratitude"
         ],
         [
-          "peace"
+          "boredom"
         ],
         [
           "comfort"
@@ -3001,8 +3001,8 @@
       "w": "affection",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "I iron his shirts with ___, one button at a time. And then he throws them on the ___.",
-      "en": "Jag stryker hans skjortor med ömhet, en knapp i taget. Och sedan kastar han dem på golvet.",
+      "say": "I iron his shirts with ___, one button at a time. And then I find them on the ___, with a footprint on the collar.",
+      "en": "Jag stryker hans skjortor med ömhet, en knapp i taget. Och sedan hittar jag dem på golvet, med ett fotavtryck på kragen.",
       "options": [
         [
           "affection",
@@ -3057,7 +3057,7 @@
           "disgust"
         ],
         [
-          "page",
+          "film",
           "joy"
         ],
         [
@@ -3080,19 +3080,19 @@
           "loneliness"
         ],
         [
-          "medicine"
+          "anger"
         ],
         [
-          "farming"
+          "guilt"
         ],
         [
-          "art"
-        ],
-        [
-          "cooking"
+          "disgust"
         ],
         [
           "travel"
+        ],
+        [
+          "medicine"
         ]
       ],
       "why": "Telefonen fungerar, men ingen hör av sig."
@@ -3151,20 +3151,20 @@
           "cheer"
         ],
         [
-          "refused",
-          "sigh"
-        ],
-        [
-          "forgot",
-          "cheer"
-        ],
-        [
           "began",
           "kiss"
         ],
         [
+          "began",
+          "hug"
+        ],
+        [
+          "refused",
+          "kiss"
+        ],
+        [
           "forgot",
-          "sigh"
+          "hug"
         ]
       ],
       "why": "De har hört historien förut och vill hem."
@@ -3249,11 +3249,7 @@
           "leaf"
         ],
         [
-          "relief",
-          "leaf"
-        ],
-        [
-          "joy",
+          "envy",
           "leaf"
         ],
         [
@@ -3261,12 +3257,16 @@
           "secret"
         ],
         [
-          "joy",
-          "branch"
+          "panic",
+          "leaf"
         ],
         [
-          "boredom",
-          "leaf"
+          "envy",
+          "secret"
+        ],
+        [
+          "panic",
+          "secret"
         ]
       ],
       "why": "Hon sparar ett minne av trädet, så hon tyckte om det, även om hon inte säger det."
@@ -3290,7 +3290,7 @@
         ],
         [
           "warm",
-          "proud"
+          "sleepy"
         ],
         [
           "sad",
@@ -3298,7 +3298,7 @@
         ],
         [
           "nervous",
-          "proud"
+          "sleepy"
         ],
         [
           "sad",
@@ -3349,8 +3349,8 @@
       "w": "envy",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "She says my coat is \"interesting\". She has asked three times where I bought it. That is ___.",
-      "en": "Hon säger att min kappa är \"intressant\". Hon har frågat tre gånger var jag köpte den. Det är avund.",
+      "say": "She says my coat is \"interesting\". She has asked three times where I bought it, and if they had it in blue. That is ___.",
+      "en": "Hon säger att min kappa är \"intressant\". Hon har frågat tre gånger var jag köpte den, och om den fanns i blått. Det är avund.",
       "options": [
         [
           "envy"
