@@ -1914,38 +1914,38 @@
         }
       },
       "say": {
-        "m": "El vecino tocó el {A} sin parar toda la tarde. Por suerte olvidó el {B}.",
-        "f": "El vecino tocó la {A} sin parar toda la tarde. Por suerte olvidó la {B}."
+        "m": "El vecino toca el {A} sin parar. También tiene un {B}. Lo he escondido. De nada.",
+        "f": "El vecino toca la {A} sin parar. También tiene una {B}. La he escondido. De nada."
       },
-      "en": "The neighbour played the {A} non-stop all afternoon. Luckily he forgot the {B}.",
-      "ask": "Which instrument kept making noise?",
+      "en": "The neighbour plays the {A} non-stop. He has {B+} too. I've hidden it. You're welcome.",
+      "ask": "Which one won't you be hearing?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither instrument was played",
+          "t": "Neither, he has hidden them both",
           "r": "lost"
         },
         {
-          "t": "He only played for five minutes",
+          "t": "The neighbour's singing",
           "r": "lost"
         },
         {
-          "t": "He sang without instruments",
+          "t": "Whichever one is louder",
           "r": "lost"
         }
       ],
-      "why": "He played the {A} non-stop and forgot the {B}."
+      "why": "The {A} goes on all day, but he has hidden the {B}."
     },
     {
       "id": "adv5-st-24",
@@ -2208,11 +2208,11 @@
         }
       },
       "say": {
-        "m": "Siempre lleva el {A} en público para parecer serio, aunque en casa solo disfruta con el {B}.",
-        "f": "Siempre lleva la {A} en público para parecer serio, aunque en casa solo disfruta con la {B}."
+        "m": "En el tren, en público, lee el {A}. Lo tiene al revés. ¡Al revés! El {B} está en su mochila, con las esquinas dobladas de tanto usarlo.",
+        "f": "En el tren, en público, lee la {A}. La tiene al revés. ¡Al revés! La {B} está en su mochila, con las esquinas dobladas de tanto usarla."
       },
-      "en": "He always carries the {A} in public to look serious, though at home he only enjoys the {B}.",
-      "ask": "What does he genuinely enjoy reading?",
+      "en": "On the train, in public, he reads the {A}. It's upside down. Upside down! The {B} is in his backpack, its corners bent from so much use.",
+      "ask": "What does he really like reading?",
       "answers": [
         {
           "t": "The {B}",
@@ -2223,23 +2223,23 @@
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He never reads at home",
+          "t": "Nothing, he only likes trains",
           "r": "lost"
         },
         {
-          "t": "He only listens to the radio",
-          "r": "lost"
+          "t": "The {A}, but only upside down",
+          "r": "literal"
         },
         {
-          "t": "He lost both at the library",
+          "t": "Whatever the others are reading",
           "r": "lost"
         }
       ],
-      "why": "The {A} is just for show in public; he actually enjoys the {B}."
+      "why": "He isn't even looking at the {A}. The {B} is worn from being read."
     },
     {
       "id": "adv5-st-27",

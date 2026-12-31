@@ -264,38 +264,38 @@
         }
       },
       "say": {
-        "m": "Pose le {A} doucement, c'est en verre. Le {B} est en métal, il ne risque rien.",
-        "f": "Pose la {A} doucement, c'est en verre. La {B} est en métal, elle ne risque rien."
+        "m": "Tu as dit : « Pose le {A} doucement. » C'est fait. Tu n'as rien dit pour le {B}. Où est le balai ?",
+        "f": "Tu as dit : « Pose la {A} doucement. » C'est fait. Tu n'as rien dit pour la {B}. Où est le balai ?"
       },
-      "en": "Set the {A} down gently, it's glass. The {B} is metal, nothing can happen to it.",
-      "ask": "Which item needs gentle handling?",
+      "en": "You said, \"Put the {A} down gently.\" Done. You said nothing about the {B}. Where is the broom?",
+      "ask": "What is in pieces now?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither item is fragile",
-          "r": "lost"
-        },
-        {
-          "t": "Only metal items",
+          "t": "Nothing, he was gentle",
           "r": "literal"
         },
         {
-          "t": "Everything on the shelf",
-          "r": "part"
+          "t": "The broom",
+          "r": "lost"
+        },
+        {
+          "t": "The table",
+          "r": "lost"
         }
       ],
-      "why": "Only the glass {A} needs to be set down gently."
+      "why": "He was only gentle with the {A}, and now he needs a broom for the {B}."
     },
     {
       "id": "adv5-st-4",
@@ -1125,38 +1125,38 @@
         }
       },
       "say": {
-        "m": "J'ai posé le {A} et le {B} côte à côte au soleil. Le {A} prospère ; le {B} réclame l'ombre.",
-        "f": "J'ai posé la {A} et la {B} côte à côte au soleil. La {A} prospère ; la {B} réclame l'ombre."
+        "m": "J'ai mis le {A} et le {B} côte à côte au soleil. Le {A} a fleuri. Le {B} a une feuille. Hier, il en avait trois.",
+        "f": "J'ai mis la {A} et la {B} côte à côte au soleil. La {A} a fleuri. La {B} a une feuille. Hier, elle en avait trois."
       },
-      "en": "I put the {A} and the {B} side by side in the sun. The {A} thrives; the {B} wants the shade.",
-      "ask": "Which plant belongs in the sun?",
+      "en": "I put the {A} and the {B} side by side in the sun. The {A} has flowered. The {B} has one leaf. Yesterday it had three.",
+      "ask": "Which one should be moved into the shade?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither plant likes sunlight",
+          "t": "Neither, they both like the sun",
           "r": "lost"
         },
         {
-          "t": "Both died immediately",
+          "t": "Every plant in the house",
           "r": "lost"
         },
         {
-          "t": "He moved both indoors",
+          "t": "The one with the flowers",
           "r": "lost"
         }
       ],
-      "why": "The {A} thrives in the sun while the {B} needs shade."
+      "why": "The {B} is losing its leaves in the sun, while the {A} is in flower."
     },
     {
       "id": "adv5-st-15",
@@ -1950,38 +1950,38 @@
         }
       },
       "say": {
-        "m": "Le voisin du dessus a joué du {A} sans arrêt jusqu'à midi. Heureusement, il n'a pas touché au {B}.",
-        "f": "Le voisin du dessus a joué de la {A} sans arrêt jusqu'à midi. Heureusement, il n'a pas touché à la {B}."
+        "m": "Le voisin du dessus joue du {A} sans arrêt. C'est très beau, vraiment. Je lui ai juste proposé de garder son {B} dans ma cave. Pour toujours.",
+        "f": "Le voisin du dessus joue de la {A} sans arrêt. C'est très beau, vraiment. Je lui ai juste proposé de garder sa {B} dans ma cave. Pour toujours."
       },
-      "en": "The upstairs neighbour played the {A} non-stop until noon. Luckily he didn't touch the {B}.",
-      "ask": "Which instrument played all morning?",
+      "en": "The neighbour upstairs plays the {A} non-stop. It's very beautiful, really. I only offered to keep his {B} in my cellar. For ever.",
+      "ask": "Why did he offer to store the {B}?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "So that nobody can play it",
           "r": "right"
         },
         {
-          "t": "The {B}",
-          "r": "refused"
+          "t": "Just to be a kind neighbour",
+          "r": "literal"
         },
         {
-          "t": "Both instruments",
-          "r": "added"
-        },
-        {
-          "t": "Neither instrument was played",
+          "t": "He'd like to learn to play it",
           "r": "lost"
         },
         {
-          "t": "He only played for five minutes",
+          "t": "It's worth a lot of money",
           "r": "lost"
         },
         {
-          "t": "He listened to the radio",
+          "t": "The {A} needs more room",
+          "r": "lost"
+        },
+        {
+          "t": "The {B} is broken",
           "r": "lost"
         }
       ],
-      "why": "He played the {A} non-stop and never touched the {B}."
+      "why": "He's polite about the {A}, but he doesn't want to hear the {B} as well."
     },
     {
       "id": "adv5-st-25",
@@ -2079,38 +2079,38 @@
         }
       },
       "say": {
-        "m": "Je suis allé directement au magasin pour le {A}, mais j'ai vu le {B} et je suis reparti avec le {B}.",
-        "f": "Je suis allé directement au magasin pour la {A}, mais j'ai vu la {B} et je suis reparti avec la {B}."
+        "m": "Je vais toujours directement au but. Je voulais un {A}. J'ai parlé de moi au vendeur pendant vingt minutes, et me voici avec mon {B}.",
+        "f": "Je vais toujours directement au but. Je voulais une {A}. J'ai parlé de moi au vendeur pendant vingt minutes, et me voici avec ma {B}."
       },
-      "en": "I went directly to the shop for the {A}, yet I saw the {B} and walked out with the {B}.",
-      "ask": "What did he buy?",
+      "en": "I always go directly to the point. I wanted {A+}. I talked to the salesman about myself for twenty minutes, and here I am with my {B}.",
+      "ask": "How directly did he get what he wanted?",
       "answers": [
         {
-          "t": "He bought the {B}",
+          "t": "He didn't, he bought something else",
           "r": "right"
         },
         {
-          "t": "He bought the {A}",
+          "t": "Very directly, as always",
+          "r": "literal"
+        },
+        {
+          "t": "He bought the {A} at once",
           "r": "refused"
         },
         {
-          "t": "He bought both of them",
+          "t": "He got the {A}, but after twenty minutes",
+          "r": "part"
+        },
+        {
+          "t": "He bought the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "The shop was closed",
+          "t": "He came home with nothing",
           "r": "lost"
-        },
-        {
-          "t": "He forgot his money",
-          "r": "lost"
-        },
-        {
-          "t": "He only looked in the window",
-          "r": "part"
         }
       ],
-      "why": "He went for the {A} but changed his mind and left with the {B}."
+      "why": "He went for the {A}, talked for twenty minutes and came home with the {B}."
     },
     {
       "id": "adv5-st-26",
@@ -2538,38 +2538,38 @@
         }
       },
       "say": {
-        "m": "Le {A} a attendu patiemment près de la gamelle ; le {B} s'est caché sous le lit.",
-        "f": "La {A} a attendu patiemment près de la gamelle ; la {B} s'est cachée sous le lit."
+        "m": "Le {A} a attendu patiemment près de la gamelle. Le {B} n'a pas attendu. La gamelle est vide. La patience est une belle qualité.",
+        "f": "La {A} a attendu patiemment près de la gamelle. La {B} n'a pas attendu. La gamelle est vide. La patience est une belle qualité."
       },
-      "en": "The {A} waited patiently by the food bowl; the {B} hid under the bed.",
-      "ask": "Which pet stayed by the bowl?",
+      "en": "The {A} waited patiently by the food bowl. The {B} didn't wait. The bowl is empty. Patience is a fine quality.",
+      "ask": "Who ate the food?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both pets stayed by the bowl",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Both pets hid under the bed",
+          "t": "Nobody, the bowl was always empty",
           "r": "lost"
         },
         {
-          "t": "Neither pet was hungry",
+          "t": "The speaker",
           "r": "lost"
         },
         {
-          "t": "The bowl was outside",
+          "t": "A visitor",
           "r": "lost"
         }
       ],
-      "why": "Only the {A} waited by the bowl while the {B} hid under the bed."
+      "why": "The {B} didn't wait, so it got everything. The {A} got nothing for its patience."
     },
     {
       "id": "adv5-st-31",

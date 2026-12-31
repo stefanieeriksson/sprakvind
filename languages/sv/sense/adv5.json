@@ -795,38 +795,38 @@
         }
       },
       "say": {
-        "c": "Någon slängde min {A} argt på stolen, medan min {B} ligger snyggt vikt på sängen.",
-        "n": "Någon slängde mitt {A} argt på stolen, medan mitt {B} ligger snyggt vikt på sängen."
+        "c": "Du slängde din {A} argt på stolen. Det förstår jag. Men din {B} hänger snett på galgen, och det finns det ingen ursäkt för.",
+        "n": "Du slängde ditt {A} argt på stolen. Det förstår jag. Men ditt {B} hänger snett på galgen, och det finns det ingen ursäkt för."
       },
-      "en": "Someone threw my {A} angrily on the chair, while my {B} is neatly folded on the bed.",
-      "ask": "Which item is folded neatly?",
+      "en": "You threw your {A} angrily on the chair. I understand that. But your {B} is hanging crooked on its hanger, and there's no excuse for that.",
+      "ask": "What will he put right first?",
       "answers": [
         {
-          "t": "His {B}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "His {A}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both items are folded",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Both items are on the chair",
+          "t": "Nothing, he understands",
+          "r": "literal"
+        },
+        {
+          "t": "The chair",
           "r": "lost"
         },
         {
-          "t": "Everything is on the floor",
-          "r": "lost"
-        },
-        {
-          "t": "Both hang in the cupboard",
+          "t": "The wardrobe door",
           "r": "lost"
         }
       ],
-      "why": "His {A} was thrown on the chair; only his {B} is neatly folded on the bed."
+      "why": "He forgives the {A} on the chair, but he can't stand the crooked {B}."
     },
     {
       "id": "adv5-st-11",
@@ -1089,38 +1089,38 @@
         }
       },
       "say": {
-        "c": "Vår {A} är byggd för hand. Vår {B} kom i platt paket från en fabrik.",
-        "n": "Vårt {A} är byggt för hand. Vårt {B} kom i platt paket från en fabrik."
+        "c": "Vår {A} är gjord för hand, sa säljaren. På undersidan står det: ”nummer 80 412”. Jag frågade hur handen mår. Vår {B} gjorde farfar själv i garaget.",
+        "n": "Vårt {A} är gjort för hand, sa säljaren. På undersidan står det: ”nummer 80 412”. Jag frågade hur handen mår. Vårt {B} gjorde farfar själv i garaget."
       },
-      "en": "Our {A} was built by hand. Our {B} came flat-packed from a factory.",
-      "ask": "Which piece is handmade?",
+      "en": "Our {A} is made by hand, the salesman said. Underneath it says \"number 80,412\". I asked how the hand was feeling. Grandad made our {B} himself in the garage.",
+      "ask": "Which one was really made by hand?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Neither piece is handmade",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "He built both himself",
-          "r": "part"
+          "t": "The one with a number on it",
+          "r": "lost"
         },
         {
-          "t": "Both came from the same factory",
+          "t": "One that the salesman made",
           "r": "lost"
         }
       ],
-      "why": "Only the {A} was built by hand; the {B} is flat-packed from a factory."
+      "why": "Nobody makes 80,412 of the {A} by hand. Grandad made the {B} himself."
     },
     {
       "id": "adv5-st-14",
@@ -2115,38 +2115,38 @@
         }
       },
       "say": {
-        "c": "Grannen ovanpå övade utan paus på sin {A} hela förmiddagen. Som tur var rörde han inte sin {B}.",
-        "n": "Grannen ovanpå övade utan paus på sitt {A} hela förmiddagen. Som tur var rörde han inte sitt {B}."
+        "c": "Grannen övar utan paus på sin {A}. Fyra fel i första takten, varje gång. Samma fyra! Sin {B} har han inte börjat med än. Jag håller tummarna.",
+        "n": "Grannen övar utan paus på sitt {A}. Fyra fel i första takten, varje gång. Samma fyra! Sitt {B} har han inte börjat med än. Jag håller tummarna."
       },
-      "en": "The upstairs neighbour practised non-stop on his {A} all morning. Luckily he didn't touch his {B}.",
-      "ask": "Which instrument made noise all morning?",
+      "en": "The neighbour practises his {A} without a break. Four mistakes in the first bar, every time. The same four! He hasn't started on his {B} yet. I'm keeping my fingers crossed.",
+      "ask": "What is he hoping for?",
       "answers": [
         {
-          "t": "His {A}",
+          "t": "That the neighbour never starts on the {B}",
           "r": "right"
         },
         {
-          "t": "His {B}",
+          "t": "That the neighbour starts on the {B} soon",
           "r": "refused"
         },
         {
-          "t": "Both instruments",
+          "t": "To hear the {A} and the {B} together",
           "r": "added"
         },
         {
-          "t": "Neither instrument was played",
+          "t": "That the neighbour practises more",
           "r": "lost"
         },
         {
-          "t": "He only played for five minutes",
+          "t": "To learn the {A} himself",
           "r": "lost"
         },
         {
-          "t": "He sang instead",
-          "r": "lost"
+          "t": "That his thumbs get better",
+          "r": "literal"
         }
       ],
-      "why": "He practised his {A} non-stop and never touched his {B}."
+      "why": "The {A} is bad enough. He doesn't want to hear the {B} as well."
     },
     {
       "id": "adv5-st-27",
@@ -2244,11 +2244,11 @@
         }
       },
       "say": {
-        "c": "Jag gick direkt till butiken för en {A}, fastnade för en {B} och gick hem med min nya {B}.",
-        "n": "Jag gick direkt till butiken för ett {A}, fastnade för ett {B} och gick hem med mitt nya {B}."
+        "c": "Jag gick direkt till affären efter en {A}! Där fanns en {B}! Jag har redan döpt den till Göran!",
+        "n": "Jag gick direkt till affären efter ett {A}! Där fanns ett {B}! Jag har redan döpt det till Göran!"
       },
-      "en": "I went directly to the shop for {A+}, fell for {B+}, and walked home with my new {B}.",
-      "ask": "What did he walk home with?",
+      "en": "I went directly to the shop for {A+}! And there was {B+}! I've already named it Göran!",
+      "ask": "What did he buy?",
       "answers": [
         {
           "t": "The {B}",
@@ -2259,23 +2259,23 @@
           "r": "refused"
         },
         {
-          "t": "Both of them",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "The shop was closed",
+          "t": "Exactly what he went for",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, the shop was closed",
           "r": "lost"
         },
         {
-          "t": "He forgot his wallet",
+          "t": "A pet called Göran",
           "r": "lost"
-        },
-        {
-          "t": "He only looked in the window",
-          "r": "part"
         }
       ],
-      "why": "He went for the {A} but changed his mind and bought the {B}."
+      "why": "He went for the {A}, but it's the {B} that has a name now."
     },
     {
       "id": "adv5-st-28",
@@ -2703,38 +2703,38 @@
         }
       },
       "say": {
-        "c": "Min {A} växer bra på fönsterbrädan; min {B} gav upp efter tre dagar.",
-        "n": "Mitt {A} växer bra på fönsterbrädan; mitt {B} gav upp efter tre dagar."
+        "c": "Min {A} växer bra på fönsterbrädan. Min {B} gav upp i tisdags. Den hade hört alla mina skämt.",
+        "n": "Mitt {A} växer bra på fönsterbrädan. Mitt {B} gav upp i tisdags. Det hade hört alla mina skämt."
       },
-      "en": "My {A} grows well on the windowsill; my {B} gave up after three days.",
-      "ask": "Which plant is thriving?",
+      "en": "My {A} is growing well on the windowsill. My {B} gave up on Tuesday. It had heard all my jokes.",
+      "ask": "What does he blame for the end of the {B}?",
       "answers": [
         {
-          "t": "His {A}",
+          "t": "His own jokes",
           "r": "right"
         },
         {
-          "t": "His {B}",
+          "t": "The {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Too little water",
+          "r": "lost"
+        },
+        {
+          "t": "The cold window",
+          "r": "lost"
+        },
+        {
+          "t": "The shop that sold it",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, it's doing well",
           "r": "refused"
-        },
-        {
-          "t": "Both plants are thriving",
-          "r": "added"
-        },
-        {
-          "t": "Neither plant survived",
-          "r": "lost"
-        },
-        {
-          "t": "He moved both outside",
-          "r": "lost"
-        },
-        {
-          "t": "Both are plastic",
-          "r": "lost"
         }
       ],
-      "why": "His {A} grows well while his {B} died in three days."
+      "why": "The {B} had to listen to all his jokes, and that was too much for it."
     },
     {
       "id": "adv5-st-33",
