@@ -1,0 +1,3455 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "vrelat",
+  "subtext": [
+    {
+      "id": "vrelat-st-1",
+      "i": 0,
+      "w": "to fall in love",
+      "v": "deadpan@3",
+      "say": "I haven't fallen in love with the man at the library. I've borrowed forty books this week, that's all. They're about ships. I get seasick.",
+      "en": "Jag har inte blivit kär i mannen på biblioteket. Jag har lånat fyrtio böcker den här veckan, det är allt. De handlar om fartyg. Jag blir sjösjuk.",
+      "ask": "Varför lånar hon så många böcker?",
+      "answers": [
+        {
+          "t": "Hon vill träffa mannen på biblioteket",
+          "r": "right"
+        },
+        {
+          "t": "Hon är väldigt intresserad av fartyg",
+          "r": "literal"
+        },
+        {
+          "t": "Hon ska ut på en lång båtresa",
+          "r": "lost"
+        },
+        {
+          "t": "Hon skriver en egen bok om havet",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har läst alla andra böcker",
+          "r": "literal"
+        },
+        {
+          "t": "Hon lånar dem åt en vän",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon tål inte ens havet, så fartygen är bara en ursäkt för att gå dit: hon har visst blivit kär."
+    },
+    {
+      "id": "vrelat-st-2",
+      "i": 1,
+      "w": "to date",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a tuba",
+              "en": "en tuba"
+            },
+            {
+              "w": "a trumpet",
+              "en": "en trumpet"
+            },
+            {
+              "w": "a drum",
+              "en": "en trumma"
+            },
+            {
+              "w": "an accordion",
+              "en": "ett dragspel"
+            },
+            {
+              "w": "a bagpipe",
+              "en": "en säckpipa"
+            },
+            {
+              "w": "a trombone",
+              "en": "en trombon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a tuba",
+              "en": "en tuba"
+            },
+            {
+              "w": "a trumpet",
+              "en": "en trumpet"
+            },
+            {
+              "w": "a drum",
+              "en": "en trumma"
+            },
+            {
+              "w": "an accordion",
+              "en": "ett dragspel"
+            },
+            {
+              "w": "a bagpipe",
+              "en": "en säckpipa"
+            },
+            {
+              "w": "a trombone",
+              "en": "en trombon"
+            }
+          ]
+        }
+      },
+      "say": "My sister is dating a man with {A+}. It's progress. The last one had {B+}, and he brought it to breakfast.",
+      "en": "Min syster dejtar en man med {A+}. Det är ett framsteg. Den förra hade {B+}, och han tog med instrumentet till frukosten.",
+      "ask": "Vilket instrument har den nya killen?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, det är därför det är ett framsteg",
+          "r": "literal"
+        },
+        {
+          "t": "Samma instrument som systern",
+          "r": "lost"
+        },
+        {
+          "t": "Ett han lånade till frukosten",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} hör till den nya, {B+} till den förra."
+    },
+    {
+      "id": "vrelat-st-3",
+      "i": 5,
+      "w": "to make up",
+      "v": "literal@5",
+      "say": "They made up at four o'clock. At ten past four I heard a door. It was closed very loudly. I heard no more talking after that.",
+      "en": "De blev sams klockan fyra. Tio över fyra hörde jag en dörr. Den stängdes väldigt högt. Efter det hörde jag inget mer prat.",
+      "ask": "Hur länge var de sams?",
+      "answers": [
+        {
+          "t": "I ungefär tio minuter",
+          "r": "right"
+        },
+        {
+          "t": "De är fortfarande sams",
+          "r": "literal"
+        },
+        {
+          "t": "I fyra timmar",
+          "r": "lost"
+        },
+        {
+          "t": "Till nästa morgon",
+          "r": "lost"
+        },
+        {
+          "t": "Tills någon lagade dörren",
+          "r": "literal"
+        },
+        {
+          "t": "De blev aldrig sams",
+          "r": "lost"
+        }
+      ],
+      "why": "En dörr som smäller och sedan tystnad: tio minuter senare var de osams igen."
+    },
+    {
+      "id": "vrelat-st-4",
+      "i": 28,
+      "w": "to let down",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a toaster",
+              "en": "brödrosten"
+            },
+            {
+              "w": "a kettle",
+              "en": "vattenkokaren"
+            },
+            {
+              "w": "a radio",
+              "en": "radion"
+            },
+            {
+              "w": "a fan",
+              "en": "fläkten"
+            },
+            {
+              "w": "an iron",
+              "en": "strykjärnet"
+            },
+            {
+              "w": "a hairdryer",
+              "en": "hårtorken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a toaster",
+              "en": "brödrosten"
+            },
+            {
+              "w": "a kettle",
+              "en": "vattenkokaren"
+            },
+            {
+              "w": "a radio",
+              "en": "radion"
+            },
+            {
+              "w": "a fan",
+              "en": "fläkten"
+            },
+            {
+              "w": "an iron",
+              "en": "strykjärnet"
+            },
+            {
+              "w": "a hairdryer",
+              "en": "hårtorken"
+            }
+          ]
+        }
+      },
+      "say": "The new {A} let me down after a week. The old {B} is from 1962 and has never complained. I know who I'm taking to the summer house.",
+      "en": "{A+} är ny och svek mig efter en vecka. {B+} är från 1962 och har aldrig klagat. Jag vet vem som får följa med till sommarstugan.",
+      "ask": "Vad tar han med till sommarstugan?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Någon som aldrig klagar",
+          "r": "literal"
+        },
+        {
+          "t": "Varken {A+} eller {B+}",
+          "r": "lost"
+        },
+        {
+          "t": "En helt ny",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} svek honom. {B+} har hållit sedan 1962 och får följa med."
+    },
+    {
+      "id": "vrelat-st-5",
+      "i": 16,
+      "w": "to propose",
+      "v": "undecided@3",
+      "say": "I was going to propose at the restaurant. Then in the park. Then at the station. I've had the ring in my pocket since April. What month is it?",
+      "en": "Jag tänkte fria på restaurangen. Sedan i parken. Sedan på stationen. Jag har haft ringen i fickan sedan april. Vilken månad är det nu?",
+      "ask": "Hur går det med frieriet?",
+      "answers": [
+        {
+          "t": "Han har inte vågat fråga än",
+          "r": "right"
+        },
+        {
+          "t": "Han har friat tre gånger",
+          "r": "literal"
+        },
+        {
+          "t": "Hon sa nej i april",
+          "r": "lost"
+        },
+        {
+          "t": "Han har tappat bort ringen",
+          "r": "lost"
+        },
+        {
+          "t": "Hon sa ja på stationen",
+          "r": "literal"
+        },
+        {
+          "t": "Han har sålt ringen",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Was going to\" och ringen kvar i fickan: varje gång har han skjutit upp det."
+    },
+    {
+      "id": "vrelat-st-6",
+      "i": 29,
+      "w": "to compliment",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a jacket",
+              "en": "jackan"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a woolly hat",
+              "en": "mössan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a jacket",
+              "en": "jackan"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            },
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a woolly hat",
+              "en": "mössan"
+            }
+          ]
+        }
+      },
+      "say": "She complimented me on the {A}. I was so nervous that I gave it to her. I still have the {B}, but it's a long walk home.",
+      "en": "Hon gav mig en komplimang för {A+}. Jag blev så nervös att jag gav bort den till henne. Jag har {B+} kvar, men det är långt att gå hem.",
+      "ask": "Vad har han på sig på vägen hem?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, han gav bort allt",
+          "r": "literal"
+        },
+        {
+          "t": "Något han fick av henne",
+          "r": "lost"
+        },
+        {
+          "t": "Något han köpte på vägen",
+          "r": "lost"
+        }
+      ],
+      "why": "Komplimangen kostade honom {A+}. Kvar har han {B+}."
+    },
+    {
+      "id": "vrelat-st-7",
+      "i": 8,
+      "w": "to care about",
+      "v": "fewwords@4",
+      "say": "Says he doesn't care about the garden. His light's on out there. It's midnight. He's covering the roses.",
+      "en": "Han säger att han inte bryr sig om trädgården. Hans lampa lyser där ute. Det är midnatt. Han täcker över rosorna.",
+      "ask": "Hur känner han egentligen för trädgården?",
+      "answers": [
+        {
+          "t": "Han tycker mycket om den",
+          "r": "right"
+        },
+        {
+          "t": "Han är inte intresserad av den",
+          "r": "literal"
+        },
+        {
+          "t": "Han är rädd för den på natten",
+          "r": "lost"
+        },
+        {
+          "t": "Han är trött på den",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill att någon annan sköter den",
+          "r": "literal"
+        },
+        {
+          "t": "Han skäms för den",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som inte bryr sig går inte ut vid midnatt för att skydda rosorna mot kylan."
+    },
+    {
+      "id": "vrelat-st-8",
+      "i": 25,
+      "w": "to invite",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a barbecue",
+              "en": "en grill"
+            },
+            {
+              "w": "a fondue pot",
+              "en": "en fonduegryta"
+            },
+            {
+              "w": "a lantern",
+              "en": "en lykta"
+            },
+            {
+              "w": "a candlestick",
+              "en": "en ljusstake"
+            },
+            {
+              "w": "a gas stove",
+              "en": "ett gaskök"
+            },
+            {
+              "w": "a sparkler",
+              "en": "ett tomtebloss"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a barbecue",
+              "en": "en grill"
+            },
+            {
+              "w": "a fondue pot",
+              "en": "en fonduegryta"
+            },
+            {
+              "w": "a lantern",
+              "en": "en lykta"
+            },
+            {
+              "w": "a candlestick",
+              "en": "en ljusstake"
+            },
+            {
+              "w": "a gas stove",
+              "en": "ett gaskök"
+            },
+            {
+              "w": "a sparkler",
+              "en": "ett tomtebloss"
+            }
+          ]
+        }
+      },
+      "say": "You're all invited on Sunday, and {A+} would be lovely. But perhaps not {B+} again? The firefighters were so kind last time, but they did look tired.",
+      "en": "Ni är alla inbjudna på söndag, och {A+} vore härligt. Men kanske inte {B+} igen? Brandmännen var så snälla förra gången, men de såg faktiskt trötta ut.",
+      "ask": "Vad ska gästerna låta bli att ta med?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt är välkommet",
+          "r": "literal"
+        },
+        {
+          "t": "Brandmännen",
+          "r": "lost"
+        },
+        {
+          "t": "Presenter",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Perhaps not … again?\" är ett artigt nej: förra gången slutade {B+} med ett besök av brandkåren."
+    },
+    {
+      "id": "vrelat-st-9",
+      "i": 23,
+      "w": "to admire",
+      "v": "bigtalk@3",
+      "say": "Everybody admires my painting. My own mother stood in front of it for a whole minute. Then she asked which way was up.",
+      "en": "Alla beundrar min tavla. Min egen mamma stod framför den i en hel minut. Sedan frågade hon vad som var upp och ner.",
+      "ask": "Vad tyckte mamman om tavlan?",
+      "answers": [
+        {
+          "t": "Hon förstod den inte alls",
+          "r": "right"
+        },
+        {
+          "t": "Hon beundrade den",
+          "r": "literal"
+        },
+        {
+          "t": "Hon ville köpa den",
+          "r": "lost"
+        },
+        {
+          "t": "Hon tyckte att den var för liten",
+          "r": "lost"
+        },
+        {
+          "t": "Hon kunde inte sluta titta på den",
+          "r": "literal"
+        },
+        {
+          "t": "Hon tyckte att den liknade henne",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som måste fråga vad som är upp och ner stod inte där av beundran."
+    },
+    {
+      "id": "vrelat-st-10",
+      "i": 22,
+      "w": "to move in together",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a sofa",
+              "en": "soffan"
+            },
+            {
+              "w": "a rug",
+              "en": "mattan"
+            },
+            {
+              "w": "a mattress",
+              "en": "madrassen"
+            },
+            {
+              "w": "a footstool",
+              "en": "fotpallen"
+            },
+            {
+              "w": "a bench",
+              "en": "bänken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a sofa",
+              "en": "soffan"
+            },
+            {
+              "w": "a rug",
+              "en": "mattan"
+            },
+            {
+              "w": "a mattress",
+              "en": "madrassen"
+            },
+            {
+              "w": "a footstool",
+              "en": "fotpallen"
+            },
+            {
+              "w": "a bench",
+              "en": "bänken"
+            }
+          ]
+        }
+      },
+      "say": "We're moving in together, and there's only room for one of them. His {A} smells of dog. My {B} has been cleaned every Friday since 2009. But of course, we'll discuss it.",
+      "en": "Vi ska flytta ihop, och det finns bara plats för en av dem. {A+} är hans och luktar hund. {B+} är min och har blivit rengjord varje fredag sedan 2009. Men vi ska förstås diskutera saken.",
+      "ask": "Vad vill han helst bli av med?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Det vet han inte förrän de har pratat",
+          "r": "literal"
+        },
+        {
+          "t": "Hunden",
+          "r": "lost"
+        },
+        {
+          "t": "Det som är äldst",
+          "r": "lost"
+        }
+      ],
+      "why": "\"We'll discuss it\" är bara artigt. Han har redan bestämt sig: {A+} ska bort."
+    },
+    {
+      "id": "vrelat-st-11",
+      "i": 15,
+      "w": "to get married",
+      "v": "whirlwind@4",
+      "say": "We got married yesterday! By accident, at first, because we were standing in the wrong queue. We've put the queue ticket in a gold frame.",
+      "en": "Vi gifte oss i går! Av misstag, till en början, för vi stod i fel kö. Vi har satt kölappen i en guldram.",
+      "ask": "Hur känner de för bröllopet nu?",
+      "answers": [
+        {
+          "t": "De är glada att det blev så",
+          "r": "right"
+        },
+        {
+          "t": "De tycker att det var ett misstag",
+          "r": "literal"
+        },
+        {
+          "t": "De vill göra om det i en kyrka",
+          "r": "lost"
+        },
+        {
+          "t": "De skäms inför släkten",
+          "r": "lost"
+        },
+        {
+          "t": "De är arga på personalen",
+          "r": "lost"
+        },
+        {
+          "t": "De vill gå tillbaka till rätt kö",
+          "r": "literal"
+        }
+      ],
+      "why": "Man sätter inte en kölapp i guldram om man ångrar sig."
+    },
+    {
+      "id": "vrelat-st-12",
+      "i": 21,
+      "w": "to get to know",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a caravan",
+              "en": "husvagnen"
+            },
+            {
+              "w": "a tractor",
+              "en": "traktorn"
+            },
+            {
+              "w": "a canoe",
+              "en": "kanoten"
+            },
+            {
+              "w": "a moped",
+              "en": "mopeden"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a caravan",
+              "en": "husvagnen"
+            },
+            {
+              "w": "a tractor",
+              "en": "traktorn"
+            },
+            {
+              "w": "a canoe",
+              "en": "kanoten"
+            },
+            {
+              "w": "a moped",
+              "en": "mopeden"
+            }
+          ]
+        }
+      },
+      "say": "If you want to get to know my uncle, ask him about the {A}. Please don't mention the {B}. We have to be home by Thursday.",
+      "en": "Om du vill lära känna min farbror kan du fråga honom om {A+}. Nämn inte {B+}, snälla. Vi måste vara hemma till torsdag.",
+      "ask": "Varför ska man inte nämna {B+}?",
+      "answers": [
+        {
+          "t": "Då pratar han i flera dagar",
+          "r": "right"
+        },
+        {
+          "t": "Då måste de åka hem med {B+}",
+          "r": "literal"
+        },
+        {
+          "t": "Då blir han arg och går",
+          "r": "lost"
+        },
+        {
+          "t": "Han har aldrig hört talas om {B+}",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill hellre prata om torsdagen",
+          "r": "lost"
+        },
+        {
+          "t": "Det är en hemlighet i familjen",
+          "r": "literal"
+        }
+      ],
+      "why": "\"Home by Thursday\" är ledtråden: börjar han prata om {B+} slutar han inte på länge."
+    },
+    {
+      "id": "vrelat-st-13",
+      "i": 6,
+      "w": "to apologise",
+      "v": "literal@5",
+      "say": "He apologised to me. His words were: \"I am sorry that you are wrong.\" I looked for the apology in that sentence. I did not find it.",
+      "en": "Han bad mig om ursäkt. Hans ord var: \"Jag är ledsen att du har fel.\" Jag letade efter ursäkten i den meningen. Jag hittade den inte.",
+      "ask": "Varför är han inte nöjd med ursäkten?",
+      "answers": [
+        {
+          "t": "Den lade skulden på honom själv",
+          "r": "right"
+        },
+        {
+          "t": "Den var för kort",
+          "r": "literal"
+        },
+        {
+          "t": "Den kom flera dagar för sent",
+          "r": "lost"
+        },
+        {
+          "t": "Den var skriven, inte sagd",
+          "r": "lost"
+        },
+        {
+          "t": "Han hade svårt att höra den",
+          "r": "literal"
+        },
+        {
+          "t": "Den var riktad till någon annan",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Sorry that you are wrong\" låter som en ursäkt men säger att felet är den andres."
+    },
+    {
+      "id": "vrelat-st-14",
+      "i": 19,
+      "w": "to comfort",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a blanket",
+              "en": "en filt"
+            },
+            {
+              "w": "a cushion",
+              "en": "en kudde"
+            },
+            {
+              "w": "a candle",
+              "en": "ett ljus"
+            },
+            {
+              "w": "a puzzle",
+              "en": "ett pussel"
+            },
+            {
+              "w": "a crossword",
+              "en": "ett korsord"
+            },
+            {
+              "w": "a teddy bear",
+              "en": "en nalle"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a blanket",
+              "en": "en filt"
+            },
+            {
+              "w": "a cushion",
+              "en": "en kudde"
+            },
+            {
+              "w": "a candle",
+              "en": "ett ljus"
+            },
+            {
+              "w": "a puzzle",
+              "en": "ett pussel"
+            },
+            {
+              "w": "a crossword",
+              "en": "ett korsord"
+            },
+            {
+              "w": "a teddy bear",
+              "en": "en nalle"
+            }
+          ]
+        }
+      },
+      "say": "My brother comforted me with {A+} and a long speech. My sister brought {B+} and said nothing. One of them may come back tomorrow.",
+      "en": "Min bror tröstade mig med {A+} och ett långt tal. Min syster kom med {B+} och sa ingenting. En av dem får komma tillbaka i morgon.",
+      "ask": "Vem får komma tillbaka?",
+      "answers": [
+        {
+          "t": "Systern, som hade med sig {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Brodern, som hade med sig {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda två",
+          "r": "added"
+        },
+        {
+          "t": "Den som är bäst på att prata",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        },
+        {
+          "t": "En helt annan släkting",
+          "r": "lost"
+        }
+      ],
+      "why": "Han tycker om tystnad, så det är systern med {B+} som är välkommen."
+    },
+    {
+      "id": "vrelat-st-15",
+      "i": 3,
+      "w": "to break up",
+      "v": "undecided@3",
+      "say": "We broke up on Friday. On Saturday we bought curtains together. Was that strange? They're very long curtains. You need two people to hang them, don't you?",
+      "en": "Vi gjorde slut i fredags. I lördags köpte vi gardiner ihop. Var det konstigt? Det är väldigt långa gardiner. Man måste vara två för att hänga upp dem, eller hur?",
+      "ask": "Vad hoppas han egentligen?",
+      "answers": [
+        {
+          "t": "Att det inte är slut på riktigt",
+          "r": "right"
+        },
+        {
+          "t": "Att någon kan hjälpa till med gardinerna",
+          "r": "literal"
+        },
+        {
+          "t": "Att hon tar alla gardinerna",
+          "r": "lost"
+        },
+        {
+          "t": "Att affären tar tillbaka dem",
+          "r": "lost"
+        },
+        {
+          "t": "Att gardinerna är tillräckligt långa",
+          "r": "literal"
+        },
+        {
+          "t": "Att hon flyttar till en annan stad",
+          "r": "lost"
+        }
+      ],
+      "why": "Han letar efter skäl att vara två. Gardinerna är bara en ursäkt."
+    },
+    {
+      "id": "vrelat-st-16",
+      "i": 13,
+      "w": "to flirt",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an owl",
+              "en": "en uggla"
+            },
+            {
+              "w": "a deer",
+              "en": "ett rådjur"
+            },
+            {
+              "w": "a frog",
+              "en": "en groda"
+            },
+            {
+              "w": "a fish",
+              "en": "en fisk"
+            },
+            {
+              "w": "a cat",
+              "en": "en katt"
+            },
+            {
+              "w": "a seal",
+              "en": "en säl"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an owl",
+              "en": "en uggla"
+            },
+            {
+              "w": "a deer",
+              "en": "ett rådjur"
+            },
+            {
+              "w": "a frog",
+              "en": "en groda"
+            },
+            {
+              "w": "a fish",
+              "en": "en fisk"
+            },
+            {
+              "w": "a cat",
+              "en": "en katt"
+            },
+            {
+              "w": "a seal",
+              "en": "en säl"
+            }
+          ]
+        }
+      },
+      "say": "I tried to flirt. I meant to say she had eyes like {A+}. I said {B+}. She's telling her friends about it now. There's a lot of laughing.",
+      "en": "Jag försökte flirta. Jag tänkte säga att hon hade ögon som {A+}. Jag sa {B+}. Hon berättar det för sina vänner nu. De skrattar mycket.",
+      "ask": "Vad fick hon höra om sina ögon?",
+      "answers": [
+        {
+          "t": "Att de var som ögonen på {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Att de var som ögonen på {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Först {A+}, sedan {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Att de fick honom att skratta",
+          "r": "literal"
+        },
+        {
+          "t": "Att hon borde ha glasögon",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting, han vågade inte",
+          "r": "lost"
+        }
+      ],
+      "why": "\"I meant to say\" är det han tänkte. Det han faktiskt sa var {B+}."
+    },
+    {
+      "id": "vrelat-st-17",
+      "i": 9,
+      "w": "to keep in touch",
+      "v": "deadpan@3",
+      "say": "We don't really keep in touch. She sends me a photo of her breakfast every morning, and I give it points. That's nothing.",
+      "en": "Vi håller inte kontakten direkt. Hon skickar en bild på sin frukost varje morgon, och jag ger den poäng. Det är ingenting.",
+      "ask": "Hur ofta hörs de?",
+      "answers": [
+        {
+          "t": "Varje dag",
+          "r": "right"
+        },
+        {
+          "t": "Nästan aldrig",
+          "r": "literal"
+        },
+        {
+          "t": "När någon av dem fyller år",
+          "r": "lost"
+        },
+        {
+          "t": "En gång i veckan",
+          "r": "lost"
+        },
+        {
+          "t": "Bara när de äter frukost ihop",
+          "r": "literal"
+        },
+        {
+          "t": "När hon behöver hjälp",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon låtsas att det är ingenting, men en bild och poäng varje morgon är daglig kontakt."
+    },
+    {
+      "id": "vrelat-st-18",
+      "i": 4,
+      "w": "to get along",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cat",
+              "en": "katten"
+            },
+            {
+              "w": "a kitten",
+              "en": "kattungen"
+            },
+            {
+              "w": "a parrot",
+              "en": "papegojan"
+            },
+            {
+              "w": "a squirrel",
+              "en": "ekorren"
+            },
+            {
+              "w": "a ferret",
+              "en": "illern"
+            },
+            {
+              "w": "a hamster",
+              "en": "hamstern"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cat",
+              "en": "katten"
+            },
+            {
+              "w": "a kitten",
+              "en": "kattungen"
+            },
+            {
+              "w": "a parrot",
+              "en": "papegojan"
+            },
+            {
+              "w": "a squirrel",
+              "en": "ekorren"
+            },
+            {
+              "w": "a ferret",
+              "en": "illern"
+            },
+            {
+              "w": "a hamster",
+              "en": "hamstern"
+            }
+          ]
+        }
+      },
+      "say": "The {A} and the {B} get along beautifully. I know because the {A} hasn't come down from the wardrobe since Monday.",
+      "en": "{A+} och {B+} kommer underbart bra överens. Det vet jag, för {A+} har inte kommit ner från garderoben sedan i måndags.",
+      "ask": "Hur går det för djuren egentligen?",
+      "answers": [
+        {
+          "t": "{A+} gömmer sig för {B+}",
+          "r": "right"
+        },
+        {
+          "t": "De har blivit bästa vänner",
+          "r": "literal"
+        },
+        {
+          "t": "{B+} gömmer sig för {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "De sover ihop på garderoben",
+          "r": "lost"
+        },
+        {
+          "t": "Båda har rymt",
+          "r": "lost"
+        },
+        {
+          "t": "{A+} tycker bara om utsikten",
+          "r": "literal"
+        }
+      ],
+      "why": "Ironi: den som sitter på garderoben sedan i måndags är rädd, inte nöjd."
+    },
+    {
+      "id": "vrelat-st-19",
+      "i": 12,
+      "w": "to cheat",
+      "v": "literal@5",
+      "say": "My neighbour told his barber he had been ill for two months. But his hair is short and very neat. The barber thinks he has cheated. The barber is correct.",
+      "en": "Min granne sa till sin frisör att han hade varit sjuk i två månader. Men hans hår är kort och väldigt välklippt. Frisören tror att han har varit otrogen. Frisören har rätt.",
+      "ask": "Vad har grannen gjort?",
+      "answers": [
+        {
+          "t": "Klippt sig hos någon annan",
+          "r": "right"
+        },
+        {
+          "t": "Legat sjuk i två månader",
+          "r": "literal"
+        },
+        {
+          "t": "Glömt att betala frisören",
+          "r": "lost"
+        },
+        {
+          "t": "Köpt en peruk",
+          "r": "lost"
+        },
+        {
+          "t": "Träffat en annan kvinna",
+          "r": "literal"
+        },
+        {
+          "t": "Låtit håret växa",
+          "r": "lost"
+        }
+      ],
+      "why": "Välklippt efter två månader utan besök: han har varit \"otrogen\" mot sin frisör."
+    },
+    {
+      "id": "vrelat-st-20",
+      "i": 10,
+      "w": "to introduce",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a lawnmower",
+              "en": "gräsklipparen"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a snow shovel",
+              "en": "snöskyffeln"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            },
+            {
+              "w": "a telescope",
+              "en": "teleskopet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a lawnmower",
+              "en": "gräsklipparen"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a snow shovel",
+              "en": "snöskyffeln"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            },
+            {
+              "w": "a telescope",
+              "en": "teleskopet"
+            }
+          ]
+        }
+      },
+      "say": "He introduced us to his {A} for twenty minutes. He pointed at the {B} once. His wife introduced herself.",
+      "en": "Han presenterade {A+} för oss i tjugo minuter. Han pekade på {B+} en gång. Hans fru fick presentera sig själv.",
+      "ask": "Vad är han stoltast över?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Sin fru",
+          "r": "literal"
+        },
+        {
+          "t": "{A+} och {B+} lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Sina gäster",
+          "r": "lost"
+        },
+        {
+          "t": "Sitt hus",
+          "r": "lost"
+        }
+      ],
+      "why": "Tjugo minuter om {A+}, en pekning på {B+} och inte ett ord om frun."
+    },
+    {
+      "id": "vrelat-st-21",
+      "i": 17,
+      "w": "to fancy",
+      "v": "undecided@3",
+      "say": "My friend asked if I fancy his sister. I said, \"Who?\" Then I asked if she still takes the number nine bus, and if her cold was better. Was that too much?",
+      "en": "Min vän frågade om jag är förtjust i hans syster. Jag sa: \"Vem?\" Sedan frågade jag om hon fortfarande åker med nians buss, och om hennes förkylning var bättre. Blev det för mycket?",
+      "ask": "Hur avslöjade han sig?",
+      "answers": [
+        {
+          "t": "Han visste för mycket om systern",
+          "r": "right"
+        },
+        {
+          "t": "Han visste inte vem hon var",
+          "r": "literal"
+        },
+        {
+          "t": "Han blev röd i ansiktet",
+          "r": "lost"
+        },
+        {
+          "t": "Han var själv förkyld",
+          "r": "lost"
+        },
+        {
+          "t": "Han frågade efter bussen",
+          "r": "literal"
+        },
+        {
+          "t": "Han glömde vännens namn",
+          "r": "lost"
+        }
+      ],
+      "why": "Först \"Who?\", sedan både bussen och förkylningen: han har visst lagt märke till henne."
+    },
+    {
+      "id": "vrelat-st-22",
+      "i": 20,
+      "w": "to tease",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a wig",
+              "en": "peruken"
+            },
+            {
+              "w": "a bow tie",
+              "en": "flugan"
+            },
+            {
+              "w": "a necklace",
+              "en": "halsbandet"
+            },
+            {
+              "w": "a badge",
+              "en": "märket"
+            },
+            {
+              "w": "a ring",
+              "en": "ringen"
+            },
+            {
+              "w": "a belt",
+              "en": "bältet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a wig",
+              "en": "peruken"
+            },
+            {
+              "w": "a bow tie",
+              "en": "flugan"
+            },
+            {
+              "w": "a necklace",
+              "en": "halsbandet"
+            },
+            {
+              "w": "a badge",
+              "en": "märket"
+            },
+            {
+              "w": "a ring",
+              "en": "ringen"
+            },
+            {
+              "w": "a belt",
+              "en": "bältet"
+            }
+          ]
+        }
+      },
+      "say": "My friends tease me about the {A} all evening. Perfect. That's why I wear it. Nobody has noticed the {B} yet.",
+      "en": "Mina vänner retas med mig om {A+} hela kvällen. Perfekt. Det är därför jag har {A+} på mig. Ingen har märkt {B+} än.",
+      "ask": "Vad vill han helst inte prata om?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Sina elaka vänner",
+          "r": "literal"
+        },
+        {
+          "t": "Hela sin klädstil",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting, han älskar uppmärksamhet",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} är till för att dra blickarna från {B+}."
+    },
+    {
+      "id": "vrelat-st-23",
+      "i": 24,
+      "w": "to rely on",
+      "v": "fewwords@4",
+      "say": "\"You can rely on me,\" he said. \"I'll bring the ladder.\" I brought a ladder. And one for him.",
+      "en": "\"Du kan lita på mig\", sa han. \"Jag tar med stegen.\" Jag tog med en stege. Och en till honom.",
+      "ask": "Varför tog han med två stegar?",
+      "answers": [
+        {
+          "t": "Han litade inte på löftet",
+          "r": "right"
+        },
+        {
+          "t": "Jobbet krävde tre stegar",
+          "r": "literal"
+        },
+        {
+          "t": "Han ville sälja den ena",
+          "r": "lost"
+        },
+        {
+          "t": "Den ena var trasig",
+          "r": "lost"
+        },
+        {
+          "t": "Han hade lovat att ta med dem",
+          "r": "literal"
+        },
+        {
+          "t": "Han hörde inte vad den andre sa",
+          "r": "lost"
+        }
+      ],
+      "why": "Han säger inget om det, men stegarna gör det: han räknade med att den andre skulle glömma."
+    },
+    {
+      "id": "vrelat-st-24",
+      "i": 18,
+      "w": "to meet up",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            },
+            {
+              "w": "a museum",
+              "en": "museet"
+            },
+            {
+              "w": "a theatre",
+              "en": "teatern"
+            },
+            {
+              "w": "a library",
+              "en": "biblioteket"
+            },
+            {
+              "w": "an ice rink",
+              "en": "ishallen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            },
+            {
+              "w": "a museum",
+              "en": "museet"
+            },
+            {
+              "w": "a theatre",
+              "en": "teatern"
+            },
+            {
+              "w": "a library",
+              "en": "biblioteket"
+            },
+            {
+              "w": "an ice rink",
+              "en": "ishallen"
+            }
+          ]
+        }
+      },
+      "say": "Of course we can meet up at the {A}. I was asked never to return in 1998, but that was a very polite letter. The {B} has always let me in.",
+      "en": "Visst kan vi ses, och gärna just där: {A+}. Jag blev ombedd att aldrig komma tillbaka 1998, men det var ett mycket artigt brev. {B+} har alltid släppt in mig.",
+      "ask": "Vilket ställe passar honom bäst?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda passar lika bra",
+          "r": "added"
+        },
+        {
+          "t": "Inget av dem",
+          "r": "lost"
+        },
+        {
+          "t": "Det artigaste stället från 1998",
+          "r": "literal"
+        },
+        {
+          "t": "Hemma hos honom",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Of course\" är bara vänligt. Han är portad från det ena stället, så {B+} är säkrast."
+    },
+    {
+      "id": "vrelat-st-25",
+      "i": 26,
+      "w": "to gossip",
+      "v": "bigtalk@3",
+      "say": "The whole town gossips about me. I stood outside the bakery for an hour to listen. They only talked about bread. That's a code, obviously.",
+      "en": "Hela stan skvallrar om mig. Jag stod utanför bageriet i en timme för att lyssna. De pratade bara om bröd. Det är förstås en kod.",
+      "ask": "Vem pratade folk om i bageriet?",
+      "answers": [
+        {
+          "t": "Ingen, de pratade om bröd",
+          "r": "right"
+        },
+        {
+          "t": "Honom, men i kod",
+          "r": "literal"
+        },
+        {
+          "t": "Bagaren och hans fru",
+          "r": "lost"
+        },
+        {
+          "t": "Någon annan i stan",
+          "r": "lost"
+        },
+        {
+          "t": "Honom, hela timmen",
+          "r": "literal"
+        },
+        {
+          "t": "Mannen som stod utanför",
+          "r": "lost"
+        }
+      ],
+      "why": "Koden finns bara i hans huvud. I ett bageri pratar man om bröd."
+    },
+    {
+      "id": "vrelat-st-26",
+      "i": 27,
+      "w": "to catch up",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cup",
+              "en": "koppen"
+            },
+            {
+              "w": "a saucer",
+              "en": "fatet"
+            },
+            {
+              "w": "a plate",
+              "en": "tallriken"
+            },
+            {
+              "w": "a glass",
+              "en": "glaset"
+            },
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            },
+            {
+              "w": "a spoon",
+              "en": "skeden"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cup",
+              "en": "koppen"
+            },
+            {
+              "w": "a saucer",
+              "en": "fatet"
+            },
+            {
+              "w": "a plate",
+              "en": "tallriken"
+            },
+            {
+              "w": "a glass",
+              "en": "glaset"
+            },
+            {
+              "w": "a bowl",
+              "en": "skålen"
+            },
+            {
+              "w": "a spoon",
+              "en": "skeden"
+            }
+          ]
+        }
+      },
+      "say": "We caught up for two hours. I'm afraid I didn't hear a word. My {A} had a crack in it, and the {B} was from a different set.",
+      "en": "Vi pratade ikapp i två timmar. Jag hörde tyvärr inte ett ord. {A+} hade en spricka, och {B+} kom från en annan servis.",
+      "ask": "Vad var det för fel på {B+}?",
+      "answers": [
+        {
+          "t": "Fel servis",
+          "r": "right"
+        },
+        {
+          "t": "En spricka",
+          "r": "refused"
+        },
+        {
+          "t": "Både sprickan och servisen",
+          "r": "added"
+        },
+        {
+          "t": "Inget, han hörde inget",
+          "r": "literal"
+        },
+        {
+          "t": "Fel storlek",
+          "r": "lost"
+        },
+        {
+          "t": "Smutsiga fläckar",
+          "r": "lost"
+        }
+      ],
+      "why": "Sprickan satt på {A+}. {B+} kom \"from a different set\"."
+    },
+    {
+      "id": "vrelat-st-27",
+      "i": 14,
+      "w": "to get engaged",
+      "v": "whirlwind@4",
+      "say": "We got engaged on top of a mountain! She shouted \"yes\" so loudly that the village below started clapping. Now we need four hundred chairs.",
+      "en": "Vi förlovade oss på toppen av ett berg! Hon ropade \"ja\" så högt att byn nedanför började applådera. Nu behöver vi fyrahundra stolar.",
+      "ask": "Varför behöver de så många stolar?",
+      "answers": [
+        {
+          "t": "Hela byn ska komma på bröllopet",
+          "r": "right"
+        },
+        {
+          "t": "Folk blev trötta av att applådera",
+          "r": "literal"
+        },
+        {
+          "t": "De ska öppna en restaurang på berget",
+          "r": "lost"
+        },
+        {
+          "t": "Deras egna stolar gick sönder",
+          "r": "lost"
+        },
+        {
+          "t": "De ska bära upp dem på berget",
+          "r": "literal"
+        },
+        {
+          "t": "De ska ge stolarna till byn",
+          "r": "lost"
+        }
+      ],
+      "why": "Byn hörde svaret, och nu är alla visst bjudna."
+    },
+    {
+      "id": "vrelat-st-28",
+      "i": 11,
+      "w": "to fall out",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a board game",
+              "en": "ett brädspel"
+            },
+            {
+              "w": "a card game",
+              "en": "ett kortspel"
+            },
+            {
+              "w": "a quiz game",
+              "en": "ett frågespel"
+            },
+            {
+              "w": "a chess set",
+              "en": "ett schackspel"
+            },
+            {
+              "w": "a dice game",
+              "en": "ett tärningsspel"
+            },
+            {
+              "w": "a memory game",
+              "en": "ett memoryspel"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a board game",
+              "en": "ett brädspel"
+            },
+            {
+              "w": "a card game",
+              "en": "ett kortspel"
+            },
+            {
+              "w": "a quiz game",
+              "en": "ett frågespel"
+            },
+            {
+              "w": "a chess set",
+              "en": "ett schackspel"
+            },
+            {
+              "w": "a dice game",
+              "en": "ett tärningsspel"
+            },
+            {
+              "w": "a memory game",
+              "en": "ett memoryspel"
+            }
+          ]
+        }
+      },
+      "say": "We fell out over {A+} last Christmas. So this year I hid it and gave my brother {B+} instead. We've already fallen out over the rules.",
+      "en": "Vi blev osams om {A+} förra julen. Så i år gömde jag spelet och gav min bror {B+} i stället. Vi är redan osams om reglerna.",
+      "ask": "Vilket spel är de osams om i år?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, han gömde spelet",
+          "r": "literal"
+        },
+        {
+          "t": "Ett som brodern hittade på själv",
+          "r": "lost"
+        },
+        {
+          "t": "Ett som ingen har öppnat än",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} är gömt sedan förra julens bråk. Nu är det {B+} som ställer till det."
+    },
+    {
+      "id": "vrelat-st-29",
+      "i": 7,
+      "w": "to kiss",
+      "v": "literal@5",
+      "say": "She said, \"Kiss me before the train leaves.\" I looked at the timetable. We had nine minutes. I told her there was no hurry.",
+      "en": "Hon sa: \"Kyss mig innan tåget går.\" Jag tittade på tidtabellen. Vi hade nio minuter. Jag sa till henne att det inte var bråttom.",
+      "ask": "Vad borde han ha gjort i stället?",
+      "answers": [
+        {
+          "t": "Kysst henne med en gång",
+          "r": "right"
+        },
+        {
+          "t": "Väntat tills det var en minut kvar",
+          "r": "literal"
+        },
+        {
+          "t": "Burit hennes väska till tåget",
+          "r": "lost"
+        },
+        {
+          "t": "Köpt en egen biljett",
+          "r": "lost"
+        },
+        {
+          "t": "Kollat klockan en gång till",
+          "r": "literal"
+        },
+        {
+          "t": "Frågat konduktören om lov",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon ville ha en kyss, inte en tidsplan."
+    },
+    {
+      "id": "vrelat-st-30",
+      "i": 2,
+      "w": "to divorce",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a cottage",
+              "en": "stugan"
+            },
+            {
+              "w": "a piano",
+              "en": "pianot"
+            },
+            {
+              "w": "a hammock",
+              "en": "hängmattan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            },
+            {
+              "w": "a dishwasher",
+              "en": "diskmaskinen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a cottage",
+              "en": "stugan"
+            },
+            {
+              "w": "a piano",
+              "en": "pianot"
+            },
+            {
+              "w": "a hammock",
+              "en": "hängmattan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            },
+            {
+              "w": "a dishwasher",
+              "en": "diskmaskinen"
+            }
+          ]
+        }
+      },
+      "say": "They divorced very calmly. She got the {A}. He got the {B}, and a framed photo of the {A}. He looks at it a lot.",
+      "en": "De skilde sig väldigt lugnt. Hon fick {A+}. Han fick {B+} och ett inramat foto av {A+}. Han tittar på det ofta.",
+      "ask": "Vad saknar han mest?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Ingenting, allt gick så lugnt",
+          "r": "literal"
+        },
+        {
+          "t": "{A+} och {B+} lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Kameran",
+          "r": "lost"
+        },
+        {
+          "t": "Sin gamla adress",
+          "r": "lost"
+        }
+      ],
+      "why": "Man ramar in det man längtar efter: {A+}, som hon fick."
+    },
+    {
+      "id": "vrelat-st-31",
+      "i": 25,
+      "w": "to invite",
+      "v": "undecided@3",
+      "say": "I invited eight people. Then the woman beside me went very quiet. She has moved her chair away a little. Should it have been nine?",
+      "en": "Jag bjöd in åtta personer. Då blev kvinnan bredvid mig väldigt tyst. Hon har flyttat bort stolen lite. Borde det ha varit nio?",
+      "ask": "Varför blev kvinnan tyst?",
+      "answers": [
+        {
+          "t": "Han hade glömt att bjuda henne",
+          "r": "right"
+        },
+        {
+          "t": "Hon försökte räkna gästerna",
+          "r": "literal"
+        },
+        {
+          "t": "Hon tycker inte om fester",
+          "r": "lost"
+        },
+        {
+          "t": "Hon satt obekvämt på stolen",
+          "r": "lost"
+        },
+        {
+          "t": "Hon lyssnade noga på honom",
+          "r": "literal"
+        },
+        {
+          "t": "Hon var redan trött",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Should it have been nine?\" Den nionde är hon, och det förstod han lite för sent."
+    },
+    {
+      "id": "vrelat-st-32",
+      "i": 0,
+      "w": "to fall in love",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a light bulb",
+              "en": "en glödlampa"
+            },
+            {
+              "w": "a mop",
+              "en": "en mopp"
+            },
+            {
+              "w": "a bucket",
+              "en": "en hink"
+            },
+            {
+              "w": "a broom",
+              "en": "en kvast"
+            },
+            {
+              "w": "a doormat",
+              "en": "en dörrmatta"
+            },
+            {
+              "w": "a dustpan",
+              "en": "en sopskyffel"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a light bulb",
+              "en": "en glödlampa"
+            },
+            {
+              "w": "a mop",
+              "en": "en mopp"
+            },
+            {
+              "w": "a bucket",
+              "en": "en hink"
+            },
+            {
+              "w": "a broom",
+              "en": "en kvast"
+            },
+            {
+              "w": "a doormat",
+              "en": "en dörrmatta"
+            },
+            {
+              "w": "a dustpan",
+              "en": "en sopskyffel"
+            }
+          ]
+        }
+      },
+      "say": "I went out to buy {A+} and fell in love in the queue. I came home with {B+} and a phone number. I'll have to go back tomorrow. How terrible.",
+      "en": "Jag gick ut för att köpa {A+} och blev kär i kön. Jag kom hem med {B+} och ett telefonnummer. Jag måste gå tillbaka i morgon. Så hemskt.",
+      "ask": "Vad glömde han att köpa?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "En present till henne",
+          "r": "literal"
+        },
+        {
+          "t": "En telefon",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenting, han fick med sig allt",
+          "r": "lost"
+        }
+      ],
+      "why": "Han skulle ha {A+} men kom hem med {B+}. Att han måste tillbaka gör honom inte det minsta ledsen."
+    },
+    {
+      "id": "vrelat-st-33",
+      "i": 29,
+      "w": "to compliment",
+      "v": "deadpan@3",
+      "say": "A man complimented my coat. I said nothing. I've worn it every day since. It's July. It's a winter coat.",
+      "en": "En man gav mig en komplimang för min rock. Jag sa ingenting. Jag har haft den på mig varje dag sedan dess. Det är juli. Det är en vinterrock.",
+      "ask": "Hur tog hon komplimangen?",
+      "answers": [
+        {
+          "t": "Hon blev väldigt glad",
+          "r": "right"
+        },
+        {
+          "t": "Hon brydde sig inte om den",
+          "r": "literal"
+        },
+        {
+          "t": "Hon blev förolämpad",
+          "r": "lost"
+        },
+        {
+          "t": "Hon trodde att han skojade",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hörde den inte",
+          "r": "literal"
+        },
+        {
+          "t": "Hon blev rädd för mannen",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon sa ingenting, men en vinterrock i juli säger allt."
+    },
+    {
+      "id": "vrelat-st-34",
+      "i": 14,
+      "w": "to get engaged",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a chocolate mousse",
+              "en": "en chokladmousse"
+            },
+            {
+              "w": "a brownie",
+              "en": "en brownie"
+            },
+            {
+              "w": "a fruit salad",
+              "en": "en fruktsallad"
+            },
+            {
+              "w": "a pancake",
+              "en": "en pannkaka"
+            },
+            {
+              "w": "an apple pie",
+              "en": "en äppelpaj"
+            },
+            {
+              "w": "a trifle",
+              "en": "en trifle"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a chocolate mousse",
+              "en": "en chokladmousse"
+            },
+            {
+              "w": "a brownie",
+              "en": "en brownie"
+            },
+            {
+              "w": "a fruit salad",
+              "en": "en fruktsallad"
+            },
+            {
+              "w": "a pancake",
+              "en": "en pannkaka"
+            },
+            {
+              "w": "an apple pie",
+              "en": "en äppelpaj"
+            },
+            {
+              "w": "a trifle",
+              "en": "en trifle"
+            }
+          ]
+        }
+      },
+      "say": "My friend wanted to get engaged, so he hid the ring in {A+}. She ordered {B+} instead. The waiter says he's very flattered, but he's already married.",
+      "en": "Min vän ville förlova sig, så han gömde ringen i {A+}. Hon beställde {B+} i stället. Kyparen säger att han är mycket smickrad, men att han redan är gift.",
+      "ask": "Vem hittade ringen?",
+      "answers": [
+        {
+          "t": "Kyparen",
+          "r": "right"
+        },
+        {
+          "t": "Hon, i {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "Hon, i {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Kocken",
+          "r": "lost"
+        },
+        {
+          "t": "Vännen själv",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen, den är borta",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon åt aldrig {A+}. Det var kyparen som hittade ringen och trodde att den var till honom."
+    },
+    {
+      "id": "vrelat-st-35",
+      "i": 20,
+      "w": "to tease",
+      "v": "literal@5",
+      "say": "My colleagues teased me. They said, \"Nice haircut. Did you lose a bet?\" I explained that I had paid for it. They became very quiet. I believe I won.",
+      "en": "Mina kollegor retades med mig. De sa: \"Snygg frisyr. Förlorade du ett vad?\" Jag förklarade att jag hade betalat för den. De blev väldigt tysta. Jag tror att jag vann.",
+      "ask": "Vad menade kollegorna?",
+      "answers": [
+        {
+          "t": "Att frisyren såg konstig ut",
+          "r": "right"
+        },
+        {
+          "t": "Att frisyren var riktigt snygg",
+          "r": "literal"
+        },
+        {
+          "t": "Att han borde sluta slå vad",
+          "r": "lost"
+        },
+        {
+          "t": "Att han hade betalat för lite",
+          "r": "lost"
+        },
+        {
+          "t": "Att han var skyldig dem pengar",
+          "r": "literal"
+        },
+        {
+          "t": "Att de ville ha samma frisör",
+          "r": "lost"
+        }
+      ],
+      "why": "Frågan om vadet är ett skämt: ingen klipper sig så frivilligt. Han tog den på allvar."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vrelat-wf-1",
+      "i": 3,
+      "w": "to break up",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "They ___ on Monday. Now he has a flat, she has a flat, and the cat moves every Sunday. The cat has ___.",
+      "en": "De gjorde slut i måndags. Nu har han en lägenhet, hon har en lägenhet, och katten flyttar varje söndag. Katten har två hem.",
+      "options": [
+        [
+          "broke up",
+          "two homes"
+        ],
+        [
+          "moved in together",
+          "two homes"
+        ],
+        [
+          "broke up",
+          "one home"
+        ],
+        [
+          "got married",
+          "one home"
+        ],
+        [
+          "made up",
+          "two homes"
+        ],
+        [
+          "moved in together",
+          "one home"
+        ]
+      ],
+      "why": "Varsin lägenhet och en katt som flyttar varje vecka: det är slut, och katten har två hem."
+    },
+    {
+      "id": "vrelat-wf-2",
+      "i": 6,
+      "w": "to apologise",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I think I should ___, shouldn't I? I laughed at his hat, and it wasn't a hat. It was his hair.",
+      "en": "Jag borde nog be om ursäkt, eller hur? Jag skrattade åt hans hatt, och det var ingen hatt. Det var hans hår.",
+      "options": [
+        [
+          "apologise"
+        ],
+        [
+          "complain"
+        ],
+        [
+          "celebrate"
+        ],
+        [
+          "forgive him"
+        ],
+        [
+          "get a refund"
+        ],
+        [
+          "be proud"
+        ]
+      ],
+      "why": "Han råkade skratta åt någons hår. Då är det han som ska säga förlåt."
+    },
+    {
+      "id": "vrelat-wf-3",
+      "i": 0,
+      "w": "to fall in love",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I ___ in ten seconds. She laughed at a joke that everybody else ___.",
+      "en": "Jag blev kär på tio sekunder. Hon skrattade åt ett skämt som alla andra hatar.",
+      "options": [
+        [
+          "fell in love",
+          "hates"
+        ],
+        [
+          "fell in love",
+          "loves"
+        ],
+        [
+          "gave up",
+          "hates"
+        ],
+        [
+          "got bored",
+          "loves"
+        ],
+        [
+          "gave up",
+          "tells"
+        ],
+        [
+          "got bored",
+          "hates"
+        ]
+      ],
+      "why": "Alla andra hatar skämtet, men hon skrattade: det räckte."
+    },
+    {
+      "id": "vrelat-wf-4",
+      "i": 9,
+      "w": "to keep in touch",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "We ___. One postcard every Christmas since 1990. Never ___ one.",
+      "en": "Vi håller kontakten. Ett vykort varje jul sedan 1990. Aldrig missat ett.",
+      "options": [
+        [
+          "keep in touch",
+          "missed"
+        ],
+        [
+          "lost touch",
+          "missed"
+        ],
+        [
+          "keep in touch",
+          "sent"
+        ],
+        [
+          "fell out",
+          "missed"
+        ],
+        [
+          "lost touch",
+          "sent"
+        ],
+        [
+          "fell out",
+          "written"
+        ]
+      ],
+      "why": "Ett kort om året, utan undantag: så håller han kontakten."
+    },
+    {
+      "id": "vrelat-wf-5",
+      "i": 10,
+      "w": "to introduce",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Let me ___ you to everyone. Then you won't have to stand alone by the coats.",
+      "en": "Låt mig presentera dig för alla. Då slipper du stå ensam vid jackorna.",
+      "options": [
+        [
+          "introduce"
+        ],
+        [
+          "compare"
+        ],
+        [
+          "sell"
+        ],
+        [
+          "explain"
+        ],
+        [
+          "report"
+        ],
+        [
+          "describe"
+        ]
+      ],
+      "why": "Den som blir presenterad får någon att prata med."
+    },
+    {
+      "id": "vrelat-wf-6",
+      "i": 23,
+      "w": "to admire",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "My neighbours ___ my singing. They have moved to another town, just so that they can ___ me.",
+      "en": "Mina grannar beundrar min sång. De har flyttat till en annan stad, bara för att få sakna mig.",
+      "options": [
+        [
+          "admire",
+          "miss"
+        ],
+        [
+          "hate",
+          "miss"
+        ],
+        [
+          "admire",
+          "hear"
+        ],
+        [
+          "hate",
+          "hear"
+        ],
+        [
+          "admire",
+          "avoid"
+        ],
+        [
+          "ignore",
+          "miss"
+        ]
+      ],
+      "why": "Han är säker på att alla beundrar honom, så han hittar en smickrande förklaring till flytten."
+    },
+    {
+      "id": "vrelat-wf-7",
+      "i": 22,
+      "w": "to move in together",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "We ___ last week, so now his muddy boots live in my hall, and my good shoes have to stand ___ them.",
+      "en": "Vi flyttade ihop förra veckan, så nu bor hans leriga stövlar i min hall, och mina fina skor måste stå bredvid dem.",
+      "options": [
+        [
+          "moved in together",
+          "next to"
+        ],
+        [
+          "broke up",
+          "next to"
+        ],
+        [
+          "moved in together",
+          "without"
+        ],
+        [
+          "broke up",
+          "without"
+        ],
+        [
+          "fell out",
+          "next to"
+        ],
+        [
+          "got divorced",
+          "without"
+        ]
+      ],
+      "why": "Hans stövlar har flyttat in: skorna får stå ut med sällskapet."
+    },
+    {
+      "id": "vrelat-wf-8",
+      "i": 15,
+      "w": "to get married",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "We want to ___ on top of the volcano, so the guests need good shoes, and her veil needs a stone in it.",
+      "en": "Vi vill gifta oss uppe på vulkanen, så gästerna behöver bra skor, och hennes slöja behöver en sten i sig.",
+      "options": [
+        [
+          "get married"
+        ],
+        [
+          "camp"
+        ],
+        [
+          "have a picnic"
+        ],
+        [
+          "watch the stars"
+        ],
+        [
+          "land"
+        ],
+        [
+          "take a nap"
+        ]
+      ],
+      "why": "Gäster och slöja: det är ett bröllop, men blåsigt."
+    },
+    {
+      "id": "vrelat-wf-9",
+      "i": 11,
+      "w": "to fall out",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "My brothers ___ over the last biscuit, so I ___ it. Now they're friends again, and both of them are angry with me.",
+      "en": "Mina bröder blev osams om den sista kakan, så jag åt upp den. Nu är de vänner igen, och båda är arga på mig.",
+      "options": [
+        [
+          "fell out",
+          "ate"
+        ],
+        [
+          "made up",
+          "ate"
+        ],
+        [
+          "fell out",
+          "divided"
+        ],
+        [
+          "agreed",
+          "ate"
+        ],
+        [
+          "made up",
+          "divided"
+        ],
+        [
+          "fell out",
+          "saved"
+        ]
+      ],
+      "why": "Kakan är borta. Nu har de en gemensam fiende."
+    },
+    {
+      "id": "vrelat-wf-10",
+      "i": 5,
+      "w": "to make up",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "At eleven you two were shouting. At twelve you were sharing an apple. So you must have ___ at about ___.",
+      "en": "Klockan elva skrek ni två. Klockan tolv delade ni på ett äpple. Alltså måste ni ha blivit sams ungefär halv tolv.",
+      "options": [
+        [
+          "made up",
+          "half past eleven"
+        ],
+        [
+          "made up",
+          "half past twelve"
+        ],
+        [
+          "fallen out",
+          "half past eleven"
+        ],
+        [
+          "fallen out",
+          "half past twelve"
+        ],
+        [
+          "made up",
+          "half past ten"
+        ],
+        [
+          "broken up",
+          "half past eleven"
+        ]
+      ],
+      "why": "Mellan skriken och äpplet måste de ha blivit sams."
+    },
+    {
+      "id": "vrelat-wf-11",
+      "i": 12,
+      "w": "to cheat",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "He says he has never ___. His wife asked whose earring she had found, and suddenly he had to walk the dog.",
+      "en": "Han säger att han aldrig har varit otrogen. Hans fru frågade vems örhänge hon hade hittat, och plötsligt måste han gå ut med hunden.",
+      "options": [
+        [
+          "cheated"
+        ],
+        [
+          "snored"
+        ],
+        [
+          "been ill"
+        ],
+        [
+          "been late"
+        ],
+        [
+          "cooked"
+        ],
+        [
+          "complained"
+        ]
+      ],
+      "why": "Ett främmande örhänge och en man som får bråttom ut: svaret är ganska tydligt."
+    },
+    {
+      "id": "vrelat-wf-12",
+      "i": 17,
+      "w": "to fancy",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I think I ___ her, because I forget my own name when she walks in. Or am I just ___?",
+      "en": "Jag tror att jag är förtjust i henne, för jag glömmer mitt eget namn när hon kommer in. Eller är jag bara trött?",
+      "options": [
+        [
+          "fancy",
+          "tired"
+        ],
+        [
+          "know",
+          "tired"
+        ],
+        [
+          "fancy",
+          "early"
+        ],
+        [
+          "pity",
+          "tired"
+        ],
+        [
+          "know",
+          "awake"
+        ],
+        [
+          "fancy",
+          "punctual"
+        ]
+      ],
+      "why": "Glömskan har två möjliga skäl: henne, eller för lite sömn."
+    },
+    {
+      "id": "vrelat-wf-13",
+      "i": 13,
+      "w": "to flirt",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I ___ with the woman at the bakery for ten minutes, winks and all. She was ___. She asked if I had something in my eye.",
+      "en": "Jag flirtade med kvinnan i bageriet i tio minuter, med blinkningar och allt. Hon var orolig. Hon frågade om jag hade fått något i ögat.",
+      "options": [
+        [
+          "flirted",
+          "worried"
+        ],
+        [
+          "argued",
+          "worried"
+        ],
+        [
+          "flirted",
+          "charmed"
+        ],
+        [
+          "argued",
+          "charmed"
+        ],
+        [
+          "flirted",
+          "jealous"
+        ],
+        [
+          "queued",
+          "charmed"
+        ]
+      ],
+      "why": "Hans blinkningar såg ut som ett medicinskt problem."
+    },
+    {
+      "id": "vrelat-wf-14",
+      "i": 24,
+      "w": "to rely on",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "You can ___ my sister. When she says she'll be an hour late, she's exactly an hour ___.",
+      "en": "Du kan lita på min syster. När hon säger att hon blir en timme sen är hon exakt en timme sen.",
+      "options": [
+        [
+          "rely on",
+          "late"
+        ],
+        [
+          "rely on",
+          "early"
+        ],
+        [
+          "never rely on",
+          "late"
+        ],
+        [
+          "hurry",
+          "late"
+        ],
+        [
+          "hurry",
+          "early"
+        ],
+        [
+          "surprise",
+          "late"
+        ]
+      ],
+      "why": "Hon är aldrig i tid, men hon håller alltid vad hon säger."
+    },
+    {
+      "id": "vrelat-wf-15",
+      "i": 16,
+      "w": "to propose",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "He wanted to ___ on the beach, but a seagull took the ring. She said yes to the seagull.",
+      "en": "Han ville fria på stranden, men en fiskmås tog ringen. Hon sa ja till fiskmåsen.",
+      "options": [
+        [
+          "propose"
+        ],
+        [
+          "sunbathe"
+        ],
+        [
+          "have lunch"
+        ],
+        [
+          "sleep"
+        ],
+        [
+          "play tennis"
+        ],
+        [
+          "read"
+        ]
+      ],
+      "why": "En ring och ett ja: måsen hann före."
+    },
+    {
+      "id": "vrelat-wf-16",
+      "i": 1,
+      "w": "to date",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "They started ___ in June, and he proposed in May the next year. That makes ___ before the ring.",
+      "en": "De började dejta i juni, och han friade i maj året efter. Det blir elva månader före ringen.",
+      "options": [
+        [
+          "dating",
+          "eleven months"
+        ],
+        [
+          "dating",
+          "one month"
+        ],
+        [
+          "arguing",
+          "eleven months"
+        ],
+        [
+          "dating",
+          "two years"
+        ],
+        [
+          "arguing",
+          "one month"
+        ],
+        [
+          "competing",
+          "two years"
+        ]
+      ],
+      "why": "Juni till maj är elva månader, och före ett frieri dejtar man."
+    },
+    {
+      "id": "vrelat-wf-17",
+      "i": 26,
+      "w": "to gossip",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "She never ___, she says. She told me three ___ on the stairs, and all of them were about you.",
+      "en": "Hon skvallrar aldrig, säger hon. Hon berättade tre hemligheter för mig i trappan, och alla handlade om dig.",
+      "options": [
+        [
+          "gossips",
+          "secrets"
+        ],
+        [
+          "listens",
+          "secrets"
+        ],
+        [
+          "gossips",
+          "recipes"
+        ],
+        [
+          "listens",
+          "recipes"
+        ],
+        [
+          "sleeps",
+          "secrets"
+        ],
+        [
+          "gossips",
+          "phone numbers"
+        ]
+      ],
+      "why": "Tre hemligheter om en annan person: det är precis vad skvaller är."
+    },
+    {
+      "id": "vrelat-wf-18",
+      "i": 18,
+      "w": "to meet up",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "We said we'd ___ by the fountain at six. It's quarter to seven. Should I wait, or are you at the ___ fountain?",
+      "en": "Vi sa att vi skulle ses vid fontänen klockan sex. Den är kvart i sju. Ska jag vänta, eller är du vid den andra fontänen?",
+      "options": [
+        [
+          "meet up",
+          "other"
+        ],
+        [
+          "meet up",
+          "same"
+        ],
+        [
+          "say goodbye",
+          "other"
+        ],
+        [
+          "say goodbye",
+          "same"
+        ],
+        [
+          "hide",
+          "other"
+        ],
+        [
+          "hide",
+          "same"
+        ]
+      ],
+      "why": "De skulle ses, men någon står nog vid fel fontän."
+    },
+    {
+      "id": "vrelat-wf-19",
+      "i": 29,
+      "w": "to compliment",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "She ___ my cooking, so I checked if she had a fever.",
+      "en": "Hon gav min mat en komplimang, så jag kollade om hon hade feber.",
+      "options": [
+        [
+          "complimented"
+        ],
+        [
+          "criticised"
+        ],
+        [
+          "laughed at"
+        ],
+        [
+          "avoided"
+        ],
+        [
+          "joked about"
+        ],
+        [
+          "complained about"
+        ]
+      ],
+      "why": "Beröm för hans mat är så ovanligt att hon måste vara sjuk."
+    },
+    {
+      "id": "vrelat-wf-20",
+      "i": 8,
+      "w": "to care about",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Says he doesn't ___ birthdays. But there's a card on my doorstep. He ___ mine. Every year.",
+      "en": "Han säger att han inte bryr sig om födelsedagar. Men det ligger ett kort på min trappa. Han kommer ihåg min. Varje år.",
+      "options": [
+        [
+          "care about",
+          "remembers"
+        ],
+        [
+          "care about",
+          "forgets"
+        ],
+        [
+          "forget",
+          "remembers"
+        ],
+        [
+          "care about",
+          "hates"
+        ],
+        [
+          "forget",
+          "celebrates"
+        ],
+        [
+          "miss",
+          "remembers"
+        ]
+      ],
+      "why": "\"But\" visar motsatsen: han säger en sak men gör en annan."
+    },
+    {
+      "id": "vrelat-wf-21",
+      "i": 19,
+      "w": "to comfort",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "The little boy was crying about his balloon. I ___ him with the story of how I once lost an elephant, and soon he was ___ again.",
+      "en": "Den lilla pojken grät över sin ballong. Jag tröstade honom med historien om hur jag en gång tappade bort en elefant, och snart var han glad igen.",
+      "options": [
+        [
+          "comforted",
+          "happy"
+        ],
+        [
+          "comforted",
+          "sad"
+        ],
+        [
+          "frightened",
+          "happy"
+        ],
+        [
+          "comforted",
+          "lost"
+        ],
+        [
+          "frightened",
+          "calm"
+        ],
+        [
+          "bored",
+          "sad"
+        ]
+      ],
+      "why": "Han slutade gråta tack vare historien: trösten hjälpte."
+    },
+    {
+      "id": "vrelat-wf-22",
+      "i": 14,
+      "w": "to get engaged",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "They ___ at my concert, so really, she should thank me for the ring.",
+      "en": "De förlovade sig på min konsert, så egentligen borde hon tacka mig för ringen.",
+      "options": [
+        [
+          "got engaged"
+        ],
+        [
+          "fell asleep"
+        ],
+        [
+          "got lost"
+        ],
+        [
+          "sat down"
+        ],
+        [
+          "got bored"
+        ],
+        [
+          "had an argument"
+        ]
+      ],
+      "why": "Ringen visar vad som hände, och han tar gärna åt sig äran."
+    },
+    {
+      "id": "vrelat-wf-23",
+      "i": 21,
+      "w": "to get to know",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "It takes me a year to ___ someone. After two weeks, I still call them \"___\".",
+      "en": "Det tar ett år för mig att lära känna någon. Efter två veckor kallar jag dem fortfarande \"min herre\".",
+      "options": [
+        [
+          "get to know",
+          "sir"
+        ],
+        [
+          "get to know",
+          "darling"
+        ],
+        [
+          "find",
+          "sir"
+        ],
+        [
+          "get to know",
+          "sweetheart"
+        ],
+        [
+          "find",
+          "darling"
+        ],
+        [
+          "notice",
+          "sweetheart"
+        ]
+      ],
+      "why": "\"Still\" och två veckor av ett helt år: han är kvar vid det artiga tilltalet."
+    },
+    {
+      "id": "vrelat-wf-24",
+      "i": 2,
+      "w": "to divorce",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "My aunt and uncle ___ in spring and gave back their rings. Now they're best friends and run a café ___.",
+      "en": "Min moster och morbror skilde sig i våras och gav tillbaka ringarna. Nu är de bästa vänner och driver ett kafé tillsammans.",
+      "options": [
+        [
+          "divorced",
+          "together"
+        ],
+        [
+          "got married",
+          "together"
+        ],
+        [
+          "divorced",
+          "alone"
+        ],
+        [
+          "got engaged",
+          "together"
+        ],
+        [
+          "divorced",
+          "against each other"
+        ],
+        [
+          "got married",
+          "alone"
+        ]
+      ],
+      "why": "Ringarna gick tillbaka, men vänskapen blev bättre än någonsin."
+    },
+    {
+      "id": "vrelat-wf-25",
+      "i": 25,
+      "w": "to invite",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "My friends are always an hour late. So I ___ them for six, and I start cooking for guests who arrive at ___.",
+      "en": "Mina vänner är alltid en timme sena. Så jag bjuder in dem till klockan sex, och jag börjar laga mat till gäster som kommer klockan sju.",
+      "options": [
+        [
+          "invite",
+          "seven"
+        ],
+        [
+          "invite",
+          "six"
+        ],
+        [
+          "invite",
+          "five"
+        ],
+        [
+          "forget",
+          "seven"
+        ],
+        [
+          "wake",
+          "six"
+        ],
+        [
+          "forget",
+          "five"
+        ]
+      ],
+      "why": "Sex plus den vanliga timmen blir sju. Han har lärt sig räkna med dem."
+    },
+    {
+      "id": "vrelat-wf-26",
+      "i": 4,
+      "w": "to get along",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "These two ___. They have shared one small boat for nine years, and nobody has ever been in the water.",
+      "en": "De här två kommer överens. De har delat en liten båt i nio år, och ingen har någonsin hamnat i vattnet.",
+      "options": [
+        [
+          "get along"
+        ],
+        [
+          "fight"
+        ],
+        [
+          "are strangers"
+        ],
+        [
+          "avoid each other"
+        ],
+        [
+          "are enemies"
+        ],
+        [
+          "have never met"
+        ]
+      ],
+      "why": "Nio år i en liten båt utan att någon knuffats i: de är goda vänner."
+    },
+    {
+      "id": "vrelat-wf-27",
+      "i": 28,
+      "w": "to let down",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "This umbrella has never ___ me. Nine storms, and I'm still ___.",
+      "en": "Det här paraplyet har aldrig svikit mig. Nio stormar, och jag är fortfarande torr.",
+      "options": [
+        [
+          "let down",
+          "dry"
+        ],
+        [
+          "let down",
+          "wet"
+        ],
+        [
+          "protected",
+          "dry"
+        ],
+        [
+          "let down",
+          "soaked"
+        ],
+        [
+          "helped",
+          "dry"
+        ],
+        [
+          "let down",
+          "freezing"
+        ]
+      ],
+      "why": "Torr efter nio stormar: paraplyet håller vad det lovar."
+    },
+    {
+      "id": "vrelat-wf-28",
+      "i": 27,
+      "w": "to catch up",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "We really should ___. Last time we spoke, you had a beard and lived in Portugal. Or was that your brother?",
+      "en": "Vi borde verkligen prata ikapp. Sist vi pratade hade du skägg och bodde i Portugal. Eller var det din bror?",
+      "options": [
+        [
+          "catch up"
+        ],
+        [
+          "hurry"
+        ],
+        [
+          "keep quiet"
+        ],
+        [
+          "say goodbye"
+        ],
+        [
+          "split up"
+        ],
+        [
+          "go to bed"
+        ]
+      ],
+      "why": "Han minns inte ens vem som hade skägg: det finns mycket att prata ikapp."
+    },
+    {
+      "id": "vrelat-wf-29",
+      "i": 20,
+      "w": "to tease",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "My sister only ___ me when I look good. Today she said nothing at all. I should ___.",
+      "en": "Min syster retas bara med mig när jag är snygg. I dag sa hon ingenting alls. Jag borde byta om.",
+      "options": [
+        [
+          "teases",
+          "change"
+        ],
+        [
+          "teases",
+          "relax"
+        ],
+        [
+          "ignores",
+          "change"
+        ],
+        [
+          "compliments",
+          "relax"
+        ],
+        [
+          "teases",
+          "celebrate"
+        ],
+        [
+          "avoids",
+          "change"
+        ]
+      ],
+      "why": "Inget retande i dag betyder att något är fel med kläderna."
+    },
+    {
+      "id": "vrelat-wf-30",
+      "i": 7,
+      "w": "to kiss",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "He ___ my hand when we met, like in a very old film. I haven't ___ it since. I'm not sentimental. I'm out of soap.",
+      "en": "Han kysste min hand när vi träffades, som i en väldigt gammal film. Jag har inte tvättat den sedan dess. Jag är inte sentimental. Tvålen är slut.",
+      "options": [
+        [
+          "kissed",
+          "washed"
+        ],
+        [
+          "shook",
+          "washed"
+        ],
+        [
+          "kissed",
+          "found"
+        ],
+        [
+          "ignored",
+          "washed"
+        ],
+        [
+          "kissed",
+          "dried"
+        ],
+        [
+          "shook",
+          "found"
+        ]
+      ],
+      "why": "Tvålen är bortförklaringen. Hon vill ha kvar kyssen."
+    },
+    {
+      "id": "vrelat-wf-31",
+      "i": 6,
+      "w": "to apologise",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "He ___ so often that nobody believes him any more. His \"sorry\" has ___ its meaning.",
+      "en": "Han ber om ursäkt så ofta att ingen tror honom längre. Hans \"förlåt\" har förlorat sin betydelse.",
+      "options": [
+        [
+          "apologises",
+          "lost"
+        ],
+        [
+          "apologises",
+          "kept"
+        ],
+        [
+          "sings",
+          "lost"
+        ],
+        [
+          "apologises",
+          "found"
+        ],
+        [
+          "wins",
+          "kept"
+        ],
+        [
+          "sings",
+          "found"
+        ]
+      ],
+      "why": "Säger man förlåt hela tiden betyder det till slut ingenting."
+    },
+    {
+      "id": "vrelat-wf-32",
+      "i": 16,
+      "w": "to propose",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "He ___ at six. She said, \"Let me think.\" It is now seven, and he is still on one ___.",
+      "en": "Han friade klockan sex. Hon sa: \"Låt mig tänka.\" Nu är klockan sju, och han står fortfarande på ett knä.",
+      "options": [
+        [
+          "proposed",
+          "knee"
+        ],
+        [
+          "proposed",
+          "chair"
+        ],
+        [
+          "left",
+          "knee"
+        ],
+        [
+          "proposed",
+          "train"
+        ],
+        [
+          "cooked",
+          "knee"
+        ],
+        [
+          "left",
+          "train"
+        ]
+      ],
+      "why": "Han friade på rätt sätt, och där sitter han kvar tills hon svarar."
+    },
+    {
+      "id": "vrelat-wf-33",
+      "i": 22,
+      "w": "to move in together",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "They ___ last week. He has already asked if the loud clock is hers or came with the flat.",
+      "en": "De flyttade ihop förra veckan. Han har redan frågat om den högljudda klockan är hennes eller hörde till lägenheten.",
+      "options": [
+        [
+          "moved in together"
+        ],
+        [
+          "broke up"
+        ],
+        [
+          "met"
+        ],
+        [
+          "got divorced"
+        ],
+        [
+          "went on holiday"
+        ],
+        [
+          "fell out"
+        ]
+      ],
+      "why": "Ny lägenhet, nya ljud: han undrar redan hur man blir av med klockan."
+    },
+    {
+      "id": "vrelat-wf-34",
+      "i": 21,
+      "w": "to get to know",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I'd like to ___ my neighbours. But I've only said \"hello\" for six years. Is it too ___ to ask their names now?",
+      "en": "Jag vill gärna lära känna mina grannar. Men jag har bara sagt \"hej\" i sex år. Är det för sent att fråga vad de heter nu?",
+      "options": [
+        [
+          "get to know",
+          "late"
+        ],
+        [
+          "get to know",
+          "early"
+        ],
+        [
+          "avoid",
+          "late"
+        ],
+        [
+          "get to know",
+          "loud"
+        ],
+        [
+          "avoid",
+          "early"
+        ],
+        [
+          "forget",
+          "late"
+        ]
+      ],
+      "why": "Han vill komma närmare men har väntat i sex år."
+    },
+    {
+      "id": "vrelat-wf-35",
+      "i": 3,
+      "w": "to break up",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "We ___ by text. She wrote, \"It's over.\" I wrote, \"What, the film?\" It wasn't our best ___.",
+      "en": "Vi gjorde slut via sms. Hon skrev: \"Det är över.\" Jag skrev: \"Vad då, filmen?\" Det var inte vårt bästa samtal.",
+      "options": [
+        [
+          "broke up",
+          "conversation"
+        ],
+        [
+          "made up",
+          "conversation"
+        ],
+        [
+          "broke up",
+          "holiday"
+        ],
+        [
+          "got engaged",
+          "conversation"
+        ],
+        [
+          "made up",
+          "dinner"
+        ],
+        [
+          "broke up",
+          "dance"
+        ]
+      ],
+      "why": "\"It's over\" gällde dem, inte filmen."
+    }
+  ]
+}
