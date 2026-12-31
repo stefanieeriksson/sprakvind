@@ -1,0 +1,4753 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "de",
+  "pack": "adv6",
+  "subtext": [
+    {
+      "id": "adv6-st-1",
+      "i": 0,
+      "w": "die ganze Nacht",
+      "v": "deadpan@3",
+      "say": "Die Nachbarn oben haben die ganze Nacht Möbel gerückt. Ich bin voller Energie. Siehst du meine Augenringe?",
+      "en": "The upstairs neighbours moved furniture all night. I'm full of energy. See my dark circles?",
+      "ask": "How is she feeling this morning?",
+      "answers": [
+        {
+          "t": "Exhausted from getting no sleep",
+          "r": "right"
+        },
+        {
+          "t": "Full of energy and rested",
+          "r": "literal"
+        },
+        {
+          "t": "Excited to rearrange her own room",
+          "r": "lost"
+        },
+        {
+          "t": "She helped the neighbours move",
+          "r": "lost"
+        },
+        {
+          "t": "She slept right through the noise",
+          "r": "refused"
+        },
+        {
+          "t": "She was out dancing all night",
+          "r": "lost"
+        }
+      ],
+      "why": "Saying 'I'm full of energy' while pointing to dark circles is dry irony: she barely slept."
+    },
+    {
+      "id": "adv6-st-2",
+      "i": 1,
+      "w": "die meiste Zeit",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelsaft",
+              "g": "m",
+              "en": "an apple juice"
+            },
+            {
+              "w": "der Kräutertee",
+              "g": "m",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Schorle",
+              "g": "f",
+              "en": "a spritzer"
+            },
+            {
+              "w": "die Milch",
+              "g": "f",
+              "en": "a glass of milk"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Ingwergetränk",
+              "g": "n",
+              "en": "a ginger drink"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelsaft",
+              "g": "m",
+              "en": "an apple juice"
+            },
+            {
+              "w": "der Kräutertee",
+              "g": "m",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Schorle",
+              "g": "f",
+              "en": "a spritzer"
+            },
+            {
+              "w": "die Milch",
+              "g": "f",
+              "en": "a glass of milk"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Tonic",
+              "g": "n",
+              "en": "a tonic water"
+            },
+            {
+              "w": "das Ingwergetränk",
+              "g": "n",
+              "en": "a ginger drink"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Die meiste Zeit trinke ich den {A}. Den {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens.",
+        "f": "Die meiste Zeit trinke ich die {A}. Die {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens.",
+        "n": "Die meiste Zeit trinke ich das {A}. Das {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens."
+      },
+      "en": "Most of the time I drink the {A}. I only order the {B} when somebody else is paying. Thank you very much, by the way.",
+      "ask": "What has he ordered today?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he has no money",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever you are having",
+          "r": "literal"
+        },
+        {
+          "t": "The cheapest thing there is",
+          "r": "part"
+        }
+      ],
+      "why": "He thanks you in advance: you're paying, so he's having the {B}."
+    },
+    {
+      "id": "adv6-st-3",
+      "i": 2,
+      "w": "letzte Woche",
+      "v": "literal@4",
+      "say": "Du wolltest mir meine Bohrmaschine letzte Woche zurückgeben. Heute ist bereits Mittwoch dieser Woche.",
+      "en": "You meant to return my drill last week. Today is already Wednesday of this week.",
+      "ask": "Why does he mention what day it is?",
+      "answers": [
+        {
+          "t": "To remind you the drill is overdue",
+          "r": "right"
+        },
+        {
+          "t": "He forgot which day it was",
+          "r": "literal"
+        },
+        {
+          "t": "He wants to lend it for another week",
+          "r": "refused"
+        },
+        {
+          "t": "He is thanking you for returning it",
+          "r": "lost"
+        },
+        {
+          "t": "He needs to buy a new drill",
+          "r": "lost"
+        },
+        {
+          "t": "He only lends tools on Wednesdays",
+          "r": "lost"
+        }
+      ],
+      "why": "Pointing out it is already Wednesday this week reminds you that last week has passed."
+    },
+    {
+      "id": "adv6-st-4",
+      "i": 3,
+      "w": "nächste Woche",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Streuselkuchen",
+              "g": "m",
+              "en": "a crumble cake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Kirschtorte",
+              "g": "f",
+              "en": "a cherry gateau"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "das Hörnchen",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Käsebrötchen",
+              "g": "n",
+              "en": "a cheese roll"
+            },
+            {
+              "w": "das Rosinenbrot",
+              "g": "n",
+              "en": "a raisin loaf"
+            },
+            {
+              "w": "das Lebkuchenherz",
+              "g": "n",
+              "en": "a gingerbread heart"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Streuselkuchen",
+              "g": "m",
+              "en": "a crumble cake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Kirschtorte",
+              "g": "f",
+              "en": "a cherry gateau"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "das Hörnchen",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Käsebrötchen",
+              "g": "n",
+              "en": "a cheese roll"
+            },
+            {
+              "w": "das Rosinenbrot",
+              "g": "n",
+              "en": "a raisin loaf"
+            },
+            {
+              "w": "das Lebkuchenherz",
+              "g": "n",
+              "en": "a gingerbread heart"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Nächste Woche probiere ich den {A}. Das verspreche ich der Bäckerin jede Woche. Den {B}, bitte.",
+        "f": "Nächste Woche probiere ich die {A}. Das verspreche ich der Bäckerin jede Woche. Die {B}, bitte.",
+        "n": "Nächste Woche probiere ich das {A}. Das verspreche ich der Bäckerin jede Woche. Das {B}, bitte."
+      },
+      "en": "Next week I'll try the {A}. I promise the baker that every week. The {B}, please.",
+      "ask": "When will he try the {A}?",
+      "answers": [
+        {
+          "t": "Never",
+          "r": "right"
+        },
+        {
+          "t": "Next week",
+          "r": "refused"
+        },
+        {
+          "t": "Today, after the {B}",
+          "r": "added"
+        },
+        {
+          "t": "As soon as it gets cheaper",
+          "r": "part"
+        },
+        {
+          "t": "When the baker is on holiday",
+          "r": "literal"
+        },
+        {
+          "t": "He already tried it last week",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Next week\" has been next week for a long time."
+    },
+    {
+      "id": "adv6-st-5",
+      "i": 4,
+      "w": "den ganzen Tag",
+      "v": "undecided@3",
+      "say": "Soll ich den ganzen Tag lesen oder spazieren gehen? Draußen nieselt es, und die Decke ist so warm...",
+      "en": "Should I read all day or go for a walk? It's drizzling outside, and the blanket is so warm...",
+      "ask": "What will he most likely do?",
+      "answers": [
+        {
+          "t": "Stay indoors under the blanket reading",
+          "r": "right"
+        },
+        {
+          "t": "Put on boots and walk outside",
+          "r": "refused"
+        },
+        {
+          "t": "Take the blanket to the park",
+          "r": "lost"
+        },
+        {
+          "t": "Go buy a new umbrella",
+          "r": "lost"
+        },
+        {
+          "t": "He already walked all morning",
+          "r": "part"
+        },
+        {
+          "t": "He cannot find his book",
+          "r": "lost"
+        }
+      ],
+      "why": "Noting the drizzle and the warm blanket shows he is staying inside."
+    },
+    {
+      "id": "adv6-st-6",
+      "i": 5,
+      "w": "jedes Jahr",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Becher",
+              "g": "m",
+              "en": "a mug"
+            },
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Blumenstrauß",
+              "g": "m",
+              "en": "a bouquet"
+            },
+            {
+              "w": "der Schlüsselanhänger",
+              "g": "m",
+              "en": "a keyring"
+            },
+            {
+              "w": "die Duftkerze",
+              "g": "f",
+              "en": "a scented candle"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Teedose",
+              "g": "f",
+              "en": "a tea caddy"
+            },
+            {
+              "w": "die Schale",
+              "g": "f",
+              "en": "a bowl"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Lesezeichen",
+              "g": "n",
+              "en": "a bookmark"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Brettchen",
+              "g": "n",
+              "en": "a chopping board"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Becher",
+              "g": "m",
+              "en": "a mug"
+            },
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Blumenstrauß",
+              "g": "m",
+              "en": "a bouquet"
+            },
+            {
+              "w": "der Schlüsselanhänger",
+              "g": "m",
+              "en": "a keyring"
+            },
+            {
+              "w": "die Duftkerze",
+              "g": "f",
+              "en": "a scented candle"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Teedose",
+              "g": "f",
+              "en": "a tea caddy"
+            },
+            {
+              "w": "die Schale",
+              "g": "f",
+              "en": "a bowl"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Lesezeichen",
+              "g": "n",
+              "en": "a bookmark"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Brettchen",
+              "g": "n",
+              "en": "a chopping board"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Jedes Jahr schenkt mir mein Onkel einen {A}. Diesmal habe ich mir einen {B} gewünscht. Das Paket hat dieselbe Form wie immer.",
+        "f": "Jedes Jahr schenkt mir mein Onkel eine {A}. Diesmal habe ich mir eine {B} gewünscht. Das Paket hat dieselbe Form wie immer.",
+        "n": "Jedes Jahr schenkt mir mein Onkel ein {A}. Diesmal habe ich mir ein {B} gewünscht. Das Paket hat dieselbe Form wie immer."
+      },
+      "en": "Every year my uncle gives me {A+}. This time I asked for {B+}. The parcel is the same shape as always.",
+      "ask": "What is probably in the parcel?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something he has never had before",
+          "r": "part"
+        },
+        {
+          "t": "A present for his uncle",
+          "r": "literal"
+        }
+      ],
+      "why": "Same shape, same present: his uncle has not listened."
+    },
+    {
+      "id": "adv6-st-7",
+      "i": 6,
+      "w": "über Nacht",
+      "v": "fewwords@3",
+      "say": "Habe deine nassen Schuhe über Nacht mit Zeitung ausgestopft. Sind trocken. Kein Wort darüber.",
+      "en": "Stuffed your wet shoes with newspaper overnight. Dry now. Not a word about it.",
+      "ask": "Why does he tell you not to mention it?",
+      "answers": [
+        {
+          "t": "He helped quietly and dislikes being thanked",
+          "r": "right"
+        },
+        {
+          "t": "He accidentally ruined the shoes",
+          "r": "lost"
+        },
+        {
+          "t": "The shoes are still soaking wet",
+          "r": "refused"
+        },
+        {
+          "t": "He wants you to pay for the newspaper",
+          "r": "lost"
+        },
+        {
+          "t": "He stole the shoes overnight",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot to dry them",
+          "r": "literal"
+        }
+      ],
+      "why": "He dried the shoes overnight as a quiet kindness and wants zero fuss."
+    },
+    {
+      "id": "adv6-st-8",
+      "i": 7,
+      "w": "seit Ewigkeiten",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kartoffelsalat",
+              "g": "m",
+              "en": "a potato salad"
+            },
+            {
+              "w": "der Gemüseeintopf",
+              "g": "m",
+              "en": "a vegetable stew"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a casserole"
+            },
+            {
+              "w": "der Reis",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "die Kürbissuppe",
+              "g": "f",
+              "en": "a pumpkin soup"
+            },
+            {
+              "w": "die Gemüsepfanne",
+              "g": "f",
+              "en": "a vegetable stir-fry"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Rührei",
+              "g": "n",
+              "en": "a plate of scrambled eggs"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kartoffelsalat",
+              "g": "m",
+              "en": "a potato salad"
+            },
+            {
+              "w": "der Gemüseeintopf",
+              "g": "m",
+              "en": "a vegetable stew"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a casserole"
+            },
+            {
+              "w": "der Reis",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "die Kürbissuppe",
+              "g": "f",
+              "en": "a pumpkin soup"
+            },
+            {
+              "w": "die Gemüsepfanne",
+              "g": "f",
+              "en": "a vegetable stir-fry"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Rührei",
+              "g": "n",
+              "en": "a plate of scrambled eggs"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Wir hatten seit Ewigkeiten keinen {A} mehr — wäre es dir recht, heute auf den {B} zu verzichten?",
+        "f": "Wir hatten seit Ewigkeiten keine {A} mehr — wäre es dir recht, heute auf die {B} zu verzichten?",
+        "n": "Wir hatten seit Ewigkeiten kein {A} mehr — wäre es dir recht, heute auf das {B} zu verzichten?"
+      },
+      "en": "We haven't had {A+} for ages — would you mind skipping the {B} tonight?",
+      "ask": "Which dish does he want tonight?",
+      "answers": [
+        {
+          "t": "He wants {A+}",
+          "r": "right"
+        },
+        {
+          "t": "He wants {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "He wants to cook both dishes",
+          "r": "added"
+        },
+        {
+          "t": "He wants to skip dinner altogether",
+          "r": "lost"
+        },
+        {
+          "t": "They ate {A+} yesterday",
+          "r": "literal"
+        },
+        {
+          "t": "He wants to eat out instead",
+          "r": "lost"
+        }
+      ],
+      "why": "He politely suggests skipping the {B} because it has been ages since they had {A+}."
+    },
+    {
+      "id": "adv6-st-9",
+      "i": 8,
+      "w": "seitdem",
+      "v": "bigtalk@3",
+      "say": "Ich habe der Band im Frühling einen einzigen Hinweis gegeben. Seitdem füllen sie den Marktplatz. Zufall? Kaum.",
+      "en": "I gave the band one single tip in spring. Since then they fill the market square. Coincidence? Hardly.",
+      "ask": "Who does he think made the band popular?",
+      "answers": [
+        {
+          "t": "Himself, thanks to his one tip",
+          "r": "right"
+        },
+        {
+          "t": "The band's daily rehearsals",
+          "r": "lost"
+        },
+        {
+          "t": "Pure luck and good weather",
+          "r": "literal"
+        },
+        {
+          "t": "Nobody, the square is empty",
+          "r": "refused"
+        },
+        {
+          "t": "The new singer who joined in May",
+          "r": "lost"
+        },
+        {
+          "t": "The town mayor who invited them",
+          "r": "lost"
+        }
+      ],
+      "why": "'Zufall? Kaum.' (Coincidence? Hardly.) shows he takes all the credit himself."
+    },
+    {
+      "id": "adv6-st-10",
+      "i": 9,
+      "w": "gerade eben",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "der Teppich",
+              "g": "m",
+              "en": "a rug"
+            },
+            {
+              "w": "der Schreibtisch",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Holzbank",
+              "g": "f",
+              "en": "a wooden bench"
+            },
+            {
+              "w": "die Garderobe",
+              "g": "f",
+              "en": "a coat rack"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Schränkchen",
+              "g": "n",
+              "en": "a small cabinet"
+            },
+            {
+              "w": "das Tischchen",
+              "g": "n",
+              "en": "a side table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "der Teppich",
+              "g": "m",
+              "en": "a rug"
+            },
+            {
+              "w": "der Schreibtisch",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Holzbank",
+              "g": "f",
+              "en": "a wooden bench"
+            },
+            {
+              "w": "die Garderobe",
+              "g": "f",
+              "en": "a coat rack"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Schränkchen",
+              "g": "n",
+              "en": "a small cabinet"
+            },
+            {
+              "w": "das Tischchen",
+              "g": "n",
+              "en": "a side table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Jemand hat gerade eben den {A} verrückt! Drei Zentimeter! Der {B} hat alles gesehen, aber er sagt ja nichts.",
+        "f": "Jemand hat gerade eben die {A} verrückt! Drei Zentimeter! Die {B} hat alles gesehen, aber sie sagt ja nichts.",
+        "n": "Jemand hat gerade eben das {A} verrückt! Drei Zentimeter! Das {B} hat alles gesehen, aber es sagt ja nichts."
+      },
+      "en": "Somebody moved the {A} just now! Three centimetres! The {B} saw everything, but of course it isn't saying anything.",
+      "ask": "Which one has to go back three centimetres?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, it looks better now",
+          "r": "lost"
+        },
+        {
+          "t": "The one that saw everything",
+          "r": "literal"
+        },
+        {
+          "t": "The person who moved it",
+          "r": "lost"
+        }
+      ],
+      "why": "Only the {A} was moved; the {B} is just a witness."
+    },
+    {
+      "id": "adv6-st-11",
+      "i": 10,
+      "w": "zuvor",
+      "v": "whirlwind@4",
+      "say": "Dieser Schuppen war zuvor voller alter Farbeimer, und jetzt baue ich darin ein Floß! Nur das Dach fehlt noch.",
+      "en": "This shed was previously full of old paint tins, and now I'm building a raft in it! Only the roof is still missing.",
+      "ask": "What is happening in the shed now?",
+      "answers": [
+        {
+          "t": "Building a raft in an unroofed shed",
+          "r": "right"
+        },
+        {
+          "t": "It is still packed with paint tins",
+          "r": "refused"
+        },
+        {
+          "t": "The shed is completely finished and dry",
+          "r": "part"
+        },
+        {
+          "t": "He tore the shed down yesterday",
+          "r": "lost"
+        },
+        {
+          "t": "He already sailed the raft away",
+          "r": "lost"
+        },
+        {
+          "t": "He is painting the roof of the shed",
+          "r": "literal"
+        }
+      ],
+      "why": "'Zuvor' puts the paint tins in the past; now he builds a raft there despite no roof."
+    },
+    {
+      "id": "adv6-st-12",
+      "i": 11,
+      "w": "eines Tages",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Krimi",
+              "g": "m",
+              "en": "a crime novel"
+            },
+            {
+              "w": "der Reiseführer",
+              "g": "m",
+              "en": "a travel guide"
+            },
+            {
+              "w": "der Roman",
+              "g": "m",
+              "en": "a novel"
+            },
+            {
+              "w": "der Bildband",
+              "g": "m",
+              "en": "a photo book"
+            },
+            {
+              "w": "die Biografie",
+              "g": "f",
+              "en": "a biography"
+            },
+            {
+              "w": "die Zeitschrift",
+              "g": "f",
+              "en": "a magazine"
+            },
+            {
+              "w": "die Zeitung",
+              "g": "f",
+              "en": "a newspaper"
+            },
+            {
+              "w": "die Gedichtsammlung",
+              "g": "f",
+              "en": "a poetry collection"
+            },
+            {
+              "w": "das Kochbuch",
+              "g": "n",
+              "en": "a cookbook"
+            },
+            {
+              "w": "das Wörterbuch",
+              "g": "n",
+              "en": "a dictionary"
+            },
+            {
+              "w": "das Tagebuch",
+              "g": "n",
+              "en": "a diary"
+            },
+            {
+              "w": "das Märchenbuch",
+              "g": "n",
+              "en": "a fairy-tale book"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Krimi",
+              "g": "m",
+              "en": "a crime novel"
+            },
+            {
+              "w": "der Reiseführer",
+              "g": "m",
+              "en": "a travel guide"
+            },
+            {
+              "w": "der Roman",
+              "g": "m",
+              "en": "a novel"
+            },
+            {
+              "w": "der Bildband",
+              "g": "m",
+              "en": "a photo book"
+            },
+            {
+              "w": "die Biografie",
+              "g": "f",
+              "en": "a biography"
+            },
+            {
+              "w": "die Zeitschrift",
+              "g": "f",
+              "en": "a magazine"
+            },
+            {
+              "w": "die Zeitung",
+              "g": "f",
+              "en": "a newspaper"
+            },
+            {
+              "w": "die Gedichtsammlung",
+              "g": "f",
+              "en": "a poetry collection"
+            },
+            {
+              "w": "das Kochbuch",
+              "g": "n",
+              "en": "a cookbook"
+            },
+            {
+              "w": "das Wörterbuch",
+              "g": "n",
+              "en": "a dictionary"
+            },
+            {
+              "w": "das Tagebuch",
+              "g": "n",
+              "en": "a diary"
+            },
+            {
+              "w": "das Märchenbuch",
+              "g": "n",
+              "en": "a fairy-tale book"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Eines Tages lese ich den {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal den {B}.",
+        "f": "Eines Tages lese ich die {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal die {B}.",
+        "n": "Eines Tages lese ich das {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal das {B}."
+      },
+      "en": "One day I'll finish the {A}. I've been on page three since 2014. Pass me the {B}, would you?",
+      "ask": "Which one will he probably never finish?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, he finishes everything",
+          "r": "lost"
+        },
+        {
+          "t": "The one he is writing himself",
+          "r": "literal"
+        },
+        {
+          "t": "The one he lent you",
+          "r": "lost"
+        }
+      ],
+      "why": "Three pages in all those years: \"one day\" is a long way off."
+    },
+    {
+      "id": "adv6-st-13",
+      "i": 12,
+      "w": "am Ende",
+      "v": "literal@4",
+      "say": "Wir diskutierten vierzig Minuten über den Wanderweg und blieben am Ende im Café am Parkplatz.",
+      "en": "We debated the hiking trail for forty minutes and stayed at the car-park café in the end.",
+      "ask": "How far did they hike?",
+      "answers": [
+        {
+          "t": "Not at all, they stayed at the café",
+          "r": "right"
+        },
+        {
+          "t": "For forty minutes up the mountain",
+          "r": "literal"
+        },
+        {
+          "t": "They walked to the café after the hike",
+          "r": "part"
+        },
+        {
+          "t": "They drove straight back home",
+          "r": "lost"
+        },
+        {
+          "t": "The café was closed when they arrived",
+          "r": "refused"
+        },
+        {
+          "t": "Half the group hiked without them",
+          "r": "lost"
+        }
+      ],
+      "why": "Staying at the car-park café in the end means the hike never happened."
+    },
+    {
+      "id": "adv6-st-14",
+      "i": 13,
+      "w": "gleichzeitig",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Wollpullover",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "der Regenmantel",
+              "g": "m",
+              "en": "a raincoat"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Strickweste",
+              "g": "f",
+              "en": "a knitted cardigan"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Wollpullover",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "der Regenmantel",
+              "g": "m",
+              "en": "a raincoat"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Strickweste",
+              "g": "f",
+              "en": "a knitted cardigan"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Man kann den {A} und den {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm den {B}.",
+        "f": "Man kann die {A} und die {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm die {B}.",
+        "n": "Man kann das {A} und das {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm das {B}."
+      },
+      "en": "You can wear the {A} and the {B} at the same time. You can also have a barbecue in the rain. Take the {B}.",
+      "ask": "What does he think of wearing both?",
+      "answers": [
+        {
+          "t": "It's a bad idea",
+          "r": "right"
+        },
+        {
+          "t": "It's very practical",
+          "r": "refused"
+        },
+        {
+          "t": "It's perfect for a barbecue",
+          "r": "added"
+        },
+        {
+          "t": "It's only good in the rain",
+          "r": "lost"
+        },
+        {
+          "t": "He does it himself",
+          "r": "literal"
+        },
+        {
+          "t": "It's the latest fashion",
+          "r": "lost"
+        }
+      ],
+      "why": "Possible, like a barbecue in the rain, but nobody should do it."
+    },
+    {
+      "id": "adv6-st-15",
+      "i": 14,
+      "w": "in letzter Minute",
+      "v": "undecided@3",
+      "say": "Soll ich das Geschenk noch in letzter Minute umtauschen? Vielleicht gefällt es ihr doch... oder nicht?",
+      "en": "Should I still exchange the gift at the last minute? Maybe she will like it after all... or not?",
+      "ask": "Why hasn't he exchanged the gift yet?",
+      "answers": [
+        {
+          "t": "He cannot make up his mind",
+          "r": "right"
+        },
+        {
+          "t": "The shop refused to exchange it",
+          "r": "lost"
+        },
+        {
+          "t": "He already gave her the gift",
+          "r": "refused"
+        },
+        {
+          "t": "He knows for sure she will love it",
+          "r": "refused"
+        },
+        {
+          "t": "He lost the receipt yesterday",
+          "r": "lost"
+        },
+        {
+          "t": "The shop is already closed",
+          "r": "part"
+        }
+      ],
+      "why": "Going back and forth ('maybe she will... or not?') shows pure indecision."
+    },
+    {
+      "id": "adv6-st-16",
+      "i": 15,
+      "w": "rund um die Uhr",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kontrabass",
+              "g": "m",
+              "en": "a double bass"
+            },
+            {
+              "w": "der Dudelsack",
+              "g": "m",
+              "en": "a set of bagpipes"
+            },
+            {
+              "w": "der Gong",
+              "g": "m",
+              "en": "a gong"
+            },
+            {
+              "w": "der Flügel",
+              "g": "m",
+              "en": "a grand piano"
+            },
+            {
+              "w": "die Geige",
+              "g": "f",
+              "en": "a violin"
+            },
+            {
+              "w": "die Trompete",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "die Blockflöte",
+              "g": "f",
+              "en": "a recorder"
+            },
+            {
+              "w": "die Gitarre",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "das Akkordeon",
+              "g": "n",
+              "en": "an accordion"
+            },
+            {
+              "w": "das Klavier",
+              "g": "n",
+              "en": "a piano"
+            },
+            {
+              "w": "das Cello",
+              "g": "n",
+              "en": "a cello"
+            },
+            {
+              "w": "das Schlagzeug",
+              "g": "n",
+              "en": "a drum kit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kontrabass",
+              "g": "m",
+              "en": "a double bass"
+            },
+            {
+              "w": "der Dudelsack",
+              "g": "m",
+              "en": "a set of bagpipes"
+            },
+            {
+              "w": "der Gong",
+              "g": "m",
+              "en": "a gong"
+            },
+            {
+              "w": "der Flügel",
+              "g": "m",
+              "en": "a grand piano"
+            },
+            {
+              "w": "die Geige",
+              "g": "f",
+              "en": "a violin"
+            },
+            {
+              "w": "die Trompete",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "die Blockflöte",
+              "g": "f",
+              "en": "a recorder"
+            },
+            {
+              "w": "die Gitarre",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "das Akkordeon",
+              "g": "n",
+              "en": "an accordion"
+            },
+            {
+              "w": "das Klavier",
+              "g": "n",
+              "en": "a piano"
+            },
+            {
+              "w": "das Cello",
+              "g": "n",
+              "en": "a cello"
+            },
+            {
+              "w": "das Schlagzeug",
+              "g": "n",
+              "en": "a drum kit"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Der Nachbar übt gefühlt rund um die Uhr auf dem {A}. Zum Glück hat er den {B} verkauft.",
+        "f": "Der Nachbar übt gefühlt rund um die Uhr auf der {A}. Zum Glück hat er die {B} verkauft.",
+        "n": "Der Nachbar übt gefühlt rund um die Uhr auf dem {A}. Zum Glück hat er das {B} verkauft."
+      },
+      "en": "The neighbour practises on the {A} seemingly around the clock. Luckily he sold the {B}.",
+      "ask": "Which instrument is keeping the speaker awake?",
+      "answers": [
+        {
+          "t": "Only the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Only the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "No instrument at all",
+          "r": "lost"
+        },
+        {
+          "t": "He sold the {A} last week",
+          "r": "part"
+        },
+        {
+          "t": "The speaker plays the {A} himself",
+          "r": "lost"
+        }
+      ],
+      "why": "The neighbour plays the {A} constantly, while the {B} has been sold."
+    },
+    {
+      "id": "adv6-st-17",
+      "i": 16,
+      "w": "Tag für Tag",
+      "v": "deadpan@3",
+      "say": "Dasselbe graue Wetter Tag für Tag. Wenigstens muss ich mir keine Sonnenbrille kaufen.",
+      "en": "The same grey weather day after day. At least I don't have to buy sunglasses.",
+      "ask": "What has the weather been like?",
+      "answers": [
+        {
+          "t": "Constantly overcast and gloomy",
+          "r": "right"
+        },
+        {
+          "t": "Bright and sunny every afternoon",
+          "r": "refused"
+        },
+        {
+          "t": "Changing every single hour",
+          "r": "lost"
+        },
+        {
+          "t": "She lost her sunglasses in the sun",
+          "r": "literal"
+        },
+        {
+          "t": "It was only grey on Monday",
+          "r": "part"
+        },
+        {
+          "t": "She loves shopping for sunglasses",
+          "r": "lost"
+        }
+      ],
+      "why": "Joking about saving money on sunglasses highlights endless grey skies."
+    },
+    {
+      "id": "adv6-st-18",
+      "i": 17,
+      "w": "auf Dauer",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Hammer",
+              "g": "m",
+              "en": "a hammer"
+            },
+            {
+              "w": "der Spaten",
+              "g": "m",
+              "en": "a spade"
+            },
+            {
+              "w": "der Schraubendreher",
+              "g": "m",
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Bohrer",
+              "g": "m",
+              "en": "a drill"
+            },
+            {
+              "w": "die Zange",
+              "g": "f",
+              "en": "a pair of pliers"
+            },
+            {
+              "w": "die Säge",
+              "g": "f",
+              "en": "a saw"
+            },
+            {
+              "w": "die Schere",
+              "g": "f",
+              "en": "a pair of scissors"
+            },
+            {
+              "w": "die Schaufel",
+              "g": "f",
+              "en": "a shovel"
+            },
+            {
+              "w": "das Maßband",
+              "g": "n",
+              "en": "a tape measure"
+            },
+            {
+              "w": "das Taschenmesser",
+              "g": "n",
+              "en": "a penknife"
+            },
+            {
+              "w": "das Lineal",
+              "g": "n",
+              "en": "a ruler"
+            },
+            {
+              "w": "das Beil",
+              "g": "n",
+              "en": "a hatchet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Hammer",
+              "g": "m",
+              "en": "a hammer"
+            },
+            {
+              "w": "der Spaten",
+              "g": "m",
+              "en": "a spade"
+            },
+            {
+              "w": "der Schraubendreher",
+              "g": "m",
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Bohrer",
+              "g": "m",
+              "en": "a drill"
+            },
+            {
+              "w": "die Zange",
+              "g": "f",
+              "en": "a pair of pliers"
+            },
+            {
+              "w": "die Säge",
+              "g": "f",
+              "en": "a saw"
+            },
+            {
+              "w": "die Schere",
+              "g": "f",
+              "en": "a pair of scissors"
+            },
+            {
+              "w": "die Schaufel",
+              "g": "f",
+              "en": "a shovel"
+            },
+            {
+              "w": "das Maßband",
+              "g": "n",
+              "en": "a tape measure"
+            },
+            {
+              "w": "das Taschenmesser",
+              "g": "n",
+              "en": "a penknife"
+            },
+            {
+              "w": "das Lineal",
+              "g": "n",
+              "en": "a ruler"
+            },
+            {
+              "w": "das Beil",
+              "g": "n",
+              "en": "a hatchet"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "„Auf Dauer taugt der billige {A} nichts“, sagte mein Vater 1987. Ich benutze ihn jeden Tag. Sein teurer {B} ist längst kaputt.",
+        "f": "„Auf Dauer taugt die billige {A} nichts“, sagte mein Vater 1987. Ich benutze sie jeden Tag. Seine teure {B} ist längst kaputt.",
+        "n": "„Auf Dauer taugt das billige {A} nichts“, sagte mein Vater 1987. Ich benutze es jeden Tag. Sein teures {B} ist längst kaputt."
+      },
+      "en": "\"In the long run the cheap {A} is no good,\" my father said in 1987. I use it every day. His expensive {B} broke long ago.",
+      "ask": "Who was right about the {A}?",
+      "answers": [
+        {
+          "t": "The son, it still works",
+          "r": "right"
+        },
+        {
+          "t": "The father, it broke at once",
+          "r": "refused"
+        },
+        {
+          "t": "The father, it was too expensive",
+          "r": "added"
+        },
+        {
+          "t": "Nobody, it was never used",
+          "r": "lost"
+        },
+        {
+          "t": "The son, he threw it away",
+          "r": "lost"
+        },
+        {
+          "t": "Both, it lasted one year",
+          "r": "part"
+        }
+      ],
+      "why": "The cheap one has lasted since 1987, the expensive one hasn't."
+    },
+    {
+      "id": "adv6-st-19",
+      "i": 18,
+      "w": "vorerst",
+      "v": "literal@4",
+      "say": "Die schief hängende Tür schließt vorerst. Solange niemand sie zu kräftig anpustet.",
+      "en": "The crooked door closes for the time being. As long as nobody blows on it too hard.",
+      "ask": "How sturdy is the door repair?",
+      "answers": [
+        {
+          "t": "Very fragile and temporary",
+          "r": "right"
+        },
+        {
+          "t": "Solid and built to last for years",
+          "r": "refused"
+        },
+        {
+          "t": "The door cannot close at all",
+          "r": "part"
+        },
+        {
+          "t": "Someone broke it by blowing on it",
+          "r": "literal"
+        },
+        {
+          "t": "It is a brand-new oak door",
+          "r": "lost"
+        },
+        {
+          "t": "The wind already blew it off",
+          "r": "lost"
+        }
+      ],
+      "why": "Saying it holds unless someone blows on it means the fix is extremely fragile."
+    },
+    {
+      "id": "adv6-st-20",
+      "i": 19,
+      "w": "so bald wie möglich",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Flur",
+              "g": "m",
+              "en": "the hallway"
+            },
+            {
+              "w": "der Keller",
+              "g": "m",
+              "en": "the cellar"
+            },
+            {
+              "w": "der Dachboden",
+              "g": "m",
+              "en": "the attic"
+            },
+            {
+              "w": "der Abstellraum",
+              "g": "m",
+              "en": "the storeroom"
+            },
+            {
+              "w": "die Küche",
+              "g": "f",
+              "en": "the kitchen"
+            },
+            {
+              "w": "die Speisekammer",
+              "g": "f",
+              "en": "the pantry"
+            },
+            {
+              "w": "die Werkstatt",
+              "g": "f",
+              "en": "the workshop"
+            },
+            {
+              "w": "die Garage",
+              "g": "f",
+              "en": "the garage"
+            },
+            {
+              "w": "das Wohnzimmer",
+              "g": "n",
+              "en": "the living room"
+            },
+            {
+              "w": "das Gästezimmer",
+              "g": "n",
+              "en": "the spare room"
+            },
+            {
+              "w": "das Bad",
+              "g": "n",
+              "en": "the bathroom"
+            },
+            {
+              "w": "das Arbeitszimmer",
+              "g": "n",
+              "en": "the study"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Flur",
+              "g": "m",
+              "en": "the hallway"
+            },
+            {
+              "w": "der Keller",
+              "g": "m",
+              "en": "the cellar"
+            },
+            {
+              "w": "der Dachboden",
+              "g": "m",
+              "en": "the attic"
+            },
+            {
+              "w": "der Abstellraum",
+              "g": "m",
+              "en": "the storeroom"
+            },
+            {
+              "w": "die Küche",
+              "g": "f",
+              "en": "the kitchen"
+            },
+            {
+              "w": "die Speisekammer",
+              "g": "f",
+              "en": "the pantry"
+            },
+            {
+              "w": "die Werkstatt",
+              "g": "f",
+              "en": "the workshop"
+            },
+            {
+              "w": "die Garage",
+              "g": "f",
+              "en": "the garage"
+            },
+            {
+              "w": "das Wohnzimmer",
+              "g": "n",
+              "en": "the living room"
+            },
+            {
+              "w": "das Gästezimmer",
+              "g": "n",
+              "en": "the spare room"
+            },
+            {
+              "w": "das Bad",
+              "g": "n",
+              "en": "the bathroom"
+            },
+            {
+              "w": "das Arbeitszimmer",
+              "g": "n",
+              "en": "the study"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Den {A} müssen wir so bald wie möglich lüften. Im {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm.",
+        "f": "Die {A} müssen wir so bald wie möglich lüften. In der {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm.",
+        "n": "Das {A} müssen wir so bald wie möglich lüften. Im {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm."
+      },
+      "en": "We must air {A+} as soon as possible. In {B+} it only smells of wet dog. Compared with this, that is perfume.",
+      "ask": "Where does it smell worst?",
+      "answers": [
+        {
+          "t": "In {A+}",
+          "r": "right"
+        },
+        {
+          "t": "In {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "In both, just the same",
+          "r": "added"
+        },
+        {
+          "t": "Nowhere, somebody is wearing perfume",
+          "r": "lost"
+        },
+        {
+          "t": "Outside, by the front door",
+          "r": "refused"
+        },
+        {
+          "t": "Wherever the dog is",
+          "r": "part"
+        }
+      ],
+      "why": "If wet dog is perfume next to it, {A+} must be terrible."
+    },
+    {
+      "id": "adv6-st-21",
+      "i": 20,
+      "w": "ab sofort",
+      "v": "undecided@3",
+      "say": "Ab sofort trinke ich nach vier keinen Kaffee mehr. Ach, es ist erst fünf nach vier, das zählt noch.",
+      "en": "From now on I drink no coffee after four. Oh, it's only five past four, that still counts.",
+      "ask": "What is he about to do?",
+      "answers": [
+        {
+          "t": "Drink a cup of coffee anyway",
+          "r": "right"
+        },
+        {
+          "t": "Switch immediately to herbal tea",
+          "r": "refused"
+        },
+        {
+          "t": "Wait until tomorrow morning for coffee",
+          "r": "refused"
+        },
+        {
+          "t": "Throw away his coffee machine",
+          "r": "lost"
+        },
+        {
+          "t": "Reset his watch to three o'clock",
+          "r": "literal"
+        },
+        {
+          "t": "Go to sleep at four o'clock",
+          "r": "lost"
+        }
+      ],
+      "why": "Bending his brand-new rule at 4:05 shows he is still having that coffee."
+    },
+    {
+      "id": "adv6-st-22",
+      "i": 21,
+      "w": "jederzeit",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Streuselkuchen",
+              "g": "m",
+              "en": "a crumble cake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Kirschtorte",
+              "g": "f",
+              "en": "a cherry gateau"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "das Hörnchen",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Käsebrötchen",
+              "g": "n",
+              "en": "a cheese roll"
+            },
+            {
+              "w": "das Rosinenbrot",
+              "g": "n",
+              "en": "a raisin loaf"
+            },
+            {
+              "w": "das Lebkuchenherz",
+              "g": "n",
+              "en": "a gingerbread heart"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelkuchen",
+              "g": "m",
+              "en": "an apple cake"
+            },
+            {
+              "w": "der Käsekuchen",
+              "g": "m",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "der Streuselkuchen",
+              "g": "m",
+              "en": "a crumble cake"
+            },
+            {
+              "w": "der Pfannkuchen",
+              "g": "m",
+              "en": "a pancake"
+            },
+            {
+              "w": "die Zimtschnecke",
+              "g": "f",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "die Brezel",
+              "g": "f",
+              "en": "a pretzel"
+            },
+            {
+              "w": "die Kirschtorte",
+              "g": "f",
+              "en": "a cherry gateau"
+            },
+            {
+              "w": "die Waffel",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "das Hörnchen",
+              "g": "n",
+              "en": "a croissant"
+            },
+            {
+              "w": "das Käsebrötchen",
+              "g": "n",
+              "en": "a cheese roll"
+            },
+            {
+              "w": "das Rosinenbrot",
+              "g": "n",
+              "en": "a raisin loaf"
+            },
+            {
+              "w": "das Lebkuchenherz",
+              "g": "n",
+              "en": "a gingerbread heart"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Bei mir bekommst du jederzeit einen {A}. Der {B} war für meine Schwester. Sie bekommt die Krümel.",
+        "f": "Bei mir bekommst du jederzeit eine {A}. Die {B} war für meine Schwester. Sie bekommt die Krümel.",
+        "n": "Bei mir bekommst du jederzeit ein {A}. Das {B} war für meine Schwester. Sie bekommt die Krümel."
+      },
+      "en": "You can get {A+} from me at any time. The {B} was for my sister. She gets the crumbs.",
+      "ask": "What happened to the {B}?",
+      "answers": [
+        {
+          "t": "He ate it himself",
+          "r": "right"
+        },
+        {
+          "t": "His sister ate it",
+          "r": "refused"
+        },
+        {
+          "t": "It is still in the oven",
+          "r": "added"
+        },
+        {
+          "t": "He is keeping it for you",
+          "r": "lost"
+        },
+        {
+          "t": "He never baked it",
+          "r": "literal"
+        },
+        {
+          "t": "He swapped it for the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "Only crumbs are left for the sister, and he was the one looking after it."
+    },
+    {
+      "id": "adv6-st-23",
+      "i": 22,
+      "w": "im Handumdrehen",
+      "v": "fewwords@3",
+      "say": "Regal steht im Handumdrehen. Zwei Schrauben übrig. Hält trotzdem.",
+      "en": "Shelf up in no time. Two screws left over. Holds anyway.",
+      "ask": "How did assembling the shelf go?",
+      "answers": [
+        {
+          "t": "Fast, though he skipped two screws",
+          "r": "right"
+        },
+        {
+          "t": "Slow and unfinished",
+          "r": "refused"
+        },
+        {
+          "t": "He followed every step to the letter",
+          "r": "refused"
+        },
+        {
+          "t": "The shelf collapsed immediately",
+          "r": "lost"
+        },
+        {
+          "t": "Two screws were missing from the box",
+          "r": "part"
+        },
+        {
+          "t": "He needs you to assemble it",
+          "r": "lost"
+        }
+      ],
+      "why": "He put it up fast, left two screws unused, and is unfazed."
+    },
+    {
+      "id": "adv6-st-24",
+      "i": 23,
+      "w": "zum ersten Mal",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kartoffelsalat",
+              "g": "m",
+              "en": "a potato salad"
+            },
+            {
+              "w": "der Gemüseeintopf",
+              "g": "m",
+              "en": "a vegetable stew"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a casserole"
+            },
+            {
+              "w": "der Reis",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "die Kürbissuppe",
+              "g": "f",
+              "en": "a pumpkin soup"
+            },
+            {
+              "w": "die Gemüsepfanne",
+              "g": "f",
+              "en": "a vegetable stir-fry"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Rührei",
+              "g": "n",
+              "en": "a plate of scrambled eggs"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kartoffelsalat",
+              "g": "m",
+              "en": "a potato salad"
+            },
+            {
+              "w": "der Gemüseeintopf",
+              "g": "m",
+              "en": "a vegetable stew"
+            },
+            {
+              "w": "der Auflauf",
+              "g": "m",
+              "en": "a casserole"
+            },
+            {
+              "w": "der Reis",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "die Kürbissuppe",
+              "g": "f",
+              "en": "a pumpkin soup"
+            },
+            {
+              "w": "die Gemüsepfanne",
+              "g": "f",
+              "en": "a vegetable stir-fry"
+            },
+            {
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
+            },
+            {
+              "w": "die Quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "das Risotto",
+              "g": "n",
+              "en": "a risotto"
+            },
+            {
+              "w": "das Omelett",
+              "g": "n",
+              "en": "an omelette"
+            },
+            {
+              "w": "das Curry",
+              "g": "n",
+              "en": "a curry"
+            },
+            {
+              "w": "das Rührei",
+              "g": "n",
+              "en": "a plate of scrambled eggs"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Gestern habe ich zum ersten Mal den {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder den {B}.",
+        "f": "Gestern habe ich zum ersten Mal die {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder die {B}.",
+        "n": "Gestern habe ich zum ersten Mal das {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder das {B}."
+      },
+      "en": "Yesterday I cooked the {A} for the first time. My guests were very polite. Today we're having the {B} again.",
+      "ask": "How was the {A}?",
+      "answers": [
+        {
+          "t": "Not good at all",
+          "r": "right"
+        },
+        {
+          "t": "Everybody wanted more",
+          "r": "refused"
+        },
+        {
+          "t": "Better than the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nobody has tried it yet",
+          "r": "lost"
+        },
+        {
+          "t": "Exactly like the {B}",
+          "r": "part"
+        },
+        {
+          "t": "So good that they are coming back today",
+          "r": "literal"
+        }
+      ],
+      "why": "Guests who are \"very polite\" are not asking for more."
+    },
+    {
+      "id": "adv6-st-25",
+      "i": 24,
+      "w": "gestern Abend",
+      "v": "bigtalk@3",
+      "say": "Gestern Abend wollte ich nur eine Folge schauen. Irgendwann fingen die Vögel an zu singen.",
+      "en": "Last night I only meant to watch one episode. At some point the birds started singing.",
+      "ask": "How late did he stay up?",
+      "answers": [
+        {
+          "t": "Until dawn, watching many episodes",
+          "r": "right"
+        },
+        {
+          "t": "He went to bed after one episode",
+          "r": "literal"
+        },
+        {
+          "t": "He fell asleep during the first scene",
+          "r": "refused"
+        },
+        {
+          "t": "He watched a documentary about birds",
+          "r": "literal"
+        },
+        {
+          "t": "He woke up early to watch TV",
+          "r": "part"
+        },
+        {
+          "t": "His television broke last night",
+          "r": "lost"
+        }
+      ],
+      "why": "Hearing dawn birds means he binged all night instead of watching just one episode."
+    },
+    {
+      "id": "adv6-st-26",
+      "i": 25,
+      "w": "vor langer Zeit",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "der Teppich",
+              "g": "m",
+              "en": "a rug"
+            },
+            {
+              "w": "der Schreibtisch",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Holzbank",
+              "g": "f",
+              "en": "a wooden bench"
+            },
+            {
+              "w": "die Garderobe",
+              "g": "f",
+              "en": "a coat rack"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Schränkchen",
+              "g": "n",
+              "en": "a small cabinet"
+            },
+            {
+              "w": "das Tischchen",
+              "g": "n",
+              "en": "a side table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Sessel",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "der Hocker",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "der Teppich",
+              "g": "m",
+              "en": "a rug"
+            },
+            {
+              "w": "der Schreibtisch",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "die Kommode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "die Holzbank",
+              "g": "f",
+              "en": "a wooden bench"
+            },
+            {
+              "w": "die Garderobe",
+              "g": "f",
+              "en": "a coat rack"
+            },
+            {
+              "w": "das Regal",
+              "g": "n",
+              "en": "a shelf"
+            },
+            {
+              "w": "das Sofa",
+              "g": "n",
+              "en": "a sofa"
+            },
+            {
+              "w": "das Schränkchen",
+              "g": "n",
+              "en": "a small cabinet"
+            },
+            {
+              "w": "das Tischchen",
+              "g": "n",
+              "en": "a side table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Den alten {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben dem {B}, liegt eine Decke. Bitte nicht darunter nachsehen!",
+        "f": "Die alte {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben der {B}, liegt eine Decke. Bitte nicht darunter nachsehen!",
+        "n": "Das alte {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben dem {B}, liegt eine Decke. Bitte nicht darunter nachsehen!"
+      },
+      "en": "We threw away the old {A} long ago. Officially. In the attic, next to the {B}, there's a blanket. Please don't look under it!",
+      "ask": "What really happened to the {A}?",
+      "answers": [
+        {
+          "t": "He has secretly kept it",
+          "r": "right"
+        },
+        {
+          "t": "He threw it away long ago",
+          "r": "refused"
+        },
+        {
+          "t": "He sold it with the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Somebody stole it",
+          "r": "lost"
+        },
+        {
+          "t": "He gave it to a museum",
+          "r": "part"
+        },
+        {
+          "t": "It broke on the attic stairs",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Officially\" and a blanket nobody may lift: he couldn't part with it."
+    },
+    {
+      "id": "adv6-st-27",
+      "i": 26,
+      "w": "nach einer Weile",
+      "v": "whirlwind@4",
+      "say": "Oh, nach einer Weile gewöhnt man sich an die quietschende Treppe! Jetzt weiß ich immer genau, wer zum Kühlschrank schleicht.",
+      "en": "Oh, after a while you get used to the creaky stairs! Now I always know who is sneaking to the fridge.",
+      "ask": "Why doesn't he mind the creaky stairs anymore?",
+      "answers": [
+        {
+          "t": "They alert him to midnight snackers",
+          "r": "right"
+        },
+        {
+          "t": "The stairs stopped creaking on their own",
+          "r": "refused"
+        },
+        {
+          "t": "He fixed every loose step himself",
+          "r": "lost"
+        },
+        {
+          "t": "He moved the fridge upstairs",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody else lives in the house",
+          "r": "lost"
+        },
+        {
+          "t": "He sleeps too deeply to hear them",
+          "r": "refused"
+        }
+      ],
+      "why": "He appreciates that the creak gives away anyone sneaking downstairs for snacks."
+    },
+    {
+      "id": "adv6-st-28",
+      "i": 27,
+      "w": "bis dahin",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Apfelsaft",
+              "g": "m",
+              "en": "an apple juice"
+            },
+            {
+              "w": "der Kräutertee",
+              "g": "m",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Schorle",
+              "g": "f",
+              "en": "a spritzer"
+            },
+            {
+              "w": "die Milch",
+              "g": "f",
+              "en": "a glass of milk"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Leitungswasser",
+              "g": "n",
+              "en": "a tap water"
+            },
+            {
+              "w": "das Ingwergetränk",
+              "g": "n",
+              "en": "a ginger drink"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Apfelsaft",
+              "g": "m",
+              "en": "an apple juice"
+            },
+            {
+              "w": "der Kräutertee",
+              "g": "m",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "der Kakao",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "der Eistee",
+              "g": "m",
+              "en": "an iced tea"
+            },
+            {
+              "w": "die Limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "die Schorle",
+              "g": "f",
+              "en": "a spritzer"
+            },
+            {
+              "w": "die Milch",
+              "g": "f",
+              "en": "a glass of milk"
+            },
+            {
+              "w": "die Buttermilch",
+              "g": "f",
+              "en": "a buttermilk"
+            },
+            {
+              "w": "das Mineralwasser",
+              "g": "n",
+              "en": "a mineral water"
+            },
+            {
+              "w": "das Malzbier",
+              "g": "n",
+              "en": "a malt beer"
+            },
+            {
+              "w": "das Leitungswasser",
+              "g": "n",
+              "en": "a tap water"
+            },
+            {
+              "w": "das Ingwergetränk",
+              "g": "n",
+              "en": "a ginger drink"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Der {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich deinen {A}. Du hast ja keinen Durst, oder?",
+        "f": "Die {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich deine {A}. Du hast ja keinen Durst, oder?",
+        "n": "Das {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich dein {A}. Du hast ja keinen Durst, oder?"
+      },
+      "en": "The {B} is on its way, says the waiter. Until then I'm drinking your {A}. You're not thirsty, are you?",
+      "ask": "Whose drink has he got in his hand?",
+      "answers": [
+        {
+          "t": "Yours",
+          "r": "right"
+        },
+        {
+          "t": "His own",
+          "r": "refused"
+        },
+        {
+          "t": "Nobody's, he is still waiting",
+          "r": "added"
+        },
+        {
+          "t": "The waiter's",
+          "r": "lost"
+        },
+        {
+          "t": "One from the next table",
+          "r": "part"
+        },
+        {
+          "t": "One that you ordered for him",
+          "r": "refused"
+        }
+      ],
+      "why": "His own {B} hasn't come, so he helps himself to your {A} and asks afterwards."
+    },
+    {
+      "id": "adv6-st-29",
+      "i": 28,
+      "w": "immer wieder",
+      "v": "literal@4",
+      "say": "Mein Bruder fragt immer wieder nach meinem Geheimrezept. Ich schicke ihm jedes Mal dieselbe Einkaufsliste ohne Gewürze.",
+      "en": "My brother keeps asking over and over for my secret recipe. Each time I send him the same shopping list without spices.",
+      "ask": "Will his brother get the real recipe?",
+      "answers": [
+        {
+          "t": "No, he deliberately leaves out the spices",
+          "r": "right"
+        },
+        {
+          "t": "Yes, he already sent the full recipe",
+          "r": "literal"
+        },
+        {
+          "t": "He forgot which spices he uses",
+          "r": "lost"
+        },
+        {
+          "t": "His brother hates spicy food",
+          "r": "lost"
+        },
+        {
+          "t": "He never replies to his brother",
+          "r": "refused"
+        },
+        {
+          "t": "His brother already knows the secret",
+          "r": "lost"
+        }
+      ],
+      "why": "Sending the list without the spices keeps the recipe secret despite repeated asking."
+    },
+    {
+      "id": "adv6-st-30",
+      "i": 2,
+      "w": "letzte Woche",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Wollpullover",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "der Regenmantel",
+              "g": "m",
+              "en": "a raincoat"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Strickweste",
+              "g": "f",
+              "en": "a knitted cardigan"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Wollpullover",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "der Regenmantel",
+              "g": "m",
+              "en": "a raincoat"
+            },
+            {
+              "w": "der Schal",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "der Hut",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "die Jacke",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "die Mütze",
+              "g": "f",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "die Strickweste",
+              "g": "f",
+              "en": "a knitted cardigan"
+            },
+            {
+              "w": "die Bluse",
+              "g": "f",
+              "en": "a blouse"
+            },
+            {
+              "w": "das Hemd",
+              "g": "n",
+              "en": "a shirt"
+            },
+            {
+              "w": "das Halstuch",
+              "g": "n",
+              "en": "a neckerchief"
+            },
+            {
+              "w": "das Kleid",
+              "g": "n",
+              "en": "a dress"
+            },
+            {
+              "w": "das Sakko",
+              "g": "n",
+              "en": "a blazer"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Meinen {A} habe ich letzte Woche im Zug vergessen. Den {B} von deiner Mutter leider nicht.",
+        "f": "Meine {A} habe ich letzte Woche im Zug vergessen. Die {B} von deiner Mutter leider nicht.",
+        "n": "Mein {A} habe ich letzte Woche im Zug vergessen. Das {B} von deiner Mutter leider nicht."
+      },
+      "en": "I left my {A} on the train last week. The {B} from your mother, unfortunately, I didn't.",
+      "ask": "Which one would he rather have lost?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, he likes them both",
+          "r": "lost"
+        },
+        {
+          "t": "His train ticket",
+          "r": "literal"
+        },
+        {
+          "t": "His rucksack",
+          "r": "refused"
+        }
+      ],
+      "why": "\"Unfortunately\" belongs to the {B}: he still has it, and he doesn't like it."
+    },
+    {
+      "id": "adv6-st-31",
+      "i": 5,
+      "w": "jedes Jahr",
+      "v": "undecided@3",
+      "say": "Jedes Jahr im Dezember schwöre ich, früher mit dem Backen anzufangen. Und jedes Jahr brennt um Mitternacht das letzte Blech an.",
+      "en": "Every year in December I swear to start baking earlier. And every year the last tray burns at midnight.",
+      "ask": "Does he start baking earlier now?",
+      "answers": [
+        {
+          "t": "No, he still bakes late at night",
+          "r": "right"
+        },
+        {
+          "t": "Yes, he finishes by November",
+          "r": "refused"
+        },
+        {
+          "t": "He stopped baking altogether",
+          "r": "lost"
+        },
+        {
+          "t": "His biscuits never burn anymore",
+          "r": "refused"
+        },
+        {
+          "t": "He only bakes one small tray",
+          "r": "part"
+        },
+        {
+          "t": "He buys his biscuits at midnight",
+          "r": "lost"
+        }
+      ],
+      "why": "Burning the last tray at midnight every year proves he never actually starts earlier."
+    },
+    {
+      "id": "adv6-st-32",
+      "i": 11,
+      "w": "eines Tages",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Kontrabass",
+              "g": "m",
+              "en": "a double bass"
+            },
+            {
+              "w": "der Dudelsack",
+              "g": "m",
+              "en": "a set of bagpipes"
+            },
+            {
+              "w": "der Gong",
+              "g": "m",
+              "en": "a gong"
+            },
+            {
+              "w": "der Flügel",
+              "g": "m",
+              "en": "a grand piano"
+            },
+            {
+              "w": "die Geige",
+              "g": "f",
+              "en": "a violin"
+            },
+            {
+              "w": "die Trompete",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "die Blockflöte",
+              "g": "f",
+              "en": "a recorder"
+            },
+            {
+              "w": "die Gitarre",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "das Akkordeon",
+              "g": "n",
+              "en": "an accordion"
+            },
+            {
+              "w": "das Klavier",
+              "g": "n",
+              "en": "a piano"
+            },
+            {
+              "w": "das Cello",
+              "g": "n",
+              "en": "a cello"
+            },
+            {
+              "w": "das Schlagzeug",
+              "g": "n",
+              "en": "a drum kit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Kontrabass",
+              "g": "m",
+              "en": "a double bass"
+            },
+            {
+              "w": "der Dudelsack",
+              "g": "m",
+              "en": "a set of bagpipes"
+            },
+            {
+              "w": "der Gong",
+              "g": "m",
+              "en": "a gong"
+            },
+            {
+              "w": "der Flügel",
+              "g": "m",
+              "en": "a grand piano"
+            },
+            {
+              "w": "die Geige",
+              "g": "f",
+              "en": "a violin"
+            },
+            {
+              "w": "die Trompete",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "die Blockflöte",
+              "g": "f",
+              "en": "a recorder"
+            },
+            {
+              "w": "die Gitarre",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "das Akkordeon",
+              "g": "n",
+              "en": "an accordion"
+            },
+            {
+              "w": "das Klavier",
+              "g": "n",
+              "en": "a piano"
+            },
+            {
+              "w": "das Cello",
+              "g": "n",
+              "en": "a cello"
+            },
+            {
+              "w": "das Schlagzeug",
+              "g": "n",
+              "en": "a drum kit"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Eines Tages lerne ich den {A}. Bis dahin übe ich auf dem {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten.",
+        "f": "Eines Tages lerne ich die {A}. Bis dahin übe ich auf der {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten.",
+        "n": "Eines Tages lerne ich das {A}. Bis dahin übe ich auf dem {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten."
+      },
+      "en": "One day I'll learn the {A}. Until then I practise on the {B}. My neighbours say there's no hurry with \"one day\".",
+      "ask": "What do the neighbours have to listen to now?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he hasn't started",
+          "r": "lost"
+        },
+        {
+          "t": "His singing",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, one day a week",
+          "r": "literal"
+        }
+      ],
+      "why": "The {A} is for later; he's practising on the {B}, and one instrument is enough for them."
+    },
+    {
+      "id": "adv6-st-33",
+      "i": 14,
+      "w": "in letzter Minute",
+      "v": "deadpan@3",
+      "say": "Du hast die Fahrkarten erst in letzter Minute gekauft? Wunderbar. Ich stehe ohnehin am liebsten drei Stunden im Gang.",
+      "en": "You only bought the tickets at the last minute? Wonderful. I love standing in the corridor for three hours anyway.",
+      "ask": "How does he feel about the late booking?",
+      "answers": [
+        {
+          "t": "Annoyed that they have no seats",
+          "r": "right"
+        },
+        {
+          "t": "Delighted to stand for three hours",
+          "r": "literal"
+        },
+        {
+          "t": "Relieved that the tickets were cheap",
+          "r": "lost"
+        },
+        {
+          "t": "Glad to have reserved window seats",
+          "r": "refused"
+        },
+        {
+          "t": "He wants to take the bus instead",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot to buy his own ticket",
+          "r": "lost"
+        }
+      ],
+      "why": "'Wunderbar' paired with standing three hours in the corridor is pure sarcasm."
+    },
+    {
+      "id": "adv6-st-34",
+      "i": 19,
+      "w": "so bald wie möglich",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "der Becher",
+              "g": "m",
+              "en": "a mug"
+            },
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Blumenstrauß",
+              "g": "m",
+              "en": "a bouquet"
+            },
+            {
+              "w": "der Schlüsselanhänger",
+              "g": "m",
+              "en": "a keyring"
+            },
+            {
+              "w": "die Duftkerze",
+              "g": "f",
+              "en": "a scented candle"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Teedose",
+              "g": "f",
+              "en": "a tea caddy"
+            },
+            {
+              "w": "die Schale",
+              "g": "f",
+              "en": "a bowl"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Lesezeichen",
+              "g": "n",
+              "en": "a bookmark"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Brettchen",
+              "g": "n",
+              "en": "a chopping board"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "der Becher",
+              "g": "m",
+              "en": "a mug"
+            },
+            {
+              "w": "der Kalender",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "der Blumenstrauß",
+              "g": "m",
+              "en": "a bouquet"
+            },
+            {
+              "w": "der Schlüsselanhänger",
+              "g": "m",
+              "en": "a keyring"
+            },
+            {
+              "w": "die Duftkerze",
+              "g": "f",
+              "en": "a scented candle"
+            },
+            {
+              "w": "die Vase",
+              "g": "f",
+              "en": "a vase"
+            },
+            {
+              "w": "die Teedose",
+              "g": "f",
+              "en": "a tea caddy"
+            },
+            {
+              "w": "die Schale",
+              "g": "f",
+              "en": "a bowl"
+            },
+            {
+              "w": "das Notizbuch",
+              "g": "n",
+              "en": "a notebook"
+            },
+            {
+              "w": "das Lesezeichen",
+              "g": "n",
+              "en": "a bookmark"
+            },
+            {
+              "w": "das Kissen",
+              "g": "n",
+              "en": "a cushion"
+            },
+            {
+              "w": "das Brettchen",
+              "g": "n",
+              "en": "a chopping board"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Den {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat ihn mir geschenkt, und mein Hund hat ein Stück davon gegessen. Der {B} darf bleiben.",
+        "f": "Die {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat sie mir geschenkt, und mein Hund hat ein Stück davon gegessen. Die {B} darf bleiben.",
+        "n": "Das {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat es mir geschenkt, und mein Hund hat ein Stück davon gegessen. Das {B} darf bleiben."
+      },
+      "en": "We have to hide the {A} as soon as possible, Grandma is coming. She gave it to me, and my dog has eaten a piece of it. The {B} can stay.",
+      "ask": "What mustn't Grandma see?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "That he bought her a present",
+          "r": "lost"
+        },
+        {
+          "t": "The dog asleep on the sofa",
+          "r": "lost"
+        },
+        {
+          "t": "That he has too many things",
+          "r": "literal"
+        }
+      ],
+      "why": "It was her present, and the dog has ruined it, so the {A} has to go."
+    },
+    {
+      "id": "adv6-st-35",
+      "i": 23,
+      "w": "zum ersten Mal",
+      "v": "literal@4",
+      "say": "Ich habe heute zum ersten Mal eine Suppe ohne Rezept gekocht. Sagen wir so: Die Feuerwehr musste nicht kommen.",
+      "en": "Today I cooked a soup without a recipe for the first time. Let's just say the fire brigade didn't have to come.",
+      "ask": "How did the soup turn out?",
+      "answers": [
+        {
+          "t": "Not great, though not a total disaster",
+          "r": "right"
+        },
+        {
+          "t": "Restaurant quality and delicious",
+          "r": "refused"
+        },
+        {
+          "t": "The kitchen actually caught fire",
+          "r": "literal"
+        },
+        {
+          "t": "He followed a strict cookbook",
+          "r": "refused"
+        },
+        {
+          "t": "He forgot to turn on the stove",
+          "r": "lost"
+        },
+        {
+          "t": "The fire brigade tasted the soup",
+          "r": "lost"
+        }
+      ],
+      "why": "Setting the bar at 'no fire brigade needed' is self-deprecating understatement."
+    }
+  ],
+  "fits": [
+    {
+      "id": "adv6-wf-1",
+      "i": 0,
+      "w": "die ganze Nacht",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Unser Hahn kräht nicht bei Sonnenaufgang. Er kräht ___, damit er den Sonnenaufgang nicht ___.",
+      "en": "Our rooster doesn't crow at sunrise. He crows all night, so that he doesn't miss the sunrise.",
+      "options": [
+        [
+          "die ganze Nacht",
+          "verpasst"
+        ],
+        [
+          "die ganze Nacht",
+          "sieht"
+        ],
+        [
+          "die ganze Nacht",
+          "stört"
+        ],
+        [
+          "nur mittags",
+          "verpasst"
+        ],
+        [
+          "erst nach dem Frühstück",
+          "verpasst"
+        ],
+        [
+          "nur mittags",
+          "sieht"
+        ]
+      ],
+      "why": "He takes no risks, and nobody else gets any sleep."
+    },
+    {
+      "id": "adv6-wf-2",
+      "i": 1,
+      "w": "die meiste Zeit",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Mein Hund hört ___ auf mich. Also, wenn er gerade ___. Zählt das?",
+      "en": "My dog obeys me most of the time. Well, when he happens to want the same thing. Does that count?",
+      "options": [
+        [
+          "die meiste Zeit",
+          "dasselbe will"
+        ],
+        [
+          "die meiste Zeit",
+          "etwas anderes will"
+        ],
+        [
+          "die meiste Zeit",
+          "wegläuft"
+        ],
+        [
+          "nie",
+          "dasselbe will"
+        ],
+        [
+          "fast nie",
+          "dasselbe will"
+        ],
+        [
+          "nie",
+          "satt und müde ist"
+        ]
+      ],
+      "why": "'Also' makes the first sentence smaller and smaller."
+    },
+    {
+      "id": "adv6-wf-3",
+      "i": 2,
+      "w": "letzte Woche",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Letzte Woche habe ich mir ein Kochbuch gekauft. Seitdem kennt mich die ___ beim Vornamen. Sie war dreimal da, mit Blaulicht.",
+      "en": "Last week I bought myself a cookbook. Since then the fire brigade knows me by my first name. They've been here three times, with flashing lights.",
+      "options": [
+        [
+          "Feuerwehr"
+        ],
+        [
+          "Buchhändlerin"
+        ],
+        [
+          "Nachbarschaft"
+        ],
+        [
+          "Kochschule"
+        ],
+        [
+          "Bäckerei"
+        ],
+        [
+          "Familie"
+        ]
+      ],
+      "why": "Three recipes, three fires."
+    },
+    {
+      "id": "adv6-wf-4",
+      "i": 3,
+      "w": "nächste Woche",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Aufzug kommt ___. Klavier kommt ___. Fünfter Stock. Bring Freunde mit.",
+      "en": "Lift's coming next week. Piano's coming today. Fifth floor. Bring friends.",
+      "options": [
+        [
+          "nächste Woche",
+          "heute"
+        ],
+        [
+          "heute",
+          "nächste Woche"
+        ],
+        [
+          "nächste Woche",
+          "in zwei Monaten"
+        ],
+        [
+          "heute",
+          "in zwei Monaten"
+        ],
+        [
+          "nächste Woche",
+          "gar nicht"
+        ],
+        [
+          "sofort",
+          "im Sommer"
+        ]
+      ],
+      "why": "The two arrive in the wrong order, so somebody has to carry."
+    },
+    {
+      "id": "adv6-wf-5",
+      "i": 4,
+      "w": "den ganzen Tag",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Ich wollte ___ nichts sagen, Sie saßen so ___. Aber es ist sechs Uhr, und Sie sitzen auf meinem Hut.",
+      "en": "I didn't want to say anything all day, you were sitting so comfortably. But it's six o'clock, and you're sitting on my hat.",
+      "options": [
+        [
+          "den ganzen Tag",
+          "bequem"
+        ],
+        [
+          "den ganzen Tag",
+          "unbequem"
+        ],
+        [
+          "den ganzen Tag",
+          "im Weg"
+        ],
+        [
+          "eine Sekunde lang",
+          "bequem"
+        ],
+        [
+          "ganz kurz",
+          "bequem"
+        ],
+        [
+          "eine Sekunde lang",
+          "unbequem"
+        ]
+      ],
+      "why": "Too polite to disturb you, he watched his hat all day."
+    },
+    {
+      "id": "adv6-wf-6",
+      "i": 5,
+      "w": "jedes Jahr",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Das ganze Land feiert ___ meinen Geburtstag, sogar mit Feuerwerk. Ich bin am ___ geboren.",
+      "en": "The whole country celebrates my birthday every year, even with fireworks. I was born on the 31st of December.",
+      "options": [
+        [
+          "jedes Jahr",
+          "31. Dezember"
+        ],
+        [
+          "jedes Jahr",
+          "14. März"
+        ],
+        [
+          "jedes Jahr",
+          "8. November"
+        ],
+        [
+          "alle zehn Jahre",
+          "31. Dezember"
+        ],
+        [
+          "noch nie",
+          "31. Dezember"
+        ],
+        [
+          "alle zehn Jahre",
+          "14. März"
+        ]
+      ],
+      "why": "The fireworks are for New Year's Eve. He takes them personally."
+    },
+    {
+      "id": "adv6-wf-7",
+      "i": 6,
+      "w": "über Nacht",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Jemand hat ___ mein Auto zugeparkt, mit einem ___. Er trägt einen Schal und eine Möhre im Gesicht. Und keiner hat etwas gehört!",
+      "en": "Somebody blocked my car in overnight, with a snowman. He's wearing a scarf and has a carrot in his face. And nobody heard anything!",
+      "options": [
+        [
+          "über Nacht",
+          "Schneemann"
+        ],
+        [
+          "über Nacht",
+          "Lastwagen"
+        ],
+        [
+          "über Nacht",
+          "Fahrrad"
+        ],
+        [
+          "vor meinen Augen",
+          "Schneemann"
+        ],
+        [
+          "mit meiner Hilfe",
+          "Schneemann"
+        ],
+        [
+          "vor aller Augen",
+          "Lastwagen"
+        ]
+      ],
+      "why": "The carrot says who is standing there."
+    },
+    {
+      "id": "adv6-wf-8",
+      "i": 7,
+      "w": "seit Ewigkeiten",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich stehe ___ auf diesem Berg und rufe „Hallo“! Das Echo ist inzwischen ganz ___!",
+      "en": "I've been standing on this mountain for ages shouting \"hello\"! By now the echo is quite hoarse!",
+      "options": [
+        [
+          "seit Ewigkeiten",
+          "heiser"
+        ],
+        [
+          "seit Ewigkeiten",
+          "ausgeruht"
+        ],
+        [
+          "seit Ewigkeiten",
+          "pünktlich"
+        ],
+        [
+          "erst seit eben",
+          "heiser"
+        ],
+        [
+          "seit einer Sekunde",
+          "heiser"
+        ],
+        [
+          "erst seit eben",
+          "pünktlich"
+        ]
+      ],
+      "why": "Even an echo needs a break after so many hellos."
+    },
+    {
+      "id": "adv6-wf-9",
+      "i": 8,
+      "w": "seitdem",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Im Mai habe ich dem Nachbarn meine Leiter geliehen. Seitdem sind seine Fenster blitzblank und meine ___.",
+      "en": "In May I lent my neighbour my ladder. Since then his windows have been sparkling and mine dirty.",
+      "options": [
+        [
+          "schmutzig"
+        ],
+        [
+          "noch sauberer"
+        ],
+        [
+          "auch wie neu"
+        ],
+        [
+          "frisch geputzt"
+        ],
+        [
+          "ebenso sauber"
+        ],
+        [
+          "streifenfrei"
+        ]
+      ],
+      "why": "The ladder hasn't come back."
+    },
+    {
+      "id": "adv6-wf-10",
+      "i": 9,
+      "w": "gerade eben",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Sie fragen, wann ich aufgestanden bin. ___. Sie haben geklingelt. Vorher gab es dafür keinen ___.",
+      "en": "You ask when I got up. Just now. You rang the bell. Before that there was no reason to.",
+      "options": [
+        [
+          "Gerade eben",
+          "Grund"
+        ],
+        [
+          "Gerade eben",
+          "Zweifel"
+        ],
+        [
+          "Gerade eben",
+          "Platz"
+        ],
+        [
+          "Um sechs Uhr früh",
+          "Grund"
+        ],
+        [
+          "Gestern",
+          "Grund"
+        ],
+        [
+          "Um sechs Uhr früh",
+          "Platz"
+        ]
+      ],
+      "why": "The doorbell woke him, and he answers the question exactly."
+    },
+    {
+      "id": "adv6-wf-11",
+      "i": 10,
+      "w": "zuvor",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Mein Tanzlehrer war ___ Fahrlehrer. Er ___ immer noch mit, wenn ich führe.",
+      "en": "My dance teacher was previously a driving instructor. He still brakes along with me when I lead.",
+      "options": [
+        [
+          "zuvor",
+          "bremst"
+        ],
+        [
+          "zuvor",
+          "singt"
+        ],
+        [
+          "zuvor",
+          "zählt"
+        ],
+        [
+          "noch nie",
+          "bremst"
+        ],
+        [
+          "leider nie",
+          "bremst"
+        ],
+        [
+          "noch nie",
+          "singt"
+        ]
+      ],
+      "why": "Old habits: his foot is always looking for the second pedal."
+    },
+    {
+      "id": "adv6-wf-12",
+      "i": 11,
+      "w": "eines Tages",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "___ treffe ich eine Entscheidung. Vielleicht schon am ___. Oder ist Dienstag besser?",
+      "en": "One day I'll make a decision. Maybe as early as Monday. Or is Tuesday better?",
+      "options": [
+        [
+          "Eines Tages",
+          "Montag"
+        ],
+        [
+          "Eines Tages",
+          "Dienstag"
+        ],
+        [
+          "Eines Tages",
+          "Lagerfeuer"
+        ],
+        [
+          "Hier und jetzt",
+          "Montag"
+        ],
+        [
+          "Auf der Stelle",
+          "Montag"
+        ],
+        [
+          "Auf der Stelle",
+          "Dienstag"
+        ]
+      ],
+      "why": "First he has to decide when he's going to decide."
+    },
+    {
+      "id": "adv6-wf-13",
+      "i": 12,
+      "w": "am Ende",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Wir haben fünf Stunden lang Monopoly gespielt. Am Ende hatte ich vier Hotels und keine ___ mehr. Niemand hat Tschüs gesagt.",
+      "en": "We played Monopoly for five hours. In the end I had four hotels and no friends left. Nobody said goodbye.",
+      "options": [
+        [
+          "Freunde"
+        ],
+        [
+          "Schulden"
+        ],
+        [
+          "Sorgen"
+        ],
+        [
+          "Fragen"
+        ],
+        [
+          "Feinde"
+        ],
+        [
+          "Fehler"
+        ]
+      ],
+      "why": "He won the game and lost the guests."
+    },
+    {
+      "id": "adv6-wf-14",
+      "i": 13,
+      "w": "gleichzeitig",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Alle riefen ___ „Überraschung!“. Ich auch. Dann merkte ich, dass ich in der falschen ___ war. Der Kuchen war gut.",
+      "en": "Everybody shouted \"Surprise!\" at the same time. So did I. Then I realised that I was in the wrong flat. The cake was good.",
+      "options": [
+        [
+          "gleichzeitig",
+          "Wohnung"
+        ],
+        [
+          "gleichzeitig",
+          "Jahreszeit"
+        ],
+        [
+          "gleichzeitig",
+          "Haarfarbe"
+        ],
+        [
+          "einer nach dem anderen",
+          "Wohnung"
+        ],
+        [
+          "gelangweilt",
+          "Wohnung"
+        ],
+        [
+          "gelangweilt",
+          "Jahreszeit"
+        ]
+      ],
+      "why": "She stayed anyway, because of the cake."
+    },
+    {
+      "id": "adv6-wf-15",
+      "i": 14,
+      "w": "in letzter Minute",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Ich gebe meine Steuererklärung immer ___ ab. So kann sich das Finanzamt das ganze Jahr darauf ___.",
+      "en": "I always hand in my tax return at the last minute. That way the tax office can look forward to it all year.",
+      "options": [
+        [
+          "in letzter Minute",
+          "freuen"
+        ],
+        [
+          "in letzter Minute",
+          "setzen"
+        ],
+        [
+          "in letzter Minute",
+          "ausruhen"
+        ],
+        [
+          "schon im Januar",
+          "freuen"
+        ],
+        [
+          "als Allererster",
+          "freuen"
+        ],
+        [
+          "schon im Januar",
+          "ausruhen"
+        ]
+      ],
+      "why": "He sells his laziness as a kindness."
+    },
+    {
+      "id": "adv6-wf-16",
+      "i": 15,
+      "w": "rund um die Uhr",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Auf dem Schild steht „Rund um die Uhr geöffnet“. Ich bin dreimal um die Uhr am Marktplatz ___. Das Geschäft blieb zu.",
+      "en": "The sign says \"Open around the clock\". I walked around the clock on the market square three times. The shop stayed closed.",
+      "options": [
+        [
+          "gelaufen"
+        ],
+        [
+          "eingeschlafen"
+        ],
+        [
+          "aufgewacht"
+        ],
+        [
+          "gekommen"
+        ],
+        [
+          "verabredet"
+        ],
+        [
+          "geboren"
+        ]
+      ],
+      "why": "He did exactly what the sign said, and is waiting for the door to open."
+    },
+    {
+      "id": "adv6-wf-17",
+      "i": 16,
+      "w": "Tag für Tag",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Tag für Tag sagt der Wetterbericht Sonne voraus. Heute habe ich mir einen zweiten ___ gekauft. Der erste tropft noch.",
+      "en": "Day after day the weather forecast promises sun. Today I bought a second umbrella. The first one is still dripping.",
+      "options": [
+        [
+          "Regenschirm"
+        ],
+        [
+          "Sonnenschirm"
+        ],
+        [
+          "Liegestuhl"
+        ],
+        [
+          "Grill"
+        ],
+        [
+          "Strohhut"
+        ],
+        [
+          "Badeanzug"
+        ]
+      ],
+      "why": "He has stopped believing the forecast."
+    },
+    {
+      "id": "adv6-wf-18",
+      "i": 17,
+      "w": "auf Dauer",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Auf Dauer ist es unbequem, zwei Paar Schuhe übereinander zu tragen. Aber welches sollte ich ___?",
+      "en": "In the long run it's uncomfortable to wear two pairs of shoes, one over the other. But which should I leave at home?",
+      "options": [
+        [
+          "zu Hause lassen"
+        ],
+        [
+          "dazukaufen"
+        ],
+        [
+          "doppelt tragen"
+        ],
+        [
+          "besonders gut putzen"
+        ],
+        [
+          "noch darüberziehen"
+        ],
+        [
+          "zuerst zubinden"
+        ]
+      ],
+      "why": "He couldn't decide this morning, so he put on both."
+    },
+    {
+      "id": "adv6-wf-19",
+      "i": 18,
+      "w": "vorerst",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich wohne ___ bei meiner Mutter. Seit ___. Neulich hat sie ganz vorsichtig nachgefragt.",
+      "en": "I'm living with my mother for the time being. Since 2009. The other day she asked about it, very carefully.",
+      "options": [
+        [
+          "vorerst",
+          "2009"
+        ],
+        [
+          "vorerst",
+          "gestern"
+        ],
+        [
+          "vorerst",
+          "heute früh"
+        ],
+        [
+          "für immer",
+          "2009"
+        ],
+        [
+          "endgültig",
+          "2009"
+        ],
+        [
+          "für immer",
+          "gestern"
+        ]
+      ],
+      "why": "'For the time being' can last a very long time."
+    },
+    {
+      "id": "adv6-wf-20",
+      "i": 19,
+      "w": "so bald wie möglich",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Zieh dir ___ Stiefel an. Der Bach ist jetzt im ___.",
+      "en": "Put your boots on as soon as possible. The stream is in the hall now.",
+      "options": [
+        [
+          "so bald wie möglich",
+          "Flur"
+        ],
+        [
+          "so bald wie möglich",
+          "Tal"
+        ],
+        [
+          "so bald wie möglich",
+          "Schatten"
+        ],
+        [
+          "irgendwann",
+          "Flur"
+        ],
+        [
+          "nächste Woche",
+          "Flur"
+        ],
+        [
+          "irgendwann",
+          "Tal"
+        ]
+      ],
+      "why": "He reports a flood the way others report the time."
+    },
+    {
+      "id": "adv6-wf-21",
+      "i": 20,
+      "w": "ab sofort",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "___ singe ich nur noch im Keller, versprochen. Ihr Hund hat mir sehr ___ erklärt, warum.",
+      "en": "From now on I'll only sing in the cellar, I promise. Your dog explained to me very clearly why.",
+      "options": [
+        [
+          "Ab sofort",
+          "deutlich"
+        ],
+        [
+          "Ab sofort",
+          "unverständlich"
+        ],
+        [
+          "Ab sofort",
+          "widersprüchlich"
+        ],
+        [
+          "Früher",
+          "deutlich"
+        ],
+        [
+          "Bis gestern",
+          "deutlich"
+        ],
+        [
+          "Früher",
+          "unverständlich"
+        ]
+      ],
+      "why": "He takes the howling as good advice."
+    },
+    {
+      "id": "adv6-wf-22",
+      "i": 21,
+      "w": "jederzeit",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Der Kanzler kann mich ___ anrufen. Ihm fehlt nur meine ___. Und mein Name.",
+      "en": "The chancellor can call me at any time. The only thing he hasn't got is my number. And my name.",
+      "options": [
+        [
+          "jederzeit",
+          "Nummer"
+        ],
+        [
+          "jederzeit",
+          "Schuhgröße"
+        ],
+        [
+          "jederzeit",
+          "Lieblingsfarbe"
+        ],
+        [
+          "auf keinen Fall",
+          "Nummer"
+        ],
+        [
+          "nie wieder",
+          "Nummer"
+        ],
+        [
+          "auf keinen Fall",
+          "Schuhgröße"
+        ]
+      ],
+      "why": "Apart from the fact that he's never heard of him, everything is ready."
+    },
+    {
+      "id": "adv6-wf-23",
+      "i": 22,
+      "w": "im Handumdrehen",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "„Das Regal ist ___ aufgebaut“, steht auf dem Karton. Wir haben im ___ angefangen. Jetzt blühen die Kirschbäume.",
+      "en": "\"The shelf goes up in no time,\" it says on the box. We started in November. Now the cherry trees are in blossom.",
+      "options": [
+        [
+          "im Handumdrehen",
+          "November"
+        ],
+        [
+          "im Handumdrehen",
+          "selben Moment"
+        ],
+        [
+          "im Handumdrehen",
+          "Garten"
+        ],
+        [
+          "erst nach Monaten",
+          "November"
+        ],
+        [
+          "nur mit viel Mühe",
+          "November"
+        ],
+        [
+          "erst nach Monaten",
+          "Garten"
+        ]
+      ],
+      "why": "The box and the shelf have different ideas of time."
+    },
+    {
+      "id": "adv6-wf-24",
+      "i": 23,
+      "w": "zum ersten Mal",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Ich war ___ in der Oper! Ich dachte, man darf ___! Der Tenor hat gewonnen, aber nur knapp!",
+      "en": "I was at the opera for the first time! I thought you were allowed to sing along! The tenor won, but only just!",
+      "options": [
+        [
+          "zum ersten Mal",
+          "mitsingen"
+        ],
+        [
+          "zum ersten Mal",
+          "zuhören"
+        ],
+        [
+          "zum ersten Mal",
+          "husten"
+        ],
+        [
+          "wie jeden Freitag",
+          "mitsingen"
+        ],
+        [
+          "zum hundertsten Mal",
+          "mitsingen"
+        ],
+        [
+          "wie jeden Freitag",
+          "zuhören"
+        ]
+      ],
+      "why": "He didn't know the rules yet, and sang against the tenor."
+    },
+    {
+      "id": "adv6-wf-25",
+      "i": 24,
+      "w": "gestern Abend",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "___ ist mir endlich die perfekte Antwort eingefallen. Der Streit war ___. Ich habe trotzdem angerufen.",
+      "en": "Last night I finally thought of the perfect reply. The argument was in 2016. I rang anyway.",
+      "options": [
+        [
+          "Gestern Abend",
+          "2016"
+        ],
+        [
+          "Gestern Abend",
+          "in vollem Gange"
+        ],
+        [
+          "Gestern Abend",
+          "noch nicht vorbei"
+        ],
+        [
+          "Mitten im Streit",
+          "2016"
+        ],
+        [
+          "Schon damals",
+          "2016"
+        ],
+        [
+          "Mitten im Streit",
+          "noch nicht vorbei"
+        ]
+      ],
+      "why": "'Trotzdem' admits that he's a few years late."
+    },
+    {
+      "id": "adv6-wf-26",
+      "i": 25,
+      "w": "vor langer Zeit",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Im Märchen steht nur „___“. Ich habe den Verlag um das genaue ___ gebeten.",
+      "en": "The fairy tale only says \"long ago\". I have asked the publisher for the exact date.",
+      "options": [
+        [
+          "Vor langer Zeit",
+          "Datum"
+        ],
+        [
+          "Vor langer Zeit",
+          "Gewicht"
+        ],
+        [
+          "Vor langer Zeit",
+          "Rezept"
+        ],
+        [
+          "Am 3. Mai 1704",
+          "Datum"
+        ],
+        [
+          "Gestern um neun",
+          "Datum"
+        ],
+        [
+          "Am 3. Mai 1704",
+          "Gewicht"
+        ]
+      ],
+      "why": "For him, 'long ago' isn't information."
+    },
+    {
+      "id": "adv6-wf-27",
+      "i": 26,
+      "w": "nach einer Weile",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Am Anfang hat mich der Nachbar mit seiner Tuba gestört. ___ hat er mich nicht mehr ___. Ich bin umgezogen.",
+      "en": "At first the neighbour bothered me with his tuba. After a while he didn't bother me any more. I moved house.",
+      "options": [
+        [
+          "Nach einer Weile",
+          "gestört"
+        ],
+        [
+          "Nach einer Weile",
+          "eingeladen"
+        ],
+        [
+          "Nach einer Weile",
+          "gegrüßt"
+        ],
+        [
+          "Davor",
+          "gestört"
+        ],
+        [
+          "Schon vorher",
+          "gestört"
+        ],
+        [
+          "Davor",
+          "gegrüßt"
+        ]
+      ],
+      "why": "He didn't get used to the tuba. He left it behind."
+    },
+    {
+      "id": "adv6-wf-28",
+      "i": 27,
+      "w": "bis dahin",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Am Montag sage ich dir, ob ich am Samstag zu deiner Party komme. Bis dahin ist sie doch hoffentlich ___, oder?",
+      "en": "On Monday I'll tell you whether I'm coming to your party on Saturday. By then it will hopefully be over, won't it?",
+      "options": [
+        [
+          "vorbei"
+        ],
+        [
+          "in vollem Gange"
+        ],
+        [
+          "noch weit weg"
+        ],
+        [
+          "noch nicht geplant"
+        ],
+        [
+          "kurz vor dem Anfang"
+        ],
+        [
+          "gerade erst losgegangen"
+        ]
+      ],
+      "why": "If he waits long enough, he doesn't have to decide."
+    },
+    {
+      "id": "adv6-wf-29",
+      "i": 28,
+      "w": "immer wieder",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ich erzähle ___ denselben Witz. 2011 hat jemand ___. Auf dieses Gefühl warte ich seitdem.",
+      "en": "I tell the same joke over and over. In 2011 somebody laughed. I've been waiting for that feeling ever since.",
+      "options": [
+        [
+          "immer wieder",
+          "gelacht"
+        ],
+        [
+          "immer wieder",
+          "gegähnt"
+        ],
+        [
+          "immer wieder",
+          "den Raum verlassen"
+        ],
+        [
+          "nie wieder",
+          "gelacht"
+        ],
+        [
+          "nur einmal",
+          "gelacht"
+        ],
+        [
+          "nie wieder",
+          "gegähnt"
+        ]
+      ],
+      "why": "One laugh has kept him going for years."
+    },
+    {
+      "id": "adv6-wf-30",
+      "i": 0,
+      "w": "die ganze Nacht",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Schöne Party. Ich habe ___ mit der ___ geredet. Sie braucht wenig Wasser und stellt keine Fragen.",
+      "en": "Nice party. I talked to the pot plant all night. She needs little water and doesn't ask any questions.",
+      "options": [
+        [
+          "die ganze Nacht",
+          "Zimmerpflanze"
+        ],
+        [
+          "die ganze Nacht",
+          "Gastgeberin"
+        ],
+        [
+          "die ganze Nacht",
+          "Nachbarin"
+        ],
+        [
+          "eine Sekunde",
+          "Zimmerpflanze"
+        ],
+        [
+          "fast gar nicht",
+          "Zimmerpflanze"
+        ],
+        [
+          "fast gar nicht",
+          "Gastgeberin"
+        ]
+      ],
+      "why": "The best guest at the party stood in a pot."
+    },
+    {
+      "id": "adv6-wf-31",
+      "i": 3,
+      "w": "nächste Woche",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "„Nächste Woche räume ich den Keller auf.“ Diesen Satz habe ich von meinem ___ geerbt, zusammen mit dem Keller.",
+      "en": "\"Next week I'll clear out the cellar.\" I inherited that sentence from my father, along with the cellar.",
+      "options": [
+        [
+          "Vater"
+        ],
+        [
+          "Zahnarzt"
+        ],
+        [
+          "kleinen Sohn"
+        ],
+        [
+          "Chef"
+        ],
+        [
+          "Briefträger"
+        ],
+        [
+          "neuen Nachbarn"
+        ]
+      ],
+      "why": "It's a family tradition never to do it."
+    },
+    {
+      "id": "adv6-wf-32",
+      "i": 7,
+      "w": "seit Ewigkeiten",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Wir stehen ___ in dieser Schlange. Mein linker ___ ist bereits eingeschlafen. Der Rest von mir ist wach.",
+      "en": "We have been standing in this queue for ages. My left foot has already fallen asleep. The rest of me is awake.",
+      "options": [
+        [
+          "seit Ewigkeiten",
+          "Fuß"
+        ],
+        [
+          "seit Ewigkeiten",
+          "Nachbar"
+        ],
+        [
+          "seit Ewigkeiten",
+          "Schuh"
+        ],
+        [
+          "seit einer Sekunde",
+          "Fuß"
+        ],
+        [
+          "seit eben",
+          "Fuß"
+        ],
+        [
+          "seit eben",
+          "Nachbar"
+        ]
+      ],
+      "why": "A foot only falls asleep when you have been standing still for a long time."
+    },
+    {
+      "id": "adv6-wf-33",
+      "i": 12,
+      "w": "am Ende",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Er wollte auswandern, ein Boot bauen und Bäcker werden. ___ hat er ein neues ___ gekauft. Weiter als bis zum Wohnzimmer ist er nicht gekommen.",
+      "en": "He wanted to emigrate, build a boat and become a baker. In the end he bought a new sofa cushion. He didn't get any further than the living room.",
+      "options": [
+        [
+          "Am Ende",
+          "Sofakissen"
+        ],
+        [
+          "Am Ende",
+          "Segelboot"
+        ],
+        [
+          "Am Ende",
+          "Haus in Kanada"
+        ],
+        [
+          "Lange davor",
+          "Sofakissen"
+        ],
+        [
+          "Als Kind",
+          "Sofakissen"
+        ],
+        [
+          "Lange davor",
+          "Segelboot"
+        ]
+      ],
+      "why": "The bigger the plans, the smaller the shopping bag."
+    },
+    {
+      "id": "adv6-wf-34",
+      "i": 18,
+      "w": "vorerst",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ich habe ___ Ja gesagt, aber nur zur Suppe. Für den Hauptgang brauche ich noch etwas ___.",
+      "en": "I've said yes for the time being, but only to the soup. For the main course I need a little more time.",
+      "options": [
+        [
+          "vorerst",
+          "Zeit"
+        ],
+        [
+          "vorerst",
+          "Salz"
+        ],
+        [
+          "vorerst",
+          "Besteck"
+        ],
+        [
+          "ein für alle Mal",
+          "Zeit"
+        ],
+        [
+          "endgültig",
+          "Zeit"
+        ],
+        [
+          "endgültig",
+          "Salz"
+        ]
+      ],
+      "why": "For him a menu is a long negotiation."
+    },
+    {
+      "id": "adv6-wf-35",
+      "i": 24,
+      "w": "gestern Abend",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Ich war ___ auf einem Konzert. Heute früh habe ich den Postboten mit „Zugabe!“ begrüßt.",
+      "en": "Last night I was at a concert. This morning I greeted the postman with \"Encore!\"",
+      "options": [
+        [
+          "gestern Abend"
+        ],
+        [
+          "noch nie"
+        ],
+        [
+          "heute Nachmittag"
+        ],
+        [
+          "vor zwanzig Jahren"
+        ],
+        [
+          "als kleines Kind"
+        ],
+        [
+          "im letzten Jahrhundert"
+        ]
+      ],
+      "why": "The concert was still in his head the next morning."
+    }
+  ]
+}
