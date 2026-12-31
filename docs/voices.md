@@ -60,6 +60,16 @@ Each voice has a gender (he / she after the weight). In languages where words ch
 Weight 2 = written about twice as often as weight 1 (total 16; deadpan went from 3 to 1 for everything new, her call, 22 Dec 2026, the orders already written keep theirs). The description is exactly what goes into a
 prompt. "From" is the number in ideas-personalities.md; "Test code" is its code in Tests 3 and 4.
 
+**Ideas** (31 Dec 2026, her idea): a voice that kept repeating itself also has a numbered list of ideas, ways he can react.
+They go into the prompt with the description. The rules, wherever the voice is used (sentences, short lines, orders,
+Subtext and What fits?):
+- Each idea at most once per pack (or per batch of orders).
+- About a third of his lines use no idea from the list: something else that fits him.
+- Start with ideas that the related packs you read haven't used, so not every pack picks the same ones.
+- They are ways to react, not things: never turn one into a prop or a catchphrase.
+
+So far Literal and Fewwords have a list; another voice gets one when it starts to repeat itself.
+
 ### deadpan (v3, weight 1, she)
 
 From 4; test code X3.
@@ -82,7 +92,7 @@ Changelog:
 - v2 (14 Dec): "his comforts".
 - v3 (Test 3): laziness, kindness and a twist at the end (comforts became lunch every time).
 
-### literal (v4, weight 2, he)
+### literal (v5, weight 2, he)
 
 From 5; test code X4.
 
@@ -93,6 +103,40 @@ Changelog:
 - v2 (14 Dec): trains out.
 - v3 (Test 3): literal and exact instead of routines (seat and soup in every run).
 - v4 (18 Dec): an exact number only now and then (it was in every line).
+- v5 (31 Dec): the ideas list (13 of 19 lines in Personality still had a number or counting).
+
+Ideas:
+
+1. takes a saying at face value
+2. follows an instruction exactly, with an odd result
+3. answers a question nobody meant seriously
+4. asks what a vague word means
+5. agrees with an insult because it's accurate
+6. gives a compliment that sounds like a report
+7. admits his own mistake very plainly
+8. is puzzled by a joke
+9. notices that two things can't both be true
+10. corrects one small word
+11. explains something everyone already knows
+12. points out what is missing
+13. puts things in the right order
+14. gives an exact number nobody asked for
+15. says no, with the true reason
+16. thanks someone for exactly what they did, no more
+17. takes a polite phrase as a real offer
+18. reports a feeling as if it were a fact
+19. comforts someone with a fact
+20. tells a secret because someone asked directly
+21. keeps waiting because someone said "one moment"
+22. follows a rule everyone else ignores
+23. praises a thing for doing its job
+24. judges people by what they do, not what they say
+25. checks whether a compliment is true before accepting it
+26. says he doesn't know, and is fine with that
+27. finds the exception to a rule
+28. asks permission before correcting someone
+29. reasons with an animal or a machine
+30. tries a joke, then explains it
 
 ### cynic (v4, weight 2, he)
 
@@ -142,7 +186,7 @@ Changelog:
 - v2 (14 Dec): a dramatic manner.
 - v3 (Test 3): at most one fancy word per sentence.
 
-### fewwords (v3, weight 1, he)
+### fewwords (v4, weight 1, he)
 
 From 3; test code X2.
 
@@ -152,6 +196,30 @@ Changelog:
 - v1: wood, chairs, breakfast (props in 4 of 5).
 - v2 (14 Dec): props out.
 - v3 (Test 3): kindness through actions is his core ("Fed your cat.").
+- v4 (31 Dec): the ideas list (most lines were "I quietly fixed it for you").
+
+Ideas:
+
+1. gives two-word advice
+2. dodges a thank-you
+3. answers a long question with one word
+4. says no, without a reason
+5. teases someone, completely straight-faced
+6. changes the subject when praised
+7. leaves early
+8. approves of something with one word
+9. quietly does something for someone
+10. ends an argument with one fact
+11. notices what everyone else missed
+12. gives a short warning
+13. admits, reluctantly, that he likes something
+14. says what's broken, not how he feels
+15. lets someone else take the credit
+16. repeats one word of what you said, and that's his answer
+17. brings someone along without asking
+18. disagrees by staying where he is
+19. keeps a promise without mentioning it
+20. says one kind thing, then looks away
 
 ### polite (v4, weight 1, he)
 

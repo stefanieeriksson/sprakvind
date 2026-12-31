@@ -16,7 +16,8 @@ format.
 
 - The line (`say`) is in the language being learned. The question, the answers, the translation and the "why" are
   in the course's **base language**: English for sv, es, de and fr; Swedish for en.
-- Written fresh in each language, never translated from another language's file.
+- Natural in each language. The best ideas may be borrowed from another language's file when they work very well, but
+  never translate a file question by question (her call, 31 Dec 2026).
 - In the voices (docs/voices.md), by weight: the 20-slot rotation.
 - Every question is built around one word of the pack (`i`, `w`). A right answer counts for that word only.
 - Six answers (Subtext) or six options (What fits?); exactly one right.
