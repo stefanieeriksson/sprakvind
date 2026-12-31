@@ -60,7 +60,7 @@
             {
               "w": "el arroz caldoso",
               "g": "m",
-              "en": "a brothy rice dish"
+              "en": "a soupy rice"
             },
             {
               "w": "el guiso de garbanzos",
@@ -104,7 +104,7 @@
             {
               "w": "el arroz caldoso",
               "g": "m",
-              "en": "a brothy rice dish"
+              "en": "a soupy rice"
             },
             {
               "w": "el guiso de garbanzos",
@@ -135,22 +135,22 @@
         }
       },
       "say": {
-        "m": "Comí {A+} la semana pasada tres días seguidos, así que hoy prefiero {B+}.",
-        "f": "Comí {A+} la semana pasada tres días seguidos, así que hoy prefiero {B+}."
+        "m": "La semana pasada comí {A} tres días seguidos. Ayer soñé que me perseguía. ¿Queda {B}?",
+        "f": "La semana pasada comí {A} tres días seguidos. Ayer soñé que me perseguía. ¿Queda {B}?"
       },
-      "en": "I ate {A+} three days in a row last week, so today I prefer {B+}.",
+      "en": "Last week I ate {A} three days in a row. Yesterday I dreamt that it was chasing me. Is there any {B} left?",
       "ask": "Which dish does he want today?",
       "answers": [
         {
-          "t": "He wants {B+}",
+          "t": "He wants {B}",
           "r": "right"
         },
         {
-          "t": "He wants {A+}",
+          "t": "He wants {A}",
           "r": "refused"
         },
         {
-          "t": "He wants both {A+} and {B+}",
+          "t": "He wants both {A} and {B}",
           "r": "added"
         },
         {
@@ -158,15 +158,15 @@
           "r": "lost"
         },
         {
-          "t": "He has never tried {A+}",
+          "t": "He has never tried {A}",
           "r": "literal"
         },
         {
-          "t": "He wants {A+} again tomorrow",
+          "t": "He wants {A} again tomorrow",
           "r": "part"
         }
       ],
-      "why": "After eating {A+} three days in a row last week, he picks {B+} today."
+      "why": "After three days of {A} and a nightmare, he hopes for {B}."
     },
     {
       "id": "adv6-st-3",
@@ -300,22 +300,22 @@
         }
       },
       "say": {
-        "m": "Llevo tomando {A+} todo el día. Si me traes otro, me duermo. Mejor {B+}.",
-        "f": "Llevo tomando {A+} todo el día. Si me traes otra, me duermo. Mejor {B+}."
+        "m": "Llevo todo el día tomando {A}. Ya hablo con el vaso. Tráeme {B}, antes de que me conteste.",
+        "f": "Llevo todo el día tomando {A}. Ya hablo con el vaso. Tráeme {B}, antes de que me conteste."
       },
-      "en": "I have been drinking {A+} all day. If you bring me another, I'll fall asleep. Better {B+}.",
+      "en": "I've been drinking {A} all day. I'm talking to the glass now. Bring me {B}, before it answers.",
       "ask": "What should you bring him?",
       "answers": [
         {
-          "t": "Bring him {B+}",
+          "t": "Bring him {B}",
           "r": "right"
         },
         {
-          "t": "Bring him {A+}",
+          "t": "Bring him {A}",
           "r": "refused"
         },
         {
-          "t": "Bring him both {A+} and {B+}",
+          "t": "Bring him both {A} and {B}",
           "r": "added"
         },
         {
@@ -323,7 +323,7 @@
           "r": "lost"
         },
         {
-          "t": "Bring him {A+} with ice",
+          "t": "Bring him {A} with ice",
           "r": "part"
         },
         {
@@ -331,7 +331,7 @@
           "r": "literal"
         }
       ],
-      "why": "He has had enough of {A+} all day and asks for {B+} instead."
+      "why": "A whole day of {A} is enough: he asks for {B}."
     },
     {
       "id": "adv6-st-5",
@@ -465,46 +465,46 @@
         }
       },
       "say": {
-        "m": "El precio de {A+} subió de la noche a la mañana. Compraremos {B+} mientras siga razonable.",
-        "f": "El precio de {A+} subió de la noche a la mañana. Compraremos {B+} mientras siga razonable."
+        "m": "De la noche a la mañana, el {A} cuesta el doble. Lo he saludado desde la calle y me he llevado el {B}.",
+        "f": "De la noche a la mañana, la {A} cuesta el doble. La he saludado desde la calle y me he llevado la {B}."
       },
-      "en": "The price of {A+} went up overnight. We'll buy {B+} while it's still reasonable.",
-      "ask": "Which sweet are they buying?",
+      "en": "Overnight, the {A} costs twice as much. I waved at it from the street and took the {B} home.",
+      "ask": "What did he buy?",
       "answers": [
         {
-          "t": "They are buying {B+}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "They are buying {A+}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "They are buying both {A+} and {B+}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "They are baking at home instead",
-          "r": "lost"
+          "t": "Nothing, he only waved",
+          "r": "literal"
         },
         {
-          "t": "Both prices doubled overnight",
+          "t": "Half of the {A}",
           "r": "part"
         },
         {
-          "t": "The bakery closed overnight",
+          "t": "Flour, to bake at home",
           "r": "lost"
         }
       ],
-      "why": "{A+} became too expensive overnight, so they choose {B+}."
+      "why": "The {A} only got a wave: it had become too expensive overnight, so he bought the {B}."
     },
     {
       "id": "adv6-st-7",
       "i": 6,
       "w": "desde hace siglos",
       "v": "fewwords@3",
-      "say": "Tengo tu paraguas azul desde hace siglos. Lo dejé en tu buzón esta mañana. Sin rodeos.",
-      "en": "I've had your blue umbrella for ages. I left it in your letterbox this morning. No fuss.",
+      "say": "Tengo tu paraguas azul desde hace siglos. Hoy llueve. Mira en tu buzón.",
+      "en": "I've had your blue umbrella for ages. It's raining today. Look in your letterbox.",
       "ask": "Where is the blue umbrella now?",
       "answers": [
         {
@@ -532,7 +532,7 @@
           "r": "lost"
         }
       ],
-      "why": "He quietly returned the umbrella to the letterbox this morning."
+      "why": "He gives it back on the very day you need it, and makes no fuss about it."
     },
     {
       "id": "adv6-st-8",
@@ -568,9 +568,9 @@
               "en": "a green basil plant"
             },
             {
-              "w": "la lavanda seca",
+              "w": "la lavanda morada",
               "g": "f",
-              "en": "a dried lavender plant"
+              "en": "a purple lavender plant"
             },
             {
               "w": "la menta fresca",
@@ -612,9 +612,9 @@
               "en": "a green basil plant"
             },
             {
-              "w": "la lavanda seca",
+              "w": "la lavanda morada",
               "g": "f",
-              "en": "a dried lavender plant"
+              "en": "a purple lavender plant"
             },
             {
               "w": "la menta fresca",
@@ -630,46 +630,46 @@
         }
       },
       "say": {
-        "m": "Un pájaro picoteó {A+} en mayo y desde entonces prefiero tener {B+} en la ventana.",
-        "f": "Un pájaro picoteó {A+} en mayo y desde entonces prefiero tener {B+} en la ventana."
+        "m": "En mayo un pájaro hizo su nido en el {A}. Desde entonces le pido permiso para regarlo. Con el {B} no hace falta.",
+        "f": "En mayo un pájaro hizo su nido en la {A}. Desde entonces le pido permiso para regarla. Con la {B} no hace falta."
       },
-      "en": "A bird pecked at {A+} in May and since then I prefer keeping {B+} on the sill.",
-      "ask": "Which plant sits on the windowsill now?",
+      "en": "In May a bird built its nest in the {A}. Since then I've asked its permission to water it. With the {B} there's no need.",
+      "ask": "Where does the bird live now?",
       "answers": [
         {
-          "t": "Only {B+}",
+          "t": "In the {A}",
           "r": "right"
         },
         {
-          "t": "Only {A+}",
+          "t": "In the {B}",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "In the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "No plants at all",
+          "t": "Nowhere, it needs permission",
+          "r": "literal"
+        },
+        {
+          "t": "In a tree in the park",
           "r": "lost"
         },
         {
-          "t": "The bird still visits {A+} daily",
-          "r": "part"
-        },
-        {
-          "t": "He moved {B+} indoors in May",
+          "t": "In a cage in the kitchen",
           "r": "lost"
         }
       ],
-      "why": "Since the bird pecked {A+}, he switched to keeping {B+} on the sill."
+      "why": "He asks the bird for permission, so it is still at home in the {A}."
     },
     {
       "id": "adv6-st-9",
       "i": 8,
       "w": "hace un momento",
       "v": "bigtalk@3",
-      "say": "Acabo de resolver el crucigrama difícil hace un momento. Bueno, casi entero. Dos palabras eran imposibles.",
-      "en": "I just solved the hard crossword just now. Well, almost all of it. Two words were impossible.",
+      "say": "He resuelto el crucigrama difícil hace un momento. Bueno, casi entero. Dos palabras eran imposibles.",
+      "en": "I solved the hard crossword just now. Well, almost all of it. Two words were impossible.",
       "ask": "Did he actually finish the crossword?",
       "answers": [
         {
@@ -795,22 +795,22 @@
         }
       },
       "say": {
-        "m": "Anteriormente {A+} estaba junto a la puerta, pero lo quité para dejar sitio a {B+}.",
-        "f": "Anteriormente {A+} estaba junto a la puerta, pero la quité para dejar sitio a {B+}."
+        "m": "Anteriormente entraba en casa con los ojos cerrados, por el {A} de la puerta. Con el {B} ya los abro.",
+        "f": "Anteriormente entraba en casa con los ojos cerrados, por la {A} de la puerta. Con la {B} ya los abro."
       },
-      "en": "Previously {A+} stood by the door, but I removed it to make room for {B+}.",
+      "en": "Previously I came home with my eyes closed, because of the {A} by the door. With the {B} I can open them.",
       "ask": "What stands by the door now?",
       "answers": [
         {
-          "t": "Only {B+}",
+          "t": "Only the {B}",
           "r": "right"
         },
         {
-          "t": "Only {A+}",
+          "t": "Only the {A}",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
@@ -818,7 +818,7 @@
           "r": "lost"
         },
         {
-          "t": "He painted {A+} by the door",
+          "t": "He painted the {A} by the door",
           "r": "part"
         },
         {
@@ -826,7 +826,7 @@
           "r": "lost"
         }
       ],
-      "why": "{A+} was previously there, and {B+} replaced it."
+      "why": "He couldn't bear to look at the {A}, so now the {B} stands there."
     },
     {
       "id": "adv6-st-11",
@@ -960,22 +960,22 @@
         }
       },
       "say": {
-        "m": "Algún día terminaré {A+}, pero esta tarde me apetece más empezar {B+}.",
-        "f": "Algún día terminaré {A+}, pero esta tarde me apetece más empezar {B+}."
+        "m": "Algún día terminaré {A+}. «Algún día» son dos palabras muy cómodas. Esta tarde, {B+} y el sofá.",
+        "f": "Algún día terminaré {A+}. «Algún día» son dos palabras muy cómodas. Esta tarde, {B+} y el sofá."
       },
-      "en": "One day I'll finish {A+}, but this afternoon I feel more like starting {B+}.",
+      "en": "One day I'll finish the {A}. 'One day' are two very comfortable words. This afternoon: the {B} and the sofa.",
       "ask": "What will he read this afternoon?",
       "answers": [
         {
-          "t": "He will read {B+}",
+          "t": "He will read the {B}",
           "r": "right"
         },
         {
-          "t": "He will finish {A+}",
+          "t": "He will finish the {A}",
           "r": "refused"
         },
         {
-          "t": "He will read both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
@@ -983,15 +983,15 @@
           "r": "lost"
         },
         {
-          "t": "He already finished {A+}",
+          "t": "He already finished the {A}",
           "r": "literal"
         },
         {
-          "t": "He lent {B+} to a friend",
+          "t": "He lent the {B} to a friend",
           "r": "lost"
         }
       ],
-      "why": "'One day' postpones {A+}; this afternoon he starts {B+}."
+      "why": "'One day' postpones the {A}; this afternoon he starts the {B}."
     },
     {
       "id": "adv6-st-13",
@@ -1125,38 +1125,38 @@
         }
       },
       "say": {
-        "m": "Iba a ponerme {A+}, pero a última hora vi las nubes y agarré {B+}.",
-        "f": "Iba a ponerme {A+}, pero a última hora vi las nubes y agarré {B+}."
+        "m": "Iba a salir con {A+}. A última hora vi a mi jefe con otro igual. He salido con {B+}.",
+        "f": "Iba a salir con {A+}. A última hora vi a mi jefe con otra igual. He salido con {B+}."
       },
-      "en": "I was going to wear {A+}, but at the last minute I saw the clouds and grabbed {B+}.",
-      "ask": "What did he end up taking?",
+      "en": "I was going to go out in the {A}. At the last minute I saw my boss in the same one. I went out in the {B}.",
+      "ask": "What is he wearing now?",
       "answers": [
         {
-          "t": "He took {B+}",
+          "t": "He took the {B}",
           "r": "right"
         },
         {
-          "t": "He took {A+}",
+          "t": "He took the {A}",
           "r": "refused"
         },
         {
-          "t": "He wore both {A+} and {B+}",
+          "t": "He wore both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He stayed home from the clouds",
+          "t": "The same as his boss",
+          "r": "literal"
+        },
+        {
+          "t": "Something he bought today",
           "r": "lost"
         },
         {
-          "t": "He forgot {B+} at home",
-          "r": "lost"
-        },
-        {
-          "t": "He changed back into {A+}",
+          "t": "The {A}, but inside out",
           "r": "part"
         }
       ],
-      "why": "Seeing clouds at the last minute made him switch from {A+} to {B+}."
+      "why": "He'd rather change at the last minute than match his boss, so he wears the {B}."
     },
     {
       "id": "adv6-st-15",
@@ -1290,10 +1290,10 @@
         }
       },
       "say": {
-        "m": "Me trajeron {A+} día tras día toda la semana. Si hoy aparece {B+}, me alegras el día.",
-        "f": "Me trajeron {A+} día tras día toda la semana. Si hoy aparece {B+}, me alegras el día."
+        "m": "Mi abuela me regala un {A} día tras día. Ya tengo catorce. Si mañana trae un {B}, lloro de alegría.",
+        "f": "Mi abuela me regala una {A} día tras día. Ya tengo catorce. Si mañana trae una {B}, lloro de alegría."
       },
-      "en": "They brought me {A+} day after day all week. If {B+} shows up today, you'll make my day.",
+      "en": "My grandma gives me {A+} day after day. I have fourteen now. If she brings {B+} tomorrow, I'll cry with joy.",
       "ask": "Which fruit would cheer him up?",
       "answers": [
         {
@@ -1321,7 +1321,7 @@
           "r": "lost"
         }
       ],
-      "why": "After getting {A+} day after day, he hopes for {B+} today."
+      "why": "Fourteen of the same fruit are enough: he is dreaming of {B+}."
     },
     {
       "id": "adv6-st-17",
@@ -1455,38 +1455,38 @@
         }
       },
       "say": {
-        "m": "Guardamos las maletas en {A+} por el momento. No metas nada en {B+}, que lo pintamos mañana.",
-        "f": "Guardamos las maletas en {A+} por el momento. No metas nada en {B+}, que la pintamos mañana."
+        "m": "Por el momento, las maletas están en {A+}. Mi cuñado está en {B+}, también por el momento. Desde 2019.",
+        "f": "Por el momento, las maletas están en {A+}. Mi cuñado está en {B+}, también por el momento. Desde 2019."
       },
-      "en": "We are keeping the suitcases in {A+} for the time being. Don't put anything in {B+}, we're painting it tomorrow.",
-      "ask": "Where should the suitcases go?",
+      "en": "For the time being, the suitcases are in {A+}. My brother-in-law is in {B+}, also for the time being. Since 2019.",
+      "ask": "Which part of the house would he like back?",
       "answers": [
         {
-          "t": "Into {A+}",
+          "t": "{B+}",
           "r": "right"
         },
         {
-          "t": "Into {B+}",
+          "t": "{A+}",
           "r": "refused"
         },
         {
-          "t": "Half in {A+} and half in {B+}",
+          "t": "{A+} and {B+}",
           "r": "added"
         },
         {
-          "t": "Outside in the street",
+          "t": "None, it's only for a while",
+          "r": "literal"
+        },
+        {
+          "t": "The kitchen",
           "r": "lost"
         },
         {
-          "t": "They are painting {A+} tomorrow",
-          "r": "part"
-        },
-        {
-          "t": "The suitcases are already gone",
+          "t": "The bathroom",
           "r": "lost"
         }
       ],
-      "why": "The suitcases stay temporarily in {A+} because {B+} is being painted."
+      "why": "\"For the time being\" has lasted since 2019: he would like {B+} without his brother-in-law."
     },
     {
       "id": "adv6-st-19",
@@ -1620,38 +1620,38 @@
         }
       },
       "say": {
-        "m": "Los vecinos se quejaron de {A+}, así que a partir de ahora solo ensayo con {B+}.",
-        "f": "Los vecinos se quejaron de {A+}, así que a partir de ahora solo ensayo con {B+}."
+        "m": "Los vecinos se quejaron del {A}. A partir de ahora solo toco el {B}. Suena más fuerte, pero de eso no se han quejado.",
+        "f": "Los vecinos se quejaron de la {A}. A partir de ahora solo toco la {B}. Suena más fuerte, pero de eso no se han quejado."
       },
-      "en": "The neighbours complained about {A+}, so from now on I only practise with {B+}.",
-      "ask": "Which instrument will he practise now?",
+      "en": "The neighbours complained about the {A}. From now on I only play the {B}. It's louder, but they haven't complained about that.",
+      "ask": "What will the neighbours hear now?",
       "answers": [
         {
-          "t": "Only {B+}",
+          "t": "Only the {B}",
           "r": "right"
         },
         {
-          "t": "Only {A+}",
+          "t": "Only the {A}",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He stopped playing music completely",
-          "r": "lost"
-        },
-        {
-          "t": "The neighbours loved {A+}",
+          "t": "Nothing, he has stopped playing",
           "r": "literal"
         },
         {
-          "t": "He gave {B+} to the neighbours",
+          "t": "Only the radio",
+          "r": "lost"
+        },
+        {
+          "t": "A choir",
           "r": "lost"
         }
       ],
-      "why": "After the complaint about {A+}, he switched to {B+} from now on."
+      "why": "He does what they asked and stops playing the {A}. The {B} is his little revenge."
     },
     {
       "id": "adv6-st-21",
@@ -1785,38 +1785,38 @@
         }
       },
       "say": {
-        "m": "Pásame {A+} y arreglo este cajón en un abrir y cerrar de ojos. Deja {B+} en la caja.",
-        "f": "Pásame {A+} y arreglo este cajón en un abrir y cerrar de ojos. Deja {B+} en la caja."
+        "m": "Dame el {A} y arreglo el cajón en un abrir y cerrar de ojos. El {B} guárdalo. La última vez nos quedamos sin puerta.",
+        "f": "Dame la {A} y arreglo el cajón en un abrir y cerrar de ojos. La {B} guárdala. La última vez nos quedamos sin puerta."
       },
-      "en": "Pass me {A+} and I'll fix this drawer in no time. Leave {B+} in the box.",
-      "ask": "Which tool should you hand him?",
+      "en": "Give me the {A} and I'll fix the drawer in no time. Put the {B} away. Last time we ended up without a door.",
+      "ask": "Which tool cost them a door?",
       "answers": [
         {
-          "t": "Hand him {A+}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "Hand him {B+}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Hand him both {A+} and {B+}",
+          "t": "The {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He needs no tools at all",
+          "t": "None, he fixes everything",
+          "r": "literal"
+        },
+        {
+          "t": "An axe",
           "r": "lost"
         },
         {
-          "t": "Hand him the entire toolbox",
-          "r": "part"
-        },
-        {
-          "t": "He wants to build a new box",
-          "r": "literal"
+          "t": "His bare hands",
+          "r": "lost"
         }
       ],
-      "why": "He asks for {A+} and tells you to leave {B+} behind."
+      "why": "He is quick with every tool, but the {B} has already done enough."
     },
     {
       "id": "adv6-st-23",
@@ -1953,19 +1953,19 @@
         "m": "Me encantó {A+} que me regalaste anoche. No hacía falta traer también {B+}, de verdad.",
         "f": "Me encantó {A+} que me regalaste anoche. No hacía falta traer también {B+}, de verdad."
       },
-      "en": "I loved {A+} you gave me last night. You really didn't need to bring {B+} as well.",
+      "en": "I loved the {A} you gave me last night. You really didn't need to bring the {B} as well.",
       "ask": "What did the guest bring last night?",
       "answers": [
         {
-          "t": "Both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "right"
         },
         {
-          "t": "Only {A+}",
+          "t": "Only the {A}",
           "r": "part"
         },
         {
-          "t": "Only {B+}",
+          "t": "Only the {B}",
           "r": "refused"
         },
         {
@@ -1973,15 +1973,15 @@
           "r": "lost"
         },
         {
-          "t": "He did not like {A+}",
+          "t": "He did not like the {A}",
           "r": "literal"
         },
         {
-          "t": "He asked for {B+} instead",
+          "t": "He asked for the {B} instead",
           "r": "lost"
         }
       ],
-      "why": "'You didn't need to bring {B+} as well' shows the guest actually brought both."
+      "why": "'You didn't need to bring the {B} as well' shows the guest actually brought both."
     },
     {
       "id": "adv6-st-25",
@@ -2115,22 +2115,22 @@
         }
       },
       "say": {
-        "m": "Al principio nadie tocó {A+}, pero al cabo de un rato no quedó nada. Solo sobró {B+}.",
-        "f": "Al principio nadie tocó {A+}, pero al cabo de un rato no quedó nada. Solo sobró {B+}."
+        "m": "Al cabo de un rato ya no quedaba nada del {A}. El {B} lo hice yo. Nadie lo ha mirado. Estoy bien.",
+        "f": "Al cabo de un rato ya no quedaba nada de la {A}. La {B} la hice yo. Nadie la ha mirado. Estoy bien."
       },
-      "en": "At first nobody touched {A+}, yet after a while nothing was left. Only {B+} remained.",
-      "ask": "Which sweet is still left on the table?",
+      "en": "After a while there was nothing left of the {A}. I made the {B}. Nobody has looked at it. I'm fine.",
+      "ask": "What is still on the table?",
       "answers": [
         {
-          "t": "Only {B+}",
+          "t": "Only the {B}",
           "r": "right"
         },
         {
-          "t": "Only {A+}",
+          "t": "Only the {A}",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
@@ -2138,15 +2138,15 @@
           "r": "lost"
         },
         {
-          "t": "Nobody touched {A+} all evening",
+          "t": "Nobody touched the {A} all evening",
           "r": "literal"
         },
         {
-          "t": "Half of {A+} is still there",
+          "t": "Half of the {A} is still there",
           "r": "part"
         }
       ],
-      "why": "{A+} was completely eaten after a while, leaving only {B+}."
+      "why": "Everybody wanted the {A}. Nobody tried his {B}, and he is not fine at all."
     },
     {
       "id": "adv6-st-27",
@@ -2280,22 +2280,22 @@
         }
       },
       "say": {
-        "m": "El camarero me ofreció {A+} una y otra vez, pero yo seguí firme con {B+}.",
-        "f": "El camarero me ofreció {A+} una y otra vez, pero yo seguí firme con {B+}."
+        "m": "El camarero me ofreció {A+} una y otra vez. Le dije que no en tres idiomas. Estoy muy contento con {B+}.",
+        "f": "El camarero me ofreció {A+} una y otra vez. Le dije que no en tres idiomas. Estoy muy contento con {B+}."
       },
-      "en": "The waiter offered me {A+} over and over, but I stood firm with {B+}.",
+      "en": "The waiter offered me the {A} over and over. I said no in three languages. I'm very happy with the {B}.",
       "ask": "What did he actually drink?",
       "answers": [
         {
-          "t": "He drank {B+}",
+          "t": "He drank the {B}",
           "r": "right"
         },
         {
-          "t": "He drank {A+}",
+          "t": "He drank the {A}",
           "r": "refused"
         },
         {
-          "t": "He drank both {A+} and {B+}",
+          "t": "He drank both the {A} and the {B}",
           "r": "added"
         },
         {
@@ -2303,15 +2303,15 @@
           "r": "lost"
         },
         {
-          "t": "He finally gave in to {A+}",
+          "t": "He finally gave in to the {A}",
           "r": "literal"
         },
         {
-          "t": "He shared {A+} with the waiter",
+          "t": "He shared the {A} with the waiter",
           "r": "lost"
         }
       ],
-      "why": "Despite repeated offers of {A+}, he stuck to {B+}."
+      "why": "Despite repeated offers of the {A}, he stuck to the {B}."
     },
     {
       "id": "adv6-st-29",
@@ -2445,11 +2445,11 @@
         }
       },
       "say": {
-        "m": "Cada año pierdo {A+} en el tren, así que este invierno solo viajo con {B+}.",
-        "f": "Cada año pierdo {A+} en el tren, así que este invierno solo viajo con {B+}."
+        "m": "Cada año pierdo un {A} en el tren. Alguien, en algún sitio, tiene ya ocho. Este año viajo con un {B}.",
+        "f": "Cada año pierdo una {A} en el tren. Alguien, en algún sitio, tiene ya ocho. Este año viajo con una {B}."
       },
-      "en": "Every year I lose {A+} on the train, so this winter I only travel with {B+}.",
-      "ask": "What does he take on train trips this winter?",
+      "en": "Every year I lose {A+} on the train. Somebody, somewhere, has eight by now. This year I'm travelling with {B+}.",
+      "ask": "What does he take on the train this year?",
       "answers": [
         {
           "t": "Only {B+}",
@@ -2476,7 +2476,7 @@
           "r": "lost"
         }
       ],
-      "why": "Because he loses {A+} every year, he leaves it behind and travels with {B+}."
+      "why": "After eight lost ones he has given up: no more {A}, this time it is {B+}."
     },
     {
       "id": "adv6-st-31",
@@ -2535,7 +2535,7 @@
             {
               "w": "el arroz caldoso",
               "g": "m",
-              "en": "a brothy rice dish"
+              "en": "a soupy rice"
             },
             {
               "w": "el guiso de garbanzos",
@@ -2579,7 +2579,7 @@
             {
               "w": "el arroz caldoso",
               "g": "m",
-              "en": "a brothy rice dish"
+              "en": "a soupy rice"
             },
             {
               "w": "el guiso de garbanzos",
@@ -2610,22 +2610,22 @@
         }
       },
       "say": {
-        "m": "Íbamos a cenar {A+}, pero a última hora faltaba sal y pedimos {B+} en la esquina.",
-        "f": "Íbamos a cenar {A+}, pero a última hora faltaba sal y pedimos {B+} en la esquina."
+        "m": "Íbamos a cenar {A} hecho por mí. A última hora me puse nervioso y pedí {B} en el bar. Me ha salido buenísimo.",
+        "f": "Íbamos a cenar {A} hecha por mí. A última hora me puse nervioso y pedí {B} en el bar. Me ha salido buenísima."
       },
-      "en": "We were going to have {A+} for dinner, but at the last minute we had no salt and ordered {B+} on the corner.",
+      "en": "We were going to have {A} made by me. At the last minute I got nervous and ordered {B} from the bar. It turned out delicious.",
       "ask": "What did they actually eat for dinner?",
       "answers": [
         {
-          "t": "They ate {B+}",
+          "t": "They ate {B}",
           "r": "right"
         },
         {
-          "t": "They ate {A+}",
+          "t": "They ate {A}",
           "r": "refused"
         },
         {
-          "t": "They ate both {A+} and {B+}",
+          "t": "They ate both {A} and {B}",
           "r": "added"
         },
         {
@@ -2633,7 +2633,7 @@
           "r": "lost"
         },
         {
-          "t": "They borrowed salt and cooked {A+}",
+          "t": "They borrowed salt and cooked {A}",
           "r": "part"
         },
         {
@@ -2641,15 +2641,15 @@
           "r": "lost"
         }
       ],
-      "why": "They abandoned {A+} at the last minute and ordered {B+} instead."
+      "why": "He takes the credit, but the bar made the {B}."
     },
     {
       "id": "adv6-st-33",
       "i": 18,
       "w": "cuanto antes",
       "v": "deadpan@3",
-      "say": "Hay que arreglar ese escalón cuanto antes. Ayer dio un salto hasta el cartero, y eso que ya lo conoce.",
-      "en": "We must fix that step as soon as possible. Yesterday even the postman jumped, and he knows it well.",
+      "say": "Hay que arreglar ese escalón cuanto antes. El cartero ya me lanza las cartas desde la calle.",
+      "en": "We must fix that step as soon as possible. The postman now throws me my letters from the street.",
       "ask": "What is wrong with the step?",
       "answers": [
         {
@@ -2661,7 +2661,7 @@
           "r": "lost"
         },
         {
-          "t": "The postman loves jumping over steps",
+          "t": "The postman is too lazy to climb it",
           "r": "literal"
         },
         {
@@ -2677,7 +2677,7 @@
           "r": "lost"
         }
       ],
-      "why": "Even someone who knows the step well nearly tripped on it, so it urgently needs fixing."
+      "why": "The postman won't set foot on it any more: he has probably already fallen once."
     },
     {
       "id": "adv6-st-34",
@@ -2775,22 +2775,22 @@
         }
       },
       "say": {
-        "m": "Probé {A+} por primera vez ayer y me pareció ácido. Hoy vuelvo encantado a {B+}.",
-        "f": "Probé {A+} por primera vez ayer y me pareció ácida. Hoy vuelvo encantado a {B+}."
+        "m": "Ayer probé un {A} por primera vez. Mi cara todavía no ha vuelto a su sitio. Hoy, mi {B} de siempre.",
+        "f": "Ayer probé una {A} por primera vez. Mi cara todavía no ha vuelto a su sitio. Hoy, mi {B} de siempre."
       },
-      "en": "I tried {A+} for the first time yesterday and found it sour. Today I'm happily going back to {B+}.",
+      "en": "Yesterday I tried {A+} for the first time. My face still hasn't gone back to normal. Today, my usual {B}.",
       "ask": "Which fruit is he eating today?",
       "answers": [
         {
-          "t": "He is eating {B+}",
+          "t": "He is eating the {B}",
           "r": "right"
         },
         {
-          "t": "He is eating {A+}",
+          "t": "He is eating the {A}",
           "r": "refused"
         },
         {
-          "t": "He is eating both {A+} and {B+}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
@@ -2798,15 +2798,15 @@
           "r": "lost"
         },
         {
-          "t": "He loved the taste of {A+}",
+          "t": "He loved the taste of the {A}",
           "r": "literal"
         },
         {
-          "t": "He has never tried {B+}",
+          "t": "He has never tried the {B}",
           "r": "part"
         }
       ],
-      "why": "He found {A+} too sour yesterday, so today he returns to {B+}."
+      "why": "His face says what he thought of the {A}, so he goes back to the {B}."
     },
     {
       "id": "adv6-st-35",
@@ -2852,14 +2852,14 @@
       "w": "toda la noche",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Los grillos cantaron bajo mi ventana ___, así que me levanté con los ojos cerrados.",
-      "en": "The crickets sang under my window all night, so I got up with my eyes closed.",
+      "say": "Los grillos cantaron bajo mi ventana ___. Me levanté con los ojos cerrados. Gracias, naturaleza.",
+      "en": "The crickets sang under my window all night. I got up with my eyes closed. Thank you, nature.",
       "options": [
         [
           "toda la noche"
         ],
         [
-          "cada febrero"
+          "por la tarde"
         ],
         [
           "un segundo"
@@ -2868,13 +2868,13 @@
           "al mediodía"
         ],
         [
-          "el mes pasado"
+          "hasta las nueve"
         ],
         [
-          "en otoño"
+          "un ratito"
         ]
       ],
-      "why": "Waking up barely able to open his eyes shows the crickets kept him awake all night."
+      "why": "He couldn't open his eyes in the morning: he hadn't slept at all."
     },
     {
       "id": "adv6-wf-2",
@@ -2882,35 +2882,35 @@
       "w": "la semana pasada",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Sembré esas albahacas ___, y ya han salido dos ___ verdes.",
-      "en": "I sowed that basil last week, and two green shoots have already come up.",
+      "say": "Planté la albahaca ___. ¿Eso son dos ___ o son malas hierbas? ¿Espero a que me lo digan?",
+      "en": "I planted the basil last week. Are those two leaves, or are they weeds? Do I wait for them to tell me?",
       "options": [
         [
           "la semana pasada",
-          "brotes"
-        ],
-        [
-          "la semana próxima",
-          "brotes"
-        ],
-        [
-          "la semana pasada",
-          "árboles"
-        ],
-        [
-          "mañana",
           "hojas"
         ],
         [
-          "en dos años",
-          "semillas"
+          "la semana pasada",
+          "troncos"
         ],
         [
-          "hace diez años",
-          "ramas"
+          "hace un minuto",
+          "hojas"
+        ],
+        [
+          "la semana pasada",
+          "tomates"
+        ],
+        [
+          "hace un minuto",
+          "tomates"
+        ],
+        [
+          "esta mañana",
+          "troncos"
         ]
       ],
-      "why": "Sowing basil last week fits small green shoots already appearing."
+      "why": "A week is just enough for two tiny leaves, so small that he is not sure what they are."
     },
     {
       "id": "adv6-wf-3",
@@ -2918,35 +2918,35 @@
       "w": "la semana que viene",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Las obras del teatro acaban el domingo, así que el estreno será ___ en la sala ___.",
-      "en": "The theatre works finish on Sunday, so the premiere will be next week in the main hall.",
+      "say": "El estreno es ___ y tengo una sola frase. De momento me sé la ___.",
+      "en": "The premiere is next week and I have only one line. So far I know half of it.",
       "options": [
         [
           "la semana que viene",
-          "principal"
+          "mitad"
         ],
         [
           "la semana que viene",
-          "cerrada"
+          "salida"
         ],
         [
-          "ayer por la tarde",
-          "principal"
+          "dentro de diez años",
+          "mitad"
         ],
         [
-          "el año pasado",
-          "nueva"
+          "cada martes",
+          "mitad"
         ],
         [
-          "hace un mes",
-          "grande"
+          "la semana que viene",
+          "hora"
         ],
         [
-          "anteayer",
-          "central"
+          "cada martes",
+          "salida"
         ]
       ],
-      "why": "Finishing on Sunday means the premiere takes place next week in the main hall."
+      "why": "One line, one week, and he only knows half: he should be worried."
     },
     {
       "id": "adv6-wf-4",
@@ -2954,8 +2954,8 @@
       "w": "todo el día",
       "v": "fewwords@3",
       "gaps": 1,
-      "say": "No paró de llover ___, y al anochecer el patio parecía una pequeña piscina.",
-      "en": "It did not stop raining all day, and by dusk the courtyard looked like a small pool.",
+      "say": "Llovió ___. El patio es una piscina. Tu gato está en mi sofá.",
+      "en": "It rained all day. The courtyard is a pool. Your cat is on my sofa.",
       "options": [
         [
           "todo el día"
@@ -2964,19 +2964,19 @@
           "dos minutos"
         ],
         [
-          "al amanecer"
+          "un poquito"
         ],
         [
-          "en enero"
+          "casi nada"
         ],
         [
-          "a veces"
+          "un instante"
         ],
         [
-          "cada lunes"
+          "muy lejos"
         ]
       ],
-      "why": "A courtyard turning into a pool by dusk shows continuous rain all day."
+      "why": "It takes hours of rain to turn a courtyard into a pool. He brought the cat in without a fuss."
     },
     {
       "id": "adv6-wf-5",
@@ -2984,8 +2984,8 @@
       "w": "cada año",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Las cigüeñas regresan al campanario ___, justo cuando llega la ___.",
-      "en": "The storks return to the bell tower every year, right when spring arrives.",
+      "say": "Las cigüeñas vuelven a mi tejado ___ con la ___. Les dejo la chimenea libre. Nunca les he cobrado.",
+      "en": "The storks come back to my roof every year with the spring. I leave the chimney free for them. I have never charged them.",
       "options": [
         [
           "cada año",
@@ -2996,23 +2996,23 @@
           "medianoche"
         ],
         [
-          "una sola vez",
+          "cada hora",
+          "primavera"
+        ],
+        [
+          "cada año",
+          "maleta"
+        ],
+        [
+          "cada diez minutos",
           "primavera"
         ],
         [
           "cada hora",
-          "tormenta"
-        ],
-        [
-          "nunca",
-          "primavera"
-        ],
-        [
-          "cada jueves",
-          "nieve"
+          "maleta"
         ]
       ],
-      "why": "Migrating storks return every year as spring arrives."
+      "why": "Storks come back once a year, in spring, and he is a very kind landlord."
     },
     {
       "id": "adv6-wf-6",
@@ -3020,8 +3020,8 @@
       "w": "de la noche a la mañana",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Nadie conocía aquella receta, pero se volvió ___ ___ tras salir en la tele.",
-      "en": "Nobody knew that recipe, yet it became famous overnight after appearing on TV.",
+      "say": "Mi receta se hizo ___ ___. Salió en las noticias, con los bomberos.",
+      "en": "My recipe became famous overnight. It was on the news, with the fire brigade.",
       "options": [
         [
           "famosa",
@@ -3029,26 +3029,26 @@
         ],
         [
           "famosa",
-          "hace un siglo"
+          "poco a poco"
         ],
         [
           "secreta",
           "de la noche a la mañana"
         ],
         [
-          "antigua",
-          "en tres horas"
+          "famosa",
+          "a largo plazo"
         ],
         [
-          "salada",
-          "el lunes"
+          "aburrida",
+          "de la noche a la mañana"
         ],
         [
-          "lenta",
-          "al mediodía"
+          "secreta",
+          "poco a poco"
         ]
       ],
-      "why": "Appearing on TV turns an unknown recipe famous overnight."
+      "why": "One evening on the news and everybody knows it. He calls that fame."
     },
     {
       "id": "adv6-wf-7",
@@ -3056,8 +3056,8 @@
       "w": "desde hace siglos",
       "v": "fussy@4",
       "gaps": 1,
-      "say": "La fuente de piedra está seca ___ y ya crecen flores entre sus grietas.",
-      "en": "The stone fountain has been dry for ages and flowers are already growing between its cracks.",
+      "say": "Dices que has regado el geranio. Este geranio está seco ___. Tiene telarañas. Tiene historia.",
+      "en": "You say you've watered the geranium. This geranium has been dry for ages. It has cobwebs. It has a history.",
       "options": [
         [
           "desde hace siglos"
@@ -3066,19 +3066,19 @@
           "desde esta mañana"
         ],
         [
-          "para el viernes"
+          "desde hace un minuto"
         ],
         [
-          "en cinco minutos"
+          "desde la hora de comer"
         ],
         [
-          "mañana temprano"
+          "desde ayer"
         ],
         [
-          "por un instante"
+          "desde el desayuno"
         ]
       ],
-      "why": "Flowers growing in the cracks show the fountain has been dry for ages."
+      "why": "Cobwebs on a plant: nobody has watered it for a very long time."
     },
     {
       "id": "adv6-wf-8",
@@ -3086,35 +3086,35 @@
       "w": "desde entonces",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Se rompió un diente con un turrón duro en Navidad y ___ solo come postres ___.",
-      "en": "He chipped a tooth on hard nougat at Christmas and since then he only eats soft desserts.",
+      "say": "¡Me rompí un diente con un turrón, y ___ solo como cosas ___! ¡El dentista me ha adoptado!",
+      "en": "I broke a tooth on some nougat, and since then I only eat soft things! The dentist has adopted me!",
       "options": [
         [
           "desde entonces",
-          "blandos"
+          "blandas"
         ],
         [
           "desde entonces",
-          "duros"
+          "duras"
         ],
         [
           "hasta entonces",
-          "blandos"
+          "blandas"
         ],
         [
-          "antes",
-          "helados"
-        ],
-        [
-          "el año que viene",
-          "dulces"
-        ],
-        [
-          "pronto",
+          "desde entonces",
           "crujientes"
+        ],
+        [
+          "una vez al año",
+          "blandas"
+        ],
+        [
+          "hasta entonces",
+          "duras"
         ]
       ],
-      "why": "Breaking a tooth on hard nougat makes him stick to soft desserts since then."
+      "why": "After the accident he is careful with his teeth, at least with those."
     },
     {
       "id": "adv6-wf-9",
@@ -3122,8 +3122,8 @@
       "w": "hace un momento",
       "v": "wit@3",
       "gaps": 2,
-      "say": "El pan todavía está ___ porque el panadero lo sacó del horno ___.",
-      "en": "The bread is still warm because the baker took it out of the oven just now.",
+      "say": "El pan está ___ porque el panadero lo ha sacado ___. No es que yo lleve en la puerta desde las seis.",
+      "en": "The bread is hot because the baker took it out just now. It's not that I've been at the door since six.",
       "options": [
         [
           "caliente",
@@ -3135,22 +3135,22 @@
         ],
         [
           "caliente",
-          "el verano pasado"
-        ],
-        [
-          "seco",
-          "hace dos días"
+          "hace tres días"
         ],
         [
           "frío",
-          "ahora mismo"
+          "hace un momento"
         ],
         [
-          "viejo",
-          "esta tarde"
+          "caliente",
+          "hace un mes"
+        ],
+        [
+          "helado",
+          "hace un momento"
         ]
       ],
-      "why": "Bread is still warm when the baker took it out of the oven just now."
+      "why": "Hot bread has just left the oven, and he was there to see it."
     },
     {
       "id": "adv6-wf-10",
@@ -3158,29 +3158,29 @@
       "w": "anteriormente",
       "v": "literal@4",
       "gaps": 1,
-      "say": "Ahora es una librería tranquila, aunque ___ funcionó durante años como imprenta.",
-      "en": "Now it is a quiet bookshop, although previously it operated for years as a printing press.",
+      "say": "Ahora es una librería. ___ fue una imprenta. Antes de eso, un prado. Antes de eso, no hay datos.",
+      "en": "Now it is a bookshop. Previously it was a printing works. Before that, a meadow. Before that, there is no data.",
       "options": [
         [
-          "anteriormente"
+          "Anteriormente"
         ],
         [
-          "próximamente"
+          "Al mismo tiempo"
         ],
         [
-          "dentro de poco"
+          "Nunca"
         ],
         [
-          "hoy mismo"
+          "Esta mañana"
         ],
         [
-          "en el futuro"
+          "Por error"
         ],
         [
-          "esta noche"
+          "Por un minuto"
         ]
       ],
-      "why": "The contrast with 'ahora' and past tense 'funcionó' requires 'anteriormente'."
+      "why": "He goes back in time, step by step: now, previously, before that."
     },
     {
       "id": "adv6-wf-11",
@@ -3188,8 +3188,8 @@
       "w": "el otro día",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Me crucé con tu primo en la estación ___, cargando una ___ enorme.",
-      "en": "I bumped into your cousin at the station the other day, carrying an enormous suitcase.",
+      "say": "Vi a tu primo en la estación ___, con una ___ enorme. Me dijo que venía a tu casa solo a tomar café.",
+      "en": "I saw your cousin at the station the other day, with an enormous suitcase. He told me he was only coming to your place for a coffee.",
       "options": [
         [
           "el otro día",
@@ -3197,26 +3197,26 @@
         ],
         [
           "el otro día",
-          "estación"
+          "cuchara"
         ],
         [
-          "la próxima semana",
+          "hace cien años",
           "maleta"
         ],
         [
-          "cada verano",
-          "mochila"
+          "el otro día",
+          "servilleta"
         ],
         [
-          "en tres días",
-          "bolsa"
+          "en otra vida",
+          "maleta"
         ],
         [
-          "a menudo",
-          "cesta"
+          "hace cien años",
+          "cuchara"
         ]
       ],
-      "why": "Bumping into someone at a station recently fits carrying an enormous suitcase the other day."
+      "why": "Nobody brings a big suitcase for a coffee: he's planning to stay."
     },
     {
       "id": "adv6-wf-12",
@@ -3224,35 +3224,35 @@
       "w": "algún día",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Todavía no tengo ahorros suficientes, pero ___ quiero ___ mi propio velero.",
-      "en": "I still do not have enough savings, yet one day I want to buy my own sailboat.",
+      "say": "___ compraré un barco. ¿De vela o de motor? ¿Y si me ___? Mejor empiezo por unas botas de agua.",
+      "en": "One day I'll buy a boat. With sails or with an engine? And what if I get seasick? I'd better start with some wellies.",
       "options": [
         [
-          "algún día",
-          "comprar"
+          "Algún día",
+          "mareo"
         ],
         [
-          "algún día",
-          "olvidar"
+          "Algún día",
+          "peino"
         ],
         [
-          "ayer",
-          "comprar"
+          "Dentro de un minuto",
+          "mareo"
         ],
         [
-          "el martes pasado",
-          "construir"
+          "Algún día",
+          "despierto"
         ],
         [
-          "hace años",
-          "vender"
+          "Cada media hora",
+          "mareo"
         ],
         [
-          "recién",
-          "pintar"
+          "Cada media hora",
+          "peino"
         ]
       ],
-      "why": "Not having enough savings yet points to a future wish to buy a sailboat one day."
+      "why": "It is a dream for later: first he worries about sails, engines and his stomach."
     },
     {
       "id": "adv6-wf-13",
@@ -3260,14 +3260,14 @@
       "w": "al mismo tiempo",
       "v": "joker@3",
       "gaps": 1,
-      "say": "El teléfono sonó y la leche se salió del cazo ___, así que no supe adónde correr.",
-      "en": "The phone rang and the milk boiled over at the same time, so I did not know where to run.",
+      "say": "Sonó el teléfono, se salió la leche y llamaron a la puerta, todo ___. Abrí la nevera.",
+      "en": "The phone rang, the milk boiled over and somebody knocked on the door, all at the same time. I opened the fridge.",
       "options": [
         [
           "al mismo tiempo"
         ],
         [
-          "por separado"
+          "por turnos"
         ],
         [
           "en días distintos"
@@ -3276,13 +3276,13 @@
           "con calma"
         ],
         [
-          "por turnos"
+          "muy despacio"
         ],
         [
-          "un mes después"
+          "en silencio"
         ]
       ],
-      "why": "Not knowing which way to run means both emergencies happened at the same time."
+      "why": "Three things at once were too many, so he did a fourth one that didn't help."
     },
     {
       "id": "adv6-wf-14",
@@ -3290,35 +3290,35 @@
       "w": "a última hora",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "El tren ya cerraba las puertas cuando él ___ al vagón ___.",
-      "en": "The train was already closing its doors when he jumped into the carriage at the last minute.",
+      "say": "Salté al tren ___, cuando ya se cerraban las puertas. Era el tren ___. He visto Albacete.",
+      "en": "I jumped onto the train at the last minute, when the doors were already closing. It was the wrong train. I have seen Albacete.",
       "options": [
         [
-          "saltó",
-          "a última hora"
+          "a última hora",
+          "equivocado"
         ],
         [
-          "durmió",
-          "a última hora"
+          "a última hora",
+          "correcto"
         ],
         [
-          "saltó",
-          "con mucha antelación"
+          "con mucha antelación",
+          "equivocado"
         ],
         [
-          "subió",
-          "el día anterior"
+          "a última hora",
+          "de siempre"
         ],
         [
-          "bajó",
-          "dos horas antes"
+          "dos horas antes",
+          "equivocado"
         ],
         [
-          "entró",
-          "despacio"
+          "con mucha antelación",
+          "correcto"
         ]
       ],
-      "why": "Doors already closing means he had to jump aboard at the last minute."
+      "why": "She only just made it, and it took her somewhere she never meant to go."
     },
     {
       "id": "adv6-wf-15",
@@ -3326,35 +3326,35 @@
       "w": "las veinticuatro horas",
       "v": "wit@3",
       "gaps": 2,
-      "say": "El faro del puerto debe vigilarse ___, porque los barcos pasan también de ___.",
-      "en": "The harbour lighthouse must be watched around the clock, because ships pass at night too.",
+      "say": "Ese bar abre ___. Lo sé porque a las cuatro de la ___ hacen unas croquetas buenísimas.",
+      "en": "That bar is open around the clock. I know because at four in the morning they make delicious croquettes.",
       "options": [
         [
           "las veinticuatro horas",
-          "noche"
-        ],
-        [
-          "las veinticuatro horas",
-          "vacaciones"
-        ],
-        [
-          "por la mañana",
-          "noche"
-        ],
-        [
-          "los domingos",
-          "tarde"
-        ],
-        [
-          "dos horas",
           "madrugada"
         ],
         [
-          "en verano",
-          "prisa"
+          "las veinticuatro horas",
+          "tarde"
+        ],
+        [
+          "hasta medianoche",
+          "madrugada"
+        ],
+        [
+          "solo a mediodía",
+          "madrugada"
+        ],
+        [
+          "hasta las diez",
+          "madrugada"
+        ],
+        [
+          "las veinticuatro horas",
+          "semana"
         ]
       ],
-      "why": "Ships passing at night too requires watching the lighthouse around the clock."
+      "why": "Croquettes at four in the morning are the proof, and he has checked it himself."
     },
     {
       "id": "adv6-wf-16",
@@ -3362,29 +3362,29 @@
       "w": "día tras día",
       "v": "literal@4",
       "gaps": 1,
-      "say": "El mismo zorro esperaba junto a la valla ___, hasta que el granjero le puso nombre.",
-      "en": "The same fox waited by the fence day after day, until the farmer gave it a name.",
+      "say": "El zorro viene a la valla ___. He contado cuarenta y un días. Creo que es mío. Él cree lo mismo de mí.",
+      "en": "The fox comes to the fence day after day. I have counted forty-one days. I think it is mine. It thinks the same about me.",
       "options": [
         [
           "día tras día"
         ],
         [
-          "una única vez"
-        ],
-        [
-          "por error"
-        ],
-        [
-          "sin querer"
+          "una sola vez"
         ],
         [
           "rara vez"
         ],
         [
-          "en secreto"
+          "por error"
+        ],
+        [
+          "una vez al mes"
+        ],
+        [
+          "casi nunca"
         ]
       ],
-      "why": "The farmer naming the fox shows it came back repeatedly, day after day."
+      "why": "Forty-one days in a row: that is a friendship."
     },
     {
       "id": "adv6-wf-17",
@@ -3392,35 +3392,35 @@
       "w": "a largo plazo",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Arreglar bien las ventanas cuesta más hoy, pero ahorra ___ ___.",
-      "en": "Fixing the windows properly costs more today, yet it saves energy in the long run.",
+      "say": "Las ventanas baratas son una ganga. ___, las pagas dos veces: una al comprarlas y otra al ___.",
+      "en": "Cheap windows are a bargain. In the long run you pay for them twice: once when you buy them and once when you replace them.",
       "options": [
         [
-          "energía",
-          "a largo plazo"
+          "A largo plazo",
+          "cambiarlas"
         ],
         [
-          "ruido",
-          "a largo plazo"
+          "De momento",
+          "cambiarlas"
         ],
         [
-          "energía",
-          "al principio"
+          "A largo plazo",
+          "mirarlas"
         ],
         [
-          "dinero",
-          "en marzo"
+          "A largo plazo",
+          "cerrarlas"
         ],
         [
-          "tiempo",
-          "el mes pasado"
+          "Por primera vez",
+          "cambiarlas"
         ],
         [
-          "calor",
-          "de golpe"
+          "De momento",
+          "mirarlas"
         ]
       ],
-      "why": "Contrasting 'costs more today' points to saving energy in the long run."
+      "why": "Cheap things break, and the bill comes back some years later."
     },
     {
       "id": "adv6-wf-18",
@@ -3428,35 +3428,35 @@
       "w": "por el momento",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "El tejado aguanta ___, aunque en primavera necesitaremos una ___ completa.",
-      "en": "The roof holds for the time being, although in spring we will need a full repair.",
+      "say": "El tejado aguanta ___. ¿Llamo a alguien o pongo otro ___? Ya van cinco, y uno es la ensaladera.",
+      "en": "The roof is holding for the time being. Do I call somebody, or put out another bucket? That's five already, and one of them is the salad bowl.",
       "options": [
         [
           "por el momento",
-          "reparación"
+          "cubo"
         ],
         [
           "por el momento",
-          "lluvia"
+          "cuadro"
         ],
         [
           "para siempre",
-          "reparación"
+          "cubo"
         ],
         [
-          "nunca",
-          "obra"
+          "de maravilla",
+          "cubo"
         ],
         [
-          "eternamente",
-          "escalera"
+          "por el momento",
+          "disco"
         ],
         [
-          "jamás",
-          "pintura"
+          "para siempre",
+          "cuadro"
         ]
       ],
-      "why": "Needing a full repair in spring means the roof is only holding for the time being."
+      "why": "It holds, but with five buckets under it: not for much longer."
     },
     {
       "id": "adv6-wf-19",
@@ -3464,29 +3464,29 @@
       "w": "cuanto antes",
       "v": "joker@3",
       "gaps": 1,
-      "say": "El helado se está derritiendo en la bolsa, así que vuelve a casa ___.",
-      "en": "The ice cream is melting in the bag, so get back home as soon as possible.",
+      "say": "El helado se está derritiendo en la bolsa. Vuelve a casa ___. Y trae una pajita.",
+      "en": "The ice cream is melting in the bag. Come home as soon as possible. And bring a straw.",
       "options": [
         [
           "cuanto antes"
         ],
         [
-          "el próximo mes"
-        ],
-        [
           "sin ninguna prisa"
         ],
         [
-          "al año siguiente"
+          "dando un paseo"
         ],
         [
-          "con calma"
+          "la semana que viene"
         ],
         [
-          "más adelante"
+          "algún día"
+        ],
+        [
+          "al cabo de un rato"
         ]
       ],
-      "why": "Melting ice cream means you need to get home as soon as possible."
+      "why": "Melting ice cream is urgent. The straw is plan B."
     },
     {
       "id": "adv6-wf-20",
@@ -3494,35 +3494,35 @@
       "w": "a partir de ahora",
       "v": "fewwords@3",
       "gaps": 2,
-      "say": "Perdí las llaves dos veces este mes, así que ___ las llevo en un ___ brillante.",
-      "en": "I lost my keys twice this month, so from now on I keep them on a bright keyring.",
+      "say": "Has perdido las llaves dos veces. ___ hay una copia en mi ___. Llama al timbre.",
+      "en": "You've lost your keys twice. From now on there's a spare set at my place. Ring the bell.",
       "options": [
         [
-          "a partir de ahora",
-          "llavero"
+          "A partir de ahora",
+          "casa"
         ],
         [
-          "a partir de ahora",
-          "armario"
+          "A partir de ahora",
+          "sopa"
         ],
         [
-          "antes",
-          "llavero"
+          "Una vez al año",
+          "casa"
         ],
         [
-          "hace semanas",
-          "bolsillo"
+          "A partir de ahora",
+          "memoria"
         ],
         [
-          "el invierno pasado",
-          "cajón"
+          "Solo los lunes",
+          "casa"
         ],
         [
-          "en su día",
-          "gancho"
+          "Una vez al año",
+          "memoria"
         ]
       ],
-      "why": "Losing them twice leads to a new habit from now on: a bright keyring."
+      "why": "Two lost sets are enough: he has solved it for good, in very few words."
     },
     {
       "id": "adv6-wf-21",
@@ -3530,8 +3530,8 @@
       "w": "en cualquier momento",
       "v": "polite@4",
       "gaps": 2,
-      "say": "El cielo está muy ___ y puede empezar a llover ___.",
-      "en": "The sky is very dark and it could start raining at any time.",
+      "say": "El cielo está muy ___ y puede llover ___. Tome mi paraguas. Yo crucé un desierto y ya no me quejo del agua.",
+      "en": "The sky is very dark and it could rain at any time. Take my umbrella. I crossed a desert once and I no longer complain about water.",
       "options": [
         [
           "oscuro",
@@ -3543,22 +3543,22 @@
         ],
         [
           "oscuro",
-          "el año pasado"
+          "dentro de un año"
         ],
         [
           "azul",
-          "hace una hora"
+          "en cualquier momento"
         ],
         [
-          "limpio",
-          "el martes pasado"
+          "oscuro",
+          "en otro país"
         ],
         [
-          "seco",
-          "cada verano"
+          "despejado",
+          "dentro de un año"
         ]
       ],
-      "why": "A very dark sky signals rain could begin at any time."
+      "why": "Dark clouds mean the rain could start this minute, so he gives his umbrella away."
     },
     {
       "id": "adv6-wf-22",
@@ -3566,29 +3566,29 @@
       "w": "en un abrir y cerrar de ojos",
       "v": "bigtalk@3",
       "gaps": 1,
-      "say": "Con cuatro amigos ayudando a recoger las sillas, el patio quedó vacío ___.",
-      "en": "With four friends helping clear the chairs, the courtyard was empty in no time.",
+      "say": "Conté mi vida en la fiesta y el salón se vació ___. No había llegado ni a mi nacimiento.",
+      "en": "I told my life story at the party and the room emptied in no time. I hadn't even got to my birth.",
       "options": [
         [
           "en un abrir y cerrar de ojos"
         ],
         [
-          "tras varias semanas"
+          "al cabo de tres horas"
         ],
         [
-          "al cabo de un año"
+          "muy poco a poco"
         ],
         [
-          "muy lentamente"
+          "de madrugada"
         ],
         [
-          "con gran retraso"
+          "a los dos días"
         ],
         [
-          "después de meses"
+          "después del postre"
         ]
       ],
-      "why": "Four friends helping makes clearing the courtyard happen in no time."
+      "why": "Everybody was gone before he had even started, and he still thinks it was a good story."
     },
     {
       "id": "adv6-wf-23",
@@ -3596,8 +3596,8 @@
       "w": "por primera vez",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Solo había visto el mar en postales antes de pisar la ___ ___.",
-      "en": "He had only seen the sea on postcards before stepping onto the beach for the first time.",
+      "say": "Piso la ___ ___. Hay arena. En los zapatos, en el bocadillo, en mí. ¿Nadie pensaba avisarme?",
+      "en": "I'm stepping onto the beach for the first time. There's sand. In my shoes, in my sandwich, on me. Was nobody going to warn me?",
       "options": [
         [
           "playa",
@@ -3608,23 +3608,23 @@
           "como siempre"
         ],
         [
-          "montaña",
+          "alfombra",
           "por primera vez"
         ],
         [
+          "playa",
+          "otra vez"
+        ],
+        [
           "cocina",
-          "de nuevo"
+          "por primera vez"
         ],
         [
-          "plaza",
-          "todos los días"
-        ],
-        [
-          "acera",
+          "alfombra",
           "otra vez"
         ]
       ],
-      "why": "Never having seen the sea before means stepping onto the beach for the first time."
+      "why": "Only somebody who has never been to a beach is surprised by the sand."
     },
     {
       "id": "adv6-wf-24",
@@ -3632,35 +3632,35 @@
       "w": "anoche",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Sopló un viento tan fuerte ___ que tiró tres ___ en la calle.",
-      "en": "Such a strong wind blew last night that it knocked over three bins in the street.",
+      "say": "¡___ hubo tanto viento que mi sombrero llegó a casa antes que ___!",
+      "en": "Last night it was so windy that my hat got home before me!",
       "options": [
         [
-          "anoche",
-          "cubos"
+          "Anoche",
+          "yo"
         ],
         [
-          "anoche",
-          "edificios"
+          "Anoche",
+          "nunca"
         ],
         [
-          "en una semana",
-          "cubos"
+          "En ningún momento",
+          "yo"
         ],
         [
-          "el próximo lunes",
-          "árboles"
+          "Anoche",
+          "el viento"
         ],
         [
-          "en agosto",
-          "puentes"
+          "En ningún momento",
+          "el viento"
         ],
         [
-          "casi nunca",
-          "bancos"
+          "Anoche",
+          "mi casa"
         ]
       ],
-      "why": "Strong wind last night easily knocks over three bins in the street."
+      "why": "The wind took the hat, and they met again at home."
     },
     {
       "id": "adv6-wf-25",
@@ -3668,8 +3668,8 @@
       "w": "hace mucho tiempo",
       "v": "wit@3",
       "gaps": 1,
-      "say": "Aquel molino dejó de moler trigo ___ y ahora la hiedra cubre todo su muro.",
-      "en": "That mill stopped grinding wheat long ago and now ivy covers its entire wall.",
+      "say": "Dejé de hacer la cama ___. La manta y yo ya no recordamos cómo era.",
+      "en": "I stopped making the bed long ago. The blanket and I no longer remember what it was like.",
       "options": [
         [
           "hace mucho tiempo"
@@ -3678,19 +3678,19 @@
           "hace cinco minutos"
         ],
         [
-          "esta misma tarde"
+          "esta mañana"
+        ],
+        [
+          "hace un rato"
+        ],
+        [
+          "ayer"
         ],
         [
           "a las diez"
-        ],
-        [
-          "para mañana"
-        ],
-        [
-          "dentro de poco"
         ]
       ],
-      "why": "Ivy covering the entire wall proves the mill closed long ago."
+      "why": "Neither of them remembers a made bed, so it must be years."
     },
     {
       "id": "adv6-wf-26",
@@ -3698,35 +3698,35 @@
       "w": "al cabo de un rato",
       "v": "literal@4",
       "gaps": 2,
-      "say": "Al principio el gatito estaba ___, pero ___ salió a beber leche.",
-      "en": "At first the kitten was shy, yet after a while it came out to drink milk.",
+      "say": "Dijiste que el gato era ___. ___ estaba dentro de mi mochila. Quizá hablabas de otro gato.",
+      "en": "You said that the cat was shy. After a while it was inside my rucksack. Perhaps you were talking about another cat.",
       "options": [
         [
           "tímido",
-          "al cabo de un rato"
+          "Al cabo de un rato"
         ],
         [
-          "hambriento",
-          "jamás"
+          "cariñoso",
+          "Al cabo de un rato"
         ],
         [
           "tímido",
-          "antes de entrar"
+          "Cien años después"
         ],
         [
-          "dormido",
-          "el año próximo"
+          "curioso",
+          "Al cabo de un rato"
         ],
         [
-          "mojado",
-          "de antemano"
+          "tímido",
+          "En su próxima vida"
         ],
         [
-          "cansado",
-          "ayer"
+          "cariñoso",
+          "Cien años después"
         ]
       ],
-      "why": "A shy kitten eventually warms up and comes out after a while."
+      "why": "A shy cat hides from strangers; this one was ready to move in with him."
     },
     {
       "id": "adv6-wf-27",
@@ -3734,35 +3734,35 @@
       "w": "hasta entonces",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "La panadería abre a las ocho, así que podemos leer en el ___ ___.",
-      "en": "The bakery opens at eight, so we can read on the bench until then.",
+      "say": "La panadería abre a las ocho. Son las siete. ___, este ___ es mi casa. El señor de la izquierda ronca.",
+      "en": "The bakery opens at eight. It is seven. Until then this bench is my home. The gentleman on the left is snoring.",
       "options": [
         [
-          "banco",
-          "hasta entonces"
+          "Hasta entonces",
+          "banco"
         ],
         [
-          "banco",
-          "desde entonces"
+          "Desde entonces",
+          "banco"
         ],
         [
-          "tejado",
-          "hasta entonces"
+          "Hasta entonces",
+          "pan"
         ],
         [
-          "escalón",
-          "el jueves pasado"
+          "A partir de las ocho",
+          "banco"
         ],
         [
-          "horno",
-          "todavía"
+          "Hasta entonces",
+          "horno"
         ],
         [
-          "suelo",
-          "el lunes pasado"
+          "Desde entonces",
+          "pan"
         ]
       ],
-      "why": "Waiting for an eight o'clock opening fits reading on a bench until then."
+      "why": "An hour to wait, on a bench, in company."
     },
     {
       "id": "adv6-wf-28",
@@ -3770,29 +3770,29 @@
       "w": "una y otra vez",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "A la niña le gustaba tanto ese cuento que pedía escucharlo ___ antes de dormir.",
-      "en": "The girl loved that story so much that she asked to hear it over and over before bed.",
+      "say": "Mi hija me pide el mismo cuento ___. ¿Y si cambio el final? ¿Y si se da cuenta? Ya van once veces esta noche.",
+      "en": "My daughter asks me for the same story over and over. What if I change the ending? What if she notices? That makes eleven times tonight.",
       "options": [
         [
           "una y otra vez"
         ],
         [
-          "ni una vez"
-        ],
-        [
-          "apenas"
+          "una sola vez"
         ],
         [
           "casi nunca"
         ],
         [
-          "por descuido"
+          "por error"
         ],
         [
-          "a medias"
+          "muy de vez en cuando"
+        ],
+        [
+          "una vez al mes"
         ]
       ],
-      "why": "Loving a story so much leads to asking for it over and over."
+      "why": "Eleven times in one evening, and he still wonders if she knows it by heart."
     },
     {
       "id": "adv6-wf-29",
@@ -3800,35 +3800,35 @@
       "w": "toda la noche",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Nevó ___ y por la mañana los coches estaban ___ de blanco.",
-      "en": "It snowed all night and by morning the cars were covered in white.",
+      "say": "Nevó ___. Por la mañana limpié mi coche con mucho cariño. Era el coche del ___.",
+      "en": "It snowed all night. In the morning I cleaned the snow off my car with great care. It was the neighbour's car.",
       "options": [
         [
           "toda la noche",
-          "cubiertos"
+          "vecino"
         ],
         [
           "toda la noche",
-          "limpios"
+          "invierno"
         ],
         [
           "dos segundos",
-          "cubiertos"
+          "vecino"
         ],
         [
-          "en julio",
-          "secos"
+          "toda la noche",
+          "garaje"
         ],
         [
-          "muy poco",
-          "enterrados"
+          "casi nada",
+          "vecino"
         ],
         [
-          "por la tarde",
-          "rotos"
+          "dos segundos",
+          "invierno"
         ]
       ],
-      "why": "Snowing all night leaves cars covered in white by morning."
+      "why": "After a night of snow all the cars look the same."
     },
     {
       "id": "adv6-wf-30",
@@ -3836,35 +3836,35 @@
       "w": "todo el día",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Caminamos por la sierra ___ y al volver nos dolían mucho los ___.",
-      "en": "We walked through the mountains all day and when we got back our feet really ached.",
+      "say": "Caminamos por la sierra ___. Me duelen hasta las ___. Mañana voy otra vez.",
+      "en": "We walked in the mountains all day. Even my eyelashes hurt. Tomorrow I am going again.",
       "options": [
         [
           "todo el día",
-          "pies"
+          "pestañas"
         ],
         [
           "todo el día",
-          "bolsillos"
+          "piernas"
         ],
         [
           "cinco minutos",
-          "pies"
+          "pestañas"
         ],
         [
-          "en coche",
-          "hombros"
+          "todo el día",
+          "montañas"
         ],
         [
-          "dos pasos",
-          "tobillos"
+          "un momentito",
+          "pestañas"
         ],
         [
-          "sin salir",
-          "brazos"
+          "cinco minutos",
+          "piernas"
         ]
       ],
-      "why": "Walking in the mountains all day makes your feet ache."
+      "why": "She is in pain from top to toe, and she loved it."
     },
     {
       "id": "adv6-wf-31",
@@ -3872,29 +3872,29 @@
       "w": "desde hace siglos",
       "v": "wit@3",
       "gaps": 1,
-      "say": "Ese reloj de torre lleva parado ___ y nadie recuerda cuándo dio la hora por última vez.",
-      "en": "That tower clock has been stopped for ages and nobody remembers when it last chimed.",
+      "say": "Mi reloj está parado ___. Por eso llego siempre tarde, y con la conciencia muy tranquila.",
+      "en": "My watch has been stopped for ages. That's why I'm always late, and with a very clear conscience.",
       "options": [
         [
           "desde hace siglos"
         ],
         [
-          "desde las tres"
+          "desde hace un minuto"
         ],
         [
-          "por dos minutos"
+          "desde esta mañana"
+        ],
+        [
+          "desde la hora de comer"
         ],
         [
           "desde hace un rato"
         ],
         [
-          "hasta mañana"
-        ],
-        [
-          "el próximo año"
+          "desde ayer"
         ]
       ],
-      "why": "Nobody remembering when it last chimed means it has been stopped for ages."
+      "why": "He is always late, so it must have stopped long ago. He's in no hurry to mend it."
     },
     {
       "id": "adv6-wf-32",
@@ -3902,35 +3902,35 @@
       "w": "anteriormente",
       "v": "literal@4",
       "gaps": 2,
-      "say": "Este café fue ___ una vieja farmacia, por eso conserva los ___ de madera.",
-      "en": "This café was previously an old pharmacy, which is why it keeps the wooden shelves.",
+      "say": "Este café fue ___ una farmacia. He pedido un jarabe. El camarero dice que llego cuarenta años ___.",
+      "en": "This café was previously a chemist's. I asked for a cough syrup. The waiter says that I am forty years late.",
       "options": [
         [
           "anteriormente",
-          "estantes"
+          "tarde"
         ],
         [
           "anteriormente",
-          "recetas"
+          "pronto"
         ],
         [
-          "pronto",
-          "estantes"
+          "esta mañana",
+          "tarde"
         ],
         [
-          "el mes que viene",
-          "cajones"
+          "hace un rato",
+          "tarde"
         ],
         [
-          "en el futuro",
-          "frascos"
+          "anteriormente",
+          "enfermo"
         ],
         [
-          "actualmente",
-          "mostradores"
+          "esta mañana",
+          "pronto"
         ]
       ],
-      "why": "Having previously been a pharmacy explains keeping the old wooden shelves."
+      "why": "Forty years ago he'd have got his syrup there. He takes the sign's history literally."
     },
     {
       "id": "adv6-wf-33",
@@ -3938,35 +3938,35 @@
       "w": "a última hora",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Cambió la fecha de la cena ___ y la mitad de los ___ no pudo venir.",
-      "en": "He changed the dinner date at the last minute and half of the guests could not come.",
+      "say": "Cambió el día de la cena ___: nos lo dijo cuando ya estábamos en su puerta con el ___.",
+      "en": "He changed the day of the dinner at the last minute: he told us when we were already at his door with the wine.",
       "options": [
         [
           "a última hora",
-          "invitados"
+          "vino"
         ],
         [
           "a última hora",
-          "postres"
+          "horno"
         ],
         [
-          "con meses de aviso",
-          "invitados"
+          "con un mes de antelación",
+          "vino"
         ],
         [
-          "hace un año",
-          "vecinos"
+          "a última hora",
+          "techo"
         ],
         [
-          "con mucha calma",
-          "primos"
+          "hace mucho tiempo",
+          "vino"
         ],
         [
-          "en abril",
-          "amigos"
+          "con un mes de antelación",
+          "horno"
         ]
       ],
-      "why": "Changing the date at the last minute prevents half the guests from attending."
+      "why": "It can't get any later than that: they were already standing outside."
     },
     {
       "id": "adv6-wf-34",
@@ -3974,8 +3974,8 @@
       "w": "cuanto antes",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "Hay una fuga pequeña debajo del fregadero, así que llama al fontanero ___.",
-      "en": "There is a small leak under the sink, so call the plumber as soon as possible.",
+      "say": "Hay una fuga debajo del fregadero. ¿Llamo al fontanero ___ o aprendo a nadar?",
+      "en": "There is a leak under the sink. Do I call the plumber as soon as possible, or learn to swim?",
       "options": [
         [
           "cuanto antes"
@@ -3984,19 +3984,19 @@
           "el verano que viene"
         ],
         [
-          "cuando nieve"
-        ],
-        [
-          "en diciembre"
+          "cuando me jubile"
         ],
         [
           "si sobra tiempo"
         ],
         [
-          "después de vacaciones"
+          "en Navidad"
+        ],
+        [
+          "dentro de unos años"
         ]
       ],
-      "why": "A leak under the sink needs a plumber as soon as possible before it worsens."
+      "why": "Either he hurries, or the kitchen turns into a pool."
     },
     {
       "id": "adv6-wf-35",
@@ -4004,35 +4004,35 @@
       "w": "anoche",
       "v": "joker@3",
       "gaps": 2,
-      "say": "No dormí bien ___ porque los vecinos celebraron un ___ hasta las cuatro.",
-      "en": "I did not sleep well last night because the neighbours celebrated a birthday until four.",
+      "say": "___ los vecinos celebraron un ___ hasta las cuatro. Yo canté desde mi cama. El año que viene estoy invitado.",
+      "en": "Last night the neighbours celebrated a birthday until four. I sang along from my bed. Next year I am invited.",
       "options": [
         [
-          "anoche",
+          "Anoche",
           "cumpleaños"
         ],
         [
-          "anoche",
+          "Anoche",
+          "examen"
+        ],
+        [
+          "Hace un segundo",
+          "cumpleaños"
+        ],
+        [
+          "Anoche",
           "silencio"
         ],
         [
-          "el martes próximo",
+          "En dos minutos",
           "cumpleaños"
         ],
         [
-          "siempre",
-          "invierno"
-        ],
-        [
-          "la próxima semana",
-          "concierto"
-        ],
-        [
-          "a veces",
-          "lunes"
+          "Hace un segundo",
+          "examen"
         ]
       ],
-      "why": "A noisy neighbour's birthday until four explains poor sleep last night."
+      "why": "He couldn't sleep anyway, so he joined in."
     }
   ]
 }
