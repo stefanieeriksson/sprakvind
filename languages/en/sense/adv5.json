@@ -338,12 +338,12 @@
       "i": 5,
       "w": "calmly",
       "v": "joker@3",
-      "say": "I took the lost luggage very calmly once I finished shouting at the carousel.",
-      "en": "Jag tog det borttappade bagaget väldigt lugnt när jag väl hade skrikit klart på rullbandet.",
-      "ask": "Hur reagerade han egentligen på bagaget?",
+      "say": "I handled it very calmly when the airline lost my bag. Ask anyone at the airport. Or in the car park. Or across the river.",
+      "en": "Jag tog det väldigt lugnt när flygbolaget tappade bort min väska. Fråga vem som helst på flygplatsen. Eller på parkeringen. Eller på andra sidan floden.",
+      "ask": "Hur reagerade han på den borttappade väskan?",
       "answers": [
         {
-          "t": "Han blev först väldigt upprörd",
+          "t": "Han skrek så att alla hörde det",
           "r": "right"
         },
         {
@@ -351,23 +351,23 @@
           "r": "literal"
         },
         {
-          "t": "Han brydde sig inte om väskan",
+          "t": "Han simmade över floden",
           "r": "lost"
         },
         {
-          "t": "Han hittade väskan direkt",
+          "t": "Han gömde sig på parkeringen",
           "r": "lost"
         },
         {
-          "t": "Han skrattade åt misstaget",
-          "r": "part"
+          "t": "Han frågade folk om råd",
+          "r": "literal"
         },
         {
-          "t": "Han glömde sin väska hemma",
+          "t": "Han märkte inte att den var borta",
           "r": "lost"
         }
       ],
-      "why": "Att han skrek på rullbandet visar att han inte alls var lugn från början."
+      "why": "Kan folk på andra sidan floden berätta om det, så hördes han dit."
     },
     {
       "id": "adv5-st-7",
@@ -460,36 +460,36 @@
       "i": 7,
       "w": "nervously",
       "v": "polite@4",
-      "say": "He kept checking his watch nervously, so I packed up my slides early.",
-      "en": "Han tittade nervöst på klockan hela tiden, så jag packade ihop mina bilder tidigt.",
-      "ask": "Varför avslutade talaren tidigt?",
+      "say": "He nervously asked me how long my speech was. I said ninety slides. He said the fire alarm might go off soon.",
+      "en": "Han frågade nervöst hur långt mitt tal var. Jag sa nittio bilder. Han sa att brandlarmet kanske skulle gå snart.",
+      "ask": "Vad försöker mannen säga?",
       "answers": [
         {
-          "t": "Han märkte att den andra hade bråttom",
+          "t": "Att talet är alldeles för långt",
           "r": "right"
         },
         {
-          "t": "Klockan var trasig",
+          "t": "Att huset brinner",
           "r": "literal"
         },
         {
-          "t": "Han hade glömt resten av bilderna",
+          "t": "Att han vill ha fler bilder",
           "r": "lost"
         },
         {
-          "t": "Rummet behövdes för en annan grupp",
+          "t": "Att larmet är trasigt",
           "r": "lost"
         },
         {
-          "t": "Han var själv nervös inför publiken",
-          "r": "part"
+          "t": "Att han ser fram emot talet",
+          "r": "lost"
         },
         {
-          "t": "Strömmen gick i lokalen",
-          "r": "lost"
+          "t": "Att alla måste gå ut nu",
+          "r": "literal"
         }
       ],
-      "why": "Att titta nervöst på klockan visade att den andra ville gå, så talaren slutade av hänsyn."
+      "why": "Han hoppas på ett larm hellre än på nittio bilder."
     },
     {
       "id": "adv5-st-9",
@@ -1594,8 +1594,8 @@
           ]
         }
       },
-      "say": "I went directly to the shop for the {A}, saw the {B} in the window, and came home with the {B} instead.",
-      "en": "Jag gick direkt till affären för {A+}, såg {B+} i skyltfönstret och kom hem med {B+} i stället.",
+      "say": "I went directly to the shop to buy the {A}, met a man who was selling the {B}, and forgot that there was a shop!",
+      "en": "Jag gick direkt till affären för att köpa {A+}, träffade en man som sålde {B+} och glömde att det fanns en affär!",
       "ask": "Vad kom han hem med?",
       "answers": [
         {
@@ -1623,7 +1623,7 @@
           "r": "part"
         }
       ],
-      "why": "Han tänkte köpa {A+}, men ändrade sig och kom hem med {B+} i stället."
+      "why": "Han kom aldrig till affären: mannen med {B+} kom emellan."
     },
     {
       "id": "adv5-st-28",
@@ -1924,8 +1924,8 @@
           ]
         }
       },
-      "say": "The {A} grows well on my windowsill, whereas the {B} gave up after three days.",
-      "en": "{A+} växer bra på min fönsterbräda, medan {B+} gav upp efter tre dagar.",
+      "say": "The {A} is doing well on my windowsill. The {B} died on Tuesday. I had only read it one of my jokes.",
+      "en": "{A+} mår bra på min fönsterbräda. {B+} dog i tisdags. Jag hade bara läst upp ett av mina skämt för den.",
       "ask": "Vilken växt trivs hemma hos honom?",
       "answers": [
         {
@@ -2121,29 +2121,29 @@
       "w": "well",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "The repair went ___, yet the washing machine still sounds like a tractor.",
-      "en": "Reparationen gick bra, men tvättmaskinen låter ändå som en traktor.",
+      "say": "The meeting went really well. It was over in four minutes, because nobody ___.",
+      "en": "Mötet gick riktigt bra. Det var över på fyra minuter, för ingen kom.",
       "options": [
         [
-          "well"
+          "came"
         ],
         [
-          "poorly"
+          "stopped talking"
         ],
         [
-          "badly"
+          "wanted to leave"
         ],
         [
-          "wrong"
+          "was in a hurry"
         ],
         [
-          "nowhere"
+          "had finished"
         ],
         [
-          "terribly"
+          "agreed on anything"
         ]
       ],
-      "why": "\"Yet\" skapar en kontrast: trots att reparationen påstås ha gått bra låter maskinen illa."
+      "why": "Fyra minuter är rekord, och det enda som förklarar det är ett tomt rum."
     },
     {
       "id": "adv5-wf-2",
@@ -2151,35 +2151,35 @@
       "w": "badly",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "He played the violin so ___ that the neighbours closed their ___.",
-      "en": "Han spelade fiol så dåligt att grannarna stängde sina fönster.",
+      "say": "I've packed so ___ that I have four umbrellas and no ___. Should I buy some there, or just stay at home?",
+      "en": "Jag har packat så dåligt att jag har fyra paraplyer och inga byxor. Ska jag köpa några där, eller bara stanna hemma?",
       "options": [
         [
           "badly",
-          "windows"
+          "trousers"
         ],
         [
           "well",
-          "windows"
+          "trousers"
+        ],
+        [
+          "carefully",
+          "trousers"
         ],
         [
           "badly",
-          "umbrellas"
+          "worries"
         ],
         [
-          "softly",
-          "windows"
+          "well",
+          "worries"
         ],
         [
-          "neatly",
-          "doors"
-        ],
-        [
-          "badly",
-          "books"
+          "lightly",
+          "worries"
         ]
       ],
-      "why": "Dåligt fiolspel får grannarna att stänga fönstren för att slippa höra."
+      "why": "Den som har fyra paraplyer men måste köpa byxor på plats har inte packat bra."
     },
     {
       "id": "adv5-wf-3",
@@ -2187,29 +2187,29 @@
       "w": "patiently",
       "v": "joker@3",
       "gaps": 1,
-      "say": "She waited ___ for an hour, even though it was freezing. Then she thanked the driver for the nice view.",
-      "en": "Hon väntade tålmodigt i en timme, trots att det var iskallt. Sedan tackade hon chauffören för den fina utsikten.",
+      "say": "I waited patiently for the lift for ten minutes. It came at once when a child ___. I had forgotten that part.",
+      "en": "Jag väntade tålmodigt på hissen i tio minuter. Den kom genast när ett barn tryckte på knappen. Den delen hade jag glömt.",
       "options": [
         [
-          "patiently"
+          "pressed the button"
         ],
         [
-          "impatiently"
+          "took the stairs"
         ],
         [
-          "miserably"
+          "said hello"
         ],
         [
-          "nervously"
+          "ran past us"
         ],
         [
-          "restlessly"
+          "looked at me"
         ],
         [
-          "angrily"
+          "started to sing"
         ]
       ],
-      "why": "\"Even though\" och tacket till chauffören visar att hon behöll tålamodet trots kylan."
+      "why": "Det han hade glömt var att trycka på knappen."
     },
     {
       "id": "adv5-wf-4",
@@ -2288,30 +2288,36 @@
       "i": 5,
       "w": "calmly",
       "v": "bigtalk@3",
-      "gaps": 1,
-      "say": "While everyone else panicked about the spider, I ___ picked up a glass and a postcard. The newspapers may call me now.",
-      "en": "Medan alla andra fick panik över spindeln plockade jag lugnt fram ett glas och ett vykort. Nu får tidningarna gärna ringa mig.",
+      "gaps": 2,
+      "say": "Everybody ran out of the restaurant, but I ___ finished my soup. That's what heroes are like. Nobody had told me about the ___.",
+      "en": "Alla sprang ut från restaurangen, men jag åt lugnt upp min soppa. Sådana är hjältar. Ingen hade berättat för mig om elden.",
       "options": [
         [
-          "calmly"
+          "calmly",
+          "fire"
         ],
         [
-          "anxiously"
+          "nervously",
+          "fire"
         ],
         [
-          "wildly"
+          "hurriedly",
+          "fire"
         ],
         [
-          "hastily"
+          "calmly",
+          "dessert"
         ],
         [
-          "frantically"
+          "calmly",
+          "wine list"
         ],
         [
-          "blindly"
+          "hurriedly",
+          "dessert"
         ]
       ],
-      "why": "\"While everyone else panicked\" kräver motsatsen: han var lugn, och det vill han ha beröm för."
+      "why": "Han var bara lugn för att han inte visste att det brann."
     },
     {
       "id": "adv5-wf-7",
@@ -2319,71 +2325,65 @@
       "w": "secretly",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "He ___ ate the last biscuit, then blamed the ___.",
-      "en": "Han åt i hemlighet upp det sista kexet och skyllde sedan på katten.",
+      "say": "I ___ tidy other people's bookshelves while they are ___. They always say how nice it looks, and I say nothing.",
+      "en": "Jag städar i hemlighet andras bokhyllor medan de kokar kaffe. De säger alltid hur fint det ser ut, och jag säger ingenting.",
       "options": [
         [
           "secretly",
-          "cat"
+          "making coffee"
         ],
         [
           "openly",
-          "cat"
-        ],
-        [
-          "secretly",
-          "nobody"
+          "making coffee"
         ],
         [
           "proudly",
-          "cat"
+          "making coffee"
         ],
         [
           "secretly",
-          "himself"
+          "watching me"
         ],
         [
-          "boldly",
-          "cat"
+          "secretly",
+          "helping me"
+        ],
+        [
+          "openly",
+          "helping me"
         ]
       ],
-      "why": "Man smygäter i hemlighet om man efteråt tänker skylla på katten."
+      "why": "Han säger ingenting, så de vet inte att det var han."
     },
     {
       "id": "adv5-wf-8",
       "i": 7,
       "w": "nervously",
       "v": "whirlwind@4",
-      "gaps": 2,
-      "say": "Before her first driving test, she tapped her ___ on the wheel ___.",
-      "en": "Inför sin första uppkörning trummade hon nervöst med fingrarna på ratten.",
+      "gaps": 1,
+      "say": "The pilot laughed nervously and asked if anyone on board had ever ___. I said yes, once, in a computer game! You get a great view from up here.",
+      "en": "Piloten skrattade nervöst och frågade om någon ombord någonsin hade flugit ett plan. Jag sa ja, en gång, i ett datorspel! Man har fin utsikt här uppifrån.",
       "options": [
         [
-          "fingers",
-          "nervously"
+          "flown a plane"
         ],
         [
-          "fingers",
-          "proudly"
+          "missed a plane"
         ],
         [
-          "boots",
-          "nervously"
+          "drawn a plane"
         ],
         [
-          "fingers",
-          "peacefully"
+          "been afraid of flying"
         ],
         [
-          "keys",
-          "cheerfully"
+          "slept on a plane"
         ],
         [
-          "elbows",
-          "lazily"
+          "seen a plane up close"
         ]
       ],
-      "why": "Inför en första uppkörning trummar man nervöst med fingrarna på ratten."
+      "why": "Nu sitter han i cockpit. Därför skrattade piloten nervöst."
     },
     {
       "id": "adv5-wf-9",
@@ -2391,131 +2391,125 @@
       "w": "proudly",
       "v": "wit@3",
       "gaps": 1,
-      "say": "After baking his first loaf of bread, he ___ placed it right in the middle of the table.",
-      "en": "Efter att ha bakat sitt första bröd ställde han det stolt mitt på bordet.",
+      "say": "I proudly told my wife that I had repaired the tap. She asked me, very kindly, why it was ___ in the living room.",
+      "en": "Jag berättade stolt för min fru att jag hade lagat kranen. Hon frågade mig, mycket vänligt, varför det regnade i vardagsrummet.",
       "options": [
         [
-          "proudly"
+          "raining"
         ],
         [
-          "shyly"
+          "so quiet"
         ],
         [
-          "reluctantly"
+          "so tidy"
         ],
         [
-          "sadly"
+          "so cold"
         ],
         [
-          "carelessly"
+          "getting dark"
         ],
         [
-          "guiltily"
+          "so crowded"
         ]
       ],
-      "why": "Att ställa sitt första hembakade bröd mitt på bordet visar stolthet."
+      "why": "Kranen är allt annat än lagad: vattnet kommer genom taket."
     },
     {
       "id": "adv5-wf-10",
       "i": 9,
       "w": "angrily",
-      "v": "literal@4",
-      "gaps": 2,
-      "say": "He ___ shut his laptop when the screen froze for the ___ time. The cat left the room, and so did I.",
-      "en": "Han slog argt igen sin laptop när skärmen frös för femte gången. Katten lämnade rummet, och det gjorde jag också.",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "He shouted angrily that he never ___. I pointed out that there was a problem with that sentence.",
+      "en": "Han skrek argt att han aldrig höjer rösten. Jag påpekade att det var ett problem med den meningen.",
       "options": [
         [
-          "angrily",
-          "fifth"
+          "raises his voice"
         ],
         [
-          "happily",
-          "fifth"
+          "eats breakfast"
         ],
         [
-          "patiently",
-          "fifth"
+          "forgets a name"
         ],
         [
-          "gently",
-          "fifth"
+          "takes the bus"
         ],
         [
-          "gratefully",
-          "third"
+          "reads his emails"
         ],
         [
-          "sweetly",
-          "only"
+          "gets any sleep"
         ]
       ],
-      "why": "När skärmen fryser för femte gången slår man igen datorn argt."
+      "why": "Han skrek ju när han sa det, så meningen motsäger sig själv."
     },
     {
       "id": "adv5-wf-11",
       "i": 10,
       "w": "happily",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "The puppy splashed ___ through every ___ on the path. Then it jumped up on my white trousers.",
-      "en": "Valpen plaskade glatt genom varje pöl på stigen. Sedan hoppade den upp på mina vita byxor.",
+      "gaps": 1,
+      "say": "My brother happily lent me his car for the weekend. The tank was empty, so now I know why he was so ___.",
+      "en": "Min bror lånade glatt ut sin bil till mig över helgen. Tanken var tom, så nu vet jag varför han var så generös.",
       "options": [
         [
-          "happily",
-          "puddle"
+          "generous"
         ],
         [
-          "bitterly",
-          "puddle"
+          "worried"
         ],
         [
-          "happily",
-          "bench"
+          "strict"
         ],
         [
-          "fearfully",
-          "puddle"
+          "doubtful"
         ],
         [
-          "happily",
-          "bridge"
+          "difficult"
         ],
         [
-          "gloomily",
-          "puddle"
+          "careful"
         ]
       ],
-      "why": "Valpen hade roligt i pölarna. Byxorna hade det inte."
+      "why": "Brodern var glad av en orsak: nu fick någon annan betala bensinen."
     },
     {
       "id": "adv5-wf-12",
       "i": 11,
       "w": "safely",
       "v": "undecided@3",
-      "gaps": 1,
-      "say": "Text me when you get home ___, because the roads are icy tonight. Or should I drive behind you?",
-      "en": "Sms:a mig när du har kommit hem tryggt, för vägarna är hala i kväll. Eller ska jag köra bakom dig?",
+      "gaps": 2,
+      "say": "The box said 'fragile', so I carried it ___ up five floors. There was a ___ in it. Did I walk that slowly for nothing?",
+      "en": "Det stod 'ömtåligt' på lådan, så jag bar den tryggt och säkert fem trappor upp. Det låg en kudde i den. Gick jag så långsamt helt i onödan?",
       "options": [
         [
-          "safely"
+          "safely",
+          "pillow"
         ],
         [
-          "late"
+          "safely",
+          "mirror"
         ],
         [
-          "alone"
+          "safely",
+          "glass vase"
         ],
         [
-          "early"
+          "carelessly",
+          "pillow"
         ],
         [
-          "quickly"
+          "quickly",
+          "pillow"
         ],
         [
-          "hungry"
+          "quickly",
+          "mirror"
         ]
       ],
-      "why": "Hala vägar gör att han vill veta att personen kom hem utan olycka."
+      "why": "En kudde går inte sönder, så försiktigheten var onödig."
     },
     {
       "id": "adv5-wf-13",
@@ -2523,35 +2517,35 @@
       "w": "by hand",
       "v": "joker@3",
       "gaps": 2,
-      "say": "The wool jumper shrank because I used the ___ instead of washing it ___.",
-      "en": "Ylletröjan krympte eftersom jag använde maskinen i stället för att tvätta den för hand.",
+      "say": "I wash my jumpers ___ now. The last one went in the machine, and these days it belongs to my neighbour's ___.",
+      "en": "Jag tvättar mina tröjor för hand nu. Den förra åkte in i maskinen, och numera tillhör den grannens bebis.",
       "options": [
         [
-          "machine",
-          "by hand"
+          "by hand",
+          "baby"
         ],
         [
-          "sink",
-          "by hand"
+          "by hand",
+          "husband"
         ],
         [
-          "machine",
-          "at random"
+          "by hand",
+          "grandfather"
         ],
         [
-          "iron",
-          "by hand"
+          "in hot water",
+          "baby"
         ],
         [
-          "machine",
-          "in public"
+          "at ninety degrees",
+          "baby"
         ],
         [
-          "soap",
-          "by hand"
+          "in hot water",
+          "husband"
         ]
       ],
-      "why": "Ylle krymper i tvättmaskinen och ska i stället tvättas för hand."
+      "why": "Tröjan krympte så mycket i maskinen att bara en bebis kan ha den."
     },
     {
       "id": "adv5-wf-14",
@@ -2559,7 +2553,7 @@
       "w": "in person",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "You can't get a passport by email. You have to go there ___, and you're not allowed to ___ in the photo. My kind of place.",
+      "say": "You can't get a passport by email. You have to go and do it ___, and you're not allowed to ___ in the photo. My kind of place.",
       "en": "Man kan inte få pass via mejl. Man måste gå dit personligen, och man får inte le på fotot. Ett ställe i min smak.",
       "options": [
         [
@@ -2567,7 +2561,11 @@
           "smile"
         ],
         [
-          "by post",
+          "online",
+          "smile"
+        ],
+        [
+          "by phone",
           "smile"
         ],
         [
@@ -2575,16 +2573,12 @@
           "look bored"
         ],
         [
-          "online",
-          "smile"
-        ],
-        [
           "in person",
           "be serious"
         ],
         [
-          "by phone",
-          "frown"
+          "online",
+          "look bored"
         ]
       ],
       "why": "\"Go there\" betyder personligen, och ett ställe där ingen får le passar henne."
@@ -2595,173 +2589,161 @@
       "w": "in silence",
       "v": "wit@3",
       "gaps": 2,
-      "say": "After the huge argument, they drove the last hour ___ without a single ___.",
-      "en": "Efter det stora grälet körde de den sista timmen i tystnad utan ett enda ord.",
+      "say": "The internet was down for an hour, so we had to talk to each other. It's back now, and we're sitting ___ again, each with a ___.",
+      "en": "Internet låg nere i en timme, så vi var tvungna att prata med varandra. Nu är det tillbaka, och vi sitter i tystnad igen, var och en med en mobil.",
       "options": [
         [
           "in silence",
-          "word"
+          "phone"
         ],
         [
           "in silence",
-          "wheel"
-        ],
-        [
-          "loudly",
-          "word"
+          "question"
         ],
         [
           "in silence",
-          "road"
+          "long story"
         ],
         [
-          "warmly",
-          "word"
+          "deep in conversation",
+          "phone"
         ],
         [
-          "in pairs",
-          "word"
+          "deep in conversation",
+          "question"
+        ],
+        [
+          "close together",
+          "long story"
         ]
       ],
-      "why": "Efter ett stort gräl sitter man i tystnad utan att säga ett enda ord."
+      "why": "\"Again\" visar hur det brukar vara: tyst, med näsan i mobilen."
     },
     {
       "id": "adv5-wf-16",
       "i": 15,
       "w": "side by side",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "The lane was so narrow that two bicycles could not ride ___. I let you go first. That is the rule.",
-      "en": "Gränden var så smal att två cyklar inte kunde cykla sida vid sida. Jag lät dig åka först. Det är regeln.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "My parents sit ___ every evening and send each other ___. I have explained that they could just turn their heads.",
+      "en": "Mina föräldrar sitter sida vid sida varje kväll och skickar varandra sms. Jag har förklarat att de helt enkelt kunde vrida på huvudet.",
       "options": [
         [
-          "side by side"
+          "side by side",
+          "text messages"
         ],
         [
-          "one by one"
+          "side by side",
+          "loving looks"
         ],
         [
-          "in a line"
+          "in different towns",
+          "text messages"
         ],
         [
-          "separately"
+          "a mile apart",
+          "text messages"
         ],
         [
-          "one after the other"
+          "in different towns",
+          "postcards"
         ],
         [
-          "alone"
+          "a mile apart",
+          "loving looks"
         ]
       ],
-      "why": "En smal gränd gör att två cyklar inte får plats bredvid varandra."
+      "why": "De sitter så nära att de kunde prata med varandra i stället."
     },
     {
       "id": "adv5-wf-17",
       "i": 16,
       "w": "one by one",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "The bridge is old and shaky, so please cross ___ instead of all ___.",
-      "en": "Bron är gammal och ranglig, så gå över en i taget i stället för alla tillsammans.",
+      "gaps": 1,
+      "say": "One by one, my colleagues told the boss what they ___. It's very quiet here now, and I have three desks.",
+      "en": "En efter en berättade mina kollegor för chefen vad de egentligen tyckte om honom. Det är väldigt tyst här nu, och jag har tre skrivbord.",
       "options": [
         [
-          "one by one",
-          "together"
+          "really thought of him"
         ],
         [
-          "together",
-          "one by one"
+          "liked best about him"
         ],
         [
-          "one by one",
-          "alone"
+          "had learnt from him"
         ],
         [
-          "side by side",
-          "together"
+          "admired about him"
         ],
         [
-          "one by one",
-          "calmly"
+          "wanted to thank him for"
         ],
         [
-          "headfirst",
-          "together"
+          "loved about the job"
         ]
       ],
-      "why": "En ranglig bro tål inte alla på en gång, så man går en i taget i stället för tillsammans."
+      "why": "Kollegorna är borta, så deras ärlighet uppskattades inte."
     },
     {
       "id": "adv5-wf-18",
       "i": 17,
       "w": "step by step",
       "v": "undecided@3",
-      "gaps": 2,
-      "say": "The book says to learn the chords ___, but I've ___ to the last page. Is that cheating?",
-      "en": "I boken står det att man ska lära sig ackorden steg för steg, men jag har hoppat till sista sidan. Är det fusk?",
+      "gaps": 1,
+      "say": "I followed the instructions step by step, and now it has wheels. Is that normal for a ___?",
+      "en": "Jag följde anvisningarna steg för steg, och nu har den hjul. Är det normalt för en bokhylla?",
       "options": [
         [
-          "step by step",
-          "skipped"
+          "bookcase"
         ],
         [
-          "step by step",
-          "listened"
+          "bicycle"
         ],
         [
-          "inside out",
-          "skipped"
+          "pram"
         ],
         [
-          "in vain",
-          "skipped"
+          "suitcase"
         ],
         [
-          "step by step",
-          "written"
+          "skateboard"
         ],
         [
-          "by mistake",
-          "skipped"
+          "shopping trolley"
         ]
       ],
-      "why": "\"But\" ställer det långsamma rådet mot genvägen: han hoppade direkt till slutet."
+      "why": "Han undrar över hjulen, så det ska vara något som inte brukar ha några."
     },
     {
       "id": "adv5-wf-19",
       "i": 18,
       "w": "back and forth",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "I walked ___ outside her door for an hour, practising my first ___. It was 'hi'.",
+      "gaps": 1,
+      "say": "I walked back and forth outside her door for an hour, practising my first ___. It was 'hi'.",
       "en": "Jag gick fram och tillbaka utanför hennes dörr i en timme och övade på mitt första ord. Det var 'hej'.",
       "options": [
         [
-          "back and forth",
           "word"
         ],
         [
-          "back and forth",
+          "speech"
+        ],
+        [
           "goodbye"
         ],
         [
-          "inside out",
-          "word"
+          "question"
         ],
         [
-          "side by side",
-          "word"
+          "apology"
         ],
         [
-          "back and forth",
-          "kiss"
-        ],
-        [
-          "face to face",
-          "word"
+          "poem"
         ]
       ],
-      "why": "Nervösa människor går fram och tillbaka, och allt han övade på var ett enda ord."
+      "why": "'Hi' är ett enda ord, och det tog honom en timme."
     },
     {
       "id": "adv5-wf-20",
@@ -2776,7 +2758,7 @@
           "word for word"
         ],
         [
-          "in silence"
+          "in her own words"
         ],
         [
           "in short"
@@ -2788,7 +2770,7 @@
           "in a few words"
         ],
         [
-          "inside out"
+          "in a nutshell"
         ]
       ],
       "why": "Han ville ha det korta, men fick varje ord, även adressen."
@@ -2799,68 +2781,62 @@
       "w": "in vain",
       "v": "polite@4",
       "gaps": 2,
-      "say": "We shouted ___ from the shore, because the boat was already too ___ to hear us. We only wanted to say thank you.",
-      "en": "Vi ropade förgäves från stranden, eftersom båten redan var för långt borta för att höra oss. Vi ville bara säga tack.",
+      "say": "I searched ___ for my glasses all through the wedding. Thank you for telling me, so kindly, that I was ___ them.",
+      "en": "Jag letade förgäves efter mina glasögon under hela bröllopet. Tack för att du så vänligt berättade att jag hade dem på mig.",
       "options": [
         [
           "in vain",
-          "far"
+          "wearing"
         ],
         [
           "in vain",
-          "close"
-        ],
-        [
-          "quietly",
-          "far"
+          "missing"
         ],
         [
           "in vain",
-          "clean"
+          "looking for"
         ],
         [
-          "eagerly",
-          "far"
+          "successfully",
+          "wearing"
         ],
         [
-          "in silence",
-          "far"
+          "successfully",
+          "missing"
+        ],
+        [
+          "with great success",
+          "looking for"
         ]
       ],
-      "why": "Eftersom båten var för långt borta ropade de förgäves."
+      "why": "Han hittade dem aldrig själv: de satt på hans näsa."
     },
     {
       "id": "adv5-wf-22",
       "i": 21,
       "w": "barefoot",
       "v": "bigtalk@3",
-      "gaps": 2,
-      "say": "Great men walk ___. Also, somebody has taken my ___.",
+      "gaps": 1,
+      "say": "Great men walk barefoot. Also, somebody has taken my ___.",
       "en": "Stora män går barfota. Dessutom har någon tagit mina skor.",
       "options": [
         [
-          "barefoot",
           "shoes"
         ],
         [
-          "barefoot",
-          "gloves"
-        ],
-        [
-          "inside out",
-          "shoes"
-        ],
-        [
-          "barefoot",
           "hat"
         ],
         [
-          "side by side",
-          "shoes"
+          "gloves"
         ],
         [
-          "non-stop",
-          "keys"
+          "umbrella"
+        ],
+        [
+          "map"
+        ],
+        [
+          "coat"
         ]
       ],
       "why": "Han låter som om det vore ett val, men han är barfota för att skorna är borta."
@@ -2870,66 +2846,66 @@
       "i": 22,
       "w": "on tiptoe",
       "v": "fussy@4",
-      "gaps": 1,
-      "say": "The baby had just fallen asleep, so we crossed the hallway ___. The floor complained anyway.",
-      "en": "Bebisen hade precis somnat, så vi gick över hallen på tå. Golvet klagade ändå.",
+      "gaps": 2,
+      "say": "I came home at three in the morning and walked ___ through the whole flat. Very considerate. Then I remembered that I live ___.",
+      "en": "Jag kom hem klockan tre på natten och gick på tå genom hela lägenheten. Mycket hänsynsfullt. Sedan kom jag på att jag bor ensam.",
       "options": [
         [
-          "on tiptoe"
+          "on tiptoe",
+          "alone"
         ],
         [
-          "in pairs"
+          "on tiptoe",
+          "with my parents"
         ],
         [
-          "heavily"
+          "on tiptoe",
+          "with a light sleeper"
         ],
         [
-          "eagerly"
+          "in heavy boots",
+          "alone"
         ],
         [
-          "briskly"
+          "noisily",
+          "alone"
         ],
         [
-          "clumsily"
+          "in heavy boots",
+          "with my parents"
         ]
       ],
-      "why": "När bebisen just har somnat smyger man på tå för att inte väcka den."
+      "why": "Det fanns ingen att väcka, så hänsynen var bortkastad."
     },
     {
       "id": "adv5-wf-24",
       "i": 23,
       "w": "face to face",
       "v": "whirlwind@4",
-      "gaps": 2,
-      "say": "After months of ___, it felt strange to finally meet ___.",
-      "en": "Efter månader av telefonsamtal kändes det konstigt att äntligen träffas öga mot öga.",
+      "gaps": 1,
+      "say": "I stood face to face with the bear, my heart was pounding, and then it ___ and asked me the way to the fancy-dress party!",
+      "en": "Jag stod öga mot öga med björnen, hjärtat bultade, och då tog den av sig huvudet och frågade mig om vägen till maskeraden!",
       "options": [
         [
-          "phone calls",
-          "face to face"
+          "took off its head"
         ],
         [
-          "dinners",
-          "face to face"
+          "showed me its teeth"
         ],
         [
-          "phone calls",
-          "barefoot"
+          "climbed up a tree"
         ],
         [
-          "meetings",
-          "face to face"
+          "ate my sandwich"
         ],
         [
-          "phone calls",
-          "separately"
+          "ran into the forest"
         ],
         [
-          "walks",
-          "face to face"
+          "scratched its back on a rock"
         ]
       ],
-      "why": "Efter månader på telefon känns det ovant att äntligen ses öga mot öga."
+      "why": "Den som ska på maskerad är ingen björn utan en människa i dräkt."
     },
     {
       "id": "adv5-wf-25",
@@ -2937,167 +2913,167 @@
       "w": "inside out",
       "v": "wit@3",
       "gaps": 2,
-      "say": "You can see all the ___ because your T-shirt is on ___.",
-      "en": "Man ser alla sömmar eftersom din t-shirt sitter ut och in.",
+      "say": "My cardigan was ___ all day, and nobody said a word. I only noticed when I tried to put my keys in the ___.",
+      "en": "Min kofta satt ut och in hela dagen, och ingen sa ett ord. Jag märkte det först när jag försökte stoppa nycklarna i fickan.",
       "options": [
         [
-          "seams",
-          "inside out"
+          "inside out",
+          "pocket"
         ],
         [
-          "buttons",
-          "inside out"
+          "inside out",
+          "door"
         ],
         [
-          "seams",
-          "step by step"
+          "inside out",
+          "drawer"
         ],
         [
-          "pockets",
-          "upside down"
+          "perfectly normal",
+          "pocket"
         ],
         [
-          "sleeves",
-          "inside out"
+          "the right way out",
+          "pocket"
         ],
         [
-          "stripes",
-          "halfway"
+          "nice and warm",
+          "door"
         ]
       ],
-      "why": "Sömmarna syns utanpå när en t-shirt sitter ut och in."
+      "why": "När koftan är ut och in sitter fickan på insidan."
     },
     {
       "id": "adv5-wf-26",
       "i": 25,
       "w": "non-stop",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "We didn't stop once for coffee; we drove six hours ___. You call that a holiday.",
-      "en": "Vi stannade inte en enda gång för kaffe; vi körde sex timmar utan paus. Du kallar det semester.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "You said that he talks ___. That is not correct. He stops every nine seconds, to ___.",
+      "en": "Du sa att han pratar oavbrutet. Det stämmer inte. Han gör en paus var nionde sekund, för att andas.",
       "options": [
         [
-          "non-stop"
+          "non-stop",
+          "breathe"
         ],
         [
-          "by chance"
+          "non-stop",
+          "talk"
         ],
         [
-          "with breaks"
+          "non-stop",
+          "go on talking"
         ],
         [
-          "on foot"
+          "too quietly",
+          "breathe"
         ],
         [
-          "for good"
+          "with an accent",
+          "breathe"
         ],
         [
-          "in advance"
+          "too quietly",
+          "talk"
         ]
       ],
-      "why": "Att köra sex timmar utan ett enda stopp betyder att köra utan paus."
+      "why": "Han tar \"non-stop\" på orden: den som andas gör ju faktiskt pauser."
     },
     {
       "id": "adv5-wf-27",
       "i": 26,
       "w": "directly",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "The app says the train goes ___ to the airport. The app is wrong. We have had four ___ so far.",
-      "en": "Appen säger att tåget går direkt till flygplatsen. Appen har fel. Hittills har vi haft fyra byten.",
+      "gaps": 1,
+      "say": "He says that he always answers directly. I asked him a yes-or-no question after lunch. Now it's ___, and he's still on the introduction.",
+      "en": "Han säger att han alltid svarar direkt. Jag ställde en ja- eller nejfråga till honom efter lunch. Nu är det mörkt ute, och han är fortfarande kvar på inledningen.",
       "options": [
         [
-          "directly",
-          "changes"
+          "dark outside"
         ],
         [
-          "directly",
-          "coffees"
+          "all settled"
         ],
         [
-          "indirectly",
-          "changes"
+          "a clear yes"
         ],
         [
-          "directly",
-          "seats"
+          "a definite no"
         ],
         [
-          "directly",
-          "tickets"
+          "perfectly clear"
         ],
         [
-          "indirectly",
-          "tickets"
+          "two minutes later"
         ]
       ],
-      "why": "Fyra byten är motsatsen till ett direkttåg."
+      "why": "Han har pratat hela eftermiddagen, så direkt svarar han inte."
     },
     {
       "id": "adv5-wf-28",
       "i": 27,
       "w": "separately",
       "v": "undecided@3",
-      "gaps": 2,
-      "say": "Wash white clothes and red socks ___, or everything turns ___.",
-      "en": "Tvätta vita kläder och röda strumpor separat, annars blir allt rosa.",
+      "gaps": 1,
+      "say": "We arrived separately, so that nobody would guess. But were the ___ jumpers a mistake?",
+      "en": "Vi kom var för sig, så att ingen skulle gissa. Men var de likadana tröjorna ett misstag?",
       "options": [
         [
-          "separately",
-          "pink"
+          "matching"
         ],
         [
-          "together",
-          "pink"
+          "old"
         ],
         [
-          "separately",
-          "dry"
+          "warm"
         ],
         [
-          "by hand",
-          "green"
+          "plain"
         ],
         [
-          "separately",
-          "cold"
+          "borrowed"
         ],
         [
-          "secretly",
-          "pink"
+          "expensive"
         ]
       ],
-      "why": "Rött färgar av sig på vitt och gör tvätten rosa om de inte tvättas separat."
+      "why": "De ville dölja att de är ett par, men tröjorna avslöjade dem."
     },
     {
       "id": "adv5-wf-29",
       "i": 28,
       "w": "in public",
       "v": "joker@3",
-      "gaps": 1,
-      "say": "He sings at the top of his voice in the shower, yet refuses to hum a note ___.",
-      "en": "Han sjunger för full hals i duschen, men vägrar nynna en ton offentligt.",
+      "gaps": 2,
+      "say": "I never dance ___. I'm not shy. I just care about other people's ___.",
+      "en": "Jag dansar aldrig offentligt. Jag är inte blyg. Jag bryr mig bara om andras säkerhet.",
       "options": [
         [
-          "in public"
+          "in public",
+          "safety"
         ],
         [
-          "at home"
+          "in public",
+          "applause"
         ],
         [
-          "by heart"
+          "alone at home",
+          "safety"
         ],
         [
-          "out loud"
+          "behind closed doors",
+          "safety"
         ],
         [
-          "on time"
+          "in public",
+          "compliments"
         ],
         [
-          "on purpose"
+          "alone at home",
+          "applause"
         ]
       ],
-      "why": "Kontrasten mot duschen hemma är att sjunga offentligt bland folk."
+      "why": "Han skämtar om att hans dans är farlig för dem som står nära."
     },
     {
       "id": "adv5-wf-30",
@@ -3113,24 +3089,24 @@
           "in cash"
         ],
         [
-          "ready",
-          "in cash"
-        ],
-        [
           "broken",
           "by card"
         ],
         [
-          "perfect",
-          "in cash"
-        ],
-        [
           "broken",
-          "by hand"
+          "with our phones"
         ],
         [
-          "fast",
+          "working",
           "in cash"
+        ],
+        [
+          "brand new",
+          "in cash"
+        ],
+        [
+          "working",
+          "by card"
         ]
       ],
       "why": "När kortläsaren är trasig måste kunderna betala kontant."
@@ -3140,66 +3116,72 @@
       "i": 30,
       "w": "openly",
       "v": "wit@3",
-      "gaps": 1,
-      "say": "Nobody whispered behind his back; they disagreed with his plan ___ at the table.",
-      "en": "Ingen viskade bakom ryggen på honom; de sa emot hans plan öppet vid bordet.",
+      "gaps": 2,
+      "say": "He ___ admits that he cheats at cards. It's the only ___ thing about him.",
+      "en": "Han erkänner öppet att han fuskar i kort. Det är det enda ärliga med honom.",
       "options": [
         [
-          "openly"
+          "openly",
+          "honest"
         ],
         [
-          "secretly"
+          "openly",
+          "dishonest"
         ],
         [
-          "in silence"
+          "openly",
+          "secretive"
         ],
         [
-          "in private"
+          "never",
+          "honest"
         ],
         [
-          "by email"
+          "never",
+          "truthful"
         ],
         [
-          "anonymously"
+          "never",
+          "open"
         ]
       ],
-      "why": "Motsatsen till att viska bakom ryggen är att säga emot öppet."
+      "why": "Han fuskar men säger som det är, så erkännandet är det enda ärliga."
     },
     {
       "id": "adv5-wf-32",
       "i": 1,
       "w": "badly",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "I slept ___ on the night train and woke up with a stiff ___.",
-      "en": "Jag sov dåligt på nattåget och vaknade med stel nacke.",
+      "say": "The hotel promised that I would sleep like a baby. I slept very ___, so it was correct: I woke up every two hours and ___.",
+      "en": "Hotellet lovade att jag skulle sova som en bebis. Jag sov mycket dåligt, så det stämde: jag vaknade varannan timme och grät.",
       "options": [
         [
           "badly",
-          "neck"
-        ],
-        [
-          "well",
-          "neck"
+          "cried"
         ],
         [
           "badly",
-          "ticket"
+          "felt rested"
         ],
         [
           "deeply",
-          "neck"
-        ],
-        [
-          "badly",
-          "station"
+          "cried"
         ],
         [
           "soundly",
-          "neck"
+          "cried"
+        ],
+        [
+          "badly",
+          "felt wonderful"
+        ],
+        [
+          "soundly",
+          "felt rested"
         ]
       ],
-      "why": "Sover man dåligt i en tågkupé vaknar man ofta med stel nacke."
+      "why": "Han tar löftet på orden: riktiga bebisar vaknar och gråter hela natten."
     },
     {
       "id": "adv5-wf-33",
@@ -3207,35 +3189,35 @@
       "w": "calmly",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "When the power went ___, everyone screamed except Grandma. She ___ lit three candles and dealt the cards, as if nothing had happened.",
-      "en": "När strömmen gick skrek alla utom mormor. Hon tände lugnt tre ljus och delade ut korten, som om ingenting hade hänt.",
+      "say": "When the lights went out, everyone screamed except Grandma. She ___ lit three candles and dealt the cards, as if she had ___.",
+      "en": "När ljuset slocknade skrek alla utom mormor. Hon tände lugnt tre ljus och delade ut korten, som om hon hade väntat på det.",
       "options": [
         [
-          "out",
-          "calmly"
+          "calmly",
+          "been waiting for it"
         ],
         [
-          "on",
-          "calmly"
+          "calmly",
+          "seen a ghost"
         ],
         [
-          "out",
-          "angrily"
+          "calmly",
+          "never held a match"
         ],
         [
-          "away",
-          "calmly"
+          "nervously",
+          "been waiting for it"
         ],
         [
-          "out",
-          "nervously"
+          "frantically",
+          "been waiting for it"
         ],
         [
-          "up",
-          "calmly"
+          "nervously",
+          "seen a ghost"
         ]
       ],
-      "why": "Alla andra skrek när det blev mörkt, men mormor tog det lugnt."
+      "why": "Alla andra skrek, men mormor var förberedd."
     },
     {
       "id": "adv5-wf-34",
@@ -3243,35 +3225,35 @@
       "w": "in person",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Instead of phoning, she drove over to deliver the good ___ ___.",
-      "en": "I stället för att ringa körde hon över för att lämna de goda nyheterna personligen.",
+      "say": "I've practised all week, and today I'll tell her ___. Unless she opens the ___. Then I'll say I'm here to read the electricity meter.",
+      "en": "Jag har övat hela veckan, och i dag ska jag säga det till henne personligen. Om hon inte öppnar dörren. Då säger jag att jag är här för att läsa av elmätaren.",
       "options": [
         [
-          "news",
-          "in person"
+          "in person",
+          "door"
         ],
         [
-          "news",
-          "by post"
+          "in person",
+          "email"
         ],
         [
-          "idea",
-          "by post"
+          "in person",
+          "envelope"
         ],
         [
-          "news",
-          "in cash"
+          "in a letter",
+          "door"
         ],
         [
-          "weather",
-          "in person"
+          "by text",
+          "door"
         ],
         [
-          "news",
-          "non-stop"
+          "in a letter",
+          "envelope"
         ]
       ],
-      "why": "Goda nyheter lämnar man personligen i stället för på telefon."
+      "why": "Han vågar bara så länge ingen öppnar."
     },
     {
       "id": "adv5-wf-35",
@@ -3279,35 +3261,35 @@
       "w": "separately",
       "v": "joker@3",
       "gaps": 2,
-      "say": "At the restaurant, the waiter brought one ___ even though we asked to pay ___.",
-      "en": "På restaurangen kom servitören med en nota trots att vi bad att få betala var för sig.",
+      "say": "My therapist wants to see me and my jokes ___. Apparently we're a bad ___.",
+      "en": "Min terapeut vill träffa mig och mina skämt var för sig. Tydligen är vi en dålig kombination.",
       "options": [
         [
-          "bill",
-          "separately"
+          "separately",
+          "combination"
         ],
         [
-          "bill",
-          "together"
+          "separately",
+          "memory"
         ],
         [
-          "menu",
-          "separately"
+          "separately",
+          "listener"
         ],
         [
-          "bill",
-          "in cash"
+          "together",
+          "combination"
         ],
         [
-          "fork",
-          "separately"
+          "at the same time",
+          "combination"
         ],
         [
-          "bill",
-          "openly"
+          "together",
+          "listener"
         ]
       ],
-      "why": "En enda nota står i kontrast till att vilja betala var för sig."
+      "why": "Är två saker en dålig kombination ska de hållas isär."
     }
   ]
 }
