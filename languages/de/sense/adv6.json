@@ -999,19 +999,19 @@
         }
       },
       "say": {
-        "m": "Jemand hat gerade eben den {A} verrückt! Zum Glück steht der {B} noch millimetergenau richtig.",
-        "f": "Jemand hat gerade eben die {A} verrückt! Zum Glück steht die {B} noch millimetergenau richtig.",
-        "n": "Jemand hat gerade eben das {A} verrückt! Zum Glück steht das {B} noch millimetergenau richtig."
+        "m": "Jemand hat gerade eben den {A} verrückt! Drei Zentimeter! Der {B} hat alles gesehen, aber er sagt ja nichts.",
+        "f": "Jemand hat gerade eben die {A} verrückt! Drei Zentimeter! Die {B} hat alles gesehen, aber sie sagt ja nichts.",
+        "n": "Jemand hat gerade eben das {A} verrückt! Drei Zentimeter! Das {B} hat alles gesehen, aber es sagt ja nichts."
       },
-      "en": "Someone moved the {A} just now! Luckily the {B} is still in place to the millimetre.",
-      "ask": "Which piece of furniture was disturbed?",
+      "en": "Somebody moved the {A} just now! Three centimetres! The {B} saw everything, but of course it isn't saying anything.",
+      "ask": "Which one has to go back three centimetres?",
       "answers": [
         {
-          "t": "Only the {A}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "Only the {B}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -1019,19 +1019,19 @@
           "r": "added"
         },
         {
-          "t": "Neither piece was touched",
+          "t": "Neither, it looks better now",
           "r": "lost"
         },
         {
-          "t": "The {B} was carried outside",
-          "r": "part"
+          "t": "The one that saw everything",
+          "r": "literal"
         },
         {
-          "t": "He moved the {A} himself",
+          "t": "The person who moved it",
           "r": "lost"
         }
       ],
-      "why": "The {A} was moved just now, while the {B} remained untouched."
+      "why": "Only the {A} was moved; the {B} is just a witness."
     },
     {
       "id": "adv6-st-11",
@@ -3265,39 +3265,39 @@
         }
       },
       "say": {
-        "m": "Eines Tages lerne ich vielleicht den {A}, aber für den Anfang reicht mir der {B}.",
-        "f": "Eines Tages lerne ich vielleicht die {A}, aber für den Anfang reicht mir die {B}.",
-        "n": "Eines Tages lerne ich vielleicht das {A}, aber für den Anfang reicht mir das {B}."
+        "m": "Eines Tages lerne ich den {A}. Bis dahin übe ich auf dem {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten.",
+        "f": "Eines Tages lerne ich die {A}. Bis dahin übe ich auf der {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten.",
+        "n": "Eines Tages lerne ich das {A}. Bis dahin übe ich auf dem {B}. Meine Nachbarn sagen, ich soll mit „eines Tages“ ruhig noch warten."
       },
-      "en": "One day I might learn the {A}, yet for a start the {B} is enough for me.",
-      "ask": "Which instrument is he starting with?",
+      "en": "One day I'll learn the {A}. Until then I practise on the {B}. My neighbours say there's no hurry with \"one day\".",
+      "ask": "What do the neighbours have to listen to now?",
       "answers": [
         {
-          "t": "He starts with the {B}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He starts with the {A}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He learns both at once",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He refuses to learn music",
+          "t": "Nothing, he hasn't started",
           "r": "lost"
         },
         {
-          "t": "He already mastered the {A}",
-          "r": "literal"
+          "t": "His singing",
+          "r": "lost"
         },
         {
-          "t": "He gave up on the {B}",
-          "r": "part"
+          "t": "The {A}, one day a week",
+          "r": "literal"
         }
       ],
-      "why": "He leaves the {A} for 'one day' and begins with the {B}."
+      "why": "The {A} is for later; he's practising on the {B}, and one instrument is enough for them."
     },
     {
       "id": "adv6-st-33",
@@ -3471,19 +3471,19 @@
         }
       },
       "say": {
-        "m": "Wir sollten den {A} so bald wie möglich einpacken, bevor Oma kommt, und den {B} offen stehen lassen.",
-        "f": "Wir sollten die {A} so bald wie möglich einpacken, bevor Oma kommt, und die {B} offen stehen lassen.",
-        "n": "Wir sollten das {A} so bald wie möglich einpacken, bevor Oma kommt, und das {B} offen stehen lassen."
+        "m": "Den {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat ihn mir geschenkt, und mein Hund hat ein Stück davon gegessen. Der {B} darf bleiben.",
+        "f": "Die {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat sie mir geschenkt, und mein Hund hat ein Stück davon gegessen. Die {B} darf bleiben.",
+        "n": "Das {A} müssen wir so bald wie möglich verstecken, Oma kommt. Sie hat es mir geschenkt, und mein Hund hat ein Stück davon gegessen. Das {B} darf bleiben."
       },
-      "en": "We should wrap the {A} as soon as possible before Grandma arrives, and leave the {B} out in the open.",
-      "ask": "Which item is the surprise gift for Grandma?",
+      "en": "We have to hide the {A} as soon as possible, Grandma is coming. She gave it to me, and my dog has eaten a piece of it. The {B} can stay.",
+      "ask": "What mustn't Grandma see?",
       "answers": [
         {
-          "t": "Only the {A}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "Only the {B}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -3491,19 +3491,19 @@
           "r": "added"
         },
         {
-          "t": "Neither item is for Grandma",
+          "t": "That he bought her a present",
           "r": "lost"
         },
         {
-          "t": "Grandma already opened the {A}",
-          "r": "part"
+          "t": "The dog asleep on the sofa",
+          "r": "lost"
         },
         {
-          "t": "They are hiding both in the cupboard",
-          "r": "lost"
+          "t": "That he has too many things",
+          "r": "literal"
         }
       ],
-      "why": "Only the {A} needs to be wrapped before Grandma sees it; the {B} stays out."
+      "why": "It was her present, and the dog has ruined it, so the {A} has to go."
     },
     {
       "id": "adv6-st-35",
@@ -3548,30 +3548,36 @@
       "i": 0,
       "w": "die ganze Nacht",
       "v": "cynic@4",
-      "gaps": 1,
-      "say": "Der Sturm rüttelte ___ an den Fensterläden, sodass niemand ein Auge zutun konnte.",
-      "en": "The storm rattled the shutters all night, so nobody could get a wink of sleep.",
+      "gaps": 2,
+      "say": "Unser Hahn kräht nicht bei Sonnenaufgang. Er kräht ___, damit er den Sonnenaufgang nicht ___.",
+      "en": "Our rooster doesn't crow at sunrise. He crows all night, so that he doesn't miss the sunrise.",
       "options": [
         [
-          "die ganze Nacht"
+          "die ganze Nacht",
+          "verpasst"
         ],
         [
-          "einen Augenblick lang"
+          "die ganze Nacht",
+          "sieht"
         ],
         [
-          "am Nachmittag"
+          "die ganze Nacht",
+          "stört"
         ],
         [
-          "nur ganz selten"
+          "nur mittags",
+          "verpasst"
         ],
         [
-          "ein einziges Mal"
+          "erst nach dem Frühstück",
+          "verpasst"
         ],
         [
-          "bis zum Abendessen"
+          "nur mittags",
+          "sieht"
         ]
       ],
-      "why": "Nobody getting a wink of sleep shows the storm rattled the shutters all night."
+      "why": "He takes no risks, and nobody else gets any sleep."
     },
     {
       "id": "adv6-wf-2",
@@ -3579,101 +3585,101 @@
       "w": "die meiste Zeit",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Die alte Kaffeemühle funktioniert ___, nur bei sehr harten Bohnen ___ sie manchmal.",
-      "en": "The old coffee grinder works most of the time, only with very hard beans does it jam sometimes.",
+      "say": "Mein Hund hört ___ auf mich. Also, wenn er gerade ___. Zählt das?",
+      "en": "My dog obeys me most of the time. Well, when he happens to want the same thing. Does that count?",
       "options": [
         [
           "die meiste Zeit",
-          "klemmt"
+          "dasselbe will"
         ],
         [
           "die meiste Zeit",
-          "glänzt"
-        ],
-        [
-          "kaum",
-          "klemmt"
-        ],
-        [
-          "nie",
-          "klemmt"
+          "etwas anderes will"
         ],
         [
           "die meiste Zeit",
-          "mahlt"
+          "wegläuft"
         ],
         [
           "nie",
-          "mahlt"
+          "dasselbe will"
+        ],
+        [
+          "fast nie",
+          "dasselbe will"
+        ],
+        [
+          "nie",
+          "satt und müde ist"
         ]
       ],
-      "why": "Working most of the time contrasts with jamming occasionally on hard beans."
+      "why": "'Also' makes the first sentence smaller and smaller."
     },
     {
       "id": "adv6-wf-3",
       "i": 2,
       "w": "letzte Woche",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "Ich habe die Radieschen ___ gesät, und heute zeigen sich schon die ersten grünen ___.",
-      "en": "I sowed the radishes last week, and today the first green shoots are already showing.",
+      "gaps": 1,
+      "say": "Letzte Woche habe ich mir ein Kochbuch gekauft. Seitdem kennt mich die ___ beim Vornamen. Sie war dreimal da, mit Blaulicht.",
+      "en": "Last week I bought myself a cookbook. Since then the fire brigade knows me by my first name. They've been here three times, with flashing lights.",
       "options": [
         [
-          "letzte Woche",
-          "Keime"
+          "Feuerwehr"
         ],
         [
-          "gerade eben",
-          "Keime"
+          "Buchhändlerin"
         ],
         [
-          "letzte Woche",
-          "Stämme"
+          "Nachbarschaft"
         ],
         [
-          "vor einer Stunde",
-          "Blätter"
+          "Kochschule"
         ],
         [
-          "letztes Jahr",
-          "Keime"
+          "Bäckerei"
         ],
         [
-          "heute Morgen",
-          "Keime"
+          "Familie"
         ]
       ],
-      "why": "Sowing radishes last week naturally produces the first green shoots today."
+      "why": "Three recipes, three fires."
     },
     {
       "id": "adv6-wf-4",
       "i": 3,
       "w": "nächste Woche",
-      "v": "fewwords@3",
-      "gaps": 1,
-      "say": "Die Reparatur der Brücke endet am Sonntag, daher fahren die Busse ___ wieder normal.",
-      "en": "The bridge repair finishes on Sunday, so the buses run normally again next week.",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Aufzug kommt ___. Klavier kommt ___. Fünfter Stock. Bring Freunde mit.",
+      "en": "Lift's coming next week. Piano's coming today. Fifth floor. Bring friends.",
       "options": [
         [
+          "nächste Woche",
+          "heute"
+        ],
+        [
+          "heute",
           "nächste Woche"
         ],
         [
-          "schon heute"
+          "nächste Woche",
+          "in zwei Monaten"
         ],
         [
-          "am Samstag"
+          "heute",
+          "in zwei Monaten"
         ],
         [
-          "nur bis Sonntag"
+          "nächste Woche",
+          "gar nicht"
         ],
         [
-          "schon jetzt"
-        ],
-        [
-          "nie mehr"
+          "sofort",
+          "im Sommer"
         ]
       ],
-      "why": "Finishing on Sunday means normal service resumes next week."
+      "why": "The two arrive in the wrong order, so somebody has to carry."
     },
     {
       "id": "adv6-wf-5",
@@ -3681,35 +3687,35 @@
       "w": "den ganzen Tag",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Es schüttete ___, sodass sich der Feldweg in tiefen ___ verwandelte.",
-      "en": "It poured all day, so the country track turned into deep mud.",
+      "say": "Ich wollte ___ nichts sagen, Sie saßen so ___. Aber es ist sechs Uhr, und Sie sitzen auf meinem Hut.",
+      "en": "I didn't want to say anything all day, you were sitting so comfortably. But it's six o'clock, and you're sitting on my hat.",
       "options": [
         [
           "den ganzen Tag",
-          "Matsch"
+          "bequem"
         ],
         [
           "den ganzen Tag",
-          "Staub"
-        ],
-        [
-          "eine Minute lang",
-          "Matsch"
-        ],
-        [
-          "kaum",
-          "Matsch"
+          "unbequem"
         ],
         [
           "den ganzen Tag",
-          "Schnee"
+          "im Weg"
         ],
         [
-          "kurz",
-          "Staub"
+          "eine Sekunde lang",
+          "bequem"
+        ],
+        [
+          "ganz kurz",
+          "bequem"
+        ],
+        [
+          "eine Sekunde lang",
+          "unbequem"
         ]
       ],
-      "why": "Pouring rain all day turns a country track into deep mud."
+      "why": "Too polite to disturb you, he watched his hat all day."
     },
     {
       "id": "adv6-wf-6",
@@ -3717,65 +3723,71 @@
       "w": "jedes Jahr",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Die Schwalben kehren ___ unter unser Dach zurück, sobald die Kirschbäume ___.",
-      "en": "The swallows return under our roof every year, as soon as the cherry trees blossom.",
+      "say": "Das ganze Land feiert ___ meinen Geburtstag, sogar mit Feuerwerk. Ich bin am ___ geboren.",
+      "en": "The whole country celebrates my birthday every year, even with fireworks. I was born on the 31st of December.",
       "options": [
         [
           "jedes Jahr",
-          "blühen"
+          "31. Dezember"
         ],
         [
           "jedes Jahr",
-          "erfrieren"
+          "14. März"
         ],
         [
-          "nur einmal",
-          "blühen"
-        ],
-        [
-          "jeden Winter",
-          "blühen"
+          "jedes Jahr",
+          "8. November"
         ],
         [
           "alle zehn Jahre",
-          "blühen"
+          "31. Dezember"
         ],
         [
-          "nie",
-          "blühen"
+          "noch nie",
+          "31. Dezember"
+        ],
+        [
+          "alle zehn Jahre",
+          "14. März"
         ]
       ],
-      "why": "Swallows migrate back every year in spring when cherry trees blossom."
+      "why": "The fireworks are for New Year's Eve. He takes them personally."
     },
     {
       "id": "adv6-wf-7",
       "i": 6,
       "w": "über Nacht",
       "v": "fussy@4",
-      "gaps": 1,
-      "say": "Der Frost kam ___, und beim Frühstück glänzten alle Pfützen unter dünnem Eis.",
-      "en": "The frost arrived overnight, and at breakfast every puddle gleamed under thin ice.",
+      "gaps": 2,
+      "say": "Jemand hat ___ mein Auto zugeparkt, mit einem ___. Er trägt einen Schal und eine Möhre im Gesicht. Und keiner hat etwas gehört!",
+      "en": "Somebody blocked my car in overnight, with a snowman. He's wearing a scarf and has a carrot in his face. And nobody heard anything!",
       "options": [
         [
-          "über Nacht"
+          "über Nacht",
+          "Schneemann"
         ],
         [
-          "erst am Nachmittag"
+          "über Nacht",
+          "Lastwagen"
         ],
         [
-          "nach dem Frühstück"
+          "über Nacht",
+          "Fahrrad"
         ],
         [
-          "um die Mittagszeit"
+          "vor meinen Augen",
+          "Schneemann"
         ],
         [
-          "erst gegen Abend"
+          "mit meiner Hilfe",
+          "Schneemann"
         ],
         [
-          "im Hochsommer"
+          "vor aller Augen",
+          "Lastwagen"
         ]
       ],
-      "why": "Frozen puddles at breakfast show the frost arrived overnight."
+      "why": "The carrot says who is standing there."
     },
     {
       "id": "adv6-wf-8",
@@ -3783,35 +3795,35 @@
       "w": "seit Ewigkeiten",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Der alte Brunnen am Markt steht ___ trocken, und zwischen den Steinen wächst bereits ___.",
-      "en": "The old fountain by the market has stood dry for ages, and moss is already growing between the stones.",
+      "say": "Ich stehe ___ auf diesem Berg und rufe „Hallo“! Das Echo ist inzwischen ganz ___!",
+      "en": "I've been standing on this mountain for ages shouting \"hello\"! By now the echo is quite hoarse!",
       "options": [
         [
           "seit Ewigkeiten",
-          "Moos"
+          "heiser"
         ],
         [
           "seit Ewigkeiten",
-          "Wasser"
+          "ausgeruht"
         ],
         [
-          "seit gestern",
-          "Moos"
+          "seit Ewigkeiten",
+          "pünktlich"
         ],
         [
-          "seit einer Stunde",
-          "Gras"
+          "erst seit eben",
+          "heiser"
         ],
         [
-          "erst seit Kurzem",
-          "Efeu"
+          "seit einer Sekunde",
+          "heiser"
         ],
         [
-          "seit heute früh",
-          "Unkraut"
+          "erst seit eben",
+          "pünktlich"
         ]
       ],
-      "why": "Moss growing between the stones shows the fountain has been dry for ages."
+      "why": "Even an echo needs a break after so many hellos."
     },
     {
       "id": "adv6-wf-9",
@@ -3819,65 +3831,71 @@
       "w": "seitdem",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Die Katze fiel im April in die Regentonne, und ___ meidet sie jedes ___.",
-      "en": "The cat fell into the rain barrel in April, and since then she avoids all water.",
+      "say": "Im Mai habe ich dem Nachbarn meine Leiter geliehen. ___ sind seine Fenster blitzblank und meine ___.",
+      "en": "In May I lent my neighbour my ladder. Since then his windows have been sparkling and mine dirty.",
       "options": [
         [
-          "seitdem",
-          "Wasser"
+          "Seitdem",
+          "schmutzig"
         ],
         [
-          "seitdem",
-          "Sofa"
+          "Seitdem",
+          "noch sauberer"
         ],
         [
-          "bis dahin",
-          "Wasser"
+          "Seitdem",
+          "frisch geputzt"
         ],
         [
-          "zuvor",
-          "Wasser"
+          "Davor",
+          "schmutzig"
         ],
         [
-          "gleichzeitig",
-          "Wasser"
+          "Bis dahin",
+          "schmutzig"
         ],
         [
-          "seitdem",
-          "Trockenfutter"
+          "Davor",
+          "frisch geputzt"
         ]
       ],
-      "why": "Falling into the rain barrel explains avoiding water since then."
+      "why": "The ladder hasn't come back."
     },
     {
       "id": "adv6-wf-10",
       "i": 9,
       "w": "gerade eben",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "Die Teekanne dampft noch kräftig, denn jemand hat das Wasser ___ aufgegossen.",
-      "en": "The teapot is still steaming strongly because someone poured the water just now.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Sie fragen, wann ich aufgestanden bin. ___. Sie haben geklingelt. Vorher gab es dafür keinen ___.",
+      "en": "You ask when I got up. Just now. You rang the bell. Before that there was no reason to.",
       "options": [
         [
-          "gerade eben"
+          "Gerade eben",
+          "Grund"
         ],
         [
-          "gestern Abend"
+          "Gerade eben",
+          "Zweifel"
         ],
         [
-          "vor drei Stunden"
+          "Gerade eben",
+          "Platz"
         ],
         [
-          "letzte Woche"
+          "Um sechs Uhr früh",
+          "Grund"
         ],
         [
-          "noch nicht"
+          "Gestern",
+          "Grund"
         ],
         [
-          "heute Nacht"
+          "Um sechs Uhr früh",
+          "Platz"
         ]
       ],
-      "why": "A strongly steaming teapot shows the water was poured just now."
+      "why": "The doorbell woke him, and he answers the question exactly."
     },
     {
       "id": "adv6-wf-11",
@@ -3885,35 +3903,35 @@
       "w": "zuvor",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Diese Bibliothek war ___ ein kleiner Bahnhof, deshalb hängt der alte ___ noch im Eingang.",
-      "en": "This library was previously a small railway station, so the old timetable still hangs in the entrance.",
+      "say": "Mein Tanzlehrer war ___ Fahrlehrer. Er ___ immer noch mit, wenn ich führe.",
+      "en": "My dance teacher was previously a driving instructor. He still brakes along with me when I lead.",
       "options": [
         [
           "zuvor",
-          "Fahrplan"
+          "bremst"
         ],
         [
           "zuvor",
-          "Kronleuchter"
-        ],
-        [
-          "niemals",
-          "Fahrplan"
+          "singt"
         ],
         [
           "zuvor",
-          "Flugplan"
+          "zählt"
         ],
         [
-          "kaum",
-          "Fahrplan"
+          "noch nie",
+          "bremst"
         ],
         [
-          "niemals",
-          "Fahrkartenautomat"
+          "leider nie",
+          "bremst"
+        ],
+        [
+          "noch nie",
+          "singt"
         ]
       ],
-      "why": "Having previously been a station explains why an old timetable still hangs there."
+      "why": "Old habits: his foot is always looking for the second pedal."
     },
     {
       "id": "adv6-wf-12",
@@ -3921,35 +3939,35 @@
       "w": "eines Tages",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Noch reicht das Geld nicht, aber ___ möchte ich mein eigenes kleines ___ bauen.",
-      "en": "The money is not enough yet, but one day I would like to build my own small boat.",
+      "say": "___ treffe ich eine Entscheidung. Vielleicht schon am ___. Oder ist Dienstag besser?",
+      "en": "One day I'll make a decision. Maybe as early as Monday. Or is Tuesday better?",
       "options": [
         [
-          "eines Tages",
-          "Boot"
+          "Eines Tages",
+          "Montag"
         ],
         [
-          "eines Tages",
-          "Problem"
+          "Eines Tages",
+          "Dienstag"
         ],
         [
-          "heute noch",
-          "Boot"
+          "Eines Tages",
+          "Lagerfeuer"
         ],
         [
-          "auf der Stelle",
-          "Haus"
+          "Hier und jetzt",
+          "Montag"
         ],
         [
-          "eines Tages",
-          "Loch"
+          "Auf der Stelle",
+          "Montag"
         ],
         [
-          "sofort",
-          "Boot"
+          "Auf der Stelle",
+          "Dienstag"
         ]
       ],
-      "why": "Not having enough money yet fits a future wish to build a small boat one day."
+      "why": "First he has to decide when he's going to decide."
     },
     {
       "id": "adv6-wf-13",
@@ -3957,29 +3975,29 @@
       "w": "am Ende",
       "v": "joker@3",
       "gaps": 1,
-      "say": "Wir suchten zwei Stunden nach dem kurzen Weg und nahmen ___ doch die Hauptstraße.",
-      "en": "We searched for the shortcut for two hours and took the main road in the end.",
+      "say": "Wir haben fünf Stunden lang Monopoly gespielt. Am Ende hatte ich vier Hotels und keine ___ mehr. Niemand hat Tschüs gesagt.",
+      "en": "We played Monopoly for five hours. In the end I had four hotels and no friends left. Nobody said goodbye.",
       "options": [
         [
-          "am Ende"
+          "Freunde"
         ],
         [
-          "zu Beginn"
+          "Schulden"
         ],
         [
-          "sofort"
+          "Sorgen"
         ],
         [
-          "im Voraus"
+          "Fragen"
         ],
         [
-          "gleich zuerst"
+          "Feinde"
         ],
         [
-          "vorher"
+          "Fehler"
         ]
       ],
-      "why": "After two hours of searching, taking the main road is what happened in the end."
+      "why": "He won the game and lost the guests."
     },
     {
       "id": "adv6-wf-14",
@@ -3987,35 +4005,35 @@
       "w": "gleichzeitig",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Die Klingel läutete und die Milch kochte ___ über, was mich völlig ___ machte.",
-      "en": "The doorbell rang and the milk boiled over at the same time, leaving me completely flustered.",
+      "say": "Alle riefen ___ „Überraschung!“. Ich auch. Dann merkte ich, dass ich in der falschen ___ war. Der Kuchen war gut.",
+      "en": "Everybody shouted \"Surprise!\" at the same time. So did I. Then I realised that I was in the wrong flat. The cake was good.",
       "options": [
         [
           "gleichzeitig",
-          "nervös"
+          "Wohnung"
         ],
         [
           "gleichzeitig",
-          "schläfrig"
-        ],
-        [
-          "viel später",
-          "nervös"
+          "Jahreszeit"
         ],
         [
           "gleichzeitig",
-          "entspannt"
+          "Haarfarbe"
         ],
         [
-          "gar nicht",
-          "nervös"
+          "einer nach dem anderen",
+          "Wohnung"
         ],
         [
-          "beinahe",
-          "gelassen"
+          "gelangweilt",
+          "Wohnung"
+        ],
+        [
+          "gelangweilt",
+          "Jahreszeit"
         ]
       ],
-      "why": "Two urgent events happening at the same time make anyone flustered."
+      "why": "She stayed anyway, because of the cake."
     },
     {
       "id": "adv6-wf-15",
@@ -4023,203 +4041,197 @@
       "w": "in letzter Minute",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Der Schaffner pfiff bereits, als er ___ noch in den ___ sprang.",
-      "en": "The conductor was already blowing his whistle when he jumped into the carriage at the last minute.",
+      "say": "Ich gebe meine Steuererklärung immer ___ ab. So kann sich das Finanzamt das ganze Jahr darauf ___.",
+      "en": "I always hand in my tax return at the last minute. That way the tax office can look forward to it all year.",
       "options": [
         [
           "in letzter Minute",
-          "Wagen"
+          "freuen"
         ],
         [
           "in letzter Minute",
-          "Koffer"
-        ],
-        [
-          "viel zu früh",
-          "Wagen"
-        ],
-        [
-          "in aller Ruhe",
-          "Wagen"
+          "setzen"
         ],
         [
           "in letzter Minute",
-          "Fahrplan"
+          "ausruhen"
         ],
         [
-          "eine Stunde zu früh",
-          "Wagen"
+          "schon im Januar",
+          "freuen"
+        ],
+        [
+          "als Allererster",
+          "freuen"
+        ],
+        [
+          "schon im Januar",
+          "ausruhen"
         ]
       ],
-      "why": "The whistle already blowing means he leapt into the carriage at the last minute."
+      "why": "He sells his laziness as a kindness."
     },
     {
       "id": "adv6-wf-16",
       "i": 15,
       "w": "rund um die Uhr",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 1,
-      "say": "Die kleine Bäckerei am Bahnhof backt ___, selbst um drei Uhr morgens gibt es warme Brezeln.",
-      "en": "The little bakery at the station bakes around the clock, even at three in the morning there are warm pretzels.",
+      "say": "Auf dem Schild steht „Rund um die Uhr geöffnet“. Ich bin dreimal um die Uhr am Marktplatz ___. Das Geschäft blieb zu.",
+      "en": "The sign says \"Open around the clock\". I walked around the clock on the market square three times. The shop stayed closed.",
       "options": [
         [
-          "rund um die Uhr"
+          "gelaufen"
         ],
         [
-          "nur sonntags"
+          "eingeschlafen"
         ],
         [
-          "nur vormittags"
+          "aufgewacht"
         ],
         [
-          "bis Mitternacht"
+          "gekommen"
         ],
         [
-          "tagsüber"
+          "verabredet"
         ],
         [
-          "ab sechs Uhr früh"
+          "geboren"
         ]
       ],
-      "why": "Warm pretzels at three in the morning prove the bakery runs around the clock."
+      "why": "He did exactly what the sign said, and is waiting for the door to open."
     },
     {
       "id": "adv6-wf-17",
       "i": 16,
       "w": "Tag für Tag",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "Er übte dieselbe Tonleiter ___, bis sogar der Papagei sie ___ konnte.",
-      "en": "He practised the same scale day after day, until even the parrot could whistle it.",
+      "gaps": 1,
+      "say": "Tag für Tag sagt der Wetterbericht Sonne voraus. Heute habe ich mir einen zweiten ___ gekauft. Der erste tropft noch.",
+      "en": "Day after day the weather forecast promises sun. Today I bought a second umbrella. The first one is still dripping.",
       "options": [
         [
-          "Tag für Tag",
-          "pfeifen"
+          "Regenschirm"
         ],
         [
-          "Tag für Tag",
-          "vergessen"
+          "Sonnenschirm"
         ],
         [
-          "ein einziges Mal",
-          "pfeifen"
+          "Liegestuhl"
         ],
         [
-          "kaum",
-          "pfeifen"
+          "Grill"
         ],
         [
-          "Tag für Tag",
-          "schreiben"
+          "Strohhut"
         ],
         [
-          "nie laut",
-          "schreiben"
+          "Badeanzug"
         ]
       ],
-      "why": "Practising day after day makes even the parrot learn to whistle the scale."
+      "why": "He has stopped believing the forecast."
     },
     {
       "id": "adv6-wf-18",
       "i": 17,
       "w": "auf Dauer",
       "v": "undecided@3",
-      "gaps": 2,
-      "say": "Gute Wollsocken kosten heute mehr, doch sie sparen ___ viel ___.",
-      "en": "Good wool socks cost more today, yet they save a lot of money in the long run.",
+      "gaps": 1,
+      "say": "Auf Dauer ist es unbequem, zwei Paar Schuhe übereinander zu tragen. Aber welches sollte ich ___?",
+      "en": "In the long run it's uncomfortable to wear two pairs of shoes, one over the other. But which should I leave at home?",
       "options": [
         [
-          "auf Dauer",
-          "Geld"
+          "zu Hause lassen"
         ],
         [
-          "auf Dauer",
-          "Lärm"
+          "dazukaufen"
         ],
         [
-          "am Anfang",
-          "Geld"
+          "doppelt tragen"
         ],
         [
-          "heute",
-          "Geld"
+          "besonders gut putzen"
         ],
         [
-          "auf Dauer",
-          "Wolle"
+          "noch darüberziehen"
         ],
         [
-          "sofort",
-          "Geld"
+          "zuerst zubinden"
         ]
       ],
-      "why": "Contrasting with 'cost more today' shows they save money in the long run."
+      "why": "He couldn't decide this morning, so he put on both."
     },
     {
       "id": "adv6-wf-19",
       "i": 18,
       "w": "vorerst",
       "v": "joker@3",
-      "gaps": 1,
-      "say": "Der provisorische Flicken am Dach hält ___, aber im Frühling kommt der Dachdecker.",
-      "en": "The temporary patch on the roof holds for the time being, yet the roofer is coming in spring.",
+      "gaps": 2,
+      "say": "Ich wohne ___ bei meiner Mutter. Seit ___. Neulich hat sie ganz vorsichtig nachgefragt.",
+      "en": "I'm living with my mother for the time being. Since 2009. The other day she asked about it, very carefully.",
       "options": [
         [
-          "vorerst"
+          "vorerst",
+          "2009"
         ],
         [
-          "für ewig"
+          "vorerst",
+          "gestern"
         ],
         [
-          "ein Leben lang"
+          "vorerst",
+          "heute früh"
         ],
         [
-          "dauerhaft"
+          "für immer",
+          "2009"
         ],
         [
-          "noch hundert Jahre"
+          "endgültig",
+          "2009"
         ],
         [
-          "für alle Zeiten"
+          "für immer",
+          "gestern"
         ]
       ],
-      "why": "Calling the roofer in spring means the temporary patch only holds for the time being."
+      "why": "'For the time being' can last a very long time."
     },
     {
       "id": "adv6-wf-20",
       "i": 19,
       "w": "so bald wie möglich",
-      "v": "fewwords@3",
+      "v": "fewwords@4",
       "gaps": 2,
-      "say": "Das Eis schmilzt im Korb, also lass uns ___ nach Hause fahren, bevor es zu ___ wird.",
-      "en": "The ice cream is melting in the basket, so let's head home as soon as possible before it turns to water.",
+      "say": "Zieh dir ___ Stiefel an. Der Bach ist jetzt im ___.",
+      "en": "Put your boots on as soon as possible. The stream is in the hall now.",
       "options": [
         [
           "so bald wie möglich",
-          "Wasser"
+          "Flur"
         ],
         [
           "so bald wie möglich",
-          "Schnee"
-        ],
-        [
-          "später am Abend",
-          "Wasser"
-        ],
-        [
-          "ganz langsam",
-          "Wasser"
+          "Tal"
         ],
         [
           "so bald wie möglich",
-          "Stein"
+          "Schatten"
         ],
         [
-          "auf Umwegen",
-          "Wasser"
+          "irgendwann",
+          "Flur"
+        ],
+        [
+          "nächste Woche",
+          "Flur"
+        ],
+        [
+          "irgendwann",
+          "Tal"
         ]
       ],
-      "why": "Melting ice cream requires getting home as soon as possible before it turns liquid."
+      "why": "He reports a flood the way others report the time."
     },
     {
       "id": "adv6-wf-21",
@@ -4227,65 +4239,71 @@
       "w": "ab sofort",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Ich habe mich diesen Monat zweimal ausgesperrt, also trage ich den Ersatzschlüssel ___ an einem bunten ___.",
-      "en": "I locked myself out twice this month, so from now on I wear the spare key on a bright ribbon.",
+      "say": "___ singe ich nur noch im Keller, versprochen. Ihr Hund hat mir sehr ___ erklärt, warum.",
+      "en": "From now on I'll only sing in the cellar, I promise. Your dog explained to me very clearly why.",
       "options": [
         [
-          "ab sofort",
-          "Band"
+          "Ab sofort",
+          "deutlich"
         ],
         [
-          "ab sofort",
-          "Dach"
+          "Ab sofort",
+          "unverständlich"
         ],
         [
-          "nur noch selten",
-          "Band"
+          "Ab sofort",
+          "widersprüchlich"
         ],
         [
-          "nie mehr",
-          "Band"
+          "Früher",
+          "deutlich"
         ],
         [
-          "ab sofort",
-          "Baum"
+          "Bis gestern",
+          "deutlich"
         ],
         [
-          "einmal im Jahr",
-          "Band"
+          "Früher",
+          "unverständlich"
         ]
       ],
-      "why": "Locking oneself out twice triggers a new habit from now on: wearing the key on a ribbon."
+      "why": "He takes the howling as good advice."
     },
     {
       "id": "adv6-wf-22",
       "i": 21,
       "w": "jederzeit",
       "v": "bigtalk@3",
-      "gaps": 1,
-      "say": "Pack eine leichte Regenjacke ein, denn das Bergwetter kann ___ umschlagen.",
-      "en": "Pack a light raincoat, because mountain weather can turn at any time.",
+      "gaps": 2,
+      "say": "Der Kanzler kann mich ___ anrufen. Ihm fehlt nur meine ___. Und mein Name.",
+      "en": "The chancellor can call me at any time. The only thing he hasn't got is my number. And my name.",
       "options": [
         [
-          "jederzeit"
+          "jederzeit",
+          "Nummer"
         ],
         [
-          "fast nie"
+          "jederzeit",
+          "Schuhgröße"
         ],
         [
-          "auf Wunsch"
+          "jederzeit",
+          "Lieblingsfarbe"
         ],
         [
-          "nur im Winter"
+          "auf keinen Fall",
+          "Nummer"
         ],
         [
-          "erst nächste Woche"
+          "nie wieder",
+          "Nummer"
         ],
         [
-          "nach Fahrplan"
+          "auf keinen Fall",
+          "Schuhgröße"
         ]
       ],
-      "why": "Unpredictable mountain weather can shift at any time."
+      "why": "Apart from the fact that he's never heard of him, everything is ready."
     },
     {
       "id": "adv6-wf-23",
@@ -4293,35 +4311,35 @@
       "w": "im Handumdrehen",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Mit vier Helfern beim Kartoffelschälen war der riesige ___ ___ leer.",
-      "en": "With four helpers peeling potatoes, the huge bucket was empty in no time.",
+      "say": "„Das Regal ist ___ aufgebaut“, steht auf dem Karton. Wir haben im ___ angefangen. Jetzt blühen die Kirschbäume.",
+      "en": "\"The shelf goes up in no time,\" it says on the box. We started in November. Now the cherry trees are in blossom.",
       "options": [
         [
-          "Eimer",
-          "im Handumdrehen"
+          "im Handumdrehen",
+          "November"
         ],
         [
-          "Eimer",
-          "erst nach Stunden"
+          "im Handumdrehen",
+          "selben Moment"
         ],
         [
-          "Korb",
-          "sehr langsam"
+          "im Handumdrehen",
+          "Garten"
         ],
         [
-          "Sack",
-          "noch lange nicht"
+          "erst nach Monaten",
+          "November"
         ],
         [
-          "Eimer",
-          "kaum"
+          "nur mit viel Mühe",
+          "November"
         ],
         [
-          "Topf",
-          "erst am nächsten Tag"
+          "erst nach Monaten",
+          "Garten"
         ]
       ],
-      "why": "Four helpers peeling potatoes empty the bucket in no time."
+      "why": "The box and the shelf have different ideas of time."
     },
     {
       "id": "adv6-wf-24",
@@ -4329,101 +4347,107 @@
       "w": "zum ersten Mal",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Er kannte das Meer nur aus Büchern, bevor er ___ die hohen ___ sah.",
-      "en": "He only knew the sea from books before seeing the high waves for the first time.",
+      "say": "Ich war ___ in der Oper! Ich dachte, man darf ___! Der Tenor hat gewonnen, aber nur knapp!",
+      "en": "I was at the opera for the first time! I thought you were allowed to sing along! The tenor won, but only just!",
       "options": [
         [
           "zum ersten Mal",
-          "Wellen"
+          "mitsingen"
         ],
         [
           "zum ersten Mal",
-          "Wände"
-        ],
-        [
-          "wie gewohnt",
-          "Wellen"
-        ],
-        [
-          "schon wieder",
-          "Wellen"
+          "zuhören"
         ],
         [
           "zum ersten Mal",
-          "Berge"
+          "husten"
         ],
         [
-          "wie jeden Sommer",
-          "Wellen"
+          "wie jeden Freitag",
+          "mitsingen"
+        ],
+        [
+          "zum hundertsten Mal",
+          "mitsingen"
+        ],
+        [
+          "wie jeden Freitag",
+          "zuhören"
         ]
       ],
-      "why": "Only knowing the sea from books means seeing the waves for the first time."
+      "why": "He didn't know the rules yet, and sang against the tenor."
     },
     {
       "id": "adv6-wf-25",
       "i": 24,
       "w": "gestern Abend",
       "v": "wit@3",
-      "gaps": 1,
-      "say": "Der Wind wehte ___ so kräftig, dass heute früh drei Äste auf dem Rasen lagen.",
-      "en": "The wind blew so strongly last night that three branches were lying on the lawn early today.",
+      "gaps": 2,
+      "say": "___ ist mir endlich die perfekte Antwort eingefallen. Der Streit war ___. Ich habe trotzdem angerufen.",
+      "en": "Last night I finally thought of the perfect reply. The argument was in 2016. I rang anyway.",
       "options": [
         [
-          "gestern Abend"
+          "Gestern Abend",
+          "2016"
         ],
         [
-          "heute Mittag"
+          "Gestern Abend",
+          "in vollem Gange"
         ],
         [
-          "vor einem Jahr"
+          "Gestern Abend",
+          "noch nicht vorbei"
         ],
         [
-          "letzten Sommer"
+          "Mitten im Streit",
+          "2016"
         ],
         [
-          "heute Abend"
+          "Schon damals",
+          "2016"
         ],
         [
-          "vorige Woche"
+          "Mitten im Streit",
+          "noch nicht vorbei"
         ]
       ],
-      "why": "Branches found early today show the strong wind blew last night."
+      "why": "'Trotzdem' admits that he's a few years late."
     },
     {
       "id": "adv6-wf-26",
       "i": 25,
       "w": "vor langer Zeit",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Diese Steinmühle mahlte ___ Mehl, und heute überwuchert Efeu ihre ___.",
-      "en": "This stone mill ground flour long ago, and today ivy overgrows its walls.",
+      "say": "Im Märchen steht nur „___“. Ich habe den Verlag um das genaue ___ gebeten.",
+      "en": "The fairy tale only says \"long ago\". I have asked the publisher for the exact date.",
       "options": [
         [
-          "vor langer Zeit",
-          "Mauern"
+          "Vor langer Zeit",
+          "Datum"
         ],
         [
-          "vor langer Zeit",
-          "Brötchen"
+          "Vor langer Zeit",
+          "Gewicht"
         ],
         [
-          "bis gestern",
-          "Mauern"
+          "Vor langer Zeit",
+          "Rezept"
         ],
         [
-          "noch heute früh",
-          "Mauern"
+          "Am 3. Mai 1704",
+          "Datum"
         ],
         [
-          "vor langer Zeit",
-          "Besucher"
+          "Gestern um neun",
+          "Datum"
         ],
         [
-          "gerade eben",
-          "Fenster"
+          "Am 3. Mai 1704",
+          "Gewicht"
         ]
       ],
-      "why": "Ivy overgrowing the walls proves the mill worked long ago."
+      "why": "For him, 'long ago' isn't information."
     },
     {
       "id": "adv6-wf-27",
@@ -4431,35 +4455,35 @@
       "w": "nach einer Weile",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Zuerst war das Kätzchen sehr ___, doch ___ kam es für die Milch hervor.",
-      "en": "At first the kitten was very shy, yet after a while it came out for the milk.",
+      "say": "Am Anfang hat mich der Nachbar mit seiner Tuba gestört. ___ hat er mich nicht mehr ___. Ich bin umgezogen.",
+      "en": "At first the neighbour bothered me with his tuba. After a while he didn't bother me any more. I moved house.",
       "options": [
         [
-          "scheu",
-          "nach einer Weile"
+          "Nach einer Weile",
+          "gestört"
         ],
         [
-          "scheu",
-          "niemals"
+          "Nach einer Weile",
+          "eingeladen"
         ],
         [
-          "hungrig",
-          "vorher"
+          "Nach einer Weile",
+          "gegrüßt"
         ],
         [
-          "scheu",
-          "vorher"
+          "Davor",
+          "gestört"
         ],
         [
-          "zutraulich",
-          "nach einer Weile"
+          "Schon vorher",
+          "gestört"
         ],
         [
-          "mutig",
-          "nach einer Weile"
+          "Davor",
+          "gegrüßt"
         ]
       ],
-      "why": "A shy kitten warming up and coming out for milk fits 'nach einer Weile'."
+      "why": "He didn't get used to the tuba. He left it behind."
     },
     {
       "id": "adv6-wf-28",
@@ -4467,29 +4491,29 @@
       "w": "bis dahin",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "Die Bäckerei öffnet erst um acht, also sitzen wir ___ auf der sonnigen Bank.",
-      "en": "The bakery does not open until eight, so we are sitting on the sunny bench until then.",
+      "say": "Am Montag sage ich dir, ob ich am Samstag zu deiner Party komme. Bis dahin ist sie doch hoffentlich ___, oder?",
+      "en": "On Monday I'll tell you whether I'm coming to your party on Saturday. By then it will hopefully be over, won't it?",
       "options": [
         [
-          "bis dahin"
+          "vorbei"
         ],
         [
-          "erst ab neun"
+          "in vollem Gange"
         ],
         [
-          "nach acht"
+          "noch weit weg"
         ],
         [
-          "nie"
+          "noch nicht geplant"
         ],
         [
-          "danach"
+          "kurz vor dem Anfang"
         ],
         [
-          "erst morgen"
+          "gerade erst losgegangen"
         ]
       ],
-      "why": "Waiting for an eight o'clock opening calls for 'bis dahin'."
+      "why": "If he waits long enough, he doesn't have to decide."
     },
     {
       "id": "adv6-wf-29",
@@ -4497,35 +4521,35 @@
       "w": "immer wieder",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Das Kind mochte das Lied so sehr, dass es die Melodie vor dem ___ ___ hören wollte.",
-      "en": "The child loved the song so much that she wanted to hear the tune over and over before bedtime.",
+      "say": "Ich erzähle ___ denselben Witz. 2011 hat jemand ___. Auf dieses Gefühl warte ich seitdem.",
+      "en": "I tell the same joke over and over. In 2011 somebody laughed. I've been waiting for that feeling ever since.",
       "options": [
         [
-          "Schlafengehen",
-          "immer wieder"
+          "immer wieder",
+          "gelacht"
         ],
         [
-          "Schlafengehen",
-          "nur einmal"
+          "immer wieder",
+          "gegähnt"
         ],
         [
-          "Schlafengehen",
-          "nie wieder"
+          "immer wieder",
+          "den Raum verlassen"
         ],
         [
-          "Aufstehen",
-          "selten"
+          "nie wieder",
+          "gelacht"
         ],
         [
-          "Mittagessen",
-          "ungern"
+          "nur einmal",
+          "gelacht"
         ],
         [
-          "Spielen",
-          "nie"
+          "nie wieder",
+          "gegähnt"
         ]
       ],
-      "why": "Loving a song so much leads to wanting to hear it over and over before bed."
+      "why": "One laugh has kept him going for years."
     },
     {
       "id": "adv6-wf-30",
@@ -4533,65 +4557,71 @@
       "w": "die ganze Nacht",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Es schneite ___, sodass am Morgen alle Dächer weiß ___ waren.",
-      "en": "It snowed all night, so in the morning every roof was covered in white.",
+      "say": "Schöne Party. Ich habe ___ mit der ___ geredet. Sie braucht wenig Wasser und stellt keine Fragen.",
+      "en": "Nice party. I talked to the pot plant all night. She needs little water and doesn't ask any questions.",
       "options": [
         [
           "die ganze Nacht",
-          "bedeckt"
+          "Zimmerpflanze"
         ],
         [
           "die ganze Nacht",
-          "lackiert"
-        ],
-        [
-          "ein paar Minuten",
-          "bedeckt"
-        ],
-        [
-          "kaum",
-          "bedeckt"
+          "Gastgeberin"
         ],
         [
           "die ganze Nacht",
-          "gestrichen"
+          "Nachbarin"
         ],
         [
-          "erst mittags",
-          "bedeckt"
+          "eine Sekunde",
+          "Zimmerpflanze"
+        ],
+        [
+          "fast gar nicht",
+          "Zimmerpflanze"
+        ],
+        [
+          "fast gar nicht",
+          "Gastgeberin"
         ]
       ],
-      "why": "Snowing all night leaves every roof covered in white by morning."
+      "why": "The best guest at the party stood in a pot."
     },
     {
       "id": "adv6-wf-31",
       "i": 3,
       "w": "nächste Woche",
       "v": "wit@3",
-      "gaps": 1,
-      "say": "Die Proben sind am Freitag abgeschlossen, und das kleine Konzert findet ___ statt.",
-      "en": "Rehearsals finish on Friday, and the little concert takes place next week.",
+      "gaps": 2,
+      "say": "„___ räume ich den Keller auf.“ Diesen Satz habe ich von meinem ___ geerbt, zusammen mit dem Keller.",
+      "en": "\"Next week I'll clear out the cellar.\" I inherited that sentence from my father, along with the cellar.",
       "options": [
         [
-          "nächste Woche"
+          "Nächste Woche",
+          "Vater"
         ],
         [
-          "am Donnerstag davor"
+          "Nächste Woche",
+          "Zahnarzt"
         ],
         [
-          "noch vor den Proben"
+          "Nächste Woche",
+          "kleinen Sohn"
         ],
         [
-          "gestern"
+          "Letzte Woche",
+          "Vater"
         ],
         [
-          "letzten Monat"
+          "Gestern",
+          "Vater"
         ],
         [
-          "mitten in den Proben"
+          "Gestern",
+          "Zahnarzt"
         ]
       ],
-      "why": "Finishing rehearsals on Friday places the concert next week."
+      "why": "It's a family tradition never to do it."
     },
     {
       "id": "adv6-wf-32",
@@ -4608,6 +4638,10 @@
         ],
         [
           "seit Ewigkeiten",
+          "Nachbar"
+        ],
+        [
+          "seit Ewigkeiten",
           "Schuh"
         ],
         [
@@ -4615,16 +4649,12 @@
           "Fuß"
         ],
         [
-          "seit Ewigkeiten",
-          "Nachbar"
-        ],
-        [
-          "erst ganz kurz",
+          "seit eben",
           "Fuß"
         ],
         [
-          "noch gar nicht",
-          "Arm"
+          "seit eben",
+          "Nachbar"
         ]
       ],
       "why": "A foot only falls asleep when you have been standing still for a long time."
@@ -4635,101 +4665,101 @@
       "w": "am Ende",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Wir verpassten zwei Straßenbahnen und gingen zu Fuß, kamen aber ___ doch ___ an.",
-      "en": "We missed two trams and walked, yet in the end we arrived safely.",
+      "say": "Er wollte auswandern, ein Boot bauen und Bäcker werden. ___ hat er ein neues ___ gekauft. Weiter als bis zum Wohnzimmer ist er nicht gekommen.",
+      "en": "He wanted to emigrate, build a boat and become a baker. In the end he bought a new sofa cushion. He didn't get any further than the living room.",
       "options": [
         [
-          "am Ende",
-          "heil"
+          "Am Ende",
+          "Sofakissen"
         ],
         [
-          "am Ende",
-          "verloren"
+          "Am Ende",
+          "Segelboot"
         ],
         [
-          "vorzeitig",
-          "heil"
+          "Am Ende",
+          "Haus in Kanada"
         ],
         [
-          "sofort",
-          "heil"
+          "Lange davor",
+          "Sofakissen"
         ],
         [
-          "viel zu früh",
-          "heil"
+          "Als Kind",
+          "Sofakissen"
         ],
         [
-          "viel zu früh",
-          "trocken"
+          "Lange davor",
+          "Segelboot"
         ]
       ],
-      "why": "Missing two trams and walking means arriving safely in the end."
+      "why": "The bigger the plans, the smaller the shopping bag."
     },
     {
       "id": "adv6-wf-34",
       "i": 18,
       "w": "vorerst",
       "v": "undecided@3",
-      "gaps": 1,
-      "say": "Die Bücherkisten bleiben ___ im Flur stehen, bis das neue Regal geliefert wird.",
-      "en": "The book boxes stay in the hallway for the time being, until the new shelf is delivered.",
+      "gaps": 2,
+      "say": "Ich habe ___ Ja gesagt, aber nur zur Suppe. Für den Hauptgang brauche ich noch etwas ___.",
+      "en": "I've said yes for the time being, but only to the soup. For the main course I need a little more time.",
       "options": [
         [
-          "vorerst"
+          "vorerst",
+          "Zeit"
         ],
         [
-          "auf immer"
+          "vorerst",
+          "Salz"
         ],
         [
-          "keineswegs"
+          "vorerst",
+          "Besteck"
         ],
         [
-          "endgültig"
+          "ein für alle Mal",
+          "Zeit"
         ],
         [
-          "für alle Zeiten"
+          "endgültig",
+          "Zeit"
         ],
         [
-          "nicht länger"
+          "endgültig",
+          "Salz"
         ]
       ],
-      "why": "Waiting for the new shelf means the boxes only stay in the hallway for the time being."
+      "why": "For him a menu is a long negotiation."
     },
     {
       "id": "adv6-wf-35",
       "i": 24,
       "w": "gestern Abend",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "Ich war ___ auf einem Konzert. Heute früh habe ich den Postboten mit „Zugabe!“ ___.",
+      "gaps": 1,
+      "say": "Ich war ___ auf einem Konzert. Heute früh habe ich den Postboten mit „Zugabe!“ begrüßt.",
       "en": "Last night I was at a concert. This morning I greeted the postman with \"Encore!\"",
       "options": [
         [
-          "gestern Abend",
-          "begrüßt"
+          "gestern Abend"
         ],
         [
-          "gestern Abend",
-          "bezahlt"
+          "noch nie"
         ],
         [
-          "noch nie",
-          "begrüßt"
+          "heute Nachmittag"
         ],
         [
-          "heute Nachmittag",
-          "begrüßt"
+          "vor zwanzig Jahren"
         ],
         [
-          "gestern Abend",
-          "unterschrieben"
+          "als kleines Kind"
         ],
         [
-          "noch nie",
-          "bezahlt"
+          "übermorgen"
         ]
       ],
-      "why": "The evening is still in his head the next morning."
+      "why": "The concert was still in his head the next morning."
     }
   ]
 }
