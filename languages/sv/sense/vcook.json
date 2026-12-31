@@ -1,0 +1,3847 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "sv",
+  "pack": "vcook",
+  "subtext": [
+    {
+      "id": "vcook-st-1",
+      "i": 18,
+      "w": "baka",
+      "v": "deadpan@3",
+      "say": "Min bror har bakat en kaka till mig. Jag har ställt den i trädgården. Den passar bra ihop med de andra stenarna.",
+      "en": "My brother baked me a cake. I've put it in the garden. It goes well with the other stones.",
+      "ask": "How is the cake really?",
+      "answers": [
+        {
+          "t": "Hard as stone",
+          "r": "right"
+        },
+        {
+          "t": "Beautiful enough to show off",
+          "r": "literal"
+        },
+        {
+          "t": "Far too sweet",
+          "r": "lost"
+        },
+        {
+          "t": "Still raw inside",
+          "r": "lost"
+        },
+        {
+          "t": "A little dry",
+          "r": "part"
+        },
+        {
+          "t": "Soft and fluffy",
+          "r": "lost"
+        }
+      ],
+      "why": "\"The other stones\" says that the cake is one of them."
+    },
+    {
+      "id": "vcook-st-2",
+      "i": 11,
+      "w": "vispa",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en gräddtårta",
+              "g": "c",
+              "en": "a cream cake"
+            },
+            {
+              "w": "en jordgubbstårta",
+              "g": "c",
+              "en": "a strawberry cake"
+            },
+            {
+              "w": "en semla",
+              "g": "c",
+              "en": "a cream bun"
+            },
+            {
+              "w": "en marängtårta",
+              "g": "c",
+              "en": "a meringue cake"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en chokladkaka",
+              "g": "c",
+              "en": "a bar of chocolate"
+            },
+            {
+              "w": "en kexchoklad",
+              "g": "c",
+              "en": "a chocolate wafer"
+            },
+            {
+              "w": "en glasstrut",
+              "g": "c",
+              "en": "an ice cream cone"
+            },
+            {
+              "w": "en kola",
+              "g": "c",
+              "en": "a toffee"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} kräver vispad grädde och tålamod. {B+} kräver att man tar av papperet. Jag har redan slängt papperet."
+      },
+      "en": "{A+} needs whipped cream and patience. {B+} only needs its wrapper taken off. I've already thrown the wrapper away.",
+      "ask": "What did he have?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Only the whipped cream",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he was too patient",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, without the cream",
+          "r": "part"
+        }
+      ],
+      "why": "The wrapper is already in the bin, so the {B} has been eaten and the {A} never got made."
+    },
+    {
+      "id": "vcook-st-3",
+      "i": 1,
+      "w": "steka",
+      "v": "literal@5",
+      "say": "Pappa tittade på klockan och sa: ”Nu är det kokta fläsket stekt.” Jag tittade i pannan. Det var fiskpinnar.",
+      "en": "Dad looked at the clock and said: 'Now the boiled pork is fried' (now we're in trouble). I looked in the pan. It was fish fingers.",
+      "ask": "What did Dad mean?",
+      "answers": [
+        {
+          "t": "That they were in trouble",
+          "r": "right"
+        },
+        {
+          "t": "That dinner was ready",
+          "r": "literal"
+        },
+        {
+          "t": "That he wanted more pork",
+          "r": "lost"
+        },
+        {
+          "t": "That the pan was too small",
+          "r": "lost"
+        },
+        {
+          "t": "That it was time to leave",
+          "r": "part"
+        },
+        {
+          "t": "That he doesn't like fish",
+          "r": "lost"
+        }
+      ],
+      "why": "It's a saying: when the boiled pork is fried, things have gone wrong. He looked for the pork."
+    },
+    {
+      "id": "vcook-st-4",
+      "i": 14,
+      "w": "servera",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en pizza",
+              "g": "c",
+              "en": "a pizza"
+            },
+            {
+              "w": "en omelett",
+              "g": "c",
+              "en": "an omelette"
+            },
+            {
+              "w": "en lasagne",
+              "g": "c",
+              "en": "a lasagne"
+            },
+            {
+              "w": "en paj",
+              "g": "c",
+              "en": "a pie"
+            },
+            {
+              "w": "en räksmörgås",
+              "g": "c",
+              "en": "a prawn sandwich"
+            },
+            {
+              "w": "ett grillspett",
+              "g": "n",
+              "en": "a skewer"
+            },
+            {
+              "w": "ett kycklinglår",
+              "g": "n",
+              "en": "a chicken leg"
+            },
+            {
+              "w": "ett lammlägg",
+              "g": "n",
+              "en": "a lamb shank"
+            },
+            {
+              "w": "ett revbensspjäll",
+              "g": "n",
+              "en": "a rack of ribs"
+            },
+            {
+              "w": "ett stekt ägg",
+              "g": "n",
+              "en": "a fried egg"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en pizza",
+              "g": "c",
+              "en": "a pizza"
+            },
+            {
+              "w": "en omelett",
+              "g": "c",
+              "en": "an omelette"
+            },
+            {
+              "w": "en lasagne",
+              "g": "c",
+              "en": "a lasagne"
+            },
+            {
+              "w": "en paj",
+              "g": "c",
+              "en": "a pie"
+            },
+            {
+              "w": "en räksmörgås",
+              "g": "c",
+              "en": "a prawn sandwich"
+            },
+            {
+              "w": "ett grillspett",
+              "g": "n",
+              "en": "a skewer"
+            },
+            {
+              "w": "ett kycklinglår",
+              "g": "n",
+              "en": "a chicken leg"
+            },
+            {
+              "w": "ett lammlägg",
+              "g": "n",
+              "en": "a lamb shank"
+            },
+            {
+              "w": "ett revbensspjäll",
+              "g": "n",
+              "en": "a rack of ribs"
+            },
+            {
+              "w": "ett stekt ägg",
+              "g": "n",
+              "en": "a fried egg"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "På menyn stod det {A+}. På tallriken låg {B+}. ”Kocken tänker fritt”, sa servitören. Det märktes.",
+        "n": "På menyn stod det {A+}. På tallriken låg {B+}. ”Kocken tänker fritt”, sa servitören. Det märktes."
+      },
+      "en": "The menu said {A+}. On the plate was {B+}. 'The chef thinks freely,' said the waiter. You could tell.",
+      "ask": "Which dish did he get?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "None at all",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever he was thinking of",
+          "r": "literal"
+        },
+        {
+          "t": "Half of the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "The {A} was only on the menu. The {B} was on the plate."
+    },
+    {
+      "id": "vcook-st-5",
+      "i": 7,
+      "w": "rosta",
+      "v": "undecided@3",
+      "say": "Ska jag rosta en skiva till? Jag har redan rostat fjorton. Ifall någon kommer. Ingen har sagt att de kommer.",
+      "en": "Should I toast another slice? I've already toasted fourteen. In case somebody comes. Nobody has said they're coming.",
+      "ask": "Why has he made so much toast?",
+      "answers": [
+        {
+          "t": "Just in case somebody turns up",
+          "r": "right"
+        },
+        {
+          "t": "Fourteen guests are on their way",
+          "r": "literal"
+        },
+        {
+          "t": "He is extremely hungry",
+          "r": "lost"
+        },
+        {
+          "t": "The toaster won't stop",
+          "r": "lost"
+        },
+        {
+          "t": "He has lost count",
+          "r": "part"
+        },
+        {
+          "t": "He wants to sell it",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody is coming. He just can't be sure, so he goes on toasting."
+    },
+    {
+      "id": "vcook-st-6",
+      "i": 19,
+      "w": "bränna",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en gratäng",
+              "g": "c",
+              "en": "a gratin"
+            },
+            {
+              "w": "en paj",
+              "g": "c",
+              "en": "a pie"
+            },
+            {
+              "w": "en kyckling",
+              "g": "c",
+              "en": "a chicken"
+            },
+            {
+              "w": "en köttfärslimpa",
+              "g": "c",
+              "en": "a meat loaf"
+            },
+            {
+              "w": "ett bröd",
+              "g": "n",
+              "en": "a loaf of bread"
+            },
+            {
+              "w": "ett lammlägg",
+              "g": "n",
+              "en": "a lamb shank"
+            },
+            {
+              "w": "ett kycklinglår",
+              "g": "n",
+              "en": "a chicken leg"
+            },
+            {
+              "w": "ett grillspett",
+              "g": "n",
+              "en": "a skewer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en korv med bröd",
+              "g": "c",
+              "en": "a hot dog"
+            },
+            {
+              "w": "en varm macka",
+              "g": "c",
+              "en": "a toasted sandwich"
+            },
+            {
+              "w": "en hamburgare",
+              "g": "c",
+              "en": "a burger"
+            },
+            {
+              "w": "en glasstrut",
+              "g": "c",
+              "en": "an ice cream cone"
+            },
+            {
+              "w": "ett paket kex",
+              "g": "n",
+              "en": "a packet of crackers"
+            },
+            {
+              "w": "ett wienerbröd",
+              "g": "n",
+              "en": "a Danish pastry"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett paket chips",
+              "g": "n",
+              "en": "a packet of crisps"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag brände {A+}. Brandvarnaren sjöng, grannarna klappade. Nu har vi {B+} från kiosken. Smaklig måltid!",
+        "n": "Jag brände {A+}. Brandvarnaren sjöng, grannarna klappade. Nu har vi {B+} från kiosken. Smaklig måltid!"
+      },
+      "en": "I burnt {A+}. The smoke alarm sang, the neighbours clapped. Now we have {B+} from the kiosk. Enjoy your meal!",
+      "ask": "What do they eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The best part of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something from the neighbours",
+          "r": "literal"
+        }
+      ],
+      "why": "The {A} is burnt, so he went to the kiosk for the {B}."
+    },
+    {
+      "id": "vcook-st-7",
+      "i": 29,
+      "w": "diska",
+      "v": "fewwords@4",
+      "say": "Om jag gillade festen, maten, talen och dansen? Jag diskade.",
+      "en": "Did I like the party, the food, the speeches and the dancing? I did the washing-up.",
+      "ask": "What did he think of the party?",
+      "answers": [
+        {
+          "t": "He would rather be in the kitchen",
+          "r": "right"
+        },
+        {
+          "t": "He only talks about the food",
+          "r": "literal"
+        },
+        {
+          "t": "He loved every minute",
+          "r": "lost"
+        },
+        {
+          "t": "He wasn't invited",
+          "r": "lost"
+        },
+        {
+          "t": "He liked the speeches best",
+          "r": "part"
+        },
+        {
+          "t": "He danced all night",
+          "r": "lost"
+        }
+      ],
+      "why": "He answers a long question with one thing: he washed up, because it was quiet there."
+    },
+    {
+      "id": "vcook-st-8",
+      "i": 25,
+      "w": "hälla",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en öl",
+              "g": "c",
+              "en": "a beer"
+            },
+            {
+              "w": "en whisky",
+              "g": "c",
+              "en": "a whisky"
+            },
+            {
+              "w": "en snaps",
+              "g": "c",
+              "en": "a schnapps"
+            },
+            {
+              "w": "en konjak",
+              "g": "c",
+              "en": "a brandy"
+            },
+            {
+              "w": "ett glas vin",
+              "g": "n",
+              "en": "a glass of wine"
+            },
+            {
+              "w": "ett glas starkcider",
+              "g": "n",
+              "en": "a glass of strong cider"
+            },
+            {
+              "w": "ett glas champagne",
+              "g": "n",
+              "en": "a glass of champagne"
+            },
+            {
+              "w": "ett glas glögg",
+              "g": "n",
+              "en": "a glass of mulled wine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en läsk",
+              "g": "c",
+              "en": "a fizzy drink"
+            },
+            {
+              "w": "en kopp te",
+              "g": "c",
+              "en": "a cup of tea"
+            },
+            {
+              "w": "en kopp kaffe",
+              "g": "c",
+              "en": "a cup of coffee"
+            },
+            {
+              "w": "en julmust",
+              "g": "c",
+              "en": "a Swedish Christmas soda"
+            },
+            {
+              "w": "ett glas mjölk",
+              "g": "n",
+              "en": "a glass of milk"
+            },
+            {
+              "w": "ett glas vatten",
+              "g": "n",
+              "en": "a glass of water"
+            },
+            {
+              "w": "ett glas saft",
+              "g": "n",
+              "en": "a glass of fruit squash"
+            },
+            {
+              "w": "ett glas juice",
+              "g": "n",
+              "en": "a glass of juice"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Får jag hälla upp {A+}? Åh, förlåt, du ska ju köra. {B+}, då? Och kör försiktigt hem sedan.",
+        "n": "Får jag hälla upp {A+}? Åh, förlåt, du ska ju köra. {B+}, då? Och kör försiktigt hem sedan."
+      },
+      "en": "May I pour you {A+}? Oh, sorry, you're driving, of course. {B+}, then? And drive home carefully afterwards.",
+      "ask": "What does the guest get to drink?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Half of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something for the drive",
+          "r": "literal"
+        }
+      ],
+      "why": "The guest is driving, so he takes back the offer of the {A} and pours the {B}."
+    },
+    {
+      "id": "vcook-st-9",
+      "i": 12,
+      "w": "knåda",
+      "v": "bigtalk@3",
+      "say": "Jag knådade degen i en minut. Sedan fortsatte den av sig själv. Så bra är jag. Den ligger fortfarande kvar i bunken.",
+      "en": "I kneaded the dough for one minute. After that it carried on by itself. That's how good I am. It's still lying in the bowl.",
+      "ask": "Who finished the kneading?",
+      "answers": [
+        {
+          "t": "Nobody, it isn't finished",
+          "r": "right"
+        },
+        {
+          "t": "The dough, by itself",
+          "r": "literal"
+        },
+        {
+          "t": "His sister",
+          "r": "lost"
+        },
+        {
+          "t": "A machine",
+          "r": "lost"
+        },
+        {
+          "t": "He did, a bit later",
+          "r": "part"
+        },
+        {
+          "t": "The baker",
+          "r": "lost"
+        }
+      ],
+      "why": "Dough doesn't knead itself. After one minute he gave up, and it's still in the bowl."
+    },
+    {
+      "id": "vcook-st-10",
+      "i": 6,
+      "w": "skiva",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Man skivar {A+}. Man skivar aldrig {B+}. Vem har skivat {B+}? Jag frågar lugnt. Jag är mycket lugn.",
+        "n": "Man skivar {A+}. Man skivar aldrig {B+}. Vem har skivat {B+}? Jag frågar lugnt. Jag är mycket lugn."
+      },
+      "en": "You slice {A+}. You never slice {B+}. Who has sliced {B+}? I'm asking calmly. I am very calm.",
+      "ask": "Which one should have been left alone?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Anything that makes him calm",
+          "r": "literal"
+        },
+        {
+          "t": "Half of the {B}",
+          "r": "part"
+        }
+      ],
+      "why": "In his kitchen it's fine to slice the {A}, but never the {B}. He isn't calm at all."
+    },
+    {
+      "id": "vcook-st-11",
+      "i": 8,
+      "w": "grilla",
+      "v": "whirlwind@4",
+      "say": "Vi grillade korv mitt på isen! Det blev så varmt och mysigt. Nu står grillen på botten av sjön.",
+      "en": "We grilled sausages in the middle of the ice! It got so warm and cosy. Now the barbecue is at the bottom of the lake.",
+      "ask": "Why is the barbecue at the bottom of the lake?",
+      "answers": [
+        {
+          "t": "The ice melted under it",
+          "r": "right"
+        },
+        {
+          "t": "It was cosier down there",
+          "r": "literal"
+        },
+        {
+          "t": "Somebody threw it in",
+          "r": "lost"
+        },
+        {
+          "t": "They wanted to catch fish",
+          "r": "lost"
+        },
+        {
+          "t": "They had to cool it down",
+          "r": "part"
+        },
+        {
+          "t": "The wind blew it away",
+          "r": "lost"
+        }
+      ],
+      "why": "Warm and ice don't go together: the barbecue melted a hole for itself."
+    },
+    {
+      "id": "vcook-st-12",
+      "i": 4,
+      "w": "skala",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en apelsin",
+              "g": "c",
+              "en": "an orange"
+            },
+            {
+              "w": "en mango",
+              "g": "c",
+              "en": "a mango"
+            },
+            {
+              "w": "en ananas",
+              "g": "c",
+              "en": "a pineapple"
+            },
+            {
+              "w": "en grapefrukt",
+              "g": "c",
+              "en": "a grapefruit"
+            },
+            {
+              "w": "en clementin",
+              "g": "c",
+              "en": "a clementine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en nektarin",
+              "g": "c",
+              "en": "a nectarine"
+            },
+            {
+              "w": "en jordgubbe",
+              "g": "c",
+              "en": "a strawberry"
+            },
+            {
+              "w": "en skål hallon",
+              "g": "c",
+              "en": "a bowl of raspberries"
+            },
+            {
+              "w": "en skål körsbär",
+              "g": "c",
+              "en": "a bowl of cherries"
+            },
+            {
+              "w": "en druvklase",
+              "g": "c",
+              "en": "a bunch of grapes"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} måste skalas. {B+} bara ligger där och väntar på mig. Jag gillar frukt med bra attityd."
+      },
+      "en": "{A+} has to be peeled. {B+} just lies there waiting for me. I like fruit with a good attitude.",
+      "ask": "Which fruit does he take?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one that takes some work",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, but unpeeled",
+          "r": "part"
+        },
+        {
+          "t": "No fruit at all",
+          "r": "lost"
+        }
+      ],
+      "why": "A \"good attitude\" means no work for him: he takes the {B}."
+    },
+    {
+      "id": "vcook-st-13",
+      "i": 20,
+      "w": "skölja",
+      "v": "literal@5",
+      "say": "Tack för att du sköljde min tallrik. Jag tackar inte för de andra tallrikarna. Dem sköljde du inte.",
+      "en": "Thank you for rinsing my plate. I am not thanking you for the other plates. You did not rinse those.",
+      "ask": "What does the other person hear?",
+      "answers": [
+        {
+          "t": "That there's more to rinse",
+          "r": "right"
+        },
+        {
+          "t": "That he is very grateful",
+          "r": "literal"
+        },
+        {
+          "t": "That he did the rest himself",
+          "r": "lost"
+        },
+        {
+          "t": "That he needs a new plate",
+          "r": "lost"
+        },
+        {
+          "t": "That his plate isn't clean",
+          "r": "part"
+        },
+        {
+          "t": "That dinner is ready",
+          "r": "lost"
+        }
+      ],
+      "why": "He only wants to be exact, but what comes across is a list of what wasn't done."
+    },
+    {
+      "id": "vcook-st-14",
+      "i": 17,
+      "w": "värma",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en renstek",
+              "g": "c",
+              "en": "a roast reindeer"
+            },
+            {
+              "w": "en fiskgratäng",
+              "g": "c",
+              "en": "a fish gratin"
+            },
+            {
+              "w": "en viltgryta",
+              "g": "c",
+              "en": "a game stew"
+            },
+            {
+              "w": "en paella",
+              "g": "c",
+              "en": "a paella"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en pizzabit",
+              "g": "c",
+              "en": "a slice of pizza"
+            },
+            {
+              "w": "en färdig lasagne",
+              "g": "c",
+              "en": "a ready-made lasagne"
+            },
+            {
+              "w": "en fryst pannkaka",
+              "g": "c",
+              "en": "a frozen pancake"
+            },
+            {
+              "w": "en pirog",
+              "g": "c",
+              "en": "a pasty"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Han lovade {A+}. Sedan fick han syn på mikron. Han värmde {B+} och kallade det planering."
+      },
+      "en": "He promised {A+}. Then he caught sight of the microwave. He heated up {B+} and called it planning.",
+      "ask": "What was for dinner?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, heated up",
+          "r": "part"
+        },
+        {
+          "t": "Something carefully planned",
+          "r": "literal"
+        }
+      ],
+      "why": "The {A} was only a promise. The {B} went into the microwave."
+    },
+    {
+      "id": "vcook-st-15",
+      "i": 28,
+      "w": "duka",
+      "v": "undecided@3",
+      "say": "Jag har dukat för sex. Sofia svarade ”kanske”. Är det ett ja? Jag har ställt fram en stol åt henne, men inget glas.",
+      "en": "I've set the table for six. Sofia answered 'maybe'. Is that a yes? I've put out a chair for her, but no glass.",
+      "ask": "How does he deal with Sofia's answer?",
+      "answers": [
+        {
+          "t": "He prepares only halfway",
+          "r": "right"
+        },
+        {
+          "t": "He's sure that she's coming",
+          "r": "literal"
+        },
+        {
+          "t": "He takes back the invitation",
+          "r": "lost"
+        },
+        {
+          "t": "He rings her to ask",
+          "r": "lost"
+        },
+        {
+          "t": "He sets a full place for her",
+          "r": "part"
+        },
+        {
+          "t": "He has forgotten about it",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Maybe\" gets a chair but no glass: he can't decide, so he does half."
+    },
+    {
+      "id": "vcook-st-16",
+      "i": 15,
+      "w": "bre",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en fralla",
+              "g": "c",
+              "en": "a bread roll"
+            },
+            {
+              "w": "en skorpa",
+              "g": "c",
+              "en": "a rusk"
+            },
+            {
+              "w": "en limpskiva",
+              "g": "c",
+              "en": "a slice of bread"
+            },
+            {
+              "w": "en bagel",
+              "g": "c",
+              "en": "a bagel"
+            },
+            {
+              "w": "ett knäckebröd",
+              "g": "n",
+              "en": "a crispbread"
+            },
+            {
+              "w": "ett tunnbröd",
+              "g": "n",
+              "en": "a flatbread"
+            },
+            {
+              "w": "ett kex",
+              "g": "n",
+              "en": "a cracker"
+            },
+            {
+              "w": "ett rostat bröd",
+              "g": "n",
+              "en": "a piece of toast"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "en kanelbulle",
+              "g": "c",
+              "en": "a cinnamon bun"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en yoghurt",
+              "g": "c",
+              "en": "a yoghurt"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett wienerbröd",
+              "g": "n",
+              "en": "a Danish pastry"
+            },
+            {
+              "w": "ett kokt ägg",
+              "g": "n",
+              "en": "a boiled egg"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag bredde smör på {A+} och tappade den. Smörsidan ner, såklart. Så jag åt {B+} i stället, stående, med golvtrasan i handen.",
+        "n": "Jag bredde smör på {A+} och tappade det. Smörsidan ner, såklart. Så jag åt {B+} i stället, stående, med golvtrasan i handen."
+      },
+      "en": "I spread butter on {A+} and dropped it. Butter side down, of course. So I ate {B+} instead, standing up, with the floor cloth in my hand.",
+      "ask": "What did he eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Only the butter",
+          "r": "literal"
+        },
+        {
+          "t": "The top half of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing, he was cleaning",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} landed on the floor. \"Instead\" tells us that he had the {B}."
+    },
+    {
+      "id": "vcook-st-17",
+      "i": 13,
+      "w": "hälla av",
+      "v": "deadpan@3",
+      "say": "Mamma hällde av potatisen i blomrabatten. Blommorna sa ingenting. De ligger ner och tänker.",
+      "en": "Mum drained the potatoes into the flower bed. The flowers said nothing. They're lying down and thinking.",
+      "ask": "How are the flowers?",
+      "answers": [
+        {
+          "t": "The hot water has flattened them",
+          "r": "right"
+        },
+        {
+          "t": "Deep in thought",
+          "r": "literal"
+        },
+        {
+          "t": "Taller than before",
+          "r": "lost"
+        },
+        {
+          "t": "Sold at the market",
+          "r": "lost"
+        },
+        {
+          "t": "A little wet, but fine",
+          "r": "part"
+        },
+        {
+          "t": "Covered in potatoes",
+          "r": "lost"
+        }
+      ],
+      "why": "The water was boiling hot. \"Lying down and thinking\" is how she says they didn't like it."
+    },
+    {
+      "id": "vcook-st-18",
+      "i": 0,
+      "w": "koka",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en rödbeta",
+              "g": "c",
+              "en": "a beetroot"
+            },
+            {
+              "w": "en kålrot",
+              "g": "c",
+              "en": "a swede"
+            },
+            {
+              "w": "en kronärtskocka",
+              "g": "c",
+              "en": "an artichoke"
+            },
+            {
+              "w": "en hummer",
+              "g": "c",
+              "en": "a lobster"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en ostmacka",
+              "g": "c",
+              "en": "a cheese sandwich"
+            },
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "en yoghurt",
+              "g": "c",
+              "en": "a yoghurt"
+            },
+            {
+              "w": "en kall pannkaka",
+              "g": "c",
+              "en": "a cold pancake"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} ska koka i fyrtio minuter. {B+} är redan klar. Jag har stor respekt för den som är klar i tid."
+      },
+      "en": "{A+} has to boil for forty minutes. {B+} is ready already. I have great respect for anyone who's ready on time.",
+      "ask": "What does he eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever takes the longest",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, half boiled",
+          "r": "part"
+        },
+        {
+          "t": "Nothing for forty minutes",
+          "r": "lost"
+        }
+      ],
+      "why": "He won't wait forty minutes. The {B} is ready, and he calls that respect."
+    },
+    {
+      "id": "vcook-st-19",
+      "i": 27,
+      "w": "tillsätta",
+      "v": "literal@5",
+      "say": "”Tillsätt ägget.” Det gjorde jag. ”Utan skal”, säger du nu. Det är ny information.",
+      "en": "'Add the egg.' I did. 'Without the shell,' you say now. That is new information.",
+      "ask": "What's wrong with the batter?",
+      "answers": [
+        {
+          "t": "There's eggshell in it",
+          "r": "right"
+        },
+        {
+          "t": "The recipe is too new",
+          "r": "literal"
+        },
+        {
+          "t": "There's no egg in it",
+          "r": "lost"
+        },
+        {
+          "t": "It has been burnt",
+          "r": "lost"
+        },
+        {
+          "t": "The egg was too big",
+          "r": "part"
+        },
+        {
+          "t": "It's much too thin",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody had mentioned the shell, so the whole egg went in."
+    },
+    {
+      "id": "vcook-st-20",
+      "i": 24,
+      "w": "smutta",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en kopp nässelte",
+              "g": "c",
+              "en": "a cup of nettle tea"
+            },
+            {
+              "w": "en kopp svampte",
+              "g": "c",
+              "en": "a cup of mushroom tea"
+            },
+            {
+              "w": "en kopp grönt te",
+              "g": "c",
+              "en": "a cup of green tea"
+            },
+            {
+              "w": "en mugg havredryck",
+              "g": "c",
+              "en": "a mug of oat drink"
+            },
+            {
+              "w": "ett glas rödbetsjuice",
+              "g": "n",
+              "en": "a glass of beetroot juice"
+            },
+            {
+              "w": "ett glas grönkålsjuice",
+              "g": "n",
+              "en": "a glass of kale juice"
+            },
+            {
+              "w": "ett glas selleridricka",
+              "g": "n",
+              "en": "a glass of celery drink"
+            },
+            {
+              "w": "ett glas björksav",
+              "g": "n",
+              "en": "a glass of birch sap"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en kopp kaffe",
+              "g": "c",
+              "en": "a cup of coffee"
+            },
+            {
+              "w": "en mugg varm choklad",
+              "g": "c",
+              "en": "a mug of hot chocolate"
+            },
+            {
+              "w": "en flaska läsk",
+              "g": "c",
+              "en": "a bottle of fizzy drink"
+            },
+            {
+              "w": "en kopp te med honung",
+              "g": "c",
+              "en": "a cup of tea with honey"
+            },
+            {
+              "w": "ett glas saft",
+              "g": "n",
+              "en": "a glass of fruit squash"
+            },
+            {
+              "w": "ett glas äppelmust",
+              "g": "n",
+              "en": "a glass of apple juice"
+            },
+            {
+              "w": "ett glas chokladmjölk",
+              "g": "n",
+              "en": "a glass of chocolate milk"
+            },
+            {
+              "w": "ett glas julmust",
+              "g": "n",
+              "en": "a glass of Swedish Christmas soda"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Hon smuttar på {A+} och säger ”intressant”. Bredvid står {B+}, redan tom.",
+        "n": "Hon smuttar på {A+} och säger ”intressant”. Bredvid står {B+}, redan tomt."
+      },
+      "en": "She sips {A+} and says 'interesting'. Next to it stands {B+}, already empty.",
+      "ask": "Which drink does she like?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one that's interesting",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Only water",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Interesting\" is polite. The {B} is the one she has finished."
+    },
+    {
+      "id": "vcook-st-21",
+      "i": 3,
+      "w": "röra om",
+      "v": "undecided@3",
+      "say": "Jag rör om i såsen, och det ringer på dörren. Kan man röra om med en hand och öppna med den andra? Dörren är fyra meter bort.",
+      "en": "I'm stirring the sauce, and the doorbell rings. Can you stir with one hand and open with the other? The door is four metres away.",
+      "ask": "Why can't he do both?",
+      "answers": [
+        {
+          "t": "His arms aren't long enough",
+          "r": "right"
+        },
+        {
+          "t": "He only has one hand",
+          "r": "literal"
+        },
+        {
+          "t": "The sauce is already burnt",
+          "r": "lost"
+        },
+        {
+          "t": "He has lost his key",
+          "r": "lost"
+        },
+        {
+          "t": "He's too slow",
+          "r": "part"
+        },
+        {
+          "t": "He doesn't want visitors",
+          "r": "lost"
+        }
+      ],
+      "why": "Two hands would do, if the door weren't four metres from the stove."
+    },
+    {
+      "id": "vcook-st-22",
+      "i": 5,
+      "w": "riva",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödbeta",
+              "g": "c",
+              "en": "a beetroot"
+            },
+            {
+              "w": "en palsternacka",
+              "g": "c",
+              "en": "a parsnip"
+            },
+            {
+              "w": "en squash",
+              "g": "c",
+              "en": "a courgette"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en omelett",
+              "g": "c",
+              "en": "an omelette"
+            },
+            {
+              "w": "en pizza",
+              "g": "c",
+              "en": "a pizza"
+            },
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "en ostmacka",
+              "g": "c",
+              "en": "a cheese sandwich"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag skulle riva {A+} till middagen. Rivjärnet vann. Så i dag äter vi {B+}, och ingen behöver vara modig."
+      },
+      "en": "I was going to grate {A+} for dinner. The grater won. So today we're having {B+}, and nobody needs to be brave.",
+      "ask": "What do they eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A small piece of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something for brave people",
+          "r": "literal"
+        }
+      ],
+      "why": "He lost against the grater, so the {A} stays whole and they have the {B}."
+    },
+    {
+      "id": "vcook-st-23",
+      "i": 10,
+      "w": "krydda",
+      "v": "fewwords@4",
+      "say": "Du har kryddat. Modigt. Jag hämtar vatten. En hink.",
+      "en": "You've seasoned it. Brave. I'll get some water. A bucket.",
+      "ask": "What does he think of the food?",
+      "answers": [
+        {
+          "t": "It's far too spicy",
+          "r": "right"
+        },
+        {
+          "t": "It was made by a brave person",
+          "r": "literal"
+        },
+        {
+          "t": "It needs more salt",
+          "r": "lost"
+        },
+        {
+          "t": "It's cold",
+          "r": "lost"
+        },
+        {
+          "t": "It's good but a little dry",
+          "r": "part"
+        },
+        {
+          "t": "He'd like some more",
+          "r": "lost"
+        }
+      ],
+      "why": "You don't need a bucket of water for mild food. He says it without moving a muscle in his face."
+    },
+    {
+      "id": "vcook-st-24",
+      "i": 26,
+      "w": "blanda",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en burk sardeller",
+              "g": "c",
+              "en": "a tin of anchovies"
+            },
+            {
+              "w": "en matsked pepparrot",
+              "g": "c",
+              "en": "a tablespoon of horseradish"
+            },
+            {
+              "w": "en näve russin",
+              "g": "c",
+              "en": "a handful of raisins"
+            },
+            {
+              "w": "en klick senap",
+              "g": "c",
+              "en": "a dollop of mustard"
+            },
+            {
+              "w": "ett paket ädelost",
+              "g": "n",
+              "en": "a packet of blue cheese"
+            },
+            {
+              "w": "ett knippe koriander",
+              "g": "n",
+              "en": "a bunch of coriander"
+            },
+            {
+              "w": "ett glas oliver",
+              "g": "n",
+              "en": "a glass of olives"
+            },
+            {
+              "w": "ett rått ägg",
+              "g": "n",
+              "en": "a raw egg"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en klick smör",
+              "g": "c",
+              "en": "a knob of butter"
+            },
+            {
+              "w": "en skvätt grädde",
+              "g": "c",
+              "en": "a dash of cream"
+            },
+            {
+              "w": "en nypa salt",
+              "g": "c",
+              "en": "a pinch of salt"
+            },
+            {
+              "w": "en näve persilja",
+              "g": "c",
+              "en": "a handful of parsley"
+            },
+            {
+              "w": "ett lagerblad",
+              "g": "n",
+              "en": "a bay leaf"
+            },
+            {
+              "w": "ett knippe dill",
+              "g": "n",
+              "en": "a bunch of dill"
+            },
+            {
+              "w": "ett hackat äpple",
+              "g": "n",
+              "en": "a chopped apple"
+            },
+            {
+              "w": "ett glas mjölk",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Stör det någon om jag blandar i {A+}? Ditt ansikte säger ja. Då tar vi {B+}, så blir alla glada.",
+        "n": "Stör det någon om jag blandar i {A+}? Ditt ansikte säger ja. Då tar vi {B+}, så blir alla glada."
+      },
+      "en": "Would it bother anyone if I mixed in {A+}? Your face says yes. Then we'll use {B+}, and everyone will be happy.",
+      "ask": "What goes into the food?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A tiny bit of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Whatever bothers people",
+          "r": "literal"
+        }
+      ],
+      "why": "He sees that the other person doesn't want the {A}, so he picks the {B}."
+    },
+    {
+      "id": "vcook-st-25",
+      "i": 11,
+      "w": "vispa",
+      "v": "bigtalk@3",
+      "say": "Jag vispade grädden så bra att den blev smör. Det var meningen. Allt jag gör är meningen. Vad har vi på tårtan nu?",
+      "en": "I whipped the cream so well that it turned into butter. That was the plan. Everything I do is the plan. What do we put on the cake now?",
+      "ask": "Why is there no cream for the cake?",
+      "answers": [
+        {
+          "t": "He whipped it for too long",
+          "r": "right"
+        },
+        {
+          "t": "He wanted butter on the cake",
+          "r": "literal"
+        },
+        {
+          "t": "He forgot to buy it",
+          "r": "lost"
+        },
+        {
+          "t": "The cat got there first",
+          "r": "lost"
+        },
+        {
+          "t": "He didn't whip it enough",
+          "r": "part"
+        },
+        {
+          "t": "It had gone sour",
+          "r": "lost"
+        }
+      ],
+      "why": "Cream turns to butter when you go on too long. \"That was the plan\" is a rescue attempt."
+    },
+    {
+      "id": "vcook-st-26",
+      "i": 21,
+      "w": "väga",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag har vägt {A+} och {B+}: 103 gram och 100 gram. I receptet står det 100. Jag är ledsen, men någon måste gå hem.",
+        "n": "Jag har vägt {A+} och {B+}: 103 gram och 100 gram. I receptet står det 100. Jag är ledsen, men någon måste gå hem."
+      },
+      "en": "I've weighed {A+} and {B+}: 103 grams and 100 grams. The recipe says 100. I'm sorry, but somebody has to go home.",
+      "ask": "Which one has to go?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The guest who came last",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Three grams of the {B}",
+          "r": "part"
+        }
+      ],
+      "why": "Three grams too much is too much for him: the {A} is out."
+    },
+    {
+      "id": "vcook-st-27",
+      "i": 23,
+      "w": "tugga",
+      "v": "whirlwind@4",
+      "say": "Jag tuggade på något jättegott i mörkret på bion. Sedan tändes ljuset. Mannen bredvid tittade på sin tomma popcornpåse!",
+      "en": "I was chewing on something delicious in the dark at the cinema. Then the lights came on. The man next to me was looking at his empty bag of popcorn!",
+      "ask": "How did he get the popcorn?",
+      "answers": [
+        {
+          "t": "He took it from the wrong bag",
+          "r": "right"
+        },
+        {
+          "t": "He found it in the dark",
+          "r": "literal"
+        },
+        {
+          "t": "He bought it himself",
+          "r": "lost"
+        },
+        {
+          "t": "He won it",
+          "r": "lost"
+        },
+        {
+          "t": "The man offered him some",
+          "r": "part"
+        },
+        {
+          "t": "He brought it from home",
+          "r": "lost"
+        }
+      ],
+      "why": "In the dark he had been reaching into his neighbour's bag."
+    },
+    {
+      "id": "vcook-st-28",
+      "i": 16,
+      "w": "frysa in",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en paj",
+              "g": "c",
+              "en": "a pie"
+            },
+            {
+              "w": "en gratäng",
+              "g": "c",
+              "en": "a gratin"
+            },
+            {
+              "w": "en saffranslängd",
+              "g": "c",
+              "en": "a saffron loaf"
+            },
+            {
+              "w": "en köttfärslimpa",
+              "g": "c",
+              "en": "a meat loaf"
+            },
+            {
+              "w": "ett lammlägg",
+              "g": "n",
+              "en": "a lamb shank"
+            },
+            {
+              "w": "ett surdegsbröd",
+              "g": "n",
+              "en": "a sourdough loaf"
+            },
+            {
+              "w": "ett vörtbröd",
+              "g": "n",
+              "en": "a malt loaf"
+            },
+            {
+              "w": "ett revbensspjäll",
+              "g": "n",
+              "en": "a rack of ribs"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en räksmörgås",
+              "g": "c",
+              "en": "a prawn sandwich"
+            },
+            {
+              "w": "en semla",
+              "g": "c",
+              "en": "a cream bun"
+            },
+            {
+              "w": "en omelett",
+              "g": "c",
+              "en": "an omelette"
+            },
+            {
+              "w": "en pizza",
+              "g": "c",
+              "en": "a pizza"
+            },
+            {
+              "w": "ett wienerbröd",
+              "g": "n",
+              "en": "a Danish pastry"
+            },
+            {
+              "w": "ett grillspett",
+              "g": "n",
+              "en": "a skewer"
+            },
+            {
+              "w": "ett stekt ägg",
+              "g": "n",
+              "en": "a fried egg"
+            },
+            {
+              "w": "ett kycklinglår",
+              "g": "n",
+              "en": "a chicken leg"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag frös in {A+} till jul. Sedan såg jag {B+} och tänkte att julen är långt borta. Jag är här nu.",
+        "n": "Jag frös in {A+} till jul. Sedan såg jag {B+} och tänkte att julen är långt borta. Jag är här nu."
+      },
+      "en": "I froze {A+} for Christmas. Then I saw {B+} and thought that Christmas is a long way off. I'm here now.",
+      "ask": "What does he eat today?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing until Christmas",
+          "r": "lost"
+        },
+        {
+          "t": "His Christmas dinner",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, half frozen",
+          "r": "part"
+        }
+      ],
+      "why": "The {A} is waiting for Christmas. The {B} isn't in the freezer, and he's hungry now."
+    },
+    {
+      "id": "vcook-st-29",
+      "i": 26,
+      "w": "blanda",
+      "v": "literal@5",
+      "say": "”Vänta lite, jag ska bara blanda såsen.” Det var för två timmar sedan. Jag sitter kvar vid bordet. Jag väntar lite.",
+      "en": "'Wait a little, I'm just going to mix the sauce.' That was two hours ago. I am still sitting at the table. I am waiting a little.",
+      "ask": "Why is he still at the table?",
+      "answers": [
+        {
+          "t": "He was asked to wait",
+          "r": "right"
+        },
+        {
+          "t": "The sauce takes hours to mix",
+          "r": "literal"
+        },
+        {
+          "t": "He is still very hungry",
+          "r": "lost"
+        },
+        {
+          "t": "He likes the chair",
+          "r": "lost"
+        },
+        {
+          "t": "He's about to leave",
+          "r": "part"
+        },
+        {
+          "t": "He can't find his coat",
+          "r": "lost"
+        }
+      ],
+      "why": "She has forgotten him long ago. He was told to wait, so he waits."
+    },
+    {
+      "id": "vcook-st-30",
+      "i": 9,
+      "w": "sjuda",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en köttgryta",
+              "g": "c",
+              "en": "a beef stew"
+            },
+            {
+              "w": "en fisksoppa",
+              "g": "c",
+              "en": "a fish soup"
+            },
+            {
+              "w": "en linsgryta",
+              "g": "c",
+              "en": "a lentil stew"
+            },
+            {
+              "w": "en svampsås",
+              "g": "c",
+              "en": "a mushroom sauce"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en ostmacka",
+              "g": "c",
+              "en": "a cheese sandwich"
+            },
+            {
+              "w": "en kall pizza",
+              "g": "c",
+              "en": "a cold pizza"
+            },
+            {
+              "w": "en banan",
+              "g": "c",
+              "en": "a banana"
+            },
+            {
+              "w": "en påse chips",
+              "g": "c",
+              "en": "a bag of crisps"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Han lät {A+} sjuda sakta och gick ut med hunden. Det var fint väder. Vi åt {B+}, och nu är det jag som går ut med hunden."
+      },
+      "en": "He left {A+} to simmer slowly and took the dog out. The weather was lovely. We had {B+}, and now I'm the one who walks the dog.",
+      "ask": "What did they eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Dog food",
+          "r": "lost"
+        },
+        {
+          "t": "Something slowly cooked",
+          "r": "literal"
+        },
+        {
+          "t": "The bottom of the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "The walk took too long, and the {A} burnt. They had the {B} instead."
+    },
+    {
+      "id": "vcook-st-31",
+      "i": 22,
+      "w": "strö",
+      "v": "undecided@3",
+      "say": "Jag skulle strö över lite socker, men locket lossnade. Är det fortfarande en kaka? Eller är det en sockerskål nu?",
+      "en": "I was going to sprinkle on a little sugar, but the lid came off. Is it still a cake? Or is it a sugar bowl now?",
+      "ask": "How much sugar is on the cake?",
+      "answers": [
+        {
+          "t": "The whole jar",
+          "r": "right"
+        },
+        {
+          "t": "Just a little",
+          "r": "literal"
+        },
+        {
+          "t": "None at all",
+          "r": "lost"
+        },
+        {
+          "t": "One teaspoon",
+          "r": "lost"
+        },
+        {
+          "t": "Half of what it needs",
+          "r": "part"
+        },
+        {
+          "t": "It's salt, not sugar",
+          "r": "lost"
+        }
+      ],
+      "why": "The lid came off, and everything fell out at once."
+    },
+    {
+      "id": "vcook-st-32",
+      "i": 2,
+      "w": "hacka",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en gurka",
+              "g": "c",
+              "en": "a cucumber"
+            },
+            {
+              "w": "en tomat",
+              "g": "c",
+              "en": "a tomato"
+            },
+            {
+              "w": "en morot",
+              "g": "c",
+              "en": "a carrot"
+            },
+            {
+              "w": "en rödlök",
+              "g": "c",
+              "en": "a red onion"
+            },
+            {
+              "w": "en paprika",
+              "g": "c",
+              "en": "a pepper"
+            },
+            {
+              "w": "ett äpple",
+              "g": "n",
+              "en": "an apple"
+            },
+            {
+              "w": "ett päron",
+              "g": "n",
+              "en": "a pear"
+            },
+            {
+              "w": "ett kålhuvud",
+              "g": "n",
+              "en": "a cabbage"
+            },
+            {
+              "w": "ett salladshuvud",
+              "g": "n",
+              "en": "a lettuce"
+            },
+            {
+              "w": "ett fänkålsstånd",
+              "g": "n",
+              "en": "a fennel bulb"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Kan du hacka {A+} åt mig? Förra gången hackade jag {B+}, och det sitter fortfarande en bit i taket.",
+        "n": "Kan du hacka {A+} åt mig? Förra gången hackade jag {B+}, och det sitter fortfarande en bit i taket."
+      },
+      "en": "Could you chop {A+} for me? Last time I chopped {B+}, and there's still a piece on the ceiling.",
+      "ask": "What needs chopping today?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The piece on the ceiling",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he's finished",
+          "r": "lost"
+        },
+        {
+          "t": "Half of the {B}",
+          "r": "part"
+        }
+      ],
+      "why": "The {B} was last time. Today it's the {A}, and he doesn't dare do it himself."
+    },
+    {
+      "id": "vcook-st-33",
+      "i": 9,
+      "w": "sjuda",
+      "v": "deadpan@3",
+      "say": "Grytan har sjudit sedan i onsdags. Jag har börjat säga god morgon till den. Den bubblar tillbaka.",
+      "en": "The stew has been simmering since Wednesday. I've started saying good morning to it. It bubbles back.",
+      "ask": "Why does she say good morning to a stew?",
+      "answers": [
+        {
+          "t": "It has become a kind of company",
+          "r": "right"
+        },
+        {
+          "t": "The stew spoke to her first",
+          "r": "literal"
+        },
+        {
+          "t": "She is very hungry",
+          "r": "lost"
+        },
+        {
+          "t": "She thinks it's the neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "She wants it to hurry up",
+          "r": "part"
+        },
+        {
+          "t": "Somebody dared her to",
+          "r": "lost"
+        }
+      ],
+      "why": "After several days it's almost a flatmate. She'd never admit that she likes it."
+    },
+    {
+      "id": "vcook-st-34",
+      "i": 14,
+      "w": "servera",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en hummer",
+              "g": "c",
+              "en": "a lobster"
+            },
+            {
+              "w": "en rödtunga",
+              "g": "c",
+              "en": "a witch flounder"
+            },
+            {
+              "w": "en anka",
+              "g": "c",
+              "en": "a duck"
+            },
+            {
+              "w": "en oxfilé",
+              "g": "c",
+              "en": "a fillet of beef"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en pannkaka",
+              "g": "c",
+              "en": "a pancake"
+            },
+            {
+              "w": "en hamburgare",
+              "g": "c",
+              "en": "a burger"
+            },
+            {
+              "w": "en korv",
+              "g": "c",
+              "en": "a sausage"
+            },
+            {
+              "w": "en pizza",
+              "g": "c",
+              "en": "a pizza"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "De serverar {A+} på finmenyn och {B+} på barnmenyn. Jag har bett om kritor."
+      },
+      "en": "They serve {A+} on the fancy menu and {B+} on the children's menu. I've asked for crayons.",
+      "ask": "What does he order?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Only the crayons",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he's a grown-up",
+          "r": "lost"
+        },
+        {
+          "t": "A cup of coffee",
+          "r": "lost"
+        }
+      ],
+      "why": "Crayons come with the children's menu, so he's having the {B}."
+    },
+    {
+      "id": "vcook-st-35",
+      "i": 0,
+      "w": "koka",
+      "v": "literal@5",
+      "say": "”Kom när potatisen har kokat klart”, sa hon. Den var klar 18.42. Jag kom 18.42. Hon stod i duschen.",
+      "en": "'Come when the potatoes are done,' she said. They were done at 18.42. I came at 18.42. She was in the shower.",
+      "ask": "Why wasn't she ready for him?",
+      "answers": [
+        {
+          "t": "She only meant roughly then",
+          "r": "right"
+        },
+        {
+          "t": "The potatoes weren't done",
+          "r": "literal"
+        },
+        {
+          "t": "She had forgotten the potatoes",
+          "r": "lost"
+        },
+        {
+          "t": "He came on the wrong day",
+          "r": "lost"
+        },
+        {
+          "t": "He came a little too late",
+          "r": "part"
+        },
+        {
+          "t": "She didn't want him to come",
+          "r": "lost"
+        }
+      ],
+      "why": "For her it was a loose time. For him it was 18.42."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vcook-wf-1",
+      "i": 23,
+      "w": "tugga",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han ___ så högt att katten har flyttat till ett annat ___.",
+      "en": "He chews so loudly that the cat has moved to another room.",
+      "options": [
+        [
+          "tuggar",
+          "rum"
+        ],
+        [
+          "tuggar",
+          "namn"
+        ],
+        [
+          "väntar",
+          "rum"
+        ],
+        [
+          "tuggar",
+          "recept"
+        ],
+        [
+          "väntar",
+          "namn"
+        ],
+        [
+          "tvekar",
+          "recept"
+        ]
+      ],
+      "why": "The cat can't stand the noise and has gone somewhere quieter."
+    },
+    {
+      "id": "vcook-wf-2",
+      "i": 16,
+      "w": "frysa in",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Jag vet inte om jag vill ha den sista kakan i dag. Jag kan ___ den och bestämma mig i april.",
+      "en": "I don't know if I want the last biscuit today. I can freeze it and make up my mind in April.",
+      "options": [
+        [
+          "frysa in"
+        ],
+        [
+          "äta upp"
+        ],
+        [
+          "värma"
+        ],
+        [
+          "smula sönder"
+        ],
+        [
+          "ge bort"
+        ],
+        [
+          "doppa"
+        ]
+      ],
+      "why": "Only in the freezer does the biscuit wait until April."
+    },
+    {
+      "id": "vcook-wf-3",
+      "i": 19,
+      "w": "bränna",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag har ___ våfflorna. Men se det positivt: brandvarnaren ___.",
+      "en": "I've burnt the waffles. But look on the bright side: the smoke alarm works.",
+      "options": [
+        [
+          "bränt",
+          "fungerar"
+        ],
+        [
+          "bränt",
+          "exploderar"
+        ],
+        [
+          "fryst in",
+          "fungerar"
+        ],
+        [
+          "räknat",
+          "fungerar"
+        ],
+        [
+          "sockrat",
+          "fungerar"
+        ],
+        [
+          "bränt",
+          "smälter"
+        ]
+      ],
+      "why": "The smoke set off the alarm, so at least they know that it works."
+    },
+    {
+      "id": "vcook-wf-4",
+      "i": 29,
+      "w": "diska",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Du lagade mat. Diskhon är full. Jag ___. Sätt dig.",
+      "en": "You cooked. The sink is full. I'll wash up. Sit down.",
+      "options": [
+        [
+          "diskar"
+        ],
+        [
+          "dukar"
+        ],
+        [
+          "handlar"
+        ],
+        [
+          "sätter på ugnen"
+        ],
+        [
+          "skalar potatis"
+        ],
+        [
+          "smakar av såsen"
+        ]
+      ],
+      "why": "The sink is full and the other person has done the cooking: his turn."
+    },
+    {
+      "id": "vcook-wf-5",
+      "i": 28,
+      "w": "duka",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Jag har ___ för sju, och vi är åtta. Jag äter så gärna ___.",
+      "en": "I've set the table for seven, and there are eight of us. I'm so happy to eat standing up.",
+      "options": [
+        [
+          "dukat",
+          "stående"
+        ],
+        [
+          "dukat",
+          "snabbt"
+        ],
+        [
+          "sjungit",
+          "stående"
+        ],
+        [
+          "dukat",
+          "salt"
+        ],
+        [
+          "sjungit",
+          "snabbt"
+        ],
+        [
+          "sjungit",
+          "salt"
+        ]
+      ],
+      "why": "One place is missing, and he gives up his own."
+    },
+    {
+      "id": "vcook-wf-6",
+      "i": 14,
+      "w": "servera",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Jag ___ min berömda sillsallad till trettio gäster. Tjugonio ___. Mormor fick trösta mig.",
+      "en": "I served my famous herring salad to thirty guests. Twenty-nine pulled a face. Grandma had to comfort me.",
+      "options": [
+        [
+          "serverade",
+          "grimaserade"
+        ],
+        [
+          "serverade",
+          "jublade"
+        ],
+        [
+          "lovade bort",
+          "jublade"
+        ],
+        [
+          "serverade",
+          "tog mer"
+        ],
+        [
+          "lovade bort",
+          "tog mer"
+        ],
+        [
+          "serverade",
+          "applåderade"
+        ]
+      ],
+      "why": "His grandma had to comfort him, so the famous salad was a flop."
+    },
+    {
+      "id": "vcook-wf-7",
+      "i": 2,
+      "w": "hacka",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Du skulle ju ___ purjolöken. Jag har en hel purjolök på gaffeln. Hel!",
+      "en": "You were supposed to chop the leek. I've got a whole leek on my fork. Whole!",
+      "options": [
+        [
+          "hacka"
+        ],
+        [
+          "köpa"
+        ],
+        [
+          "skölja"
+        ],
+        [
+          "hitta"
+        ],
+        [
+          "väga"
+        ],
+        [
+          "välja"
+        ]
+      ],
+      "why": "A whole leek on the fork shows that nobody used the knife."
+    },
+    {
+      "id": "vcook-wf-8",
+      "i": 22,
+      "w": "strö",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Jag ___ mjöl på golvet för att fånga tomten. I morse fanns det ___! Små, med klor.",
+      "en": "I sprinkled flour on the floor to catch Father Christmas. This morning there were tracks! Small ones, with claws.",
+      "options": [
+        [
+          "strödde",
+          "spår"
+        ],
+        [
+          "strödde",
+          "vågor"
+        ],
+        [
+          "sopade upp",
+          "spår"
+        ],
+        [
+          "strödde",
+          "fönster"
+        ],
+        [
+          "gömde",
+          "vågor"
+        ],
+        [
+          "sopade upp",
+          "fönster"
+        ]
+      ],
+      "why": "Flour shows who has walked there, and it wasn't Father Christmas."
+    },
+    {
+      "id": "vcook-wf-9",
+      "i": 9,
+      "w": "sjuda",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Jag gillar rätter som ska ___ i fem timmar. Spisen gör jobbet, och jag håller koll från hängmattan.",
+      "en": "I like dishes that have to simmer for five hours. The stove does the work, and I keep an eye on it from the hammock.",
+      "options": [
+        [
+          "sjuda"
+        ],
+        [
+          "svalna"
+        ],
+        [
+          "frysas"
+        ],
+        [
+          "soltorka"
+        ],
+        [
+          "stå i kylen"
+        ],
+        [
+          "växa"
+        ]
+      ],
+      "why": "The stove works for five hours and he lies down: that's simmering."
+    },
+    {
+      "id": "vcook-wf-10",
+      "i": 21,
+      "w": "väga",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Du säger att bitarna är lika stora. Jag har ___ dem. Din är elva gram tyngre. Jag är inte ___. Jag säger det bara.",
+      "en": "You say the pieces are the same size. I have weighed them. Yours is eleven grams heavier. I am not angry. I am only saying it.",
+      "options": [
+        [
+          "vägt",
+          "arg"
+        ],
+        [
+          "vägt",
+          "utomlands"
+        ],
+        [
+          "ätit upp",
+          "arg"
+        ],
+        [
+          "fotograferat",
+          "arg"
+        ],
+        [
+          "vägt",
+          "vaken"
+        ],
+        [
+          "ätit upp",
+          "utomlands"
+        ]
+      ],
+      "why": "Eleven grams is something you only know from the scales. And he does mind a little."
+    },
+    {
+      "id": "vcook-wf-11",
+      "i": 1,
+      "w": "steka",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han skulle bara ___ en fiskpinne. Nu är det fett ända upp i ___. Han skyller på fisken.",
+      "en": "He was only going to fry one fish finger. Now there's grease all the way up on the ceiling. He blames the fish.",
+      "options": [
+        [
+          "steka",
+          "taket"
+        ],
+        [
+          "steka",
+          "stekpannan"
+        ],
+        [
+          "väga",
+          "taket"
+        ],
+        [
+          "köpa",
+          "taket"
+        ],
+        [
+          "steka",
+          "tisdag"
+        ],
+        [
+          "väga",
+          "stekpannan"
+        ]
+      ],
+      "why": "\"Ända upp i\" needs a surprising place: the hot fat splashed all the way up."
+    },
+    {
+      "id": "vcook-wf-12",
+      "i": 10,
+      "w": "krydda",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Såsen smakar ingenting. Ska jag ___ den, eller är det så här den vill vara?",
+      "en": "The sauce tastes of nothing. Should I season it, or is this how it wants to be?",
+      "options": [
+        [
+          "krydda"
+        ],
+        [
+          "kyla"
+        ],
+        [
+          "väga"
+        ],
+        [
+          "fotografera"
+        ],
+        [
+          "täcka över"
+        ],
+        [
+          "flytta"
+        ]
+      ],
+      "why": "A sauce without taste needs salt and spices."
+    },
+    {
+      "id": "vcook-wf-13",
+      "i": 18,
+      "w": "baka",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag ___ kakorna själv, alldeles för länge. Tandläkaren skickade ___ som tack.",
+      "en": "I baked the biscuits myself, for far too long. The dentist sent flowers to say thank you.",
+      "options": [
+        [
+          "bakade",
+          "blommor"
+        ],
+        [
+          "bakade",
+          "räkningar"
+        ],
+        [
+          "räknade",
+          "blommor"
+        ],
+        [
+          "bakade",
+          "hotbrev"
+        ],
+        [
+          "gömde",
+          "blommor"
+        ],
+        [
+          "räknade",
+          "hotbrev"
+        ]
+      ],
+      "why": "His biscuits are so hard that the dentist gets new patients."
+    },
+    {
+      "id": "vcook-wf-14",
+      "i": 3,
+      "w": "röra om",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "På släktmiddagen ___ jag om i teet hela tiden. Det är inget socker i. Jag vill bara se ___ ut.",
+      "en": "At the family dinner I keep stirring my tea. There's no sugar in it. I just want to look busy.",
+      "options": [
+        [
+          "rör",
+          "upptagen"
+        ],
+        [
+          "rör",
+          "solbränd"
+        ],
+        [
+          "letar",
+          "solbränd"
+        ],
+        [
+          "rör",
+          "myndig"
+        ],
+        [
+          "letar",
+          "myndig"
+        ],
+        [
+          "rör",
+          "blöt"
+        ]
+      ],
+      "why": "There's nothing to stir, but busy people get left in peace."
+    },
+    {
+      "id": "vcook-wf-15",
+      "i": 5,
+      "w": "riva",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Jag får inte ___ osten längre. Tydligen försvinner en del på vägen till skålen.",
+      "en": "I'm not allowed to grate the cheese any more. Apparently some of it disappears on the way to the bowl.",
+      "options": [
+        [
+          "riva"
+        ],
+        [
+          "betala"
+        ],
+        [
+          "välja"
+        ],
+        [
+          "fotografera"
+        ],
+        [
+          "beställa"
+        ],
+        [
+          "berömma"
+        ]
+      ],
+      "why": "Whoever grates the cheese can taste it on the way."
+    },
+    {
+      "id": "vcook-wf-16",
+      "i": 17,
+      "w": "värma",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Du ___ gratängen i tio sekunder. Kanten är ljummen. I mitten är det fortfarande ___.",
+      "en": "You heated up the gratin for ten seconds. The edge is lukewarm. In the middle there is still ice.",
+      "options": [
+        [
+          "värmde",
+          "is"
+        ],
+        [
+          "värmde",
+          "grädde"
+        ],
+        [
+          "tittade på",
+          "is"
+        ],
+        [
+          "värmde",
+          "potatis"
+        ],
+        [
+          "saltade",
+          "is"
+        ],
+        [
+          "tittade på",
+          "ånga"
+        ]
+      ],
+      "why": "Ten seconds only warmed the edge. The middle is still frozen."
+    },
+    {
+      "id": "vcook-wf-17",
+      "i": 11,
+      "w": "vispa",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "För ett enda ägg tar han fram maskinen. Ägget är ___ på tio sekunder, och maskinen är ___ på tio minuter.",
+      "en": "For one single egg he gets the machine out. The egg is whisked in ten seconds, and the machine is washed up in ten minutes.",
+      "options": [
+        [
+          "vispat",
+          "diskad"
+        ],
+        [
+          "vispat",
+          "kokt"
+        ],
+        [
+          "värpt",
+          "diskad"
+        ],
+        [
+          "vispat",
+          "uppäten"
+        ],
+        [
+          "värpt",
+          "kokt"
+        ],
+        [
+          "hittat",
+          "uppäten"
+        ]
+      ],
+      "why": "Ten seconds saved and ten minutes of washing up: a fork would have done."
+    },
+    {
+      "id": "vcook-wf-18",
+      "i": 27,
+      "w": "tillsätta",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Den är redan söt. Jättesöt. Och nu ska jag ___ mer honung? Är det en björn som har skrivit receptet?",
+      "en": "It's already sweet. Very sweet. And now I'm supposed to add more honey? Was the recipe written by a bear?",
+      "options": [
+        [
+          "tillsätta"
+        ],
+        [
+          "ta bort"
+        ],
+        [
+          "undvika"
+        ],
+        [
+          "förbjuda"
+        ],
+        [
+          "glömma"
+        ],
+        [
+          "spara in på"
+        ]
+      ],
+      "why": "More honey in something very sweet: only a bear would want that."
+    },
+    {
+      "id": "vcook-wf-19",
+      "i": 12,
+      "w": "knåda",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag har ___ i en timme. Degen är alldeles mjuk, och det är mina armar ___.",
+      "en": "I've been kneading for an hour. The dough is all soft, and so are my arms.",
+      "options": [
+        [
+          "knådat",
+          "också"
+        ],
+        [
+          "knådat",
+          "aldrig"
+        ],
+        [
+          "läst",
+          "också"
+        ],
+        [
+          "sovit",
+          "också"
+        ],
+        [
+          "knådat",
+          "sällan"
+        ],
+        [
+          "läst",
+          "aldrig"
+        ]
+      ],
+      "why": "The work has made the dough soft, and his arms feel the same."
+    },
+    {
+      "id": "vcook-wf-20",
+      "i": 4,
+      "w": "skala",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Har ___ apelsinen åt dig. Du slipper bli ___ om fingrarna. Ät.",
+      "en": "I've peeled the orange for you. You won't get sticky fingers. Eat.",
+      "options": [
+        [
+          "skalat",
+          "kladdig"
+        ],
+        [
+          "skalat",
+          "ren"
+        ],
+        [
+          "gömt",
+          "kladdig"
+        ],
+        [
+          "ätit upp",
+          "kladdig"
+        ],
+        [
+          "skalat",
+          "rik"
+        ],
+        [
+          "gömt",
+          "ren"
+        ]
+      ],
+      "why": "He did the messy part, so the other person only has to eat."
+    },
+    {
+      "id": "vcook-wf-21",
+      "i": 25,
+      "w": "hälla",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Ska jag ___ teet? Ta den fina koppen, du. Min har bara tappat örat.",
+      "en": "Shall I pour the tea? You take the nice cup. Mine has only lost its handle.",
+      "options": [
+        [
+          "hälla upp"
+        ],
+        [
+          "slänga"
+        ],
+        [
+          "gömma"
+        ],
+        [
+          "tacka nej till"
+        ],
+        [
+          "ställa undan"
+        ],
+        [
+          "spilla ut"
+        ]
+      ],
+      "why": "The cups are being shared out, so the tea is about to be poured."
+    },
+    {
+      "id": "vcook-wf-22",
+      "i": 24,
+      "w": "smutta",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Andra ___ på sitt kaffe. Jag tar det i en enda ___. Sedan dess känner min tunga ingenting. Sådan är storheten.",
+      "en": "Others sip their coffee. I take it in one single gulp. My tongue hasn't felt anything since. Such is greatness.",
+      "options": [
+        [
+          "smuttar",
+          "klunk"
+        ],
+        [
+          "smuttar",
+          "månad"
+        ],
+        [
+          "snålar",
+          "månad"
+        ],
+        [
+          "smuttar",
+          "hiss"
+        ],
+        [
+          "snålar",
+          "hiss"
+        ],
+        [
+          "smuttar",
+          "vecka"
+        ]
+      ],
+      "why": "They sip, he swallows it all at once, and burns his tongue."
+    },
+    {
+      "id": "vcook-wf-23",
+      "i": 6,
+      "w": "skiva",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Ta en kniv, inte en sked, om du ska ___ limpan. Jag ber dig.",
+      "en": "Take a knife, not a spoon, if you're going to slice the loaf. I'm begging you.",
+      "options": [
+        [
+          "skiva"
+        ],
+        [
+          "köpa"
+        ],
+        [
+          "frysa in"
+        ],
+        [
+          "väga"
+        ],
+        [
+          "ge bort"
+        ],
+        [
+          "leta efter"
+        ]
+      ],
+      "why": "Knife, not spoon: the loaf is going to be cut."
+    },
+    {
+      "id": "vcook-wf-24",
+      "i": 8,
+      "w": "grilla",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Vi skulle ___ majs på stranden, men en mås satte sig på ___! Vi fick äta kallt.",
+      "en": "We were going to grill corn on the beach, but a seagull sat down on the barbecue! We had to eat it cold.",
+      "options": [
+        [
+          "grilla",
+          "grillen"
+        ],
+        [
+          "grilla",
+          "fyren"
+        ],
+        [
+          "odla",
+          "grillen"
+        ],
+        [
+          "grilla",
+          "båten"
+        ],
+        [
+          "odla",
+          "fyren"
+        ],
+        [
+          "odla",
+          "båten"
+        ]
+      ],
+      "why": "The seagull took the barbecue, so nothing got warm."
+    },
+    {
+      "id": "vcook-wf-25",
+      "i": 13,
+      "w": "hälla av",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Jag ___ pastan utan durkslag, med gott självförtroende. Såsen är väldigt god ___.",
+      "en": "I drained the pasta without a colander, full of confidence. The sauce is very good without pasta.",
+      "options": [
+        [
+          "hällde av",
+          "utan pasta"
+        ],
+        [
+          "hällde av",
+          "med pastan"
+        ],
+        [
+          "köpte",
+          "utan pasta"
+        ],
+        [
+          "hällde av",
+          "utan salt"
+        ],
+        [
+          "vägde",
+          "utan pasta"
+        ],
+        [
+          "köpte",
+          "utan salt"
+        ]
+      ],
+      "why": "Without a colander the pasta ended up in the sink. Only the sauce was left."
+    },
+    {
+      "id": "vcook-wf-26",
+      "i": 20,
+      "w": "skölja",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Du har inte ___ salladen. Det går en snigel på min tallrik. Den är på väg mot potatisen.",
+      "en": "You haven't rinsed the salad. There is a snail walking on my plate. It is heading for the potatoes.",
+      "options": [
+        [
+          "sköljt"
+        ],
+        [
+          "saltat"
+        ],
+        [
+          "betalat"
+        ],
+        [
+          "smakat på"
+        ],
+        [
+          "fotograferat"
+        ],
+        [
+          "beställt"
+        ]
+      ],
+      "why": "Water would have carried the snail away."
+    },
+    {
+      "id": "vcook-wf-27",
+      "i": 15,
+      "w": "bre",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han ___ så lite smör på mackan att man får leta, och undrar om det blev för ___.",
+      "en": "He spreads so little butter on the bread that you have to search for it, and wonders if it was too much.",
+      "options": [
+        [
+          "brer",
+          "mycket"
+        ],
+        [
+          "brer",
+          "högt"
+        ],
+        [
+          "hittar",
+          "mycket"
+        ],
+        [
+          "brer",
+          "sent"
+        ],
+        [
+          "hittar",
+          "högt"
+        ],
+        [
+          "brer",
+          "långt"
+        ]
+      ],
+      "why": "There's hardly any butter, and he's afraid that he was too generous."
+    },
+    {
+      "id": "vcook-wf-28",
+      "i": 0,
+      "w": "koka",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Vattnet vill inte ___. Det har gått tjugo minuter. Har jag satt på fel ___?",
+      "en": "The water won't boil. It's been twenty minutes. Have I turned on the wrong hotplate?",
+      "options": [
+        [
+          "koka",
+          "platta"
+        ],
+        [
+          "koka",
+          "radio"
+        ],
+        [
+          "frysa",
+          "platta"
+        ],
+        [
+          "koka",
+          "skrivare"
+        ],
+        [
+          "frysa",
+          "radio"
+        ],
+        [
+          "försvinna",
+          "skrivare"
+        ]
+      ],
+      "why": "The pot stays cold, so the heat is probably on somewhere else."
+    },
+    {
+      "id": "vcook-wf-29",
+      "i": 7,
+      "w": "rosta",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Jag skulle bara ___ några kastanjer. Nu kan jag förnamnet på alla brandmän i stan.",
+      "en": "I was only going to roast a few chestnuts. Now I know the first names of all the firefighters in town.",
+      "options": [
+        [
+          "rosta"
+        ],
+        [
+          "räkna"
+        ],
+        [
+          "sortera"
+        ],
+        [
+          "måla"
+        ],
+        [
+          "skölja"
+        ],
+        [
+          "ge bort"
+        ]
+      ],
+      "why": "If the fire brigade came, there was heat and smoke."
+    },
+    {
+      "id": "vcook-wf-30",
+      "i": 26,
+      "w": "blanda",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Jag ___ inte rödvin och blåbärssaft längre. Mattan är ___ nu.",
+      "en": "I don't mix red wine and blueberry squash any more. The rug is purple now.",
+      "options": [
+        [
+          "blandar",
+          "lila"
+        ],
+        [
+          "blandar",
+          "vit"
+        ],
+        [
+          "räknar",
+          "lila"
+        ],
+        [
+          "blandar",
+          "klok"
+        ],
+        [
+          "räknar",
+          "vit"
+        ],
+        [
+          "jämför",
+          "klok"
+        ]
+      ],
+      "why": "Red and blue make purple, and some of it landed on the rug."
+    },
+    {
+      "id": "vcook-wf-31",
+      "i": 14,
+      "w": "servera",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Här ___ de frukost till klockan fyra. Äntligen ett kafé för folk som går upp ___.",
+      "en": "They serve breakfast until four o'clock here. At last a café for people who get up late.",
+      "options": [
+        [
+          "serverar",
+          "sent"
+        ],
+        [
+          "serverar",
+          "tidigt"
+        ],
+        [
+          "förbjuder",
+          "sent"
+        ],
+        [
+          "serverar",
+          "i gryningen"
+        ],
+        [
+          "gömmer",
+          "sent"
+        ],
+        [
+          "förbjuder",
+          "tidigt"
+        ]
+      ],
+      "why": "Breakfast at four in the afternoon is for people who sleep in."
+    },
+    {
+      "id": "vcook-wf-32",
+      "i": 16,
+      "w": "frysa in",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Det mesta krymper i kyla. Inte vatten. Du ___ en full glasflaska, och nu är den i ___.",
+      "en": "Most things shrink in the cold. Not water. You froze a full glass bottle, and now it is in pieces.",
+      "options": [
+        [
+          "frös in",
+          "bitar"
+        ],
+        [
+          "frös in",
+          "tid"
+        ],
+        [
+          "öppnade",
+          "bitar"
+        ],
+        [
+          "frös in",
+          "skolåldern"
+        ],
+        [
+          "sålde",
+          "bitar"
+        ],
+        [
+          "öppnade",
+          "tid"
+        ]
+      ],
+      "why": "Water grows when it freezes, and the bottle was full: it burst."
+    },
+    {
+      "id": "vcook-wf-33",
+      "i": 19,
+      "w": "bränna",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han har ___ middagen tre gånger den här veckan. På lördag öppnar han ändå ___.",
+      "en": "He has burnt dinner three times this week. On Saturday he's opening a restaurant anyway.",
+      "options": [
+        [
+          "bränt",
+          "restaurang"
+        ],
+        [
+          "bränt",
+          "cykelverkstad"
+        ],
+        [
+          "räddat",
+          "restaurang"
+        ],
+        [
+          "bränt",
+          "bibliotek"
+        ],
+        [
+          "räddat",
+          "cykelverkstad"
+        ],
+        [
+          "räddat",
+          "bibliotek"
+        ]
+      ],
+      "why": "\"Ändå\" needs a contradiction: he can't cook, and he opens a restaurant."
+    },
+    {
+      "id": "vcook-wf-34",
+      "i": 28,
+      "w": "duka",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Jag har ___ bordet ute, sedan inne, sedan ute igen. Nu regnar det, och tallrikarna är ___.",
+      "en": "I've set the table outside, then inside, then outside again. Now it's raining, and the plates are full of water.",
+      "options": [
+        [
+          "dukat",
+          "fulla med vatten"
+        ],
+        [
+          "dukat",
+          "snustorra"
+        ],
+        [
+          "ritat",
+          "fulla med vatten"
+        ],
+        [
+          "dukat",
+          "arga"
+        ],
+        [
+          "ritat",
+          "snustorra"
+        ],
+        [
+          "glömt",
+          "snustorra"
+        ]
+      ],
+      "why": "He ended up choosing outside, just before the rain."
+    },
+    {
+      "id": "vcook-wf-35",
+      "i": 1,
+      "w": "steka",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag ___ ett ägg. Det skulle bli ett hjärta. Det blev en karta över ___.",
+      "en": "I fried an egg. It was supposed to be a heart. It turned into a map of Norway.",
+      "options": [
+        [
+          "stekte",
+          "Norge"
+        ],
+        [
+          "stekte",
+          "söndag"
+        ],
+        [
+          "vägde",
+          "Norge"
+        ],
+        [
+          "stekte",
+          "frukost"
+        ],
+        [
+          "räknade",
+          "Norge"
+        ],
+        [
+          "vägde",
+          "söndag"
+        ]
+      ],
+      "why": "The egg ran out in the pan, long and full of fjords."
+    }
+  ]
+}
