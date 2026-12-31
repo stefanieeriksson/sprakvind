@@ -1877,105 +1877,105 @@
         "A": {
           "list": [
             {
-              "w": "en fontän",
+              "w": "fontänen",
               "g": "c",
-              "en": "a fountain"
+              "en": "the fountain"
             },
             {
-              "w": "en kiosk",
+              "w": "kiosken",
               "g": "c",
-              "en": "a kiosk"
+              "en": "the kiosk"
             },
             {
-              "w": "en staty",
+              "w": "statyn",
               "g": "c",
-              "en": "a statue"
+              "en": "the statue"
             },
             {
-              "w": "en kyrka",
+              "w": "kyrkan",
               "g": "c",
-              "en": "a church"
+              "en": "the church"
             },
             {
-              "w": "en bank",
+              "w": "banken",
               "g": "c",
-              "en": "a bank"
+              "en": "the bank"
             },
             {
-              "w": "ett museum",
+              "w": "museet",
               "g": "n",
-              "en": "a museum"
+              "en": "the museum"
             },
             {
-              "w": "ett hotell",
+              "w": "hotellet",
               "g": "n",
-              "en": "a hotel"
+              "en": "the hotel"
             },
             {
-              "w": "ett apotek",
+              "w": "apoteket",
               "g": "n",
-              "en": "a chemist's"
+              "en": "the chemist's"
             },
             {
-              "w": "ett kafé",
+              "w": "kaféet",
               "g": "n",
-              "en": "a café"
+              "en": "the café"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "en fontän",
+              "w": "fontänen",
               "g": "c",
-              "en": "a fountain"
+              "en": "the fountain"
             },
             {
-              "w": "en kiosk",
+              "w": "kiosken",
               "g": "c",
-              "en": "a kiosk"
+              "en": "the kiosk"
             },
             {
-              "w": "en staty",
+              "w": "statyn",
               "g": "c",
-              "en": "a statue"
+              "en": "the statue"
             },
             {
-              "w": "en kyrka",
+              "w": "kyrkan",
               "g": "c",
-              "en": "a church"
+              "en": "the church"
             },
             {
-              "w": "en bank",
+              "w": "banken",
               "g": "c",
-              "en": "a bank"
+              "en": "the bank"
             },
             {
-              "w": "ett museum",
+              "w": "museet",
               "g": "n",
-              "en": "a museum"
+              "en": "the museum"
             },
             {
-              "w": "ett hotell",
+              "w": "hotellet",
               "g": "n",
-              "en": "a hotel"
+              "en": "the hotel"
             },
             {
-              "w": "ett apotek",
+              "w": "apoteket",
               "g": "n",
-              "en": "a chemist's"
+              "en": "the chemist's"
             },
             {
-              "w": "ett kafé",
+              "w": "kaféet",
               "g": "n",
-              "en": "a café"
+              "en": "the café"
             }
           ]
         }
       },
       "say": {
-        "c": "Vi skulle träffas vid en {A}. Jag har stått här i tjugo minuter. Nu ser jag dig. Du står vid en {B} och vinkar. Vinkar!",
-        "n": "Vi skulle träffas vid ett {A}. Jag har stått här i tjugo minuter. Nu ser jag dig. Du står vid ett {B} och vinkar. Vinkar!"
+        "c": "Vi skulle träffas vid {A+}. Jag har stått här i tjugo minuter. Nu ser jag dig. Du står vid {B+} och vinkar. Vinkar!",
+        "n": "Vi skulle träffas vid {A+}. Jag har stått här i tjugo minuter. Nu ser jag dig. Du står vid {B+} och vinkar. Vinkar!"
       },
       "en": "We were going to meet at {A+}. I've been standing here for twenty minutes. Now I can see you. You're at {B+}, waving. Waving!",
       "ask": "Who is in the wrong place?",
@@ -2211,9 +2211,58 @@
               "en": "a bookcase"
             },
             {
-              "w": "en lampa",
+              "w": "en säng",
               "g": "c",
-              "en": "a lamp"
+              "en": "a bed"
+            },
+            {
+              "w": "ett bord",
+              "g": "n",
+              "en": "a table"
+            },
+            {
+              "w": "ett skåp",
+              "g": "n",
+              "en": "a cupboard"
+            },
+            {
+              "w": "ett skrivbord",
+              "g": "n",
+              "en": "a desk"
+            },
+            {
+              "w": "ett nattduksbord",
+              "g": "n",
+              "en": "a bedside table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en soffa",
+              "g": "c",
+              "en": "a sofa"
+            },
+            {
+              "w": "en fåtölj",
+              "g": "c",
+              "en": "an armchair"
+            },
+            {
+              "w": "en byrå",
+              "g": "c",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "en bokhylla",
+              "g": "c",
+              "en": "a bookcase"
+            },
+            {
+              "w": "en säng",
+              "g": "c",
+              "en": "a bed"
             },
             {
               "w": "ett bord",
@@ -2239,38 +2288,38 @@
         }
       },
       "say": {
-        "c": "Du bad mig flytta din {A} ”lite”. Jag flyttade den två centimeter. Du suckade. Sedan flyttade du den till andra sidan rummet. Det är inte lite.",
-        "n": "Du bad mig flytta ditt {A} ”lite”. Jag flyttade det två centimeter. Du suckade. Sedan flyttade du det till andra sidan rummet. Det är inte lite."
+        "c": "Du ska flytta, och du sa: ”Kasta allt du inte behöver.” Jag behöver inte din {A}. Jag kastade den. Jag behöver inte din {B} heller, men den var för tung.",
+        "n": "Du ska flytta, och du sa: ”Kasta allt du inte behöver.” Jag behöver inte ditt {A}. Jag kastade det. Jag behöver inte ditt {B} heller, men det var för tungt."
       },
-      "en": "You asked me to move your {A} \"a little\". I moved it two centimetres. You sighed. Then you moved it to the other side of the room. That's not a little.",
-      "ask": "How far did the other person want to move it?",
+      "en": "You're moving house, and you said, \"Throw out everything you don't need.\" I don't need your {A}. I threw it out. I don't need your {B} either, but it was too heavy.",
+      "ask": "What can still go to the new flat?",
       "answers": [
         {
-          "t": "Right across the room",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "Two centimetres",
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Everything he needs himself",
           "r": "literal"
         },
         {
-          "t": "Halfway across the room",
-          "r": "part"
-        },
-        {
-          "t": "Into another room",
+          "t": "Nothing at all",
           "r": "lost"
         },
         {
-          "t": "Not at all",
-          "r": "lost"
-        },
-        {
-          "t": "Out of the house",
+          "t": "Only some empty boxes",
           "r": "lost"
         }
       ],
-      "why": "The sigh and the new place show what \"a little\" was meant to be."
+      "why": "\"You\" was the person who is moving, not him. The {A} is gone, and only its weight saved the {B}."
     },
     {
       "id": "verb2-st-30",
@@ -5705,10 +5754,10 @@
         }
       },
       "say": {
-        "c": "Jag kopplar av! Ser du inte det? Jag har bara flyttat en {A} fyra gånger. Och en {B}. De stod fel. Nu kopplar jag av. Nej, vänta.",
-        "n": "Jag kopplar av! Ser du inte det? Jag har bara flyttat ett {A} fyra gånger. Och ett {B}. De stod fel. Nu kopplar jag av. Nej, vänta."
+        "c": "Jag kopplar av! Ser du inte det? Jag har bara flyttat min {A} fyra gånger. Och min {B}. De stod fel. Nu kopplar jag av. Nej, vänta.",
+        "n": "Jag kopplar av! Ser du inte det? Jag har bara flyttat mitt {A} fyra gånger. Och mitt {B}. De stod fel. Nu kopplar jag av. Nej, vänta."
       },
-      "en": "I am relaxing! Can't you see? I've only moved {A+} four times. And {B+}. They were in the wrong place. Now I'm relaxing. No, wait.",
+      "en": "I am relaxing! Can't you see? I've only moved my {A} four times. And my {B}. They were in the wrong place. Now I'm relaxing. No, wait.",
       "ask": "How relaxed is he?",
       "answers": [
         {
@@ -5957,7 +6006,7 @@
           "om ett år"
         ],
         [
-          "någon gång"
+          "om tio år"
         ],
         [
           "när han blir gammal"
@@ -6080,13 +6129,13 @@
           "stämmer"
         ],
         [
-          "är svårt"
+          "är påhittat"
         ],
         [
           "är förbjudet"
         ],
         [
-          "gör ont"
+          "syns inte"
         ],
         [
           "är hemligt"
@@ -6133,8 +6182,8 @@
       "w": "ligga",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Hans telefon ligger alltid med skärmen ___. Han har inget att dölja, säger han. Ingen hade frågat.",
-      "en": "His phone always lies with the screen facing down. He has nothing to hide, he says. Nobody had asked.",
+      "say": "Hans telefon ligger alltid med skärmen ___. Men han har inget att dölja, säger han. Ingen hade frågat.",
+      "en": "His phone always lies with the screen facing down. But he has nothing to hide, he says. Nobody had asked.",
       "options": [
         [
           "nedåt"
@@ -6295,31 +6344,31 @@
       "w": "klä på sig",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Jag klär på mig som om jag skulle möta en ___. I dag kom bara ___. Han fick en autograf.",
-      "en": "I get dressed as if I were going to meet a king. Today only the postman came. He got an autograph.",
+      "say": "Jag klär på mig som om jag skulle möta ___. I dag kom bara ___. Han fick en autograf.",
+      "en": "I get dressed as if I were going to meet the King. Today only the postman came. He got an autograph.",
       "options": [
         [
-          "kung",
+          "kungen",
           "brevbäraren"
         ],
         [
-          "kung",
+          "kungen",
           "presidenten"
         ],
         [
-          "kung",
+          "kungen",
           "statsministern"
         ],
         [
-          "granne",
+          "ingen",
           "brevbäraren"
         ],
         [
-          "granne",
+          "ingen",
           "presidenten"
         ],
         [
-          "granne",
+          "ingen",
           "statsministern"
         ]
       ],
@@ -6485,10 +6534,10 @@
           "lagat"
         ],
         [
-          "hört"
+          "sjungit"
         ],
         [
-          "lovat"
+          "ätit"
         ]
       ],
       "why": "The bigger the flowers, the worse the news."
@@ -6571,8 +6620,8 @@
       "w": "svara",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Du frågade hur festen var. Jag svarade ”___”. Det är det ___ jag har sagt om en fest.",
-      "en": "You asked what the party was like. I answered \"okay\". That's the nicest thing I've ever said about a party.",
+      "say": "Du frågade hur festen var. Jag svarade ”___”. Det är det ___ jag har sagt om en fest. Du såg alldeles rörd ut.",
+      "en": "You asked what the party was like. I answered \"okay\". That's the nicest thing I've ever said about a party. You looked quite moved.",
       "options": [
         [
           "okej",
@@ -6584,19 +6633,19 @@
         ],
         [
           "okej",
-          "längsta"
+          "hårdaste"
         ],
         [
           "hemsk",
-          "snällaste"
-        ],
-        [
-          "hemsk",
-          "längsta"
-        ],
-        [
-          "underbar",
           "elakaste"
+        ],
+        [
+          "sådär",
+          "hårdaste"
+        ],
+        [
+          "hemsk",
+          "hårdaste"
         ]
       ],
       "why": "From her, \"okay\" is a declaration of love."
@@ -6623,15 +6672,15 @@
           "bion"
         ],
         [
-          "gråter",
+          "antecknar",
           "morgonen"
         ],
         [
-          "gråter",
+          "antecknar",
           "natten"
         ],
         [
-          "gråter",
+          "antecknar",
           "bion"
         ]
       ],
@@ -6791,13 +6840,13 @@
           "trasigt"
         ],
         [
-          "borta"
+          "otätt"
         ],
         [
           "vått"
         ],
         [
-          "äldre"
+          "fullt av hål"
         ],
         [
           "kallt"
@@ -6863,15 +6912,15 @@
           "vanliga"
         ],
         [
-          "kokböcker",
+          "mina beundrarbrev",
           "betydelsefulla"
         ],
         [
-          "kokböcker",
+          "mina beundrarbrev",
           "okända"
         ],
         [
-          "kokböcker",
+          "mina beundrarbrev",
           "vanliga"
         ]
       ],
@@ -6913,8 +6962,8 @@
       "w": "hoppas",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Jag hoppas att du gillar ___! Vi ska ut på sjön om en kvart, och jag har bara en ___. Till båda!",
-      "en": "I hope you like rowing! We're going out on the lake in a quarter of an hour, and I've only got one oar. For both of us!",
+      "say": "Jag hoppas att du gillar ___! Vi ska ut på sjön om en kvart, och jag har bara en ___. Vi kommer att åka runt, runt!",
+      "en": "I hope you like rowing! We're going out on the lake in a quarter of an hour, and I've only got one oar. We'll go round and round!",
       "options": [
         [
           "att ro",
@@ -6986,19 +7035,19 @@
           "skrattade"
         ],
         [
-          "förstod det"
+          "var tyst"
         ],
         [
-          "kunde det"
+          "var allvarlig"
         ],
         [
-          "mindes det"
+          "gäspade"
         ],
         [
-          "visste svaret"
+          "suckade"
         ],
         [
-          "hade hört det"
+          "protesterade"
         ]
       ],
       "why": "He only wanted to understand. A joke doesn't survive that."
@@ -7009,8 +7058,8 @@
       "w": "gråta",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Hon grät för att filmen var så vacker. Jag grät för att den var så ___. Tre och en halv timme.",
-      "en": "She cried because the film was so beautiful. I cried because it was so long. Three and a half hours.",
+      "say": "Hon grät för att filmen var så vacker. Jag grät för att den var så ___: tre och en halv timme.",
+      "en": "She cried because the film was so beautiful. I cried because it was so long: three and a half hours.",
       "options": [
         [
           "lång"
@@ -7166,7 +7215,7 @@
         ],
         [
           "långt efter",
-          "rullade"
+          "flög"
         ]
       ],
       "why": "He lost the race against his own fruit, and he doesn't mind."
@@ -7259,15 +7308,15 @@
           "långt borta"
         ],
         [
-          "garaget",
+          "diket",
           "stressade"
         ],
         [
-          "garaget",
+          "diket",
           "parkerade"
         ],
         [
-          "garaget",
+          "diket",
           "långt borta"
         ]
       ],
@@ -7505,15 +7554,15 @@
           "saknar"
         ],
         [
-          "läxor",
+          "huset",
           "är värt"
         ],
         [
-          "läxor",
+          "huset",
           "heter"
         ],
         [
-          "läxor",
+          "huset",
           "saknar"
         ]
       ],
@@ -7669,8 +7718,8 @@
       "w": "tvätta sig",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Jag tvättar mig med ___ vatten. Det känns som att bli ___. Jag gillar det.",
-      "en": "I wash with ice-cold water. It feels like being told off. I like it.",
+      "say": "Jag tvättar mig med ___ vatten. Det känns som att bli ___ av en rektor. Jag gillar det.",
+      "en": "I wash with ice-cold water. It feels like being told off by a headmaster. I like it.",
       "options": [
         [
           "iskallt",
@@ -7705,35 +7754,35 @@
       "w": "vila",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Läkaren säger att jag måste vila ___. Äntligen någon som ser min ___. Jag har ramat in papperet.",
-      "en": "The doctor says that I have to rest more. At last somebody who sees my talent. I've framed the paper.",
+      "say": "Läkaren säger att jag måste vila ___. Äntligen ett råd som jag kan ___. Jag somnade redan i väntrummet.",
+      "en": "The doctor says that I have to rest more. At last some advice I can follow. I fell asleep in the waiting room already.",
       "options": [
         [
           "mer",
-          "begåvning"
+          "följa"
         ],
         [
           "mer",
-          "svaghet"
+          "glömma"
         ],
         [
           "mer",
-          "skuld"
+          "strunta i"
         ],
         [
           "mindre",
-          "begåvning"
+          "följa"
         ],
         [
-          "mindre",
-          "svaghet"
+          "aldrig",
+          "följa"
         ],
         [
-          "mindre",
-          "skuld"
+          "aldrig",
+          "glömma"
         ]
       ],
-      "why": "He's been practising for years, and now he's got it in writing."
+      "why": "He has been waiting for this advice for years, and he started before he'd even heard it."
     },
     {
       "id": "verb2-wf-55",
@@ -7882,7 +7931,7 @@
         ],
         [
           "tänd",
-          "vatten"
+          "aska"
         ],
         [
           "tänd",
@@ -7894,7 +7943,7 @@
         ],
         [
           "släckt",
-          "vatten"
+          "aska"
         ],
         [
           "släckt",
@@ -7981,32 +8030,32 @@
       "w": "kamma sig",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Jag kammade mig i en ___. Sedan kom vinden. En enda vind! Nu måste jag gå hem och börja ___.",
-      "en": "I combed my hair for an hour. Then came the wind. One single wind! Now I have to go home and start again.",
+      "say": "Jag kammade mig i ___. Sedan kom vinden. En enda vind! Nu är en hel timmes arbete ___.",
+      "en": "I combed my hair for an hour. Then came the wind. One single wind! Now a whole hour's work is ruined.",
       "options": [
         [
-          "timme",
-          "om"
+          "en timme",
+          "förstört"
         ],
         [
-          "timme",
-          "packa"
+          "en timme",
+          "klart"
         ],
         [
-          "timme",
-          "laga mat"
+          "en timme",
+          "räddat"
         ],
         [
-          "sekund",
-          "om"
+          "en minut",
+          "förstört"
         ],
         [
-          "sekund",
-          "packa"
+          "en sekund",
+          "förstört"
         ],
         [
-          "sekund",
-          "laga mat"
+          "en minut",
+          "klart"
         ]
       ],
       "why": "An hour of work against one gust of wind: to him that's a tragedy."
@@ -8069,15 +8118,15 @@
           "en större gräsmatta"
         ],
         [
-          "beundra",
+          "sälja",
           "stenar"
         ],
         [
-          "beundra",
+          "sälja",
           "mer gräs"
         ],
         [
-          "beundra",
+          "sälja",
           "en större gräsmatta"
         ]
       ],
@@ -8233,8 +8282,8 @@
       "w": "hoppa",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Alla hoppade och skrek vid tolvslaget. Jag hoppade ___. En gång. Det var ___. Jag har redan skrivit upp nästa år i kalendern.",
-      "en": "Everyone jumped and shouted at midnight. I jumped too. Once. It was nice. I've already put next year in my calendar.",
+      "say": "Alla hoppade och skrek vid tolvslaget. Jag hoppade ___. En gång. Det var så ___ att jag redan har skrivit upp nästa år i kalendern.",
+      "en": "Everyone jumped and shouted at midnight. I jumped too. Once. It was so nice that I've already put next year in my calendar.",
       "options": [
         [
           "också",
