@@ -502,7 +502,7 @@
       "id": "adv5-st-7",
       "i": 6,
       "w": "fièrement",
-      "v": "fewwords@3",
+      "v": "fewwords@4",
       "plugs": {
         "A": {
           "list": [
@@ -594,38 +594,38 @@
         }
       },
       "say": {
-        "m": "Il a servi le {A} fièrement. Le {B} a brûlé et a fini à la poubelle.",
-        "f": "Il a servi la {A} fièrement. La {B} a brûlé et a fini à la poubelle."
+        "m": "Il a servi le {A} fièrement. Du {B}, il n'a rien dit. Le détecteur de fumée, si.",
+        "f": "Il a servi la {A} fièrement. De la {B}, il n'a rien dit. Le détecteur de fumée, si."
       },
-      "en": "He served the {A} proudly. The {B} burnt and ended up in the bin.",
-      "ask": "What reached the table?",
+      "en": "He served the {A} proudly. He said nothing about the {B}. The smoke alarm did.",
+      "ask": "What went wrong in the kitchen?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B} burnt",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A} burnt",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "Both the {A} and the {B} burnt",
           "r": "added"
         },
         {
-          "t": "Nothing at all",
+          "t": "The smoke alarm broke",
           "r": "lost"
         },
         {
-          "t": "Only burnt pieces",
-          "r": "part"
+          "t": "He forgot to bake anything",
+          "r": "lost"
         },
         {
-          "t": "A shop-bought dessert",
-          "r": "lost"
+          "t": "He lost his voice",
+          "r": "literal"
         }
       ],
-      "why": "The {B} went in the bin; only the {A} was served."
+      "why": "He keeps quiet about the {B}, but the alarm tells everybody."
     },
     {
       "id": "adv5-st-8",
@@ -924,18 +924,18 @@
         }
       },
       "say": {
-        "m": "J'ai verni le {A} à la main ce matin et j'ai laissé le {B} comme avant.",
-        "f": "J'ai verni la {A} à la main ce matin et j'ai laissé la {B} comme avant."
+        "m": "J'ai verni le {A} à la main, dans le noir, pour la surprise ! La surprise, c'est que c'était le {B} !",
+        "f": "J'ai verni la {A} à la main, dans le noir, pour la surprise ! La surprise, c'est que c'était la {B} !"
       },
-      "en": "I varnished the {A} by hand this morning and left the {B} as it was.",
-      "ask": "Which piece did he varnish?",
+      "en": "I varnished the {A} by hand, in the dark, as a surprise! The surprise is that it was the {B}!",
+      "ask": "Which piece is sticky now?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
@@ -943,19 +943,19 @@
           "r": "added"
         },
         {
-          "t": "He ran out of varnish first",
+          "t": "Neither, he missed them both",
           "r": "lost"
         },
         {
-          "t": "He hired someone else",
+          "t": "The floor",
           "r": "lost"
         },
         {
-          "t": "He painted the walls instead",
-          "r": "lost"
+          "t": "The surprise present",
+          "r": "literal"
         }
       ],
-      "why": "He varnished the {A} by hand and left the {B} untouched."
+      "why": "He meant to varnish the {A}, but in the dark he did the {B}."
     },
     {
       "id": "adv5-st-12",
@@ -1399,7 +1399,7 @@
       "id": "adv5-st-19",
       "i": 18,
       "w": "en vain",
-      "v": "literal@4",
+      "v": "literal@5",
       "plugs": {
         "A": {
           "list": [
@@ -1491,10 +1491,10 @@
         }
       },
       "say": {
-        "m": "J'ai cherché le {A} en vain toute la matinée, alors j'ai pris le {B}.",
-        "f": "J'ai cherché la {A} en vain toute la matinée, alors j'ai pris la {B}."
+        "m": "J'ai cherché le {A} en vain pendant une heure. Le {B} était devant moi tout ce temps. Il n'a rien dit. Je pars donc avec lui.",
+        "f": "J'ai cherché la {A} en vain pendant une heure. La {B} était devant moi tout ce temps. Elle n'a rien dit. Je pars donc avec elle."
       },
-      "en": "I searched in vain for the {A} all morning, so I took the {B}.",
+      "en": "I looked for the {A} in vain for an hour. The {B} was in front of me all that time. It said nothing. So I'm leaving with that one.",
       "ask": "Which bag did he end up taking?",
       "answers": [
         {
@@ -1506,23 +1506,23 @@
           "r": "refused"
         },
         {
-          "t": "Both bags",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He stayed home instead",
+          "t": "None, he's staying at home",
           "r": "lost"
         },
         {
-          "t": "He left with nothing",
+          "t": "A friend who said nothing",
           "r": "lost"
         },
         {
-          "t": "He found the {A} right away",
+          "t": "The one that talks",
           "r": "literal"
         }
       ],
-      "why": "Looking in vain meant he couldn't find the {A}, so he took the {B}."
+      "why": "He never found the {A}, so he's taking the {B}, even if it could have said something."
     },
     {
       "id": "adv5-st-20",
@@ -1785,10 +1785,10 @@
         }
       },
       "say": {
-        "m": "On déjeune face à face ! Prends le {A} si tu veux ; moi je commande le {B}.",
-        "f": "On déjeune face à face ! Prends la {A} si tu veux ; moi je commande la {B}."
+        "m": "Face à face, comme ça, je vois tout. Tu as du {A} sur le menton depuis l'entrée. Garde-le, moi je prends le {B}.",
+        "f": "Face à face, comme ça, je vois tout. Tu as de la {A} sur le menton depuis l'entrée. Garde-la, moi je prends la {B}."
       },
-      "en": "Let's have lunch face to face! Have the {A} if you like; I'm ordering the {B}.",
+      "en": "Face to face like this, I see everything. You've had some of the {A} on your chin since the starter. Keep it, I'll have the {B}.",
       "ask": "What is the speaker ordering?",
       "answers": [
         {
@@ -1800,23 +1800,23 @@
           "r": "refused"
         },
         {
-          "t": "Both dishes",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Only a cup of tea",
+          "t": "Nothing, he isn't hungry",
           "r": "lost"
         },
         {
-          "t": "He is skipping lunch",
-          "r": "lost"
+          "t": "Whatever is on your chin",
+          "r": "literal"
         },
         {
-          "t": "He is cooking at home",
+          "t": "The same starter again",
           "r": "lost"
         }
       ],
-      "why": "He suggests the {A} for his friend and orders the {B} for himself."
+      "why": "He leaves the {A} to you, chin included, and takes the {B}."
     },
     {
       "id": "adv5-st-23",
@@ -2317,7 +2317,7 @@
       "id": "adv5-st-29",
       "i": 28,
       "w": "ouvertement",
-      "v": "literal@4",
+      "v": "literal@5",
       "plugs": {
         "A": {
           "list": [
@@ -2409,10 +2409,10 @@
         }
       },
       "say": {
-        "m": "J'avoue ouvertement que je déteste le {A}. S'il reste le {B}, je le prends volontiers.",
-        "f": "J'avoue ouvertement que je déteste la {A}. S'il reste la {B}, je la prends volontiers."
+        "m": "J'avoue ouvertement que le {A} m'ennuie. Il a un goût, un seul. Le {B} en a deux, j'ai vérifié.",
+        "f": "J'avoue ouvertement que la {A} m'ennuie. Elle a un goût, un seul. La {B} en a deux, j'ai vérifié."
       },
-      "en": "I openly admit I hate the {A}. If the {B} is left, I'll gladly take that.",
+      "en": "I openly admit that the {A} bores me. It has one taste, only one. The {B} has two, I have checked.",
       "ask": "Which fruit does he want?",
       "answers": [
         {
@@ -2424,23 +2424,23 @@
           "r": "refused"
         },
         {
-          "t": "Both fruits",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He hates all fruit",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "He gives the {B} away",
-          "r": "lost"
+          "t": "Any fruit with one taste",
+          "r": "literal"
         },
         {
-          "t": "The bowl is empty",
-          "r": "part"
+          "t": "A vegetable instead",
+          "r": "lost"
         }
       ],
-      "why": "He hates the {A} and asks for the {B} instead."
+      "why": "He counts tastes, and the {B} wins two to one."
     },
     {
       "id": "adv5-st-30",
@@ -2703,38 +2703,38 @@
         }
       },
       "say": {
-        "m": "Tout le monde a choisi le {A} joyeusement ; personne n'a voulu sortir le {B}.",
-        "f": "Tout le monde a choisi la {A} joyeusement ; personne n'a voulu sortir la {B}."
+        "m": "Tout le monde a joyeusement choisi le {A}. Moi, j'avais voté pour le {B}. J'ai aussi voté pour qu'on recompte.",
+        "f": "Tout le monde a joyeusement choisi la {A}. Moi, j'avais voté pour la {B}. J'ai aussi voté pour qu'on recompte."
       },
-      "en": "Everyone happily picked the {A}; nobody wanted to get out the {B}.",
-      "ask": "What will the group play?",
+      "en": "Everybody happily chose the {A}. I had voted for the {B}. I also voted for a recount.",
+      "ask": "What does he want to play himself?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both games together",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "They decided to watch a film",
+          "t": "Nothing, he's going home",
           "r": "lost"
         },
         {
-          "t": "Nobody wanted to play anything",
-          "r": "lost"
+          "t": "A counting game",
+          "r": "literal"
         },
         {
-          "t": "They lost the {A}",
+          "t": "Whatever the others like",
           "r": "lost"
         }
       ],
-      "why": "Everyone happily chose the {A} and ignored the {B}."
+      "why": "The others chose the {A}; he's still hoping that a recount will save the {B}."
     },
     {
       "id": "adv5-st-33",
@@ -2852,29 +2852,29 @@
       "w": "patiemment",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Même si la file n'avançait presque pas, la dame a attendu ___ sans râler.",
-      "en": "Even though the queue was barely moving, the lady waited patiently without grumbling.",
+      "say": "J'ai patiemment écouté son aventure pendant une heure. Puis il a dit : « Et là, je me suis ___. »",
+      "en": "I listened patiently to his adventure for an hour. Then he said: \"And then I woke up.\"",
       "options": [
         [
-          "patiemment"
+          "réveillé"
         ],
         [
-          "furieusement"
+          "marié"
         ],
         [
-          "en se plaignant"
+          "perdu"
         ],
         [
-          "bruyamment"
+          "blessé"
         ],
         [
-          "à toute vitesse"
+          "caché"
         ],
         [
-          "avec colère"
+          "trompé de train"
         ]
       ],
-      "why": "\"Même si\" and \"sans râler\" show she kept calm and waited patiently."
+      "why": "It was only a dream, and it took an hour."
     },
     {
       "id": "adv5-wf-2",
@@ -2882,35 +2882,35 @@
       "w": "poliment",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Elle a refusé la deuxième part ___ même si elle avait encore ___.",
-      "en": "She refused the second slice politely even though she was still hungry.",
+      "say": "Il m'a ___ tenu la porte. J'étais encore à cinquante ___. Est-ce qu'il fallait courir ?",
+      "en": "He politely held the door for me. I was still fifty metres away. Was I supposed to run?",
       "options": [
         [
           "poliment",
-          "faim"
+          "mètres"
         ],
         [
           "poliment",
-          "soif"
+          "centimètres"
         ],
         [
           "poliment",
-          "mal au ventre"
+          "ans"
         ],
         [
-          "poliment",
-          "trop mangé"
+          "à peine",
+          "mètres"
         ],
         [
-          "froidement",
-          "mal au ventre"
+          "à peine",
+          "centimètres"
         ],
         [
-          "sans avoir faim",
-          "faim"
+          "rarement",
+          "mètres"
         ]
       ],
-      "why": "Refusing politely even though still hungry creates the exact contrast."
+      "why": "Somebody was being kind, and now he has to run."
     },
     {
       "id": "adv5-wf-3",
@@ -2918,65 +2918,71 @@
       "w": "doucement",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Pose cette ___ en cristal ___ pour ne pas la fendre.",
-      "en": "Set this crystal carafe down gently so you don't crack it.",
+      "say": "J'ai appuyé tout ___ sur la sonnette. À trois heures du matin, ça sonne quand même ___. Bonsoir !",
+      "en": "I pressed the doorbell very gently. At three in the morning it still rings loudly. Good evening!",
       "options": [
         [
-          "carafe",
-          "doucement"
-        ],
-        [
-          "carafe",
+          "doucement",
           "fort"
         ],
         [
-          "coupe",
-          "vite"
+          "doucement",
+          "discrètement"
         ],
         [
-          "carafe",
-          "de haut"
+          "doucement",
+          "tout bas"
         ],
         [
-          "coupe",
-          "d'un coup sec"
+          "brusquement",
+          "fort"
         ],
         [
-          "lampe",
-          "violemment"
+          "violemment",
+          "fort"
+        ],
+        [
+          "brusquement",
+          "discrètement"
         ]
       ],
-      "why": "A crystal carafe must be set down gently to avoid cracking."
+      "why": "The finger was gentle, the bell wasn't."
     },
     {
       "id": "adv5-wf-4",
       "i": 3,
       "w": "calmement",
-      "v": "fewwords@3",
-      "gaps": 1,
-      "say": "Tout le monde paniquait à cause de l'araignée. Pas lui : il a pris ___ un verre et une carte.",
-      "en": "Everyone was panicking because of the spider. Not him: he calmly picked up a glass and a card.",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Le GPS a dit ___ : « Faites demi-tour. » On était déjà dans ___. On a nagé.",
+      "en": "The satnav said calmly: \"Turn around.\" We were already in the lake. We swam.",
       "options": [
         [
-          "calmement"
+          "calmement",
+          "le lac"
         ],
         [
-          "en panique"
+          "calmement",
+          "le tunnel"
         ],
         [
-          "nerveusement"
+          "calmement",
+          "le parking"
         ],
         [
-          "en tremblant"
+          "en hurlant",
+          "le lac"
         ],
         [
-          "en hurlant"
+          "en pleurant",
+          "le lac"
         ],
         [
-          "avec peur"
+          "en hurlant",
+          "le parking"
         ]
       ],
-      "why": "\"Pas lui\" says he didn't panic like the others."
+      "why": "The voice never panics, even under water."
     },
     {
       "id": "adv5-wf-5",
@@ -2984,71 +2990,65 @@
       "w": "en secret",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Ils ont préparé la fête surprise ___ pour qu'il ne ___ rien.",
-      "en": "They prepared the surprise party secretly so he wouldn't suspect anything.",
+      "say": "J'ai réparé votre volet ___. Vous avez remercié votre ___, et il avait l'air si content que je n'ai rien dit.",
+      "en": "I repaired your shutter in secret. You thanked your husband, and he looked so pleased that I didn't say anything.",
       "options": [
         [
           "en secret",
-          "devine"
-        ],
-        [
-          "en public",
-          "devine"
+          "mari"
         ],
         [
           "en secret",
-          "rate"
-        ],
-        [
-          "à voix haute",
-          "devine"
+          "marteau"
         ],
         [
           "en secret",
-          "oublie"
+          "volet"
         ],
         [
-          "devant lui",
-          "devine"
+          "devant vous",
+          "mari"
+        ],
+        [
+          "avec votre aide",
+          "mari"
+        ],
+        [
+          "devant vous",
+          "marteau"
         ]
       ],
-      "why": "A surprise party is prepared secretly so he does not guess."
+      "why": "He'd rather give away the credit than spoil somebody's good mood."
     },
     {
       "id": "adv5-wf-6",
       "i": 5,
       "w": "nerveusement",
       "v": "bigtalk@3",
-      "gaps": 2,
-      "say": "Avant son premier examen de conduite, les genoux tremblants, elle tapotait ___ des ___ sur le volant.",
-      "en": "Before her first driving test, her knees shaking, she tapped her fingers nervously on the steering wheel.",
+      "gaps": 1,
+      "say": "Moi, le trac ? Jamais. J'ai juste nerveusement mâché ___ avant d'entrer en scène, et j'ai dû improviser.",
+      "en": "Me, stage fright? Never. I just nervously chewed my speech before going on stage, and I had to improvise.",
       "options": [
         [
-          "nerveusement",
-          "doigts"
+          "mon discours"
         ],
         [
-          "fièrement",
-          "doigts"
+          "un chewing-gum"
         ],
         [
-          "nerveusement",
-          "pieds"
+          "une pomme"
         ],
         [
-          "paisiblement",
-          "doigts"
+          "un biscuit"
         ],
         [
-          "gaiement",
-          "doigts"
+          "un bonbon"
         ],
         [
-          "paisiblement",
-          "pieds"
+          "un croissant"
         ]
       ],
-      "why": "Shaking knees before a first test show nerves."
+      "why": "He had to improvise because he had eaten the paper."
     },
     {
       "id": "adv5-wf-7",
@@ -3056,29 +3056,29 @@
       "w": "fièrement",
       "v": "fussy@4",
       "gaps": 1,
-      "say": "Après avoir réussi son premier pain maison, il l'a posé ___ au milieu de la table et a attendu les applaudissements.",
-      "en": "After baking his first successful homemade loaf, he placed it proudly in the middle of the table and waited for the applause.",
+      "say": "Elle a fièrement posé sa quiche brûlante sur ma nappe blanche. Sans ___. Je n'ai rien dit. Ma paupière, si.",
+      "en": "She proudly put her piping hot quiche on my white tablecloth. Without a trivet. I didn't say anything. My eyelid did.",
       "options": [
         [
-          "fièrement"
+          "dessous-de-plat"
         ],
         [
-          "en cachette"
+          "lardons"
         ],
         [
-          "à regret"
+          "fromage"
         ],
         [
-          "tristement"
+          "salade"
         ],
         [
-          "avec colère"
+          "recette"
         ],
         [
-          "avec honte"
+          "décoration"
         ]
       ],
-      "why": "Someone who waits for applause is proud."
+      "why": "A hot dish on a white tablecloth is a crime in his house."
     },
     {
       "id": "adv5-wf-8",
@@ -3086,71 +3086,65 @@
       "w": "avec colère",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Il a fermé son ordinateur ___ quand l'écran a gelé pour la ___ fois en dix minutes.",
-      "en": "He shut his computer angrily when the screen froze for the fifth time in ten minutes.",
+      "say": "Le chef d'orchestre agitait les bras ___, alors tout le monde a joué plus vite ! En fait, il y avait une ___ dans ses cheveux !",
+      "en": "The conductor was waving his arms angrily, so everybody played faster! In fact, there was a wasp in his hair!",
       "options": [
         [
           "avec colère",
-          "cinquième"
-        ],
-        [
-          "avec joie",
-          "cinquième"
+          "guêpe"
         ],
         [
           "avec colère",
-          "première"
+          "fleur"
         ],
         [
-          "avec douceur",
-          "cinquième"
+          "avec colère",
+          "barrette"
         ],
         [
-          "avec joie",
-          "seule"
+          "paisiblement",
+          "guêpe"
         ],
         [
-          "avec douceur",
-          "première"
+          "en souriant",
+          "guêpe"
+        ],
+        [
+          "paisiblement",
+          "fleur"
         ]
       ],
-      "why": "Five freezes in ten minutes explain shutting the computer angrily."
+      "why": "The orchestra thought it was about the music."
     },
     {
       "id": "adv5-wf-9",
       "i": 8,
       "w": "joyeusement",
       "v": "wit@3",
-      "gaps": 2,
-      "say": "Le chiot adore la boue : il a sauté ___ dans chaque flaque. À l'heure du ___, il avait disparu.",
-      "en": "The puppy loves mud: he jumped happily into every puddle. When it was time for his bath, he had vanished.",
+      "gaps": 1,
+      "say": "Les enfants ont joyeusement peint des fleurs sur une voiture garée devant chez nous. Nous attendons qu'on vienne nous ___. C'est celle du commissaire.",
+      "en": "The children happily painted flowers on a car parked in front of our house. We're waiting for someone to come and get us. It's the police chief's.",
       "options": [
         [
-          "joyeusement",
-          "flaque"
+          "chercher"
         ],
         [
-          "à contrecœur",
-          "bain"
+          "féliciter"
         ],
         [
-          "joyeusement",
-          "repas"
+          "remercier"
         ],
         [
-          "craintivement",
-          "bain"
+          "applaudir"
         ],
         [
-          "à contrecœur",
-          "repas"
+          "payer"
         ],
         [
-          "joyeusement",
-          "goûter"
+          "inviter à dîner"
         ]
       ],
-      "why": "He loves mud, so he jumps in happily; it's the washing afterwards he runs from."
+      "why": "They chose the worst car in the whole street."
     },
     {
       "id": "adv5-wf-10",
@@ -3187,36 +3181,30 @@
       "i": 10,
       "w": "à la main",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "Le pull en laine a rétréci parce que j'ai utilisé la ___ au lieu de le laver ___.",
-      "en": "The wool jumper shrank because I used the machine instead of washing it by hand.",
+      "gaps": 1,
+      "say": "J'écris encore mes lettres à la main. On m'a répondu : « Merci pour ce beau ___. » Mon écriture a peut-être un problème.",
+      "en": "I still write my letters by hand. I got a reply: \"Thank you for the lovely drawing.\" There may be a problem with my handwriting.",
       "options": [
         [
-          "machine",
-          "à la main"
+          "dessin"
         ],
         [
-          "bassine",
-          "à la main"
+          "courrier"
         ],
         [
-          "machine",
-          "à 90 degrés"
+          "message"
         ],
         [
-          "brosse",
-          "à la main"
+          "texte"
         ],
         [
-          "machine",
-          "à l'eau chaude"
+          "poème"
         ],
         [
-          "brosse",
-          "à l'eau chaude"
+          "récit"
         ]
       ],
-      "why": "Wool shrinks in the washing machine if not washed by hand."
+      "why": "Nobody could read it, so they took it for art."
     },
     {
       "id": "adv5-wf-12",
@@ -3224,71 +3212,65 @@
       "w": "en personne",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Un e-mail ne suffit pas pour ce passeport : il faut venir ___ à la ___.",
-      "en": "An email isn't enough for this passport: you must come in person to the town hall.",
+      "say": "Faut-il avouer ___ à son coiffeur qu'on en voit un autre ? Il a quand même des ___ à la main.",
+      "en": "Do you have to confess to your hairdresser in person that you're seeing another one? He does have scissors in his hand, after all.",
       "options": [
         [
           "en personne",
-          "mairie"
-        ],
-        [
-          "par courrier",
-          "mairie"
+          "ciseaux"
         ],
         [
           "en personne",
-          "gare"
-        ],
-        [
-          "en ligne",
-          "mairie"
-        ],
-        [
-          "par SMS",
-          "mairie"
+          "magazines"
         ],
         [
           "en personne",
-          "banque"
+          "fleurs"
+        ],
+        [
+          "par lettre",
+          "ciseaux"
+        ],
+        [
+          "par téléphone",
+          "ciseaux"
+        ],
+        [
+          "par lettre",
+          "magazines"
         ]
       ],
-      "why": "When email isn't enough for a passport, you must go in person to the town hall."
+      "why": "He's afraid of what the hairdresser might do."
     },
     {
       "id": "adv5-wf-13",
       "i": 12,
       "w": "en silence",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "Après cette grosse dispute, ils ont roulé une heure ___ sans prononcer un seul ___.",
-      "en": "After that big argument, they drove for an hour in silence without saying a single word.",
+      "gaps": 1,
+      "say": "Ma belle-famille a mangé mon cassoulet en silence. J'y ai vu un compliment, jusqu'à ce que le chien ___.",
+      "en": "My in-laws ate my cassoulet in silence. I took it as a compliment, until the dog refused the leftovers.",
       "options": [
         [
-          "en silence",
-          "mot"
+          "refuse les restes"
         ],
         [
-          "en bavardant",
-          "mot"
+          "réclame sa part"
         ],
         [
-          "en se disputant",
-          "mot"
+          "lèche le plat"
         ],
         [
-          "en chantant",
-          "mot"
+          "vide les assiettes"
         ],
         [
-          "en bavardant",
-          "secret"
+          "remue la queue"
         ],
         [
-          "au téléphone",
-          "mot"
+          "en redemande"
         ]
       ],
-      "why": "After a big argument, people drive in silence without saying a word."
+      "why": "The dog was the only honest guest."
     },
     {
       "id": "adv5-wf-14",
@@ -3296,29 +3278,29 @@
       "w": "côte à côte",
       "v": "deadpan@3",
       "gaps": 1,
-      "say": "La ruelle était si étroite que deux vélos ne pouvaient pas passer ___.",
-      "en": "The lane was so narrow that two bikes couldn't pass side by side.",
+      "say": "Pendant six ans, nous avons pris l'ascenseur côte à côte sans un mot. Un jour, il a dit « bonjour ». Depuis, je prends ___.",
+      "en": "For six years we took the lift side by side without a word. One day he said \"hello\". Since then I've been taking the stairs.",
       "options": [
         [
-          "côte à côte"
+          "l'escalier"
         ],
         [
-          "l'un après l'autre"
+          "de ses nouvelles"
         ],
         [
-          "un par un"
+          "le café avec lui"
         ],
         [
-          "en file"
+          "plaisir à lui parler"
         ],
         [
-          "à tour de rôle"
+          "son numéro"
         ],
         [
-          "séparément"
+          "le temps de discuter"
         ]
       ],
-      "why": "A narrow lane stops two bikes from riding side by side."
+      "why": "The silence was the best part, and he ruined it."
     },
     {
       "id": "adv5-wf-15",
@@ -3326,71 +3308,65 @@
       "w": "un par un",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Ce vieux pont tremble : traversez ___ au lieu de passer tous ___.",
-      "en": "This old bridge wobbles: cross one by one instead of going all together.",
+      "say": "J'ai compté mes vrais amis ___. À la fin, il me restait encore sept ___. C'est très reposant.",
+      "en": "I counted my real friends one by one. At the end I still had seven fingers left. It's very restful.",
       "options": [
         [
           "un par un",
-          "ensemble"
-        ],
-        [
-          "ensemble",
-          "un par un"
+          "doigts"
         ],
         [
           "un par un",
-          "seuls"
+          "heures"
         ],
         [
-          "en groupe",
-          "ensemble"
+          "un par un",
+          "maisons"
         ],
         [
-          "en groupe",
-          "un par un"
+          "par centaines",
+          "doigts"
         ],
         [
-          "en courant",
-          "ensemble"
+          "par dizaines",
+          "doigts"
+        ],
+        [
+          "par centaines",
+          "heures"
         ]
       ],
-      "why": "On a wobbly bridge you cross one by one instead of all together."
+      "why": "Ten minus seven: he has three friends, and that's enough for him."
     },
     {
       "id": "adv5-wf-16",
       "i": 15,
       "w": "étape par étape",
-      "v": "literal@4",
-      "gaps": 2,
-      "say": "Commence par le début, ne ___ pas les premiers chapitres et apprends les accords ___.",
-      "en": "Start at the beginning, don't skip the first chapters and learn the chords step by step.",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "J'ai suivi la recette étape par étape. À l'étape deux, il est écrit : « Laissez reposer une heure. » Je me suis donc ___.",
+      "en": "I followed the recipe step by step. Step two says: \"Leave to rest for an hour.\" So I lay down.",
       "options": [
         [
-          "saute",
-          "étape par étape"
+          "allongé"
         ],
         [
-          "lis",
-          "étape par étape"
+          "dépêché"
         ],
         [
-          "saute",
-          "dans le désordre"
+          "lavé les mains"
         ],
         [
-          "oublie",
-          "à toute vitesse"
+          "mis au travail"
         ],
         [
-          "saute",
-          "au hasard"
+          "inquiété"
         ],
         [
-          "ouvre",
-          "étape par étape"
+          "resservi"
         ]
       ],
-      "why": "Starting at the beginning means skipping nothing and learning step by step."
+      "why": "The recipe didn't say who was supposed to rest."
     },
     {
       "id": "adv5-wf-17",
@@ -3433,30 +3409,36 @@
       "i": 17,
       "w": "mot pour mot",
       "v": "undecided@3",
-      "gaps": 1,
-      "say": "Elle a vraiment dit ça, ___ ? Ou est-ce que tu as un peu résumé ?",
-      "en": "Did she really say that, word for word? Or did you summarise a bit?",
+      "gaps": 2,
+      "say": "Tu veux que je te répète ___ ce que ta mère a dit de ta coiffure ? Ou seulement la partie ___ ? Elle est très courte.",
+      "en": "Do you want me to repeat word for word what your mother said about your hair? Or only the kind part? It's very short.",
       "options": [
         [
-          "mot pour mot"
+          "mot pour mot",
+          "gentille"
         ],
         [
-          "en public"
+          "mot pour mot",
+          "méchante"
         ],
         [
-          "hier soir"
+          "mot pour mot",
+          "entière"
         ],
         [
-          "sans rire"
+          "en trois mots",
+          "entière"
         ],
         [
-          "à voix haute"
+          "en gros",
+          "entière"
         ],
         [
-          "au téléphone"
+          "mot pour mot",
+          "complète"
         ]
       ],
-      "why": "\"Or did you summarise?\" asks whether those were her exact words."
+      "why": "He's looking for a way not to hurt anyone."
     },
     {
       "id": "adv5-wf-19",
@@ -3464,101 +3446,107 @@
       "w": "en vain",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Nous avons crié ___ depuis la jetée car le bateau était déjà trop ___.",
-      "en": "We shouted in vain from the pier because the boat was already too far away.",
+      "say": "J'ai cherché ___ une blague pour détendre l'atmosphère. Au ___, c'est difficile. Le juge n'aide pas.",
+      "en": "I searched in vain for a joke to lighten the mood. In court it's difficult. The judge isn't helping.",
       "options": [
         [
           "en vain",
-          "loin"
+          "tribunal"
         ],
         [
           "en vain",
-          "près"
-        ],
-        [
-          "tout bas",
-          "loin"
+          "cirque"
         ],
         [
           "en vain",
-          "lent"
-        ],
-        [
-          "tout bas",
-          "près"
+          "carnaval"
         ],
         [
           "avec succès",
-          "loin"
+          "tribunal"
+        ],
+        [
+          "sans effort",
+          "tribunal"
+        ],
+        [
+          "avec succès",
+          "cirque"
         ]
       ],
-      "why": "Because the boat was too far away, shouting was in vain."
+      "why": "He'll joke anywhere, but nobody laughs in front of a judge."
     },
     {
       "id": "adv5-wf-20",
       "i": 19,
       "w": "pieds nus",
-      "v": "fewwords@3",
+      "v": "fewwords@4",
       "gaps": 2,
-      "say": "Il a laissé ses ___ sur le banc et a marché ___ sur le sable. Trop chaud. Il est revenu les mettre.",
-      "en": "He left his sandals on the bench and walked barefoot on the sand. Too hot. He came back to put them on.",
+      "say": "Traversé le salon ___, dans le noir. Trouvé les ___ du petit. Toutes.",
+      "en": "Crossed the living room barefoot, in the dark. Found the little one's building bricks. All of them.",
       "options": [
         [
-          "sandales",
-          "pieds nus"
+          "pieds nus",
+          "briques en plastique"
         ],
         [
-          "gants",
-          "pieds nus"
+          "pieds nus",
+          "peluches"
         ],
         [
-          "sandales",
-          "en baskets"
+          "pieds nus",
+          "chaussettes"
         ],
         [
-          "lunettes",
-          "pieds nus"
+          "en grosses bottes",
+          "briques en plastique"
         ],
         [
-          "sandales",
-          "sur les mains"
+          "en chaussures de ski",
+          "briques en plastique"
         ],
         [
-          "gants",
-          "en baskets"
+          "en grosses bottes",
+          "peluches"
         ]
       ],
-      "why": "The sand burnt his bare feet, so he went back for his sandals."
+      "why": "He doesn't say that it hurt. He says 'all of them'."
     },
     {
       "id": "adv5-wf-21",
       "i": 20,
       "w": "sur la pointe des pieds",
       "v": "polite@4",
-      "gaps": 1,
-      "say": "Le bébé venait de s'endormir, alors nous avons traversé le couloir ___.",
-      "en": "The baby had just fallen asleep, so we crossed the hallway on tiptoe.",
+      "gaps": 2,
+      "say": "Je suis passé derrière vous ___, pour ne pas vous réveiller. Pardon pour le ___. Je portais encore mon armure.",
+      "en": "I walked past behind you on tiptoe, so as not to wake you. Sorry about the noise. I was still wearing my armour.",
       "options": [
         [
-          "sur la pointe des pieds"
+          "sur la pointe des pieds",
+          "bruit"
         ],
         [
-          "en sautant"
+          "sur la pointe des pieds",
+          "silence"
         ],
         [
-          "lourdement"
+          "sur la pointe des pieds",
+          "calme"
         ],
         [
-          "en courant"
+          "au galop",
+          "bruit"
         ],
         [
-          "en chantant"
+          "en tapant du pied",
+          "bruit"
         ],
         [
-          "en claquant les portes"
+          "au galop",
+          "silence"
         ]
       ],
-      "why": "Walking on tiptoe avoids waking a sleeping baby."
+      "why": "He did his best, but armour isn't made for tiptoes."
     },
     {
       "id": "adv5-wf-22",
@@ -3566,35 +3554,35 @@
       "w": "face à face",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Après des mois de ___, cela faisait bizarre de se voir enfin ___.",
-      "en": "After months of messages, it felt strange to finally meet face to face.",
+      "say": "Un jour, je serai ___ avec le président, et il me demandera un ___. J'ai déjà acheté le stylo.",
+      "en": "One day I'll be face to face with the president, and he'll ask me for an autograph. I've already bought the pen.",
       "options": [
         [
-          "messages",
-          "face à face"
+          "face à face",
+          "autographe"
         ],
         [
-          "dîners",
-          "face à face"
+          "face à face",
+          "café"
         ],
         [
-          "messages",
-          "par écrit"
+          "face à face",
+          "taxi"
         ],
         [
-          "visites",
-          "face à face"
+          "dos à dos",
+          "autographe"
         ],
         [
-          "messages",
-          "séparément"
+          "au téléphone",
+          "autographe"
         ],
         [
-          "balades",
-          "par écrit"
+          "dos à dos",
+          "café"
         ]
       ],
-      "why": "After months of only writing, finally meeting face to face feels unusual."
+      "why": "He sees himself as the famous one of the two."
     },
     {
       "id": "adv5-wf-23",
@@ -3602,35 +3590,35 @@
       "w": "à voix basse",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Le bébé dort enfin ! Parlez ___ et marchez ___.",
-      "en": "The baby is asleep at last! Talk in a low voice and walk on tiptoe.",
+      "say": "Dans ma cuisine, on parle ___ après vingt heures. Le soufflé ___. Un mot de trop, et il tombe.",
+      "en": "In my kitchen we speak in a low voice after eight o'clock. The soufflé is rising. One word too many, and it collapses.",
       "options": [
         [
           "à voix basse",
-          "sur la pointe des pieds"
-        ],
-        [
-          "à voix haute",
-          "sur la pointe des pieds"
+          "monte"
         ],
         [
           "à voix basse",
-          "en grosses bottes"
+          "est déjà mangé"
         ],
         [
-          "sans arrêt",
-          "sur la pointe des pieds"
+          "à voix basse",
+          "refroidit au jardin"
         ],
         [
           "à voix haute",
-          "en grosses bottes"
+          "monte"
         ],
         [
-          "sans arrêt",
-          "en grosses bottes"
+          "en criant",
+          "monte"
+        ],
+        [
+          "à voix haute",
+          "est déjà mangé"
         ]
       ],
-      "why": "A baby who's asleep at last needs quiet voices and quiet feet."
+      "why": "He protects his soufflé like a sleeping baby."
     },
     {
       "id": "adv5-wf-24",
@@ -3638,29 +3626,29 @@
       "w": "sans arrêt",
       "v": "whirlwind@4",
       "gaps": 1,
-      "say": "Nous ne nous sommes pas arrêtés une seule fois pour un café : nous avons conduit six heures ___.",
-      "en": "We didn't stop once for coffee: we drove six hours non-stop.",
+      "say": "Mon hamster court sans arrêt dans sa roue ! J'y ai branché une ampoule, et maintenant il ___ tout l'escalier !",
+      "en": "My hamster runs non-stop in his wheel! I connected a light bulb to it, and now he lights up the whole staircase!",
       "options": [
         [
-          "sans arrêt"
+          "éclaire"
         ],
         [
-          "avec deux pauses"
+          "nettoie"
         ],
         [
-          "à pied"
+          "repeint"
         ],
         [
-          "en plusieurs fois"
+          "surveille"
         ],
         [
-          "étape par étape"
+          "descend"
         ],
         [
-          "de café en café"
+          "arrose"
         ]
       ],
-      "why": "Driving six hours without a single stop means driving non-stop."
+      "why": "A small animal with a proper job."
     },
     {
       "id": "adv5-wf-25",
@@ -3668,101 +3656,107 @@
       "w": "directement",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Ce train va ___ à l'aéroport. Pas de ___, vous pouvez dormir jusqu'au bout.",
-      "en": "This train goes directly to the airport. No changes, you can sleep all the way.",
+      "say": "Après le travail, je vais ___ au lit. Je m'arrête juste au ___, devant le frigo, et pendant trois épisodes.",
+      "en": "After work I go directly to bed. I only stop at the sofa, in front of the fridge, and for three episodes.",
       "options": [
         [
           "directement",
-          "changement"
-        ],
-        [
-          "rarement",
-          "changement"
+          "canapé"
         ],
         [
           "directement",
-          "couchettes"
+          "lit"
+        ],
+        [
+          "directement",
+          "bureau"
         ],
         [
           "rarement",
-          "couchettes"
+          "canapé"
         ],
         [
-          "presque",
-          "changement"
+          "jamais",
+          "canapé"
         ],
         [
-          "presque",
-          "couchettes"
+          "rarement",
+          "lit"
         ]
       ],
-      "why": "If you can sleep all the way, you never have to change trains."
+      "why": "His straight line has a few bends in it."
     },
     {
       "id": "adv5-wf-26",
       "i": 25,
       "w": "séparément",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Lave les chemises blanches et les chaussettes rouges ___, sinon tout devient ___.",
-      "en": "Wash white shirts and red socks separately, otherwise everything turns pink.",
+      "say": "Les quatre pieds de la table arrivent ___, un par jour. Le premier est venu lundi. Nous mangerons donc à table ___.",
+      "en": "The four legs of the table are arriving separately, one a day. The first came on Monday. So we'll eat at the table on Thursday.",
       "options": [
         [
           "séparément",
-          "rose"
-        ],
-        [
-          "ensemble",
-          "rose"
+          "jeudi"
         ],
         [
           "séparément",
-          "blanc"
-        ],
-        [
-          "dans la même machine",
-          "rose"
+          "lundi"
         ],
         [
           "séparément",
-          "bleu"
+          "mardi"
         ],
         [
           "ensemble",
-          "blanc"
+          "jeudi"
+        ],
+        [
+          "tous à la fois",
+          "jeudi"
+        ],
+        [
+          "ensemble",
+          "lundi"
         ]
       ],
-      "why": "Red dye runs onto white clothes and turns them pink unless washed separately."
+      "why": "Monday, Tuesday, Wednesday, Thursday: he has counted."
     },
     {
       "id": "adv5-wf-27",
       "i": 26,
       "w": "en public",
       "v": "cynic@4",
-      "gaps": 1,
-      "say": "Il chante à tue-tête sous la douche, mais il refuse de fredonner une note ___.",
-      "en": "He sings at the top of his voice in the shower, yet refuses to hum a note in public.",
+      "gaps": 2,
+      "say": "Il pleure ___ à chaque discours. Ensuite, dans les coulisses, il demande si on l'a bien ___.",
+      "en": "He cries in public at every speech. Then, backstage, he asks whether they filmed him properly.",
       "options": [
         [
-          "en public"
+          "en public",
+          "filmé"
         ],
         [
-          "chez lui"
+          "en public",
+          "oublié"
         ],
         [
-          "en cachette"
+          "en public",
+          "laissé seul"
         ],
         [
-          "tout seul"
+          "en cachette",
+          "filmé"
         ],
         [
-          "sous l'eau"
+          "chez lui",
+          "filmé"
         ],
         [
-          "dans la salle de bains"
+          "en cachette",
+          "oublié"
         ]
       ],
-      "why": "The contrast to singing alone in the shower is doing it in public."
+      "why": "The tears are for the camera."
     },
     {
       "id": "adv5-wf-28",
@@ -3770,35 +3764,35 @@
       "w": "en espèces",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Le lecteur de carte était ___, donc tout le monde a dû payer ___.",
-      "en": "The card reader was out of order, so everyone had to pay in cash.",
+      "say": "Pour une dent, la petite souris paie ___. Mais pour une couronne en or, est-ce que je peux exiger un ___ ?",
+      "en": "For a tooth, the tooth mouse pays in cash. But for a gold crown, can I ask for a receipt?",
       "options": [
         [
-          "en panne",
-          "en espèces"
+          "en espèces",
+          "reçu"
         ],
         [
-          "réparé",
-          "en espèces"
+          "en espèces",
+          "fromage"
         ],
         [
-          "en panne",
-          "par carte"
+          "en espèces",
+          "oreiller"
         ],
         [
-          "neuf",
-          "en espèces"
+          "par virement",
+          "reçu"
         ],
         [
-          "en panne",
-          "sans contact"
+          "par carte",
+          "reçu"
         ],
         [
-          "disponible",
-          "en espèces"
+          "par virement",
+          "fromage"
         ]
       ],
-      "why": "When the card reader is broken, everyone has to pay in cash."
+      "why": "In France a mouse collects the teeth, and he wants proof of the sale."
     },
     {
       "id": "adv5-wf-29",
@@ -3806,65 +3800,59 @@
       "w": "ouvertement",
       "v": "joker@3",
       "gaps": 1,
-      "say": "Personne n'a chuchoté dans son dos : ils ont critiqué son projet ___ à table.",
-      "en": "Nobody whispered behind his back: they criticised his plan openly at the table.",
+      "say": "J'admets ouvertement que je ronfle. Ce n'est pas du courage : ___.",
+      "en": "I openly admit that I snore. It isn't courage: the neighbours have recorded me.",
       "options": [
         [
-          "ouvertement"
+          "les voisins m'ont enregistré"
         ],
         [
-          "en secret"
+          "personne ne le savait"
         ],
         [
-          "à voix basse"
+          "j'aurais pu le cacher"
         ],
         [
-          "en privé"
+          "je dors toujours seul"
         ],
         [
-          "en son absence"
+          "c'était mon grand secret"
         ],
         [
-          "par-derrière"
+          "on ne m'a rien demandé"
         ]
       ],
-      "why": "The opposite of whispering behind his back is speaking openly."
+      "why": "With proof like that, admitting it is easy."
     },
     {
       "id": "adv5-wf-30",
       "i": 0,
       "w": "patiemment",
       "v": "deadpan@3",
-      "gaps": 2,
-      "say": "Le professeur a réexpliqué la règle trois fois, ___, jusqu'à ce que tous ___. Pas un soupir.",
-      "en": "The teacher explained the rule three more times, patiently, until everyone understood. Not one sigh.",
+      "gaps": 1,
+      "say": "J'ai attendu patiemment que tous les invités s'en aillent. C'était ___. J'ai eu du gâteau pour six jours.",
+      "en": "I waited patiently for all the guests to leave. It was my birthday. I had cake for six days.",
       "options": [
         [
-          "patiemment",
-          "comprennent"
+          "mon anniversaire"
         ],
         [
-          "patiemment",
-          "oublient"
+          "leur maison"
         ],
         [
-          "avec colère",
-          "comprennent"
+          "un musée"
         ],
         [
-          "avec colère",
-          "oublient"
+          "une gare"
         ],
         [
-          "en soupirant",
-          "comprennent"
+          "le mariage d'une autre"
         ],
         [
-          "à contrecœur",
-          "comprennent"
+          "leur appartement"
         ]
       ],
-      "why": "\"Pas un soupir\" shows the teacher's patience."
+      "why": "The best part of her birthday was the day after."
     },
     {
       "id": "adv5-wf-31",
@@ -3872,71 +3860,65 @@
       "w": "calmement",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Quand ___ a sauté, tout le monde a crié. Mamie, elle, a allumé trois bougies ___.",
-      "en": "When the power went, everyone screamed. Grandma calmly lit three candles.",
+      "say": "Mamie conduit ___. Derrière elle, quarante ___ apprennent la patience.",
+      "en": "Grandma drives calmly. Behind her, forty drivers are learning patience.",
       "options": [
         [
-          "le courant",
-          "calmement"
+          "calmement",
+          "automobilistes"
         ],
         [
-          "le chat",
-          "calmement"
+          "calmement",
+          "passagers"
         ],
         [
-          "le courant",
-          "en hurlant"
+          "calmement",
+          "valises"
         ],
         [
-          "le bouchon",
-          "calmement"
+          "à toute allure",
+          "automobilistes"
         ],
         [
-          "le courant",
-          "en panique"
+          "comme un pilote de course",
+          "automobilistes"
         ],
         [
-          "le bouchon",
-          "en hurlant"
+          "à toute allure",
+          "valises"
         ]
       ],
-      "why": "\"Elle\" sets Grandma apart from the ones who screamed."
+      "why": "She has all the time in the world, and now so do the others."
     },
     {
       "id": "adv5-wf-32",
       "i": 11,
       "w": "en personne",
-      "v": "literal@4",
-      "gaps": 2,
-      "say": "Au lieu de téléphoner, elle est venue annoncer la bonne ___ ___.",
-      "en": "Instead of phoning, she came over to announce the good news in person.",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "L'affiche disait : « Le père Noël sera là en personne. » Je lui ai demandé ses ___. Il s'appelle Gérard.",
+      "en": "The poster said: \"Father Christmas will be here in person.\" I asked him for his papers. His name is Gérard.",
       "options": [
         [
-          "nouvelle",
-          "en personne"
+          "papiers"
         ],
         [
-          "nouvelle",
-          "par SMS"
+          "rennes"
         ],
         [
-          "nouvelle",
-          "à distance"
+          "cadeaux"
         ],
         [
-          "nouvelle",
-          "par e-mail"
+          "lutins"
         ],
         [
-          "blague",
-          "à distance"
+          "vœux"
         ],
         [
-          "idée",
-          "par courrier"
+          "biscuits"
         ]
       ],
-      "why": "Good news is announced in person rather than over the phone."
+      "why": "'In person' is something you can check."
     },
     {
       "id": "adv5-wf-33",
@@ -3944,35 +3926,35 @@
       "w": "en vain",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "J'ai appuyé ___ sur le bouton de l'ascenseur car il était ___ depuis hier.",
-      "en": "I pressed the lift button in vain because it had been out of order since yesterday.",
+      "say": "J'ai attendu le plombier ___ toute la matinée. À midi, j'ai trouvé son mot sous la porte : « Vous étiez ___. »",
+      "en": "I waited in vain for the plumber all morning. At noon I found his note under the door: \"You were out.\"",
       "options": [
         [
           "en vain",
-          "hors service"
+          "absent"
         ],
         [
           "en vain",
-          "libre"
+          "présent"
+        ],
+        [
+          "en vain",
+          "charmant"
         ],
         [
           "avec succès",
-          "hors service"
+          "absent"
+        ],
+        [
+          "avec succès",
+          "présent"
         ],
         [
           "en vain",
-          "réparé"
-        ],
-        [
-          "en vain",
-          "ouvert"
-        ],
-        [
-          "en vain",
-          "tout neuf"
+          "trop bavard"
         ]
       ],
-      "why": "When the lift is out of order, pressing the button is in vain."
+      "why": "One of them was at home all morning, and it wasn't the plumber who noticed."
     },
     {
       "id": "adv5-wf-34",
@@ -3980,35 +3962,35 @@
       "w": "séparément",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Le serveur a apporté une seule ___ alors que nous voulions payer ___.",
-      "en": "The waiter brought a single bill even though we wanted to pay separately.",
+      "say": "Est-ce que je range mes chaussettes ___ ou par deux ? Il m'en reste sept, toutes ___.",
+      "en": "Do I put my socks away separately or in pairs? I have seven left, all different.",
       "options": [
         [
-          "addition",
-          "séparément"
+          "séparément",
+          "différentes"
         ],
         [
-          "addition",
-          "ensemble"
+          "séparément",
+          "identiques"
         ],
         [
-          "carte",
-          "séparément"
+          "séparément",
+          "pareilles"
         ],
         [
-          "addition",
-          "en espèces"
+          "deux par deux",
+          "différentes"
         ],
         [
-          "carte",
-          "en espèces"
+          "en paires",
+          "différentes"
         ],
         [
-          "addition",
-          "d'un seul coup"
+          "deux par deux",
+          "identiques"
         ]
       ],
-      "why": "A single bill contradicts asking to pay separately."
+      "why": "Every other sock has gone, so there are no pairs to make."
     },
     {
       "id": "adv5-wf-35",
@@ -4016,29 +3998,29 @@
       "w": "en espèces",
       "v": "joker@3",
       "gaps": 1,
-      "say": "J'ai retiré des billets au distributeur parce que ce stand n'accepte que le paiement ___.",
-      "en": "I withdrew notes from the cash machine because this stall only accepts payment in cash.",
+      "say": "Mon fils voulait être payé en espèces. Je lui ai donné ___. Il n'a pas ri.",
+      "en": "My son wanted to be paid in cash. I gave him two hamsters. He didn't laugh.",
       "options": [
         [
-          "en espèces"
+          "deux hamsters"
         ],
         [
-          "par carte"
+          "un billet neuf"
         ],
         [
-          "en ligne"
+          "dix euros"
         ],
         [
-          "par téléphone"
+          "des pièces"
         ],
         [
-          "sans contact"
+          "deux billets"
         ],
         [
-          "à crédit"
+          "sa monnaie"
         ]
       ],
-      "why": "Withdrawing banknotes is only needed when the stall only takes cash."
+      "why": "'Espèces' means cash, but also species. The joker couldn't resist."
     }
   ]
 }
