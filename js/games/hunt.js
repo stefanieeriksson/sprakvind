@@ -17,6 +17,9 @@
 // - Score (Tempo, Casual; 31 Dec 2026): the words right the first time that you never went past with the arrows, and how often
 //   you used the arrows. Leaving a hard word until few blocks are left makes it easier, so the aim is no skips.
 // - Rounds (Tempo, Casual): the full board is round 1, every time the stack is laid out again is one more.
+// - Sort, Shuffle, Zoom (Tempo, Casual; under the stack; her design, 31 Dec 2026): the colours in columns, in the order of the
+//   list; everything somewhere else; and, once the words left fit a smaller board, that board with bigger blocks. The clock
+//   keeps running and the game counts as always. Every round starts on the board the game started on.
 // - After a game: the same words again (on other places), or new words.
 // - Which words (30 Dec 2026): Starts with (core/starts.js) and the words' own levels (Need, Emerging, Getting there, Solid;
 //   several at once), Prioritize (those first, others fill up) or Only. When there are too few words for the board, the
@@ -327,13 +330,12 @@ function huGo(cfg) {
   inProg = 'thr';
   look('thr');
   stageEl.style.minHeight = '';
-  const ratio = ((W * 1.31) / H).toFixed(3),
-    wide = W === 4 ? 880 : 4000; // 16 blocks would get too big on a tall screen
   $('#stage').innerHTML =
-    `<div class="th hub${s.sent ? ' sent' : ''}" style="--r:${ratio};--wide:${wide}px;--cols:${W};--rows:${H};--z:${((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2)}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
-    `<div class="thboard" role="application" aria-label="The board: ${W} by ${H} words. Arrow keys move, Enter picks the word."><div class="thtiles" style="aspect-ratio:${ratio}"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
+    `<div class="th hub${s.sent ? ' sent' : ''}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
+    `<div class="thboard" role="application"><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div><div class="hurnd"><b id="hus"></b><span id="husl"></span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>'}</aside></div>${thLooks()}`;
+    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>' + huTools()}</aside></div>${thLooks()}`;
+  huDims(s);
   thDress();
   huPlace(s, Array(W).fill(H + 1));
   thPaint(s);
@@ -343,6 +345,90 @@ function huGo(cfg) {
   s.busy = false;
   huNext(s);
   if (hm === 'tempo') huClock(s);
+}
+// the board's size on the page: s.W by s.H blocks
+function huDims(s) {
+  const { W, H } = s,
+    ratio = ((W * 1.31) / H).toFixed(3),
+    st = stageEl.querySelector('.hub').style;
+  st.setProperty('--r', ratio);
+  st.setProperty('--wide', W === 4 ? '880px' : '4000px'); // 16 blocks would get too big on a tall screen
+  st.setProperty('--cols', W);
+  st.setProperty('--rows', H);
+  st.setProperty('--z', ((8 / W) * (W < 8 ? 0.88 : 1)).toFixed(2));
+  stageEl.querySelector('.thtiles').style.aspectRatio = ratio;
+  stageEl
+    .querySelector('.thboard')
+    .setAttribute('aria-label', `The board: ${W} by ${H} words. Arrow keys move, Enter picks the word.`);
+}
+
+// ---------- Sort, Shuffle and Zoom (Tempo, Casual) ----------
+const HU_ICONS = {
+  // three columns of blocks
+  sort: '<path d="M4 4.5h4v4H4zM4 10.5h4v4H4zM4 16.5h4v4H4zM10 10.5h4v4h-4zM10 16.5h4v4h-4zM16 16.5h4v4h-4z"/>',
+  // two arrows that cross
+  shuffle: '<path d="M3 7h3.5L16 17h5M3 17h3.5l3-3.2M13 10.2 16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+  // a magnifying glass with a plus
+  zoom: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20.5 20.5M10.5 7.7v5.6M7.7 10.5h5.6"/>'
+};
+const huTools = () =>
+  `<div class="hutools" role="group" aria-label="Move the blocks">${[
+    ['sort', 'Sort', 'the colours in columns'],
+    ['shuffle', 'Shuffle', 'mix the blocks'],
+    ['zoom', 'Zoom', 'a smaller board with bigger blocks']
+  ]
+    .map(
+      ([k, n, t]) =>
+        `<button type="button" data-hutool="${k}" aria-label="${n}" title="${n}: ${t}"${k === 'zoom' ? ' hidden' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${HU_ICONS[k]}</svg></button>`
+    )
+    .join('')}</div>`;
+// the smallest board for n words
+const huFits = n => HU_SIZES.find(x => x[0] >= n) || HU_SIZES[HU_SIZES.length - 1];
+const huCanZoom = s => {
+  const n = s.b.filter(Boolean).length;
+  return n > 0 && huFits(n)[0] < s.W * s.H;
+};
+// the blocks in columns, a colour at a time in the order of the list: every colour in columns of its own when there is
+// room, else one after the other
+function huSorted(s) {
+  const { W, H } = s,
+    gs = s.G.map((_, g) => s.b.filter(t => t && t.g === g)),
+    own = gs.reduce((n, ts) => n + Math.ceil(ts.length / H), 0) <= W,
+    b = Array(W * H).fill(null);
+  let k = 0; // the next place, counted down the columns
+  gs.forEach(ts => {
+    ts.forEach(t => {
+      b[(k % H) * W + Math.floor(k / H)] = t;
+      k++;
+    });
+    if (own) k = Math.ceil(k / H) * H;
+  });
+  return b;
+}
+function huTool(s, what) {
+  // a missed word is still lit (Casual): go on first, like a click on the board
+  if (s.next) {
+    const go = s.next;
+    s.next = null;
+    go();
+  }
+  if (s.busy || !s.ask || !thLive(s)) return;
+  if (what === 'zoom') {
+    if (!huCanZoom(s)) return;
+    const ts = s.b.filter(Boolean);
+    [, s.W, s.H] = huFits(ts.length);
+    s.b = Array.from({ length: s.W * s.H }, (_, i) => ts[i] || null);
+    if (s.sorted) s.b = huSorted(s); // sorted stays sorted
+    huDims(s);
+  } else {
+    s.sorted = what === 'sort';
+    s.b = s.sorted ? huSorted(s) : frShuffle(s.b);
+  }
+  // blocks on their way out don't wait for their goodbye: another one may be coming to their place
+  const on = new Set(s.b.filter(Boolean).map(t => String(t.id)));
+  stageEl.querySelectorAll('.thtiles .tht').forEach(e => on.has(e.dataset.t) || e.remove());
+  huPlace(s);
+  huHud(s);
 }
 // put every block where it belongs; from = how many rows above the board a new one starts, per column
 function huPlace(s, from) {
@@ -384,6 +470,7 @@ function huHud(s) {
   set('#hubl', left === 1 ? 'word left' : 'words left');
   const of = s.round === 1 ? s.total : s.laid || 1;
   $('#thbari').style.width = 100 - (100 * left) / of + '%';
+  stageEl.querySelector('[data-hutool="zoom"]').hidden = !huCanZoom(s);
 }
 function huStack(s) {
   const el = $('#hustack');
@@ -406,7 +493,10 @@ function huClock(s) {
     was = now;
     if (s.busy || document.hidden || document.querySelector('dialog[open]')) return;
     s.ms += d;
-    $('#hua').textContent = huTime(s.ms);
+    // written once a second, not at every tick (battery)
+    const el = $('#hua'),
+      v = huTime(s.ms);
+    if (el.textContent !== v) el.textContent = v;
   }, 200);
 }
 
@@ -512,6 +602,10 @@ async function huAgain(s) {
   await thWait(800);
   if (!thLive(s)) return;
   stageEl.querySelector('.thtiles').innerHTML = '';
+  s.sorted = false;
+  // every round starts on the game's own board, also after Zoom
+  [, s.W, s.H] = huSize(s.c.hz);
+  huDims(s);
   const cells = frShuffle(Array.from({ length: s.W * s.H }, (_, i) => i)).slice(0, s.stack.length),
     b = Array(s.W * s.H).fill(null);
   s.stack.forEach((t, k) => (b[cells[k]] = huBlock(t.w, t.g, s.face)));
@@ -552,6 +646,14 @@ function huPlay(s) {
     const i = at(e);
     if (i >= 0 && !s.busy && s.ask) huAnswer(s, i);
   };
+  const tools = stageEl.querySelector('.hutools');
+  if (tools)
+    tools.onclick = e => {
+      const b = e.target.closest('[data-hutool]');
+      if (!b) return;
+      if (e.detail) b.blur(); // a click or a tap: Enter belongs to the game again
+      huTool(s, b.dataset.hutool);
+    };
   box.onkeydown = e => {
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key],
       i = at(e);
