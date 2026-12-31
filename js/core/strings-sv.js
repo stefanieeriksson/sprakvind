@@ -1337,7 +1337,6 @@ window.SV_STRINGS = {
   due: 'att öva',
   '# of #': '# av #',
   Drop: 'Släng',
-  'Voiced only': 'Bara röster',
   // the progress panel's designs 4–7 (ui/progress-ideas.js)
   'What you can handle in *': 'Det här klarar du på *',
   '# situations you can handle': '# situationer du klarar',
@@ -1415,10 +1414,6 @@ window.SV_STRINGS = {
   'Voiced review cleared': 'Röstgranskningen rensad',
   'Every voiced order here is marked already': 'Alla röstbeställningar här är redan markerade',
   'No voiced orders here yet': 'Inga röstbeställningar här än',
-  'Every voiced sentence here is marked already': 'Alla röstmeningar här är redan markerade',
-  'Test mode: On, voiced ones only; All, every one in one round; Unapproved, every one you haven’t marked yet.':
-    'Testläge: På, bara röster; Alla, samtliga i en omgång; Ej godkända, alla du inte har markerat än.',
-  'No voiced sentences in these packs yet': 'Inga röstmeningar i de här paketen än',
   harder: 'svårare',
   'Test mode: every customer says a voiced order, if the shop has them in this language. On: the ones not yet said first. All: one shift with every one of them.':
     'Testläge: varje kund säger en röstbeställning, om affären har sådana på det här språket. På: de som inte har kommit än först. Alla: ett pass med samtliga.',
@@ -2604,8 +2599,6 @@ window.SV_STRINGS = {
   Only: 'Bara',
   Sound: 'Ljud',
   'What you get': 'Du får',
-  'Three lives: a second miss on the same train costs one. The day goes by as you play.':
-    'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar.',
   'Correct on the second try': 'Rätt på andra försöket',
   'No words here start with *. Pick more packs.': 'Inga ord här börjar på *. Välj fler paket.',
   '# word start with *: # short, so some come back. Pick more packs for new ones.':
@@ -2652,16 +2645,10 @@ window.SV_STRINGS = {
   'Every carriage is a piece of a word. Put them in the correct order to spell the word in *, and the engine pulls your train out of the station.':
     'Varje vagn är en bit av ett ord. Sätt dem i rätt ordning så att ordet stavas på *, så drar loket ut tåget från stationen.',
   'Words from': 'Ord från',
-  'Words count for progress when you pick packs in the Library.':
-    'Orden räknas när du väljer paket i Biblioteket.',
   'Syllables, with 1–3 extra': 'Orddelar, med 1–3 extra',
-  'Syllables, with 1–3 extra.': 'Orddelar, med 1–3 extra.',
   'Syllables, with 3–5 extra': 'Orddelar, med 3–5 extra',
-  'Syllables, with 3–5 extra.': 'Orddelar, med 3–5 extra.',
   'Syllables and letters, with 3–6 extra': 'Orddelar och bokstäver, med 3–6 extra',
-  'Syllables and letters, with 3–6 extra.': 'Orddelar och bokstäver, med 3–6 extra.',
   'Syllables and letters, with 6–12 extra': 'Orddelar och bokstäver, med 6–12 extra',
-  'Syllables and letters, with 6–12 extra.': 'Orddelar och bokstäver, med 6–12 extra.',
   'Your word': 'Ditt ord',
   'Pieces to place': 'Bitar att sätta ut',
   'Pieces to pick': 'Bitar att välja bland',
@@ -2684,5 +2671,9 @@ window.SV_STRINGS = {
   'Easy: Syllables, with 1–3 extra': 'Lätt: Orddelar, med 1–3 extra',
   'Medium: Syllables, with 3–5 extra': 'Medel: Orddelar, med 3–5 extra',
   'Hard: Syllables and letters, with 3–6 extra': 'Svår: Orddelar och bokstäver, med 3–6 extra',
-  'Expert: Syllables and letters, with 6–12 extra': 'Expert: Orddelar och bokstäver, med 6–12 extra'
+  'Expert: Syllables and letters, with 6–12 extra': 'Expert: Orddelar och bokstäver, med 6–12 extra',
+  'Three lives': 'Tre liv',
+  'A second miss costs one': 'En andra miss kostar ett',
+  'About #–# minutes': 'Ungefär #–# minuter',
+  'About # minutes': 'Ungefär # minuter'
 };

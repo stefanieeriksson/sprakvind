@@ -234,10 +234,12 @@ and points instead of betting. The little runner and the side-scrolling are styl
   always a slot to fill. After a second miss the answer shows in one row (fixHTML): green correct, dashed grey missing, small above it
   what you put there (red doesn't belong, amber wrong place). The same where a word is built in the Casino (the 4th chip; second
   try: chips back, no win, no word progress) and the Study Hall (Write it; second try: no progress either way).
+  The start page never moves when Mode or How many? changes (her rule, 31 Dec 2026): greyed, not hidden; the start bar stays at the
+  bottom of the window with the same height.
   "Open all difficulties" (S.tdo, nothing counts while on) and "Unlock per word pack" (S.tpp)
   in Settings.
 - Out of Test mode since 31 Dec 2026 (her call): the voiced sentences in Trains (Translate: about half the time for a word that has
-  them; Approve / Drop, Skip and Voiced only stay in Test mode) and the Casino's Subtext and What fits? (its other kinds stay).
+  them; no Voiced only, Skip or Approve / Drop there any more, she reviews them later in other ways) and the Casino's Subtext and What fits? (its other kinds stay).
 - Market promotions (games/market-progress.js, rules in its header): start at the Café and earn the next shop (one
   perfect shift of each size: XS, 7, 12, 20, Surprise; max one promotion per 48 h; "Harder promotion" also needs the
   shop's packs Solid). The start screen shows only earned shops + the status + the locked next shop; "Open all markets"

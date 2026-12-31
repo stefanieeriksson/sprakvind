@@ -148,7 +148,7 @@ function huShortUpd(c) {
     need = huNeed(c),
     have = huMost(huPool(c), TH_MOST),
     short = huShort(c);
-  $('#huwo').hidden = !wl;
+  $('#huwo').style.visibility = wl ? '' : 'hidden'; // it keeps its place, so nothing moves
   note.classList.toggle('short', short > 0);
   note.textContent = short
     ? `${have} of ${need} words: ${short} short. Pick more packs in the Library${wl && c.wo === 'only' ? ', or more kinds of words' : ''}${Number(c.hz) > 16 ? ', or a smaller board' : ''}.`

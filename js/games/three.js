@@ -733,7 +733,7 @@ SUI.thr = cfg => {
                     : `Picked at random from ${all} when you start.`;
       // a pill per group in its Library colour; a click takes it out of the pick
       $('#thnames').innerHTML =
-        pair || !(on || all <= 12)
+        pair || !(on || thAspects().length <= 12)
           ? ''
           : thAspects()
               .map(x => packPill(x.k, x.n, 'thout'))

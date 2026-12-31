@@ -33,11 +33,12 @@ voiced PR runs it; a merge can too. It doesn't judge the language: that stays a 
 
 ## Her review in the game (Test mode; core/voiced.js)
 
-- **Voiced only: Off / On / All / Unapproved**, on the start screens of Trains and the Market. On: only voiced ones,
+- **Voiced only: Off / On / All / Unapproved**, on the start screen of the Market (gone from Trains on 31 Dec 2026, her call:
+  there voiced and unvoiced are simply mixed). On: only voiced ones,
   as many as the size picked (the Market: the ones not yet said this session first). All: one round with every one.
   Unapproved: one round with every one she hasn't marked yet. Dropped ones never come.
 - **Approve, or Drop with a reason** (Weak, Wrong language, Unclear, Repeat, Too long), and Undo, on every voiced item:
-  in the Market's speech bubble, and on Trains' result card (who said it shows above the train too).
+  in the Market's speech bubble and in Order review.
 - The marks are kept in the browser under their own key (`sprakvind-voiced-review`), not in the saved game, so they
   don't sync. The counts, **Export all**, **Export drops** and **Clear** are on the end screens and in Settings →
   Testing. The file: `sprakvind-voiced-review-<all|drop>-<date>.json`, format `sprakvind-voiced-review/1`, `items` with

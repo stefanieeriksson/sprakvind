@@ -1000,18 +1000,6 @@
   }
 }
 
-/* who said it, in Voices mode (Test mode; games/trains-voices.js) */
-.sntvoice {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: #f1ede4;
-  color: #5d5649;
-  font-size: 12px;
-  font-weight: 700;
-  vertical-align: middle;
-}
 /* Word mode (games/trains-words.js): the pieces are short, so the carriages are too, and a long word still fits */
 .trw .sntans.th-train {
   gap: 7px;
@@ -1173,4 +1161,62 @@
 }
 .sntres .rb .rx {
   flex-basis: 100%;
+}
+
+/* the start page stays put when Mode or How many? changes (games/sentences.js): texts that differ per mode share one place, and
+   what a mode doesn't use is greyed */
+.snled,
+#trnext {
+  display: grid;
+}
+.snled > *,
+#trnext > * {
+  grid-area: 1/1;
+}
+.snoff {
+  opacity: 0.35;
+}
+#stage .snoff button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.snfrom > span {
+  min-width: 104px;
+}
+.stage[data-look='trn'] .trnote {
+  min-height: 1.5em;
+}
+.trgo .pinfo {
+  min-height: 42px;
+}
+/* laptops and tablets: the page reaches the bottom of the window, and the start bar with it */
+@media (min-width: 761px) {
+  .stage[data-look='trn']:has(.trgo) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--trtop, 125px)) !important;
+  }
+  .stage[data-look='trn']:has(.trgo) .setup {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .stage[data-look='trn'] .setup:has(.trgo) > * {
+    flex: none;
+  }
+  .stage[data-look='trn'] .hctl {
+    margin-bottom: 24px;
+  }
+  .stage[data-look='trn'] .trgo {
+    margin-top: auto;
+  }
+  #stage .trgo #sgo {
+    min-width: 194px;
+    justify-content: center;
+  }
+}
+@media (min-width: 761px) and (max-width: 820px) {
+  #stage .trgo #sgo {
+    min-width: 186px;
+  }
 }

@@ -219,7 +219,11 @@ function cardNext() {
     progHTML(s, setLabel(s)) +
     icardHTML(
       q,
-      q.dir === 'r' ? `Front · ${esc(LANG.name)} → English` : `Front · English → ${esc(LANG.name)}`
+      q.dir === 'r'
+        ? `Front · ${esc(LANG.name)} → English`
+        : uiSv()
+          ? `Framsida · svenska → ${SV_LN[LANG.name] || esc(LANG.name)}`
+          : `Front · English → ${esc(LANG.name)}`
     ) +
     '<p class="vh" role="status" id="icres"></p>';
   actRow();
