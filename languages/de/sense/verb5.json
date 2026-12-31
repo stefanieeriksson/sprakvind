@@ -175,11 +175,11 @@
         }
       },
       "say": {
-        "m": "Meine Frau hat meinen {A} durch einen {B} ersetzt. Der ist gesünder, sagt sie. Er ist jedenfalls noch völlig unberührt.",
-        "f": "Meine Frau hat meine {A} durch eine {B} ersetzt. Die ist gesünder, sagt sie. Sie ist jedenfalls noch völlig unberührt.",
-        "n": "Meine Frau hat mein {A} durch ein {B} ersetzt. Das ist gesünder, sagt sie. Es ist jedenfalls noch völlig unberührt."
+        "m": "Meine Frau hat meinen {A} heimlich durch einen {B} ersetzt. Ein neues Rezept, sagt sie. Er ist jedenfalls noch völlig unberührt.",
+        "f": "Meine Frau hat meine {A} heimlich durch eine {B} ersetzt. Ein neues Rezept, sagt sie. Sie ist jedenfalls noch völlig unberührt.",
+        "n": "Meine Frau hat mein {A} heimlich durch ein {B} ersetzt. Ein neues Rezept, sagt sie. Es ist jedenfalls noch völlig unberührt."
       },
-      "en": "My wife has replaced my {A} with {B+}. It’s healthier, she says. It is still completely untouched, at any rate.",
+      "en": "My wife has secretly replaced my {A} with {B+}. A new recipe, she says. It is still completely untouched, at any rate.",
       "ask": "Which dish did he actually want?",
       "answers": [
         {
@@ -195,7 +195,7 @@
           "r": "added"
         },
         {
-          "t": "The healthier one",
+          "t": "The one with the new recipe",
           "r": "literal"
         },
         {
@@ -681,9 +681,9 @@
               "en": "a tomcat"
             },
             {
-              "w": "ein Goldfisch",
+              "w": "ein Papagei",
               "g": "m",
-              "en": "a goldfish"
+              "en": "a parrot"
             },
             {
               "w": "eine Katze",
@@ -691,14 +691,14 @@
               "en": "a cat"
             },
             {
-              "w": "eine Schildkröte",
+              "w": "eine Ziege",
               "g": "f",
-              "en": "a tortoise"
+              "en": "a goat"
             },
             {
-              "w": "eine Schlange",
+              "w": "eine Gans",
               "g": "f",
-              "en": "a snake"
+              "en": "a goose"
             },
             {
               "w": "eine Ente",
@@ -745,9 +745,9 @@
               "en": "a tomcat"
             },
             {
-              "w": "ein Goldfisch",
+              "w": "ein Papagei",
               "g": "m",
-              "en": "a goldfish"
+              "en": "a parrot"
             },
             {
               "w": "eine Katze",
@@ -755,14 +755,14 @@
               "en": "a cat"
             },
             {
-              "w": "eine Schildkröte",
+              "w": "eine Ziege",
               "g": "f",
-              "en": "a tortoise"
+              "en": "a goat"
             },
             {
-              "w": "eine Schlange",
+              "w": "eine Gans",
               "g": "f",
-              "en": "a snake"
+              "en": "a goose"
             },
             {
               "w": "eine Ente",
@@ -2535,9 +2535,9 @@
               "en": "a tomcat"
             },
             {
-              "w": "ein Goldfisch",
+              "w": "ein Papagei",
               "g": "m",
-              "en": "a goldfish"
+              "en": "a parrot"
             },
             {
               "w": "eine Katze",
@@ -2545,14 +2545,14 @@
               "en": "a cat"
             },
             {
-              "w": "eine Schildkröte",
+              "w": "eine Ziege",
               "g": "f",
-              "en": "a tortoise"
+              "en": "a goat"
             },
             {
-              "w": "eine Schlange",
+              "w": "eine Gans",
               "g": "f",
-              "en": "a snake"
+              "en": "a goose"
             },
             {
               "w": "eine Ente",
@@ -2599,9 +2599,9 @@
               "en": "a tomcat"
             },
             {
-              "w": "ein Goldfisch",
+              "w": "ein Papagei",
               "g": "m",
-              "en": "a goldfish"
+              "en": "a parrot"
             },
             {
               "w": "eine Katze",
@@ -2609,14 +2609,14 @@
               "en": "a cat"
             },
             {
-              "w": "eine Schildkröte",
+              "w": "eine Ziege",
               "g": "f",
-              "en": "a tortoise"
+              "en": "a goat"
             },
             {
-              "w": "eine Schlange",
+              "w": "eine Gans",
               "g": "f",
-              "en": "a snake"
+              "en": "a goose"
             },
             {
               "w": "eine Ente",
@@ -3344,11 +3344,6 @@
         "A": {
           "list": [
             {
-              "w": "ein Nudelsalat",
-              "g": "m",
-              "en": "a pasta salad"
-            },
-            {
               "w": "ein Eintopf",
               "g": "m",
               "en": "a stew"
@@ -3359,24 +3354,14 @@
               "en": "a casserole"
             },
             {
-              "w": "ein Burger",
+              "w": "ein Sauerbraten",
               "g": "m",
-              "en": "a burger"
+              "en": "a pot roast"
             },
             {
-              "w": "eine Pizza",
-              "g": "f",
-              "en": "a pizza"
-            },
-            {
-              "w": "eine Bratwurst",
-              "g": "f",
-              "en": "a sausage"
-            },
-            {
-              "w": "eine Forelle",
-              "g": "f",
-              "en": "a trout"
+              "w": "ein Zwiebelkuchen",
+              "g": "m",
+              "en": "an onion tart"
             },
             {
               "w": "eine Lasagne",
@@ -3384,48 +3369,63 @@
               "en": "a lasagne"
             },
             {
-              "w": "ein Schnitzel",
-              "g": "n",
-              "en": "a schnitzel"
+              "w": "eine Gemüsesuppe",
+              "g": "f",
+              "en": "a vegetable soup"
             },
             {
-              "w": "ein Omelett",
-              "g": "n",
-              "en": "an omelette"
+              "w": "eine Quiche",
+              "g": "f",
+              "en": "a quiche"
             },
             {
-              "w": "ein Käsebrot",
-              "g": "n",
-              "en": "a cheese sandwich"
+              "w": "eine Paella",
+              "g": "f",
+              "en": "a paella"
             },
             {
               "w": "ein Risotto",
               "g": "n",
               "en": "a risotto"
+            },
+            {
+              "w": "ein Gulasch",
+              "g": "n",
+              "en": "a goulash"
+            },
+            {
+              "w": "ein Chili",
+              "g": "n",
+              "en": "a chilli"
+            },
+            {
+              "w": "ein Kartoffelgratin",
+              "g": "n",
+              "en": "a potato gratin"
             }
           ]
         },
         "B": {
           "list": [
             {
+              "w": "ein Burger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "ein Döner",
+              "g": "m",
+              "en": "a kebab"
+            },
+            {
               "w": "ein Nudelsalat",
               "g": "m",
               "en": "a pasta salad"
             },
             {
-              "w": "ein Eintopf",
+              "w": "ein Flammkuchen",
               "g": "m",
-              "en": "a stew"
-            },
-            {
-              "w": "ein Auflauf",
-              "g": "m",
-              "en": "a casserole"
-            },
-            {
-              "w": "ein Burger",
-              "g": "m",
-              "en": "a burger"
+              "en": "a tarte flambée"
             },
             {
               "w": "eine Pizza",
@@ -3438,14 +3438,14 @@
               "en": "a sausage"
             },
             {
-              "w": "eine Forelle",
+              "w": "eine Currywurst",
               "g": "f",
-              "en": "a trout"
+              "en": "a curry sausage"
             },
             {
-              "w": "eine Lasagne",
+              "w": "eine Falafeltasche",
               "g": "f",
-              "en": "a lasagne"
+              "en": "a falafel wrap"
             },
             {
               "w": "ein Schnitzel",
@@ -3453,19 +3453,19 @@
               "en": "a schnitzel"
             },
             {
-              "w": "ein Omelett",
+              "w": "ein Sandwich",
               "g": "n",
-              "en": "an omelette"
+              "en": "a sandwich"
             },
             {
-              "w": "ein Käsebrot",
+              "w": "ein Baguette",
               "g": "n",
-              "en": "a cheese sandwich"
+              "en": "a filled baguette"
             },
             {
-              "w": "ein Risotto",
+              "w": "ein Thai-Curry",
               "g": "n",
-              "en": "a risotto"
+              "en": "a Thai curry"
             }
           ]
         }
@@ -3531,7 +3531,7 @@
           "r": "lost"
         },
         {
-          "t": "Biscuits are unhealthy",
+          "t": "The dog ate the biscuits",
           "r": "lost"
         },
         {
@@ -3570,11 +3570,11 @@
         ],
         [
           "dauern",
-          "Tanzpartnerin"
+          "Belohnung"
         ],
         [
-          "sparen",
-          "Urkunde"
+          "warten",
+          "Belohnung"
         ]
       ],
       "why": "An engine on the table and a man without a clue: it takes far longer than ten minutes."
@@ -3632,7 +3632,7 @@
         ],
         [
           "vorgestellt",
-          "gelobt"
+          "verteidigt"
         ],
         [
           "bewiesen",
@@ -3667,7 +3667,7 @@
           "beschweren"
         ],
         [
-          "anmelden"
+          "bewerben"
         ],
         [
           "verkleiden"
@@ -3702,7 +3702,7 @@
         ],
         [
           "schlimmer",
-          "Brillen"
+          "Federn"
         ],
         [
           "besser",
@@ -3800,7 +3800,7 @@
         ],
         [
           "herausgestellt",
-          "gebügelt"
+          "geschwiegen"
         ],
         [
           "beworben",
@@ -3897,7 +3897,7 @@
           "sagt"
         ],
         [
-          "geweckt",
+          "getröstet",
           "meint"
         ],
         [
@@ -3909,7 +3909,7 @@
           "meint"
         ],
         [
-          "geweckt",
+          "getröstet",
           "sagt"
         ]
       ],
@@ -4004,7 +4004,7 @@
         ],
         [
           "passiert",
-          "lauter"
+          "jedem"
         ],
         [
           "entgangen",
@@ -4031,7 +4031,7 @@
           "persönlich"
         ],
         [
-          "schlafen",
+          "welken",
           "persönlich"
         ],
         [
@@ -4076,7 +4076,7 @@
         ],
         [
           "bedeutet",
-          "Fieberthermometer"
+          "Maßband"
         ],
         [
           "vermeidet",
@@ -4142,7 +4142,7 @@
         ],
         [
           "geändert",
-          "Hunger"
+          "drei"
         ],
         [
           "beschwert",
@@ -4161,8 +4161,8 @@
       "w": "sich beruhigen",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Um mich zu ___, zähle ich Schafe. Gestern hat eins ___.",
-      "en": "To calm down I count sheep. Yesterday one of them counted back.",
+      "say": "Um mich zu ___, zähle ich Schafe. Gestern hat eins ___. Es kam bis vier.",
+      "en": "To calm down I count sheep. Yesterday one of them counted back. It got to four.",
       "options": [
         [
           "beruhigen",
@@ -4170,7 +4170,7 @@
         ],
         [
           "beruhigen",
-          "bezahlt"
+          "gegähnt"
         ],
         [
           "ärgern",
@@ -4186,7 +4186,7 @@
         ],
         [
           "ärgern",
-          "bezahlt"
+          "gegähnt"
         ]
       ],
       "why": "His way of relaxing goes wrong: now he’s the one being counted."
@@ -4210,10 +4210,10 @@
           "brennt sehr gut"
         ],
         [
-          "trocknet noch"
+          "reicht für zwei Winter"
         ],
         [
-          "kommt morgen"
+          "wird immer mehr"
         ],
         [
           "stört hier"
@@ -4248,7 +4248,7 @@
         ],
         [
           "geschrumpft",
-          "Elefanten"
+          "großen Bruder"
         ],
         [
           "gewachsen",
@@ -4284,7 +4284,7 @@
         ],
         [
           "erschaffen",
-          "kälter"
+          "Eile"
         ],
         [
           "vergessen",
@@ -4309,7 +4309,7 @@
           "verkauft"
         ],
         [
-          "geputzt"
+          "abgebaut"
         ],
         [
           "gekauft"
@@ -4342,7 +4342,7 @@
         ],
         [
           "erhalten",
-          "beschwert"
+          "geweigert"
         ],
         [
           "verloren",
@@ -4350,11 +4350,11 @@
         ],
         [
           "erhalten",
-          "verlaufen"
+          "verabschiedet"
         ],
         [
           "geschrieben",
-          "beschwert"
+          "geweigert"
         ]
       ],
       "why": "The post came to the wrong man, and he simply went along."
@@ -4389,7 +4389,7 @@
           "erklärt"
         ],
         [
-          "bekannt",
+          "geblieben",
           "geschenkt"
         ]
       ],
@@ -4411,7 +4411,7 @@
           "vergessen"
         ],
         [
-          "gefragt"
+          "übersehen"
         ],
         [
           "verschwiegen"
@@ -4420,7 +4420,7 @@
           "diskutiert"
         ],
         [
-          "geraten"
+          "verdrängt"
         ]
       ],
       "why": "He looked, found the shoe and also its owner."
@@ -4431,8 +4431,8 @@
       "w": "enthalten",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Der Obstsalat ___ laut Karte „Früchte der Saison“. Die Saison ist offenbar ___.",
-      "en": "According to the menu, the fruit salad contains “fruit of the season”. Apparently tins are in season.",
+      "say": "Der Obstsalat ___ laut Karte „Früchte der Saison“. Die Saison ist offenbar ___. Ich schmecke Blech.",
+      "en": "According to the menu, the fruit salad contains “fruit of the season”. Apparently tins are in season. I can taste metal.",
       "options": [
         [
           "enthält",
@@ -4479,7 +4479,7 @@
           "gewusst"
         ],
         [
-          "male",
+          "unterscheide",
           "verwechselt"
         ],
         [
@@ -4491,7 +4491,7 @@
           "gewusst"
         ],
         [
-          "male",
+          "unterscheide",
           "geplant"
         ]
       ],
@@ -4522,7 +4522,7 @@
           "genieße"
         ],
         [
-          "vergesse"
+          "verschweige"
         ]
       ],
       "why": "He is the only link between the two languages, and jokes don’t survive that."
@@ -4542,7 +4542,7 @@
         ],
         [
           "geträumt",
-          "gemalt"
+          "gerettet"
         ],
         [
           "abgeraten",
@@ -4557,8 +4557,8 @@
           "geweckt"
         ],
         [
-          "abgeraten",
-          "gemalt"
+          "gelebt",
+          "gerettet"
         ]
       ],
       "why": "The most beautiful dream, ended by exactly what wasn’t in it: a person."
@@ -4618,7 +4618,7 @@
           "gesprungen"
         ],
         [
-          "verreist"
+          "geschmolzen"
         ]
       ],
       "why": "You can see his ankles, so the boy has got longer and the trousers haven’t."
@@ -4682,15 +4682,15 @@
         ],
         [
           "bedeutet",
-          "Apfelbaum"
+          "Cocktail"
         ],
         [
-          "vergisst",
+          "verbietet",
           "Kopf"
         ],
         [
           "verhindert",
-          "Teppich"
+          "Cocktail"
         ]
       ],
       "why": "Two times yes and one no: he has no idea what she wants."
@@ -4701,8 +4701,8 @@
       "w": "passieren",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Das mit der Torte ist nie ___. Und wenn doch, dann war es der ___.",
-      "en": "That thing with the cake never happened. And if it did, it was the dog.",
+      "say": "Das mit der Torte ist nie ___. Und wenn doch, dann war es der ___. Jetzt hat er jedenfalls Sahne an der Schnauze.",
+      "en": "That thing with the cake never happened. And if it did, it was the dog. He's got cream on his muzzle now, at any rate.",
       "options": [
         [
           "passiert",
@@ -4710,7 +4710,7 @@
         ],
         [
           "passiert",
-          "Dienstag"
+          "Bäcker"
         ],
         [
           "verjährt",
@@ -4718,7 +4718,7 @@
         ],
         [
           "passiert",
-          "Kühlschrank"
+          "Nachbar"
         ],
         [
           "langweilig",
@@ -4726,10 +4726,10 @@
         ],
         [
           "verjährt",
-          "Dienstag"
+          "Nachbar"
         ]
       ],
-      "why": "First he denies everything, then he blames the dog: he ate it himself."
+      "why": "First he denies everything, then he makes sure there is evidence against the dog."
     }
   ]
 }
