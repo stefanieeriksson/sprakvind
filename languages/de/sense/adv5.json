@@ -83,9 +83,9 @@
               "en": "a waffle"
             },
             {
-              "w": "die Schnecke",
+              "w": "die Zimtschnecke",
               "g": "f",
-              "en": "a cinnamon swirl"
+              "en": "a cinnamon roll"
             },
             {
               "w": "das Brötchen",
@@ -103,9 +103,9 @@
               "en": "a pastry horn"
             },
             {
-              "w": "das Gebäck",
+              "w": "das Plätzchen",
               "g": "n",
-              "en": "a pastry"
+              "en": "a cookie"
             }
           ]
         },
@@ -147,9 +147,9 @@
               "en": "a waffle"
             },
             {
-              "w": "die Schnecke",
+              "w": "die Zimtschnecke",
               "g": "f",
-              "en": "a cinnamon swirl"
+              "en": "a cinnamon roll"
             },
             {
               "w": "das Brötchen",
@@ -167,47 +167,47 @@
               "en": "a pastry horn"
             },
             {
-              "w": "das Gebäck",
+              "w": "das Plätzchen",
               "g": "n",
-              "en": "a pastry"
+              "en": "a cookie"
             }
           ]
         }
       },
       "say": {
-        "m": "Der Bäcker macht den {A} schlecht, deshalb nehme ich dort immer nur den {B}.",
-        "f": "Der Bäcker macht die {A} schlecht, deshalb nehme ich dort immer nur die {B}.",
-        "n": "Der Bäcker macht das {A} schlecht, deshalb nehme ich dort immer nur das {B}."
+        "m": "Den {A} backt unser Bäcker schlecht. Den {B} backt er noch schlechter. Rate mal, was es heute zum Kaffee gibt.",
+        "f": "Die {A} backt unser Bäcker schlecht. Die {B} backt er noch schlechter. Rate mal, was es heute zum Kaffee gibt.",
+        "n": "Das {A} backt unser Bäcker schlecht. Das {B} backt er noch schlechter. Rate mal, was es heute zum Kaffee gibt."
       },
-      "en": "The baker makes the {A} badly, so I only ever get the {B} there.",
-      "ask": "What does he buy at the bakery?",
+      "en": "Our baker makes the {A} badly. He makes the {B} even worse. Guess what we're having with our coffee today.",
+      "ask": "What is there with the coffee?",
       "answers": [
         {
-          "t": "He buys the {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "He buys the {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
-          "t": "He buys both the {A} and the {B}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He stopped going to that bakery",
+          "t": "Nothing, the baker is closed",
           "r": "lost"
         },
         {
-          "t": "He bakes everything himself",
+          "t": "Something he baked himself",
           "r": "lost"
         },
         {
-          "t": "He only buys bread",
+          "t": "Only more coffee",
           "r": "lost"
         }
       ],
-      "why": "Because the {A} is made badly, he always picks the {B}."
+      "why": "Bad beats even worse, so it has to be the {A}."
     },
     {
       "id": "adv5-st-3",
@@ -381,39 +381,39 @@
         }
       },
       "say": {
-        "m": "Er bot mir höflich den {A} an. Ich bat genauso höflich um den {B}.",
-        "f": "Er bot mir höflich die {A} an. Ich bat genauso höflich um die {B}.",
-        "n": "Er bot mir höflich das {A} an. Ich bat genauso höflich um das {B}."
+        "m": "Er hat mir höflich den {A} angeboten. Seine Katze saß daneben und leckte sich den Bart. Ich habe genauso höflich um den {B} gebeten.",
+        "f": "Er hat mir höflich die {A} angeboten. Seine Katze saß daneben und leckte sich den Bart. Ich habe genauso höflich um die {B} gebeten.",
+        "n": "Er hat mir höflich das {A} angeboten. Seine Katze saß daneben und leckte sich den Bart. Ich habe genauso höflich um das {B} gebeten."
       },
-      "en": "He politely offered me the {A}. I just as politely asked for the {B}.",
-      "ask": "Which drink does he want?",
+      "en": "He politely offered me the {A}. His cat sat next to it, licking its whiskers. I asked for the {B} just as politely.",
+      "ask": "What is wrong with the {A}?",
       "answers": [
         {
-          "t": "He wants the {B}",
+          "t": "The cat has been at it",
           "r": "right"
         },
         {
-          "t": "He wants the {A}",
+          "t": "Nothing, it's his favourite",
           "r": "refused"
         },
         {
-          "t": "He wants both drinks",
+          "t": "It's gone cold",
           "r": "added"
         },
         {
-          "t": "He is not thirsty at all",
+          "t": "It's meant for another guest",
           "r": "lost"
         },
         {
-          "t": "He brought his own drink",
+          "t": "It's too expensive",
           "r": "lost"
         },
         {
-          "t": "He refused everything",
+          "t": "There is far too little of it",
           "r": "lost"
         }
       ],
-      "why": "He passed on the {A} and politely asked for the {B} instead."
+      "why": "A cat with wet whiskers next to an open drink: he has seen enough."
     },
     {
       "id": "adv5-st-5",
@@ -424,39 +424,24 @@
         "A": {
           "list": [
             {
-              "w": "der Teller",
-              "g": "m",
-              "en": "a plate"
-            },
-            {
-              "w": "der Becher",
-              "g": "m",
-              "en": "a mug"
-            },
-            {
               "w": "der Topf",
               "g": "m",
               "en": "a pot"
             },
             {
-              "w": "der Krug",
+              "w": "der Eimer",
               "g": "m",
-              "en": "a jug"
+              "en": "a bucket"
             },
             {
-              "w": "die Tasse",
-              "g": "f",
-              "en": "a cup"
+              "w": "der Wok",
+              "g": "m",
+              "en": "a wok"
             },
             {
-              "w": "die Schüssel",
-              "g": "f",
-              "en": "a bowl"
-            },
-            {
-              "w": "die Kanne",
-              "g": "f",
-              "en": "a teapot"
+              "w": "der Trichter",
+              "g": "m",
+              "en": "a funnel"
             },
             {
               "w": "die Pfanne",
@@ -464,14 +449,19 @@
               "en": "a frying pan"
             },
             {
-              "w": "das Glas",
-              "g": "n",
-              "en": "a glass"
+              "w": "die Gießkanne",
+              "g": "f",
+              "en": "a watering can"
             },
             {
-              "w": "das Brett",
-              "g": "n",
-              "en": "a chopping board"
+              "w": "die Kuchenform",
+              "g": "f",
+              "en": "a cake tin"
+            },
+            {
+              "w": "die Suppenkelle",
+              "g": "f",
+              "en": "a soup ladle"
             },
             {
               "w": "das Sieb",
@@ -479,9 +469,19 @@
               "en": "a sieve"
             },
             {
-              "w": "das Messer",
+              "w": "das Backblech",
               "g": "n",
-              "en": "a knife"
+              "en": "a baking tray"
+            },
+            {
+              "w": "das Tablett",
+              "g": "n",
+              "en": "a tray"
+            },
+            {
+              "w": "das Waffeleisen",
+              "g": "n",
+              "en": "a waffle iron"
             }
           ]
         },
@@ -498,14 +498,14 @@
               "en": "a mug"
             },
             {
-              "w": "der Topf",
-              "g": "m",
-              "en": "a pot"
-            },
-            {
               "w": "der Krug",
               "g": "m",
               "en": "a jug"
+            },
+            {
+              "w": "der Spiegel",
+              "g": "m",
+              "en": "a mirror"
             },
             {
               "w": "die Tasse",
@@ -518,34 +518,34 @@
               "en": "a bowl"
             },
             {
-              "w": "die Kanne",
+              "w": "die Teekanne",
               "g": "f",
               "en": "a teapot"
             },
             {
-              "w": "die Pfanne",
+              "w": "die Vase",
               "g": "f",
-              "en": "a frying pan"
+              "en": "a vase"
             },
             {
-              "w": "das Glas",
+              "w": "das Weinglas",
               "g": "n",
-              "en": "a glass"
+              "en": "a wine glass"
             },
             {
-              "w": "das Brett",
+              "w": "das Marmeladenglas",
               "g": "n",
-              "en": "a chopping board"
+              "en": "a jam jar"
             },
             {
-              "w": "das Sieb",
+              "w": "das Sparschwein",
               "g": "n",
-              "en": "a sieve"
+              "en": "a piggy bank"
             },
             {
-              "w": "das Messer",
+              "w": "das Aquarium",
               "g": "n",
-              "en": "a knife"
+              "en": "an aquarium"
             }
           ]
         }
@@ -757,39 +757,39 @@
         }
       },
       "say": {
-        "m": "Habe den {A} heimlich für sie besorgt. Den {B} ließ ich im Laden.",
-        "f": "Habe die {A} heimlich für sie besorgt. Die {B} ließ ich im Laden.",
-        "n": "Habe das {A} heimlich für sie besorgt. Das {B} ließ ich im Laden."
+        "m": "Hab ihr heimlich den {A} besorgt. Den {B} hat sie ja schon. Auch von mir. Weiß sie nicht.",
+        "f": "Hab ihr heimlich die {A} besorgt. Die {B} hat sie ja schon. Auch von mir. Weiß sie nicht.",
+        "n": "Hab ihr heimlich das {A} besorgt. Das {B} hat sie ja schon. Auch von mir. Weiß sie nicht."
       },
-      "en": "Got the {A} secretly for her. Left the {B} in the shop.",
-      "ask": "What gift did he buy?",
+      "en": "Got her the {A} in secret. She's already got the {B}. From me, too. She doesn't know.",
+      "ask": "What did he give her last time?",
       "answers": [
         {
-          "t": "He bought the {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He bought the {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He bought both gifts",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He bought nothing at all",
+          "t": "Only a card with his name",
           "r": "lost"
         },
         {
-          "t": "He forgot the gift at the shop",
+          "t": "Nothing, this is the first present",
           "r": "part"
         },
         {
-          "t": "She bought it herself",
+          "t": "Something she had asked for",
           "r": "lost"
         }
       ],
-      "why": "He secretly bought the {A} and left the {B} behind."
+      "why": "\"Already got\" and \"from me, too\": the {B} was the first secret present."
     },
     {
       "id": "adv5-st-8",
@@ -882,14 +882,14 @@
               "en": "a coat"
             },
             {
-              "w": "der Schal",
-              "g": "m",
-              "en": "a scarf"
-            },
-            {
               "w": "der Rock",
               "g": "m",
               "en": "a skirt"
+            },
+            {
+              "w": "der Bademantel",
+              "g": "m",
+              "en": "a dressing gown"
             },
             {
               "w": "die Jacke",
@@ -897,19 +897,19 @@
               "en": "a jacket"
             },
             {
-              "w": "die Hose",
-              "g": "f",
-              "en": "a pair of trousers"
-            },
-            {
-              "w": "die Mütze",
-              "g": "f",
-              "en": "a woolly hat"
-            },
-            {
               "w": "die Bluse",
               "g": "f",
               "en": "a blouse"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
             },
             {
               "w": "das Hemd",
@@ -927,9 +927,9 @@
               "en": "a T-shirt"
             },
             {
-              "w": "das Halstuch",
+              "w": "das Sakko",
               "g": "n",
-              "en": "a neckerchief"
+              "en": "a blazer"
             }
           ]
         },
@@ -946,14 +946,14 @@
               "en": "a coat"
             },
             {
-              "w": "der Schal",
-              "g": "m",
-              "en": "a scarf"
-            },
-            {
               "w": "der Rock",
               "g": "m",
               "en": "a skirt"
+            },
+            {
+              "w": "der Bademantel",
+              "g": "m",
+              "en": "a dressing gown"
             },
             {
               "w": "die Jacke",
@@ -961,19 +961,19 @@
               "en": "a jacket"
             },
             {
-              "w": "die Hose",
-              "g": "f",
-              "en": "a pair of trousers"
-            },
-            {
-              "w": "die Mütze",
-              "g": "f",
-              "en": "a woolly hat"
-            },
-            {
               "w": "die Bluse",
               "g": "f",
               "en": "a blouse"
+            },
+            {
+              "w": "die Weste",
+              "g": "f",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "die Strickjacke",
+              "g": "f",
+              "en": "a cardigan"
             },
             {
               "w": "das Hemd",
@@ -991,20 +991,20 @@
               "en": "a T-shirt"
             },
             {
-              "w": "das Halstuch",
+              "w": "das Sakko",
               "g": "n",
-              "en": "a neckerchief"
+              "en": "a blazer"
             }
           ]
         }
       },
       "say": {
-        "m": "Jemand warf den {A} wütend aufs Bett, dabei hängt der {B} ganz ordentlich im Schrank.",
-        "f": "Jemand warf die {A} wütend aufs Bett, dabei hängt die {B} ganz ordentlich im Schrank.",
-        "n": "Jemand warf das {A} wütend aufs Bett, dabei hängt das {B} ganz ordentlich im Schrank."
+        "m": "Du hast den {A} wütend aufs Bett geworfen. Das verstehe ich. Aber der {B} hängt schief auf dem Bügel, und dafür gibt es keine Entschuldigung!",
+        "f": "Du hast die {A} wütend aufs Bett geworfen. Das verstehe ich. Aber die {B} hängt schief auf dem Bügel, und dafür gibt es keine Entschuldigung!",
+        "n": "Du hast das {A} wütend aufs Bett geworfen. Das verstehe ich. Aber das {B} hängt schief auf dem Bügel, und dafür gibt es keine Entschuldigung!"
       },
-      "en": "Someone threw the {A} angrily onto the bed, while the {B} is hanging neatly in the wardrobe.",
-      "ask": "Which item is put away neatly?",
+      "en": "You threw the {A} angrily on the bed. That I understand. But the {B} is hanging crooked on its hanger, and there's no excuse for that!",
+      "ask": "What will he put right first?",
       "answers": [
         {
           "t": "The {B}",
@@ -1015,23 +1015,23 @@
           "r": "refused"
         },
         {
-          "t": "Both items are in the wardrobe",
+          "t": "The {A} and the {B} together",
           "r": "added"
         },
         {
-          "t": "Both items are on the bed",
+          "t": "The bed",
           "r": "lost"
         },
         {
-          "t": "Everything is on the floor",
+          "t": "Nothing, he understands",
           "r": "lost"
         },
         {
-          "t": "The wardrobe is empty",
+          "t": "The wardrobe door",
           "r": "lost"
         }
       ],
-      "why": "The {A} was thrown on the bed; only the {B} hangs neatly in the wardrobe."
+      "why": "He forgives the anger, but not a crooked hanger: the {B} comes first."
     },
     {
       "id": "adv5-st-11",
@@ -1042,19 +1042,9 @@
         "A": {
           "list": [
             {
-              "w": "der Würfel",
-              "g": "m",
-              "en": "a dice game"
-            },
-            {
-              "w": "der Kreisel",
-              "g": "m",
-              "en": "a spinning top"
-            },
-            {
               "w": "der Ball",
               "g": "m",
-              "en": "a ball game"
+              "en": "a ball"
             },
             {
               "w": "der Drachen",
@@ -1062,63 +1052,63 @@
               "en": "a kite"
             },
             {
-              "w": "die Murmel",
-              "g": "f",
-              "en": "a marble game"
+              "w": "der Kreisel",
+              "g": "m",
+              "en": "a spinning top"
             },
             {
-              "w": "die Karte",
+              "w": "der Roller",
+              "g": "m",
+              "en": "a scooter"
+            },
+            {
+              "w": "die Trommel",
               "g": "f",
+              "en": "a drum"
+            },
+            {
+              "w": "die Murmelbahn",
+              "g": "f",
+              "en": "a marble run"
+            },
+            {
+              "w": "die Spielzeugeisenbahn",
+              "g": "f",
+              "en": "a toy train"
+            },
+            {
+              "w": "die Taschenlampe",
+              "g": "f",
+              "en": "a torch"
+            },
+            {
+              "w": "das Puzzle",
+              "g": "n",
+              "en": "a jigsaw"
+            },
+            {
+              "w": "das Kartenspiel",
+              "g": "n",
               "en": "a card game"
             },
             {
-              "w": "die Figur",
-              "g": "f",
-              "en": "a board piece"
-            },
-            {
-              "w": "die Scheibe",
-              "g": "f",
-              "en": "a frisbee"
-            },
-            {
-              "w": "das Schachspiel",
+              "w": "das Jo-Jo",
               "g": "n",
-              "en": "a chess set"
+              "en": "a yo-yo"
             },
             {
-              "w": "das Brettspiel",
+              "w": "das Springseil",
               "g": "n",
-              "en": "a board game"
-            },
-            {
-              "w": "das Kreuzworträtsel",
-              "g": "n",
-              "en": "a crossword"
-            },
-            {
-              "w": "das Quiz",
-              "g": "n",
-              "en": "a quiz game"
+              "en": "a skipping rope"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "der Würfel",
-              "g": "m",
-              "en": "a dice game"
-            },
-            {
-              "w": "der Kreisel",
-              "g": "m",
-              "en": "a spinning top"
-            },
-            {
               "w": "der Ball",
               "g": "m",
-              "en": "a ball game"
+              "en": "a ball"
             },
             {
               "w": "der Drachen",
@@ -1126,55 +1116,65 @@
               "en": "a kite"
             },
             {
-              "w": "die Murmel",
-              "g": "f",
-              "en": "a marble game"
+              "w": "der Kreisel",
+              "g": "m",
+              "en": "a spinning top"
             },
             {
-              "w": "die Karte",
+              "w": "der Roller",
+              "g": "m",
+              "en": "a scooter"
+            },
+            {
+              "w": "die Trommel",
               "g": "f",
+              "en": "a drum"
+            },
+            {
+              "w": "die Murmelbahn",
+              "g": "f",
+              "en": "a marble run"
+            },
+            {
+              "w": "die Spielzeugeisenbahn",
+              "g": "f",
+              "en": "a toy train"
+            },
+            {
+              "w": "die Taschenlampe",
+              "g": "f",
+              "en": "a torch"
+            },
+            {
+              "w": "das Puzzle",
+              "g": "n",
+              "en": "a jigsaw"
+            },
+            {
+              "w": "das Kartenspiel",
+              "g": "n",
               "en": "a card game"
             },
             {
-              "w": "die Figur",
-              "g": "f",
-              "en": "a board piece"
-            },
-            {
-              "w": "die Scheibe",
-              "g": "f",
-              "en": "a frisbee"
-            },
-            {
-              "w": "das Schachspiel",
+              "w": "das Jo-Jo",
               "g": "n",
-              "en": "a chess set"
+              "en": "a yo-yo"
             },
             {
-              "w": "das Brettspiel",
+              "w": "das Springseil",
               "g": "n",
-              "en": "a board game"
-            },
-            {
-              "w": "das Kreuzworträtsel",
-              "g": "n",
-              "en": "a crossword"
-            },
-            {
-              "w": "das Quiz",
-              "g": "n",
-              "en": "a quiz game"
+              "en": "a skipping rope"
             }
           ]
         }
       },
       "say": {
-        "m": "Ich holte fröhlich den {A}, verlor sofort die Lust und spielte stattdessen mit dem {B}.",
-        "f": "Ich holte fröhlich die {A}, verlor sofort die Lust und spielte stattdessen mit der {B}.",
-        "n": "Ich holte fröhlich das {A}, verlor sofort die Lust und spielte stattdessen mit dem {B}."
+        "m": "Ich habe fröhlich mit dem {A} angefangen, und dann lag da der {B}! Das war vor drei Stunden! Gab es eigentlich schon Abendessen?",
+        "f": "Ich habe fröhlich mit der {A} angefangen, und dann lag da die {B}! Das war vor drei Stunden! Gab es eigentlich schon Abendessen?",
+        "n": "Ich habe fröhlich mit dem {A} angefangen, und dann lag da das {B}! Das war vor drei Stunden! Gab es eigentlich schon Abendessen?"
       },
-      "en": "I happily fetched the {A}, lost interest at once, and played with the {B} instead.",
-      "ask": "What did he end up playing with?",
+      "en": "I happily started with the {A}, and then I saw the {B}! That was three hours ago! Has there been any dinner, by the way?",
+      "ask": "What has kept him busy for three hours?",
       "answers": [
         {
           "t": "The {B}",
@@ -1189,27 +1189,27 @@
           "r": "added"
         },
         {
-          "t": "He went outside instead",
+          "t": "Cooking dinner",
           "r": "lost"
         },
         {
-          "t": "He couldn't find either",
+          "t": "Looking for the {A}",
           "r": "lost"
         },
         {
-          "t": "He fell asleep",
+          "t": "A long nap",
           "r": "lost"
         }
       ],
-      "why": "He dropped the {A} right away and switched to the {B}."
+      "why": "The moment he saw the {B}, he forgot the {A}, the time and his dinner."
     },
     {
       "id": "adv5-st-12",
       "i": 11,
       "w": "sicher",
       "v": "wit@3",
-      "say": "Wir können die Torte sicher auf der Terrasse lassen, falls die Wespen heute nicht eingeladen sind.",
-      "en": "We can safely leave the gateau on the terrace, in case the wasps aren't invited today.",
+      "say": "Auf der Terrasse steht die Torte sicher, solange die Wespen heute nicht eingeladen sind.",
+      "en": "The gateau is standing safely on the terrace, as long as the wasps aren't invited today.",
       "ask": "What does he think they should do with the cake?",
       "answers": [
         {
@@ -1375,39 +1375,39 @@
         }
       },
       "say": {
-        "m": "Der {A} wurde von Hand gefertigt. Der {B} stammt aus einer Fabrik.",
-        "f": "Die {A} wurde von Hand gefertigt. Die {B} stammt aus einer Fabrik.",
-        "n": "Das {A} wurde von Hand gefertigt. Das {B} stammt aus einer Fabrik."
+        "m": "„Der {A} wurde von Hand gemacht“, sagt der Verkäufer. Unten steht: „Stück 80 412“. Das sind sehr fleißige Hände. Ich nehme den {B}.",
+        "f": "„Die {A} wurde von Hand gemacht“, sagt der Verkäufer. Unten steht: „Stück 80 412“. Das sind sehr fleißige Hände. Ich nehme die {B}.",
+        "n": "„Das {A} wurde von Hand gemacht“, sagt der Verkäufer. Unten steht: „Stück 80 412“. Das sind sehr fleißige Hände. Ich nehme das {B}."
       },
-      "en": "The {A} was made by hand. The {B} comes from a factory.",
-      "ask": "Which piece is handmade?",
+      "en": "\"The {A} was made by hand,\" says the salesman. Underneath it says: \"Item 80,412\". Those are very hard-working hands. I will take the {B}.",
+      "ask": "Where does the {A} really come from?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "From a factory",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "From the salesman's own workshop",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "From a very big family",
           "r": "added"
         },
         {
-          "t": "Neither piece is handmade",
+          "t": "From his grandmother",
           "r": "lost"
         },
         {
-          "t": "He built both himself",
+          "t": "From a museum",
           "r": "part"
         },
         {
-          "t": "Both come from the same factory",
+          "t": "From a carpenter in the village",
           "r": "lost"
         }
       ],
-      "why": "Only the {A} was made by hand; the {B} is factory-made."
+      "why": "Nobody makes eighty thousand of them by hand."
     },
     {
       "id": "adv5-st-14",
@@ -1540,9 +1540,9 @@
               "en": "a guinea pig"
             },
             {
-              "w": "das Pferd",
+              "w": "das Frettchen",
               "g": "n",
-              "en": "a horse"
+              "en": "a ferret"
             },
             {
               "w": "das Küken",
@@ -1604,9 +1604,9 @@
               "en": "a guinea pig"
             },
             {
-              "w": "das Pferd",
+              "w": "das Frettchen",
               "g": "n",
-              "en": "a horse"
+              "en": "a ferret"
             },
             {
               "w": "das Küken",
@@ -1701,19 +1701,19 @@
               "en": "a hammer"
             },
             {
-              "w": "der Pinsel",
-              "g": "m",
-              "en": "a paintbrush"
-            },
-            {
               "w": "der Bohrer",
               "g": "m",
               "en": "a drill"
             },
             {
-              "w": "der Schlüssel",
+              "w": "der Schraubenzieher",
               "g": "m",
-              "en": "a spanner"
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Tacker",
+              "g": "m",
+              "en": "a staple gun"
             },
             {
               "w": "die Säge",
@@ -1734,26 +1734,6 @@
               "w": "die Feile",
               "g": "f",
               "en": "a file"
-            },
-            {
-              "w": "das Messer",
-              "g": "n",
-              "en": "a utility knife"
-            },
-            {
-              "w": "das Lineal",
-              "g": "n",
-              "en": "a ruler"
-            },
-            {
-              "w": "das Maßband",
-              "g": "n",
-              "en": "a tape measure"
-            },
-            {
-              "w": "das Klebeband",
-              "g": "n",
-              "en": "a roll of tape"
             }
           ]
         },
@@ -1765,19 +1745,19 @@
               "en": "a hammer"
             },
             {
-              "w": "der Pinsel",
-              "g": "m",
-              "en": "a paintbrush"
-            },
-            {
               "w": "der Bohrer",
               "g": "m",
               "en": "a drill"
             },
             {
-              "w": "der Schlüssel",
+              "w": "der Schraubenzieher",
               "g": "m",
-              "en": "a spanner"
+              "en": "a screwdriver"
+            },
+            {
+              "w": "der Tacker",
+              "g": "m",
+              "en": "a staple gun"
             },
             {
               "w": "die Säge",
@@ -1798,44 +1778,23 @@
               "w": "die Feile",
               "g": "f",
               "en": "a file"
-            },
-            {
-              "w": "das Messer",
-              "g": "n",
-              "en": "a utility knife"
-            },
-            {
-              "w": "das Lineal",
-              "g": "n",
-              "en": "a ruler"
-            },
-            {
-              "w": "das Maßband",
-              "g": "n",
-              "en": "a tape measure"
-            },
-            {
-              "w": "das Klebeband",
-              "g": "n",
-              "en": "a roll of tape"
             }
           ]
         }
       },
       "say": {
-        "m": "Die Anleitung zeigt Schritt für Schritt: Erst den {A} nehmen, den {B} gar nicht anfassen.",
-        "f": "Die Anleitung zeigt Schritt für Schritt: Erst die {A} nehmen, die {B} gar nicht anfassen.",
-        "n": "Die Anleitung zeigt Schritt für Schritt: Erst das {A} nehmen, das {B} gar nicht anfassen."
+        "m": "Ich bin der Anleitung Schritt für Schritt gefolgt: erst der {A}, dann der {B}, dann das Pflaster.",
+        "f": "Ich bin der Anleitung Schritt für Schritt gefolgt: erst die {A}, dann die {B}, dann das Pflaster."
       },
-      "en": "The instructions show step by step: take the {A} first, and don't touch the {B} at all.",
-      "ask": "Which tool should be used?",
+      "en": "I followed the instructions step by step: first the {A}, then the {B}, then the plaster.",
+      "ask": "What did he hurt himself with?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
@@ -1843,19 +1802,19 @@
           "r": "added"
         },
         {
-          "t": "No tools are needed",
+          "t": "The paper instructions",
           "r": "lost"
         },
         {
-          "t": "Start with the {B}",
+          "t": "Nothing, it all went well",
           "r": "part"
         },
         {
-          "t": "The manual is missing pages",
+          "t": "The finished shelf",
           "r": "lost"
         }
       ],
-      "why": "The steps tell you to use the {A} and not touch the {B}."
+      "why": "The plaster comes straight after the {B}, and it wasn't in the instructions."
     },
     {
       "id": "adv5-st-19",
@@ -1958,7 +1917,7 @@
               "en": "a basket"
             },
             {
-              "w": "die Tasche",
+              "w": "die Handtasche",
               "g": "f",
               "en": "a handbag"
             },
@@ -1976,26 +1935,6 @@
               "w": "die Kiste",
               "g": "f",
               "en": "a crate"
-            },
-            {
-              "w": "das Paket",
-              "g": "n",
-              "en": "a parcel"
-            },
-            {
-              "w": "das Gepäck",
-              "g": "n",
-              "en": "a piece of luggage"
-            },
-            {
-              "w": "das Bündel",
-              "g": "n",
-              "en": "a bundle"
-            },
-            {
-              "w": "das Etui",
-              "g": "n",
-              "en": "a case"
             }
           ]
         },
@@ -2022,7 +1961,7 @@
               "en": "a basket"
             },
             {
-              "w": "die Tasche",
+              "w": "die Handtasche",
               "g": "f",
               "en": "a handbag"
             },
@@ -2040,64 +1979,43 @@
               "w": "die Kiste",
               "g": "f",
               "en": "a crate"
-            },
-            {
-              "w": "das Paket",
-              "g": "n",
-              "en": "a parcel"
-            },
-            {
-              "w": "das Gepäck",
-              "g": "n",
-              "en": "a piece of luggage"
-            },
-            {
-              "w": "das Bündel",
-              "g": "n",
-              "en": "a bundle"
-            },
-            {
-              "w": "das Etui",
-              "g": "n",
-              "en": "a case"
             }
           ]
         }
       },
       "say": {
-        "m": "Ich suchte den {A} vergeblich im ganzen Flur und fuhr dann mit dem {B} los.",
-        "f": "Ich suchte die {A} vergeblich im ganzen Flur und fuhr dann mit der {B} los.",
-        "n": "Ich suchte das {A} vergeblich im ganzen Flur und fuhr dann mit dem {B} los."
+        "m": "Ich habe den {A} vergeblich gesucht, im Flur, im Keller, sogar im Auto. Jetzt sitze ich im Zug, mit dem {B}. Und was steht da unter meinem Sitz?",
+        "f": "Ich habe die {A} vergeblich gesucht, im Flur, im Keller, sogar im Auto. Jetzt sitze ich im Zug, mit der {B}. Und was steht da unter meinem Sitz?"
       },
-      "en": "I searched the whole hall in vain for the {A} and then set off with the {B}.",
-      "ask": "What did he take on his trip?",
+      "en": "I looked for the {A} in vain, in the hall, in the cellar, even in the car. Now I'm sitting on the train with the {B}. And what's that under my seat?",
+      "ask": "Where is the {A}?",
       "answers": [
         {
-          "t": "He took the {B}",
+          "t": "With him on the train",
           "r": "right"
         },
         {
-          "t": "He took the {A}",
+          "t": "Still in the hall",
           "r": "refused"
         },
         {
-          "t": "He took both of them",
+          "t": "In the cellar",
           "r": "added"
         },
         {
-          "t": "He cancelled the trip",
+          "t": "In the car",
           "r": "lost"
         },
         {
-          "t": "He left without anything",
+          "t": "Inside the {B}",
           "r": "lost"
         },
         {
-          "t": "He found the {A} outside",
+          "t": "Somebody has stolen it",
           "r": "literal"
         }
       ],
-      "why": "Searching in vain meant he didn't find the {A}, so he took the {B}."
+      "why": "He had taken it along all the time, without noticing."
     },
     {
       "id": "adv5-st-22",
@@ -2441,39 +2359,39 @@
         }
       },
       "say": {
-        "m": "Treffen wir uns von Angesicht zu Angesicht zum Essen! Nimm gern den {A}; ich habe heute Lust auf den {B}.",
-        "f": "Treffen wir uns von Angesicht zu Angesicht zum Essen! Nimm gern die {A}; ich habe heute Lust auf die {B}.",
-        "n": "Treffen wir uns von Angesicht zu Angesicht zum Essen! Nimm gern das {A}; ich habe heute Lust auf das {B}."
+        "m": "Vielleicht besprechen wir das besser von Angesicht zu Angesicht, beim Essen. Nehmen Sie ruhig wieder den {A}. Ich nehme den {B} und bringe diesmal eine Schürze mit.",
+        "f": "Vielleicht besprechen wir das besser von Angesicht zu Angesicht, beim Essen. Nehmen Sie ruhig wieder die {A}. Ich nehme die {B} und bringe diesmal eine Schürze mit.",
+        "n": "Vielleicht besprechen wir das besser von Angesicht zu Angesicht, beim Essen. Nehmen Sie ruhig wieder das {A}. Ich nehme das {B} und bringe diesmal eine Schürze mit."
       },
-      "en": "Let's meet face to face for a meal! Feel free to have the {A}; today I fancy the {B}.",
-      "ask": "What does the speaker feel like eating?",
+      "en": "Perhaps we'd better discuss that face to face, over a meal. Do have the {A} again. I'll have the {B}, and this time I'll bring an apron.",
+      "ask": "What happened to the {A} last time?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "Some of it landed on him",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "It was the best they ever had",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "He had cooked it himself",
           "r": "added"
         },
         {
-          "t": "Just coffee and cake",
+          "t": "It came much too late",
           "r": "lost"
         },
         {
-          "t": "He is not hungry today",
+          "t": "They shared it",
           "r": "lost"
         },
         {
-          "t": "He wants to cook at home",
+          "t": "The restaurant had run out of it",
           "r": "lost"
         }
       ],
-      "why": "He suggests the {A} for his friend and wants the {B} himself."
+      "why": "\"This time\" with an apron: last time he needed one."
     },
     {
       "id": "adv5-st-25",
@@ -2532,7 +2450,7 @@
             {
               "w": "der Dudelsack",
               "g": "m",
-              "en": "a bagpipe"
+              "en": "a set of bagpipes"
             },
             {
               "w": "der Synthesizer",
@@ -2596,7 +2514,7 @@
             {
               "w": "der Dudelsack",
               "g": "m",
-              "en": "a bagpipe"
+              "en": "a set of bagpipes"
             },
             {
               "w": "der Synthesizer",
@@ -2652,34 +2570,34 @@
         "n": "Der Junge über uns übte ununterbrochen auf dem {A}. Zum Glück blieb das {B} in der Ecke."
       },
       "en": "The boy upstairs practised non-stop on the {A}. Luckily the {B} stayed in the corner.",
-      "ask": "Which instrument was he playing?",
+      "ask": "Which instrument is he even more afraid of?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "Both, just the same",
           "r": "added"
         },
         {
-          "t": "Neither instrument was touched",
+          "t": "Neither, it sounded lovely",
           "r": "lost"
         },
         {
-          "t": "He only sang loudly",
+          "t": "The one the parents play",
           "r": "lost"
         },
         {
-          "t": "He practised for five minutes",
+          "t": "His own",
           "r": "lost"
         }
       ],
-      "why": "He played the {A} non-stop while the {B} stayed untouched in the corner."
+      "why": "The {A} was bad enough. \"Luckily\" is about the one that he didn't have to hear."
     },
     {
       "id": "adv5-st-27",
@@ -2700,9 +2618,9 @@
               "en": "a sledge"
             },
             {
-              "w": "der Wagen",
+              "w": "der Traktor",
               "g": "m",
-              "en": "a cart"
+              "en": "a tractor"
             },
             {
               "w": "der Kinderwagen",
@@ -2717,17 +2635,17 @@
             {
               "w": "die Vespa",
               "g": "f",
-              "en": "a moped"
+              "en": "a Vespa"
             },
             {
-              "w": "die Jolle",
+              "w": "die Rikscha",
               "g": "f",
-              "en": "a dinghy"
+              "en": "a rickshaw"
             },
             {
-              "w": "die Drohne",
+              "w": "die Schubkarre",
               "g": "f",
-              "en": "a drone"
+              "en": "a wheelbarrow"
             },
             {
               "w": "das Fahrrad",
@@ -2735,9 +2653,9 @@
               "en": "a bicycle"
             },
             {
-              "w": "das Kajak",
+              "w": "das Tandem",
               "g": "n",
-              "en": "a kayak"
+              "en": "a tandem"
             },
             {
               "w": "das Skateboard",
@@ -2745,9 +2663,9 @@
               "en": "a skateboard"
             },
             {
-              "w": "das Boot",
+              "w": "das Einrad",
               "g": "n",
-              "en": "a boat"
+              "en": "a unicycle"
             }
           ]
         },
@@ -2764,9 +2682,9 @@
               "en": "a sledge"
             },
             {
-              "w": "der Wagen",
+              "w": "der Traktor",
               "g": "m",
-              "en": "a cart"
+              "en": "a tractor"
             },
             {
               "w": "der Kinderwagen",
@@ -2781,17 +2699,17 @@
             {
               "w": "die Vespa",
               "g": "f",
-              "en": "a moped"
+              "en": "a Vespa"
             },
             {
-              "w": "die Jolle",
+              "w": "die Rikscha",
               "g": "f",
-              "en": "a dinghy"
+              "en": "a rickshaw"
             },
             {
-              "w": "die Drohne",
+              "w": "die Schubkarre",
               "g": "f",
-              "en": "a drone"
+              "en": "a wheelbarrow"
             },
             {
               "w": "das Fahrrad",
@@ -2799,9 +2717,9 @@
               "en": "a bicycle"
             },
             {
-              "w": "das Kajak",
+              "w": "das Tandem",
               "g": "n",
-              "en": "a kayak"
+              "en": "a tandem"
             },
             {
               "w": "das Skateboard",
@@ -2809,47 +2727,47 @@
               "en": "a skateboard"
             },
             {
-              "w": "das Boot",
+              "w": "das Einrad",
               "g": "n",
-              "en": "a boat"
+              "en": "a unicycle"
             }
           ]
         }
       },
       "say": {
-        "m": "Ich ging direkt in den Laden für den {A}, verliebte mich in den {B} und nahm den {B} mit.",
-        "f": "Ich ging direkt in den Laden für die {A}, verliebte mich in die {B} und nahm die {B} mit.",
-        "n": "Ich ging direkt in den Laden für das {A}, verliebte mich in das {B} und nahm das {B} mit."
+        "m": "Ich bin direkt in den Laden gerannt, um den {A} zu holen! Da stand der {B}! Damit war ich schon zweimal unten am See!",
+        "f": "Ich bin direkt in den Laden gerannt, um die {A} zu holen! Da stand die {B}! Damit war ich schon zweimal unten am See!",
+        "n": "Ich bin direkt in den Laden gerannt, um das {A} zu holen! Da stand das {B}! Damit war ich schon zweimal unten am See!"
       },
-      "en": "I went directly into the shop for the {A}, fell in love with the {B}, and took the {B} home.",
-      "ask": "What did he leave the shop with?",
+      "en": "I ran directly into the shop to get the {A}! And there was the {B}! I've already been down to the lake with it twice!",
+      "ask": "What did he buy?",
       "answers": [
         {
-          "t": "He took the {B}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He took the {A}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He bought both of them",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "The shop was sold out",
+          "t": "Nothing, the shop was closed",
           "r": "lost"
         },
         {
-          "t": "He forgot his wallet",
+          "t": "A ticket for a boat",
           "r": "lost"
         },
         {
-          "t": "He only window-shopped",
+          "t": "Something for the lake",
           "r": "part"
         }
       ],
-      "why": "He planned to buy the {A} but walked out with the {B} instead."
+      "why": "He came for the {A}, but it was the {B} that went to the lake."
     },
     {
       "id": "adv5-st-28",
@@ -2857,7 +2775,7 @@
       "w": "getrennt",
       "v": "wit@3",
       "say": "Wir fahren getrennt in den Urlaub, damit wir am zweiten Tag noch miteinander sprechen.",
-      "en": "We travel separately on holiday so that we are still speaking to each other on day two.",
+      "en": "We're going on holiday separately, so that we'll still be speaking to each other on day two.",
       "ask": "Why don't they travel together?",
       "answers": [
         {
@@ -2916,24 +2834,24 @@
               "en": "a guidebook"
             },
             {
-              "w": "die Zeitung",
-              "g": "f",
-              "en": "a newspaper"
-            },
-            {
-              "w": "die Zeitschrift",
-              "g": "f",
-              "en": "a magazine"
-            },
-            {
               "w": "die Biografie",
               "g": "f",
               "en": "a biography"
             },
             {
-              "w": "die Geschichte",
+              "w": "die Novelle",
               "g": "f",
-              "en": "a story"
+              "en": "a novella"
+            },
+            {
+              "w": "die Grammatik",
+              "g": "f",
+              "en": "a grammar book"
+            },
+            {
+              "w": "die Chronik",
+              "g": "f",
+              "en": "a chronicle"
             },
             {
               "w": "das Kochbuch",
@@ -2941,9 +2859,9 @@
               "en": "a cookbook"
             },
             {
-              "w": "das Tagebuch",
+              "w": "das Märchenbuch",
               "g": "n",
-              "en": "a diary"
+              "en": "a fairy-tale book"
             },
             {
               "w": "das Wörterbuch",
@@ -2951,9 +2869,9 @@
               "en": "a dictionary"
             },
             {
-              "w": "das Magazin",
+              "w": "das Bilderbuch",
               "g": "n",
-              "en": "a journal"
+              "en": "a picture book"
             }
           ]
         },
@@ -2980,24 +2898,24 @@
               "en": "a guidebook"
             },
             {
-              "w": "die Zeitung",
-              "g": "f",
-              "en": "a newspaper"
-            },
-            {
-              "w": "die Zeitschrift",
-              "g": "f",
-              "en": "a magazine"
-            },
-            {
               "w": "die Biografie",
               "g": "f",
               "en": "a biography"
             },
             {
-              "w": "die Geschichte",
+              "w": "die Novelle",
               "g": "f",
-              "en": "a story"
+              "en": "a novella"
+            },
+            {
+              "w": "die Grammatik",
+              "g": "f",
+              "en": "a grammar book"
+            },
+            {
+              "w": "die Chronik",
+              "g": "f",
+              "en": "a chronicle"
             },
             {
               "w": "das Kochbuch",
@@ -3005,9 +2923,9 @@
               "en": "a cookbook"
             },
             {
-              "w": "das Tagebuch",
+              "w": "das Märchenbuch",
               "g": "n",
-              "en": "a diary"
+              "en": "a fairy-tale book"
             },
             {
               "w": "das Wörterbuch",
@@ -3015,20 +2933,20 @@
               "en": "a dictionary"
             },
             {
-              "w": "das Magazin",
+              "w": "das Bilderbuch",
               "g": "n",
-              "en": "a journal"
+              "en": "a picture book"
             }
           ]
         }
       },
       "say": {
-        "m": "Im Zug liest er in der Öffentlichkeit den {A}; den {B} versteckt er daheim im Nachttisch.",
-        "f": "Im Zug liest er in der Öffentlichkeit die {A}; die {B} versteckt er daheim im Nachttisch.",
-        "n": "Im Zug liest er in der Öffentlichkeit das {A}; das {B} versteckt er daheim im Nachttisch."
+        "m": "In der Öffentlichkeit liest er den {A}. Der Umschlag ist echt. Darin steckt der {B}.",
+        "f": "In der Öffentlichkeit liest er die {A}. Der Umschlag ist echt. Darin steckt die {B}.",
+        "n": "In der Öffentlichkeit liest er das {A}. Der Umschlag ist echt. Darin steckt das {B}."
       },
-      "en": "On the train he reads the {A} in public; he hides the {B} in his bedside drawer at home.",
-      "ask": "What does he read on the train?",
+      "en": "In public he reads the {A}. The cover is real. Inside it is the {B}.",
+      "ask": "What is he really reading on the train?",
       "answers": [
         {
           "t": "The {A}",
@@ -3043,27 +2961,27 @@
           "r": "added"
         },
         {
-          "t": "He never reads on trains",
+          "t": "Nothing, he only looks at the cover",
           "r": "lost"
         },
         {
-          "t": "He hides both in his drawer",
+          "t": "The newspaper of the man next to him",
           "r": "lost"
         },
         {
-          "t": "He sleeps on the train",
+          "t": "Something on his phone",
           "r": "lost"
         }
       ],
-      "why": "He reads the {A} in public on the train and keeps the {B} hidden at home."
+      "why": "Only the cover belongs to the {A}: he doesn't want people to see the {B}."
     },
     {
       "id": "adv5-st-30",
       "i": 29,
       "w": "bar",
       "v": "cynic@4",
-      "say": "Der Stand akzeptiert nur bar, was auf einem winzigen Zettel hinter drei Kisten Äpfel steht.",
-      "en": "The stall only takes cash, which is written on a tiny note behind three crates of apples.",
+      "say": "Am Stand kann man nur bar bezahlen, was auf einem winzigen Zettel hinter drei Kisten Äpfeln steht.",
+      "en": "At the stall you can only pay in cash, which it says on a tiny note behind three crates of apples.",
       "ask": "What annoys him about the stall?",
       "answers": [
         {
@@ -3117,9 +3035,9 @@
               "en": "a pomegranate"
             },
             {
-              "w": "der Kürbis",
+              "w": "der Muffin",
               "g": "m",
-              "en": "a pumpkin"
+              "en": "a muffin"
             },
             {
               "w": "die Birne",
@@ -3140,26 +3058,6 @@
               "w": "die Orange",
               "g": "f",
               "en": "an orange"
-            },
-            {
-              "w": "das Obst",
-              "g": "n",
-              "en": "the fruit"
-            },
-            {
-              "w": "das Stück Melone",
-              "g": "n",
-              "en": "a slice of melon"
-            },
-            {
-              "w": "das Stück Mango",
-              "g": "n",
-              "en": "a slice of mango"
-            },
-            {
-              "w": "das Stück Ananas",
-              "g": "n",
-              "en": "a slice of pineapple"
             }
           ]
         },
@@ -3181,9 +3079,9 @@
               "en": "a pomegranate"
             },
             {
-              "w": "der Kürbis",
+              "w": "der Muffin",
               "g": "m",
-              "en": "a pumpkin"
+              "en": "a muffin"
             },
             {
               "w": "die Birne",
@@ -3204,64 +3102,43 @@
               "w": "die Orange",
               "g": "f",
               "en": "an orange"
-            },
-            {
-              "w": "das Obst",
-              "g": "n",
-              "en": "the fruit"
-            },
-            {
-              "w": "das Stück Melone",
-              "g": "n",
-              "en": "a slice of melon"
-            },
-            {
-              "w": "das Stück Mango",
-              "g": "n",
-              "en": "a slice of mango"
-            },
-            {
-              "w": "das Stück Ananas",
-              "g": "n",
-              "en": "a slice of pineapple"
             }
           ]
         }
       },
       "say": {
-        "m": "Soll ich offen sagen, dass ich den {A} nicht mag? Ja, ich nehme einfach den {B}.",
-        "f": "Soll ich offen sagen, dass ich die {A} nicht mag? Ja, ich nehme einfach die {B}.",
-        "n": "Soll ich offen sagen, dass ich das {A} nicht mag? Ja, ich nehme einfach das {B}."
+        "m": "Soll ich offen sagen, dass ich den {A} nicht mag? Sie hat ihn extra für mich gekauft. Ich sage lieber, ich hebe ihn mir auf, und esse den {B}.",
+        "f": "Soll ich offen sagen, dass ich die {A} nicht mag? Sie hat sie extra für mich gekauft. Ich sage lieber, ich hebe sie mir auf, und esse die {B}."
       },
-      "en": "Should I say openly that I dislike the {A}? Yes, I'll just take the {B}.",
-      "ask": "What does he choose from the bowl?",
+      "en": "Should I say openly that I don't like the {A}? She bought it specially for me. I'd rather say that I'm saving it for later, and eat the {B}.",
+      "ask": "What will she think?",
       "answers": [
         {
-          "t": "He chooses the {B}",
+          "t": "That he's looking forward to the {A}",
           "r": "right"
         },
         {
-          "t": "He chooses the {A}",
+          "t": "That he can't stand the {A}",
           "r": "refused"
         },
         {
-          "t": "He takes both",
+          "t": "That the {A} has gone bad",
           "r": "added"
         },
         {
-          "t": "He takes nothing at all",
+          "t": "That he has already eaten the {A}",
           "r": "lost"
         },
         {
-          "t": "He eats the {A} politely",
+          "t": "That he paid for the {B}",
           "r": "literal"
         },
         {
-          "t": "The bowl is empty",
+          "t": "That he isn't hungry at all",
           "r": "lost"
         }
       ],
-      "why": "He dislikes the {A} and picks the {B} instead."
+      "why": "He doesn't dare to be open, so she'll believe the kind version."
     },
     {
       "id": "adv5-st-32",
@@ -3282,9 +3159,9 @@
               "en": "a fern"
             },
             {
-              "w": "der Basilikum",
+              "w": "der Lavendel",
               "g": "m",
-              "en": "a basil plant"
+              "en": "a lavender plant"
             },
             {
               "w": "der Rosmarin",
@@ -3322,14 +3199,14 @@
               "en": "a daisy"
             },
             {
-              "w": "das Moos",
+              "w": "das Basilikum",
               "g": "n",
-              "en": "a moss pot"
+              "en": "a basil plant"
             },
             {
               "w": "das Bäumchen",
               "g": "n",
-              "en": "a bonsai tree"
+              "en": "a little tree"
             }
           ]
         },
@@ -3346,9 +3223,9 @@
               "en": "a fern"
             },
             {
-              "w": "der Basilikum",
+              "w": "der Lavendel",
               "g": "m",
-              "en": "a basil plant"
+              "en": "a lavender plant"
             },
             {
               "w": "der Rosmarin",
@@ -3386,52 +3263,52 @@
               "en": "a daisy"
             },
             {
-              "w": "das Moos",
+              "w": "das Basilikum",
               "g": "n",
-              "en": "a moss pot"
+              "en": "a basil plant"
             },
             {
               "w": "das Bäumchen",
               "g": "n",
-              "en": "a bonsai tree"
+              "en": "a little tree"
             }
           ]
         }
       },
       "say": {
-        "m": "Der {A} wächst gut am Fenster; der {B} hat nach vier Tagen aufgegeben.",
-        "f": "Die {A} wächst gut am Fenster; die {B} hat nach vier Tagen aufgegeben.",
-        "n": "Das {A} wächst gut am Fenster; das {B} hat nach vier Tagen aufgegeben."
+        "m": "Der {A} wächst gut. Der {B} hat nach vier Tagen aufgegeben. Dem hatte ich allerdings auch meine Witze erzählt.",
+        "f": "Die {A} wächst gut. Die {B} hat nach vier Tagen aufgegeben. Der hatte ich allerdings auch meine Witze erzählt.",
+        "n": "Das {A} wächst gut. Das {B} hat nach vier Tagen aufgegeben. Dem hatte ich allerdings auch meine Witze erzählt."
       },
-      "en": "The {A} grows well by the window; the {B} gave up after four days.",
-      "ask": "Which plant is doing well?",
+      "en": "The {A} is growing well. The {B} gave up after four days. Mind you, that was the one I had told my jokes to.",
+      "ask": "What does he blame for the end of the {B}?",
       "answers": [
         {
-          "t": "The {A}",
+          "t": "His own jokes",
           "r": "right"
         },
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "Both plants are thriving",
+          "t": "Too little water",
           "r": "added"
         },
         {
-          "t": "Neither plant survived",
+          "t": "The dark window",
           "r": "lost"
         },
         {
-          "t": "He moved both into the cellar",
+          "t": "The shop that sold it",
           "r": "lost"
         },
         {
-          "t": "Both are plastic plants",
+          "t": "The cold weather",
           "r": "lost"
         }
       ],
-      "why": "The {A} grows well by the window, whereas the {B} wilted in four days."
+      "why": "He laughs at himself: only the plant that had to listen to him gave up."
     },
     {
       "id": "adv5-st-33",
@@ -3510,7 +3387,7 @@
       "i": 26,
       "w": "direkt",
       "v": "literal@4",
-      "say": "Das Schild versprach «Direkt zum See», doch der Weg führte erst zwei Kilometer bergauf.",
+      "say": "Das Schild versprach „Direkt zum See“, doch der Weg führte erst zwei Kilometer bergauf.",
       "en": "The sign promised 'Directly to the lake', yet the path first led two kilometres uphill.",
       "ask": "What was wrong with the sign?",
       "answers": [
@@ -3559,7 +3436,7 @@
           "schlecht"
         ],
         [
-          "langsam"
+          "miserabel"
         ],
         [
           "schief"
@@ -3568,7 +3445,7 @@
           "schrecklich"
         ],
         [
-          "anders"
+          "gar nicht"
         ]
       ],
       "why": "\"Trotzdem\" sets up a contrast: supposedly the repair went well, yet it still sounds awful."
@@ -3592,19 +3469,19 @@
         ],
         [
           "schlecht",
-          "Schirme"
+          "Briefkästen"
         ],
         [
           "leise",
           "Fenster"
         ],
         [
-          "sauber",
-          "Türen"
+          "sanft",
+          "Fenster"
         ],
         [
           "schlecht",
-          "Bücher"
+          "Kühlschränke"
         ]
       ],
       "why": "Playing the violin badly makes neighbours shut their windows."
@@ -3625,7 +3502,7 @@
           "ungeduldig"
         ],
         [
-          "frierend"
+          "fluchend"
         ],
         [
           "nervös"
@@ -3634,7 +3511,7 @@
           "unruhig"
         ],
         [
-          "draußen"
+          "wütend"
         ]
       ],
       "why": "\"Obwohl\" signals contrast: despite the delay and cold, she remained patient."
@@ -3645,35 +3522,35 @@
       "w": "höflich",
       "v": "fewwords@3",
       "gaps": 2,
-      "say": "Sie lehnte das zweite Stück Kuchen ___ ab, obwohl sie noch ___ war.",
-      "en": "She refused the second piece of cake politely, even though she was still hungry.",
+      "say": "Sie lehnte den steinharten Kuchen ___ ab: „Vielen Dank, ich bin leider schon ___.“",
+      "en": "She politely turned down the rock-hard cake: \"Thank you very much, I'm afraid I'm already full.\"",
       "options": [
-        [
-          "höflich",
-          "hungrig"
-        ],
         [
           "höflich",
           "satt"
         ],
         [
-          "unhöflich",
+          "höflich",
           "hungrig"
         ],
         [
-          "kalt",
-          "müde"
-        ],
-        [
-          "höflich",
-          "eingeschlafen"
+          "unhöflich",
+          "satt"
         ],
         [
           "barsch",
           "hungrig"
+        ],
+        [
+          "höflich",
+          "neugierig"
+        ],
+        [
+          "wütend",
+          "satt"
         ]
       ],
-      "why": "Refusing politely even though still hungry creates the exact contrast."
+      "why": "A thank-you and an excuse: she's being polite about a terrible cake."
     },
     {
       "id": "adv5-wf-5",
@@ -3733,7 +3610,7 @@
           "hastig"
         ],
         [
-          "blind"
+          "schreiend"
         ],
         [
           "hektisch"
@@ -3760,7 +3637,7 @@
         ],
         [
           "heimlich",
-          "Wetterlage"
+          "Zahnbürste"
         ],
         [
           "stolz",
@@ -3768,10 +3645,10 @@
         ],
         [
           "heimlich",
-          "Lampe"
+          "Kekspackung"
         ],
         [
-          "frech",
+          "vor aller Augen",
           "Katze"
         ]
       ],
@@ -3796,19 +3673,19 @@
         ],
         [
           "nervös",
-          "Stiefeln"
+          "Zehen"
         ],
         [
           "friedlich",
           "Fingern"
         ],
         [
-          "heiter",
-          "Schlüsseln"
+          "gelangweilt",
+          "Fingern"
         ],
         [
-          "träge",
-          "Ellbogen"
+          "nervös",
+          "Knien"
         ]
       ],
       "why": "Drumming your fingers on the wheel before a first driving test shows nerves."
@@ -3862,15 +3739,15 @@
         ],
         [
           "wütend",
-          "ersten"
+          "vorletzten"
         ],
         [
           "sanft",
           "fünften"
         ],
         [
-          "dankbar",
-          "dritten"
+          "zufrieden",
+          "fünften"
         ],
         [
           "liebevoll",
@@ -3893,7 +3770,7 @@
           "Pfütze"
         ],
         [
-          "bitter",
+          "widerwillig",
           "Pfütze"
         ],
         [
@@ -3909,7 +3786,7 @@
           "Brücke"
         ],
         [
-          "finster",
+          "vorsichtig",
           "Pfütze"
         ]
       ],
@@ -3940,7 +3817,7 @@
           "schnell"
         ],
         [
-          "hungrig"
+          "pünktlich"
         ]
       ],
       "why": "Icy roads make you want reassurance that someone arrived safely."
@@ -3951,35 +3828,35 @@
       "w": "von Hand",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Der Wollpullover lief ein, weil ich die ___ statt ihn ___ zu waschen benutzte.",
-      "en": "The wool jumper shrank because I used the washing machine instead of washing it by hand.",
+      "say": "Auf dem Etikett stand: „Nur ___ waschen.“ Das habe ich zu spät gelesen. Jetzt passt der Pullover nur noch ___.",
+      "en": "The label said: \"Wash by hand only.\" I read that too late. Now the jumper only fits the dog.",
       "options": [
         [
-          "Maschine",
-          "von Hand"
+          "von Hand",
+          "dem Hund"
         ],
         [
-          "Wanne",
-          "von Hand"
+          "von Hand",
+          "mir"
         ],
         [
-          "Maschine",
-          "zufällig"
+          "von Hand",
+          "uns beiden"
         ],
         [
-          "Bürste",
-          "von Hand"
+          "bei 60 Grad",
+          "dem Hund"
         ],
         [
-          "Maschine",
-          "im Freien"
+          "in der Maschine",
+          "dem Hund"
         ],
         [
-          "Seife",
-          "von Hand"
+          "von Hand",
+          "meinem Bett"
         ]
       ],
-      "why": "Wool shrinks in the machine when not washed by hand."
+      "why": "It went into the machine and shrank."
     },
     {
       "id": "adv5-wf-14",
@@ -4000,7 +3877,7 @@
         ],
         [
           "persönlich",
-          "Kino"
+          "Fernsehen"
         ],
         [
           "online",
@@ -4012,7 +3889,7 @@
         ],
         [
           "persönlich",
-          "Garten"
+          "Urlaub"
         ]
       ],
       "why": "When email isn't accepted for a passport, you must appear in person at the office."
@@ -4031,24 +3908,24 @@
           "Wort"
         ],
         [
+          "streitend",
+          "Wort"
+        ],
+        [
+          "singend",
+          "Wort"
+        ],
+        [
           "schweigend",
           "Rad"
         ],
         [
-          "laut",
+          "plaudernd",
           "Wort"
         ],
         [
           "schweigend",
-          "Ziel"
-        ],
-        [
-          "warm",
-          "Wort"
-        ],
-        [
-          "paarweise",
-          "Wort"
+          "Fenster"
         ]
       ],
       "why": "Driving in silence without a single word follows a big argument."
@@ -4075,10 +3952,10 @@
           "getrennt"
         ],
         [
-          "mühelos"
+          "einzeln"
         ],
         [
-          "rundum"
+          "hintereinander"
         ]
       ],
       "why": "A narrow lane stops two bikes from fitting side by side."
@@ -4110,11 +3987,11 @@
         ],
         [
           "nacheinander",
-          "schnell"
+          "einzeln"
         ],
         [
-          "kopfüber",
-          "zusammen"
+          "gemeinsam",
+          "einzeln"
         ]
       ],
       "why": "On a wobbly bridge you cross one by one instead of all together."
@@ -4138,7 +4015,7 @@
         ],
         [
           "nicht",
-          "auf links"
+          "von hinten"
         ],
         [
           "sofort",
@@ -4146,7 +4023,7 @@
         ],
         [
           "nicht",
-          "vergeblich"
+          "alle auf einmal"
         ],
         [
           "oft",
@@ -4174,19 +4051,19 @@
         ],
         [
           "geschlossenen",
-          "bergauf"
+          "schlafend"
         ],
         [
           "geschlossenen",
-          "direkt"
+          "geduldig"
         ],
         [
-          "köstlichen",
+          "offenen",
           "hin und her"
         ],
         [
           "geschlossenen",
-          "seitwärts"
+          "davon"
         ]
       ],
       "why": "A restless bear paces back and forth in front of a closed gate."
@@ -4207,16 +4084,16 @@
           "auswendig"
         ],
         [
-          "versehentlich"
+          "in Stichworten"
         ],
         [
-          "pünktlich"
+          "nur halb"
         ],
         [
           "privat"
         ],
         [
-          "zu schnell"
+          "in einem Satz"
         ]
       ],
       "why": "Reading word for word is the direct contrast to giving a short summary."
@@ -4243,12 +4120,12 @@
           "weit"
         ],
         [
-          "vergeblich",
-          "sauber"
+          "erfolgreich",
+          "weit"
         ],
         [
-          "eifrig",
-          "weit"
+          "leise",
+          "nah"
         ],
         [
           "stumm",
@@ -4276,7 +4153,7 @@
         ],
         [
           "Sandalen",
-          "bekleidet"
+          "in Stiefeln"
         ],
         [
           "Mütze",
@@ -4284,7 +4161,7 @@
         ],
         [
           "Sandalen",
-          "auf links"
+          "in Sandalen"
         ],
         [
           "Schlüssel",
@@ -4306,19 +4183,19 @@
           "auf Zehenspitzen"
         ],
         [
-          "paarweise"
+          "im Laufschritt"
         ],
         [
-          "schwer"
+          "mit schweren Schritten"
         ],
         [
-          "eifrig"
+          "singend"
         ],
         [
-          "flott"
+          "in Holzschuhen"
         ],
         [
-          "plump"
+          "laut klatschend"
         ]
       ],
       "why": "Walking on tiptoe keeps footsteps quiet around a sleeping baby."
@@ -4342,15 +4219,15 @@
         ],
         [
           "Anrufe",
-          "barfuß"
+          "am Telefon"
         ],
         [
           "Besuche",
           "von Angesicht zu Angesicht"
         ],
         [
-          "Anrufe",
-          "getrennt"
+          "Nachrichten",
+          "schriftlich"
         ],
         [
           "Spaziergänge",
@@ -4378,11 +4255,11 @@
         ],
         [
           "Nähte",
-          "Schritt für Schritt"
+          "ordentlich"
         ],
         [
           "Taschen",
-          "kopfüber"
+          "richtig herum"
         ],
         [
           "Ärmel",
@@ -4390,7 +4267,7 @@
         ],
         [
           "Streifen",
-          "halbwegs"
+          "richtig herum"
         ]
       ],
       "why": "Seams show on the outside when a T-shirt is worn inside out."
@@ -4408,19 +4285,19 @@
           "ununterbrochen"
         ],
         [
-          "zufällig"
+          "gelegentlich"
         ],
         [
-          "in Eile"
+          "mit Pausen"
         ],
         [
           "zu Fuß"
         ],
         [
-          "für immer"
+          "mit Unterbrechungen"
         ],
         [
-          "im Voraus"
+          "in Etappen"
         ]
       ],
       "why": "Driving six hours without a single stop means driving non-stop."
@@ -4431,8 +4308,8 @@
       "w": "direkt",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Dieser Zug fährt ___ zum Flughafen, ganz ohne ___.",
-      "en": "This train goes directly to the airport, completely without changing trains.",
+      "say": "Der Zug fährt ___ zum Flughafen, kein Halt, kein ___. Nur eben ohne mich.",
+      "en": "The train goes directly to the airport, no stops, no changing. Just without me.",
       "options": [
         [
           "direkt",
@@ -4440,26 +4317,26 @@
         ],
         [
           "direkt",
-          "Sitze"
+          "Ziel"
         ],
         [
-          "langsam",
+          "mit vielen Pausen",
           "Umsteigen"
         ],
         [
-          "rückwärts",
+          "in Etappen",
           "Umsteigen"
         ],
         [
           "direkt",
-          "Fahrkarten"
+          "Flugzeug"
         ],
         [
-          "indirekt",
+          "nie",
           "Umsteigen"
         ]
       ],
-      "why": "A train going directly to the airport requires no changes."
+      "why": "It would be the perfect train, if he had caught it."
     },
     {
       "id": "adv5-wf-28",
@@ -4480,7 +4357,7 @@
         ],
         [
           "getrennt",
-          "trocken"
+          "sauber"
         ],
         [
           "von Hand",
@@ -4488,11 +4365,11 @@
         ],
         [
           "getrennt",
-          "kalt"
+          "weiß"
         ],
         [
-          "heimlich",
-          "rosa"
+          "zusammen",
+          "weiß"
         ]
       ],
       "why": "Red dye turns white laundry pink unless washed separately."
@@ -4516,10 +4393,10 @@
           "auswendig"
         ],
         [
-          "laut"
+          "im Badezimmer"
         ],
         [
-          "pünktlich"
+          "allein"
         ],
         [
           "absichtlich"
@@ -4554,10 +4431,10 @@
         ],
         [
           "kaputt",
-          "per Post"
+          "kontaktlos"
         ],
         [
-          "frei",
+          "repariert",
           "bar"
         ]
       ],
@@ -4582,13 +4459,13 @@
           "flüsternd"
         ],
         [
-          "privat"
+          "nur in Gedanken"
         ],
         [
-          "vergeblich"
+          "insgeheim"
         ],
         [
-          "höflich"
+          "gar nicht"
         ]
       ],
       "why": "The opposite of whispering behind his back is disagreeing openly."
@@ -4611,8 +4488,8 @@
           "Nacken"
         ],
         [
-          "schlecht",
-          "Ticket"
+          "gut",
+          "Knie"
         ],
         [
           "tief",
@@ -4620,7 +4497,7 @@
         ],
         [
           "schlecht",
-          "Bahnhof"
+          "Appetit"
         ],
         [
           "fest",
@@ -4635,8 +4512,8 @@
       "w": "ruhig",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Als der ___ ausfiel, zündete Oma ___ drei Kerzen an.",
-      "en": "When the power went out, Grandma calmly lit three candles.",
+      "say": "Als der ___ ausfiel, riefen alle durcheinander. Nur Oma zündete ___ drei Kerzen an.",
+      "en": "When the power went out, everybody shouted at once. Only Grandma calmly lit three candles.",
       "options": [
         [
           "Strom",
@@ -4648,7 +4525,7 @@
         ],
         [
           "Strom",
-          "wütend"
+          "schreiend"
         ],
         [
           "Bus",
@@ -4656,14 +4533,14 @@
         ],
         [
           "Strom",
-          "hastig"
+          "panisch"
         ],
         [
           "Wind",
           "ruhig"
         ]
       ],
-      "why": "When the electricity goes out, calmly lighting candles shows composure."
+      "why": "\"Only Grandma\" makes her the exception: no panic, just candles."
     },
     {
       "id": "adv5-wf-34",
@@ -4688,15 +4565,15 @@
         ],
         [
           "Nachricht",
-          "bar"
-        ],
-        [
-          "Torte",
-          "persönlich"
+          "per Post"
         ],
         [
           "Nachricht",
-          "ununterbrochen"
+          "telefonisch"
+        ],
+        [
+          "Nachricht",
+          "aus der Ferne"
         ]
       ],
       "why": "Good news is delivered in person rather than over the phone."
@@ -4727,12 +4604,12 @@
           "bar"
         ],
         [
-          "Gabel",
-          "getrennt"
+          "Speisekarte",
+          "zusammen"
         ],
         [
-          "Rechnung",
-          "offen"
+          "Quittung",
+          "zusammen"
         ]
       ],
       "why": "One single bill contradicts asking to pay separately."
