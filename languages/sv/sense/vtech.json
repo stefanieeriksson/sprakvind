@@ -1,0 +1,3874 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "sv",
+  "pack": "vtech",
+  "subtext": [
+    {
+      "id": "vtech-st-1",
+      "i": 1,
+      "w": "ladda upp",
+      "v": "deadpan@3",
+      "say": "Min syster laddar upp sina akvareller. De är hemska. Jag har tre på väggen.",
+      "en": "My sister uploads her watercolours. They’re terrible. I have three on my wall.",
+      "ask": "Why are they on her wall?",
+      "answers": [
+        {
+          "t": "Because she loves her sister",
+          "r": "right"
+        },
+        {
+          "t": "Because she likes terrible art",
+          "r": "literal"
+        },
+        {
+          "t": "Because they cover a hole",
+          "r": "lost"
+        },
+        {
+          "t": "Because one of them is quite good",
+          "r": "part"
+        },
+        {
+          "t": "Because nobody would buy them",
+          "r": "lost"
+        },
+        {
+          "t": "Because she won them in a raffle",
+          "r": "lost"
+        }
+      ],
+      "why": "She says \"hemska\", but nobody hangs up three terrible paintings for the art."
+    },
+    {
+      "id": "vtech-st-2",
+      "i": 9,
+      "w": "söka på nätet",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en glödlampa",
+              "g": "c",
+              "en": "a light bulb"
+            },
+            {
+              "w": "en dörrmatta",
+              "g": "c",
+              "en": "a doormat"
+            },
+            {
+              "w": "en tandborste",
+              "g": "c",
+              "en": "a toothbrush"
+            },
+            {
+              "w": "en skohylla",
+              "g": "c",
+              "en": "a shoe rack"
+            },
+            {
+              "w": "ett lakan",
+              "g": "n",
+              "en": "a sheet"
+            },
+            {
+              "w": "ett paraply",
+              "g": "n",
+              "en": "an umbrella"
+            },
+            {
+              "w": "ett skosnöre",
+              "g": "n",
+              "en": "a shoelace"
+            },
+            {
+              "w": "ett durkslag",
+              "g": "n",
+              "en": "a colander"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en harpa",
+              "g": "c",
+              "en": "a harp"
+            },
+            {
+              "w": "en segelbåt",
+              "g": "c",
+              "en": "a sailing boat"
+            },
+            {
+              "w": "en popcornmaskin",
+              "g": "c",
+              "en": "a popcorn machine"
+            },
+            {
+              "w": "en riddarrustning",
+              "g": "c",
+              "en": "a suit of armour"
+            },
+            {
+              "w": "ett dragspel",
+              "g": "n",
+              "en": "an accordion"
+            },
+            {
+              "w": "ett flipperspel",
+              "g": "n",
+              "en": "a pinball machine"
+            },
+            {
+              "w": "ett teleskop",
+              "g": "n",
+              "en": "a telescope"
+            },
+            {
+              "w": "ett växthus",
+              "g": "n",
+              "en": "a greenhouse"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag sökte på nätet efter {A+}. Tre timmar senare ägde jag {B+}. Jag skyller på musen.",
+        "n": "Jag sökte på nätet efter {A+}. Tre timmar senare ägde jag {B+}. Jag skyller på musen."
+      },
+      "en": "I searched online for {A+}. Three hours later I owned {B+}. I blame the mouse.",
+      "ask": "Which one is on its way to him?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but a better one",
+          "r": "part"
+        },
+        {
+          "t": "A new mouse",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he changed his mind",
+          "r": "lost"
+        }
+      ],
+      "why": "What he looked for and what he bought are two different things."
+    },
+    {
+      "id": "vtech-st-3",
+      "i": 24,
+      "w": "sätta på",
+      "v": "literal@5",
+      "say": "Hon sa: ”Sätt på potatisen.” Jag satte på den en mössa. Hon menade tydligen spisen.",
+      "en": "She said: 'Sätt på potatisen.' I put a hat on it. Apparently she meant the cooker.",
+      "ask": "What did she want?",
+      "answers": [
+        {
+          "t": "The potatoes boiling",
+          "r": "right"
+        },
+        {
+          "t": "The potatoes warmly dressed",
+          "r": "literal"
+        },
+        {
+          "t": "A new cooker",
+          "r": "lost"
+        },
+        {
+          "t": "The potatoes peeled",
+          "r": "part"
+        },
+        {
+          "t": "Some help with the shopping",
+          "r": "lost"
+        },
+        {
+          "t": "The radio on",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Sätta på\" is to turn something on, but also to put something on. \"Sätt på potatisen\" means: start cooking it."
+    },
+    {
+      "id": "vtech-st-4",
+      "i": 8,
+      "w": "radera",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en bild",
+              "g": "c",
+              "en": "a picture"
+            },
+            {
+              "w": "en dikt",
+              "g": "c",
+              "en": "a poem"
+            },
+            {
+              "w": "en video",
+              "g": "c",
+              "en": "a video"
+            },
+            {
+              "w": "en låt",
+              "g": "c",
+              "en": "a song"
+            },
+            {
+              "w": "ett brev",
+              "g": "n",
+              "en": "a letter"
+            },
+            {
+              "w": "ett röstmeddelande",
+              "g": "n",
+              "en": "a voice message"
+            },
+            {
+              "w": "ett album",
+              "g": "n",
+              "en": "an album"
+            },
+            {
+              "w": "ett kort",
+              "g": "n",
+              "en": "a card"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en bild",
+              "g": "c",
+              "en": "a picture"
+            },
+            {
+              "w": "en dikt",
+              "g": "c",
+              "en": "a poem"
+            },
+            {
+              "w": "en video",
+              "g": "c",
+              "en": "a video"
+            },
+            {
+              "w": "en låt",
+              "g": "c",
+              "en": "a song"
+            },
+            {
+              "w": "ett brev",
+              "g": "n",
+              "en": "a letter"
+            },
+            {
+              "w": "ett röstmeddelande",
+              "g": "n",
+              "en": "a voice message"
+            },
+            {
+              "w": "ett album",
+              "g": "n",
+              "en": "an album"
+            },
+            {
+              "w": "ett kort",
+              "g": "n",
+              "en": "a card"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} raderade han inför alla på festen. {B+} tar han fram när han tror att vi sover.",
+        "n": "{A+} raderade han inför alla på festen. {B+} tar han fram när han tror att vi sover."
+      },
+      "en": "He deleted {A+} in front of everyone at the party. {B+} he gets out when he thinks we’re asleep.",
+      "ask": "What can’t he let go of?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The party",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he has moved on",
+          "r": "lost"
+        },
+        {
+          "t": "His old phone",
+          "r": "lost"
+        }
+      ],
+      "why": "The deleting was for the audience. What he does at night is the truth."
+    },
+    {
+      "id": "vtech-st-5",
+      "i": 25,
+      "w": "stänga av",
+      "v": "undecided@3",
+      "say": "Jag stängde av tvättmaskinen mitt i. Sedan ångrade jag mig. Sedan ångrade jag att jag ångrade mig. Tröjorna väntar.",
+      "en": "I turned off the washing machine halfway through. Then I regretted it. Then I regretted regretting it. The jumpers are waiting.",
+      "ask": "How is the washing going?",
+      "answers": [
+        {
+          "t": "It isn’t going anywhere",
+          "r": "right"
+        },
+        {
+          "t": "It’s waiting for a better machine",
+          "r": "literal"
+        },
+        {
+          "t": "It’s finished and folded",
+          "r": "lost"
+        },
+        {
+          "t": "It’s hanging on the line",
+          "r": "lost"
+        },
+        {
+          "t": "It’s nearly done",
+          "r": "part"
+        },
+        {
+          "t": "It has all shrunk",
+          "r": "lost"
+        }
+      ],
+      "why": "He switches his opinion back and forth, and meanwhile the machine is standing still."
+    },
+    {
+      "id": "vtech-st-6",
+      "i": 16,
+      "w": "spela in",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en visa",
+              "g": "c",
+              "en": "a folk song"
+            },
+            {
+              "w": "en vals",
+              "g": "c",
+              "en": "a waltz"
+            },
+            {
+              "w": "en serenad",
+              "g": "c",
+              "en": "a serenade"
+            },
+            {
+              "w": "en psalm",
+              "g": "c",
+              "en": "a hymn"
+            },
+            {
+              "w": "ett gitarrsolo",
+              "g": "n",
+              "en": "a guitar solo"
+            },
+            {
+              "w": "ett pianostycke",
+              "g": "n",
+              "en": "a piano piece"
+            },
+            {
+              "w": "ett flöjtsolo",
+              "g": "n",
+              "en": "a flute solo"
+            },
+            {
+              "w": "ett dragspelsnummer",
+              "g": "n",
+              "en": "an accordion number"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en borrmaskin",
+              "g": "c",
+              "en": "a drill"
+            },
+            {
+              "w": "en dammsugare",
+              "g": "c",
+              "en": "a vacuum cleaner"
+            },
+            {
+              "w": "en gräsklippare",
+              "g": "c",
+              "en": "a lawnmower"
+            },
+            {
+              "w": "en mås",
+              "g": "c",
+              "en": "a seagull"
+            },
+            {
+              "w": "ett billarm",
+              "g": "n",
+              "en": "a car alarm"
+            },
+            {
+              "w": "ett tåg",
+              "g": "n",
+              "en": "a train"
+            },
+            {
+              "w": "ett flygplan",
+              "g": "n",
+              "en": "a plane"
+            },
+            {
+              "w": "ett brandlarm",
+              "g": "n",
+              "en": "a fire alarm"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag spelade in {A+} till svärmor. I bakgrunden hörs {B+}. Hon ringde och frågade vem den duktiga solisten var.",
+        "n": "Jag spelade in {A+} till svärmor. I bakgrunden hörs {B+}. Hon ringde och frågade vem den duktiga solisten var."
+      },
+      "en": "I recorded {A+} for my mother-in-law. In the background you can hear {B+}. She rang to ask who the talented soloist was.",
+      "ask": "What did his mother-in-law like best?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "His singing voice",
+          "r": "literal"
+        },
+        {
+          "t": "The silence at the end",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, she hung up",
+          "r": "lost"
+        }
+      ],
+      "why": "She doesn’t mean him. That’s his joke about his own playing."
+    },
+    {
+      "id": "vtech-st-7",
+      "i": 21,
+      "w": "säkerhetskopiera",
+      "v": "fewwords@4",
+      "say": "Datorn ligger i sjön. Filerna är hos mig. Säkerhetskopierade i går. Byt strumpor.",
+      "en": "Your computer’s in the lake. The files are at my place. Backed up yesterday. Change your socks.",
+      "ask": "How bad is it?",
+      "answers": [
+        {
+          "t": "Not bad, the files are safe",
+          "r": "right"
+        },
+        {
+          "t": "Bad, the socks are wet",
+          "r": "literal"
+        },
+        {
+          "t": "Very bad, everything is gone",
+          "r": "lost"
+        },
+        {
+          "t": "Half the files are gone",
+          "r": "part"
+        },
+        {
+          "t": "Not bad, the computer still works",
+          "r": "lost"
+        },
+        {
+          "t": "Bad, somebody took the files",
+          "r": "lost"
+        }
+      ],
+      "why": "Only the computer is lost. \"Byt strumpor\" is his way of taking care of somebody."
+    },
+    {
+      "id": "vtech-st-8",
+      "i": 28,
+      "w": "prenumerera",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en modetidning",
+              "g": "c",
+              "en": "a fashion magazine"
+            },
+            {
+              "w": "en inredningstidning",
+              "g": "c",
+              "en": "a home decor magazine"
+            },
+            {
+              "w": "en datortidning",
+              "g": "c",
+              "en": "a computer magazine"
+            },
+            {
+              "w": "en skvallertidning",
+              "g": "c",
+              "en": "a gossip magazine"
+            },
+            {
+              "w": "ett modemagasin",
+              "g": "n",
+              "en": "a fashion magazine"
+            },
+            {
+              "w": "ett inredningsmagasin",
+              "g": "n",
+              "en": "a home decor magazine"
+            },
+            {
+              "w": "ett popmagasin",
+              "g": "n",
+              "en": "a pop magazine"
+            },
+            {
+              "w": "ett ekonomimagasin",
+              "g": "n",
+              "en": "a business magazine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en fisketidning",
+              "g": "c",
+              "en": "a fishing magazine"
+            },
+            {
+              "w": "en båttidning",
+              "g": "c",
+              "en": "a boating magazine"
+            },
+            {
+              "w": "en skärgårdstidning",
+              "g": "c",
+              "en": "an archipelago magazine"
+            },
+            {
+              "w": "en sjöfartstidning",
+              "g": "c",
+              "en": "a shipping magazine"
+            },
+            {
+              "w": "ett fiskemagasin",
+              "g": "n",
+              "en": "a fishing magazine"
+            },
+            {
+              "w": "ett båtmagasin",
+              "g": "n",
+              "en": "a boating magazine"
+            },
+            {
+              "w": "ett sjömagasin",
+              "g": "n",
+              "en": "a maritime magazine"
+            },
+            {
+              "w": "ett skärgårdsmagasin",
+              "g": "n",
+              "en": "an archipelago magazine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+}? Så roligt! Men det är till morfar, och han har fiskat varje dag i sextio år. Skulle han kunna få prenumerera på {B+}?",
+        "n": "{A+}? Så roligt! Men det är till morfar, och han har fiskat varje dag i sextio år. Skulle han kunna få prenumerera på {B+}?"
+      },
+      "en": "{A+}? How lovely! But it’s for Grandad, and he has gone fishing every day for sixty years. Might he be able to subscribe to {B+}?",
+      "ask": "Which one is right for Grandad?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but only in the summer",
+          "r": "part"
+        },
+        {
+          "t": "Something about lovely things",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he doesn’t read",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Så roligt\" is politeness. Grandad has one interest, and it’s out on the water."
+    },
+    {
+      "id": "vtech-st-9",
+      "i": 15,
+      "w": "publicera",
+      "v": "bigtalk@3",
+      "say": "Min bok har redan fått ett pris. Jag satte dit det själv: 249 kronor. Nu ska den bara publiceras.",
+      "en": "My book has already got a 'pris'. I put it there myself: 249 kronor. Now it only has to be published.",
+      "ask": "What has the book won?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "A prize of 249 kronor",
+          "r": "literal"
+        },
+        {
+          "t": "Thousands of readers",
+          "r": "lost"
+        },
+        {
+          "t": "A small local prize",
+          "r": "part"
+        },
+        {
+          "t": "A place in the library",
+          "r": "lost"
+        },
+        {
+          "t": "A big publisher",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Ett pris\" is a prize, but also a price. He makes it sound like the first one."
+    },
+    {
+      "id": "vtech-st-10",
+      "i": 11,
+      "w": "installera",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en neonskylt",
+              "g": "c",
+              "en": "a neon sign"
+            },
+            {
+              "w": "en discokula",
+              "g": "c",
+              "en": "a disco ball"
+            },
+            {
+              "w": "en dörrklocka",
+              "g": "c",
+              "en": "a doorbell"
+            },
+            {
+              "w": "en karaokemaskin",
+              "g": "c",
+              "en": "a karaoke machine"
+            },
+            {
+              "w": "ett gökur",
+              "g": "n",
+              "en": "a cuckoo clock"
+            },
+            {
+              "w": "ett larm",
+              "g": "n",
+              "en": "an alarm"
+            },
+            {
+              "w": "ett stroboskop",
+              "g": "n",
+              "en": "a strobe light"
+            },
+            {
+              "w": "ett trafikljus",
+              "g": "n",
+              "en": "a traffic light"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en tavla",
+              "g": "c",
+              "en": "a painting"
+            },
+            {
+              "w": "en hylla",
+              "g": "c",
+              "en": "a shelf"
+            },
+            {
+              "w": "en mörk gardin",
+              "g": "c",
+              "en": "a dark curtain"
+            },
+            {
+              "w": "en liten spegel",
+              "g": "c",
+              "en": "a little mirror"
+            },
+            {
+              "w": "ett draperi",
+              "g": "n",
+              "en": "a curtain"
+            },
+            {
+              "w": "ett litet skåp",
+              "g": "n",
+              "en": "a little cupboard"
+            },
+            {
+              "w": "ett broderi",
+              "g": "n",
+              "en": "a piece of embroidery"
+            },
+            {
+              "w": "ett porträtt",
+              "g": "n",
+              "en": "a portrait"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Vem installerade {A+} i sovrummet? Jag har inte sovit sedan i tisdags! Där skulle det ju sitta {B+}!",
+        "n": "Vem installerade {A+} i sovrummet? Jag har inte sovit sedan i tisdags! Där skulle det ju sitta {B+}!"
+      },
+      "en": "Who installed {A+} in the bedroom? I haven’t slept since Tuesday! There was supposed to be {B+} there!",
+      "ask": "Which one belongs in the bedroom?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but only at weekends",
+          "r": "part"
+        },
+        {
+          "t": "A new bed",
+          "r": "literal"
+        },
+        {
+          "t": "An empty wall",
+          "r": "lost"
+        }
+      ],
+      "why": "He wants to sleep, so he wants the thing that keeps quiet."
+    },
+    {
+      "id": "vtech-st-11",
+      "i": 20,
+      "w": "svepa",
+      "v": "whirlwind@4",
+      "say": "Jag svepte i farten, och nu sitter det en Göran i köket som tror att vi ska segla! Kan någon här segla?",
+      "en": "I swiped on the run, and now there’s a Göran in the kitchen who thinks we’re going sailing! Can anyone here sail?",
+      "ask": "How did Göran end up in the kitchen?",
+      "answers": [
+        {
+          "t": "He was matched with him in an app",
+          "r": "right"
+        },
+        {
+          "t": "He arrived in his sailing boat",
+          "r": "literal"
+        },
+        {
+          "t": "He lives next door",
+          "r": "lost"
+        },
+        {
+          "t": "He came to repair the sink",
+          "r": "lost"
+        },
+        {
+          "t": "They had met at a party",
+          "r": "part"
+        },
+        {
+          "t": "He got lost near the harbour",
+          "r": "lost"
+        }
+      ],
+      "why": "He swiped without looking, and Göran took it as a yes."
+    },
+    {
+      "id": "vtech-st-12",
+      "i": 26,
+      "w": "uppdatera",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en surfplatta",
+              "g": "c",
+              "en": "a tablet"
+            },
+            {
+              "w": "en smartklocka",
+              "g": "c",
+              "en": "a smartwatch"
+            },
+            {
+              "w": "en spelkonsol",
+              "g": "c",
+              "en": "a games console"
+            },
+            {
+              "w": "en bärbar dator",
+              "g": "c",
+              "en": "a laptop"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en pocketbok",
+              "g": "c",
+              "en": "a paperback"
+            },
+            {
+              "w": "en solhatt",
+              "g": "c",
+              "en": "a sun hat"
+            },
+            {
+              "w": "en kortlek",
+              "g": "c",
+              "en": "a pack of cards"
+            },
+            {
+              "w": "en badboll",
+              "g": "c",
+              "en": "a beach ball"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} behövde uppdateras i tre timmar. {B+} behövde bara en strand. Gissa vad jag packade."
+      },
+      "en": "{A+} needed to update for three hours. {B+} only needed a beach. Guess what I packed.",
+      "ask": "Which one came along to the beach?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, three hours later",
+          "r": "part"
+        },
+        {
+          "t": "Some sand",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he stayed at home",
+          "r": "lost"
+        }
+      ],
+      "why": "He takes the one that asks for the least."
+    },
+    {
+      "id": "vtech-st-13",
+      "i": 17,
+      "w": "kopiera",
+      "v": "literal@5",
+      "say": "”Får ej kopieras”, stod det på nyckeln. Jag bad om en likadan i stället.",
+      "en": "'Do not copy', it said on the key. I asked for an identical one instead.",
+      "ask": "What has he got now?",
+      "answers": [
+        {
+          "t": "A copy of the key",
+          "r": "right"
+        },
+        {
+          "t": "A completely different key",
+          "r": "literal"
+        },
+        {
+          "t": "A brand-new lock",
+          "r": "lost"
+        },
+        {
+          "t": "No key at all",
+          "r": "lost"
+        },
+        {
+          "t": "Permission to copy the key",
+          "r": "part"
+        },
+        {
+          "t": "Only the original",
+          "r": "lost"
+        }
+      ],
+      "why": "An identical key is a copy. He avoided the word, and thinks that he kept the rule."
+    },
+    {
+      "id": "vtech-st-14",
+      "i": 10,
+      "w": "gilla ett inlägg",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en selfie",
+              "g": "c",
+              "en": "a selfie"
+            },
+            {
+              "w": "en semesterbild",
+              "g": "c",
+              "en": "a holiday photo"
+            },
+            {
+              "w": "en limerick",
+              "g": "c",
+              "en": "a limerick"
+            },
+            {
+              "w": "en video",
+              "g": "c",
+              "en": "a video"
+            },
+            {
+              "w": "ett matfoto",
+              "g": "n",
+              "en": "a photo of food"
+            },
+            {
+              "w": "ett citat",
+              "g": "n",
+              "en": "a quotation"
+            },
+            {
+              "w": "ett skämt",
+              "g": "n",
+              "en": "a joke"
+            },
+            {
+              "w": "ett collage",
+              "g": "n",
+              "en": "a collage"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en selfie",
+              "g": "c",
+              "en": "a selfie"
+            },
+            {
+              "w": "en semesterbild",
+              "g": "c",
+              "en": "a holiday photo"
+            },
+            {
+              "w": "en limerick",
+              "g": "c",
+              "en": "a limerick"
+            },
+            {
+              "w": "en video",
+              "g": "c",
+              "en": "a video"
+            },
+            {
+              "w": "ett matfoto",
+              "g": "n",
+              "en": "a photo of food"
+            },
+            {
+              "w": "ett citat",
+              "g": "n",
+              "en": "a quotation"
+            },
+            {
+              "w": "ett skämt",
+              "g": "n",
+              "en": "a joke"
+            },
+            {
+              "w": "ett collage",
+              "g": "n",
+              "en": "a collage"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Hon gillade {A+} från chefen på en halv sekund. {B+} från brorsan visade hon för hela bussen.",
+        "n": "Hon gillade {A+} från chefen på en halv sekund. {B+} från brorsan visade hon för hela bussen."
+      },
+      "en": "She liked {A+} from her boss within half a second. {B+} from her brother she showed to the whole bus.",
+      "ask": "What did she really enjoy?",
+      "answers": [
+        {
+          "t": "Her brother’s {B}",
+          "r": "right"
+        },
+        {
+          "t": "Her boss’s {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "The bus ride",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Being the first to react",
+          "r": "lost"
+        }
+      ],
+      "why": "The quick like was for her job. You only show other people what you really like."
+    },
+    {
+      "id": "vtech-st-15",
+      "i": 23,
+      "w": "skicka vidare",
+      "v": "undecided@3",
+      "say": "Jag har fått ett kedjebrev. Skickar jag det inte vidare får jag otur. Skickar jag det vidare får alla andra det. Det ligger under min kudde.",
+      "en": "I’ve had a chain letter. If I don’t forward it, I’ll have bad luck. If I do, everyone else will. It’s under my pillow.",
+      "ask": "What has he done with the letter?",
+      "answers": [
+        {
+          "t": "Nothing, he can’t decide",
+          "r": "right"
+        },
+        {
+          "t": "He has thrown it away",
+          "r": "lost"
+        },
+        {
+          "t": "He has sent it to everyone",
+          "r": "lost"
+        },
+        {
+          "t": "He has put it to bed",
+          "r": "literal"
+        },
+        {
+          "t": "He has sent it to one friend",
+          "r": "part"
+        },
+        {
+          "t": "He has written an angry reply",
+          "r": "lost"
+        }
+      ],
+      "why": "He’s looking for a way to be fair to everyone, and there isn’t one."
+    },
+    {
+      "id": "vtech-st-16",
+      "i": 18,
+      "w": "klistra in",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en dikt om ost",
+              "g": "c",
+              "en": "a poem about cheese"
+            },
+            {
+              "w": "en ordvits",
+              "g": "c",
+              "en": "a pun"
+            },
+            {
+              "w": "en inköpslista",
+              "g": "c",
+              "en": "a shopping list"
+            },
+            {
+              "w": "en rolig historia",
+              "g": "c",
+              "en": "a funny story"
+            },
+            {
+              "w": "ett pannkaksrecept",
+              "g": "n",
+              "en": "a pancake recipe"
+            },
+            {
+              "w": "ett korsord",
+              "g": "n",
+              "en": "a crossword"
+            },
+            {
+              "w": "ett skämt om älgar",
+              "g": "n",
+              "en": "a joke about elks"
+            },
+            {
+              "w": "ett brev till mormor",
+              "g": "n",
+              "en": "a letter to Grandma"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en presentation",
+              "g": "c",
+              "en": "an introduction"
+            },
+            {
+              "w": "en porträttbild",
+              "g": "c",
+              "en": "a portrait photo"
+            },
+            {
+              "w": "en meritlista",
+              "g": "c",
+              "en": "a list of achievements"
+            },
+            {
+              "w": "en lista på intressen",
+              "g": "c",
+              "en": "a list of interests"
+            },
+            {
+              "w": "ett porträtt",
+              "g": "n",
+              "en": "a portrait"
+            },
+            {
+              "w": "ett citat av Strindberg",
+              "g": "n",
+              "en": "a quotation from Strindberg"
+            },
+            {
+              "w": "ett foto från gymmet",
+              "g": "n",
+              "en": "a photo from the gym"
+            },
+            {
+              "w": "ett personlighetstest",
+              "g": "n",
+              "en": "a personality test"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag klistrade in {A+} i kontaktannonsen. Det skulle ha varit {B+}. Jag har tre dejter på fredag. Det är nytt för mig.",
+        "n": "Jag klistrade in {A+} i kontaktannonsen. Det skulle ha varit {B+}. Jag har tre dejter på fredag. Det är nytt för mig."
+      },
+      "en": "I pasted {A+} into my dating profile. It was supposed to be {B+}. I have three dates on Friday. That’s new for me.",
+      "ask": "What made people write to him?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "That he’s free on Friday",
+          "r": "literal"
+        },
+        {
+          "t": "His good looks",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, nobody has written",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Det skulle ha varit\": the plan never got into the ad. The mistake did better."
+    },
+    {
+      "id": "vtech-st-17",
+      "i": 13,
+      "w": "scrolla",
+      "v": "deadpan@3",
+      "say": "Jag scrollade till botten av min egen sida. Där var mamma. Hon hade gillat allt. Till och med bilden på stolen.",
+      "en": "I scrolled to the bottom of my own page. My mum was there. She had liked everything. Even the picture of the chair.",
+      "ask": "What had her mum done?",
+      "answers": [
+        {
+          "t": "Followed everything she posts",
+          "r": "right"
+        },
+        {
+          "t": "Moved into the internet",
+          "r": "literal"
+        },
+        {
+          "t": "Bought the same chair",
+          "r": "lost"
+        },
+        {
+          "t": "Liked a post now and then",
+          "r": "part"
+        },
+        {
+          "t": "Left a rude comment",
+          "r": "lost"
+        },
+        {
+          "t": "Made a page of her own",
+          "r": "lost"
+        }
+      ],
+      "why": "Down to the oldest picture, her mum has been there every time. She would never say how nice that is."
+    },
+    {
+      "id": "vtech-st-18",
+      "i": 14,
+      "w": "sända",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en dokumentär",
+              "g": "c",
+              "en": "a documentary"
+            },
+            {
+              "w": "en frågesport",
+              "g": "c",
+              "en": "a quiz show"
+            },
+            {
+              "w": "en deckare",
+              "g": "c",
+              "en": "a detective series"
+            },
+            {
+              "w": "en gudstjänst",
+              "g": "c",
+              "en": "a church service"
+            },
+            {
+              "w": "ett matprogram",
+              "g": "n",
+              "en": "a cookery show"
+            },
+            {
+              "w": "ett naturprogram",
+              "g": "n",
+              "en": "a nature programme"
+            },
+            {
+              "w": "ett bakprogram",
+              "g": "n",
+              "en": "a baking show"
+            },
+            {
+              "w": "ett inredningsprogram",
+              "g": "n",
+              "en": "a home makeover show"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en dokumentär",
+              "g": "c",
+              "en": "a documentary"
+            },
+            {
+              "w": "en frågesport",
+              "g": "c",
+              "en": "a quiz show"
+            },
+            {
+              "w": "en deckare",
+              "g": "c",
+              "en": "a detective series"
+            },
+            {
+              "w": "en gudstjänst",
+              "g": "c",
+              "en": "a church service"
+            },
+            {
+              "w": "ett matprogram",
+              "g": "n",
+              "en": "a cookery show"
+            },
+            {
+              "w": "ett naturprogram",
+              "g": "n",
+              "en": "a nature programme"
+            },
+            {
+              "w": "ett bakprogram",
+              "g": "n",
+              "en": "a baking show"
+            },
+            {
+              "w": "ett inredningsprogram",
+              "g": "n",
+              "en": "a home makeover show"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "De sänder {A+} i ettan och {B+} i tvåan. Ettan är på. Fjärrkontrollen ligger under hunden. Man väcker inte en hund.",
+        "n": "De sänder {A+} i ettan och {B+} i tvåan. Ettan är på. Fjärrkontrollen ligger under hunden. Man väcker inte en hund."
+      },
+      "en": "They’re broadcasting {A+} on channel one and {B+} on channel two. Channel one is on. The remote is under the dog. You don’t wake a dog.",
+      "ask": "What is he going to watch?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "First the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The end of the {B}",
+          "r": "part"
+        },
+        {
+          "t": "The dog",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he’s going to bed",
+          "r": "lost"
+        }
+      ],
+      "why": "Kindness and laziness agree: nobody is getting the remote."
+    },
+    {
+      "id": "vtech-st-19",
+      "i": 3,
+      "w": "logga ut",
+      "v": "literal@5",
+      "say": "Hon sa: ”Nu loggar vi ut och umgås.” Vi har suttit i fyrtio minuter. Hon sa aldrig vad man gör sedan.",
+      "en": "She said: 'Now let’s log out and spend time together.' We’ve been sitting here for forty minutes. She never said what you do next.",
+      "ask": "How is the evening going?",
+      "answers": [
+        {
+          "t": "Awkwardly, nobody says anything",
+          "r": "right"
+        },
+        {
+          "t": "As planned, they’ve logged out",
+          "r": "literal"
+        },
+        {
+          "t": "Loudly, they’re arguing",
+          "r": "lost"
+        },
+        {
+          "t": "It’s over, she has gone home",
+          "r": "lost"
+        },
+        {
+          "t": "Well, after a slow start",
+          "r": "part"
+        },
+        {
+          "t": "Well, they’re playing cards",
+          "r": "lost"
+        }
+      ],
+      "why": "He followed the first step exactly, and he’s still waiting for the second one."
+    },
+    {
+      "id": "vtech-st-20",
+      "i": 27,
+      "w": "blockera",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en kollega",
+              "g": "c",
+              "en": "a colleague"
+            },
+            {
+              "w": "en kusin",
+              "g": "c",
+              "en": "a cousin"
+            },
+            {
+              "w": "en granne",
+              "g": "c",
+              "en": "a neighbour"
+            },
+            {
+              "w": "en lärare",
+              "g": "c",
+              "en": "a teacher"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en brandman",
+              "g": "c",
+              "en": "a firefighter"
+            },
+            {
+              "w": "en bagare",
+              "g": "c",
+              "en": "a baker"
+            },
+            {
+              "w": "en trummis",
+              "g": "c",
+              "en": "a drummer"
+            },
+            {
+              "w": "en trädgårdsmästare",
+              "g": "c",
+              "en": "a gardener"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Hon blockerade {A+} som rättade hennes stavning. {B+} som stavar fel på hennes namn får komma på middag."
+      },
+      "en": "She blocked {A+} who corrected her spelling. {B+} who misspells her name gets to come to dinner.",
+      "ask": "Who does she have a soft spot for?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "People who can spell",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody she hasn’t met",
+          "r": "lost"
+        }
+      ],
+      "why": "One mistake is forgiven, one correction isn’t. It isn’t about the spelling."
+    },
+    {
+      "id": "vtech-st-21",
+      "i": 7,
+      "w": "spara en fil",
+      "v": "undecided@3",
+      "say": "Datorn undrar: ”Vill du ersätta den gamla filen?” Ersätta? Efter sex år? Jag sparade den nya filen som ”vikarie”.",
+      "en": "The computer asks: 'Do you want to replace the old file?' Replace? After six years? I saved the new file as 'substitute'.",
+      "ask": "What happened to the old file?",
+      "answers": [
+        {
+          "t": "He kept it",
+          "r": "right"
+        },
+        {
+          "t": "He gave it a holiday",
+          "r": "literal"
+        },
+        {
+          "t": "He deleted it by accident",
+          "r": "lost"
+        },
+        {
+          "t": "He moved it to the bin",
+          "r": "part"
+        },
+        {
+          "t": "He sent it to a friend",
+          "r": "lost"
+        },
+        {
+          "t": "He gave it a new name",
+          "r": "lost"
+        }
+      ],
+      "why": "A substitute only fills in for a while. He couldn’t hurt the old file’s feelings."
+    },
+    {
+      "id": "vtech-st-22",
+      "i": 0,
+      "w": "ladda ner",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en bok om vin",
+              "g": "c",
+              "en": "a book about wine"
+            },
+            {
+              "w": "en fransk film",
+              "g": "c",
+              "en": "a French film"
+            },
+            {
+              "w": "en opera",
+              "g": "c",
+              "en": "an opera"
+            },
+            {
+              "w": "en filosofipodd",
+              "g": "c",
+              "en": "a philosophy podcast"
+            },
+            {
+              "w": "ett jazzalbum",
+              "g": "n",
+              "en": "a jazz album"
+            },
+            {
+              "w": "ett franskt lexikon",
+              "g": "n",
+              "en": "a French dictionary"
+            },
+            {
+              "w": "ett schackprogram",
+              "g": "n",
+              "en": "a chess program"
+            },
+            {
+              "w": "ett verk om Kant",
+              "g": "n",
+              "en": "a work on Kant"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en bok om sniglar",
+              "g": "c",
+              "en": "a book about snails"
+            },
+            {
+              "w": "en podd om mopeder",
+              "g": "c",
+              "en": "a podcast about mopeds"
+            },
+            {
+              "w": "en film om pingviner",
+              "g": "c",
+              "en": "a film about penguins"
+            },
+            {
+              "w": "en samling kossljud",
+              "g": "c",
+              "en": "a collection of cow noises"
+            },
+            {
+              "w": "ett spel med hamstrar",
+              "g": "n",
+              "en": "a game with hamsters"
+            },
+            {
+              "w": "ett album med valsång",
+              "g": "n",
+              "en": "an album of whale song"
+            },
+            {
+              "w": "ett bingospel",
+              "g": "n",
+              "en": "a bingo game"
+            },
+            {
+              "w": "ett program om traktorer",
+              "g": "n",
+              "en": "a programme about tractors"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag laddade ner {A+} för att imponera på min dejt. Hon hittade {B+} i samma mapp. Vi har setts varje dag sedan dess.",
+        "n": "Jag laddade ner {A+} för att imponera på min dejt. Hon hittade {B+} i samma mapp. Vi har setts varje dag sedan dess."
+      },
+      "en": "I downloaded {A+} to impress my date. She found {B+} in the same folder. We’ve seen each other every day since.",
+      "ask": "What won her over?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "His tidy folders",
+          "r": "literal"
+        },
+        {
+          "t": "His expensive phone",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, she feels sorry for him",
+          "r": "lost"
+        }
+      ],
+      "why": "He wanted to look clever. She preferred what he really likes."
+    },
+    {
+      "id": "vtech-st-23",
+      "i": 12,
+      "w": "starta om",
+      "v": "fewwords@4",
+      "say": "Din mamma ringde. Har startat om hennes tv. Hon tror att det var du. Säg inget.",
+      "en": "Your mum rang. I’ve restarted her TV. She thinks it was you. Don’t say anything.",
+      "ask": "Who fixed the TV?",
+      "answers": [
+        {
+          "t": "The one who is speaking",
+          "r": "right"
+        },
+        {
+          "t": "The son she’s so proud of",
+          "r": "literal"
+        },
+        {
+          "t": "The mum herself",
+          "r": "lost"
+        },
+        {
+          "t": "A neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "The two of them together",
+          "r": "part"
+        },
+        {
+          "t": "A repairman",
+          "r": "lost"
+        }
+      ],
+      "why": "He did the job and lets somebody else have the thanks."
+    },
+    {
+      "id": "vtech-st-24",
+      "i": 24,
+      "w": "sätta på",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en karaokemaskin",
+              "g": "c",
+              "en": "a karaoke machine"
+            },
+            {
+              "w": "en rökmaskin",
+              "g": "c",
+              "en": "a smoke machine"
+            },
+            {
+              "w": "en popcornmaskin",
+              "g": "c",
+              "en": "a popcorn machine"
+            },
+            {
+              "w": "en discolampa",
+              "g": "c",
+              "en": "a disco light"
+            },
+            {
+              "w": "ett rockalbum",
+              "g": "n",
+              "en": "a rock album"
+            },
+            {
+              "w": "ett dansspel",
+              "g": "n",
+              "en": "a dance game"
+            },
+            {
+              "w": "ett partyspel",
+              "g": "n",
+              "en": "a party game"
+            },
+            {
+              "w": "ett trumsolo",
+              "g": "n",
+              "en": "a drum solo"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en läslampa",
+              "g": "c",
+              "en": "a reading lamp"
+            },
+            {
+              "w": "en ljusslinga",
+              "g": "c",
+              "en": "a string of lights"
+            },
+            {
+              "w": "en liten lampa",
+              "g": "c",
+              "en": "a little lamp"
+            },
+            {
+              "w": "en stumfilm",
+              "g": "c",
+              "en": "a silent film"
+            },
+            {
+              "w": "ett elljus",
+              "g": "n",
+              "en": "an electric candle"
+            },
+            {
+              "w": "ett lugnt pianostycke",
+              "g": "n",
+              "en": "a calm piano piece"
+            },
+            {
+              "w": "ett nattljus",
+              "g": "n",
+              "en": "a night light"
+            },
+            {
+              "w": "ett stilla naturprogram",
+              "g": "n",
+              "en": "a quiet nature programme"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Så omtänksamt att ni vill sätta på {A+} för min skull! Klockan är elva och väggarna är tunna, så {B+} räcker så gott.",
+        "n": "Så omtänksamt att ni vill sätta på {A+} för min skull! Klockan är elva och väggarna är tunna, så {B+} räcker så gott."
+      },
+      "en": "How thoughtful of you to want to turn on {A+} for my sake! It’s eleven o’clock and the walls are thin, so {B+} will do very nicely.",
+      "ask": "Which one would he rather have on?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but very quietly",
+          "r": "part"
+        },
+        {
+          "t": "Something for thin walls",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he wants to leave",
+          "r": "lost"
+        }
+      ],
+      "why": "He’s kind about the offer, but he’s thinking of the neighbours."
+    },
+    {
+      "id": "vtech-st-25",
+      "i": 6,
+      "w": "knappa in",
+      "v": "bigtalk@3",
+      "say": "De bad om mitt kundnummer. Jag knappade in en etta. Vem skulle annars vara före mig?",
+      "en": "They asked for my customer number. I typed in a one. Who else would be ahead of me?",
+      "ask": "Why did he type in a one?",
+      "answers": [
+        {
+          "t": "He thinks he comes first",
+          "r": "right"
+        },
+        {
+          "t": "It is his customer number",
+          "r": "literal"
+        },
+        {
+          "t": "He pressed the wrong key",
+          "r": "lost"
+        },
+        {
+          "t": "He had forgotten the other digits",
+          "r": "part"
+        },
+        {
+          "t": "He wanted to speak to a person",
+          "r": "lost"
+        },
+        {
+          "t": "He is their newest customer",
+          "r": "lost"
+        }
+      ],
+      "why": "He doesn’t know his number, but he’s sure of his place in the world."
+    },
+    {
+      "id": "vtech-st-26",
+      "i": 2,
+      "w": "logga in",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en lavalampa",
+              "g": "c",
+              "en": "a lava lamp"
+            },
+            {
+              "w": "en plastpalm",
+              "g": "c",
+              "en": "a plastic palm tree"
+            },
+            {
+              "w": "en guldtron",
+              "g": "c",
+              "en": "a golden throne"
+            },
+            {
+              "w": "en gipsflodhäst",
+              "g": "c",
+              "en": "a plaster hippo"
+            },
+            {
+              "w": "ett gipslejon",
+              "g": "n",
+              "en": "a plaster lion"
+            },
+            {
+              "w": "ett neonhjärta",
+              "g": "n",
+              "en": "a neon heart"
+            },
+            {
+              "w": "ett leopardtäcke",
+              "g": "n",
+              "en": "a leopard-print quilt"
+            },
+            {
+              "w": "ett plastträd",
+              "g": "n",
+              "en": "a plastic tree"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en linneduk",
+              "g": "c",
+              "en": "a linen tablecloth"
+            },
+            {
+              "w": "en bokhylla",
+              "g": "c",
+              "en": "a bookcase"
+            },
+            {
+              "w": "en tekanna",
+              "g": "c",
+              "en": "a teapot"
+            },
+            {
+              "w": "en yllefilt",
+              "g": "c",
+              "en": "a woollen blanket"
+            },
+            {
+              "w": "ett linnelakan",
+              "g": "n",
+              "en": "a linen sheet"
+            },
+            {
+              "w": "ett sybord",
+              "g": "n",
+              "en": "a sewing table"
+            },
+            {
+              "w": "ett örngott",
+              "g": "n",
+              "en": "a pillowcase"
+            },
+            {
+              "w": "ett litet nattduksbord",
+              "g": "n",
+              "en": "a little bedside table"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Vem har loggat in som jag och beställt {A+}? I varukorgen låg {B+}! Jag har jämfört priser sedan i maj!",
+        "n": "Vem har loggat in som jag och beställt {A+}? I varukorgen låg {B+}! Jag har jämfört priser sedan i maj!"
+      },
+      "en": "Who has logged in as me and ordered {A+}? {B+} was in the basket! I’ve been comparing prices since May!",
+      "ask": "Which one was he going to buy?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, in another colour",
+          "r": "part"
+        },
+        {
+          "t": "A bigger basket",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "He had chosen with care. The order was somebody else’s taste."
+    },
+    {
+      "id": "vtech-st-27",
+      "i": 25,
+      "w": "stänga av",
+      "v": "whirlwind@4",
+      "say": "Jag stängde av fontänen på torget! Det fanns en knapp, så jag tryckte! Nu badar duvorna hos mig.",
+      "en": "I turned off the fountain in the square! There was a button, so I pressed it! Now the pigeons are having their bath at my place.",
+      "ask": "Why did he turn off the fountain?",
+      "answers": [
+        {
+          "t": "He couldn’t resist the button",
+          "r": "right"
+        },
+        {
+          "t": "The pigeons asked him to",
+          "r": "literal"
+        },
+        {
+          "t": "It was much too loud",
+          "r": "lost"
+        },
+        {
+          "t": "It was his job",
+          "r": "lost"
+        },
+        {
+          "t": "He wanted to help the pigeons",
+          "r": "part"
+        },
+        {
+          "t": "It was broken",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Det fanns en knapp\" is all the reason he needs."
+    },
+    {
+      "id": "vtech-st-28",
+      "i": 4,
+      "w": "ladda",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en elcykel",
+              "g": "c",
+              "en": "an electric bike"
+            },
+            {
+              "w": "en elbil",
+              "g": "c",
+              "en": "an electric car"
+            },
+            {
+              "w": "en elmoped",
+              "g": "c",
+              "en": "an electric moped"
+            },
+            {
+              "w": "en elsparkcykel",
+              "g": "c",
+              "en": "an electric scooter"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en gammal cykel",
+              "g": "c",
+              "en": "an old bike"
+            },
+            {
+              "w": "en tandemcykel",
+              "g": "c",
+              "en": "a tandem"
+            },
+            {
+              "w": "en lådcykel",
+              "g": "c",
+              "en": "a cargo bike"
+            },
+            {
+              "w": "en trampbil",
+              "g": "c",
+              "en": "a pedal car"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "{A+} måste laddas i åtta timmar. {B+} går på smörgåsar, om jag trampar. Vi åker om en kvart."
+      },
+      "en": "{A+} has to charge for eight hours. {B+} runs on sandwiches, if I do the pedalling. We’re leaving in a quarter of an hour.",
+      "ask": "How are they travelling?",
+      "answers": [
+        {
+          "t": "With the {B}",
+          "r": "right"
+        },
+        {
+          "t": "With the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "With the {A}, half charged",
+          "r": "part"
+        },
+        {
+          "t": "With a sandwich van",
+          "r": "literal"
+        },
+        {
+          "t": "On foot",
+          "r": "lost"
+        },
+        {
+          "t": "They aren’t, they’re staying",
+          "r": "lost"
+        }
+      ],
+      "why": "There’s no time to wait for a battery, so his legs have to do it."
+    },
+    {
+      "id": "vtech-st-29",
+      "i": 5,
+      "w": "klicka",
+      "v": "literal@5",
+      "say": "”Klicka här om du har läst villkoren.” Jag läste dem. Det tog elva dagar. Det finns ett stavfel på sidan fyrtio.",
+      "en": "'Click here if you have read the conditions.' I read them. It took eleven days. There’s a spelling mistake on page forty.",
+      "ask": "What do most people do instead?",
+      "answers": [
+        {
+          "t": "Click without reading",
+          "r": "right"
+        },
+        {
+          "t": "Read for eleven days",
+          "r": "literal"
+        },
+        {
+          "t": "Read only the first page",
+          "r": "part"
+        },
+        {
+          "t": "Look for spelling mistakes",
+          "r": "lost"
+        },
+        {
+          "t": "Write to the company",
+          "r": "lost"
+        },
+        {
+          "t": "Close the page",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody else does what the sentence says. He’s the first one who got to page forty."
+    },
+    {
+      "id": "vtech-st-30",
+      "i": 22,
+      "w": "ansluta",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en smart kaffekvarn",
+              "g": "c",
+              "en": "a smart coffee grinder"
+            },
+            {
+              "w": "en smart konservöppnare",
+              "g": "c",
+              "en": "a smart tin opener"
+            },
+            {
+              "w": "en smart pepparkvarn",
+              "g": "c",
+              "en": "a smart pepper mill"
+            },
+            {
+              "w": "en smart äggklocka",
+              "g": "c",
+              "en": "a smart egg timer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en gammal kaffekvarn",
+              "g": "c",
+              "en": "an old coffee grinder"
+            },
+            {
+              "w": "en gammal konservöppnare",
+              "g": "c",
+              "en": "an old tin opener"
+            },
+            {
+              "w": "en gammal pepparkvarn",
+              "g": "c",
+              "en": "an old pepper mill"
+            },
+            {
+              "w": "en gammal äggklocka",
+              "g": "c",
+              "en": "an old egg timer"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Han anslöt {A+} till nätet. Nu vägrar den arbeta utan lösenord. I lådan ligger {B+} från 1962. Gissa vad vi använder."
+      },
+      "en": "He connected {A+} to the internet. Now it refuses to work without a password. In the drawer there’s {B+} from 1962. Guess what we use.",
+      "ask": "Which one gets used?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, when it’s in the mood",
+          "r": "part"
+        },
+        {
+          "t": "The one with the best password",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        }
+      ],
+      "why": "The old one just works, and that’s exactly what he values."
+    },
+    {
+      "id": "vtech-st-31",
+      "i": 19,
+      "w": "skriva tillbaka",
+      "v": "undecided@3",
+      "say": "Hon skrev: ”Vi hörs!” Ska jag skriva tillbaka ”ja”? Eller var det ett hej då? Jag har skrivit ”ja, hej då, eller?”.",
+      "en": "She wrote: 'Talk soon!' Do I reply 'yes'? Or was that a goodbye? I’ve written 'yes, goodbye, or?'.",
+      "ask": "What is he unsure about?",
+      "answers": [
+        {
+          "t": "Whether the chat is over",
+          "r": "right"
+        },
+        {
+          "t": "Whether she can hear him",
+          "r": "literal"
+        },
+        {
+          "t": "Whether she’s angry with him",
+          "r": "lost"
+        },
+        {
+          "t": "When she’s going to ring",
+          "r": "part"
+        },
+        {
+          "t": "How to spell goodbye",
+          "r": "lost"
+        },
+        {
+          "t": "Who she is",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Vi hörs\" is a friendly goodbye, but he takes it as a question that needs an answer."
+    },
+    {
+      "id": "vtech-st-32",
+      "i": 21,
+      "w": "säkerhetskopiera",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en inköpslista",
+              "g": "c",
+              "en": "a shopping list"
+            },
+            {
+              "w": "en parkeringsbiljett",
+              "g": "c",
+              "en": "a parking ticket"
+            },
+            {
+              "w": "en kattvideo",
+              "g": "c",
+              "en": "a cat video"
+            },
+            {
+              "w": "en bruksanvisning",
+              "g": "c",
+              "en": "a user manual"
+            },
+            {
+              "w": "ett makaronrecept",
+              "g": "n",
+              "en": "a macaroni recipe"
+            },
+            {
+              "w": "ett kvitto",
+              "g": "n",
+              "en": "a receipt"
+            },
+            {
+              "w": "ett suddigt foto",
+              "g": "n",
+              "en": "a blurry photo"
+            },
+            {
+              "w": "ett tågschema",
+              "g": "n",
+              "en": "a train timetable"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en bröllopsfilm",
+              "g": "c",
+              "en": "a wedding film"
+            },
+            {
+              "w": "en masteruppsats",
+              "g": "c",
+              "en": "a master’s thesis"
+            },
+            {
+              "w": "en roman",
+              "g": "c",
+              "en": "a novel"
+            },
+            {
+              "w": "en släktkrönika",
+              "g": "c",
+              "en": "a family history"
+            },
+            {
+              "w": "ett bröllopstal",
+              "g": "n",
+              "en": "a wedding speech"
+            },
+            {
+              "w": "ett filmmanus",
+              "g": "n",
+              "en": "a film script"
+            },
+            {
+              "w": "ett familjealbum",
+              "g": "n",
+              "en": "a family album"
+            },
+            {
+              "w": "ett livsverk",
+              "g": "n",
+              "en": "a life’s work"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Jag hade säkerhetskopierat {A+}, men inte {B+}. Nu simmar datorn i Vättern. Jag skrattar, men bara med munnen.",
+        "n": "Jag hade säkerhetskopierat {A+}, men inte {B+}. Nu simmar datorn i Vättern. Jag skrattar, men bara med munnen."
+      },
+      "en": "I had backed up {A+}, but not {B+}. Now the computer is swimming in Lake Vättern. I’m laughing, but only with my mouth.",
+      "ask": "What is gone for good?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Half of the {B}",
+          "r": "part"
+        },
+        {
+          "t": "His sense of humour",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing important",
+          "r": "lost"
+        }
+      ],
+      "why": "Only one of them had a copy, and it was the wrong one."
+    },
+    {
+      "id": "vtech-st-33",
+      "i": 4,
+      "w": "ladda",
+      "v": "deadpan@3",
+      "say": "Farmor ringer när hennes telefon är laddad. Den är alltid laddad. Jag svarar på första signalen.",
+      "en": "Grandma rings when her phone is charged. It’s always charged. I answer on the first ring.",
+      "ask": "How does she feel about the calls?",
+      "answers": [
+        {
+          "t": "She looks forward to them",
+          "r": "right"
+        },
+        {
+          "t": "She’s glad the battery works",
+          "r": "literal"
+        },
+        {
+          "t": "They wear her out",
+          "r": "lost"
+        },
+        {
+          "t": "They’re fine now and then",
+          "r": "part"
+        },
+        {
+          "t": "They worry her",
+          "r": "lost"
+        },
+        {
+          "t": "She’d rather have letters",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Alltid laddad\" sounds like a sigh, but nobody answers on the first ring by accident."
+    },
+    {
+      "id": "vtech-st-34",
+      "i": 3,
+      "w": "logga ut",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "en bok",
+              "g": "c",
+              "en": "a book"
+            },
+            {
+              "w": "en filt",
+              "g": "c",
+              "en": "a blanket"
+            },
+            {
+              "w": "en kopp te",
+              "g": "c",
+              "en": "a cup of tea"
+            },
+            {
+              "w": "en chokladkaka",
+              "g": "c",
+              "en": "a bar of chocolate"
+            },
+            {
+              "w": "ett korsord",
+              "g": "n",
+              "en": "a crossword"
+            },
+            {
+              "w": "ett pussel",
+              "g": "n",
+              "en": "a jigsaw"
+            },
+            {
+              "w": "ett seriealbum",
+              "g": "n",
+              "en": "a comic book"
+            },
+            {
+              "w": "ett glas mjölk",
+              "g": "n",
+              "en": "a glass of milk"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "en konsert",
+              "g": "c",
+              "en": "a concert"
+            },
+            {
+              "w": "en maskerad",
+              "g": "c",
+              "en": "a fancy-dress party"
+            },
+            {
+              "w": "en danskväll",
+              "g": "c",
+              "en": "a dance night"
+            },
+            {
+              "w": "en festival",
+              "g": "c",
+              "en": "a festival"
+            },
+            {
+              "w": "ett disko",
+              "g": "n",
+              "en": "a disco"
+            },
+            {
+              "w": "ett karaokeparty",
+              "g": "n",
+              "en": "a karaoke party"
+            },
+            {
+              "w": "ett surströmmingskalas",
+              "g": "n",
+              "en": "a fermented herring party"
+            },
+            {
+              "w": "ett maratonlopp",
+              "g": "n",
+              "en": "a marathon"
+            }
+          ]
+        }
+      },
+      "say": {
+        "c": "Vännerna vill på {B+}. Jag har loggat ut, släckt lampan och satt mig bakom soffan med {A+}. De ringer på igen.",
+        "n": "Vännerna vill på {B+}. Jag har loggat ut, släckt lampan och satt mig bakom soffan med {A+}. De ringer på igen."
+      },
+      "en": "My friends want to go to {B+}. I’ve logged out, switched off the lamp and sat down behind the sofa with {A+}. They’re ringing the doorbell again.",
+      "ask": "How would he like to spend the evening?",
+      "answers": [
+        {
+          "t": "At home with the {A}",
+          "r": "right"
+        },
+        {
+          "t": "At the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "At the {B}, with the {A}",
+          "r": "added"
+        },
+        {
+          "t": "At the {B}, but only for an hour",
+          "r": "part"
+        },
+        {
+          "t": "Playing hide-and-seek",
+          "r": "literal"
+        },
+        {
+          "t": "On the phone",
+          "r": "lost"
+        }
+      ],
+      "why": "He’s hiding from his friends, and he has brought what he needs."
+    },
+    {
+      "id": "vtech-st-35",
+      "i": 26,
+      "w": "uppdatera",
+      "v": "literal@5",
+      "say": "”Håll dig uppdaterad”, stod det. Jag frågade mamma om det finns en nyare version av mig. Hon sa nej.",
+      "en": "'Keep yourself updated', it said. I asked my mum if there’s a newer version of me. She said no.",
+      "ask": "What was he being told to do?",
+      "answers": [
+        {
+          "t": "Follow the news",
+          "r": "right"
+        },
+        {
+          "t": "Become a new person",
+          "r": "literal"
+        },
+        {
+          "t": "Ring his mum",
+          "r": "lost"
+        },
+        {
+          "t": "Buy a new phone",
+          "r": "lost"
+        },
+        {
+          "t": "Read the page again later",
+          "r": "part"
+        },
+        {
+          "t": "Change his password",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Hålla sig uppdaterad\" is to know what’s going on. He thought he needed an update himself."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vtech-wf-1",
+      "i": 8,
+      "w": "radera",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han ___ hennes nummer i ilska. Synd bara att han kan det ___.",
+      "en": "He deleted her number in anger. It’s just a pity that he knows it by heart.",
+      "options": [
+        [
+          "raderade",
+          "utantill"
+        ],
+        [
+          "raderade",
+          "dåligt"
+        ],
+        [
+          "raderade",
+          "till hälften"
+        ],
+        [
+          "ringde",
+          "dåligt"
+        ],
+        [
+          "sparade",
+          "dåligt"
+        ],
+        [
+          "ringde",
+          "till hälften"
+        ]
+      ],
+      "why": "Deleting it doesn’t help when it’s still in his head."
+    },
+    {
+      "id": "vtech-wf-2",
+      "i": 24,
+      "w": "sätta på",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Om jag ___ lampan vaknar katten. Om det är mörkt trampar jag på katten.",
+      "en": "If I turn on the lamp, the cat will wake up. If it’s dark, I’ll step on the cat.",
+      "options": [
+        [
+          "sätter på"
+        ],
+        [
+          "släcker"
+        ],
+        [
+          "glömmer"
+        ],
+        [
+          "undviker"
+        ],
+        [
+          "beundrar"
+        ],
+        [
+          "betalar"
+        ]
+      ],
+      "why": "It’s a choice between light and dark, and only light wakes the cat."
+    },
+    {
+      "id": "vtech-wf-3",
+      "i": 16,
+      "w": "spela in",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag ___ mitt bröllopstal och lyssnade på det. De får en ___ i stället.",
+      "en": "I recorded my wedding speech and listened to it. They’re getting a toaster instead.",
+      "options": [
+        [
+          "spelade in",
+          "brödrost"
+        ],
+        [
+          "spelade in",
+          "repris"
+        ],
+        [
+          "glömde",
+          "brödrost"
+        ],
+        [
+          "spelade in",
+          "förlängning"
+        ],
+        [
+          "glömde",
+          "repris"
+        ],
+        [
+          "spelade in",
+          "skiva med talet"
+        ]
+      ],
+      "why": "After hearing himself, he decided that a present is kinder."
+    },
+    {
+      "id": "vtech-wf-4",
+      "i": 19,
+      "w": "skriva tillbaka",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Hon ___ tillbaka. Hon sa ja. Kamma ___.",
+      "en": "She’s written back. She said yes. Comb your hair.",
+      "options": [
+        [
+          "skrev",
+          "dig"
+        ],
+        [
+          "skrev",
+          "katten"
+        ],
+        [
+          "ramlade",
+          "dig"
+        ],
+        [
+          "skrev",
+          "hunden"
+        ],
+        [
+          "ramlade",
+          "hunden"
+        ],
+        [
+          "ramlade",
+          "katten"
+        ]
+      ],
+      "why": "She said yes to a date, so there’s only one thing left to do."
+    },
+    {
+      "id": "vtech-wf-5",
+      "i": 25,
+      "w": "stänga av",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Får jag ___ fläkten? Nej? Då hämtar jag en filt, det är inga problem alls.",
+      "en": "May I turn off the fan? No? Then I’ll get a blanket, that’s no problem at all.",
+      "options": [
+        [
+          "stänga av"
+        ],
+        [
+          "sätta på"
+        ],
+        [
+          "låna"
+        ],
+        [
+          "köpa"
+        ],
+        [
+          "damma av"
+        ],
+        [
+          "måla"
+        ]
+      ],
+      "why": "He’s cold, so he’d like less wind. If not, he’ll take a blanket."
+    },
+    {
+      "id": "vtech-wf-6",
+      "i": 11,
+      "w": "installera",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Jag ___ hyllan helt själv. Den lutar, men det gör ___ i Pisa också.",
+      "en": "I installed the shelf all by myself. It leans, but so does the tower in Pisa.",
+      "options": [
+        [
+          "installerade",
+          "tornet"
+        ],
+        [
+          "installerade",
+          "torget"
+        ],
+        [
+          "undvek",
+          "tornet"
+        ],
+        [
+          "installerade",
+          "floden"
+        ],
+        [
+          "undvek",
+          "torget"
+        ],
+        [
+          "undvek",
+          "floden"
+        ]
+      ],
+      "why": "He compares his crooked shelf to a world-famous building."
+    },
+    {
+      "id": "vtech-wf-7",
+      "i": 7,
+      "w": "spara en fil",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Du ___ min bröllopsfil som ”övrigt”? Är jag ___ för dig?",
+      "en": "You saved my wedding file as 'miscellaneous'? Am I miscellaneous to you?",
+      "options": [
+        [
+          "sparade",
+          "övrigt"
+        ],
+        [
+          "sparade",
+          "viktig"
+        ],
+        [
+          "läste",
+          "viktig"
+        ],
+        [
+          "sparade",
+          "allt"
+        ],
+        [
+          "läste",
+          "allt"
+        ],
+        [
+          "sparade",
+          "speciell"
+        ]
+      ],
+      "why": "The name of the folder is what hurts him, so he throws it back."
+    },
+    {
+      "id": "vtech-wf-8",
+      "i": 4,
+      "w": "ladda",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Jag ___ bara elsparkcykeln, och nu är det svart i hela kvarteret!",
+      "en": "I was only charging my electric scooter, and now the whole block is dark!",
+      "options": [
+        [
+          "laddade"
+        ],
+        [
+          "tvättade"
+        ],
+        [
+          "lånade"
+        ],
+        [
+          "parkerade"
+        ],
+        [
+          "sålde"
+        ],
+        [
+          "målade"
+        ]
+      ],
+      "why": "Only charging has anything to do with the electricity."
+    },
+    {
+      "id": "vtech-wf-9",
+      "i": 9,
+      "w": "söka på nätet",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Jag ___ på nätet efter ett enkelt recept. Det började med ”dagen innan”. Vi ___ pizza.",
+      "en": "I searched online for a simple recipe. It began with 'the day before'. We ordered pizza.",
+      "options": [
+        [
+          "sökte",
+          "beställde"
+        ],
+        [
+          "sökte",
+          "glömde"
+        ],
+        [
+          "ringde",
+          "glömde"
+        ],
+        [
+          "sökte",
+          "vägrade"
+        ],
+        [
+          "ringde",
+          "ratade"
+        ],
+        [
+          "sökte",
+          "ratade"
+        ]
+      ],
+      "why": "A recipe that starts yesterday is too much work for him."
+    },
+    {
+      "id": "vtech-wf-10",
+      "i": 26,
+      "w": "uppdatera",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Telefonen ___ i natt. Den säger att den är ”bättre än någonsin”. Jag har bett om ___.",
+      "en": "My phone updated last night. It says that it’s 'better than ever'. I’ve asked for proof.",
+      "options": [
+        [
+          "uppdaterades",
+          "bevis"
+        ],
+        [
+          "uppdaterades",
+          "skjuts"
+        ],
+        [
+          "försvann",
+          "bevis"
+        ],
+        [
+          "uppdaterades",
+          "dricks"
+        ],
+        [
+          "försvann",
+          "skjuts"
+        ],
+        [
+          "försvann",
+          "dricks"
+        ]
+      ],
+      "why": "A big claim needs evidence, he thinks, even from a phone."
+    },
+    {
+      "id": "vtech-wf-11",
+      "i": 19,
+      "w": "skriva tillbaka",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Han ___ efter nio dagar. Mitt meddelande var på fyra sidor. Hans var en tumme.",
+      "en": "He replied after nine days. My message was four pages long. His was a thumb.",
+      "options": [
+        [
+          "skrev tillbaka"
+        ],
+        [
+          "gav upp"
+        ],
+        [
+          "flyttade hem"
+        ],
+        [
+          "vaknade"
+        ],
+        [
+          "ångrade sig"
+        ],
+        [
+          "blev frisk"
+        ]
+      ],
+      "why": "\"Hans var en tumme\": he did send something, just not much."
+    },
+    {
+      "id": "vtech-wf-12",
+      "i": 17,
+      "w": "kopiera",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ska jag ___ receptet eller skriva av det för hand? Maskinen är snabb, men handen är mer ___.",
+      "en": "Should I copy the recipe or write it out by hand? The machine is fast, but the hand is more personal.",
+      "options": [
+        [
+          "kopiera",
+          "personlig"
+        ],
+        [
+          "kopiera",
+          "elektrisk"
+        ],
+        [
+          "gömma",
+          "personlig"
+        ],
+        [
+          "kopiera",
+          "opersonlig"
+        ],
+        [
+          "gömma",
+          "elektrisk"
+        ],
+        [
+          "kopiera",
+          "maskinell"
+        ]
+      ],
+      "why": "There’s something to be said for both ways, and that’s his problem."
+    },
+    {
+      "id": "vtech-wf-13",
+      "i": 20,
+      "w": "svepa",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag ___ fel, och nu ska jag på dejt med min tandläkare. Jag har börjat med ___.",
+      "en": "I swiped the wrong way, and now I’m going on a date with my dentist. I’ve started using dental floss.",
+      "options": [
+        [
+          "svepte",
+          "tandtråd"
+        ],
+        [
+          "svepte",
+          "solkräm"
+        ],
+        [
+          "parkerade",
+          "tandtråd"
+        ],
+        [
+          "svepte",
+          "ridstövlar"
+        ],
+        [
+          "parkerade",
+          "hjälm"
+        ],
+        [
+          "svepte",
+          "hjälm"
+        ]
+      ],
+      "why": "If your date is a dentist, there’s one thing she’s going to notice."
+    },
+    {
+      "id": "vtech-wf-14",
+      "i": 13,
+      "w": "scrolla",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Jag ___ i två timmar utan att lämna soffan. Tummen är trött. Resten av mig är uttråkad.",
+      "en": "I scrolled for two hours without leaving the sofa. My thumb is tired. The rest of me is bored.",
+      "options": [
+        [
+          "scrollade"
+        ],
+        [
+          "sov"
+        ],
+        [
+          "sjöng"
+        ],
+        [
+          "läste"
+        ],
+        [
+          "väntade"
+        ],
+        [
+          "grät"
+        ]
+      ],
+      "why": "Only one thing makes a thumb tired and nothing else."
+    },
+    {
+      "id": "vtech-wf-15",
+      "i": 12,
+      "w": "starta om",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Min metod är enkel: jag ___ datorn och hämtar kaffe. När jag kommer tillbaka har den löst problemet ___.",
+      "en": "My method is simple: I restart the computer and get some coffee. When I come back, it has solved the problem by itself.",
+      "options": [
+        [
+          "startar om",
+          "själv"
+        ],
+        [
+          "startar om",
+          "aldrig"
+        ],
+        [
+          "kastar",
+          "själv"
+        ],
+        [
+          "startar om",
+          "tyvärr inte"
+        ],
+        [
+          "kastar",
+          "aldrig"
+        ],
+        [
+          "säljer",
+          "själv"
+        ]
+      ],
+      "why": "The lazy method works, and that’s why he likes it."
+    },
+    {
+      "id": "vtech-wf-16",
+      "i": 6,
+      "w": "knappa in",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Jag har ___ min kod. ”Fel kod”, står det. Den är inte fel. Den är min. Det är ___ som är fel.",
+      "en": "I’ve typed in my code. 'Wrong code', it says. It isn’t wrong. It’s mine. It’s the door that’s wrong.",
+      "options": [
+        [
+          "knappat in",
+          "dörren"
+        ],
+        [
+          "knappat in",
+          "koden"
+        ],
+        [
+          "glömt",
+          "dörren"
+        ],
+        [
+          "knappat in",
+          "jag"
+        ],
+        [
+          "glömt",
+          "koden"
+        ],
+        [
+          "glömt",
+          "jag"
+        ]
+      ],
+      "why": "He has tried his own code on somebody else’s door."
+    },
+    {
+      "id": "vtech-wf-17",
+      "i": 0,
+      "w": "ladda ner",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Han har ___ fyrtio filmer. Minnet är fullt, och ändå ser han på samma varje kväll.",
+      "en": "He has downloaded forty films. The memory is full, and he still watches the same one every night.",
+      "options": [
+        [
+          "laddat ner"
+        ],
+        [
+          "recenserat"
+        ],
+        [
+          "önskat sig"
+        ],
+        [
+          "missat"
+        ],
+        [
+          "hört talas om"
+        ],
+        [
+          "rekommenderat"
+        ]
+      ],
+      "why": "The full memory gives it away: they’re all on his device."
+    },
+    {
+      "id": "vtech-wf-18",
+      "i": 15,
+      "w": "publicera",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Jag ___ en dikt i går. Någon har skrivit ”intressant”. Är det bra? Jag har inte ___ sedan dess.",
+      "en": "I published a poem yesterday. Somebody has written 'interesting'. Is that good? I haven’t slept since.",
+      "options": [
+        [
+          "publicerade",
+          "sovit"
+        ],
+        [
+          "publicerade",
+          "tvivlat"
+        ],
+        [
+          "gömde",
+          "sovit"
+        ],
+        [
+          "publicerade",
+          "undrat"
+        ],
+        [
+          "gömde",
+          "tvivlat"
+        ],
+        [
+          "gömde",
+          "undrat"
+        ]
+      ],
+      "why": "One word that could mean anything, and he has been thinking about it all night."
+    },
+    {
+      "id": "vtech-wf-19",
+      "i": 2,
+      "w": "logga in",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Jag försökte ___ på bröllopets hemsida, men jag stod inte på ___. Jag är brudgummen.",
+      "en": "I tried to log in to the wedding website, but I wasn’t on the list. I’m the groom.",
+      "options": [
+        [
+          "logga in",
+          "listan"
+        ],
+        [
+          "logga in",
+          "scenen"
+        ],
+        [
+          "dansa",
+          "listan"
+        ],
+        [
+          "logga in",
+          "bordet"
+        ],
+        [
+          "dansa",
+          "bordet"
+        ],
+        [
+          "logga in",
+          "trappan"
+        ]
+      ],
+      "why": "Everybody is on the list, apart from the one who’s getting married."
+    },
+    {
+      "id": "vtech-wf-20",
+      "i": 17,
+      "w": "kopiera",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Du var sjuk. Jag ___ anteckningarna åt dig. Sexton sidor. Ligger i brevlådan.",
+      "en": "You were ill. I copied the notes for you. Sixteen pages. They’re in your letter box.",
+      "options": [
+        [
+          "kopierade"
+        ],
+        [
+          "viskade"
+        ],
+        [
+          "brände"
+        ],
+        [
+          "glömde"
+        ],
+        [
+          "sjöng"
+        ],
+        [
+          "memorerade"
+        ]
+      ],
+      "why": "Sixteen pages in the letter box: it’s all on paper."
+    },
+    {
+      "id": "vtech-wf-21",
+      "i": 24,
+      "w": "sätta på",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Jag ___ på kaffe till alla. Själv tar jag gärna det som blir ___.",
+      "en": "I’ve put the coffee on for everyone. I’m happy to have what’s left over myself.",
+      "options": [
+        [
+          "satte",
+          "över"
+        ],
+        [
+          "satte",
+          "godast"
+        ],
+        [
+          "hällde",
+          "godast"
+        ],
+        [
+          "satte",
+          "bäst"
+        ],
+        [
+          "hällde",
+          "först"
+        ],
+        [
+          "satte",
+          "först"
+        ]
+      ],
+      "why": "He puts the others first, as always."
+    },
+    {
+      "id": "vtech-wf-22",
+      "i": 28,
+      "w": "prenumerera",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Jag ___ på min egen kanal. Det är bara jag som ___ nivån.",
+      "en": "I subscribe to my own channel. I’m the only one who understands the level.",
+      "options": [
+        [
+          "prenumererar",
+          "förstår"
+        ],
+        [
+          "prenumererar",
+          "sänker"
+        ],
+        [
+          "klagar",
+          "förstör"
+        ],
+        [
+          "prenumererar",
+          "missar"
+        ],
+        [
+          "klagar",
+          "sänker"
+        ],
+        [
+          "prenumererar",
+          "förstör"
+        ]
+      ],
+      "why": "He is his only subscriber and turns that into a compliment."
+    },
+    {
+      "id": "vtech-wf-23",
+      "i": 8,
+      "w": "radera",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "___ inte den bilden! Det är den enda där luggen ligger precis som den ska!",
+      "en": "Don’t delete that picture! It’s the only one where my fringe is just as it should be!",
+      "options": [
+        [
+          "Radera"
+        ],
+        [
+          "Gilla"
+        ],
+        [
+          "Förstora"
+        ],
+        [
+          "Spara"
+        ],
+        [
+          "Beundra"
+        ],
+        [
+          "Dela"
+        ]
+      ],
+      "why": "The only good picture must not disappear."
+    },
+    {
+      "id": "vtech-wf-24",
+      "i": 22,
+      "w": "ansluta",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Jag ___ dammsugaren till musikanläggningen, och nu ___ den i valstakt!",
+      "en": "I connected the vacuum cleaner to the stereo, and now it cleans in waltz time!",
+      "options": [
+        [
+          "anslöt",
+          "städar"
+        ],
+        [
+          "anslöt",
+          "smutsar ner"
+        ],
+        [
+          "jämförde",
+          "städar"
+        ],
+        [
+          "anslöt",
+          "vilar"
+        ],
+        [
+          "sålde",
+          "vilar"
+        ],
+        [
+          "jämförde",
+          "smutsar ner"
+        ]
+      ],
+      "why": "Music comes out of the stereo, and the vacuum cleaner follows it."
+    },
+    {
+      "id": "vtech-wf-25",
+      "i": 26,
+      "w": "uppdatera",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "De har ___ appen. Allt jag kunde göra i sömnen måste jag nu göra ___.",
+      "en": "They’ve updated the app. Everything I could do in my sleep I now have to do awake.",
+      "options": [
+        [
+          "uppdaterat",
+          "vaken"
+        ],
+        [
+          "uppdaterat",
+          "i drömmen"
+        ],
+        [
+          "berömt",
+          "vaken"
+        ],
+        [
+          "uppdaterat",
+          "som förut"
+        ],
+        [
+          "berömt",
+          "som förut"
+        ],
+        [
+          "uppdaterat",
+          "sovande"
+        ]
+      ],
+      "why": "After the update, nothing is where it was, so he has to pay attention."
+    },
+    {
+      "id": "vtech-wf-26",
+      "i": 5,
+      "w": "klicka",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "”___ här för att vinna en resa.” Jag gjorde det med höger pekfinger. Jag är fortfarande hemma.",
+      "en": "'Click here to win a trip.' I did it with my right index finger. I’m still at home.",
+      "options": [
+        [
+          "Klicka"
+        ],
+        [
+          "Vänta"
+        ],
+        [
+          "Sjung"
+        ],
+        [
+          "Sov"
+        ],
+        [
+          "Parkera"
+        ],
+        [
+          "Le"
+        ]
+      ],
+      "why": "The index finger tells you what he did."
+    },
+    {
+      "id": "vtech-wf-27",
+      "i": 16,
+      "w": "spela in",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Hon ___ hela konserten med telefonen framför ansiktet. Efteråt frågade hon oss hur den ___.",
+      "en": "She recorded the whole concert with her phone in front of her face. Afterwards she asked us what it was like.",
+      "options": [
+        [
+          "spelade in",
+          "var"
+        ],
+        [
+          "spelade in",
+          "kostade"
+        ],
+        [
+          "missade",
+          "kostade"
+        ],
+        [
+          "spelade in",
+          "luktade"
+        ],
+        [
+          "missade",
+          "luktade"
+        ],
+        [
+          "spelade in",
+          "stavades"
+        ]
+      ],
+      "why": "She has it all on her phone, but she didn’t see any of it."
+    },
+    {
+      "id": "vtech-wf-28",
+      "i": 27,
+      "w": "blockera",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Jag har ___ honom, men jag mår dåligt av det. Kan man skicka blommor till någon som inte får ___ till mig?",
+      "en": "I’ve blocked him, but I feel bad about it. Can you send flowers to somebody who isn’t allowed to write to me?",
+      "options": [
+        [
+          "blockerat",
+          "skriva"
+        ],
+        [
+          "blockerat",
+          "simma"
+        ],
+        [
+          "bjudit in",
+          "skriva"
+        ],
+        [
+          "blockerat",
+          "längta"
+        ],
+        [
+          "bjudit in",
+          "simma"
+        ],
+        [
+          "kramat",
+          "längta"
+        ]
+      ],
+      "why": "He wants to shut him out and be nice to him at the same time."
+    },
+    {
+      "id": "vtech-wf-29",
+      "i": 21,
+      "w": "säkerhetskopiera",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Jag ___ allt viktigt på datorn. Kopian var klar på fyra sekunder. Jag borde nog skaffa ett liv.",
+      "en": "I backed up everything important on the computer. The copy was ready in four seconds. I should probably get a life.",
+      "options": [
+        [
+          "säkerhetskopierade"
+        ],
+        [
+          "saknade"
+        ],
+        [
+          "älskade"
+        ],
+        [
+          "försäkrade"
+        ],
+        [
+          "ångrade"
+        ],
+        [
+          "beundrade"
+        ]
+      ],
+      "why": "\"Kopian\" tells you what he made. That it took so little time is the sad joke."
+    },
+    {
+      "id": "vtech-wf-30",
+      "i": 25,
+      "w": "stänga av",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Jag ___ mobilen för att få vara i fred. Då hörde jag mina egna ___. Jag satte på den igen.",
+      "en": "I turned off my phone to get some peace. Then I heard my own thoughts. I turned it on again.",
+      "options": [
+        [
+          "stängde av",
+          "tankar"
+        ],
+        [
+          "stängde av",
+          "samtal"
+        ],
+        [
+          "laddade",
+          "samtal"
+        ],
+        [
+          "stängde av",
+          "ringsignaler"
+        ],
+        [
+          "laddade",
+          "tankar"
+        ],
+        [
+          "stängde av",
+          "meddelanden"
+        ]
+      ],
+      "why": "Without the phone it got quiet, and the quiet was worse."
+    },
+    {
+      "id": "vtech-wf-31",
+      "i": 4,
+      "w": "ladda",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Jag ___ mobilen i köket på natten. Om jag vill scrolla klockan tre måste jag förbi ___, och då blir det en macka i stället.",
+      "en": "I charge my phone in the kitchen at night. If I want to scroll at three o’clock, I have to get past the fridge, and then it’s a sandwich instead.",
+      "options": [
+        [
+          "laddar",
+          "kylskåpet"
+        ],
+        [
+          "laddar",
+          "garderoben"
+        ],
+        [
+          "tappar",
+          "garderoben"
+        ],
+        [
+          "laddar",
+          "tvättmaskinen"
+        ],
+        [
+          "tappar",
+          "tvättmaskinen"
+        ],
+        [
+          "laddar",
+          "brevlådan"
+        ]
+      ],
+      "why": "The sandwich tells you what stops him on the way."
+    },
+    {
+      "id": "vtech-wf-32",
+      "i": 7,
+      "w": "spara en fil",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Jag ___ filen på skrivbordet, för att den inte skulle försvinna. Mamma har städat skrivbordet. Filen är kvar.",
+      "en": "I saved the file on the desktop so that it wouldn’t disappear. My mum has tidied the desk. The file is still there.",
+      "options": [
+        [
+          "sparade"
+        ],
+        [
+          "raderade"
+        ],
+        [
+          "glömde"
+        ],
+        [
+          "missade"
+        ],
+        [
+          "öppnade"
+        ],
+        [
+          "döpte"
+        ]
+      ],
+      "why": "He wanted to keep it. And Mum tidied the wooden desk, not the one on the screen."
+    },
+    {
+      "id": "vtech-wf-33",
+      "i": 10,
+      "w": "gilla ett inlägg",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Han ___ alltid sina egna inlägg. Någon måste ju ___ dem.",
+      "en": "He always likes his own posts. Well, somebody has to appreciate them.",
+      "options": [
+        [
+          "gillar",
+          "uppskatta"
+        ],
+        [
+          "gillar",
+          "förbjuda"
+        ],
+        [
+          "raderar",
+          "uppskatta"
+        ],
+        [
+          "gillar",
+          "radera"
+        ],
+        [
+          "raderar",
+          "läsa"
+        ],
+        [
+          "gillar",
+          "dölja"
+        ]
+      ],
+      "why": "Nobody else does, and that’s the dig."
+    },
+    {
+      "id": "vtech-wf-34",
+      "i": 12,
+      "w": "starta om",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Ska jag ___ datorn? Den ser så fridfull ut när den ___.",
+      "en": "Should I restart the computer? It looks so peaceful when it freezes.",
+      "options": [
+        [
+          "starta om",
+          "hänger sig"
+        ],
+        [
+          "starta om",
+          "fungerar"
+        ],
+        [
+          "köpa",
+          "hänger sig"
+        ],
+        [
+          "starta om",
+          "brinner"
+        ],
+        [
+          "köpa",
+          "brinner"
+        ],
+        [
+          "starta om",
+          "tjuter"
+        ]
+      ],
+      "why": "It isn’t moving any more, and he doesn’t like to disturb it."
+    },
+    {
+      "id": "vtech-wf-35",
+      "i": 23,
+      "w": "skicka vidare",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Skämtet var så dåligt att jag ___ till sju personer. Varför ska jag lida ensam?",
+      "en": "The joke was so bad that I forwarded it to seven people. Why should I suffer alone?",
+      "options": [
+        [
+          "skickade det vidare"
+        ],
+        [
+          "sprang"
+        ],
+        [
+          "vinkade"
+        ],
+        [
+          "nickade"
+        ],
+        [
+          "log"
+        ],
+        [
+          "cyklade"
+        ]
+      ],
+      "why": "He isn’t suffering alone any more, because now they have all read it."
+    }
+  ]
+}
