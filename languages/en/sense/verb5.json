@@ -48,82 +48,82 @@
         "A": {
           "list": [
             {
-              "w": "a doughnut",
-              "en": "en munk"
+              "w": "an armchair",
+              "en": "en fåtölj"
             },
             {
-              "w": "a cinnamon bun",
-              "en": "en kanelbulle"
+              "w": "a sofa",
+              "en": "en soffa"
             },
             {
-              "w": "a croissant",
-              "en": "en croissant"
+              "w": "a rocking chair",
+              "en": "en gungstol"
             },
             {
-              "w": "a chocolate muffin",
-              "en": "en chokladmuffin"
+              "w": "a bench",
+              "en": "en bänk"
             },
             {
-              "w": "a slice of cake",
-              "en": "en bit tårta"
+              "w": "a beanbag",
+              "en": "en sittsäck"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "an apple",
-              "en": "ett äpple"
+              "w": "an armchair",
+              "en": "en fåtölj"
             },
             {
-              "w": "a banana",
-              "en": "en banan"
+              "w": "a sofa",
+              "en": "en soffa"
             },
             {
-              "w": "a pear",
-              "en": "ett päron"
+              "w": "a rocking chair",
+              "en": "en gungstol"
             },
             {
-              "w": "a boiled egg",
-              "en": "ett kokt ägg"
+              "w": "a bench",
+              "en": "en bänk"
             },
             {
-              "w": "a bowl of porridge",
-              "en": "en skål gröt"
+              "w": "a beanbag",
+              "en": "en sittsäck"
             }
           ]
         }
       },
-      "say": "My doctor wants me to replace {A+} with {B+} at breakfast. I promised to think about it, and I finished my {A} while I was thinking.",
-      "en": "Min läkare vill att jag byter ut {A+} mot {B+} till frukost. Jag lovade att tänka på saken, och åt upp det första medan jag tänkte.",
-      "ask": "Vad åt han till frukost?",
+      "say": "My wife wants to replace my old {A} with {B+} from the catalogue. I promised to think about it. That was six years ago.",
+      "en": "Min fru vill byta ut min gamla {A} mot {B+} från katalogen. Jag lovade att tänka på saken. Det var för sex år sedan.",
+      "ask": "Vilken möbel står hemma hos dem nu?",
       "answers": [
         {
-          "t": "{A+}",
+          "t": "Hans gamla {A}",
           "r": "right"
         },
         {
-          "t": "{B+}",
+          "t": "{B+} från katalogen",
           "r": "refused"
         },
         {
-          "t": "{A+} och {B+}",
+          "t": "Hans gamla {A} och {B+}",
           "r": "added"
         },
         {
-          "t": "Ingenting, han tänkte bara",
+          "t": "Ingen av dem",
           "r": "literal"
         },
         {
-          "t": "{A+}, men bara hälften",
+          "t": "{B+}, men en begagnad",
           "r": "part"
         },
         {
-          "t": "En smörgås",
+          "t": "En som frun har byggt själv",
           "r": "lost"
         }
       ],
-      "why": "Han lovade bara att tänka på det; {A+} åt han upp under tiden."
+      "why": "Sex års betänketid är ett nej: hans gamla {A} står kvar."
     },
     {
       "id": "verb5-st-3",
@@ -139,7 +139,7 @@
           "r": "right"
         },
         {
-          "t": "Barnvakten samlar på filmlängder",
+          "t": "Barnvakten har redan sett filmen",
           "r": "literal"
         },
         {
@@ -273,8 +273,8 @@
           "r": "lost"
         },
         {
-          "t": "Han väntar på en sista ändring",
-          "r": "part"
+          "t": "Han tycker att gästen beställer för lite",
+          "r": "lost"
         },
         {
           "t": "Han ska gå hem",
@@ -493,7 +493,7 @@
           "r": "part"
         },
         {
-          "t": "Ingen, han fastar",
+          "t": "Ingen, han är inte hungrig",
           "r": "lost"
         }
       ],
@@ -545,27 +545,27 @@
           "list": [
             {
               "w": "a vase",
-              "en": "en vas"
+              "en": "vasen"
             },
             {
               "w": "a lamp",
-              "en": "en lampa"
+              "en": "lampan"
             },
             {
               "w": "a teapot",
-              "en": "en tekanna"
+              "en": "tekannan"
             },
             {
               "w": "a mirror",
-              "en": "en spegel"
+              "en": "spegeln"
             },
             {
               "w": "a picture frame",
-              "en": "en tavelram"
+              "en": "tavelramen"
             },
             {
               "w": "a clock",
-              "en": "en klocka"
+              "en": "klockan"
             }
           ]
         },
@@ -573,32 +573,32 @@
           "list": [
             {
               "w": "a vase",
-              "en": "en vas"
+              "en": "vasen"
             },
             {
               "w": "a lamp",
-              "en": "en lampa"
+              "en": "lampan"
             },
             {
               "w": "a teapot",
-              "en": "en tekanna"
+              "en": "tekannan"
             },
             {
               "w": "a mirror",
-              "en": "en spegel"
+              "en": "spegeln"
             },
             {
               "w": "a picture frame",
-              "en": "en tavelram"
+              "en": "tavelramen"
             },
             {
               "w": "a clock",
-              "en": "en klocka"
+              "en": "klockan"
             }
           ]
         }
       },
-      "say": "I’ve checked {A+} four times and I still see a scratch. {B+} came in tissue paper with a ribbon. That is how you do it.",
+      "say": "I’ve checked the {A} four times and I still see a scratch. The {B} came in tissue paper with a ribbon. That is how you do it.",
       "en": "Jag har kontrollerat {A+} fyra gånger och jag ser fortfarande en repa. {B+} kom i silkespapper med band. Så ska det gå till.",
       "ask": "Vilken sak är han nöjd med?",
       "answers": [
@@ -1460,8 +1460,8 @@
           ]
         }
       },
-      "say": "I received {A+} and {B+} for my birthday. {B+} stands where every guest can see it. {A+} is resting in a cupboard. A long rest.",
-      "en": "Jag fick {A+} och {B+} när jag fyllde år. {B+} är framme så att alla gäster kan se. {A+} vilar i ett skåp. En lång vila.",
+      "say": "I received {A+} and {B+} for my birthday. The {B} is out where every guest can see it. The {A} is resting in a cupboard. A long rest.",
+      "en": "Jag fick {A+} och {B+} när jag fyllde år. Den senare är framme så att alla gäster kan se den. Den förra vilar i ett skåp. En lång vila.",
       "ask": "Vilken present tycker han om?",
       "answers": [
         {
@@ -2395,7 +2395,7 @@
           "starved"
         ],
         [
-          "turned out",
+          "claimed",
           "complained"
         ]
       ],
@@ -2600,7 +2600,7 @@
         ],
         [
           "got used",
-          "angry"
+          "proud"
         ]
       ],
       "why": "Först stod hon ut med tuban, nu skulle hon sakna den."
@@ -2683,8 +2683,8 @@
       "w": "to seem",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "He ___ very interested in your holiday photos, but the television behind you has been on the whole time.",
-      "en": "Han verkar väldigt intresserad av dina semesterbilder, men tv:n bakom dig har varit på hela tiden.",
+      "say": "He ___ very interested in your holiday photos, but he isn’t. The television is right behind you.",
+      "en": "Han verkar väldigt intresserad av dina semesterbilder, men det är han inte. Tv:n står precis bakom dig.",
       "options": [
         [
           "seems"
@@ -2766,7 +2766,7 @@
         ],
         [
           "calm down",
-          "late"
+          "a shop"
         ],
         [
           "hurry up",
@@ -2774,7 +2774,7 @@
         ],
         [
           "show off",
-          "late"
+          "a shop"
         ]
       ],
       "why": "Uppmaningen att ta det lugnt fick honom att bli så stressad att han flydde."
@@ -2863,16 +2863,16 @@
           "forget"
         ],
         [
-          "ordered",
-          "remember"
+          "created",
+          "finish"
         ],
         [
           "created",
           "eat"
         ],
         [
-          "lost",
-          "remember"
+          "needed",
+          "eat"
         ],
         [
           "ordered",
@@ -2900,7 +2900,7 @@
           "sold"
         ],
         [
-          "measured"
+          "ordered"
         ],
         [
           "chose"
@@ -2989,8 +2989,8 @@
       "w": "to solve",
       "v": "literal@4",
       "gaps": 1,
-      "say": "I could not ___ the puzzle, so I looked at the answer on page forty. The answer is “a spoon”.",
-      "en": "Jag kunde inte lösa gåtan, så jag tittade på svaret på sidan fyrtio. Svaret är ”en sked”.",
+      "say": "After two hours, I still could not ___ the puzzle, so I looked at the answer on page forty. The answer is “a spoon”.",
+      "en": "Efter två timmar kunde jag fortfarande inte lösa gåtan, så jag tittade på svaret på sidan fyrtio. Svaret är ”en sked”.",
       "options": [
         [
           "solve"
@@ -3019,8 +3019,8 @@
       "w": "to contain",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "The bottle says it ___ real fruit. The first ingredient is water. The second is ___.",
-      "en": "På flaskan står det att den innehåller riktig frukt. Den första ingrediensen är vatten. Den andra är socker.",
+      "say": "The bottle says it ___ real fruit. The first ingredient is water. The second is ___. The fruit is number nine.",
+      "en": "På flaskan står det att den innehåller riktig frukt. Den första ingrediensen är vatten. Den andra är socker. Frukten är nummer nio.",
       "options": [
         [
           "contains",
@@ -3091,8 +3091,8 @@
       "w": "to repeat",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Could you ___ the question? I was busy preparing a funny ___ to a different one.",
-      "en": "Kan du upprepa frågan? Jag var upptagen med att förbereda ett roligt svar på en annan.",
+      "say": "Could you ___ the question? I didn’t hear it. I was busy preparing a funny ___ to a different one.",
+      "en": "Kan du upprepa frågan? Jag hörde den inte. Jag var upptagen med att förbereda ett roligt svar på en annan.",
       "options": [
         [
           "repeat",
@@ -3187,8 +3187,8 @@
       "w": "to mix up",
       "v": "literal@4",
       "gaps": 1,
-      "say": "You ___ my twin and me again. He is the one with the beard. I have explained this on six occasions.",
-      "en": "Du blandade ihop min tvilling och mig igen. Det är han som har skägg. Jag har förklarat det vid sex tillfällen.",
+      "say": "You ___ my twin and me again. Erik is the one with the beard. I am not Erik. I have explained this on six occasions.",
+      "en": "Du blandade ihop min tvilling och mig igen. Det är Erik som har skägg. Jag är inte Erik. Jag har förklarat det vid sex tillfällen.",
       "options": [
         [
           "mixed up"
