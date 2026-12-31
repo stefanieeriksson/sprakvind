@@ -69,7 +69,8 @@ const ICONS = CFG.icons || 'icons',
   MANIFEST = CFG.manifest || 'manifest.webmanifest';
 const CFGOUT = Object.assign({}, CFG);
 if (CFG.logo) CFGOUT.logo = 'icons/' + path.basename(CFG.logo) + '?v=' + ver;
-fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
+// which of the small files each language has: js/boot.js asks the service worker to keep them for offline play
+CFGOUT.small = {};
 for (const c of codes) {
   fs.writeFileSync(path.join(vdir, 'languages', c + '.json'), JSON.stringify(assemble(c)));
   // the first round's questions stay a file of their own, fetched when a round starts (games/first-round.js)
@@ -80,6 +81,7 @@ for (const c of codes) {
     if (!fs.existsSync(fr)) continue;
     fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
     fs.copyFileSync(fr, path.join(vdir, 'languages', c, f));
+    if (f !== 'slots.json') (CFGOUT.small[c] = CFGOUT.small[c] || []).push(f);
   }
   // Subtext / What fits? (Test mode, docs/sense.md), fetched when the Casino needs them (palLoadSense in boot.js);
   // the notes files are for review only and never go to the web copy
@@ -97,6 +99,7 @@ for (const c of codes) {
       fs.copyFileSync(path.join(vd, f), path.join(vdir, 'languages', c, 'voiced', f));
   }
 }
+fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
 
 let html = rd('index.html').toString();
 const before = html;
