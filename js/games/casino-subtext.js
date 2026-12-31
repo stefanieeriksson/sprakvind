@@ -1,4 +1,4 @@
-// games/casino-subtext.js: Subtext and What fits?, two of the Casino's kinds of question (Test mode; docs/sense.md).
+// games/casino-subtext.js: Subtext and What fits?, two of the Casino's kinds of question (for everyone since 31 Dec 2026; docs/sense.md).
 // The questions: languages/<code>/sense/<pack>.json; languages/meta.json says which packs have them (tools/check.js), so
 // the kind row (games/casino-sense.js) knows before anything is fetched. The files are fetched when the Casino's start
 // screen opens (palLoadSense in boot.js), the language's slot lists too when a question uses them. Her rules (20 Dec

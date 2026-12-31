@@ -1,4 +1,4 @@
-// games/casino-sense.js: The Casino's other kinds of question (Test mode): fill in the blank, synonym, opposite, definition, clue,
+// games/casino-sense.js: The Casino's other kinds of question: fill in the blank, synonym, opposite, definition, clue,
 // Subtext and What fits? (their own questions: games/casino-subtext.js), mix.
 // They come from a word's extended field (`extended` in the files, `more` on a card; docs/adding-word-packs.md, "The extended field"), everything in the language
 // itself. The choice is one row on the Casino's start screen (S.hide.bet.kind); a round keeps it in s.wk. The bets, the hot
@@ -32,7 +32,9 @@ const WKASK = {
 
 // ---------- which words have what ----------
 // the row: Test mode, and the language has the extended field's kinds or Subtext / What fits? (meta.json)
-const wkShown = () => !!S.petTest && ((!!WKASK[LANG.code] && C.some(c => c.more)) || snLangHas());
+// Subtext and What fits? are for everyone since 31 Dec 2026 (her call); the others are still Test mode
+const wkKinds = () => (S.petTest ? WKS : WKS.filter(([k]) => k === 'orig' || wkSn(k)));
+const wkShown = () => snLangHas() || (!!S.petTest && !!WKASK[LANG.code] && C.some(c => c.more));
 const wkW = x => (Array.isArray(x) ? x[0] : x); // a list entry: "tung" or ["tung", "om vikt"]
 const wkL = (c, k) => ((c.more && c.more[k]) || []).map(wkW);
 // the synonyms or opposites to ask for: not the ones that give themselves away (tråkig → långtråkig), unless an
@@ -63,13 +65,15 @@ const wkPool = (t, k) => (wkSn(k) ? snPool(wkCards(t, k), k) : wkCards(t, k));
 // the kind in force for a pack choice: the one picked, or Original when these packs have none of it
 const wkOf = t => {
   const k = hideOf('bet', 'kind');
-  return k !== 'orig' && WKN[k] && wkShown() && wkCards(t, k).length ? k : 'orig';
+  return k !== 'orig' && wkKinds().some(x => x[0] === k) && wkShown() && wkCards(t, k).length ? k : 'orig';
 };
 
 // ---------- the start screen's row ----------
 const wkRow = () =>
   wkShown()
-    ? `<h4 id="wkh">What kind of questions?</h4><div class="hseg wkseg" role="group" aria-labelledby="wkh" data-hk="kind">${WKS.map(([v, t]) => `<button type="button" data-hv="${v}">${t}</button>`).join('')}</div><p class="wknote" id="wknote"></p>`
+    ? `<h4 id="wkh">What kind of questions?</h4><div class="hseg wkseg" role="group" aria-labelledby="wkh" data-hk="kind">${wkKinds()
+        .map(([v, t]) => `<button type="button" data-hv="${v}">${t}</button>`)
+        .join('')}</div><p class="wknote" id="wknote"></p>`
     : '';
 function wkSync(cfg) {
   const row = $('.wkseg');
@@ -83,7 +87,9 @@ function wkSync(cfg) {
     b.disabled = off;
     b.setAttribute('aria-pressed', v === now);
   });
-  const have = FAM.filter(f => C.some(c => c.o === f.id && WKIDS.some(k => wkCan(c, k)))).map(f => f.en),
+  const have = FAM.filter(f =>
+      C.some(c => c.o === f.id && wkKinds().some(([k]) => WKIDS.includes(k) && wkCan(c, k)))
+    ).map(f => f.en),
     snIn = wkCards(cfg.t, 'mix').some(c => snHas(c, 'st') || snHas(c, 'wf'));
   $('#wknote').textContent =
     none && have.length

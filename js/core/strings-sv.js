@@ -2649,5 +2649,7 @@ window.SV_STRINGS = {
     'Grönt är rätt och resten hörde inte hit. Rätta igen.',
   'The gap you fill now': 'Luckan du fyller nu',
   'A gap: click to fill it': 'En lucka: klicka för att fylla den',
-  'first time': 'direkt'
+  'first time': 'direkt',
+  'Your packs only have Original questions. The others are in *.':
+    'Dina paket har bara Original-frågor. De andra finns i *.'
 };

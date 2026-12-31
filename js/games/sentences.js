@@ -122,8 +122,13 @@ function sntPool(len, qm, vm) {
   let [lo, hi] = ((LANG.script === 'kana' ? SNTLEN_JA : SNTLEN)[len] || SNTLEN.m).slice(0, 2);
   const pk = sntPicked(),
     open = pk.length ? openIn(pk) : openC(),
-    from = vm ? tvoPool(open, vm) : qm ? open : open.map(tslSwap), // Translate: slot swaps (games/trains-slots.js)
-    // Voiced only (Test mode): the voiced sentences, every length (games/trains-voices.js)
+    fits = c => {
+      const k = sntToks((c.x || [])[0]).length;
+      return k >= lo && k <= hi;
+    },
+    // Voiced only (Test mode): the voiced sentences, every length. Translate: slot swaps (games/trains-slots.js) and
+    // voiced sentences mixed in (games/trains-voices.js)
+    from = vm ? tvoPool(open, vm) : qm ? open : tvoMix(open.map(tslSwap), fits),
     seen = new Set(),
     out = [];
   // Voiced only: every length, but the ones that fit the length picked come first (her wish, 18 Dec 2026)
@@ -203,6 +208,10 @@ function sntSetup(cfg) {
     upd: cfg => {
       const n = cfg.n;
       sntModeUpd(cfg);
+      if (cfg.md === 'tr') {
+        const pk = sntPicked();
+        sntAhead(pk.length ? openIn(pk) : openC());
+      }
       $('#sgo').textContent = 'All aboard' + (n > 0 ? ` · ${n} trains` : ' · Survival');
       $('#dsum').textContent =
         n > 0
@@ -262,6 +271,8 @@ let sb = null;
 function trnGo(cfg) {
   sntGo(cfg, 'trn');
 }
+// what a Translate game needs, fetched ahead
+const sntAhead = open => Promise.all([tslNeed() ? tslLoad() : 0, tvoNeed(open) ? tvoLoad(open) : 0]);
 function sntGo(cfg, m) {
   let endless = cfg.n === -1,
     n = endless ? 20 : cfg.n;
@@ -272,7 +283,11 @@ function sntGo(cfg, m) {
   if (vm) {
     const open = pk.length ? openIn(pk) : openC();
     if (tvoNeed(open)) return void tvoLoad(open).then(() => sntGo(cfg, m));
-  } else if (!qm && !wm && tslNeed()) return void tslLoad().then(() => sntGo(cfg, m)); // the slot lists first
+  } else if (!qm && !wm) {
+    // the slot lists and the voiced sentences first (usually there already: sntAhead)
+    const open = pk.length ? openIn(pk) : openC();
+    if (tslNeed() || tvoNeed(open)) return void sntAhead(open).then(() => sntGo(cfg, m));
+  }
   if (trLv(cfg.d) > trOpen(pk, wm)) cfg.d = TRLV[trOpen(pk, wm)][0];
   const pool = wm ? trwPool() : sntPool(cfg.t, qm && !vm, vm);
   if (!pool.length)
@@ -390,7 +405,7 @@ function sntNext() {
       : `<div class="sntq${s.qm ? ' sntqq' : ''}">${c.vr ? tvoTag(c) : ''}${spk(ask[0], true, 'Q')}${s.qm ? `<p class="sntask" lang="${LANG.code}">${esc(ask[0])}</p>` : ''}<p class="sntt">${trOn ? esc(ask[1]) : s.qm ? '<em>Answer with the words below.</em>' : '<em>Listen, then build the sentence.</em>'}</p></div>`) +
     `<div class="sntscene${w ? ' trw' : ''}">${SNT_SKY}<div class="sntans th-train" id="sntans" aria-label="${w ? 'Your word' : 'Your sentence'}" aria-live="polite"></div>` +
     `<div class="sntbank th-train" id="sntbank" role="group" aria-label="${w ? 'Pieces to place' : 'Words to place'}"></div></div>` +
-    `<div class="act"><div class="nx"><div class="na">${c.vr ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
+    `<div class="act"><div class="nx"><div class="na">${tvoRev(c) ? '<button id="sntskip" title="Show the sentence without answering (Test mode)">Skip</button>' : ''}<button id="sntclr">Clear</button><button class="pri" id="sntck" disabled>Check</button></div></div></div><div class="sntres" id="sntres"></div>`;
   sntDraw();
   $('#stage .sntans').onclick = e => {
     const b = e.target.closest('[data-pk], [data-gap]');
@@ -411,7 +426,7 @@ function sntNext() {
     sntDraw();
   };
   $('#sntck').onclick = sntCheck;
-  if (c.vr) {
+  if (tvoRev(c)) {
     vrBind($('#stage .sntq'), [c.vr], sntOnFor(s.cur)); // Approve / Drop above the train: marks it and goes on (core/voiced.js)
     $('#sntskip').onclick = sntSkip;
   }
@@ -443,7 +458,7 @@ function sntSkip() {
     'Skipped',
     `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
   );
-  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
+  if (tvoRev(cu.c)) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {
     s.i++;
     sntNext();
@@ -536,7 +551,7 @@ function sntCheck() {
       ? trwAnswer(cu.c)
       : `<span lang="${LANG.code}">${esc(cu.c.x[0])}</span> ${spk(cu.c.x[0])}${cu.c.vr ? tvoTag(cu.c) : ''}`
   );
-  if (cu.c.vr) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
+  if (tvoRev(cu.c)) vrBind($('#sntres'), [cu.c.vr], sntOnFor(cu)); // Approve / Drop on the answer too: marks it and goes on
   $('#nx').onclick = () => {
     s.i++;
     if (s.endless && s.lives <= 0) s.n = s.i; // the game ends here
