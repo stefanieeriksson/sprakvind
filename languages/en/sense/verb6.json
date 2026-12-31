@@ -744,8 +744,8 @@
           ]
         }
       },
-      "say": "They estimate two hours with {A+} and eleven with {B+}. But you can lie down on {B+}. I've never been in a hurry to arrive anywhere.",
-      "en": "De uppskattar resan till två timmar med {A+} och elva med {B+}. Men på det långsamma kan man ligga ner. Jag har aldrig haft bråttom fram någonstans.",
+      "say": "They estimate two hours with {A+} and eleven with {B+}. But {B+} has a bed. I've never been in a hurry to arrive anywhere.",
+      "en": "De uppskattar resan till två timmar med {A+} och elva med {B+}. Men med {B+} får man en säng. Jag har aldrig haft bråttom fram någonstans.",
       "ask": "Hur kommer han att resa?",
       "answers": [
         {
@@ -773,7 +773,7 @@
           "r": "lost"
         }
       ],
-      "why": "Han vill ligga ner och har ingen brådska, så det blir {B+}."
+      "why": "Han vill ha sängen och har ingen brådska, så det blir {B+}."
     },
     {
       "id": "verb6-st-13",
@@ -2233,8 +2233,8 @@
       "w": "to predict",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "He ___ sunshine for the wedding. We ate the cake under eleven umbrellas.",
-      "en": "Han förutspådde solsken till bröllopet. Vi åt tårtan under elva paraplyer.",
+      "say": "He ___ sunshine for the wedding. We ate the wet cake under eleven umbrellas.",
+      "en": "Han förutspådde solsken till bröllopet. Vi åt den blöta tårtan under elva paraplyer.",
       "options": [
         [
           "predicted"
@@ -2255,7 +2255,7 @@
           "received"
         ]
       ],
-      "why": "Elva paraplyer betyder regn: solskenet fanns bara i hans förutsägelse."
+      "why": "Blöt tårta och elva paraplyer betyder regn: solskenet fanns bara i hans förutsägelse."
     },
     {
       "id": "verb6-wf-2",
@@ -2280,7 +2280,7 @@
         ],
         [
           "encouraged",
-          "painted"
+          "ignored"
         ],
         [
           "forbade",
@@ -2473,8 +2473,8 @@
       "w": "to abandon",
       "v": "whirlwind@4",
       "gaps": 1,
-      "say": "We ___ the boat when it started to sink, and swam to an island full of peacocks.",
-      "en": "Vi övergav båten när den började sjunka, och simmade till en ö full av påfåglar.",
+      "say": "The boat was sinking, so we ___ it and swam to an island full of peacocks.",
+      "en": "Båten höll på att sjunka, så vi övergav den och simmade till en ö full av påfåglar.",
       "options": [
         [
           "abandoned"
@@ -2614,7 +2614,7 @@
         ],
         [
           "confirm",
-          "forks"
+          "miles"
         ],
         [
           "clean",
@@ -2630,7 +2630,7 @@
         ],
         [
           "clean",
-          "forks"
+          "miles"
         ]
       ],
       "why": "En bordsbokning gäller både antal och tid, och han vet inte vilket."
@@ -2707,32 +2707,32 @@
       "w": "to justify",
       "v": "wit@3",
       "gaps": 2,
-      "say": "I can ___ every one of my eleven pillows. Ten are for me, and one is for ___.",
-      "en": "Jag kan motivera var och en av mina elva kuddar. Tio är till mig, och en är till gäster.",
+      "say": "I can ___ every one of my eleven pillows. Ten are for me, and one is in case someone comes to ___.",
+      "en": "Jag kan motivera var och en av mina elva kuddar. Tio är till mig, och en är till för om någon kommer och sover över.",
       "options": [
         [
           "justify",
-          "guests"
+          "stay"
         ],
         [
           "justify",
-          "breakfast"
+          "vote"
         ],
         [
           "forget",
-          "guests"
+          "stay"
         ],
         [
           "deny",
-          "guests"
+          "stay"
         ],
         [
           "justify",
-          "luggage"
+          "swim"
         ],
         [
           "forget",
-          "breakfast"
+          "vote"
         ]
       ],
       "why": "Han har ett skäl för varje kudde, även om fördelningen är generös mot honom själv."
@@ -2788,7 +2788,7 @@
         ],
         [
           "accused",
-          "false"
+          "complicated"
         ],
         [
           "cured",
@@ -2796,7 +2796,7 @@
         ],
         [
           "accused",
-          "cheerful"
+          "secret"
         ],
         [
           "cured",
@@ -2804,7 +2804,7 @@
         ],
         [
           "robbed",
-          "cheerful"
+          "secret"
         ]
       ],
       "why": "Han håller med om anklagelsen och är negativ på samma gång."
@@ -2930,13 +2930,13 @@
           "repeat"
         ],
         [
-          "weigh"
+          "congratulate"
         ],
         [
           "surprise"
         ],
         [
-          "praise"
+          "describe"
         ]
       ],
       "why": "Du satte dig på tårtan, och han tar på sig skulden."
@@ -3074,7 +3074,7 @@
           "ask"
         ],
         [
-          "refuse"
+          "expect"
         ]
       ],
       "why": "Att vara \"better at it\" kräver en konst: att spela sovande."
@@ -3121,8 +3121,8 @@
       "w": "to betray",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "He ___ us all for a free holiday. It rained for two weeks. So there is some ___ in the world.",
-      "en": "Han svek oss alla för en gratis semester. Det regnade i två veckor. Så det finns lite rättvisa i världen.",
+      "say": "He ___ his own team for a free holiday. We lost the cup. It rained on him for two weeks, so there is some ___ in the world.",
+      "en": "Han svek sitt eget lag för en gratis semester. Vi förlorade pokalen. Det regnade på honom i två veckor, så det finns lite rättvisa i världen.",
       "options": [
         [
           "betrayed",
@@ -3167,7 +3167,7 @@
           "checked"
         ],
         [
-          "lost"
+          "knew"
         ],
         [
           "measured"
@@ -3204,7 +3204,7 @@
         ],
         [
           "warned",
-          "candle"
+          "hat"
         ],
         [
           "asked",
@@ -3295,8 +3295,8 @@
       "w": "to interpret",
       "v": "literal@4",
       "gaps": 1,
-      "say": "You say the cloud is a horse. I say it is a boot. We ___ it differently. It is water.",
-      "en": "Du säger att molnet är en häst. Jag säger att det är en känga. Vi tolkar det olika. Det är vatten.",
+      "say": "You say the cloud is a horse. I say it is a boot. We ___ the same shape differently. It is water.",
+      "en": "Du säger att molnet är en häst. Jag säger att det är en känga. Vi tolkar samma form olika. Det är vatten.",
       "options": [
         [
           "interpret"
@@ -3346,7 +3346,7 @@
         ],
         [
           "abandoned",
-          "inherit"
+          "commute"
         ],
         [
           "completed",
@@ -3397,8 +3397,8 @@
       "w": "to struggle",
       "v": "joker@3",
       "gaps": 2,
-      "say": "I ___ with small talk. A man said 'nice weather', and I said 'thanks, I ___ it myself'.",
-      "en": "Jag har det svårt med småprat. En man sa 'fint väder', och jag sa 'tack, jag har gjort det själv'.",
+      "say": "Sadly, I ___ with small talk. A man said 'nice weather', and I said 'thanks, I ___ it myself'.",
+      "en": "Tyvärr har jag det svårt med småprat. En man sa 'fint väder', och jag sa 'tack, jag har gjort det själv'.",
       "options": [
         [
           "struggle",
