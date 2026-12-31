@@ -1175,7 +1175,7 @@
             },
             {
               "w": "a drill",
-              "en": "en borr"
+              "en": "en borrmaskin"
             },
             {
               "w": "a torch",
@@ -1203,7 +1203,7 @@
             },
             {
               "w": "a drill",
-              "en": "en borr"
+              "en": "en borrmaskin"
             },
             {
               "w": "a torch",
@@ -1836,8 +1836,8 @@
       "i": 29,
       "w": "to stop",
       "v": "cynic@4",
-      "say": "He stopped smoking, stopped eating sugar and stopped drinking coffee. We'd like him to stop telling us.",
-      "en": "Han slutade röka, slutade äta socker och slutade dricka kaffe. Vi skulle vilja att han slutade berätta om det.",
+      "say": "He stopped smoking, stopped watching television and stopped drinking coffee. We'd like him to stop telling us.",
+      "en": "Han slutade röka, slutade titta på tv och slutade dricka kaffe. Vi skulle vilja att han slutade berätta om det.",
       "ask": "Vad stör dem mest?",
       "answers": [
         {
@@ -1853,7 +1853,7 @@
           "r": "lost"
         },
         {
-          "t": "Att han äter deras socker",
+          "t": "Att han tittar på deras tv",
           "r": "lost"
         },
         {
@@ -2503,7 +2503,7 @@
             },
             {
               "w": "a drill",
-              "en": "borren"
+              "en": "borrmaskinen"
             },
             {
               "w": "a torch",
@@ -2531,7 +2531,7 @@
             },
             {
               "w": "a drill",
-              "en": "borren"
+              "en": "borrmaskinen"
             },
             {
               "w": "a torch",
@@ -4999,57 +4999,57 @@
           "list": [
             {
               "w": "a doughnut",
-              "en": "en munk"
+              "en": "munken"
             },
             {
               "w": "a cinnamon bun",
-              "en": "en kanelbulle"
+              "en": "kanelbullen"
             },
             {
               "w": "a muffin",
-              "en": "en muffin"
+              "en": "muffinen"
             },
             {
-              "w": "a chocolate bar",
-              "en": "en chokladkaka"
+              "w": "a scone",
+              "en": "sconen"
             },
             {
               "w": "a cream cake",
-              "en": "en gräddbakelse"
+              "en": "gräddbakelsen"
             }
           ]
         }
       },
-      "say": "I'm having a healthy snack: {A+}. I'm looking at it. It's looking at me. Has anyone seen {B+}? Asking for my hand.",
-      "en": "Jag tar ett nyttigt mellanmål: {A+}. Jag tittar på det. Det tittar på mig. Har någon sett {B+}? Min hand undrar.",
-      "ask": "Vad är han egentligen sugen på?",
+      "say": "I was having a snack. I put my {B} down for one second. Now there is {A+} here, and my flatmate has crumbs on his shirt. Magic!",
+      "en": "Jag skulle äta mellanmål. Jag la ifrån mig {B+} en sekund. Nu ligger det {A+} här, och min rumskompis har smulor på tröjan. Magi!",
+      "ask": "Vad har rumskompisen ätit?",
       "answers": [
         {
-          "t": "Han är sugen på {B+}",
+          "t": "Han har ätit {B+}",
           "r": "right"
         },
         {
-          "t": "Han är sugen på {A+}",
-          "r": "refused"
+          "t": "Han har ätit {A+}",
+          "r": "lost"
         },
         {
-          "t": "Han är sugen på {A+} och {B+}",
+          "t": "Han har ätit {A+} och {B+}",
           "r": "added"
         },
         {
-          "t": "Han är inte hungrig",
+          "t": "Han har inte ätit något",
           "r": "lost"
         },
         {
-          "t": "Han är sugen på sin hand",
+          "t": "Han har ätit middag ute",
           "r": "literal"
         },
         {
-          "t": "Han är bara törstig",
+          "t": "Han har bara druckit kaffe",
           "r": "lost"
         }
       ],
-      "why": "Han låter {A+} ligga och letar efter {B+}."
+      "why": "\"Magic\" är ett skämt: smulorna avslöjar att rumskompisen tog {B+} och la dit något annat."
     }
   ],
   "fits": [
@@ -5102,19 +5102,19 @@
           "standing"
         ],
         [
-          "paying"
+          "walking"
         ],
         [
-          "reading"
+          "running"
         ],
         [
-          "talking"
+          "lying"
         ],
         [
-          "shopping"
+          "dancing"
         ],
         [
-          "singing"
+          "hurrying"
         ]
       ],
       "why": "Ont i fötterna efter två timmar i kö: det är att stå han vill göra sittande. Det är skämtet."
@@ -5207,7 +5207,7 @@
           "get dressed"
         ],
         [
-          "drive home"
+          "get up"
         ],
         [
           "tidy up"
@@ -5216,7 +5216,7 @@
           "cook"
         ],
         [
-          "read"
+          "apologise"
         ]
       ],
       "why": "En vila nu tar nattens sömn, men utan den orkar han inte vara vaken till middagen."
@@ -5326,7 +5326,7 @@
         ],
         [
           "dressed",
-          "nothing"
+          "the best"
         ],
         [
           "home",
@@ -5334,15 +5334,15 @@
         ],
         [
           "home",
-          "nothing"
+          "the best"
         ],
         [
-          "warm",
+          "paid",
           "anything"
         ],
         [
           "warm",
-          "nothing"
+          "the best"
         ]
       ],
       "why": "Han är för märkvärdig för vanliga kläder, därför tar det två timmar."
@@ -5438,7 +5438,7 @@
           "repair"
         ],
         [
-          "describe"
+          "clean"
         ],
         [
           "replace"
@@ -5485,8 +5485,8 @@
       "w": "to lend",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "I ___ him my book on being tidy. He can't remember where he put it, and he's very sorry.",
-      "en": "Jag lånade ut min bok om att ha ordning till honom. Han minns inte var han la den, och han är hemskt ledsen.",
+      "say": "I ___ him my book on being tidy. I'd like it back. He can't remember where he put it.",
+      "en": "Jag lånade ut min bok om att ha ordning till honom. Jag vill gärna ha tillbaka den. Han minns inte var han la den.",
       "options": [
         [
           "lent"
@@ -5507,7 +5507,7 @@
           "recommended"
         ]
       ],
-      "why": "Han ber om ursäkt för att boken är borta, alltså skulle den tillbaka."
+      "why": "Han vill ha tillbaka boken, alltså var den bara utlånad."
     },
     {
       "id": "verb2-wf-15",
@@ -5812,7 +5812,7 @@
         ],
         [
           "Stay",
-          "bus"
+          "boat"
         ],
         [
           "Drive",
@@ -5820,15 +5820,15 @@
         ],
         [
           "Drive",
-          "bus"
+          "boat"
         ],
         [
           "Park",
-          "bus"
+          "boat"
         ],
         [
           "Stay",
-          "train"
+          "kite"
         ]
       ],
       "why": "Vännen ska slippa stormen och får sängen. Han sover själv på soffan."
@@ -5881,11 +5881,11 @@
           "terrible"
         ],
         [
-          "start",
+          "win",
           "brilliant"
         ],
         [
-          "start",
+          "win",
           "terrible"
         ],
         [
@@ -5977,8 +5977,8 @@
       "w": "to laugh",
       "v": "wit@3",
       "gaps": 1,
-      "say": "My father told his fishing joke at every wedding. We always ___ straight away, because he only sat down when somebody did.",
-      "en": "Min pappa drog sitt fiskeskämt på varje bröllop. Vi skrattade alltid direkt, för han satte sig först när någon gjorde det.",
+      "say": "My father told his fishing joke at every wedding. We all ___ at the right moment. It was the only way to make him sit down.",
+      "en": "Min pappa drog sitt fiskeskämt på varje bröllop. Vi skrattade allihop på rätt ställe. Det var enda sättet att få honom att sätta sig.",
       "options": [
         [
           "laughed"
@@ -5990,7 +5990,7 @@
           "argued"
         ],
         [
-          "cried"
+          "paid"
         ],
         [
           "danced"
@@ -6103,8 +6103,8 @@
       "w": "to lose",
       "v": "joker@3",
       "gaps": 1,
-      "say": "I ___ a game of chess against a seven-year-old. She patted my hand and offered me a biscuit.",
-      "en": "Jag förlorade ett parti schack mot en sjuåring. Hon klappade mig på handen och bjöd på en kaka.",
+      "say": "I ___ a game of chess against a seven-year-old. She patted my hand and said I'd learn one day.",
+      "en": "Jag förlorade ett parti schack mot en sjuåring. Hon klappade mig på handen och sa att jag nog lär mig en dag.",
       "options": [
         [
           "lost"
@@ -6125,7 +6125,7 @@
           "filmed"
         ]
       ],
-      "why": "En klapp på handen och en kaka är tröst, och den ger man förloraren."
+      "why": "\"You'll learn one day\" säger man till den som har förlorat."
     },
     {
       "id": "verb2-wf-33",
@@ -6515,7 +6515,7 @@
           "late"
         ],
         [
-          "modern"
+          "expensive"
         ],
         [
           "free"
@@ -6707,15 +6707,15 @@
           "hurry"
         ],
         [
-          "count",
+          "hide",
           "stand"
         ],
         [
-          "count",
+          "hide",
           "travel"
         ],
         [
-          "count",
+          "hide",
           "hurry"
         ]
       ],
@@ -6808,11 +6808,11 @@
         ],
         [
           "cup",
-          "eaten"
+          "married"
         ],
         [
           "cup",
-          "slept"
+          "flown"
         ],
         [
           "photo",
@@ -6820,11 +6820,11 @@
         ],
         [
           "photo",
-          "eaten"
+          "married"
         ],
         [
           "photo",
-          "slept"
+          "flown"
         ]
       ],
       "why": "Ordningen mellan mjölk och te är så viktig i familjen att två personer slutat prata."
@@ -6883,11 +6883,11 @@
           "floor"
         ],
         [
-          "Cut",
+          "Grow",
           "door"
         ],
         [
-          "Cut",
+          "Grow",
           "floor"
         ],
         [
@@ -7178,7 +7178,7 @@
           "bought"
         ],
         [
-          "dropped"
+          "needed"
         ]
       ],
       "why": "Ett säkert ställe väljer man själv. Gömstället är så bra att han lurade sig själv."
@@ -7261,12 +7261,12 @@
       "w": "to relax",
       "v": "wit@3",
       "gaps": 2,
-      "say": "I took a course on how to ___. There was homework. I ___ it, and the teacher said I was a natural.",
-      "en": "Jag gick en kurs i att koppla av. Det fanns läxor. Jag gjorde dem inte, och läraren sa att jag var en naturbegåvning.",
+      "say": "I took a course on how to ___. There was homework. I ___ it. The teacher said nobody had ever done nothing so well.",
+      "en": "Jag gick en kurs i att koppla av. Det fanns läxor. Jag struntade i dem. Läraren sa att ingen någonsin hade gjort ingenting så bra.",
       "options": [
         [
           "relax",
-          "didn't do"
+          "ignored"
         ],
         [
           "relax",
@@ -7278,11 +7278,11 @@
         ],
         [
           "cook",
-          "didn't do"
+          "ignored"
         ],
         [
           "drive",
-          "didn't do"
+          "ignored"
         ],
         [
           "drive",
@@ -7588,7 +7588,7 @@
         ],
         [
           "snack",
-          "need"
+          "paint"
         ],
         [
           "snack",
@@ -7600,7 +7600,7 @@
         ],
         [
           "fight",
-          "need"
+          "paint"
         ],
         [
           "fight",
