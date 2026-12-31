@@ -292,7 +292,7 @@ competitor, profit, loss, supply, investor, bankruptcy, warranty, merger, shareh
 
 Pack id `science`, icon for now `idea`, life area `nature`. Experiments, space and the small and large things around us: words from a good documentary, not a textbook. The list is full: no extra words.
 
-experiment, gravity, research, invention, laboratory, orbit, discovery, hypothesis, gene, data, scientist, microscope, telescope, molecule, atom, bacteria, fossil, magnet, planet, galaxy, satellite, comet, astronaut, eclipse, black hole, chemical reaction, formula, sample, breakthrough, evolution.
+experiment, gravity, research, invention, laboratory, orbit, discovery, hypothesis, gene, data, scientist, microscope, telescope, molecule, atom, bacteria, fossil, solar system, planet, galaxy, satellite, comet, astronaut, eclipse, black hole, chemical reaction, formula, sample, breakthrough, evolution.
 
 ## X01: Additions to Nature & weather (A2)
 
