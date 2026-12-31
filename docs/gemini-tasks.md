@@ -58,6 +58,9 @@ Do the "First round questions" task in docs/first-round-recipe.md. Language: sv.
 Do the "Preview feedback" task in docs/gemini-tasks.md with the attached file.
 ```
 ```
+Do the "Review packs" task in docs/gemini-tasks.md. Language: en. PRs: 510, 511, 514.
+```
+```
 Do the "Merge lang PRs" task in docs/gemini-tasks.md.
 ```
 ```
@@ -629,7 +632,9 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 **Each sentence:**
 - Uses the word (any natural form) in the meaning the pack gives it (its translation shows which).
 - At most 12 words (Japanese: about as short), and it has a verb.
-- In the language itself, written fresh in that language: don't translate another language's voiced file.
+- In the language itself, and it must sound like something people really say in it. Borrowing the best ideas from
+  another language's voiced file is fine when they work very well in this one (her call, 31 Dec 2026), but never
+  translate line by line. When an idea doesn't work well here, write a new one.
 - Where words change with the speaker's gender (es, fr…), use the voice's gender from docs/voices.md, always.
 - Easy (A1–A2). Use the tense that sounds natural; mostly present.
 - Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show. No jokes about weight, dieting or
@@ -732,7 +737,9 @@ packs your plugs will draw from, `languages/<code>/slots.json`, and the voiced f
 
 **Write** `languages/<code>/sense/<pack>.json` and `languages/<code>/sense/<pack>.notes.json` (append to them if
 they exist; never change or renumber what's there):
-- **Written fresh in the language**, never translated from another language's file. The question, answers,
+- **Natural in the language.** The best ideas from another language's file may be borrowed when they work very well in
+  this one (her call, 31 Dec 2026), but never translate the file question by question: check every borrowed question
+  again, since a wrong option can fit in one language and not in another. The question, answers,
   translation and why in the course's base language (English; Swedish for `en`), natural.
 - **Built around the pack's words**: use as many different words as you can; no word gets a third question before
   every word has one.
@@ -1177,6 +1184,45 @@ wrong and exports a file, `sprakvind-review-<date>.json` (format `sprakvind-revi
 - Do a separate review pass, then run `node tools/check.js`.
 
 **PR:** branch `lang/<code>-review-<date>`. In the description: every entry, with the old and the new text.
+
+## Recipe: Review packs
+
+**Why:** many chats write packs side by side, and nothing is merged before somebody has read it as an editor (her call,
+31 Dec 2026). Use a chat that didn't write the packs. **Input:** a Language and a list of PRs, each a pack with its
+voiced lines (`languages/<code>/packs/<id>.json` and `languages/<code>/voiced/<id>.json`). One language per chat.
+
+**Read first:** the recipes "New pack" and "Voiced sentences", and docs/voices.md (the voices, and the Ideas lists with
+their rules). For the tone she likes, read `languages/en/voiced/emotion.json` (on `main`, or in PR #598): "Geese always
+have goosebumps." / "I have no shame. Or rhythm." / "Big surprise. You're early."
+
+**Do, one PR at a time, on the PR's own branch:**
+1. If its newest commit is less than 30 minutes old, its chat may still be working: skip it, and say so at the end.
+   Merge `main` into the branch first if the branch doesn't have the newest docs/voices.md.
+2. Read every word, example sentence, question, note, voiced line and translation. Read, don't search for patterns.
+3. **Fix** (the smallest change that solves it):
+   - wrong or unnatural language, in the line or its translation: grammar, gender, prepositions, word order, a word
+     nobody uses, a sentence that sounds translated;
+   - a translation that says something else than the line, or a line that uses another meaning of the word than the pack's;
+   - jokes about weight, dieting or calories, and anything mean, sad or scary;
+   - a voice that is a formula: Literal with a number or counting in more than about 1 line in 6, Fewwords quietly doing
+     something for someone in more than about 1 line in 5, any other voice with the same sentence shape again and again.
+     Rewrite the weakest of those lines, with ideas from the voice's list that the pack hasn't used, and keep the best;
+   - a line with no point at all: nothing funny, surprising or true in it;
+   - voiced lines without an `id`: run `node tools/voiced-ids.js` and keep only this PR's file.
+4. **Leave alone:** jokes that resemble a joke somewhere else, ideas borrowed from another language that work well in this
+   one, and lines you would only have written differently. When in doubt, leave it. Most lines should stay as they are.
+5. **Never:** change, add, remove or reorder words, change an `id`, touch a sentence with `"ok"` or `"drop"`, change
+   anything outside this PR's own pack and voiced file, force-push, or merge the PR.
+6. A rewritten voiced line keeps its `id` and its voice, with the voice's current version from docs/voices.md, the right
+   `lv`, and every rule of "Voiced sentences" (short lines stay 3 to 6 words).
+7. Run `node tools/check.js` (then `git checkout languages/meta.json`) and `node tools/voiced-check.js`. Commit with
+   `[skip netlify]`, push, and check that the push arrived.
+
+A wrong or badly chosen **word** isn't yours to change: list it.
+
+**Report in the chat**, short, per PR: ready or not; how many lines changed; every change with before and after, and why in
+a few words; its three best and three weakest remaining lines; anything for her to decide. Last: what was skipped, and
+any fault that comes back in several packs, so the recipe can be changed.
 
 ## Recipe: Merge lang PRs
 
