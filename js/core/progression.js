@@ -10,10 +10,10 @@
 //   that open together must all be Solid before the next one opens. What comes next is not shown.
 //   Every DNA group Solid once: ONE pick. DNA gives no other picks, and neither picks nor the Market open DNA groups.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
-//   pick: any locked pack whose prerequisite is unlocked (PREQ: Verbs 2 needs Verbs 1, Verbs 3 needs Verbs 2,
-//   Adjectives 2 needs Adjectives, Adverbs 2 needs Adverbs, Adjectives 3 needs Adjectives 2, Adverbs 3 needs Adverbs 2,
-//   Adjectives 4 needs Adjectives 3, Adverbs 4 needs Adverbs 3). The five topic verb packs need Verbs 1 Solid once
-//   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors); her rule, 20 Dec 2026).
+//   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–8, Adjectives 1–7 and
+//   Adverbs 1–7, each pack needs the one before it). The topic verb packs need Verbs 1 Solid once, never a later one
+//   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors), her rule, 20 Dec 2026; (Kitchen),
+//   (Daily routine), (Relationships), (Media & tech), (Free time), (Work), 31 Dec 2026).
 //   The Study Hall never opens anything, not on its end screen and not when it is left (her rule, 17 Dec 2026): its words
 //   count, so a group or pack that got Solid there opens the next one at the end of the next other activity.
 //   Losing Solid takes nothing away; getting it back earns nothing.
@@ -33,15 +33,38 @@ const PSTART_DNA = ['cafe', 'num'];
 const PREQ = {
   verb2: 'verb',
   verb3: 'verb2',
+  verb4: 'verb3',
+  verb5: 'verb4',
+  verb6: 'verb5',
+  verb7: 'verb6',
+  verb8: 'verb7',
   adj2: 'adj',
   adv2: 'adv',
   adj3: 'adj2',
   adv3: 'adv2',
   adj4: 'adj3',
-  adv4: 'adv3'
+  adj5: 'adj4',
+  adj6: 'adj5',
+  adj7: 'adj6',
+  adv4: 'adv3',
+  adv5: 'adv4',
+  adv6: 'adv5',
+  adv7: 'adv6'
 };
 // packs that can only be picked once another pack has been Solid (its first Solid counts; losing it takes nothing)
-const PSOL = { vhealth: 'verb', vmoney: 'verb', vtalk: 'verb', vsoc: 'verb', vtravel: 'verb' };
+const PSOL = {
+  vhealth: 'verb',
+  vmoney: 'verb',
+  vtalk: 'verb',
+  vsoc: 'verb',
+  vtravel: 'verb',
+  vcook: 'verb',
+  vroutine: 'verb',
+  vrelat: 'verb',
+  vtech: 'verb',
+  vfree: 'verb',
+  vwork: 'verb'
+};
 const psolOk = id => !PSOL[id] || !FAM.some(x => x.id === PSOL[id]) || !!pg().sol[PSOL[id]];
 const progOn = () => FAM.some(f => PSTART.includes(f.id));
 const dnaFams = () => FAM.filter(f => f.dna && f.parts.length);
