@@ -10,11 +10,11 @@
  "area": "core",
  "words": [
   {"w": "a menudo", "en": "often", "x": ["Voy a menudo al cine.", "I often go to the cinema."], "q": ["¿Vas mucho al cine?", "Do you go to the cinema a lot?"]},
-  {"w": "a veces", "en": "sometimes", "x": ["A veces como en casa de mi abuela.", "Sometimes I eat at my grandmother’s."], "q": ["¿Dónde comes a veces?", "Where do you sometimes eat?"], "xa": ["Como en casa de mi abuela a veces."]},
+  {"w": "a veces", "en": "sometimes", "x": ["A veces como en casa de mi abuela.", "Sometimes I eat at my grandmother’s."], "xs": {"d": ["en casa de mi abuela", "at my grandmother’s"], "o": [["en el trabajo", "at work"], ["en el parque", "in the park"], ["en el coche", "in the car"], ["en la playa", "on the beach"]]}, "q": ["¿Dónde comes a veces?", "Where do you sometimes eat?"], "xa": ["Como en casa de mi abuela a veces."]},
   {"w": "normalmente", "en": "usually (normally)", "x": ["Normalmente me levanto a las siete.", "I usually get up at seven."], "q": ["¿A qué hora te levantas normalmente?", "What time do you usually get up?"]},
   {"w": "casi nunca", "en": "hardly ever", "x": ["Casi nunca veo la tele.", "I hardly ever watch TV."], "q": ["¿Ves mucho la tele?", "Do you watch a lot of TV?"]},
   {"w": "otra vez", "en": "again", "x": ["Llámame otra vez mañana.", "Call me again tomorrow."], "q": ["¿Cuándo te llamo?", "When should I call you?"]},
-  {"w": "juntos", "en": "together", "alt": ["juntas"], "x": ["Comemos juntos los domingos.", "We eat together on Sundays."], "q": ["¿Cuándo coméis juntos?", "When do you eat together?"]},
+  {"w": "juntos", "en": "together", "alt": ["juntas"], "x": ["Comemos juntos los domingos.", "We eat together on Sundays."], "xs": {"d": ["los domingos", "on Sundays"], "o": [["los viernes", "on Fridays"], ["en Navidad", "at Christmas"], ["los días de fiesta", "on public holidays"], ["casi todas las noches", "almost every night"]]}, "q": ["¿Cuándo coméis juntos?", "When do you eat together?"]},
   {"w": "quizás", "en": "maybe (perhaps)", "alt": ["quizá", "quizas"], "x": ["—¿Vienes al cine? —Quizás.", "“Are you coming to the cinema?” “Maybe.”"]},
   {"w": "por supuesto", "en": "of course", "x": ["—¿Me ayudas? —¡Por supuesto!", "“Will you help me?” “Of course!”"]},
   {"w": "de verdad", "en": "really", "x": ["¿De verdad? No lo sabía.", "Really? I didn’t know."]},
@@ -22,18 +22,18 @@
   {"w": "por suerte", "en": "luckily", "x": ["Por suerte, hoy no llueve.", "Luckily, it isn’t raining today."], "q": ["¿Llueve hoy?", "Is it raining today?"]},
   {"w": "de repente", "en": "suddenly", "x": ["De repente, se va la luz.", "Suddenly the power goes out."], "q": ["¿Qué pasa de repente?", "What suddenly happens?"]},
   {"w": "enseguida", "en": "right away", "x": ["Vuelvo enseguida.", "I’ll be right back."], "q": ["¿Cuándo vuelves?", "When are you coming back?"]},
-  {"w": "todos los días", "en": "every day", "x": ["Leo un poco todos los días.", "I read a little every day."], "q": ["¿Cuánto lees?", "How much do you read?"]},
+  {"w": "todos los días", "en": "every day", "x": ["Leo un poco todos los días.", "I read a little every day."], "q": ["¿Cuánto lees?", "How much do you read?"], "vb": {"t": ["time"]}},
   {"w": "primero", "en": "first", "x": ["Primero desayuno y luego me ducho.", "First I have breakfast and then I shower."], "q": ["¿Qué haces por la mañana?", "What do you do in the morning?"]},
   {"w": "mientras tanto", "en": "meanwhile", "x": ["Tú cocinas y, mientras tanto, yo pongo la mesa.", "You cook and, meanwhile, I set the table."], "q": ["¿Qué hacemos?", "What shall we do?"]},
   {"w": "dentro", "en": "inside", "x": ["Los niños juegan dentro.", "The children are playing inside."], "q": ["¿Dónde juegan los niños?", "Where are the children playing?"]},
-  {"w": "fuera", "en": "outside", "x": ["Hace buen tiempo. Comemos fuera.", "The weather is nice. We’re eating outside."]},
-  {"w": "arriba", "en": "upstairs (up)", "x": ["Mi habitación está arriba.", "My room is upstairs."], "q": ["¿Dónde está tu habitación?", "Where is your room?"]},
-  {"w": "abajo", "en": "downstairs (down)", "x": ["La cocina está abajo.", "The kitchen is downstairs."], "q": ["¿Dónde está la cocina?", "Where is the kitchen?"]},
+  {"w": "fuera", "en": "outside", "x": ["Hace buen tiempo. Comemos fuera.", "The weather is nice. We’re eating outside."], "q": ["¿Dónde comemos?", "Where are we eating?"]},
+  {"w": "arriba", "en": "upstairs (up)", "x": ["Mi habitación está arriba.", "My room is upstairs."], "q": ["¿Dónde está tu habitación?", "Where is your room?"], "vb": {"t": ["place"], "go": ["arriba", "upstairs"], "at": ["arriba", "upstairs"]}},
+  {"w": "abajo", "en": "downstairs (down)", "x": ["La cocina está abajo.", "The kitchen is downstairs."], "q": ["¿Dónde está la cocina?", "Where is the kitchen?"], "vb": {"t": ["place"], "go": ["abajo", "downstairs"], "at": ["abajo", "downstairs"]}},
   {"w": "en todas partes", "en": "everywhere", "x": ["Hay turistas en todas partes.", "There are tourists everywhere."], "q": ["¿Dónde hay turistas?", "Where are there tourists?"]},
   {"w": "rápidamente", "en": "quickly", "x": ["Come rápidamente porque tiene prisa.", "He eats quickly because he’s in a hurry."], "q": ["¿Por qué come rápidamente?", "Why is he eating quickly?"]},
   {"w": "con cuidado", "en": "carefully", "x": ["Conduce con cuidado.", "Drive carefully."], "q": ["¿Cómo conduce?", "How does he drive?"]},
-  {"w": "especialmente", "en": "especially", "x": ["Me gusta la fruta, especialmente las fresas.", "I like fruit, especially strawberries."], "q": ["¿Qué fruta te gusta?", "Which fruit do you like?"]},
+  {"w": "especialmente", "en": "especially", "x": ["Me gusta la fruta, especialmente las fresas.", "I like fruit, especially strawberries."], "xs": {"d": ["las fresas", "strawberries"], "o": [["las peras", "pears"], ["las cerezas", "cherries"], ["la piña", "pineapple"], ["las uvas", "grapes"]]}, "q": ["¿Qué fruta te gusta?", "Which fruit do you like?"]},
   {"w": "exactamente", "en": "exactly", "x": ["Eso es exactamente lo que quiero.", "That’s exactly what I want."], "q": ["¿Es esto lo que quieres?", "Is this what you want?"]},
-  {"w": "probablemente", "en": "probably", "x": ["Probablemente está en casa.", "She’s probably at home."], "q": ["¿Dónde está?", "Where is he?"]}
+  {"w": "probablemente", "en": "probably", "x": ["Probablemente está en casa.", "She’s probably at home."], "xs": {"k": "athome", "d": ["en casa", "at home"]}, "q": ["¿Dónde está?", "Where is he?"]}
  ]
 }
