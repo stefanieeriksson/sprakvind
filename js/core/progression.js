@@ -10,7 +10,7 @@
 //   that open together must all be Solid before the next one opens. What comes next is not shown.
 //   Every DNA group Solid once: ONE pick. DNA gives no other picks, and neither picks nor the Market open DNA groups.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
-//   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–6, Adjectives 1–7 and
+//   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–8, Adjectives 1–7 and
 //   Adverbs 1–7, each pack needs the one before it). The topic verb packs need Verbs 1 Solid once, never a later one
 //   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors), her rule, 20 Dec 2026; (Kitchen),
 //   (Daily routine), (Relationships), (Media & tech), (Free time), 31 Dec 2026).
@@ -36,6 +36,8 @@ const PREQ = {
   verb4: 'verb3',
   verb5: 'verb4',
   verb6: 'verb5',
+  verb7: 'verb6',
+  verb8: 'verb7',
   adj2: 'adj',
   adv2: 'adv',
   adj3: 'adj2',
