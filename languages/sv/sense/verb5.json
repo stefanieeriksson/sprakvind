@@ -1493,8 +1493,8 @@
       "i": 16,
       "w": "stava",
       "v": "literal@5",
-      "say": "Du sa ”vänta, jag hämtar en penna”. Det var i tisdags. Jag har stavat hela namnet för en kruka.",
-      "en": "You said “wait, I’ll get a pen”. That was last Tuesday. I have spelled the whole name for a flowerpot.",
+      "say": "Du sa ”vänta, jag hämtar en penna”. Det var i tisdags. Jag har stavat hela namnet för en krukväxt.",
+      "en": "You said “wait, I’ll get a pen”. That was last Tuesday. I have spelled the whole name to a pot plant.",
       "ask": "What happened to the other person?",
       "answers": [
         {
@@ -1543,14 +1543,14 @@
               "en": "the chest of drawers"
             },
             {
-              "w": "lampan",
+              "w": "fåtöljen",
               "g": "c",
-              "en": "the lamp"
+              "en": "the armchair"
             },
             {
-              "w": "spegeln",
+              "w": "bokhyllan",
               "g": "c",
-              "en": "the mirror"
+              "en": "the bookcase"
             },
             {
               "w": "bordet",
@@ -1577,16 +1577,6 @@
         "B": {
           "list": [
             {
-              "w": "soffan",
-              "g": "c",
-              "en": "the sofa"
-            },
-            {
-              "w": "byrån",
-              "g": "c",
-              "en": "the chest of drawers"
-            },
-            {
               "w": "lampan",
               "g": "c",
               "en": "the lamp"
@@ -1597,24 +1587,34 @@
               "en": "the mirror"
             },
             {
-              "w": "bordet",
-              "g": "n",
-              "en": "the table"
+              "w": "pallen",
+              "g": "c",
+              "en": "the stool"
             },
             {
-              "w": "skåpet",
-              "g": "n",
-              "en": "the cupboard"
+              "w": "hatthyllan",
+              "g": "c",
+              "en": "the hat rack"
             },
             {
-              "w": "pianot",
+              "w": "paraplystället",
               "g": "n",
-              "en": "the piano"
+              "en": "the umbrella stand"
             },
             {
-              "w": "skrivbordet",
+              "w": "nyckelskåpet",
               "g": "n",
-              "en": "the desk"
+              "en": "the key cabinet"
+            },
+            {
+              "w": "skostället",
+              "g": "n",
+              "en": "the shoe rack"
+            },
+            {
+              "w": "fotografiet",
+              "g": "n",
+              "en": "the photograph"
             }
           ]
         }
@@ -1785,8 +1785,8 @@
         }
       },
       "say": {
-        "c": "Jag översatte menyn åt hela bordet. Alla fick {A+}. De hade visst bett om {B+}. Jag bjöd på notan, så att ingen skulle säga något.",
-        "n": "Jag översatte menyn åt hela bordet. Alla fick {A+}. De hade visst bett om {B+}. Jag bjöd på notan, så att ingen skulle säga något."
+        "c": "Jag översatte menyn åt hela bordet. Alla fick {A+}. De hade visst bett om {B+}. Jag tog notan, så att ingen skulle säga något.",
+        "n": "Jag översatte menyn åt hela bordet. Alla fick {A+}. De hade visst bett om {B+}. Jag tog notan, så att ingen skulle säga något."
       },
       "en": "I translated the menu for the whole table. Everybody got {A+}. Apparently they had asked for {B+}. I paid the bill so that nobody would say anything.",
       "ask": "What had the others wanted?",
@@ -2864,19 +2864,19 @@
           "hyr"
         ],
         [
-          "krympa",
+          "lukta",
           "knuffar"
         ],
         [
-          "krympa",
-          "hyr"
+          "räcka",
+          "tvättar"
         ],
         [
-          "vila",
+          "öka",
           "knuffar"
         ],
         [
-          "vila",
+          "lukta",
           "hyr"
         ]
       ],
@@ -2934,15 +2934,15 @@
           "hostade"
         ],
         [
-          "lova",
-          "teg"
+          "föreställa mig",
+          "applåderade"
         ],
         [
           "hota med",
           "hostade"
         ],
         [
-          "hota med",
+          "lova",
           "teg"
         ]
       ],
@@ -2961,19 +2961,19 @@
           "koncentrera dig"
         ],
         [
-          "raka dig"
+          "vila dig"
         ],
         [
-          "presentera dig"
+          "vända dig om"
         ],
         [
-          "klä ut dig"
+          "gömma dig"
         ],
         [
-          "kamma dig"
+          "tvätta dig"
         ],
         [
-          "anmäla dig"
+          "klä på dig"
         ]
       ],
       "why": "The driver is looking at the elk, and that’s dangerous."
@@ -3020,32 +3020,32 @@
       "w": "öka",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Antalet läsare av min bok ___. Förra året var det bara jag. I år har även min ___ läst den.",
+      "say": "Antalet läsare av min bok ___. Förra året var det bara ___. I år har även min mamma läst den.",
       "en": "The number of readers of my book is increasing. Last year it was just me. This year my mother has read it too.",
       "options": [
         [
           "ökar",
-          "mamma"
+          "jag"
         ],
         [
           "ökar",
-          "soffa"
+          "mamma"
+        ],
+        [
+          "minskar",
+          "jag"
+        ],
+        [
+          "står still",
+          "jag"
         ],
         [
           "minskar",
           "mamma"
         ],
         [
-          "minskar",
-          "soffa"
-        ],
-        [
-          "vilar",
-          "mamma"
-        ],
-        [
-          "vilar",
-          "soffa"
+          "sjunker",
+          "jag"
         ]
       ],
       "why": "From one reader to two, and he already sees a success."
@@ -3208,11 +3208,11 @@
           "blinka rött"
         ],
         [
-          "vunnit",
+          "ställt",
           "le"
         ],
         [
-          "vunnit",
+          "ställt",
           "blinka rött"
         ]
       ],
@@ -3240,16 +3240,16 @@
           "rätt"
         ],
         [
+          "upprepa",
+          "klart"
+        ],
+        [
           "förtjäna",
           "rätt"
         ],
         [
           "köpa",
-          "ditt"
-        ],
-        [
-          "förtjäna",
-          "ditt"
+          "klart"
         ]
       ],
       "why": "Without the question he can’t choose between his two answers."
@@ -3270,7 +3270,7 @@
           "översätta"
         ],
         [
-          "sjunga"
+          "leta efter"
         ],
         [
           "glömma"
@@ -3302,20 +3302,20 @@
           "aldrig mer"
         ],
         [
-          "smakade",
-          "nästa år"
+          "hände",
+          "i förrgår"
         ],
         [
-          "smakade",
-          "aldrig mer"
-        ],
-        [
-          "lyckades",
-          "nästa år"
+          "hände",
+          "förra året"
         ],
         [
           "lyckades",
           "aldrig mer"
+        ],
+        [
+          "lyckades",
+          "förra året"
         ]
       ],
       "why": "No calls, no guests: that’s the best present for her."
@@ -3440,11 +3440,11 @@
           "inga"
         ],
         [
-          "somnat",
+          "bekräftats",
           "två"
         ],
         [
-          "somnat",
+          "bekräftats",
           "inga"
         ],
         [
@@ -3473,7 +3473,7 @@
         ],
         [
           "lugna ner mig",
-          "klippte"
+          "lånade"
         ],
         [
           "bli arg",
@@ -3481,7 +3481,7 @@
         ],
         [
           "bli arg",
-          "klippte"
+          "lånade"
         ],
         [
           "skynda mig",
@@ -3489,7 +3489,7 @@
         ],
         [
           "skynda mig",
-          "klippte"
+          "lånade"
         ]
       ],
       "why": "Even his sheep make fun of him."
@@ -3574,24 +3574,24 @@
           "använder"
         ],
         [
-          "skapat",
-          "röker"
-        ],
-        [
           "glömt",
           "använder"
-        ],
-        [
-          "glömt",
-          "röker"
         ],
         [
           "lånat",
           "använder"
         ],
         [
-          "lånat",
-          "röker"
+          "slagit upp",
+          "använder"
+        ],
+        [
+          "hört",
+          "använder"
+        ],
+        [
+          "lärt mig",
+          "använder"
         ]
       ],
       "why": "Nobody knows his word, but he’s already waiting for the call."
@@ -3746,19 +3746,19 @@
           "busken"
         ],
         [
-          "jagar",
+          "odlar",
           "flaskan"
         ],
         [
-          "jagar",
+          "odlar",
           "busken"
         ],
         [
-          "fruktar",
+          "plockar",
           "flaskan"
         ],
         [
-          "fruktar",
+          "plockar",
           "busken"
         ]
       ],
@@ -3783,19 +3783,19 @@
         ],
         [
           "blanda ihop",
-          "uppåt"
+          "tillbaka"
         ],
         [
           "kunna",
           "vänster"
         ],
         [
-          "kunna",
-          "uppåt"
+          "skilja på",
+          "vänster"
         ],
         [
-          "respektera",
-          "vänster"
+          "kunna",
+          "tillbaka"
         ]
       ],
       "why": "He gets them wrong so reliably that you only have to turn it round."
@@ -3813,16 +3813,16 @@
           "upprepa"
         ],
         [
-          "gissa"
+          "gömma"
         ],
         [
           "förtjäna"
         ],
         [
-          "vattna"
+          "rätta"
         ],
         [
-          "adoptera"
+          "betala"
         ],
         [
           "ångra"
@@ -3845,7 +3845,7 @@
         ],
         [
           "drömde",
-          "kusiner"
+          "fiender"
         ],
         [
           "bevisade",
@@ -3853,7 +3853,7 @@
         ],
         [
           "bevisade",
-          "kusiner"
+          "fiender"
         ],
         [
           "svarade",
@@ -3861,7 +3861,7 @@
         ],
         [
           "svarade",
-          "kusiner"
+          "fiender"
         ]
       ],
       "why": "The alarm ended the loveliest silence, and she won’t forgive it."
@@ -3879,13 +3879,13 @@
           "koncentrera mig"
         ],
         [
-          "raka mig"
+          "laga mat"
         ],
         [
           "gräla"
         ],
         [
-          "presentera mig"
+          "städa"
         ],
         [
           "dansa"
@@ -3915,7 +3915,7 @@
           "sälja"
         ],
         [
-          "laga"
+          "skriva"
         ],
         [
           "gömma"
@@ -3944,20 +3944,20 @@
           "tiga"
         ],
         [
-          "snubblar på",
+          "väcks av",
           "prata"
         ],
         [
-          "snubblar på",
+          "väcks av",
           "tiga"
         ],
         [
-          "betalar för",
-          "tiga"
-        ],
-        [
-          "äter upp",
+          "skrattar åt",
           "prata"
+        ],
+        [
+          "skrattar åt",
+          "tiga"
         ]
       ],
       "why": "The silence was the nice part, and it doesn’t last."
@@ -3984,16 +3984,16 @@
           "bortvald"
         ],
         [
-          "målat",
-          "inbjuden"
-        ],
-        [
-          "tappat",
-          "inbjuden"
+          "tagit emot",
+          "välkommen"
         ],
         [
           "skrivit ut",
           "inbjuden"
+        ],
+        [
+          "målat",
+          "välkommen"
         ]
       ],
       "why": "He doesn’t want to choose one friend over the other, so he goes to neither."
@@ -4020,15 +4020,15 @@
           "rekord"
         ],
         [
-          "luktade",
-          "yrke"
+          "räckte",
+          "lösenord"
         ],
         [
-          "regnade",
+          "landade",
           "rekord"
         ],
         [
-          "regnade",
+          "luktade",
           "yrke"
         ]
       ],
