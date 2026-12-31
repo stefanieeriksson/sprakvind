@@ -551,12 +551,12 @@
         }
       },
       "say": {
-        "m": "Soll ich den {A} sanft einpacken? Nein, der ist aus Metall; nur der {B} ist zerbrechlich.",
-        "f": "Soll ich die {A} sanft einpacken? Nein, die ist aus Metall; nur die {B} ist zerbrechlich.",
-        "n": "Soll ich das {A} sanft einpacken? Nein, das ist aus Metall; nur das {B} ist zerbrechlich."
+        "m": "Soll ich den {A} sanft einpacken? Er ist aus Metall, der hat keine Gefühle. Oder doch? Der {B} hat welche, der war schon einmal in vier Teilen.",
+        "f": "Soll ich die {A} sanft einpacken? Sie ist aus Metall, die hat keine Gefühle. Oder doch? Die {B} hat welche, die war schon einmal in vier Teilen.",
+        "n": "Soll ich das {A} sanft einpacken? Es ist aus Metall, das hat keine Gefühle. Oder doch? Das {B} hat welche, das war schon einmal in vier Teilen."
       },
-      "en": "Should I wrap the {A} gently? No, that's metal; only the {B} is fragile.",
-      "ask": "Which item needs gentle wrapping?",
+      "en": "Should I pack the {A} gently? It's made of metal, it has no feelings. Or does it? The {B} has some, it has been in four pieces before.",
+      "ask": "Which one has been glued together?",
       "answers": [
         {
           "t": "The {B}",
@@ -571,19 +571,19 @@
           "r": "added"
         },
         {
-          "t": "Neither item is fragile",
+          "t": "Neither of them",
           "r": "lost"
         },
         {
-          "t": "Everything made of metal",
+          "t": "The one made of metal",
           "r": "literal"
         },
         {
-          "t": "He is not packing anything",
+          "t": "The box they are in",
           "r": "lost"
         }
       ],
-      "why": "The {A} is metal, so only the fragile {B} needs gentle wrapping."
+      "why": "Four pieces and still here: somebody has mended the {B}, so that's the one to be careful with."
     },
     {
       "id": "adv5-st-6",
@@ -3426,29 +3426,29 @@
       "w": "gut",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Die Reparatur lief ___, trotzdem klingt die Waschmaschine immer noch wie ein Traktor.",
-      "en": "The repair went well, yet the washing machine still sounds like a tractor.",
+      "say": "Das erste Treffen mit meinen Eltern lief gut. Niemand hat ___, und der Hund hat nur einen Schuh gefressen.",
+      "en": "The first meeting with my parents went well. Nobody cried, and the dog only ate one shoe.",
       "options": [
         [
-          "gut"
+          "geweint"
         ],
         [
-          "schlecht"
+          "gelacht"
         ],
         [
-          "miserabel"
+          "zugehört"
         ],
         [
-          "schief"
+          "etwas gegessen"
         ],
         [
-          "schrecklich"
+          "sich gefreut"
         ],
         [
-          "gar nicht"
+          "gegrüßt"
         ]
       ],
-      "why": "\"Trotzdem\" sets up a contrast: supposedly the repair went well, yet it still sounds awful."
+      "why": "In his family, that counts as a success."
     },
     {
       "id": "adv5-wf-2",
@@ -3456,65 +3456,71 @@
       "w": "schlecht",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Er spielte so ___ Geige, dass die Nachbarn ihre ___ schlossen.",
-      "en": "He played the violin so badly that the neighbours closed their windows.",
+      "say": "Ich kann so ___ Nein sagen, dass ich inzwischen in drei ___ singe. Oder sind es vier?",
+      "en": "I'm so bad at saying no that I now sing in three choirs. Or is it four?",
       "options": [
         [
           "schlecht",
-          "Fenster"
+          "Chören"
         ],
         [
           "gut",
-          "Fenster"
+          "Chören"
+        ],
+        [
+          "mühelos",
+          "Chören"
+        ],
+        [
+          "deutlich",
+          "Chören"
         ],
         [
           "schlecht",
-          "Briefkästen"
+          "Tonarten"
         ],
         [
-          "leise",
-          "Fenster"
-        ],
-        [
-          "sanft",
-          "Fenster"
-        ],
-        [
-          "schlecht",
-          "Kühlschränke"
+          "gut",
+          "Tonarten"
         ]
       ],
-      "why": "Playing the violin badly makes neighbours shut their windows."
+      "why": "Whoever asks him gets a new member."
     },
     {
       "id": "adv5-wf-3",
       "i": 2,
       "w": "geduldig",
       "v": "joker@3",
-      "gaps": 1,
-      "say": "Obwohl der Bus Verspätung hatte und es fror, wartete sie eine Stunde ___.",
-      "en": "Although the bus was late and it was freezing, she waited patiently for an hour.",
+      "gaps": 2,
+      "say": "Ich wartete ___ hinter einem blauen Auto. Nach zwanzig Minuten merkte ich, dass es ___.",
+      "en": "I waited patiently behind a blue car. After twenty minutes I realised that it was parked.",
       "options": [
         [
-          "geduldig"
+          "geduldig",
+          "geparkt war"
         ],
         [
-          "ungeduldig"
+          "geduldig",
+          "blau war"
         ],
         [
-          "fluchend"
+          "geduldig",
+          "im Stau stand"
         ],
         [
-          "nervös"
+          "laut hupend",
+          "im Stau stand"
         ],
         [
-          "unruhig"
+          "ungeduldig",
+          "auf Grün wartete"
         ],
         [
-          "wütend"
+          "geduldig",
+          "auf Grün wartete"
         ]
       ],
-      "why": "\"Obwohl\" signals contrast: despite the delay and cold, she remained patient."
+      "why": "There was no traffic jam: nobody was sitting in the car."
     },
     {
       "id": "adv5-wf-4",
@@ -3557,66 +3563,66 @@
       "i": 4,
       "w": "sanft",
       "v": "polite@4",
-      "gaps": 2,
-      "say": "Stell die ___ Glasschüssel ___ ab, damit sie keinen Sprung bekommt.",
-      "en": "Set the thin glass bowl down gently so it doesn't crack.",
+      "gaps": 1,
+      "say": "Ich habe Sie dreimal sanft geweckt. Beim vierten Mal habe ich mir erlaubt, ___ zu benutzen. Es tut mir leid um das Fenster.",
+      "en": "I woke you gently three times. The fourth time I took the liberty of using a trumpet. I'm sorry about the window.",
       "options": [
         [
-          "dünne",
-          "sanft"
+          "eine Trompete"
         ],
         [
-          "dünne",
-          "hart"
+          "eine Feder"
         ],
         [
-          "schwere",
-          "rasch"
+          "meine leiseste Stimme"
         ],
         [
-          "kaputte",
-          "sanft"
+          "ein weiches Kissen"
         ],
         [
-          "dünne",
-          "grob"
+          "einen Wattebausch"
         ],
         [
-          "bunte",
-          "schräg"
+          "Samthandschuhe"
         ]
       ],
-      "why": "A thin glass bowl must be set down gently to avoid cracking."
+      "why": "Gentle didn't work, and now the window is broken too."
     },
     {
       "id": "adv5-wf-6",
       "i": 5,
       "w": "ruhig",
       "v": "bigtalk@3",
-      "gaps": 1,
-      "say": "Während alle wegen der Spinne aufsprangen, holte er ___ ein Glas und eine Postkarte.",
-      "en": "While everyone jumped up over the spider, he calmly fetched a glass and a postcard.",
+      "gaps": 2,
+      "say": "Ich blieb vollkommen ___, als mein Boot unterging. Das Wasser reichte mir bis zu den ___, und ich ging zu Fuß nach Hause.",
+      "en": "I stayed completely calm when my boat sank. The water came up to my ankles, and I walked home.",
       "options": [
         [
-          "ruhig"
+          "ruhig",
+          "Knöcheln"
         ],
         [
-          "panisch"
+          "ruhig",
+          "Ohren"
         ],
         [
-          "wild"
+          "ruhig",
+          "Augenbrauen"
         ],
         [
-          "hastig"
+          "nervös",
+          "Knöcheln"
         ],
         [
-          "schreiend"
+          "hysterisch",
+          "Knöcheln"
         ],
         [
-          "hektisch"
+          "hysterisch",
+          "Ohren"
         ]
       ],
-      "why": "\"Während alle aufsprangen\" contrasts with acting calmly."
+      "why": "He tells it like a shipwreck, but it happened in a puddle."
     },
     {
       "id": "adv5-wf-7",
@@ -3624,35 +3630,35 @@
       "w": "heimlich",
       "v": "fussy@4",
       "gaps": 2,
-      "say": "Er aß ___ den letzten Keks und schob die Schuld auf die ___.",
-      "en": "He secretly ate the last biscuit and blamed the cat.",
+      "say": "Meine Schwiegermutter hat ___ meine Vorhänge gebügelt. Sie dachte, ich merke es ___. Ich merke alles.",
+      "en": "My mother-in-law secretly ironed my curtains. She thought I wouldn't notice. I notice everything.",
       "options": [
         [
           "heimlich",
-          "Katze"
-        ],
-        [
-          "offen",
-          "Katze"
+          "nicht"
         ],
         [
           "heimlich",
-          "Zahnbürste"
-        ],
-        [
-          "stolz",
-          "Katze"
+          "sofort"
         ],
         [
           "heimlich",
-          "Kekspackung"
+          "bestimmt"
         ],
         [
-          "vor aller Augen",
-          "Katze"
+          "mit meiner Hilfe",
+          "nicht"
+        ],
+        [
+          "vor meinen Augen",
+          "nicht"
+        ],
+        [
+          "vor meinen Augen",
+          "sofort"
         ]
       ],
-      "why": "You eat a biscuit secretly if you plan to blame the cat afterwards."
+      "why": "'Ich merke alles' corrects what she had hoped for."
     },
     {
       "id": "adv5-wf-8",
@@ -3660,35 +3666,35 @@
       "w": "nervös",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Vor ihrer ersten Fahrprüfung trommelte sie ___ mit den ___ auf das Lenkrad.",
-      "en": "Before her first driving test, she drummed nervously with her fingers on the steering wheel.",
+      "say": "Der Zauberer lachte ___ und fragte, ob jemand sein ___ gesehen hat! Es saß auf meinem Schoß und hatte meine Fahrkarte im Maul!",
+      "en": "The magician laughed nervously and asked whether anyone had seen his rabbit! It was sitting on my lap with my ticket in its mouth!",
       "options": [
         [
           "nervös",
-          "Fingern"
-        ],
-        [
-          "stolz",
-          "Fingern"
+          "Kaninchen"
         ],
         [
           "nervös",
-          "Zehen"
-        ],
-        [
-          "friedlich",
-          "Fingern"
-        ],
-        [
-          "gelangweilt",
-          "Fingern"
+          "Publikum"
         ],
         [
           "nervös",
-          "Knien"
+          "Mikrofon"
+        ],
+        [
+          "zufrieden",
+          "Kaninchen"
+        ],
+        [
+          "gelassen",
+          "Kaninchen"
+        ],
+        [
+          "zufrieden",
+          "Mikrofon"
         ]
       ],
-      "why": "Drumming your fingers on the wheel before a first driving test shows nerves."
+      "why": "A magician who loses his rabbit in the middle of the show gets nervous."
     },
     {
       "id": "adv5-wf-9",
@@ -3696,131 +3702,131 @@
       "w": "stolz",
       "v": "wit@3",
       "gaps": 1,
-      "say": "Nachdem er sein erstes Brot gebacken hatte, stellte er es ___ mitten auf den Tisch.",
-      "en": "After baking his first loaf of bread, he proudly placed it right in the middle of the table.",
+      "say": "Stolz zeigt mein Onkel jedem das Foto vom Marathon. Er ist der Mann mit ___. Gelaufen ist er keinen Meter.",
+      "en": "My uncle proudly shows everybody the photo of the marathon. He is the man with the sausage. He didn't run a single metre.",
       "options": [
         [
-          "stolz"
+          "der Bratwurst"
         ],
         [
-          "schüchtern"
+          "der Goldmedaille"
         ],
         [
-          "ungern"
+          "der Startnummer eins"
         ],
         [
-          "traurig"
+          "dem Siegerkranz"
         ],
         [
-          "nachlässig"
+          "der schnellsten Zeit"
         ],
         [
-          "verlegen"
+          "dem verschwitzten Trikot"
         ]
       ],
-      "why": "Placing your first homemade loaf right in the centre of the table shows pride."
+      "why": "He was there, but only to watch and to eat."
     },
     {
       "id": "adv5-wf-10",
       "i": 9,
       "w": "wütend",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Er klappte den Laptop ___ zu, als der Bildschirm zum ___ Mal einfror.",
-      "en": "He shut the laptop angrily when the screen froze for the fifth time.",
+      "say": "Du hackst die Petersilie ___ und sagst dabei, es sei alles ___. Eine der beiden Informationen ist falsch.",
+      "en": "You're chopping the parsley angrily while saying that everything is fine. One of these two pieces of information is wrong.",
       "options": [
         [
           "wütend",
-          "fünften"
-        ],
-        [
-          "fröhlich",
-          "fünften"
+          "in Ordnung"
         ],
         [
           "wütend",
-          "vorletzten"
+          "schrecklich"
         ],
         [
-          "sanft",
-          "fünften"
+          "fröhlich",
+          "in Ordnung"
         ],
         [
-          "zufrieden",
-          "fünften"
+          "ruhig",
+          "in Ordnung"
         ],
         [
-          "liebevoll",
-          "einzigen"
+          "entspannt",
+          "bestens"
+        ],
+        [
+          "wütend",
+          "zu viel"
         ]
       ],
-      "why": "A screen freezing for the fifth time explains slamming the laptop shut angrily."
+      "why": "He compares the words with the parsley and finds a mistake."
     },
     {
       "id": "adv5-wf-11",
       "i": 10,
       "w": "fröhlich",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "Der Welpe sprang ___ durch jede matschige ___ auf dem Weg.",
-      "en": "The puppy jumped happily through every muddy puddle on the path.",
+      "gaps": 1,
+      "say": "Meine Kollegen haben zu meinem Abschied fröhlich gesungen. Ich gehe erst in ___.",
+      "en": "My colleagues sang happily to mark my farewell. I'm not leaving for another three years.",
       "options": [
         [
-          "fröhlich",
-          "Pfütze"
+          "drei Jahren"
         ],
         [
-          "widerwillig",
-          "Pfütze"
+          "fünf Minuten"
         ],
         [
-          "fröhlich",
-          "Bank"
+          "einer Viertelstunde"
         ],
         [
-          "ängstlich",
-          "Pfütze"
+          "ein paar Augenblicken"
         ],
         [
-          "fröhlich",
-          "Brücke"
+          "dieser Stunde"
         ],
         [
-          "vorsichtig",
-          "Pfütze"
+          "einer Minute"
         ]
       ],
-      "why": "Puppies love splashing happily through muddy puddles."
+      "why": "They can hardly wait."
     },
     {
       "id": "adv5-wf-12",
       "i": 11,
       "w": "sicher",
       "v": "undecided@3",
-      "gaps": 1,
-      "say": "Schreib mir, wenn du ___ angekommen bist, weil die Straßen heute glatt sind.",
-      "en": "Text me when you have arrived safely, because the roads are icy today.",
+      "gaps": 2,
+      "say": "Ich habe meinen Schlüssel so ___ versteckt, dass ihn keiner findet. Soll ich jetzt klingeln, obwohl ich ___ wohne?",
+      "en": "I hid my key so safely that nobody can find it. Should I ring the bell now, even though I live alone?",
       "options": [
         [
-          "sicher"
-        ],
-        [
-          "spät"
-        ],
-        [
+          "sicher",
           "allein"
         ],
         [
-          "früh"
+          "sicher",
+          "mit fünf Leuten"
         ],
         [
-          "schnell"
+          "sicher",
+          "bei meiner Mutter"
         ],
         [
-          "pünktlich"
+          "schlecht",
+          "allein"
+        ],
+        [
+          "nachlässig",
+          "allein"
+        ],
+        [
+          "schlecht",
+          "mit fünf Leuten"
         ]
       ],
-      "why": "Icy roads make you want reassurance that someone arrived safely."
+      "why": "'Keiner' includes him, and there is nobody at home to open the door."
     },
     {
       "id": "adv5-wf-13",
@@ -3828,35 +3834,35 @@
       "w": "von Hand",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Auf dem Etikett stand: „Nur ___ waschen.“ Das habe ich zu spät gelesen. Jetzt passt der Pullover nur noch ___.",
-      "en": "The label said: \"Wash by hand only.\" I read that too late. Now the jumper only fits the dog.",
+      "say": "Diesen Schal habe ich von Hand gestrickt. Er hat zwei ___, denn eigentlich sollte es ein ___ werden.",
+      "en": "I knitted this scarf by hand. It has two sleeves, because it was really meant to be a jumper.",
       "options": [
         [
-          "von Hand",
-          "dem Hund"
+          "Ärmel",
+          "Pullover"
         ],
         [
-          "von Hand",
-          "mir"
+          "Ärmel",
+          "Schal"
         ],
         [
-          "von Hand",
-          "uns beiden"
+          "Ärmel",
+          "Topflappen"
         ],
         [
-          "heiß",
-          "dem Hund"
+          "Enden",
+          "Pullover"
         ],
         [
-          "in der Maschine",
-          "dem Hund"
+          "Enden",
+          "Topflappen"
         ],
         [
-          "von Hand",
-          "meinem Bett"
+          "Löcher",
+          "Schal"
         ]
       ],
-      "why": "It went into the machine and shrank."
+      "why": "The sleeves give away the first plan."
     },
     {
       "id": "adv5-wf-14",
@@ -3864,101 +3870,101 @@
       "w": "persönlich",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Eine E-Mail reicht für diesen Pass nicht; man muss ___ im ___ erscheinen.",
-      "en": "An email isn't enough for this passport; you have to appear in person at the office.",
+      "say": "Der neue Nachbar wollte sich ___ vorstellen. Ich habe durch die Tür gerufen, dass ich nicht ___ bin.",
+      "en": "The new neighbour wanted to introduce himself in person. I shouted through the door that I wasn't at home.",
       "options": [
         [
           "persönlich",
-          "Amt"
-        ],
-        [
-          "per Post",
-          "Amt"
+          "zu Hause"
         ],
         [
           "persönlich",
-          "Fernsehen"
+          "beschäftigt"
         ],
         [
-          "online",
-          "Amt"
+          "persönlich",
+          "müde"
+        ],
+        [
+          "per Brief",
+          "zu Hause"
         ],
         [
           "telefonisch",
-          "Amt"
+          "zu Hause"
         ],
         [
-          "persönlich",
-          "Urlaub"
+          "per Brief",
+          "beschäftigt"
         ]
       ],
-      "why": "When email isn't accepted for a passport, you must appear in person at the office."
+      "why": "If you shout it through the door, it can't be true. She doesn't mind."
     },
     {
       "id": "adv5-wf-15",
       "i": 14,
       "w": "schweigend",
       "v": "wit@3",
-      "gaps": 2,
-      "say": "Nach dem großen Streit fuhren sie die letzte Stunde ___ ohne ein einziges ___.",
-      "en": "After the big argument they drove the last hour in silence without a single word.",
+      "gaps": 1,
+      "say": "Mein Opa und sein Freund sitzen jeden Abend schweigend am See. Zum Abschied sagt einer von ihnen: „Das war wieder ein gutes ___.“",
+      "en": "My grandad and his friend sit in silence by the lake every evening. When they leave, one of them says: \"That was another good conversation.\"",
       "options": [
         [
-          "schweigend",
-          "Wort"
+          "Gespräch"
         ],
         [
-          "streitend",
-          "Wort"
+          "Fußballspiel"
         ],
         [
-          "singend",
-          "Wort"
+          "Mittagessen"
         ],
         [
-          "schweigend",
-          "Rad"
+          "Konzert"
         ],
         [
-          "plaudernd",
-          "Wort"
+          "Rennen"
         ],
         [
-          "schweigend",
-          "Fenster"
+          "Frühstück"
         ]
       ],
-      "why": "Driving in silence without a single word follows a big argument."
+      "why": "They haven't said a word, and that's what they like about each other."
     },
     {
       "id": "adv5-wf-16",
       "i": 15,
       "w": "nebeneinander",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "Die Gasse war so schmal, dass zwei Fahrräder nicht ___ passten.",
-      "en": "The lane was so narrow that two bicycles couldn't fit side by side.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Im Kino waren 198 Plätze leer. Der fremde Mann und ich saßen ___. So stand es auf den ___.",
+      "en": "198 seats in the cinema were empty. The strange man and I sat side by side. That's what it said on the tickets.",
       "options": [
         [
-          "nebeneinander"
+          "nebeneinander",
+          "Karten"
         ],
         [
-          "nacheinander"
+          "nebeneinander",
+          "Popcorntüten"
         ],
         [
-          "rückwärts"
+          "nebeneinander",
+          "Filmplakaten"
         ],
         [
-          "getrennt"
+          "nacheinander",
+          "Karten"
         ],
         [
-          "einzeln"
+          "in zwei Sälen",
+          "Karten"
         ],
         [
-          "hintereinander"
+          "nacheinander",
+          "Popcorntüten"
         ]
       ],
-      "why": "A narrow lane stops two bikes from fitting side by side."
+      "why": "The seat number is the seat number, even in an empty cinema."
     },
     {
       "id": "adv5-wf-17",
@@ -3966,173 +3972,155 @@
       "w": "nacheinander",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Die alte Holzbrücke wackelt, geht also bitte ___ hinüber statt alle ___.",
-      "en": "The old wooden bridge wobbles, so please cross one by one instead of all together.",
+      "say": "Meine drei Chefs erklären mir ___ genau dasselbe. Jeder von ihnen glaubt, es sei ___ Idee.",
+      "en": "My three bosses explain exactly the same thing to me one after the other. Each of them thinks it's his idea.",
       "options": [
         [
           "nacheinander",
-          "zusammen"
-        ],
-        [
-          "zusammen",
-          "nacheinander"
+          "seine"
         ],
         [
           "nacheinander",
-          "allein"
-        ],
-        [
-          "nebeneinander",
-          "zusammen"
+          "meine"
         ],
         [
           "nacheinander",
-          "einzeln"
+          "eine schlechte"
         ],
         [
-          "gemeinsam",
-          "einzeln"
+          "im Chor",
+          "eine schlechte"
+        ],
+        [
+          "niemals",
+          "seine"
+        ],
+        [
+          "niemals",
+          "meine"
         ]
       ],
-      "why": "On a wobbly bridge you cross one by one instead of all together."
+      "why": "He has to look impressed three times."
     },
     {
       "id": "adv5-wf-18",
       "i": 17,
       "w": "Schritt für Schritt",
       "v": "undecided@3",
-      "gaps": 2,
-      "say": "Überspringe die ersten Kapitel ___; lerne die Akkorde ___.",
-      "en": "Don't skip the first chapters; learn the chords step by step.",
+      "gaps": 1,
+      "say": "Ich nähere mich der Entscheidung Schritt für Schritt. Nach zwei Wochen habe ich die Frage immerhin schon ___.",
+      "en": "I'm approaching the decision step by step. After two weeks I have at least understood the question.",
       "options": [
         [
-          "nicht",
-          "Schritt für Schritt"
+          "verstanden"
         ],
         [
-          "gern",
-          "Schritt für Schritt"
+          "beantwortet"
         ],
         [
-          "nicht",
-          "von hinten"
+          "entschieden"
         ],
         [
-          "sofort",
-          "Schritt für Schritt"
+          "erledigt"
         ],
         [
-          "nicht",
-          "alle auf einmal"
+          "abgehakt"
         ],
         [
-          "oft",
-          "Schritt für Schritt"
+          "gelöst"
         ]
       ],
-      "why": "Not skipping chapters goes hand in hand with learning step by step."
+      "why": "It was a very small step, and he's proud of it."
     },
     {
       "id": "adv5-wf-19",
       "i": 18,
       "w": "hin und her",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "Der unruhige Bär lief vor dem ___ Tor ___.",
-      "en": "The restless bear paced back and forth in front of the closed gate.",
+      "gaps": 1,
+      "say": "Im Zoo lief der Tiger hin und her und ließ mich nicht aus den Augen. So viel ___ bekomme ich sonst nie.",
+      "en": "At the zoo, the tiger paced back and forth and didn't take his eyes off me. I never normally get that much attention.",
       "options": [
         [
-          "geschlossenen",
-          "hin und her"
+          "Aufmerksamkeit"
         ],
         [
-          "fehlenden",
-          "hin und her"
+          "Ruhe"
         ],
         [
-          "geschlossenen",
-          "schlafend"
+          "Schlaf"
         ],
         [
-          "geschlossenen",
-          "geduldig"
+          "Post"
         ],
         [
-          "offenen",
-          "hin und her"
+          "Platz"
         ],
         [
-          "geschlossenen",
-          "davon"
+          "Taschengeld"
         ]
       ],
-      "why": "A restless bear paces back and forth in front of a closed gate."
+      "why": "The tiger was thinking of lunch, but the joker takes it as a compliment."
     },
     {
       "id": "adv5-wf-20",
       "i": 19,
       "w": "Wort für Wort",
-      "v": "fewwords@3",
+      "v": "fewwords@4",
       "gaps": 1,
-      "say": "Sie fasste den Brief nicht kurz zusammen, sondern las die ganze Seite ___ vor.",
-      "en": "She didn't summarise the letter briefly, but read the whole page out word for word.",
+      "say": "Hab deine Rede Wort für Wort gelernt. Hat nicht lange gedauert. Es waren ___.",
+      "en": "Learned your speech word for word. Didn't take long. It was two words.",
       "options": [
         [
-          "Wort für Wort"
+          "zwei Wörter"
         ],
         [
-          "auswendig"
+          "zwanzig Seiten"
         ],
         [
-          "in Stichworten"
+          "neun Kapitel"
         ],
         [
-          "nur halb"
+          "drei Stunden Text"
         ],
         [
-          "privat"
+          "vierhundert Verse"
         ],
         [
-          "in einem Satz"
+          "tausend Zeilen"
         ]
       ],
-      "why": "Reading word for word is the direct contrast to giving a short summary."
+      "why": "A speech after his own heart."
     },
     {
       "id": "adv5-wf-21",
       "i": 20,
       "w": "vergeblich",
       "v": "polite@4",
-      "gaps": 2,
-      "say": "Wir riefen ___ vom Ufer, denn das Boot war schon zu ___ weg.",
-      "en": "We shouted in vain from the shore, because the boat was already too far away.",
+      "gaps": 1,
+      "say": "Ich habe zwei Stunden lang vergeblich an Ihre Tür geklopft. Dann hat mir ein Kind sehr freundlich erklärt, dass sie nur ___ ist.",
+      "en": "I knocked on your door in vain for two hours. Then a child explained to me very kindly that it's only painted on.",
       "options": [
         [
-          "vergeblich",
-          "weit"
+          "aufgemalt"
         ],
         [
-          "vergeblich",
-          "nah"
+          "aus Holz"
         ],
         [
-          "leise",
-          "weit"
+          "frisch geputzt"
         ],
         [
-          "erfolgreich",
-          "weit"
+          "hundert Jahre alt"
         ],
         [
-          "leise",
-          "nah"
+          "denkmalgeschützt"
         ],
         [
-          "stumm",
-          "weit"
+          "grün gestrichen"
         ]
       ],
-      "why": "Because the boat was already too far away, shouting was in vain."
+      "why": "There is only a wall behind it, so nobody could ever open it."
     },
     {
       "id": "adv5-wf-22",
@@ -4140,65 +4128,71 @@
       "w": "barfuß",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Er ließ seine ___ am Rand stehen und ging ___ in den warmen Sand.",
-      "en": "He left his sandals at the edge and walked barefoot onto the warm sand.",
+      "say": "Hier wird einmal mein Denkmal stehen. Ich bin nämlich ___ durch den Schnee gegangen, ganze vier ___, bis zum Briefkasten.",
+      "en": "One day my monument will stand here. I walked barefoot through the snow, you see, all of four metres, to the letterbox.",
       "options": [
         [
-          "Sandalen",
-          "barfuß"
+          "barfuß",
+          "Meter"
         ],
         [
-          "Handschuhe",
-          "barfuß"
+          "barfuß",
+          "Kilometer"
         ],
         [
-          "Sandalen",
-          "in Stiefeln"
+          "barfuß",
+          "Tage"
         ],
         [
-          "Mütze",
-          "barfuß"
+          "in dicken Stiefeln",
+          "Meter"
         ],
         [
-          "Sandalen",
-          "in Sandalen"
+          "in dicken Stiefeln",
+          "Tage"
         ],
         [
-          "Schlüssel",
-          "barfuß"
+          "auf Skiern",
+          "Kilometer"
         ]
       ],
-      "why": "Leaving your sandals behind means walking barefoot on the sand."
+      "why": "The hero only went to get the post."
     },
     {
       "id": "adv5-wf-23",
       "i": 22,
       "w": "auf Zehenspitzen",
       "v": "fussy@4",
-      "gaps": 1,
-      "say": "Das Baby war gerade eingeschlafen, also überquerten wir den Flur ___.",
-      "en": "The baby had just fallen asleep, so we crossed the hall on tiptoe.",
+      "gaps": 2,
+      "say": "Die Nachbarin über mir geht nachts ___. Sehr aufmerksam von ihr. Leider trägt sie dabei ___.",
+      "en": "The neighbour above me walks on tiptoe at night. Very considerate of her. Unfortunately she does it in high heels.",
       "options": [
         [
-          "auf Zehenspitzen"
+          "auf Zehenspitzen",
+          "Stöckelschuhe"
         ],
         [
-          "im Laufschritt"
+          "auf Zehenspitzen",
+          "Wollsocken"
         ],
         [
-          "mit schweren Schritten"
+          "auf Zehenspitzen",
+          "Filzpantoffeln"
         ],
         [
-          "singend"
+          "mit festen Schritten",
+          "Stöckelschuhe"
         ],
         [
-          "in Holzschuhen"
+          "hüpfend",
+          "Stöckelschuhe"
         ],
         [
-          "laut klatschend"
+          "hüpfend",
+          "Wollsocken"
         ]
       ],
-      "why": "Walking on tiptoe keeps footsteps quiet around a sleeping baby."
+      "why": "The good will is there, but he hears every step."
     },
     {
       "id": "adv5-wf-24",
@@ -4206,35 +4200,35 @@
       "w": "von Angesicht zu Angesicht",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "Nach Monaten voller ___ fühlte es sich seltsam an, endlich ___ zu reden.",
-      "en": "After months of phone calls it felt strange to finally talk face to face.",
+      "say": "Plötzlich stand ich im Dunkeln ___ einem Einbrecher gegenüber! Er schrie genau dann, als ich schrie! Es war ein ___!",
+      "en": "Suddenly I was standing face to face with a burglar in the dark! He screamed at exactly the moment I screamed! It was a mirror!",
       "options": [
         [
-          "Anrufe",
-          "von Angesicht zu Angesicht"
+          "von Angesicht zu Angesicht",
+          "Spiegel"
         ],
         [
-          "Abendessen",
-          "von Angesicht zu Angesicht"
+          "von Angesicht zu Angesicht",
+          "Polizist"
         ],
         [
-          "Anrufe",
-          "am Telefon"
+          "von Angesicht zu Angesicht",
+          "Kleiderschrank"
         ],
         [
-          "Besuche",
-          "von Angesicht zu Angesicht"
+          "Rücken an Rücken",
+          "Spiegel"
         ],
         [
-          "Nachrichten",
-          "schriftlich"
+          "Rücken an Rücken",
+          "Polizist"
         ],
         [
-          "Spaziergänge",
-          "von Angesicht zu Angesicht"
+          "von Angesicht zu Angesicht",
+          "Hund"
         ]
       ],
-      "why": "After months of phone calls, finally talking face to face feels unusual."
+      "why": "The burglar did everything he did, at the same time."
     },
     {
       "id": "adv5-wf-25",
@@ -4242,65 +4236,71 @@
       "w": "auf links",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Man sieht alle ___, weil dein T-Shirt ___ angezogen ist.",
-      "en": "You can see all the seams because your T-shirt is on inside out.",
+      "say": "Mein Pullover saß den ganzen Tag ___. Jetzt kennt das halbe Büro meine ___ und weiß, wie heiß man mich waschen darf.",
+      "en": "My jumper was on inside out all day. Now half the office knows my size and how hot you can wash me.",
       "options": [
         [
-          "Nähte",
-          "auf links"
+          "auf links",
+          "Größe"
         ],
         [
-          "Knöpfe",
-          "auf links"
+          "auf links",
+          "Telefonnummer"
         ],
         [
-          "Nähte",
-          "ordentlich"
+          "auf links",
+          "Lieblingsfarbe"
         ],
         [
-          "Taschen",
-          "richtig herum"
+          "richtig herum",
+          "Größe"
         ],
         [
-          "Ärmel",
-          "auf links"
+          "perfekt",
+          "Größe"
         ],
         [
-          "Streifen",
-          "richtig herum"
+          "richtig herum",
+          "Telefonnummer"
         ]
       ],
-      "why": "Seams show on the outside when a T-shirt is worn inside out."
+      "why": "The label was on the outside for everyone to read."
     },
     {
       "id": "adv5-wf-26",
       "i": 25,
       "w": "ununterbrochen",
-      "v": "literal@4",
-      "gaps": 1,
-      "say": "Wir hielten nicht ein einziges Mal für Kaffee an; wir fuhren sechs Stunden ___.",
-      "en": "We didn't stop once for coffee; we drove six hours non-stop.",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Du sagtest, hier regnet es ___. Das ist falsch. Um 14.06 Uhr hat es ___, vier Minuten lang. Ich war draußen.",
+      "en": "You said that it rains non-stop here. That is wrong. At 2.06 p.m. it stopped, for four minutes. I was outside.",
       "options": [
         [
-          "ununterbrochen"
+          "ununterbrochen",
+          "aufgehört"
         ],
         [
-          "gelegentlich"
+          "ununterbrochen",
+          "geregnet"
         ],
         [
-          "mit Pausen"
+          "ununterbrochen",
+          "geschüttet"
         ],
         [
-          "zu Fuß"
+          "selten",
+          "aufgehört"
         ],
         [
-          "mit Unterbrechungen"
+          "fast nie",
+          "aufgehört"
         ],
         [
-          "in Etappen"
+          "jeden Tag",
+          "geregnet"
         ]
       ],
-      "why": "Driving six hours without a single stop means driving non-stop."
+      "why": "Four dry minutes are enough to prove a word wrong."
     },
     {
       "id": "adv5-wf-27",
@@ -4308,35 +4308,35 @@
       "w": "direkt",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Der Zug fährt ___ zum Flughafen, kein Halt, kein ___. Nur eben ohne mich.",
-      "en": "The train goes directly to the airport, no stops, no changing. Just without me.",
+      "say": "„Ihre Beschwerde geht ___ an den Chef“, steht auf dem Kasten. Unten hat der Kasten ein ___, und darunter steht der Papierkorb.",
+      "en": "\"Your complaint goes directly to the boss,\" it says on the box. At the bottom the box has a hole, and under it is the wastepaper basket.",
       "options": [
         [
           "direkt",
-          "Umsteigen"
+          "Loch"
         ],
         [
           "direkt",
-          "Ziel"
-        ],
-        [
-          "mit vielen Pausen",
-          "Umsteigen"
-        ],
-        [
-          "in Etappen",
-          "Umsteigen"
+          "Schloss"
         ],
         [
           "direkt",
-          "Flugzeug"
+          "Namensschild"
         ],
         [
-          "nie",
-          "Umsteigen"
+          "auf keinen Fall",
+          "Loch"
+        ],
+        [
+          "leider nie",
+          "Schloss"
+        ],
+        [
+          "auf keinen Fall",
+          "Namensschild"
         ]
       ],
-      "why": "It would be the perfect train, if he had caught it."
+      "why": "The letters go directly somewhere, only not to the boss."
     },
     {
       "id": "adv5-wf-28",
@@ -4344,65 +4344,71 @@
       "w": "getrennt",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Wasch weiße Hemden und rote Socken ___, sonst wird alles ___.",
-      "en": "Wash white shirts and red socks separately, otherwise everything turns pink.",
+      "say": "Muss man einen Teebeutel ___ entsorgen? Das Papier, die Klammer, den Faden, den Tee? Ich halte ihn seit ___ in der Hand.",
+      "en": "Do you have to throw away a tea bag sorted into its parts? The paper, the staple, the string, the tea? I've been holding it for twenty minutes.",
       "options": [
         [
           "getrennt",
-          "rosa"
-        ],
-        [
-          "zusammen",
-          "rosa"
+          "zwanzig Minuten"
         ],
         [
           "getrennt",
-          "sauber"
-        ],
-        [
-          "von Hand",
-          "grün"
+          "einer Sekunde"
         ],
         [
           "getrennt",
-          "weiß"
+          "einem Augenblick"
         ],
         [
-          "zusammen",
-          "weiß"
+          "am Stück",
+          "zwanzig Minuten"
+        ],
+        [
+          "als Ganzes",
+          "zwanzig Minuten"
+        ],
+        [
+          "als Ganzes",
+          "einer Sekunde"
         ]
       ],
-      "why": "Red dye turns white laundry pink unless washed separately."
+      "why": "He lists four parts and can't decide which bin comes first."
     },
     {
       "id": "adv5-wf-29",
       "i": 28,
       "w": "in der Öffentlichkeit",
       "v": "joker@3",
-      "gaps": 1,
-      "say": "Unter der Dusche singt er aus vollem Hals, aber ___ summt er keinen einzigen Ton.",
-      "en": "In the shower he sings at the top of his voice, yet in public he won't hum a single note.",
+      "gaps": 2,
+      "say": "Meine Frau sagt, ich soll ___ keine Witze erzählen. Und zu Hause auch nicht. Bleibt also nur der ___.",
+      "en": "My wife says I shouldn't tell jokes in public. And not at home either. So that only leaves the moon.",
       "options": [
         [
-          "in der Öffentlichkeit"
+          "in der Öffentlichkeit",
+          "Mond"
         ],
         [
-          "zu Hause"
+          "in der Öffentlichkeit",
+          "Marktplatz"
         ],
         [
-          "auswendig"
+          "in der Öffentlichkeit",
+          "Stadtbus"
         ],
         [
-          "im Badezimmer"
+          "im Badezimmer",
+          "Marktplatz"
         ],
         [
-          "allein"
+          "in der Öffentlichkeit",
+          "Supermarkt"
         ],
         [
-          "absichtlich"
+          "in der Öffentlichkeit",
+          "Balkon"
         ]
       ],
-      "why": "The contrast to singing alone in the shower is singing in public."
+      "why": "Not outside and not at home: there isn't much left on this planet."
     },
     {
       "id": "adv5-wf-30",
@@ -4410,35 +4416,35 @@
       "w": "bar",
       "v": "deadpan@3",
       "gaps": 2,
-      "say": "Das Kartenlesegerät war ___, also mussten alle ___ bezahlen.",
-      "en": "The card reader was broken, so everyone had to pay in cash.",
+      "say": "Dieses Restaurant nimmt nur Bargeld. Ich konnte nicht ___ zahlen. Jetzt kenne ich seine ___ sehr gut. Angenehm. Keiner redet.",
+      "en": "This restaurant only takes cash. I couldn't pay in cash. Now I know its scullery very well. Pleasant. Nobody talks.",
       "options": [
         [
-          "kaputt",
-          "bar"
+          "bar",
+          "Spülküche"
         ],
         [
-          "bereit",
-          "bar"
+          "bar",
+          "Stammgäste"
         ],
         [
-          "kaputt",
-          "mit Karte"
+          "bar",
+          "Kellnerin"
         ],
         [
-          "neu",
-          "bar"
+          "mit Karte",
+          "Spülküche"
         ],
         [
-          "kaputt",
-          "kontaktlos"
+          "mit dem Handy",
+          "Spülküche"
         ],
         [
-          "repariert",
-          "bar"
+          "mit Karte",
+          "Stammgäste"
         ]
       ],
-      "why": "When the card reader is broken, customers must pay in cash."
+      "why": "She did the washing-up instead of paying, and liked it."
     },
     {
       "id": "adv5-wf-31",
@@ -4446,101 +4452,95 @@
       "w": "offen",
       "v": "wit@3",
       "gaps": 1,
-      "say": "Niemand tuschelte hinter seinem Rücken; sie widersprachen seinem Plan ___ am Tisch.",
-      "en": "Nobody whispered behind his back; they disagreed with his plan openly at the table.",
+      "say": "Er spricht ganz offen über seine Fehler. Das Gespräch dauert nie lange, denn bisher hat er ___ gefunden.",
+      "en": "He talks quite openly about his mistakes. The conversation never takes long, because so far he hasn't found any.",
       "options": [
         [
-          "offen"
+          "keinen"
         ],
         [
-          "heimlich"
+          "Hunderte"
         ],
         [
-          "flüsternd"
+          "jeden Tag einen"
         ],
         [
-          "nur in Gedanken"
+          "viel zu viele"
         ],
         [
-          "insgeheim"
+          "eine ganze Liste"
         ],
         [
-          "gar nicht"
+          "ziemlich große"
         ]
       ],
-      "why": "The opposite of whispering behind his back is disagreeing openly."
+      "why": "He's open about them; he just thinks he hasn't got any."
     },
     {
       "id": "adv5-wf-32",
       "i": 1,
       "w": "schlecht",
-      "v": "literal@4",
+      "v": "literal@5",
       "gaps": 2,
-      "say": "Ich habe im Nachtzug ___ geschlafen und wachte mit einem steifen ___ auf.",
-      "en": "I slept badly on the night train and woke up with a stiff neck.",
+      "say": "Ich höre links ___. Als Sie sagten, Sie seien entlassen, habe ich Ihnen ___. Dafür entschuldige ich mich.",
+      "en": "I hear badly on the left. When you said that you had been fired, I congratulated you. I apologise for that.",
       "options": [
         [
           "schlecht",
-          "Nacken"
-        ],
-        [
-          "gut",
-          "Nacken"
-        ],
-        [
-          "gut",
-          "Knie"
-        ],
-        [
-          "tief",
-          "Nacken"
+          "gratuliert"
         ],
         [
           "schlecht",
-          "Appetit"
+          "geholfen"
         ],
         [
-          "fest",
-          "Nacken"
+          "schlecht",
+          "zugehört"
+        ],
+        [
+          "hervorragend",
+          "gratuliert"
+        ],
+        [
+          "ausgezeichnet",
+          "gratuliert"
+        ],
+        [
+          "hervorragend",
+          "geholfen"
         ]
       ],
-      "why": "Sleeping badly on a night train leads to waking up with a stiff neck."
+      "why": "He had heard something quite different, and is sorry in his own exact way."
     },
     {
       "id": "adv5-wf-33",
       "i": 5,
       "w": "ruhig",
       "v": "cynic@4",
-      "gaps": 2,
-      "say": "Als der ___ ausfiel, riefen alle durcheinander. Nur Oma zündete ___ drei Kerzen an.",
-      "en": "When the power went out, everybody shouted at once. Only Grandma calmly lit three candles.",
+      "gaps": 1,
+      "say": "„Bitte bleiben Sie alle ganz ruhig“, schrieb der Chef um drei Uhr nachts, in ___.",
+      "en": "\"Please stay very calm, everybody,\" the boss wrote at three in the morning, in capital letters.",
       "options": [
         [
-          "Strom",
-          "ruhig"
+          "Großbuchstaben"
         ],
         [
-          "Regen",
-          "ruhig"
+          "aller Ruhe"
         ],
         [
-          "Strom",
-          "schreiend"
+          "freundlichem Ton"
         ],
         [
-          "Bus",
-          "ruhig"
+          "schöner Schrift"
         ],
         [
-          "Strom",
-          "panisch"
+          "wenigen Worten"
         ],
         [
-          "Wind",
-          "ruhig"
+          "gutem Deutsch"
         ]
       ],
-      "why": "\"Only Grandma\" makes her the exception: no panic, just candles."
+      "why": "There's one person who isn't calm."
     },
     {
       "id": "adv5-wf-34",
@@ -4548,71 +4548,65 @@
       "w": "persönlich",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Statt anzurufen, fuhr sie vorbei, um die gute ___ ___ zu überbringen.",
-      "en": "Instead of phoning, she drove over to deliver the good news in person.",
+      "say": "Ich wollte mich ___ entschuldigen, und jetzt stehe ich vor deiner Tür. Soll ich klingeln oder noch einmal um den ___ gehen? Es wäre Runde elf.",
+      "en": "I wanted to apologise in person, and now I'm standing at your door. Should I ring the bell or walk round the block once more? It would be lap eleven.",
       "options": [
         [
-          "Nachricht",
-          "persönlich"
+          "persönlich",
+          "Block"
         ],
         [
-          "Nachricht",
-          "von Hand"
+          "persönlich",
+          "heißen Brei"
         ],
         [
-          "Jacke",
-          "persönlich"
+          "persönlich",
+          "Küchentisch"
         ],
         [
-          "Nachricht",
-          "per Post"
+          "schriftlich",
+          "Block"
         ],
         [
-          "Nachricht",
-          "telefonisch"
+          "telefonisch",
+          "Block"
         ],
         [
-          "Nachricht",
-          "aus der Ferne"
+          "schriftlich",
+          "Küchentisch"
         ]
       ],
-      "why": "Good news is delivered in person rather than over the phone."
+      "why": "He has walked round the block ten times and still hasn't rung the bell."
     },
     {
       "id": "adv5-wf-35",
       "i": 27,
       "w": "getrennt",
       "v": "joker@3",
-      "gaps": 2,
-      "say": "Der Kellner brachte eine einzige ___, obwohl wir ___ zahlen wollten.",
-      "en": "The waiter brought a single bill, even though we wanted to pay separately.",
+      "gaps": 1,
+      "say": "Arbeit und Privatleben halte ich streng getrennt. Das eine habe ich, vom anderen habe ich ___.",
+      "en": "I keep my work and my private life strictly separate. One of them I have, the other I've read about.",
       "options": [
         [
-          "Rechnung",
-          "getrennt"
+          "gelesen"
         ],
         [
-          "Rechnung",
-          "zusammen"
+          "reichlich"
         ],
         [
-          "Speisekarte",
-          "getrennt"
+          "mehr als genug"
         ],
         [
-          "Rechnung",
-          "bar"
+          "auch genug"
         ],
         [
-          "Speisekarte",
-          "zusammen"
+          "jede Menge"
         ],
         [
-          "Quittung",
-          "zusammen"
+          "zu viel"
         ]
       ],
-      "why": "One single bill contradicts asking to pay separately."
+      "why": "He only has one of the two, and it isn't the private life."
     }
   ]
 }
