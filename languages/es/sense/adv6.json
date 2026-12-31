@@ -1,0 +1,4038 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "es",
+  "pack": "adv6",
+  "subtext": [
+    {
+      "id": "adv6-st-1",
+      "i": 0,
+      "w": "toda la noche",
+      "v": "deadpan@3",
+      "say": "Los gatos del patio cantaron toda la noche. Qué concierto tan inolvidable. Necesito cuatro cafés.",
+      "en": "The courtyard cats sang all night. What an unforgettable concert. I need four coffees.",
+      "ask": "How did she sleep?",
+      "answers": [
+        {
+          "t": "Hardly at all because of the noise",
+          "r": "right"
+        },
+        {
+          "t": "Deeply, enjoying the music",
+          "r": "literal"
+        },
+        {
+          "t": "She went to a real concert",
+          "r": "literal"
+        },
+        {
+          "t": "She slept until noon peacefully",
+          "r": "refused"
+        },
+        {
+          "t": "She adopted four courtyard cats",
+          "r": "lost"
+        },
+        {
+          "t": "She drank coffee all night",
+          "r": "part"
+        }
+      ],
+      "why": "Calling screaming cats an 'unforgettable concert' and needing four coffees is dry irony."
+    },
+    {
+      "id": "adv6-st-2",
+      "i": 1,
+      "w": "la semana pasada",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el gazpacho frío",
+              "g": "m",
+              "en": "a cold gazpacho"
+            },
+            {
+              "w": "el pisto manchego",
+              "g": "m",
+              "en": "a vegetable ratatouille"
+            },
+            {
+              "w": "el arroz caldoso",
+              "g": "m",
+              "en": "a brothy rice dish"
+            },
+            {
+              "w": "el guiso de garbanzos",
+              "g": "m",
+              "en": "a chickpea stew"
+            },
+            {
+              "w": "la tortilla de patatas",
+              "g": "f",
+              "en": "a Spanish omelette"
+            },
+            {
+              "w": "la ensalada templada",
+              "g": "f",
+              "en": "a warm salad"
+            },
+            {
+              "w": "la pasta con setas",
+              "g": "f",
+              "en": "a mushroom pasta"
+            },
+            {
+              "w": "la crema de calabaza",
+              "g": "f",
+              "en": "a pumpkin soup"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el gazpacho frío",
+              "g": "m",
+              "en": "a cold gazpacho"
+            },
+            {
+              "w": "el pisto manchego",
+              "g": "m",
+              "en": "a vegetable ratatouille"
+            },
+            {
+              "w": "el arroz caldoso",
+              "g": "m",
+              "en": "a brothy rice dish"
+            },
+            {
+              "w": "el guiso de garbanzos",
+              "g": "m",
+              "en": "a chickpea stew"
+            },
+            {
+              "w": "la tortilla de patatas",
+              "g": "f",
+              "en": "a Spanish omelette"
+            },
+            {
+              "w": "la ensalada templada",
+              "g": "f",
+              "en": "a warm salad"
+            },
+            {
+              "w": "la pasta con setas",
+              "g": "f",
+              "en": "a mushroom pasta"
+            },
+            {
+              "w": "la crema de calabaza",
+              "g": "f",
+              "en": "a pumpkin soup"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Comí {A+} la semana pasada tres días seguidos, así que hoy prefiero {B+}.",
+        "f": "Comí {A+} la semana pasada tres días seguidos, así que hoy prefiero {B+}."
+      },
+      "en": "I ate {A+} three days in a row last week, so today I prefer {B+}.",
+      "ask": "Which dish does he want today?",
+      "answers": [
+        {
+          "t": "He wants {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He wants {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He wants both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He is not hungry today",
+          "r": "lost"
+        },
+        {
+          "t": "He has never tried {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He wants {A+} again tomorrow",
+          "r": "part"
+        }
+      ],
+      "why": "After eating {A+} three days in a row last week, he picks {B+} today."
+    },
+    {
+      "id": "adv6-st-3",
+      "i": 2,
+      "w": "la semana que viene",
+      "v": "literal@4",
+      "say": "Dijo que empezaría a estudiar la semana que viene. Eso mismo dijo hace tres semanas.",
+      "en": "He said he would start studying next week. He said the exact same thing three weeks ago.",
+      "ask": "Why does the speaker doubt him?",
+      "answers": [
+        {
+          "t": "He keeps putting it off",
+          "r": "right"
+        },
+        {
+          "t": "He already finished his exams",
+          "r": "refused"
+        },
+        {
+          "t": "He lost his calendar",
+          "r": "lost"
+        },
+        {
+          "t": "He studied for three weeks straight",
+          "r": "literal"
+        },
+        {
+          "t": "The course starts next month",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot what subject he chose",
+          "r": "lost"
+        }
+      ],
+      "why": "Repeating 'next week' for three weeks means he keeps postponing it."
+    },
+    {
+      "id": "adv6-st-4",
+      "i": 3,
+      "w": "todo el día",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el café solo",
+              "g": "m",
+              "en": "a black coffee"
+            },
+            {
+              "w": "el zumo de naranja",
+              "g": "m",
+              "en": "an orange juice"
+            },
+            {
+              "w": "el té verde",
+              "g": "m",
+              "en": "a green tea"
+            },
+            {
+              "w": "el batido de fresa",
+              "g": "m",
+              "en": "a strawberry milkshake"
+            },
+            {
+              "w": "la horchata fría",
+              "g": "f",
+              "en": "a cold horchata"
+            },
+            {
+              "w": "la limonada casera",
+              "g": "f",
+              "en": "a homemade lemonade"
+            },
+            {
+              "w": "la infusión de menta",
+              "g": "f",
+              "en": "a mint tea"
+            },
+            {
+              "w": "la sidra dulce",
+              "g": "f",
+              "en": "a sweet cider"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el café solo",
+              "g": "m",
+              "en": "a black coffee"
+            },
+            {
+              "w": "el zumo de naranja",
+              "g": "m",
+              "en": "an orange juice"
+            },
+            {
+              "w": "el té verde",
+              "g": "m",
+              "en": "a green tea"
+            },
+            {
+              "w": "el batido de fresa",
+              "g": "m",
+              "en": "a strawberry milkshake"
+            },
+            {
+              "w": "la horchata fría",
+              "g": "f",
+              "en": "a cold horchata"
+            },
+            {
+              "w": "la limonada casera",
+              "g": "f",
+              "en": "a homemade lemonade"
+            },
+            {
+              "w": "la infusión de menta",
+              "g": "f",
+              "en": "a mint tea"
+            },
+            {
+              "w": "la sidra dulce",
+              "g": "f",
+              "en": "a sweet cider"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Llevo tomando {A+} todo el día. Si me traes otro, me duermo. Mejor {B+}.",
+        "f": "Llevo tomando {A+} todo el día. Si me traes otra, me duermo. Mejor {B+}."
+      },
+      "en": "I have been drinking {A+} all day. If you bring me another, I'll fall asleep. Better {B+}.",
+      "ask": "What should you bring him?",
+      "answers": [
+        {
+          "t": "Bring him {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Bring him {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Bring him both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Bring him nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Bring him {A+} with ice",
+          "r": "part"
+        },
+        {
+          "t": "He wants to take a nap first",
+          "r": "literal"
+        }
+      ],
+      "why": "He has had enough of {A+} all day and asks for {B+} instead."
+    },
+    {
+      "id": "adv6-st-5",
+      "i": 4,
+      "w": "cada año",
+      "v": "undecided@3",
+      "say": "Cada año prometo comprar menos libros en la feria. ¿Dónde pongo ahora estas catorce bolsas?",
+      "en": "Every year I promise to buy fewer books at the fair. Where do I put these fourteen bags now?",
+      "ask": "Did he keep his promise?",
+      "answers": [
+        {
+          "t": "No, he bought fourteen bags of books",
+          "r": "right"
+        },
+        {
+          "t": "Yes, he only bought one book",
+          "r": "refused"
+        },
+        {
+          "t": "No, the book fair was cancelled",
+          "r": "lost"
+        },
+        {
+          "t": "Yes, he gave away fourteen bags",
+          "r": "part"
+        },
+        {
+          "t": "He only bought empty bags",
+          "r": "literal"
+        },
+        {
+          "t": "He never goes to the book fair",
+          "r": "lost"
+        }
+      ],
+      "why": "Asking where to put fourteen bags shows he broke his promise to buy fewer."
+    },
+    {
+      "id": "adv6-st-6",
+      "i": 5,
+      "w": "de la noche a la mañana",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el bizcocho de limón",
+              "g": "m",
+              "en": "a lemon sponge cake"
+            },
+            {
+              "w": "el flan casero",
+              "g": "m",
+              "en": "a homemade flan"
+            },
+            {
+              "w": "el helado de turrón",
+              "g": "m",
+              "en": "a nougat ice cream"
+            },
+            {
+              "w": "el arroz con leche",
+              "g": "m",
+              "en": "a rice pudding"
+            },
+            {
+              "w": "la tarta de queso",
+              "g": "f",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "la magdalena de miel",
+              "g": "f",
+              "en": "a honey muffin"
+            },
+            {
+              "w": "la empanada de manzana",
+              "g": "f",
+              "en": "an apple pastry"
+            },
+            {
+              "w": "la galleta de almendra",
+              "g": "f",
+              "en": "an almond biscuit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el bizcocho de limón",
+              "g": "m",
+              "en": "a lemon sponge cake"
+            },
+            {
+              "w": "el flan casero",
+              "g": "m",
+              "en": "a homemade flan"
+            },
+            {
+              "w": "el helado de turrón",
+              "g": "m",
+              "en": "a nougat ice cream"
+            },
+            {
+              "w": "el arroz con leche",
+              "g": "m",
+              "en": "a rice pudding"
+            },
+            {
+              "w": "la tarta de queso",
+              "g": "f",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "la magdalena de miel",
+              "g": "f",
+              "en": "a honey muffin"
+            },
+            {
+              "w": "la empanada de manzana",
+              "g": "f",
+              "en": "an apple pastry"
+            },
+            {
+              "w": "la galleta de almendra",
+              "g": "f",
+              "en": "an almond biscuit"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "El precio de {A+} subió de la noche a la mañana. Compraremos {B+} mientras siga razonable.",
+        "f": "El precio de {A+} subió de la noche a la mañana. Compraremos {B+} mientras siga razonable."
+      },
+      "en": "The price of {A+} went up overnight. We'll buy {B+} while it's still reasonable.",
+      "ask": "Which sweet are they buying?",
+      "answers": [
+        {
+          "t": "They are buying {B+}",
+          "r": "right"
+        },
+        {
+          "t": "They are buying {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "They are buying both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "They are baking at home instead",
+          "r": "lost"
+        },
+        {
+          "t": "Both prices doubled overnight",
+          "r": "part"
+        },
+        {
+          "t": "The bakery closed overnight",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} became too expensive overnight, so they choose {B+}."
+    },
+    {
+      "id": "adv6-st-7",
+      "i": 6,
+      "w": "desde hace siglos",
+      "v": "fewwords@3",
+      "say": "Tengo tu paraguas azul desde hace siglos. Lo dejé en tu buzón esta mañana. Sin rodeos.",
+      "en": "I've had your blue umbrella for ages. I left it in your letterbox this morning. No fuss.",
+      "ask": "Where is the blue umbrella now?",
+      "answers": [
+        {
+          "t": "In the listener's letterbox",
+          "r": "right"
+        },
+        {
+          "t": "Still at the speaker's house",
+          "r": "refused"
+        },
+        {
+          "t": "Lost on the bus long ago",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to borrow it longer",
+          "r": "refused"
+        },
+        {
+          "t": "At the repair shop",
+          "r": "lost"
+        },
+        {
+          "t": "He threw it away this morning",
+          "r": "lost"
+        }
+      ],
+      "why": "He quietly returned the umbrella to the letterbox this morning."
+    },
+    {
+      "id": "adv6-st-8",
+      "i": 7,
+      "w": "desde entonces",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el romero fresco",
+              "g": "m",
+              "en": "a fresh rosemary plant"
+            },
+            {
+              "w": "el cactus pequeño",
+              "g": "m",
+              "en": "a small cactus"
+            },
+            {
+              "w": "el geranio rojo",
+              "g": "m",
+              "en": "a red geranium"
+            },
+            {
+              "w": "el limonero enano",
+              "g": "m",
+              "en": "a dwarf lemon tree"
+            },
+            {
+              "w": "la albahaca verde",
+              "g": "f",
+              "en": "a green basil plant"
+            },
+            {
+              "w": "la lavanda seca",
+              "g": "f",
+              "en": "a dried lavender plant"
+            },
+            {
+              "w": "la menta fresca",
+              "g": "f",
+              "en": "a fresh mint plant"
+            },
+            {
+              "w": "la hiedra larga",
+              "g": "f",
+              "en": "a long ivy plant"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el romero fresco",
+              "g": "m",
+              "en": "a fresh rosemary plant"
+            },
+            {
+              "w": "el cactus pequeño",
+              "g": "m",
+              "en": "a small cactus"
+            },
+            {
+              "w": "el geranio rojo",
+              "g": "m",
+              "en": "a red geranium"
+            },
+            {
+              "w": "el limonero enano",
+              "g": "m",
+              "en": "a dwarf lemon tree"
+            },
+            {
+              "w": "la albahaca verde",
+              "g": "f",
+              "en": "a green basil plant"
+            },
+            {
+              "w": "la lavanda seca",
+              "g": "f",
+              "en": "a dried lavender plant"
+            },
+            {
+              "w": "la menta fresca",
+              "g": "f",
+              "en": "a fresh mint plant"
+            },
+            {
+              "w": "la hiedra larga",
+              "g": "f",
+              "en": "a long ivy plant"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Un pájaro picoteó {A+} en mayo y desde entonces prefiero tener {B+} en la ventana.",
+        "f": "Un pájaro picoteó {A+} en mayo y desde entonces prefiero tener {B+} en la ventana."
+      },
+      "en": "A bird pecked at {A+} in May and since then I prefer keeping {B+} on the sill.",
+      "ask": "Which plant sits on the windowsill now?",
+      "answers": [
+        {
+          "t": "Only {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "No plants at all",
+          "r": "lost"
+        },
+        {
+          "t": "The bird still visits {A+} daily",
+          "r": "part"
+        },
+        {
+          "t": "He moved {B+} indoors in May",
+          "r": "lost"
+        }
+      ],
+      "why": "Since the bird pecked {A+}, he switched to keeping {B+} on the sill."
+    },
+    {
+      "id": "adv6-st-9",
+      "i": 8,
+      "w": "hace un momento",
+      "v": "bigtalk@3",
+      "say": "Acabo de resolver el crucigrama difícil hace un momento. Bueno, casi entero. Dos palabras eran imposibles.",
+      "en": "I just solved the hard crossword just now. Well, almost all of it. Two words were impossible.",
+      "ask": "Did he actually finish the crossword?",
+      "answers": [
+        {
+          "t": "No, two words are still missing",
+          "r": "right"
+        },
+        {
+          "t": "Yes, every single square is filled",
+          "r": "literal"
+        },
+        {
+          "t": "He has not started it yet",
+          "r": "refused"
+        },
+        {
+          "t": "Someone else finished it for him",
+          "r": "lost"
+        },
+        {
+          "t": "He only solved two words",
+          "r": "part"
+        },
+        {
+          "t": "He lost the newspaper just now",
+          "r": "lost"
+        }
+      ],
+      "why": "After boasting he solved it, he admits two words are still missing."
+    },
+    {
+      "id": "adv6-st-10",
+      "i": 9,
+      "w": "anteriormente",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el sillón viejo",
+              "g": "m",
+              "en": "an old armchair"
+            },
+            {
+              "w": "el banco de pino",
+              "g": "m",
+              "en": "a pine bench"
+            },
+            {
+              "w": "el espejo redondo",
+              "g": "m",
+              "en": "a round mirror"
+            },
+            {
+              "w": "el escritorio pequeño",
+              "g": "m",
+              "en": "a small desk"
+            },
+            {
+              "w": "la lámpara alta",
+              "g": "f",
+              "en": "a tall lamp"
+            },
+            {
+              "w": "la alfombra azul",
+              "g": "f",
+              "en": "a blue rug"
+            },
+            {
+              "w": "la estantería blanca",
+              "g": "f",
+              "en": "a white bookcase"
+            },
+            {
+              "w": "la silla plegable",
+              "g": "f",
+              "en": "a folding chair"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el sillón viejo",
+              "g": "m",
+              "en": "an old armchair"
+            },
+            {
+              "w": "el banco de pino",
+              "g": "m",
+              "en": "a pine bench"
+            },
+            {
+              "w": "el espejo redondo",
+              "g": "m",
+              "en": "a round mirror"
+            },
+            {
+              "w": "el escritorio pequeño",
+              "g": "m",
+              "en": "a small desk"
+            },
+            {
+              "w": "la lámpara alta",
+              "g": "f",
+              "en": "a tall lamp"
+            },
+            {
+              "w": "la alfombra azul",
+              "g": "f",
+              "en": "a blue rug"
+            },
+            {
+              "w": "la estantería blanca",
+              "g": "f",
+              "en": "a white bookcase"
+            },
+            {
+              "w": "la silla plegable",
+              "g": "f",
+              "en": "a folding chair"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Anteriormente {A+} estaba junto a la puerta, pero lo quité para dejar sitio a {B+}.",
+        "f": "Anteriormente {A+} estaba junto a la puerta, pero la quité para dejar sitio a {B+}."
+      },
+      "en": "Previously {A+} stood by the door, but I removed it to make room for {B+}.",
+      "ask": "What stands by the door now?",
+      "answers": [
+        {
+          "t": "Only {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing stands by the door",
+          "r": "lost"
+        },
+        {
+          "t": "He painted {A+} by the door",
+          "r": "part"
+        },
+        {
+          "t": "He sold both pieces",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} was previously there, and {B+} replaced it."
+    },
+    {
+      "id": "adv6-st-11",
+      "i": 10,
+      "w": "el otro día",
+      "v": "whirlwind@4",
+      "say": "El otro día intenté arreglar la bicicleta yo solo y ahora tengo tres tornillos que sobran. Va rapidísima.",
+      "en": "The other day I tried fixing the bike myself and now I have three leftover screws. It goes super fast.",
+      "ask": "How safe is the bike right now?",
+      "answers": [
+        {
+          "t": "Probably unsafe, parts were left out",
+          "r": "right"
+        },
+        {
+          "t": "Completely fixed and improved",
+          "r": "literal"
+        },
+        {
+          "t": "He bought a brand-new racing bike",
+          "r": "lost"
+        },
+        {
+          "t": "The bike shop forgot three screws",
+          "r": "part"
+        },
+        {
+          "t": "He threw the bike away",
+          "r": "refused"
+        },
+        {
+          "t": "It cannot move at all",
+          "r": "lost"
+        }
+      ],
+      "why": "Having three leftover screws after a DIY bike repair means parts are missing."
+    },
+    {
+      "id": "adv6-st-12",
+      "i": 11,
+      "w": "algún día",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el libro de viajes",
+              "g": "m",
+              "en": "a travel book"
+            },
+            {
+              "w": "el cómic antiguo",
+              "g": "m",
+              "en": "an old comic book"
+            },
+            {
+              "w": "el diccionario ilustrado",
+              "g": "m",
+              "en": "an illustrated dictionary"
+            },
+            {
+              "w": "el recetario familiar",
+              "g": "m",
+              "en": "a family recipe book"
+            },
+            {
+              "w": "la novela policiaca",
+              "g": "f",
+              "en": "a detective novel"
+            },
+            {
+              "w": "la guía de montaña",
+              "g": "f",
+              "en": "a mountain guide"
+            },
+            {
+              "w": "la biografía corta",
+              "g": "f",
+              "en": "a short biography"
+            },
+            {
+              "w": "la revista mensual",
+              "g": "f",
+              "en": "a monthly magazine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el libro de viajes",
+              "g": "m",
+              "en": "a travel book"
+            },
+            {
+              "w": "el cómic antiguo",
+              "g": "m",
+              "en": "an old comic book"
+            },
+            {
+              "w": "el diccionario ilustrado",
+              "g": "m",
+              "en": "an illustrated dictionary"
+            },
+            {
+              "w": "el recetario familiar",
+              "g": "m",
+              "en": "a family recipe book"
+            },
+            {
+              "w": "la novela policiaca",
+              "g": "f",
+              "en": "a detective novel"
+            },
+            {
+              "w": "la guía de montaña",
+              "g": "f",
+              "en": "a mountain guide"
+            },
+            {
+              "w": "la biografía corta",
+              "g": "f",
+              "en": "a short biography"
+            },
+            {
+              "w": "la revista mensual",
+              "g": "f",
+              "en": "a monthly magazine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Algún día terminaré {A+}, pero esta tarde me apetece más empezar {B+}.",
+        "f": "Algún día terminaré {A+}, pero esta tarde me apetece más empezar {B+}."
+      },
+      "en": "One day I'll finish {A+}, but this afternoon I feel more like starting {B+}.",
+      "ask": "What will he read this afternoon?",
+      "answers": [
+        {
+          "t": "He will read {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He will finish {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He will read both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He will not read today",
+          "r": "lost"
+        },
+        {
+          "t": "He already finished {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He lent {B+} to a friend",
+          "r": "lost"
+        }
+      ],
+      "why": "'One day' postpones {A+}; this afternoon he starts {B+}."
+    },
+    {
+      "id": "adv6-st-13",
+      "i": 12,
+      "w": "al mismo tiempo",
+      "v": "literal@4",
+      "say": "Dices que puedes freír churros y contestar el teléfono al mismo tiempo. El olor a quemado discrepa.",
+      "en": "You say you can fry churros and answer the phone at the same time. The burnt smell disagrees.",
+      "ask": "What happened to the churros?",
+      "answers": [
+        {
+          "t": "They burned while you were on the phone",
+          "r": "right"
+        },
+        {
+          "t": "They came out crispy and perfect",
+          "r": "refused"
+        },
+        {
+          "t": "Nobody answered the phone",
+          "r": "lost"
+        },
+        {
+          "t": "The stove was never turned on",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour burned dinner",
+          "r": "lost"
+        },
+        {
+          "t": "You finished frying before the call",
+          "r": "literal"
+        }
+      ],
+      "why": "The burnt smell proves that multitasking failed and the churros burned."
+    },
+    {
+      "id": "adv6-st-14",
+      "i": 13,
+      "w": "a última hora",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el abrigo gris",
+              "g": "m",
+              "en": "a grey coat"
+            },
+            {
+              "w": "el jersey de lana",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "el sombrero de paja",
+              "g": "m",
+              "en": "a straw hat"
+            },
+            {
+              "w": "el pantalón azul",
+              "g": "m",
+              "en": "a pair of blue trousers"
+            },
+            {
+              "w": "la chaqueta verde",
+              "g": "f",
+              "en": "a green jacket"
+            },
+            {
+              "w": "la bufanda roja",
+              "g": "f",
+              "en": "a red scarf"
+            },
+            {
+              "w": "la camisa blanca",
+              "g": "f",
+              "en": "a white shirt"
+            },
+            {
+              "w": "la gorra amarilla",
+              "g": "f",
+              "en": "a yellow cap"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el abrigo gris",
+              "g": "m",
+              "en": "a grey coat"
+            },
+            {
+              "w": "el jersey de lana",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "el sombrero de paja",
+              "g": "m",
+              "en": "a straw hat"
+            },
+            {
+              "w": "el pantalón azul",
+              "g": "m",
+              "en": "a pair of blue trousers"
+            },
+            {
+              "w": "la chaqueta verde",
+              "g": "f",
+              "en": "a green jacket"
+            },
+            {
+              "w": "la bufanda roja",
+              "g": "f",
+              "en": "a red scarf"
+            },
+            {
+              "w": "la camisa blanca",
+              "g": "f",
+              "en": "a white shirt"
+            },
+            {
+              "w": "la gorra amarilla",
+              "g": "f",
+              "en": "a yellow cap"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Iba a ponerme {A+}, pero a última hora vi las nubes y agarré {B+}.",
+        "f": "Iba a ponerme {A+}, pero a última hora vi las nubes y agarré {B+}."
+      },
+      "en": "I was going to wear {A+}, but at the last minute I saw the clouds and grabbed {B+}.",
+      "ask": "What did he end up taking?",
+      "answers": [
+        {
+          "t": "He took {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He took {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He wore both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He stayed home from the clouds",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot {B+} at home",
+          "r": "lost"
+        },
+        {
+          "t": "He changed back into {A+}",
+          "r": "part"
+        }
+      ],
+      "why": "Seeing clouds at the last minute made him switch from {A+} to {B+}."
+    },
+    {
+      "id": "adv6-st-15",
+      "i": 14,
+      "w": "las veinticuatro horas",
+      "v": "undecided@3",
+      "say": "¿Que la farmacia abre las veinticuatro horas? Entonces no hace falta correr ahora... ¿o sí, por si se acaba?",
+      "en": "The pharmacy is open around the clock? Then there's no need to run now... or is there, in case it sells out?",
+      "ask": "Why is he still unsure about waiting?",
+      "answers": [
+        {
+          "t": "He worries the item might sell out",
+          "r": "right"
+        },
+        {
+          "t": "The pharmacy closes at eight",
+          "r": "refused"
+        },
+        {
+          "t": "He forgot what he needed to buy",
+          "r": "lost"
+        },
+        {
+          "t": "He loves running in the dark",
+          "r": "lost"
+        },
+        {
+          "t": "He already went there earlier",
+          "r": "lost"
+        },
+        {
+          "t": "The pharmacy has no night staff",
+          "r": "literal"
+        }
+      ],
+      "why": "Even knowing it stays open 24 hours, he still worries things might sell out."
+    },
+    {
+      "id": "adv6-st-16",
+      "i": 15,
+      "w": "día tras día",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el melocotón maduro",
+              "g": "m",
+              "en": "a ripe peach"
+            },
+            {
+              "w": "el plátano dulce",
+              "g": "m",
+              "en": "a sweet banana"
+            },
+            {
+              "w": "el higo fresco",
+              "g": "m",
+              "en": "a fresh fig"
+            },
+            {
+              "w": "el melón frío",
+              "g": "m",
+              "en": "a cold melon"
+            },
+            {
+              "w": "la pera jugosa",
+              "g": "f",
+              "en": "a juicy pear"
+            },
+            {
+              "w": "la ciruela roja",
+              "g": "f",
+              "en": "a red plum"
+            },
+            {
+              "w": "la naranja dulce",
+              "g": "f",
+              "en": "a sweet orange"
+            },
+            {
+              "w": "la manzana verde",
+              "g": "f",
+              "en": "a green apple"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el melocotón maduro",
+              "g": "m",
+              "en": "a ripe peach"
+            },
+            {
+              "w": "el plátano dulce",
+              "g": "m",
+              "en": "a sweet banana"
+            },
+            {
+              "w": "el higo fresco",
+              "g": "m",
+              "en": "a fresh fig"
+            },
+            {
+              "w": "el melón frío",
+              "g": "m",
+              "en": "a cold melon"
+            },
+            {
+              "w": "la pera jugosa",
+              "g": "f",
+              "en": "a juicy pear"
+            },
+            {
+              "w": "la ciruela roja",
+              "g": "f",
+              "en": "a red plum"
+            },
+            {
+              "w": "la naranja dulce",
+              "g": "f",
+              "en": "a sweet orange"
+            },
+            {
+              "w": "la manzana verde",
+              "g": "f",
+              "en": "a green apple"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Me trajeron {A+} día tras día toda la semana. Si hoy aparece {B+}, me alegras el día.",
+        "f": "Me trajeron {A+} día tras día toda la semana. Si hoy aparece {B+}, me alegras el día."
+      },
+      "en": "They brought me {A+} day after day all week. If {B+} shows up today, you'll make my day.",
+      "ask": "Which fruit would cheer him up?",
+      "answers": [
+        {
+          "t": "He wants {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He wants {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He wants both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He dislikes all fruit",
+          "r": "lost"
+        },
+        {
+          "t": "He ate {B+} every day",
+          "r": "part"
+        },
+        {
+          "t": "He wants no snack today",
+          "r": "lost"
+        }
+      ],
+      "why": "After getting {A+} day after day, he hopes for {B+} today."
+    },
+    {
+      "id": "adv6-st-17",
+      "i": 16,
+      "w": "a largo plazo",
+      "v": "deadpan@3",
+      "say": "A largo plazo, ahorrar diez céntimos comprando zapatos de cartón no parece un plan brillante.",
+      "en": "In the long run, saving ten cents by buying cardboard shoes does not seem like a bright plan.",
+      "ask": "What does she think of the cheap shoes?",
+      "answers": [
+        {
+          "t": "They are a false economy and won't last",
+          "r": "right"
+        },
+        {
+          "t": "They are a clever bargain",
+          "r": "refused"
+        },
+        {
+          "t": "She wants a pair for herself",
+          "r": "lost"
+        },
+        {
+          "t": "They are literally made of cardboard",
+          "r": "literal"
+        },
+        {
+          "t": "They cost ten euros too much",
+          "r": "part"
+        },
+        {
+          "t": "They are great for long walks",
+          "r": "lost"
+        }
+      ],
+      "why": "Calling them 'cardboard shoes' means saving a tiny amount now will cost more later."
+    },
+    {
+      "id": "adv6-st-18",
+      "i": 17,
+      "w": "por el momento",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el pasillo estrecho",
+              "g": "m",
+              "en": "the narrow hallway"
+            },
+            {
+              "w": "el patio interior",
+              "g": "m",
+              "en": "the inner courtyard"
+            },
+            {
+              "w": "el trastero seco",
+              "g": "m",
+              "en": "the dry storage room"
+            },
+            {
+              "w": "el balcón cubierto",
+              "g": "m",
+              "en": "the covered balcony"
+            },
+            {
+              "w": "la terraza grande",
+              "g": "f",
+              "en": "the big terrace"
+            },
+            {
+              "w": "la despensa fría",
+              "g": "f",
+              "en": "the cool pantry"
+            },
+            {
+              "w": "la buhardilla alta",
+              "g": "f",
+              "en": "the high attic"
+            },
+            {
+              "w": "la entrada principal",
+              "g": "f",
+              "en": "the main entrance"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el pasillo estrecho",
+              "g": "m",
+              "en": "the narrow hallway"
+            },
+            {
+              "w": "el patio interior",
+              "g": "m",
+              "en": "the inner courtyard"
+            },
+            {
+              "w": "el trastero seco",
+              "g": "m",
+              "en": "the dry storage room"
+            },
+            {
+              "w": "el balcón cubierto",
+              "g": "m",
+              "en": "the covered balcony"
+            },
+            {
+              "w": "la terraza grande",
+              "g": "f",
+              "en": "the big terrace"
+            },
+            {
+              "w": "la despensa fría",
+              "g": "f",
+              "en": "the cool pantry"
+            },
+            {
+              "w": "la buhardilla alta",
+              "g": "f",
+              "en": "the high attic"
+            },
+            {
+              "w": "la entrada principal",
+              "g": "f",
+              "en": "the main entrance"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Guardamos las maletas en {A+} por el momento. No metas nada en {B+}, que lo pintamos mañana.",
+        "f": "Guardamos las maletas en {A+} por el momento. No metas nada en {B+}, que la pintamos mañana."
+      },
+      "en": "We are keeping the suitcases in {A+} for the time being. Don't put anything in {B+}, we're painting it tomorrow.",
+      "ask": "Where should the suitcases go?",
+      "answers": [
+        {
+          "t": "Into {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Into {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Half in {A+} and half in {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Outside in the street",
+          "r": "lost"
+        },
+        {
+          "t": "They are painting {A+} tomorrow",
+          "r": "part"
+        },
+        {
+          "t": "The suitcases are already gone",
+          "r": "lost"
+        }
+      ],
+      "why": "The suitcases stay temporarily in {A+} because {B+} is being painted."
+    },
+    {
+      "id": "adv6-st-19",
+      "i": 18,
+      "w": "cuanto antes",
+      "v": "literal@4",
+      "say": "Deberíamos salir cuanto antes. El perro acaba de descubrir dónde guardas las galletas.",
+      "en": "We should leave as soon as possible. The dog has just discovered where you keep the biscuits.",
+      "ask": "Why does he want to move quickly?",
+      "answers": [
+        {
+          "t": "Before the dog eats all the biscuits",
+          "r": "right"
+        },
+        {
+          "t": "He wants to buy the dog more treats",
+          "r": "lost"
+        },
+        {
+          "t": "The dog is bored and wants a walk",
+          "r": "part"
+        },
+        {
+          "t": "They are late for the train",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to bake biscuits together",
+          "r": "refused"
+        },
+        {
+          "t": "The biscuits are already stale",
+          "r": "lost"
+        }
+      ],
+      "why": "The dog finding the biscuit stash is the urgent reason to act right away."
+    },
+    {
+      "id": "adv6-st-20",
+      "i": 19,
+      "w": "a partir de ahora",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el tambor pequeño",
+              "g": "m",
+              "en": "a small drum"
+            },
+            {
+              "w": "el acordeón rojo",
+              "g": "m",
+              "en": "a red accordion"
+            },
+            {
+              "w": "el violín antiguo",
+              "g": "m",
+              "en": "an old violin"
+            },
+            {
+              "w": "el clarinete negro",
+              "g": "m",
+              "en": "a black clarinet"
+            },
+            {
+              "w": "la guitarra clásica",
+              "g": "f",
+              "en": "a classical guitar"
+            },
+            {
+              "w": "la flauta de madera",
+              "g": "f",
+              "en": "a wooden flute"
+            },
+            {
+              "w": "la trompeta dorada",
+              "g": "f",
+              "en": "a golden trumpet"
+            },
+            {
+              "w": "la pandereta nueva",
+              "g": "f",
+              "en": "a new tambourine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el tambor pequeño",
+              "g": "m",
+              "en": "a small drum"
+            },
+            {
+              "w": "el acordeón rojo",
+              "g": "m",
+              "en": "a red accordion"
+            },
+            {
+              "w": "el violín antiguo",
+              "g": "m",
+              "en": "an old violin"
+            },
+            {
+              "w": "el clarinete negro",
+              "g": "m",
+              "en": "a black clarinet"
+            },
+            {
+              "w": "la guitarra clásica",
+              "g": "f",
+              "en": "a classical guitar"
+            },
+            {
+              "w": "la flauta de madera",
+              "g": "f",
+              "en": "a wooden flute"
+            },
+            {
+              "w": "la trompeta dorada",
+              "g": "f",
+              "en": "a golden trumpet"
+            },
+            {
+              "w": "la pandereta nueva",
+              "g": "f",
+              "en": "a new tambourine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Los vecinos se quejaron de {A+}, así que a partir de ahora solo ensayo con {B+}.",
+        "f": "Los vecinos se quejaron de {A+}, así que a partir de ahora solo ensayo con {B+}."
+      },
+      "en": "The neighbours complained about {A+}, so from now on I only practise with {B+}.",
+      "ask": "Which instrument will he practise now?",
+      "answers": [
+        {
+          "t": "Only {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He stopped playing music completely",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbours loved {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He gave {B+} to the neighbours",
+          "r": "lost"
+        }
+      ],
+      "why": "After the complaint about {A+}, he switched to {B+} from now on."
+    },
+    {
+      "id": "adv6-st-21",
+      "i": 20,
+      "w": "en cualquier momento",
+      "v": "undecided@3",
+      "say": "Dice que puede visitarnos en cualquier momento. Por eso nunca dejo los platos sucios en el fregadero.",
+      "en": "She says she can visit us at any time. That's why I never leave dirty plates in the sink.",
+      "ask": "Why does he keep the sink spotless?",
+      "answers": [
+        {
+          "t": "Because she might drop by unannounced",
+          "r": "right"
+        },
+        {
+          "t": "Because he has no dishwasher",
+          "r": "lost"
+        },
+        {
+          "t": "Because she visits every Friday at six",
+          "r": "part"
+        },
+        {
+          "t": "Because he only owns two plates",
+          "r": "lost"
+        },
+        {
+          "t": "Because she asked him to wash up",
+          "r": "literal"
+        },
+        {
+          "t": "Because he never eats at home",
+          "r": "lost"
+        }
+      ],
+      "why": "Knowing she could arrive at any time keeps him tidying the sink."
+    },
+    {
+      "id": "adv6-st-22",
+      "i": 21,
+      "w": "en un abrir y cerrar de ojos",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el martillo grande",
+              "g": "m",
+              "en": "a big hammer"
+            },
+            {
+              "w": "el destornillador fino",
+              "g": "m",
+              "en": "a thin screwdriver"
+            },
+            {
+              "w": "el pincel plano",
+              "g": "m",
+              "en": "a flat paintbrush"
+            },
+            {
+              "w": "el serrucho pequeño",
+              "g": "m",
+              "en": "a small handsaw"
+            },
+            {
+              "w": "la llave inglesa",
+              "g": "f",
+              "en": "a spanner"
+            },
+            {
+              "w": "la cinta métrica",
+              "g": "f",
+              "en": "a tape measure"
+            },
+            {
+              "w": "la brocha gorda",
+              "g": "f",
+              "en": "a thick brush"
+            },
+            {
+              "w": "la lima metálica",
+              "g": "f",
+              "en": "a metal file"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el martillo grande",
+              "g": "m",
+              "en": "a big hammer"
+            },
+            {
+              "w": "el destornillador fino",
+              "g": "m",
+              "en": "a thin screwdriver"
+            },
+            {
+              "w": "el pincel plano",
+              "g": "m",
+              "en": "a flat paintbrush"
+            },
+            {
+              "w": "el serrucho pequeño",
+              "g": "m",
+              "en": "a small handsaw"
+            },
+            {
+              "w": "la llave inglesa",
+              "g": "f",
+              "en": "a spanner"
+            },
+            {
+              "w": "la cinta métrica",
+              "g": "f",
+              "en": "a tape measure"
+            },
+            {
+              "w": "la brocha gorda",
+              "g": "f",
+              "en": "a thick brush"
+            },
+            {
+              "w": "la lima metálica",
+              "g": "f",
+              "en": "a metal file"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Pásame {A+} y arreglo este cajón en un abrir y cerrar de ojos. Deja {B+} en la caja.",
+        "f": "Pásame {A+} y arreglo este cajón en un abrir y cerrar de ojos. Deja {B+} en la caja."
+      },
+      "en": "Pass me {A+} and I'll fix this drawer in no time. Leave {B+} in the box.",
+      "ask": "Which tool should you hand him?",
+      "answers": [
+        {
+          "t": "Hand him {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Hand him {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Hand him both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He needs no tools at all",
+          "r": "lost"
+        },
+        {
+          "t": "Hand him the entire toolbox",
+          "r": "part"
+        },
+        {
+          "t": "He wants to build a new box",
+          "r": "literal"
+        }
+      ],
+      "why": "He asks for {A+} and tells you to leave {B+} behind."
+    },
+    {
+      "id": "adv6-st-23",
+      "i": 22,
+      "w": "por primera vez",
+      "v": "fewwords@3",
+      "say": "Cocina paella por primera vez. Bien. Traigo bocadillos, por si acaso.",
+      "en": "He's cooking paella for the first time. Good. I'm bringing sandwiches, just in case.",
+      "ask": "Why is he bringing sandwiches?",
+      "answers": [
+        {
+          "t": "He doubts the first paella will work",
+          "r": "right"
+        },
+        {
+          "t": "He hates rice and seafood",
+          "r": "lost"
+        },
+        {
+          "t": "There are too many guests for paella",
+          "r": "part"
+        },
+        {
+          "t": "He was asked to bring starters",
+          "r": "lost"
+        },
+        {
+          "t": "He expects the paella to be amazing",
+          "r": "refused"
+        },
+        {
+          "t": "They are going on a long hike",
+          "r": "lost"
+        }
+      ],
+      "why": "Bringing sandwiches 'just in case' quietly expresses doubt about a first-time paella."
+    },
+    {
+      "id": "adv6-st-24",
+      "i": 23,
+      "w": "anoche",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el reloj de arena",
+              "g": "m",
+              "en": "an hourglass"
+            },
+            {
+              "w": "el cuaderno cosido",
+              "g": "m",
+              "en": "a stitched notebook"
+            },
+            {
+              "w": "el jarrón de barro",
+              "g": "m",
+              "en": "a clay vase"
+            },
+            {
+              "w": "el pañuelo azul",
+              "g": "m",
+              "en": "a blue handkerchief"
+            },
+            {
+              "w": "la taza pintada",
+              "g": "f",
+              "en": "a painted mug"
+            },
+            {
+              "w": "la vela de miel",
+              "g": "f",
+              "en": "a honey candle"
+            },
+            {
+              "w": "la cuchara de olivo",
+              "g": "f",
+              "en": "an olive-wood spoon"
+            },
+            {
+              "w": "la caja de madera",
+              "g": "f",
+              "en": "a wooden box"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el reloj de arena",
+              "g": "m",
+              "en": "an hourglass"
+            },
+            {
+              "w": "el cuaderno cosido",
+              "g": "m",
+              "en": "a stitched notebook"
+            },
+            {
+              "w": "el jarrón de barro",
+              "g": "m",
+              "en": "a clay vase"
+            },
+            {
+              "w": "el pañuelo azul",
+              "g": "m",
+              "en": "a blue handkerchief"
+            },
+            {
+              "w": "la taza pintada",
+              "g": "f",
+              "en": "a painted mug"
+            },
+            {
+              "w": "la vela de miel",
+              "g": "f",
+              "en": "a honey candle"
+            },
+            {
+              "w": "la cuchara de olivo",
+              "g": "f",
+              "en": "an olive-wood spoon"
+            },
+            {
+              "w": "la caja de madera",
+              "g": "f",
+              "en": "a wooden box"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Me encantó {A+} que me regalaste anoche. No hacía falta traer también {B+}, de verdad.",
+        "f": "Me encantó {A+} que me regalaste anoche. No hacía falta traer también {B+}, de verdad."
+      },
+      "en": "I loved {A+} you gave me last night. You really didn't need to bring {B+} as well.",
+      "ask": "What did the guest bring last night?",
+      "answers": [
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "part"
+        },
+        {
+          "t": "Only {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "He did not like {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He asked for {B+} instead",
+          "r": "lost"
+        }
+      ],
+      "why": "'You didn't need to bring {B+} as well' shows the guest actually brought both."
+    },
+    {
+      "id": "adv6-st-25",
+      "i": 24,
+      "w": "hace mucho tiempo",
+      "v": "bigtalk@3",
+      "say": "Dejé de discutir sobre fútbol hace mucho tiempo. Solo hablo del tiempo, y aun así alguien se enfada.",
+      "en": "I stopped arguing about football long ago. I only talk about the weather, and even then someone gets cross.",
+      "ask": "Why does he stick to talking about the weather?",
+      "answers": [
+        {
+          "t": "To avoid arguments, though it still fails",
+          "r": "right"
+        },
+        {
+          "t": "He works as a weather forecaster",
+          "r": "lost"
+        },
+        {
+          "t": "He loves arguing about football daily",
+          "r": "refused"
+        },
+        {
+          "t": "He never speaks to anyone anymore",
+          "r": "literal"
+        },
+        {
+          "t": "His favourite team won last week",
+          "r": "lost"
+        },
+        {
+          "t": "Everybody agrees with him about rain",
+          "r": "refused"
+        }
+      ],
+      "why": "He gave up football arguments for safe small talk, yet jokes that people still argue."
+    },
+    {
+      "id": "adv6-st-26",
+      "i": 25,
+      "w": "al cabo de un rato",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el bizcocho de limón",
+              "g": "m",
+              "en": "a lemon sponge cake"
+            },
+            {
+              "w": "el flan casero",
+              "g": "m",
+              "en": "a homemade flan"
+            },
+            {
+              "w": "el helado de turrón",
+              "g": "m",
+              "en": "a nougat ice cream"
+            },
+            {
+              "w": "el arroz con leche",
+              "g": "m",
+              "en": "a rice pudding"
+            },
+            {
+              "w": "la tarta de queso",
+              "g": "f",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "la magdalena de miel",
+              "g": "f",
+              "en": "a honey muffin"
+            },
+            {
+              "w": "la empanada de manzana",
+              "g": "f",
+              "en": "an apple pastry"
+            },
+            {
+              "w": "la galleta de almendra",
+              "g": "f",
+              "en": "an almond biscuit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el bizcocho de limón",
+              "g": "m",
+              "en": "a lemon sponge cake"
+            },
+            {
+              "w": "el flan casero",
+              "g": "m",
+              "en": "a homemade flan"
+            },
+            {
+              "w": "el helado de turrón",
+              "g": "m",
+              "en": "a nougat ice cream"
+            },
+            {
+              "w": "el arroz con leche",
+              "g": "m",
+              "en": "a rice pudding"
+            },
+            {
+              "w": "la tarta de queso",
+              "g": "f",
+              "en": "a cheesecake"
+            },
+            {
+              "w": "la magdalena de miel",
+              "g": "f",
+              "en": "a honey muffin"
+            },
+            {
+              "w": "la empanada de manzana",
+              "g": "f",
+              "en": "an apple pastry"
+            },
+            {
+              "w": "la galleta de almendra",
+              "g": "f",
+              "en": "an almond biscuit"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Al principio nadie tocó {A+}, pero al cabo de un rato no quedó nada. Solo sobró {B+}.",
+        "f": "Al principio nadie tocó {A+}, pero al cabo de un rato no quedó nada. Solo sobró {B+}."
+      },
+      "en": "At first nobody touched {A+}, yet after a while nothing was left. Only {B+} remained.",
+      "ask": "Which sweet is still left on the table?",
+      "answers": [
+        {
+          "t": "Only {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Everything was eaten",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody touched {A+} all evening",
+          "r": "literal"
+        },
+        {
+          "t": "Half of {A+} is still there",
+          "r": "part"
+        }
+      ],
+      "why": "{A+} was completely eaten after a while, leaving only {B+}."
+    },
+    {
+      "id": "adv6-st-27",
+      "i": 26,
+      "w": "hasta entonces",
+      "v": "whirlwind@4",
+      "say": "El fontanero viene el jueves. Hasta entonces tengo una fuente decorativa en medio del pasillo.",
+      "en": "The plumber comes on Thursday. Until then I have a decorative fountain in the middle of the hallway.",
+      "ask": "What is actually in his hallway?",
+      "answers": [
+        {
+          "t": "A leaking pipe spraying water",
+          "r": "right"
+        },
+        {
+          "t": "A real marble garden fountain",
+          "r": "literal"
+        },
+        {
+          "t": "A newly tiled dry floor",
+          "r": "refused"
+        },
+        {
+          "t": "The plumber's toolbox",
+          "r": "lost"
+        },
+        {
+          "t": "A bucket of fresh flowers",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, it was fixed today",
+          "r": "refused"
+        }
+      ],
+      "why": "Calling a hallway leak a 'decorative fountain' while waiting for the plumber is humorous understatement."
+    },
+    {
+      "id": "adv6-st-28",
+      "i": 27,
+      "w": "una y otra vez",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el café solo",
+              "g": "m",
+              "en": "a black coffee"
+            },
+            {
+              "w": "el zumo de naranja",
+              "g": "m",
+              "en": "an orange juice"
+            },
+            {
+              "w": "el té verde",
+              "g": "m",
+              "en": "a green tea"
+            },
+            {
+              "w": "el batido de fresa",
+              "g": "m",
+              "en": "a strawberry milkshake"
+            },
+            {
+              "w": "la horchata fría",
+              "g": "f",
+              "en": "a cold horchata"
+            },
+            {
+              "w": "la limonada casera",
+              "g": "f",
+              "en": "a homemade lemonade"
+            },
+            {
+              "w": "la infusión de menta",
+              "g": "f",
+              "en": "a mint tea"
+            },
+            {
+              "w": "la sidra dulce",
+              "g": "f",
+              "en": "a sweet cider"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el café solo",
+              "g": "m",
+              "en": "a black coffee"
+            },
+            {
+              "w": "el zumo de naranja",
+              "g": "m",
+              "en": "an orange juice"
+            },
+            {
+              "w": "el té verde",
+              "g": "m",
+              "en": "a green tea"
+            },
+            {
+              "w": "el batido de fresa",
+              "g": "m",
+              "en": "a strawberry milkshake"
+            },
+            {
+              "w": "la horchata fría",
+              "g": "f",
+              "en": "a cold horchata"
+            },
+            {
+              "w": "la limonada casera",
+              "g": "f",
+              "en": "a homemade lemonade"
+            },
+            {
+              "w": "la infusión de menta",
+              "g": "f",
+              "en": "a mint tea"
+            },
+            {
+              "w": "la sidra dulce",
+              "g": "f",
+              "en": "a sweet cider"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "El camarero me ofreció {A+} una y otra vez, pero yo seguí firme con {B+}.",
+        "f": "El camarero me ofreció {A+} una y otra vez, pero yo seguí firme con {B+}."
+      },
+      "en": "The waiter offered me {A+} over and over, but I stood firm with {B+}.",
+      "ask": "What did he actually drink?",
+      "answers": [
+        {
+          "t": "He drank {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He drank {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He drank both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He walked out without drinking",
+          "r": "lost"
+        },
+        {
+          "t": "He finally gave in to {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He shared {A+} with the waiter",
+          "r": "lost"
+        }
+      ],
+      "why": "Despite repeated offers of {A+}, he stuck to {B+}."
+    },
+    {
+      "id": "adv6-st-29",
+      "i": 1,
+      "w": "la semana pasada",
+      "v": "literal@4",
+      "say": "Te presté mi novela favorita la semana pasada. ¿Por casualidad ya sabes quién es el culpable?",
+      "en": "I lent you my favourite novel last week. By any chance do you already know who the culprit is?",
+      "ask": "Why is he asking about the ending?",
+      "answers": [
+        {
+          "t": "To ask when you'll return the book",
+          "r": "right"
+        },
+        {
+          "t": "He forgot who the culprit was",
+          "r": "literal"
+        },
+        {
+          "t": "He never read the book himself",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to spoil the ending",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to lend you another book",
+          "r": "refused"
+        },
+        {
+          "t": "He lost his own copy in a café",
+          "r": "lost"
+        }
+      ],
+      "why": "Casually asking if you reached the ending is a subtle way to check when the book is coming back."
+    },
+    {
+      "id": "adv6-st-30",
+      "i": 4,
+      "w": "cada año",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el abrigo gris",
+              "g": "m",
+              "en": "a grey coat"
+            },
+            {
+              "w": "el jersey de lana",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "el sombrero de paja",
+              "g": "m",
+              "en": "a straw hat"
+            },
+            {
+              "w": "el pantalón azul",
+              "g": "m",
+              "en": "a pair of blue trousers"
+            },
+            {
+              "w": "la chaqueta verde",
+              "g": "f",
+              "en": "a green jacket"
+            },
+            {
+              "w": "la bufanda roja",
+              "g": "f",
+              "en": "a red scarf"
+            },
+            {
+              "w": "la camisa blanca",
+              "g": "f",
+              "en": "a white shirt"
+            },
+            {
+              "w": "la gorra amarilla",
+              "g": "f",
+              "en": "a yellow cap"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el abrigo gris",
+              "g": "m",
+              "en": "a grey coat"
+            },
+            {
+              "w": "el jersey de lana",
+              "g": "m",
+              "en": "a wool jumper"
+            },
+            {
+              "w": "el sombrero de paja",
+              "g": "m",
+              "en": "a straw hat"
+            },
+            {
+              "w": "el pantalón azul",
+              "g": "m",
+              "en": "a pair of blue trousers"
+            },
+            {
+              "w": "la chaqueta verde",
+              "g": "f",
+              "en": "a green jacket"
+            },
+            {
+              "w": "la bufanda roja",
+              "g": "f",
+              "en": "a red scarf"
+            },
+            {
+              "w": "la camisa blanca",
+              "g": "f",
+              "en": "a white shirt"
+            },
+            {
+              "w": "la gorra amarilla",
+              "g": "f",
+              "en": "a yellow cap"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Cada año pierdo {A+} en el tren, así que este invierno solo viajo con {B+}.",
+        "f": "Cada año pierdo {A+} en el tren, así que este invierno solo viajo con {B+}."
+      },
+      "en": "Every year I lose {A+} on the train, so this winter I only travel with {B+}.",
+      "ask": "What does he take on train trips this winter?",
+      "answers": [
+        {
+          "t": "Only {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Only {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He stopped taking the train",
+          "r": "lost"
+        },
+        {
+          "t": "He found {A+} at the station",
+          "r": "part"
+        },
+        {
+          "t": "He travels without warm clothes",
+          "r": "lost"
+        }
+      ],
+      "why": "Because he loses {A+} every year, he leaves it behind and travels with {B+}."
+    },
+    {
+      "id": "adv6-st-31",
+      "i": 11,
+      "w": "algún día",
+      "v": "undecided@3",
+      "say": "Algún día aprenderé a planchar camisas sin quemar los puños. Mientras tanto, viva el jersey grueso.",
+      "en": "One day I'll learn to iron shirts without scorching the cuffs. Meanwhile, long live thick jumpers.",
+      "ask": "What is he wearing instead of shirts?",
+      "answers": [
+        {
+          "t": "Thick jumpers that need no ironing",
+          "r": "right"
+        },
+        {
+          "t": "Crisply ironed white shirts",
+          "r": "refused"
+        },
+        {
+          "t": "Short-sleeved summer tops",
+          "r": "lost"
+        },
+        {
+          "t": "He bought a brand-new steam iron",
+          "r": "lost"
+        },
+        {
+          "t": "Shirts with burned cuffs",
+          "r": "part"
+        },
+        {
+          "t": "He sends all his clothes to a tailor",
+          "r": "lost"
+        }
+      ],
+      "why": "'Long live thick jumpers' means he avoids ironing by wearing jumpers."
+    },
+    {
+      "id": "adv6-st-32",
+      "i": 13,
+      "w": "a última hora",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el gazpacho frío",
+              "g": "m",
+              "en": "a cold gazpacho"
+            },
+            {
+              "w": "el pisto manchego",
+              "g": "m",
+              "en": "a vegetable ratatouille"
+            },
+            {
+              "w": "el arroz caldoso",
+              "g": "m",
+              "en": "a brothy rice dish"
+            },
+            {
+              "w": "el guiso de garbanzos",
+              "g": "m",
+              "en": "a chickpea stew"
+            },
+            {
+              "w": "la tortilla de patatas",
+              "g": "f",
+              "en": "a Spanish omelette"
+            },
+            {
+              "w": "la ensalada templada",
+              "g": "f",
+              "en": "a warm salad"
+            },
+            {
+              "w": "la pasta con setas",
+              "g": "f",
+              "en": "a mushroom pasta"
+            },
+            {
+              "w": "la crema de calabaza",
+              "g": "f",
+              "en": "a pumpkin soup"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el gazpacho frío",
+              "g": "m",
+              "en": "a cold gazpacho"
+            },
+            {
+              "w": "el pisto manchego",
+              "g": "m",
+              "en": "a vegetable ratatouille"
+            },
+            {
+              "w": "el arroz caldoso",
+              "g": "m",
+              "en": "a brothy rice dish"
+            },
+            {
+              "w": "el guiso de garbanzos",
+              "g": "m",
+              "en": "a chickpea stew"
+            },
+            {
+              "w": "la tortilla de patatas",
+              "g": "f",
+              "en": "a Spanish omelette"
+            },
+            {
+              "w": "la ensalada templada",
+              "g": "f",
+              "en": "a warm salad"
+            },
+            {
+              "w": "la pasta con setas",
+              "g": "f",
+              "en": "a mushroom pasta"
+            },
+            {
+              "w": "la crema de calabaza",
+              "g": "f",
+              "en": "a pumpkin soup"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Íbamos a cenar {A+}, pero a última hora faltaba sal y pedimos {B+} en la esquina.",
+        "f": "Íbamos a cenar {A+}, pero a última hora faltaba sal y pedimos {B+} en la esquina."
+      },
+      "en": "We were going to have {A+} for dinner, but at the last minute we had no salt and ordered {B+} on the corner.",
+      "ask": "What did they actually eat for dinner?",
+      "answers": [
+        {
+          "t": "They ate {B+}",
+          "r": "right"
+        },
+        {
+          "t": "They ate {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "They ate both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "They skipped dinner completely",
+          "r": "lost"
+        },
+        {
+          "t": "They borrowed salt and cooked {A+}",
+          "r": "part"
+        },
+        {
+          "t": "The corner place was closed",
+          "r": "lost"
+        }
+      ],
+      "why": "They abandoned {A+} at the last minute and ordered {B+} instead."
+    },
+    {
+      "id": "adv6-st-33",
+      "i": 18,
+      "w": "cuanto antes",
+      "v": "deadpan@3",
+      "say": "Hay que arreglar ese escalón cuanto antes. Ayer dio un salto hasta el cartero, y eso que ya lo conoce.",
+      "en": "We must fix that step as soon as possible. Yesterday even the postman jumped, and he knows it well.",
+      "ask": "What is wrong with the step?",
+      "answers": [
+        {
+          "t": "It is loose or broken and trips people",
+          "r": "right"
+        },
+        {
+          "t": "It is freshly painted bright yellow",
+          "r": "lost"
+        },
+        {
+          "t": "The postman loves jumping over steps",
+          "r": "literal"
+        },
+        {
+          "t": "It was already repaired yesterday",
+          "r": "refused"
+        },
+        {
+          "t": "It is too clean and shiny",
+          "r": "lost"
+        },
+        {
+          "t": "The postman stopped delivering letters",
+          "r": "lost"
+        }
+      ],
+      "why": "Even someone who knows the step well nearly tripped on it, so it urgently needs fixing."
+    },
+    {
+      "id": "adv6-st-34",
+      "i": 22,
+      "w": "por primera vez",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el melocotón maduro",
+              "g": "m",
+              "en": "a ripe peach"
+            },
+            {
+              "w": "el plátano dulce",
+              "g": "m",
+              "en": "a sweet banana"
+            },
+            {
+              "w": "el higo fresco",
+              "g": "m",
+              "en": "a fresh fig"
+            },
+            {
+              "w": "el melón frío",
+              "g": "m",
+              "en": "a cold melon"
+            },
+            {
+              "w": "la pera jugosa",
+              "g": "f",
+              "en": "a juicy pear"
+            },
+            {
+              "w": "la ciruela roja",
+              "g": "f",
+              "en": "a red plum"
+            },
+            {
+              "w": "la naranja dulce",
+              "g": "f",
+              "en": "a sweet orange"
+            },
+            {
+              "w": "la manzana verde",
+              "g": "f",
+              "en": "a green apple"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el melocotón maduro",
+              "g": "m",
+              "en": "a ripe peach"
+            },
+            {
+              "w": "el plátano dulce",
+              "g": "m",
+              "en": "a sweet banana"
+            },
+            {
+              "w": "el higo fresco",
+              "g": "m",
+              "en": "a fresh fig"
+            },
+            {
+              "w": "el melón frío",
+              "g": "m",
+              "en": "a cold melon"
+            },
+            {
+              "w": "la pera jugosa",
+              "g": "f",
+              "en": "a juicy pear"
+            },
+            {
+              "w": "la ciruela roja",
+              "g": "f",
+              "en": "a red plum"
+            },
+            {
+              "w": "la naranja dulce",
+              "g": "f",
+              "en": "a sweet orange"
+            },
+            {
+              "w": "la manzana verde",
+              "g": "f",
+              "en": "a green apple"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Probé {A+} por primera vez ayer y me pareció ácido. Hoy vuelvo encantado a {B+}.",
+        "f": "Probé {A+} por primera vez ayer y me pareció ácida. Hoy vuelvo encantado a {B+}."
+      },
+      "en": "I tried {A+} for the first time yesterday and found it sour. Today I'm happily going back to {B+}.",
+      "ask": "Which fruit is he eating today?",
+      "answers": [
+        {
+          "t": "He is eating {B+}",
+          "r": "right"
+        },
+        {
+          "t": "He is eating {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "He is eating both {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "He is giving up fruit",
+          "r": "lost"
+        },
+        {
+          "t": "He loved the taste of {A+}",
+          "r": "literal"
+        },
+        {
+          "t": "He has never tried {B+}",
+          "r": "part"
+        }
+      ],
+      "why": "He found {A+} too sour yesterday, so today he returns to {B+}."
+    },
+    {
+      "id": "adv6-st-35",
+      "i": 27,
+      "w": "una y otra vez",
+      "v": "literal@4",
+      "say": "Puso la misma canción de verano una y otra vez durante cuatro horas. Ahora conozco hasta los suspiros del cantante.",
+      "en": "He played the same summer song over and over for four hours. Now I even know the singer's sighs.",
+      "ask": "How does he feel about that song now?",
+      "answers": [
+        {
+          "t": "Thoroughly sick of hearing it",
+          "r": "right"
+        },
+        {
+          "t": "Eager to hear it one more time",
+          "r": "refused"
+        },
+        {
+          "t": "He barely heard it at all",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to meet the singer",
+          "r": "literal"
+        },
+        {
+          "t": "He played it himself for four hours",
+          "r": "part"
+        },
+        {
+          "t": "He forgot how the melody goes",
+          "r": "lost"
+        }
+      ],
+      "why": "Knowing even the singer's sighs after four hours of repeats shows he is thoroughly fed up."
+    }
+  ],
+  "fits": [
+    {
+      "id": "adv6-wf-1",
+      "i": 0,
+      "w": "toda la noche",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Los grillos cantaron bajo mi ventana ___, así que me levanté con los ojos cerrados.",
+      "en": "The crickets sang under my window all night, so I got up with my eyes closed.",
+      "options": [
+        [
+          "toda la noche"
+        ],
+        [
+          "cada febrero"
+        ],
+        [
+          "un segundo"
+        ],
+        [
+          "al mediodía"
+        ],
+        [
+          "el mes pasado"
+        ],
+        [
+          "en otoño"
+        ]
+      ],
+      "why": "Waking up barely able to open his eyes shows the crickets kept him awake all night."
+    },
+    {
+      "id": "adv6-wf-2",
+      "i": 1,
+      "w": "la semana pasada",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Sembré esas albahacas ___, y ya han salido dos ___ verdes.",
+      "en": "I sowed that basil last week, and two green shoots have already come up.",
+      "options": [
+        [
+          "la semana pasada",
+          "brotes"
+        ],
+        [
+          "la semana próxima",
+          "brotes"
+        ],
+        [
+          "la semana pasada",
+          "árboles"
+        ],
+        [
+          "mañana",
+          "hojas"
+        ],
+        [
+          "en dos años",
+          "semillas"
+        ],
+        [
+          "hace diez años",
+          "ramas"
+        ]
+      ],
+      "why": "Sowing basil last week fits small green shoots already appearing."
+    },
+    {
+      "id": "adv6-wf-3",
+      "i": 2,
+      "w": "la semana que viene",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Las obras del teatro acaban el domingo, así que el estreno será ___ en la sala ___.",
+      "en": "The theatre works finish on Sunday, so the premiere will be next week in the main hall.",
+      "options": [
+        [
+          "la semana que viene",
+          "principal"
+        ],
+        [
+          "la semana que viene",
+          "cerrada"
+        ],
+        [
+          "ayer por la tarde",
+          "principal"
+        ],
+        [
+          "el año pasado",
+          "nueva"
+        ],
+        [
+          "hace un mes",
+          "grande"
+        ],
+        [
+          "anteayer",
+          "central"
+        ]
+      ],
+      "why": "Finishing on Sunday means the premiere takes place next week in the main hall."
+    },
+    {
+      "id": "adv6-wf-4",
+      "i": 3,
+      "w": "todo el día",
+      "v": "fewwords@3",
+      "gaps": 1,
+      "say": "No paró de llover ___, y al anochecer el patio parecía una pequeña piscina.",
+      "en": "It did not stop raining all day, and by dusk the courtyard looked like a small pool.",
+      "options": [
+        [
+          "todo el día"
+        ],
+        [
+          "dos minutos"
+        ],
+        [
+          "al amanecer"
+        ],
+        [
+          "en enero"
+        ],
+        [
+          "a veces"
+        ],
+        [
+          "cada lunes"
+        ]
+      ],
+      "why": "A courtyard turning into a pool by dusk shows continuous rain all day."
+    },
+    {
+      "id": "adv6-wf-5",
+      "i": 4,
+      "w": "cada año",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Las cigüeñas regresan al campanario ___, justo cuando llega la ___.",
+      "en": "The storks return to the bell tower every year, right when spring arrives.",
+      "options": [
+        [
+          "cada año",
+          "primavera"
+        ],
+        [
+          "cada año",
+          "medianoche"
+        ],
+        [
+          "una sola vez",
+          "primavera"
+        ],
+        [
+          "cada hora",
+          "tormenta"
+        ],
+        [
+          "nunca",
+          "primavera"
+        ],
+        [
+          "cada jueves",
+          "nieve"
+        ]
+      ],
+      "why": "Migrating storks return every year as spring arrives."
+    },
+    {
+      "id": "adv6-wf-6",
+      "i": 5,
+      "w": "de la noche a la mañana",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Nadie conocía aquella receta, pero se volvió ___ ___ tras salir en la tele.",
+      "en": "Nobody knew that recipe, yet it became famous overnight after appearing on TV.",
+      "options": [
+        [
+          "famosa",
+          "de la noche a la mañana"
+        ],
+        [
+          "famosa",
+          "hace un siglo"
+        ],
+        [
+          "secreta",
+          "de la noche a la mañana"
+        ],
+        [
+          "antigua",
+          "en tres horas"
+        ],
+        [
+          "salada",
+          "el lunes"
+        ],
+        [
+          "lenta",
+          "al mediodía"
+        ]
+      ],
+      "why": "Appearing on TV turns an unknown recipe famous overnight."
+    },
+    {
+      "id": "adv6-wf-7",
+      "i": 6,
+      "w": "desde hace siglos",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "La fuente de piedra está seca ___ y ya crecen flores entre sus grietas.",
+      "en": "The stone fountain has been dry for ages and flowers are already growing between its cracks.",
+      "options": [
+        [
+          "desde hace siglos"
+        ],
+        [
+          "desde esta mañana"
+        ],
+        [
+          "para el viernes"
+        ],
+        [
+          "en cinco minutos"
+        ],
+        [
+          "mañana temprano"
+        ],
+        [
+          "por un instante"
+        ]
+      ],
+      "why": "Flowers growing in the cracks show the fountain has been dry for ages."
+    },
+    {
+      "id": "adv6-wf-8",
+      "i": 7,
+      "w": "desde entonces",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Se rompió un diente con un turrón duro en Navidad y ___ solo come postres ___.",
+      "en": "He chipped a tooth on hard nougat at Christmas and since then he only eats soft desserts.",
+      "options": [
+        [
+          "desde entonces",
+          "blandos"
+        ],
+        [
+          "desde entonces",
+          "duros"
+        ],
+        [
+          "hasta entonces",
+          "blandos"
+        ],
+        [
+          "antes",
+          "helados"
+        ],
+        [
+          "el año que viene",
+          "dulces"
+        ],
+        [
+          "pronto",
+          "crujientes"
+        ]
+      ],
+      "why": "Breaking a tooth on hard nougat makes him stick to soft desserts since then."
+    },
+    {
+      "id": "adv6-wf-9",
+      "i": 8,
+      "w": "hace un momento",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "El pan todavía está ___ porque el panadero lo sacó del horno ___.",
+      "en": "The bread is still warm because the baker took it out of the oven just now.",
+      "options": [
+        [
+          "caliente",
+          "hace un momento"
+        ],
+        [
+          "duro",
+          "hace un momento"
+        ],
+        [
+          "caliente",
+          "el verano pasado"
+        ],
+        [
+          "seco",
+          "hace dos días"
+        ],
+        [
+          "frío",
+          "ahora mismo"
+        ],
+        [
+          "viejo",
+          "esta tarde"
+        ]
+      ],
+      "why": "Bread is still warm when the baker took it out of the oven just now."
+    },
+    {
+      "id": "adv6-wf-10",
+      "i": 9,
+      "w": "anteriormente",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "Ahora es una librería tranquila, aunque ___ funcionó durante años como imprenta.",
+      "en": "Now it is a quiet bookshop, although previously it operated for years as a printing press.",
+      "options": [
+        [
+          "anteriormente"
+        ],
+        [
+          "próximamente"
+        ],
+        [
+          "dentro de poco"
+        ],
+        [
+          "hoy mismo"
+        ],
+        [
+          "en el futuro"
+        ],
+        [
+          "esta noche"
+        ]
+      ],
+      "why": "The contrast with 'ahora' and past tense 'funcionó' requires 'anteriormente'."
+    },
+    {
+      "id": "adv6-wf-11",
+      "i": 10,
+      "w": "el otro día",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Me crucé con tu primo en la estación ___, cargando una ___ enorme.",
+      "en": "I bumped into your cousin at the station the other day, carrying an enormous suitcase.",
+      "options": [
+        [
+          "el otro día",
+          "maleta"
+        ],
+        [
+          "el otro día",
+          "estación"
+        ],
+        [
+          "la próxima semana",
+          "maleta"
+        ],
+        [
+          "cada verano",
+          "mochila"
+        ],
+        [
+          "en tres días",
+          "bolsa"
+        ],
+        [
+          "a menudo",
+          "cesta"
+        ]
+      ],
+      "why": "Bumping into someone at a station recently fits carrying an enormous suitcase the other day."
+    },
+    {
+      "id": "adv6-wf-12",
+      "i": 11,
+      "w": "algún día",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Todavía no tengo ahorros suficientes, pero ___ quiero ___ mi propio velero.",
+      "en": "I still do not have enough savings, yet one day I want to buy my own sailboat.",
+      "options": [
+        [
+          "algún día",
+          "comprar"
+        ],
+        [
+          "algún día",
+          "olvidar"
+        ],
+        [
+          "ayer",
+          "comprar"
+        ],
+        [
+          "el martes pasado",
+          "construir"
+        ],
+        [
+          "hace años",
+          "vender"
+        ],
+        [
+          "recién",
+          "pintar"
+        ]
+      ],
+      "why": "Not having enough savings yet points to a future wish to buy a sailboat one day."
+    },
+    {
+      "id": "adv6-wf-13",
+      "i": 12,
+      "w": "al mismo tiempo",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "El teléfono sonó y la leche se salió del cazo ___, así que no supe adónde correr.",
+      "en": "The phone rang and the milk boiled over at the same time, so I did not know where to run.",
+      "options": [
+        [
+          "al mismo tiempo"
+        ],
+        [
+          "por separado"
+        ],
+        [
+          "en días distintos"
+        ],
+        [
+          "con calma"
+        ],
+        [
+          "por turnos"
+        ],
+        [
+          "un mes después"
+        ]
+      ],
+      "why": "Not knowing which way to run means both emergencies happened at the same time."
+    },
+    {
+      "id": "adv6-wf-14",
+      "i": 13,
+      "w": "a última hora",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "El tren ya cerraba las puertas cuando él ___ al vagón ___.",
+      "en": "The train was already closing its doors when he jumped into the carriage at the last minute.",
+      "options": [
+        [
+          "saltó",
+          "a última hora"
+        ],
+        [
+          "durmió",
+          "a última hora"
+        ],
+        [
+          "saltó",
+          "con mucha antelación"
+        ],
+        [
+          "subió",
+          "el día anterior"
+        ],
+        [
+          "bajó",
+          "dos horas antes"
+        ],
+        [
+          "entró",
+          "despacio"
+        ]
+      ],
+      "why": "Doors already closing means he had to jump aboard at the last minute."
+    },
+    {
+      "id": "adv6-wf-15",
+      "i": 14,
+      "w": "las veinticuatro horas",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "El faro del puerto debe vigilarse ___, porque los barcos pasan también de ___.",
+      "en": "The harbour lighthouse must be watched around the clock, because ships pass at night too.",
+      "options": [
+        [
+          "las veinticuatro horas",
+          "noche"
+        ],
+        [
+          "las veinticuatro horas",
+          "vacaciones"
+        ],
+        [
+          "por la mañana",
+          "noche"
+        ],
+        [
+          "los domingos",
+          "tarde"
+        ],
+        [
+          "dos horas",
+          "madrugada"
+        ],
+        [
+          "en verano",
+          "prisa"
+        ]
+      ],
+      "why": "Ships passing at night too requires watching the lighthouse around the clock."
+    },
+    {
+      "id": "adv6-wf-16",
+      "i": 15,
+      "w": "día tras día",
+      "v": "literal@4",
+      "gaps": 1,
+      "say": "El mismo zorro esperaba junto a la valla ___, hasta que el granjero le puso nombre.",
+      "en": "The same fox waited by the fence day after day, until the farmer gave it a name.",
+      "options": [
+        [
+          "día tras día"
+        ],
+        [
+          "una única vez"
+        ],
+        [
+          "por error"
+        ],
+        [
+          "sin querer"
+        ],
+        [
+          "rara vez"
+        ],
+        [
+          "en secreto"
+        ]
+      ],
+      "why": "The farmer naming the fox shows it came back repeatedly, day after day."
+    },
+    {
+      "id": "adv6-wf-17",
+      "i": 16,
+      "w": "a largo plazo",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Arreglar bien las ventanas cuesta más hoy, pero ahorra ___ ___.",
+      "en": "Fixing the windows properly costs more today, yet it saves energy in the long run.",
+      "options": [
+        [
+          "energía",
+          "a largo plazo"
+        ],
+        [
+          "ruido",
+          "a largo plazo"
+        ],
+        [
+          "energía",
+          "al principio"
+        ],
+        [
+          "dinero",
+          "en marzo"
+        ],
+        [
+          "tiempo",
+          "el mes pasado"
+        ],
+        [
+          "calor",
+          "de golpe"
+        ]
+      ],
+      "why": "Contrasting 'costs more today' points to saving energy in the long run."
+    },
+    {
+      "id": "adv6-wf-18",
+      "i": 17,
+      "w": "por el momento",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "El tejado aguanta ___, aunque en primavera necesitaremos una ___ completa.",
+      "en": "The roof holds for the time being, although in spring we will need a full repair.",
+      "options": [
+        [
+          "por el momento",
+          "reparación"
+        ],
+        [
+          "por el momento",
+          "lluvia"
+        ],
+        [
+          "para siempre",
+          "reparación"
+        ],
+        [
+          "nunca",
+          "obra"
+        ],
+        [
+          "eternamente",
+          "escalera"
+        ],
+        [
+          "jamás",
+          "pintura"
+        ]
+      ],
+      "why": "Needing a full repair in spring means the roof is only holding for the time being."
+    },
+    {
+      "id": "adv6-wf-19",
+      "i": 18,
+      "w": "cuanto antes",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "El helado se está derritiendo en la bolsa, así que vuelve a casa ___.",
+      "en": "The ice cream is melting in the bag, so get back home as soon as possible.",
+      "options": [
+        [
+          "cuanto antes"
+        ],
+        [
+          "el próximo mes"
+        ],
+        [
+          "sin ninguna prisa"
+        ],
+        [
+          "al año siguiente"
+        ],
+        [
+          "con calma"
+        ],
+        [
+          "más adelante"
+        ]
+      ],
+      "why": "Melting ice cream means you need to get home as soon as possible."
+    },
+    {
+      "id": "adv6-wf-20",
+      "i": 19,
+      "w": "a partir de ahora",
+      "v": "fewwords@3",
+      "gaps": 2,
+      "say": "Perdí las llaves dos veces este mes, así que ___ las llevo en un ___ brillante.",
+      "en": "I lost my keys twice this month, so from now on I keep them on a bright keyring.",
+      "options": [
+        [
+          "a partir de ahora",
+          "llavero"
+        ],
+        [
+          "a partir de ahora",
+          "armario"
+        ],
+        [
+          "antes",
+          "llavero"
+        ],
+        [
+          "hace semanas",
+          "bolsillo"
+        ],
+        [
+          "el invierno pasado",
+          "cajón"
+        ],
+        [
+          "en su día",
+          "gancho"
+        ]
+      ],
+      "why": "Losing them twice leads to a new habit from now on: a bright keyring."
+    },
+    {
+      "id": "adv6-wf-21",
+      "i": 20,
+      "w": "en cualquier momento",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "El cielo está muy ___ y puede empezar a llover ___.",
+      "en": "The sky is very dark and it could start raining at any time.",
+      "options": [
+        [
+          "oscuro",
+          "en cualquier momento"
+        ],
+        [
+          "despejado",
+          "en cualquier momento"
+        ],
+        [
+          "oscuro",
+          "el año pasado"
+        ],
+        [
+          "azul",
+          "hace una hora"
+        ],
+        [
+          "limpio",
+          "el martes pasado"
+        ],
+        [
+          "seco",
+          "cada verano"
+        ]
+      ],
+      "why": "A very dark sky signals rain could begin at any time."
+    },
+    {
+      "id": "adv6-wf-22",
+      "i": 21,
+      "w": "en un abrir y cerrar de ojos",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Con cuatro amigos ayudando a recoger las sillas, el patio quedó vacío ___.",
+      "en": "With four friends helping clear the chairs, the courtyard was empty in no time.",
+      "options": [
+        [
+          "en un abrir y cerrar de ojos"
+        ],
+        [
+          "tras varias semanas"
+        ],
+        [
+          "al cabo de un año"
+        ],
+        [
+          "muy lentamente"
+        ],
+        [
+          "con gran retraso"
+        ],
+        [
+          "después de meses"
+        ]
+      ],
+      "why": "Four friends helping makes clearing the courtyard happen in no time."
+    },
+    {
+      "id": "adv6-wf-23",
+      "i": 22,
+      "w": "por primera vez",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Solo había visto el mar en postales antes de pisar la ___ ___.",
+      "en": "He had only seen the sea on postcards before stepping onto the beach for the first time.",
+      "options": [
+        [
+          "playa",
+          "por primera vez"
+        ],
+        [
+          "playa",
+          "como siempre"
+        ],
+        [
+          "montaña",
+          "por primera vez"
+        ],
+        [
+          "cocina",
+          "de nuevo"
+        ],
+        [
+          "plaza",
+          "todos los días"
+        ],
+        [
+          "acera",
+          "otra vez"
+        ]
+      ],
+      "why": "Never having seen the sea before means stepping onto the beach for the first time."
+    },
+    {
+      "id": "adv6-wf-24",
+      "i": 23,
+      "w": "anoche",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Sopló un viento tan fuerte ___ que tiró tres ___ en la calle.",
+      "en": "Such a strong wind blew last night that it knocked over three bins in the street.",
+      "options": [
+        [
+          "anoche",
+          "cubos"
+        ],
+        [
+          "anoche",
+          "edificios"
+        ],
+        [
+          "en una semana",
+          "cubos"
+        ],
+        [
+          "el próximo lunes",
+          "árboles"
+        ],
+        [
+          "en agosto",
+          "puentes"
+        ],
+        [
+          "casi nunca",
+          "bancos"
+        ]
+      ],
+      "why": "Strong wind last night easily knocks over three bins in the street."
+    },
+    {
+      "id": "adv6-wf-25",
+      "i": 24,
+      "w": "hace mucho tiempo",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Aquel molino dejó de moler trigo ___ y ahora la hiedra cubre todo su muro.",
+      "en": "That mill stopped grinding wheat long ago and now ivy covers its entire wall.",
+      "options": [
+        [
+          "hace mucho tiempo"
+        ],
+        [
+          "hace cinco minutos"
+        ],
+        [
+          "esta misma tarde"
+        ],
+        [
+          "a las diez"
+        ],
+        [
+          "para mañana"
+        ],
+        [
+          "dentro de poco"
+        ]
+      ],
+      "why": "Ivy covering the entire wall proves the mill closed long ago."
+    },
+    {
+      "id": "adv6-wf-26",
+      "i": 25,
+      "w": "al cabo de un rato",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Al principio el gatito estaba ___, pero ___ salió a beber leche.",
+      "en": "At first the kitten was shy, yet after a while it came out to drink milk.",
+      "options": [
+        [
+          "tímido",
+          "al cabo de un rato"
+        ],
+        [
+          "hambriento",
+          "jamás"
+        ],
+        [
+          "tímido",
+          "antes de entrar"
+        ],
+        [
+          "dormido",
+          "el año próximo"
+        ],
+        [
+          "mojado",
+          "de antemano"
+        ],
+        [
+          "cansado",
+          "ayer"
+        ]
+      ],
+      "why": "A shy kitten eventually warms up and comes out after a while."
+    },
+    {
+      "id": "adv6-wf-27",
+      "i": 26,
+      "w": "hasta entonces",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "La panadería abre a las ocho, así que podemos leer en el ___ ___.",
+      "en": "The bakery opens at eight, so we can read on the bench until then.",
+      "options": [
+        [
+          "banco",
+          "hasta entonces"
+        ],
+        [
+          "banco",
+          "desde entonces"
+        ],
+        [
+          "tejado",
+          "hasta entonces"
+        ],
+        [
+          "escalón",
+          "el jueves pasado"
+        ],
+        [
+          "horno",
+          "todavía"
+        ],
+        [
+          "suelo",
+          "el lunes pasado"
+        ]
+      ],
+      "why": "Waiting for an eight o'clock opening fits reading on a bench until then."
+    },
+    {
+      "id": "adv6-wf-28",
+      "i": 27,
+      "w": "una y otra vez",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "A la niña le gustaba tanto ese cuento que pedía escucharlo ___ antes de dormir.",
+      "en": "The girl loved that story so much that she asked to hear it over and over before bed.",
+      "options": [
+        [
+          "una y otra vez"
+        ],
+        [
+          "ni una vez"
+        ],
+        [
+          "apenas"
+        ],
+        [
+          "casi nunca"
+        ],
+        [
+          "por descuido"
+        ],
+        [
+          "a medias"
+        ]
+      ],
+      "why": "Loving a story so much leads to asking for it over and over."
+    },
+    {
+      "id": "adv6-wf-29",
+      "i": 0,
+      "w": "toda la noche",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Nevó ___ y por la mañana los coches estaban ___ de blanco.",
+      "en": "It snowed all night and by morning the cars were covered in white.",
+      "options": [
+        [
+          "toda la noche",
+          "cubiertos"
+        ],
+        [
+          "toda la noche",
+          "limpios"
+        ],
+        [
+          "dos segundos",
+          "cubiertos"
+        ],
+        [
+          "en julio",
+          "secos"
+        ],
+        [
+          "muy poco",
+          "enterrados"
+        ],
+        [
+          "por la tarde",
+          "rotos"
+        ]
+      ],
+      "why": "Snowing all night leaves cars covered in white by morning."
+    },
+    {
+      "id": "adv6-wf-30",
+      "i": 3,
+      "w": "todo el día",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Caminamos por la sierra ___ y al volver nos dolían mucho los ___.",
+      "en": "We walked through the mountains all day and when we got back our feet really ached.",
+      "options": [
+        [
+          "todo el día",
+          "pies"
+        ],
+        [
+          "todo el día",
+          "bolsillos"
+        ],
+        [
+          "cinco minutos",
+          "pies"
+        ],
+        [
+          "en coche",
+          "hombros"
+        ],
+        [
+          "dos pasos",
+          "tobillos"
+        ],
+        [
+          "sin salir",
+          "brazos"
+        ]
+      ],
+      "why": "Walking in the mountains all day makes your feet ache."
+    },
+    {
+      "id": "adv6-wf-31",
+      "i": 6,
+      "w": "desde hace siglos",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Ese reloj de torre lleva parado ___ y nadie recuerda cuándo dio la hora por última vez.",
+      "en": "That tower clock has been stopped for ages and nobody remembers when it last chimed.",
+      "options": [
+        [
+          "desde hace siglos"
+        ],
+        [
+          "desde las tres"
+        ],
+        [
+          "por dos minutos"
+        ],
+        [
+          "desde hace un rato"
+        ],
+        [
+          "hasta mañana"
+        ],
+        [
+          "el próximo año"
+        ]
+      ],
+      "why": "Nobody remembering when it last chimed means it has been stopped for ages."
+    },
+    {
+      "id": "adv6-wf-32",
+      "i": 9,
+      "w": "anteriormente",
+      "v": "literal@4",
+      "gaps": 2,
+      "say": "Este café fue ___ una vieja farmacia, por eso conserva los ___ de madera.",
+      "en": "This café was previously an old pharmacy, which is why it keeps the wooden shelves.",
+      "options": [
+        [
+          "anteriormente",
+          "estantes"
+        ],
+        [
+          "anteriormente",
+          "recetas"
+        ],
+        [
+          "pronto",
+          "estantes"
+        ],
+        [
+          "el mes que viene",
+          "cajones"
+        ],
+        [
+          "en el futuro",
+          "frascos"
+        ],
+        [
+          "actualmente",
+          "mostradores"
+        ]
+      ],
+      "why": "Having previously been a pharmacy explains keeping the old wooden shelves."
+    },
+    {
+      "id": "adv6-wf-33",
+      "i": 13,
+      "w": "a última hora",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Cambió la fecha de la cena ___ y la mitad de los ___ no pudo venir.",
+      "en": "He changed the dinner date at the last minute and half of the guests could not come.",
+      "options": [
+        [
+          "a última hora",
+          "invitados"
+        ],
+        [
+          "a última hora",
+          "postres"
+        ],
+        [
+          "con meses de aviso",
+          "invitados"
+        ],
+        [
+          "hace un año",
+          "vecinos"
+        ],
+        [
+          "con mucha calma",
+          "primos"
+        ],
+        [
+          "en abril",
+          "amigos"
+        ]
+      ],
+      "why": "Changing the date at the last minute prevents half the guests from attending."
+    },
+    {
+      "id": "adv6-wf-34",
+      "i": 18,
+      "w": "cuanto antes",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Hay una fuga pequeña debajo del fregadero, así que llama al fontanero ___.",
+      "en": "There is a small leak under the sink, so call the plumber as soon as possible.",
+      "options": [
+        [
+          "cuanto antes"
+        ],
+        [
+          "el verano que viene"
+        ],
+        [
+          "cuando nieve"
+        ],
+        [
+          "en diciembre"
+        ],
+        [
+          "si sobra tiempo"
+        ],
+        [
+          "después de vacaciones"
+        ]
+      ],
+      "why": "A leak under the sink needs a plumber as soon as possible before it worsens."
+    },
+    {
+      "id": "adv6-wf-35",
+      "i": 23,
+      "w": "anoche",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "No dormí bien ___ porque los vecinos celebraron un ___ hasta las cuatro.",
+      "en": "I did not sleep well last night because the neighbours celebrated a birthday until four.",
+      "options": [
+        [
+          "anoche",
+          "cumpleaños"
+        ],
+        [
+          "anoche",
+          "silencio"
+        ],
+        [
+          "el martes próximo",
+          "cumpleaños"
+        ],
+        [
+          "siempre",
+          "invierno"
+        ],
+        [
+          "la próxima semana",
+          "concierto"
+        ],
+        [
+          "a veces",
+          "lunes"
+        ]
+      ],
+      "why": "A noisy neighbour's birthday until four explains poor sleep last night."
+    }
+  ]
+}
