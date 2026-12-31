@@ -1197,7 +1197,7 @@
     {
       "id": "person-st-16",
       "i": 9,
-      "w": "avide",
+      "w": "sociable",
       "v": "joker@3",
       "plugs": {
         "A": {
@@ -1290,38 +1290,38 @@
         }
       },
       "say": {
-        "m": "Je ne suis pas avide, je suis prévoyant : le {A}, c’est pour maintenant, et le {B}, c’est pour plus tard. Plus tard, c’était il y a dix secondes.",
-        "f": "Je ne suis pas avide, je suis prévoyant : la {A}, c’est pour maintenant, et la {B}, c’est pour plus tard. Plus tard, c’était il y a dix secondes."
+        "m": "Je suis très sociable : le {A} est sur la table, pour tout le monde. Le {B} est sous mon lit. Chut.",
+        "f": "Je suis très sociable : la {A} est sur la table, pour tout le monde. La {B} est sous mon lit. Chut."
       },
-      "en": "I'm not greedy, I plan ahead: the {A} is for now, and the {B} is for later. Later was ten seconds ago.",
-      "ask": "What is left on his plate?",
+      "en": "I’m very sociable: the {A} is on the table, for everyone. The {B} is under my bed. Shh.",
+      "ask": "Which one do the guests get?",
       "answers": [
         {
-          "t": "Nothing at all",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {B}, for later",
-          "r": "literal"
-        },
-        {
-          "t": "The {A}, untouched",
-          "r": "lost"
+          "t": "The {B}",
+          "r": "refused"
         },
         {
           "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Everything he has baked",
           "r": "literal"
         },
         {
-          "t": "Half of the {A}",
+          "t": "Half of the {B}",
           "r": "lost"
         },
         {
-          "t": "Whatever his friends brought",
+          "t": "Only what they bring themselves",
           "r": "lost"
         }
       ],
-      "why": "\"Later was ten seconds ago\": he has eaten the {A} and the {B} already."
+      "why": "He shares the {A}. The {B} is a secret between him and the bed."
     },
     {
       "id": "person-st-17",
@@ -3527,32 +3527,32 @@
     {
       "id": "person-wf-21",
       "i": 9,
-      "w": "avide",
+      "w": "sociable",
       "v": "polite@4",
       "gaps": 1,
-      "say": "Il restait une crevette. Je l’ai proposée à chacun, puis au chat. Je ne voulais surtout pas paraître ___.",
-      "en": "There was one prawn left. I offered it to everyone, and then to the cat. Above all, I didn't want to seem greedy.",
+      "say": "Ma voisine est si ___ qu’elle garde à dîner les gens qui se trompent de porte. J’apporte des chaises.",
+      "en": "My neighbour is so sociable that she keeps people who get the wrong door for dinner. I bring chairs.",
       "options": [
         [
-          "avide"
+          "sociable"
         ],
         [
           "timide"
         ],
         [
-          "superstitieux"
+          "méfiante"
         ],
         [
-          "étourdi"
+          "pressée"
         ],
         [
-          "paresseux"
+          "réservée"
         ],
         [
           "pessimiste"
         ]
       ],
-      "why": "He would have liked it himself, so he makes sure that nobody can call him greedy."
+      "why": "Only someone who loves company turns a wrong door into a dinner."
     },
     {
       "id": "person-wf-22",
