@@ -1197,7 +1197,7 @@
     {
       "id": "adj7-st-16",
       "i": 18,
-      "w": "sévère",
+      "w": "spectaculaire",
       "v": "joker@3",
       "plugs": {
         "A": {
@@ -1290,11 +1290,11 @@
         }
       },
       "say": {
-        "m": "J’ai eu deux professeurs sévères. Celui du {A} a changé de métier. Celui du {B} m’a dit un jour : « Tiens, une note. »",
-        "f": "J’ai eu deux professeurs sévères. Celui de la {A} a changé de métier. Celui de la {B} m’a dit un jour : « Tiens, une note. »"
+        "m": "Mon solo de {A} était spectaculaire : toute la salle est sortie. Au {B}, une dame est restée. Elle dormait.",
+        "f": "Mon solo de {A} était spectaculaire : toute la salle est sortie. À la {B}, une dame est restée. Elle dormait."
       },
-      "en": "I had two severe teachers. The one for the {A} changed jobs. The one for the {B} once said to me: “Well, well, a note.”",
-      "ask": "Which instrument did he play a little better?",
+      "en": "My {A} solo was spectacular: the whole room walked out. With the {B}, one lady stayed. She was asleep.",
+      "ask": "Which instrument kept the bigger audience?",
       "answers": [
         {
           "t": "The {B}",
@@ -1302,15 +1302,15 @@
         },
         {
           "t": "The {A}",
-          "r": "refused"
+          "r": "literal"
         },
         {
           "t": "The {A} and the {B} equally",
           "r": "added"
         },
         {
-          "t": "Whichever had the kinder teacher",
-          "r": "literal"
+          "t": "Neither, everybody left both times",
+          "r": "part"
         },
         {
           "t": "The harp",
@@ -1321,7 +1321,7 @@
           "r": "lost"
         }
       ],
-      "why": "One correct note is not much, but it's better than what happened with the {A}."
+      "why": "One sleeping lady is still one more than nobody."
     },
     {
       "id": "adj7-st-17",
@@ -3440,38 +3440,38 @@
     {
       "id": "adj7-wf-19",
       "i": 18,
-      "w": "sévère",
+      "w": "spectaculaire",
       "v": "joker@3",
       "gaps": 2,
-      "say": "L’arbitre a été ___ : carton rouge après deux minutes. Pour ma grand-mère, j’étais quand même le ___ du match.",
-      "en": "The referee was severe: a red card after two minutes. For my grandmother, I was still the best player of the match.",
+      "say": "Ma chute a été ___ : même l’arbitre a ___.",
+      "en": "My fall was spectacular: even the referee applauded.",
       "options": [
         [
-          "sévère",
-          "meilleur"
+          "spectaculaire",
+          "applaudi"
         ],
         [
-          "indulgent",
-          "meilleur"
+          "discrète",
+          "applaudi"
         ],
         [
-          "sévère",
-          "pire"
+          "spectaculaire",
+          "bâillé"
         ],
         [
-          "indulgent",
-          "pire"
+          "banale",
+          "applaudi"
         ],
         [
-          "généreux",
-          "meilleur"
+          "spectaculaire",
+          "haussé les épaules"
         ],
         [
-          "généreux",
-          "dernier"
+          "discrète",
+          "crié de surprise"
         ]
       ],
-      "why": "\"Quand même\" sets the loving grandmother against the hard referee."
+      "why": "\"Even the referee\" means that the fall was worth applauding."
     },
     {
       "id": "adj7-wf-20",
