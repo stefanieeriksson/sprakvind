@@ -211,7 +211,21 @@ addEventListener('error', e => {
   // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js)
   window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
   const loading = {};
-  let startLangs = [];
+  // Offline play (docs/pwa.md): the service worker is asked to keep every language used on this visit: its words and
+  // its small extra files (Three in a row, the first round, Signs, Verbs; product.json's "small" says which it has)
+  const usedLangs = [];
+  let swReg = null;
+  const keepLangs = codes => {
+    const w = swReg && swReg.active,
+      small = (window.PAL_PRODUCT || {}).small || {};
+    if (w && codes.length)
+      w.postMessage({
+        type: 'cache',
+        urls: codes.flatMap(c =>
+          [c + '.json'].concat((small[c] || []).map(f => c + '/' + f)).map(f => BASE + 'languages/' + f)
+        )
+      });
+  };
   window.palLoadLang = c => {
     const L = window.PAL_LANGS;
     if (L && L[c] && !L[c].stub) return Promise.resolve(L[c]);
@@ -219,6 +233,8 @@ addEventListener('error', e => {
       loading[c] = getLang(c).then(
         p => {
           window.PAL_LANGS[c] = p;
+          usedLangs.push(c);
+          keepLangs([c]);
           return p;
         },
         e => {
@@ -235,7 +251,7 @@ addEventListener('error', e => {
       const first = startCode(codes),
         // a saved custom (uploaded) language falls back to Spanish if its file is gone, so load that too
         need = first ? [first] : codes.includes('es') ? ['es'] : codes.slice(0, 1);
-      startLangs = need;
+      usedLangs.push(...need);
       return Promise.all(need.map(getLang)).then(full => {
         const L = {};
         codes.forEach(c => {
@@ -268,18 +284,17 @@ addEventListener('error', e => {
     .then(() => {
       // The installable app (docs/pwa.md): only on the built web copy, over https (or localhost to test).
       // The service worker keeps this deploy's files for offline play; it is also told to keep the language
-      // in use (it loaded before the worker was running). Other languages are kept when first picked.
+      // in use (it loaded before the worker was running), and again when a new deploy's worker takes over (it starts
+      // with an empty cache). Other languages are kept when first picked (palLoadLang).
       const okHost = location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname);
       if (!COMBINED || !okHost || !('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.addEventListener('controllerchange', () => keepLangs(usedLangs));
       navigator.serviceWorker
         .register('sw.js') // next to index.html (relative, so a copy in a sub-folder works too)
         .then(() => navigator.serviceWorker.ready)
         .then(reg => {
-          if (reg.active)
-            reg.active.postMessage({
-              type: 'cache',
-              urls: startLangs.map(c => BASE + 'languages/' + c + '.json')
-            });
+          swReg = reg;
+          keepLangs(usedLangs);
         })
         .catch(() => {});
     })
