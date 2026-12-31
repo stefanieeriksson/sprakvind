@@ -421,6 +421,23 @@ const RIC = {
   vtravel: '<path d="M12 3.5v17"/><path d="M12 6h6.5l2 2-2 2H12"/><path d="M12 12.5H5.5l-2 2 2 2H12"/>',
   adj4: '<path d="M3.5 12.3V4.5a1 1 0 0 1 1-1h7.8l8.2 8.2-8.8 8.8z"/><circle cx="8" cy="8" r="1.4"/>',
   adv4: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4.2-5.5"/><path d="M4 20.5h16"/>',
+  vcook:
+    '<path d="M3.5 11H15l-1.3 3.6a2 2 0 0 1-1.9 1.4H6.7a2 2 0 0 1-1.9-1.4z"/><path d="M14.8 11.5 20.5 8.8"/>',
+  vroutine:
+    '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.3 1.5"/><path d="M4 7.5 7.2 4.5M20 7.5l-3.2-3M7 18.5l-1.5 2M17 18.5l1.5 2"/>',
+  relat:
+    '<circle cx="6.5" cy="11.5" r="2.7"/><circle cx="17.5" cy="11.5" r="2.7"/><path d="M2.8 20.3c0-3 1.5-4.2 3.7-4.2s3.7 1.2 3.7 4.2M13.8 20.3c0-3 1.5-4.2 3.7-4.2s3.7 1.2 3.7 4.2"/><path d="M12 9S8.6 7 8.6 4.7A1.75 1.75 0 0 1 12 4a1.75 1.75 0 0 1 3.4.7C15.4 7 12 9 12 9z" fill="currentColor" stroke-width="1"/>',
+  vrelat:
+    '<path d="M20.5 13v4.7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2H10"/><path d="m4 10 8 5.3 2.7-1.8"/><path d="M16.8 11s-4.2-2.4-4.2-5.2a2.2 2.2 0 0 1 4.2-.9 2.2 2.2 0 0 1 4.2.9c0 2.8-4.2 5.2-4.2 5.2z" fill="currentColor" stroke-width="1"/>',
+  person:
+    '<path d="M4.5 5.5c5 1.5 10 1.5 15 0V12c0 4.5-3.5 7.5-7.5 8.5C8 19.5 4.5 16.5 4.5 12z"/><path d="M7.8 10.2q1.2-1 2.4 0M13.8 10.2q1.2-1 2.4 0"/><path d="M8.8 14q3.2 3 6.4 0"/>',
+  emotion:
+    '<circle cx="12" cy="12" r="8.5"/><path d="M8 13.5c.7 2 2.2 3 4 3s3.3-1 4-3"/><path d="M9 8.8v1M15 8.8v1"/>',
+  vtech: '<rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M10.8 17.5h2.4"/>',
+  vfree:
+    '<path d="M14 3.5 20 10l-7.5 4.5L8.5 7z"/><path d="M14 3.5l-1.5 11"/><path d="M12.5 14.5c-1.5 3.5-4 1-5.5 3-1 1.3-2 2-3.5 2"/>',
+  vwork:
+    '<path d="M3.5 4h17M5 4v10.5h14V4"/><path d="m8.3 11.3 2.7-2.8 2 2 2.8-3.2"/><path d="M12 14.5V17M8.5 20.5 12 17l3.5 3.5"/>',
   x: '<rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'
 };
 // the Library's views of the word packs (ui/sidebar.js; the Garden and the pack picker follow it, her choice,
