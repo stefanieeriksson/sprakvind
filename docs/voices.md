@@ -67,6 +67,8 @@ Subtext and What fits?):
 - About a third of his lines use no idea from the list: something else that fits him.
 - Start with ideas that the related packs you read haven't used, so not every pack picks the same ones.
 - They are ways to react, not things: never turn one into a prop or a catchphrase.
+- Literal: at most two lines per pack quote someone or start with "You said" (31 Dec 2026: the list had made that his new
+  habit). Most of his ideas work without repeating what the other person said.
 
 So far Literal and Fewwords have a list; another voice gets one when it starts to repeat itself.
 
