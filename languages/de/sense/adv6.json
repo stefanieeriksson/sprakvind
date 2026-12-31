@@ -98,9 +98,9 @@
               "en": "a malt beer"
             },
             {
-              "w": "das Leitungswasser",
+              "w": "das Tonic",
               "g": "n",
-              "en": "a tap water"
+              "en": "a tonic water"
             },
             {
               "w": "das Ingwergetränk",
@@ -162,9 +162,9 @@
               "en": "a malt beer"
             },
             {
-              "w": "das Leitungswasser",
+              "w": "das Tonic",
               "g": "n",
-              "en": "a tap water"
+              "en": "a tonic water"
             },
             {
               "w": "das Ingwergetränk",
@@ -175,39 +175,39 @@
         }
       },
       "say": {
-        "m": "Ich trinke die meiste Zeit den {A}, also gönne ich mir heute ausnahmsweise den {B}.",
-        "f": "Ich trinke die meiste Zeit die {A}, also gönne ich mir heute ausnahmsweise die {B}.",
-        "n": "Ich trinke die meiste Zeit das {A}, also gönne ich mir heute ausnahmsweise das {B}."
+        "m": "Die meiste Zeit trinke ich den {A}. Den {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens.",
+        "f": "Die meiste Zeit trinke ich die {A}. Die {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens.",
+        "n": "Die meiste Zeit trinke ich das {A}. Das {B} bestelle ich nur, wenn jemand anders bezahlt. Vielen Dank übrigens."
       },
-      "en": "I drink the {A} most of the time, so for once today I'm treating myself to the {B}.",
-      "ask": "Which drink does he order today?",
+      "en": "Most of the time I drink the {A}. I only order the {B} when somebody else is paying. Thank you very much, by the way.",
+      "ask": "What has he ordered today?",
       "answers": [
         {
-          "t": "He orders the {B}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "He orders the {A}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
-          "t": "He orders both the {A} and the {B}",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He skips drinks today",
+          "t": "Nothing, he has no money",
           "r": "lost"
         },
         {
-          "t": "He has never tried the {A}",
+          "t": "Whatever you are having",
           "r": "literal"
         },
         {
-          "t": "He orders the {A} first, then the {B}",
+          "t": "The cheapest thing there is",
           "r": "part"
         }
       ],
-      "why": "'Ausnahmsweise' (for once) switches from his usual {A} to the {B} today."
+      "why": "He thanks you in advance: you're paying, so he's having the {B}."
     },
     {
       "id": "adv6-st-3",
@@ -381,39 +381,39 @@
         }
       },
       "say": {
-        "m": "Nächste Woche probiere ich den {A}. Heute nehme ich ohne zu zögern den {B}.",
-        "f": "Nächste Woche probiere ich die {A}. Heute nehme ich ohne zu zögern die {B}.",
-        "n": "Nächste Woche probiere ich das {A}. Heute nehme ich ohne zu zögern das {B}."
+        "m": "Nächste Woche probiere ich den {A}. Das verspreche ich der Bäckerin jede Woche. Den {B}, bitte.",
+        "f": "Nächste Woche probiere ich die {A}. Das verspreche ich der Bäckerin jede Woche. Die {B}, bitte.",
+        "n": "Nächste Woche probiere ich das {A}. Das verspreche ich der Bäckerin jede Woche. Das {B}, bitte."
       },
-      "en": "Next week I'll try the {A}. Today I'm taking the {B} without hesitation.",
-      "ask": "What does he take today?",
+      "en": "Next week I'll try the {A}. I promise the baker that every week. The {B}, please.",
+      "ask": "When will he try the {A}?",
       "answers": [
         {
-          "t": "He takes the {B}",
+          "t": "Never",
           "r": "right"
         },
         {
-          "t": "He takes the {A}",
+          "t": "Next week",
           "r": "refused"
         },
         {
-          "t": "He takes both the {A} and the {B}",
+          "t": "Today, after the {B}",
           "r": "added"
         },
         {
-          "t": "He buys nothing until next week",
+          "t": "As soon as it gets cheaper",
           "r": "part"
         },
         {
-          "t": "He cannot decide between them",
+          "t": "When the baker is on holiday",
           "r": "literal"
         },
         {
-          "t": "The bakery is out of the {B}",
+          "t": "He already tried it last week",
           "r": "lost"
         }
       ],
-      "why": "He saves the {A} for next week and buys the {B} today."
+      "why": "\"Next week\" has been next week for a long time."
     },
     {
       "id": "adv6-st-5",
@@ -587,39 +587,39 @@
         }
       },
       "say": {
-        "m": "Jedes Jahr schenkt mir mein Onkel einen {A}. Diesmal habe ich mir ausdrücklich einen {B} gewünscht.",
-        "f": "Jedes Jahr schenkt mir mein Onkel eine {A}. Diesmal habe ich mir ausdrücklich eine {B} gewünscht.",
-        "n": "Jedes Jahr schenkt mir mein Onkel ein {A}. Diesmal habe ich mir ausdrücklich ein {B} gewünscht."
+        "m": "Jedes Jahr schenkt mir mein Onkel einen {A}. Diesmal habe ich mir einen {B} gewünscht. Das Paket hat dieselbe Form wie immer.",
+        "f": "Jedes Jahr schenkt mir mein Onkel eine {A}. Diesmal habe ich mir eine {B} gewünscht. Das Paket hat dieselbe Form wie immer.",
+        "n": "Jedes Jahr schenkt mir mein Onkel ein {A}. Diesmal habe ich mir ein {B} gewünscht. Das Paket hat dieselbe Form wie immer."
       },
-      "en": "Every year my uncle gives me {A+}. This time I specifically asked for {B+}.",
-      "ask": "What does he hope to receive this year?",
+      "en": "Every year my uncle gives me {A+}. This time I asked for {B+}. The parcel is the same shape as always.",
+      "ask": "What is probably in the parcel?",
       "answers": [
         {
-          "t": "He wants {B+}",
+          "t": "{A+}",
           "r": "right"
         },
         {
-          "t": "He wants {A+}",
+          "t": "{B+}",
           "r": "refused"
         },
         {
-          "t": "He wants both {A+} and {B+}",
+          "t": "{A+} and {B+}",
           "r": "added"
         },
         {
-          "t": "He wants no gift at all",
+          "t": "Nothing at all",
           "r": "lost"
         },
         {
-          "t": "He is giving his uncle {A+}",
+          "t": "Something he has never had before",
           "r": "part"
         },
         {
-          "t": "He has never owned {A+}",
+          "t": "A present for his uncle",
           "r": "literal"
         }
       ],
-      "why": "Tired of getting {A+} every year, he explicitly asked for {B+} this time."
+      "why": "Same shape, same present: his uncle has not listened."
     },
     {
       "id": "adv6-st-7",
@@ -1205,39 +1205,39 @@
         }
       },
       "say": {
-        "m": "Eines Tages lese ich den {A} zu Ende, aber heute Abend greife ich lieber zum {B}.",
-        "f": "Eines Tages lese ich die {A} zu Ende, aber heute Abend greife ich lieber zur {B}.",
-        "n": "Eines Tages lese ich das {A} zu Ende, aber heute Abend greife ich lieber zum {B}."
+        "m": "Eines Tages lese ich den {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal den {B}.",
+        "f": "Eines Tages lese ich die {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal die {B}.",
+        "n": "Eines Tages lese ich das {A} zu Ende. Seit 2014 bin ich auf Seite drei. Gib mir doch mal das {B}."
       },
-      "en": "One day I'll finish the {A}, but tonight I'd rather reach for the {B}.",
-      "ask": "What will he read tonight?",
+      "en": "One day I'll finish the {A}. I've been on page three since 2014. Pass me the {B}, would you?",
+      "ask": "Which one will he probably never finish?",
       "answers": [
         {
-          "t": "He will read the {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "He will finish the {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
-          "t": "He will read both tonight",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "He will watch television instead",
+          "t": "Neither, he finishes everything",
           "r": "lost"
         },
         {
-          "t": "He already finished the {A}",
+          "t": "The one he is writing himself",
           "r": "literal"
         },
         {
-          "t": "He lost the {B} on the train",
+          "t": "The one he lent you",
           "r": "lost"
         }
       ],
-      "why": "'One day' puts off the {A}; tonight he chooses the {B}."
+      "why": "Three pages in all those years: \"one day\" is a long way off."
     },
     {
       "id": "adv6-st-13",
@@ -1411,39 +1411,39 @@
         }
       },
       "say": {
-        "m": "Man kann nicht den {A} und den {B} gleichzeitig tragen. Nimm den {B}, der passt zum Wetter.",
-        "f": "Man kann nicht die {A} und die {B} gleichzeitig tragen. Nimm die {B}, die passt zum Wetter.",
-        "n": "Man kann nicht das {A} und das {B} gleichzeitig tragen. Nimm das {B}, das passt zum Wetter."
+        "m": "Man kann den {A} und den {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm den {B}.",
+        "f": "Man kann die {A} und die {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm die {B}.",
+        "n": "Man kann das {A} und das {B} gleichzeitig tragen. Man kann auch im Regen grillen. Nimm das {B}."
       },
-      "en": "You cannot wear the {A} and the {B} at the same time. Take the {B}, it suits the weather.",
-      "ask": "Which item does he recommend?",
+      "en": "You can wear the {A} and the {B} at the same time. You can also have a barbecue in the rain. Take the {B}.",
+      "ask": "What does he think of wearing both?",
       "answers": [
         {
-          "t": "Only the {B}",
+          "t": "It's a bad idea",
           "r": "right"
         },
         {
-          "t": "Only the {A}",
+          "t": "It's very practical",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "It's perfect for a barbecue",
           "r": "added"
         },
         {
-          "t": "Neither, stay indoors",
+          "t": "It's only good in the rain",
           "r": "lost"
         },
         {
-          "t": "Wear the {A} over the {B}",
+          "t": "He does it himself",
           "r": "literal"
         },
         {
-          "t": "Buy a new coat instead",
+          "t": "It's the latest fashion",
           "r": "lost"
         }
       ],
-      "why": "He rules out wearing both and recommends the {B} for the weather."
+      "why": "Possible, like a barbecue in the rain, but nobody should do it."
     },
     {
       "id": "adv6-st-15",
@@ -1701,9 +1701,9 @@
               "en": "a hammer"
             },
             {
-              "w": "der Pinsel",
+              "w": "der Spaten",
               "g": "m",
-              "en": "a paintbrush"
+              "en": "a spade"
             },
             {
               "w": "der Schraubendreher",
@@ -1711,9 +1711,9 @@
               "en": "a screwdriver"
             },
             {
-              "w": "der Zollstock",
+              "w": "der Bohrer",
               "g": "m",
-              "en": "a folding ruler"
+              "en": "a drill"
             },
             {
               "w": "die Zange",
@@ -1726,14 +1726,14 @@
               "en": "a saw"
             },
             {
-              "w": "die Wasserwaage",
+              "w": "die Schere",
               "g": "f",
-              "en": "a spirit level"
+              "en": "a pair of scissors"
             },
             {
-              "w": "die Feile",
+              "w": "die Schaufel",
               "g": "f",
-              "en": "a file"
+              "en": "a shovel"
             },
             {
               "w": "das Maßband",
@@ -1741,19 +1741,19 @@
               "en": "a tape measure"
             },
             {
-              "w": "das Messer",
+              "w": "das Taschenmesser",
               "g": "n",
-              "en": "a utility knife"
+              "en": "a penknife"
             },
             {
-              "w": "das Seil",
+              "w": "das Lineal",
               "g": "n",
-              "en": "a rope"
+              "en": "a ruler"
             },
             {
-              "w": "das Klebeband",
+              "w": "das Beil",
               "g": "n",
-              "en": "a roll of tape"
+              "en": "a hatchet"
             }
           ]
         },
@@ -1765,9 +1765,9 @@
               "en": "a hammer"
             },
             {
-              "w": "der Pinsel",
+              "w": "der Spaten",
               "g": "m",
-              "en": "a paintbrush"
+              "en": "a spade"
             },
             {
               "w": "der Schraubendreher",
@@ -1775,9 +1775,9 @@
               "en": "a screwdriver"
             },
             {
-              "w": "der Zollstock",
+              "w": "der Bohrer",
               "g": "m",
-              "en": "a folding ruler"
+              "en": "a drill"
             },
             {
               "w": "die Zange",
@@ -1790,14 +1790,14 @@
               "en": "a saw"
             },
             {
-              "w": "die Wasserwaage",
+              "w": "die Schere",
               "g": "f",
-              "en": "a spirit level"
+              "en": "a pair of scissors"
             },
             {
-              "w": "die Feile",
+              "w": "die Schaufel",
               "g": "f",
-              "en": "a file"
+              "en": "a shovel"
             },
             {
               "w": "das Maßband",
@@ -1805,57 +1805,57 @@
               "en": "a tape measure"
             },
             {
-              "w": "das Messer",
+              "w": "das Taschenmesser",
               "g": "n",
-              "en": "a utility knife"
+              "en": "a penknife"
             },
             {
-              "w": "das Seil",
+              "w": "das Lineal",
               "g": "n",
-              "en": "a rope"
+              "en": "a ruler"
             },
             {
-              "w": "das Klebeband",
+              "w": "das Beil",
               "g": "n",
-              "en": "a roll of tape"
+              "en": "a hatchet"
             }
           ]
         }
       },
       "say": {
-        "m": "Auf Dauer taugt der billige {A} nichts. Leih dir lieber meinen {B} aus der Werkstatt.",
-        "f": "Auf Dauer taugt die billige {A} nichts. Leih dir lieber meine {B} aus der Werkstatt.",
-        "n": "Auf Dauer taugt das billige {A} nichts. Leih dir lieber mein {B} aus der Werkstatt."
+        "m": "„Auf Dauer taugt der billige {A} nichts“, sagte mein Vater 1987. Ich benutze ihn jeden Tag. Sein teurer {B} ist längst kaputt.",
+        "f": "„Auf Dauer taugt die billige {A} nichts“, sagte mein Vater 1987. Ich benutze sie jeden Tag. Seine teure {B} ist längst kaputt.",
+        "n": "„Auf Dauer taugt das billige {A} nichts“, sagte mein Vater 1987. Ich benutze es jeden Tag. Sein teures {B} ist längst kaputt."
       },
-      "en": "In the long run the cheap {A} is no good. Better borrow my {B} from the workshop.",
-      "ask": "What should the listener use?",
+      "en": "\"In the long run the cheap {A} is no good,\" my father said in 1987. I use it every day. His expensive {B} broke long ago.",
+      "ask": "Who was right about the {A}?",
       "answers": [
         {
-          "t": "The speaker's {B}",
+          "t": "The son, it still works",
           "r": "right"
         },
         {
-          "t": "The cheap {A}",
+          "t": "The father, it broke at once",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The father, it was too expensive",
           "r": "added"
         },
         {
-          "t": "Buy a brand-new {A}",
+          "t": "Nobody, it was never used",
           "r": "lost"
         },
         {
-          "t": "No tools are needed",
+          "t": "The son, he threw it away",
           "r": "lost"
         },
         {
-          "t": "Fix the cheap {A} first",
+          "t": "Both, it lasted one year",
           "r": "part"
         }
       ],
-      "why": "He dismisses the cheap {A} in the long run and lends his {B} instead."
+      "why": "The cheap one has lasted since 1987, the expensive one hasn't."
     },
     {
       "id": "adv6-st-19",
@@ -1917,9 +1917,9 @@
               "en": "the attic"
             },
             {
-              "w": "der Balkon",
+              "w": "der Abstellraum",
               "g": "m",
-              "en": "the balcony"
+              "en": "the storeroom"
             },
             {
               "w": "die Küche",
@@ -1927,14 +1927,14 @@
               "en": "the kitchen"
             },
             {
-              "w": "die Kammer",
+              "w": "die Speisekammer",
               "g": "f",
               "en": "the pantry"
             },
             {
-              "w": "die Veranda",
+              "w": "die Werkstatt",
               "g": "f",
-              "en": "the porch"
+              "en": "the workshop"
             },
             {
               "w": "die Garage",
@@ -1981,9 +1981,9 @@
               "en": "the attic"
             },
             {
-              "w": "der Balkon",
+              "w": "der Abstellraum",
               "g": "m",
-              "en": "the balcony"
+              "en": "the storeroom"
             },
             {
               "w": "die Küche",
@@ -1991,14 +1991,14 @@
               "en": "the kitchen"
             },
             {
-              "w": "die Kammer",
+              "w": "die Speisekammer",
               "g": "f",
               "en": "the pantry"
             },
             {
-              "w": "die Veranda",
+              "w": "die Werkstatt",
               "g": "f",
-              "en": "the porch"
+              "en": "the workshop"
             },
             {
               "w": "die Garage",
@@ -2029,39 +2029,39 @@
         }
       },
       "say": {
-        "m": "Wir müssen den {A} so bald wie möglich lüften. Lass die Tür zum {B} dabei lieber zu.",
-        "f": "Wir müssen die {A} so bald wie möglich lüften. Lass die Tür zur {B} dabei lieber zu.",
-        "n": "Wir müssen das {A} so bald wie möglich lüften. Lass die Tür zum {B} dabei lieber zu."
+        "m": "Den {A} müssen wir so bald wie möglich lüften. Im {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm.",
+        "f": "Die {A} müssen wir so bald wie möglich lüften. In der {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm.",
+        "n": "Das {A} müssen wir so bald wie möglich lüften. Im {B} riecht es nur nach nassem Hund. Das ist dagegen Parfüm."
       },
-      "en": "We must air {A+} as soon as possible. Better keep the door to {B+} shut while doing it.",
-      "ask": "Which room needs airing out?",
+      "en": "We must air {A+} as soon as possible. In {B+} it only smells of wet dog. Compared with this, that is perfume.",
+      "ask": "Where does it smell worst?",
       "answers": [
         {
-          "t": "Only {A+}",
+          "t": "In {A+}",
           "r": "right"
         },
         {
-          "t": "Only {B+}",
+          "t": "In {B+}",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "In both, just the same",
           "r": "added"
         },
         {
-          "t": "Neither room has a window",
+          "t": "Nowhere, somebody is wearing perfume",
           "r": "lost"
         },
         {
-          "t": "Open every door in the house",
+          "t": "Outside, by the front door",
           "r": "refused"
         },
         {
-          "t": "Air {B+} tomorrow instead",
+          "t": "Wherever the dog is",
           "r": "part"
         }
       ],
-      "why": "They need to air {A+} promptly while keeping {B+} closed off."
+      "why": "If wet dog is perfume next to it, {A+} must be terrible."
     },
     {
       "id": "adv6-st-21",
@@ -2235,39 +2235,39 @@
         }
       },
       "say": {
-        "m": "Bei uns steht jederzeit ein frischer {A} bereit. Nur der {B} ist sonntags schon früh weg.",
-        "f": "Bei uns steht jederzeit eine frische {A} bereit. Nur die {B} ist sonntags schon früh weg.",
-        "n": "Bei uns steht jederzeit ein frisches {A} bereit. Nur das {B} ist sonntags schon früh weg."
+        "m": "Bei mir bekommst du jederzeit einen {A}. Der {B} war für meine Schwester. Sie bekommt die Krümel.",
+        "f": "Bei mir bekommst du jederzeit eine {A}. Die {B} war für meine Schwester. Sie bekommt die Krümel.",
+        "n": "Bei mir bekommst du jederzeit ein {A}. Das {B} war für meine Schwester. Sie bekommt die Krümel."
       },
-      "en": "We always have {A+} ready at any time. Only the {B} sells out early on Sundays.",
-      "ask": "What might be sold out on Sunday afternoon?",
+      "en": "You can get {A+} from me at any time. The {B} was for my sister. She gets the crumbs.",
+      "ask": "What happened to the {B}?",
       "answers": [
         {
-          "t": "Only the {B}",
+          "t": "He ate it himself",
           "r": "right"
         },
         {
-          "t": "Only the {A}",
+          "t": "His sister ate it",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "It is still in the oven",
           "r": "added"
         },
         {
-          "t": "The shop is closed on Sundays",
+          "t": "He is keeping it for you",
           "r": "lost"
         },
         {
-          "t": "Nothing is ever sold out",
+          "t": "He never baked it",
           "r": "literal"
         },
         {
-          "t": "They only bake the {A} on Sundays",
+          "t": "He swapped it for the {A}",
           "r": "part"
         }
       ],
-      "why": "The {A} is available at any time, whereas the {B} sells out early on Sundays."
+      "why": "Only crumbs are left for the sister, and he was the one looking after it."
     },
     {
       "id": "adv6-st-23",
@@ -2441,39 +2441,39 @@
         }
       },
       "say": {
-        "m": "Ich habe gestern zum ersten Mal den {A} gekocht, aber heute bleibe ich doch beim {B}.",
-        "f": "Ich habe gestern zum ersten Mal die {A} gekocht, aber heute bleibe ich doch bei der {B}.",
-        "n": "Ich habe gestern zum ersten Mal das {A} gekocht, aber heute bleibe ich doch beim {B}."
+        "m": "Gestern habe ich zum ersten Mal den {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder den {B}.",
+        "f": "Gestern habe ich zum ersten Mal die {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder die {B}.",
+        "n": "Gestern habe ich zum ersten Mal das {A} gekocht. Meine Gäste waren sehr höflich. Heute gibt es wieder das {B}."
       },
-      "en": "Yesterday I cooked the {A} for the first time, yet today I'm sticking to the {B}.",
-      "ask": "What is he cooking today?",
+      "en": "Yesterday I cooked the {A} for the first time. My guests were very polite. Today we're having the {B} again.",
+      "ask": "How was the {A}?",
       "answers": [
         {
-          "t": "He is cooking the {B}",
+          "t": "Not good at all",
           "r": "right"
         },
         {
-          "t": "He is cooking the {A}",
+          "t": "Everybody wanted more",
           "r": "refused"
         },
         {
-          "t": "He is cooking both dishes",
+          "t": "Better than the {B}",
           "r": "added"
         },
         {
-          "t": "He is ordering takeaway today",
+          "t": "Nobody has tried it yet",
           "r": "lost"
         },
         {
-          "t": "Yesterday's {A} was his favourite ever",
+          "t": "Exactly like the {B}",
           "r": "part"
         },
         {
-          "t": "He has never cooked the {B}",
+          "t": "So good that they are coming back today",
           "r": "literal"
         }
       ],
-      "why": "After trying the {A} yesterday, he goes back to the familiar {B} today."
+      "why": "Guests who are \"very polite\" are not asking for more."
     },
     {
       "id": "adv6-st-25",
@@ -2647,39 +2647,39 @@
         }
       },
       "say": {
-        "m": "Der alte {A} wurde vor langer Zeit entsorgt, nur der {B} steht noch auf dem Speicher.",
-        "f": "Die alte {A} wurde vor langer Zeit entsorgt, nur die {B} steht noch auf dem Speicher.",
-        "n": "Das alte {A} wurde vor langer Zeit entsorgt, nur das {B} steht noch auf dem Speicher."
+        "m": "Den alten {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben dem {B}, liegt eine Decke. Bitte nicht darunter nachsehen!",
+        "f": "Die alte {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben der {B}, liegt eine Decke. Bitte nicht darunter nachsehen!",
+        "n": "Das alte {A} haben wir vor langer Zeit weggeworfen. Offiziell. Auf dem Speicher, neben dem {B}, liegt eine Decke. Bitte nicht darunter nachsehen!"
       },
-      "en": "The old {A} was thrown out long ago, only the {B} is still up in the attic.",
-      "ask": "What can still be found in the attic?",
+      "en": "We threw away the old {A} long ago. Officially. In the attic, next to the {B}, there's a blanket. Please don't look under it!",
+      "ask": "What really happened to the {A}?",
       "answers": [
         {
-          "t": "Only the {B}",
+          "t": "He has secretly kept it",
           "r": "right"
         },
         {
-          "t": "Only the {A}",
+          "t": "He threw it away long ago",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "He sold it with the {B}",
           "r": "added"
         },
         {
-          "t": "The attic is completely empty",
+          "t": "Somebody stole it",
           "r": "lost"
         },
         {
-          "t": "Both pieces were thrown out",
+          "t": "He gave it to a museum",
           "r": "part"
         },
         {
-          "t": "They moved the {A} into the living room",
+          "t": "It broke on the attic stairs",
           "r": "lost"
         }
       ],
-      "why": "The {A} was discarded long ago, so only the {B} remains in the attic."
+      "why": "\"Officially\" and a blanket nobody may lift: he couldn't part with it."
     },
     {
       "id": "adv6-st-27",
@@ -2853,39 +2853,39 @@
         }
       },
       "say": {
-        "m": "Der Zug fährt erst in einer Stunde. Bis dahin reicht mir ein {A}, der {B} kann warten.",
-        "f": "Der Zug fährt erst in einer Stunde. Bis dahin reicht mir eine {A}, die {B} kann warten.",
-        "n": "Der Zug fährt erst in einer Stunde. Bis dahin reicht mir ein {A}, das {B} kann warten."
+        "m": "Der {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich deinen {A}. Du hast ja keinen Durst, oder?",
+        "f": "Die {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich deine {A}. Du hast ja keinen Durst, oder?",
+        "n": "Das {B} kommt gleich, sagt der Kellner. Bis dahin trinke ich dein {A}. Du hast ja keinen Durst, oder?"
       },
-      "en": "The train doesn't leave for an hour. Until then {A+} is enough for me, the {B} can wait.",
-      "ask": "What does he order while waiting?",
+      "en": "The {B} is on its way, says the waiter. Until then I'm drinking your {A}. You're not thirsty, are you?",
+      "ask": "Whose drink has he got in his hand?",
       "answers": [
         {
-          "t": "Only {A+}",
+          "t": "Yours",
           "r": "right"
         },
         {
-          "t": "Only {B+}",
+          "t": "His own",
           "r": "refused"
         },
         {
-          "t": "Both {A+} and {B+}",
+          "t": "Nobody's, he is still waiting",
           "r": "added"
         },
         {
-          "t": "Nothing until he boards the train",
+          "t": "The waiter's",
           "r": "lost"
         },
         {
-          "t": "He missed the train by an hour",
+          "t": "One from the next table",
           "r": "part"
         },
         {
-          "t": "He wants the {B} to take away now",
+          "t": "One that you ordered for him",
           "r": "refused"
         }
       ],
-      "why": "While waiting for the train he asks only for {A+} and leaves the {B} for later."
+      "why": "His own {B} hasn't come, so he helps himself to your {A} and asks afterwards."
     },
     {
       "id": "adv6-st-29",
@@ -3059,19 +3059,19 @@
         }
       },
       "say": {
-        "m": "Ich ließ meinen {A} letzte Woche im Zug liegen. Zum Glück hatte ich den {B} noch im Rucksack.",
-        "f": "Ich ließ meine {A} letzte Woche im Zug liegen. Zum Glück hatte ich die {B} noch im Rucksack.",
-        "n": "Ich ließ mein {A} letzte Woche im Zug liegen. Zum Glück hatte ich das {B} noch im Rucksack."
+        "m": "Meinen {A} habe ich letzte Woche im Zug vergessen. Den {B} von deiner Mutter leider nicht.",
+        "f": "Meine {A} habe ich letzte Woche im Zug vergessen. Die {B} von deiner Mutter leider nicht.",
+        "n": "Mein {A} habe ich letzte Woche im Zug vergessen. Das {B} von deiner Mutter leider nicht."
       },
-      "en": "I left my {A} on the train last week. Luckily I still had the {B} in my backpack.",
-      "ask": "Which item did he lose on the train?",
+      "en": "I left my {A} on the train last week. The {B} from your mother, unfortunately, I didn't.",
+      "ask": "Which one would he rather have lost?",
       "answers": [
         {
-          "t": "Only the {A}",
+          "t": "The {B}",
           "r": "right"
         },
         {
-          "t": "Only the {B}",
+          "t": "The {A}",
           "r": "refused"
         },
         {
@@ -3079,19 +3079,19 @@
           "r": "added"
         },
         {
-          "t": "His whole backpack",
+          "t": "Neither, he likes them both",
           "r": "lost"
         },
         {
-          "t": "He found the {A} in his backpack",
+          "t": "His train ticket",
           "r": "literal"
         },
         {
-          "t": "Nothing was lost",
+          "t": "His rucksack",
           "r": "refused"
         }
       ],
-      "why": "The {A} was left behind on the train, whereas the {B} stayed safely in his backpack."
+      "why": "\"Unfortunately\" belongs to the {B}: he still has it, and he doesn't like it."
     },
     {
       "id": "adv6-st-31",
@@ -3556,19 +3556,19 @@
           "die ganze Nacht"
         ],
         [
-          "jeden Sommer"
+          "einen Augenblick lang"
         ],
         [
-          "zwei Sekunden"
+          "am Nachmittag"
         ],
         [
-          "mittags"
+          "nur ganz selten"
         ],
         [
-          "vor einem Jahr"
+          "ein einziges Mal"
         ],
         [
-          "einmal im Monat"
+          "bis zum Abendessen"
         ]
       ],
       "why": "Nobody getting a wink of sleep shows the storm rattled the shutters all night."
@@ -3595,16 +3595,16 @@
           "klemmt"
         ],
         [
-          "rar",
-          "rasselt"
+          "nie",
+          "klemmt"
         ],
         [
-          "sonntags",
-          "dreht"
+          "die meiste Zeit",
+          "mahlt"
         ],
         [
-          "kaum je",
-          "kühlt"
+          "nie",
+          "mahlt"
         ]
       ],
       "why": "Working most of the time contrasts with jamming occasionally on hard beans."
@@ -3623,7 +3623,7 @@
           "Keime"
         ],
         [
-          "nächste Woche",
+          "gerade eben",
           "Keime"
         ],
         [
@@ -3631,16 +3631,16 @@
           "Stämme"
         ],
         [
-          "morgen früh",
+          "vor einer Stunde",
           "Blätter"
         ],
         [
-          "in drei Monaten",
-          "Wurzeln"
+          "letztes Jahr",
+          "Keime"
         ],
         [
-          "vor zehn Jahren",
-          "Körner"
+          "heute Morgen",
+          "Keime"
         ]
       ],
       "why": "Sowing radishes last week naturally produces the first green shoots today."
@@ -3658,19 +3658,19 @@
           "nächste Woche"
         ],
         [
-          "vorgestern"
+          "schon heute"
         ],
         [
-          "letzten Herbst"
+          "am Samstag"
         ],
         [
-          "vor Monaten"
+          "nur bis Sonntag"
         ],
         [
-          "heute Morgen"
+          "schon jetzt"
         ],
         [
-          "früher einmal"
+          "nie mehr"
         ]
       ],
       "why": "Finishing on Sunday means normal service resumes next week."
@@ -3694,19 +3694,19 @@
         ],
         [
           "eine Minute lang",
-          "Schnee"
-        ],
-        [
-          "nächsten Freitag",
           "Matsch"
         ],
         [
-          "im Juli",
-          "Eis"
+          "kaum",
+          "Matsch"
+        ],
+        [
+          "den ganzen Tag",
+          "Schnee"
         ],
         [
           "kurz",
-          "Sand"
+          "Staub"
         ]
       ],
       "why": "Pouring rain all day turns a country track into deep mud."
@@ -3726,23 +3726,23 @@
         ],
         [
           "jedes Jahr",
-          "frieren"
+          "erfrieren"
         ],
         [
           "nur einmal",
           "blühen"
         ],
         [
-          "jede Stunde",
-          "wachsen"
+          "jeden Winter",
+          "blühen"
         ],
         [
-          "jeden Dienstag",
-          "welken"
+          "alle zehn Jahre",
+          "blühen"
         ],
         [
-          "nie wieder",
-          "reifen"
+          "nie",
+          "blühen"
         ]
       ],
       "why": "Swallows migrate back every year in spring when cherry trees blossom."
@@ -3760,19 +3760,19 @@
           "über Nacht"
         ],
         [
-          "nächsten Montag"
+          "erst am Nachmittag"
         ],
         [
-          "im August"
+          "nach dem Frühstück"
         ],
         [
-          "zur Mittagszeit"
+          "um die Mittagszeit"
         ],
         [
-          "nachmittags"
+          "erst gegen Abend"
         ],
         [
-          "alle zehn Jahre"
+          "im Hochsommer"
         ]
       ],
       "why": "Frozen puddles at breakfast show the frost arrived overnight."
@@ -3792,18 +3792,18 @@
         ],
         [
           "seit Ewigkeiten",
-          "Brot"
+          "Wasser"
         ],
         [
-          "seit fünf Minuten",
+          "seit gestern",
           "Moos"
         ],
         [
-          "ab morgen",
+          "seit einer Stunde",
           "Gras"
         ],
         [
-          "für eine Sekunde",
+          "erst seit Kurzem",
           "Efeu"
         ],
         [
@@ -3828,23 +3828,23 @@
         ],
         [
           "seitdem",
-          "Kissen"
+          "Sofa"
         ],
         [
           "bis dahin",
           "Wasser"
         ],
         [
-          "vorher",
-          "Regenwasser"
+          "zuvor",
+          "Wasser"
         ],
         [
-          "nächsten Monat",
-          "Bad"
+          "gleichzeitig",
+          "Wasser"
         ],
         [
-          "früher",
-          "Becken"
+          "seitdem",
+          "Trockenfutter"
         ]
       ],
       "why": "Falling into the rain barrel explains avoiding water since then."
@@ -3862,19 +3862,19 @@
           "gerade eben"
         ],
         [
-          "letzten Winter"
+          "gestern Abend"
         ],
         [
-          "vor drei Wochen"
+          "vor drei Stunden"
         ],
         [
-          "im Juni"
+          "letzte Woche"
         ],
         [
-          "nächsten Sonntag"
+          "noch nicht"
         ],
         [
-          "vor Jahren"
+          "heute Nacht"
         ]
       ],
       "why": "A strongly steaming teapot shows the water was poured just now."
@@ -3894,23 +3894,23 @@
         ],
         [
           "zuvor",
-          "Backofen"
+          "Kronleuchter"
         ],
         [
-          "demnächst",
+          "niemals",
           "Fahrplan"
         ],
         [
-          "bald",
-          "Schalter"
+          "zuvor",
+          "Flugplan"
         ],
         [
-          "monatlich",
-          "Bahnsteig"
+          "kaum",
+          "Fahrplan"
         ],
         [
-          "derzeit",
-          "Wartesaal"
+          "niemals",
+          "Fahrkartenautomat"
         ]
       ],
       "why": "Having previously been a station explains why an old timetable still hangs there."
@@ -3930,23 +3930,23 @@
         ],
         [
           "eines Tages",
-          "Gewitter"
+          "Problem"
         ],
         [
-          "gestern",
+          "heute noch",
           "Boot"
         ],
         [
-          "letzten Dienstag",
+          "auf der Stelle",
           "Haus"
         ],
         [
-          "vor Jahren",
-          "Floß"
+          "eines Tages",
+          "Loch"
         ],
         [
-          "soeben",
-          "Kanu"
+          "sofort",
+          "Boot"
         ]
       ],
       "why": "Not having enough money yet fits a future wish to build a small boat one day."
@@ -3976,7 +3976,7 @@
           "gleich zuerst"
         ],
         [
-          "stündlich"
+          "vorher"
         ]
       ],
       "why": "After two hours of searching, taking the main road is what happened in the end."
@@ -3999,19 +3999,19 @@
           "schläfrig"
         ],
         [
-          "nacheinander",
+          "viel später",
           "nervös"
         ],
         [
-          "getrennt",
-          "panisch"
-        ],
-        [
-          "tags darauf",
+          "gleichzeitig",
           "entspannt"
         ],
         [
-          "in Ruhe",
+          "gar nicht",
+          "nervös"
+        ],
+        [
+          "beinahe",
           "gelassen"
         ]
       ],
@@ -4039,16 +4039,16 @@
           "Wagen"
         ],
         [
-          "tags zuvor",
-          "Zug"
+          "in aller Ruhe",
+          "Wagen"
         ],
         [
-          "gemütlich",
-          "Abteil"
+          "in letzter Minute",
+          "Fahrplan"
         ],
         [
-          "eine Stunde vorher",
-          "Waggon"
+          "eine Stunde zu früh",
+          "Wagen"
         ]
       ],
       "why": "The whistle already blowing means he leapt into the carriage at the last minute."
@@ -4069,16 +4069,16 @@
           "nur sonntags"
         ],
         [
-          "ab und zu"
+          "nur vormittags"
         ],
         [
-          "am Nachmittag"
+          "bis Mitternacht"
         ],
         [
-          "einmal wöchentlich"
+          "tagsüber"
         ],
         [
-          "vereinzelt"
+          "ab sechs Uhr früh"
         ]
       ],
       "why": "Warm pretzels at three in the morning prove the bakery runs around the clock."
@@ -4098,23 +4098,23 @@
         ],
         [
           "Tag für Tag",
-          "lesen"
+          "vergessen"
         ],
         [
           "ein einziges Mal",
           "pfeifen"
         ],
         [
-          "nächstes Jahr",
-          "singen"
+          "kaum",
+          "pfeifen"
         ],
         [
-          "ganz leise",
-          "malen"
+          "Tag für Tag",
+          "schreiben"
         ],
         [
-          "nie",
-          "hören"
+          "nie laut",
+          "schreiben"
         ]
       ],
       "why": "Practising day after day makes even the parrot learn to whistle the scale."
@@ -4141,16 +4141,16 @@
           "Geld"
         ],
         [
-          "heute früh",
-          "Zeit"
+          "heute",
+          "Geld"
         ],
         [
-          "aus Versehen",
-          "Mühe"
+          "auf Dauer",
+          "Wolle"
         ],
         [
-          "jüngst",
-          "Platz"
+          "sofort",
+          "Geld"
         ]
       ],
       "why": "Contrasting with 'cost more today' shows they save money in the long run."
@@ -4171,16 +4171,16 @@
           "für ewig"
         ],
         [
-          "keinesfalls"
+          "ein Leben lang"
         ],
         [
           "dauerhaft"
         ],
         [
-          "vor Jahrzehnten"
+          "noch hundert Jahre"
         ],
         [
-          "jeden Winter"
+          "für alle Zeiten"
         ]
       ],
       "why": "Calling the roofer in spring means the temporary patch only holds for the time being."
@@ -4208,15 +4208,15 @@
         ],
         [
           "ganz langsam",
-          "Milch"
+          "Wasser"
         ],
         [
-          "am Montag",
-          "Eis"
+          "so bald wie möglich",
+          "Stein"
         ],
         [
-          "gemütlich",
-          "Saft"
+          "auf Umwegen",
+          "Wasser"
         ]
       ],
       "why": "Melting ice cream requires getting home as soon as possible before it turns liquid."
@@ -4239,20 +4239,20 @@
           "Dach"
         ],
         [
-          "damals",
+          "nur noch selten",
           "Band"
         ],
         [
-          "letztes Jahr",
-          "Ring"
+          "nie mehr",
+          "Band"
         ],
         [
-          "zuvor",
-          "Haken"
+          "ab sofort",
+          "Baum"
         ],
         [
-          "bisher",
-          "Faden"
+          "einmal im Jahr",
+          "Band"
         ]
       ],
       "why": "Locking oneself out twice triggers a new habit from now on: wearing the key on a ribbon."
@@ -4270,19 +4270,19 @@
           "jederzeit"
         ],
         [
-          "nur mittwochs"
+          "fast nie"
         ],
         [
-          "nach Termin"
+          "auf Wunsch"
         ],
         [
-          "alle fünf Jahre"
+          "nur im Winter"
         ],
         [
-          "vorigen Mai"
+          "erst nächste Woche"
         ],
         [
-          "pünktlich um acht"
+          "nach Fahrplan"
         ]
       ],
       "why": "Unpredictable mountain weather can shift at any time."
@@ -4302,7 +4302,7 @@
         ],
         [
           "Eimer",
-          "nach Tagen"
+          "erst nach Stunden"
         ],
         [
           "Korb",
@@ -4310,15 +4310,15 @@
         ],
         [
           "Sack",
-          "erst im Herbst"
+          "noch lange nicht"
+        ],
+        [
+          "Eimer",
+          "kaum"
         ],
         [
           "Topf",
-          "mit Verspätung"
-        ],
-        [
-          "Kasten",
-          "nach Wochen"
+          "erst am nächsten Tag"
         ]
       ],
       "why": "Four helpers peeling potatoes empty the bucket in no time."
@@ -4345,16 +4345,16 @@
           "Wellen"
         ],
         [
-          "jeden Morgen",
-          "Boote"
+          "schon wieder",
+          "Wellen"
         ],
         [
-          "immer wieder",
-          "Klippen"
+          "zum ersten Mal",
+          "Berge"
         ],
         [
-          "oftmals",
-          "Möwen"
+          "wie jeden Sommer",
+          "Wellen"
         ]
       ],
       "why": "Only knowing the sea from books means seeing the waves for the first time."
@@ -4372,19 +4372,19 @@
           "gestern Abend"
         ],
         [
-          "nächsten Samstag"
+          "heute Mittag"
         ],
         [
-          "in einer Woche"
+          "vor einem Jahr"
         ],
         [
-          "bald darauf"
+          "letzten Sommer"
         ],
         [
-          "künftig"
+          "heute Abend"
         ],
         [
-          "übermorgen"
+          "vorige Woche"
         ]
       ],
       "why": "Branches found early today show the strong wind blew last night."
@@ -4407,19 +4407,19 @@
           "Brötchen"
         ],
         [
-          "heute Morgen",
+          "bis gestern",
           "Mauern"
         ],
         [
-          "vor fünf Minuten",
-          "Steine"
+          "noch heute früh",
+          "Mauern"
         ],
         [
-          "vorhin",
-          "Türen"
+          "vor langer Zeit",
+          "Besucher"
         ],
         [
-          "gestern",
+          "gerade eben",
           "Fenster"
         ]
       ],
@@ -4447,16 +4447,16 @@
           "vorher"
         ],
         [
-          "müde",
-          "nächsten Monat"
+          "scheu",
+          "vorher"
         ],
         [
-          "nass",
-          "im Voraus"
+          "zutraulich",
+          "nach einer Weile"
         ],
         [
-          "stolz",
-          "jährlich"
+          "mutig",
+          "nach einer Weile"
         ]
       ],
       "why": "A shy kitten warming up and coming out for milk fits 'nach einer Weile'."
@@ -4474,19 +4474,19 @@
           "bis dahin"
         ],
         [
-          "seit gestern"
+          "erst ab neun"
         ],
         [
-          "vorhin"
+          "nach acht"
         ],
         [
-          "bereits"
+          "nie"
         ],
         [
-          "damals"
+          "danach"
         ],
         [
-          "neulich"
+          "erst morgen"
         ]
       ],
       "why": "Waiting for an eight o'clock opening calls for 'bis dahin'."
@@ -4506,11 +4506,11 @@
         ],
         [
           "Schlafengehen",
-          "keinmal"
+          "nur einmal"
         ],
         [
-          "Frühstück",
-          "kaum"
+          "Schlafengehen",
+          "nie wieder"
         ],
         [
           "Aufstehen",
@@ -4542,23 +4542,23 @@
         ],
         [
           "die ganze Nacht",
-          "trocken"
+          "lackiert"
         ],
         [
-          "kurz",
-          "vergraben"
-        ],
-        [
-          "im August",
+          "ein paar Minuten",
           "bedeckt"
         ],
         [
-          "wenig",
-          "eingeschneit"
+          "kaum",
+          "bedeckt"
         ],
         [
-          "am Mittag",
-          "sauber"
+          "die ganze Nacht",
+          "gestrichen"
+        ],
+        [
+          "erst mittags",
+          "bedeckt"
         ]
       ],
       "why": "Snowing all night leaves every roof covered in white by morning."
@@ -4576,19 +4576,19 @@
           "nächste Woche"
         ],
         [
-          "vor zwei Wochen"
+          "am Donnerstag davor"
+        ],
+        [
+          "noch vor den Proben"
+        ],
+        [
+          "gestern"
         ],
         [
           "letzten Monat"
         ],
         [
-          "im Vorjahr"
-        ],
-        [
-          "vorgestern"
-        ],
-        [
-          "früher"
+          "mitten in den Proben"
         ]
       ],
       "why": "Finishing rehearsals on Friday places the concert next week."
@@ -4599,8 +4599,8 @@
       "w": "seit Ewigkeiten",
       "v": "literal@4",
       "gaps": 2,
-      "say": "Wir standen ___ in der langsamen Postschlange, bis mir der ___ einschlief.",
-      "en": "We stood in the slow post-office queue for ages, until my foot fell asleep.",
+      "say": "Wir stehen ___ in dieser Schlange. Mein linker ___ ist bereits eingeschlafen. Der Rest von mir ist wach.",
+      "en": "We have been standing in this queue for ages. My left foot has already fallen asleep. The rest of me is awake.",
       "options": [
         [
           "seit Ewigkeiten",
@@ -4608,26 +4608,26 @@
         ],
         [
           "seit Ewigkeiten",
-          "Brief"
-        ],
-        [
-          "einen Augenblick",
-          "Fuß"
-        ],
-        [
-          "blitzschnell",
-          "Arm"
-        ],
-        [
-          "flüchtig",
           "Schuh"
         ],
         [
-          "rasch",
-          "Mantel"
+          "seit einer Sekunde",
+          "Fuß"
+        ],
+        [
+          "seit Ewigkeiten",
+          "Nachbar"
+        ],
+        [
+          "erst ganz kurz",
+          "Fuß"
+        ],
+        [
+          "noch gar nicht",
+          "Arm"
         ]
       ],
-      "why": "Standing still in a slow queue for ages can make your foot fall asleep."
+      "why": "A foot only falls asleep when you have been standing still for a long time."
     },
     {
       "id": "adv6-wf-33",
@@ -4651,15 +4651,15 @@
           "heil"
         ],
         [
-          "pünktlich",
-          "müde"
-        ],
-        [
           "sofort",
-          "pünktlich"
+          "heil"
         ],
         [
-          "zuerst",
+          "viel zu früh",
+          "heil"
+        ],
+        [
+          "viel zu früh",
           "trocken"
         ]
       ],
@@ -4687,10 +4687,10 @@
           "endgültig"
         ],
         [
-          "bereits gestern"
+          "für alle Zeiten"
         ],
         [
-          "stets"
+          "nicht länger"
         ]
       ],
       "why": "Waiting for the new shelf means the boxes only stay in the hallway for the time being."
@@ -4701,35 +4701,35 @@
       "w": "gestern Abend",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Ich habe ___ kaum geschlafen, weil nebenan ein lautes ___ bis vier Uhr lief.",
-      "en": "I barely slept last night because a loud party next door went on until four.",
+      "say": "Ich war ___ auf einem Konzert. Heute früh habe ich den Postboten mit „Zugabe!“ ___.",
+      "en": "Last night I was at a concert. This morning I greeted the postman with \"Encore!\"",
       "options": [
         [
           "gestern Abend",
-          "Fest"
+          "begrüßt"
         ],
         [
           "gestern Abend",
-          "Schweigen"
+          "bezahlt"
         ],
         [
-          "nächsten Dienstag",
-          "Fest"
+          "noch nie",
+          "begrüßt"
         ],
         [
-          "morgen",
-          "Konzert"
+          "vor zwanzig Jahren",
+          "begrüßt"
         ],
         [
-          "immer",
-          "Wochenende"
+          "gestern Abend",
+          "unterschrieben"
         ],
         [
-          "oft",
-          "Wetter"
+          "noch nie",
+          "bezahlt"
         ]
       ],
-      "why": "A loud party until four explains barely sleeping last night."
+      "why": "The evening is still in his head the next morning."
     }
   ]
 }
