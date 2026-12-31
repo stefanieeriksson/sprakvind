@@ -1842,36 +1842,36 @@
       "i": 18,
       "w": "to follow",
       "v": "cynic@4",
-      "say": "My neighbour follows a very strict diet. I know because he tells me about it, usually with his mouth full.",
-      "en": "Min granne följer en väldigt sträng diet. Jag vet det för att han berättar om den, oftast med munnen full.",
-      "ask": "Hur går det med dieten?",
+      "say": "The tourists followed our guide everywhere. He stopped at a lamp post to tie his shoelace. Forty people photographed the lamp post.",
+      "en": "Turisterna följde efter vår guide överallt. Han stannade vid en lyktstolpe för att knyta skon. Fyrtio personer fotograferade lyktstolpen.",
+      "ask": "Varför fotograferade de lyktstolpen?",
       "answers": [
         {
-          "t": "Han fuskar",
+          "t": "De trodde att den var en sevärdhet",
           "r": "right"
         },
         {
-          "t": "Han är väldigt sträng",
+          "t": "Den var ovanligt gammal",
           "r": "literal"
         },
         {
-          "t": "Han har gått ner mycket",
+          "t": "Guiden bad dem göra det",
           "r": "lost"
         },
         {
-          "t": "Han har bytt till en annan",
+          "t": "De ville reta guiden",
           "r": "lost"
         },
         {
-          "t": "Han följer den på helgerna",
+          "t": "De ville ha en bild på guiden",
           "r": "part"
         },
         {
-          "t": "Han har slutat äta",
+          "t": "De hade inget annat att göra",
           "r": "lost"
         }
       ],
-      "why": "Munnen är full varje gång han pratar om hur lite han äter."
+      "why": "De följer guiden överallt och tror att allt han stannar vid är viktigt. Han skulle bara knyta skon."
     },
     {
       "id": "verb4-st-31",
@@ -2197,8 +2197,8 @@
       "w": "to hold",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "My arms are full, the phone is ringing, and you ask which bag I want to ___. None? Both? Can I sit down first?",
-      "en": "Jag har famnen full, telefonen ringer, och du frågar vilken väska jag vill hålla. Ingen? Båda? Får jag sätta mig först?",
+      "say": "My arms are full already, and you ask which bag I want to ___. The red one? The blue one? With which hand?",
+      "en": "Jag har redan famnen full, och du frågar vilken väska jag vill hålla. Den röda? Den blå? Med vilken hand?",
       "options": [
         [
           "hold"
@@ -2210,16 +2210,16 @@
           "lend"
         ],
         [
-          "wash"
+          "sell"
         ],
         [
-          "design"
+          "return"
         ],
         [
-          "photograph"
+          "describe"
         ]
       ],
-      "why": "Han har redan famnen full och ska välja en väska till att hålla."
+      "why": "Famnen är full, så frågan \"with which hand?\" visar att det gäller att hålla en väska till."
     },
     {
       "id": "verb4-wf-3",
@@ -2244,7 +2244,7 @@
         ],
         [
           "throw",
-          "shoe"
+          "ball"
         ],
         [
           "carry",
@@ -2263,14 +2263,14 @@
       "w": "to fix",
       "v": "fewwords@3",
       "gaps": 1,
-      "say": "Heard your tap dripping all night. ___ it. Sleep well.",
-      "en": "Hörde din kran droppa hela natten. Lagade den. Sov gott.",
+      "say": "Your tap dripped all night. ___ it this morning. Silent now. Sleep well.",
+      "en": "Din kran droppade hela natten. Lagade den i morse. Tyst nu. Sov gott.",
       "options": [
         [
           "Fixed"
         ],
         [
-          "Broke"
+          "Forgot"
         ],
         [
           "Painted"
@@ -2285,7 +2285,7 @@
           "Admired"
         ]
       ],
-      "why": "\"Sleep well\" betyder att droppandet är borta: han lagade den."
+      "why": "\"Silent now\" betyder att droppandet är borta: han lagade den."
     },
     {
       "id": "verb4-wf-5",
@@ -2341,8 +2341,8 @@
           "refused"
         ],
         [
-          "ordered",
-          "sold"
+          "bought",
+          "refused"
         ],
         [
           "broke",
@@ -2443,12 +2443,12 @@
           "winning"
         ],
         [
-          "sell",
+          "clean",
           "resting"
         ],
         [
-          "clean",
-          "dancing"
+          "paint",
+          "resting"
         ],
         [
           "lift",
@@ -2690,10 +2690,10 @@
           "unlocked"
         ],
         [
-          "green"
+          "welcoming"
         ],
         [
-          "heavy"
+          "automatic"
         ],
         [
           "new"
@@ -2716,14 +2716,14 @@
         ],
         [
           "fell",
-          "strong"
+          "tall"
         ],
         [
           "fell",
           "beautiful"
         ],
         [
-          "stayed",
+          "sat",
           "weak"
         ],
         [
@@ -2731,8 +2731,8 @@
           "clean"
         ],
         [
-          "calmed",
-          "soft"
+          "came",
+          "quiet"
         ]
       ],
       "why": "Han skyller på väggen i stället för på sitt eget arbete."
@@ -2779,8 +2779,8 @@
       "w": "to throw",
       "v": "joker@3",
       "gaps": 2,
-      "say": "I ___ the stick as far as I could. The dog watched it land, looked at me, and went back to ___.",
-      "en": "Jag kastade pinnen så långt jag kunde. Hunden såg den landa, tittade på mig och somnade om.",
+      "say": "I ___ the stick as far as I could. The dog watched it land, looked at me without getting up, and went back to ___.",
+      "en": "Jag kastade pinnen så långt jag kunde. Hunden såg den landa, tittade på mig utan att resa sig och somnade om.",
       "options": [
         [
           "threw",
@@ -2792,7 +2792,7 @@
         ],
         [
           "threw",
-          "work"
+          "digging"
         ],
         [
           "carried",
@@ -2822,19 +2822,19 @@
           "press"
         ],
         [
-          "polish"
+          "miss"
         ],
         [
-          "draw"
+          "forget"
         ],
         [
-          "thank"
+          "hide"
         ],
         [
           "steal"
         ],
         [
-          "describe"
+          "clean"
         ]
       ],
       "why": "Hissen fungerar inte, så det är ingen idé att trycka."
@@ -2845,8 +2845,8 @@
       "w": "to squeeze",
       "v": "polite@4",
       "gaps": 2,
-      "say": "Could I ___ past you? So sorry. I'm the one with the tuba, and the concert has already ___.",
-      "en": "Skulle jag kunna klämma mig förbi er? Förlåt. Det är jag som har tuban, och konserten har redan börjat.",
+      "say": "Could I ___ past you? So sorry. I'm the one with the tuba, and the concert has already ___. They're waiting for my first note.",
+      "en": "Skulle jag kunna klämma mig förbi er? Förlåt. Det är jag som har tuban, och konserten har redan börjat. De väntar på min första ton.",
       "options": [
         [
           "squeeze",
@@ -3029,7 +3029,7 @@
           "under"
         ],
         [
-          "hide",
+          "sell",
           "above"
         ],
         [
@@ -3058,7 +3058,7 @@
         ],
         [
           "broken",
-          "forgets"
+          "keeps"
         ],
         [
           "broken",
@@ -3233,8 +3233,8 @@
           "count"
         ],
         [
-          "washed",
-          "stop"
+          "shook",
+          "clap"
         ],
         [
           "held",
