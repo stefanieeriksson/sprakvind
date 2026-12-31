@@ -436,6 +436,8 @@ const RIC = {
   vtech: '<rect x="7" y="3.5" width="10" height="17" rx="2"/><path d="M10.8 17.5h2.4"/>',
   vfree:
     '<path d="M14 3.5 20 10l-7.5 4.5L8.5 7z"/><path d="M14 3.5l-1.5 11"/><path d="M12.5 14.5c-1.5 3.5-4 1-5.5 3-1 1.3-2 2-3.5 2"/>',
+  vwork:
+    '<path d="M3.5 4h17M5 4v10.5h14V4"/><path d="m8.3 11.3 2.7-2.8 2 2 2.8-3.2"/><path d="M12 14.5V17M8.5 20.5 12 17l3.5 3.5"/>',
   x: '<rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>'
 };
 // the Library's views of the word packs (ui/sidebar.js; the Garden and the pack picker follow it, her choice,
