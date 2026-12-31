@@ -175,12 +175,12 @@
         }
       },
       "say": {
-        "m": "Technisch gesehen könnte ich wieder den {A} essen, aber mein Teller verhandelt heute nur über den {B}.",
-        "f": "Technisch gesehen könnte ich wieder die {A} essen, aber mein Teller verhandelt heute nur über die {B}.",
-        "n": "Technisch gesehen könnte ich wieder das {A} essen, aber mein Teller verhandelt heute nur über das {B}."
+        "m": "Technisch gesehen gehört der {A} mir und der {B} dir. Meiner steht noch da. Du warst aber auch lange am Telefon.",
+        "f": "Technisch gesehen gehört die {A} mir und die {B} dir. Meine steht noch da. Du warst aber auch lange am Telefon.",
+        "n": "Technisch gesehen gehört das {A} mir und das {B} dir. Meins steht noch da. Du warst aber auch lange am Telefon."
       },
-      "en": "Technically I could eat the {A} again, yet today my plate only negotiates for the {B}.",
-      "ask": "Which dish does he want to order?",
+      "en": "Technically the {A} is mine and the {B} is yours. Mine is still here. But then you were on the phone for a long time.",
+      "ask": "What has he eaten?",
       "answers": [
         {
           "t": "The {B}",
@@ -195,19 +195,19 @@
           "r": "added"
         },
         {
-          "t": "Just a bread roll",
+          "t": "Something from the fridge",
           "r": "lost"
         },
         {
-          "t": "Nothing at all",
+          "t": "Nothing, he waited politely",
           "r": "lost"
         },
         {
-          "t": "Half of the {A}",
+          "t": "Half of each",
           "r": "part"
         }
       ],
-      "why": "He humorously rules out the {A} and chooses the {B}."
+      "why": "His own {A} is untouched, and he blames the long phone call: he ate your {B}."
     },
     {
       "id": "adv7-st-3",
@@ -259,19 +259,19 @@
               "en": "a forest walk"
             },
             {
-              "w": "der Museumsbesuch",
-              "g": "m",
-              "en": "a museum visit"
-            },
-            {
               "w": "der Flohmarkt",
               "g": "m",
-              "en": "a flea market trip"
+              "en": "a flea market"
             },
             {
               "w": "der Stadtbummel",
               "g": "m",
               "en": "a stroll in town"
+            },
+            {
+              "w": "der Grillabend",
+              "g": "m",
+              "en": "a barbecue"
             },
             {
               "w": "die Bootsfahrt",
@@ -289,53 +289,53 @@
               "en": "a hike"
             },
             {
-              "w": "die Ausstellung",
+              "w": "die Schnitzeljagd",
               "g": "f",
-              "en": "an exhibition"
+              "en": "a treasure hunt"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "der Waldspaziergang",
+              "w": "der Kinoabend",
               "g": "m",
-              "en": "a forest walk"
+              "en": "a cinema night"
             },
             {
-              "w": "der Museumsbesuch",
+              "w": "der Kochkurs",
               "g": "m",
-              "en": "a museum visit"
+              "en": "a cooking class"
             },
             {
-              "w": "der Flohmarkt",
+              "w": "der Tanzkurs",
               "g": "m",
-              "en": "a flea market trip"
+              "en": "a dance class"
             },
             {
-              "w": "der Stadtbummel",
+              "w": "der Spieleabend",
               "g": "m",
-              "en": "a stroll in town"
+              "en": "a games night"
             },
             {
-              "w": "die Bootsfahrt",
+              "w": "die Weinprobe",
               "g": "f",
-              "en": "a boat trip"
+              "en": "a wine tasting"
             },
             {
-              "w": "die Radtour",
+              "w": "die Museumsführung",
               "g": "f",
-              "en": "a bike ride"
+              "en": "a museum tour"
             },
             {
-              "w": "die Wanderung",
+              "w": "die Theatervorstellung",
               "g": "f",
-              "en": "a hike"
+              "en": "a theatre performance"
             },
             {
-              "w": "die Ausstellung",
+              "w": "die Lesung",
               "g": "f",
-              "en": "an exhibition"
+              "en": "a reading"
             }
           ]
         }
@@ -379,8 +379,8 @@
       "i": 4,
       "w": "streng genommen",
       "v": "undecided@3",
-      "say": "Streng genommen habe ich versprochen, beim Zaunstreichen zu helfen, aber mein Rücken zwickt und es zieht. Soll ich trotzdem hingehen?",
-      "en": "Strictly speaking I promised to help paint the fence, yet my back aches and there is a draught. Should I still go?",
+      "say": "Streng genommen habe ich versprochen, beim Zaunstreichen zu helfen, aber mein Rücken zwickt, und da hinten ist eine Wolke. Soll ich trotzdem hingehen?",
+      "en": "Strictly speaking I promised to help paint the fence, but my back is aching, and there's a cloud over there. Should I still go?",
       "ask": "How does he feel about painting the fence?",
       "answers": [
         {
@@ -426,7 +426,7 @@
             {
               "w": "der Dudelsack",
               "g": "m",
-              "en": "a bagpipe"
+              "en": "a set of bagpipes"
             },
             {
               "w": "der Gong",
@@ -490,7 +490,7 @@
             {
               "w": "der Dudelsack",
               "g": "m",
-              "en": "a bagpipe"
+              "en": "a set of bagpipes"
             },
             {
               "w": "der Gong",
@@ -546,19 +546,19 @@
         }
       },
       "say": {
-        "m": "Zugegeben, bei meinem Üben auf dem {A} ziehen die Nachbarn die Rollläden runter. Nächste Woche probiere ich den {B}.",
-        "f": "Zugegeben, bei meinem Üben auf der {A} ziehen die Nachbarn die Rollläden runter. Nächste Woche probiere ich die {B}.",
-        "n": "Zugegeben, bei meinem Üben auf dem {A} ziehen die Nachbarn die Rollläden runter. Nächste Woche probiere ich das {B}."
+        "m": "Zugegeben, wenn ich auf dem {A} übe, lassen die Nachbarn die Rollläden runter. Nächste Woche probiere ich den {B}.",
+        "f": "Zugegeben, wenn ich auf der {A} übe, lassen die Nachbarn die Rollläden runter. Nächste Woche probiere ich die {B}.",
+        "n": "Zugegeben, wenn ich auf dem {A} übe, lassen die Nachbarn die Rollläden runter. Nächste Woche probiere ich das {B}."
       },
-      "en": "Admittedly, when I practise the {A} the neighbours pull their blinds down. Next week I am trying the {B}.",
-      "ask": "Which instrument will he try next?",
+      "en": "Admittedly, when I practise the {A}, the neighbours let their blinds down. Next week I'm trying the {B}.",
+      "ask": "Which instrument do the neighbours already suffer from?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -566,19 +566,19 @@
           "r": "added"
         },
         {
-          "t": "He gives up music completely",
+          "t": "Neither, the blinds keep it quiet",
           "r": "lost"
         },
         {
-          "t": "He joins a singing group instead",
+          "t": "The one they play themselves",
           "r": "lost"
         },
         {
-          "t": "He lends the {B} to a neighbour",
+          "t": "None, they enjoy the music",
           "r": "lost"
         }
       ],
-      "why": "He laughs at his terrible playing on the {A} and switches to the {B}."
+      "why": "The blinds come down when he plays the {A}. The {B} is still to come."
     },
     {
       "id": "adv7-st-7",
@@ -752,39 +752,39 @@
         }
       },
       "say": {
-        "m": "Vermutlich hat dir der {A} geschmeckt, weil das Glas leer ist, oder bringe ich dir lieber den {B}?",
-        "f": "Vermutlich hat dir die {A} geschmeckt, weil das Glas leer ist, oder bringe ich dir lieber die {B}?",
-        "n": "Vermutlich hat dir das {A} geschmeckt, weil das Glas leer ist, oder bringe ich dir lieber das {B}?"
+        "m": "Der {A} war vermutlich nicht Ihr Geschmack. Die Pflanze neben Ihnen sieht jetzt sehr erfrischt aus. Darf ich Ihnen den {B} bringen?",
+        "f": "Die {A} war vermutlich nicht Ihr Geschmack. Die Pflanze neben Ihnen sieht jetzt sehr erfrischt aus. Darf ich Ihnen die {B} bringen?",
+        "n": "Das {A} war vermutlich nicht Ihr Geschmack. Die Pflanze neben Ihnen sieht jetzt sehr erfrischt aus. Darf ich Ihnen das {B} bringen?"
       },
-      "en": "Presumably you enjoyed the {A} since your glass is empty, or shall I bring you the {B} instead?",
-      "ask": "What is he offering to do?",
+      "en": "The {A} was presumably not to your taste. The plant next to you looks very refreshed now. May I bring you the {B}?",
+      "ask": "What did the plant get to drink?",
       "answers": [
         {
-          "t": "Bring the {B} if the guest prefers",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "Drink the {A} himself",
+          "t": "The {B}",
           "r": "literal"
         },
         {
-          "t": "Serve both drinks at the same time",
+          "t": "Both the {A} and the {B}",
           "r": "added"
         },
         {
-          "t": "Ask the guest to wash the glass",
+          "t": "Only fresh water",
           "r": "lost"
         },
         {
-          "t": "Charge double for the {B}",
+          "t": "Nothing for days",
           "r": "lost"
         },
         {
-          "t": "Stop serving drinks for the night",
+          "t": "Whatever the waiter was drinking",
           "r": "lost"
         }
       ],
-      "why": "He politely offers to switch to the {B} if preferred."
+      "why": "The guest secretly poured the {A} into the pot. He noticed and is too polite to say so."
     },
     {
       "id": "adv7-st-9",
@@ -1203,36 +1203,36 @@
       "i": 12,
       "w": "gerade noch",
       "v": "literal@4",
-      "say": "Du sagtest, die Schlange bewegt sich gerade noch, dabei sind wir in sieben Minuten fünf Meter vorgerückt. Das ist zügig.",
-      "en": "You said the queue is barely moving, yet we have advanced five metres in seven minutes. That is brisk.",
-      "ask": "Why does he correct his companion?",
+      "say": "Du sagst, du hast den Bus gerade noch bekommen. Er fuhr um 8:14 Uhr. Du warst um 8:02 Uhr da. Das ist nicht „gerade noch“. Das ist früh.",
+      "en": "You say you only just caught the bus. It left at 8:14. You were there at 8:02. That is not \"only just\". That is early.",
+      "ask": "How close was it really?",
       "answers": [
         {
-          "t": "He measures the exact distance instead of commiserating",
+          "t": "Not close, there were twelve minutes to spare",
           "r": "right"
         },
         {
-          "t": "He agrees the queue is completely stuck",
+          "t": "The doors closed right behind him",
           "r": "refused"
         },
         {
-          "t": "He wants to leave and come back later",
+          "t": "The bus had already left",
           "r": "lost"
         },
         {
-          "t": "He thinks they joined the wrong queue",
+          "t": "He had to run the last bit",
           "r": "lost"
         },
         {
-          "t": "He wants to skip to the front",
+          "t": "The driver waited for him",
           "r": "lost"
         },
         {
-          "t": "He is furious about waiting an hour",
+          "t": "It was a matter of seconds",
           "r": "lost"
         }
       ],
-      "why": "He responds to a casual complaint with metres and minutes."
+      "why": "Twelve minutes is no drama, and he has the times to prove it."
     },
     {
       "id": "adv7-st-14",
@@ -1248,19 +1248,19 @@
               "en": "a crime novel"
             },
             {
-              "w": "der Reiseführer",
-              "g": "m",
-              "en": "a travel guide"
-            },
-            {
-              "w": "der Atlas",
-              "g": "m",
-              "en": "an atlas"
-            },
-            {
               "w": "der Roman",
               "g": "m",
               "en": "a novel"
+            },
+            {
+              "w": "der Thriller",
+              "g": "m",
+              "en": "a thriller"
+            },
+            {
+              "w": "der Ratgeber",
+              "g": "m",
+              "en": "a self-help guide"
             },
             {
               "w": "die Biografie",
@@ -1268,9 +1268,9 @@
               "en": "a biography"
             },
             {
-              "w": "die Zeitschrift",
+              "w": "die Novelle",
               "g": "f",
-              "en": "a magazine"
+              "en": "a novella"
             },
             {
               "w": "die Chronik",
@@ -1278,19 +1278,9 @@
               "en": "a chronicle"
             },
             {
-              "w": "die Novelle",
+              "w": "die Autobiografie",
               "g": "f",
-              "en": "a novella"
-            },
-            {
-              "w": "das Kochbuch",
-              "g": "n",
-              "en": "a cookbook"
-            },
-            {
-              "w": "das Wörterbuch",
-              "g": "n",
-              "en": "a dictionary"
+              "en": "an autobiography"
             },
             {
               "w": "das Sachbuch",
@@ -1298,18 +1288,38 @@
               "en": "a non-fiction book"
             },
             {
-              "w": "das Märchenbuch",
+              "w": "das Fachbuch",
               "g": "n",
-              "en": "a fairy-tale book"
+              "en": "a textbook"
+            },
+            {
+              "w": "das Drehbuch",
+              "g": "n",
+              "en": "a screenplay"
+            },
+            {
+              "w": "das Tagebuch",
+              "g": "n",
+              "en": "a diary"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "der Krimi",
+              "w": "der Atlas",
               "g": "m",
-              "en": "a crime novel"
+              "en": "an atlas"
+            },
+            {
+              "w": "der Comic",
+              "g": "m",
+              "en": "a comic"
+            },
+            {
+              "w": "der Bildband",
+              "g": "m",
+              "en": "a coffee-table book"
             },
             {
               "w": "der Reiseführer",
@@ -1317,34 +1327,24 @@
               "en": "a travel guide"
             },
             {
-              "w": "der Atlas",
-              "g": "m",
-              "en": "an atlas"
-            },
-            {
-              "w": "der Roman",
-              "g": "m",
-              "en": "a novel"
-            },
-            {
-              "w": "die Biografie",
-              "g": "f",
-              "en": "a biography"
-            },
-            {
               "w": "die Zeitschrift",
               "g": "f",
               "en": "a magazine"
             },
             {
-              "w": "die Chronik",
+              "w": "die Bildergeschichte",
               "g": "f",
-              "en": "a chronicle"
+              "en": "a picture story"
             },
             {
-              "w": "die Novelle",
+              "w": "die Broschüre",
               "g": "f",
-              "en": "a novella"
+              "en": "a brochure"
+            },
+            {
+              "w": "die Illustrierte",
+              "g": "f",
+              "en": "a glossy magazine"
             },
             {
               "w": "das Kochbuch",
@@ -1352,19 +1352,19 @@
               "en": "a cookbook"
             },
             {
-              "w": "das Wörterbuch",
-              "g": "n",
-              "en": "a dictionary"
-            },
-            {
-              "w": "das Sachbuch",
-              "g": "n",
-              "en": "a non-fiction book"
-            },
-            {
               "w": "das Märchenbuch",
               "g": "n",
               "en": "a fairy-tale book"
+            },
+            {
+              "w": "das Bilderbuch",
+              "g": "n",
+              "en": "a picture book"
+            },
+            {
+              "w": "das Fotoalbum",
+              "g": "n",
+              "en": "a photo album"
             }
           ]
         }
@@ -1536,38 +1536,38 @@
         }
       },
       "say": {
-        "m": "Mit dem {B} sehe ich erheblich weniger albern aus als mit dem {A}, und das heißt schon was.",
-        "f": "Mit der {B} sehe ich erheblich weniger albern aus als mit der {A}, und das heißt schon was."
+        "m": "Mit dem {B} sehe ich erheblich weniger albern aus als mit dem {A}. Gelacht haben trotzdem alle.",
+        "f": "Mit der {B} sehe ich erheblich weniger albern aus als mit der {A}. Gelacht haben trotzdem alle."
       },
-      "en": "I look considerably less silly in the {B} than in the {A}, which is saying something.",
-      "ask": "Which one does he pick to wear?",
+      "en": "I look considerably less silly in the {B} than in the {A}. Everybody still laughed.",
+      "ask": "How does he look in the {B}?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "Still silly, just less so",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "Very elegant",
           "r": "refused"
         },
         {
-          "t": "Both stacked together",
+          "t": "Sillier than in the {A}",
           "r": "added"
         },
         {
-          "t": "Neither, he goes without anything",
+          "t": "So good that people are jealous",
           "r": "lost"
         },
         {
-          "t": "He buys sunglasses instead",
+          "t": "Like a completely different person",
           "r": "lost"
         },
         {
-          "t": "The {A} on windy days",
+          "t": "Far too serious",
           "r": "part"
         }
       ],
-      "why": "With self-mockery he chooses the {B} over the {A}."
+      "why": "\"Less silly\" is still silly, and the laughing proves it."
     },
     {
       "id": "adv7-st-17",
@@ -1629,9 +1629,9 @@
               "en": "an anorak"
             },
             {
-              "w": "der Schal",
+              "w": "der Umhang",
               "g": "m",
-              "en": "a scarf"
+              "en": "a cloak"
             },
             {
               "w": "die Regenjacke",
@@ -1644,19 +1644,19 @@
               "en": "a cardigan"
             },
             {
-              "w": "die Weste",
+              "w": "die Lederjacke",
               "g": "f",
-              "en": "a waistcoat"
+              "en": "a leather jacket"
             },
             {
-              "w": "die Bluse",
+              "w": "die Skijacke",
               "g": "f",
-              "en": "a blouse"
+              "en": "a ski jacket"
             },
             {
-              "w": "das Hemd",
+              "w": "das Kleid",
               "g": "n",
-              "en": "a shirt"
+              "en": "a dress"
             },
             {
               "w": "das Sakko",
@@ -1669,9 +1669,9 @@
               "en": "a cape"
             },
             {
-              "w": "das Tuch",
+              "w": "das Dirndl",
               "g": "n",
-              "en": "a shawl"
+              "en": "a dirndl"
             }
           ]
         },
@@ -1693,9 +1693,9 @@
               "en": "an anorak"
             },
             {
-              "w": "der Schal",
+              "w": "der Umhang",
               "g": "m",
-              "en": "a scarf"
+              "en": "a cloak"
             },
             {
               "w": "die Regenjacke",
@@ -1708,19 +1708,19 @@
               "en": "a cardigan"
             },
             {
-              "w": "die Weste",
+              "w": "die Lederjacke",
               "g": "f",
-              "en": "a waistcoat"
+              "en": "a leather jacket"
             },
             {
-              "w": "die Bluse",
+              "w": "die Skijacke",
               "g": "f",
-              "en": "a blouse"
+              "en": "a ski jacket"
             },
             {
-              "w": "das Hemd",
+              "w": "das Kleid",
               "g": "n",
-              "en": "a shirt"
+              "en": "a dress"
             },
             {
               "w": "das Sakko",
@@ -1733,9 +1733,9 @@
               "en": "a cape"
             },
             {
-              "w": "das Tuch",
+              "w": "das Dirndl",
               "g": "n",
-              "en": "a shawl"
+              "en": "a dirndl"
             }
           ]
         }
@@ -1910,35 +1910,35 @@
         "m": "Lass den {A} stehen. Nimm den {B}, der hat immerhin einen heilen Reißverschluss.",
         "f": "Lass die {A} stehen. Nimm die {B}, die hat immerhin einen heilen Reißverschluss."
       },
-      "en": "Leave the {A} behind. Take the {B}, after all it has an unbroken zip.",
-      "ask": "Which bag does he tell you to take?",
+      "en": "Leave the {A} here. Take the {B}, at least it has a zip that works.",
+      "ask": "What is wrong with the {A}?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "Its zip is broken",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "Nothing, it's the better one",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "It belongs to somebody else",
           "r": "added"
         },
         {
-          "t": "A plastic carrier bag",
+          "t": "It's already packed",
           "r": "lost"
         },
         {
-          "t": "No bag at all",
+          "t": "It's too small for the trip",
           "r": "lost"
         },
         {
-          "t": "The {A} after fixing its zip",
+          "t": "It has a hole in the bottom",
           "r": "part"
         }
       ],
-      "why": "He tells them to leave the {A} and take the {B} with a working zip."
+      "why": "If the {B} \"at least\" has a working zip, the {A} hasn't."
     },
     {
       "id": "adv7-st-21",
@@ -2072,18 +2072,18 @@
         }
       },
       "say": {
-        "m": "Versteck wenn möglich den {A} vor mir und reich mir nur den {B}, bevor ich die Beherrschung verliere.",
-        "f": "Versteck wenn möglich die {A} vor mir und reich mir nur die {B}, bevor ich die Beherrschung verliere."
+        "m": "Lass mir wenn möglich den {A}. Den {B} kannst du haben. Der liegt da, glaube ich, seit Ostern.",
+        "f": "Lass mir wenn möglich die {A}. Die {B} kannst du haben. Die liegt da, glaube ich, seit Ostern."
       },
-      "en": "If possible, hide the {A} from me and just pass me the {B} before I lose all self-control.",
-      "ask": "Which fruit does he ask for?",
+      "en": "If possible, leave the {A} for me. You can have the {B}. I think it's been lying there since Easter.",
+      "ask": "Which fruit is still fresh?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -2091,19 +2091,19 @@
           "r": "added"
         },
         {
-          "t": "No fruit at all",
+          "t": "Neither, he bought both at Easter",
           "r": "lost"
         },
         {
-          "t": "A slice of cake instead",
+          "t": "The {B}, on one side",
           "r": "lost"
         },
         {
-          "t": "The {A} after dinner",
+          "t": "Whichever one you pick",
           "r": "part"
         }
       ],
-      "why": "He playfully asks to hide the {A} and hand over the {B}."
+      "why": "He generously gives away the one that is months old and keeps the {A} for himself."
     },
     {
       "id": "adv7-st-23",
@@ -2150,9 +2150,9 @@
         "A": {
           "list": [
             {
-              "w": "der Kaktus",
+              "w": "der Flieder",
               "g": "m",
-              "en": "a cactus"
+              "en": "a lilac"
             },
             {
               "w": "der Lavendel",
@@ -2194,9 +2194,9 @@
         "B": {
           "list": [
             {
-              "w": "der Kaktus",
+              "w": "der Flieder",
               "g": "m",
-              "en": "a cactus"
+              "en": "a lilac"
             },
             {
               "w": "der Lavendel",
@@ -2309,15 +2309,15 @@
     {
       "id": "adv7-st-26",
       "i": 25,
-      "w": "persönlich",
+      "w": "weitgehend",
       "v": "fussy@4",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "der Kalender",
+              "w": "der Kaffeebecher",
               "g": "m",
-              "en": "a calendar"
+              "en": "a coffee mug"
             },
             {
               "w": "der Bilderrahmen",
@@ -2325,14 +2325,14 @@
               "en": "a picture frame"
             },
             {
-              "w": "der Kaffeebecher",
-              "g": "m",
-              "en": "a coffee mug"
-            },
-            {
               "w": "der Kerzenständer",
               "g": "m",
               "en": "a candlestick"
+            },
+            {
+              "w": "der Krug",
+              "g": "m",
+              "en": "a jug"
             },
             {
               "w": "die Teekanne",
@@ -2340,48 +2340,48 @@
               "en": "a teapot"
             },
             {
-              "w": "die Duftkerze",
-              "g": "f",
-              "en": "a scented candle"
-            },
-            {
               "w": "die Vase",
               "g": "f",
               "en": "a vase"
             },
             {
-              "w": "die Decke",
+              "w": "die Schale",
               "g": "f",
-              "en": "a blanket"
+              "en": "a bowl"
             },
             {
-              "w": "das Notizbuch",
-              "g": "n",
-              "en": "a notebook"
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
             },
             {
-              "w": "das Kissen",
+              "w": "das Weinglas",
               "g": "n",
-              "en": "a cushion"
+              "en": "a wine glass"
             },
             {
-              "w": "das Brettspiel",
+              "w": "das Sparschwein",
               "g": "n",
-              "en": "a board game"
+              "en": "a piggy bank"
             },
             {
-              "w": "das Fotoalbum",
+              "w": "das Aquarium",
               "g": "n",
-              "en": "a photo album"
+              "en": "an aquarium"
+            },
+            {
+              "w": "das Tablett",
+              "g": "n",
+              "en": "a tray"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "der Kalender",
+              "w": "der Kaffeebecher",
               "g": "m",
-              "en": "a calendar"
+              "en": "a coffee mug"
             },
             {
               "w": "der Bilderrahmen",
@@ -2389,14 +2389,14 @@
               "en": "a picture frame"
             },
             {
-              "w": "der Kaffeebecher",
-              "g": "m",
-              "en": "a coffee mug"
-            },
-            {
               "w": "der Kerzenständer",
               "g": "m",
               "en": "a candlestick"
+            },
+            {
+              "w": "der Krug",
+              "g": "m",
+              "en": "a jug"
             },
             {
               "w": "die Teekanne",
@@ -2404,57 +2404,57 @@
               "en": "a teapot"
             },
             {
-              "w": "die Duftkerze",
-              "g": "f",
-              "en": "a scented candle"
-            },
-            {
               "w": "die Vase",
               "g": "f",
               "en": "a vase"
             },
             {
-              "w": "die Decke",
+              "w": "die Schale",
               "g": "f",
-              "en": "a blanket"
+              "en": "a bowl"
             },
             {
-              "w": "das Notizbuch",
-              "g": "n",
-              "en": "a notebook"
+              "w": "die Lampe",
+              "g": "f",
+              "en": "a lamp"
             },
             {
-              "w": "das Kissen",
+              "w": "das Weinglas",
               "g": "n",
-              "en": "a cushion"
+              "en": "a wine glass"
             },
             {
-              "w": "das Brettspiel",
+              "w": "das Sparschwein",
               "g": "n",
-              "en": "a board game"
+              "en": "a piggy bank"
             },
             {
-              "w": "das Fotoalbum",
+              "w": "das Aquarium",
               "g": "n",
-              "en": "a photo album"
+              "en": "an aquarium"
+            },
+            {
+              "w": "das Tablett",
+              "g": "n",
+              "en": "a tray"
             }
           ]
         }
       },
       "say": {
-        "m": "Persönlich würde ich niemals den {A} verschenken. Nimm den {B}, der wirkt wenigstens durchdacht.",
-        "f": "Persönlich würde ich niemals die {A} verschenken. Nimm die {B}, die wirkt wenigstens durchdacht.",
-        "n": "Persönlich würde ich niemals das {A} verschenken. Nimm das {B}, das wirkt wenigstens durchdacht."
+        "m": "Der {A} ist weitgehend heil angekommen. Weitgehend! Nur der {B} sieht noch aus wie vorher.",
+        "f": "Die {A} ist weitgehend heil angekommen. Weitgehend! Nur die {B} sieht noch aus wie vorher.",
+        "n": "Das {A} ist weitgehend heil angekommen. Weitgehend! Nur das {B} sieht noch aus wie vorher."
       },
-      "en": "Personally I would never give the {A} as a gift. Take the {B}, at least it looks thoughtful.",
-      "ask": "Which gift does he recommend?",
+      "en": "The {A} arrived largely in one piece. Largely! Only the {B} still looks the way it did.",
+      "ask": "Which one got damaged on the way?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "The {A}",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "The {B}",
           "r": "refused"
         },
         {
@@ -2462,19 +2462,19 @@
           "r": "added"
         },
         {
-          "t": "Just a birthday card",
+          "t": "Neither, it all arrived safely",
           "r": "lost"
         },
         {
-          "t": "No gift at all",
+          "t": "Only the box",
           "r": "lost"
         },
         {
-          "t": "Whichever one is cheaper",
+          "t": "The one he hadn't packed himself",
           "r": "lost"
         }
       ],
-      "why": "He strongly rejects the {A} and insists on the {B}."
+      "why": "\"Largely in one piece\" means that a piece is missing."
     },
     {
       "id": "adv7-st-27",
@@ -2815,19 +2815,14 @@
         "A": {
           "list": [
             {
-              "w": "der Apfelsaft",
+              "w": "der Kaffee",
               "g": "m",
-              "en": "an apple juice"
+              "en": "a coffee"
             },
             {
-              "w": "der Kräutertee",
+              "w": "der Espresso",
               "g": "m",
-              "en": "a herbal tea"
-            },
-            {
-              "w": "der Kakao",
-              "g": "m",
-              "en": "a hot chocolate"
+              "en": "an espresso"
             },
             {
               "w": "der Eiskaffee",
@@ -2835,19 +2830,9 @@
               "en": "an iced coffee"
             },
             {
-              "w": "die Schorle",
-              "g": "f",
-              "en": "a spritzer"
-            },
-            {
-              "w": "die Limonade",
-              "g": "f",
-              "en": "a lemonade"
-            },
-            {
-              "w": "die Buttermilch",
-              "g": "f",
-              "en": "a buttermilk"
+              "w": "der Schwarztee",
+              "g": "m",
+              "en": "a black tea"
             },
             {
               "w": "die Cola",
@@ -2855,24 +2840,19 @@
               "en": "a cola"
             },
             {
-              "w": "das Mineralwasser",
-              "g": "n",
-              "en": "a sparkling water"
+              "w": "die Mate",
+              "g": "f",
+              "en": "a mate tea"
             },
             {
-              "w": "das Malzbier",
-              "g": "n",
-              "en": "a malt drink"
+              "w": "die Latte",
+              "g": "f",
+              "en": "a latte"
             },
             {
-              "w": "das Ingwerwasser",
-              "g": "n",
-              "en": "a ginger water"
-            },
-            {
-              "w": "das Sodawasser",
-              "g": "n",
-              "en": "a soda water"
+              "w": "die Melange",
+              "g": "f",
+              "en": "a Viennese coffee"
             }
           ]
         },
@@ -2894,14 +2874,14 @@
               "en": "a hot chocolate"
             },
             {
-              "w": "der Eiskaffee",
+              "w": "der Kamillentee",
               "g": "m",
-              "en": "an iced coffee"
+              "en": "a camomile tea"
             },
             {
-              "w": "die Schorle",
+              "w": "die Apfelschorle",
               "g": "f",
-              "en": "a spritzer"
+              "en": "an apple spritzer"
             },
             {
               "w": "die Limonade",
@@ -2914,39 +2894,18 @@
               "en": "a buttermilk"
             },
             {
-              "w": "die Cola",
+              "w": "die Milch",
               "g": "f",
-              "en": "a cola"
-            },
-            {
-              "w": "das Mineralwasser",
-              "g": "n",
-              "en": "a sparkling water"
-            },
-            {
-              "w": "das Malzbier",
-              "g": "n",
-              "en": "a malt drink"
-            },
-            {
-              "w": "das Ingwerwasser",
-              "g": "n",
-              "en": "a ginger water"
-            },
-            {
-              "w": "das Sodawasser",
-              "g": "n",
-              "en": "a soda water"
+              "en": "a glass of milk"
             }
           ]
         }
       },
       "say": {
-        "m": "Technisch gesehen könnte ich den {A} bestellen, warte, nein, der macht mich vielleicht wach, also doch den {B}.",
-        "f": "Technisch gesehen könnte ich die {A} bestellen, warte, nein, die macht mich vielleicht wach, also doch die {B}.",
-        "n": "Technisch gesehen könnte ich das {A} bestellen, warte, nein, das macht mich vielleicht wach, also doch das {B}."
+        "m": "Technisch gesehen könnte ich den {A} bestellen. Technisch gesehen könnte ich dann auch bis vier Uhr wach liegen. Also den {B}? Ja. Doch.",
+        "f": "Technisch gesehen könnte ich die {A} bestellen. Technisch gesehen könnte ich dann auch bis vier Uhr wach liegen. Also die {B}? Ja. Doch."
       },
-      "en": "Technically I could order the {A}, wait, no, it might keep me awake, so the {B} instead.",
+      "en": "Technically I could order the {A}. Technically I could then also lie awake until four. So the {B}? Yes. Really.",
       "ask": "What drink does he settle on?",
       "answers": [
         {
@@ -2974,7 +2933,7 @@
           "r": "part"
         }
       ],
-      "why": "Second-guessing himself mid-sentence, he switches to the {B}."
+      "why": "The {A} would keep him awake half the night, so he makes himself choose the {B}."
     },
     {
       "id": "adv7-st-32",
@@ -3221,7 +3180,7 @@
     {
       "id": "adv7-st-35",
       "i": 25,
-      "w": "persönlich",
+      "w": "weitgehend",
       "v": "literal@4",
       "plugs": {
         "A": {
@@ -3247,11 +3206,6 @@
               "en": "a bake"
             },
             {
-              "w": "die Bratwurst",
-              "g": "f",
-              "en": "a grilled sausage"
-            },
-            {
               "w": "die Gemüsesuppe",
               "g": "f",
               "en": "a vegetable soup"
@@ -3267,9 +3221,9 @@
               "en": "a pasta dish"
             },
             {
-              "w": "das Schnitzel",
-              "g": "n",
-              "en": "a schnitzel"
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
             },
             {
               "w": "das Omelett",
@@ -3282,9 +3236,14 @@
               "en": "a risotto"
             },
             {
-              "w": "das Gulasch",
+              "w": "das Curry",
               "g": "n",
-              "en": "a goulash"
+              "en": "a curry"
+            },
+            {
+              "w": "das Chili",
+              "g": "n",
+              "en": "a chilli"
             }
           ]
         },
@@ -3311,11 +3270,6 @@
               "en": "a bake"
             },
             {
-              "w": "die Bratwurst",
-              "g": "f",
-              "en": "a grilled sausage"
-            },
-            {
               "w": "die Gemüsesuppe",
               "g": "f",
               "en": "a vegetable soup"
@@ -3331,9 +3285,9 @@
               "en": "a pasta dish"
             },
             {
-              "w": "das Schnitzel",
-              "g": "n",
-              "en": "a schnitzel"
+              "w": "die Lasagne",
+              "g": "f",
+              "en": "a lasagne"
             },
             {
               "w": "das Omelett",
@@ -3346,47 +3300,52 @@
               "en": "a risotto"
             },
             {
-              "w": "das Gulasch",
+              "w": "das Curry",
               "g": "n",
-              "en": "a goulash"
+              "en": "a curry"
+            },
+            {
+              "w": "das Chili",
+              "g": "n",
+              "en": "a chilli"
             }
           ]
         }
       },
       "say": {
-        "m": "Persönlich meide ich den {A} nach zwanzig Uhr wegen der Verdauung. Ich bestelle den {B}, ohne Beilage.",
-        "f": "Persönlich meide ich die {A} nach zwanzig Uhr wegen der Verdauung. Ich bestelle die {B}, ohne Beilage.",
-        "n": "Persönlich meide ich das {A} nach zwanzig Uhr wegen der Verdauung. Ich bestelle das {B}, ohne Beilage."
+        "m": "Auf der Karte steht: „Der {A} ist weitgehend vegetarisch.“ Ich habe gefragt, was „weitgehend“ heißt. Ich nehme den {B}.",
+        "f": "Auf der Karte steht: „Die {A} ist weitgehend vegetarisch.“ Ich habe gefragt, was „weitgehend“ heißt. Ich nehme die {B}.",
+        "n": "Auf der Karte steht: „Das {A} ist weitgehend vegetarisch.“ Ich habe gefragt, was „weitgehend“ heißt. Ich nehme das {B}."
       },
-      "en": "Personally I avoid the {A} after eight p.m. for digestion. I will order the {B}, with no side dish.",
-      "ask": "What does he order for dinner?",
+      "en": "The menu says: \"The {A} is largely vegetarian.\" I asked what \"largely\" means. I will have the {B}.",
+      "ask": "Why doesn't he want the {A}?",
       "answers": [
         {
-          "t": "The {B}",
+          "t": "There's some meat in it",
           "r": "right"
         },
         {
-          "t": "The {A}",
+          "t": "There's no meat in it",
           "r": "refused"
         },
         {
-          "t": "Both the {A} and the {B}",
+          "t": "The kitchen has run out of it",
           "r": "added"
         },
         {
-          "t": "Only a side salad",
+          "t": "It's too expensive",
           "r": "refused"
         },
         {
-          "t": "Nothing until tomorrow morning",
+          "t": "He had it yesterday",
           "r": "lost"
         },
         {
-          "t": "The {A} before eight o'clock",
+          "t": "Nobody could tell him what it was called",
           "r": "part"
         }
       ],
-      "why": "He avoids the {A} late in the evening and orders the {B}."
+      "why": "\"Largely vegetarian\" means that there's something in it that isn't."
     }
   ],
   "fits": [
@@ -3406,16 +3365,16 @@
           "kaum"
         ],
         [
-          "selten"
+          "keineswegs"
         ],
         [
           "idealerweise"
         ],
         [
-          "langsam"
+          "nicht mehr"
         ],
         [
-          "plötzlich"
+          "vorübergehend"
         ]
       ],
       "why": "\"Despite fresh paint\" shows it is still fundamentally the same bike."
@@ -3433,19 +3392,19 @@
           "technisch gesehen"
         ],
         [
-          "zweifellos"
+          "keineswegs"
         ],
         [
           "persönlich"
         ],
         [
-          "ungefähr"
+          "zunehmend"
         ],
         [
-          "fröhlich"
+          "nicht unbedingt"
         ],
         [
-          "schnell"
+          "bei Weitem"
         ]
       ],
       "why": "\"According to the calendar\" against cold weather means only on paper."
@@ -3463,19 +3422,19 @@
           "Streng genommen"
         ],
         [
-          "Seltsamerweise"
+          "In der Praxis"
         ],
         [
-          "Überraschenderweise"
+          "Nur freitags"
         ],
         [
-          "Zum Glück"
+          "Wenn möglich"
         ],
         [
           "Allmählich"
         ],
         [
-          "Ehrlich gesagt"
+          "Bestenfalls"
         ]
       ],
       "why": "The official rule is set against lax enforcement — strictly speaking."
@@ -3486,29 +3445,29 @@
       "w": "angeblich",
       "v": "fewwords@3",
       "gaps": 1,
-      "say": "Diese kleine Bäckerei backt ___ die besten Brötchen der Stadt, trotzdem sind die Körbe abends immer halb voll.",
-      "en": "This little bakery supposedly bakes the best rolls in town, yet the baskets are always half full in the evening.",
+      "say": "Diese Bäckerei backt ___ die besten Brötchen der Stadt. Hab eins probiert. Ist jetzt mein Türstopper.",
+      "en": "This bakery supposedly bakes the best rolls in town. Tried one. It's my doorstop now.",
       "options": [
         [
           "angeblich"
         ],
         [
+          "tatsächlich"
+        ],
+        [
+          "inzwischen"
+        ],
+        [
           "offensichtlich"
         ],
         [
-          "stolz"
+          "zum Glück"
         ],
         [
-          "heimlich"
-        ],
-        [
-          "mühelos"
-        ],
-        [
-          "leise"
+          "überraschenderweise"
         ]
       ],
-      "why": "Unsold rolls cast doubt on the claim, calling for \"supposedly\"."
+      "why": "A roll that holds a door open can't be the best in town, so somebody has only claimed it."
     },
     {
       "id": "adv7-wf-5",
@@ -3523,19 +3482,19 @@
           "vermutlich"
         ],
         [
-          "kaum"
+          "keineswegs"
         ],
         [
           "absichtlich"
         ],
         [
-          "vorsichtig"
+          "angeblich"
         ],
         [
-          "spät"
+          "idealerweise"
         ],
         [
-          "ebenfalls"
+          "seltsamerweise"
         ]
       ],
       "why": "Missing coat and steaming coffee lead to a logical inference (presumably)."
@@ -3553,19 +3512,19 @@
           "seltsamerweise"
         ],
         [
-          "wie immer"
+          "wie erwartet"
         ],
         [
           "im Allgemeinen"
         ],
         [
-          "im Durchschnitt"
+          "bestenfalls"
         ],
         [
-          "aus Versehen"
+          "ungefähr"
         ],
         [
-          "pünktlich"
+          "vermutlich"
         ]
       ],
       "why": "Having the compartment alone directly contradicts expectations."
@@ -3576,8 +3535,8 @@
       "w": "ungefähr",
       "v": "fussy@4",
       "gaps": 1,
-      "say": "Ich habe die Stühle nicht einzeln gezählt, daher stehen ___ vierzig Plätze im Saal.",
-      "en": "I did not count the chairs individually, so there are roughly forty seats in the hall.",
+      "say": "Ich habe die Stühle nicht einzeln gezählt, also sind es ___ vierzig. Ja, das stört mich auch.",
+      "en": "I haven't counted the chairs one by one, so there are roughly forty. Yes, it bothers me too.",
       "options": [
         [
           "ungefähr"
@@ -3586,16 +3545,16 @@
           "genau"
         ],
         [
-          "bloß"
+          "exakt"
+        ],
+        [
+          "zweifellos"
+        ],
+        [
+          "ganze"
         ],
         [
           "bereits"
-        ],
-        [
-          "niemals"
-        ],
-        [
-          "danach"
         ]
       ],
       "why": "Not counting individually means the number is an estimate (roughly)."
@@ -3619,13 +3578,13 @@
           "teilweise"
         ],
         [
-          "gerade noch"
+          "kaum"
         ],
         [
-          "kurz"
+          "keineswegs"
         ],
         [
-          "vage"
+          "ungefähr"
         ]
       ],
       "why": "Two whole hours faster is a large margin — considerably."
@@ -3643,19 +3602,19 @@
           "relativ"
         ],
         [
-          "völlig"
+          "keineswegs"
         ],
         [
-          "heftig"
+          "kaum"
         ],
         [
-          "früher"
+          "nicht unbedingt"
         ],
         [
-          "gemeinsam"
+          "selten"
         ],
         [
-          "knapp"
+          "gerade noch"
         ]
       ],
       "why": "\"Compared with\" directly sets up a relative judgement."
@@ -3679,13 +3638,13 @@
           "Vor allem"
         ],
         [
-          "Absichtlich"
+          "Wie ich gestern sah"
         ],
         [
           "Keineswegs"
         ],
         [
-          "Spätestens"
+          "Seit gestern"
         ]
       ],
       "why": "Not having visited since February limits certainty to \"as far as I know\"."
@@ -3696,8 +3655,8 @@
       "w": "bei Weitem",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Alle fünf Kuchen schmeckten gut, aber der Pflaumenkuchen gewann mit vierzig Stimmen und war ___ der beliebteste.",
-      "en": "All five cakes tasted good, yet the plum cake won with forty votes and was by far the most popular.",
+      "say": "Alle fünf Kuchen schmeckten gut, aber der Pflaumenkuchen gewann mit vierzig von fünfzig Stimmen und war ___ der beliebteste.",
+      "en": "All five cakes tasted good, but the plum cake won with forty votes out of fifty and was by far the most popular.",
       "options": [
         [
           "bei Weitem"
@@ -3706,19 +3665,19 @@
           "höchstens"
         ],
         [
-          "bisher"
+          "gerade noch"
         ],
         [
-          "vergeblich"
+          "keineswegs"
         ],
         [
-          "zufällig"
+          "angeblich"
         ],
         [
-          "unterwegs"
+          "teilweise"
         ]
       ],
-      "why": "Winning with forty votes establishes a huge margin (by far)."
+      "why": "Forty votes out of fifty is a huge margin."
     },
     {
       "id": "adv7-wf-12",
@@ -3739,7 +3698,7 @@
         ],
         [
           "In der Theorie",
-          "bestenfalls"
+          "keineswegs"
         ],
         [
           "Alles in allem",
@@ -3775,7 +3734,7 @@
         ],
         [
           "in der Praxis",
-          "gerade noch"
+          "keineswegs"
         ],
         [
           "keineswegs",
@@ -3806,7 +3765,7 @@
           "alles in allem"
         ],
         [
-          "Zweifellos",
+          "Zugegeben",
           "keineswegs"
         ],
         [
@@ -3814,16 +3773,16 @@
           "bestenfalls"
         ],
         [
-          "Vermutlich",
-          "in der Theorie"
+          "Keineswegs",
+          "alles in allem"
         ],
         [
-          "Angeblich",
-          "streng genommen"
+          "Idealerweise",
+          "alles in allem"
         ],
         [
-          "Persönlich",
-          "gewissermaßen"
+          "Wenn möglich",
+          "keineswegs"
         ]
       ],
       "why": "Conceding a real flaw (admittedly) before giving a positive overall judgement (on the whole)."
@@ -3854,12 +3813,12 @@
           "immer"
         ],
         [
-          "ungefähr",
-          "nie"
+          "zweifellos",
+          "gern"
         ],
         [
-          "angeblich",
-          "lautstark"
+          "keineswegs",
+          "selten"
         ]
       ],
       "why": "\"Obwohl\" contrasts clear superiority (undoubtedly) with modesty (rarely)."
@@ -3883,7 +3842,7 @@
         ],
         [
           "Idealerweise",
-          "bereits"
+          "zum Glück"
         ],
         [
           "Gerade noch",
@@ -3894,8 +3853,8 @@
           "außerdem"
         ],
         [
-          "Ungefähr",
-          "stattdessen"
+          "Keineswegs",
+          "sonst"
         ]
       ],
       "why": "First the preferred plan (ideally), then the consequence of missing it (otherwise)."
@@ -3906,15 +3865,15 @@
       "w": "gerade noch",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Ich erwischte die letzte Bahn ___, und ___ blieb sie zwei Straßen vor meinem Haus stehen.",
-      "en": "I barely caught the last tram, and then it stopped two streets before my house.",
+      "say": "Ich erwischte ___ die letzte Bahn, und ___ blieb sie nach zwei Minuten im Tunnel stehen.",
+      "en": "I just about caught the last train, and then after two minutes it stopped in the tunnel.",
       "options": [
         [
           "gerade noch",
           "dann"
         ],
         [
-          "vollständig",
+          "keineswegs",
           "dann"
         ],
         [
@@ -3922,19 +3881,19 @@
           "idealerweise"
         ],
         [
-          "problemlos",
-          "zum Glück"
+          "gerade noch",
+          "vorher"
         ],
         [
           "teilweise",
-          "stattdessen"
+          "dann"
         ],
         [
-          "ungefähr",
-          "außerdem"
+          "leider nicht",
+          "dann"
         ]
       ],
-      "why": "Just catching the tram (barely) is followed by the next mishap (then)."
+      "why": "He only just made it, and the reward is a dark tunnel."
     },
     {
       "id": "adv7-wf-18",
@@ -3942,35 +3901,35 @@
       "w": "vollständig",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Das erste Kapitel überzeugte mich ___, während das Ende ___ gehetzt wirkte.",
-      "en": "The first chapter convinced me entirely, whereas the ending felt rather rushed.",
+      "say": "Das erste Kapitel überzeugte mich ___, das Ende dagegen ___. Kaufe ich jetzt das halbe Buch?",
+      "en": "The first chapter convinced me completely, the ending, on the other hand, hardly at all. So do I buy half the book?",
       "options": [
         [
           "vollständig",
-          "ziemlich"
+          "kaum"
         ],
         [
-          "gerade noch",
-          "ziemlich"
+          "kaum",
+          "keineswegs"
         ],
         [
           "vollständig",
-          "idealerweise"
-        ],
-        [
-          "teilweise",
-          "völlig"
-        ],
-        [
-          "ungefähr",
-          "etwas"
+          "restlos"
         ],
         [
           "wenig",
-          "extrem"
+          "kaum"
+        ],
+        [
+          "erheblich",
+          "vollständig"
+        ],
+        [
+          "keineswegs",
+          "kaum"
         ]
       ],
-      "why": "\"Während\" sets complete praise (entirely) against a rushed ending (rather)."
+      "why": "\"Dagegen\" needs a contrast: a great start and a weak ending."
     },
     {
       "id": "adv7-wf-19",
@@ -3998,8 +3957,8 @@
           "tatsächlich"
         ],
         [
-          "ungefähr",
-          "eben"
+          "bestenfalls",
+          "bestenfalls"
         ],
         [
           "zunehmend",
@@ -4027,19 +3986,19 @@
         ],
         [
           "zunehmend",
-          "damals"
+          "keineswegs"
         ],
         [
-          "teilweise",
-          "gestern"
+          "kaum",
+          "heutzutage"
         ],
         [
-          "ungefähr",
+          "keineswegs",
+          "heutzutage"
+        ],
+        [
+          "zunehmend",
           "niemals"
-        ],
-        [
-          "idealerweise",
-          "neulich"
         ]
       ],
       "why": "Growing summer crowds (increasingly) explain their present-day switch (nowadays)."
@@ -4063,7 +4022,7 @@
         ],
         [
           "vor allem",
-          "schon"
+          "niemals"
         ],
         [
           "bestenfalls",
@@ -4071,7 +4030,7 @@
         ],
         [
           "keineswegs",
-          "früh"
+          "allein"
         ],
         [
           "alles in allem",
@@ -4086,35 +4045,35 @@
       "w": "immerhin",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "Wir wählten das kleine Dorf, denn ___ suchten wir ein ___ ruhiges Wochenende.",
-      "en": "We chose the small village because, after all, we were looking for a completely quiet weekend.",
+      "say": "Mein Konzert war ___ ausverkauft. Gut, es waren ___ sechs Stühle. Aber alle besetzt!",
+      "en": "My concert was sold out, at least. All right, there were only six chairs. But every one was taken!",
       "options": [
         [
           "immerhin",
-          "komplett"
+          "nur"
         ],
         [
           "keineswegs",
-          "komplett"
+          "nur"
         ],
         [
           "immerhin",
-          "gerade noch"
+          "mehr als"
+        ],
+        [
+          "nicht unbedingt",
+          "nur"
+        ],
+        [
+          "immerhin",
+          "mindestens"
         ],
         [
           "in der Theorie",
-          "teilweise"
-        ],
-        [
-          "bestenfalls",
-          "ziemlich"
-        ],
-        [
-          "wenn möglich",
-          "wenig"
+          "mindestens"
         ]
       ],
-      "why": "\"Immerhin\" gives the clinching reason for seeking a completely quiet weekend."
+      "why": "He takes what he can get: six chairs, but all of them full."
     },
     {
       "id": "adv7-wf-23",
@@ -4135,7 +4094,7 @@
         ],
         [
           "gewissermaßen",
-          "zweifellos"
+          "keineswegs"
         ],
         [
           "vollständig",
@@ -4171,7 +4130,7 @@
         ],
         [
           "wenn möglich",
-          "bequem"
+          "keineswegs"
         ],
         [
           "immerhin",
@@ -4243,7 +4202,7 @@
         ],
         [
           "alles in allem",
-          "furchtbar"
+          "kaum"
         ],
         [
           "keineswegs",
@@ -4255,7 +4214,7 @@
         ],
         [
           "wenn möglich",
-          "schlecht"
+          "recht"
         ]
       ],
       "why": "Despite mishaps, the overall verdict (on the whole) was unexpectedly good (surprisingly)."
@@ -4263,38 +4222,38 @@
     {
       "id": "adv7-wf-27",
       "i": 25,
-      "w": "persönlich",
+      "w": "weitgehend",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "___ mag ich stille Küstenwege, doch ich verstehe ___, warum du bunte Wochenmärkte liebst.",
-      "en": "Personally I like quiet coastal paths, yet I entirely understand why you love lively weekly markets.",
+      "say": "Sein Bericht ist ___ fehlerfrei. Nur der Name der Chefin ist dreimal ___ geschrieben.",
+      "en": "His report is largely free of mistakes. Only the boss's name is spelt wrong three times.",
       "options": [
         [
-          "Persönlich",
-          "vollständig"
+          "weitgehend",
+          "falsch"
         ],
         [
-          "Angeblich",
-          "vollständig"
+          "vollständig",
+          "falsch"
         ],
         [
-          "Persönlich",
-          "gerade noch"
+          "weitgehend",
+          "richtig"
         ],
         [
-          "Ungefähr",
-          "teilweise"
+          "absolut",
+          "falsch"
         ],
         [
-          "Idealerweise",
-          "ebenfalls"
+          "weitgehend",
+          "ordentlich"
         ],
         [
-          "Vermutlich",
-          "flüchtig"
+          "vollständig",
+          "fehlerfrei"
         ]
       ],
-      "why": "Sharing one's own taste (personally) while fully understanding (entirely) another's."
+      "why": "\"Only\" announces an exception, and this one will be noticed."
     },
     {
       "id": "adv7-wf-28",
@@ -4310,24 +4269,24 @@
           "komplett"
         ],
         [
-          "Offensichtlich",
+          "Wie erwartet",
           "komplett"
         ],
         [
           "Überraschenderweise",
-          "ständig"
+          "kaum"
         ],
         [
           "Idealerweise",
           "oft"
         ],
         [
-          "Zugegeben",
-          "immer"
+          "Keineswegs",
+          "komplett"
         ],
         [
-          "Im Grunde",
-          "schon"
+          "Idealerweise",
+          "kaum"
         ]
       ],
       "why": "A rusty bike untouched for ten whole years rolling silently is genuinely surprising."
@@ -4459,19 +4418,19 @@
         ],
         [
           "gerade noch",
-          "stolz"
+          "keineswegs"
         ],
         [
-          "relativ",
-          "fröhlich"
+          "hell",
+          "beinahe"
         ],
         [
-          "erheblich",
-          "sicher"
+          "gerade noch",
+          "niemals"
         ],
         [
           "zunehmend",
-          "ordentlich"
+          "fast"
         ]
       ],
       "why": "Barely lighting the sign explains nearly missing the turn-off."
@@ -4482,35 +4441,35 @@
       "w": "erheblich",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Das Fährticket ist im Oktober ___ günstiger, und ___ bleibt das Deck angenehm ruhig zum Lesen.",
-      "en": "The ferry ticket is considerably cheaper in October, and on the whole the deck stays pleasantly quiet for reading.",
+      "say": "Im November ist das Hotel ___ günstiger. Statt 200 Euro zahlt man nur noch 40. Das Hallenbad ist dann allerdings ___.",
+      "en": "In November the hotel is considerably cheaper. Instead of 200 euros you only pay 40. The indoor pool is closed then, though.",
       "options": [
         [
           "erheblich",
-          "alles in allem"
+          "geschlossen"
         ],
         [
-          "teilweise",
-          "alles in allem"
+          "kaum",
+          "geschlossen"
         ],
         [
           "erheblich",
-          "keineswegs"
+          "geöffnet"
         ],
         [
-          "gerade noch",
-          "seltsamerweise"
+          "geringfügig",
+          "geschlossen"
         ],
         [
-          "ungefähr",
-          "vor allem"
+          "erheblich",
+          "beheizt"
         ],
         [
-          "idealerweise",
-          "immerhin"
+          "keineswegs",
+          "geschlossen"
         ]
       ],
-      "why": "A much lower fare (considerably cheaper) plus a quiet deck (on the whole) praise October."
+      "why": "From 200 to 40 is a big drop, and \"allerdings\" brings the catch."
     },
     {
       "id": "adv7-wf-34",
@@ -4518,35 +4477,35 @@
       "w": "gewissermaßen",
       "v": "undecided@3",
       "gaps": 2,
-      "say": "Die Wollvorhänge halten die Zugluft ___ ab, doch im Januar brauchst du ___ noch warme Hausschuhe.",
-      "en": "The wool curtains keep the draught out to some extent, yet in January you will presumably still need warm slippers.",
+      "say": "Wir sind ___ ein Paar. Wir teilen uns ein Auto, einen Hund und einen Kalender. Nur gefragt hat noch ___.",
+      "en": "In a way we're a couple. We share a car, a dog and a calendar. It's just that nobody has asked yet.",
       "options": [
         [
           "gewissermaßen",
-          "vermutlich"
+          "keiner"
         ],
         [
-          "vollständig",
-          "vermutlich"
+          "keineswegs",
+          "keiner"
         ],
         [
           "gewissermaßen",
-          "gerade noch"
+          "jeder"
         ],
         [
-          "bei Weitem",
-          "idealerweise"
+          "offiziell",
+          "keiner"
         ],
         [
-          "bestenfalls",
-          "nie"
+          "vorübergehend",
+          "jeder"
         ],
         [
-          "wenn möglich",
-          "teilweise"
+          "offiziell",
+          "jeder"
         ]
       ],
-      "why": "Partial protection (to some extent) means slippers will still likely be needed (presumably)."
+      "why": "Everything points to a couple, but neither of them has dared to say so."
     },
     {
       "id": "adv7-wf-35",
