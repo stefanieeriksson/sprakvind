@@ -1,0 +1,3187 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "vroutine",
+  "subtext": [
+    {
+      "id": "vroutine-st-1",
+      "i": 0,
+      "w": "to shave",
+      "v": "deadpan@3",
+      "say": "He shaved. For my birthday. I said he looked ‘clean’. From me, that’s a lot.",
+      "en": "Han hade rakat sig. Till min födelsedag. Jag sa att han såg ”ren” ut. Från mig är det mycket.",
+      "ask": "Vad tyckte hon om det?",
+      "answers": [
+        {
+          "t": "Hon blev glad",
+          "r": "right"
+        },
+        {
+          "t": "Hon tyckte att han var smutsig förut",
+          "r": "literal"
+        },
+        {
+          "t": "Hon blev arg",
+          "r": "lost"
+        },
+        {
+          "t": "Hon märkte inget",
+          "r": "lost"
+        },
+        {
+          "t": "Hon saknade skägget",
+          "r": "lost"
+        },
+        {
+          "t": "Hon tyckte synd om honom",
+          "r": "lost"
+        }
+      ],
+      "why": "”From me, that’s a lot”: ett svalt ord är en stor komplimang från henne."
+    },
+    {
+      "id": "vroutine-st-2",
+      "i": 8,
+      "w": "to drop off",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a gym",
+              "en": "gymmet"
+            },
+            {
+              "w": "a climbing centre",
+              "en": "klättercentret"
+            },
+            {
+              "w": "an ice rink",
+              "en": "skridskobanan"
+            },
+            {
+              "w": "a swimming pool",
+              "en": "badhuset"
+            },
+            {
+              "w": "a dance studio",
+              "en": "dansstudion"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a library",
+              "en": "biblioteket"
+            },
+            {
+              "w": "a café",
+              "en": "kaféet"
+            },
+            {
+              "w": "a cinema",
+              "en": "biografen"
+            },
+            {
+              "w": "a station",
+              "en": "stationen"
+            },
+            {
+              "w": "a museum",
+              "en": "museet"
+            }
+          ]
+        }
+      },
+      "say": "Drop me off at the {A}? A lovely idea, for someone with energy. The {B} has chairs.",
+      "en": "Släppa av mig vid {A}? En härlig idé, för någon med energi. På {B} finns det stolar.",
+      "ask": "Var vill han bli avsläppt?",
+      "answers": [
+        {
+          "t": "Vid {B}",
+          "r": "right"
+        },
+        {
+          "t": "Vid {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Först vid {A}, sedan vid {B}",
+          "r": "added"
+        },
+        {
+          "t": "Där det finns mycket energi",
+          "r": "literal"
+        },
+        {
+          "t": "Hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Ingenstans, han går hellre",
+          "r": "lost"
+        }
+      ],
+      "why": "”For someone with energy” är ett nej. Stolarna lockar."
+    },
+    {
+      "id": "vroutine-st-3",
+      "i": 15,
+      "w": "to be late",
+      "v": "literal@5",
+      "say": "You are late. You wrote ‘five minutes away’. Since then I have read a book about glaciers. All of it.",
+      "en": "Du är sen. Du skrev ”fem minuter bort”. Sedan dess har jag läst en bok om glaciärer. Hela.",
+      "ask": "Hur länge har han väntat?",
+      "answers": [
+        {
+          "t": "Mycket längre än fem minuter",
+          "r": "right"
+        },
+        {
+          "t": "Exakt fem minuter",
+          "r": "literal"
+        },
+        {
+          "t": "Nästan en minut",
+          "r": "lost"
+        },
+        {
+          "t": "Inte alls, han kom nyss",
+          "r": "lost"
+        },
+        {
+          "t": "Lite kortare än fem minuter",
+          "r": "lost"
+        },
+        {
+          "t": "Ett helt år",
+          "r": "lost"
+        }
+      ],
+      "why": "Man läser inte en hel bok på fem minuter."
+    },
+    {
+      "id": "vroutine-st-4",
+      "i": 12,
+      "w": "to take out the rubbish",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a banana skin",
+              "en": "bananskalet"
+            },
+            {
+              "w": "a pizza box",
+              "en": "pizzakartongen"
+            },
+            {
+              "w": "a milk carton",
+              "en": "mjölkpaketet"
+            },
+            {
+              "w": "a tea bag",
+              "en": "tepåsen"
+            },
+            {
+              "w": "an eggshell",
+              "en": "äggskalet"
+            }
+          ]
+        }
+      },
+      "say": "He says he took out the rubbish. Then why is the {A} still looking at me from the kitchen floor?",
+      "en": "Han säger att han har gått ut med soporna. Varför tittar {A} fortfarande på mig från köksgolvet?",
+      "ask": "Var är soporna?",
+      "answers": [
+        {
+          "t": "Kvar i köket",
+          "r": "right"
+        },
+        {
+          "t": "Ute, precis som han säger",
+          "r": "literal"
+        },
+        {
+          "t": "Hos grannen",
+          "r": "lost"
+        },
+        {
+          "t": "På balkongen",
+          "r": "lost"
+        },
+        {
+          "t": "I hans bil",
+          "r": "lost"
+        },
+        {
+          "t": "Alla är ute, även {A}",
+          "r": "part"
+        }
+      ],
+      "why": "Något ur soporna ligger kvar på golvet, alltså gick han aldrig ut med dem."
+    },
+    {
+      "id": "vroutine-st-5",
+      "i": 24,
+      "w": "to turn off",
+      "v": "undecided@3",
+      "say": "Should I turn off the music? People are dancing. But the man downstairs is knocking on his ceiling. Is that a rhythm?",
+      "en": "Ska jag stänga av musiken? Folk dansar. Men mannen där nere bankar i taket. Är det en rytm?",
+      "ask": "Varför bankar mannen?",
+      "answers": [
+        {
+          "t": "Han tycker att det är för högt",
+          "r": "right"
+        },
+        {
+          "t": "Han spelar med i musiken",
+          "r": "literal"
+        },
+        {
+          "t": "Han lagar taket",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill komma upp och dansa",
+          "r": "lost"
+        },
+        {
+          "t": "Han har tappat nyckeln",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill höra en annan låt",
+          "r": "lost"
+        }
+      ],
+      "why": "När grannen bankar i taket vill han ha tyst."
+    },
+    {
+      "id": "vroutine-st-6",
+      "i": 10,
+      "w": "to iron",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a shirt",
+              "en": "skjortan"
+            },
+            {
+              "w": "a dress",
+              "en": "klänningen"
+            },
+            {
+              "w": "a skirt",
+              "en": "kjolen"
+            },
+            {
+              "w": "a blouse",
+              "en": "blusen"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a jacket",
+              "en": "kavajen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a shirt",
+              "en": "skjortan"
+            },
+            {
+              "w": "a dress",
+              "en": "klänningen"
+            },
+            {
+              "w": "a skirt",
+              "en": "kjolen"
+            },
+            {
+              "w": "a blouse",
+              "en": "blusen"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a jacket",
+              "en": "kavajen"
+            }
+          ]
+        }
+      },
+      "say": "Iron the {A}? I’d like to keep my eyebrows, thanks. The {B} and I have an understanding. We’ll start there.",
+      "en": "Stryka {A}? Jag vill gärna behålla ögonbrynen, tack. {B} och jag förstår varandra. Vi börjar där.",
+      "ask": "Vilket plagg stryker han först?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "{A} och {B} samtidigt",
+          "r": "added"
+        },
+        {
+          "t": "Inget plagg alls",
+          "r": "lost"
+        },
+        {
+          "t": "En handduk",
+          "r": "lost"
+        },
+        {
+          "t": "Allt utom {B}",
+          "r": "lost"
+        }
+      ],
+      "why": "Skämtet om ögonbrynen är ett nej till {A}. Han börjar med {B}."
+    },
+    {
+      "id": "vroutine-st-7",
+      "i": 17,
+      "w": "to have a lie-in",
+      "v": "fewwords@4",
+      "say": "Saturday. I have a lie-in. You have a drill. We can both be happy. After ten.",
+      "en": "Lördag. Jag har sovmorgon. Du har en borrmaskin. Vi kan båda vara glada. Efter tio.",
+      "ask": "Varför säger han det?",
+      "answers": [
+        {
+          "t": "Han vill inte bli väckt av borrandet",
+          "r": "right"
+        },
+        {
+          "t": "Han vill gratulera grannen",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill låna borrmaskinen",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill hjälpa till att borra",
+          "r": "lost"
+        },
+        {
+          "t": "Han ska sälja en borrmaskin",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill bli väckt klockan nio",
+          "r": "lost"
+        }
+      ],
+      "why": "”After ten” är en vänlig varning: inget borrande före tio."
+    },
+    {
+      "id": "vroutine-st-8",
+      "i": 7,
+      "w": "to pick up",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a parcel",
+              "en": "paketet"
+            },
+            {
+              "w": "an umbrella",
+              "en": "paraplyet"
+            },
+            {
+              "w": "a board game",
+              "en": "brädspelet"
+            },
+            {
+              "w": "a tent",
+              "en": "tältet"
+            },
+            {
+              "w": "a puzzle",
+              "en": "pusslet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an ice cream cake",
+              "en": "glasstårtan"
+            },
+            {
+              "w": "an ice sculpture",
+              "en": "isskulpturen"
+            },
+            {
+              "w": "a snowman",
+              "en": "snögubben"
+            },
+            {
+              "w": "a chocolate horse",
+              "en": "chokladhästen"
+            },
+            {
+              "w": "a frozen pizza",
+              "en": "den frysta pizzan"
+            }
+          ]
+        }
+      },
+      "say": "Please don’t hurry with the {A}. We can pick it up tomorrow. The {B} is melting, but only a little.",
+      "en": "Ha ingen brådska med {A}. Vi kan hämta det i morgon. {B} håller på att smälta, men bara lite.",
+      "ask": "Vad behöver hämtas nu?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, det är ingen brådska",
+          "r": "literal"
+        },
+        {
+          "t": "Is till festen",
+          "r": "lost"
+        },
+        {
+          "t": "Någon annans paket",
+          "r": "lost"
+        }
+      ],
+      "why": "Han är för artig för att säga det rakt ut, men det som smälter kan inte vänta."
+    },
+    {
+      "id": "vroutine-st-9",
+      "i": 6,
+      "w": "to finish work",
+      "v": "bigtalk@3",
+      "say": "I finished work at three today. My boss was so moved that she asked me not to come back.",
+      "en": "Jag slutade jobba klockan tre i dag. Chefen blev så rörd att hon bad mig att inte komma tillbaka.",
+      "ask": "Vad hände egentligen?",
+      "answers": [
+        {
+          "t": "Han fick sparken",
+          "r": "right"
+        },
+        {
+          "t": "Han fick ledigt som belöning",
+          "r": "literal"
+        },
+        {
+          "t": "Chefen grät av glädje",
+          "r": "literal"
+        },
+        {
+          "t": "Han blev chef",
+          "r": "lost"
+        },
+        {
+          "t": "Han sa upp sig",
+          "r": "lost"
+        },
+        {
+          "t": "Chefen gick hem tidigt",
+          "r": "lost"
+        }
+      ],
+      "why": "Han låter stolt, men ”not to come back” betyder att han inte har jobbet kvar."
+    },
+    {
+      "id": "vroutine-st-10",
+      "i": 2,
+      "w": "to make the bed",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a blanket",
+              "en": "filten"
+            },
+            {
+              "w": "a duvet",
+              "en": "täcket"
+            },
+            {
+              "w": "a sheet",
+              "en": "lakanet"
+            },
+            {
+              "w": "a towel",
+              "en": "badlakanet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bedspread",
+              "en": "överkastet"
+            },
+            {
+              "w": "a cushion",
+              "en": "prydnadskudden"
+            },
+            {
+              "w": "a quilt",
+              "en": "lapptäcket"
+            },
+            {
+              "w": "a sheepskin",
+              "en": "fårskinnet"
+            }
+          ]
+        }
+      },
+      "say": "You made the bed with the {A} on top. On top! I took a deep breath and put the {B} there.",
+      "en": "Du bäddade sängen med {A} överst. Överst! Jag tog ett djupt andetag och lade {B} där.",
+      "ask": "Vad ligger överst nu?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "{A} och {B} bredvid varandra",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Hans pyjamas",
+          "r": "lost"
+        },
+        {
+          "t": "En tidning",
+          "r": "lost"
+        }
+      ],
+      "why": "Han flyttade om: nu är det {B} som ligger överst."
+    },
+    {
+      "id": "vroutine-st-11",
+      "i": 18,
+      "w": "to oversleep",
+      "v": "whirlwind@4",
+      "say": "I overslept, ran out in my slippers, and three strangers asked where I bought them!",
+      "en": "Jag försov mig, sprang ut i tofflorna, och tre främlingar frågade var jag hade köpt dem!",
+      "ask": "Hur gick det med tofflorna?",
+      "answers": [
+        {
+          "t": "Folk gillade dem",
+          "r": "right"
+        },
+        {
+          "t": "Någon stal dem",
+          "r": "lost"
+        },
+        {
+          "t": "Han tappade dem",
+          "r": "lost"
+        },
+        {
+          "t": "Han sålde dem till främlingar",
+          "r": "literal"
+        },
+        {
+          "t": "De gick sönder",
+          "r": "lost"
+        },
+        {
+          "t": "Polisen tog dem",
+          "r": "lost"
+        }
+      ],
+      "why": "Man frågar var något är köpt när man själv vill ha det."
+    },
+    {
+      "id": "vroutine-st-12",
+      "i": 13,
+      "w": "to walk the dog",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a brother",
+              "en": "en bror"
+            },
+            {
+              "w": "a cousin",
+              "en": "en kusin"
+            },
+            {
+              "w": "a flatmate",
+              "en": "en rumskompis"
+            },
+            {
+              "w": "an uncle",
+              "en": "en farbror"
+            },
+            {
+              "w": "a sister",
+              "en": "en syster"
+            },
+            {
+              "w": "a son",
+              "en": "en son"
+            }
+          ]
+        }
+      },
+      "say": "My {A} loves the rain, and so does the dog. Somebody has to hold the door, so I’ll do that.",
+      "en": "Min {A} älskar regnet, och det gör hunden också. Någon måste hålla upp dörren, så det gör jag.",
+      "ask": "Vem går ut med hunden?",
+      "answers": [
+        {
+          "t": "Hans {A}",
+          "r": "right"
+        },
+        {
+          "t": "Han själv",
+          "r": "literal"
+        },
+        {
+          "t": "Han och hans {A}",
+          "r": "added"
+        },
+        {
+          "t": "Hunden går själv",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen, det regnar ju",
+          "r": "lost"
+        },
+        {
+          "t": "En granne",
+          "r": "lost"
+        }
+      ],
+      "why": "Han håller bara upp dörren. Den som ”älskar regnet” får gå."
+    },
+    {
+      "id": "vroutine-st-13",
+      "i": 14,
+      "w": "to fall asleep",
+      "v": "literal@5",
+      "say": "You said that my story made you fall asleep. I have written it down under ‘useful’.",
+      "en": "Du sa att min historia fick dig att somna. Jag har skrivit upp det under ”nyttigt”.",
+      "ask": "Hur var historien, egentligen?",
+      "answers": [
+        {
+          "t": "Tråkig",
+          "r": "right"
+        },
+        {
+          "t": "Nyttig",
+          "r": "literal"
+        },
+        {
+          "t": "Spännande",
+          "r": "lost"
+        },
+        {
+          "t": "Läskig",
+          "r": "lost"
+        },
+        {
+          "t": "Väldigt rolig",
+          "r": "lost"
+        },
+        {
+          "t": "Alldeles för kort",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som somnar av en historia är uttråkad. Han tar det som beröm."
+    },
+    {
+      "id": "vroutine-st-14",
+      "i": 9,
+      "w": "to do the laundry",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a jumper",
+              "en": "tröjan"
+            },
+            {
+              "w": "a cardigan",
+              "en": "koftan"
+            },
+            {
+              "w": "a wool coat",
+              "en": "yllekappan"
+            },
+            {
+              "w": "a sweatshirt",
+              "en": "collegetröjan"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            }
+          ]
+        }
+      },
+      "say": "She did the laundry on ‘very hot’. The {A} is a perfect fit now. For the cat.",
+      "en": "Hon tvättade på ”väldigt varmt”. {A} sitter perfekt nu. På katten.",
+      "ask": "Vad hände med {A}?",
+      "answers": [
+        {
+          "t": "Plagget krympte",
+          "r": "right"
+        },
+        {
+          "t": "Plagget blev perfekt",
+          "r": "literal"
+        },
+        {
+          "t": "Plagget blev rosa",
+          "r": "lost"
+        },
+        {
+          "t": "Katten fick det i present",
+          "r": "literal"
+        },
+        {
+          "t": "Plagget försvann",
+          "r": "lost"
+        },
+        {
+          "t": "Plagget torkade aldrig",
+          "r": "lost"
+        }
+      ],
+      "why": "Det som passar en katt har krympt i tvätten."
+    },
+    {
+      "id": "vroutine-st-15",
+      "i": 21,
+      "w": "to sweep",
+      "v": "undecided@3",
+      "say": "I’ll sweep the balcony as soon as the spider has moved out. But she’s just bought curtains, I think.",
+      "en": "Jag sopar balkongen så fort spindeln har flyttat ut. Men hon har precis köpt gardiner, tror jag.",
+      "ask": "När blir balkongen sopad?",
+      "answers": [
+        {
+          "t": "Nog inte på länge",
+          "r": "right"
+        },
+        {
+          "t": "I dag, spindeln flyttar nu",
+          "r": "literal"
+        },
+        {
+          "t": "Varje kväll",
+          "r": "lost"
+        },
+        {
+          "t": "Före frukost",
+          "r": "lost"
+        },
+        {
+          "t": "När gardinerna är tvättade",
+          "r": "lost"
+        },
+        {
+          "t": "Den är redan sopad",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som skaffar gardiner tänker stanna. Han skjuter upp det."
+    },
+    {
+      "id": "vroutine-st-16",
+      "i": 3,
+      "w": "to commute",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a ferry",
+              "en": "en färja"
+            },
+            {
+              "w": "a motorboat",
+              "en": "en motorbåt"
+            },
+            {
+              "w": "a water taxi",
+              "en": "en vattentaxi"
+            },
+            {
+              "w": "a sailing boat",
+              "en": "en segelbåt"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a train",
+              "en": "ett tåg"
+            },
+            {
+              "w": "a tram",
+              "en": "en spårvagn"
+            },
+            {
+              "w": "a bus",
+              "en": "en buss"
+            },
+            {
+              "w": "a bike",
+              "en": "en cykel"
+            },
+            {
+              "w": "a car",
+              "en": "en bil"
+            }
+          ]
+        }
+      },
+      "say": "I could commute by {A}, but I get seasick on escalators. So here I am, by {B}, like a normal person.",
+      "en": "Jag skulle kunna pendla med {A}, men jag blir sjösjuk i rulltrappor. Så här är jag, med {B}, som en normal människa.",
+      "ask": "Hur tar han sig till jobbet?",
+      "answers": [
+        {
+          "t": "Med {B}",
+          "r": "right"
+        },
+        {
+          "t": "Med {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Med {A} och sedan {B}",
+          "r": "added"
+        },
+        {
+          "t": "Med rulltrappan",
+          "r": "literal"
+        },
+        {
+          "t": "Till fots",
+          "r": "lost"
+        },
+        {
+          "t": "Han jobbar hemma",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som blir sjösjuk av så lite åker inte med {A}."
+    },
+    {
+      "id": "vroutine-st-17",
+      "i": 22,
+      "w": "to stay up",
+      "v": "deadpan@3",
+      "say": "I stayed up for your birthday. Until midnight. With people. Next year I might even take off my coat.",
+      "en": "Jag var uppe för din födelsedag. Till midnatt. Med folk. Nästa år tar jag kanske till och med av mig kappan.",
+      "ask": "Hur hade hon det på festen?",
+      "answers": [
+        {
+          "t": "Bra, på sitt sätt",
+          "r": "right"
+        },
+        {
+          "t": "Hon hatade varje minut",
+          "r": "lost"
+        },
+        {
+          "t": "Hon frös hela kvällen",
+          "r": "literal"
+        },
+        {
+          "t": "Hon var inte där",
+          "r": "lost"
+        },
+        {
+          "t": "Hon grälade med alla",
+          "r": "lost"
+        },
+        {
+          "t": "Hon somnade före midnatt",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon stannade till midnatt och tänker komma nästa år också."
+    },
+    {
+      "id": "vroutine-st-18",
+      "i": 4,
+      "w": "to take the bus",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a museum",
+              "en": "museet"
+            },
+            {
+              "w": "a castle",
+              "en": "slottet"
+            },
+            {
+              "w": "an aquarium",
+              "en": "akvariet"
+            },
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "a palace",
+              "en": "palatset"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hotel",
+              "en": "hotellet"
+            },
+            {
+              "w": "a farm",
+              "en": "bondgården"
+            },
+            {
+              "w": "a theatre",
+              "en": "teatern"
+            },
+            {
+              "w": "a bookshop",
+              "en": "bokhandeln"
+            },
+            {
+              "w": "a harbour",
+              "en": "hamnen"
+            }
+          ]
+        }
+      },
+      "say": "We can take the bus to the {A}, which is closed on Mondays, or to the {B}, which has cake. It’s Monday.",
+      "en": "Vi kan ta bussen till {A}, som är stängt på måndagar, eller till {B}, där det finns tårta. Det är måndag.",
+      "ask": "Vart åker de?",
+      "answers": [
+        {
+          "t": "Till {B}",
+          "r": "right"
+        },
+        {
+          "t": "Till {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Till {A} och sedan till {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenstans, det är måndag",
+          "r": "literal"
+        },
+        {
+          "t": "Hem",
+          "r": "lost"
+        },
+        {
+          "t": "Till jobbet",
+          "r": "lost"
+        }
+      ],
+      "why": "På måndagar är {A} stängt, så det blir tårta."
+    },
+    {
+      "id": "vroutine-st-19",
+      "i": 19,
+      "w": "to set an alarm",
+      "v": "literal@5",
+      "say": "I set an alarm and was first at school. After three hours I noticed a detail. It was Sunday.",
+      "en": "Jag ställde klockan och var först i skolan. Efter tre timmar lade jag märke till en detalj. Det var söndag.",
+      "ask": "Varför kom ingen annan?",
+      "answers": [
+        {
+          "t": "De var lediga",
+          "r": "right"
+        },
+        {
+          "t": "De försov sig",
+          "r": "lost"
+        },
+        {
+          "t": "De gick till fel skola",
+          "r": "lost"
+        },
+        {
+          "t": "Han var för snabb",
+          "r": "literal"
+        },
+        {
+          "t": "De var sjuka",
+          "r": "lost"
+        },
+        {
+          "t": "Bussen gick sönder",
+          "r": "lost"
+        }
+      ],
+      "why": "På söndagar är skolan stängd. Han märkte det sist av alla."
+    },
+    {
+      "id": "vroutine-st-20",
+      "i": 20,
+      "w": "to feed",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a dog",
+              "en": "hunden"
+            },
+            {
+              "w": "a parrot",
+              "en": "papegojan"
+            },
+            {
+              "w": "a rabbit",
+              "en": "kaninen"
+            },
+            {
+              "w": "a goose",
+              "en": "gåsen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cat",
+              "en": "katten"
+            },
+            {
+              "w": "a hedgehog",
+              "en": "igelkotten"
+            },
+            {
+              "w": "a guinea pig",
+              "en": "marsvinet"
+            },
+            {
+              "w": "a tortoise",
+              "en": "sköldpaddan"
+            }
+          ]
+        }
+      },
+      "say": "He feeds the {A} at the table and wonders why the {B} sleeps at my place. One of them has manners.",
+      "en": "Han matar {A} vid bordet och undrar varför {B} sover hos mig. En av dem har stil.",
+      "ask": "Vilket djur gillar han bäst?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Båda två",
+          "r": "added"
+        },
+        {
+          "t": "Inget, båda saknar stil",
+          "r": "literal"
+        },
+        {
+          "t": "Grannens häst",
+          "r": "lost"
+        },
+        {
+          "t": "Sin egen fågel",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som sover hos honom är den som ”har stil”: {B}."
+    },
+    {
+      "id": "vroutine-st-21",
+      "i": 23,
+      "w": "to get undressed",
+      "v": "undecided@3",
+      "say": "I’d love to swim. But first I’d have to get undressed, and the beach has people. And people have eyes.",
+      "en": "Jag skulle gärna bada. Men först måste jag klä av mig, och på stranden finns det folk. Och folk har ögon.",
+      "ask": "Varför badar han inte?",
+      "answers": [
+        {
+          "t": "Han är blyg",
+          "r": "right"
+        },
+        {
+          "t": "Vattnet är för kallt",
+          "r": "lost"
+        },
+        {
+          "t": "Han kan inte simma",
+          "r": "lost"
+        },
+        {
+          "t": "Han har ont i ögonen",
+          "r": "literal"
+        },
+        {
+          "t": "Han har glömt badbyxorna",
+          "r": "lost"
+        },
+        {
+          "t": "Stranden är stängd",
+          "r": "lost"
+        }
+      ],
+      "why": "Problemet är inte vattnet utan att någon kan se honom."
+    },
+    {
+      "id": "vroutine-st-22",
+      "i": 1,
+      "w": "to put on make-up",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a paintbrush",
+              "en": "penseln"
+            },
+            {
+              "w": "a spoon",
+              "en": "skeden"
+            },
+            {
+              "w": "a toothbrush",
+              "en": "tandborsten"
+            },
+            {
+              "w": "a feather",
+              "en": "fjädern"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sponge",
+              "en": "svampen"
+            },
+            {
+              "w": "a make-up brush",
+              "en": "sminkborsten"
+            },
+            {
+              "w": "a powder puff",
+              "en": "pudervippan"
+            },
+            {
+              "w": "a comb",
+              "en": "kammen"
+            }
+          ]
+        }
+      },
+      "say": "I put on make-up with {A+} today. The {B} was in the dishwasher. Don’t ask why. I don’t know why.",
+      "en": "Jag sminkade mig med {A+} i dag. {B} låg i diskmaskinen. Fråga inte varför. Jag vet inte varför.",
+      "ask": "Vilken sak använde han?",
+      "answers": [
+        {
+          "t": "{A}",
+          "r": "right"
+        },
+        {
+          "t": "{B}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Diskmaskinen",
+          "r": "literal"
+        },
+        {
+          "t": "Bara fingrarna",
+          "r": "lost"
+        },
+        {
+          "t": "En spegel",
+          "r": "lost"
+        }
+      ],
+      "why": "{B} låg i diskmaskinen, så han fick ta något annat."
+    },
+    {
+      "id": "vroutine-st-23",
+      "i": 16,
+      "w": "to get ready",
+      "v": "fewwords@4",
+      "say": "You’re getting ready. New shirt. Hair done. It’s windy out. Take a hat.",
+      "en": "Du gör dig i ordning. Ny skjorta. Fixat håret. Det blåser ute. Ta en mössa.",
+      "ask": "Varför säger han det?",
+      "answers": [
+        {
+          "t": "Han vill rädda frisyren",
+          "r": "right"
+        },
+        {
+          "t": "Han tycker att håret är fult",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill låna skjortan",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill att gästen stannar hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Han säljer mössor",
+          "r": "lost"
+        },
+        {
+          "t": "Han är avundsjuk",
+          "r": "lost"
+        }
+      ],
+      "why": "Han har märkt frisyren och ger ett praktiskt råd. Det är hans sätt att bry sig."
+    },
+    {
+      "id": "vroutine-st-24",
+      "i": 8,
+      "w": "to drop off",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a rabbit",
+              "en": "kaninen"
+            },
+            {
+              "w": "a hamster",
+              "en": "hamstern"
+            },
+            {
+              "w": "a hen",
+              "en": "hönan"
+            },
+            {
+              "w": "a puppy",
+              "en": "valpen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a goose",
+              "en": "gåsen"
+            },
+            {
+              "w": "a pony",
+              "en": "ponnyn"
+            },
+            {
+              "w": "a parrot",
+              "en": "papegojan"
+            },
+            {
+              "w": "a llama",
+              "en": "laman"
+            },
+            {
+              "w": "a turkey",
+              "en": "kalkonen"
+            }
+          ]
+        }
+      },
+      "say": "I’ll gladly drop off the {A} at your aunt’s. The {B}, sadly, remembers me. Perhaps your brother could drive that one?",
+      "en": "Jag lämnar gärna {A} hos din moster. {B}, tyvärr, minns mig. Kanske kan din bror köra den?",
+      "ask": "Vilket djur vill han slippa köra?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, han gör det gärna",
+          "r": "literal"
+        },
+        {
+          "t": "Mosterns katt",
+          "r": "lost"
+        },
+        {
+          "t": "Broderns hund",
+          "r": "lost"
+        }
+      ],
+      "why": "”Sadly, remembers me”: de två har en historia. Någon annan får köra {B}."
+    },
+    {
+      "id": "vroutine-st-25",
+      "i": 5,
+      "w": "to start work",
+      "v": "bigtalk@3",
+      "say": "I start work before everyone else. In spirit. My body follows at about eleven.",
+      "en": "Jag börjar jobba före alla andra. I anden. Kroppen följer efter vid elva.",
+      "ask": "När kommer han till jobbet?",
+      "answers": [
+        {
+          "t": "Vid elva",
+          "r": "right"
+        },
+        {
+          "t": "Före alla andra",
+          "r": "literal"
+        },
+        {
+          "t": "Mitt i natten",
+          "r": "lost"
+        },
+        {
+          "t": "Klockan åtta",
+          "r": "lost"
+        },
+        {
+          "t": "Efter lunch",
+          "r": "lost"
+        },
+        {
+          "t": "Aldrig",
+          "r": "lost"
+        }
+      ],
+      "why": "”In spirit” betyder att han inte är där. Kroppen kommer vid elva."
+    },
+    {
+      "id": "vroutine-st-26",
+      "i": 11,
+      "w": "to vacuum",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a hall",
+              "en": "hallen"
+            },
+            {
+              "w": "a bedroom",
+              "en": "sovrummet"
+            },
+            {
+              "w": "an attic",
+              "en": "vinden"
+            },
+            {
+              "w": "a cellar",
+              "en": "källaren"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a kitchen",
+              "en": "köket"
+            },
+            {
+              "w": "a bathroom",
+              "en": "badrummet"
+            },
+            {
+              "w": "a living room",
+              "en": "vardagsrummet"
+            },
+            {
+              "w": "a study",
+              "en": "arbetsrummet"
+            }
+          ]
+        }
+      },
+      "say": "You may vacuum the {A}. The {B} is mine. I use a small brush, and I need to be alone.",
+      "en": "Du får dammsuga {A}. {B} är mitt. Jag använder en liten borste, och jag måste vara ensam.",
+      "ask": "Vilket rum får du dammsuga?",
+      "answers": [
+        {
+          "t": "Bara {A}",
+          "r": "right"
+        },
+        {
+          "t": "Bara {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Inget rum",
+          "r": "lost"
+        },
+        {
+          "t": "Alla rum utom {A}",
+          "r": "lost"
+        },
+        {
+          "t": "Ett litet rum",
+          "r": "literal"
+        }
+      ],
+      "why": "{B} vill han sköta själv, med sin lilla borste."
+    },
+    {
+      "id": "vroutine-st-27",
+      "i": 0,
+      "w": "to shave",
+      "v": "whirlwind@4",
+      "say": "I shaved off my beard and my own dog asked to see my passport!",
+      "en": "Jag rakade av mig skägget och min egen hund bad att få se mitt pass!",
+      "ask": "Varför gjorde hunden så?",
+      "answers": [
+        {
+          "t": "Han kände inte igen honom",
+          "r": "right"
+        },
+        {
+          "t": "Hunden ville resa",
+          "r": "literal"
+        },
+        {
+          "t": "Hunden var hungrig",
+          "r": "lost"
+        },
+        {
+          "t": "Han hade varit borta länge",
+          "r": "lost"
+        },
+        {
+          "t": "Hunden var arg",
+          "r": "lost"
+        },
+        {
+          "t": "Hunden hade tappat sitt pass",
+          "r": "literal"
+        }
+      ],
+      "why": "Utan skägg såg han ut som en främling."
+    },
+    {
+      "id": "vroutine-st-28",
+      "i": 24,
+      "w": "to turn off",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a radio",
+              "en": "radion"
+            },
+            {
+              "w": "a computer",
+              "en": "datorn"
+            },
+            {
+              "w": "a doorbell",
+              "en": "dörrklockan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a TV",
+              "en": "tv:n"
+            },
+            {
+              "w": "a fan",
+              "en": "fläkten"
+            },
+            {
+              "w": "a heater",
+              "en": "värmefläkten"
+            },
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            }
+          ]
+        }
+      },
+      "say": "Turn off the {A}, by all means. If you touch the {B}, I’ll have to get up, and nobody wants that.",
+      "en": "Stäng gärna av {A}. Om du rör {B} måste jag resa mig, och det vill ingen.",
+      "ask": "Vad ska vara på?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "Bara väckarklockan",
+          "r": "literal"
+        },
+        {
+          "t": "Dammsugaren",
+          "r": "lost"
+        }
+      ],
+      "why": "Det milda hotet gäller {B}: den ska vara på."
+    },
+    {
+      "id": "vroutine-st-29",
+      "i": 17,
+      "w": "to have a lie-in",
+      "v": "literal@5",
+      "say": "On my day off I had a lie-in until 6:20. I usually get up at 6:15. It felt a little wild.",
+      "en": "På min lediga dag hade jag sovmorgon till 6.20. Jag brukar gå upp 6.15. Det kändes lite vilt.",
+      "ask": "Hur mycket längre sov han?",
+      "answers": [
+        {
+          "t": "Fem minuter",
+          "r": "right"
+        },
+        {
+          "t": "En timme",
+          "r": "lost"
+        },
+        {
+          "t": "Halva dagen",
+          "r": "literal"
+        },
+        {
+          "t": "Tjugo minuter",
+          "r": "lost"
+        },
+        {
+          "t": "Inte alls",
+          "r": "lost"
+        },
+        {
+          "t": "Hela natten",
+          "r": "lost"
+        }
+      ],
+      "why": "Fem minuter extra är en vild sovmorgon för honom."
+    },
+    {
+      "id": "vroutine-st-30",
+      "i": 15,
+      "w": "to be late",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a singer",
+              "en": "sångaren"
+            },
+            {
+              "w": "a magician",
+              "en": "trollkarlen"
+            },
+            {
+              "w": "a clown",
+              "en": "clownen"
+            },
+            {
+              "w": "a photographer",
+              "en": "fotografen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cook",
+              "en": "kocken"
+            },
+            {
+              "w": "a pianist",
+              "en": "pianisten"
+            },
+            {
+              "w": "a gardener",
+              "en": "trädgårdsmästaren"
+            },
+            {
+              "w": "a waiter",
+              "en": "servitören"
+            }
+          ]
+        }
+      },
+      "say": "The {A} was late. The {B} was on time and said nothing about it. Guess who I’m calling next year.",
+      "en": "{A} kom för sent. {B} kom i tid och sa ingenting om det. Gissa vem jag ringer nästa år.",
+      "ask": "Vem får komma tillbaka?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, han ringer bara",
+          "r": "literal"
+        },
+        {
+          "t": "Någon helt ny",
+          "r": "lost"
+        },
+        {
+          "t": "Hans mamma",
+          "r": "lost"
+        }
+      ],
+      "why": "Punktlig och tyst: precis vad han uppskattar."
+    },
+    {
+      "id": "vroutine-st-31",
+      "i": 7,
+      "w": "to pick up",
+      "v": "undecided@3",
+      "say": "I said I’d pick her up at the station. It has four exits. I’ve been to all of them. Twice.",
+      "en": "Jag sa att jag skulle hämta henne på stationen. Den har fyra utgångar. Jag har varit vid alla. Två gånger.",
+      "ask": "Hur går det för honom?",
+      "answers": [
+        {
+          "t": "Han har inte hittat henne än",
+          "r": "right"
+        },
+        {
+          "t": "De är redan hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Han har glömt att åka dit",
+          "r": "lost"
+        },
+        {
+          "t": "Han räknar utgångar åt stationen",
+          "r": "literal"
+        },
+        {
+          "t": "Hon ångrade sig",
+          "r": "lost"
+        },
+        {
+          "t": "Han väntar lugnt vid en utgång",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som har sprungit runt två varv letar fortfarande."
+    },
+    {
+      "id": "vroutine-st-32",
+      "i": 12,
+      "w": "to take out the rubbish",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a lamp",
+              "en": "en lampa"
+            },
+            {
+              "w": "a chair",
+              "en": "en stol"
+            },
+            {
+              "w": "a mirror",
+              "en": "en spegel"
+            },
+            {
+              "w": "a rocking horse",
+              "en": "en gunghäst"
+            },
+            {
+              "w": "a drum",
+              "en": "en trumma"
+            }
+          ]
+        }
+      },
+      "say": "I took out the rubbish and came back with {A+}. My wife looked at it and slowly opened the front door again.",
+      "en": "Jag gick ut med soporna och kom tillbaka med {A+}. Min fru tittade och öppnade långsamt ytterdörren igen.",
+      "ask": "Vad vill hans fru?",
+      "answers": [
+        {
+          "t": "Att fyndet ska ut",
+          "r": "right"
+        },
+        {
+          "t": "Att han hämtar ett till",
+          "r": "lost"
+        },
+        {
+          "t": "Att få in lite luft",
+          "r": "literal"
+        },
+        {
+          "t": "Att han lagar det",
+          "r": "lost"
+        },
+        {
+          "t": "Att han går till jobbet",
+          "r": "lost"
+        },
+        {
+          "t": "Att grannarna får se det",
+          "r": "lost"
+        }
+      ],
+      "why": "Dörren säger det hon inte säger: det ska ut igen."
+    },
+    {
+      "id": "vroutine-st-33",
+      "i": 13,
+      "w": "to walk the dog",
+      "v": "deadpan@3",
+      "say": "I don’t like the dog. I walk him three times a day for the air. The balcony also has air. Don’t mention it.",
+      "en": "Jag gillar inte hunden. Jag går ut med honom tre gånger om dagen för luftens skull. På balkongen finns också luft. Säg inget.",
+      "ask": "Varför går hon ut med hunden?",
+      "answers": [
+        {
+          "t": "Hon tycker om honom",
+          "r": "right"
+        },
+        {
+          "t": "Hon behöver frisk luft",
+          "r": "literal"
+        },
+        {
+          "t": "Hon får betalt",
+          "r": "lost"
+        },
+        {
+          "t": "Hon vill träffa folk",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har ingen balkong",
+          "r": "lost"
+        },
+        {
+          "t": "Hon förlorade ett vad",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon avslöjar sig själv: luft finns på balkongen också."
+    },
+    {
+      "id": "vroutine-st-34",
+      "i": 10,
+      "w": "to iron",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a shirt",
+              "en": "skjortan"
+            },
+            {
+              "w": "a dress",
+              "en": "klänningen"
+            },
+            {
+              "w": "a skirt",
+              "en": "kjolen"
+            },
+            {
+              "w": "a blouse",
+              "en": "blusen"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a jacket",
+              "en": "kavajen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a shirt",
+              "en": "skjortan"
+            },
+            {
+              "w": "a dress",
+              "en": "klänningen"
+            },
+            {
+              "w": "a skirt",
+              "en": "kjolen"
+            },
+            {
+              "w": "a blouse",
+              "en": "blusen"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a jacket",
+              "en": "kavajen"
+            }
+          ]
+        }
+      },
+      "say": "I was going to iron the {A}, but a few lines give it character. The {B} has too much character, even for me.",
+      "en": "Jag tänkte stryka {A}, men några veck ger karaktär. {B} har för mycket karaktär, till och med för mig.",
+      "ask": "Vad stryker han till slut?",
+      "answers": [
+        {
+          "t": "{B}",
+          "r": "right"
+        },
+        {
+          "t": "{A}",
+          "r": "refused"
+        },
+        {
+          "t": "{A} och {B}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting",
+          "r": "lost"
+        },
+        {
+          "t": "En karaktär",
+          "r": "literal"
+        },
+        {
+          "t": "Gardinerna",
+          "r": "lost"
+        }
+      ],
+      "why": "”Character” är hans ord för skrynklor. {B} är för skrynklig."
+    },
+    {
+      "id": "vroutine-st-35",
+      "i": 20,
+      "w": "to feed",
+      "v": "literal@5",
+      "say": "The cat told you that nobody had fed her. The cat lied. I have a list.",
+      "en": "Katten sa till dig att ingen hade matat henne. Katten ljög. Jag har en lista.",
+      "ask": "Hur är det med katten?",
+      "answers": [
+        {
+          "t": "Hon har redan ätit",
+          "r": "right"
+        },
+        {
+          "t": "Ingen har matat henne",
+          "r": "literal"
+        },
+        {
+          "t": "Hon är sjuk",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har rymt",
+          "r": "lost"
+        },
+        {
+          "t": "Hon har ätit listan",
+          "r": "literal"
+        },
+        {
+          "t": "Hon vägrar äta",
+          "r": "lost"
+        }
+      ],
+      "why": "På hans lista står det att katten har fått mat."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vroutine-wf-1",
+      "i": 5,
+      "w": "to start work",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He starts work at ___, so when the bakery opened at six, the bread was ___.",
+      "en": "Han börjar jobba klockan fyra, så när bageriet öppnade klockan sex var brödet klart.",
+      "options": [
+        [
+          "four",
+          "ready"
+        ],
+        [
+          "four",
+          "missing"
+        ],
+        [
+          "seven",
+          "ready"
+        ],
+        [
+          "noon",
+          "ready"
+        ],
+        [
+          "four",
+          "raw"
+        ],
+        [
+          "noon",
+          "warm"
+        ]
+      ],
+      "why": "Två timmar före öppning räcker: brödet hinner bli klart."
+    },
+    {
+      "id": "vroutine-wf-2",
+      "i": 9,
+      "w": "to do the laundry",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I washed my wool jumper at ninety degrees. Now it’s ___, and my niece’s doll looks ___ in it.",
+      "en": "Jag tvättade min ylletröja i nittio grader. Nu är den pytteliten, och min systerdotters docka är jättefin i den.",
+      "options": [
+        [
+          "tiny",
+          "lovely"
+        ],
+        [
+          "tiny",
+          "lost"
+        ],
+        [
+          "huge",
+          "lovely"
+        ],
+        [
+          "huge",
+          "lost"
+        ],
+        [
+          "longer",
+          "lovely"
+        ],
+        [
+          "longer",
+          "lost"
+        ]
+      ],
+      "why": "Ylle krymper i varmt vatten, så nu passar den en docka."
+    },
+    {
+      "id": "vroutine-wf-3",
+      "i": 18,
+      "w": "to oversleep",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "I overslept by three hours, and nobody noticed. It was ___.",
+      "en": "Jag försov mig tre timmar, och ingen märkte det. Det var söndag.",
+      "options": [
+        [
+          "Sunday"
+        ],
+        [
+          "exam day"
+        ],
+        [
+          "my wedding"
+        ],
+        [
+          "my turn to open the shop"
+        ],
+        [
+          "the day of my big speech"
+        ],
+        [
+          "my first day at school"
+        ]
+      ],
+      "why": "Bara en ledig dag kan man försova sig utan att någon märker det."
+    },
+    {
+      "id": "vroutine-wf-4",
+      "i": 24,
+      "w": "to turn off",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Don’t turn off the lamp. She’s ___, and the stairs are ___.",
+      "en": "Släck inte lampan. Hon kommer hem sent, och trappan är mörk.",
+      "options": [
+        [
+          "coming home late",
+          "dark"
+        ],
+        [
+          "already here",
+          "dark"
+        ],
+        [
+          "coming home late",
+          "lit"
+        ],
+        [
+          "asleep upstairs",
+          "dark"
+        ],
+        [
+          "already here",
+          "lit"
+        ],
+        [
+          "asleep upstairs",
+          "lit"
+        ]
+      ],
+      "why": "Lampan behövs för någon som ska gå i en mörk trappa."
+    },
+    {
+      "id": "vroutine-wf-5",
+      "i": 8,
+      "w": "to drop off",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "I’d love to drop you off at the airport with all your suitcases, but I came ___.",
+      "en": "Jag skulle gärna köra dig och alla dina resväskor till flygplatsen, men jag kom på cykel.",
+      "options": [
+        [
+          "by bike"
+        ],
+        [
+          "by car"
+        ],
+        [
+          "in my van"
+        ],
+        [
+          "with plenty of time"
+        ],
+        [
+          "straight from the petrol station"
+        ],
+        [
+          "just to help you"
+        ]
+      ],
+      "why": "”But” kräver ett hinder: man kan inte ta resväskorna på en cykel."
+    },
+    {
+      "id": "vroutine-wf-6",
+      "i": 17,
+      "w": "to have a lie-in",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "I’m a master of the lie-in. I got up at ___ yesterday, and everyone else was eating ___.",
+      "en": "Jag är en mästare på sovmorgon. I går gick jag upp klockan tolv, och alla andra åt lunch.",
+      "options": [
+        [
+          "noon",
+          "lunch"
+        ],
+        [
+          "six",
+          "lunch"
+        ],
+        [
+          "noon",
+          "breakfast"
+        ],
+        [
+          "six",
+          "breakfast"
+        ],
+        [
+          "five",
+          "lunch"
+        ],
+        [
+          "seven",
+          "dinner"
+        ]
+      ],
+      "why": "En riktig sovmorgon varar tills de andra äter lunch."
+    },
+    {
+      "id": "vroutine-wf-7",
+      "i": 10,
+      "w": "to iron",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "You ironed silk on the hottest setting? This morning my shirt had a ___. Now it has a ___.",
+      "en": "Strök du siden på högsta värmen? I morse hade min skjorta en krage. Nu har den ett hål.",
+      "options": [
+        [
+          "collar",
+          "hole"
+        ],
+        [
+          "hole",
+          "collar"
+        ],
+        [
+          "hole",
+          "button"
+        ],
+        [
+          "collar",
+          "pocket"
+        ],
+        [
+          "stain",
+          "button"
+        ],
+        [
+          "pocket",
+          "collar"
+        ]
+      ],
+      "why": "Ett för varmt strykjärn bränner hål i siden."
+    },
+    {
+      "id": "vroutine-wf-8",
+      "i": 13,
+      "w": "to walk the dog",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "I walked the dog past a ___, he jumped, and now we own eleven ___!",
+      "en": "Jag gick förbi ett korvstånd med hunden, han hoppade, och nu äger vi elva korvar!",
+      "options": [
+        [
+          "sausage stand",
+          "sausages"
+        ],
+        [
+          "flower shop",
+          "sausages"
+        ],
+        [
+          "sausage stand",
+          "tulips"
+        ],
+        [
+          "bookshop",
+          "tulips"
+        ],
+        [
+          "bookshop",
+          "sausages"
+        ],
+        [
+          "flower shop",
+          "novels"
+        ]
+      ],
+      "why": "Hunden tog det som såldes där: korv."
+    },
+    {
+      "id": "vroutine-wf-9",
+      "i": 16,
+      "w": "to get ready",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "I got ready, read the invitation again, took off my tie and went to bed. The party was ___.",
+      "en": "Jag gjorde mig i ordning, läste inbjudan igen, tog av mig slipsen och gick och lade mig. Festen var i går.",
+      "options": [
+        [
+          "yesterday"
+        ],
+        [
+          "in an hour"
+        ],
+        [
+          "at my best friend’s"
+        ],
+        [
+          "just next door"
+        ],
+        [
+          "about to start"
+        ],
+        [
+          "only for nice people"
+        ]
+      ],
+      "why": "Den som läser inbjudan och lägger sig har missat festen."
+    },
+    {
+      "id": "vroutine-wf-10",
+      "i": 19,
+      "w": "to set an alarm",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "I set the alarm for ___. It rang at ___. The alarm is correct, and I am pleased.",
+      "en": "Jag ställde klockan på 6.10. Den ringde 6.10. Klockan går rätt, och jag är nöjd.",
+      "options": [
+        [
+          "6:10",
+          "6:10"
+        ],
+        [
+          "6:10",
+          "6:30"
+        ],
+        [
+          "6:30",
+          "6:10"
+        ],
+        [
+          "seven",
+          "6:10"
+        ],
+        [
+          "6:10",
+          "seven"
+        ],
+        [
+          "6:30",
+          "seven"
+        ]
+      ],
+      "why": "Han är nöjd för att den ringde precis när den skulle."
+    },
+    {
+      "id": "vroutine-wf-11",
+      "i": 23,
+      "w": "to get undressed",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "He gets undressed on his way to bed. Every morning we pick up his ___.",
+      "en": "Han klär av sig på vägen till sängen. Varje morgon plockar vi upp hans strumpor.",
+      "options": [
+        [
+          "socks"
+        ],
+        [
+          "parcels"
+        ],
+        [
+          "newspaper"
+        ],
+        [
+          "children"
+        ],
+        [
+          "medicine"
+        ],
+        [
+          "post"
+        ]
+      ],
+      "why": "Den som klär av sig på vägen lämnar kläder efter sig."
+    },
+    {
+      "id": "vroutine-wf-12",
+      "i": 15,
+      "w": "to be late",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Am I late? The cake is ___, the guests are ___, and someone is washing my plate.",
+      "en": "Är jag sen? Tårtan är slut, gästerna är på väg hem, och någon diskar min tallrik.",
+      "options": [
+        [
+          "gone",
+          "leaving"
+        ],
+        [
+          "gone",
+          "arriving"
+        ],
+        [
+          "whole",
+          "leaving"
+        ],
+        [
+          "whole",
+          "arriving"
+        ],
+        [
+          "in the oven",
+          "arriving"
+        ],
+        [
+          "in the oven",
+          "leaving"
+        ]
+      ],
+      "why": "Allt pekar på att festen är över."
+    },
+    {
+      "id": "vroutine-wf-13",
+      "i": 1,
+      "w": "to put on make-up",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I put on make-up in the ___, so now one eyebrow is ___.",
+      "en": "Jag sminkade mig i mörkret, så nu är det ena ögonbrynet grönt.",
+      "options": [
+        [
+          "dark",
+          "green"
+        ],
+        [
+          "daylight",
+          "green"
+        ],
+        [
+          "dark",
+          "perfect"
+        ],
+        [
+          "mirror",
+          "green"
+        ],
+        [
+          "dark",
+          "normal"
+        ],
+        [
+          "mirror",
+          "missing"
+        ]
+      ],
+      "why": "I mörkret ser man inte vilken färg man tar."
+    },
+    {
+      "id": "vroutine-wf-14",
+      "i": 22,
+      "w": "to stay up",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I stayed up for you. You came home at ___. I pretended to be ___.",
+      "en": "Jag var uppe för din skull. Du kom hem klockan två på natten. Jag låtsades att jag sov.",
+      "options": [
+        [
+          "2 a.m.",
+          "asleep"
+        ],
+        [
+          "2 a.m.",
+          "awake"
+        ],
+        [
+          "noon",
+          "asleep"
+        ],
+        [
+          "6 p.m.",
+          "asleep"
+        ],
+        [
+          "noon",
+          "awake"
+        ],
+        [
+          "6 p.m.",
+          "awake"
+        ]
+      ],
+      "why": "Hon bryr sig, men vill inte att det märks."
+    },
+    {
+      "id": "vroutine-wf-15",
+      "i": 3,
+      "w": "to commute",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I work at home now, so I commute for ___. I’m still ___.",
+      "en": "Jag jobbar hemma nu, så jag pendlar i nio sekunder. Jag kommer fortfarande för sent.",
+      "options": [
+        [
+          "nine seconds",
+          "late"
+        ],
+        [
+          "nine seconds",
+          "punctual"
+        ],
+        [
+          "two hours",
+          "late"
+        ],
+        [
+          "two hours",
+          "punctual"
+        ],
+        [
+          "all morning",
+          "late"
+        ],
+        [
+          "all morning",
+          "proud"
+        ]
+      ],
+      "why": "”Still” är skämtet: trots nio sekunders resväg kommer han för sent."
+    },
+    {
+      "id": "vroutine-wf-16",
+      "i": 14,
+      "w": "to fall asleep",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "The film was ninety minutes long. You fell asleep at minute ___, so you have seen ___.",
+      "en": "Filmen var nittio minuter lång. Du somnade i minut två, så du har sett nästan ingenting.",
+      "options": [
+        [
+          "two",
+          "almost nothing"
+        ],
+        [
+          "two",
+          "almost everything"
+        ],
+        [
+          "two",
+          "the ending"
+        ],
+        [
+          "eighty",
+          "almost nothing"
+        ],
+        [
+          "eighty",
+          "only the beginning"
+        ],
+        [
+          "two",
+          "the best part twice"
+        ]
+      ],
+      "why": "Efter två minuter har man knappt sett något."
+    },
+    {
+      "id": "vroutine-wf-17",
+      "i": 21,
+      "w": "to sweep",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "He swept the whole floor in one minute. We’re not allowed to lift the ___.",
+      "en": "Han sopade hela golvet på en minut. Vi får inte lyfta på mattan.",
+      "options": [
+        [
+          "rug"
+        ],
+        [
+          "phone"
+        ],
+        [
+          "baby"
+        ],
+        [
+          "lamp"
+        ],
+        [
+          "lid"
+        ],
+        [
+          "piano"
+        ]
+      ],
+      "why": "Så snabbt går det bara om dammet ligger under mattan."
+    },
+    {
+      "id": "vroutine-wf-18",
+      "i": 20,
+      "w": "to feed",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Everyone says they haven’t fed the cat. So why does she look so ___?",
+      "en": "Alla säger att de inte har matat katten. Varför ser hon då så nöjd ut?",
+      "options": [
+        [
+          "pleased"
+        ],
+        [
+          "hungry"
+        ],
+        [
+          "impatient"
+        ],
+        [
+          "interested in my sandwich"
+        ],
+        [
+          "sad"
+        ],
+        [
+          "angry"
+        ]
+      ],
+      "why": "En katt utan mat ser inte nöjd ut. Någon ljuger."
+    },
+    {
+      "id": "vroutine-wf-19",
+      "i": 11,
+      "w": "to vacuum",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I vacuumed up one of my ___, so now I only hear ___ of every song.",
+      "en": "Jag råkade dammsuga upp en av mina hörsnäckor, så nu hör jag bara hälften av varje låt.",
+      "options": [
+        [
+          "earphones",
+          "half"
+        ],
+        [
+          "earphones",
+          "all"
+        ],
+        [
+          "socks",
+          "half"
+        ],
+        [
+          "coins",
+          "half"
+        ],
+        [
+          "earphones",
+          "more"
+        ],
+        [
+          "socks",
+          "all"
+        ]
+      ],
+      "why": "Med en hörsnäcka hör man bara halva ljudet."
+    },
+    {
+      "id": "vroutine-wf-20",
+      "i": 12,
+      "w": "to take out the rubbish",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Took out the rubbish. The bag was ___. The stairs are ___ now.",
+      "en": "Gick ut med soporna. Påsen var trasig. Trappan är kladdig nu.",
+      "options": [
+        [
+          "torn",
+          "sticky"
+        ],
+        [
+          "torn",
+          "clean"
+        ],
+        [
+          "strong",
+          "sticky"
+        ],
+        [
+          "empty",
+          "sticky"
+        ],
+        [
+          "new",
+          "sticky"
+        ],
+        [
+          "torn",
+          "dry"
+        ]
+      ],
+      "why": "Ur en trasig påse rinner det ut i trappan."
+    },
+    {
+      "id": "vroutine-wf-21",
+      "i": 2,
+      "w": "to make the bed",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "I only made ___ of your bed. The cat was asleep on the other ___.",
+      "en": "Jag bäddade bara halva din säng. Katten sov på den andra halvan.",
+      "options": [
+        [
+          "half",
+          "half"
+        ],
+        [
+          "all",
+          "half"
+        ],
+        [
+          "none",
+          "half"
+        ],
+        [
+          "half",
+          "bed"
+        ],
+        [
+          "all",
+          "side"
+        ],
+        [
+          "none",
+          "side"
+        ]
+      ],
+      "why": "Han ville inte väcka katten och lät hennes halva vara."
+    },
+    {
+      "id": "vroutine-wf-22",
+      "i": 4,
+      "w": "to take the bus",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "I took the bus and told everyone it was mine. The driver, who had ___, disagreed.",
+      "en": "Jag tog bussen och sa till alla att den var min. Föraren, som hade nycklarna, höll inte med.",
+      "options": [
+        [
+          "the keys"
+        ],
+        [
+          "a cold"
+        ],
+        [
+          "a nice voice"
+        ],
+        [
+          "two sisters"
+        ],
+        [
+          "grey hair"
+        ],
+        [
+          "a new jacket"
+        ]
+      ],
+      "why": "Den som har nycklarna bestämmer vems bussen är."
+    },
+    {
+      "id": "vroutine-wf-23",
+      "i": 0,
+      "w": "to shave",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "You shaved over the ___ sink? The plates are ___. I need to lie down.",
+      "en": "Rakade du dig över diskhon i köket? Tallrikarna är håriga. Jag måste lägga mig.",
+      "options": [
+        [
+          "kitchen",
+          "hairy"
+        ],
+        [
+          "kitchen",
+          "spotless"
+        ],
+        [
+          "bathroom",
+          "hairy"
+        ],
+        [
+          "bathroom",
+          "spotless"
+        ],
+        [
+          "hotel",
+          "hairy"
+        ],
+        [
+          "garage",
+          "spotless"
+        ]
+      ],
+      "why": "Tallrikarna står i köket, och nu är det skägg på dem."
+    },
+    {
+      "id": "vroutine-wf-24",
+      "i": 7,
+      "w": "to pick up",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "I picked up a ___ at the station, and it ___ all the way home!",
+      "en": "Jag hämtade en tupp på stationen, och den gol hela vägen hem!",
+      "options": [
+        [
+          "rooster",
+          "crowed"
+        ],
+        [
+          "rooster",
+          "melted"
+        ],
+        [
+          "suitcase",
+          "crowed"
+        ],
+        [
+          "ice sculpture",
+          "crowed"
+        ],
+        [
+          "carpet",
+          "melted"
+        ],
+        [
+          "suitcase",
+          "melted"
+        ]
+      ],
+      "why": "Bara en tupp gal."
+    },
+    {
+      "id": "vroutine-wf-25",
+      "i": 6,
+      "w": "to finish work",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I finish work at five, so at ___ I start looking at the ___.",
+      "en": "Jag slutar jobba klockan fem, så klockan fyra börjar jag titta på klockan.",
+      "options": [
+        [
+          "four",
+          "clock"
+        ],
+        [
+          "six",
+          "clock"
+        ],
+        [
+          "four",
+          "sunrise"
+        ],
+        [
+          "eight",
+          "clock"
+        ],
+        [
+          "six",
+          "sunrise"
+        ],
+        [
+          "seven",
+          "clock"
+        ]
+      ],
+      "why": "Sista timmen tittar man på klockan."
+    },
+    {
+      "id": "vroutine-wf-26",
+      "i": 24,
+      "w": "to turn off",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "I turned off every lamp, but the room was still ___. This is called daytime.",
+      "en": "Jag släckte alla lampor, men rummet var fortfarande ljust. Det kallas dag.",
+      "options": [
+        [
+          "bright"
+        ],
+        [
+          "dark"
+        ],
+        [
+          "small"
+        ],
+        [
+          "empty"
+        ],
+        [
+          "cold"
+        ],
+        [
+          "quiet"
+        ]
+      ],
+      "why": "På dagen är det ljust även utan lampor."
+    },
+    {
+      "id": "vroutine-wf-27",
+      "i": 18,
+      "w": "to oversleep",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He overslept by two hours and was still the ___ person there. The others had ___ even longer.",
+      "en": "Han försov sig två timmar och var ändå först på plats. De andra hade sovit ännu längre.",
+      "options": [
+        [
+          "first",
+          "slept"
+        ],
+        [
+          "last",
+          "slept"
+        ],
+        [
+          "first",
+          "worked"
+        ],
+        [
+          "last",
+          "worked"
+        ],
+        [
+          "first",
+          "waited"
+        ],
+        [
+          "last",
+          "waited"
+        ]
+      ],
+      "why": "Han kom sent, men de andra kom ännu senare."
+    },
+    {
+      "id": "vroutine-wf-28",
+      "i": 16,
+      "w": "to get ready",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I’ve been getting ready for two hours, and I’m still wearing my ___.",
+      "en": "Jag har gjort mig i ordning i två timmar, och jag har fortfarande pyjamas på mig.",
+      "options": [
+        [
+          "pyjamas"
+        ],
+        [
+          "best shoes"
+        ],
+        [
+          "new shirt"
+        ],
+        [
+          "party dress"
+        ],
+        [
+          "good watch"
+        ],
+        [
+          "nicest tie"
+        ]
+      ],
+      "why": "”Still” visar att han inte har kommit någon vart."
+    },
+    {
+      "id": "vroutine-wf-29",
+      "i": 22,
+      "w": "to stay up",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "We all promised to stay up until ___. At ten, the only one awake was the ___.",
+      "en": "Vi lovade alla att vara uppe till midnatt. Klockan tio var hunden den enda som var vaken.",
+      "options": [
+        [
+          "midnight",
+          "dog"
+        ],
+        [
+          "nine",
+          "dog"
+        ],
+        [
+          "half past eight",
+          "dog"
+        ],
+        [
+          "midnight",
+          "whole family"
+        ],
+        [
+          "nine",
+          "baby"
+        ],
+        [
+          "half past nine",
+          "whole family"
+        ]
+      ],
+      "why": "De lovade för mycket: klockan tio sov alla utom hunden."
+    },
+    {
+      "id": "vroutine-wf-30",
+      "i": 9,
+      "w": "to do the laundry",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "I did the laundry. White shirts, one ___ sock. Everything is ___ now, except my mood.",
+      "en": "Jag har tvättat. Vita skjortor, en röd strumpa. Allt är rosa nu, utom mitt humör.",
+      "options": [
+        [
+          "red",
+          "pink"
+        ],
+        [
+          "red",
+          "white"
+        ],
+        [
+          "white",
+          "pink"
+        ],
+        [
+          "blue",
+          "pink"
+        ],
+        [
+          "red",
+          "black"
+        ],
+        [
+          "white",
+          "blue"
+        ]
+      ],
+      "why": "En röd strumpa färgar vita skjortor rosa."
+    },
+    {
+      "id": "vroutine-wf-31",
+      "i": 19,
+      "w": "to set an alarm",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "I set three alarms, and I still missed breakfast. They all rang in the ___.",
+      "en": "Jag ställde tre larm och missade ändå frukosten. Alla ringde i bilen.",
+      "options": [
+        [
+          "car"
+        ],
+        [
+          "bedroom"
+        ],
+        [
+          "right order"
+        ],
+        [
+          "room where I slept"
+        ],
+        [
+          "early morning"
+        ],
+        [
+          "loudest way possible"
+        ]
+      ],
+      "why": "Han hörde dem inte: mobilen låg i bilen."
+    },
+    {
+      "id": "vroutine-wf-32",
+      "i": 21,
+      "w": "to sweep",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "I swept the path. Then the tree dropped the rest of its ___, so I swept it ___.",
+      "en": "Jag sopade gången. Sedan tappade trädet resten av löven, så jag sopade den igen.",
+      "options": [
+        [
+          "leaves",
+          "again"
+        ],
+        [
+          "leaves",
+          "earlier"
+        ],
+        [
+          "roots",
+          "again"
+        ],
+        [
+          "roots",
+          "earlier"
+        ],
+        [
+          "leaves",
+          "never"
+        ],
+        [
+          "shadow",
+          "again"
+        ]
+      ],
+      "why": "Nya löv betyder att man får börja om."
+    },
+    {
+      "id": "vroutine-wf-33",
+      "i": 23,
+      "w": "to get undressed",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He got undressed, ran into the lake and was back in ___. It was ___.",
+      "en": "Han klädde av sig, sprang ut i sjön och var tillbaka på tio sekunder. Det var i januari.",
+      "options": [
+        [
+          "ten seconds",
+          "January"
+        ],
+        [
+          "ten seconds",
+          "lovely"
+        ],
+        [
+          "two hours",
+          "January"
+        ],
+        [
+          "two hours",
+          "minus ten"
+        ],
+        [
+          "three days",
+          "August"
+        ],
+        [
+          "ten seconds",
+          "warm"
+        ]
+      ],
+      "why": "I januari är sjön så kall att man vänder direkt."
+    },
+    {
+      "id": "vroutine-wf-34",
+      "i": 14,
+      "w": "to fall asleep",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I can’t fall asleep. With the window open it’s too ___. With the window closed it’s too ___.",
+      "en": "Jag kan inte somna. Med fönstret öppet är det för bullrigt. Med fönstret stängt är det för varmt.",
+      "options": [
+        [
+          "noisy",
+          "hot"
+        ],
+        [
+          "hot",
+          "cold"
+        ],
+        [
+          "windy",
+          "windy"
+        ],
+        [
+          "hot",
+          "noisy"
+        ],
+        [
+          "noisy",
+          "cold"
+        ],
+        [
+          "quiet",
+          "cold"
+        ]
+      ],
+      "why": "Ett öppet fönster släpper in ljud, ett stängt håller kvar värmen."
+    },
+    {
+      "id": "vroutine-wf-35",
+      "i": 2,
+      "w": "to make the bed",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I made the bed so ___ that now I’m afraid to ___ in it.",
+      "en": "Jag bäddade sängen så perfekt att jag nu är rädd för att sova i den.",
+      "options": [
+        [
+          "perfectly",
+          "sleep"
+        ],
+        [
+          "slowly",
+          "sleep"
+        ],
+        [
+          "perfectly",
+          "believe"
+        ],
+        [
+          "quietly",
+          "sleep"
+        ],
+        [
+          "perfectly",
+          "look"
+        ],
+        [
+          "early",
+          "sleep"
+        ]
+      ],
+      "why": "Den som har bäddat perfekt vill inte förstöra det."
+    }
+  ]
+}
