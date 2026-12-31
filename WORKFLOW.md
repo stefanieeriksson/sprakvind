@@ -81,13 +81,20 @@ Branch deploys cost no credits, so there is a preview copy at **https://preview-
 the `preview` branch (turned on in Netlify, Dec 2026: Branch deploys → individual branches → `preview`, Språkvind
 project only).
 
-1. Ask Claude to "update preview". Claude pushes the current `main` (or a `try/` branch) to `preview`:
-   `git push origin main:preview --force` (the branch only ever mirrors other work, so overwriting it is fine).
+1. Ask Claude to "update preview". Claude merges the current `main` (or a `try/` branch) into `preview`. It is never overwritten
+   and never pushed with `--force` (31 Dec 2026): preview can also hold trials that aren't on `main` yet, and they stay until the
+   owner says they can go.
 2. Netlify builds it by itself in a minute or two; it shows in the Deploys list as a branch deploy.
-   Netlify skips a push whose last commit says `[skip netlify]` or `[skip ci]`, and ours usually do. So Claude pushes
-   a commit made only for the preview, without the tag, on top (18 Dec 2026):
-   `git push origin $(git commit-tree HEAD^{tree} -p HEAD -m "Preview build"):refs/heads/preview --force`
-   (it lives on `preview` only, never on `main`). GitHub then shows "Deploy Preview ready!" for it.
+   Netlify skips a push whose last commit says `[skip netlify]` or `[skip ci]`, and ours usually do. So the
+   merge commit is called "Preview build", without the tag:
+   ```
+   git fetch origin
+   git worktree add --detach /tmp/pv origin/preview && cd /tmp/pv
+   git merge --no-ff -m "Preview build" origin/main
+   git push origin HEAD:refs/heads/preview
+   ```
+   (it lives on `preview` only, never on `main`; nothing new to merge but a build is needed: `git commit --allow-empty -m
+   "Preview build"`). GitHub then shows "Deploy Preview ready!" for it.
 3. If it looks right, deploy `main` to production by hand as usual. If not, fix it on `main` and update preview again.
 
 Progress on the preview copy is kept in that browser only and separate from the real site (a different address).
