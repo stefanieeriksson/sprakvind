@@ -1809,27 +1809,27 @@
      "list": [
       {
        "w": "a school play",
-       "en": "en skolpjäs"
+       "en": "skolpjäsen"
       },
       {
        "w": "a puppet show",
-       "en": "en dockteater"
+       "en": "dockteatern"
       },
       {
        "w": "a magic show",
-       "en": "en trollerishow"
+       "en": "trollerishowen"
       },
       {
        "w": "an opera",
-       "en": "en opera"
+       "en": "operan"
       },
       {
        "w": "a ballet",
-       "en": "en balett"
+       "en": "baletten"
       },
       {
        "w": "a musical",
-       "en": "en musikal"
+       "en": "musikalen"
       }
      ]
     },
@@ -1837,33 +1837,33 @@
      "list": [
       {
        "w": "a school play",
-       "en": "en skolpjäs"
+       "en": "skolpjäsen"
       },
       {
        "w": "a puppet show",
-       "en": "en dockteater"
+       "en": "dockteatern"
       },
       {
        "w": "a magic show",
-       "en": "en trollerishow"
+       "en": "trollerishowen"
       },
       {
        "w": "an opera",
-       "en": "en opera"
+       "en": "operan"
       },
       {
        "w": "a ballet",
-       "en": "en balett"
+       "en": "baletten"
       },
       {
        "w": "a musical",
-       "en": "en musikal"
+       "en": "musikalen"
       }
      ]
     }
    },
    "say": "The {A} was unforgettable, sadly. The {B} I've already forgotten, which is the nicest thing I can say about it.",
-   "en": "Tyvärr var det {A+} som var oförglömlig. Den andra, {B+}, har jag redan glömt, och det är det snällaste jag kan säga om den.",
+   "en": "{A+} var oförglömlig, tyvärr. {B+} har jag redan glömt, och det är det snällaste jag kan säga om den.",
    "ask": "Vilken föreställning var värst?",
    "answers": [
     {
@@ -2274,13 +2274,13 @@
      "urgent"
     ],
     [
-     "over"
+     "optional"
     ],
     [
      "cancelled"
     ],
     [
-     "harmless"
+     "boring"
     ],
     [
      "pointless"
@@ -2297,8 +2297,8 @@
    "w": "special",
    "v": "polite@4",
    "gaps": 2,
-   "say": "This chair is very ___ to Grandma, so nobody else sits in it. I'm quite ___ on the floor, really.",
-   "en": "Den här stolen betyder något särskilt för farmor, så ingen annan sitter i den. Jag sitter ganska bekvämt på golvet, faktiskt.",
+   "say": "This chair is very ___ to Grandma, so nobody else sits in it. Please don't worry. I'm quite ___ on the floor.",
+   "en": "Den här stolen betyder något särskilt för farmor, så ingen annan sitter i den. Oroa dig inte. Jag sitter ganska bekvämt på golvet.",
    "options": [
     [
      "special",
@@ -2435,8 +2435,8 @@
    "w": "pointless",
    "v": "wit@3",
    "gaps": 2,
-   "say": "It's ___ to tidy my desk. In this pile I can ___ anything in four seconds. Tidy people need an hour.",
-   "en": "Det är meningslöst att städa mitt skrivbord. I den här högen kan jag hitta vad som helst på fyra sekunder. Ordningsamma människor behöver en timme.",
+   "say": "It's ___ to tidy my desk. In this pile I can ___ the right paper in four seconds. Tidy people need an hour.",
+   "en": "Det är meningslöst att städa mitt skrivbord. I den här högen kan jag hitta rätt papper på fyra sekunder. Ordningsamma människor behöver en timme.",
    "options": [
     [
      "pointless",
@@ -2448,7 +2448,7 @@
     ],
     [
      "pointless",
-     "lose"
+     "print"
     ],
     [
      "urgent",
@@ -2456,11 +2456,11 @@
     ],
     [
      "important",
-     "lose"
+     "print"
     ],
     [
      "pointless",
-     "break"
+     "translate"
     ]
    ],
    "why": "Hans hög fungerar redan, så han slipper städa."
@@ -2556,7 +2556,7 @@
     ],
     [
      "confusing",
-     "push"
+     "thank"
     ]
    ],
    "why": "Skyltarna säger emot varandra, så det klokaste är att fråga."
@@ -2646,7 +2646,7 @@
     ],
     [
      "tiring",
-     "awake"
+     "cold"
     ],
     [
      "easy",
@@ -2658,7 +2658,7 @@
     ],
     [
      "exciting",
-     "awake"
+     "cold"
     ]
    ],
    "why": "Den som inte gör något kan aldrig bli klar, och det är vitsen."
@@ -2901,10 +2901,10 @@
      "average"
     ],
     [
-     "honest"
+     "ordinary"
     ],
     [
-     "calm"
+     "replaceable"
     ]
    ],
    "why": "Ingen är som han, tycker han: då är han unik."
@@ -2964,19 +2964,19 @@
     ],
     [
      "sudden",
-     "lost"
+     "cooked"
     ],
     [
      "sudden",
-     "spilled"
+     "painted"
     ],
     [
      "gentle",
-     "lost"
+     "cooked"
     ],
     [
      "distant",
-     "spilled"
+     "painted"
     ]
    ],
    "why": "Smällen skrämde alla, och skinkan var priset."
@@ -3004,11 +3004,11 @@
     ],
     [
      "relaxing",
-     "tempting"
+     "peaceful"
     ],
     [
      "horrible",
-     "tempting"
+     "peaceful"
     ],
     [
      "illegal",
@@ -3053,8 +3053,8 @@
    "w": "serious",
    "v": "cynic@4",
    "gaps": 2,
-   "say": "He says that the situation is very ___, and then he ___ a second dessert.",
-   "en": "Han säger att situationen är väldigt allvarlig, och sedan beställer han en efterrätt till.",
+   "say": "He says that the situation is very ___. Strange, then, that he ___ a second dessert.",
+   "en": "Han säger att situationen är väldigt allvarlig. Konstigt då att han beställer en efterrätt till.",
    "options": [
     [
      "serious",
@@ -3066,19 +3066,19 @@
     ],
     [
      "funny",
-     "refuses"
+     "orders"
     ],
     [
      "relaxed",
-     "refuses"
+     "orders"
     ],
     [
      "serious",
      "fears"
     ],
     [
-     "funny",
-     "regrets"
+     "normal",
+     "orders"
     ]
    ],
    "why": "Den som tar en efterrätt till kan inte vara särskilt orolig."
@@ -3161,8 +3161,8 @@
    "w": "unforgettable",
    "v": "deadpan@3",
    "gaps": 2,
-   "say": "My uncle's wedding was ___. The cake fell over, the band got lost, and I ___ twice. Don't tell anyone.",
-   "en": "Min morbrors bröllop var oförglömligt. Tårtan välte, bandet gick vilse, och jag dansade två gånger. Säg det inte till någon.",
+   "say": "My uncle's wedding was ___. The cake fell over, the band got lost, and I ___ twice, once on a table. Don't tell anyone.",
+   "en": "Min morbrors bröllop var oförglömligt. Tårtan välte, bandet gick vilse, och jag dansade två gånger, en gång på ett bord. Säg det inte till någon.",
    "options": [
     [
      "unforgettable",
@@ -3216,7 +3216,7 @@
      "tiring"
     ],
     [
-     "sad"
+     "expensive"
     ]
    ],
    "why": "Han vet att systern borde få tacket, men njuter av det ändå."
@@ -3343,7 +3343,7 @@
      "help"
     ],
     [
-     "dangerous",
+     "expensive",
      "help"
     ],
     [
@@ -3355,7 +3355,7 @@
      "help"
     ],
     [
-     "dangerous",
+     "expensive",
      "copy"
     ],
     [
