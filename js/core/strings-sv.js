@@ -2076,10 +2076,12 @@ window.SV_STRINGS = {
   'All trains have left': 'Alla tåg har gått',
   'Every word is a carriage. Put them in the correct order to make a sentence in *, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.':
     'Varje ord är en vagn. Sätt dem i rätt ordning så att de blir en mening på *, så drar loket ut ditt tåg från stationen. Lyssna, läs översättningen och tryck sedan på lådorna i rätt ordning.',
-  'Today’s cargo: sentences from your Library pick, *.':
-    'Dagens last: meningar från ditt val i Biblioteket, *.',
-  'Today’s cargo: sentences from all your unlocked packs. Pick packs in the Library to practise those.':
-    'Dagens last: meningar från alla dina upplåsta paket. Välj paket i Biblioteket för att öva på dem.',
+  'Sentences from': 'Meningar från',
+  'All your open packs': 'Alla dina öppna paket',
+  'Pick packs in the Library to practise those.': 'Välj paket i Biblioteket för att öva på dem.',
+  'How do you want to study?': 'Hur vill du plugga?',
+  '# pack. Click one to take it out.': '# paket. Klicka på det för att ta bort det.',
+  '# packs. Click one to take it out.': '# paket. Klicka på ett för att ta bort det.',
   'How long a train?': 'Hur långt tåg?',
   'How many trains?': 'Hur många tåg?',
   Quick: 'Snabb',

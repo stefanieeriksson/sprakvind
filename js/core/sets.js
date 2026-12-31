@@ -77,8 +77,32 @@ function panelPick(v) {
   if (pickActive()) return pickTopic(v);
   shareT(tPick(sharedT(), v, pickMany('cards')));
   paintMini();
-  if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' "Today's cargo")
+  if (!inProg) gv(gameOf(mode).onPick); // a start screen that shows the pick (Trains' picked packs)
 }
+// the packs you picked, shown the same way everywhere: a pill in the pack's Library colour, and a click takes it out
+// (her standard, 31 Dec 2026; Word Hunt has its own data-thout, its groups are taken out in another way)
+const packPill = (id, name, out = 'pkout') => {
+  const st = status(id);
+  return `<li><button type="button" class="${st}" data-${out}="${esc(id)}" title="${STN[st]}"><span>${esc(name)}</span><i aria-hidden="true">×</i></button></li>`;
+};
+const packPills = ids => ids.map(id => packPill(id, oName(id))).join('');
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-pkout]');
+  if (!b) return;
+  const P = pickActive() ? pickCfg : null,
+    t = tIds(P ? P.cfg.t : sharedT())
+      .filter(x => x !== b.dataset.pkout)
+      .join('+');
+  shareT(t);
+  if (P) {
+    P.cfg.t = t;
+    pickSync();
+    P.ui.upd(P.cfg);
+  } else {
+    paintMini();
+    if (!inProg) gv(gameOf(mode).onPick);
+  }
+});
 function setPickMany(on) {
   const P = pickActive() ? pickCfg : null;
   S.pickMany = Object.assign({}, S.pickMany);

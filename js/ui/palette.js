@@ -220,7 +220,7 @@ const PALS = [
   ['Trains', 'tr-pg1', 'Page: top', '#ffffff'],
   ['Trains', 'tr-pg2', 'Page: lower part', '#ffffff'],
   ['Trains', 'tr-card', 'Start screen: station card', '#f4f4f7'],
-  ['Trains', 'tr-cargo', 'Start screen: “Today’s cargo” box', '#ffffff'],
+  ['Trains', 'tr-cargo', 'Start screen: “Sentences from” box', '#ffffff'],
   ['Trains', 'tr-tk', 'Choices: ticket', '#f4f4f7'],
   ['Trains', 'tr-tkb', 'Choices: band on top', '#ffd23f'],
   ['Trains', 'tr-tkt', 'Choices: text', '#2b2233'],

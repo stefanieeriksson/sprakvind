@@ -648,7 +648,7 @@ SUI.thr = cfg => {
    ['word', 'Word'],
    ['meaning', 'Meaning']
  ])}</div>
- <div class="hpgroups"><h4 id="thgn"></h4><p id="thfrom"></p><ul id="thnames"></ul><p id="thtip"></p><p class="hpwords"><span id="thwords"></span> <button type="button" id="thclear">Use everything</button></p></div></div>
+ <div class="hpgroups"><h4 id="thgn"></h4><p id="thfrom"></p><ul class="pkpills" id="thnames"></ul><p id="thtip"></p><p class="hpwords"><span id="thwords"></span> <button type="button" id="thclear">Use everything</button></p></div></div>
  ${huPickRows(cfg)}
  <details class="hpmore" id="hpmore"><summary>More options</summary><div class="hpopts">
  <section class="hpsec" id="hpgame"><h4 class="hpsech">Game</h4>
@@ -736,10 +736,7 @@ SUI.thr = cfg => {
         pair || !(on || all <= 12)
           ? ''
           : thAspects()
-              .map(x => {
-                const st = status(x.k);
-                return `<li><button type="button" class="${st}" data-thout="${x.k}" title="${STN[st]}"><span>${esc(x.n)}</span><i aria-hidden="true">×</i></button></li>`;
-              })
+              .map(x => packPill(x.k, x.n, 'thout'))
               .join('');
       $('#thtip').textContent = !ready
         ? ''

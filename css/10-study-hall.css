@@ -555,6 +555,11 @@
 .ibk {
   transform: rotateY(180deg);
 }
+/* halfway through the turn the front goes away altogether: on iPads (Safari) its ticks shone through, upside down */
+.icard.flip .ifr {
+  visibility: hidden;
+  transition: visibility 0s 0.2s;
+}
 .itop {
   display: flex;
   justify-content: space-between;
@@ -734,36 +739,12 @@
 }
 
 /* laptops and tablets: packs are picked in the left panel, so the family list makes way for "Selected packs"
-   (with removable chips); phones (no panel) keep the list and don't show the row */
+   (with a pill per pack); phones (no panel) keep the list and don't show the row */
 .psel.none {
   opacity: 0.8;
 }
 .pselc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 14px 0 22px;
-}
-.pselc:empty {
-  display: none;
-}
-.pselc .pchip {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  width: auto;
-  min-height: 38px;
-  height: auto;
-  padding: 6px 10px 6px 14px;
-  border-radius: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.pchip span {
-  font-size: 18px;
-  line-height: 1;
+  margin: 14px 0 0;
 }
 @media (min-width: 761px) {
   .pfams {
@@ -790,13 +771,86 @@
     transform: rotateX(180deg);
   }
 }
-/* Auto / Read it / Write it */
-.shwn {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13.5px;
+/* how to study: a card each, the picked one is the paper one with a tick */
+.shway {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
 }
+#stage .shway button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 13px 13px;
+  border: 3px solid rgba(255, 246, 230, 0.22);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.26);
+  color: #fff6e6;
+  text-align: left;
+}
+.shway svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shway b {
+  display: block;
+  margin: 7px 0 3px;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.shway span {
+  display: block;
+  color: var(--cmute);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#stage .shway button[aria-pressed='true'] {
+  border-color: var(--hil);
+  background: var(--paper);
+  color: var(--pink);
+}
+.shway button[aria-pressed='true'] span {
+  color: var(--pmute);
+}
+.shway button[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: var(--s-solid);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 25px;
+  text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  #stage .shway button[aria-pressed='false']:hover {
+    border-color: rgba(255, 246, 230, 0.55);
+  }
+}
+@media (max-width: 760px) {
+  .shway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* the back of the card: the marks stand inside the pieces, not over their corners (parts that float over a turned card can end
    up in the wrong place in some browsers), and the key has room of its own */
 .ibk .bldw.fixed {

@@ -16,6 +16,17 @@ const shWays = () =>
         ['r', 'Read it', 'Every card: read the word and say what it means.'],
         ['p', 'Write it', 'Every card: you get the English and type the word.']
       ];
+// a small line drawing for each: turning arrows, an open book, a pencil, a pencil with loose pieces
+const SH_PEN =
+  '<path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.8 6.8l3.4 3.4"/>';
+const SH_ART = {
+  auto: '<path d="M5 10a7.5 7.5 0 0 1 13-3l2 2.2M19 14a7.5 7.5 0 0 1-13 3l-2-2.2"/><path d="M20 4.6v4.6h-4.6M4 19.4v-4.6h4.6"/>',
+  r: '<path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.500V5C17 4.6 14 5 12 6.500zM12 6.500v13"/>',
+  p: SH_PEN,
+  px:
+    SH_PEN +
+    '<rect x="3" y="4" width="4.5" height="4.5" rx="1"/><rect x="16" y="15.5" width="4.5" height="4.5" rx="1"/>'
+};
 const shWay = () => {
   const w = hideOf('cards', 'way');
   return w === 'px' && !trwHas() ? 'p' : w;
@@ -34,14 +45,15 @@ SUI.cards = (cfg, D) => {
  <div class="plist">${row('', 'wide', `<span class="rn"><b>Smart mix</b><small>${w.length ? `Starts with ${esc(w.join(' and '))}: your weakest families among the words you’ll use most.` : 'Your weakest, most common words first.'}</small></span>${reviewAll() ? `<span class="rd"><b>${reviewAll()}</b>to review</span>` : ''}`)}
  ${row('*', 'wide', '<span class="rn"><b>Surprise me</b><small>A random family, shown when the set starts.</small></span><span class="rd"></span>')}
  <button class="prow wide psel" id="pselr" data-v="" aria-pressed="false"><span class="rad" aria-hidden="true"></span><span class="rn"><b>Selected packs</b><small id="pselx"></small></span><span class="rd"></span></button></div>
- <div class="pselc" id="pselc"></div>
+ <ul class="pkpills pselc" id="pselc"></ul>
  <div class="plist pfams"><div class="phd" aria-hidden="true"><span></span><span>Family</span><span>Words solid</span><span>Status</span><span class="r">Due</span></div>
  ${D.map(d => row(d.id, '', `<span class="rn"><b>${esc(d.name)}${lvB(d.lv)}</b><small lang="${LANG.code}">${esc(d.sv)}</small></span><span class="rp"><span class="rbar"><i style="width:${d.n ? ((100 * d.sol) / d.n).toFixed(0) : 0}%"></i></span><small>${d.sol} of ${d.n}</small></span><span class="rs"><i class="sdot ${d.st}"></i>${STN[d.st]}</span><span class="rd"><b>${d.due}</b><span class="dl">to review</span></span>`, `${esc(d.name)}: ${d.sol} of ${d.n} words solid, ${STN[d.st]}, ${d.due} to review`)).join('')}</div></div>
- <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="hseg shway" role="group" aria-labelledby="pw" data-hk="way">${shWays()
-   .map(([v, l]) => `<button type="button" data-hv="${v}" aria-pressed="${shWay() === v}">${l}</button>`)
-   .join('')}</div><ul class="shwn">${shWays()
-   .map(([, l, d]) => `<li><b>${l}</b> <span>${d}</span></li>`)
-   .join('')}</ul></div>
+ <div class="segw"><h4 id="pw">How do you want to study?</h4><div class="shway" role="group" aria-labelledby="pw" data-hk="way">${shWays()
+   .map(
+     ([v, l, d]) =>
+       `<button type="button" data-hv="${v}" aria-pressed="${shWay() === v}"><svg viewBox="0 0 24 24" aria-hidden="true">${SH_ART[v]}</svg><b>${l}</b><span>${d}</span></button>`
+   )
+   .join('')}</div></div>
  <div class="segw"><h4 id="pz">Cards in the set</h4><div class="seg" role="group" aria-labelledby="pz" data-k="n">${SIZES.map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} cards"><b>${v || '?'}</b><span>${l === 'Surprise me' ? 'Surprise' : l}</span></button>`).join('')}</div></div>
  ${hideCtl('cards')}<div class="pfoot"><span class="deck" aria-hidden="true"><i></i><i></i><i><b id="dn"></b></i></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo"></button></div>`,
     upd: cfg => {
@@ -57,8 +69,7 @@ SUI.cards = (cfg, D) => {
       $('#sgo').textContent = n ? `Start ${n} cards` : 'Start a surprise set';
       // laptops and tablets: the packs are picked in the left panel; this row stands for them (phones keep the list)
       const ids = tIds(cfg.t),
-        r = $('#pselr'),
-        names = ids.map(oName);
+        r = $('#pselr');
       if (r) {
         r.dataset.v = ids.length ? cfg.t : '#none';
         r.classList.toggle('none', !ids.length);
@@ -71,27 +82,11 @@ SUI.cards = (cfg, D) => {
           }
         };
         r.setAttribute('aria-pressed', !!ids.length);
-        $('#pselx').textContent = ids.length ? names.join(', ') : 'Pick packs in the panel on the left.';
+        $('#pselx').textContent = ids.length
+          ? `${pl(ids.length, 'pack')}. Click one to take it out.`
+          : 'Pick packs in the panel on the left.';
       }
-      const c = $('#pselc');
-      if (c) {
-        c.innerHTML = ids
-          .map(
-            (id, i) =>
-              `<button type="button" class="pchip" data-rm="${esc(id)}" aria-label="Remove ${esc(names[i])}">${esc(names[i])}<span aria-hidden="true">×</span></button>`
-          )
-          .join('');
-        c.querySelectorAll('[data-rm]').forEach(
-          b =>
-            (b.onclick = () => {
-              const rest = tIds(cfg.t).filter(x => x !== b.dataset.rm);
-              cfg.t = rest.join('+');
-              shareT(cfg.t);
-              pickSync();
-              SUI.cards && $('#pselr') && pickCfg && pickCfg.ui.upd(cfg);
-            })
-        );
-      }
+      $('#pselc').innerHTML = packPills(ids);
     }
   };
 };

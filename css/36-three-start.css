@@ -205,54 +205,12 @@
   font-size: 14.5px;
   line-height: 1.4;
 }
-.hpgroups p:empty,
-.hpgroups ul:empty {
+.hpgroups p:empty {
   display: none;
 }
 #stage .hpgroups #thtip {
   color: #ffd98a;
   font-weight: 600;
-}
-.hpgroups ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-}
-/* in the Library's colours: need, emerging, getting there, solid */
-#stage .hpgroups li button {
-  display: flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 3px 11px 4px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: #d5cdc4;
-  color: #26211c;
-  font-size: 14px;
-  font-weight: 700;
-}
-#stage .hpgroups li .shaky {
-  background: var(--s-shaky);
-  color: #2b1300;
-}
-#stage .hpgroups li .getting {
-  background: var(--s-get);
-  color: #1f2606;
-}
-#stage .hpgroups li .solid {
-  background: var(--s-solid);
-  color: #fff;
-}
-.hpgroups li i {
-  font-size: 17px;
-  font-style: normal;
-  line-height: 1;
-  opacity: 0.7;
 }
 .hprow .thpills button {
   min-height: 46px;
@@ -329,9 +287,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  #stage .hpgroups li button:hover i {
-    opacity: 1;
-  }
   #stage .hpbig button:hover {
     transform: translateY(-4px);
   }

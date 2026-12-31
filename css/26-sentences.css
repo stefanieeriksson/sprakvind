@@ -463,13 +463,23 @@
   margin: 0;
 }
 .snhb .snfrom {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 3px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+  padding: 7px 12px;
   border-radius: 12px;
   background: var(--p-tr-cargo, #ffffff);
   font-size: 14px;
   font-weight: 600;
+}
+.snfrom .pkpills {
+  margin: 0;
+}
+.snfrom small {
+  font-size: 13px;
+  font-weight: 500;
 }
 .snhero .herotrain {
   animation: snarrive 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;

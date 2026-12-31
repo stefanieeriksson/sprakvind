@@ -52,7 +52,7 @@ js/
                         (tab, icon, sizes, options, keys, leave wording, analytics names); everything reads it.
     questions.js        Asking a word one way or the other, wrong options, speaking.
     starts.js           Starts with (Word Hunt, Casino): keep a game to words with certain first letters; rows with several on.
-    sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons.
+    sets.js             Set-up screens (SUI, setup()), building a set, progress bars, end buttons, the picked packs as pills (packPills).
                         Also the pack picker (pickTopic, setPickMany, tIds/tName: "verb+verb2" = several packs).
     replay.js           The replay list in the Casino and Run.
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
