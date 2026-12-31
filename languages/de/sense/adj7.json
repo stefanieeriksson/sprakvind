@@ -175,12 +175,12 @@
         }
       },
       "say": {
-        "m": "Für die Wanderung ist ein {A} ausreichend. Den {B} kannst du mitnehmen, wenn du mich danach auch tragen willst.",
-        "f": "Für die Wanderung ist eine {A} ausreichend. Die {B} kannst du mitnehmen, wenn du mich danach auch tragen willst.",
-        "n": "Für die Wanderung ist ein {A} ausreichend. Das {B} kannst du mitnehmen, wenn du mich danach auch tragen willst."
+        "m": "Für die Wanderung ist ein {A} ausreichend. Den {B} kannst du mitnehmen, wenn du den Rucksack trägst.",
+        "f": "Für die Wanderung ist eine {A} ausreichend. Die {B} kannst du mitnehmen, wenn du den Rucksack trägst.",
+        "n": "Für die Wanderung ist ein {A} ausreichend. Das {B} kannst du mitnehmen, wenn du den Rucksack trägst."
       },
-      "en": "For the hike, {A+} is sufficient. You can bring the {B} if you want to carry me as well afterwards.",
-      "ask": "What should you pack for the hike?",
+      "en": "For the hike, {A+} is sufficient. You can bring the {B} if you carry the rucksack.",
+      "ask": "What does he want to take on the hike?",
       "answers": [
         {
           "t": "Only the {A}",
@@ -195,7 +195,7 @@
           "r": "added"
         },
         {
-          "t": "Enough to carry him as well",
+          "t": "As much as the rucksack will hold",
           "r": "literal"
         },
         {
@@ -207,7 +207,7 @@
           "r": "lost"
         }
       ],
-      "why": "The {B} would make him too heavy and too lazy to walk. The {A} will do."
+      "why": "The {B} only comes along if you do the work. For him, the {A} is enough."
     },
     {
       "id": "adj7-st-3",
@@ -1891,7 +1891,7 @@
           "r": "lost"
         }
       ],
-      "why": "Fourteen steps is the way to the fridge and back."
+      "why": "Fourteen steps is the way to the sofa and back."
     },
     {
       "id": "adj7-st-20",
@@ -3524,7 +3524,7 @@
           "keins"
         ],
         [
-          "gewagt",
+          "veraltet",
           "Wetter"
         ],
         [
@@ -3532,7 +3532,7 @@
           "viel davon"
         ],
         [
-          "gewagt",
+          "veraltet",
           "keins"
         ]
       ],
@@ -3857,13 +3857,13 @@
           "langlebiges"
         ],
         [
-          "teures"
+          "zerbrechliches"
         ],
         [
           "persönliches"
         ],
         [
-          "romantisches"
+          "vergängliches"
         ],
         [
           "kleines"
@@ -3928,7 +3928,7 @@
           "Silbertablett"
         ],
         [
-          "überraschend",
+          "ungefährlich",
           "Teppich"
         ],
         [
@@ -3982,8 +3982,8 @@
       "w": "begrenzt",
       "v": "wit@3",
       "gaps": 2,
-      "say": "Meine Kochkünste sind ___: Im Sommer gibt es Nudeln, im Winter gibt es ___ Nudeln.",
-      "en": "My cooking skills are limited: in summer there's pasta, in winter there's the same pasta.",
+      "say": "Meine Kochkünste sind leider ___: Im Sommer gibt es Nudeln, im Winter gibt es ___ Nudeln.",
+      "en": "Unfortunately, my cooking skills are limited: in summer there's pasta, in winter there's the same pasta.",
       "options": [
         [
           "begrenzt",
@@ -4415,7 +4415,7 @@
         ],
         [
           "echt",
-          "gesprächig"
+          "geduldig"
         ]
       ],
       "why": "Genuine pearls don't melt, and he'd rather not be there when you notice."
