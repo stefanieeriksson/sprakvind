@@ -1,0 +1,4044 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "fr",
+  "pack": "vfree",
+  "subtext": [
+    {
+      "id": "vfree-st-1",
+      "i": 16,
+      "w": "faire une fête",
+      "v": "deadpan@3",
+      "say": "Les voisins ont fait une fête jusqu'à quatre heures. J'ai tapé contre le mur. En rythme.",
+      "en": "The neighbours threw a party until four in the morning. I banged on the wall. In time with the music.",
+      "ask": "What did she think of the music?",
+      "answers": [
+        {
+          "t": "She rather liked it",
+          "r": "right"
+        },
+        {
+          "t": "It was much too loud",
+          "r": "literal"
+        },
+        {
+          "t": "It was too slow",
+          "r": "lost"
+        },
+        {
+          "t": "She couldn't hear it",
+          "r": "lost"
+        },
+        {
+          "t": "It was only for old people",
+          "r": "lost"
+        },
+        {
+          "t": "She had heard it all before",
+          "r": "lost"
+        }
+      ],
+      "why": "You bang on a wall to complain. \"En rythme\" means she was playing along."
+    },
+    {
+      "id": "vfree-st-2",
+      "i": 13,
+      "w": "collectionner",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "boutons",
+              "g": "m",
+              "en": "buttons"
+            },
+            {
+              "w": "timbres",
+              "g": "m",
+              "en": "stamps"
+            },
+            {
+              "w": "cailloux",
+              "g": "m",
+              "en": "pebbles"
+            },
+            {
+              "w": "tickets de métro",
+              "g": "m",
+              "en": "metro tickets"
+            },
+            {
+              "w": "cartes postales",
+              "g": "f",
+              "en": "postcards"
+            },
+            {
+              "w": "clés",
+              "g": "f",
+              "en": "keys"
+            },
+            {
+              "w": "montres",
+              "g": "f",
+              "en": "watches"
+            },
+            {
+              "w": "cuillères",
+              "g": "f",
+              "en": "spoons"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "boutons",
+              "g": "m",
+              "en": "buttons"
+            },
+            {
+              "w": "timbres",
+              "g": "m",
+              "en": "stamps"
+            },
+            {
+              "w": "cailloux",
+              "g": "m",
+              "en": "pebbles"
+            },
+            {
+              "w": "tickets de métro",
+              "g": "m",
+              "en": "metro tickets"
+            },
+            {
+              "w": "cartes postales",
+              "g": "f",
+              "en": "postcards"
+            },
+            {
+              "w": "clés",
+              "g": "f",
+              "en": "keys"
+            },
+            {
+              "w": "montres",
+              "g": "f",
+              "en": "watches"
+            },
+            {
+              "w": "cuillères",
+              "g": "f",
+              "en": "spoons"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Nous collectionnons tous les deux. J'ai dix {A}. Ma femme a trois mille {B}. Devinez qui cherche encore une place pour son café.",
+        "f": "Nous collectionnons tous les deux. J'ai dix {A}. Ma femme a trois mille {B}. Devinez qui cherche encore une place pour son café."
+      },
+      "en": "We both collect things. I have ten {A}. My wife has three thousand {B}. Guess who's still looking for somewhere to put his coffee.",
+      "ask": "Which collection fills the house?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, there's room for coffee",
+          "r": "literal"
+        },
+        {
+          "t": "Their coffee cups",
+          "r": "lost"
+        },
+        {
+          "t": "Their children's toys",
+          "r": "lost"
+        }
+      ],
+      "why": "Ten {A} fit in a drawer. The {B} have taken every table."
+    },
+    {
+      "id": "vfree-st-3",
+      "i": 5,
+      "w": "faire du surf",
+      "v": "literal@5",
+      "say": "On m'a appris à faire du surf. Le moniteur a dit : « Suivez la vague. » Je l'ai suivie. Elle s'arrête à la plage. J'attends la suite.",
+      "en": "I was taught to surf. The instructor said, \"Follow the wave.\" I followed it. It stops at the beach. I'm waiting for the next part.",
+      "ask": "Where is he now?",
+      "answers": [
+        {
+          "t": "Sitting on the sand",
+          "r": "right"
+        },
+        {
+          "t": "Far out at sea",
+          "r": "literal"
+        },
+        {
+          "t": "On the instructor's board",
+          "r": "lost"
+        },
+        {
+          "t": "Under the water",
+          "r": "lost"
+        },
+        {
+          "t": "At the surf shop",
+          "r": "lost"
+        },
+        {
+          "t": "In his car",
+          "r": "lost"
+        }
+      ],
+      "why": "He took the advice word for word. Waves end on the sand, and so did he."
+    },
+    {
+      "id": "vfree-st-4",
+      "i": 0,
+      "w": "tricoter",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le bonnet",
+              "g": "m",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "le pull",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "a cardigan"
+            },
+            {
+              "w": "le poncho",
+              "g": "m",
+              "en": "a poncho"
+            },
+            {
+              "w": "la cape",
+              "g": "f",
+              "en": "a cape"
+            },
+            {
+              "w": "la couverture",
+              "g": "f",
+              "en": "a blanket"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "a skirt"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "a jacket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le bonnet",
+              "g": "m",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "le pull",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "a cardigan"
+            },
+            {
+              "w": "le poncho",
+              "g": "m",
+              "en": "a poncho"
+            },
+            {
+              "w": "la cape",
+              "g": "f",
+              "en": "a cape"
+            },
+            {
+              "w": "la couverture",
+              "g": "f",
+              "en": "a blanket"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "a skirt"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "a jacket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Elle m'a tricoté un {A} et un {B}. Le {A}, je le porte tous les jours. Le {B} me va très bien aussi, d'après elle.",
+        "f": "Elle m'a tricoté une {A} et une {B}. La {A}, je la porte tous les jours. La {B} me va très bien aussi, d'après elle."
+      },
+      "en": "She knitted me {A+} and {B+}. The {A} I wear every day. The {B} suits me very well too, according to her.",
+      "ask": "Which one doesn't he like?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, both suit him",
+          "r": "literal"
+        },
+        {
+          "t": "The one she kept for herself",
+          "r": "lost"
+        },
+        {
+          "t": "The one she hasn't finished",
+          "r": "lost"
+        }
+      ],
+      "why": "\"D'après elle\" says it all: she's the only one who thinks so."
+    },
+    {
+      "id": "vfree-st-5",
+      "i": 1,
+      "w": "pêcher",
+      "v": "undecided@3",
+      "say": "J'ai pêché un poisson. Il m'a regardé. Je l'ai regardé. On a tous les deux réfléchi. Ce soir, je mange des pâtes.",
+      "en": "I caught a fish. It looked at me. I looked at it. We both had a think. Tonight I'm having pasta.",
+      "ask": "What happened to the fish?",
+      "answers": [
+        {
+          "t": "He put it back in the water",
+          "r": "right"
+        },
+        {
+          "t": "It's still thinking",
+          "r": "literal"
+        },
+        {
+          "t": "He's eating it with the pasta",
+          "r": "lost"
+        },
+        {
+          "t": "A cat stole it",
+          "r": "lost"
+        },
+        {
+          "t": "He sold it at the market",
+          "r": "lost"
+        },
+        {
+          "t": "He gave it to a neighbour",
+          "r": "lost"
+        }
+      ],
+      "why": "If he'd kept the fish, he wouldn't be having pasta. It won the staring contest."
+    },
+    {
+      "id": "vfree-st-6",
+      "i": 7,
+      "w": "jouer d’un instrument",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le violon",
+              "g": "m",
+              "en": "a violin"
+            },
+            {
+              "w": "le tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "le saxophone",
+              "g": "m",
+              "en": "a saxophone"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la trompette",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la flûte",
+              "g": "f",
+              "en": "a flute"
+            },
+            {
+              "w": "la harpe",
+              "g": "f",
+              "en": "a harp"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le violon",
+              "g": "m",
+              "en": "a violin"
+            },
+            {
+              "w": "le tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "le saxophone",
+              "g": "m",
+              "en": "a saxophone"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la trompette",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la flûte",
+              "g": "f",
+              "en": "a flute"
+            },
+            {
+              "w": "la harpe",
+              "g": "f",
+              "en": "a harp"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Au mariage, on m'a demandé de jouer d'un instrument. J'ai pris le {A} : quelques personnes sont sorties. J'ai pris le {B} : on m'a appelé un taxi.",
+        "f": "Au mariage, on m'a demandé de jouer d'un instrument. J'ai pris la {A} : quelques personnes sont sorties. J'ai pris la {B} : on m'a appelé un taxi."
+      },
+      "en": "At the wedding they asked me to play an instrument. I took the {A}: a few people went out. I took the {B}: they called me a taxi.",
+      "ask": "Which one did the guests like least?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "None, they asked him to play",
+          "r": "literal"
+        },
+        {
+          "t": "The one the band had",
+          "r": "lost"
+        },
+        {
+          "t": "The one the bride played",
+          "r": "lost"
+        }
+      ],
+      "why": "With the {A}, the guests left. With the {B}, they decided that he should."
+    },
+    {
+      "id": "vfree-st-7",
+      "i": 2,
+      "w": "jardiner",
+      "v": "fewwords@4",
+      "say": "Elle jardine encore, à quatre-vingt-dix ans. Dit qu'elle porte tout toute seule. Moi, je passe à six heures. Avant elle.",
+      "en": "She still gardens, at ninety. Says she carries everything herself. Me, I come by at six. Before her.",
+      "ask": "Who carries the heavy things?",
+      "answers": [
+        {
+          "t": "He does, in secret",
+          "r": "right"
+        },
+        {
+          "t": "She does, all alone",
+          "r": "literal"
+        },
+        {
+          "t": "Her grandson",
+          "r": "lost"
+        },
+        {
+          "t": "A gardener she pays",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody, it's a small garden",
+          "r": "lost"
+        },
+        {
+          "t": "The postman",
+          "r": "lost"
+        }
+      ],
+      "why": "He's been and gone by the time she comes out, and he won't tell her."
+    },
+    {
+      "id": "vfree-st-8",
+      "i": 21,
+      "w": "pique-niquer",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le gâteau",
+              "g": "m",
+              "en": "a cake"
+            },
+            {
+              "w": "le sandwich",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "le melon",
+              "g": "m",
+              "en": "a melon"
+            },
+            {
+              "w": "le fromage",
+              "g": "m",
+              "en": "a cheese"
+            },
+            {
+              "w": "la tarte",
+              "g": "f",
+              "en": "a tart"
+            },
+            {
+              "w": "la quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "la salade",
+              "g": "f",
+              "en": "a salad"
+            },
+            {
+              "w": "la pizza",
+              "g": "f",
+              "en": "a pizza"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le gâteau",
+              "g": "m",
+              "en": "a cake"
+            },
+            {
+              "w": "le sandwich",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "le melon",
+              "g": "m",
+              "en": "a melon"
+            },
+            {
+              "w": "le fromage",
+              "g": "m",
+              "en": "a cheese"
+            },
+            {
+              "w": "la tarte",
+              "g": "f",
+              "en": "a tart"
+            },
+            {
+              "w": "la quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "la salade",
+              "g": "f",
+              "en": "a salad"
+            },
+            {
+              "w": "la pizza",
+              "g": "f",
+              "en": "a pizza"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Quel plaisir de pique-niquer avec vous ! Ce {A} a beaucoup de caractère, on le sent d'ici. Moi, un petit morceau de ce {B} me suffira.",
+        "f": "Quel plaisir de pique-niquer avec vous ! Cette {A} a beaucoup de caractère, on la sent d'ici. Moi, un petit morceau de cette {B} me suffira."
+      },
+      "en": "What a pleasure to have a picnic with you! That {A} has a lot of character, you can smell it from here. A little piece of that {B} will do me.",
+      "ask": "What would he like to eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's enjoying the company",
+          "r": "literal"
+        },
+        {
+          "t": "Whatever smells strongest",
+          "r": "lost"
+        },
+        {
+          "t": "A bit of plain bread",
+          "r": "lost"
+        }
+      ],
+      "why": "\"On le sent d'ici\" isn't praise. He says no to one and asks for the other in the same breath."
+    },
+    {
+      "id": "vfree-st-9",
+      "i": 19,
+      "w": "chanter en chœur",
+      "v": "bigtalk@3",
+      "say": "Tout le stade a chanté en chœur avec moi. J'étais au dernier rang, mais c'est moi qui ai lancé la chanson. Juste après le chanteur.",
+      "en": "The whole stadium sang along with me. I was in the back row, but I was the one who started the song. Just after the singer.",
+      "ask": "Who really started the song?",
+      "answers": [
+        {
+          "t": "The singer",
+          "r": "right"
+        },
+        {
+          "t": "He did, from the back row",
+          "r": "literal"
+        },
+        {
+          "t": "The drummer",
+          "r": "lost"
+        },
+        {
+          "t": "The woman beside him",
+          "r": "lost"
+        },
+        {
+          "t": "The whole stadium at once",
+          "r": "lost"
+        },
+        {
+          "t": "A child in the front row",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Juste après le chanteur\" makes him one of forty thousand people singing along."
+    },
+    {
+      "id": "vfree-st-10",
+      "i": 3,
+      "w": "patiner",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le manteau",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "le pull",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "le peignoir",
+              "g": "m",
+              "en": "a dressing gown"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "a cardigan"
+            },
+            {
+              "w": "la doudoune",
+              "g": "f",
+              "en": "a down jacket"
+            },
+            {
+              "w": "la parka",
+              "g": "f",
+              "en": "a parka"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la cape",
+              "g": "f",
+              "en": "a cape"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le manteau",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "le pull",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "le peignoir",
+              "g": "m",
+              "en": "a dressing gown"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "a cardigan"
+            },
+            {
+              "w": "la doudoune",
+              "g": "f",
+              "en": "a down jacket"
+            },
+            {
+              "w": "la parka",
+              "g": "f",
+              "en": "a parka"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la cape",
+              "g": "f",
+              "en": "a cape"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Patiner avec ce {A} ? Et si ça s'accroche ? Et si ça vole ? Non. Mets le {B}. J'ai vérifié toutes les coutures.",
+        "f": "Patiner avec cette {A} ? Et si ça s'accroche ? Et si ça vole ? Non. Mets la {B}. J'ai vérifié toutes les coutures."
+      },
+      "en": "Skating in that {A}? What if it catches on something? What if it flaps? No. Put on the {B}. I've checked all the seams.",
+      "ask": "What does he want people to skate in?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} over the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Something that flies",
+          "r": "literal"
+        },
+        {
+          "t": "Two pairs of trousers",
+          "r": "lost"
+        },
+        {
+          "t": "A helmet and a scarf",
+          "r": "lost"
+        }
+      ],
+      "why": "He sees an accident in the {A}. The {B} has passed his inspection."
+    },
+    {
+      "id": "vfree-st-11",
+      "i": 18,
+      "w": "enchaîner les épisodes",
+      "v": "whirlwind@4",
+      "say": "On a enchaîné les épisodes sans voir le temps passer ! Quand on a rouvert les volets, il y avait de la neige. On avait commencé en maillot de bain !",
+      "en": "We binge-watched without noticing the time! When we opened the shutters again, there was snow. We'd started in our swimming costumes!",
+      "ask": "How long did they watch, according to him?",
+      "answers": [
+        {
+          "t": "For months",
+          "r": "right"
+        },
+        {
+          "t": "Just a moment",
+          "r": "literal"
+        },
+        {
+          "t": "For one evening",
+          "r": "lost"
+        },
+        {
+          "t": "Until the first break",
+          "r": "lost"
+        },
+        {
+          "t": "For two episodes",
+          "r": "lost"
+        },
+        {
+          "t": "Until lunchtime",
+          "r": "lost"
+        }
+      ],
+      "why": "Swimming costumes at the start and snow at the end: whole seasons went by, on and off the screen."
+    },
+    {
+      "id": "vfree-st-12",
+      "i": 17,
+      "w": "faire un puzzle",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le château",
+              "g": "m",
+              "en": "a castle"
+            },
+            {
+              "w": "le phare",
+              "g": "m",
+              "en": "a lighthouse"
+            },
+            {
+              "w": "le village",
+              "g": "m",
+              "en": "a village"
+            },
+            {
+              "w": "le port",
+              "g": "m",
+              "en": "a harbour"
+            },
+            {
+              "w": "la forêt",
+              "g": "f",
+              "en": "a forest"
+            },
+            {
+              "w": "la cathédrale",
+              "g": "f",
+              "en": "a cathedral"
+            },
+            {
+              "w": "la jungle",
+              "g": "f",
+              "en": "a jungle"
+            },
+            {
+              "w": "la grotte",
+              "g": "f",
+              "en": "a cave"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le château",
+              "g": "m",
+              "en": "a castle"
+            },
+            {
+              "w": "le phare",
+              "g": "m",
+              "en": "a lighthouse"
+            },
+            {
+              "w": "le village",
+              "g": "m",
+              "en": "a village"
+            },
+            {
+              "w": "le port",
+              "g": "m",
+              "en": "a harbour"
+            },
+            {
+              "w": "la forêt",
+              "g": "f",
+              "en": "a forest"
+            },
+            {
+              "w": "la cathédrale",
+              "g": "f",
+              "en": "a cathedral"
+            },
+            {
+              "w": "la jungle",
+              "g": "f",
+              "en": "a jungle"
+            },
+            {
+              "w": "la grotte",
+              "g": "f",
+              "en": "a cave"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "On fait un puzzle chaque hiver. Dans le {A}, on a passé des soirées merveilleuses. Dans le {B}, on s'est perdus dès le premier soir.",
+        "f": "On fait un puzzle chaque hiver. Dans la {A}, on a passé des soirées merveilleuses. Dans la {B}, on s'est perdus dès le premier soir."
+      },
+      "en": "We do a jigsaw every winter. In the {A} we spent wonderful evenings. In the {B} we got lost on the very first evening.",
+      "ask": "Which jigsaw did they give up on?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they love jigsaws",
+          "r": "literal"
+        },
+        {
+          "t": "The one from last summer",
+          "r": "lost"
+        },
+        {
+          "t": "The one with a missing piece",
+          "r": "lost"
+        }
+      ],
+      "why": "He talks about the jigsaws like journeys. \"Perdus dès le premier soir\" is where one of them ended."
+    },
+    {
+      "id": "vfree-st-13",
+      "i": 25,
+      "w": "jongler",
+      "v": "literal@5",
+      "say": "Ma sœur dit qu'elle jongle entre son travail et ses deux enfants. J'ai proposé de rattraper le plus petit. Elle n'a pas compris.",
+      "en": "My sister says she juggles her job and her two children. I offered to catch the smaller one. She didn't understand.",
+      "ask": "What did his sister mean?",
+      "answers": [
+        {
+          "t": "Her days are very full",
+          "r": "right"
+        },
+        {
+          "t": "She throws her children in the air",
+          "r": "literal"
+        },
+        {
+          "t": "She has a new hobby",
+          "r": "literal"
+        },
+        {
+          "t": "She wants to change jobs",
+          "r": "lost"
+        },
+        {
+          "t": "She has dropped something",
+          "r": "lost"
+        },
+        {
+          "t": "She'd like a third child",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Jongler entre\" two things means trying to fit them all in. Nobody needs to be caught."
+    },
+    {
+      "id": "vfree-st-14",
+      "i": 10,
+      "w": "faire du sport",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le rameur",
+              "g": "m",
+              "en": "a rowing machine"
+            },
+            {
+              "w": "le tapis de course",
+              "g": "m",
+              "en": "a treadmill"
+            },
+            {
+              "w": "le trampoline",
+              "g": "m",
+              "en": "a trampoline"
+            },
+            {
+              "w": "le sac de boxe",
+              "g": "m",
+              "en": "a punching bag"
+            },
+            {
+              "w": "la barre de traction",
+              "g": "f",
+              "en": "a pull-up bar"
+            },
+            {
+              "w": "la corde à sauter",
+              "g": "f",
+              "en": "a skipping rope"
+            },
+            {
+              "w": "la balle de gym",
+              "g": "f",
+              "en": "an exercise ball"
+            },
+            {
+              "w": "la planche de gym",
+              "g": "f",
+              "en": "a balance board"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le rameur",
+              "g": "m",
+              "en": "a rowing machine"
+            },
+            {
+              "w": "le tapis de course",
+              "g": "m",
+              "en": "a treadmill"
+            },
+            {
+              "w": "le trampoline",
+              "g": "m",
+              "en": "a trampoline"
+            },
+            {
+              "w": "le sac de boxe",
+              "g": "m",
+              "en": "a punching bag"
+            },
+            {
+              "w": "la barre de traction",
+              "g": "f",
+              "en": "a pull-up bar"
+            },
+            {
+              "w": "la corde à sauter",
+              "g": "f",
+              "en": "a skipping rope"
+            },
+            {
+              "w": "la balle de gym",
+              "g": "f",
+              "en": "an exercise ball"
+            },
+            {
+              "w": "la planche de gym",
+              "g": "f",
+              "en": "a balance board"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il a acheté un {A} pour faire du sport. C'est parfait pour poser ses chemises. Il a aussi un {B}. C'est parfait pour caler la porte.",
+        "f": "Il a acheté une {A} pour faire du sport. C'est parfait pour poser ses chemises. Il a aussi une {B}. C'est parfait pour caler la porte."
+      },
+      "en": "He bought {A+} to work out with. It's perfect for putting his shirts on. He also has {B+}. It's perfect for holding the door open.",
+      "ask": "What does he use to work out?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The stairs",
+          "r": "lost"
+        },
+        {
+          "t": "His neighbour's bike",
+          "r": "lost"
+        }
+      ],
+      "why": "Both things are used every day, just not for what they were made for."
+    },
+    {
+      "id": "vfree-st-15",
+      "i": 14,
+      "w": "rester à la maison",
+      "v": "undecided@3",
+      "say": "On reste à la maison ? Dehors, il y a des gens. Ici aussi, remarque : il y a toi. Mais toi, ça ne compte pas. Enfin, si. Beaucoup.",
+      "en": "Shall we stay in? There are people outside. There's one here too, mind you: you. But you don't count. Well, you do. A lot.",
+      "ask": "What is he trying to say?",
+      "answers": [
+        {
+          "t": "He likes being with her",
+          "r": "right"
+        },
+        {
+          "t": "She doesn't matter to him",
+          "r": "literal"
+        },
+        {
+          "t": "He wants her to go home",
+          "r": "lost"
+        },
+        {
+          "t": "He's afraid of the dark",
+          "r": "lost"
+        },
+        {
+          "t": "He'd like some visitors",
+          "r": "lost"
+        },
+        {
+          "t": "He's bored at home",
+          "r": "lost"
+        }
+      ],
+      "why": "It comes out all wrong, but she's the only person he isn't tired of."
+    },
+    {
+      "id": "vfree-st-16",
+      "i": 22,
+      "w": "se déguiser",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le pirate",
+              "g": "m",
+              "en": "a pirate"
+            },
+            {
+              "w": "le fantôme",
+              "g": "m",
+              "en": "a ghost"
+            },
+            {
+              "w": "le homard",
+              "g": "m",
+              "en": "a lobster"
+            },
+            {
+              "w": "le dragon",
+              "g": "m",
+              "en": "a dragon"
+            },
+            {
+              "w": "la sorcière",
+              "g": "f",
+              "en": "a witch"
+            },
+            {
+              "w": "la momie",
+              "g": "f",
+              "en": "a mummy"
+            },
+            {
+              "w": "la sirène",
+              "g": "f",
+              "en": "a mermaid"
+            },
+            {
+              "w": "la citrouille",
+              "g": "f",
+              "en": "a pumpkin"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le pirate",
+              "g": "m",
+              "en": "a pirate"
+            },
+            {
+              "w": "le fantôme",
+              "g": "m",
+              "en": "a ghost"
+            },
+            {
+              "w": "le homard",
+              "g": "m",
+              "en": "a lobster"
+            },
+            {
+              "w": "le dragon",
+              "g": "m",
+              "en": "a dragon"
+            },
+            {
+              "w": "la sorcière",
+              "g": "f",
+              "en": "a witch"
+            },
+            {
+              "w": "la momie",
+              "g": "f",
+              "en": "a mummy"
+            },
+            {
+              "w": "la sirène",
+              "g": "f",
+              "en": "a mermaid"
+            },
+            {
+              "w": "la citrouille",
+              "g": "f",
+              "en": "a pumpkin"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je me suis déguisé en {A}. À la fête, trois personnes ont dit : « Oh, un {B} ! » J'ai répondu oui. C'était plus simple.",
+        "f": "Je me suis déguisé en {A}. À la fête, trois personnes ont dit : « Oh, une {B} ! » J'ai répondu oui. C'était plus simple."
+      },
+      "en": "I dressed up as {A+}. At the party, three people said, \"Oh, {B+}!\" I said yes. It was easier.",
+      "ask": "What was his costume supposed to be?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Half {A}, half {B}",
+          "r": "added"
+        },
+        {
+          "t": "Something very simple",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he wore a suit",
+          "r": "lost"
+        },
+        {
+          "t": "The same as his three friends",
+          "r": "lost"
+        }
+      ],
+      "why": "He gave up explaining. The {B} was only what other people saw."
+    },
+    {
+      "id": "vfree-st-17",
+      "i": 20,
+      "w": "faire du yoga",
+      "v": "deadpan@3",
+      "say": "Au cours de yoga, on m'a félicitée pour ma posture. Je n'avais pas commencé. J'essayais d'attraper mon sac.",
+      "en": "In my yoga class I was praised for my pose. I hadn't started. I was trying to reach my bag.",
+      "ask": "Why was she praised?",
+      "answers": [
+        {
+          "t": "By mistake",
+          "r": "right"
+        },
+        {
+          "t": "She's the best in the class",
+          "r": "literal"
+        },
+        {
+          "t": "She had practised for weeks",
+          "r": "lost"
+        },
+        {
+          "t": "She had helped someone",
+          "r": "lost"
+        },
+        {
+          "t": "She had tidied the room",
+          "r": "lost"
+        },
+        {
+          "t": "It was her first class",
+          "r": "lost"
+        }
+      ],
+      "why": "The teacher saw a difficult pose. It was only someone reaching for a bag."
+    },
+    {
+      "id": "vfree-st-18",
+      "i": 12,
+      "w": "faire un croquis",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chien",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "le cheval",
+              "g": "m",
+              "en": "a horse"
+            },
+            {
+              "w": "le mouton",
+              "g": "m",
+              "en": "a sheep"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "a cow"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "a mouse"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chien",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "le cheval",
+              "g": "m",
+              "en": "a horse"
+            },
+            {
+              "w": "le mouton",
+              "g": "m",
+              "en": "a sheep"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "a cow"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "a mouse"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J'ai fait un croquis du {A} de mon oncle. Ma fille l'a mis sur le frigo avec un titre : « Le {B} ». Je n'ai rien corrigé.",
+        "f": "J'ai fait un croquis de la {A} de mon oncle. Ma fille l'a mis sur le frigo avec un titre : « La {B} ». Je n'ai rien corrigé."
+      },
+      "en": "I sketched my uncle's {A}. My daughter put it on the fridge with a title: \"The {B}\". I didn't correct anything.",
+      "ask": "Which animal does his uncle have?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "None, it's only a drawing",
+          "r": "literal"
+        },
+        {
+          "t": "The one his daughter wants",
+          "r": "lost"
+        },
+        {
+          "t": "The one on the fridge door",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is real. The {B} is what his drawing looks like."
+    },
+    {
+      "id": "vfree-st-19",
+      "i": 23,
+      "w": "parier",
+      "v": "literal@5",
+      "say": "Il a dit : « Je te parie ma maison que j'ai raison. » Il avait tort. J'ai demandé quand je pouvais visiter.",
+      "en": "He said, \"I bet you my house I'm right.\" He was wrong. I asked when I could come and look round.",
+      "ask": "What did he not understand?",
+      "answers": [
+        {
+          "t": "That it was only an expression",
+          "r": "right"
+        },
+        {
+          "t": "That the house was too small",
+          "r": "literal"
+        },
+        {
+          "t": "That his friend was wrong",
+          "r": "lost"
+        },
+        {
+          "t": "That the house was far away",
+          "r": "lost"
+        },
+        {
+          "t": "That his friend had sold it",
+          "r": "lost"
+        },
+        {
+          "t": "That he had lost the bet",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Je te parie ma maison\" only means \"I'm very sure\". Nobody hands over the keys."
+    },
+    {
+      "id": "vfree-st-20",
+      "i": 8,
+      "w": "s’exercer",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le violon",
+              "g": "m",
+              "en": "a violin"
+            },
+            {
+              "w": "le tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "le saxophone",
+              "g": "m",
+              "en": "a saxophone"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la trompette",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la flûte",
+              "g": "f",
+              "en": "a flute"
+            },
+            {
+              "w": "la harpe",
+              "g": "f",
+              "en": "a harp"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le violon",
+              "g": "m",
+              "en": "a violin"
+            },
+            {
+              "w": "le tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "le saxophone",
+              "g": "m",
+              "en": "a saxophone"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la trompette",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la flûte",
+              "g": "f",
+              "en": "a flute"
+            },
+            {
+              "w": "la harpe",
+              "g": "f",
+              "en": "a harp"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le voisin s'exerce au {A}. J'ai appris à aimer le silence. Sa fille s'exerce au {B}. J'ai appris les paroles.",
+        "f": "Le voisin s'exerce à la {A}. J'ai appris à aimer le silence. Sa fille s'exerce à la {B}. J'ai appris les paroles."
+      },
+      "en": "My neighbour practises the {A}. I've learned to love silence. His daughter practises the {B}. I've learned the words.",
+      "ask": "What does he enjoy listening to?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he loves silence",
+          "r": "literal"
+        },
+        {
+          "t": "His own radio",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour's jokes",
+          "r": "lost"
+        }
+      ],
+      "why": "You learn the words of something you like. The {A} only taught him what silence is worth."
+    },
+    {
+      "id": "vfree-st-21",
+      "i": 9,
+      "w": "traîner",
+      "v": "undecided@3",
+      "say": "On traîne encore un peu ou on rentre ? Si on rentre, la soirée est finie. Si on reste, elle est finie aussi, mais plus tard.",
+      "en": "Shall we hang out a bit longer or go home? If we go home, the evening's over. If we stay, it's over too, but later.",
+      "ask": "What does he want?",
+      "answers": [
+        {
+          "t": "To stay a little longer",
+          "r": "right"
+        },
+        {
+          "t": "To know when the evening ends",
+          "r": "literal"
+        },
+        {
+          "t": "To go home at once",
+          "r": "lost"
+        },
+        {
+          "t": "To go to another party",
+          "r": "lost"
+        },
+        {
+          "t": "To walk home alone",
+          "r": "lost"
+        },
+        {
+          "t": "To call a taxi",
+          "r": "lost"
+        }
+      ],
+      "why": "He thinks aloud in both directions, but \"mais plus tard\" is where his heart is."
+    },
+    {
+      "id": "vfree-st-22",
+      "i": 1,
+      "w": "pêcher",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le parapluie",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "le seau",
+              "g": "m",
+              "en": "a bucket"
+            },
+            {
+              "w": "le vélo",
+              "g": "m",
+              "en": "a bicycle"
+            },
+            {
+              "w": "le réveil",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "la botte",
+              "g": "f",
+              "en": "a boot"
+            },
+            {
+              "w": "la valise",
+              "g": "f",
+              "en": "a suitcase"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la poêle",
+              "g": "f",
+              "en": "a frying pan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le parapluie",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "le seau",
+              "g": "m",
+              "en": "a bucket"
+            },
+            {
+              "w": "le vélo",
+              "g": "m",
+              "en": "a bicycle"
+            },
+            {
+              "w": "le réveil",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "la botte",
+              "g": "f",
+              "en": "a boot"
+            },
+            {
+              "w": "la valise",
+              "g": "f",
+              "en": "a suitcase"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la poêle",
+              "g": "f",
+              "en": "a frying pan"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J'ai pêché un {A}. Personne n'a rien dit. Puis j'ai pêché un {B}, et tout le port a applaudi. Depuis, on m'appelle « {B} ».",
+        "f": "J'ai pêché une {A}. Personne n'a rien dit. Puis j'ai pêché une {B}, et tout le port a applaudi. Depuis, on m'appelle « {B} »."
+      },
+      "en": "I was fishing and pulled up {A+}. Nobody said a thing. Then I pulled up {B+}, and the whole harbour clapped. Since then they call me \"{B}\".",
+      "ask": "Where does his nickname come from?",
+      "answers": [
+        {
+          "t": "From the {B}",
+          "r": "right"
+        },
+        {
+          "t": "From the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "From the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "From his talent for fishing",
+          "r": "literal"
+        },
+        {
+          "t": "From his grandfather",
+          "r": "lost"
+        },
+        {
+          "t": "From the name of his boat",
+          "r": "lost"
+        }
+      ],
+      "why": "Silence for the {A}, applause for the {B}. The harbour chose his name."
+    },
+    {
+      "id": "vfree-st-23",
+      "i": 11,
+      "w": "coudre",
+      "v": "fewwords@4",
+      "say": "Son lapin en tissu. Coupé en deux par la machine. Elle dort. Je sais coudre. Demain, elle ne remarquera rien.",
+      "en": "Her cloth rabbit. Torn in two by the washing machine. She's asleep. I can sew. Tomorrow she won't notice a thing.",
+      "ask": "What will he do tonight?",
+      "answers": [
+        {
+          "t": "Mend the rabbit",
+          "r": "right"
+        },
+        {
+          "t": "Nothing, she's asleep",
+          "r": "literal"
+        },
+        {
+          "t": "Buy her a new one",
+          "r": "lost"
+        },
+        {
+          "t": "Repair the washing machine",
+          "r": "lost"
+        },
+        {
+          "t": "Wake her and explain",
+          "r": "lost"
+        },
+        {
+          "t": "Hide the rabbit",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Je sais coudre\" is his whole plan. If it goes well, nobody will ever thank him."
+    },
+    {
+      "id": "vfree-st-24",
+      "i": 9,
+      "w": "traîner",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le café",
+              "g": "m",
+              "en": "a café"
+            },
+            {
+              "w": "le port",
+              "g": "m",
+              "en": "a harbour"
+            },
+            {
+              "w": "le marché",
+              "g": "m",
+              "en": "a market"
+            },
+            {
+              "w": "le bowling",
+              "g": "m",
+              "en": "a bowling alley"
+            },
+            {
+              "w": "la plage",
+              "g": "f",
+              "en": "a beach"
+            },
+            {
+              "w": "la pizzeria",
+              "g": "f",
+              "en": "a pizzeria"
+            },
+            {
+              "w": "la patinoire",
+              "g": "f",
+              "en": "an ice rink"
+            },
+            {
+              "w": "la foire",
+              "g": "f",
+              "en": "a funfair"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le café",
+              "g": "m",
+              "en": "a café"
+            },
+            {
+              "w": "le port",
+              "g": "m",
+              "en": "a harbour"
+            },
+            {
+              "w": "le marché",
+              "g": "m",
+              "en": "a market"
+            },
+            {
+              "w": "le bowling",
+              "g": "m",
+              "en": "a bowling alley"
+            },
+            {
+              "w": "la plage",
+              "g": "f",
+              "en": "a beach"
+            },
+            {
+              "w": "la pizzeria",
+              "g": "f",
+              "en": "a pizzeria"
+            },
+            {
+              "w": "la patinoire",
+              "g": "f",
+              "en": "an ice rink"
+            },
+            {
+              "w": "la foire",
+              "g": "f",
+              "en": "a funfair"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "On pourrait traîner au {A}, bien sûr. J'y perds un peu la voix, mais ce n'est rien. Au {B}, en revanche, on s'entend très bien.",
+        "f": "On pourrait traîner à la {A}, bien sûr. J'y perds un peu la voix, mais ce n'est rien. À la {B}, en revanche, on s'entend très bien."
+      },
+      "en": "We could hang out at the {A}, of course. I do lose my voice a little there, but it's nothing. At the {B}, on the other hand, you can hear each other very well.",
+      "ask": "Which place would he choose?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "First the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Any place, it's nothing",
+          "r": "literal"
+        },
+        {
+          "t": "His own balcony",
+          "r": "lost"
+        },
+        {
+          "t": "A bench by the road",
+          "r": "lost"
+        }
+      ],
+      "why": "He says the noise at the {A} is \"nothing\", and then quietly offers the {B}."
+    },
+    {
+      "id": "vfree-st-25",
+      "i": 4,
+      "w": "skier",
+      "v": "bigtalk@3",
+      "say": "Quand je skie, tout le monde s'écarte. Ils crient mon nom. Enfin, ils crient « attention ». C'est presque pareil.",
+      "en": "When I ski, everybody moves aside. They shout my name. Well, they shout \"look out\". It's almost the same.",
+      "ask": "Why do people move aside?",
+      "answers": [
+        {
+          "t": "They're afraid he'll hit them",
+          "r": "right"
+        },
+        {
+          "t": "They admire him",
+          "r": "literal"
+        },
+        {
+          "t": "They all know him",
+          "r": "lost"
+        },
+        {
+          "t": "They want to take a photo",
+          "r": "lost"
+        },
+        {
+          "t": "They have finished skiing",
+          "r": "lost"
+        },
+        {
+          "t": "He's their teacher",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Attention\" is a warning, not a name. He's the only one who hears applause."
+    },
+    {
+      "id": "vfree-st-26",
+      "i": 15,
+      "w": "faire un barbecue",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le poulet",
+              "g": "m",
+              "en": "a chicken"
+            },
+            {
+              "w": "le poisson",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "le poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "le steak",
+              "g": "m",
+              "en": "a steak"
+            },
+            {
+              "w": "la saucisse",
+              "g": "f",
+              "en": "a sausage"
+            },
+            {
+              "w": "la brochette",
+              "g": "f",
+              "en": "a skewer"
+            },
+            {
+              "w": "la courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "la côtelette",
+              "g": "f",
+              "en": "a chop"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le poulet",
+              "g": "m",
+              "en": "a chicken"
+            },
+            {
+              "w": "le poisson",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "le poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "le steak",
+              "g": "m",
+              "en": "a steak"
+            },
+            {
+              "w": "la saucisse",
+              "g": "f",
+              "en": "a sausage"
+            },
+            {
+              "w": "la brochette",
+              "g": "f",
+              "en": "a skewer"
+            },
+            {
+              "w": "la courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "la côtelette",
+              "g": "f",
+              "en": "a chop"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Faire un barbecue, c'est un métier ! Le {A} est tombé dans la cendre, et il souffle dessus, il souffle dessus ! Donnez-moi le {B}, vite, avant qu'il éternue.",
+        "f": "Faire un barbecue, c'est un métier ! La {A} est tombée dans la cendre, et il souffle dessus, il souffle dessus ! Donnez-moi la {B}, vite, avant qu'il éternue."
+      },
+      "en": "Having a barbecue is a profession! The {A} fell in the ash, and he's blowing on it, he's blowing on it! Give me the {B}, quick, before he sneezes.",
+      "ask": "What does he still dare to eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's no professional",
+          "r": "literal"
+        },
+        {
+          "t": "Only the bread",
+          "r": "lost"
+        },
+        {
+          "t": "The cook's own plate",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} has been in the ash and blown on. He wants to save the {B} from the same treatment."
+    },
+    {
+      "id": "vfree-st-27",
+      "i": 24,
+      "w": "siffler",
+      "v": "whirlwind@4",
+      "say": "J'ai sifflé un taxi et c'est un cheval qui s'est arrêté ! Il allait à la gare, lui aussi. On n'a presque pas parlé.",
+      "en": "I whistled for a taxi and a horse stopped! It was going to the station too. We hardly talked.",
+      "ask": "How did he get to the station?",
+      "answers": [
+        {
+          "t": "On horseback",
+          "r": "right"
+        },
+        {
+          "t": "By taxi",
+          "r": "literal"
+        },
+        {
+          "t": "On foot",
+          "r": "lost"
+        },
+        {
+          "t": "By bus",
+          "r": "lost"
+        },
+        {
+          "t": "He never got there",
+          "r": "lost"
+        },
+        {
+          "t": "In a friend's car",
+          "r": "lost"
+        }
+      ],
+      "why": "The horse was going the same way. For him that's a perfectly normal lift."
+    },
+    {
+      "id": "vfree-st-28",
+      "i": 2,
+      "w": "jardiner",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le râteau",
+              "g": "m",
+              "en": "a rake"
+            },
+            {
+              "w": "le balai",
+              "g": "m",
+              "en": "a broom"
+            },
+            {
+              "w": "le tuyau",
+              "g": "m",
+              "en": "a hose"
+            },
+            {
+              "w": "le sécateur",
+              "g": "m",
+              "en": "a pair of secateurs"
+            },
+            {
+              "w": "la pelle",
+              "g": "f",
+              "en": "a shovel"
+            },
+            {
+              "w": "la fourche",
+              "g": "f",
+              "en": "a garden fork"
+            },
+            {
+              "w": "la bêche",
+              "g": "f",
+              "en": "a spade"
+            },
+            {
+              "w": "la brouette",
+              "g": "f",
+              "en": "a wheelbarrow"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le râteau",
+              "g": "m",
+              "en": "a rake"
+            },
+            {
+              "w": "le balai",
+              "g": "m",
+              "en": "a broom"
+            },
+            {
+              "w": "le tuyau",
+              "g": "m",
+              "en": "a hose"
+            },
+            {
+              "w": "le sécateur",
+              "g": "m",
+              "en": "a pair of secateurs"
+            },
+            {
+              "w": "la pelle",
+              "g": "f",
+              "en": "a shovel"
+            },
+            {
+              "w": "la fourche",
+              "g": "f",
+              "en": "a garden fork"
+            },
+            {
+              "w": "la bêche",
+              "g": "f",
+              "en": "a spade"
+            },
+            {
+              "w": "la brouette",
+              "g": "f",
+              "en": "a wheelbarrow"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ma femme jardine avec le {A}. Moi, je jardine avec le {B}, depuis ma chaise longue. Je le surveille.",
+        "f": "Ma femme jardine avec la {A}. Moi, je jardine avec la {B}, depuis ma chaise longue. Je la surveille."
+      },
+      "en": "My wife gardens with the {A}. I garden with the {B}, from my deckchair. I keep an eye on it.",
+      "ask": "Which tool is doing some work?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they're on a deckchair",
+          "r": "literal"
+        },
+        {
+          "t": "The lawnmower",
+          "r": "lost"
+        },
+        {
+          "t": "The watering can",
+          "r": "lost"
+        }
+      ],
+      "why": "Watching the {B} from a deckchair isn't gardening. His wife has the {A}, and the work."
+    },
+    {
+      "id": "vfree-st-29",
+      "i": 6,
+      "w": "plonger",
+      "v": "literal@5",
+      "say": "Un panneau disait : « Défense de plonger. » J'ai utilisé l'échelle. Le maître-nageur a sifflé quand même. J'avais gardé mes chaussures.",
+      "en": "A sign said, \"No diving.\" I used the ladder. The lifeguard blew his whistle all the same. I still had my shoes on.",
+      "ask": "Why did the lifeguard blow his whistle?",
+      "answers": [
+        {
+          "t": "He was wearing shoes in the pool",
+          "r": "right"
+        },
+        {
+          "t": "He had dived in",
+          "r": "literal"
+        },
+        {
+          "t": "The pool was closing",
+          "r": "lost"
+        },
+        {
+          "t": "He was swimming too fast",
+          "r": "lost"
+        },
+        {
+          "t": "There was a storm",
+          "r": "lost"
+        },
+        {
+          "t": "The ladder was broken",
+          "r": "lost"
+        }
+      ],
+      "why": "He followed the only rule he could see. Nobody had written one about shoes."
+    },
+    {
+      "id": "vfree-st-30",
+      "i": 16,
+      "w": "faire une fête",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le vase",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "le miroir",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "le coussin",
+              "g": "m",
+              "en": "a cushion"
+            },
+            {
+              "w": "le chandelier",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "la bougie",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la théière",
+              "g": "f",
+              "en": "a teapot"
+            },
+            {
+              "w": "la tasse",
+              "g": "f",
+              "en": "a mug"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le vase",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "le miroir",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "le coussin",
+              "g": "m",
+              "en": "a cushion"
+            },
+            {
+              "w": "le chandelier",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "la bougie",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la théière",
+              "g": "f",
+              "en": "a teapot"
+            },
+            {
+              "w": "la tasse",
+              "g": "f",
+              "en": "a mug"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il fait une fête « sans cadeaux ». Le {A} est déjà sur la cheminée. Le {B} est déjà en vente sur Internet.",
+        "f": "Il fait une fête « sans cadeaux ». La {A} est déjà sur la cheminée. La {B} est déjà en vente sur Internet."
+      },
+      "en": "He's throwing a \"no presents\" party. The {A} is already on the mantelpiece. The {B} is already for sale on the internet.",
+      "ask": "Which present did he like?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "None, he didn't want presents",
+          "r": "literal"
+        },
+        {
+          "t": "The mantelpiece",
+          "r": "lost"
+        },
+        {
+          "t": "The bottle from his boss",
+          "r": "lost"
+        }
+      ],
+      "why": "One present has a place of honour. The other has a price."
+    },
+    {
+      "id": "vfree-st-31",
+      "i": 22,
+      "w": "se déguiser",
+      "v": "undecided@3",
+      "say": "Je me déguise ou pas ? Si je suis le seul déguisé, c'est terrible. Si je suis le seul sans costume, aussi. J'arriverai en retard. Pour voir.",
+      "en": "Do I dress up or not? If I'm the only one in costume, it's terrible. If I'm the only one without, that too. I'll arrive late. To see.",
+      "ask": "Why will he arrive late?",
+      "answers": [
+        {
+          "t": "To see what the others are wearing",
+          "r": "right"
+        },
+        {
+          "t": "His costume isn't ready",
+          "r": "literal"
+        },
+        {
+          "t": "The last bus is late",
+          "r": "lost"
+        },
+        {
+          "t": "He wants everyone to look at him",
+          "r": "lost"
+        },
+        {
+          "t": "He'd rather not go",
+          "r": "lost"
+        },
+        {
+          "t": "He's working that evening",
+          "r": "lost"
+        }
+      ],
+      "why": "If he comes last, he can look through the window first and choose the smaller disaster."
+    },
+    {
+      "id": "vfree-st-32",
+      "i": 19,
+      "w": "chanter en chœur",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chien",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "le cheval",
+              "g": "m",
+              "en": "a horse"
+            },
+            {
+              "w": "le mouton",
+              "g": "m",
+              "en": "a sheep"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "a cow"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "a mouse"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chien",
+              "g": "m",
+              "en": "a dog"
+            },
+            {
+              "w": "le cheval",
+              "g": "m",
+              "en": "a horse"
+            },
+            {
+              "w": "le mouton",
+              "g": "m",
+              "en": "a sheep"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "a cow"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "a mouse"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "En voiture, on chante en chœur la chanson du {A}. Celle du {B}, je l'ai interdite avant même la sortie de Paris.",
+        "f": "En voiture, on chante en chœur la chanson de la {A}. Celle de la {B}, je l'ai interdite avant même la sortie de Paris."
+      },
+      "en": "In the car we sing along to the song about the {A}. The one about the {B} I banned before we were even out of Paris.",
+      "ask": "Which song are they still singing?",
+      "answers": [
+        {
+          "t": "The one about the {A}",
+          "r": "right"
+        },
+        {
+          "t": "The one about the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "None, he has banned singing",
+          "r": "literal"
+        },
+        {
+          "t": "The one about Paris",
+          "r": "lost"
+        },
+        {
+          "t": "The one on the radio",
+          "r": "lost"
+        }
+      ],
+      "why": "The song about the {B} lasted a few streets. The {A} is still going."
+    },
+    {
+      "id": "vfree-st-33",
+      "i": 14,
+      "w": "rester à la maison",
+      "v": "deadpan@3",
+      "say": "J'ai dit que je restais à la maison parce que j'étais malade. J'ai toussé au téléphone. Assez bien, je trouve.",
+      "en": "I said I was staying in because I was ill. I coughed on the phone. Rather well, I thought.",
+      "ask": "How is she?",
+      "answers": [
+        {
+          "t": "Perfectly well",
+          "r": "right"
+        },
+        {
+          "t": "Ill, with a bad cough",
+          "r": "literal"
+        },
+        {
+          "t": "Tired after a long day",
+          "r": "lost"
+        },
+        {
+          "t": "A bit better than yesterday",
+          "r": "lost"
+        },
+        {
+          "t": "Sad that she can't go",
+          "r": "lost"
+        },
+        {
+          "t": "Worried about her throat",
+          "r": "lost"
+        }
+      ],
+      "why": "You don't give yourself marks for a real cough."
+    },
+    {
+      "id": "vfree-st-34",
+      "i": 13,
+      "w": "collectionner",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "boutons",
+              "g": "m",
+              "en": "buttons"
+            },
+            {
+              "w": "timbres",
+              "g": "m",
+              "en": "stamps"
+            },
+            {
+              "w": "cailloux",
+              "g": "m",
+              "en": "pebbles"
+            },
+            {
+              "w": "tickets de métro",
+              "g": "m",
+              "en": "metro tickets"
+            },
+            {
+              "w": "cartes postales",
+              "g": "f",
+              "en": "postcards"
+            },
+            {
+              "w": "clés",
+              "g": "f",
+              "en": "keys"
+            },
+            {
+              "w": "montres",
+              "g": "f",
+              "en": "watches"
+            },
+            {
+              "w": "cuillères",
+              "g": "f",
+              "en": "spoons"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "boutons",
+              "g": "m",
+              "en": "buttons"
+            },
+            {
+              "w": "timbres",
+              "g": "m",
+              "en": "stamps"
+            },
+            {
+              "w": "cailloux",
+              "g": "m",
+              "en": "pebbles"
+            },
+            {
+              "w": "tickets de métro",
+              "g": "m",
+              "en": "metro tickets"
+            },
+            {
+              "w": "cartes postales",
+              "g": "f",
+              "en": "postcards"
+            },
+            {
+              "w": "clés",
+              "g": "f",
+              "en": "keys"
+            },
+            {
+              "w": "montres",
+              "g": "f",
+              "en": "watches"
+            },
+            {
+              "w": "cuillères",
+              "g": "f",
+              "en": "spoons"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mon oncle collectionne deux choses. Ses {A}, on a le droit de les regarder. Ses {B}, on a le droit d'en parler. À voix basse.",
+        "f": "Mon oncle collectionne deux choses. Ses {A}, on a le droit de les regarder. Ses {B}, on a le droit d'en parler. À voix basse."
+      },
+      "en": "My uncle collects two things. His {A} you're allowed to look at. His {B} you're allowed to talk about. In a low voice.",
+      "ask": "Which collection is more precious to him?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one he lets you see",
+          "r": "literal"
+        },
+        {
+          "t": "The one he gave away",
+          "r": "lost"
+        },
+        {
+          "t": "The one in the museum",
+          "r": "lost"
+        }
+      ],
+      "why": "You can see the {A}, but nobody gets near the {B}. The more rules, the more love."
+    },
+    {
+      "id": "vfree-st-35",
+      "i": 8,
+      "w": "s’exercer",
+      "v": "literal@5",
+      "say": "Ma prof de chant dit que c'est en s'exerçant qu'on progresse. Après six mois, elle m'a conseillé la peinture.",
+      "en": "My singing teacher says you get better by practising. After six months she recommended painting.",
+      "ask": "What does the teacher think of his singing?",
+      "answers": [
+        {
+          "t": "It's hopeless",
+          "r": "right"
+        },
+        {
+          "t": "It's getting better every month",
+          "r": "literal"
+        },
+        {
+          "t": "It's too loud for the room",
+          "r": "lost"
+        },
+        {
+          "t": "It's good, but he's lazy",
+          "r": "lost"
+        },
+        {
+          "t": "It would suit an opera",
+          "r": "lost"
+        },
+        {
+          "t": "It needs six more months",
+          "r": "lost"
+        }
+      ],
+      "why": "She found a kind way to say it: something quiet would suit him better."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vfree-wf-1",
+      "i": 14,
+      "w": "rester à la maison",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il reste à la maison pour se ___. Depuis ce matin, il a repeint deux murs. Je n'ose pas imaginer une journée de ___.",
+      "en": "He's staying in to rest. Since this morning he has repainted two walls. I daren't imagine a day of work.",
+      "options": [
+        [
+          "reposer",
+          "travail"
+        ],
+        [
+          "reposer",
+          "repos"
+        ],
+        [
+          "fatiguer",
+          "travail"
+        ],
+        [
+          "détendre",
+          "sommeil"
+        ],
+        [
+          "reposer",
+          "vacances"
+        ],
+        [
+          "coucher",
+          "sieste"
+        ]
+      ],
+      "why": "If two walls count as resting, real work must be terrifying."
+    },
+    {
+      "id": "vfree-wf-2",
+      "i": 23,
+      "w": "parier",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Je voulais parier sur un cheval, mais ils avaient tous l'air si gentils que ___.",
+      "en": "I wanted to bet on a horse, but they all looked so nice that I didn't choose any.",
+      "options": [
+        [
+          "je n'en ai choisi aucun"
+        ],
+        [
+          "j'ai gagné beaucoup d'argent"
+        ],
+        [
+          "j'ai parié sur le premier"
+        ],
+        [
+          "j'ai tout perdu"
+        ],
+        [
+          "j'ai pris le plus rapide"
+        ],
+        [
+          "j'ai parié deux fois"
+        ]
+      ],
+      "why": "\"Je voulais… mais\": he couldn't disappoint the others, so he didn't bet at all."
+    },
+    {
+      "id": "vfree-wf-3",
+      "i": 7,
+      "w": "jouer d’un instrument",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Je joue d'un instrument depuis dix ans. Mes voisins ont déjà ___ trois fois. Les nouveaux ont l'air ___, pour l'instant.",
+      "en": "I've been playing an instrument for ten years. My neighbours have already changed three times. The new ones look happy, for now.",
+      "options": [
+        [
+          "changé",
+          "contents"
+        ],
+        [
+          "dormi",
+          "contents"
+        ],
+        [
+          "changé",
+          "partis"
+        ],
+        [
+          "applaudi",
+          "nouveaux"
+        ],
+        [
+          "changé",
+          "pressés d'écouter"
+        ],
+        [
+          "mangé",
+          "satisfaits"
+        ]
+      ],
+      "why": "Neighbours keep moving out, and \"pour l'instant\" tells you it will happen again."
+    },
+    {
+      "id": "vfree-wf-4",
+      "i": 11,
+      "w": "coudre",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "J'ai cousu son bouton pendant qu'il ___. Il croit qu'il n'est jamais ___.",
+      "en": "I sewed his button on while he was asleep. He thinks it never fell off.",
+      "options": [
+        [
+          "dormait",
+          "tombé"
+        ],
+        [
+          "regardait",
+          "tombé"
+        ],
+        [
+          "m'aidait",
+          "tombé"
+        ],
+        [
+          "dormait",
+          "né"
+        ],
+        [
+          "me remerciait",
+          "perdu"
+        ],
+        [
+          "dormait",
+          "venu"
+        ]
+      ],
+      "why": "The good deed was done in secret, so for the owner nothing ever happened."
+    },
+    {
+      "id": "vfree-wf-5",
+      "i": 16,
+      "w": "faire une fête",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Faites votre fête, je vous en prie. Le bruit ne me gêne pas. Je ne dors ___.",
+      "en": "Do throw your party, please. The noise doesn't bother me. I never sleep on Saturdays.",
+      "options": [
+        [
+          "jamais le samedi"
+        ],
+        [
+          "qu'avec des bouchons"
+        ],
+        [
+          "que dans le calme"
+        ],
+        [
+          "plus depuis lundi à cause de vous"
+        ],
+        [
+          "bien que sans musique"
+        ],
+        [
+          "pas quand on crie"
+        ]
+      ],
+      "why": "It's a small, kind lie, so that nobody has to turn the music down."
+    },
+    {
+      "id": "vfree-wf-6",
+      "i": 10,
+      "w": "faire du sport",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Je fais du sport depuis ___, et je me sens déjà ___. Le monde peut se préparer.",
+      "en": "I've been working out since this morning, and I already feel like a world champion. The world had better get ready.",
+      "options": [
+        [
+          "ce matin",
+          "champion du monde"
+        ],
+        [
+          "ce matin",
+          "débutant"
+        ],
+        [
+          "vingt ans",
+          "débutant"
+        ],
+        [
+          "dix ans",
+          "un peu mieux"
+        ],
+        [
+          "ce matin",
+          "très ordinaire"
+        ],
+        [
+          "toujours",
+          "prêt à commencer"
+        ]
+      ],
+      "why": "\"Déjà\" is the joke: one morning, and he's ready for the medal."
+    },
+    {
+      "id": "vfree-wf-7",
+      "i": 15,
+      "w": "faire un barbecue",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Tu fais un barbecue avec une chemise ___ ? Dans cinq minutes, elle sera ___ !",
+      "en": "You're having a barbecue in a white shirt? In five minutes it'll be covered in sauce!",
+      "options": [
+        [
+          "blanche",
+          "pleine de sauce"
+        ],
+        [
+          "blanche",
+          "toute propre"
+        ],
+        [
+          "déjà sale",
+          "impeccable"
+        ],
+        [
+          "vieille",
+          "neuve"
+        ],
+        [
+          "noire",
+          "blanche comme neige"
+        ],
+        [
+          "tachée",
+          "repassée"
+        ]
+      ],
+      "why": "He can already see the accident, and white shows everything."
+    },
+    {
+      "id": "vfree-wf-8",
+      "i": 6,
+      "w": "plonger",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "J'ai plongé et j'ai vu un banc de poissons ! J'étais fatigué, alors je me suis assis dessus. Je croyais que c'était ___.",
+      "en": "I dived and saw a \"bench\" of fish! I was tired, so I sat down on it. I thought it was a real bench.",
+      "options": [
+        [
+          "un vrai banc"
+        ],
+        [
+          "un requin"
+        ],
+        [
+          "un vrai poisson"
+        ],
+        [
+          "un accident"
+        ],
+        [
+          "une vague"
+        ],
+        [
+          "un nouveau maillot"
+        ]
+      ],
+      "why": "Un banc is a bench, but \"un banc de poissons\" is a shoal. There's nowhere to sit."
+    },
+    {
+      "id": "vfree-wf-9",
+      "i": 17,
+      "w": "faire un puzzle",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "On a fait le puzzle à deux. Moi, j'ai posé la ___ pièce. Elle, les neuf cent quatre-vingt-dix-neuf ___. On dit « notre » puzzle.",
+      "en": "We did the jigsaw together. I put in the last piece. She did the nine hundred and ninety-nine others. We call it \"our\" jigsaw.",
+      "options": [
+        [
+          "dernière",
+          "autres"
+        ],
+        [
+          "dernière",
+          "dernières"
+        ],
+        [
+          "dernière",
+          "coins"
+        ],
+        [
+          "première",
+          "mêmes"
+        ],
+        [
+          "seule",
+          "absentes"
+        ],
+        [
+          "grosse",
+          "perdues"
+        ]
+      ],
+      "why": "He did one thousandth of the work and gets half of the glory."
+    },
+    {
+      "id": "vfree-wf-10",
+      "i": 20,
+      "w": "faire du yoga",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Au yoga, la prof a dit : « Levez les deux jambes. » On était ___. Je suis maintenant ___.",
+      "en": "At yoga the teacher said, \"Lift both legs.\" We were standing. I am now on the floor.",
+      "options": [
+        [
+          "debout",
+          "par terre"
+        ],
+        [
+          "debout",
+          "toujours debout"
+        ],
+        [
+          "couchés",
+          "tombé de haut"
+        ],
+        [
+          "allongés",
+          "debout"
+        ],
+        [
+          "debout",
+          "plus grand"
+        ],
+        [
+          "couchés",
+          "de retour au sol"
+        ]
+      ],
+      "why": "If you follow that instruction to the letter while standing, only one thing can happen."
+    },
+    {
+      "id": "vfree-wf-11",
+      "i": 9,
+      "w": "traîner",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il a dit qu'il passait traîner « cinq minutes ». La nuit est tombée. Il ne part toujours pas : il vient de demander ___.",
+      "en": "He said he'd come and hang out \"for five minutes\". Night has fallen. He's still not leaving: he's just asked what's for dinner.",
+      "options": [
+        [
+          "ce qu'on mange ce soir"
+        ],
+        [
+          "où est son manteau"
+        ],
+        [
+          "un taxi pour rentrer"
+        ],
+        [
+          "l'heure du dernier métro"
+        ],
+        [
+          "son parapluie"
+        ],
+        [
+          "la clé de sa voiture"
+        ]
+      ],
+      "why": "\"Il ne part toujours pas\" needs a sign that he's staying."
+    },
+    {
+      "id": "vfree-wf-12",
+      "i": 3,
+      "w": "patiner",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je patine près du bord. Au milieu, à quoi est-ce que je me ___ ? Mais ici, qui va voir que je sais ___ ?",
+      "en": "I skate close to the edge. In the middle, what do I hold on to? But here, who's going to see that I can skate?",
+      "options": [
+        [
+          "tiens",
+          "patiner"
+        ],
+        [
+          "tiens",
+          "nager"
+        ],
+        [
+          "prépare",
+          "cuisiner"
+        ],
+        [
+          "tiens",
+          "dormir"
+        ],
+        [
+          "prépare",
+          "conduire"
+        ],
+        [
+          "tiens",
+          "chanter"
+        ]
+      ],
+      "why": "He's afraid of falling and also of not being noticed."
+    },
+    {
+      "id": "vfree-wf-13",
+      "i": 19,
+      "w": "chanter en chœur",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "On chantait en chœur, mais quelqu'un chantait très ___. Je me suis ___, et soudain c'était magnifique.",
+      "en": "We were singing along together, but someone was singing very out of tune. I stopped, and suddenly it was wonderful.",
+      "options": [
+        [
+          "faux",
+          "arrêté"
+        ],
+        [
+          "faux",
+          "rapproché"
+        ],
+        [
+          "faux",
+          "levé"
+        ],
+        [
+          "doucement",
+          "rapproché"
+        ],
+        [
+          "vite",
+          "assis"
+        ],
+        [
+          "fort",
+          "retourné"
+        ]
+      ],
+      "why": "When he goes quiet, the problem goes too. So now we know who it was."
+    },
+    {
+      "id": "vfree-wf-14",
+      "i": 21,
+      "w": "pique-niquer",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "On pique-nique en plein soleil. Je déteste le soleil. J'ai trouvé la place parfaite : ___.",
+      "en": "We're having a picnic in full sun. I hate the sun. I've found the perfect place: under the table.",
+      "options": [
+        [
+          "sous la table"
+        ],
+        [
+          "au milieu du pré"
+        ],
+        [
+          "sur le toit de la voiture"
+        ],
+        [
+          "face à la mer"
+        ],
+        [
+          "sur le sable brûlant"
+        ],
+        [
+          "là où il fait le plus chaud"
+        ]
+      ],
+      "why": "Perfect, for her, means dark, cool and a little apart."
+    },
+    {
+      "id": "vfree-wf-15",
+      "i": 18,
+      "w": "enchaîner les épisodes",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "On a enchaîné les épisodes toute la nuit. Ma femme connaît maintenant l'assassin. Moi, je connais surtout ___, qui est très ___.",
+      "en": "We binge-watched all night. My wife now knows the murderer. I mostly know the sofa, which is very comfortable.",
+      "options": [
+        [
+          "le canapé",
+          "confortable"
+        ],
+        [
+          "l'assassin",
+          "méchant"
+        ],
+        [
+          "la fin",
+          "surprenante"
+        ],
+        [
+          "le dernier épisode",
+          "triste"
+        ],
+        [
+          "le canapé",
+          "coupable"
+        ],
+        [
+          "l'histoire",
+          "compliquée"
+        ]
+      ],
+      "why": "He slept through the story, and \"moi, je connais surtout\" is how he admits it."
+    },
+    {
+      "id": "vfree-wf-16",
+      "i": 1,
+      "w": "pêcher",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "J'ai pêché un poisson de ___ centimètres. Mon oncle, lui, raconte qu'il en faisait ___. J'ai pourtant une règle.",
+      "en": "I caught a fish twelve centimetres long. My uncle, though, says it was sixty. And yet I have a ruler.",
+      "options": [
+        [
+          "douze",
+          "soixante"
+        ],
+        [
+          "douze",
+          "exactement douze"
+        ],
+        [
+          "soixante",
+          "soixante pile"
+        ],
+        [
+          "vingt",
+          "vingt, comme moi"
+        ],
+        [
+          "dix",
+          "dix aussi"
+        ],
+        [
+          "trente",
+          "le même nombre"
+        ]
+      ],
+      "why": "\"Pourtant\" shows that the story and the ruler don't agree."
+    },
+    {
+      "id": "vfree-wf-17",
+      "i": 13,
+      "w": "collectionner",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il collectionne les livres de cuisine. Il en a deux cents. Malgré ça, son riz est toujours ___, et on commande toujours une ___.",
+      "en": "He collects cookery books. He has two hundred. In spite of that, his rice is always burnt, and we always order a pizza.",
+      "options": [
+        [
+          "brûlé",
+          "pizza"
+        ],
+        [
+          "délicieux",
+          "pizza"
+        ],
+        [
+          "parfait",
+          "deuxième assiette"
+        ],
+        [
+          "brûlé",
+          "autre portion"
+        ],
+        [
+          "excellent",
+          "pizza"
+        ],
+        [
+          "réussi",
+          "quiche"
+        ]
+      ],
+      "why": "\"Malgré ça\": the books haven't helped at all."
+    },
+    {
+      "id": "vfree-wf-18",
+      "i": 12,
+      "w": "faire un croquis",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Je voulais faire un croquis du coucher de soleil, mais j'ai choisi mes couleurs si longtemps que le soleil ___.",
+      "en": "I wanted to sketch the sunset, but I spent so long choosing my colours that the sun was gone.",
+      "options": [
+        [
+          "avait disparu"
+        ],
+        [
+          "brillait encore"
+        ],
+        [
+          "était encore orange"
+        ],
+        [
+          "était magnifique"
+        ],
+        [
+          "touchait juste la mer"
+        ],
+        [
+          "m'attendait toujours"
+        ]
+      ],
+      "why": "\"Mais\" and \"si longtemps\": the sun didn't wait for him to decide."
+    },
+    {
+      "id": "vfree-wf-19",
+      "i": 8,
+      "w": "s’exercer",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Je m'exerce à dire non. Hier, un vendeur m'a proposé trois ___. J'ai dit non deux fois. J'ai donc maintenant ___.",
+      "en": "I'm practising saying no. Yesterday a salesman offered me three vacuum cleaners. I said no twice. So now I have one vacuum cleaner.",
+      "options": [
+        [
+          "aspirateurs",
+          "un aspirateur"
+        ],
+        [
+          "aspirateurs",
+          "trois aspirateurs"
+        ],
+        [
+          "tapis",
+          "un aspirateur"
+        ],
+        [
+          "lampes",
+          "deux lampes"
+        ],
+        [
+          "tapis",
+          "zéro tapis"
+        ],
+        [
+          "aspirateurs",
+          "une lampe"
+        ]
+      ],
+      "why": "Three offers and two noes leave one yes."
+    },
+    {
+      "id": "vfree-wf-20",
+      "i": 24,
+      "w": "siffler",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Son chien s'était sauvé. J'ai ___ une fois. Il est ___. Pas la peine d'en parler.",
+      "en": "His dog had run away. I whistled once. It came back. No need to talk about it.",
+      "options": [
+        [
+          "sifflé",
+          "revenu"
+        ],
+        [
+          "sifflé",
+          "resté là-bas"
+        ],
+        [
+          "menti",
+          "revenu"
+        ],
+        [
+          "payé",
+          "parti"
+        ],
+        [
+          "lu",
+          "rentré"
+        ],
+        [
+          "sifflé",
+          "devenu grand"
+        ]
+      ],
+      "why": "One whistle solved it, and that's all he'll say."
+    },
+    {
+      "id": "vfree-wf-21",
+      "i": 0,
+      "w": "tricoter",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Je vous ai tricoté un pull. Les manches sont un peu ___, mais si vous gardez les bras ___, cela ne se voit pas.",
+      "en": "I've knitted you a jumper. The sleeves are a little short, but if you keep your arms bent, it doesn't show.",
+      "options": [
+        [
+          "courtes",
+          "pliés"
+        ],
+        [
+          "courtes",
+          "tendus"
+        ],
+        [
+          "parfaites",
+          "croisés"
+        ],
+        [
+          "courtes",
+          "en l'air"
+        ],
+        [
+          "réussies",
+          "pliés"
+        ],
+        [
+          "belles",
+          "derrière vous"
+        ]
+      ],
+      "why": "Short sleeves only show when the arms are straight."
+    },
+    {
+      "id": "vfree-wf-22",
+      "i": 4,
+      "w": "skier",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Moi, je ne tombe jamais quand je skie. Simplement, de temps en temps, ___.",
+      "en": "I never fall when I ski. It's just that, from time to time, I lie down on purpose.",
+      "options": [
+        [
+          "je m'allonge exprès"
+        ],
+        [
+          "je tombe très fort"
+        ],
+        [
+          "je perds l'équilibre"
+        ],
+        [
+          "je me casse la figure"
+        ],
+        [
+          "je tombe sur le dos"
+        ],
+        [
+          "je tombe comme tout le monde"
+        ]
+      ],
+      "why": "He'll never use the word \"fall\", so he needs a better explanation."
+    },
+    {
+      "id": "vfree-wf-23",
+      "i": 2,
+      "w": "jardiner",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Tu jardines avec mes ___ en argent ? Elles sont pour ___, pas pour les carottes !",
+      "en": "You're gardening with my silver spoons? They're for the tea, not for the carrots!",
+      "options": [
+        [
+          "cuillères",
+          "le thé"
+        ],
+        [
+          "cuillères",
+          "le compost"
+        ],
+        [
+          "pelles",
+          "la terre"
+        ],
+        [
+          "bottes",
+          "le salon"
+        ],
+        [
+          "brouettes",
+          "le dessert"
+        ],
+        [
+          "cuillères",
+          "les radis"
+        ]
+      ],
+      "why": "Silver spoons belong on a table, and he's watching them go into the ground."
+    },
+    {
+      "id": "vfree-wf-24",
+      "i": 22,
+      "w": "se déguiser",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Je me suis déguisé en cuisinier, et le restaurant ___ m'a donné une poêle ! J'ai préparé quarante ___ avant de dire la vérité.",
+      "en": "I dressed up as a cook, and the restaurant next door gave me a frying pan! I made forty omelettes before telling the truth.",
+      "options": [
+        [
+          "d'à côté",
+          "omelettes"
+        ],
+        [
+          "d'à côté",
+          "valises"
+        ],
+        [
+          "fermé",
+          "omelettes"
+        ],
+        [
+          "abandonné",
+          "crêpes"
+        ],
+        [
+          "d'à côté",
+          "chaussures"
+        ],
+        [
+          "vide",
+          "clients"
+        ]
+      ],
+      "why": "They believed the costume, and he couldn't resist the pan."
+    },
+    {
+      "id": "vfree-wf-25",
+      "i": 25,
+      "w": "jongler",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je jongle avec des œufs ___. Quand j'arrête, on mange toujours ___.",
+      "en": "I juggle raw eggs. When I stop, we always have an omelette.",
+      "options": [
+        [
+          "crus",
+          "une omelette"
+        ],
+        [
+          "en bois",
+          "une omelette"
+        ],
+        [
+          "en chocolat",
+          "une omelette"
+        ],
+        [
+          "en plastique",
+          "de la mayonnaise"
+        ],
+        [
+          "crus",
+          "du poisson"
+        ],
+        [
+          "en peluche",
+          "des œufs brouillés"
+        ]
+      ],
+      "why": "He drops them, and dinner is decided."
+    },
+    {
+      "id": "vfree-wf-26",
+      "i": 5,
+      "w": "faire du surf",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Le panneau dit : « Surf interdit sur cette plage. » J'ai donc fait du surf ___.",
+      "en": "The sign says, \"No surfing on this beach.\" So I surfed on the beach next door.",
+      "options": [
+        [
+          "sur la plage d'à côté"
+        ],
+        [
+          "juste devant le panneau"
+        ],
+        [
+          "ici, toute la journée"
+        ],
+        [
+          "sans quitter cette plage"
+        ],
+        [
+          "avec le surveillant de la plage"
+        ],
+        [
+          "exactement à cet endroit"
+        ]
+      ],
+      "why": "\"Donc\" means he follows the sign, exactly as it's written."
+    },
+    {
+      "id": "vfree-wf-27",
+      "i": 10,
+      "w": "faire du sport",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il parle de sport plus qu'il n'en fait : il fait du sport une fois par ___, et un discours tous les ___.",
+      "en": "He talks about sport more than he does it: he works out once a year and makes a speech every morning.",
+      "options": [
+        [
+          "an",
+          "matins"
+        ],
+        [
+          "jour",
+          "dix ans"
+        ],
+        [
+          "heure",
+          "mois"
+        ],
+        [
+          "matin",
+          "étés"
+        ],
+        [
+          "semaine",
+          "trois ans"
+        ],
+        [
+          "minute",
+          "dimanches"
+        ]
+      ],
+      "why": "Rare exercise and daily speeches: that's what \"plus qu'il n'en fait\" means."
+    },
+    {
+      "id": "vfree-wf-28",
+      "i": 21,
+      "w": "pique-niquer",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "On pique-nique ici ? Il y a un taureau. Il a l'air ___. Tiens, il court vers nous. Il veut peut-être ___.",
+      "en": "Shall we have our picnic here? There's a bull. He looks nice. Oh, he's running towards us. Maybe he wants some cheese.",
+      "options": [
+        [
+          "gentil",
+          "du fromage"
+        ],
+        [
+          "endormi",
+          "du silence"
+        ],
+        [
+          "attaché",
+          "du pain"
+        ],
+        [
+          "calme",
+          "rester seul"
+        ],
+        [
+          "très loin",
+          "dormir"
+        ],
+        [
+          "en cage",
+          "jouer"
+        ]
+      ],
+      "why": "He's still looking for a friendly explanation when he should be running."
+    },
+    {
+      "id": "vfree-wf-29",
+      "i": 18,
+      "w": "enchaîner les épisodes",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ma montre m'a félicité : « ___ pas aujourd'hui ! » J'avais passé la journée à enchaîner ___.",
+      "en": "My watch congratulated me: \"Forty steps today!\" I'd spent the day binge-watching.",
+      "options": [
+        [
+          "Quarante",
+          "les épisodes"
+        ],
+        [
+          "Vingt mille",
+          "les épisodes"
+        ],
+        [
+          "Quarante",
+          "les marathons"
+        ],
+        [
+          "Zéro",
+          "les kilomètres"
+        ],
+        [
+          "Dix mille",
+          "les siestes"
+        ],
+        [
+          "Trente",
+          "les escaliers"
+        ]
+      ],
+      "why": "From the sofa to the fridge and back: he's glad that somebody is proud of him."
+    },
+    {
+      "id": "vfree-wf-30",
+      "i": 19,
+      "w": "chanter en chœur",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Ils chantent en chœur dans le bus. Je descends ici, même si mon arrêt est ___. Je préfère ___.",
+      "en": "They're singing along together on the bus. I'm getting off here, even though my stop is a long way off. I'd rather walk.",
+      "options": [
+        [
+          "encore loin",
+          "marcher"
+        ],
+        [
+          "encore loin",
+          "écouter"
+        ],
+        [
+          "juste là",
+          "marcher"
+        ],
+        [
+          "tout près",
+          "chanter"
+        ],
+        [
+          "ici",
+          "rester"
+        ],
+        [
+          "encore loin",
+          "applaudir"
+        ]
+      ],
+      "why": "\"Même si\" shows the price she's ready to pay for some peace."
+    },
+    {
+      "id": "vfree-wf-31",
+      "i": 2,
+      "w": "jardiner",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "J'aime surtout jardiner en janvier. Le jardin est gelé, la terre est dure, et il n'y a ___.",
+      "en": "I like gardening best in January. The garden is frozen, the ground is hard, and there's nothing to do.",
+      "options": [
+        [
+          "rien à faire"
+        ],
+        [
+          "pas une minute à perdre"
+        ],
+        [
+          "jamais de repos"
+        ],
+        [
+          "que du travail partout"
+        ],
+        [
+          "plus un seul jour de libre"
+        ],
+        [
+          "pas assez de bras pour tout planter"
+        ]
+      ],
+      "why": "He loves gardening as long as the garden is asleep."
+    },
+    {
+      "id": "vfree-wf-32",
+      "i": 23,
+      "w": "parier",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "On a parié : s'il pleut, il paie le café. Il est tombé trois ___. Il dit que ça ne compte pas. Trois, ce n'est pourtant pas ___.",
+      "en": "We had a bet: if it rains, he buys the coffee. Three drops fell. He says that doesn't count. But three isn't zero.",
+      "options": [
+        [
+          "gouttes",
+          "zéro"
+        ],
+        [
+          "feuilles",
+          "zéro"
+        ],
+        [
+          "gouttes",
+          "trois"
+        ],
+        [
+          "pommes",
+          "zéro"
+        ],
+        [
+          "flocons",
+          "quatre"
+        ],
+        [
+          "assiettes",
+          "beaucoup"
+        ]
+      ],
+      "why": "A bet about rain doesn't say how much. He's counted, and he wants his coffee."
+    },
+    {
+      "id": "vfree-wf-33",
+      "i": 3,
+      "w": "patiner",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il patine avec un casque, deux coussins et son avocat. Je dirais qu'il n'est pas très ___.",
+      "en": "He skates with a helmet, two cushions and his lawyer. I'd say he isn't very confident.",
+      "options": [
+        [
+          "sûr de lui"
+        ],
+        [
+          "prudent"
+        ],
+        [
+          "bien protégé"
+        ],
+        [
+          "accompagné"
+        ],
+        [
+          "inquiet"
+        ],
+        [
+          "bien préparé"
+        ]
+      ],
+      "why": "Someone who brings all that expects to fall."
+    },
+    {
+      "id": "vfree-wf-34",
+      "i": 0,
+      "w": "tricoter",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je tricote depuis lundi, mais chaque soir je change d'avis et je ___. L'écharpe mesure donc toujours ___.",
+      "en": "I've been knitting since Monday, but every evening I change my mind and undo it all. So the scarf is still two centimetres long.",
+      "options": [
+        [
+          "défais tout",
+          "deux centimètres"
+        ],
+        [
+          "défais tout",
+          "deux mètres"
+        ],
+        [
+          "continue",
+          "deux centimètres"
+        ],
+        [
+          "tricote plus vite",
+          "zéro centimètre"
+        ],
+        [
+          "finis une manche",
+          "la même chose"
+        ],
+        [
+          "ajoute dix rangs",
+          "deux centimètres"
+        ]
+      ],
+      "why": "\"Donc toujours\" needs a reason why the scarf doesn't grow."
+    },
+    {
+      "id": "vfree-wf-35",
+      "i": 20,
+      "w": "faire du yoga",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Après six mois de yoga, j'arrive enfin à toucher mes pieds. Bon, ___.",
+      "en": "After six months of yoga I can finally touch my feet. Well, with a broom.",
+      "options": [
+        [
+          "avec un balai"
+        ],
+        [
+          "du premier coup"
+        ],
+        [
+          "sans plier les genoux"
+        ],
+        [
+          "très facilement"
+        ],
+        [
+          "les yeux fermés"
+        ],
+        [
+          "avec les deux mains"
+        ]
+      ],
+      "why": "\"Bon\" takes something back, so the good news has to get smaller."
+    }
+  ]
+}
