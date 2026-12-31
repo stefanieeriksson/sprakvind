@@ -83,11 +83,11 @@ time, one AI chat per pack, not Japanese. P27 is the spare. After them, "Pack ba
 Life areas (`area`) for the batch: `core` for the numbered packs, `home` P04, `people` P07, P25, P39 and P40, `work` P26, `free` P28,
 `food` P32.
 
-**App work for the batch** (after P40, needs her OK; before she deploys any numbered pack): the numbered packs in order
-(`verb4` after `verb3`, … `verb6`; `adj5` after `adj4`, … `adj7`; `adv5` after `adv4`, … `adv7`: PREQ in
-js/core/progression.js); the new topic verb packs (`vroutine`, `vrelat`, `vtech`, `vfree`, `vcook`) need only Verbs, the
-first one, Solid once, like the five there are (PSOL), never a later Verbs pack; every other new pack is free to
-pick. Also pack icons, Garden flowers (js/ui/plants.js) and Verbs 4–6 in the Verbs game (`VB_PACKS`). For a word that is
+**App work for the batch.** Done on 31 Dec 2026: the unlock rules (js/core/progression.js: the numbered packs in order, PREQ; the
+topic verb packs need only Verbs, the first one, Solid once, PSOL; every other new pack is free to pick) and eight icons in
+js/core/sets.js, named after their packs (`vcook`, `vroutine`, `relat`, `vrelat`, `person`, `emotion`, `vtech`, `vfree`). Still
+to do, needs her OK: set `ic` to those names in every language's pack files once the packs are merged (the numbered packs
+keep `verb`, `adj` and `adv`); Garden plants (js/ui/plants.js); Verbs 4–6 in the Verbs game (`VB_PACKS`); and for a word that is
 both an adjective and an adverb with the same spelling (only those words, mostly German): never both as options in one
 question, and (adj) or (adv) after it when it stands alone.
 
