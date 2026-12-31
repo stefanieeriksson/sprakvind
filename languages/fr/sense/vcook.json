@@ -338,8 +338,8 @@
       "i": 22,
       "w": "saupoudrer",
       "v": "undecided@3",
-      "say": "J’ai saupoudré le gâteau de sucre glace. Ou de farine ? Les deux sont blancs. Mes invités toussent un peu.",
-      "en": "I sprinkled the cake with icing sugar. Or with flour? They're both white. My guests are coughing a bit.",
+      "say": "J’ai saupoudré le gâteau de sucre glace. Ou de farine ? Les deux sont blancs. Mes invités toussent un peu. L’un d’eux demande du sucre.",
+      "en": "I sprinkled the cake with icing sugar. Or with flour? They're both white. My guests are coughing a bit. One of them is asking for sugar.",
       "ask": "Why are the guests coughing?",
       "answers": [
         {
@@ -2580,7 +2580,7 @@
             {
               "w": "une purée",
               "g": "f",
-              "en": "a mash"
+              "en": "a potato purée"
             }
           ]
         },
@@ -2740,7 +2740,7 @@
             {
               "w": "une purée",
               "g": "f",
-              "en": "a mash"
+              "en": "a potato purée"
             },
             {
               "w": "une langouste",
@@ -2838,7 +2838,7 @@
       "ask": "Why is he still in the hall?",
       "answers": [
         {
-          "t": "He's waiting, because she said she was coming",
+          "t": "He's waiting for her to come",
           "r": "right"
         },
         {
@@ -2881,23 +2881,23 @@
         ],
         [
           "mâche",
-          "prénom"
+          "croquettes"
+        ],
+        [
+          "rougit",
+          "pièce"
+        ],
+        [
+          "mâche",
+          "pelage"
         ],
         [
           "attend",
           "pièce"
         ],
         [
-          "mâche",
-          "recette"
-        ],
-        [
-          "attend",
-          "prénom"
-        ],
-        [
-          "hésite",
-          "recette"
+          "rougit",
+          "croquettes"
         ]
       ],
       "why": "The cat left the room because of the noise."
@@ -2915,7 +2915,7 @@
           "congeler"
         ],
         [
-          "manger"
+          "poser au soleil"
         ],
         [
           "réchauffer"
@@ -2954,7 +2954,7 @@
           "marche"
         ],
         [
-          "compté",
+          "coupé",
           "marche"
         ],
         [
@@ -3016,20 +3016,20 @@
           "vite"
         ],
         [
-          "lumière",
-          "vite"
-        ],
-        [
           "table",
-          "trop"
+          "en silence"
         ],
         [
           "musique",
-          "trop"
+          "debout"
         ],
         [
           "table",
-          "salé"
+          "épicé"
+        ],
+        [
+          "musique",
+          "vite"
         ]
       ],
       "why": "There's one place too few, so he gives up his chair."
@@ -3040,8 +3040,8 @@
       "w": "servir",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "J’ai ___ mon fameux ragoût à vingt personnes. Dix-neuf ont ___. Ma mère, elle, m’a consolé.",
-      "en": "I served my famous stew to twenty people. Nineteen pulled a face. My mother comforted me.",
+      "say": "J’ai ___ mon fameux ragoût à vingt personnes. Dix-neuf ont ___. Ma mère, elle, a fini son assiette par amour.",
+      "en": "I served my famous stew to twenty people. Nineteen pulled a face. My mother finished her plate out of love.",
       "options": [
         [
           "servi",
@@ -3068,7 +3068,7 @@
           "redemandé"
         ]
       ],
-      "why": "His mother had to comfort him, so the famous stew was a failure."
+      "why": "If his mother only finished it out of love, the famous stew was a failure."
     },
     {
       "id": "vcook-wf-7",
@@ -3115,7 +3115,7 @@
         ],
         [
           "saupoudré",
-          "vagues"
+          "plumes"
         ],
         [
           "balayé",
@@ -3123,15 +3123,15 @@
         ],
         [
           "saupoudré",
-          "fenêtres"
+          "sabots"
         ],
         [
-          "caché",
-          "vagues"
+          "acheté",
+          "traces"
         ],
         [
           "balayé",
-          "vagues"
+          "plumes"
         ]
       ],
       "why": "Flour on the floor shows who walked there. The ghost has paws."
@@ -3161,7 +3161,7 @@
           "attendre au frigo"
         ],
         [
-          "pousser"
+          "reposer"
         ]
       ],
       "why": "The heat works for four hours and he does nothing: that's simmering."
@@ -3180,24 +3180,24 @@
           "compliment"
         ],
         [
+          "pesé",
+          "échec"
+        ],
+        [
           "salé",
           "compliment"
         ],
         [
           "pesé",
-          "légume"
+          "refus"
         ],
         [
-          "congelé",
+          "rangé",
           "compliment"
         ],
         [
-          "pesé",
-          "déménagement"
-        ],
-        [
           "salé",
-          "légume"
+          "échec"
         ]
       ],
       "why": "900 grams gone in twenty minutes: that's how he says it was delicious."
@@ -3224,12 +3224,12 @@
           "plafond"
         ],
         [
-          "acheter",
-          "plafond"
+          "faire frire",
+          "bouchon de la bouteille"
         ],
         [
-          "faire frire",
-          "dimanche"
+          "éplucher",
+          "plafond"
         ],
         [
           "peser",
@@ -3251,19 +3251,19 @@
           "assaisonne"
         ],
         [
+          "enfourne"
+        ],
+        [
+          "égoutte"
+        ],
+        [
+          "étale"
+        ],
+        [
+          "épluche"
+        ],
+        [
           "observe"
-        ],
-        [
-          "accroche"
-        ],
-        [
-          "arrose de pluie"
-        ],
-        [
-          "essuie"
-        ],
-        [
-          "agrandis"
         ]
       ],
       "why": "No taste means it needs salt and spices."
@@ -3286,7 +3286,7 @@
           "menaces"
         ],
         [
-          "compté",
+          "emballé",
           "fleurs"
         ],
         [
@@ -3298,7 +3298,7 @@
           "fleurs"
         ],
         [
-          "compté",
+          "emballé",
           "menaces"
         ]
       ],
@@ -3319,23 +3319,23 @@
         ],
         [
           "remue",
-          "bronzée"
+          "disponible"
         ],
         [
-          "cache",
+          "renverse",
           "occupée"
         ],
         [
           "remue",
-          "majeure"
-        ],
-        [
-          "cache",
-          "bronzée"
+          "seule"
         ],
         [
           "remue",
-          "mouillée"
+          "partie"
+        ],
+        [
+          "renverse",
+          "disponible"
         ]
       ],
       "why": "There's no sugar to stir, but it looks like work, and nobody disturbs her."
@@ -3526,7 +3526,7 @@
           "collantes"
         ],
         [
-          "caché",
+          "acheté",
           "propres"
         ],
         [
@@ -3534,12 +3534,12 @@
           "propres"
         ],
         [
-          "compté",
-          "sèches"
-        ],
-        [
           "épluché",
           "vides"
+        ],
+        [
+          "acheté",
+          "collantes"
         ]
       ],
       "why": "He did the messy part, so you only have to eat."
@@ -3589,23 +3589,23 @@
         ],
         [
           "sirotent",
-          "pied"
-        ],
-        [
-          "comptent",
-          "pied"
+          "côté"
         ],
         [
           "sirotent",
-          "étage"
+          "œil"
         ],
         [
-          "comptent",
-          "étage"
+          "commandent",
+          "œil"
         ],
         [
           "sirotent",
-          "village"
+          "doigt"
+        ],
+        [
+          "commandent",
+          "côté"
         ]
       ],
       "why": "They sip, he swallows it all at once, and burns his tongue."
@@ -3655,23 +3655,23 @@
         ],
         [
           "griller",
-          "phare"
+          "parasol"
+        ],
+        [
+          "livrer",
+          "barbecue"
+        ],
+        [
+          "griller",
+          "rocher"
         ],
         [
           "pousser",
           "barbecue"
         ],
         [
-          "griller",
-          "bateau"
-        ],
-        [
-          "pousser",
-          "phare"
-        ],
-        [
-          "pousser",
-          "bateau"
+          "livrer",
+          "parasol"
         ]
       ],
       "why": "The seagull took over the barbecue, so nothing got hot."
@@ -3757,7 +3757,7 @@
         ],
         [
           "tartine",
-          "bruyant"
+          "salé"
         ],
         [
           "tartine",
@@ -3769,11 +3769,11 @@
         ],
         [
           "tartine",
-          "loin"
+          "chaud"
         ],
         [
           "prive",
-          "bruyant"
+          "salé"
         ]
       ],
       "why": "You can't even see the butter, and he worries that it's too much."
@@ -3793,7 +3793,7 @@
         ],
         [
           "bouillir",
-          "radio"
+          "lampe"
         ],
         [
           "geler",
@@ -3801,15 +3801,15 @@
         ],
         [
           "bouillir",
-          "imprimante"
+          "télé"
         ],
         [
           "geler",
-          "radio"
+          "lampe"
         ],
         [
-          "disparaître",
-          "imprimante"
+          "geler",
+          "télé"
         ]
       ],
       "why": "The pot stays cold, so the heat is probably on under nothing."
@@ -3836,7 +3836,7 @@
           "goûter"
         ],
         [
-          "décongeler"
+          "mariner"
         ],
         [
           "emballer"
@@ -3862,20 +3862,20 @@
           "blanc"
         ],
         [
-          "compte",
+          "range",
           "marron"
         ],
         [
           "mélange",
-          "intelligent"
+          "propre"
         ],
         [
-          "compte",
+          "range",
           "blanc"
         ],
         [
-          "additionne",
-          "intelligent"
+          "mélange",
+          "neuf"
         ]
       ],
       "why": "Red and green make brown, and some of it landed on the carpet."
@@ -3931,7 +3931,7 @@
         ],
         [
           "congelé",
-          "vacances"
+          "bon état"
         ],
         [
           "ouvert",
@@ -3939,7 +3939,7 @@
         ],
         [
           "congelé",
-          "retard"
+          "vente"
         ],
         [
           "vendu",
@@ -3947,7 +3947,7 @@
         ],
         [
           "ouvert",
-          "vacances"
+          "bon état"
         ]
       ],
       "why": "Water grows when it freezes, and the bottle was full: it burst."
@@ -3967,7 +3967,7 @@
         ],
         [
           "brûlé",
-          "parapluie"
+          "compte en banque"
         ],
         [
           "réussi",
@@ -3975,15 +3975,15 @@
         ],
         [
           "brûlé",
-          "garage à vélos"
+          "magasin de chaussures"
         ],
         [
           "réussi",
-          "parapluie"
+          "compte en banque"
         ],
         [
           "réussi",
-          "garage à vélos"
+          "magasin de chaussures"
         ]
       ],
       "why": "\"Quand même\" needs a contradiction: he can't cook and opens a restaurant."
@@ -4011,7 +4011,7 @@
         ],
         [
           "mis",
-          "en colère"
+          "bien chaudes"
         ],
         [
           "dessiné",
