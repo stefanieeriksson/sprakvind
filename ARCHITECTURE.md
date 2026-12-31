@@ -127,7 +127,7 @@ js/
                         word built from the packs' Verbs data (`vb`); the article / particle rules per language.
     verbs-art.js        The themes of Verbs (VB_THEMES): drawn start pages and rooms for a round. Their boxes: css/38-verbs-themes.css.
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
-    hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: Lab v4; the others in Test mode).
+    hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: the Haunted house; the others when themes can be picked).
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
     delivery.js         Delivery ("dlv", Test mode): the engine: jobs list (DV_JOBS) and unlocks, the start screen, the
                         route finder, the car, the timer, shifts of 4/7/12/20, the result chips (dvOne/dvSet/dvSeq →
