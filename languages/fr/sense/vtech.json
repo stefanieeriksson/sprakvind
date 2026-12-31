@@ -336,38 +336,38 @@
     {
       "id": "vtech-st-5",
       "i": 26,
-      "w": "éteindre",
+      "w": "couper le son",
       "v": "undecided@3",
-      "say": "J’ai éteint le four. Puis je l’ai rallumé pour être sûr de l’avoir éteint. Maintenant, je ne sais plus.",
-      "en": "I turned off the oven. Then I turned it on again to be sure I’d turned it off. Now I don’t know any more.",
-      "ask": "How sure is he that the oven is off?",
+      "say": "J’ai coupé le son du téléphone pour ne plus attendre son appel. Depuis, je regarde l’écran.",
+      "en": "I muted my phone so that I wouldn’t wait for her call any more. I’ve been watching the screen ever since.",
+      "ask": "How well did his plan work?",
       "answers": [
         {
-          "t": "Not sure at all",
+          "t": "Not at all, he’s still waiting",
           "r": "right"
         },
         {
-          "t": "Twice as sure as before",
+          "t": "Very well, he forgot about her",
           "r": "literal"
         },
         {
-          "t": "Completely sure",
-          "r": "lost"
-        },
-        {
-          "t": "Fairly sure, he has checked it",
+          "t": "Half, he only checks at night",
           "r": "part"
         },
         {
-          "t": "He knows it’s still on",
+          "t": "Well, he’s enjoying a film",
           "r": "lost"
         },
         {
-          "t": "He never thinks about it",
+          "t": "Too well, he missed her call",
+          "r": "lost"
+        },
+        {
+          "t": "Badly, the phone is broken",
           "r": "lost"
         }
       ],
-      "why": "Every check makes it worse: now he can’t remember what he did last."
+      "why": "Now he waits with his eyes instead of his ears."
     },
     {
       "id": "vtech-st-6",
@@ -2951,38 +2951,38 @@
     {
       "id": "vtech-wf-4",
       "i": 26,
-      "w": "éteindre",
+      "w": "couper le son",
       "v": "fewwords@4",
       "gaps": 2,
-      "say": "J’avais ___ ton réveil. Tu avais surtout besoin de ___. J’ai appelé ton chef.",
-      "en": "I had turned off your alarm. What you needed most was sleep. I’ve called your boss.",
+      "say": "J’ai ___ le son du match. Tu venais de ___. Je te dirai le score demain.",
+      "en": "I muted the match. You had just fallen asleep. I’ll tell you the score tomorrow.",
       "options": [
         [
-          "éteint",
-          "dormir"
+          "coupé",
+          "t’endormir"
         ],
         [
-          "éteint",
-          "travailler"
+          "monté",
+          "t’endormir"
         ],
         [
-          "réglé",
-          "dormir"
+          "coupé",
+          "te réveiller"
         ],
         [
-          "éteint",
-          "courir"
+          "monté",
+          "te réveiller"
         ],
         [
-          "réglé",
-          "courir"
+          "coupé",
+          "arriver"
         ],
         [
-          "remonté",
-          "dormir"
+          "monté",
+          "arriver"
         ]
       ],
-      "why": "He let somebody sleep in and took care of the boss as well."
+      "why": "The score can wait until tomorrow because somebody is asleep now."
     },
     {
       "id": "vtech-wf-5",
@@ -3869,38 +3869,38 @@
     {
       "id": "vtech-wf-31",
       "i": 26,
-      "w": "éteindre",
+      "w": "couper le son",
       "v": "wit@3",
       "gaps": 2,
-      "say": "J’___ mon réveil d’une main. De l’autre, je tiens encore mon ___.",
-      "en": "I turn off my alarm with one hand. With the other I’m still holding on to my dream.",
+      "say": "Je ___ le son des infos et je regarde les cravates. Tout de suite, le monde va ___.",
+      "en": "I mute the news and look at the ties. Right away, the world is doing better.",
       "options": [
         [
-          "éteins",
-          "rêve"
+          "coupe",
+          "mieux"
         ],
         [
-          "éteins",
-          "bureau"
+          "coupe",
+          "plus mal"
         ],
         [
-          "achète",
-          "rêve"
+          "monte",
+          "mieux"
         ],
         [
-          "éteins",
-          "parapluie"
+          "monte",
+          "moins bien"
         ],
         [
-          "achète",
-          "bureau"
+          "coupe",
+          "trop vite"
         ],
         [
-          "emballe",
-          "parapluie"
+          "monte",
+          "trop vite"
         ]
       ],
-      "why": "Half of him is still asleep, and he doesn’t want to let go."
+      "why": "Without the sound there’s no bad news left, only ties."
     },
     {
       "id": "vtech-wf-32",
