@@ -866,21 +866,30 @@ function thrGo(cfg) {
     };
   if (c.e === 'time') thClock(s);
 }
+// writes only what changed: the clock comes by 5 times a second, and every write makes the page look itself over
+// (battery). The last text is kept on the element, as the page itself may show it translated
+const thSet = (id, v) => {
+  const el = $(id);
+  if (el._v === v) return;
+  el._v = v;
+  el.textContent = v;
+};
 function thHud(s) {
   const e = s.c.e,
     n = e === 'moves' ? s.goal - s.moves : e === 'stuck' ? s.match : Math.ceil(s.left / 1000),
     k = e === 'moves' ? s.moves / s.goal : e === 'stuck' ? s.match / s.goal : 1 - s.left / (s.goal * 60000);
-  $('#thpts').textContent = s.pts.toLocaleString(LOC());
-  $('#thcnt').textContent =
+  thSet('#thpts', s.pts.toLocaleString(LOC()));
+  thSet(
+    '#thcnt',
     e === 'time'
       ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`
       : e === 'stuck'
         ? s.goal
           ? `${Math.min(n, s.goal)}/${s.goal}`
           : n
-        : n;
-  $('#thcl').textContent =
-    e === 'time' ? 'left' : e === 'stuck' ? 'matches' : n === 1 ? 'move left' : 'moves left';
+        : n
+  );
+  thSet('#thcl', e === 'time' ? 'left' : e === 'stuck' ? 'matches' : n === 1 ? 'move left' : 'moves left');
   if (s.goal) $('#thbari').style.width = Math.min(100, k * 100) + '%';
 }
 // the clock runs only while you can play: not while blocks fall, not in another window
