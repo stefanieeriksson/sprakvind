@@ -1901,6 +1901,9 @@ window.SV_STRINGS = {
   Colours: 'Färger',
   Thing: 'Sak',
   // Delivery (games/delivery*.js, Test mode)
+  'Select themes in Word Hunt': 'Välj teman i Ordjakt',
+  'Adds the theme buttons to the top of its start screen. Off: always the Haunted house.':
+    'Lägger till temaknapparna högst upp på startskärmen. Av: alltid Spökhuset.',
   'Unlock all maps': 'Lås upp alla kartor',
   'Play any map in any job you have. Shifts don’t count toward unlocking while it’s on; switch it off and you carry on where you were.':
     'Spela vilken karta som helst i de jobb du har. Passen räknas inte mot upplåsning medan den är på; stäng av den så fortsätter du där du var.',
