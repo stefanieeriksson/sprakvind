@@ -110,6 +110,8 @@ and points instead of betting. The little runner and the side-scrolling are styl
    otherwise, and our commits carry it): `git fetch origin && git worktree add --detach /tmp/pv origin/preview && cd /tmp/pv &&
    git merge --no-ff -m "Preview build" origin/main && git push origin HEAD:refs/heads/preview`. A conflict: keep both sides; if that
    isn't possible, stop and ask her. Refused push: fetch and merge again. Then check that preview holds both `main` and the trials.
+   **`main` and `preview` hold the same** (her rule, 31 Dec 2026): work she has approved goes on both, language content too, so after a
+   merge to `main` update preview as well (once per batch, not per PR). Nothing she has seen working may go missing from either.
    Netlify builds preview--sprakvind.netlify.app as a branch deploy (no credits). See WORKFLOW.md.
 6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
    is done and the checks pass.
