@@ -104,9 +104,12 @@ and points instead of betting. The little runner and the side-scrolling are styl
    ignore`), so pushes and PR merges never deploy, on either project (Språkvind, HP); she deploys by hand from
    Netlify. Keep `[skip netlify]` in commit messages anyway (belt and braces), never remove the ignore rule, and
    batch work into as few pushes as possible.
-   Free preview: when she asks to "update preview", push `main` (or a `try/` branch) to `preview` WITH a commit on top that has
-   no `[skip netlify]` (Netlify skips the build otherwise, and our commits carry it):
-   `git push origin $(git commit-tree HEAD^{tree} -p HEAD -m "Preview build"):refs/heads/preview --force`;
+   Free preview: when she asks to "update preview", MERGE `main` (or the `try/` branch) into `preview`. **Never overwrite it, never
+   `--force`** on `preview` or `main` (her rule, 31 Dec 2026: a trial of hers fell out of preview when a chat copied `main` over it):
+   what is on preview stays there until she says it can go. The top commit must have no `[skip netlify]` (Netlify skips the build
+   otherwise, and our commits carry it): `git fetch origin && git worktree add --detach /tmp/pv origin/preview && cd /tmp/pv &&
+   git merge --no-ff -m "Preview build" origin/main && git push origin HEAD:refs/heads/preview`. A conflict: keep both sides; if that
+   isn't possible, stop and ask her. Refused push: fetch and merge again. Then check that preview holds both `main` and the trials.
    Netlify builds preview--sprakvind.netlify.app as a branch deploy (no credits). See WORKFLOW.md.
 6. Work that isn't finished goes on a `try/<name>` branch with a PR; merge it (as a merge commit) when it
    is done and the checks pass.
