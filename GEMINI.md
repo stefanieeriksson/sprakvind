@@ -11,7 +11,7 @@ follow it with the inputs given.
 
 - You may change only:
   - files under `languages/`
-  - `tests/card_ids/` (written by `--update-ids`)
+  - `tests/card_ids/` (no longer needed: leave it alone)
   - `docs/language-gaps.md`
 - Never change `js/`, `css/`, `tools/`, other `tests/` files, other docs, `index.html`, `CLAUDE.md` or `.github/`.
   A PR from a `lang/` branch that touches anything else fails the `lane` check and can't be merged.
@@ -80,14 +80,11 @@ follow it with the inputs given.
 
 ```
 node tools/check.js                   # must pass; it also rewrites languages/meta.json: DON'T commit that file
-npm install --no-save acorn           # once
-python3 tests/smoke.py --update-ids   # only if you added words: records the new card ids
 ```
 
 Leave `languages/meta.json` out of your commits (`git checkout languages/meta.json` before you commit): GitHub
-updates it on `main` after the merge, so PRs that run side by side don't clash on it. If `--update-ids` can't run
-where you are, say so in the PR description. Don't run the smoke test: it never
-runs without Stefanie's permission.
+updates it on `main` after the merge, so PRs that run side by side don't clash on it. There are no card ids to record
+(31 Dec 2026), and the smoke test is switched off.
 
 In the PR description, list what you changed (language, pack, how many words, questions or orders), anything you
 skipped and why, and the "Needs app work" list if there is one.
