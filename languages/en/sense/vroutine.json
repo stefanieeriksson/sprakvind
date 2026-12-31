@@ -226,38 +226,38 @@
     {
       "id": "vroutine-st-5",
       "i": 24,
-      "w": "to turn off",
+      "w": "to hurry",
       "v": "undecided@3",
-      "say": "Should I turn off the music? People are dancing. But the man downstairs is knocking on his ceiling. Is that a rhythm?",
-      "en": "Ska jag stänga av musiken? Folk dansar. Men mannen där nere bankar i taket. Är det en rytm?",
-      "ask": "Varför bankar mannen?",
+      "say": "Should I hurry? The bus is coming. But if I run and miss it, I’ve run for nothing. Oh. There it goes.",
+      "en": "Borde jag skynda mig? Bussen kommer. Men om jag springer och missar den har jag sprungit i onödan. Åh. Där gick den.",
+      "ask": "Hur gick det för honom?",
       "answers": [
         {
-          "t": "Han tycker att det är för högt",
+          "t": "Han stod kvar och missade bussen",
           "r": "right"
         },
         {
-          "t": "Han spelar med i musiken",
+          "t": "Han sprang och hann med",
           "r": "literal"
         },
         {
-          "t": "Han lagar taket",
+          "t": "Bussen väntade på honom",
           "r": "lost"
         },
         {
-          "t": "Han vill komma upp och dansa",
+          "t": "Bussen var inställd",
           "r": "lost"
         },
         {
-          "t": "Han har tappat nyckeln",
-          "r": "lost"
+          "t": "Han sprang, men för sent",
+          "r": "part"
         },
         {
-          "t": "Han vill höra en annan låt",
+          "t": "Han tog en taxi i stället",
           "r": "lost"
         }
       ],
-      "why": "När grannen bankar i taket vill han ha tyst."
+      "why": "Medan han funderade på om han skulle skynda sig åkte bussen."
     },
     {
       "id": "vroutine-st-6",
@@ -1528,53 +1528,53 @@
     {
       "id": "vroutine-st-28",
       "i": 24,
-      "w": "to turn off",
+      "w": "to hurry",
       "v": "wit@3",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "a lamp",
-              "en": "lampan"
+              "w": "a bus",
+              "en": "bussen"
             },
             {
-              "w": "a radio",
-              "en": "radion"
+              "w": "a ferry",
+              "en": "färjan"
             },
             {
-              "w": "a computer",
-              "en": "datorn"
+              "w": "a tram",
+              "en": "spårvagnen"
             },
             {
-              "w": "a doorbell",
-              "en": "dörrklockan"
+              "w": "an express train",
+              "en": "snabbtåget"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "a TV",
-              "en": "tv:n"
+              "w": "a night train",
+              "en": "nattåget"
             },
             {
-              "w": "a fan",
-              "en": "fläkten"
+              "w": "a riverboat",
+              "en": "flodbåten"
             },
             {
-              "w": "a heater",
-              "en": "värmefläkten"
+              "w": "a steam train",
+              "en": "ångtåget"
             },
             {
-              "w": "a coffee machine",
-              "en": "kaffemaskinen"
+              "w": "a sleeper bus",
+              "en": "sovbussen"
             }
           ]
         }
       },
-      "say": "Turn off the {A}, by all means. If you touch the {B}, I’ll have to get up, and nobody wants that.",
-      "en": "Stäng gärna av {A}. Om du rör {B} måste jag resa mig, och det vill ingen.",
-      "ask": "Vad ska vara på?",
+      "say": "If we hurry, we’ll catch the {A}. If we don’t, we’ll have to take the {B}, which has a bar. I’ve just sat down to tie my shoes. Very carefully.",
+      "en": "Om vi skyndar oss hinner vi med {A}. Annars måste vi ta {B}, och där finns det en bar. Jag har precis satt mig för att knyta skorna. Väldigt noga.",
+      "ask": "Vad hoppas han att de får åka med?",
       "answers": [
         {
           "t": "{B}",
@@ -1585,23 +1585,23 @@
           "r": "refused"
         },
         {
-          "t": "Både {A} och {B}",
+          "t": "Först {A}, sedan {B}",
           "r": "added"
         },
         {
-          "t": "Ingenting",
+          "t": "Ingenting, han vill gå",
           "r": "lost"
         },
         {
-          "t": "Bara väckarklockan",
+          "t": "En taxi",
           "r": "literal"
         },
         {
-          "t": "Dammsugaren",
+          "t": "Det som går först",
           "r": "lost"
         }
       ],
-      "why": "Det milda hotet gäller {B}: den ska vara på."
+      "why": "”Very carefully”: han drar ut på tiden så att de missar {A} och får ta {B} med baren."
     },
     {
       "id": "vroutine-st-29",
@@ -2088,38 +2088,38 @@
     {
       "id": "vroutine-wf-4",
       "i": 24,
-      "w": "to turn off",
+      "w": "to hurry",
       "v": "fewwords@4",
       "gaps": 2,
-      "say": "Don’t turn off the lamp. She’s ___, and the stairs are ___.",
-      "en": "Släck inte lampan. Hon kommer hem sent, och trappan är mörk.",
+      "say": "No need to hurry. Your train’s ___. I’ve kept you a ___.",
+      "en": "Du behöver inte skynda dig. Ditt tåg är försenat. Jag har hållit en plats åt dig.",
       "options": [
         [
-          "coming home late",
-          "dark"
+          "late",
+          "seat"
         ],
         [
-          "already here",
-          "dark"
+          "leaving",
+          "seat"
         ],
         [
-          "coming home late",
-          "lit"
+          "late",
+          "secret"
         ],
         [
-          "asleep upstairs",
-          "dark"
+          "on time",
+          "seat"
         ],
         [
-          "already here",
-          "lit"
+          "leaving",
+          "secret"
         ],
         [
-          "asleep upstairs",
-          "lit"
+          "late",
+          "promise"
         ]
       ],
-      "why": "Lampan behövs för någon som ska gå i en mörk trappa."
+      "why": "”No need to hurry” betyder att tåget är sent, och han har redan ordnat en plats."
     },
     {
       "id": "vroutine-wf-5",
@@ -2716,16 +2716,16 @@
           "the keys"
         ],
         [
-          "a cold"
+          "no ticket"
         ],
         [
           "a nice voice"
         ],
         [
-          "two sisters"
+          "a window seat"
         ],
         [
-          "grey hair"
+          "a newspaper"
         ],
         [
           "a new jacket"
@@ -2844,32 +2844,32 @@
     {
       "id": "vroutine-wf-26",
       "i": 24,
-      "w": "to turn off",
+      "w": "to hurry",
       "v": "literal@5",
       "gaps": 1,
-      "say": "I turned off every lamp, but the room was still ___. This is called daytime.",
-      "en": "Jag släckte alla lampor, men rummet var fortfarande ljust. Det kallas dag.",
+      "say": "You told me to hurry, so I ran. The train leaves at noon. It is now ten past eight, and we are ___.",
+      "en": "Du sa åt mig att skynda mig, så jag sprang. Tåget går klockan tolv. Klockan är nu tio över åtta, och vi är tidiga.",
       "options": [
         [
-          "bright"
+          "early"
         ],
         [
-          "dark"
+          "late"
         ],
         [
-          "small"
+          "just in time"
         ],
         [
-          "empty"
+          "too slow"
         ],
         [
-          "cold"
+          "the last ones here"
         ],
         [
-          "quiet"
+          "on the train"
         ]
       ],
-      "why": "På dagen är det ljust även utan lampor."
+      "why": "Han skyndade sig precis som du sa, utan att fråga hur bråttom det var."
     },
     {
       "id": "vroutine-wf-27",
@@ -3015,29 +3015,29 @@
       "w": "to set an alarm",
       "v": "wit@3",
       "gaps": 1,
-      "say": "I set three alarms, and I still missed breakfast. They all rang in the ___.",
-      "en": "Jag ställde tre larm och missade ändå frukosten. Alla ringde i bilen.",
+      "say": "Three alarms rang this morning. The whole street woke up, except me. My phone was in the ___.",
+      "en": "Tre larm ringde i morse. Hela gatan vaknade, utom jag. Min mobil låg i bilen.",
       "options": [
         [
           "car"
         ],
         [
-          "bedroom"
+          "bed"
         ],
         [
-          "right order"
+          "usual place"
         ],
         [
           "room where I slept"
         ],
         [
-          "early morning"
+          "drawer by my pillow"
         ],
         [
-          "loudest way possible"
+          "hand I sleep on"
         ]
       ],
-      "why": "Han hörde dem inte: mobilen låg i bilen."
+      "why": "Gatan hörde larmen men inte han: mobilen låg i bilen."
     },
     {
       "id": "vroutine-wf-32",
