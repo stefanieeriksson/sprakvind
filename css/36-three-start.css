@@ -128,20 +128,34 @@
     inset 0 -5px 0 rgba(0, 0, 0, 0.3);
   transform: translateY(5px);
 }
-/* ---------- the smaller choices, in pictures ---------- */
-.hprow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 18px 32px;
-  margin-top: 26px;
+/* ---------- the choices: the board on the left, the words on the right; one column where there is no room ---------- */
+.hpcols {
+  display: grid;
+  gap: 34px;
+  margin-top: 32px;
+}
+@container (min-width: 700px) {
+  .hpcols {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 34px clamp(36px, 5cqw, 110px);
+  }
+}
+.hprow,
+.hpside {
+  display: grid;
+  align-content: start;
+  gap: 34px;
 }
 #stage .hprow h4,
+#stage .hpgroups h4,
 #stage .hpmore h4 {
   margin: 0 0 9px;
   font-size: 16px;
   font-weight: 800;
+}
+#stage .hprow h4,
+#stage .hpgroups h4 {
+  margin-bottom: 14px;
 }
 .hpo {
   display: flex;
@@ -194,9 +208,9 @@
   cursor: not-allowed;
 }
 /* which tile groups you get, and how many */
+/* room for five rows of picked packs, so that picking more doesn't push the rest down (her wish, 31 Dec 2026) */
 .hpgroups {
-  max-width: 430px;
-  flex: 1 1 230px;
+  min-height: 316px;
 }
 #stage .hpgroups p {
   max-width: none;
@@ -386,14 +400,10 @@
 }
 #stage .hpwhat {
   max-width: none;
-  margin: 18px 0 0;
+  margin: 26px 0 0;
   color: #fff;
   font-size: 18px;
   font-weight: 700;
-  text-align: center;
-}
-.hpthemed .hprow {
-  margin-top: 18px;
 }
 .hpthemed .hpmore .thpills button {
   background: rgb(0 0 0 / 0.4);
@@ -412,8 +422,7 @@
 
 /* ---------- More options (her design, 18 Dec 2026): one column, Game then Look; picked things in cyan ---------- */
 .hpmore {
-  max-width: 900px;
-  margin: 18px auto 0;
+  margin: 36px 0 10px;
   border-radius: 18px;
   background: var(--quiet, #26282f);
 }
@@ -593,15 +602,14 @@
 /* which words: Starts with and the words' levels (games/hunt.js) */
 .huf {
   display: grid;
-  gap: 16px;
-  margin-top: 22px;
+  gap: 34px;
 }
 .huf[hidden],
 #stage .huf #huwo[hidden] {
   display: none;
 }
 #stage .huf h4 {
-  margin: 0 0 9px;
+  margin: 0 0 14px;
   font-size: 16px;
   font-weight: 800;
 }
@@ -613,7 +621,7 @@
   gap: 6px 14px;
 }
 .huf .manyr {
-  gap: 6px;
+  gap: 8px 6px;
 }
 #stage .huf .manyr button,
 #stage .huf .thpills button {

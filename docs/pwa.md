@@ -24,8 +24,11 @@ The installed app opens **without an address bar** (full screen, standalone), on
   un-built copy.
   - Pages (/, /run …): network first; offline, the saved copy of the page.
   - `/v/<version>/…` files (never change at their address) and icons: from the cache, else the network.
-  - Installed with this deploy's js, css and language list; the page then asks it to keep the language in use.
-    Other languages are kept the first time they are picked.
+  - Installed with this deploy's js, css and language list; the page then asks it to keep the language in use:
+    its words and its small extra files (Three in a row, the first round, Signs, Verbs). Other languages are kept the
+    same way the first time they are picked.
+  - Voiced sentences and Market orders are big (2–3 MB a language), so they are not fetched ahead: a pack's or shop's
+    file is kept once it has been used online, until the next deploy. Without it the ordinary ones are used.
   - Analytics, GTM, Google Fonts and anything from another site: always the network, never cached
     (offline, the fonts fall back to the system font).
 
