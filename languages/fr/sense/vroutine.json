@@ -1,0 +1,3874 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "fr",
+  "pack": "vroutine",
+  "subtext": [
+    {
+      "id": "vroutine-st-1",
+      "i": 0,
+      "w": "se raser",
+      "v": "deadpan@3",
+      "say": "Tu t’es rasé. Pour mon anniversaire. J’ai dit que tu étais « propre ». De ma part, c’est énorme.",
+      "en": "You’ve shaved. For my birthday. I said you looked ‘clean’. Coming from me, that’s huge.",
+      "ask": "How did she feel about it?",
+      "answers": [
+        {
+          "t": "Touched",
+          "r": "right"
+        },
+        {
+          "t": "Angry",
+          "r": "lost"
+        },
+        {
+          "t": "Bored",
+          "r": "lost"
+        },
+        {
+          "t": "Worried about dirt",
+          "r": "literal"
+        },
+        {
+          "t": "Jealous",
+          "r": "lost"
+        },
+        {
+          "t": "Confused",
+          "r": "lost"
+        }
+      ],
+      "why": "‘Coming from me, that’s huge’: a cool word is a big compliment from her."
+    },
+    {
+      "id": "vroutine-st-2",
+      "i": 8,
+      "w": "déposer",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le gymnase",
+              "g": "m",
+              "en": "the sports hall"
+            },
+            {
+              "w": "le mur d’escalade",
+              "g": "m",
+              "en": "the climbing wall"
+            },
+            {
+              "w": "le stade",
+              "g": "m",
+              "en": "the stadium"
+            },
+            {
+              "w": "le terrain de tennis",
+              "g": "m",
+              "en": "the tennis court"
+            },
+            {
+              "w": "la piscine",
+              "g": "f",
+              "en": "the swimming pool"
+            },
+            {
+              "w": "la patinoire",
+              "g": "f",
+              "en": "the ice rink"
+            },
+            {
+              "w": "la salle de sport",
+              "g": "f",
+              "en": "the gym"
+            },
+            {
+              "w": "la salle de danse",
+              "g": "f",
+              "en": "the dance studio"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le cinéma",
+              "g": "m",
+              "en": "the cinema"
+            },
+            {
+              "w": "le café",
+              "g": "m",
+              "en": "the café"
+            },
+            {
+              "w": "le théâtre",
+              "g": "m",
+              "en": "the theatre"
+            },
+            {
+              "w": "le restaurant",
+              "g": "m",
+              "en": "the restaurant"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "the library"
+            },
+            {
+              "w": "la pâtisserie",
+              "g": "f",
+              "en": "the cake shop"
+            },
+            {
+              "w": "la gare",
+              "g": "f",
+              "en": "the station"
+            },
+            {
+              "w": "la crêperie",
+              "g": "f",
+              "en": "the pancake house"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Me déposer au {A} ? Quelle belle idée, pour quelqu’un qui a de l’énergie. Au {B}, il y a des chaises.",
+        "f": "Me déposer à la {A} ? Quelle belle idée, pour quelqu’un qui a de l’énergie. À la {B}, il y a des chaises."
+      },
+      "en": "Drop me off at the {A}? What a lovely idea, for somebody with energy. The {B} has chairs.",
+      "ask": "Where does he want to be dropped off?",
+      "answers": [
+        {
+          "t": "At the {B}",
+          "r": "right"
+        },
+        {
+          "t": "At the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "At the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Wherever there is most energy",
+          "r": "literal"
+        },
+        {
+          "t": "At home",
+          "r": "lost"
+        },
+        {
+          "t": "Nowhere, he’d rather walk",
+          "r": "lost"
+        }
+      ],
+      "why": "‘For somebody with energy’ is a no. The chairs win."
+    },
+    {
+      "id": "vroutine-st-3",
+      "i": 15,
+      "w": "être en retard",
+      "v": "literal@5",
+      "say": "Tu es en retard. Tu as écrit « j’arrive ». Depuis, j’ai lu un livre sur les glaciers. En entier.",
+      "en": "You’re late. You wrote ‘I’m coming’. Since then I have read a book about glaciers. All of it.",
+      "ask": "How long has he been waiting?",
+      "answers": [
+        {
+          "t": "For hours",
+          "r": "right"
+        },
+        {
+          "t": "For a moment",
+          "r": "literal"
+        },
+        {
+          "t": "For ten seconds",
+          "r": "lost"
+        },
+        {
+          "t": "He has only just arrived",
+          "r": "lost"
+        },
+        {
+          "t": "For about a minute",
+          "r": "lost"
+        },
+        {
+          "t": "For ten years",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody reads a whole book in a moment."
+    },
+    {
+      "id": "vroutine-st-4",
+      "i": 12,
+      "w": "sortir les poubelles",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le carton de pizza",
+              "g": "m",
+              "en": "the pizza box"
+            },
+            {
+              "w": "le pot de yaourt",
+              "g": "m",
+              "en": "the yoghurt pot"
+            },
+            {
+              "w": "le trognon de pomme",
+              "g": "m",
+              "en": "the apple core"
+            },
+            {
+              "w": "le sachet de thé",
+              "g": "m",
+              "en": "the tea bag"
+            },
+            {
+              "w": "la peau de banane",
+              "g": "f",
+              "en": "the banana skin"
+            },
+            {
+              "w": "la boîte de thon",
+              "g": "f",
+              "en": "the tuna tin"
+            },
+            {
+              "w": "la brique de lait",
+              "g": "f",
+              "en": "the milk carton"
+            },
+            {
+              "w": "la coquille d’œuf",
+              "g": "f",
+              "en": "the eggshell"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il dit qu’il a sorti les poubelles. Alors pourquoi est-ce que le {A} me regarde depuis le sol de la cuisine ?",
+        "f": "Il dit qu’il a sorti les poubelles. Alors pourquoi est-ce que la {A} me regarde depuis le sol de la cuisine ?"
+      },
+      "en": "He says he’s taken out the rubbish. Then why is the {A} looking at me from the kitchen floor?",
+      "ask": "Where is the rubbish?",
+      "answers": [
+        {
+          "t": "Still in the kitchen",
+          "r": "right"
+        },
+        {
+          "t": "Outside, as he says",
+          "r": "literal"
+        },
+        {
+          "t": "At the neighbour’s",
+          "r": "lost"
+        },
+        {
+          "t": "On the balcony",
+          "r": "lost"
+        },
+        {
+          "t": "In his car",
+          "r": "lost"
+        },
+        {
+          "t": "All of it is outside",
+          "r": "part"
+        }
+      ],
+      "why": "Something from the rubbish is still on the floor, so he never took it out."
+    },
+    {
+      "id": "vroutine-st-5",
+      "i": 24,
+      "w": "éteindre",
+      "v": "undecided@3",
+      "say": "J’éteins la musique ? Les gens dansent. Mais le voisin du dessous tape au plafond. C’est le rythme ?",
+      "en": "Should I turn off the music? People are dancing. But the man downstairs is banging on the ceiling. Is it the rhythm?",
+      "ask": "Why is the neighbour banging?",
+      "answers": [
+        {
+          "t": "He thinks it’s too loud",
+          "r": "right"
+        },
+        {
+          "t": "He’s playing along",
+          "r": "literal"
+        },
+        {
+          "t": "He’s repairing the ceiling",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to come up and dance",
+          "r": "lost"
+        },
+        {
+          "t": "He has lost his keys",
+          "r": "lost"
+        },
+        {
+          "t": "He wants another song",
+          "r": "lost"
+        }
+      ],
+      "why": "When a neighbour bangs on the ceiling, he wants some quiet."
+    },
+    {
+      "id": "vroutine-st-6",
+      "i": 10,
+      "w": "repasser",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le costume",
+              "g": "m",
+              "en": "the suit"
+            },
+            {
+              "w": "le chemisier",
+              "g": "m",
+              "en": "the blouse"
+            },
+            {
+              "w": "le foulard",
+              "g": "m",
+              "en": "the scarf"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "the waistcoat"
+            },
+            {
+              "w": "la chemise",
+              "g": "f",
+              "en": "the shirt"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "the skirt"
+            },
+            {
+              "w": "la robe",
+              "g": "f",
+              "en": "the dress"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "the jacket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le costume",
+              "g": "m",
+              "en": "the suit"
+            },
+            {
+              "w": "le chemisier",
+              "g": "m",
+              "en": "the blouse"
+            },
+            {
+              "w": "le foulard",
+              "g": "m",
+              "en": "the scarf"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "the waistcoat"
+            },
+            {
+              "w": "la chemise",
+              "g": "f",
+              "en": "the shirt"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "the skirt"
+            },
+            {
+              "w": "la robe",
+              "g": "f",
+              "en": "the dress"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "the jacket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Repasser le {A} ? J’aimerais garder mes sourcils. Le {B} et moi, on se comprend. Je commence par là.",
+        "f": "Repasser la {A} ? J’aimerais garder mes sourcils. La {B} et moi, on se comprend. Je commence par là."
+      },
+      "en": "Iron the {A}? I’d like to keep my eyebrows. The {B} and I understand each other. I’ll start there.",
+      "ask": "Which will he iron first?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B} together",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A towel",
+          "r": "lost"
+        },
+        {
+          "t": "Everything except the {B}",
+          "r": "lost"
+        }
+      ],
+      "why": "The joke about his eyebrows is a no to the {A}. He starts with the {B}."
+    },
+    {
+      "id": "vroutine-st-7",
+      "i": 17,
+      "w": "faire la grasse matinée",
+      "v": "fewwords@4",
+      "say": "Samedi. Moi, je fais la grasse matinée. Toi, tu as une perceuse. On peut être heureux tous les deux. Après dix heures.",
+      "en": "Saturday. I have a lie-in. You have a drill. We can both be happy. After ten.",
+      "ask": "Why does he say this?",
+      "answers": [
+        {
+          "t": "He doesn’t want to be woken",
+          "r": "right"
+        },
+        {
+          "t": "He wants the neighbour to be happy",
+          "r": "literal"
+        },
+        {
+          "t": "He wants to borrow the drill",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to help with the drilling",
+          "r": "lost"
+        },
+        {
+          "t": "He is selling a drill",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to be woken at nine",
+          "r": "lost"
+        }
+      ],
+      "why": "‘After ten’ is a friendly warning: no drilling before that."
+    },
+    {
+      "id": "vroutine-st-8",
+      "i": 7,
+      "w": "aller chercher",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le colis",
+              "g": "m",
+              "en": "the parcel"
+            },
+            {
+              "w": "le parapluie",
+              "g": "m",
+              "en": "the umbrella"
+            },
+            {
+              "w": "le tableau",
+              "g": "m",
+              "en": "the painting"
+            },
+            {
+              "w": "le costume",
+              "g": "m",
+              "en": "the suit"
+            },
+            {
+              "w": "la lettre",
+              "g": "f",
+              "en": "the letter"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "the lamp"
+            },
+            {
+              "w": "la valise",
+              "g": "f",
+              "en": "the suitcase"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "the guitar"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le gâteau glacé",
+              "g": "m",
+              "en": "the ice cream cake"
+            },
+            {
+              "w": "le bonhomme de neige",
+              "g": "m",
+              "en": "the snowman"
+            },
+            {
+              "w": "le lapin en chocolat",
+              "g": "m",
+              "en": "the chocolate rabbit"
+            },
+            {
+              "w": "le cygne de glace",
+              "g": "m",
+              "en": "the ice swan"
+            },
+            {
+              "w": "la bûche glacée",
+              "g": "f",
+              "en": "the ice cream log"
+            },
+            {
+              "w": "la sculpture de glace",
+              "g": "f",
+              "en": "the ice sculpture"
+            },
+            {
+              "w": "la pizza surgelée",
+              "g": "f",
+              "en": "the frozen pizza"
+            },
+            {
+              "w": "la poule en chocolat",
+              "g": "f",
+              "en": "the chocolate hen"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ne vous pressez pas pour le {A}, vraiment. On ira le chercher demain. Le {B} est en train de fondre, mais juste un petit peu.",
+        "f": "Ne vous pressez pas pour la {A}, vraiment. On ira la chercher demain. La {B} est en train de fondre, mais juste un petit peu."
+      },
+      "en": "No need to hurry with the {A}, really. We’ll pick it up tomorrow. The {B} is melting, but only a tiny bit.",
+      "ask": "Which has to be picked up today?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, there’s no hurry",
+          "r": "literal"
+        },
+        {
+          "t": "Some ice for the party",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody else’s parcel",
+          "r": "lost"
+        }
+      ],
+      "why": "He is too polite to say it, but something that is melting can’t wait."
+    },
+    {
+      "id": "vroutine-st-9",
+      "i": 6,
+      "w": "finir le travail",
+      "v": "bigtalk@3",
+      "say": "Aujourd’hui, j’ai fini le travail à trois heures. Ma cheffe était si émue qu’elle m’a demandé de ne pas revenir.",
+      "en": "I finished work at three today. My boss was so moved that she asked me not to come back.",
+      "ask": "What really happened?",
+      "answers": [
+        {
+          "t": "He was fired",
+          "r": "right"
+        },
+        {
+          "t": "He got a day off as a reward",
+          "r": "literal"
+        },
+        {
+          "t": "His boss cried with joy",
+          "r": "literal"
+        },
+        {
+          "t": "He was promoted",
+          "r": "lost"
+        },
+        {
+          "t": "He resigned",
+          "r": "lost"
+        },
+        {
+          "t": "His boss went home early",
+          "r": "lost"
+        }
+      ],
+      "why": "He sounds proud, but ‘not to come back’ means the job is gone."
+    },
+    {
+      "id": "vroutine-st-10",
+      "i": 2,
+      "w": "faire le lit",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le manteau",
+              "g": "m",
+              "en": "the coat"
+            },
+            {
+              "w": "le peignoir",
+              "g": "m",
+              "en": "the bathrobe"
+            },
+            {
+              "w": "le sac de couchage",
+              "g": "m",
+              "en": "the sleeping bag"
+            },
+            {
+              "w": "le drap",
+              "g": "m",
+              "en": "the sheet"
+            },
+            {
+              "w": "la couette",
+              "g": "f",
+              "en": "the duvet"
+            },
+            {
+              "w": "la serviette",
+              "g": "f",
+              "en": "the towel"
+            },
+            {
+              "w": "la couverture",
+              "g": "f",
+              "en": "the blanket"
+            },
+            {
+              "w": "la nappe",
+              "g": "f",
+              "en": "the tablecloth"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le coussin bleu",
+              "g": "m",
+              "en": "the blue cushion"
+            },
+            {
+              "w": "le couvre-lit",
+              "g": "m",
+              "en": "the bedspread"
+            },
+            {
+              "w": "le nounours",
+              "g": "m",
+              "en": "the teddy bear"
+            },
+            {
+              "w": "le coussin en velours",
+              "g": "m",
+              "en": "the velvet cushion"
+            },
+            {
+              "w": "la peau de mouton",
+              "g": "f",
+              "en": "the sheepskin"
+            },
+            {
+              "w": "la bouillotte",
+              "g": "f",
+              "en": "the hot-water bottle"
+            },
+            {
+              "w": "la poupée",
+              "g": "f",
+              "en": "the doll"
+            },
+            {
+              "w": "la peluche",
+              "g": "f",
+              "en": "the cuddly toy"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Tu as fait le lit avec le {A} dessus. Dessus ! J’ai respiré un grand coup et j’y ai mis le {B}.",
+        "f": "Tu as fait le lit avec la {A} dessus. Dessus ! J’ai respiré un grand coup et j’y ai mis la {B}."
+      },
+      "en": "You made the bed with the {A} on top. On top! I took a deep breath and put the {B} there.",
+      "ask": "What is on top now?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}, side by side",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "His glasses",
+          "r": "lost"
+        },
+        {
+          "t": "A newspaper",
+          "r": "lost"
+        }
+      ],
+      "why": "He changed it: now the {B} is on top."
+    },
+    {
+      "id": "vroutine-st-11",
+      "i": 18,
+      "w": "avoir une panne de réveil",
+      "v": "whirlwind@4",
+      "say": "J’ai eu une panne de réveil, je suis parti en chaussons, et trois inconnus m’ont demandé où je les avais achetés !",
+      "en": "I overslept, left in my slippers, and three strangers asked me where I bought them!",
+      "ask": "How did people react to the slippers?",
+      "answers": [
+        {
+          "t": "They liked them",
+          "r": "right"
+        },
+        {
+          "t": "They laughed at them",
+          "r": "lost"
+        },
+        {
+          "t": "They didn’t notice them",
+          "r": "lost"
+        },
+        {
+          "t": "They wanted to sell him new ones",
+          "r": "literal"
+        },
+        {
+          "t": "They were angry",
+          "r": "lost"
+        },
+        {
+          "t": "They sent him home",
+          "r": "lost"
+        }
+      ],
+      "why": "You ask where something is from when you want one too."
+    },
+    {
+      "id": "vroutine-st-12",
+      "i": 13,
+      "w": "promener le chien",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le frère",
+              "g": "m",
+              "en": "the brother"
+            },
+            {
+              "w": "le cousin",
+              "g": "m",
+              "en": "the cousin"
+            },
+            {
+              "w": "le beau-frère",
+              "g": "m",
+              "en": "the brother-in-law"
+            },
+            {
+              "w": "le neveu",
+              "g": "m",
+              "en": "the nephew"
+            },
+            {
+              "w": "la sœur",
+              "g": "f",
+              "en": "the sister"
+            },
+            {
+              "w": "la cousine",
+              "g": "f",
+              "en": "the cousin"
+            },
+            {
+              "w": "la belle-sœur",
+              "g": "f",
+              "en": "the sister-in-law"
+            },
+            {
+              "w": "la nièce",
+              "g": "f",
+              "en": "the niece"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mon {A} adore la pluie, et le chien aussi. Il faut bien que quelqu’un tienne la porte, alors je m’en occupe.",
+        "f": "Ma {A} adore la pluie, et le chien aussi. Il faut bien que quelqu’un tienne la porte, alors je m’en occupe."
+      },
+      "en": "My {A} loves the rain, and so does the dog. Somebody has to hold the door, so I’ll take care of that.",
+      "ask": "Who is walking the dog?",
+      "answers": [
+        {
+          "t": "His {A}",
+          "r": "right"
+        },
+        {
+          "t": "He is",
+          "r": "literal"
+        },
+        {
+          "t": "He and his {A}",
+          "r": "added"
+        },
+        {
+          "t": "The dog goes alone",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody, it’s raining",
+          "r": "lost"
+        },
+        {
+          "t": "A neighbour",
+          "r": "lost"
+        }
+      ],
+      "why": "He only holds the door. The one who ‘loves the rain’ has to go out."
+    },
+    {
+      "id": "vroutine-st-13",
+      "i": 14,
+      "w": "s’endormir",
+      "v": "literal@5",
+      "say": "Tu dis que tu t’es endormi pendant mon histoire. Je l’ai classée dans « utile ».",
+      "en": "You say you fell asleep during my story. I have filed it under ‘useful’.",
+      "ask": "How was the story, really?",
+      "answers": [
+        {
+          "t": "Boring",
+          "r": "right"
+        },
+        {
+          "t": "Useful",
+          "r": "literal"
+        },
+        {
+          "t": "Exciting",
+          "r": "lost"
+        },
+        {
+          "t": "Scary",
+          "r": "lost"
+        },
+        {
+          "t": "Very funny",
+          "r": "lost"
+        },
+        {
+          "t": "Much too short",
+          "r": "lost"
+        }
+      ],
+      "why": "If a story puts you to sleep, it’s boring. He takes it as praise."
+    },
+    {
+      "id": "vroutine-st-14",
+      "i": 9,
+      "w": "faire une lessive",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le pull",
+              "g": "m",
+              "en": "the jumper"
+            },
+            {
+              "w": "le manteau en laine",
+              "g": "m",
+              "en": "the wool coat"
+            },
+            {
+              "w": "le poncho",
+              "g": "m",
+              "en": "the poncho"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "the cardigan"
+            },
+            {
+              "w": "la robe en laine",
+              "g": "f",
+              "en": "the wool dress"
+            },
+            {
+              "w": "la veste en laine",
+              "g": "f",
+              "en": "the wool jacket"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "the skirt"
+            },
+            {
+              "w": "la tunique",
+              "g": "f",
+              "en": "the tunic"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Elle a fait une lessive à quatre-vingt-dix degrés. Le {A} va parfaitement, maintenant. Au chat.",
+        "f": "Elle a fait une lessive à quatre-vingt-dix degrés. La {A} va parfaitement, maintenant. Au chat."
+      },
+      "en": "She did the laundry at ninety degrees. The {A} is a perfect fit now. For the cat.",
+      "ask": "What happened to the {A}?",
+      "answers": [
+        {
+          "t": "It shrank",
+          "r": "right"
+        },
+        {
+          "t": "It turned out perfect",
+          "r": "literal"
+        },
+        {
+          "t": "It turned pink",
+          "r": "lost"
+        },
+        {
+          "t": "The cat got it as a present",
+          "r": "literal"
+        },
+        {
+          "t": "It disappeared",
+          "r": "lost"
+        },
+        {
+          "t": "It never dried",
+          "r": "lost"
+        }
+      ],
+      "why": "Something that fits a cat has shrunk in the wash."
+    },
+    {
+      "id": "vroutine-st-15",
+      "i": 21,
+      "w": "balayer",
+      "v": "undecided@3",
+      "say": "Je balaie le balcon dès que l’araignée déménage. Mais je crois qu’elle vient d’acheter des rideaux.",
+      "en": "I’ll sweep the balcony as soon as the spider moves out. But I think she’s just bought curtains.",
+      "ask": "When will the balcony be swept?",
+      "answers": [
+        {
+          "t": "Not for a long time",
+          "r": "right"
+        },
+        {
+          "t": "Today, the spider is moving",
+          "r": "literal"
+        },
+        {
+          "t": "Every evening",
+          "r": "lost"
+        },
+        {
+          "t": "Before breakfast",
+          "r": "lost"
+        },
+        {
+          "t": "When the curtains are washed",
+          "r": "lost"
+        },
+        {
+          "t": "It’s already been done",
+          "r": "lost"
+        }
+      ],
+      "why": "A spider with new curtains is staying. He is putting it off."
+    },
+    {
+      "id": "vroutine-st-16",
+      "i": 3,
+      "w": "faire la navette",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le bateau",
+              "g": "m",
+              "en": "the boat"
+            },
+            {
+              "w": "le ferry",
+              "g": "m",
+              "en": "the ferry"
+            },
+            {
+              "w": "le voilier",
+              "g": "m",
+              "en": "the sailing boat"
+            },
+            {
+              "w": "le canoë",
+              "g": "m",
+              "en": "the canoe"
+            },
+            {
+              "w": "la barque",
+              "g": "f",
+              "en": "the rowing boat"
+            },
+            {
+              "w": "la vedette",
+              "g": "f",
+              "en": "the motor launch"
+            },
+            {
+              "w": "la gondole",
+              "g": "f",
+              "en": "the gondola"
+            },
+            {
+              "w": "la péniche",
+              "g": "f",
+              "en": "the barge"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le train",
+              "g": "m",
+              "en": "the train"
+            },
+            {
+              "w": "le bus",
+              "g": "m",
+              "en": "the bus"
+            },
+            {
+              "w": "le tram",
+              "g": "m",
+              "en": "the tram"
+            },
+            {
+              "w": "le métro",
+              "g": "m",
+              "en": "the underground"
+            },
+            {
+              "w": "la voiture",
+              "g": "f",
+              "en": "the car"
+            },
+            {
+              "w": "la moto",
+              "g": "f",
+              "en": "the motorbike"
+            },
+            {
+              "w": "la camionnette",
+              "g": "f",
+              "en": "the van"
+            },
+            {
+              "w": "la trottinette",
+              "g": "f",
+              "en": "the scooter"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je pourrais faire la navette en {A}, mais j’ai le mal de mer sur les escalators. Alors je la fais en {B}, comme une personne normale.",
+        "f": "Je pourrais faire la navette en {A}, mais j’ai le mal de mer sur les escalators. Alors je la fais en {B}, comme une personne normale."
+      },
+      "en": "I could commute by {A}, but I get seasick on escalators. So I go by {B}, like a normal person.",
+      "ask": "How does he get to work?",
+      "answers": [
+        {
+          "t": "By {B}",
+          "r": "right"
+        },
+        {
+          "t": "By {A}",
+          "r": "refused"
+        },
+        {
+          "t": "By {A} and then by {B}",
+          "r": "added"
+        },
+        {
+          "t": "By escalator",
+          "r": "literal"
+        },
+        {
+          "t": "On foot",
+          "r": "lost"
+        },
+        {
+          "t": "He works at home",
+          "r": "lost"
+        }
+      ],
+      "why": "Someone who gets seasick that easily doesn’t go by {A}."
+    },
+    {
+      "id": "vroutine-st-17",
+      "i": 22,
+      "w": "veiller",
+      "v": "deadpan@3",
+      "say": "J’ai veillé pour ton anniversaire. Jusqu’à deux heures. Avec des gens. L’an prochain, j’enlèverai peut-être même mon manteau.",
+      "en": "I stayed up for your birthday. Until two. With people. Next year I might even take off my coat.",
+      "ask": "How was the party for her?",
+      "answers": [
+        {
+          "t": "Good, in her own way",
+          "r": "right"
+        },
+        {
+          "t": "Awful from start to finish",
+          "r": "lost"
+        },
+        {
+          "t": "Too cold all evening",
+          "r": "literal"
+        },
+        {
+          "t": "She wasn’t there",
+          "r": "lost"
+        },
+        {
+          "t": "She argued with everyone",
+          "r": "lost"
+        },
+        {
+          "t": "She left before ten",
+          "r": "lost"
+        }
+      ],
+      "why": "She stayed until two and is already thinking about next year."
+    },
+    {
+      "id": "vroutine-st-18",
+      "i": 4,
+      "w": "prendre le bus",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le musée",
+              "g": "m",
+              "en": "the museum"
+            },
+            {
+              "w": "le château",
+              "g": "m",
+              "en": "the castle"
+            },
+            {
+              "w": "le palais",
+              "g": "m",
+              "en": "the palace"
+            },
+            {
+              "w": "le planétarium",
+              "g": "m",
+              "en": "the planetarium"
+            },
+            {
+              "w": "la galerie",
+              "g": "f",
+              "en": "the gallery"
+            },
+            {
+              "w": "la tour",
+              "g": "f",
+              "en": "the tower"
+            },
+            {
+              "w": "la citadelle",
+              "g": "f",
+              "en": "the citadel"
+            },
+            {
+              "w": "la maison du peintre",
+              "g": "f",
+              "en": "the painter’s house"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le marché",
+              "g": "m",
+              "en": "the market"
+            },
+            {
+              "w": "le port",
+              "g": "m",
+              "en": "the harbour"
+            },
+            {
+              "w": "le parc",
+              "g": "m",
+              "en": "the park"
+            },
+            {
+              "w": "le théâtre",
+              "g": "m",
+              "en": "the theatre"
+            },
+            {
+              "w": "la plage",
+              "g": "f",
+              "en": "the beach"
+            },
+            {
+              "w": "la foire",
+              "g": "f",
+              "en": "the fair"
+            },
+            {
+              "w": "la ferme",
+              "g": "f",
+              "en": "the farm"
+            },
+            {
+              "w": "la fête du village",
+              "g": "f",
+              "en": "the village fête"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "On peut prendre le bus pour le {A}, fermé le lundi, ou pour le {B}, où il y a des gaufres. On est lundi.",
+        "f": "On peut prendre le bus pour la {A}, fermée le lundi, ou pour la {B}, où il y a des gaufres. On est lundi."
+      },
+      "en": "We can take the bus to the {A}, which is closed on Mondays, or to the {B}, where there are waffles. Today is Monday.",
+      "ask": "Where are they going?",
+      "answers": [
+        {
+          "t": "To the {B}",
+          "r": "right"
+        },
+        {
+          "t": "To the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "To the {A} and then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nowhere, it’s Monday",
+          "r": "literal"
+        },
+        {
+          "t": "Home",
+          "r": "lost"
+        },
+        {
+          "t": "To work",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is closed on Mondays, so waffles it is."
+    },
+    {
+      "id": "vroutine-st-19",
+      "i": 19,
+      "w": "mettre un réveil",
+      "v": "literal@5",
+      "say": "J’ai mis un réveil pour le mariage. Il a sonné, je l’ai éteint. Je suis honnête. C’est exactement ce que j’ai dit aux mariés.",
+      "en": "I set an alarm for the wedding. It rang, I turned it off. I am honest. That is exactly what I told the couple.",
+      "ask": "Why wasn’t he at the wedding?",
+      "answers": [
+        {
+          "t": "He went on sleeping",
+          "r": "right"
+        },
+        {
+          "t": "He had the wrong date",
+          "r": "lost"
+        },
+        {
+          "t": "He was ill",
+          "r": "lost"
+        },
+        {
+          "t": "The alarm never rang",
+          "r": "literal"
+        },
+        {
+          "t": "Nobody invited him",
+          "r": "lost"
+        },
+        {
+          "t": "The bus broke down",
+          "r": "lost"
+        }
+      ],
+      "why": "He turned off the alarm and slept on. He doesn’t even invent an excuse."
+    },
+    {
+      "id": "vroutine-st-20",
+      "i": 20,
+      "w": "donner à manger",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chien",
+              "g": "m",
+              "en": "the dog"
+            },
+            {
+              "w": "le lapin",
+              "g": "m",
+              "en": "the rabbit"
+            },
+            {
+              "w": "le perroquet",
+              "g": "m",
+              "en": "the parrot"
+            },
+            {
+              "w": "le hamster",
+              "g": "m",
+              "en": "the hamster"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "the hen"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "the cow"
+            },
+            {
+              "w": "la pie",
+              "g": "f",
+              "en": "the magpie"
+            },
+            {
+              "w": "la brebis",
+              "g": "f",
+              "en": "the sheep"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chat",
+              "g": "m",
+              "en": "the cat"
+            },
+            {
+              "w": "le hérisson",
+              "g": "m",
+              "en": "the hedgehog"
+            },
+            {
+              "w": "le canari",
+              "g": "m",
+              "en": "the canary"
+            },
+            {
+              "w": "le cochon d’Inde",
+              "g": "m",
+              "en": "the guinea pig"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "the tortoise"
+            },
+            {
+              "w": "la chatte",
+              "g": "f",
+              "en": "the cat"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "the mouse"
+            },
+            {
+              "w": "la colombe",
+              "g": "f",
+              "en": "the dove"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il donne à manger au {A} à table et se demande pourquoi le {B} dort chez moi. L’un des deux a de la classe.",
+        "f": "Il donne à manger à la {A} à table et se demande pourquoi la {B} dort chez moi. L’une des deux a de la classe."
+      },
+      "en": "He feeds the {A} at the table and wonders why the {B} sleeps at my place. One of the two has class.",
+      "ask": "Which animal does he like better?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they have no class",
+          "r": "literal"
+        },
+        {
+          "t": "The neighbour’s horse",
+          "r": "lost"
+        },
+        {
+          "t": "His own fish",
+          "r": "lost"
+        }
+      ],
+      "why": "The one with ‘class’ is the one that chose his house: the {B}."
+    },
+    {
+      "id": "vroutine-st-21",
+      "i": 23,
+      "w": "se déshabiller",
+      "v": "undecided@3",
+      "say": "J’aimerais bien me baigner. Mais il faut d’abord se déshabiller, et sur la plage, il y a des gens. Et les gens ont des yeux.",
+      "en": "I’d love to go for a swim. But first you have to get undressed, and there are people on the beach. And people have eyes.",
+      "ask": "Why isn’t he swimming?",
+      "answers": [
+        {
+          "t": "He’s shy",
+          "r": "right"
+        },
+        {
+          "t": "The water’s too cold",
+          "r": "lost"
+        },
+        {
+          "t": "He can’t swim",
+          "r": "lost"
+        },
+        {
+          "t": "His eyes hurt",
+          "r": "literal"
+        },
+        {
+          "t": "He forgot his swimming trunks",
+          "r": "lost"
+        },
+        {
+          "t": "The beach is closed",
+          "r": "lost"
+        }
+      ],
+      "why": "The problem isn’t the water. It’s that somebody might see him."
+    },
+    {
+      "id": "vroutine-st-22",
+      "i": 1,
+      "w": "se maquiller",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le pinceau",
+              "g": "m",
+              "en": "the paintbrush"
+            },
+            {
+              "w": "le feutre",
+              "g": "m",
+              "en": "the felt-tip pen"
+            },
+            {
+              "w": "le couteau à beurre",
+              "g": "m",
+              "en": "the butter knife"
+            },
+            {
+              "w": "le crayon à papier",
+              "g": "m",
+              "en": "the pencil"
+            },
+            {
+              "w": "la cuillère",
+              "g": "f",
+              "en": "the spoon"
+            },
+            {
+              "w": "la plume",
+              "g": "f",
+              "en": "the feather"
+            },
+            {
+              "w": "la brosse à dents",
+              "g": "f",
+              "en": "the toothbrush"
+            },
+            {
+              "w": "la fourchette",
+              "g": "f",
+              "en": "the fork"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le peigne",
+              "g": "m",
+              "en": "the comb"
+            },
+            {
+              "w": "le miroir",
+              "g": "m",
+              "en": "the mirror"
+            },
+            {
+              "w": "le poudrier",
+              "g": "m",
+              "en": "the powder compact"
+            },
+            {
+              "w": "le taille-crayon",
+              "g": "m",
+              "en": "the pencil sharpener"
+            },
+            {
+              "w": "la houppette",
+              "g": "f",
+              "en": "the powder puff"
+            },
+            {
+              "w": "la palette",
+              "g": "f",
+              "en": "the palette"
+            },
+            {
+              "w": "la trousse",
+              "g": "f",
+              "en": "the make-up bag"
+            },
+            {
+              "w": "la barrette",
+              "g": "f",
+              "en": "the hair clip"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Aujourd’hui, je me suis maquillé avec le {A}. Le {B} était au lave-vaisselle. Ne demande pas pourquoi. Je ne sais pas non plus.",
+        "f": "Aujourd’hui, je me suis maquillé avec la {A}. La {B} était au lave-vaisselle. Ne demande pas pourquoi. Je ne sais pas non plus."
+      },
+      "en": "Today I put on make-up with the {A}. The {B} was in the dishwasher. Don’t ask why. I don’t know either.",
+      "ask": "What did he use?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The dishwasher",
+          "r": "literal"
+        },
+        {
+          "t": "Only his fingers",
+          "r": "lost"
+        },
+        {
+          "t": "His sister’s lipstick",
+          "r": "lost"
+        }
+      ],
+      "why": "The {B} was in the dishwasher, so he had to use something else."
+    },
+    {
+      "id": "vroutine-st-23",
+      "i": 16,
+      "w": "se préparer",
+      "v": "fewwords@4",
+      "say": "Tu te prépares. Chemise neuve. Belle coiffure. Il y a du vent. Prends un bonnet.",
+      "en": "You’re getting ready. New shirt. Nice hair. It’s windy. Take a hat.",
+      "ask": "Why does he say this?",
+      "answers": [
+        {
+          "t": "He wants to save the hairstyle",
+          "r": "right"
+        },
+        {
+          "t": "He thinks the hair looks bad",
+          "r": "literal"
+        },
+        {
+          "t": "He wants to borrow the shirt",
+          "r": "lost"
+        },
+        {
+          "t": "He wants his friend to stay",
+          "r": "lost"
+        },
+        {
+          "t": "He sells hats",
+          "r": "lost"
+        },
+        {
+          "t": "He is jealous",
+          "r": "lost"
+        }
+      ],
+      "why": "He noticed the hair and gives practical advice. That’s how he cares."
+    },
+    {
+      "id": "vroutine-st-24",
+      "i": 8,
+      "w": "déposer",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le lapin",
+              "g": "m",
+              "en": "the rabbit"
+            },
+            {
+              "w": "le hamster",
+              "g": "m",
+              "en": "the hamster"
+            },
+            {
+              "w": "le chaton",
+              "g": "m",
+              "en": "the kitten"
+            },
+            {
+              "w": "le chiot",
+              "g": "m",
+              "en": "the puppy"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "the tortoise"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "the hen"
+            },
+            {
+              "w": "la souris",
+              "g": "f",
+              "en": "the mouse"
+            },
+            {
+              "w": "la cane",
+              "g": "f",
+              "en": "the duck"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le poney",
+              "g": "m",
+              "en": "the pony"
+            },
+            {
+              "w": "le dindon",
+              "g": "m",
+              "en": "the turkey"
+            },
+            {
+              "w": "le cygne",
+              "g": "m",
+              "en": "the swan"
+            },
+            {
+              "w": "le lama",
+              "g": "m",
+              "en": "the llama"
+            },
+            {
+              "w": "la vache",
+              "g": "f",
+              "en": "the cow"
+            },
+            {
+              "w": "la jument",
+              "g": "f",
+              "en": "the mare"
+            },
+            {
+              "w": "la dinde",
+              "g": "f",
+              "en": "the turkey"
+            },
+            {
+              "w": "la brebis",
+              "g": "f",
+              "en": "the sheep"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je dépose volontiers le {A} chez votre tante. Le {B}, hélas, se souvient de moi. Votre frère pourrait peut-être l’emmener ?",
+        "f": "Je dépose volontiers la {A} chez votre tante. La {B}, hélas, se souvient de moi. Votre frère pourrait peut-être l’emmener ?"
+      },
+      "en": "I’ll gladly drop off the {A} at your aunt’s. The {B}, alas, remembers me. Perhaps your brother could take that one?",
+      "ask": "Which animal doesn’t he want to drive?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, he’s glad to do it",
+          "r": "literal"
+        },
+        {
+          "t": "The aunt’s cat",
+          "r": "lost"
+        },
+        {
+          "t": "The brother’s dog",
+          "r": "lost"
+        }
+      ],
+      "why": "‘Alas, remembers me’: those two have a history. Somebody else gets the {B}."
+    },
+    {
+      "id": "vroutine-st-25",
+      "i": 5,
+      "w": "commencer le travail",
+      "v": "bigtalk@3",
+      "say": "Je commence le travail avant tout le monde. En esprit. Mon corps suit vers onze heures.",
+      "en": "I start work before everyone else. In spirit. My body follows at about eleven.",
+      "ask": "When does he get to work?",
+      "answers": [
+        {
+          "t": "At about eleven",
+          "r": "right"
+        },
+        {
+          "t": "Before everyone else",
+          "r": "literal"
+        },
+        {
+          "t": "In the middle of the night",
+          "r": "lost"
+        },
+        {
+          "t": "At eight",
+          "r": "lost"
+        },
+        {
+          "t": "After lunch",
+          "r": "lost"
+        },
+        {
+          "t": "Never",
+          "r": "lost"
+        }
+      ],
+      "why": "‘In spirit’ means he isn’t there. His body comes at eleven."
+    },
+    {
+      "id": "vroutine-st-26",
+      "i": 11,
+      "w": "passer l’aspirateur",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le couloir",
+              "g": "m",
+              "en": "the corridor"
+            },
+            {
+              "w": "le salon",
+              "g": "m",
+              "en": "the living room"
+            },
+            {
+              "w": "le garage",
+              "g": "m",
+              "en": "the garage"
+            },
+            {
+              "w": "le grenier",
+              "g": "m",
+              "en": "the attic"
+            },
+            {
+              "w": "la chambre",
+              "g": "f",
+              "en": "the bedroom"
+            },
+            {
+              "w": "la cave",
+              "g": "f",
+              "en": "the cellar"
+            },
+            {
+              "w": "la véranda",
+              "g": "f",
+              "en": "the conservatory"
+            },
+            {
+              "w": "la cage d’escalier",
+              "g": "f",
+              "en": "the stairwell"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le bureau",
+              "g": "m",
+              "en": "the study"
+            },
+            {
+              "w": "le dressing",
+              "g": "m",
+              "en": "the dressing room"
+            },
+            {
+              "w": "le cellier",
+              "g": "m",
+              "en": "the pantry"
+            },
+            {
+              "w": "le coin lecture",
+              "g": "m",
+              "en": "the reading corner"
+            },
+            {
+              "w": "la cuisine",
+              "g": "f",
+              "en": "the kitchen"
+            },
+            {
+              "w": "la salle de bains",
+              "g": "f",
+              "en": "the bathroom"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "the library"
+            },
+            {
+              "w": "la salle à manger",
+              "g": "f",
+              "en": "the dining room"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Vous pouvez passer l’aspirateur dans le {A}. Le {B}, c’est mon affaire. Je prends une petite brosse et j’ai besoin d’être seul.",
+        "f": "Vous pouvez passer l’aspirateur dans la {A}. La {B}, c’est mon affaire. Je prends une petite brosse et j’ai besoin d’être seul."
+      },
+      "en": "You may vacuum the {A}. The {B} is my business. I use a small brush, and I need to be alone.",
+      "ask": "Which room may you vacuum?",
+      "answers": [
+        {
+          "t": "Only the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Only the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "No room at all",
+          "r": "lost"
+        },
+        {
+          "t": "Every room except the {A}",
+          "r": "lost"
+        },
+        {
+          "t": "A small room",
+          "r": "literal"
+        }
+      ],
+      "why": "He wants to do the {B} himself, with his little brush."
+    },
+    {
+      "id": "vroutine-st-27",
+      "i": 0,
+      "w": "se raser",
+      "v": "whirlwind@4",
+      "say": "Je me suis rasé la barbe, et mon propre chien m’a demandé mes papiers !",
+      "en": "I shaved off my beard, and my own dog asked to see my ID!",
+      "ask": "Why did the dog do that?",
+      "answers": [
+        {
+          "t": "It didn’t recognise him",
+          "r": "right"
+        },
+        {
+          "t": "It wanted to travel",
+          "r": "literal"
+        },
+        {
+          "t": "It was hungry",
+          "r": "lost"
+        },
+        {
+          "t": "He had been away too long",
+          "r": "lost"
+        },
+        {
+          "t": "It was angry",
+          "r": "lost"
+        },
+        {
+          "t": "It collects paper",
+          "r": "literal"
+        }
+      ],
+      "why": "Without the beard he looked like a stranger."
+    },
+    {
+      "id": "vroutine-st-28",
+      "i": 24,
+      "w": "éteindre",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le four",
+              "g": "m",
+              "en": "the oven"
+            },
+            {
+              "w": "le projecteur",
+              "g": "m",
+              "en": "the projector"
+            },
+            {
+              "w": "le portable",
+              "g": "m",
+              "en": "the mobile phone"
+            },
+            {
+              "w": "le sèche-linge",
+              "g": "m",
+              "en": "the tumble dryer"
+            },
+            {
+              "w": "la lampe",
+              "g": "f",
+              "en": "the lamp"
+            },
+            {
+              "w": "la sonnette",
+              "g": "f",
+              "en": "the doorbell"
+            },
+            {
+              "w": "la cafetière",
+              "g": "f",
+              "en": "the coffee machine"
+            },
+            {
+              "w": "la hotte",
+              "g": "f",
+              "en": "the cooker hood"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chauffage",
+              "g": "m",
+              "en": "the heating"
+            },
+            {
+              "w": "le ventilateur",
+              "g": "m",
+              "en": "the fan"
+            },
+            {
+              "w": "le téléviseur",
+              "g": "m",
+              "en": "the TV"
+            },
+            {
+              "w": "le tourne-disque",
+              "g": "m",
+              "en": "the record player"
+            },
+            {
+              "w": "la télé",
+              "g": "f",
+              "en": "the TV"
+            },
+            {
+              "w": "la climatisation",
+              "g": "f",
+              "en": "the air conditioning"
+            },
+            {
+              "w": "la couverture chauffante",
+              "g": "f",
+              "en": "the electric blanket"
+            },
+            {
+              "w": "la musique",
+              "g": "f",
+              "en": "the music"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Éteins le {A}, si tu veux. Si le {B} s’arrête, je devrai me lever, et personne ne veut ça.",
+        "f": "Éteins la {A}, si tu veux. Si la {B} s’arrête, je devrai me lever, et personne ne veut ça."
+      },
+      "en": "Turn off the {A}, if you like. If the {B} stops, I’ll have to get up, and nobody wants that.",
+      "ask": "What has to stay on?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing",
+          "r": "lost"
+        },
+        {
+          "t": "Only the alarm clock",
+          "r": "literal"
+        },
+        {
+          "t": "The hairdryer",
+          "r": "lost"
+        }
+      ],
+      "why": "The mild threat is about the {B}: it stays on."
+    },
+    {
+      "id": "vroutine-st-29",
+      "i": 17,
+      "w": "faire la grasse matinée",
+      "v": "literal@5",
+      "say": "Pour mon jour de repos, j’ai fait la grasse matinée : jusqu’à 6 h 20. D’habitude, je me lève à 6 h 15. Je me suis senti un peu fou.",
+      "en": "On my day off I had a lie-in: until 6:20. I usually get up at 6:15. I felt a little wild.",
+      "ask": "How much longer did he sleep?",
+      "answers": [
+        {
+          "t": "Five minutes",
+          "r": "right"
+        },
+        {
+          "t": "An hour",
+          "r": "lost"
+        },
+        {
+          "t": "Half the day",
+          "r": "literal"
+        },
+        {
+          "t": "Twenty minutes",
+          "r": "lost"
+        },
+        {
+          "t": "Not at all",
+          "r": "lost"
+        },
+        {
+          "t": "The whole night",
+          "r": "lost"
+        }
+      ],
+      "why": "Five extra minutes is a wild lie-in for him."
+    },
+    {
+      "id": "vroutine-st-30",
+      "i": 15,
+      "w": "être en retard",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chanteur",
+              "g": "m",
+              "en": "the singer"
+            },
+            {
+              "w": "le magicien",
+              "g": "m",
+              "en": "the magician"
+            },
+            {
+              "w": "le clown",
+              "g": "m",
+              "en": "the clown"
+            },
+            {
+              "w": "le danseur",
+              "g": "m",
+              "en": "the dancer"
+            },
+            {
+              "w": "la chanteuse",
+              "g": "f",
+              "en": "the singer"
+            },
+            {
+              "w": "la magicienne",
+              "g": "f",
+              "en": "the magician"
+            },
+            {
+              "w": "la danseuse",
+              "g": "f",
+              "en": "the dancer"
+            },
+            {
+              "w": "la comédienne",
+              "g": "f",
+              "en": "the actress"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le cuisinier",
+              "g": "m",
+              "en": "the cook"
+            },
+            {
+              "w": "le pianiste",
+              "g": "m",
+              "en": "the pianist"
+            },
+            {
+              "w": "le jardinier",
+              "g": "m",
+              "en": "the gardener"
+            },
+            {
+              "w": "le serveur",
+              "g": "m",
+              "en": "the waiter"
+            },
+            {
+              "w": "la cuisinière",
+              "g": "f",
+              "en": "the cook"
+            },
+            {
+              "w": "la pianiste",
+              "g": "f",
+              "en": "the pianist"
+            },
+            {
+              "w": "la jardinière",
+              "g": "f",
+              "en": "the gardener"
+            },
+            {
+              "w": "la serveuse",
+              "g": "f",
+              "en": "the waitress"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} était en retard. Le {B} est arrivé à l’heure et n’a rien dit. Devine qui j’appelle l’an prochain.",
+        "f": "La {A} était en retard. La {B} est arrivée à l’heure et n’a rien dit. Devine qui j’appelle l’an prochain."
+      },
+      "en": "The {A} was late. The {B} was on time and said nothing. Guess who I’m calling next year.",
+      "ask": "Who gets to come back?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nobody, he only phones",
+          "r": "literal"
+        },
+        {
+          "t": "Somebody new",
+          "r": "lost"
+        },
+        {
+          "t": "His mother",
+          "r": "lost"
+        }
+      ],
+      "why": "On time and silent: exactly what he likes."
+    },
+    {
+      "id": "vroutine-st-31",
+      "i": 7,
+      "w": "aller chercher",
+      "v": "undecided@3",
+      "say": "Je lui ai dit que j’irais la chercher à la gare. Il y a quatre sorties. Je les ai toutes faites. Deux fois.",
+      "en": "I told her I’d pick her up at the station. There are four exits. I’ve done them all. Twice.",
+      "ask": "How is it going?",
+      "answers": [
+        {
+          "t": "He hasn’t found her yet",
+          "r": "right"
+        },
+        {
+          "t": "They are home already",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot to go",
+          "r": "lost"
+        },
+        {
+          "t": "He is counting exits",
+          "r": "literal"
+        },
+        {
+          "t": "She changed her mind",
+          "r": "lost"
+        },
+        {
+          "t": "He’s waiting calmly at one exit",
+          "r": "lost"
+        }
+      ],
+      "why": "If you’ve run round twice, you’re still looking."
+    },
+    {
+      "id": "vroutine-st-32",
+      "i": 12,
+      "w": "sortir les poubelles",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "un miroir",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "un tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "un nain de jardin",
+              "g": "m",
+              "en": "a garden gnome"
+            },
+            {
+              "w": "une lampe",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "une chaise",
+              "g": "f",
+              "en": "a chair"
+            },
+            {
+              "w": "une statue",
+              "g": "f",
+              "en": "a statue"
+            },
+            {
+              "w": "une baignoire",
+              "g": "f",
+              "en": "a bathtub"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai sorti les poubelles et je suis revenu avec {A+}. Ma femme a regardé, puis elle a rouvert la porte d’entrée, très lentement.",
+        "f": "J’ai sorti les poubelles et je suis revenu avec {A+}. Ma femme a regardé, puis elle a rouvert la porte d’entrée, très lentement."
+      },
+      "en": "I took out the rubbish and came back with {A+}. My wife looked at it, then opened the front door again, very slowly.",
+      "ask": "What does his wife want?",
+      "answers": [
+        {
+          "t": "It has to go out again",
+          "r": "right"
+        },
+        {
+          "t": "He should fetch another one",
+          "r": "lost"
+        },
+        {
+          "t": "Some fresh air",
+          "r": "literal"
+        },
+        {
+          "t": "He should repair it",
+          "r": "lost"
+        },
+        {
+          "t": "He should go to work",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbours should see it",
+          "r": "lost"
+        }
+      ],
+      "why": "The door says what she doesn’t: out it goes."
+    },
+    {
+      "id": "vroutine-st-33",
+      "i": 20,
+      "w": "donner à manger",
+      "v": "deadpan@3",
+      "say": "Je n’aime pas le chat. Je lui donne à manger parce qu’il a faim. Du saumon. Je le coupe en petits morceaux. N’en parle à personne.",
+      "en": "I don’t like the cat. I feed him because he’s hungry. Salmon. I cut it into small pieces. Don’t tell anyone.",
+      "ask": "Why does the cat get salmon?",
+      "answers": [
+        {
+          "t": "She’s fond of him",
+          "r": "right"
+        },
+        {
+          "t": "He is just hungry",
+          "r": "literal"
+        },
+        {
+          "t": "The salmon has gone off",
+          "r": "lost"
+        },
+        {
+          "t": "The vet told her to",
+          "r": "lost"
+        },
+        {
+          "t": "There’s nothing else to eat",
+          "r": "lost"
+        },
+        {
+          "t": "She wants him to leave",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody cuts up salmon for a cat they don’t like."
+    },
+    {
+      "id": "vroutine-st-34",
+      "i": 10,
+      "w": "repasser",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le costume",
+              "g": "m",
+              "en": "the suit"
+            },
+            {
+              "w": "le chemisier",
+              "g": "m",
+              "en": "the blouse"
+            },
+            {
+              "w": "le foulard",
+              "g": "m",
+              "en": "the scarf"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "the waistcoat"
+            },
+            {
+              "w": "la chemise",
+              "g": "f",
+              "en": "the shirt"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "the skirt"
+            },
+            {
+              "w": "la robe",
+              "g": "f",
+              "en": "the dress"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "the jacket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le costume",
+              "g": "m",
+              "en": "the suit"
+            },
+            {
+              "w": "le chemisier",
+              "g": "m",
+              "en": "the blouse"
+            },
+            {
+              "w": "le foulard",
+              "g": "m",
+              "en": "the scarf"
+            },
+            {
+              "w": "le gilet",
+              "g": "m",
+              "en": "the waistcoat"
+            },
+            {
+              "w": "la chemise",
+              "g": "f",
+              "en": "the shirt"
+            },
+            {
+              "w": "la jupe",
+              "g": "f",
+              "en": "the skirt"
+            },
+            {
+              "w": "la robe",
+              "g": "f",
+              "en": "the dress"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "the jacket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’allais repasser le {A}, mais quelques plis donnent du caractère. Le {B} a trop de caractère, même pour moi.",
+        "f": "J’allais repasser la {A}, mais quelques plis donnent du caractère. La {B} a trop de caractère, même pour moi."
+      },
+      "en": "I was going to iron the {A}, but a few creases give it character. The {B} has too much character, even for me.",
+      "ask": "Which does he iron in the end?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither",
+          "r": "lost"
+        },
+        {
+          "t": "The one with no creases",
+          "r": "literal"
+        },
+        {
+          "t": "The curtains",
+          "r": "lost"
+        }
+      ],
+      "why": "‘Character’ is his word for creases. The {B} has too many."
+    },
+    {
+      "id": "vroutine-st-35",
+      "i": 3,
+      "w": "faire la navette",
+      "v": "literal@5",
+      "say": "Depuis dix ans, je fais la navette à côté du même homme. Hier, il a dit « bonjour ». Nous prenons notre temps.",
+      "en": "For ten years I’ve commuted next to the same man. Yesterday he said ‘hello’. We are taking our time.",
+      "ask": "How well do they know each other?",
+      "answers": [
+        {
+          "t": "Hardly at all",
+          "r": "right"
+        },
+        {
+          "t": "They’re best friends",
+          "r": "lost"
+        },
+        {
+          "t": "They’re a couple",
+          "r": "literal"
+        },
+        {
+          "t": "They’re brothers",
+          "r": "lost"
+        },
+        {
+          "t": "They’ve just had a row",
+          "r": "lost"
+        },
+        {
+          "t": "They work together",
+          "r": "lost"
+        }
+      ],
+      "why": "One word in ten years: for him that’s a fast friendship."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vroutine-wf-1",
+      "i": 5,
+      "w": "commencer le travail",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il commence le travail à ___. Quand la boulangerie a ouvert à six heures, le pain était donc ___.",
+      "en": "He starts work at four. So when the bakery opened at six, the bread was ready.",
+      "options": [
+        [
+          "quatre heures",
+          "prêt"
+        ],
+        [
+          "quatre heures",
+          "en retard"
+        ],
+        [
+          "sept heures",
+          "prêt"
+        ],
+        [
+          "midi",
+          "prêt"
+        ],
+        [
+          "quatre heures",
+          "cru"
+        ],
+        [
+          "midi",
+          "chaud"
+        ]
+      ],
+      "why": "Two hours before opening is enough to bake the bread."
+    },
+    {
+      "id": "vroutine-wf-2",
+      "i": 9,
+      "w": "faire une lessive",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "J’ai fait une lessive à quatre-vingt-dix degrés. Maintenant, mon pull en laine est ___, et la poupée de ma nièce est ___ dedans.",
+      "en": "I did the laundry at ninety degrees. Now my wool jumper is tiny, and my niece’s doll looks superb in it.",
+      "options": [
+        [
+          "minuscule",
+          "superbe"
+        ],
+        [
+          "minuscule",
+          "perdue"
+        ],
+        [
+          "immense",
+          "superbe"
+        ],
+        [
+          "immense",
+          "perdue"
+        ],
+        [
+          "plus long",
+          "superbe"
+        ],
+        [
+          "plus long",
+          "perdue"
+        ]
+      ],
+      "why": "Wool shrinks in hot water, so now it fits a doll."
+    },
+    {
+      "id": "vroutine-wf-3",
+      "i": 18,
+      "w": "avoir une panne de réveil",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "J’ai eu une panne de réveil : trois heures ! Et personne n’a rien remarqué. C’était ___.",
+      "en": "I overslept: three hours! And nobody noticed a thing. It was Sunday.",
+      "options": [
+        [
+          "dimanche"
+        ],
+        [
+          "mon mariage"
+        ],
+        [
+          "le jour de l’examen"
+        ],
+        [
+          "le jour de mon discours"
+        ],
+        [
+          "mon premier jour d’école"
+        ],
+        [
+          "mon tour d’ouvrir le magasin"
+        ]
+      ],
+      "why": "Only on a day off can you oversleep without anyone noticing."
+    },
+    {
+      "id": "vroutine-wf-4",
+      "i": 24,
+      "w": "éteindre",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "N’éteins pas la lampe. Elle ___, et l’escalier est ___.",
+      "en": "Don’t turn off the lamp. She’s coming home late, and the stairs are dark.",
+      "options": [
+        [
+          "rentre tard",
+          "sombre"
+        ],
+        [
+          "est déjà là",
+          "sombre"
+        ],
+        [
+          "rentre tard",
+          "éclairé"
+        ],
+        [
+          "voit dans le noir",
+          "sombre"
+        ],
+        [
+          "est déjà là",
+          "éclairé"
+        ],
+        [
+          "voit dans le noir",
+          "éclairé"
+        ]
+      ],
+      "why": "The lamp is for somebody who still has to climb dark stairs."
+    },
+    {
+      "id": "vroutine-wf-5",
+      "i": 8,
+      "w": "déposer",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Je vous déposerais volontiers à l’aéroport avec toutes vos valises, mais je suis venu ___.",
+      "en": "I’d gladly drop you off at the airport with all your suitcases, but I came by bike.",
+      "options": [
+        [
+          "à vélo"
+        ],
+        [
+          "en voiture"
+        ],
+        [
+          "en camionnette"
+        ],
+        [
+          "très en avance"
+        ],
+        [
+          "avec le plein d’essence"
+        ],
+        [
+          "exprès pour vous aider"
+        ]
+      ],
+      "why": "‘But’ needs a problem: you can’t take the suitcases on a bike."
+    },
+    {
+      "id": "vroutine-wf-6",
+      "i": 17,
+      "w": "faire la grasse matinée",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Faire la grasse matinée, c’est tout un art. Hier, je me suis levé à ___, et les autres prenaient leur ___.",
+      "en": "Having a lie-in is an art. Yesterday I got up at noon, and the others were having their lunch.",
+      "options": [
+        [
+          "midi",
+          "déjeuner"
+        ],
+        [
+          "six heures",
+          "déjeuner"
+        ],
+        [
+          "midi",
+          "petit-déjeuner"
+        ],
+        [
+          "six heures",
+          "petit-déjeuner"
+        ],
+        [
+          "sept heures",
+          "déjeuner"
+        ],
+        [
+          "huit heures",
+          "petit-déjeuner"
+        ]
+      ],
+      "why": "A real lie-in lasts until the others are having lunch."
+    },
+    {
+      "id": "vroutine-wf-7",
+      "i": 10,
+      "w": "repasser",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Vous avez repassé la soie à la température maximale ? Ce matin, ma chemise avait un ___. Maintenant, elle a un ___.",
+      "en": "You ironed the silk on the hottest setting? This morning my shirt had a collar. Now it has a hole.",
+      "options": [
+        [
+          "col",
+          "trou"
+        ],
+        [
+          "trou",
+          "col"
+        ],
+        [
+          "trou",
+          "bouton"
+        ],
+        [
+          "col",
+          "bouton"
+        ],
+        [
+          "bouton",
+          "col"
+        ],
+        [
+          "col",
+          "ruban"
+        ]
+      ],
+      "why": "An iron that is too hot burns holes in silk."
+    },
+    {
+      "id": "vroutine-wf-8",
+      "i": 13,
+      "w": "promener le chien",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "J’ai promené le chien devant un stand de ___, il a sauté, et maintenant on a onze ___ !",
+      "en": "I walked the dog past a sausage stand, he jumped, and now we have eleven sausages!",
+      "options": [
+        [
+          "saucisses",
+          "saucisses"
+        ],
+        [
+          "fleurs",
+          "saucisses"
+        ],
+        [
+          "saucisses",
+          "tulipes"
+        ],
+        [
+          "livres",
+          "tulipes"
+        ],
+        [
+          "livres",
+          "saucisses"
+        ],
+        [
+          "fleurs",
+          "romans"
+        ]
+      ],
+      "why": "The dog took what the stand was selling."
+    },
+    {
+      "id": "vroutine-wf-9",
+      "i": 16,
+      "w": "se préparer",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "Je me suis préparé, j’ai relu l’invitation, j’ai enlevé ma cravate et je me suis couché. La fête ___.",
+      "en": "I got ready, read the invitation again, took off my tie and went to bed. The party was yesterday.",
+      "options": [
+        [
+          "était hier"
+        ],
+        [
+          "commence dans une heure"
+        ],
+        [
+          "est chez mon meilleur ami"
+        ],
+        [
+          "est juste à côté"
+        ],
+        [
+          "va bientôt commencer"
+        ],
+        [
+          "est dans ma rue"
+        ]
+      ],
+      "why": "If you read the invitation and go to bed, you’ve missed the party."
+    },
+    {
+      "id": "vroutine-wf-10",
+      "i": 19,
+      "w": "mettre un réveil",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "J’ai mis un réveil à ___. Il a sonné à ___. Il fonctionne, et je suis satisfait.",
+      "en": "I set an alarm for ten past six. It rang at ten past six. It works, and I am satisfied.",
+      "options": [
+        [
+          "six heures dix",
+          "six heures dix"
+        ],
+        [
+          "six heures dix",
+          "six heures et demie"
+        ],
+        [
+          "six heures et demie",
+          "six heures dix"
+        ],
+        [
+          "sept heures",
+          "six heures dix"
+        ],
+        [
+          "six heures dix",
+          "sept heures"
+        ],
+        [
+          "six heures et demie",
+          "sept heures"
+        ]
+      ],
+      "why": "He is satisfied because it rang exactly when it should."
+    },
+    {
+      "id": "vroutine-wf-11",
+      "i": 23,
+      "w": "se déshabiller",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il se déshabille en allant au lit. Chaque matin, on ramasse ___.",
+      "en": "He gets undressed on his way to bed. Every morning we pick up his socks.",
+      "options": [
+        [
+          "ses chaussettes"
+        ],
+        [
+          "ses colis"
+        ],
+        [
+          "son journal"
+        ],
+        [
+          "ses enfants"
+        ],
+        [
+          "ses médicaments"
+        ],
+        [
+          "son courrier"
+        ]
+      ],
+      "why": "Someone who undresses on the way leaves clothes behind."
+    },
+    {
+      "id": "vroutine-wf-12",
+      "i": 15,
+      "w": "être en retard",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je suis en retard ? Le gâteau ___, les invités ___, et quelqu’un lave mon assiette.",
+      "en": "Am I late? The cake is finished, the guests are leaving, and someone is washing my plate.",
+      "options": [
+        [
+          "est fini",
+          "partent"
+        ],
+        [
+          "est fini",
+          "arrivent"
+        ],
+        [
+          "est entier",
+          "partent"
+        ],
+        [
+          "est entier",
+          "arrivent"
+        ],
+        [
+          "est au four",
+          "arrivent"
+        ],
+        [
+          "est au four",
+          "partent"
+        ]
+      ],
+      "why": "Everything says that the party is over."
+    },
+    {
+      "id": "vroutine-wf-13",
+      "i": 1,
+      "w": "se maquiller",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Je me suis maquillé ___, alors maintenant j’ai un sourcil ___.",
+      "en": "I put on make-up in the dark, so now I have one green eyebrow.",
+      "options": [
+        [
+          "dans le noir",
+          "vert"
+        ],
+        [
+          "en plein jour",
+          "vert"
+        ],
+        [
+          "dans le noir",
+          "parfait"
+        ],
+        [
+          "devant le miroir",
+          "vert"
+        ],
+        [
+          "dans le noir",
+          "normal"
+        ],
+        [
+          "devant le miroir",
+          "de travers"
+        ]
+      ],
+      "why": "In the dark you can’t see which colour you pick up."
+    },
+    {
+      "id": "vroutine-wf-14",
+      "i": 22,
+      "w": "veiller",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "J’ai veillé pour toi. Tu es rentré à ___. J’ai fait semblant d’être ___.",
+      "en": "I stayed up for you. You came home at two in the morning. I pretended to be asleep.",
+      "options": [
+        [
+          "deux heures du matin",
+          "endormie"
+        ],
+        [
+          "deux heures du matin",
+          "réveillée"
+        ],
+        [
+          "midi",
+          "endormie"
+        ],
+        [
+          "six heures du soir",
+          "endormie"
+        ],
+        [
+          "midi",
+          "réveillée"
+        ],
+        [
+          "six heures du soir",
+          "réveillée"
+        ]
+      ],
+      "why": "She cares, but she doesn’t want anyone to notice."
+    },
+    {
+      "id": "vroutine-wf-15",
+      "i": 3,
+      "w": "faire la navette",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je travaille à la maison maintenant, alors je fais la navette en ___. Et j’arrive encore ___.",
+      "en": "I work at home now, so I do my commute in nine seconds. And I still arrive late.",
+      "options": [
+        [
+          "neuf secondes",
+          "en retard"
+        ],
+        [
+          "neuf secondes",
+          "à l’heure"
+        ],
+        [
+          "deux heures",
+          "en retard"
+        ],
+        [
+          "deux heures",
+          "à l’heure"
+        ],
+        [
+          "une matinée",
+          "en retard"
+        ],
+        [
+          "une matinée",
+          "le premier"
+        ]
+      ],
+      "why": "‘Encore’ is the joke: a nine-second trip, and he’s late."
+    },
+    {
+      "id": "vroutine-wf-16",
+      "i": 14,
+      "w": "s’endormir",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Le film durait quatre-vingt-dix minutes. Tu t’es endormi à la minute ___, donc tu as vu ___.",
+      "en": "The film was ninety minutes long. You fell asleep at minute two, so you have seen almost nothing.",
+      "options": [
+        [
+          "deux",
+          "presque rien"
+        ],
+        [
+          "deux",
+          "presque tout"
+        ],
+        [
+          "deux",
+          "la fin"
+        ],
+        [
+          "quatre-vingts",
+          "presque rien"
+        ],
+        [
+          "quatre-vingts",
+          "seulement le début"
+        ],
+        [
+          "deux",
+          "le meilleur deux fois"
+        ]
+      ],
+      "why": "After two minutes you’ve hardly seen anything."
+    },
+    {
+      "id": "vroutine-wf-17",
+      "i": 21,
+      "w": "balayer",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il a balayé tout le sol en une minute. On n’a pas le droit de soulever ___.",
+      "en": "He swept the whole floor in one minute. We’re not allowed to lift the rug.",
+      "options": [
+        [
+          "le tapis"
+        ],
+        [
+          "le téléphone"
+        ],
+        [
+          "le bébé"
+        ],
+        [
+          "la lampe"
+        ],
+        [
+          "le couvercle"
+        ],
+        [
+          "les volets"
+        ]
+      ],
+      "why": "It only goes that fast if the dust is under the rug."
+    },
+    {
+      "id": "vroutine-wf-18",
+      "i": 20,
+      "w": "donner à manger",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Personne n’a donné à manger au chat, paraît-il. Alors pourquoi a-t-il l’air si ___ ?",
+      "en": "Nobody has fed the cat, apparently. So why does he look so pleased?",
+      "options": [
+        [
+          "content"
+        ],
+        [
+          "affamé"
+        ],
+        [
+          "impatient"
+        ],
+        [
+          "triste"
+        ],
+        [
+          "fâché"
+        ],
+        [
+          "intéressé par mon sandwich"
+        ]
+      ],
+      "why": "A cat without food doesn’t look pleased. Somebody is lying."
+    },
+    {
+      "id": "vroutine-wf-19",
+      "i": 11,
+      "w": "passer l’aspirateur",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai passé l’aspirateur, et il a avalé un de mes ___. Maintenant, je n’entends plus que ___ de chaque chanson.",
+      "en": "I vacuumed, and it swallowed one of my earphones. Now I only hear half of every song.",
+      "options": [
+        [
+          "écouteurs",
+          "la moitié"
+        ],
+        [
+          "écouteurs",
+          "le double"
+        ],
+        [
+          "gants",
+          "la moitié"
+        ],
+        [
+          "boutons",
+          "la moitié"
+        ],
+        [
+          "écouteurs",
+          "la fin"
+        ],
+        [
+          "gants",
+          "le début"
+        ]
+      ],
+      "why": "With one earphone you only hear half the sound."
+    },
+    {
+      "id": "vroutine-wf-20",
+      "i": 12,
+      "w": "sortir les poubelles",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "J’ai sorti les poubelles. Le sac était ___. L’escalier est ___ maintenant.",
+      "en": "Took out the rubbish. The bag had a hole. The stairs are sticky now.",
+      "options": [
+        [
+          "percé",
+          "collant"
+        ],
+        [
+          "percé",
+          "propre"
+        ],
+        [
+          "solide",
+          "collant"
+        ],
+        [
+          "vide",
+          "collant"
+        ],
+        [
+          "intact",
+          "collant"
+        ],
+        [
+          "percé",
+          "sec"
+        ]
+      ],
+      "why": "A bag with a hole drips all over the stairs."
+    },
+    {
+      "id": "vroutine-wf-21",
+      "i": 2,
+      "w": "faire le lit",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "J’ai seulement fait la moitié ___ de votre lit. Le chat dormait ___.",
+      "en": "I only made the left half of your bed. The cat was asleep on the right.",
+      "options": [
+        [
+          "gauche",
+          "à droite"
+        ],
+        [
+          "gauche",
+          "à gauche"
+        ],
+        [
+          "droite",
+          "à droite"
+        ],
+        [
+          "gauche",
+          "dans la cuisine"
+        ],
+        [
+          "droite",
+          "à la fenêtre"
+        ],
+        [
+          "gauche",
+          "dans l’escalier"
+        ]
+      ],
+      "why": "He didn’t want to wake the cat, so he left his half alone."
+    },
+    {
+      "id": "vroutine-wf-22",
+      "i": 4,
+      "w": "prendre le bus",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "J’ai pris le bus et j’ai dit à tout le monde qu’il était à moi. Le chauffeur n’était pas d’accord : il avait ___.",
+      "en": "I took the bus and told everyone it was mine. The driver disagreed: he had the keys.",
+      "options": [
+        [
+          "les clés"
+        ],
+        [
+          "un ticket"
+        ],
+        [
+          "mal au ventre"
+        ],
+        [
+          "un rhume"
+        ],
+        [
+          "les cheveux gris"
+        ],
+        [
+          "une veste neuve"
+        ]
+      ],
+      "why": "Whoever has the keys decides whose bus it is."
+    },
+    {
+      "id": "vroutine-wf-23",
+      "i": 0,
+      "w": "se raser",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Tu t’es rasé dans ___ ? Les assiettes sont ___. Il faut que je m’allonge.",
+      "en": "You shaved in the kitchen? The plates are full of hairs. I have to lie down.",
+      "options": [
+        [
+          "la cuisine",
+          "pleines de poils"
+        ],
+        [
+          "la cuisine",
+          "impeccables"
+        ],
+        [
+          "la baignoire",
+          "pleines de poils"
+        ],
+        [
+          "la baignoire",
+          "impeccables"
+        ],
+        [
+          "le garage",
+          "pleines de poils"
+        ],
+        [
+          "le garage",
+          "impeccables"
+        ]
+      ],
+      "why": "The plates are in the kitchen, and now so is the beard."
+    },
+    {
+      "id": "vroutine-wf-24",
+      "i": 7,
+      "w": "aller chercher",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Je suis allé chercher ___ à la gare, et ___ pendant tout le trajet !",
+      "en": "I went to pick up a rooster at the station, and it crowed the whole way!",
+      "options": [
+        [
+          "un coq",
+          "il a chanté"
+        ],
+        [
+          "un coq",
+          "il a fondu"
+        ],
+        [
+          "une valise",
+          "elle a chanté"
+        ],
+        [
+          "une sculpture de glace",
+          "elle a chanté"
+        ],
+        [
+          "un tapis",
+          "il a fondu"
+        ],
+        [
+          "une valise",
+          "elle a fondu"
+        ]
+      ],
+      "why": "Only a rooster crows."
+    },
+    {
+      "id": "vroutine-wf-25",
+      "i": 6,
+      "w": "finir le travail",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je finis le travail à cinq heures, alors à ___, je commence à regarder ___.",
+      "en": "I finish work at five, so at four in the afternoon I start looking at the clock.",
+      "options": [
+        [
+          "quatre heures de l’après-midi",
+          "l’horloge"
+        ],
+        [
+          "six heures du soir",
+          "l’horloge"
+        ],
+        [
+          "quatre heures de l’après-midi",
+          "le lever du soleil"
+        ],
+        [
+          "huit heures du soir",
+          "l’horloge"
+        ],
+        [
+          "six heures du soir",
+          "le lever du soleil"
+        ],
+        [
+          "sept heures du soir",
+          "l’horloge"
+        ]
+      ],
+      "why": "In the last hour you look at the clock."
+    },
+    {
+      "id": "vroutine-wf-26",
+      "i": 24,
+      "w": "éteindre",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "J’ai éteint toutes les lampes, mais la pièce était toujours ___. Ça s’appelle « le jour ».",
+      "en": "I turned off all the lamps, but the room was still bright. That’s called ‘daytime’.",
+      "options": [
+        [
+          "claire"
+        ],
+        [
+          "sombre"
+        ],
+        [
+          "vide"
+        ],
+        [
+          "froide"
+        ],
+        [
+          "petite"
+        ],
+        [
+          "silencieuse"
+        ]
+      ],
+      "why": "In the daytime it’s bright without lamps too."
+    },
+    {
+      "id": "vroutine-wf-27",
+      "i": 18,
+      "w": "avoir une panne de réveil",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il a eu une panne de réveil, deux heures de retard, et il était quand même le ___. Les autres avaient ___ encore plus longtemps.",
+      "en": "He overslept, two hours late, and he was still the first. The others had slept even longer.",
+      "options": [
+        [
+          "premier",
+          "dormi"
+        ],
+        [
+          "dernier",
+          "dormi"
+        ],
+        [
+          "premier",
+          "travaillé"
+        ],
+        [
+          "dernier",
+          "travaillé"
+        ],
+        [
+          "premier",
+          "attendu"
+        ],
+        [
+          "dernier",
+          "attendu"
+        ]
+      ],
+      "why": "He was late, but the others were even later."
+    },
+    {
+      "id": "vroutine-wf-28",
+      "i": 16,
+      "w": "se préparer",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Je me prépare depuis deux heures, et je porte toujours ___.",
+      "en": "I’ve been getting ready for two hours, and I’m still wearing my pyjamas.",
+      "options": [
+        [
+          "mon pyjama"
+        ],
+        [
+          "mes plus belles chaussures"
+        ],
+        [
+          "ma chemise neuve"
+        ],
+        [
+          "mon costume de fête"
+        ],
+        [
+          "ma bonne montre"
+        ],
+        [
+          "ma plus belle cravate"
+        ]
+      ],
+      "why": "‘Toujours’ (still) shows that he hasn’t got anywhere."
+    },
+    {
+      "id": "vroutine-wf-29",
+      "i": 22,
+      "w": "veiller",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Le soir du Nouvel An, on avait tous promis de veiller. À ___, un seul d’entre nous regardait le feu d’artifice : ___.",
+      "en": "On New Year’s Eve we had all promised to stay up. At midnight only one of us was watching the fireworks: the dog.",
+      "options": [
+        [
+          "minuit",
+          "le chien"
+        ],
+        [
+          "huit heures",
+          "le chien"
+        ],
+        [
+          "minuit",
+          "toute la famille"
+        ],
+        [
+          "neuf heures",
+          "le chien"
+        ],
+        [
+          "dix heures",
+          "toute la famille"
+        ],
+        [
+          "sept heures",
+          "le bébé"
+        ]
+      ],
+      "why": "The fireworks come at midnight, and by then everyone but the dog was asleep."
+    },
+    {
+      "id": "vroutine-wf-30",
+      "i": 9,
+      "w": "faire une lessive",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "J’ai fait une lessive. Des chemises blanches et une chaussette ___. Tout est ___ maintenant, sauf mon humeur.",
+      "en": "I did the laundry. White shirts and one red sock. Everything is pink now, except my mood.",
+      "options": [
+        [
+          "rouge",
+          "rose"
+        ],
+        [
+          "rouge",
+          "blanc"
+        ],
+        [
+          "blanche",
+          "rose"
+        ],
+        [
+          "bleue",
+          "rose"
+        ],
+        [
+          "rouge",
+          "noir"
+        ],
+        [
+          "blanche",
+          "bleu"
+        ]
+      ],
+      "why": "One red sock turns white shirts pink."
+    },
+    {
+      "id": "vroutine-wf-31",
+      "i": 19,
+      "w": "mettre un réveil",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "J’ai mis un réveil, puis deux autres, et j’ai quand même raté le petit-déjeuner. Les trois ont sonné ___.",
+      "en": "I set an alarm, then two more, and still missed breakfast. All three rang in the car.",
+      "options": [
+        [
+          "dans la voiture"
+        ],
+        [
+          "dans ma chambre"
+        ],
+        [
+          "dans mon oreille"
+        ],
+        [
+          "sur ma table de nuit"
+        ],
+        [
+          "dans mon lit"
+        ],
+        [
+          "juste à temps"
+        ]
+      ],
+      "why": "He didn’t hear them: they were in the car."
+    },
+    {
+      "id": "vroutine-wf-32",
+      "i": 21,
+      "w": "balayer",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "J’ai balayé l’allée. Puis l’arbre a perdu le reste de ses ___. J’ai balayé l’allée ___.",
+      "en": "I swept the path. Then the tree lost the rest of its leaves. I swept the path again.",
+      "options": [
+        [
+          "feuilles",
+          "encore une fois"
+        ],
+        [
+          "feuilles",
+          "avant"
+        ],
+        [
+          "racines",
+          "encore une fois"
+        ],
+        [
+          "racines",
+          "avant"
+        ],
+        [
+          "ombres",
+          "encore une fois"
+        ],
+        [
+          "feuilles",
+          "l’an dernier"
+        ]
+      ],
+      "why": "New leaves mean starting again."
+    },
+    {
+      "id": "vroutine-wf-33",
+      "i": 23,
+      "w": "se déshabiller",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il s’est déshabillé, a couru dans le lac et est revenu au bout de ___. C’était ___.",
+      "en": "He got undressed, ran into the lake and came back after ten seconds. It was January.",
+      "options": [
+        [
+          "dix secondes",
+          "en janvier"
+        ],
+        [
+          "dix secondes",
+          "délicieux"
+        ],
+        [
+          "deux heures",
+          "en janvier"
+        ],
+        [
+          "deux heures",
+          "en plein hiver"
+        ],
+        [
+          "trois jours",
+          "en août"
+        ],
+        [
+          "dix secondes",
+          "agréable"
+        ]
+      ],
+      "why": "In January the lake is so cold that you turn round at once."
+    },
+    {
+      "id": "vroutine-wf-34",
+      "i": 14,
+      "w": "s’endormir",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je n’arrive pas à m’endormir. Fenêtre ouverte, c’est trop ___. Fenêtre fermée, c’est trop ___.",
+      "en": "I can’t fall asleep. With the window open it’s too noisy. With the window closed it’s too hot.",
+      "options": [
+        [
+          "bruyant",
+          "chaud"
+        ],
+        [
+          "chaud",
+          "froid"
+        ],
+        [
+          "venteux",
+          "venteux"
+        ],
+        [
+          "chaud",
+          "bruyant"
+        ],
+        [
+          "bruyant",
+          "froid"
+        ],
+        [
+          "calme",
+          "froid"
+        ]
+      ],
+      "why": "An open window lets in noise, a closed one keeps in the heat."
+    },
+    {
+      "id": "vroutine-wf-35",
+      "i": 2,
+      "w": "faire le lit",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Un hôtel serait jaloux : j’ai fait le lit si ___ que maintenant, je n’ose plus ___ dedans.",
+      "en": "A hotel would be jealous: I made the bed so well that now I don't dare sleep in it.",
+      "options": [
+        [
+          "bien",
+          "dormir"
+        ],
+        [
+          "mal",
+          "dormir"
+        ],
+        [
+          "bien",
+          "voyager"
+        ],
+        [
+          "vite",
+          "dormir"
+        ],
+        [
+          "lentement",
+          "dormir"
+        ],
+        [
+          "mal",
+          "voyager"
+        ]
+      ],
+      "why": "If you’ve made it perfectly, you don’t want to spoil it."
+    }
+  ]
+}
