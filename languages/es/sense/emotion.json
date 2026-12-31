@@ -1,0 +1,4044 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "es",
+  "pack": "emotion",
+  "subtext": [
+    {
+      "id": "emotion-st-1",
+      "i": 1,
+      "w": "la tristeza",
+      "v": "deadpan@3",
+      "say": "¿Tristeza? Qué va. He puesto la mesa para dos por costumbre. El gato se ha sentado en tu silla. Habla menos que tú.",
+      "en": "Sadness? Not at all. I've set the table for two out of habit. The cat is sitting in your chair. He talks less than you.",
+      "ask": "How does she feel about the other person?",
+      "answers": [
+        {
+          "t": "She misses them",
+          "r": "right"
+        },
+        {
+          "t": "She's glad they're gone",
+          "r": "literal"
+        },
+        {
+          "t": "She's angry with them",
+          "r": "lost"
+        },
+        {
+          "t": "She thinks they talk too much",
+          "r": "part"
+        },
+        {
+          "t": "She's worried about them",
+          "r": "lost"
+        },
+        {
+          "t": "She has forgotten them",
+          "r": "lost"
+        }
+      ],
+      "why": "A table set for two \"out of habit\" says what \"qué va\" denies."
+    },
+    {
+      "id": "emotion-st-2",
+      "i": 20,
+      "w": "el cariño",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el flan",
+              "g": "m",
+              "en": "a flan"
+            },
+            {
+              "w": "el bizcocho",
+              "g": "m",
+              "en": "a sponge cake"
+            },
+            {
+              "w": "el helado",
+              "g": "m",
+              "en": "an ice cream"
+            },
+            {
+              "w": "el buñuelo",
+              "g": "m",
+              "en": "a fritter"
+            },
+            {
+              "w": "la tarta",
+              "g": "f",
+              "en": "a cake"
+            },
+            {
+              "w": "la magdalena",
+              "g": "f",
+              "en": "a muffin"
+            },
+            {
+              "w": "la rosquilla",
+              "g": "f",
+              "en": "a doughnut"
+            },
+            {
+              "w": "la galleta",
+              "g": "f",
+              "en": "a biscuit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el flan",
+              "g": "m",
+              "en": "a flan"
+            },
+            {
+              "w": "el bizcocho",
+              "g": "m",
+              "en": "a sponge cake"
+            },
+            {
+              "w": "el helado",
+              "g": "m",
+              "en": "an ice cream"
+            },
+            {
+              "w": "el buñuelo",
+              "g": "m",
+              "en": "a fritter"
+            },
+            {
+              "w": "la tarta",
+              "g": "f",
+              "en": "a cake"
+            },
+            {
+              "w": "la magdalena",
+              "g": "f",
+              "en": "a muffin"
+            },
+            {
+              "w": "la rosquilla",
+              "g": "f",
+              "en": "a doughnut"
+            },
+            {
+              "w": "la galleta",
+              "g": "f",
+              "en": "a biscuit"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi abuela reparte cariño con la comida. A mi primo le dio el {A} y un consejo. A mí me dio el {B}, sin consejo. Gané yo.",
+        "f": "Mi abuela reparte cariño con la comida. A mi primo le dio la {A} y un consejo. A mí me dio la {B}, sin consejo. Gané yo."
+      },
+      "en": "My grandma hands out affection with food. She gave my cousin the {A} and some advice. She gave me the {B}, no advice. I won.",
+      "ask": "What did he get from his grandma?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Only some advice",
+          "r": "literal"
+        },
+        {
+          "t": "Whatever his cousin left",
+          "r": "lost"
+        },
+        {
+          "t": "Lunch for the whole week",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} went to the cousin, along with the advice. He got the {B} and nothing to listen to."
+    },
+    {
+      "id": "emotion-st-3",
+      "i": 11,
+      "w": "la gratitud",
+      "v": "literal@5",
+      "say": "Me dijo: «No sé cómo mostrarte mi gratitud». Le hice una lista con doce opciones. Todavía no ha elegido ninguna.",
+      "en": "She said to me: \"I don't know how to show you my gratitude.\" I made her a list with twelve options. She still hasn't chosen one.",
+      "ask": "Why hasn't she chosen anything?",
+      "answers": [
+        {
+          "t": "She was only saying thank you",
+          "r": "right"
+        },
+        {
+          "t": "Twelve options are too many",
+          "r": "literal"
+        },
+        {
+          "t": "She has lost the list",
+          "r": "lost"
+        },
+        {
+          "t": "She can't read his writing",
+          "r": "lost"
+        },
+        {
+          "t": "She wants a longer list",
+          "r": "literal"
+        },
+        {
+          "t": "She's waiting for his birthday",
+          "r": "lost"
+        }
+      ],
+      "why": "\"No sé cómo mostrarte mi gratitud\" is a polite way to say thanks, not a request for ideas."
+    },
+    {
+      "id": "emotion-st-4",
+      "i": 22,
+      "w": "el entusiasmo",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el abrigo",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "el jersey",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "el sombrero",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "el chaleco",
+              "g": "m",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la bufanda",
+              "g": "f",
+              "en": "a scarf"
+            },
+            {
+              "w": "la camisa",
+              "g": "f",
+              "en": "a shirt"
+            },
+            {
+              "w": "la gabardina",
+              "g": "f",
+              "en": "a raincoat"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el abrigo",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "el jersey",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "el sombrero",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "el chaleco",
+              "g": "m",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la bufanda",
+              "g": "f",
+              "en": "a scarf"
+            },
+            {
+              "w": "la camisa",
+              "g": "f",
+              "en": "a shirt"
+            },
+            {
+              "w": "la gabardina",
+              "g": "f",
+              "en": "a raincoat"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Compró el {A} con mucho entusiasmo. Ahora lo usa el perro para dormir. El {B} lo compró sin ganas y ya está gastado de tanto usarlo.",
+        "f": "Compró la {A} con mucho entusiasmo. Ahora la usa el perro para dormir. La {B} la compró sin ganas y ya está gastada de tanto usarla."
+      },
+      "en": "He bought the {A} with great enthusiasm. Now the dog sleeps on it. He bought the {B} without really wanting to, and it's already worn out from so much use.",
+      "ask": "What does he wear all the time?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Whatever he was excited about",
+          "r": "literal"
+        },
+        {
+          "t": "Something the dog picked",
+          "r": "lost"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} belongs to the dog now. The {B} is worn out, so that's the one he uses."
+    },
+    {
+      "id": "emotion-st-5",
+      "i": 3,
+      "w": "el remordimiento",
+      "v": "undecided@3",
+      "say": "Le dije al vecino que su perro no me molesta nada. Ahora tengo remordimientos. ¿Se lo digo hoy, o espero a que ladre otra vez?",
+      "en": "I told the neighbour that his dog doesn't bother me at all. Now I feel guilty. Do I tell him today, or wait until it barks again?",
+      "ask": "Why does he feel guilty?",
+      "answers": [
+        {
+          "t": "The dog does bother him",
+          "r": "right"
+        },
+        {
+          "t": "He annoyed the dog",
+          "r": "literal"
+        },
+        {
+          "t": "He let the dog run away",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot to feed the dog",
+          "r": "lost"
+        },
+        {
+          "t": "The dog barks because of him",
+          "r": "lost"
+        },
+        {
+          "t": "He never hears the dog",
+          "r": "literal"
+        }
+      ],
+      "why": "He told a kind lie: the barking does bother him, and now he can't decide when to say so."
+    },
+    {
+      "id": "emotion-st-6",
+      "i": 26,
+      "w": "la frustración",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el horno",
+              "g": "m",
+              "en": "an oven"
+            },
+            {
+              "w": "el microondas",
+              "g": "m",
+              "en": "a microwave"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "el lavavajillas",
+              "g": "m",
+              "en": "a dishwasher"
+            },
+            {
+              "w": "la lavadora",
+              "g": "f",
+              "en": "a washing machine"
+            },
+            {
+              "w": "la nevera",
+              "g": "f",
+              "en": "a fridge"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "a coffee maker"
+            },
+            {
+              "w": "la tele",
+              "g": "f",
+              "en": "a television"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el horno",
+              "g": "m",
+              "en": "an oven"
+            },
+            {
+              "w": "el microondas",
+              "g": "m",
+              "en": "a microwave"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "el lavavajillas",
+              "g": "m",
+              "en": "a dishwasher"
+            },
+            {
+              "w": "la lavadora",
+              "g": "f",
+              "en": "a washing machine"
+            },
+            {
+              "w": "la nevera",
+              "g": "f",
+              "en": "a fridge"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "a coffee maker"
+            },
+            {
+              "w": "la tele",
+              "g": "f",
+              "en": "a television"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "El sábado arreglé el {A} y el {B}. El {A} funciona. El {B} también, si le das una patada y le pides perdón. Se llama frustración.",
+        "f": "El sábado arreglé la {A} y la {B}. La {A} funciona. La {B} también, si le das una patada y le pides perdón. Se llama frustración."
+      },
+      "en": "On Saturday I fixed the {A} and the {B}. The {A} works. So does the {B}, if you kick it and say sorry. It's called frustration.",
+      "ask": "Which one still needs repairing?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they both work",
+          "r": "literal"
+        },
+        {
+          "t": "The kitchen floor",
+          "r": "lost"
+        },
+        {
+          "t": "The one he never touched",
+          "r": "lost"
+        }
+      ],
+      "why": "Something that only works after a kick isn't fixed: that's the {B}."
+    },
+    {
+      "id": "emotion-st-7",
+      "i": 5,
+      "w": "el alivio",
+      "v": "fewwords@4",
+      "say": "Una semana con mi primo en casa. Ayer hizo la maleta. Se la llevé yo al tren. Corriendo. Qué alivio.",
+      "en": "A week with my cousin at home. Yesterday he packed his suitcase. I carried it to the train. Running. What a relief.",
+      "ask": "Why did he run?",
+      "answers": [
+        {
+          "t": "He was keen to see him go",
+          "r": "right"
+        },
+        {
+          "t": "He loves helping with luggage",
+          "r": "literal"
+        },
+        {
+          "t": "It was raining hard",
+          "r": "lost"
+        },
+        {
+          "t": "The suitcase wasn't heavy",
+          "r": "lost"
+        },
+        {
+          "t": "He wanted to travel too",
+          "r": "lost"
+        },
+        {
+          "t": "The cousin had left his ticket",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody runs with someone else's suitcase to make a visit longer."
+    },
+    {
+      "id": "emotion-st-8",
+      "i": 27,
+      "w": "la sorpresa",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el espejo",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "el reloj de pared",
+              "g": "m",
+              "en": "a wall clock"
+            },
+            {
+              "w": "el cojín",
+              "g": "m",
+              "en": "a cushion"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la tetera",
+              "g": "f",
+              "en": "a teapot"
+            },
+            {
+              "w": "la manta",
+              "g": "f",
+              "en": "a blanket"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el espejo",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "el reloj de pared",
+              "g": "m",
+              "en": "a wall clock"
+            },
+            {
+              "w": "el cojín",
+              "g": "m",
+              "en": "a cushion"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la tetera",
+              "g": "f",
+              "en": "a teapot"
+            },
+            {
+              "w": "la manta",
+              "g": "f",
+              "en": "a blanket"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "No hace falta regalarme nada, de verdad. El {A} no sabría dónde ponerlo. Y el {B}... bueno, si apareciera por sorpresa, no lo devolvería.",
+        "f": "No hace falta regalarme nada, de verdad. La {A} no sabría dónde ponerla. Y la {B}... bueno, si apareciera por sorpresa, no la devolvería."
+      },
+      "en": "You really don't have to give me anything. I wouldn't know where to put the {A}. And the {B}... well, if it turned up as a surprise, I wouldn't send it back.",
+      "ask": "What would he like to get?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "literal"
+        },
+        {
+          "t": "A bigger house",
+          "r": "lost"
+        },
+        {
+          "t": "A card with a few words",
+          "r": "lost"
+        }
+      ],
+      "why": "\"No lo devolvería\" is as close as he gets to asking for the {B}."
+    },
+    {
+      "id": "emotion-st-9",
+      "i": 4,
+      "w": "el orgullo",
+      "v": "bigtalk@3",
+      "say": "Siento un gran orgullo por la victoria. Jugaron otros, claro, pero nadie gritó como yo. Me oyeron desde el sofá hasta la calle.",
+      "en": "I feel great pride in the victory. Others played, of course, but nobody shouted like me. They heard me from the sofa to the street.",
+      "ask": "How did he help the team?",
+      "answers": [
+        {
+          "t": "He didn't, he watched at home",
+          "r": "right"
+        },
+        {
+          "t": "He scored the winning goal",
+          "r": "literal"
+        },
+        {
+          "t": "He cheered from the front row",
+          "r": "part"
+        },
+        {
+          "t": "He trained the players",
+          "r": "lost"
+        },
+        {
+          "t": "He paid for the trip",
+          "r": "lost"
+        },
+        {
+          "t": "He drove them to the match",
+          "r": "lost"
+        }
+      ],
+      "why": "He was on his sofa: the team never heard a word."
+    },
+    {
+      "id": "emotion-st-10",
+      "i": 10,
+      "w": "el asco",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el bollo",
+              "g": "m",
+              "en": "a bun"
+            },
+            {
+              "w": "el plátano",
+              "g": "m",
+              "en": "a banana"
+            },
+            {
+              "w": "el caramelo",
+              "g": "m",
+              "en": "a sweet"
+            },
+            {
+              "w": "el bocadillo",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "la magdalena",
+              "g": "f",
+              "en": "a muffin"
+            },
+            {
+              "w": "la tostada",
+              "g": "f",
+              "en": "a slice of toast"
+            },
+            {
+              "w": "la rosquilla",
+              "g": "f",
+              "en": "a doughnut"
+            },
+            {
+              "w": "la croqueta",
+              "g": "f",
+              "en": "a croquette"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el bollo",
+              "g": "m",
+              "en": "a bun"
+            },
+            {
+              "w": "el plátano",
+              "g": "m",
+              "en": "a banana"
+            },
+            {
+              "w": "el caramelo",
+              "g": "m",
+              "en": "a sweet"
+            },
+            {
+              "w": "el bocadillo",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "la magdalena",
+              "g": "f",
+              "en": "a muffin"
+            },
+            {
+              "w": "la tostada",
+              "g": "f",
+              "en": "a slice of toast"
+            },
+            {
+              "w": "la rosquilla",
+              "g": "f",
+              "en": "a doughnut"
+            },
+            {
+              "w": "la croqueta",
+              "g": "f",
+              "en": "a croquette"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "¿Quién ha metido el {A} en mi mochila? Qué asco, está pegajoso. El {B} puede quedarse: va en su caja, como las cosas civilizadas.",
+        "f": "¿Quién ha metido la {A} en mi mochila? Qué asco, está pegajosa. La {B} puede quedarse: va en su caja, como las cosas civilizadas."
+      },
+      "en": "Who put the {A} in my backpack? How disgusting, it's sticky. The {B} can stay: it's in its box, like civilised things.",
+      "ask": "What does he want out of his backpack?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The box",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, it can all stay",
+          "r": "lost"
+        },
+        {
+          "t": "The hand that put it there",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is sticky and has to go. The {B} has a box, so it may stay."
+    },
+    {
+      "id": "emotion-st-11",
+      "i": 15,
+      "w": "el pánico",
+      "v": "whirlwind@4",
+      "say": "Nada de pánico. Los frenos no van muy bien, pero más adelante hay una cuesta arriba preciosa. ¡Agárrate!",
+      "en": "No panic. The brakes aren't working very well, but there's a beautiful uphill road ahead. Hold on!",
+      "ask": "How does he plan to stop the car?",
+      "answers": [
+        {
+          "t": "By driving up the hill",
+          "r": "right"
+        },
+        {
+          "t": "With the brakes, as usual",
+          "r": "literal"
+        },
+        {
+          "t": "By calling for help",
+          "r": "lost"
+        },
+        {
+          "t": "By turning off the radio",
+          "r": "lost"
+        },
+        {
+          "t": "With a rope",
+          "r": "lost"
+        },
+        {
+          "t": "By driving into the sea",
+          "r": "lost"
+        }
+      ],
+      "why": "He praises the uphill road because it will do the job of the brakes."
+    },
+    {
+      "id": "emotion-st-12",
+      "i": 2,
+      "w": "la envidia",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el descapotable",
+              "g": "m",
+              "en": "a convertible"
+            },
+            {
+              "w": "el velero",
+              "g": "m",
+              "en": "a sailing boat"
+            },
+            {
+              "w": "el todoterreno",
+              "g": "m",
+              "en": "an off-roader"
+            },
+            {
+              "w": "el coche de carreras",
+              "g": "m",
+              "en": "a racing car"
+            },
+            {
+              "w": "la moto",
+              "g": "f",
+              "en": "a motorbike"
+            },
+            {
+              "w": "la autocaravana",
+              "g": "f",
+              "en": "a camper van"
+            },
+            {
+              "w": "la furgoneta",
+              "g": "f",
+              "en": "a van"
+            },
+            {
+              "w": "la bicicleta eléctrica",
+              "g": "f",
+              "en": "an electric bike"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el descapotable",
+              "g": "m",
+              "en": "a convertible"
+            },
+            {
+              "w": "el velero",
+              "g": "m",
+              "en": "a sailing boat"
+            },
+            {
+              "w": "el todoterreno",
+              "g": "m",
+              "en": "an off-roader"
+            },
+            {
+              "w": "el coche de carreras",
+              "g": "m",
+              "en": "a racing car"
+            },
+            {
+              "w": "la moto",
+              "g": "f",
+              "en": "a motorbike"
+            },
+            {
+              "w": "la autocaravana",
+              "g": "f",
+              "en": "a camper van"
+            },
+            {
+              "w": "la furgoneta",
+              "g": "f",
+              "en": "a van"
+            },
+            {
+              "w": "la bicicleta eléctrica",
+              "g": "f",
+              "en": "an electric bike"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi hermano tiene el {A} y yo, el {B}. ¿Envidia? Ninguna. Solo le he propuesto el cambio once veces.",
+        "f": "Mi hermano tiene la {A} y yo, la {B}. ¿Envidia? Ninguna. Solo le he propuesto el cambio once veces."
+      },
+      "en": "My brother has the {A} and I have the {B}. Envy? None. I've only suggested swapping eleven times.",
+      "ask": "What does he want?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's happy",
+          "r": "literal"
+        },
+        {
+          "t": "A different brother",
+          "r": "lost"
+        },
+        {
+          "t": "A bigger garage",
+          "r": "lost"
+        }
+      ],
+      "why": "Eleven offers to swap mean he'd love to have the {A}."
+    },
+    {
+      "id": "emotion-st-13",
+      "i": 12,
+      "w": "la compasión",
+      "v": "literal@5",
+      "say": "Mi hermana suspendió el examen y buscaba un poco de compasión. Le expliqué las respuestas correctas. Eran ocho. Se fue en la tercera.",
+      "en": "My sister failed the exam and was looking for a little sympathy. I explained the correct answers to her. There were eight. She left at the third.",
+      "ask": "What would have helped her?",
+      "answers": [
+        {
+          "t": "A hug and a kind word",
+          "r": "right"
+        },
+        {
+          "t": "A slower explanation",
+          "r": "literal"
+        },
+        {
+          "t": "The answers on paper",
+          "r": "literal"
+        },
+        {
+          "t": "A better teacher",
+          "r": "lost"
+        },
+        {
+          "t": "A new pen",
+          "r": "lost"
+        },
+        {
+          "t": "Another exam that evening",
+          "r": "lost"
+        }
+      ],
+      "why": "She wanted comfort. He gave her the solutions."
+    },
+    {
+      "id": "emotion-st-14",
+      "i": 6,
+      "w": "la decepción",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el arroz",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "el cocido",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "el pescado",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "el pollo asado",
+              "g": "m",
+              "en": "a roast chicken"
+            },
+            {
+              "w": "la tortilla",
+              "g": "f",
+              "en": "an omelette"
+            },
+            {
+              "w": "la paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "la hamburguesa",
+              "g": "f",
+              "en": "a burger"
+            },
+            {
+              "w": "la ensalada",
+              "g": "f",
+              "en": "a salad"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el arroz",
+              "g": "m",
+              "en": "a rice dish"
+            },
+            {
+              "w": "el cocido",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "el pescado",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "el pollo asado",
+              "g": "m",
+              "en": "a roast chicken"
+            },
+            {
+              "w": "la tortilla",
+              "g": "f",
+              "en": "an omelette"
+            },
+            {
+              "w": "la paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "la hamburguesa",
+              "g": "f",
+              "en": "a burger"
+            },
+            {
+              "w": "la ensalada",
+              "g": "f",
+              "en": "a salad"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "El {A} de la foto era enorme. El {A} del plato, una decepción. El {B} de mi mujer llegó sin foto, y no quedó nada.",
+        "f": "La {A} de la foto era enorme. La {A} del plato, una decepción. La {B} de mi mujer llegó sin foto, y no quedó nada."
+      },
+      "en": "The {A} in the photo was huge. The {A} on the plate, a disappointment. My wife's {B} came without a photo, and nothing was left.",
+      "ask": "Which dish was worth ordering?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one with the photo",
+          "r": "literal"
+        },
+        {
+          "t": "The one at the next table",
+          "r": "lost"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        }
+      ],
+      "why": "The {B} was eaten to the last bite; the {A} only looked good in the photo."
+    },
+    {
+      "id": "emotion-st-15",
+      "i": 21,
+      "w": "la pasión",
+      "v": "undecided@3",
+      "say": "Mi pasión es viajar. Tengo siete guías, dos maletas y ningún billete. ¿Norte o sur? Llevo pensándolo desde 2016.",
+      "en": "My passion is travelling. I have seven guidebooks, two suitcases and no ticket. North or south? I've been thinking about it since 2016.",
+      "ask": "How many trips has he made since 2016?",
+      "answers": [
+        {
+          "t": "Not a single one",
+          "r": "right"
+        },
+        {
+          "t": "Seven, one per guidebook",
+          "r": "literal"
+        },
+        {
+          "t": "One every summer",
+          "r": "lost"
+        },
+        {
+          "t": "Two, north and south",
+          "r": "lost"
+        },
+        {
+          "t": "Too many to count",
+          "r": "literal"
+        },
+        {
+          "t": "Just one, by train",
+          "r": "lost"
+        }
+      ],
+      "why": "No ticket and still \"north or south?\": he has never got further than planning."
+    },
+    {
+      "id": "emotion-st-16",
+      "i": 25,
+      "w": "la nostalgia",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el monopatín",
+              "g": "m",
+              "en": "a skateboard"
+            },
+            {
+              "w": "el patinete",
+              "g": "m",
+              "en": "a scooter"
+            },
+            {
+              "w": "el trineo",
+              "g": "m",
+              "en": "a sledge"
+            },
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "a football"
+            },
+            {
+              "w": "la bicicleta",
+              "g": "f",
+              "en": "a bicycle"
+            },
+            {
+              "w": "la tabla de surf",
+              "g": "f",
+              "en": "a surfboard"
+            },
+            {
+              "w": "la canoa",
+              "g": "f",
+              "en": "a canoe"
+            },
+            {
+              "w": "la cometa",
+              "g": "f",
+              "en": "a kite"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el monopatín",
+              "g": "m",
+              "en": "a skateboard"
+            },
+            {
+              "w": "el patinete",
+              "g": "m",
+              "en": "a scooter"
+            },
+            {
+              "w": "el trineo",
+              "g": "m",
+              "en": "a sledge"
+            },
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "a football"
+            },
+            {
+              "w": "la bicicleta",
+              "g": "f",
+              "en": "a bicycle"
+            },
+            {
+              "w": "la tabla de surf",
+              "g": "f",
+              "en": "a surfboard"
+            },
+            {
+              "w": "la canoa",
+              "g": "f",
+              "en": "a canoe"
+            },
+            {
+              "w": "la cometa",
+              "g": "f",
+              "en": "a kite"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Por nostalgia bajé del desván el {A} y el {B}. El {A} se partió en cuanto me vio. El {B} y yo salimos esta tarde.",
+        "f": "Por nostalgia bajé del desván la {A} y la {B}. La {A} se partió en cuanto me vio. La {B} y yo salimos esta tarde."
+      },
+      "en": "Out of nostalgia I brought the {A} and the {B} down from the attic. The {A} broke in two as soon as it saw me. The {B} and I are going out this afternoon.",
+      "ask": "What can he still use?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they're too old",
+          "r": "literal"
+        },
+        {
+          "t": "The attic ladder",
+          "r": "lost"
+        },
+        {
+          "t": "The box they were in",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} broke at once. He has plans with the {B}."
+    },
+    {
+      "id": "emotion-st-17",
+      "i": 8,
+      "w": "el aburrimiento",
+      "v": "deadpan@3",
+      "say": "No, la excursión no fue puro aburrimiento. Hubo un momento. Vimos una piedra. Luego vimos otra, más pequeña.",
+      "en": "No, the trip wasn't pure boredom. There was a moment. We saw a stone. Then we saw another one, smaller.",
+      "ask": "What did she think of the trip?",
+      "answers": [
+        {
+          "t": "It was dull from start to finish",
+          "r": "right"
+        },
+        {
+          "t": "The stones were wonderful",
+          "r": "literal"
+        },
+        {
+          "t": "It got better at the end",
+          "r": "part"
+        },
+        {
+          "t": "It was far too dangerous",
+          "r": "lost"
+        },
+        {
+          "t": "It was too short",
+          "r": "lost"
+        },
+        {
+          "t": "It was too expensive",
+          "r": "lost"
+        }
+      ],
+      "why": "If the high point was a stone, and then a smaller one, the rest can't have been much."
+    },
+    {
+      "id": "emotion-st-18",
+      "i": 23,
+      "w": "la sonrisa",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el abrigo",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "el jersey",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "el sombrero",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "el chaleco",
+              "g": "m",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la bufanda",
+              "g": "f",
+              "en": "a scarf"
+            },
+            {
+              "w": "la camisa",
+              "g": "f",
+              "en": "a shirt"
+            },
+            {
+              "w": "la gabardina",
+              "g": "f",
+              "en": "a raincoat"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el abrigo",
+              "g": "m",
+              "en": "a coat"
+            },
+            {
+              "w": "el jersey",
+              "g": "m",
+              "en": "a jumper"
+            },
+            {
+              "w": "el sombrero",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "el chaleco",
+              "g": "m",
+              "en": "a waistcoat"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la bufanda",
+              "g": "f",
+              "en": "a scarf"
+            },
+            {
+              "w": "la camisa",
+              "g": "f",
+              "en": "a shirt"
+            },
+            {
+              "w": "la gabardina",
+              "g": "f",
+              "en": "a raincoat"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "La dependienta me enseñó el {A} sin una sonrisa. Luego pregunté por el {B}, y sonrió tanto que miré la etiqueta. Me fui.",
+        "f": "La dependienta me enseñó la {A} sin una sonrisa. Luego pregunté por la {B}, y sonrió tanto que miré la etiqueta. Me fui."
+      },
+      "en": "The shop assistant showed me the {A} without a smile. Then I asked about the {B}, and she smiled so much that I looked at the price tag. I left.",
+      "ask": "Which one was very expensive?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, she was just friendly",
+          "r": "literal"
+        },
+        {
+          "t": "The one in the window",
+          "r": "lost"
+        },
+        {
+          "t": "The one he was wearing",
+          "r": "lost"
+        }
+      ],
+      "why": "Her smile appeared with the {B}, and the price tag explained it."
+    },
+    {
+      "id": "emotion-st-19",
+      "i": 9,
+      "w": "la curiosidad",
+      "v": "literal@5",
+      "say": "Me preguntó: «Por curiosidad, ¿vas a terminarte esas patatas?». Dije que sí y le di las gracias. Nadie pregunta nunca por mi cena.",
+      "en": "He asked me: \"Just out of curiosity, are you going to finish those chips?\" I said yes and thanked him. Nobody ever asks about my dinner.",
+      "ask": "Why did the man ask?",
+      "answers": [
+        {
+          "t": "He was hoping to get some",
+          "r": "right"
+        },
+        {
+          "t": "He's interested in dinners",
+          "r": "literal"
+        },
+        {
+          "t": "He had cooked them",
+          "r": "lost"
+        },
+        {
+          "t": "He wanted the table",
+          "r": "lost"
+        },
+        {
+          "t": "He thought they were cold",
+          "r": "lost"
+        },
+        {
+          "t": "He was going to wash up",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Just out of curiosity\" and a look at your plate: that's how hungry people ask."
+    },
+    {
+      "id": "emotion-st-20",
+      "i": 7,
+      "w": "la soledad",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el móvil",
+              "g": "m",
+              "en": "a mobile phone"
+            },
+            {
+              "w": "el altavoz",
+              "g": "m",
+              "en": "a loudspeaker"
+            },
+            {
+              "w": "el ordenador",
+              "g": "m",
+              "en": "a computer"
+            },
+            {
+              "w": "el cargador",
+              "g": "m",
+              "en": "a charger"
+            },
+            {
+              "w": "la tableta",
+              "g": "f",
+              "en": "a tablet"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            },
+            {
+              "w": "la consola",
+              "g": "f",
+              "en": "a games console"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el móvil",
+              "g": "m",
+              "en": "a mobile phone"
+            },
+            {
+              "w": "el altavoz",
+              "g": "m",
+              "en": "a loudspeaker"
+            },
+            {
+              "w": "el ordenador",
+              "g": "m",
+              "en": "a computer"
+            },
+            {
+              "w": "el cargador",
+              "g": "m",
+              "en": "a charger"
+            },
+            {
+              "w": "la tableta",
+              "g": "f",
+              "en": "a tablet"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            },
+            {
+              "w": "la consola",
+              "g": "f",
+              "en": "a games console"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Se fue al monte a buscar la soledad. Se llevó el {A}, por supuesto. A los diez minutos volvió a por el {B}.",
+        "f": "Se fue al monte a buscar la soledad. Se llevó la {A}, por supuesto. A los diez minutos volvió a por la {B}."
+      },
+      "en": "He went up the mountain to look for solitude. He took the {A}, of course. Ten minutes later he came back for the {B}.",
+      "ask": "What had he left at home?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he wanted to be alone",
+          "r": "literal"
+        },
+        {
+          "t": "His walking boots",
+          "r": "lost"
+        },
+        {
+          "t": "The map of the mountain",
+          "r": "lost"
+        }
+      ],
+      "why": "He already had the {A}. The {B} was so important that he came back for it."
+    },
+    {
+      "id": "emotion-st-21",
+      "i": 14,
+      "w": "la morriña",
+      "v": "undecided@3",
+      "say": "¿Morriña, yo? Solo he mirado cuánto cuesta el tren. ¿Y si voy el viernes? ¿O esta noche? ¿Hay uno esta noche?",
+      "en": "Homesick, me? I only checked how much the train costs. What if I go on Friday? Or tonight? Is there one tonight?",
+      "ask": "Where would he like to be?",
+      "answers": [
+        {
+          "t": "At home",
+          "r": "right"
+        },
+        {
+          "t": "Right where he is",
+          "r": "literal"
+        },
+        {
+          "t": "On the beach",
+          "r": "lost"
+        },
+        {
+          "t": "At the station, watching trains",
+          "r": "lost"
+        },
+        {
+          "t": "In a new city",
+          "r": "lost"
+        },
+        {
+          "t": "At a friend's wedding",
+          "r": "lost"
+        }
+      ],
+      "why": "From Friday to tonight in three questions: he can't wait to go home."
+    },
+    {
+      "id": "emotion-st-22",
+      "i": 16,
+      "w": "el humor",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el helado",
+              "g": "m",
+              "en": "an ice cream"
+            },
+            {
+              "w": "el batido",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "el chocolate",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "el flan",
+              "g": "m",
+              "en": "a flan"
+            },
+            {
+              "w": "la pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "la tarta",
+              "g": "f",
+              "en": "a cake"
+            },
+            {
+              "w": "la hamburguesa",
+              "g": "f",
+              "en": "a burger"
+            },
+            {
+              "w": "la limonada",
+              "g": "f",
+              "en": "a lemonade"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el helado",
+              "g": "m",
+              "en": "an ice cream"
+            },
+            {
+              "w": "el batido",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "el chocolate",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "el flan",
+              "g": "m",
+              "en": "a flan"
+            },
+            {
+              "w": "la pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "la tarta",
+              "g": "f",
+              "en": "a cake"
+            },
+            {
+              "w": "la hamburguesa",
+              "g": "f",
+              "en": "a burger"
+            },
+            {
+              "w": "la limonada",
+              "g": "f",
+              "en": "a lemonade"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi hija estaba de mal humor. Le ofrecí el {A}: puerta cerrada. Le ofrecí el {B}: se abrió un poquito. Ya tengo la contraseña.",
+        "f": "Mi hija estaba de mal humor. Le ofrecí la {A}: puerta cerrada. Le ofrecí la {B}: se abrió un poquito. Ya tengo la contraseña."
+      },
+      "en": "My daughter was in a bad mood. I offered her the {A}: closed door. I offered her the {B}: it opened a little. Now I have the password.",
+      "ask": "What works on his daughter?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A password",
+          "r": "literal"
+        },
+        {
+          "t": "A new door",
+          "r": "lost"
+        },
+        {
+          "t": "A joke through the keyhole",
+          "r": "lost"
+        }
+      ],
+      "why": "The door stayed closed for the {A} and opened for the {B}: that's the \"password\"."
+    },
+    {
+      "id": "emotion-st-23",
+      "i": 17,
+      "w": "la lágrima",
+      "v": "fewwords@4",
+      "say": "Se le rompió la taza del abuelo. Una lágrima. Pasé la noche con el pegamento. Por la mañana, la taza en la mesa. Café.",
+      "en": "She broke her grandad's cup. One tear. I spent the night with the glue. In the morning, the cup on the table. Coffee.",
+      "ask": "What did he do during the night?",
+      "answers": [
+        {
+          "t": "He put the cup back together",
+          "r": "right"
+        },
+        {
+          "t": "He bought a new cup",
+          "r": "lost"
+        },
+        {
+          "t": "He drank coffee with her",
+          "r": "literal"
+        },
+        {
+          "t": "He hid the pieces",
+          "r": "lost"
+        },
+        {
+          "t": "He cried in the kitchen",
+          "r": "lost"
+        },
+        {
+          "t": "He made his own cup",
+          "r": "lost"
+        }
+      ],
+      "why": "A night with the glue, and the cup is on the table again."
+    },
+    {
+      "id": "emotion-st-24",
+      "i": 13,
+      "w": "el anhelo",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el café",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "el té",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "el zumo",
+              "g": "m",
+              "en": "a fruit juice"
+            },
+            {
+              "w": "el batido",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "la infusión",
+              "g": "f",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "la limonada",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "la horchata",
+              "g": "f",
+              "en": "a tiger nut milk"
+            },
+            {
+              "w": "la sidra",
+              "g": "f",
+              "en": "a cider"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el café",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "el té",
+              "g": "m",
+              "en": "a tea"
+            },
+            {
+              "w": "el zumo",
+              "g": "m",
+              "en": "a fruit juice"
+            },
+            {
+              "w": "el batido",
+              "g": "m",
+              "en": "a milkshake"
+            },
+            {
+              "w": "la infusión",
+              "g": "f",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "la limonada",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "la horchata",
+              "g": "f",
+              "en": "a tiger nut milk"
+            },
+            {
+              "w": "la sidra",
+              "g": "f",
+              "en": "a cider"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "No quiero molestar. El {A} está muy bien, me acostumbraré. Mi único anhelo era el {B}, pero soy feliz con poco.",
+        "f": "No quiero molestar. La {A} está muy bien, me acostumbraré. Mi único anhelo era la {B}, pero soy feliz con poco."
+      },
+      "en": "I don't want to be any trouble. The {A} is very nice, I'll get used to it. My only longing was for the {B}, but I'm happy with little.",
+      "ask": "What should the waiter have brought?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's happy",
+          "r": "literal"
+        },
+        {
+          "t": "The bill",
+          "r": "lost"
+        },
+        {
+          "t": "Something without sugar",
+          "r": "lost"
+        }
+      ],
+      "why": "He got the {A} and is too polite to complain. What he had hoped for was the {B}."
+    },
+    {
+      "id": "emotion-st-25",
+      "i": 18,
+      "w": "la risa",
+      "v": "bigtalk@3",
+      "say": "El público se moría de risa con mi discurso. Qué gente tan lista. Era un discurso muy serio sobre los impuestos.",
+      "en": "The audience was dying with laughter at my speech. Such clever people. It was a very serious speech about taxes.",
+      "ask": "Why did the audience laugh?",
+      "answers": [
+        {
+          "t": "The speech was funny by accident",
+          "r": "right"
+        },
+        {
+          "t": "He told brilliant jokes",
+          "r": "literal"
+        },
+        {
+          "t": "They love paying taxes",
+          "r": "lost"
+        },
+        {
+          "t": "Someone fell off a chair",
+          "r": "lost"
+        },
+        {
+          "t": "The microphone was broken",
+          "r": "lost"
+        },
+        {
+          "t": "They understood every word",
+          "r": "literal"
+        }
+      ],
+      "why": "He was being serious. They laughed anyway, and he takes it as a compliment."
+    },
+    {
+      "id": "emotion-st-26",
+      "i": 19,
+      "w": "el suspiro",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el candelabro",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "el frutero",
+              "g": "m",
+              "en": "a fruit bowl"
+            },
+            {
+              "w": "el cactus",
+              "g": "m",
+              "en": "a cactus"
+            },
+            {
+              "w": "la vela",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "la planta",
+              "g": "f",
+              "en": "a plant"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la escultura",
+              "g": "f",
+              "en": "a sculpture"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el candelabro",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "el frutero",
+              "g": "m",
+              "en": "a fruit bowl"
+            },
+            {
+              "w": "el cactus",
+              "g": "m",
+              "en": "a cactus"
+            },
+            {
+              "w": "la vela",
+              "g": "f",
+              "en": "a candle"
+            },
+            {
+              "w": "la planta",
+              "g": "f",
+              "en": "a plant"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la escultura",
+              "g": "f",
+              "en": "a sculpture"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Puso el {A} en mitad de la mesa. Di un suspiro. Lo cambió por el {B}. Di otro suspiro, pero de los buenos.",
+        "f": "Puso la {A} en mitad de la mesa. Di un suspiro. La cambió por la {B}. Di otro suspiro, pero de los buenos."
+      },
+      "en": "He put the {A} in the middle of the table. I gave a sigh. He swapped it for the {B}. I gave another sigh, but one of the good ones.",
+      "ask": "Which one does he like on the table?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, he sighed at both",
+          "r": "literal"
+        },
+        {
+          "t": "A clean tablecloth",
+          "r": "lost"
+        },
+        {
+          "t": "Something from the kitchen",
+          "r": "lost"
+        }
+      ],
+      "why": "The first sigh is a complaint about the {A}. The second, \"de los buenos\", is for the {B}."
+    },
+    {
+      "id": "emotion-st-27",
+      "i": 24,
+      "w": "la piel de gallina",
+      "v": "whirlwind@4",
+      "say": "¡Tengo la piel de gallina! En el sótano hay un ruido raro, una luz verde y olor a tortilla. ¿Bajas conmigo o bajo primero yo?",
+      "en": "I have goosebumps! In the basement there's a strange noise, a green light and a smell of omelette. Are you coming down with me, or shall I go first?",
+      "ask": "How does he feel about the basement?",
+      "answers": [
+        {
+          "t": "He can't wait to go down",
+          "r": "right"
+        },
+        {
+          "t": "He's too scared to move",
+          "r": "literal"
+        },
+        {
+          "t": "He wants to call the police",
+          "r": "lost"
+        },
+        {
+          "t": "He'd rather go to bed",
+          "r": "lost"
+        },
+        {
+          "t": "He wants to sell the house",
+          "r": "lost"
+        },
+        {
+          "t": "He'll go if you go first",
+          "r": "part"
+        }
+      ],
+      "why": "He only asks who goes first, not whether to go: these are happy goosebumps."
+    },
+    {
+      "id": "emotion-st-28",
+      "i": 0,
+      "w": "la rabia",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el despertador",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el paraguas",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "el espejo",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "la trompeta",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la taza",
+              "g": "f",
+              "en": "a mug"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el despertador",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "el jarrón",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "el paraguas",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "el espejo",
+              "g": "m",
+              "en": "a mirror"
+            },
+            {
+              "w": "la trompeta",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la radio",
+              "g": "f",
+              "en": "a radio"
+            },
+            {
+              "w": "la lámpara",
+              "g": "f",
+              "en": "a lamp"
+            },
+            {
+              "w": "la taza",
+              "g": "f",
+              "en": "a mug"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mi hermana me rompió el {A} y el {B}. Lo del {A} me dio rabia. Por el {B} le he mandado flores.",
+        "f": "Mi hermana me rompió la {A} y la {B}. Lo de la {A} me dio rabia. Por la {B} le he mandado flores."
+      },
+      "en": "My sister broke my {A} and my {B}. The {A} made me angry. For the {B}, I sent her flowers.",
+      "ask": "What is he happy to be rid of?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's furious",
+          "r": "literal"
+        },
+        {
+          "t": "The flowers",
+          "r": "lost"
+        },
+        {
+          "t": "The keys to his flat",
+          "r": "lost"
+        }
+      ],
+      "why": "You send flowers to say thank you: he never liked the {B}."
+    },
+    {
+      "id": "emotion-st-29",
+      "i": 22,
+      "w": "el entusiasmo",
+      "v": "literal@5",
+      "say": "El entrenador pidió un poco de entusiasmo. Pregunté cuánto era un poco. Me mandó dar diez vueltas al campo. Eso no responde a mi pregunta.",
+      "en": "The coach asked for a little enthusiasm. I asked how much \"a little\" was. He made me run ten laps. That does not answer my question.",
+      "ask": "Why did he have to run?",
+      "answers": [
+        {
+          "t": "The coach thought he was being cheeky",
+          "r": "right"
+        },
+        {
+          "t": "Running makes you enthusiastic",
+          "r": "literal"
+        },
+        {
+          "t": "He had arrived late",
+          "r": "lost"
+        },
+        {
+          "t": "He was the fastest",
+          "r": "lost"
+        },
+        {
+          "t": "Everyone had to run",
+          "r": "lost"
+        },
+        {
+          "t": "He had forgotten the ball",
+          "r": "lost"
+        }
+      ],
+      "why": "It was a real question for him, but to the coach it sounded like a joke."
+    },
+    {
+      "id": "emotion-st-30",
+      "i": 4,
+      "w": "el orgullo",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el frigorífico",
+              "g": "m",
+              "en": "a fridge"
+            },
+            {
+              "w": "el horno",
+              "g": "m",
+              "en": "an oven"
+            },
+            {
+              "w": "el aire acondicionado",
+              "g": "m",
+              "en": "an air conditioner"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "la lavadora",
+              "g": "f",
+              "en": "a washing machine"
+            },
+            {
+              "w": "la caldera",
+              "g": "f",
+              "en": "a boiler"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "a coffee maker"
+            },
+            {
+              "w": "la aspiradora",
+              "g": "f",
+              "en": "a vacuum cleaner"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el frigorífico",
+              "g": "m",
+              "en": "a fridge"
+            },
+            {
+              "w": "el horno",
+              "g": "m",
+              "en": "an oven"
+            },
+            {
+              "w": "el aire acondicionado",
+              "g": "m",
+              "en": "an air conditioner"
+            },
+            {
+              "w": "el ventilador",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "la lavadora",
+              "g": "f",
+              "en": "a washing machine"
+            },
+            {
+              "w": "la caldera",
+              "g": "f",
+              "en": "a boiler"
+            },
+            {
+              "w": "la cafetera",
+              "g": "f",
+              "en": "a coffee maker"
+            },
+            {
+              "w": "la aspiradora",
+              "g": "f",
+              "en": "a vacuum cleaner"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Enseña el {A} con orgullo a todas las visitas. El {B} lo enseña solo cuando preguntan por el ruido.",
+        "f": "Enseña la {A} con orgullo a todas las visitas. La {B} la enseña solo cuando preguntan por el ruido."
+      },
+      "en": "He shows every visitor the {A} with pride. He only shows them the {B} when they ask about the noise.",
+      "ask": "Which machine has a problem?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither, he's proud of them",
+          "r": "literal"
+        },
+        {
+          "t": "The doorbell",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour's lawnmower",
+          "r": "lost"
+        }
+      ],
+      "why": "Visitors hear the {B} before they see it. He'd rather not mention it."
+    },
+    {
+      "id": "emotion-st-31",
+      "i": 5,
+      "w": "el alivio",
+      "v": "undecided@3",
+      "say": "Qué alivio, ya está todo decidido. Vamos al mar. Bueno, si no llueve. Bueno, si tú quieres. ¿Y la montaña?",
+      "en": "What a relief, everything is decided. We're going to the sea. Well, if it doesn't rain. Well, if you want to. What about the mountains?",
+      "ask": "How much has been decided?",
+      "answers": [
+        {
+          "t": "Nothing at all",
+          "r": "right"
+        },
+        {
+          "t": "Everything, it's the sea",
+          "r": "literal"
+        },
+        {
+          "t": "Only the hotel",
+          "r": "lost"
+        },
+        {
+          "t": "Only who is driving",
+          "r": "lost"
+        },
+        {
+          "t": "The place, but not the day",
+          "r": "part"
+        },
+        {
+          "t": "That they're staying at home",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Everything is decided\", and three sentences later he's thinking about the mountains."
+    },
+    {
+      "id": "emotion-st-32",
+      "i": 15,
+      "w": "el pánico",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el pasaporte",
+              "g": "m",
+              "en": "a passport"
+            },
+            {
+              "w": "el cargador",
+              "g": "m",
+              "en": "a charger"
+            },
+            {
+              "w": "el cepillo de dientes",
+              "g": "m",
+              "en": "a toothbrush"
+            },
+            {
+              "w": "el bañador",
+              "g": "m",
+              "en": "a swimsuit"
+            },
+            {
+              "w": "la cartera",
+              "g": "f",
+              "en": "a wallet"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            },
+            {
+              "w": "la almohada",
+              "g": "f",
+              "en": "a pillow"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el pasaporte",
+              "g": "m",
+              "en": "a passport"
+            },
+            {
+              "w": "el cargador",
+              "g": "m",
+              "en": "a charger"
+            },
+            {
+              "w": "el cepillo de dientes",
+              "g": "m",
+              "en": "a toothbrush"
+            },
+            {
+              "w": "el bañador",
+              "g": "m",
+              "en": "a swimsuit"
+            },
+            {
+              "w": "la cartera",
+              "g": "f",
+              "en": "a wallet"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            },
+            {
+              "w": "la almohada",
+              "g": "f",
+              "en": "a pillow"
+            },
+            {
+              "w": "la chaqueta",
+              "g": "f",
+              "en": "a jacket"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Les tengo pánico a los viajes, así que reviso la mochila. ¿El {A}? Aquí. ¿El {A} otra vez? Aquí. ¿El {B}? Señor, pare el autobús.",
+        "f": "Les tengo pánico a los viajes, así que reviso la mochila. ¿La {A}? Aquí. ¿La {A} otra vez? Aquí. ¿La {B}? Señor, pare el autobús."
+      },
+      "en": "Trips put me in a panic, so I check my backpack. The {A}? Here. The {A} again? Here. The {B}? Sir, stop the bus.",
+      "ask": "What did he leave behind?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he checked twice",
+          "r": "literal"
+        },
+        {
+          "t": "His backpack",
+          "r": "lost"
+        },
+        {
+          "t": "His bus ticket",
+          "r": "lost"
+        }
+      ],
+      "why": "He checks the {A} twice. The bus has to stop because of the {B}."
+    },
+    {
+      "id": "emotion-st-33",
+      "i": 20,
+      "w": "el cariño",
+      "v": "deadpan@3",
+      "say": "No le tengo cariño a tu perro. Llevo galletas para perros en el abrigo por casualidad. En todos los abrigos.",
+      "en": "I feel no affection for your dog. I have dog biscuits in my coat by chance. In all my coats.",
+      "ask": "How does she feel about the dog?",
+      "answers": [
+        {
+          "t": "She adores it",
+          "r": "right"
+        },
+        {
+          "t": "She can't stand it",
+          "r": "literal"
+        },
+        {
+          "t": "She's afraid of it",
+          "r": "lost"
+        },
+        {
+          "t": "She's allergic to it",
+          "r": "lost"
+        },
+        {
+          "t": "She finds it badly trained",
+          "r": "lost"
+        },
+        {
+          "t": "She hardly knows it",
+          "r": "lost"
+        }
+      ],
+      "why": "Biscuits in every coat are no accident."
+    },
+    {
+      "id": "emotion-st-34",
+      "i": 9,
+      "w": "la curiosidad",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "a football"
+            },
+            {
+              "w": "el reloj",
+              "g": "m",
+              "en": "a watch"
+            },
+            {
+              "w": "el telescopio",
+              "g": "m",
+              "en": "a telescope"
+            },
+            {
+              "w": "el monopatín",
+              "g": "m",
+              "en": "a skateboard"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            },
+            {
+              "w": "la bicicleta",
+              "g": "f",
+              "en": "a bicycle"
+            },
+            {
+              "w": "la consola",
+              "g": "f",
+              "en": "a games console"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "el balón",
+              "g": "m",
+              "en": "a football"
+            },
+            {
+              "w": "el reloj",
+              "g": "m",
+              "en": "a watch"
+            },
+            {
+              "w": "el telescopio",
+              "g": "m",
+              "en": "a telescope"
+            },
+            {
+              "w": "el monopatín",
+              "g": "m",
+              "en": "a skateboard"
+            },
+            {
+              "w": "la guitarra",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la cámara",
+              "g": "f",
+              "en": "a camera"
+            },
+            {
+              "w": "la bicicleta",
+              "g": "f",
+              "en": "a bicycle"
+            },
+            {
+              "w": "la consola",
+              "g": "f",
+              "en": "a games console"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Miré en el armario por curiosidad. El {A} lleva mi nombre. El {B}, el de mi hermano. Voy a cambiar las etiquetas.",
+        "f": "Miré en el armario por curiosidad. La {A} lleva mi nombre. La {B}, el de mi hermano. Voy a cambiar las etiquetas."
+      },
+      "en": "I looked in the wardrobe out of curiosity. The {A} has my name on it. The {B} has my brother's. I'm going to swap the labels.",
+      "ask": "Which present does he want?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one with his name",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Something for the wardrobe",
+          "r": "lost"
+        }
+      ],
+      "why": "He only swaps the labels because he likes his brother's present, the {B}, better."
+    },
+    {
+      "id": "emotion-st-35",
+      "i": 16,
+      "w": "el humor",
+      "v": "literal@5",
+      "say": "Dijo: «Estoy de un humor buenísimo». Había perdido el autobús, pisado un charco y roto el paraguas. He anotado la contradicción.",
+      "en": "She said: \"I'm in a wonderful mood.\" She had missed the bus, stepped in a puddle and broken her umbrella. I have noted the contradiction.",
+      "ask": "How was she really feeling?",
+      "answers": [
+        {
+          "t": "Terrible",
+          "r": "right"
+        },
+        {
+          "t": "Wonderful",
+          "r": "literal"
+        },
+        {
+          "t": "Sleepy",
+          "r": "lost"
+        },
+        {
+          "t": "Bored",
+          "r": "lost"
+        },
+        {
+          "t": "Calm but a little wet",
+          "r": "part"
+        },
+        {
+          "t": "Nervous",
+          "r": "lost"
+        }
+      ],
+      "why": "After a morning like that, \"humor buenísimo\" is pure sarcasm. He took it word for word."
+    }
+  ],
+  "fits": [
+    {
+      "id": "emotion-wf-1",
+      "i": 6,
+      "w": "la decepción",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "El tráiler era precioso, pero la película fue una ___. Tres horas, y el protagonista también se durmió.",
+      "en": "The trailer was beautiful, but the film was a disappointment. Three hours, and the main character fell asleep too.",
+      "options": [
+        [
+          "decepción"
+        ],
+        [
+          "maravilla"
+        ],
+        [
+          "joya"
+        ],
+        [
+          "delicia"
+        ],
+        [
+          "fiesta"
+        ],
+        [
+          "obra maestra"
+        ]
+      ],
+      "why": "\"Pero\" turns the lovely trailer into bad news."
+    },
+    {
+      "id": "emotion-wf-2",
+      "i": 3,
+      "w": "el remordimiento",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Me ___ con el último pastel y ahora tengo ___. ¿Compro otro antes de que ella vuelva?",
+      "en": "I kept the last pastry and now I feel guilty. Shall I buy another one before she comes back?",
+      "options": [
+        [
+          "quedé",
+          "remordimientos"
+        ],
+        [
+          "quedé",
+          "orgullo"
+        ],
+        [
+          "aburrí",
+          "remordimientos"
+        ],
+        [
+          "quedé",
+          "frío"
+        ],
+        [
+          "aburrí",
+          "prisa"
+        ],
+        [
+          "quedé",
+          "paciencia"
+        ]
+      ],
+      "why": "He wants to replace the pastry before she notices."
+    },
+    {
+      "id": "emotion-wf-3",
+      "i": 18,
+      "w": "la risa",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Mi chiste fue un ___, lo reconozco: en toda la sala solo se oyó la ___ de mi madre.",
+      "en": "My joke was a flop, I admit it: in the whole room you could only hear my mother's laughter.",
+      "options": [
+        [
+          "fracaso",
+          "risa"
+        ],
+        [
+          "éxito",
+          "risa"
+        ],
+        [
+          "triunfo",
+          "risa"
+        ],
+        [
+          "éxito",
+          "voz"
+        ],
+        [
+          "bombazo",
+          "risa"
+        ],
+        [
+          "triunfo",
+          "tos"
+        ]
+      ],
+      "why": "Only his own mother laughed."
+    },
+    {
+      "id": "emotion-wf-4",
+      "i": 7,
+      "w": "la soledad",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Nueve meses solo en el faro. No habla nunca de la ___. Le llevé una radio y mi perro.",
+      "en": "Nine months alone at the lighthouse. He never mentions the loneliness. I took him a radio and my dog.",
+      "options": [
+        [
+          "soledad"
+        ],
+        [
+          "multitud"
+        ],
+        [
+          "comida"
+        ],
+        [
+          "humedad"
+        ],
+        [
+          "altura"
+        ],
+        [
+          "política"
+        ]
+      ],
+      "why": "A radio and a dog are company: that's what he needs."
+    },
+    {
+      "id": "emotion-wf-5",
+      "i": 11,
+      "w": "la gratitud",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Usted me ___ su abrigo en plena nevada. Acepte estas galletas como muestra de ___.",
+      "en": "You lent me your coat in the middle of a snowstorm. Please accept these biscuits as a sign of my gratitude.",
+      "options": [
+        [
+          "prestó",
+          "gratitud"
+        ],
+        [
+          "robó",
+          "gratitud"
+        ],
+        [
+          "prestó",
+          "desprecio"
+        ],
+        [
+          "vendió",
+          "asco"
+        ],
+        [
+          "escondió",
+          "gratitud"
+        ],
+        [
+          "prestó",
+          "rabia"
+        ]
+      ],
+      "why": "Biscuits for the person who helped him in the snow."
+    },
+    {
+      "id": "emotion-wf-6",
+      "i": 2,
+      "w": "la envidia",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "El vecino ha ___ las cortinas para no ver mi escultura. Es pura ___, lo comprendo.",
+      "en": "The neighbour has closed the curtains so as not to see my sculpture. It's pure envy, I understand.",
+      "options": [
+        [
+          "cerrado",
+          "envidia"
+        ],
+        [
+          "abierto",
+          "envidia"
+        ],
+        [
+          "cerrado",
+          "curiosidad"
+        ],
+        [
+          "abierto",
+          "curiosidad"
+        ],
+        [
+          "cerrado",
+          "gratitud"
+        ],
+        [
+          "abierto",
+          "orgullo"
+        ]
+      ],
+      "why": "He doesn't want to look, and the artist is sure he knows why."
+    },
+    {
+      "id": "emotion-wf-7",
+      "i": 10,
+      "w": "el asco",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Ha usado mi cepillo de dientes para limpiar la bici. Lo miro con ___ y salgo a comprar otro.",
+      "en": "He used my toothbrush to clean the bike. I look at it with disgust and go out to buy another one.",
+      "options": [
+        [
+          "asco"
+        ],
+        [
+          "orgullo"
+        ],
+        [
+          "ternura"
+        ],
+        [
+          "gratitud"
+        ],
+        [
+          "nostalgia"
+        ],
+        [
+          "alegría"
+        ]
+      ],
+      "why": "He won't put that brush in his mouth again."
+    },
+    {
+      "id": "emotion-wf-8",
+      "i": 15,
+      "w": "el pánico",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "El globo empezó a ___ y hubo un momento de ___, pero aterrizamos en una boda con paella.",
+      "en": "The balloon began to fall and there was a moment of panic, but we landed at a wedding with paella.",
+      "options": [
+        [
+          "caer",
+          "pánico"
+        ],
+        [
+          "caer",
+          "alegría"
+        ],
+        [
+          "subir",
+          "felicidad"
+        ],
+        [
+          "caer",
+          "nostalgia"
+        ],
+        [
+          "brillar",
+          "calma"
+        ],
+        [
+          "bailar",
+          "aburrimiento"
+        ]
+      ],
+      "why": "\"Pero\" turns a bad moment into a good ending."
+    },
+    {
+      "id": "emotion-wf-9",
+      "i": 21,
+      "w": "la pasión",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Dice que cocinar es su ___, pero en su cocina solo hay un abrelatas. Muy ___, eso sí.",
+      "en": "He says cooking is his passion, but there's only a tin opener in his kitchen. A well-used one, though.",
+      "options": [
+        [
+          "pasión",
+          "usado"
+        ],
+        [
+          "castigo",
+          "usado"
+        ],
+        [
+          "problema",
+          "nuevo"
+        ],
+        [
+          "pesadilla",
+          "usado"
+        ],
+        [
+          "pasión",
+          "salado"
+        ],
+        [
+          "problema",
+          "usado"
+        ]
+      ],
+      "why": "\"Pero\" shows the contrast: big words, and only tins."
+    },
+    {
+      "id": "emotion-wf-10",
+      "i": 23,
+      "w": "la sonrisa",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Me dijo: «Regálame una ___». Le enseñé todos los dientes durante un minuto.",
+      "en": "She said to me: \"Give me a smile.\" I showed her all my teeth for one minute.",
+      "options": [
+        [
+          "sonrisa"
+        ],
+        [
+          "flor"
+        ],
+        [
+          "canción"
+        ],
+        [
+          "foto"
+        ],
+        [
+          "camisa"
+        ],
+        [
+          "naranja"
+        ]
+      ],
+      "why": "What do you make when you show your teeth? He did it very thoroughly."
+    },
+    {
+      "id": "emotion-wf-11",
+      "i": 22,
+      "w": "el entusiasmo",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Se apuntó al gimnasio con muchísimo ___, pero la tarjeta sigue en su ___, sin abrir.",
+      "en": "He joined the gym with a lot of enthusiasm, but the card is still in its envelope, unopened.",
+      "options": [
+        [
+          "entusiasmo",
+          "sobre"
+        ],
+        [
+          "miedo",
+          "sobre"
+        ],
+        [
+          "entusiasmo",
+          "espejo"
+        ],
+        [
+          "asco",
+          "sobre"
+        ],
+        [
+          "pereza",
+          "sobre"
+        ],
+        [
+          "miedo",
+          "espejo"
+        ]
+      ],
+      "why": "\"Pero\": he was keen on day one, and never went."
+    },
+    {
+      "id": "emotion-wf-12",
+      "i": 16,
+      "w": "el humor",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Papá está de ___ humor y canta en la ducha. Es el momento ___ para contarle lo del coche, ¿no?",
+      "en": "Dad is in a good mood and singing in the shower. It's the ideal moment to tell him about the car, isn't it?",
+      "options": [
+        [
+          "buen",
+          "ideal"
+        ],
+        [
+          "mal",
+          "ideal"
+        ],
+        [
+          "buen",
+          "equivocado"
+        ],
+        [
+          "pésimo",
+          "ideal"
+        ],
+        [
+          "mal",
+          "equivocado"
+        ],
+        [
+          "pésimo",
+          "perfecto"
+        ]
+      ],
+      "why": "He's singing, so if there's ever a time for bad news, it's now."
+    },
+    {
+      "id": "emotion-wf-13",
+      "i": 26,
+      "w": "la frustración",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Llevo cuatro horas con el mismo sudoku y he mordido el lápiz de pura ___.",
+      "en": "I've been on the same sudoku for four hours, and I've bitten the pencil out of pure frustration.",
+      "options": [
+        [
+          "frustración"
+        ],
+        [
+          "felicidad"
+        ],
+        [
+          "ternura"
+        ],
+        [
+          "gratitud"
+        ],
+        [
+          "calma"
+        ],
+        [
+          "nostalgia"
+        ]
+      ],
+      "why": "He's stuck, and the pencil pays for it."
+    },
+    {
+      "id": "emotion-wf-14",
+      "i": 20,
+      "w": "el cariño",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Le he dicho a la planta que no le tengo ___. Pero ya le he puesto ___ y le doy las buenas noches.",
+      "en": "I've told the plant that I feel no affection for it. But I've already given it a name and I say good night to it.",
+      "options": [
+        [
+          "cariño",
+          "nombre"
+        ],
+        [
+          "odio",
+          "nombre"
+        ],
+        [
+          "cariño",
+          "veneno"
+        ],
+        [
+          "miedo",
+          "nombre"
+        ],
+        [
+          "rabia",
+          "nombre"
+        ],
+        [
+          "cariño",
+          "precio"
+        ]
+      ],
+      "why": "\"Pero\": what she does shows the opposite of what she says."
+    },
+    {
+      "id": "emotion-wf-15",
+      "i": 25,
+      "w": "la nostalgia",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "La ___ es curiosa: en el colegio odiaba el comedor, y ahora ___ hasta el puré.",
+      "en": "Nostalgia is a strange thing: at school I hated the canteen, and now I even miss the mash.",
+      "options": [
+        [
+          "nostalgia",
+          "echo de menos"
+        ],
+        [
+          "nostalgia",
+          "odio"
+        ],
+        [
+          "memoria",
+          "odio"
+        ],
+        [
+          "nostalgia",
+          "escondo"
+        ],
+        [
+          "paciencia",
+          "echo de menos"
+        ],
+        [
+          "memoria",
+          "escondo"
+        ]
+      ],
+      "why": "He hated it then and misses it now: that's what is so strange."
+    },
+    {
+      "id": "emotion-wf-16",
+      "i": 17,
+      "w": "la lágrima",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "El guion dice: «Ella deja caer una ___». Llevo una hora mirando una cebolla.",
+      "en": "The script says: \"She lets a tear fall.\" I've been looking at an onion for an hour.",
+      "options": [
+        [
+          "lágrima"
+        ],
+        [
+          "piedra"
+        ],
+        [
+          "manzana"
+        ],
+        [
+          "hoja"
+        ],
+        [
+          "copa"
+        ],
+        [
+          "moneda"
+        ]
+      ],
+      "why": "What does an onion bring out? He's following the script very exactly."
+    },
+    {
+      "id": "emotion-wf-17",
+      "i": 4,
+      "w": "el orgullo",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Por ___ no quiso preguntar el camino, y por eso llegamos a la cena cuando ya ___ los platos.",
+      "en": "Out of pride he didn't want to ask the way, and that's why we got to the dinner when they were already washing the dishes.",
+      "options": [
+        [
+          "orgullo",
+          "fregaban"
+        ],
+        [
+          "orgullo",
+          "compraban"
+        ],
+        [
+          "curiosidad",
+          "fregaban"
+        ],
+        [
+          "gratitud",
+          "compraban"
+        ],
+        [
+          "curiosidad",
+          "compraban"
+        ],
+        [
+          "hambre",
+          "fregaban"
+        ]
+      ],
+      "why": "He was too proud to ask, so they drove around until the dinner was over."
+    },
+    {
+      "id": "emotion-wf-18",
+      "i": 13,
+      "w": "el anhelo",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Tengo el ___ de vivir junto al mar, pero me da miedo el ___. ¿Me compro una casa o un póster?",
+      "en": "I have a longing to live by the sea, but I'm afraid of the water. Do I buy a house or a poster?",
+      "options": [
+        [
+          "anhelo",
+          "agua"
+        ],
+        [
+          "anhelo",
+          "bosque"
+        ],
+        [
+          "castigo",
+          "agua"
+        ],
+        [
+          "anhelo",
+          "desierto"
+        ],
+        [
+          "problema",
+          "agua"
+        ],
+        [
+          "castigo",
+          "bosque"
+        ]
+      ],
+      "why": "He wants the sea and fears it at the same time: that's why he can't choose."
+    },
+    {
+      "id": "emotion-wf-19",
+      "i": 12,
+      "w": "la compasión",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "El árbitro vio mi tiro, cerró los ojos y me dejó repetirlo por ___.",
+      "en": "The referee saw my shot, closed his eyes and let me take it again out of sympathy.",
+      "options": [
+        [
+          "compasión"
+        ],
+        [
+          "rabia"
+        ],
+        [
+          "venganza"
+        ],
+        [
+          "orgullo"
+        ],
+        [
+          "codicia"
+        ],
+        [
+          "pereza"
+        ]
+      ],
+      "why": "The shot was so bad that he felt sorry for him."
+    },
+    {
+      "id": "emotion-wf-20",
+      "i": 5,
+      "w": "el alivio",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "El ruido del motor era ___. Una piedra en la rueda. Qué ___. Invito yo al café.",
+      "en": "The noise from the engine was nothing. A stone in the wheel. What a relief. Coffee's on me.",
+      "options": [
+        [
+          "poca cosa",
+          "alivio"
+        ],
+        [
+          "muy grave",
+          "alivio"
+        ],
+        [
+          "poca cosa",
+          "desgracia"
+        ],
+        [
+          "carísimo",
+          "alivio"
+        ],
+        [
+          "muy grave",
+          "alegría"
+        ],
+        [
+          "poca cosa",
+          "rabia"
+        ]
+      ],
+      "why": "Only a small stone, so he's happy to buy the coffee."
+    },
+    {
+      "id": "emotion-wf-21",
+      "i": 19,
+      "w": "el suspiro",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "He oído un ___ muy triste detrás del periódico. ¿Le traigo algo para ___, un té quizá?",
+      "en": "I heard a very sad sigh behind the newspaper. Can I bring you something to cheer you up, a tea perhaps?",
+      "options": [
+        [
+          "suspiro",
+          "animarse"
+        ],
+        [
+          "aplauso",
+          "animarse"
+        ],
+        [
+          "suspiro",
+          "esconderse"
+        ],
+        [
+          "chiste",
+          "pelear"
+        ],
+        [
+          "suspiro",
+          "pelear"
+        ],
+        [
+          "aplauso",
+          "quejarse"
+        ]
+      ],
+      "why": "Someone is sad, and he offers a little comfort."
+    },
+    {
+      "id": "emotion-wf-22",
+      "i": 0,
+      "w": "la rabia",
+      "v": "bigtalk@3",
+      "gaps": 1,
+      "say": "Le dieron el premio a otro, y rompí el programa de pura ___. Luego lo pegué, porque salía mi foto.",
+      "en": "They gave the prize to someone else, and I tore up the programme in pure anger. Then I glued it together, because my photo was in it.",
+      "options": [
+        [
+          "rabia"
+        ],
+        [
+          "alegría"
+        ],
+        [
+          "timidez"
+        ],
+        [
+          "pereza"
+        ],
+        [
+          "compasión"
+        ],
+        [
+          "admiración"
+        ]
+      ],
+      "why": "He lost, and he's not a good loser."
+    },
+    {
+      "id": "emotion-wf-23",
+      "i": 1,
+      "w": "la tristeza",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "El sofá nuevo es cómodo, lo reconozco, pero miro el hueco del ___ con ___.",
+      "en": "The new sofa is comfortable, I admit, but I look at the empty place of the old one with sadness.",
+      "options": [
+        [
+          "viejo",
+          "tristeza"
+        ],
+        [
+          "viejo",
+          "alegría"
+        ],
+        [
+          "vecino",
+          "tristeza"
+        ],
+        [
+          "viejo",
+          "alivio"
+        ],
+        [
+          "nuevo",
+          "tristeza"
+        ],
+        [
+          "vecino",
+          "alivio"
+        ]
+      ],
+      "why": "He likes the new sofa, but he misses the old one."
+    },
+    {
+      "id": "emotion-wf-24",
+      "i": 27,
+      "w": "la sorpresa",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Abrí la maleta y, ¡___!, no era la mía. Pero las gafas de buceo son de mi ___. ¿Nadamos?",
+      "en": "I opened the suitcase and, surprise, it wasn't mine. But the diving goggles are my size. Shall we swim?",
+      "options": [
+        [
+          "sorpresa",
+          "talla"
+        ],
+        [
+          "sorpresa",
+          "idioma"
+        ],
+        [
+          "paciencia",
+          "talla"
+        ],
+        [
+          "nostalgia",
+          "talla"
+        ],
+        [
+          "sorpresa",
+          "receta"
+        ],
+        [
+          "paciencia",
+          "idioma"
+        ]
+      ],
+      "why": "The wrong suitcase, and everything in it fits."
+    },
+    {
+      "id": "emotion-wf-25",
+      "i": 8,
+      "w": "el aburrimiento",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "La conferencia fue tan larga que bostezó hasta el ponente. El ___ es contagioso.",
+      "en": "The lecture was so long that even the speaker yawned. Boredom is contagious.",
+      "options": [
+        [
+          "aburrimiento"
+        ],
+        [
+          "talento"
+        ],
+        [
+          "éxito"
+        ],
+        [
+          "valor"
+        ],
+        [
+          "amor"
+        ],
+        [
+          "miedo"
+        ]
+      ],
+      "why": "First the audience, then the speaker: everyone was yawning."
+    },
+    {
+      "id": "emotion-wf-26",
+      "i": 14,
+      "w": "la morriña",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Dices que tienes ___ de tu pueblo. El autobús sale a las seis y tarda ___. Puedes cenar allí.",
+      "en": "You say you're homesick for your village. The bus leaves at six and takes an hour. You can have dinner there.",
+      "options": [
+        [
+          "morriña",
+          "una hora"
+        ],
+        [
+          "morriña",
+          "dos días"
+        ],
+        [
+          "asco",
+          "una hora"
+        ],
+        [
+          "miedo",
+          "una hora"
+        ],
+        [
+          "morriña",
+          "una semana"
+        ],
+        [
+          "asco",
+          "tres días"
+        ]
+      ],
+      "why": "He offers a practical cure: go home, it's not far."
+    },
+    {
+      "id": "emotion-wf-27",
+      "i": 9,
+      "w": "la curiosidad",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "«Es por ___», dice, y abre mi nevera. La cierra con cara de ___ y se va a cenar fuera.",
+      "en": "\"It's out of curiosity,\" he says, and opens my fridge. He closes it with a look of disappointment and goes out for dinner.",
+      "options": [
+        [
+          "curiosidad",
+          "decepción"
+        ],
+        [
+          "curiosidad",
+          "felicidad"
+        ],
+        [
+          "venganza",
+          "felicidad"
+        ],
+        [
+          "curiosidad",
+          "triunfo"
+        ],
+        [
+          "amor",
+          "alegría"
+        ],
+        [
+          "venganza",
+          "orgullo"
+        ]
+      ],
+      "why": "He found nothing good in there, so he's eating somewhere else."
+    },
+    {
+      "id": "emotion-wf-28",
+      "i": 24,
+      "w": "la piel de gallina",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Con esa canción se me pone la piel de ___. ¿La pido en mi ___, o sería demasiado bonito?",
+      "en": "That song gives me goosebumps. Shall I ask for it at my wedding, or would that be too beautiful?",
+      "options": [
+        [
+          "gallina",
+          "boda"
+        ],
+        [
+          "gato",
+          "boda"
+        ],
+        [
+          "gallina",
+          "examen"
+        ],
+        [
+          "pollo",
+          "boda"
+        ],
+        [
+          "gallina",
+          "multa"
+        ],
+        [
+          "gato",
+          "examen"
+        ]
+      ],
+      "why": "It has to be la piel de gallina, and a place where you can choose the music."
+    },
+    {
+      "id": "emotion-wf-29",
+      "i": 2,
+      "w": "la envidia",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Mi hermano tiene pelo, casa y un perro que le obedece. Yo solo tengo chistes. Le tengo mucha ___.",
+      "en": "My brother has hair, a house and a dog that obeys him. All I have is jokes. I envy him a lot.",
+      "options": [
+        [
+          "envidia"
+        ],
+        [
+          "lástima"
+        ],
+        [
+          "compasión"
+        ],
+        [
+          "paciencia"
+        ],
+        [
+          "gratitud"
+        ],
+        [
+          "confianza"
+        ]
+      ],
+      "why": "Someone who has everything you'd like to have…"
+    },
+    {
+      "id": "emotion-wf-30",
+      "i": 8,
+      "w": "el aburrimiento",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Nadie habla, no hay música y llueve. No es ___, es mi cumpleaños ___. Repetimos el año que viene.",
+      "en": "Nobody talks, there's no music and it's raining. It isn't boredom, it's my perfect birthday. We'll do it again next year.",
+      "options": [
+        [
+          "aburrimiento",
+          "perfecto"
+        ],
+        [
+          "aburrimiento",
+          "horrible"
+        ],
+        [
+          "alegría",
+          "perfecto"
+        ],
+        [
+          "mala suerte",
+          "triste"
+        ],
+        [
+          "aburrimiento",
+          "pésimo"
+        ],
+        [
+          "felicidad",
+          "perfecto"
+        ]
+      ],
+      "why": "She loves silence, and she wants the same again."
+    },
+    {
+      "id": "emotion-wf-31",
+      "i": 23,
+      "w": "la sonrisa",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "El mecánico miró el motor sin decir nada. Luego miró mi reloj y puso una ___. Va a ser muy ___.",
+      "en": "The mechanic looked at the engine without a word. Then he looked at my watch and put on a smile. It's going to be very expensive.",
+      "options": [
+        [
+          "sonrisa",
+          "caro"
+        ],
+        [
+          "sonrisa",
+          "barato"
+        ],
+        [
+          "queja",
+          "barato"
+        ],
+        [
+          "mesa",
+          "caro"
+        ],
+        [
+          "sonrisa",
+          "corto"
+        ],
+        [
+          "mesa",
+          "barato"
+        ]
+      ],
+      "why": "He has seen the watch: here's a customer with money."
+    },
+    {
+      "id": "emotion-wf-32",
+      "i": 18,
+      "w": "la risa",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Dijiste que te morías de ___. He llamado al ___. Dice que estás bien.",
+      "en": "You said you were dying of laughter. I've called the doctor. He says you're fine.",
+      "options": [
+        [
+          "risa",
+          "médico"
+        ],
+        [
+          "risa",
+          "fontanero"
+        ],
+        [
+          "sueño",
+          "panadero"
+        ],
+        [
+          "risa",
+          "peluquero"
+        ],
+        [
+          "hambre",
+          "cartero"
+        ],
+        [
+          "sueño",
+          "fontanero"
+        ]
+      ],
+      "why": "He took \"dying\" word for word and called the right person."
+    },
+    {
+      "id": "emotion-wf-33",
+      "i": 17,
+      "w": "la lágrima",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Cobró la herencia, guardó el sobre y se secó una ___ que no existía.",
+      "en": "He collected the inheritance, put the envelope away and wiped off a tear that didn't exist.",
+      "options": [
+        [
+          "lágrima"
+        ],
+        [
+          "mano"
+        ],
+        [
+          "camisa"
+        ],
+        [
+          "oreja"
+        ],
+        [
+          "herida"
+        ],
+        [
+          "manzana"
+        ]
+      ],
+      "why": "He pretends to be sad, but he's happy about the money."
+    },
+    {
+      "id": "emotion-wf-34",
+      "i": 0,
+      "w": "la rabia",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "¿Grito de ___ o cuento hasta diez? Ya voy por ___, y el coche sigue encima de mi bici.",
+      "en": "Do I scream in anger, or count to ten? I'm already at four hundred, and the car is still on top of my bike.",
+      "options": [
+        [
+          "rabia",
+          "cuatrocientos"
+        ],
+        [
+          "alegría",
+          "cuatrocientos"
+        ],
+        [
+          "felicidad",
+          "ocho"
+        ],
+        [
+          "emoción",
+          "cien"
+        ],
+        [
+          "alegría",
+          "tres"
+        ],
+        [
+          "gratitud",
+          "cuatrocientos"
+        ]
+      ],
+      "why": "A car on his bike, and counting to ten was not enough."
+    },
+    {
+      "id": "emotion-wf-35",
+      "i": 25,
+      "w": "la nostalgia",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Escuché mi vieja maqueta con ___. A la segunda canción la ___ entera y pedí perdón a los vecinos.",
+      "en": "I listened to my old demo tape with nostalgia. By the second song I erased all of it and apologised to the neighbours.",
+      "options": [
+        [
+          "nostalgia",
+          "borré"
+        ],
+        [
+          "nostalgia",
+          "publiqué"
+        ],
+        [
+          "asco",
+          "publiqué"
+        ],
+        [
+          "nostalgia",
+          "aplaudí"
+        ],
+        [
+          "asco",
+          "regalé"
+        ],
+        [
+          "miedo",
+          "aplaudí"
+        ]
+      ],
+      "why": "It was a lovely memory until he actually heard it."
+    }
+  ]
+}

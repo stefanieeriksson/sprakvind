@@ -69,17 +69,17 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P38 | `adv7` | Adverbs 7 | B2 | 30 | 2026-12-31 |  |
 | P39 | `emotion` | Emotions | B1 | 30 | 2026-12-31 |  |
 | P40 | `person` | Personality | B1 | 31 | 2026-12-31 |  |
-| P41 | `verb7` | Verbs 7 | B2 | 40 |  |  |
-| P42 | `verb8` | Verbs 8 | B2 | 40 |  |  |
+| P41 | `verb7` | Verbs 7 | B2 | 40 | 2026-12-31 |  |
+| P42 | `verb8` | Verbs 8 | B2 | 40 | 2026-12-31 |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 | X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 3 |  |  |
 | X03 | (`adj4`) | Additions to Adjectives 4 | B1 | 10 |  |  |
 | X04 | (`adv4`) | Additions to Adverbs 4 | A2 | 5 |  |  |
 | X05 | (`time`) | Additions to Time & calendar | A2 | 6 |  |  |
 | X06 | (`feel`) | Additions to Feelings & character | B1 | 3 |  |  |
-| X07 | (`verb4`) | Additions to Verbs 4 | A2 | 20 |  |  |
-| X08 | (`verb5`) | Additions to Verbs 5 | B1 | 20 |  |  |
-| X09 | (`verb6`) | Additions to Verbs 6 | B2 | 20 |  |  |
+| X07 | (`verb4`) | Additions to Verbs 4 | A2 | 20 | 2026-12-31 |  |
+| X08 | (`verb5`) | Additions to Verbs 5 | B1 | 20 | 2026-12-31 |  |
+| X09 | (`verb6`) | Additions to Verbs 6 | B2 | 20 | 2026-12-31 |  |
 
 **The 31 Dec 2026 batch** (agreed with her): P40 first, she reads it, then P04, P07, P25, P26, P28 and P29–P39, one pack at a
 time, one AI chat per pack, not Japanese. P27 is the spare. After them, "Pack backfill" for `verb2`, `verb3`, `adj2`,

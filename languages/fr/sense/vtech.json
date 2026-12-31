@@ -1,0 +1,4044 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "fr",
+  "pack": "vtech",
+  "subtext": [
+    {
+      "id": "vtech-st-1",
+      "i": 0,
+      "w": "télécharger",
+      "v": "deadpan@3",
+      "say": "J’ai téléchargé une appli pour devenir plus sociable. Elle m’a conseillé un hamster.",
+      "en": "I downloaded an app to become more sociable. It recommended a hamster.",
+      "ask": "How sociable is she, according to the app?",
+      "answers": [
+        {
+          "t": "A hopeless case",
+          "r": "right"
+        },
+        {
+          "t": "Very, she’s good with animals",
+          "r": "literal"
+        },
+        {
+          "t": "More than most people",
+          "r": "lost"
+        },
+        {
+          "t": "She only needs a little practice",
+          "r": "part"
+        },
+        {
+          "t": "She talks too much",
+          "r": "lost"
+        },
+        {
+          "t": "She should move to a big city",
+          "r": "lost"
+        }
+      ],
+      "why": "If even the app for meeting people suggests a hamster, it has given up on her."
+    },
+    {
+      "id": "vtech-st-2",
+      "i": 1,
+      "w": "mettre en ligne",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un portrait d’elle au réveil",
+              "g": "m",
+              "en": "a portrait of her just after waking up"
+            },
+            {
+              "w": "un gros plan de ses pieds",
+              "g": "m",
+              "en": "a close-up of her feet"
+            },
+            {
+              "w": "un selfie d’elle enrhumée",
+              "g": "m",
+              "en": "a selfie of her with a cold"
+            },
+            {
+              "w": "un extrait de son karaoké",
+              "g": "m",
+              "en": "a clip of her karaoke"
+            },
+            {
+              "w": "une photo d’elle au réveil",
+              "g": "f",
+              "en": "a photo of her just after waking up"
+            },
+            {
+              "w": "une photo de ses pieds",
+              "g": "f",
+              "en": "a photo of her feet"
+            },
+            {
+              "w": "une vidéo de son karaoké",
+              "g": "f",
+              "en": "a video of her karaoke"
+            },
+            {
+              "w": "une photo de sa mère en maillot",
+              "g": "f",
+              "en": "a photo of her mother in a swimsuit"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un coucher de soleil",
+              "g": "m",
+              "en": "a sunset"
+            },
+            {
+              "w": "un paysage de neige",
+              "g": "m",
+              "en": "a snowy landscape"
+            },
+            {
+              "w": "un bouquet de tulipes",
+              "g": "m",
+              "en": "a bunch of tulips"
+            },
+            {
+              "w": "un plat de pâtes",
+              "g": "m",
+              "en": "a pasta dish"
+            },
+            {
+              "w": "une photo de la mer",
+              "g": "f",
+              "en": "a photo of the sea"
+            },
+            {
+              "w": "une photo du jardin",
+              "g": "f",
+              "en": "a photo of the garden"
+            },
+            {
+              "w": "une vidéo du chat",
+              "g": "f",
+              "en": "a video of the cat"
+            },
+            {
+              "w": "une photo de la Lune",
+              "g": "f",
+              "en": "a photo of the Moon"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je voulais mettre en ligne {A+}. Ma femme a toussé. J’ai mis en ligne {B+}. Elle va mieux.",
+        "f": "Je voulais mettre en ligne {A+}. Ma femme a toussé. J’ai mis en ligne {B+}. Elle va mieux."
+      },
+      "en": "I wanted to upload {A+}. My wife coughed. I uploaded {B+}. She’s feeling better.",
+      "ask": "What can people see online?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, without her face",
+          "r": "part"
+        },
+        {
+          "t": "A video about coughs",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "The cough was a warning. He understood, and her throat was fine again."
+    },
+    {
+      "id": "vtech-st-3",
+      "i": 4,
+      "w": "recharger",
+      "v": "literal@5",
+      "say": "On m’a dit de recharger mes batteries ce week-end. J’en ai rechargé douze. Je suis fatigué.",
+      "en": "I was told to recharge my batteries this weekend. I recharged twelve. I’m tired.",
+      "ask": "What was he supposed to do?",
+      "answers": [
+        {
+          "t": "Get some rest",
+          "r": "right"
+        },
+        {
+          "t": "Charge every battery at home",
+          "r": "literal"
+        },
+        {
+          "t": "Buy new batteries",
+          "r": "lost"
+        },
+        {
+          "t": "Repair the car",
+          "r": "lost"
+        },
+        {
+          "t": "Spend less time on his phone",
+          "r": "part"
+        },
+        {
+          "t": "Go for a long run",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Recharger ses batteries\" also means to rest. He did the opposite."
+    },
+    {
+      "id": "vtech-st-4",
+      "i": 17,
+      "w": "imprimer",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un portrait de lui",
+              "g": "m",
+              "en": "a portrait of himself"
+            },
+            {
+              "w": "un menu de pizzeria",
+              "g": "m",
+              "en": "a pizzeria menu"
+            },
+            {
+              "w": "un diplôme de karaoké",
+              "g": "m",
+              "en": "a karaoke certificate"
+            },
+            {
+              "w": "un poster de voiture",
+              "g": "m",
+              "en": "a car poster"
+            },
+            {
+              "w": "une photo de lui",
+              "g": "f",
+              "en": "a photo of himself"
+            },
+            {
+              "w": "une affiche de moto",
+              "g": "f",
+              "en": "a motorbike poster"
+            },
+            {
+              "w": "une carte au trésor",
+              "g": "f",
+              "en": "a treasure map"
+            },
+            {
+              "w": "une caricature de lui",
+              "g": "f",
+              "en": "a caricature of himself"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un formulaire",
+              "g": "m",
+              "en": "a form"
+            },
+            {
+              "w": "un contrat",
+              "g": "m",
+              "en": "a contract"
+            },
+            {
+              "w": "un certificat",
+              "g": "m",
+              "en": "a certificate"
+            },
+            {
+              "w": "un dossier",
+              "g": "m",
+              "en": "a file of papers"
+            },
+            {
+              "w": "une facture",
+              "g": "f",
+              "en": "an invoice"
+            },
+            {
+              "w": "une demande",
+              "g": "f",
+              "en": "an application"
+            },
+            {
+              "w": "une attestation",
+              "g": "f",
+              "en": "a signed statement"
+            },
+            {
+              "w": "une liste de tâches",
+              "g": "f",
+              "en": "a to-do list"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il a imprimé {A+} en couleur, sur papier épais. {B+} attend depuis mars. « Plus d’encre », dit-il.",
+        "f": "Il a imprimé {A+} en couleur, sur papier épais. {B+} attend depuis mars. « Plus d’encre », dit-il."
+      },
+      "en": "He printed {A+} in colour, on thick paper. {B+} has been waiting since March. 'No more ink', he says.",
+      "ask": "What doesn’t he feel like printing?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Anything in colour",
+          "r": "literal"
+        },
+        {
+          "t": "Anything on thick paper",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, he loves printing",
+          "r": "lost"
+        }
+      ],
+      "why": "There was plenty of ink for what he likes. The rest gets an excuse."
+    },
+    {
+      "id": "vtech-st-5",
+      "i": 26,
+      "w": "couper le son",
+      "v": "undecided@3",
+      "say": "J’ai coupé le son du téléphone pour ne plus attendre son appel. Depuis, je regarde l’écran.",
+      "en": "I muted my phone so that I wouldn’t wait for her call any more. I’ve been watching the screen ever since.",
+      "ask": "How well did his plan work?",
+      "answers": [
+        {
+          "t": "Not at all, he’s still waiting",
+          "r": "right"
+        },
+        {
+          "t": "Very well, he forgot about her",
+          "r": "literal"
+        },
+        {
+          "t": "Half, he only checks at night",
+          "r": "part"
+        },
+        {
+          "t": "Well, he’s enjoying a film",
+          "r": "lost"
+        },
+        {
+          "t": "Too well, he missed her call",
+          "r": "lost"
+        },
+        {
+          "t": "Badly, the phone is broken",
+          "r": "lost"
+        }
+      ],
+      "why": "Now he waits with his eyes instead of his ears."
+    },
+    {
+      "id": "vtech-st-6",
+      "i": 10,
+      "w": "liker",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un selfie",
+              "g": "m",
+              "en": "a selfie"
+            },
+            {
+              "w": "un poème",
+              "g": "m",
+              "en": "a poem"
+            },
+            {
+              "w": "un dessin",
+              "g": "m",
+              "en": "a drawing"
+            },
+            {
+              "w": "un gâteau raté",
+              "g": "m",
+              "en": "a failed cake"
+            },
+            {
+              "w": "une photo de vacances",
+              "g": "f",
+              "en": "a holiday photo"
+            },
+            {
+              "w": "une vidéo de danse",
+              "g": "f",
+              "en": "a dance video"
+            },
+            {
+              "w": "une recette",
+              "g": "f",
+              "en": "a recipe"
+            },
+            {
+              "w": "une chanson",
+              "g": "f",
+              "en": "a song"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un selfie",
+              "g": "m",
+              "en": "a selfie"
+            },
+            {
+              "w": "un poème",
+              "g": "m",
+              "en": "a poem"
+            },
+            {
+              "w": "un dessin",
+              "g": "m",
+              "en": "a drawing"
+            },
+            {
+              "w": "un gâteau raté",
+              "g": "m",
+              "en": "a failed cake"
+            },
+            {
+              "w": "une photo de vacances",
+              "g": "f",
+              "en": "a holiday photo"
+            },
+            {
+              "w": "une vidéo de danse",
+              "g": "f",
+              "en": "a dance video"
+            },
+            {
+              "w": "une recette",
+              "g": "f",
+              "en": "a recipe"
+            },
+            {
+              "w": "une chanson",
+              "g": "f",
+              "en": "a song"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "À deux heures du matin, j’ai liké {A+} de mon ex, par accident. J’ai aussi liké {B+} d’un inconnu, pour que ça ait l’air normal.",
+        "f": "À deux heures du matin, j’ai liké {A+} de mon ex, par accident. J’ai aussi liké {B+} d’un inconnu, pour que ça ait l’air normal."
+      },
+      "en": "At two in the morning I liked {A+} by my ex, by accident. I also liked {B+} by a stranger, to make it look normal.",
+      "ask": "Which like would he love to take back?",
+      "answers": [
+        {
+          "t": "The one for his ex’s {A}",
+          "r": "right"
+        },
+        {
+          "t": "The one for the stranger’s {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Neither, he meant them both",
+          "r": "lost"
+        },
+        {
+          "t": "The one that looked normal",
+          "r": "literal"
+        },
+        {
+          "t": "All the likes he has ever given",
+          "r": "lost"
+        },
+        {
+          "t": "The one he gave by daylight",
+          "r": "part"
+        }
+      ],
+      "why": "The second like is only there to hide the first one."
+    },
+    {
+      "id": "vtech-st-7",
+      "i": 22,
+      "w": "faire une sauvegarde",
+      "v": "fewwords@4",
+      "say": "Ton ordinateur est mort. J’avais fait une sauvegarde. Elle est dans ton tiroir à chaussettes. Respire.",
+      "en": "Your computer has died. I had made a backup. It’s in your sock drawer. Breathe.",
+      "ask": "How much is lost?",
+      "answers": [
+        {
+          "t": "Hardly anything",
+          "r": "right"
+        },
+        {
+          "t": "Every single file",
+          "r": "lost"
+        },
+        {
+          "t": "Half of the files",
+          "r": "part"
+        },
+        {
+          "t": "Only the socks",
+          "r": "literal"
+        },
+        {
+          "t": "Only the photos",
+          "r": "lost"
+        },
+        {
+          "t": "A whole year of work",
+          "r": "lost"
+        }
+      ],
+      "why": "The computer is gone, but the files aren’t. \"Respire\" is his way of comforting somebody."
+    },
+    {
+      "id": "vtech-st-8",
+      "i": 29,
+      "w": "s’abonner",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un magazine de surf",
+              "g": "m",
+              "en": "a surfing magazine"
+            },
+            {
+              "w": "un magazine de moto",
+              "g": "m",
+              "en": "a motorbike magazine"
+            },
+            {
+              "w": "un journal économique",
+              "g": "m",
+              "en": "a business newspaper"
+            },
+            {
+              "w": "un magazine de rap",
+              "g": "m",
+              "en": "a rap magazine"
+            },
+            {
+              "w": "une revue de surf",
+              "g": "f",
+              "en": "a surfing magazine"
+            },
+            {
+              "w": "une revue de moto",
+              "g": "f",
+              "en": "a motorbike magazine"
+            },
+            {
+              "w": "une revue de cinéma",
+              "g": "f",
+              "en": "a film magazine"
+            },
+            {
+              "w": "une revue de jeux vidéo",
+              "g": "f",
+              "en": "a video game magazine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un magazine de tricot",
+              "g": "m",
+              "en": "a knitting magazine"
+            },
+            {
+              "w": "un magazine de jardinage",
+              "g": "m",
+              "en": "a gardening magazine"
+            },
+            {
+              "w": "un magazine de broderie",
+              "g": "m",
+              "en": "an embroidery magazine"
+            },
+            {
+              "w": "un magazine de poterie",
+              "g": "m",
+              "en": "a pottery magazine"
+            },
+            {
+              "w": "une revue de tricot",
+              "g": "f",
+              "en": "a knitting magazine"
+            },
+            {
+              "w": "une revue de jardinage",
+              "g": "f",
+              "en": "a gardening magazine"
+            },
+            {
+              "w": "une revue de couture",
+              "g": "f",
+              "en": "a sewing magazine"
+            },
+            {
+              "w": "une revue de pâtisserie",
+              "g": "f",
+              "en": "a baking magazine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Vous avez {A+} ? Magnifique. Ma mère a quatre-vingt-dix ans et des mains très occupées. Pourrais-je l’abonner à {B+} ?",
+        "f": "Vous avez {A+} ? Magnifique. Ma mère a quatre-vingt-dix ans et des mains très occupées. Pourrais-je l’abonner à {B+} ?"
+      },
+      "en": "You have {A+}? Magnificent. My mother is ninety, and her hands are always busy. Could I give her a subscription to {B+}?",
+      "ask": "Which one is his mother going to get?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but only one issue",
+          "r": "part"
+        },
+        {
+          "t": "Something about hands",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Magnifique\" is politeness. She wants something to do with her hands."
+    },
+    {
+      "id": "vtech-st-9",
+      "i": 15,
+      "w": "publier",
+      "v": "bigtalk@3",
+      "say": "Neuf éditeurs ont refusé mon livre. Le dixième va le publier. Le onzième va pleurer de ne pas l’avoir eu.",
+      "en": "Nine publishers have turned down my book. The tenth will publish it. The eleventh will cry because he didn’t get it.",
+      "ask": "How many publishers want the book?",
+      "answers": [
+        {
+          "t": "None so far",
+          "r": "right"
+        },
+        {
+          "t": "The tenth and the eleventh",
+          "r": "literal"
+        },
+        {
+          "t": "One, after a long search",
+          "r": "part"
+        },
+        {
+          "t": "Nine of them",
+          "r": "lost"
+        },
+        {
+          "t": "Two at the same time",
+          "r": "lost"
+        },
+        {
+          "t": "Every one he has asked",
+          "r": "lost"
+        }
+      ],
+      "why": "Only the nine who said no are real. The rest is still in his head."
+    },
+    {
+      "id": "vtech-st-10",
+      "i": 11,
+      "w": "installer",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un écran géant",
+              "g": "m",
+              "en": "a giant screen"
+            },
+            {
+              "w": "un haut-parleur",
+              "g": "m",
+              "en": "a loudspeaker"
+            },
+            {
+              "w": "un projecteur",
+              "g": "m",
+              "en": "a spotlight"
+            },
+            {
+              "w": "un karaoké",
+              "g": "m",
+              "en": "a karaoke machine"
+            },
+            {
+              "w": "une sirène",
+              "g": "f",
+              "en": "a siren"
+            },
+            {
+              "w": "une boule à facettes",
+              "g": "f",
+              "en": "a disco ball"
+            },
+            {
+              "w": "une sonnette",
+              "g": "f",
+              "en": "a doorbell"
+            },
+            {
+              "w": "une alarme",
+              "g": "f",
+              "en": "an alarm"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un mobile en bois",
+              "g": "m",
+              "en": "a wooden mobile"
+            },
+            {
+              "w": "un rideau",
+              "g": "m",
+              "en": "a curtain"
+            },
+            {
+              "w": "un tapis",
+              "g": "m",
+              "en": "a rug"
+            },
+            {
+              "w": "un fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "une veilleuse",
+              "g": "f",
+              "en": "a night light"
+            },
+            {
+              "w": "une étagère",
+              "g": "f",
+              "en": "a shelf"
+            },
+            {
+              "w": "une petite commode",
+              "g": "f",
+              "en": "a little chest of drawers"
+            },
+            {
+              "w": "une guirlande en papier",
+              "g": "f",
+              "en": "a paper garland"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Qui a installé {A+} dans la chambre du bébé ? Du bébé ! Il me faut {B+}. Doux. Silencieux. Sans télécommande.",
+        "f": "Qui a installé {A+} dans la chambre du bébé ? Du bébé ! Il me faut {B+}. Doux. Silencieux. Sans télécommande."
+      },
+      "en": "Who installed {A+} in the baby’s room? The baby’s! I need {B+}. Gentle. Silent. With no remote control.",
+      "ask": "What does he want in the baby’s room?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but turned down low",
+          "r": "part"
+        },
+        {
+          "t": "A second baby",
+          "r": "literal"
+        },
+        {
+          "t": "An empty room",
+          "r": "lost"
+        }
+      ],
+      "why": "A sleeping baby and that thing don’t go together. He wants something calm."
+    },
+    {
+      "id": "vtech-st-11",
+      "i": 9,
+      "w": "faire une recherche",
+      "v": "whirlwind@4",
+      "say": "À midi, j’ai fait une recherche sur les nœuds. Il est minuit, j’ai un bateau, et mes lacets sont toujours défaits !",
+      "en": "At noon I did a search on knots. It’s midnight, I own a boat, and my laces are still undone!",
+      "ask": "Why did he start searching?",
+      "answers": [
+        {
+          "t": "His laces were undone",
+          "r": "right"
+        },
+        {
+          "t": "He wanted to buy a boat",
+          "r": "literal"
+        },
+        {
+          "t": "He couldn’t sleep",
+          "r": "lost"
+        },
+        {
+          "t": "He wanted to learn every knot",
+          "r": "part"
+        },
+        {
+          "t": "He was planning a holiday",
+          "r": "lost"
+        },
+        {
+          "t": "His boat had drifted away",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Toujours défaits\": the laces were the problem from the start. The boat came later."
+    },
+    {
+      "id": "vtech-st-12",
+      "i": 25,
+      "w": "allumer",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un four connecté",
+              "g": "m",
+              "en": "a smart oven"
+            },
+            {
+              "w": "un aspirateur robot",
+              "g": "m",
+              "en": "a robot vacuum cleaner"
+            },
+            {
+              "w": "un home cinéma",
+              "g": "m",
+              "en": "a home cinema"
+            },
+            {
+              "w": "un radiateur connecté",
+              "g": "m",
+              "en": "a smart radiator"
+            },
+            {
+              "w": "une enceinte connectée",
+              "g": "f",
+              "en": "a smart speaker"
+            },
+            {
+              "w": "une télé connectée",
+              "g": "f",
+              "en": "a smart TV"
+            },
+            {
+              "w": "une cafetière connectée",
+              "g": "f",
+              "en": "a smart coffee machine"
+            },
+            {
+              "w": "une douche connectée",
+              "g": "f",
+              "en": "a smart shower"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un ventilateur",
+              "g": "m",
+              "en": "a fan"
+            },
+            {
+              "w": "un grille-pain",
+              "g": "m",
+              "en": "a toaster"
+            },
+            {
+              "w": "un vieux tourne-disque",
+              "g": "m",
+              "en": "an old record player"
+            },
+            {
+              "w": "un sèche-cheveux",
+              "g": "m",
+              "en": "a hairdryer"
+            },
+            {
+              "w": "une bouilloire",
+              "g": "f",
+              "en": "a kettle"
+            },
+            {
+              "w": "une lampe de poche",
+              "g": "f",
+              "en": "a torch"
+            },
+            {
+              "w": "une vieille radio",
+              "g": "f",
+              "en": "an old radio"
+            },
+            {
+              "w": "une petite lampe",
+              "g": "f",
+              "en": "a little lamp"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Pour allumer {A+}, il faut une appli, un compte et un mot de passe. Pour allumer {B+}, il faut un doigt. J’ai un doigt.",
+        "f": "Pour allumer {A+}, il faut une appli, un compte et un mot de passe. Pour allumer {B+}, il faut un doigt. J’ai un doigt."
+      },
+      "en": "To turn on {A+}, you need an app, an account and a password. To turn on {B+}, you need a finger. I have a finger.",
+      "ask": "What does he turn on?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, once he has an account",
+          "r": "part"
+        },
+        {
+          "t": "Something with ten buttons",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "He takes whatever needs the least effort."
+    },
+    {
+      "id": "vtech-st-13",
+      "i": 18,
+      "w": "copier",
+      "v": "literal@5",
+      "say": "Sur la page, il est écrit : « Copier-coller interdit ». J’ai donc copié. Je n’ai rien collé.",
+      "en": "On the page it says: 'Copy and paste forbidden'. So I copied. I didn’t paste anything.",
+      "ask": "Why does he think he did nothing wrong?",
+      "answers": [
+        {
+          "t": "He only did one of the two",
+          "r": "right"
+        },
+        {
+          "t": "He had asked for permission",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody saw him do it",
+          "r": "lost"
+        },
+        {
+          "t": "He only copied a few lines",
+          "r": "part"
+        },
+        {
+          "t": "He had no glue at home",
+          "r": "literal"
+        },
+        {
+          "t": "The page was his own",
+          "r": "lost"
+        }
+      ],
+      "why": "He reads the rule as \"not both\". One half of it seemed fine to him."
+    },
+    {
+      "id": "vtech-st-14",
+      "i": 8,
+      "w": "supprimer",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un message",
+              "g": "m",
+              "en": "a message"
+            },
+            {
+              "w": "un poème",
+              "g": "m",
+              "en": "a poem"
+            },
+            {
+              "w": "un selfie à deux",
+              "g": "m",
+              "en": "a selfie of the two of them"
+            },
+            {
+              "w": "un message vocal",
+              "g": "m",
+              "en": "a voice message"
+            },
+            {
+              "w": "une photo",
+              "g": "f",
+              "en": "a photo"
+            },
+            {
+              "w": "une lettre",
+              "g": "f",
+              "en": "a letter"
+            },
+            {
+              "w": "une chanson",
+              "g": "f",
+              "en": "a song"
+            },
+            {
+              "w": "une vidéo",
+              "g": "f",
+              "en": "a video"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un message",
+              "g": "m",
+              "en": "a message"
+            },
+            {
+              "w": "un poème",
+              "g": "m",
+              "en": "a poem"
+            },
+            {
+              "w": "un selfie à deux",
+              "g": "m",
+              "en": "a selfie of the two of them"
+            },
+            {
+              "w": "un message vocal",
+              "g": "m",
+              "en": "a voice message"
+            },
+            {
+              "w": "une photo",
+              "g": "f",
+              "en": "a photo"
+            },
+            {
+              "w": "une lettre",
+              "g": "f",
+              "en": "a letter"
+            },
+            {
+              "w": "une chanson",
+              "g": "f",
+              "en": "a song"
+            },
+            {
+              "w": "une vidéo",
+              "g": "f",
+              "en": "a video"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il a supprimé {A+} devant nous, très digne. À minuit, je l’ai vu récupérer {B+} dans la corbeille.",
+        "f": "Il a supprimé {A+} devant nous, très digne. À minuit, je l’ai vu récupérer {B+} dans la corbeille."
+      },
+      "en": "He deleted {A+} in front of us, with great dignity. At midnight I saw him getting {B+} back out of the bin.",
+      "ask": "What can’t he part with?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "His dignity",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he has moved on",
+          "r": "lost"
+        },
+        {
+          "t": "His old computer",
+          "r": "lost"
+        }
+      ],
+      "why": "In front of others he is strong. What he does alone at midnight tells the truth."
+    },
+    {
+      "id": "vtech-st-15",
+      "i": 20,
+      "w": "répondre à un message",
+      "v": "undecided@3",
+      "say": "Elle m’a écrit « tu me manques ». J’ai répondu à son message : « merci ». Je le relis depuis hier. Surtout ma partie.",
+      "en": "She wrote 'I miss you'. I replied to her message: 'thank you'. I’ve been rereading it since yesterday. My part, above all.",
+      "ask": "How does he feel about his reply?",
+      "answers": [
+        {
+          "t": "He regrets it",
+          "r": "right"
+        },
+        {
+          "t": "He is grateful",
+          "r": "literal"
+        },
+        {
+          "t": "He is proud of it",
+          "r": "lost"
+        },
+        {
+          "t": "He finds it much too long",
+          "r": "lost"
+        },
+        {
+          "t": "He finds it short but kind",
+          "r": "part"
+        },
+        {
+          "t": "He has already forgotten it",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Merci\" isn’t what you say to \"I miss you\", and he knows it now."
+    },
+    {
+      "id": "vtech-st-16",
+      "i": 16,
+      "w": "enregistrer",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un slow",
+              "g": "m",
+              "en": "a slow dance tune"
+            },
+            {
+              "w": "un poème",
+              "g": "m",
+              "en": "a poem"
+            },
+            {
+              "w": "un solo de guitare",
+              "g": "m",
+              "en": "a guitar solo"
+            },
+            {
+              "w": "un air d’opéra",
+              "g": "m",
+              "en": "an opera aria"
+            },
+            {
+              "w": "une chanson d’amour",
+              "g": "f",
+              "en": "a love song"
+            },
+            {
+              "w": "une sérénade",
+              "g": "f",
+              "en": "a serenade"
+            },
+            {
+              "w": "une ballade",
+              "g": "f",
+              "en": "a ballad"
+            },
+            {
+              "w": "une valse",
+              "g": "f",
+              "en": "a waltz"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un marteau-piqueur",
+              "g": "m",
+              "en": "a pneumatic drill"
+            },
+            {
+              "w": "un klaxon",
+              "g": "m",
+              "en": "a car horn"
+            },
+            {
+              "w": "un aspirateur",
+              "g": "m",
+              "en": "a vacuum cleaner"
+            },
+            {
+              "w": "un réveil",
+              "g": "m",
+              "en": "an alarm clock"
+            },
+            {
+              "w": "une perceuse",
+              "g": "f",
+              "en": "a drill"
+            },
+            {
+              "w": "une moto",
+              "g": "f",
+              "en": "a motorbike"
+            },
+            {
+              "w": "une machine à laver",
+              "g": "f",
+              "en": "a washing machine"
+            },
+            {
+              "w": "une porte qui grince",
+              "g": "f",
+              "en": "a squeaking door"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai enregistré {A+} pour ma voisine. On entend surtout {B+}. Elle m’a répondu : « Courage. »",
+        "f": "J’ai enregistré {A+} pour ma voisine. On entend surtout {B+}. Elle m’a répondu : « Courage. »"
+      },
+      "en": "I recorded {A+} for my neighbour. What you mostly hear is {B+}. She replied: 'Hang in there.'",
+      "ask": "What spoiled his recording?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "His lack of courage",
+          "r": "literal"
+        },
+        {
+          "t": "His neighbour’s laughter",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, it was perfect",
+          "r": "lost"
+        }
+      ],
+      "why": "He meant to charm her, and got her pity because of the noise."
+    },
+    {
+      "id": "vtech-st-17",
+      "i": 29,
+      "w": "s’abonner",
+      "v": "deadpan@3",
+      "say": "Je suis abonnée à une chaîne sur le rangement. J’ai vu toutes les vidéos, couchée sur mon linge.",
+      "en": "I subscribe to a channel about tidying up. I’ve seen every video, lying on my laundry.",
+      "ask": "How tidy is her home?",
+      "answers": [
+        {
+          "t": "Not tidy at all",
+          "r": "right"
+        },
+        {
+          "t": "Perfect, she has seen every video",
+          "r": "literal"
+        },
+        {
+          "t": "Tidy, except for the bathroom",
+          "r": "part"
+        },
+        {
+          "t": "Tidier every week",
+          "r": "lost"
+        },
+        {
+          "t": "She has hired a cleaner",
+          "r": "lost"
+        },
+        {
+          "t": "Empty, she has just moved in",
+          "r": "lost"
+        }
+      ],
+      "why": "She knows all about it and does none of it: the laundry is still where it was."
+    },
+    {
+      "id": "vtech-st-18",
+      "i": 14,
+      "w": "diffuser",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un documentaire",
+              "g": "m",
+              "en": "a documentary"
+            },
+            {
+              "w": "un match de rugby",
+              "g": "m",
+              "en": "a rugby match"
+            },
+            {
+              "w": "un débat",
+              "g": "m",
+              "en": "a debate"
+            },
+            {
+              "w": "un western",
+              "g": "m",
+              "en": "a western"
+            },
+            {
+              "w": "une comédie romantique",
+              "g": "f",
+              "en": "a romantic comedy"
+            },
+            {
+              "w": "une finale d’échecs",
+              "g": "f",
+              "en": "a chess final"
+            },
+            {
+              "w": "une série policière",
+              "g": "f",
+              "en": "a detective series"
+            },
+            {
+              "w": "une pièce de théâtre",
+              "g": "f",
+              "en": "a play"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un documentaire",
+              "g": "m",
+              "en": "a documentary"
+            },
+            {
+              "w": "un match de rugby",
+              "g": "m",
+              "en": "a rugby match"
+            },
+            {
+              "w": "un débat",
+              "g": "m",
+              "en": "a debate"
+            },
+            {
+              "w": "un western",
+              "g": "m",
+              "en": "a western"
+            },
+            {
+              "w": "une comédie romantique",
+              "g": "f",
+              "en": "a romantic comedy"
+            },
+            {
+              "w": "une finale d’échecs",
+              "g": "f",
+              "en": "a chess final"
+            },
+            {
+              "w": "une série policière",
+              "g": "f",
+              "en": "a detective series"
+            },
+            {
+              "w": "une pièce de théâtre",
+              "g": "f",
+              "en": "a play"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Ce soir, ils diffusent {A+} sur la une et {B+} sur la deux. Ma femme a pris la télécommande. J’ai toujours adoré la deux. Depuis cinq minutes.",
+        "f": "Ce soir, ils diffusent {A+} sur la une et {B+} sur la deux. Ma femme a pris la télécommande. J’ai toujours adoré la deux. Depuis cinq minutes."
+      },
+      "en": "Tonight they’re broadcasting {A+} on channel one and {B+} on channel two. My wife has taken the remote. I’ve always loved channel two. For the last five minutes.",
+      "ask": "What did his wife choose?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "First the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The end of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Five minutes of adverts",
+          "r": "literal"
+        },
+        {
+          "t": "An evening without TV",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Toujours\", but only \"depuis cinq minutes\": it’s her choice, and he agrees very quickly."
+    },
+    {
+      "id": "vtech-st-19",
+      "i": 6,
+      "w": "taper au clavier",
+      "v": "literal@5",
+      "say": "« Tapez votre code, puis dièse. » J’ai tapé mon code au clavier. Puis « dièse ». Cinq lettres, avec l’accent.",
+      "en": "'Type your code, then hash.' I typed my code. Then 'dièse', the French word for it. Five letters, with the accent.",
+      "ask": "Why doesn’t it work?",
+      "answers": [
+        {
+          "t": "He typed the word, not the sign",
+          "r": "right"
+        },
+        {
+          "t": "His code is wrong",
+          "r": "lost"
+        },
+        {
+          "t": "He forgot the accent",
+          "r": "literal"
+        },
+        {
+          "t": "He typed far too slowly",
+          "r": "part"
+        },
+        {
+          "t": "The keyboard is broken",
+          "r": "lost"
+        },
+        {
+          "t": "He has no code",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Dièse\" is the name of the # key. He wrote the name instead of pressing it."
+    },
+    {
+      "id": "vtech-st-20",
+      "i": 13,
+      "w": "scroller",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un barbecue",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "un vélo de course",
+              "g": "m",
+              "en": "a racing bike"
+            },
+            {
+              "w": "un drone",
+              "g": "m",
+              "en": "a drone"
+            },
+            {
+              "w": "un télescope",
+              "g": "m",
+              "en": "a telescope"
+            },
+            {
+              "w": "une guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "une montre",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "une tente",
+              "g": "f",
+              "en": "a tent"
+            },
+            {
+              "w": "une moto",
+              "g": "f",
+              "en": "a motorbike"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un barbecue",
+              "g": "m",
+              "en": "a barbecue"
+            },
+            {
+              "w": "un vélo de course",
+              "g": "m",
+              "en": "a racing bike"
+            },
+            {
+              "w": "un drone",
+              "g": "m",
+              "en": "a drone"
+            },
+            {
+              "w": "un télescope",
+              "g": "m",
+              "en": "a telescope"
+            },
+            {
+              "w": "une guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "une montre",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "une tente",
+              "g": "f",
+              "en": "a tent"
+            },
+            {
+              "w": "une moto",
+              "g": "f",
+              "en": "a motorbike"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il a scrollé sans s’arrêter devant {A+} en promotion. Devant {B+}, il a demandé combien il restait sur le compte commun.",
+        "f": "Il a scrollé sans s’arrêter devant {A+} en promotion. Devant {B+}, il a demandé combien il restait sur le compte commun."
+      },
+      "en": "He scrolled past {A+} on special offer without stopping. At {B+} he asked how much was left in the joint account.",
+      "ask": "What does he want to buy?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A new account",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he’s saving money",
+          "r": "lost"
+        },
+        {
+          "t": "A present for his wife",
+          "r": "lost"
+        }
+      ],
+      "why": "You don’t ask about the money for something you scroll past."
+    },
+    {
+      "id": "vtech-st-21",
+      "i": 7,
+      "w": "sauvegarder",
+      "v": "undecided@3",
+      "say": "« Voulez-vous sauvegarder avant de quitter ? » Quitter qui ? Je ne veux quitter personne. J’ai laissé l’ordinateur allumé.",
+      "en": "'Do you want to save before you leave?' Leave who? I don’t want to leave anyone. I’ve left the computer on.",
+      "ask": "What did the computer want to know?",
+      "answers": [
+        {
+          "t": "Whether to keep his changes",
+          "r": "right"
+        },
+        {
+          "t": "Whether he was leaving someone",
+          "r": "literal"
+        },
+        {
+          "t": "Whether he was still there",
+          "r": "lost"
+        },
+        {
+          "t": "Whether he had finished for today",
+          "r": "part"
+        },
+        {
+          "t": "Whether to dim the screen",
+          "r": "lost"
+        },
+        {
+          "t": "Whether his name was right",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Quitter\" is to close a program, but also to break up with somebody."
+    },
+    {
+      "id": "vtech-st-22",
+      "i": 24,
+      "w": "transférer",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un poème triste",
+              "g": "m",
+              "en": "a sad poem"
+            },
+            {
+              "w": "un selfie en pyjama",
+              "g": "m",
+              "en": "a selfie in pyjamas"
+            },
+            {
+              "w": "un dessin de mon frigo vide",
+              "g": "m",
+              "en": "a drawing of my empty fridge"
+            },
+            {
+              "w": "un chant de Noël raté",
+              "g": "m",
+              "en": "a failed Christmas carol"
+            },
+            {
+              "w": "une lettre à ma mère",
+              "g": "f",
+              "en": "a letter to my mother"
+            },
+            {
+              "w": "une photo de mon frigo vide",
+              "g": "f",
+              "en": "a photo of my empty fridge"
+            },
+            {
+              "w": "une chanson triste",
+              "g": "f",
+              "en": "a sad song"
+            },
+            {
+              "w": "une photo de mes chaussettes trouées",
+              "g": "f",
+              "en": "a photo of the holes in my socks"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un justificatif",
+              "g": "m",
+              "en": "a proof of address"
+            },
+            {
+              "w": "un contrat",
+              "g": "m",
+              "en": "a contract"
+            },
+            {
+              "w": "un devis",
+              "g": "m",
+              "en": "an estimate"
+            },
+            {
+              "w": "un relevé",
+              "g": "m",
+              "en": "a statement"
+            },
+            {
+              "w": "une facture",
+              "g": "f",
+              "en": "an invoice"
+            },
+            {
+              "w": "une attestation",
+              "g": "f",
+              "en": "a certificate"
+            },
+            {
+              "w": "une copie du bail",
+              "g": "f",
+              "en": "a copy of the lease"
+            },
+            {
+              "w": "une réclamation",
+              "g": "f",
+              "en": "a complaint"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai transféré {A+} à mon propriétaire au lieu d’{B+}. Il a baissé le loyer. Sans un mot.",
+        "f": "J’ai transféré {A+} à mon propriétaire au lieu d’{B+}. Il a baissé le loyer. Sans un mot."
+      },
+      "en": "I forwarded {A+} to my landlord instead of {B+}. He lowered the rent. Without a word.",
+      "ask": "What touched the landlord?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {B} and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "The silence in the flat",
+          "r": "literal"
+        },
+        {
+          "t": "The beautiful curtains",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, he had made a mistake",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Au lieu de\" says which one he got. He felt sorry for his tenant."
+    },
+    {
+      "id": "vtech-st-23",
+      "i": 25,
+      "w": "allumer",
+      "v": "fewwords@4",
+      "say": "J’ai allumé le radiateur chez toi. Le pain est sur la table. Je n’étais pas là.",
+      "en": "I turned on the radiator at your place. The bread’s on the table. I was never there.",
+      "ask": "What does he want?",
+      "answers": [
+        {
+          "t": "For nobody to thank him",
+          "r": "right"
+        },
+        {
+          "t": "To prove he was somewhere else",
+          "r": "literal"
+        },
+        {
+          "t": "To be invited for dinner",
+          "r": "lost"
+        },
+        {
+          "t": "To move in",
+          "r": "lost"
+        },
+        {
+          "t": "To know if the bread is good",
+          "r": "part"
+        },
+        {
+          "t": "To be paid for the bread",
+          "r": "lost"
+        }
+      ],
+      "why": "He did something kind, and \"je n’étais pas là\" is how he gets out of the thank-you."
+    },
+    {
+      "id": "vtech-st-24",
+      "i": 0,
+      "w": "télécharger",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un simulateur de vol",
+              "g": "m",
+              "en": "a flight simulator"
+            },
+            {
+              "w": "un jeu de course",
+              "g": "m",
+              "en": "a racing game"
+            },
+            {
+              "w": "un studio de musique",
+              "g": "m",
+              "en": "a music studio"
+            },
+            {
+              "w": "un film en très haute définition",
+              "g": "m",
+              "en": "an ultra-high-definition film"
+            },
+            {
+              "w": "une ville en 3D",
+              "g": "f",
+              "en": "a city in 3D"
+            },
+            {
+              "w": "une bataille spatiale",
+              "g": "f",
+              "en": "a space battle"
+            },
+            {
+              "w": "une encyclopédie en vidéo",
+              "g": "f",
+              "en": "a video encyclopedia"
+            },
+            {
+              "w": "une console virtuelle",
+              "g": "f",
+              "en": "a virtual games console"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un dictionnaire",
+              "g": "m",
+              "en": "a dictionary"
+            },
+            {
+              "w": "un minuteur",
+              "g": "m",
+              "en": "a timer"
+            },
+            {
+              "w": "un bloc-notes",
+              "g": "m",
+              "en": "a notepad"
+            },
+            {
+              "w": "un calendrier",
+              "g": "m",
+              "en": "a calendar"
+            },
+            {
+              "w": "une calculatrice",
+              "g": "f",
+              "en": "a calculator"
+            },
+            {
+              "w": "une boussole",
+              "g": "f",
+              "en": "a compass"
+            },
+            {
+              "w": "une liste de courses",
+              "g": "f",
+              "en": "a shopping list"
+            },
+            {
+              "w": "une grille de mots croisés",
+              "g": "f",
+              "en": "a crossword"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "{A+} sur mon portable ? Quelle belle idée. Le pauvre a douze ans et soupire quand je l’allume. Et si je téléchargeais {B+} ?",
+        "f": "{A+} sur mon portable ? Quelle belle idée. Le pauvre a douze ans et soupire quand je l’allume. Et si je téléchargeais {B+} ?"
+      },
+      "en": "{A+} on my phone? What a lovely idea. The poor thing is twelve and sighs when I turn it on. What if I downloaded {B+}?",
+      "ask": "Which one would suit his phone?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but only at night",
+          "r": "part"
+        },
+        {
+          "t": "Something for tired people",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Quelle belle idée\" is politeness. For such an old phone he wants something light."
+    },
+    {
+      "id": "vtech-st-25",
+      "i": 16,
+      "w": "enregistrer",
+      "v": "bigtalk@3",
+      "say": "J’ai enregistré mon album en une nuit. Il ne manque que les paroles, la musique et un chanteur.",
+      "en": "I recorded my album in one night. All that’s missing is the words, the music and a singer.",
+      "ask": "What is on the recording?",
+      "answers": [
+        {
+          "t": "Next to nothing",
+          "r": "right"
+        },
+        {
+          "t": "A whole album",
+          "r": "literal"
+        },
+        {
+          "t": "The music, without the words",
+          "r": "part"
+        },
+        {
+          "t": "Only the words",
+          "r": "lost"
+        },
+        {
+          "t": "A famous singer",
+          "r": "lost"
+        },
+        {
+          "t": "His neighbour’s piano",
+          "r": "lost"
+        }
+      ],
+      "why": "No words, no music, no singer: there isn’t much left of an album."
+    },
+    {
+      "id": "vtech-st-26",
+      "i": 19,
+      "w": "coller",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un requin",
+              "g": "m",
+              "en": "a shark"
+            },
+            {
+              "w": "un pirate",
+              "g": "m",
+              "en": "a pirate"
+            },
+            {
+              "w": "un hameçon",
+              "g": "m",
+              "en": "a fish hook"
+            },
+            {
+              "w": "un pélican",
+              "g": "m",
+              "en": "a pelican"
+            },
+            {
+              "w": "une mouette",
+              "g": "f",
+              "en": "a seagull"
+            },
+            {
+              "w": "une araignée",
+              "g": "f",
+              "en": "a spider"
+            },
+            {
+              "w": "une sorcière",
+              "g": "f",
+              "en": "a witch"
+            },
+            {
+              "w": "une arête",
+              "g": "f",
+              "en": "a fish bone"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un ruban",
+              "g": "m",
+              "en": "a ribbon"
+            },
+            {
+              "w": "un cœur",
+              "g": "m",
+              "en": "a heart"
+            },
+            {
+              "w": "un cygne",
+              "g": "m",
+              "en": "a swan"
+            },
+            {
+              "w": "un lys",
+              "g": "m",
+              "en": "a lily"
+            },
+            {
+              "w": "une rose",
+              "g": "f",
+              "en": "a rose"
+            },
+            {
+              "w": "une colombe",
+              "g": "f",
+              "en": "a dove"
+            },
+            {
+              "w": "une étoile",
+              "g": "f",
+              "en": "a star"
+            },
+            {
+              "w": "une branche d’olivier",
+              "g": "f",
+              "en": "an olive branch"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Qui a collé {A+} sur mon menu de mariage ? À côté du saumon ! J’avais demandé {B+}. Et de la distance avec le saumon.",
+        "f": "Qui a collé {A+} sur mon menu de mariage ? À côté du saumon ! J’avais demandé {B+}. Et de la distance avec le saumon."
+      },
+      "en": "Who pasted {A+} onto my wedding menu? Next to the salmon! I’d asked for {B+}. And some distance from the salmon.",
+      "ask": "Which picture belongs on the menu?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, further from the salmon",
+          "r": "part"
+        },
+        {
+          "t": "A picture of a salmon",
+          "r": "literal"
+        },
+        {
+          "t": "No picture at all",
+          "r": "lost"
+        }
+      ],
+      "why": "\"J’avais demandé\" was the plan. The other one ruins his appetite."
+    },
+    {
+      "id": "vtech-st-27",
+      "i": 23,
+      "w": "connecter",
+      "v": "whirlwind@4",
+      "say": "J’ai connecté la machine à laver à Internet, et elle a commandé six paires de chaussettes ! Elle sait ce qu’elle a fait.",
+      "en": "I connected the washing machine to the internet, and it ordered six pairs of socks! It knows what it did.",
+      "ask": "Why did it order socks, according to him?",
+      "answers": [
+        {
+          "t": "It had eaten his old ones",
+          "r": "right"
+        },
+        {
+          "t": "Its feet were cold",
+          "r": "literal"
+        },
+        {
+          "t": "It was his birthday",
+          "r": "lost"
+        },
+        {
+          "t": "They were on special offer",
+          "r": "lost"
+        },
+        {
+          "t": "It had too little to wash",
+          "r": "part"
+        },
+        {
+          "t": "Somebody else used its account",
+          "r": "lost"
+        }
+      ],
+      "why": "Socks disappear in the wash, as everyone knows. He thinks the machine feels guilty."
+    },
+    {
+      "id": "vtech-st-28",
+      "i": 27,
+      "w": "mettre à jour",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un vélo électrique",
+              "g": "m",
+              "en": "an electric bike"
+            },
+            {
+              "w": "un scooter électrique",
+              "g": "m",
+              "en": "an electric scooter"
+            },
+            {
+              "w": "un tricycle électrique",
+              "g": "m",
+              "en": "an electric tricycle"
+            },
+            {
+              "w": "un minibus électrique",
+              "g": "m",
+              "en": "an electric minibus"
+            },
+            {
+              "w": "une trottinette électrique",
+              "g": "f",
+              "en": "an electric kick scooter"
+            },
+            {
+              "w": "une voiture électrique",
+              "g": "f",
+              "en": "an electric car"
+            },
+            {
+              "w": "une moto électrique",
+              "g": "f",
+              "en": "an electric motorbike"
+            },
+            {
+              "w": "une camionnette électrique",
+              "g": "f",
+              "en": "an electric van"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un vieux vélo",
+              "g": "m",
+              "en": "an old bike"
+            },
+            {
+              "w": "un vieux tandem",
+              "g": "m",
+              "en": "an old tandem"
+            },
+            {
+              "w": "un vieux scooter",
+              "g": "m",
+              "en": "an old scooter"
+            },
+            {
+              "w": "un vieux tracteur",
+              "g": "m",
+              "en": "an old tractor"
+            },
+            {
+              "w": "une vieille mobylette",
+              "g": "f",
+              "en": "an old moped"
+            },
+            {
+              "w": "une vieille bicyclette",
+              "g": "f",
+              "en": "an old bicycle"
+            },
+            {
+              "w": "une vieille camionnette",
+              "g": "f",
+              "en": "an old van"
+            },
+            {
+              "w": "une vieille moto",
+              "g": "f",
+              "en": "an old motorbike"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai {A+} à mettre à jour avant chaque départ, et {B+} qui part toujours. La boulangerie ferme dans cinq minutes.",
+        "f": "J’ai {A+} à mettre à jour avant chaque départ, et {B+} qui part toujours. La boulangerie ferme dans cinq minutes."
+      },
+      "en": "I have {A+} to update before every trip, and {B+} that always starts. The bakery closes in five minutes.",
+      "ask": "How is he getting to the bakery?",
+      "answers": [
+        {
+          "t": "With the {B}",
+          "r": "right"
+        },
+        {
+          "t": "With the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "With the {A}, after the update",
+          "r": "part"
+        },
+        {
+          "t": "He isn’t, it’s closed",
+          "r": "literal"
+        },
+        {
+          "t": "On foot",
+          "r": "lost"
+        },
+        {
+          "t": "In a friend’s car",
+          "r": "lost"
+        }
+      ],
+      "why": "With five minutes left, he won’t wait for an update."
+    },
+    {
+      "id": "vtech-st-29",
+      "i": 12,
+      "w": "redémarrer",
+      "v": "literal@5",
+      "say": "« Redémarrez et patientez quelques instants. » J’ai appelé pour demander combien fait « quelques ». On m’a demandé de patienter.",
+      "en": "'Restart and wait a few moments.' I rang to ask how many 'a few' is. They asked me to wait.",
+      "ask": "How helpful was the phone call?",
+      "answers": [
+        {
+          "t": "Not helpful at all",
+          "r": "right"
+        },
+        {
+          "t": "Very, now he knows how to wait",
+          "r": "literal"
+        },
+        {
+          "t": "They sent a technician",
+          "r": "lost"
+        },
+        {
+          "t": "They gave him a rough number",
+          "r": "part"
+        },
+        {
+          "t": "They gave him his money back",
+          "r": "lost"
+        },
+        {
+          "t": "They restarted it for him",
+          "r": "lost"
+        }
+      ],
+      "why": "He wanted an exact number and got the same instruction again."
+    },
+    {
+      "id": "vtech-st-30",
+      "i": 28,
+      "w": "bloquer",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un collègue",
+              "g": "m",
+              "en": "a colleague"
+            },
+            {
+              "w": "un cousin",
+              "g": "m",
+              "en": "a cousin"
+            },
+            {
+              "w": "un voisin",
+              "g": "m",
+              "en": "a neighbour"
+            },
+            {
+              "w": "un avocat",
+              "g": "m",
+              "en": "a lawyer"
+            },
+            {
+              "w": "une collègue",
+              "g": "f",
+              "en": "a colleague"
+            },
+            {
+              "w": "une cousine",
+              "g": "f",
+              "en": "a cousin"
+            },
+            {
+              "w": "une voisine",
+              "g": "f",
+              "en": "a neighbour"
+            },
+            {
+              "w": "une avocate",
+              "g": "f",
+              "en": "a lawyer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un pompier",
+              "g": "m",
+              "en": "a firefighter"
+            },
+            {
+              "w": "un boulanger",
+              "g": "m",
+              "en": "a baker"
+            },
+            {
+              "w": "un guitariste",
+              "g": "m",
+              "en": "a guitarist"
+            },
+            {
+              "w": "un serveur",
+              "g": "m",
+              "en": "a waiter"
+            },
+            {
+              "w": "une pompière",
+              "g": "f",
+              "en": "a firefighter"
+            },
+            {
+              "w": "une boulangère",
+              "g": "f",
+              "en": "a baker"
+            },
+            {
+              "w": "une guitariste",
+              "g": "f",
+              "en": "a guitarist"
+            },
+            {
+              "w": "une serveuse",
+              "g": "f",
+              "en": "a waitress"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Elle a bloqué {A+} pour une faute d’orthographe. {B+} lui écrit « sa va » tous les matins, et elle sourit.",
+        "f": "Elle a bloqué {A+} pour une faute d’orthographe. {B+} lui écrit « sa va » tous les matins, et elle sourit."
+      },
+      "en": "She blocked {A+} over a spelling mistake. {B+} writes 'how r u' to her every morning, and she smiles.",
+      "ask": "Who does she have a soft spot for?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Anyone who can spell",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Her old teacher",
+          "r": "lost"
+        }
+      ],
+      "why": "It should be \"ça va\". One mistake cost somebody everything, the other gets a smile."
+    },
+    {
+      "id": "vtech-st-31",
+      "i": 5,
+      "w": "cliquer",
+      "v": "undecided@3",
+      "say": "« Êtes-vous satisfait ? Cliquez sur une étoile. » Une seule ? Laquelle ? Elles ont toutes l’air gentilles.",
+      "en": "'Are you satisfied? Click on a star.' Just one? Which one? They all look so nice.",
+      "ask": "What hasn’t he understood?",
+      "answers": [
+        {
+          "t": "That the stars are marks",
+          "r": "right"
+        },
+        {
+          "t": "Whether stars can be nice",
+          "r": "literal"
+        },
+        {
+          "t": "How to open the page",
+          "r": "lost"
+        },
+        {
+          "t": "How many stars there are",
+          "r": "part"
+        },
+        {
+          "t": "What he has bought",
+          "r": "lost"
+        },
+        {
+          "t": "Where the mouse is",
+          "r": "lost"
+        }
+      ],
+      "why": "Five stars is top marks. He thinks he has to choose a favourite and disappoint the others."
+    },
+    {
+      "id": "vtech-st-32",
+      "i": 21,
+      "w": "swiper",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un piano à queue",
+              "g": "m",
+              "en": "a grand piano"
+            },
+            {
+              "w": "un billard",
+              "g": "m",
+              "en": "a pool table"
+            },
+            {
+              "w": "un jacuzzi",
+              "g": "m",
+              "en": "a jacuzzi"
+            },
+            {
+              "w": "un congélateur géant",
+              "g": "m",
+              "en": "a giant freezer"
+            },
+            {
+              "w": "une baignoire",
+              "g": "f",
+              "en": "a bathtub"
+            },
+            {
+              "w": "une statue",
+              "g": "f",
+              "en": "a statue"
+            },
+            {
+              "w": "une armoire en chêne",
+              "g": "f",
+              "en": "an oak wardrobe"
+            },
+            {
+              "w": "une table de ping-pong",
+              "g": "f",
+              "en": "a table tennis table"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un stylo",
+              "g": "m",
+              "en": "a pen"
+            },
+            {
+              "w": "un parapluie",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "un carnet",
+              "g": "m",
+              "en": "a notebook"
+            },
+            {
+              "w": "un peigne",
+              "g": "m",
+              "en": "a comb"
+            },
+            {
+              "w": "une ampoule",
+              "g": "f",
+              "en": "a light bulb"
+            },
+            {
+              "w": "une cuillère",
+              "g": "f",
+              "en": "a spoon"
+            },
+            {
+              "w": "une éponge",
+              "g": "f",
+              "en": "a sponge"
+            },
+            {
+              "w": "une gomme",
+              "g": "f",
+              "en": "a rubber"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai swipé à droite pour {B+}. Enfin, je croyais. {A+} arrive lundi, et j’habite au cinquième sans ascenseur.",
+        "f": "J’ai swipé à droite pour {B+}. Enfin, je croyais. {A+} arrive lundi, et j’habite au cinquième sans ascenseur."
+      },
+      "en": "I swiped right for {B+}. At least, I thought so. {A+} is arriving on Monday, and I live on the fifth floor with no lift.",
+      "ask": "What did he order by mistake?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {B} and the {A}",
+          "r": "added"
+        },
+        {
+          "t": "A lift",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, he only looked",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, but a small one",
+          "r": "part"
+        }
+      ],
+      "why": "\"Je croyais\" was wrong. Nobody worries about the stairs for something light."
+    },
+    {
+      "id": "vtech-st-33",
+      "i": 1,
+      "w": "mettre en ligne",
+      "v": "deadpan@3",
+      "say": "Mon père met en ligne ses photos floues. Toutes. J’ai dit que c’était de l’art. Il les a fait encadrer.",
+      "en": "My dad uploads his blurry photos. All of them. I said it was art. He’s had them framed.",
+      "ask": "Why did she call it art?",
+      "answers": [
+        {
+          "t": "To be kind to her father",
+          "r": "right"
+        },
+        {
+          "t": "Because the photos are masterpieces",
+          "r": "literal"
+        },
+        {
+          "t": "To make him stop",
+          "r": "lost"
+        },
+        {
+          "t": "Because one of them was quite good",
+          "r": "part"
+        },
+        {
+          "t": "To sell them for more",
+          "r": "lost"
+        },
+        {
+          "t": "Because he had asked her to",
+          "r": "lost"
+        }
+      ],
+      "why": "Blurry is blurry. But she would never say that to him, or to us."
+    },
+    {
+      "id": "vtech-st-34",
+      "i": 3,
+      "w": "se déconnecter",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un roman",
+              "g": "m",
+              "en": "a novel"
+            },
+            {
+              "w": "un puzzle",
+              "g": "m",
+              "en": "a jigsaw"
+            },
+            {
+              "w": "un thé à la menthe",
+              "g": "m",
+              "en": "a mint tea"
+            },
+            {
+              "w": "un vieux disque",
+              "g": "m",
+              "en": "an old record"
+            },
+            {
+              "w": "une tisane",
+              "g": "f",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "une bande dessinée",
+              "g": "f",
+              "en": "a comic book"
+            },
+            {
+              "w": "une grille de mots croisés",
+              "g": "f",
+              "en": "a crossword"
+            },
+            {
+              "w": "une couverture",
+              "g": "f",
+              "en": "a blanket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un concert",
+              "g": "m",
+              "en": "a concert"
+            },
+            {
+              "w": "un karaoké",
+              "g": "m",
+              "en": "a karaoke night"
+            },
+            {
+              "w": "un festival",
+              "g": "m",
+              "en": "a festival"
+            },
+            {
+              "w": "un tournoi de bowling",
+              "g": "m",
+              "en": "a bowling tournament"
+            },
+            {
+              "w": "une fête",
+              "g": "f",
+              "en": "a party"
+            },
+            {
+              "w": "une soirée dansante",
+              "g": "f",
+              "en": "a dance night"
+            },
+            {
+              "w": "une course de nuit",
+              "g": "f",
+              "en": "a night run"
+            },
+            {
+              "w": "une réunion d’anciens élèves",
+              "g": "f",
+              "en": "a school reunion"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je me suis déconnecté de tout. Il me reste {A+}, un fauteuil et la pluie. Les copains m’attendent à {B+}. Ils attendront.",
+        "f": "Je me suis déconnecté de tout. Il me reste {A+}, un fauteuil et la pluie. Les copains m’attendent à {B+}. Ils attendront."
+      },
+      "en": "I’ve logged out of everything. What I have left is {A+}, an armchair and the rain. My friends are expecting me at {B+}. They can wait.",
+      "ask": "Where will he be tonight?",
+      "answers": [
+        {
+          "t": "At home with the {A}",
+          "r": "right"
+        },
+        {
+          "t": "At the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "At the {B}, with the {A}",
+          "r": "added"
+        },
+        {
+          "t": "At the {B}, but very late",
+          "r": "part"
+        },
+        {
+          "t": "Outside in the rain",
+          "r": "literal"
+        },
+        {
+          "t": "At work",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Ils attendront\" means: I’m not coming. The armchair has won."
+    },
+    {
+      "id": "vtech-st-35",
+      "i": 2,
+      "w": "se connecter",
+      "v": "literal@5",
+      "say": "Pour me connecter, j’ai coché « rester connecté ». C’était il y a six heures. J’aimerais manger, mais j’ai donné ma parole.",
+      "en": "To log in, I ticked 'stay logged in'. That was six hours ago. I’d like to eat, but I gave my word.",
+      "ask": "Why is he still at the computer?",
+      "answers": [
+        {
+          "t": "He thinks he promised to stay",
+          "r": "right"
+        },
+        {
+          "t": "He has too much work",
+          "r": "lost"
+        },
+        {
+          "t": "He is tied to his chair",
+          "r": "literal"
+        },
+        {
+          "t": "He can’t find the exit button",
+          "r": "part"
+        },
+        {
+          "t": "He isn’t hungry yet",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody is about to call",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Rester connecté\" is about the account. He thinks he has to stay there himself."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vtech-wf-1",
+      "i": 22,
+      "w": "faire une sauvegarde",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il n’avait pas ___ de sauvegarde. Maintenant, il réécrit son roman de mémoire. Il se souvient surtout du ___.",
+      "en": "He hadn’t made a backup. Now he’s rewriting his novel from memory. What he remembers best is the title.",
+      "options": [
+        [
+          "fait",
+          "titre"
+        ],
+        [
+          "fait",
+          "texte entier"
+        ],
+        [
+          "oublié",
+          "texte entier"
+        ],
+        [
+          "fait",
+          "moindre détail"
+        ],
+        [
+          "oublié",
+          "titre"
+        ],
+        [
+          "perdu",
+          "moindre détail"
+        ]
+      ],
+      "why": "After two years of work, the title is all that’s left in his head."
+    },
+    {
+      "id": "vtech-wf-2",
+      "i": 25,
+      "w": "allumer",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Si ___ la lumière, je réveille le chat. Si je reste dans le noir, je marche sur le chat.",
+      "en": "If I turn on the light, I’ll wake the cat. If I stay in the dark, I’ll step on the cat.",
+      "options": [
+        [
+          "j’allume"
+        ],
+        [
+          "j’éteins"
+        ],
+        [
+          "j’achète"
+        ],
+        [
+          "j’oublie"
+        ],
+        [
+          "j’économise"
+        ],
+        [
+          "j’évite"
+        ]
+      ],
+      "why": "The choice is between light and dark, and only light wakes the cat."
+    },
+    {
+      "id": "vtech-wf-3",
+      "i": 16,
+      "w": "enregistrer",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai ___ un message vocal pour m’excuser. Il dure neuf minutes. Maintenant, je dois m’excuser pour le ___.",
+      "en": "I recorded a voice message to say sorry. It lasts nine minutes. Now I have to say sorry for the message.",
+      "options": [
+        [
+          "enregistré",
+          "message"
+        ],
+        [
+          "enregistré",
+          "silence"
+        ],
+        [
+          "effacé",
+          "message"
+        ],
+        [
+          "enregistré",
+          "cadeau"
+        ],
+        [
+          "effacé",
+          "silence"
+        ],
+        [
+          "reçu",
+          "cadeau"
+        ]
+      ],
+      "why": "Nine minutes of excuses is worse than what he had done."
+    },
+    {
+      "id": "vtech-wf-4",
+      "i": 26,
+      "w": "couper le son",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "J’ai ___ le son du match. Tu venais de ___. Je te dirai le score demain.",
+      "en": "I muted the match. You had just fallen asleep. I’ll tell you the score tomorrow.",
+      "options": [
+        [
+          "coupé",
+          "t’endormir"
+        ],
+        [
+          "monté",
+          "t’endormir"
+        ],
+        [
+          "coupé",
+          "te réveiller"
+        ],
+        [
+          "monté",
+          "te réveiller"
+        ],
+        [
+          "coupé",
+          "arriver"
+        ],
+        [
+          "monté",
+          "arriver"
+        ]
+      ],
+      "why": "The score can wait until tomorrow because somebody is asleep now."
+    },
+    {
+      "id": "vtech-wf-5",
+      "i": 28,
+      "w": "bloquer",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Je ne voulais pas vous ___. Mon petit-fils adore le bouton rouge. Vos appels passent de nouveau.",
+      "en": "I didn’t mean to block you. My grandson loves the red button. Your calls are getting through again.",
+      "options": [
+        [
+          "bloquer"
+        ],
+        [
+          "réveiller"
+        ],
+        [
+          "vexer"
+        ],
+        [
+          "contredire"
+        ],
+        [
+          "surprendre"
+        ],
+        [
+          "ennuyer"
+        ]
+      ],
+      "why": "The calls hadn’t been getting through, because of the red button."
+    },
+    {
+      "id": "vtech-wf-6",
+      "i": 11,
+      "w": "installer",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "J’ai ___ cette étagère sans lire la notice. Elle ___ encore. Par admiration pour moi, je suppose.",
+      "en": "I installed this shelf without reading the instructions. It’s still holding. Out of admiration for me, I suppose.",
+      "options": [
+        [
+          "installé",
+          "tient"
+        ],
+        [
+          "installé",
+          "tombe"
+        ],
+        [
+          "évité",
+          "tombe"
+        ],
+        [
+          "installé",
+          "manque"
+        ],
+        [
+          "évité",
+          "manque"
+        ],
+        [
+          "vendu",
+          "tombe"
+        ]
+      ],
+      "why": "He takes the credit for something that is really a miracle."
+    },
+    {
+      "id": "vtech-wf-7",
+      "i": 7,
+      "w": "sauvegarder",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Tu as ___ mon roman sous le nom « truc » ? Deux ans de travail, et pour toi, c’est ___ ?",
+      "en": "You saved my novel under the name 'thing'? Two years' work, and to you it’s just a thing?",
+      "options": [
+        [
+          "sauvegardé",
+          "un truc"
+        ],
+        [
+          "sauvegardé",
+          "un chef-d’œuvre"
+        ],
+        [
+          "lu",
+          "un chef-d’œuvre"
+        ],
+        [
+          "sauvegardé",
+          "un trésor"
+        ],
+        [
+          "lu",
+          "un succès"
+        ],
+        [
+          "sauvegardé",
+          "un succès"
+        ]
+      ],
+      "why": "The name of the file hurts him, because it says what the other person thinks."
+    },
+    {
+      "id": "vtech-wf-8",
+      "i": 4,
+      "w": "recharger",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "Je ___ juste mon portable, et tout l’immeuble s’est retrouvé dans le noir !",
+      "en": "I was only charging my phone, and the whole building ended up in the dark!",
+      "options": [
+        [
+          "rechargeais"
+        ],
+        [
+          "nettoyais"
+        ],
+        [
+          "cherchais"
+        ],
+        [
+          "décorais"
+        ],
+        [
+          "admirais"
+        ],
+        [
+          "rangeais"
+        ]
+      ],
+      "why": "Only charging uses the building’s electricity."
+    },
+    {
+      "id": "vtech-wf-9",
+      "i": 19,
+      "w": "coller",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "J’ai ___ la même excuse dans trois messages. Deux de ces personnes habitent ___. C’est fini pour moi.",
+      "en": "I pasted the same excuse into three messages. Two of those people live together. I’m done for.",
+      "options": [
+        [
+          "collé",
+          "ensemble"
+        ],
+        [
+          "collé",
+          "loin d’ici"
+        ],
+        [
+          "évité",
+          "ensemble"
+        ],
+        [
+          "collé",
+          "à l’étranger"
+        ],
+        [
+          "évité",
+          "loin d’ici"
+        ],
+        [
+          "collé",
+          "seules"
+        ]
+      ],
+      "why": "The two of them will compare messages at breakfast."
+    },
+    {
+      "id": "vtech-wf-10",
+      "i": 10,
+      "w": "liker",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Tu as ___ la photo de mon plâtre. J’aimerais savoir ce que tu as ___ : la couleur ou la fracture ?",
+      "en": "You liked the photo of my plaster cast. I’d like to know what you liked: the colour or the broken bone?",
+      "options": [
+        [
+          "liké",
+          "aimé"
+        ],
+        [
+          "liké",
+          "détesté"
+        ],
+        [
+          "supprimé",
+          "aimé"
+        ],
+        [
+          "liké",
+          "réparé"
+        ],
+        [
+          "supprimé",
+          "réparé"
+        ],
+        [
+          "raté",
+          "aimé"
+        ]
+      ],
+      "why": "A like means that you like something, so he asks what it was."
+    },
+    {
+      "id": "vtech-wf-11",
+      "i": 20,
+      "w": "répondre à un message",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Elle a enfin ___ à mon message de quatre pages, en trois mots : « Qui êtes-vous ? »",
+      "en": "She has finally replied to my four-page message, in three words: 'Who are you?'",
+      "options": [
+        [
+          "répondu"
+        ],
+        [
+          "survécu"
+        ],
+        [
+          "échappé"
+        ],
+        [
+          "résisté"
+        ],
+        [
+          "pensé"
+        ],
+        [
+          "renoncé"
+        ]
+      ],
+      "why": "The three words are her answer."
+    },
+    {
+      "id": "vtech-wf-12",
+      "i": 13,
+      "w": "scroller",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "J’ai ___ trop vite sur une pub pour des chaises, puis je me suis senti ___. Elles avaient l’air si seules.",
+      "en": "I scrolled too fast past an advert for chairs, and then I felt guilty. They looked so lonely.",
+      "options": [
+        [
+          "scrollé",
+          "coupable"
+        ],
+        [
+          "scrollé",
+          "fier"
+        ],
+        [
+          "scrollé",
+          "soulagé"
+        ],
+        [
+          "freiné",
+          "fier"
+        ],
+        [
+          "freiné",
+          "tranquille"
+        ],
+        [
+          "scrollé",
+          "tranquille"
+        ]
+      ],
+      "why": "He feels sorry for some chairs that he didn’t look at properly."
+    },
+    {
+      "id": "vtech-wf-13",
+      "i": 21,
+      "w": "swiper",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai ___ à gauche sur ma propre cousine. À Noël, je vais m’asseoir ___ d’elle.",
+      "en": "I swiped left on my own cousin. At Christmas I’m going to sit far away from her.",
+      "options": [
+        [
+          "swipé",
+          "loin"
+        ],
+        [
+          "swipé",
+          "près"
+        ],
+        [
+          "tourné",
+          "près"
+        ],
+        [
+          "swipé",
+          "en face"
+        ],
+        [
+          "tourné",
+          "tout près"
+        ],
+        [
+          "swipé",
+          "tout à côté"
+        ]
+      ],
+      "why": "He turned down his own cousin in a dating app and would rather not talk about it."
+    },
+    {
+      "id": "vtech-wf-14",
+      "i": 1,
+      "w": "mettre en ligne",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "J’ai ___ une photo de brouillard. On ne voit rien. Mille inconnus l’adorent.",
+      "en": "I uploaded a photo of fog. You can’t see a thing. A thousand strangers love it.",
+      "options": [
+        [
+          "mis en ligne"
+        ],
+        [
+          "perdu"
+        ],
+        [
+          "caché"
+        ],
+        [
+          "déchiré"
+        ],
+        [
+          "refusé"
+        ],
+        [
+          "imaginé"
+        ]
+      ],
+      "why": "A thousand strangers can only love what they can find online."
+    },
+    {
+      "id": "vtech-wf-15",
+      "i": 3,
+      "w": "se déconnecter",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je me suis ___ des réseaux hier, et j’ai découvert une ___ dans mon salon. Ils sont quatre, ils sont très sympas.",
+      "en": "I logged out of social media yesterday and discovered a family in my living room. There are four of them, and they’re very nice.",
+      "options": [
+        [
+          "déconnecté",
+          "famille"
+        ],
+        [
+          "déconnecté",
+          "notification"
+        ],
+        [
+          "inspiré",
+          "notification"
+        ],
+        [
+          "déconnecté",
+          "publicité"
+        ],
+        [
+          "inspiré",
+          "publicité"
+        ],
+        [
+          "moqué",
+          "notification"
+        ]
+      ],
+      "why": "He had been online for so long that he’d forgotten them."
+    },
+    {
+      "id": "vtech-wf-16",
+      "i": 29,
+      "w": "s’abonner",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Je me suis ___ au journal du soir. Il arrive le lendemain matin. Je sais donc tout avec un jour de ___.",
+      "en": "I subscribed to the evening paper. It arrives the next morning. So I know everything one day late.",
+      "options": [
+        [
+          "abonné",
+          "retard"
+        ],
+        [
+          "abonné",
+          "avance"
+        ],
+        [
+          "opposé",
+          "avance"
+        ],
+        [
+          "abonné",
+          "congé"
+        ],
+        [
+          "opposé",
+          "retard"
+        ],
+        [
+          "abonné",
+          "pluie"
+        ]
+      ],
+      "why": "An evening paper in the morning brings yesterday’s news."
+    },
+    {
+      "id": "vtech-wf-17",
+      "i": 12,
+      "w": "redémarrer",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il a crié sur l’imprimante pendant une heure. Je l’ai ___. Elle imprime.",
+      "en": "He shouted at the printer for an hour. I restarted it. It’s printing.",
+      "options": [
+        [
+          "redémarrée"
+        ],
+        [
+          "photographiée"
+        ],
+        [
+          "débranchée"
+        ],
+        [
+          "cachée"
+        ],
+        [
+          "vendue"
+        ],
+        [
+          "décorée"
+        ]
+      ],
+      "why": "It’s working again, so something really helped."
+    },
+    {
+      "id": "vtech-wf-18",
+      "i": 24,
+      "w": "transférer",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je t’ai ___ le message de ta sœur. Elle y parle de ton ___. Oh non. C’était une surprise ?",
+      "en": "I forwarded you your sister’s message. She talks about your present in it. Oh no. Was it a surprise?",
+      "options": [
+        [
+          "transféré",
+          "cadeau"
+        ],
+        [
+          "transféré",
+          "adresse mail"
+        ],
+        [
+          "caché",
+          "dentiste"
+        ],
+        [
+          "transféré",
+          "parapluie"
+        ],
+        [
+          "caché",
+          "parapluie"
+        ],
+        [
+          "transféré",
+          "dentiste"
+        ]
+      ],
+      "why": "He has given something away that should have stayed secret."
+    },
+    {
+      "id": "vtech-wf-19",
+      "i": 2,
+      "w": "se connecter",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Pour me ___, j’ai dû demander le mot de passe au serveur. C’était ma plus longue ___ de la semaine.",
+      "en": "To log in, I had to ask the waiter for the password. It was my longest conversation of the week.",
+      "options": [
+        [
+          "connecter",
+          "conversation"
+        ],
+        [
+          "connecter",
+          "sieste"
+        ],
+        [
+          "réveiller",
+          "sieste"
+        ],
+        [
+          "connecter",
+          "absence"
+        ],
+        [
+          "réveiller",
+          "conversation"
+        ],
+        [
+          "connecter",
+          "promenade"
+        ]
+      ],
+      "why": "One question to a waiter was all the company he had."
+    },
+    {
+      "id": "vtech-wf-20",
+      "i": 18,
+      "w": "copier",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Tu étais malade. Je t’ai ___ le cours. Seize pages. Dans ta boîte aux lettres.",
+      "en": "You were ill. I copied the lesson for you. Sixteen pages. In your letter box.",
+      "options": [
+        [
+          "copié"
+        ],
+        [
+          "raconté"
+        ],
+        [
+          "caché"
+        ],
+        [
+          "épargné"
+        ],
+        [
+          "chanté"
+        ],
+        [
+          "déconseillé"
+        ]
+      ],
+      "why": "Sixteen pages in the letter box: it’s all on paper."
+    },
+    {
+      "id": "vtech-wf-21",
+      "i": 6,
+      "w": "taper au clavier",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Je ___ tout doucement au clavier, parce que le bébé ___ à côté. J’ai longtemps travaillé dans un musée de la plume.",
+      "en": "I’m typing very softly, because the baby is asleep next door. I worked in a feather museum for a long time.",
+      "options": [
+        [
+          "tape",
+          "dort"
+        ],
+        [
+          "tape",
+          "joue"
+        ],
+        [
+          "chante",
+          "joue"
+        ],
+        [
+          "tape",
+          "crie"
+        ],
+        [
+          "joue",
+          "crie"
+        ],
+        [
+          "tape",
+          "rit"
+        ]
+      ],
+      "why": "You only have to be quiet for somebody who is asleep."
+    },
+    {
+      "id": "vtech-wf-22",
+      "i": 15,
+      "w": "publier",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "J’ai ___ un livre de trois pages. Les génies vont droit au ___.",
+      "en": "I’ve published a three-page book. Geniuses get straight to the point.",
+      "options": [
+        [
+          "publié",
+          "but"
+        ],
+        [
+          "publié",
+          "dentiste"
+        ],
+        [
+          "perdu",
+          "but"
+        ],
+        [
+          "publié",
+          "garage"
+        ],
+        [
+          "brûlé",
+          "but"
+        ],
+        [
+          "publié",
+          "hasard"
+        ]
+      ],
+      "why": "He sells \"very short\" as proof of genius."
+    },
+    {
+      "id": "vtech-wf-23",
+      "i": 8,
+      "w": "supprimer",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Ne ___ pas cette photo ! C’est la seule où mes cheveux m’obéissent.",
+      "en": "Don’t delete this photo! It’s the only one where my hair does what I say.",
+      "options": [
+        [
+          "supprime"
+        ],
+        [
+          "like"
+        ],
+        [
+          "imprime"
+        ],
+        [
+          "agrandis"
+        ],
+        [
+          "partage"
+        ],
+        [
+          "encadre"
+        ]
+      ],
+      "why": "The only good photo must not disappear."
+    },
+    {
+      "id": "vtech-wf-24",
+      "i": 23,
+      "w": "connecter",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "J’ai ___ la sonnette au grille-pain, et maintenant chaque visiteur reçoit une ___ !",
+      "en": "I’ve connected the doorbell to the toaster, and now every visitor gets a slice of toast!",
+      "options": [
+        [
+          "connecté",
+          "tartine"
+        ],
+        [
+          "connecté",
+          "facture"
+        ],
+        [
+          "comparé",
+          "tartine"
+        ],
+        [
+          "connecté",
+          "glace"
+        ],
+        [
+          "préféré",
+          "facture"
+        ],
+        [
+          "comparé",
+          "glace"
+        ]
+      ],
+      "why": "Somebody rings, and the toaster starts."
+    },
+    {
+      "id": "vtech-wf-25",
+      "i": 27,
+      "w": "mettre à jour",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Ils ont ___ l’appli. J’ai cherché une heure le bouton qui me faisait ___ du temps.",
+      "en": "They’ve updated the app. I spent an hour looking for the button that saved me time.",
+      "options": [
+        [
+          "mis à jour",
+          "gagner"
+        ],
+        [
+          "mis à jour",
+          "perdre"
+        ],
+        [
+          "félicité",
+          "perdre"
+        ],
+        [
+          "mis à jour",
+          "regretter"
+        ],
+        [
+          "admiré",
+          "gagner"
+        ],
+        [
+          "admiré",
+          "regretter"
+        ]
+      ],
+      "why": "He lost an hour looking for something that saves time."
+    },
+    {
+      "id": "vtech-wf-26",
+      "i": 5,
+      "w": "cliquer",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "« ___ ici pour continuer. » J’ai essayé avec la voix, avec le regard, puis avec la souris. C’était la souris.",
+      "en": "'Click here to continue.' I tried with my voice, with a look, and then with the mouse. It was the mouse.",
+      "options": [
+        [
+          "Cliquez"
+        ],
+        [
+          "Attendez"
+        ],
+        [
+          "Chantez"
+        ],
+        [
+          "Signez"
+        ],
+        [
+          "Souriez"
+        ],
+        [
+          "Dormez"
+        ]
+      ],
+      "why": "The mouse was what worked."
+    },
+    {
+      "id": "vtech-wf-27",
+      "i": 0,
+      "w": "télécharger",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il a ___ une appli pour moins regarder son téléphone. Il la ___ toutes les cinq minutes.",
+      "en": "He downloaded an app to look at his phone less. He looks at it every five minutes.",
+      "options": [
+        [
+          "téléchargé",
+          "regarde"
+        ],
+        [
+          "téléchargé",
+          "oublie"
+        ],
+        [
+          "supprimé",
+          "oublie"
+        ],
+        [
+          "téléchargé",
+          "évite"
+        ],
+        [
+          "supprimé",
+          "évite"
+        ],
+        [
+          "supprimé",
+          "consulte"
+        ]
+      ],
+      "why": "The app against looking gives him one more thing to look at."
+    },
+    {
+      "id": "vtech-wf-28",
+      "i": 28,
+      "w": "bloquer",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Je l’ai ___ hier soir. Ce matin, je l’ai débloqué pour lui demander s’il était ___.",
+      "en": "I blocked him last night. This morning I unblocked him to ask if he was angry.",
+      "options": [
+        [
+          "bloqué",
+          "fâché"
+        ],
+        [
+          "bloqué",
+          "ravi"
+        ],
+        [
+          "appelé",
+          "fâché"
+        ],
+        [
+          "bloqué",
+          "flatté"
+        ],
+        [
+          "appelé",
+          "ravi"
+        ],
+        [
+          "invité",
+          "flatté"
+        ]
+      ],
+      "why": "He blocked him, and then he worried about the other man’s feelings."
+    },
+    {
+      "id": "vtech-wf-29",
+      "i": 14,
+      "w": "diffuser",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Ils vont ___ mon interview à quatre heures du matin. Mon public sera ma mère et un hibou.",
+      "en": "They’re going to broadcast my interview at four in the morning. My audience will be my mother and an owl.",
+      "options": [
+        [
+          "diffuser"
+        ],
+        [
+          "annuler"
+        ],
+        [
+          "interdire"
+        ],
+        [
+          "perdre"
+        ],
+        [
+          "refuser"
+        ],
+        [
+          "oublier"
+        ]
+      ],
+      "why": "There is an audience, if a small one, so it’s on air."
+    },
+    {
+      "id": "vtech-wf-30",
+      "i": 5,
+      "w": "cliquer",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "J’ai ___ sur « surprends-moi ». Des gens heureux sont apparus. J’ai ___ un problème.",
+      "en": "I clicked on 'surprise me'. Happy people appeared. I reported a problem.",
+      "options": [
+        [
+          "cliqué",
+          "signalé"
+        ],
+        [
+          "cliqué",
+          "résolu"
+        ],
+        [
+          "insisté",
+          "résolu"
+        ],
+        [
+          "cliqué",
+          "évité"
+        ],
+        [
+          "hésité",
+          "évité"
+        ],
+        [
+          "cliqué",
+          "oublié"
+        ]
+      ],
+      "why": "For her, so much cheerfulness is a technical fault."
+    },
+    {
+      "id": "vtech-wf-31",
+      "i": 26,
+      "w": "couper le son",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je ___ le son des infos et je regarde les cravates. Tout de suite, le monde va ___.",
+      "en": "I mute the news and look at the ties. Right away, the world is doing better.",
+      "options": [
+        [
+          "coupe",
+          "mieux"
+        ],
+        [
+          "coupe",
+          "plus mal"
+        ],
+        [
+          "monte",
+          "mieux"
+        ],
+        [
+          "monte",
+          "moins bien"
+        ],
+        [
+          "coupe",
+          "trop vite"
+        ],
+        [
+          "monte",
+          "trop vite"
+        ]
+      ],
+      "why": "Without the sound there’s no bad news left, only ties."
+    },
+    {
+      "id": "vtech-wf-32",
+      "i": 17,
+      "w": "imprimer",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "J’ai ___ la photo de ma clé. La porte n’accepte pas le papier.",
+      "en": "I printed the photo of my key. The door doesn’t accept paper.",
+      "options": [
+        [
+          "imprimé"
+        ],
+        [
+          "envoyé"
+        ],
+        [
+          "effacé"
+        ],
+        [
+          "liké"
+        ],
+        [
+          "regardé"
+        ],
+        [
+          "agrandi à l’écran"
+        ]
+      ],
+      "why": "The door was offered paper, so the photo had been printed."
+    },
+    {
+      "id": "vtech-wf-33",
+      "i": 10,
+      "w": "liker",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il ___ ses propres photos, puis il remercie ses ___.",
+      "en": "He likes his own photos, and then he thanks his admirers.",
+      "options": [
+        [
+          "like",
+          "admirateurs"
+        ],
+        [
+          "like",
+          "ennemis"
+        ],
+        [
+          "supprime",
+          "critiques"
+        ],
+        [
+          "like",
+          "critiques"
+        ],
+        [
+          "cache",
+          "ennemis"
+        ],
+        [
+          "cache",
+          "critiques"
+        ]
+      ],
+      "why": "He is the only one who likes them, so he’s thanking himself."
+    },
+    {
+      "id": "vtech-wf-34",
+      "i": 9,
+      "w": "faire une recherche",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "J’ai fait une ___ : « comment dire non ». Une offre est apparue. J’ai dit ___. Je suis abonné jusqu’en 2031.",
+      "en": "I did a search: 'how to say no'. An offer came up. I said yes. I’m a subscriber until 2031.",
+      "options": [
+        [
+          "recherche",
+          "oui"
+        ],
+        [
+          "recherche",
+          "non"
+        ],
+        [
+          "sieste",
+          "non"
+        ],
+        [
+          "recherche",
+          "jamais"
+        ],
+        [
+          "promenade",
+          "jamais"
+        ],
+        [
+          "recherche",
+          "stop"
+        ]
+      ],
+      "why": "Subscribed until 2031: he hasn’t learned to say no yet."
+    },
+    {
+      "id": "vtech-wf-35",
+      "i": 4,
+      "w": "recharger",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Mon portable se ___ dans la cuisine, alors on a dû se ___. J’ai été drôle deux fois.",
+      "en": "My phone was charging in the kitchen, so we had to talk to each other. I was funny twice.",
+      "options": [
+        [
+          "rechargeait",
+          "parler"
+        ],
+        [
+          "rechargeait",
+          "filmer"
+        ],
+        [
+          "vendait",
+          "filmer"
+        ],
+        [
+          "rechargeait",
+          "téléphoner"
+        ],
+        [
+          "vendait",
+          "téléphoner"
+        ],
+        [
+          "rechargeait",
+          "taire"
+        ]
+      ],
+      "why": "Without the phone, they had to have a conversation, and he survived it."
+    }
+  ]
+}
