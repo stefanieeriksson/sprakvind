@@ -383,8 +383,8 @@ my homework every evening", not "The cat is sleeping on the sofa". **Slots** (do
 Slots shares of the pack's `x` get an `xs`: global ones use a kind from the language's `languages/<code>/slots.json`
 and keep its promise, local ones carry Local alternatives of their own (fewer only where no more fit naturally). Only where a slot fits naturally; a language
 without `slots.json` yet gets no global slots (say so in the PR). Write each language's own sentences and questions: don't translate the English pack's
-(or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js` and
-`python3 tests/smoke.py --update-ids`.
+(or any other language's) sentences literally; natural, everyday phrasing in that language comes first. Do a separate review pass for natural, correct language. Run `node tools/check.js`.
+No card ids to record (31 Dec 2026): leave `tests/card_ids/` alone.
 
 **X01 and other additions:** append the words at the end of the named pack (never reorder or remove words).
 
@@ -632,9 +632,12 @@ A word never gets the same voice twice: if the next slot's voice is already on t
 - In the language itself, written fresh in that language: don't translate another language's voiced file.
 - Where words change with the speaker's gender (es, fr…), use the voice's gender from docs/voices.md, always.
 - Easy (A1–A2). Use the tense that sounds natural; mostly present.
-- Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show.
+- Gentle: no meanness, nothing sad or scary, nothing that needs knowing a TV show. No jokes about weight, dieting or
+  calories (her rule, 31 Dec 2026).
 - Shows the voice through how the person talks and reacts. No favourite object made up for them.
 - A voice's main trait shows in about half of its sentences; the others are ordinary sentences with a small touch.
+- A voice with an **Ideas** list in docs/voices.md (Literal, Fewwords): follow the rules above the voices there. Each
+  idea at most once per pack, about a third of the lines without one, and first the ideas the related packs didn't use.
 - Within one voice: each item of its description at most once in 10 sentences, no word from the description repeated,
   varied openings, no catchphrase or pet word twice, and no famous catchphrases.
 - At most one "!" in three sentences per voice. No semicolons.
@@ -759,6 +762,11 @@ they exist; never change or renumber what's there):
   `c` and `n`, not only `c`), so the question varies as much as it can. In English base-language fields never put
   "a" or "an" before a plug (it would give "a apple"): use "the {A}", or rephrase. Read the line with three different words from each plug: if any
   sounds wrong, narrow the plug with `words` / `not` / `tag`.
+- **"The" or "my" for a thing the listener already knows** (31 Dec 2026): in English lines `{A+}` gives "a vase", which is
+  wrong once the thing is known ("Mum hid a vase… she forgot to hide a teapot"). Write "the {A}" or "my {A}". In
+  Swedish the word list can hold the definite form instead (`"en": "vasen"`), so `{A+}` gives "vasen". Read every
+  filled-in line aloud, in both languages.
+- **No jokes about weight, dieting or calories** (her rule, 31 Dec 2026).
 - **What fits?:** Gaps share of one-gap and two-gap sentences. Six options, the first is the right one; every
   option fits the grammar, only the first fits the meaning; the clue is elsewhere in the sentence (a "but", an "and
   then", a tone). **One-gap questions:** every wrong option must make a sensible sentence if you read only the gap's
@@ -771,7 +779,8 @@ they exist; never change or renumber what's there):
 - Japanese: not this recipe.
 
 **Check before the PR:** `node tools/sense-check.js languages/<code>/sense/<pack>.json` (no errors). Then a
-separate review pass: read every question as a player would; for every What fits? check that truly only the first
+separate review pass: read every question as a player would; for every What fits? put **each wrong option into the
+whole sentence** and read it: if it also makes sense, even as a joke, change the option or the sentence, so truly only the first
 option fits; for every Subtext check there is only one defensible answer; replace anything doubtful, flat, or wrong
 in the language. Change nothing outside `languages/<code>/sense/`.
 
