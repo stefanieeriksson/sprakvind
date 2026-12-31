@@ -32,10 +32,10 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
 | P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
 | P03 | `money` | Shopping (was Shopping & money) | A2 | 32 | 2026-12-13 | No own pack icon yet (uses `ciudad`). Split 20 Dec 2026: cash, card, coin, purse, budget moved to `bank`. |
-| P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 |  |  |
+| P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 | 2026-12-31 |  |
 | P05 | `enviro` | Climate & environment | B1 | 37 |  |  |
 | P06 | `tech` | Technology & internet | B1 | 40 |  |  |
-| P07 | `relat` | Relationships | B1 | 25 |  |  |
+| P07 | `relat` | Relationships | B1 | 25 | 2026-12-31 |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
@@ -53,28 +53,33 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P22 | `vtravel` | Verbs (Travel & outdoors) | A2 | 25 | 2026-12-20 |  |
 | P23 | `adj4` | Adjectives 4 | B2 | 30 | 2026-12-20 |  |
 | P24 | `adv4` | Adverbs 4 | B2 | 25 | 2026-12-20 |  |
-| P25 | `vrelat` | Verbs (Relationships) | B1 | 25 |  |  |
-| P26 | `vtech` | Verbs (Media & tech) | B1 | 25 |  |  |
-| P27 | `vwork` | Verbs (Work) | B2 | 25 |  |  |
-| P28 | `vfree` | Verbs (Free time) | A2 | 25 |  |  |
-| P29 | `verb4` | Verbs 4 | A2 | 30 |  |  |
-| P30 | `verb5` | Verbs 5 | B1 | 30 |  |  |
-| P31 | `verb6` | Verbs 6 | B2 | 30 |  |  |
-| P32 | `vcook` | Verbs (Kitchen) | A2 | 30 |  |  |
-| P33 | `adj5` | Adjectives 5 | A2 | 30 |  |  |
-| P34 | `adj6` | Adjectives 6 | B1 | 30 |  |  |
-| P35 | `adj7` | Adjectives 7 | B2 | 30 |  |  |
-| P36 | `adv5` | Adverbs 5 | A2 | 31 |  |  |
-| P37 | `adv6` | Adverbs 6 | B1 | 30 |  |  |
-| P38 | `adv7` | Adverbs 7 | B2 | 30 |  |  |
-| P39 | `emotion` | Emotions | B1 | 30 |  |  |
-| P40 | `person` | Personality | B1 | 31 |  |  |
+| P25 | `vrelat` | Verbs (Relationships) | B1 | 25 | 2026-12-31 |  |
+| P26 | `vtech` | Verbs (Media & tech) | B1 | 25 | 2026-12-31 |  |
+| P27 | `vwork` | Verbs (Work) | B2 | 27 | 2026-12-31 |  |
+| P28 | `vfree` | Verbs (Free time) | A2 | 25 | 2026-12-31 |  |
+| P29 | `verb4` | Verbs 4 | A2 | 30 | 2026-12-31 |  |
+| P30 | `verb5` | Verbs 5 | B1 | 30 | 2026-12-31 |  |
+| P31 | `verb6` | Verbs 6 | B2 | 30 | 2026-12-31 |  |
+| P32 | `vcook` | Verbs (Kitchen) | A2 | 30 | 2026-12-31 |  |
+| P33 | `adj5` | Adjectives 5 | A2 | 30 | 2026-12-31 |  |
+| P34 | `adj6` | Adjectives 6 | B1 | 30 | 2026-12-31 |  |
+| P35 | `adj7` | Adjectives 7 | B2 | 30 | 2026-12-31 |  |
+| P36 | `adv5` | Adverbs 5 | A2 | 31 | 2026-12-31 |  |
+| P37 | `adv6` | Adverbs 6 | B1 | 30 | 2026-12-31 |  |
+| P38 | `adv7` | Adverbs 7 | B2 | 30 | 2026-12-31 |  |
+| P39 | `emotion` | Emotions | B1 | 30 | 2026-12-31 |  |
+| P40 | `person` | Personality | B1 | 31 | 2026-12-31 |  |
+| P41 | `verb7` | Verbs 7 | B2 | 40 |  |  |
+| P42 | `verb8` | Verbs 8 | B2 | 40 |  |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
-| X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 5 |  |  |
+| X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 3 |  |  |
 | X03 | (`adj4`) | Additions to Adjectives 4 | B1 | 10 |  |  |
 | X04 | (`adv4`) | Additions to Adverbs 4 | A2 | 5 |  |  |
 | X05 | (`time`) | Additions to Time & calendar | A2 | 6 |  |  |
 | X06 | (`feel`) | Additions to Feelings & character | B1 | 3 |  |  |
+| X07 | (`verb4`) | Additions to Verbs 4 | A2 | 20 |  |  |
+| X08 | (`verb5`) | Additions to Verbs 5 | B1 | 20 |  |  |
+| X09 | (`verb6`) | Additions to Verbs 6 | B2 | 20 |  |  |
 
 **The 31 Dec 2026 batch** (agreed with her): P40 first, she reads it, then P04, P07, P25, P26, P28 and P29–P39, one pack at a
 time, one AI chat per pack, not Japanese. P27 is the spare. After them, "Pack backfill" for `verb2`, `verb3`, `adj2`,
@@ -83,13 +88,16 @@ time, one AI chat per pack, not Japanese. P27 is the spare. After them, "Pack ba
 Life areas (`area`) for the batch: `core` for the numbered packs, `home` P04, `people` P07, P25, P39 and P40, `work` P26, `free` P28,
 `food` P32.
 
-**App work for the batch** (after P40, needs her OK; before she deploys any numbered pack): the numbered packs in order
-(`verb4` after `verb3`, … `verb6`; `adj5` after `adj4`, … `adj7`; `adv5` after `adv4`, … `adv7`: PREQ in
-js/core/progression.js); the new topic verb packs (`vroutine`, `vrelat`, `vtech`, `vfree`, `vcook`) need only Verbs, the
-first one, Solid once, like the five there are (PSOL), never a later Verbs pack; every other new pack is free to
-pick. Also pack icons, Garden flowers (js/ui/plants.js) and Verbs 4–6 in the Verbs game (`VB_PACKS`). For a word that is
+**App work for the batch.** Done on 31 Dec 2026: the unlock rules (js/core/progression.js: the numbered packs in order, PREQ; the
+topic verb packs need only Verbs, the first one, Solid once, PSOL; every other new pack is free to pick) and eight icons in
+js/core/sets.js, named after their packs (`vcook`, `vroutine`, `relat`, `vrelat`, `person`, `emotion`, `vtech`, `vfree`), set as `ic`
+in all five languages (the numbered packs keep `verb`, `adj` and `adv`). Still to do, needs her OK: Garden plants (js/ui/plants.js); Verbs 4–8 in the Verbs game (`VB_PACKS`); and for a word that is
 both an adjective and an adverb with the same spelling (only those words, mostly German): never both as options in one
 question, and (adj) or (adv) after it when it stands alone.
+
+**More verbs** (her call, 31 Dec 2026): X07–X09 bring Verbs 4, 5 and 6 up to about 50 words, close to Verbs, 2 and 3, each with a
+second concept, and P41 and P42 are Verbs 7 and 8. One AI chat does X07, X08 and X09 together, one PR per language; P41 and P42 get
+a chat each. The lists are full: no 5 extra words. Life area `core`. Verbs 7 opens after Verbs 6 and Verbs 8 after Verbs 7 (PREQ).
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
 
@@ -212,6 +220,18 @@ football, tennis, basketball, volleyball, handball, ice hockey, golf, badminton,
 darts, pool (billiards), chess, cards, board game, dominoes, hide-and-seek, tag (the chasing game), marbles, team, player,
 referee.
 
+## P41: Verbs 7 (B2)
+
+Pack id `verb7`, icon for now `verb`. Ideas and results: how people think something through, and what comes of it. Comes after Verbs 6 in order. The list is full: no extra words.
+
+to analyse, to assess, to clarify, to summarise, to distinguish, to consider, to anticipate, to speculate, to perceive, to reflect, to acknowledge, to illustrate, to indicate, to symbolise, to demonstrate, to define, to contribute, to commit to, to compensate, to compromise, to cope with, to devote, to fulfil, to obtain, to maintain, to preserve, to restore, to restrict, to eliminate, to modify, to transform, to evolve, to trigger, to enable, to generate, to expose, to exploit, to impose, to coincide, to originate from.
+
+## P42: Verbs 8 (B2)
+
+Pack id `verb8`, icon for now `verb`. Sounds, light and small movements: what faces, bodies, animals and things do, very picturable. Comes after Verbs 7 in order. The list is full: no extra words. Where one word covers two of these in a language (to blink and to wink, to growl and to roar), keep one.
+
+to stare, to glance, to blink, to wink, to frown, to yawn, to sigh, to snore, to giggle, to mumble, to hum, to hiccup, to cough, to tremble, to crawl, to sneak, to kneel, to stagger, to lean, to float, to sink, to spin, to sway, to bounce, to shine, to sparkle, to fade, to creak, to crackle, to buzz, to bark, to purr, to howl, to roar, to growl, to drip, to splash, to rattle, to overflow, to collapse.
+
 ## X01: Additions to Nature & weather (A2)
 
 Not a new pack: append these at the end of the existing `nature` pack in every language (never reorder or remove
@@ -282,7 +302,7 @@ to ignore, to pretend, to blame, to betray, to confirm, to distract, to estimate
 
 ## P32: Verbs (Kitchen) (A2)
 
-Pack id `vcook`, icon for now `verb`. Life area `food`, which has no verb pack yet: cooking and eating. To cook is already in Verbs, to taste in Verbs 2; to melt is X02.
+Pack id `vcook`, icon for now `verb`. Life area `food`, which has no verb pack yet: cooking and eating. To cook is already in Verbs, to taste in Verbs 2; to melt is X08.
 
 to boil, to fry, to chop, to stir, to peel, to grate, to slice, to roast, to grill, to simmer, to season, to whisk, to knead, to drain, to serve, to spread, to freeze, to heat up, to bake, to burn, to rinse, to weigh, to sprinkle, to chew, to sip.
 
@@ -338,7 +358,7 @@ ambitious, arrogant, cheerful, childish, clumsy, creative, down-to-earth, easy-g
 
 Append to `vsoc` in every language: the verbs from P05.
 
-to reduce, to protect, to save energy, to become extinct, to melt.
+to reduce, to save energy, to become extinct. (To protect and to melt are in X08, Verbs 5.)
 
 ## X03: Additions to Adjectives 4 (B1)
 
@@ -363,3 +383,21 @@ alarm, rush hour, nap, routine, chore, weekday.
 Append to `feel` in every language: the adjectives from P07.
 
 loyal, close, single.
+
+## X07: Additions to Verbs 4 (A2)
+
+Append to `verb4` in every language but Japanese. Hands and movement goes on, plus a second concept: small accidents.
+
+to bring, to fill, to empty, to wrap, to measure, to dig, to bite, to lick, to blow, to drag, to roll, to spill, to wipe, to point, to nod, to bend over, to chase, to trip, to bump into, to glue.
+
+## X08: Additions to Verbs 5 (B1)
+
+Append to `verb5` in every language but Japanese. Change and thinking goes on, plus a second concept: promises, and keeping things going.
+
+to exist, to consist of, to cause, to prevent, to protect, to keep, to finish, to promise, to remind, to recommend, to surprise, to disturb, to separate, to combine, to match, to explode, to melt, to remain, to react, to interest.
+
+## X09: Additions to Verbs 6 (B2)
+
+Append to `verb6` in every language but Japanese. Precise verbs go on, with a second concept: danger and defence. Leave out a word that is the same as an easier one in the language (to seek and to look for).
+
+to attack, to defend, to escape, to insult, to provoke, to punish, to reward, to resist, to surrender, to sacrifice, to tempt, to pursue, to capture, to interfere, to conceal, to reassure, to respect, to swear, to obstruct, to seek.
