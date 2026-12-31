@@ -2631,32 +2631,32 @@
       "w": "känd",
       "v": "cynic@4",
       "gaps": 2,
-      "say": "Han är så ___ att han måste tala om vem han ___.",
-      "en": "He’s so famous that he has to tell people who he is.",
+      "say": "Han är väldigt ___, säger han. Ändå måste han alltid tala om vem han ___.",
+      "en": "He’s very famous, he says. Even so, he always has to tell people who he is.",
       "options": [
         [
           "känd",
           "är"
         ],
         [
-          "lång",
+          "okänd",
           "är"
         ],
         [
-          "rik",
+          "känd",
+          "saknar"
+        ],
+        [
+          "anonym",
           "är"
         ],
         [
-          "punktlig",
+          "bortglömd",
           "är"
         ],
         [
-          "lång",
-          "gillar"
-        ],
-        [
-          "rik",
-          "gillar"
+          "okänd",
+          "saknar"
         ]
       ],
       "why": "Irony: truly famous people don’t have to say who they are."
@@ -2680,7 +2680,7 @@
           "ren"
         ],
         [
-          "känd"
+          "vacker"
         ],
         [
           "högljudd"
@@ -2745,20 +2745,20 @@
           "sitta"
         ],
         [
-          "dyr",
+          "kladdig",
           "sitta"
         ],
         [
           "torr",
-          "prata"
+          "låta bli att sitta"
+        ],
+        [
+          "fuktig",
+          "sitta"
         ],
         [
           "blöt",
-          "sova"
-        ],
-        [
-          "gammal",
-          "prata"
+          "låta bli att sitta"
         ]
       ],
       "why": "Wet paint and your trousers: that’s the warning."
@@ -2799,32 +2799,32 @@
       "w": "rik",
       "v": "bigtalk@3",
       "gaps": 2,
-      "say": "På fredag är jag ___. Kan du ___ min lunch i dag?",
-      "en": "On Friday I’ll be rich. Can you pay for my lunch today?",
+      "say": "På fredag är jag ___. Kan du ___ min lunch i dag? Jag kommer att minnas dig när jag bor i slott.",
+      "en": "On Friday I’ll be rich. Can you pay for my lunch today? I’ll remember you when I live in a castle.",
       "options": [
         [
           "rik",
           "betala"
         ],
         [
-          "rik",
-          "glömma"
-        ],
-        [
-          "punktlig",
-          "betala"
-        ],
-        [
-          "solbränd",
+          "fattig",
           "betala"
         ],
         [
           "rik",
-          "sälja"
+          "äta upp"
         ],
         [
-          "punktlig",
-          "glömma"
+          "ledig",
+          "betala"
+        ],
+        [
+          "rik",
+          "gissa"
+        ],
+        [
+          "ledig",
+          "äta upp"
         ]
       ],
       "why": "He promises money for Friday because he has none today."
@@ -2881,16 +2881,16 @@
           "öppen"
         ],
         [
-          "ren"
+          "olåst"
         ],
         [
-          "vacker"
+          "på glänt"
         ],
         [
-          "bred"
+          "vidöppen"
         ],
         [
-          "upplyst"
+          "borta"
         ]
       ],
       "why": "You climb in through a window when you can’t use the door."
@@ -2989,7 +2989,7 @@
           "ett stearinljus"
         ],
         [
-          "billigt",
+          "lantligt",
           "en app"
         ],
         [
@@ -2997,8 +2997,8 @@
           "ett lösenord"
         ],
         [
-          "litet",
-          "en app"
+          "modernt",
+          "en tändsticka"
         ]
       ],
       "why": "So modern that something simple has become difficult."
@@ -3009,29 +3009,29 @@
       "w": "annorlunda",
       "v": "undecided@3",
       "gaps": 1,
-      "say": "Frisören säger att jag ser helt ___ ut nu, men jag ser ingen skillnad. Är det mina ögon?",
-      "en": "The hairdresser says I look completely different now, but I can’t see any difference. Is it my eyes?",
+      "say": "Allt är helt ___ här nu, säger hon stolt. Samma soffa, samma lampa, samma gardiner. Är det mina ögon?",
+      "en": "Everything is completely different here now, she says proudly. The same sofa, the same lamp, the same curtains. Is it my eyes?",
       "options": [
         [
           "annorlunda"
         ],
         [
-          "normal"
+          "oförändrat"
         ],
         [
-          "vanlig"
+          "likadant"
         ],
         [
-          "naturlig"
+          "som förut"
         ],
         [
-          "trött"
+          "orört"
         ],
         [
-          "lugn"
+          "sig likt"
         ]
       ],
-      "why": "\"Men… ingen skillnad\": the hairdresser must have said that something changed."
+      "why": "She says one thing and he sees another: everything looks the same to him."
     },
     {
       "id": "adj2-wf-13",
@@ -3056,15 +3056,15 @@
         ],
         [
           "hård",
-          "affären"
+          "rulltrappan"
         ],
         [
-          "söt",
+          "saftig",
           "dörren"
         ],
         [
           "mjuk",
-          "affären"
+          "rulltrappan"
         ]
       ],
       "why": "Bread that works as a doorstop has to be hard."
@@ -3141,32 +3141,32 @@
       "w": "säker",
       "v": "literal@5",
       "gaps": 2,
-      "say": "Enligt skylten är bron ___ för fem personer. Vi är sex. Jag ___ här.",
+      "say": "Enligt skylten är bron ___ för fem personer. Vi är sex. Jag ___.",
       "en": "According to the sign, the bridge is safe for five people. There are six of us. I’ll wait here.",
       "options": [
         [
           "säker",
-          "väntar"
+          "väntar här"
         ],
         [
           "säker",
-          "dansar"
+          "går med"
         ],
         [
-          "farlig",
-          "dansar"
+          "för svag",
+          "går med"
         ],
         [
           "säker",
-          "hoppar"
-        ],
-        [
-          "trång",
-          "hoppar"
+          "hoppar med"
         ],
         [
           "stängd",
-          "dansar"
+          "går med"
+        ],
+        [
+          "farlig",
+          "springer före"
         ]
       ],
       "why": "Five are fine, six are one too many, so he stays behind."
@@ -3259,16 +3259,16 @@
           "stängd"
         ],
         [
-          "full"
+          "fullbokad"
         ],
         [
-          "kall"
+          "uthyrd"
         ],
         [
-          "ren"
+          "avstängd"
         ],
         [
-          "mörk"
+          "under renovering"
         ]
       ],
       "why": "The door \"didn’t agree\": it was closed."
@@ -3279,8 +3279,8 @@
       "w": "tom",
       "v": "fewwords@4",
       "gaps": 2,
-      "say": "Stranden är ___ i november. Så jag åker dit i ___.",
-      "en": "The beach is empty in November. So I go there in November.",
+      "say": "Stranden är ___ i november. Jag åker dit i ___. Skönt att slippa prata.",
+      "en": "The beach is empty in November. I go there in November. Nice not to have to talk.",
       "options": [
         [
           "tom",
@@ -3295,7 +3295,7 @@
           "november"
         ],
         [
-          "smutsig",
+          "trång",
           "november"
         ],
         [
@@ -3303,8 +3303,8 @@
           "augusti"
         ],
         [
-          "smutsig",
-          "oktober"
+          "full",
+          "juli"
         ]
       ],
       "why": "He likes peace, so he goes when nobody else does."
@@ -3371,12 +3371,12 @@
           "till botten"
         ],
         [
-          "klara",
-          "på festen"
+          "ytliga",
+          "till botten"
         ],
         [
-          "enkla",
-          "på festen"
+          "vanliga",
+          "till botten"
         ]
       ],
       "why": "Something that not even he can get to the bottom of has to be deep."
@@ -3423,32 +3423,32 @@
       "w": "upptagen",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "För ___ för att följa med? Du har ___ på den där ankan i en timme!",
+      "say": "För ___ för att följa med? Du har tittat på den där ankan i ___!",
       "en": "Too busy to come along? You’ve been looking at that duck for an hour!",
       "options": [
         [
           "upptagen",
-          "tittat"
+          "en timme"
+        ],
+        [
+          "ledig",
+          "en timme"
+        ],
+        [
+          "upptagen",
+          "en sekund"
         ],
         [
           "utvilad",
-          "tittat"
+          "en timme"
         ],
         [
-          "snäll",
-          "tittat"
+          "ledig",
+          "en halv sekund"
         ],
         [
-          "glad",
-          "tittat"
-        ],
-        [
-          "utvilad",
-          "ropat"
-        ],
-        [
-          "snäll",
-          "ropat"
+          "upptagen",
+          "en halv sekund"
         ]
       ],
       "why": "If you can watch a duck for an hour, you have time."
@@ -3472,11 +3472,11 @@
         ],
         [
           "fattig",
-          "ett problem"
+          "en räkning"
         ],
         [
           "fattig",
-          "en sorg"
+          "en skuld"
         ],
         [
           "rik",
@@ -3525,29 +3525,29 @@
       "w": "möjlig",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "Han säger att det är ___ att fickparkera här på första försöket. Det här är det sjunde.",
-      "en": "He says it’s possible to park here on the first try. This is the seventh.",
+      "say": "Han sa att det inte var ___ att få in bilen här. Nu står den inne, och han låtsas att han har sagt något annat.",
+      "en": "He said that it wasn’t possible to get the car in here. Now it’s parked, and he’s pretending that he said something else.",
       "options": [
         [
           "möjligt"
         ],
         [
-          "dyrt"
+          "svårt"
         ],
         [
-          "tråkigt"
+          "omöjligt"
         ],
         [
-          "förbjudet"
+          "jobbigt"
         ],
         [
-          "gratis"
+          "farligt"
         ],
         [
-          "romantiskt"
+          "krångligt"
         ]
       ],
-      "why": "Seven tries speak against his \"första försöket\"."
+      "why": "The car is in, so he was wrong, and he won’t admit it."
     },
     {
       "id": "adj2-wf-28",
@@ -3568,13 +3568,13 @@
           "dyrt"
         ],
         [
-          "nödvändigt"
+          "barnsligt"
         ],
         [
-          "gratis"
+          "omodernt"
         ],
         [
-          "obligatoriskt"
+          "för tidigt"
         ]
       ],
       "why": "A sign that says \"he bites\" makes you think of danger."
@@ -3597,20 +3597,20 @@
           "torr"
         ],
         [
-          "suddgummit",
+          "passet",
           "blöt"
         ],
         [
           "paraplyet",
-          "nöjd"
+          "varm"
         ],
         [
           "suddgummit",
           "torr"
         ],
         [
-          "passet",
-          "torr"
+          "äpplet",
+          "blöt"
         ]
       ],
       "why": "He took an umbrella and still got wet, because he left it on the bus."
@@ -3645,8 +3645,8 @@
           "uppskattat"
         ],
         [
-          "hård",
-          "saknat"
+          "kall",
+          "släppt"
         ]
       ],
       "why": "She has hardly left the pillow, but she doesn’t put it like that."
@@ -3673,7 +3673,7 @@
           "bredvid varandra"
         ],
         [
-          "ren",
+          "bred",
           "en i taget"
         ],
         [
@@ -3681,7 +3681,7 @@
           "i kö"
         ],
         [
-          "ljus",
+          "rymlig",
           "en i taget"
         ]
       ],
@@ -3709,7 +3709,7 @@
           "bok"
         ],
         [
-          "litet",
+          "dunkelt",
           "lampa"
         ],
         [
@@ -3717,7 +3717,7 @@
           "bok"
         ],
         [
-          "bullrigt",
+          "skumt",
           "lampa"
         ]
       ],
