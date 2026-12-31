@@ -208,8 +208,9 @@
   cursor: not-allowed;
 }
 /* which tile groups you get, and how many */
+/* room for five rows of picked packs, so that picking more doesn't push the rest down (her wish, 31 Dec 2026) */
 .hpgroups {
-  max-width: 620px;
+  min-height: 316px;
 }
 #stage .hpgroups p {
   max-width: none;
