@@ -1038,98 +1038,98 @@
         "A": {
           "list": [
             {
-              "w": "el jarrón",
+              "w": "el balón",
               "g": "m",
-              "en": "the vase"
+              "en": "the ball"
             },
             {
-              "w": "el cuadro",
+              "w": "el robot",
               "g": "m",
-              "en": "the painting"
-            },
-            {
-              "w": "el espejo",
-              "g": "m",
-              "en": "the mirror"
+              "en": "the robot"
             },
             {
               "w": "el reloj",
               "g": "m",
-              "en": "the clock"
+              "en": "the watch"
             },
             {
-              "w": "la lámpara",
-              "g": "f",
-              "en": "the lamp"
+              "w": "el patinete",
+              "g": "m",
+              "en": "the scooter"
             },
             {
-              "w": "la alfombra",
+              "w": "la bici",
               "g": "f",
-              "en": "the rug"
+              "en": "the bike"
             },
             {
-              "w": "la silla",
+              "w": "la cámara",
               "g": "f",
-              "en": "the chair"
+              "en": "the camera"
             },
             {
-              "w": "la planta",
+              "w": "la guitarra",
               "g": "f",
-              "en": "the plant"
+              "en": "the guitar"
+            },
+            {
+              "w": "la raqueta",
+              "g": "f",
+              "en": "the racket"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "el jarrón",
+              "w": "el balón",
               "g": "m",
-              "en": "the vase"
+              "en": "the ball"
             },
             {
-              "w": "el cuadro",
+              "w": "el robot",
               "g": "m",
-              "en": "the painting"
-            },
-            {
-              "w": "el espejo",
-              "g": "m",
-              "en": "the mirror"
+              "en": "the robot"
             },
             {
               "w": "el reloj",
               "g": "m",
-              "en": "the clock"
+              "en": "the watch"
             },
             {
-              "w": "la lámpara",
-              "g": "f",
-              "en": "the lamp"
+              "w": "el patinete",
+              "g": "m",
+              "en": "the scooter"
             },
             {
-              "w": "la alfombra",
+              "w": "la bici",
               "g": "f",
-              "en": "the rug"
+              "en": "the bike"
             },
             {
-              "w": "la silla",
+              "w": "la cámara",
               "g": "f",
-              "en": "the chair"
+              "en": "the camera"
             },
             {
-              "w": "la planta",
+              "w": "la guitarra",
               "g": "f",
-              "en": "the plant"
+              "en": "the guitar"
+            },
+            {
+              "w": "la raqueta",
+              "g": "f",
+              "en": "the racket"
             }
           ]
         }
       },
       "say": {
-        "m": "Conozco a mi mujer. Dice que le encanta {A+} de mi madre, pero está en el garaje. En el salón tenemos {B+}.",
-        "f": "Conozco a mi mujer. Dice que le encanta {A+} de mi madre, pero está en el garaje. En el salón tenemos {B+}."
+        "m": "Mi hermano me da {A+} y se queda con {B+}. «Para ti, lo mejor», me dice. Yo conozco a mi hermano.",
+        "f": "Mi hermano me da {A+} y se queda con {B+}. «Para ti, lo mejor», me dice. Yo conozco a mi hermano."
       },
-      "en": "I know my wife. She says she loves my mother's {A}, but it's in the garage. In the living room we have {B+}.",
-      "ask": "Which one does his wife really like?",
+      "en": "My brother gives me {A+} and keeps {B+}. \"The best one for you,\" he tells me. I know my brother.",
+      "ask": "Which one is really the better one?",
       "answers": [
         {
           "t": "The {B}",
@@ -1140,23 +1140,23 @@
           "r": "refused"
         },
         {
-          "t": "The {A} and the {B}",
-          "r": "added"
-        },
-        {
-          "t": "Everything from his mother",
-          "r": "literal"
-        },
-        {
-          "t": "Neither, but she's polite",
+          "t": "They're equally good",
           "r": "part"
         },
         {
-          "t": "Something she bought herself",
+          "t": "Whichever his brother gave him",
+          "r": "literal"
+        },
+        {
+          "t": "Neither, both are broken",
+          "r": "lost"
+        },
+        {
+          "t": "One that is still in the shop",
           "r": "lost"
         }
       ],
-      "why": "She says she loves the {A}, and she keeps it in the garage."
+      "why": "He knows his brother: if he keeps the {B}, that's the good one."
     },
     {
       "id": "verb-st-15",
