@@ -1512,14 +1512,9 @@
               "en": "a syrup"
             },
             {
-              "w": "el refresco",
+              "w": "el yogur líquido",
               "g": "m",
-              "en": "a fizzy drink"
-            },
-            {
-              "w": "la limonada",
-              "g": "f",
-              "en": "a lemonade"
+              "en": "a drinking yoghurt"
             },
             {
               "w": "la salsa",
@@ -1527,48 +1522,43 @@
               "en": "a sauce"
             },
             {
-              "w": "la cerveza",
-              "g": "f",
-              "en": "a beer"
-            },
-            {
               "w": "la vinagreta",
               "g": "f",
               "en": "a vinaigrette"
+            },
+            {
+              "w": "la leche de avena",
+              "g": "f",
+              "en": "an oat milk"
+            },
+            {
+              "w": "la horchata",
+              "g": "f",
+              "en": "a tiger nut milk"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "el batido",
-              "g": "m",
-              "en": "a milkshake"
-            },
-            {
-              "w": "el zumo",
-              "g": "m",
-              "en": "a juice"
-            },
-            {
-              "w": "el jarabe",
-              "g": "m",
-              "en": "a syrup"
-            },
-            {
               "w": "el refresco",
               "g": "m",
               "en": "a fizzy drink"
             },
             {
-              "w": "la limonada",
-              "g": "f",
-              "en": "a lemonade"
+              "w": "el champán",
+              "g": "m",
+              "en": "a champagne"
             },
             {
-              "w": "la salsa",
-              "g": "f",
-              "en": "a sauce"
+              "w": "el cava",
+              "g": "m",
+              "en": "a cava"
+            },
+            {
+              "w": "el vino espumoso",
+              "g": "m",
+              "en": "a sparkling wine"
             },
             {
               "w": "la cerveza",
@@ -1576,18 +1566,28 @@
               "en": "a beer"
             },
             {
-              "w": "la vinagreta",
+              "w": "la gaseosa",
               "g": "f",
-              "en": "a vinaigrette"
+              "en": "a soda"
+            },
+            {
+              "w": "la tónica",
+              "g": "f",
+              "en": "a tonic water"
+            },
+            {
+              "w": "la sidra",
+              "g": "f",
+              "en": "a cider"
             }
           ]
         }
       },
       "say": {
-        "m": "En el {A} ponía «agitar». En el {B} no ponía nada, y también lo agité. He limpiado el techo dos veces.",
-        "f": "En la {A} ponía «agitar». En la {B} no ponía nada, y también la agité. He limpiado el techo dos veces."
+        "m": "En el {A} ponía «agitar». En el {B} no ponía nada, y también lo agité. Todavía estoy limpiando el techo.",
+        "f": "En la {A} ponía «agitar». En la {B} no ponía nada, y también la agité. Todavía estoy limpiando el techo."
       },
-      "en": "It said \"shake\" on the {A}. It said nothing on the {B}, and I shook that too. I have cleaned the ceiling twice.",
+      "en": "It said \"shake\" on the {A}. It said nothing on the {B}, and I shook that too. I am still cleaning the ceiling.",
       "ask": "Which one should he have left alone?",
       "answers": [
         {
@@ -2282,8 +2282,8 @@
       "i": 0,
       "w": "tirar",
       "v": "wit@3",
-      "say": "Mi perro tira de la correa, mi hija tira de mi abrigo y mi mujer elige el camino. Yo peso ochenta kilos y no se nota.",
-      "en": "My dog pulls on the lead, my daughter pulls on my coat and my wife chooses the way. I weigh eighty kilos and nobody would know.",
+      "say": "Mi perro tira de la correa, mi hija tira de mi abrigo y mi mujer elige el camino. Yo pongo los zapatos.",
+      "en": "My dog pulls on the lead, my daughter pulls on my coat and my wife chooses the way. I provide the shoes.",
       "ask": "How much does he decide on these walks?",
       "answers": [
         {
@@ -2291,7 +2291,7 @@
           "r": "right"
         },
         {
-          "t": "As much as he weighs",
+          "t": "Only which shoes they all wear",
           "r": "literal"
         },
         {
@@ -2865,19 +2865,19 @@
         ],
         [
           "golpeó",
-          "apaga"
+          "enciende"
         ],
         [
           "miró",
           "golpea"
         ],
         [
-          "pintó",
+          "apagó",
           "limpia"
         ],
         [
-          "vendió",
-          "mira"
+          "apagó",
+          "golpea"
         ]
       ],
       "why": "It worked once, so he keeps doing it until the TV gives up."
@@ -2898,16 +2898,16 @@
           "escondo"
         ],
         [
-          "lavo"
+          "bajo"
         ],
         [
           "cierro"
         ],
         [
-          "pierdo"
+          "me miro"
         ],
         [
-          "dibujo"
+          "apoyo"
         ]
       ],
       "why": "Putting your hand up means you want to answer, and he isn't sure he does."
@@ -2918,8 +2918,8 @@
       "w": "resbalarse",
       "v": "joker@3",
       "gaps": 2,
-      "say": "Me ___ en la pista y todos me copiaron. Ahora es un ___, y yo cobro por enseñarlo.",
-      "en": "I slipped on the dance floor and everybody copied me. Now it's a dance, and I charge for teaching it.",
+      "say": "El suelo estaba mojado. Me ___ en la pista y todos me copiaron. Ahora es un ___, y yo cobro por enseñarlo.",
+      "en": "The floor was wet. I slipped on the dance floor and everybody copied me. Now it's a dance, and I charge for teaching it.",
       "options": [
         [
           "resbalé",
@@ -2931,14 +2931,14 @@
         ],
         [
           "resbalé",
-          "hospital"
+          "accidente"
         ],
         [
-          "dormí",
+          "aburrí",
           "baile"
         ],
         [
-          "despedí",
+          "enamoré",
           "baile"
         ],
         [
@@ -2961,19 +2961,19 @@
           "sujeta"
         ],
         [
-          "pinta"
+          "limpia"
         ],
         [
-          "vende"
+          "cierra"
         ],
         [
           "guarda"
         ],
         [
-          "mide"
+          "esconde"
         ],
         [
-          "elige"
+          "mueve"
         ]
       ],
       "why": "He's going up, so he needs someone who pays attention and keeps it steady."
@@ -2993,7 +2993,7 @@
         ],
         [
           "Llamé",
-          "escuchaba"
+          "estaba despierto"
         ],
         [
           "Llamé",
@@ -3008,7 +3008,7 @@
           "dormía"
         ],
         [
-          "Canté",
+          "Grité",
           "jugaba"
         ]
       ],
@@ -3036,16 +3036,16 @@
           "fuertes"
         ],
         [
-          "comprar",
-          "frías"
-        ],
-        [
-          "pintar",
-          "libres"
+          "tocar",
+          "fuertes"
         ],
         [
           "tocar",
-          "limpias"
+          "libres"
+        ],
+        [
+          "doblar",
+          "libres"
         ]
       ],
       "why": "He makes a huge claim and finds a small excuse not to prove it."
@@ -3063,13 +3063,13 @@
           "pulses"
         ],
         [
-          "mires"
+          "señales"
         ],
         [
           "cuentes"
         ],
         [
-          "dibujes"
+          "expliques"
         ],
         [
           "compares"
@@ -3086,8 +3086,8 @@
       "w": "empujar",
       "v": "whirlwind@4",
       "gaps": 2,
-      "say": "¡___ una estantería y detrás había una ___! ¡Daba a la cocina del vecino! ¡Me invitó a croquetas!",
-      "en": "I pushed a bookcase and there was a door behind it! It led to the neighbour's kitchen! He gave me croquettes!",
+      "say": "¡___ una estantería con el hombro y detrás había una ___! ¡Daba a la cocina del vecino! ¡Me invitó a croquetas!",
+      "en": "I pushed a bookcase with my shoulder and there was a door behind it! It led to the neighbour's kitchen! He gave me croquettes!",
       "options": [
         [
           "Empujé",
@@ -3102,16 +3102,16 @@
           "foto"
         ],
         [
-          "Limpié",
-          "puerta"
-        ],
-        [
           "Compré",
           "puerta"
         ],
         [
-          "Llené",
-          "araña"
+          "Miré",
+          "puerta"
+        ],
+        [
+          "Miré",
+          "pared"
         ]
       ],
       "why": "He moved the bookcase and found a way into the flat next door."
@@ -3138,15 +3138,15 @@
           "satisfecho"
         ],
         [
-          "vi",
-          "despierto"
+          "exprimí",
+          "enfermo"
         ],
         [
-          "encontré",
+          "busqué",
           "dormido"
         ],
         [
-          "cociné",
+          "pedí",
           "cansado"
         ]
       ],
@@ -3170,20 +3170,20 @@
           "minutos"
         ],
         [
-          "pintara",
-          "centímetros"
+          "cortara",
+          "metros"
         ],
         [
           "cortara",
           "euros"
         ],
         [
-          "peinara",
-          "kilos"
+          "tapara",
+          "metros"
         ],
         [
-          "secara",
-          "litros"
+          "pagara",
+          "minutos"
         ]
       ],
       "why": "He asked for a little and lost twelve centimetres."
@@ -3207,10 +3207,10 @@
           "amenaza"
         ],
         [
-          "dibuja"
+          "pega"
         ],
         [
-          "alimenta"
+          "hace callar"
         ],
         [
           "empuja"
@@ -3237,7 +3237,7 @@
         ],
         [
           "Giro",
-          "problema"
+          "idioma"
         ],
         [
           "Guardo",
@@ -3248,8 +3248,8 @@
           "idea"
         ],
         [
-          "Tiro",
-          "escalera"
+          "Escondo",
+          "idea"
         ]
       ],
       "why": "If the key turns neither way, perhaps he's standing at the wrong door."
@@ -3309,15 +3309,15 @@
         ],
         [
           "aplaudían",
-          "quejas"
+          "notas"
         ],
         [
-          "dormían",
+          "abucheaban",
           "gracias"
         ],
         [
-          "comían",
-          "noticias"
+          "bostezaban",
+          "quejas"
         ],
         [
           "aplaudían",
@@ -3378,16 +3378,16 @@
           "calle"
         ],
         [
-          "vendido",
-          "bicicleta"
+          "atado",
+          "estatua"
         ],
         [
           "atado",
           "lluvia"
         ],
         [
-          "comparado",
-          "correa"
+          "atado",
+          "farola"
         ]
       ],
       "why": "He did exactly what he was told, and the dog was stronger than the bicycle."
@@ -3398,20 +3398,20 @@
       "w": "susurrar",
       "v": "cynic@4",
       "gaps": 1,
-      "say": "En la biblioteca todos ___. El señor que lee en el parque, al otro lado de la calle, ha pedido silencio.",
-      "en": "In the library everyone whispers. The man reading in the park across the street has asked for silence.",
+      "say": "En la biblioteca todos ___ y creen que no se oye. El señor que lee en el parque, al otro lado de la calle, ha pedido silencio.",
+      "en": "In the library everyone whispers and they think you can't hear it. The man reading in the park across the street has asked for silence.",
       "options": [
         [
           "susurran"
         ],
         [
-          "duermen"
+          "sonríen"
         ],
         [
           "leen"
         ],
         [
-          "escriben"
+          "obedecen"
         ],
         [
           "piensan"
@@ -3437,7 +3437,7 @@
         ],
         [
           "colgado",
-          "amigos"
+          "años"
         ],
         [
           "colgado",
@@ -3449,11 +3449,11 @@
         ],
         [
           "pintado",
-          "colores"
+          "puertas"
         ],
         [
           "mirado",
-          "relojes"
+          "agujeros"
         ]
       ],
       "why": "Every time he changed his mind he made another hole."
@@ -3488,8 +3488,8 @@
           "valor"
         ],
         [
-          "Leí",
-          "papel"
+          "Escribí",
+          "valor"
         ]
       ],
       "why": "He tried to sound brave about something that turned out to be food."
@@ -3546,7 +3546,7 @@
           "factura"
         ],
         [
-          "lavado",
+          "visto",
           "disculpa"
         ],
         [
@@ -3578,20 +3578,20 @@
           "todo el mundo"
         ],
         [
-          "Guardé",
+          "Vendí",
           "nadie"
         ],
         [
-          "Conté",
-          "alguien"
+          "Vendí",
+          "todo el mundo"
         ],
         [
           "Lancé",
           "mi madre"
         ],
         [
-          "Perdí",
-          "la fuente"
+          "Vendí",
+          "mi madre"
         ]
       ],
       "why": "The wish hasn't come true, but he behaves as if it had."
@@ -3615,13 +3615,13 @@
           "entrar"
         ],
         [
-          "jugar"
+          "llegar"
         ],
         [
           "esperar"
         ],
         [
-          "cenar"
+          "volver"
         ]
       ],
       "why": "The door stood open all night, and that's what upsets him."
@@ -3711,7 +3711,7 @@
           "girara"
         ],
         [
-          "lavara"
+          "escondiera"
         ],
         [
           "cubriera"
@@ -3746,12 +3746,12 @@
           "quiere"
         ],
         [
-          "salva",
+          "seca",
           "puede"
         ],
         [
           "resbala",
-          "promete"
+          "prohíbe"
         ],
         [
           "para",
@@ -3777,13 +3777,13 @@
           "empujo"
         ],
         [
-          "pinto"
+          "cierro"
         ],
         [
-          "compro"
+          "señalo"
         ],
         [
-          "describo"
+          "mido"
         ],
         [
           "fotografío"
@@ -3800,8 +3800,8 @@
       "w": "levantar",
       "v": "joker@3",
       "gaps": 2,
-      "say": "En el gimnasio ___ la pesa más pequeña. Una señora de ochenta años dejó la suya, enorme, para ___.",
-      "en": "At the gym I lifted the smallest weight. An eighty-year-old lady put hers down, a huge one, to cheer me on.",
+      "say": "En el gimnasio ___ la pesa más pequeña. Una señora de ochenta años dejó la suya, enorme, para ___: «¡Venga, que puedes!».",
+      "en": "At the gym I lifted the smallest weight. An eighty-year-old lady put hers down, a huge one, to cheer me on: \"Come on, you can do it!\"",
       "options": [
         [
           "levanté",
@@ -3848,8 +3848,8 @@
           "tiro"
         ],
         [
-          "grito",
-          "riego"
+          "susurro",
+          "castigo"
         ],
         [
           "escondo",
@@ -3872,8 +3872,8 @@
       "w": "golpear",
       "v": "wit@3",
       "gaps": 1,
-      "say": "El médico me ___ la rodilla y mi pierna le dio una patada a él. Dijo que eso era buena señal. Lo dijo desde el suelo.",
-      "en": "The doctor tapped my knee and my leg kicked him. He said that was a good sign. He said it from the floor.",
+      "say": "El médico me ___ la rodilla y mi pierna le dio una patada a él. Dijo que eso era buena señal. Lo dijo desde el suelo, con el martillito en la mano.",
+      "en": "The doctor tapped my knee and my leg kicked him. He said that was a good sign. He said it from the floor, with the little hammer in his hand.",
       "options": [
         [
           "golpeó"
@@ -3882,7 +3882,7 @@
           "tapó"
         ],
         [
-          "dibujó"
+          "pintó"
         ],
         [
           "miró"
@@ -3945,11 +3945,11 @@
         ],
         [
           "llama",
-          "verdad"
+          "leer"
         ],
         [
-          "baila",
-          "cenar"
+          "escribe",
+          "leer"
         ],
         [
           "llama",
@@ -3957,7 +3957,7 @@
         ],
         [
           "escribe",
-          "beber"
+          "alquiler"
         ]
       ],
       "why": "No knock, straight to the fridge: he behaves as if he lived there."
@@ -3981,7 +3981,7 @@
           "Regalo"
         ],
         [
-          "Pinto"
+          "Pelo"
         ],
         [
           "Tiro"
@@ -4010,16 +4010,16 @@
           "escaleras"
         ],
         [
+          "sujeté",
+          "afueras"
+        ],
+        [
           "cerré",
-          "diez"
+          "vacaciones"
         ],
         [
-          "describí",
-          "flores"
-        ],
-        [
-          "pinté",
-          "diez"
+          "cerré",
+          "escaleras"
         ],
         [
           "sujeté",
