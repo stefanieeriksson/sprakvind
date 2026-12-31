@@ -58,7 +58,4 @@ remove it.
 - The 31 Dec 2026 batch of packs (P04, P07, P25, P26, P28 and P29–P40 in docs/pack-backlog.md): made in en, es, de, fr and
   sv only; Japanese is skipped for now (her call).
 - Subtext and What fits? (docs/sense.md, 20 Dec 2026): never in Japanese (the Casino's row doesn't offer them there).
-- Trains' Word mode (30 Dec 2026): Spanish, German and Swedish; not yet French, Japanese and English. Splitting words into syllables needs rules per language (`TRW_SYL` in
-  `js/games/trains-syllables.js`); a language without them doesn't show the mode, nor the Casino's 4th chip or the Study Hall's
-  Write it advanced (its Write it is typed there).
 - Starts with (Word Hunt and the Casino, 30 Dec 2026): not in Japanese.

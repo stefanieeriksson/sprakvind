@@ -219,8 +219,10 @@
   font-size: 14.5px;
   line-height: 1.4;
 }
-.hpgroups p:empty {
-  display: none;
+/* the lines that come and go with the choices keep their room, so the page doesn't move (her rule, 31 Dec 2026) */
+#stage .hpgroups #thfrom,
+#stage .hpgroups #thtip {
+  min-height: 2.8em;
 }
 #stage .hpgroups #thtip {
   color: #ffd98a;
@@ -604,8 +606,7 @@
   display: grid;
   gap: 34px;
 }
-.huf[hidden],
-#stage .huf #huwo[hidden] {
+.huf[hidden] {
   display: none;
 }
 #stage .huf h4 {
@@ -636,10 +637,15 @@
   color: #1d1e24;
 }
 .hufn {
-  min-height: 1.4em;
+  min-height: 2.9em;
   margin: 0;
   font-size: 15px;
 }
 .hufn.short {
   font-weight: 800;
+}
+@media (max-width: 760px) {
+  .hufn {
+    min-height: 4.4em;
+  }
 }

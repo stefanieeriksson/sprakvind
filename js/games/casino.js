@@ -107,7 +107,7 @@ function casShort(cfg) {
 // and do without the four answers: you build the word from syllables, Easy with the crates of Trains' Easy
 // and a few more wrong ones,
 // Advanced with those of its Expert, as in the Study Hall
-// (bldOpen in games/trains-words.js; only the languages that has syllables).
+// (bldOpen in games/trains-words.js; only languages with rules for syllables).
 const CAS_4TH = { easy: 'e', adv: 'x' }; // the setting → the Trains level of the pieces
 const casCan = c => c.dir === 'p' && !bs.wk && !!CAS_4TH[hideOf('bet', 'typ')] && bldCan(c);
 function casBuild(c, onDone) {
