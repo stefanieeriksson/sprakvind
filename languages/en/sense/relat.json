@@ -1,0 +1,3449 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "en",
+  "pack": "relat",
+  "subtext": [
+    {
+      "id": "relat-st-1",
+      "i": 20,
+      "w": "a first date",
+      "v": "deadpan@3",
+      "say": "My first date with him was at a bowling alley. I told him I had an early morning. It was three in the afternoon.",
+      "en": "Min första dejt med honom var i en bowlinghall. Jag sa till honom att jag skulle upp tidigt. Klockan var tre på eftermiddagen.",
+      "ask": "Hur gick dejten?",
+      "answers": [
+        {
+          "t": "Dåligt, hon ville därifrån",
+          "r": "right"
+        },
+        {
+          "t": "Bra, men hon var trött",
+          "r": "literal"
+        },
+        {
+          "t": "Han kom aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "De bowlade till midnatt",
+          "r": "lost"
+        },
+        {
+          "t": "Han gick hem före henne",
+          "r": "lost"
+        },
+        {
+          "t": "Bra, de ska bowla tidigt i morgon",
+          "r": "literal"
+        }
+      ],
+      "why": "Ingen behöver gå och lägga sig klockan tre på eftermiddagen. \"An early morning\" var en ursäkt."
+    },
+    {
+      "id": "relat-st-2",
+      "i": 4,
+      "w": "a wedding",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a blanket",
+              "en": "filten"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a vase",
+              "en": "vasen"
+            },
+            {
+              "w": "a blanket",
+              "en": "filten"
+            },
+            {
+              "w": "a teapot",
+              "en": "tekannan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            },
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            }
+          ]
+        }
+      },
+      "say": "We got the {A} and the {B} for our wedding. We use the {A} every day. The {B} is waiting for somebody else's wedding.",
+      "en": "Vi fick {A+} och {B+} till vårt bröllop. {A+} använder vi varje dag. {B+} väntar på någon annans bröllop.",
+      "ask": "Vilken present ska de ge vidare?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt används",
+          "r": "literal"
+        },
+        {
+          "t": "Den som de fick av prästen",
+          "r": "lost"
+        },
+        {
+          "t": "Den dyraste av alla",
+          "r": "lost"
+        }
+      ],
+      "why": "Att {B+} \"väntar på någon annans bröllop\" betyder att den ska bli present igen."
+    },
+    {
+      "id": "relat-st-3",
+      "i": 6,
+      "w": "a secret",
+      "v": "literal@5",
+      "say": "She said it was a secret and that I was the only one who knew. Then her phone rang. It was a friend who wanted to hear the end.",
+      "en": "Hon sa att det var en hemlighet och att bara jag visste. Sedan ringde hennes telefon. Det var en vän som ville höra slutet.",
+      "ask": "Hur hemlig är hemligheten?",
+      "answers": [
+        {
+          "t": "Fler vet redan om den",
+          "r": "right"
+        },
+        {
+          "t": "Bara han vet om den",
+          "r": "literal"
+        },
+        {
+          "t": "Ingen vet om den än",
+          "r": "literal"
+        },
+        {
+          "t": "Den står i tidningen",
+          "r": "lost"
+        },
+        {
+          "t": "Den handlar om telefonen",
+          "r": "lost"
+        },
+        {
+          "t": "Bara hennes mamma vet",
+          "r": "lost"
+        }
+      ],
+      "why": "Vännen vill höra slutet, så hon har redan fått höra början."
+    },
+    {
+      "id": "relat-st-4",
+      "i": 16,
+      "w": "a groom",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a limousine",
+              "en": "limousinen"
+            },
+            {
+              "w": "a taxi",
+              "en": "taxin"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a fire engine",
+              "en": "brandbilen"
+            },
+            {
+              "w": "a minibus",
+              "en": "minibussen"
+            },
+            {
+              "w": "a camper van",
+              "en": "husbilen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a limousine",
+              "en": "limousinen"
+            },
+            {
+              "w": "a taxi",
+              "en": "taxin"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a fire engine",
+              "en": "brandbilen"
+            },
+            {
+              "w": "a minibus",
+              "en": "minibussen"
+            },
+            {
+              "w": "a camper van",
+              "en": "husbilen"
+            }
+          ]
+        }
+      },
+      "say": "The groom had talked about the {A} since he was six. He came in the {B}. His new mother-in-law was driving.",
+      "en": "Brudgummen hade pratat om {A+} sedan han var sex. Han kom i {B+}. Hans nya svärmor körde.",
+      "ask": "Vilken bil hade brudgummen hellre valt?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Det spelade ingen roll för honom",
+          "r": "literal"
+        },
+        {
+          "t": "Svärmors gamla bil",
+          "r": "lost"
+        },
+        {
+          "t": "Prästens bil",
+          "r": "lost"
+        }
+      ],
+      "why": "Han hade drömt om {A+} sedan han var sex, men svärmor bestämde något annat."
+    },
+    {
+      "id": "relat-st-5",
+      "i": 14,
+      "w": "a crush",
+      "v": "undecided@3",
+      "say": "Do I have a crush on the librarian? I just like the library. I've borrowed forty books since March. Should I start reading them?",
+      "en": "Är jag kär i bibliotekarien? Jag tycker bara om biblioteket. Jag har lånat fyrtio böcker sedan mars. Borde jag börja läsa dem?",
+      "ask": "Varför går han till biblioteket?",
+      "answers": [
+        {
+          "t": "För att träffa bibliotekarien",
+          "r": "right"
+        },
+        {
+          "t": "För att han älskar böcker",
+          "r": "literal"
+        },
+        {
+          "t": "För att det är varmt där",
+          "r": "lost"
+        },
+        {
+          "t": "För att han jobbar där",
+          "r": "lost"
+        },
+        {
+          "t": "För att plugga",
+          "r": "lost"
+        },
+        {
+          "t": "För att låna en bok till resan",
+          "r": "part"
+        }
+      ],
+      "why": "Han har lånat fyrtio böcker och inte läst någon. Det är inte böckerna som lockar."
+    },
+    {
+      "id": "relat-st-6",
+      "i": 10,
+      "w": "an ex",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a desk",
+              "en": "skrivbordet"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            },
+            {
+              "w": "a rocking chair",
+              "en": "gungstolen"
+            },
+            {
+              "w": "a sofa",
+              "en": "soffan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "an armchair",
+              "en": "fåtöljen"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhyllan"
+            },
+            {
+              "w": "a desk",
+              "en": "skrivbordet"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderoben"
+            },
+            {
+              "w": "a rocking chair",
+              "en": "gungstolen"
+            },
+            {
+              "w": "a sofa",
+              "en": "soffan"
+            }
+          ]
+        }
+      },
+      "say": "My ex and I divided everything fairly. She took the {A}, I took the {B}. I still visit the {A}, but only through the window.",
+      "en": "Mitt ex och jag delade upp allt rättvist. Hon tog {A+}, jag tog {B+}. Jag hälsar fortfarande på {A+}, men bara genom fönstret.",
+      "ask": "Vilken möbel saknar han?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, det var ju rättvist",
+          "r": "literal"
+        },
+        {
+          "t": "Köksbordet",
+          "r": "lost"
+        },
+        {
+          "t": "Sängen",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som står utanför och tittar på {A+} har inte kommit över delningen."
+    },
+    {
+      "id": "relat-st-7",
+      "i": 25,
+      "w": "a hug",
+      "v": "fewwords@4",
+      "say": "You said you don't need a hug. Fine. I'll just stand here. Arms like this. They're getting tired.",
+      "en": "Du sa att du inte behöver någon kram. Okej. Jag står bara här. Armarna så här. De börjar bli trötta.",
+      "ask": "Varför står han kvar?",
+      "answers": [
+        {
+          "t": "Han vill ändå ge en kram",
+          "r": "right"
+        },
+        {
+          "t": "Han vilar armarna",
+          "r": "literal"
+        },
+        {
+          "t": "Han väntar på bussen",
+          "r": "lost"
+        },
+        {
+          "t": "Han vill ha en ursäkt",
+          "r": "lost"
+        },
+        {
+          "t": "Han håller upp dörren",
+          "r": "lost"
+        },
+        {
+          "t": "Han har ont i ryggen",
+          "r": "lost"
+        }
+      ],
+      "why": "Han står kvar med öppna armar: erbjudandet gäller fortfarande."
+    },
+    {
+      "id": "relat-st-8",
+      "i": 23,
+      "w": "a mother-in-law",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a stew",
+              "en": "grytan"
+            },
+            {
+              "w": "a curry",
+              "en": "curryn"
+            },
+            {
+              "w": "a lasagne",
+              "en": "lasagnen"
+            },
+            {
+              "w": "a fish pie",
+              "en": "fiskpajen"
+            },
+            {
+              "w": "a risotto",
+              "en": "risotton"
+            },
+            {
+              "w": "an omelette",
+              "en": "omeletten"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a stew",
+              "en": "grytan"
+            },
+            {
+              "w": "a curry",
+              "en": "curryn"
+            },
+            {
+              "w": "a lasagne",
+              "en": "lasagnen"
+            },
+            {
+              "w": "a fish pie",
+              "en": "fiskpajen"
+            },
+            {
+              "w": "a risotto",
+              "en": "risotton"
+            },
+            {
+              "w": "an omelette",
+              "en": "omeletten"
+            }
+          ]
+        }
+      },
+      "say": "My mother-in-law made the {A} and the {B}. The {A} was so special that one spoonful was enough. May I ask for a little more of the {B}?",
+      "en": "Min svärmor lagade {A+} och {B+}. {A+} var så speciell att det räckte med en sked. Får jag be om lite mer av {B+}?",
+      "ask": "Vilken rätt tyckte han om?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Det som var mest speciellt",
+          "r": "literal"
+        },
+        {
+          "t": "Bara efterrätten",
+          "r": "lost"
+        },
+        {
+          "t": "Ingen av dem",
+          "r": "lost"
+        }
+      ],
+      "why": "\"So special\" är artigt för något han inte vill ha mer av. {B+} ber han om igen."
+    },
+    {
+      "id": "relat-st-9",
+      "i": 18,
+      "w": "a proposal",
+      "v": "bigtalk@3",
+      "say": "My proposal was magnificent. The whole restaurant clapped. She was already in the taxi, but she must have heard it.",
+      "en": "Mitt frieri var storslaget. Hela restaurangen applåderade. Hon satt redan i taxin, men hon måste ha hört det.",
+      "ask": "Hur gick frieriet?",
+      "answers": [
+        {
+          "t": "Dåligt, hon lämnade restaurangen",
+          "r": "right"
+        },
+        {
+          "t": "Bra, alla applåderade",
+          "r": "literal"
+        },
+        {
+          "t": "Bra, hon klappade från taxin",
+          "r": "literal"
+        },
+        {
+          "t": "Hon bad om mer tid",
+          "r": "lost"
+        },
+        {
+          "t": "Hon grät av glädje",
+          "r": "lost"
+        },
+        {
+          "t": "Hon friade själv i stället",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon hade redan gått till taxin. Applåderna var det bara gästerna som stod för."
+    },
+    {
+      "id": "relat-st-10",
+      "i": 3,
+      "w": "a couple",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a piano",
+              "en": "pianot"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a violin",
+              "en": "fiolen"
+            },
+            {
+              "w": "a trumpet",
+              "en": "trumpeten"
+            },
+            {
+              "w": "an accordion",
+              "en": "dragspelet"
+            },
+            {
+              "w": "a piano",
+              "en": "pianot"
+            },
+            {
+              "w": "a flute",
+              "en": "flöjten"
+            },
+            {
+              "w": "a cello",
+              "en": "cellon"
+            }
+          ]
+        }
+      },
+      "say": "The couple upstairs bought the {A} and the {B} on the same day. The {A} I can forgive. For the {B}, I have bought earplugs.",
+      "en": "Paret på övervåningen köpte {A+} och {B+} samma dag. {A+} kan jag förlåta. För {B+} har jag köpt öronproppar.",
+      "ask": "Vilket instrument stör honom mest?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}, lika mycket",
+          "r": "added"
+        },
+        {
+          "t": "Inget, han har förlåtit dem",
+          "r": "literal"
+        },
+        {
+          "t": "En gitarr",
+          "r": "lost"
+        },
+        {
+          "t": "En trumma",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} kan han förlåta, men {B+} kräver öronproppar."
+    },
+    {
+      "id": "relat-st-11",
+      "i": 17,
+      "w": "a honeymoon",
+      "v": "whirlwind@4",
+      "say": "Our honeymoon was amazing! We saw one airport, then another airport, and a very friendly police station. The hotel still sends us pictures of the beach.",
+      "en": "Vår smekmånad var fantastisk! Vi såg en flygplats, sedan en flygplats till och en väldigt trevlig polisstation. Hotellet skickar fortfarande bilder på stranden till oss.",
+      "ask": "Vad hände på resan?",
+      "answers": [
+        {
+          "t": "De kom aldrig fram till hotellet",
+          "r": "right"
+        },
+        {
+          "t": "De låg på stranden hela veckan",
+          "r": "literal"
+        },
+        {
+          "t": "De bodde hemma hos en polis",
+          "r": "lost"
+        },
+        {
+          "t": "De träffade gamla vänner",
+          "r": "lost"
+        },
+        {
+          "t": "De valde två hotell vid vattnet",
+          "r": "literal"
+        },
+        {
+          "t": "De tog tåget i stället",
+          "r": "lost"
+        }
+      ],
+      "why": "De såg bara flygplatser och en polisstation. Stranden har de fått se på bild."
+    },
+    {
+      "id": "relat-st-12",
+      "i": 12,
+      "w": "an anniversary",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "a toolbox",
+              "en": "verktygslådan"
+            },
+            {
+              "w": "a backpack",
+              "en": "ryggsäcken"
+            },
+            {
+              "w": "a dressing gown",
+              "en": "morgonrocken"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a cookbook",
+              "en": "kokboken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a coffee machine",
+              "en": "kaffemaskinen"
+            },
+            {
+              "w": "a toolbox",
+              "en": "verktygslådan"
+            },
+            {
+              "w": "a backpack",
+              "en": "ryggsäcken"
+            },
+            {
+              "w": "a dressing gown",
+              "en": "morgonrocken"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a cookbook",
+              "en": "kokboken"
+            }
+          ]
+        }
+      },
+      "say": "Before our anniversary I talked about the {A} for a month. Then I opened the {B} with a huge smile. I should have been an actor.",
+      "en": "Före vår bröllopsdag pratade jag om {A+} i en månad. Sedan öppnade jag {B+} med ett enormt leende. Jag borde ha blivit skådespelare.",
+      "ask": "Vilken present hade han hoppats på?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "En teaterbiljett",
+          "r": "literal"
+        },
+        {
+          "t": "Precis det han fick",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenting alls",
+          "r": "lost"
+        }
+      ],
+      "why": "Leendet var spelat: han hade pratat om {A+} i en månad och fick {B+}."
+    },
+    {
+      "id": "relat-st-13",
+      "i": 28,
+      "w": "a compliment",
+      "v": "literal@5",
+      "say": "My neighbour said my singing is very brave. I thanked him for the compliment. He also asked when I am going on holiday.",
+      "en": "Min granne sa att min sång är väldigt modig. Jag tackade honom för komplimangen. Han frågade också när jag åker på semester.",
+      "ask": "Vad önskar sig grannen?",
+      "answers": [
+        {
+          "t": "Lite tystnad",
+          "r": "right"
+        },
+        {
+          "t": "Fler sånger",
+          "r": "literal"
+        },
+        {
+          "t": "En semester tillsammans",
+          "r": "lost"
+        },
+        {
+          "t": "En konsert i trappan",
+          "r": "literal"
+        },
+        {
+          "t": "Att få låna lägenheten",
+          "r": "lost"
+        },
+        {
+          "t": "Sånglektioner",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Brave\" är ingen komplimang för en sångröst, och grannen längtar efter semestern. Den andres."
+    },
+    {
+      "id": "relat-st-14",
+      "i": 11,
+      "w": "an engagement",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a strawberry cake",
+              "en": "jordgubbstårtan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a strawberry cake",
+              "en": "jordgubbstårtan"
+            }
+          ]
+        }
+      },
+      "say": "They celebrated the engagement with a buffet. The {A} was gone in five minutes. Even the dog looked at the {B} and left.",
+      "en": "De firade förlovningen med en buffé. {A+} var borta på fem minuter. Till och med hunden tittade på {B+} och gick.",
+      "ask": "Vilket bakverk blev kvar på bordet?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Inget, allt tog slut direkt",
+          "r": "literal"
+        },
+        {
+          "t": "Kakorna till kaffet",
+          "r": "lost"
+        },
+        {
+          "t": "Bullarna från i går",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} tog slut direkt, men inte ens hunden ville smaka på {B+}."
+    },
+    {
+      "id": "relat-st-15",
+      "i": 7,
+      "w": "a promise",
+      "v": "undecided@3",
+      "say": "He made a promise to call me. That was on Tuesday. Is his phone broken? Are all phones broken? Is yours?",
+      "en": "Han gav ett löfte om att ringa mig. Det var i tisdags. Är hans telefon trasig? Är alla telefoner trasiga? Är din?",
+      "ask": "Varför frågar han så mycket om telefoner?",
+      "answers": [
+        {
+          "t": "Han vill inte inse att ingen ringer",
+          "r": "right"
+        },
+        {
+          "t": "Alla telefoner är trasiga",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill köpa en ny telefon",
+          "r": "lost"
+        },
+        {
+          "t": "Han har glömt numret",
+          "r": "lost"
+        },
+        {
+          "t": "Han är bra på att laga telefoner",
+          "r": "literal"
+        },
+        {
+          "t": "Han vill låna en telefon",
+          "r": "lost"
+        }
+      ],
+      "why": "Hellre är alla telefoner i världen trasiga än att löftet inte betydde något."
+    },
+    {
+      "id": "relat-st-16",
+      "i": 9,
+      "w": "a best friend",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a tent",
+              "en": "tältet"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            },
+            {
+              "w": "a ladder",
+              "en": "stegen"
+            },
+            {
+              "w": "a sleeping bag",
+              "en": "sovsäcken"
+            },
+            {
+              "w": "a bicycle",
+              "en": "cykeln"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a tent",
+              "en": "tältet"
+            },
+            {
+              "w": "a drill",
+              "en": "borrmaskinen"
+            },
+            {
+              "w": "a suitcase",
+              "en": "resväskan"
+            },
+            {
+              "w": "a ladder",
+              "en": "stegen"
+            },
+            {
+              "w": "a sleeping bag",
+              "en": "sovsäcken"
+            },
+            {
+              "w": "a bicycle",
+              "en": "cykeln"
+            }
+          ]
+        }
+      },
+      "say": "My best friend borrowed the {A} and the {B}. The {A} came back the next day. The {B} has a new life now. I hear it's happy.",
+      "en": "Min bästa vän lånade {A+} och {B+}. {A+} kom tillbaka dagen efter. {B+} har ett nytt liv nu. Jag hör att det är lyckligt.",
+      "ask": "Vad har vännen kvar?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, allt kom tillbaka",
+          "r": "literal"
+        },
+        {
+          "t": "En nyckel till lägenheten",
+          "r": "lost"
+        },
+        {
+          "t": "Pengar som han lånade",
+          "r": "lost"
+        }
+      ],
+      "why": "\"A new life\" är hans sätt att säga att han inte räknar med att få tillbaka {B+}."
+    },
+    {
+      "id": "relat-st-17",
+      "i": 15,
+      "w": "a bride",
+      "v": "deadpan@3",
+      "say": "The bride asked me about her dress. I said the church has beautiful windows.",
+      "en": "Bruden frågade mig om sin klänning. Jag sa att kyrkan har vackra fönster.",
+      "ask": "Vad tyckte hon om klänningen?",
+      "answers": [
+        {
+          "t": "Den var inte fin",
+          "r": "right"
+        },
+        {
+          "t": "Den passade bra i kyrkan",
+          "r": "literal"
+        },
+        {
+          "t": "Den var den finaste hon sett",
+          "r": "lost"
+        },
+        {
+          "t": "Den var gjord av glas",
+          "r": "literal"
+        },
+        {
+          "t": "Hon ville låna den",
+          "r": "lost"
+        },
+        {
+          "t": "Hon hade en likadan",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon byter ämne i stället för att svara. Det är också ett svar."
+    },
+    {
+      "id": "relat-st-18",
+      "i": 2,
+      "w": "a girlfriend",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "a castle",
+              "en": "slottet"
+            },
+            {
+              "w": "a market",
+              "en": "marknaden"
+            },
+            {
+              "w": "a beach",
+              "en": "stranden"
+            },
+            {
+              "w": "a lighthouse",
+              "en": "fyren"
+            },
+            {
+              "w": "a park",
+              "en": "parken"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a zoo",
+              "en": "djurparken"
+            },
+            {
+              "w": "a castle",
+              "en": "slottet"
+            },
+            {
+              "w": "a market",
+              "en": "marknaden"
+            },
+            {
+              "w": "a beach",
+              "en": "stranden"
+            },
+            {
+              "w": "a lighthouse",
+              "en": "fyren"
+            },
+            {
+              "w": "a park",
+              "en": "parken"
+            }
+          ]
+        }
+      },
+      "say": "My girlfriend can't choose between the {A} and the {B} for Saturday. She has only looked up the bus to the {A}, so I'm keeping an open mind.",
+      "en": "Min flickvän kan inte välja mellan {A+} och {B+} på lördag. Hon har bara kollat upp bussen till {A+}, så jag är öppen för allt.",
+      "ask": "Vart åker de på lördag?",
+      "answers": [
+        {
+          "t": "Till {A+}",
+          "r": "right"
+        },
+        {
+          "t": "Till {B+}",
+          "r": "refused"
+        },
+        {
+          "t": "Först till {A+}, sedan till {B+}",
+          "r": "added"
+        },
+        {
+          "t": "De har inte bestämt sig än",
+          "r": "literal"
+        },
+        {
+          "t": "Ingenstans, de stannar hemma",
+          "r": "lost"
+        },
+        {
+          "t": "Till hennes föräldrar",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon har redan kollat bussen till {A+}. Valet är gjort, hon har bara inte sagt det."
+    },
+    {
+      "id": "relat-st-19",
+      "i": 13,
+      "w": "a quarrel",
+      "v": "literal@5",
+      "say": "It wasn't a quarrel. My wife said, \"Do what you want.\" So I did what I wanted. Now she only talks to me through the dog.",
+      "en": "Det var inget gräl. Min fru sa: \"Gör som du vill.\" Så jag gjorde som jag ville. Nu pratar hon bara med mig genom hunden.",
+      "ask": "Vad menade hans fru egentligen?",
+      "answers": [
+        {
+          "t": "Gör det inte",
+          "r": "right"
+        },
+        {
+          "t": "Gör som du vill",
+          "r": "literal"
+        },
+        {
+          "t": "Gå ut med hunden",
+          "r": "lost"
+        },
+        {
+          "t": "Gör det i morgon",
+          "r": "lost"
+        },
+        {
+          "t": "Jag litar på dig",
+          "r": "literal"
+        },
+        {
+          "t": "Fråga hunden först",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Do what you want\" var en varning. Han tog den som ett tillstånd."
+    },
+    {
+      "id": "relat-st-20",
+      "i": 24,
+      "w": "a blind date",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a tie",
+              "en": "slipsen"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a cap",
+              "en": "kepsen"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a hat",
+              "en": "hatten"
+            },
+            {
+              "w": "a scarf",
+              "en": "halsduken"
+            },
+            {
+              "w": "a tie",
+              "en": "slipsen"
+            },
+            {
+              "w": "a raincoat",
+              "en": "regnrocken"
+            },
+            {
+              "w": "a cap",
+              "en": "kepsen"
+            },
+            {
+              "w": "a waistcoat",
+              "en": "västen"
+            }
+          ]
+        }
+      },
+      "say": "On the blind date, she would wear the {A} and he would wear the {B}. He saw the {A} through the window. The {B} went straight into his bag.",
+      "en": "På blinddejten skulle hon ha {A+} och han {B+}. Han såg {A+} genom fönstret. {B+} åkte direkt ner i hans väska.",
+      "ask": "Vad fick hon aldrig se?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Varken {A+} eller {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting, de möttes ju",
+          "r": "literal"
+        },
+        {
+          "t": "Menyn på restaurangen",
+          "r": "lost"
+        },
+        {
+          "t": "Sin egen väska",
+          "r": "lost"
+        }
+      ],
+      "why": "Han gömde {B+} så att hon inte skulle känna igen honom, och gick."
+    },
+    {
+      "id": "relat-st-21",
+      "i": 10,
+      "w": "an ex",
+      "v": "undecided@3",
+      "say": "My ex is getting married. I'm happy for her. Really happy. Is it normal to iron the same shirt four times?",
+      "en": "Mitt ex ska gifta sig. Jag är glad för hennes skull. Verkligen glad. Är det normalt att stryka samma skjorta fyra gånger?",
+      "ask": "Hur mår han?",
+      "answers": [
+        {
+          "t": "Sämre än han säger",
+          "r": "right"
+        },
+        {
+          "t": "Han är bara glad",
+          "r": "literal"
+        },
+        {
+          "t": "Han är sen till bröllopet",
+          "r": "lost"
+        },
+        {
+          "t": "Han är trött på att stryka",
+          "r": "literal"
+        },
+        {
+          "t": "Han är nykär",
+          "r": "lost"
+        },
+        {
+          "t": "Han är sjuk",
+          "r": "lost"
+        }
+      ],
+      "why": "Han säger \"happy\" två gånger, men skjortan har han strukit fyra gånger."
+    },
+    {
+      "id": "relat-st-22",
+      "i": 15,
+      "w": "a bride",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a strawberry cake",
+              "en": "jordgubbstårtan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a strawberry cake",
+              "en": "jordgubbstårtan"
+            }
+          ]
+        }
+      },
+      "say": "The bride wanted the {A}. I wanted the {B}. Guess what the guests ate. I had a small piece of my dream alone in the kitchen.",
+      "en": "Bruden ville ha {A+}. Jag ville ha {B+}. Gissa vad gästerna åt. Jag åt en liten bit av min dröm ensam i köket.",
+      "ask": "Vilken efterrätt fick gästerna?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Den som han drömde om",
+          "r": "literal"
+        },
+        {
+          "t": "Glass",
+          "r": "lost"
+        },
+        {
+          "t": "Frukt",
+          "r": "lost"
+        }
+      ],
+      "why": "Hans dröm, {B+}, fick stanna i köket. Bruden bestämde."
+    },
+    {
+      "id": "relat-st-23",
+      "i": 22,
+      "w": "heartbreak",
+      "v": "fewwords@4",
+      "say": "My brother says it isn't heartbreak. Same sad song since Friday. I've hidden the guitar.",
+      "en": "Min bror säger att det inte är hjärtesorg. Samma sorgliga låt sedan i fredags. Jag har gömt gitarren.",
+      "ask": "Varför spelar brodern samma låt?",
+      "answers": [
+        {
+          "t": "Någon har lämnat honom",
+          "r": "right"
+        },
+        {
+          "t": "Han tycker bara om melodin",
+          "r": "literal"
+        },
+        {
+          "t": "Han övar inför en konsert",
+          "r": "lost"
+        },
+        {
+          "t": "Han kan bara en låt",
+          "r": "lost"
+        },
+        {
+          "t": "Grannen har bett om den",
+          "r": "lost"
+        },
+        {
+          "t": "Gitarren är ny",
+          "r": "lost"
+        }
+      ],
+      "why": "Tre dagar med samma sorgliga låt säger mer än hans \"nej\"."
+    },
+    {
+      "id": "relat-st-24",
+      "i": 8,
+      "w": "a stranger",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sandwich",
+              "en": "smörgåsen"
+            },
+            {
+              "w": "an apple",
+              "en": "äpplet"
+            },
+            {
+              "w": "a banana",
+              "en": "bananen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a biscuit",
+              "en": "kexet"
+            },
+            {
+              "w": "a pear",
+              "en": "päronet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sandwich",
+              "en": "smörgåsen"
+            },
+            {
+              "w": "an apple",
+              "en": "äpplet"
+            },
+            {
+              "w": "a banana",
+              "en": "bananen"
+            },
+            {
+              "w": "a cinnamon bun",
+              "en": "kanelbullen"
+            },
+            {
+              "w": "a biscuit",
+              "en": "kexet"
+            },
+            {
+              "w": "a pear",
+              "en": "päronet"
+            }
+          ]
+        }
+      },
+      "say": "A kind stranger offered me the {A} or the {B}. I said the {A} was more than enough. I may have looked at the {B} for the whole journey.",
+      "en": "En vänlig främling erbjöd mig {A+} eller {B+}. Jag sa att {A+} var mer än nog. Jag kanske tittade på {B+} hela resan.",
+      "ask": "Vad ville han egentligen ha?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingenting mer, det räckte",
+          "r": "literal"
+        },
+        {
+          "t": "En plats vid fönstret",
+          "r": "lost"
+        },
+        {
+          "t": "En karta över resan",
+          "r": "lost"
+        }
+      ],
+      "why": "Han valde artigt {A+}, men blicken stannade på {B+}."
+    },
+    {
+      "id": "relat-st-25",
+      "i": 21,
+      "w": "a love letter",
+      "v": "bigtalk@3",
+      "say": "I sent her a love letter of twenty pages. She was so moved that she moved. To another city.",
+      "en": "Jag skickade ett kärleksbrev på tjugo sidor till henne. Hon blev så rörd att hon flyttade. Till en annan stad.",
+      "ask": "Hur tog hon emot brevet?",
+      "answers": [
+        {
+          "t": "Hon ville bort från honom",
+          "r": "right"
+        },
+        {
+          "t": "Hon blev djupt rörd",
+          "r": "literal"
+        },
+        {
+          "t": "Hon skrev ett längre svar",
+          "r": "lost"
+        },
+        {
+          "t": "Hon fick det aldrig",
+          "r": "lost"
+        },
+        {
+          "t": "Hon flyttade närmare honom",
+          "r": "literal"
+        },
+        {
+          "t": "Hon läste det på radio",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Moved\" betyder både rörd och flyttade. Det var nog mest det andra."
+    },
+    {
+      "id": "relat-st-26",
+      "i": 19,
+      "w": "a fiancé",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a painting",
+              "en": "tavlan"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            },
+            {
+              "w": "a map",
+              "en": "kartan"
+            },
+            {
+              "w": "a shelf",
+              "en": "hyllan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a mirror",
+              "en": "spegeln"
+            },
+            {
+              "w": "a painting",
+              "en": "tavlan"
+            },
+            {
+              "w": "a clock",
+              "en": "klockan"
+            },
+            {
+              "w": "a map",
+              "en": "kartan"
+            },
+            {
+              "w": "a shelf",
+              "en": "hyllan"
+            },
+            {
+              "w": "a lamp",
+              "en": "lampan"
+            }
+          ]
+        }
+      },
+      "say": "Her fiancé hung the {A} in the hall himself. It's very personal. The {B} was hung by a professional, and I can breathe again.",
+      "en": "Hennes fästman hängde upp {A+} i hallen själv. Det är väldigt personligt. {B+} hängdes upp av ett proffs, och jag kan andas igen.",
+      "ask": "Vilken sak hänger snett?",
+      "answers": [
+        {
+          "t": "{A+}",
+          "r": "right"
+        },
+        {
+          "t": "{B+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, det är bara personligt",
+          "r": "literal"
+        },
+        {
+          "t": "Nyckelskåpet",
+          "r": "lost"
+        },
+        {
+          "t": "Hyllan i köket",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Very personal\" är en snäll omskrivning. Först när han ser {B+} kan han andas."
+    },
+    {
+      "id": "relat-st-27",
+      "i": 27,
+      "w": "a divorce",
+      "v": "whirlwind@4",
+      "say": "Their divorce party was better than the wedding! They danced all night, and now they've booked a holiday for two!",
+      "en": "Deras skilsmässofest var bättre än bröllopet! De dansade hela natten, och nu har de bokat en semester för två!",
+      "ask": "Hur är det mellan dem nu?",
+      "answers": [
+        {
+          "t": "De hittar tillbaka till varandra",
+          "r": "right"
+        },
+        {
+          "t": "De ska aldrig ses igen",
+          "r": "literal"
+        },
+        {
+          "t": "De gifter sig med andra",
+          "r": "lost"
+        },
+        {
+          "t": "De ska starta en dansskola",
+          "r": "lost"
+        },
+        {
+          "t": "De firar att allt är över",
+          "r": "literal"
+        },
+        {
+          "t": "De grälar om pengarna",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som dansar hela natten och bokar en resa för två är inte så skild."
+    },
+    {
+      "id": "relat-st-28",
+      "i": 5,
+      "w": "jealousy",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a hot tub",
+              "en": "badtunnan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a treehouse",
+              "en": "trädkojan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sailing boat",
+              "en": "segelbåten"
+            },
+            {
+              "w": "a sports car",
+              "en": "sportbilen"
+            },
+            {
+              "w": "a hot tub",
+              "en": "badtunnan"
+            },
+            {
+              "w": "a sauna",
+              "en": "bastun"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            },
+            {
+              "w": "a treehouse",
+              "en": "trädkojan"
+            }
+          ]
+        }
+      },
+      "say": "My brother showed me the {A} and the {B}. I praised the {A} for ten minutes. About the {B} I said nothing. That's how my jealousy sounds.",
+      "en": "Min bror visade mig {A+} och {B+}. Jag berömde {A+} i tio minuter. Om {B+} sa jag ingenting. Så låter min svartsjuka.",
+      "ask": "Vilken av sakerna vill han själv ha?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, han är bara glad för sin bror",
+          "r": "literal"
+        },
+        {
+          "t": "Broderns klocka",
+          "r": "lost"
+        },
+        {
+          "t": "Broderns gräsklippare",
+          "r": "lost"
+        }
+      ],
+      "why": "Det han berömmer är han inte ute efter. Om {B+} kan han inte ens prata."
+    },
+    {
+      "id": "relat-st-29",
+      "i": 26,
+      "w": "a kiss",
+      "v": "literal@5",
+      "say": "She said that a kiss on the cheek is enough between friends. Then she turned her head, very slowly. I told her the cheek was on the other side.",
+      "en": "Hon sa att en puss på kinden räcker mellan vänner. Sedan vred hon på huvudet, väldigt långsamt. Jag sa att kinden var på andra sidan.",
+      "ask": "Vad hoppades hon på?",
+      "answers": [
+        {
+          "t": "En riktig kyss",
+          "r": "right"
+        },
+        {
+          "t": "En puss på kinden",
+          "r": "literal"
+        },
+        {
+          "t": "Att han skulle visa vägen",
+          "r": "literal"
+        },
+        {
+          "t": "Att han skulle gå hem",
+          "r": "lost"
+        },
+        {
+          "t": "En kram i stället",
+          "r": "lost"
+        },
+        {
+          "t": "Att få viska en hemlighet",
+          "r": "lost"
+        }
+      ],
+      "why": "Hon vred bort kinden med flit. Han rättade henne i stället för att förstå."
+    },
+    {
+      "id": "relat-st-30",
+      "i": 29,
+      "w": "an acquaintance",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a bicycle",
+              "en": "cykeln"
+            },
+            {
+              "w": "a lawnmower",
+              "en": "gräsklipparen"
+            },
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a washing machine",
+              "en": "tvättmaskinen"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a bicycle",
+              "en": "cykeln"
+            },
+            {
+              "w": "a lawnmower",
+              "en": "gräsklipparen"
+            },
+            {
+              "w": "a boat",
+              "en": "båten"
+            },
+            {
+              "w": "a washing machine",
+              "en": "tvättmaskinen"
+            },
+            {
+              "w": "a camera",
+              "en": "kameran"
+            },
+            {
+              "w": "a motorbike",
+              "en": "motorcykeln"
+            }
+          ]
+        }
+      },
+      "say": "An acquaintance is selling the {A} and the {B}. The {A} is \"like new\". He said it four times. For the {B} he just told me the price.",
+      "en": "En bekant säljer {A+} och {B+}. {A+} är \"som ny\". Det sa han fyra gånger. För {B+} sa han bara priset.",
+      "ask": "Vilket köp är tryggast?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Både {A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Det som är som nytt",
+          "r": "literal"
+        },
+        {
+          "t": "Inget, han är en främling",
+          "r": "lost"
+        },
+        {
+          "t": "Det som kostar mest",
+          "r": "lost"
+        }
+      ],
+      "why": "Den som säger \"like new\" fyra gånger döljer något. {B+} behövde inga löften."
+    },
+    {
+      "id": "relat-st-31",
+      "i": 2,
+      "w": "a girlfriend",
+      "v": "undecided@3",
+      "say": "My girlfriend said, \"It's fine.\" Just that. No smile. Should I buy flowers? Or a cake? What did I do?",
+      "en": "Min flickvän sa: \"Det är lugnt.\" Bara det. Inget leende. Ska jag köpa blommor? Eller en tårta? Vad har jag gjort?",
+      "ask": "Hur är läget med flickvännen?",
+      "answers": [
+        {
+          "t": "Hon är arg på honom",
+          "r": "right"
+        },
+        {
+          "t": "Allt är bra",
+          "r": "literal"
+        },
+        {
+          "t": "Hon vill ha tårta",
+          "r": "lost"
+        },
+        {
+          "t": "Hon är väldigt lugn",
+          "r": "literal"
+        },
+        {
+          "t": "Hon har bråttom hem",
+          "r": "lost"
+        },
+        {
+          "t": "Hon planerar en fest",
+          "r": "lost"
+        }
+      ],
+      "why": "\"It's fine\" utan leende betyder oftast tvärtom, och han har märkt det."
+    },
+    {
+      "id": "relat-st-32",
+      "i": 0,
+      "w": "a partner",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a sofa",
+              "en": "soffa"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhylla"
+            },
+            {
+              "w": "a rocking chair",
+              "en": "gungstol"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "golvlampa"
+            },
+            {
+              "w": "a beanbag",
+              "en": "sittsäck"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderob"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a sofa",
+              "en": "soffa"
+            },
+            {
+              "w": "a bookcase",
+              "en": "bokhylla"
+            },
+            {
+              "w": "a rocking chair",
+              "en": "gungstol"
+            },
+            {
+              "w": "a floor lamp",
+              "en": "golvlampa"
+            },
+            {
+              "w": "a beanbag",
+              "en": "sittsäck"
+            },
+            {
+              "w": "a wardrobe",
+              "en": "garderob"
+            }
+          ]
+        }
+      },
+      "say": "My partner and I are decorating. My {A} can stay. My {B} is \"going to live on a farm\", she says. With lots of other ones.",
+      "en": "Min partner och jag inreder. Min {A} får stanna. Min {B} ska \"flytta till en bondgård\", säger hon. Med många andra.",
+      "ask": "Vilken sak ska slängas?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Ingen, allt får en ny plats",
+          "r": "literal"
+        },
+        {
+          "t": "Hennes gamla spegel",
+          "r": "lost"
+        },
+        {
+          "t": "Köksbordet",
+          "r": "lost"
+        }
+      ],
+      "why": "Bondgården finns inte. Så säger man till barn när något ska bort."
+    },
+    {
+      "id": "relat-st-33",
+      "i": 23,
+      "w": "a mother-in-law",
+      "v": "deadpan@3",
+      "say": "My mother-in-law gave me a cookbook. Then another cookbook. Then a fire extinguisher. I think she cares.",
+      "en": "Min svärmor gav mig en kokbok. Sedan en kokbok till. Sedan en brandsläckare. Jag tror att hon bryr sig.",
+      "ask": "Hur bra är hon på att laga mat?",
+      "answers": [
+        {
+          "t": "Inte bra alls",
+          "r": "right"
+        },
+        {
+          "t": "Så bra att hon får kokböcker",
+          "r": "literal"
+        },
+        {
+          "t": "Bäst i familjen",
+          "r": "lost"
+        },
+        {
+          "t": "Bättre än svärmor",
+          "r": "lost"
+        },
+        {
+          "t": "Bra, hon har ju två kokböcker",
+          "r": "literal"
+        },
+        {
+          "t": "Hon lagar aldrig mat",
+          "r": "lost"
+        }
+      ],
+      "why": "Två kokböcker är en vink. En brandsläckare är en tydlig vink."
+    },
+    {
+      "id": "relat-st-34",
+      "i": 6,
+      "w": "a secret",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a sponge cake",
+              "en": "sockerkakan"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "a cheesecake",
+              "en": "cheesecaken"
+            },
+            {
+              "w": "an apple pie",
+              "en": "äppelpajen"
+            },
+            {
+              "w": "a chocolate cake",
+              "en": "chokladtårtan"
+            },
+            {
+              "w": "a lemon tart",
+              "en": "citronpajen"
+            },
+            {
+              "w": "a carrot cake",
+              "en": "morotskakan"
+            },
+            {
+              "w": "a sponge cake",
+              "en": "sockerkakan"
+            }
+          ]
+        }
+      },
+      "say": "Here's a secret. The {A} is homemade. The {B} is from the shop, but I put it on Grandma's plate and looked tired.",
+      "en": "Här är en hemlighet. {A+} är hembakad. {B+} är från affären, men jag la den på mormors fat och såg trött ut.",
+      "ask": "Vad låtsas han ha bakat själv?",
+      "answers": [
+        {
+          "t": "{B+}",
+          "r": "right"
+        },
+        {
+          "t": "{A+} och {B+}",
+          "r": "added"
+        },
+        {
+          "t": "{A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Ingenting, allt är hembakat",
+          "r": "literal"
+        },
+        {
+          "t": "Bullarna till kaffet",
+          "r": "lost"
+        },
+        {
+          "t": "Mormors bröd",
+          "r": "lost"
+        }
+      ],
+      "why": "{A+} har han verkligen bakat. Med {B+} spelade han bara trött."
+    },
+    {
+      "id": "relat-st-35",
+      "i": 1,
+      "w": "a boyfriend",
+      "v": "literal@5",
+      "say": "She says her boyfriend is \"between jobs\". I asked which two. She only knew the first one.",
+      "en": "Hon säger att hennes pojkvän är \"mellan två jobb\". Jag frågade vilka två. Hon kunde bara det första.",
+      "ask": "Vad gör pojkvännen nu?",
+      "answers": [
+        {
+          "t": "Han är arbetslös",
+          "r": "right"
+        },
+        {
+          "t": "Han har två jobb",
+          "r": "literal"
+        },
+        {
+          "t": "Han är på väg till jobbet",
+          "r": "literal"
+        },
+        {
+          "t": "Han har gått i pension",
+          "r": "lost"
+        },
+        {
+          "t": "Han jobbar hemifrån",
+          "r": "lost"
+        },
+        {
+          "t": "Han pluggar till läkare",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Between jobs\" är ett snällt sätt att säga att han inte har något jobb."
+    }
+  ],
+  "fits": [
+    {
+      "id": "relat-wf-1",
+      "i": 4,
+      "w": "a wedding",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "The wedding was ___, with gold plates and two orchestras, but the marriage was over ___ the cake was finished.",
+      "en": "Bröllopet var dyrt, med guldtallrikar och två orkestrar, men äktenskapet var över innan tårtan var slut.",
+      "options": [
+        [
+          "expensive",
+          "before"
+        ],
+        [
+          "simple",
+          "before"
+        ],
+        [
+          "expensive",
+          "because"
+        ],
+        [
+          "quiet",
+          "because"
+        ],
+        [
+          "modest",
+          "before"
+        ],
+        [
+          "tiny",
+          "because"
+        ]
+      ],
+      "why": "Guldtallrikar kostar pengar, och \"but\" visar att äktenskapet blev kort."
+    },
+    {
+      "id": "relat-wf-2",
+      "i": 6,
+      "w": "a secret",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "I told one person. She told two. This morning, the baker winked at me. Can I still call it a ___?",
+      "en": "Jag berättade för en person. Hon berättade för två. I morse blinkade bagaren åt mig. Kan jag fortfarande kalla det en hemlighet?",
+      "options": [
+        [
+          "secret"
+        ],
+        [
+          "holiday"
+        ],
+        [
+          "problem"
+        ],
+        [
+          "success"
+        ],
+        [
+          "hobby"
+        ],
+        [
+          "job"
+        ]
+      ],
+      "why": "Till och med bagaren vet. Då är det ingen hemlighet längre."
+    },
+    {
+      "id": "relat-wf-3",
+      "i": 28,
+      "w": "a compliment",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "She said my new haircut was ___, which was a nice ___, but then she offered me her hat.",
+      "en": "Hon sa att min nya frisyr var jättefin, vilket var en trevlig komplimang, men sedan erbjöd hon mig sin hatt.",
+      "options": [
+        [
+          "great",
+          "compliment"
+        ],
+        [
+          "terrible",
+          "compliment"
+        ],
+        [
+          "great",
+          "insult"
+        ],
+        [
+          "boring",
+          "compliment"
+        ],
+        [
+          "awful",
+          "thought"
+        ],
+        [
+          "great",
+          "complaint"
+        ]
+      ],
+      "why": "Orden var snälla, men hatten berättar vad hon egentligen tyckte."
+    },
+    {
+      "id": "relat-wf-4",
+      "i": 9,
+      "w": "a best friend",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "My ___ called at three in the morning. Didn't say why. You don't ask a ___ questions. You find your keys.",
+      "en": "Min bästa vän ringde klockan tre på natten. Sa inte varför. Man ställer inga frågor till en vän. Man letar fram nycklarna.",
+      "options": [
+        [
+          "best friend",
+          "friend"
+        ],
+        [
+          "best friend",
+          "stranger"
+        ],
+        [
+          "dentist",
+          "friend"
+        ],
+        [
+          "landlord",
+          "friend"
+        ],
+        [
+          "best friend",
+          "policeman"
+        ],
+        [
+          "dentist",
+          "stranger"
+        ]
+      ],
+      "why": "För en riktig vän åker man mitt i natten, utan att fråga."
+    },
+    {
+      "id": "relat-wf-5",
+      "i": 13,
+      "w": "a quarrel",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "They were both right, and both very loud. I waited politely until the ___ was over. Then I served the tea.",
+      "en": "De hade båda rätt, och båda var väldigt högljudda. Jag väntade artigt tills grälet var över. Sedan serverade jag teet.",
+      "options": [
+        [
+          "quarrel"
+        ],
+        [
+          "film"
+        ],
+        [
+          "rain"
+        ],
+        [
+          "holiday"
+        ],
+        [
+          "winter"
+        ],
+        [
+          "sunset"
+        ]
+      ],
+      "why": "Två högljudda personer som båda har rätt: det är ett gräl."
+    },
+    {
+      "id": "relat-wf-6",
+      "i": 18,
+      "w": "a proposal",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "After my ___ she was completely ___, so I said yes for her. We are both very happy, I believe.",
+      "en": "Efter mitt frieri var hon helt tyst, så jag sa ja åt henne. Vi är båda mycket lyckliga, tror jag.",
+      "options": [
+        [
+          "proposal",
+          "silent"
+        ],
+        [
+          "proposal",
+          "clear"
+        ],
+        [
+          "haircut",
+          "silent"
+        ],
+        [
+          "proposal",
+          "talkative"
+        ],
+        [
+          "nap",
+          "clear"
+        ],
+        [
+          "swim",
+          "silent"
+        ]
+      ],
+      "why": "\"I said yes for her\": han ställde en fråga, och hon sa ingenting."
+    },
+    {
+      "id": "relat-wf-7",
+      "i": 3,
+      "w": "a couple",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "The couple next door ___ all day, but at night I hear them ___, so I've stopped worrying.",
+      "en": "Paret bredvid grälar hela dagen, men på natten hör jag dem skratta, så jag har slutat oroa mig.",
+      "options": [
+        [
+          "argue",
+          "laugh"
+        ],
+        [
+          "laugh",
+          "argue"
+        ],
+        [
+          "argue",
+          "shout"
+        ],
+        [
+          "sing",
+          "cry"
+        ],
+        [
+          "argue",
+          "cry"
+        ],
+        [
+          "dance",
+          "scream"
+        ]
+      ],
+      "why": "\"But\" och \"stopped worrying\": natten måste låta bättre än dagen."
+    },
+    {
+      "id": "relat-wf-8",
+      "i": 17,
+      "w": "a honeymoon",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "We got married on Friday and left on Saturday with one small tent. Our ___ was cold, wet and perfect!",
+      "en": "Vi gifte oss på fredagen och åkte på lördagen med ett litet tält. Vår smekmånad var kall, blöt och perfekt!",
+      "options": [
+        [
+          "honeymoon"
+        ],
+        [
+          "childhood"
+        ],
+        [
+          "first date"
+        ],
+        [
+          "divorce"
+        ],
+        [
+          "kitchen"
+        ],
+        [
+          "engagement"
+        ]
+      ],
+      "why": "Resan direkt efter bröllopet är smekmånaden, även i ett tält."
+    },
+    {
+      "id": "relat-wf-9",
+      "i": 23,
+      "w": "a mother-in-law",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "My mother-in-law only came for ___. That was in March. Now it's October, and the postman ___ her name.",
+      "en": "Min svärmor kom bara över helgen. Det var i mars. Nu är det oktober, och brevbäraren kan hennes namn.",
+      "options": [
+        [
+          "the weekend",
+          "knows"
+        ],
+        [
+          "the weekend",
+          "forgets"
+        ],
+        [
+          "twenty years",
+          "knows"
+        ],
+        [
+          "twenty years",
+          "forgets"
+        ],
+        [
+          "a lifetime",
+          "knows"
+        ],
+        [
+          "a lifetime",
+          "forgets"
+        ]
+      ],
+      "why": "Hon skulle stanna kort men har bott där så länge att hon får post."
+    },
+    {
+      "id": "relat-wf-10",
+      "i": 26,
+      "w": "a kiss",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "In the story, the frog becomes a prince after one ___. I tried it. The frog was still ___, and a little surprised.",
+      "en": "I sagan blir grodan en prins efter en kyss. Jag provade. Grodan var fortfarande grön, och lite förvånad.",
+      "options": [
+        [
+          "kiss",
+          "green"
+        ],
+        [
+          "kiss",
+          "royal"
+        ],
+        [
+          "kiss",
+          "human"
+        ],
+        [
+          "dance",
+          "royal"
+        ],
+        [
+          "swim",
+          "human"
+        ],
+        [
+          "meal",
+          "rich"
+        ]
+      ],
+      "why": "Sagan lovar en prins, men grodan var kvar som groda."
+    },
+    {
+      "id": "relat-wf-11",
+      "i": 11,
+      "w": "an engagement",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "First she lost the ring. Then he lost interest. After that, the ___ ended very quietly.",
+      "en": "Först tappade hon bort ringen. Sedan tappade han intresset. Efter det tog förlovningen slut, väldigt tyst.",
+      "options": [
+        [
+          "engagement"
+        ],
+        [
+          "concert"
+        ],
+        [
+          "war"
+        ],
+        [
+          "winter"
+        ],
+        [
+          "lesson"
+        ],
+        [
+          "film"
+        ]
+      ],
+      "why": "En ring och två personer: det är en förlovning som tar slut."
+    },
+    {
+      "id": "relat-wf-12",
+      "i": 20,
+      "w": "a first date",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I've planned three topics for our first date, in case it gets ___. But what if she has three too, and we ___?",
+      "en": "Jag har planerat tre samtalsämnen till vår första dejt, ifall det blir tyst. Men tänk om hon också har tre, och vi får ont om tid?",
+      "options": [
+        [
+          "quiet",
+          "run out of time"
+        ],
+        [
+          "loud",
+          "run out of time"
+        ],
+        [
+          "quiet",
+          "have nothing to say"
+        ],
+        [
+          "loud",
+          "have nothing to say"
+        ],
+        [
+          "quiet",
+          "fall silent"
+        ],
+        [
+          "crowded",
+          "fall silent"
+        ]
+      ],
+      "why": "Samtalsämnen är till för tystnad. Med dubbelt så många tar tiden slut."
+    },
+    {
+      "id": "relat-wf-13",
+      "i": 15,
+      "w": "a bride",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "The bride was so ___ that she danced before the music started. I was so ___ that I ate before the bride arrived.",
+      "en": "Bruden var så glad att hon dansade innan musiken började. Jag var så hungrig att jag åt innan bruden kom.",
+      "options": [
+        [
+          "happy",
+          "hungry"
+        ],
+        [
+          "happy",
+          "full"
+        ],
+        [
+          "sad",
+          "hungry"
+        ],
+        [
+          "tired",
+          "hungry"
+        ],
+        [
+          "tired",
+          "full"
+        ],
+        [
+          "happy",
+          "patient"
+        ]
+      ],
+      "why": "Den ena kunde inte vänta med dansen, den andra inte med maten."
+    },
+    {
+      "id": "relat-wf-14",
+      "i": 10,
+      "w": "an ex",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "He moved out on Monday. He is my ___ now, so I've changed the lock and kept the toaster.",
+      "en": "Han flyttade ut i måndags. Han är mitt ex nu, så jag har bytt lås och behållit brödrosten.",
+      "options": [
+        [
+          "ex"
+        ],
+        [
+          "hero"
+        ],
+        [
+          "brother"
+        ],
+        [
+          "guest"
+        ],
+        [
+          "doctor"
+        ],
+        [
+          "best friend"
+        ]
+      ],
+      "why": "Han flyttar ut, hon byter lås: det är slut mellan dem."
+    },
+    {
+      "id": "relat-wf-15",
+      "i": 12,
+      "w": "an anniversary",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "I forgot our ___ again, so I bought flowers, chocolate and a small boat. She has ___ me. She likes the boat.",
+      "en": "Jag glömde vår bröllopsdag igen, så jag köpte blommor, choklad och en liten båt. Hon har förlåtit mig. Hon gillar båten.",
+      "options": [
+        [
+          "anniversary",
+          "forgiven"
+        ],
+        [
+          "anniversary",
+          "missed"
+        ],
+        [
+          "dishwasher",
+          "left"
+        ],
+        [
+          "anniversary",
+          "reported"
+        ],
+        [
+          "password",
+          "punished"
+        ],
+        [
+          "anniversary",
+          "punished"
+        ]
+      ],
+      "why": "Blommor, choklad och en båt är en ursäkt, och den fungerade."
+    },
+    {
+      "id": "relat-wf-16",
+      "i": 7,
+      "w": "a promise",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "I made a promise to come at eight, and I came at eight. ___ was ready. They had expected me to be ___, like everyone else.",
+      "en": "Jag gav ett löfte om att komma klockan åtta, och jag kom klockan åtta. Ingen var klar. De hade väntat sig att jag skulle vara sen, som alla andra.",
+      "options": [
+        [
+          "Nobody",
+          "late"
+        ],
+        [
+          "Everybody",
+          "late"
+        ],
+        [
+          "Nobody",
+          "punctual"
+        ],
+        [
+          "Nobody",
+          "early"
+        ],
+        [
+          "Everybody",
+          "absent"
+        ],
+        [
+          "Everything",
+          "late"
+        ]
+      ],
+      "why": "Ingen är klar i tid eftersom ingen brukar komma i tid."
+    },
+    {
+      "id": "relat-wf-17",
+      "i": 5,
+      "w": "jealousy",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "He reads her messages, follows her to the gym and calls it love. The correct word is ___.",
+      "en": "Han läser hennes meddelanden, följer efter henne till gymmet och kallar det kärlek. Det rätta ordet är svartsjuka.",
+      "options": [
+        [
+          "jealousy"
+        ],
+        [
+          "patience"
+        ],
+        [
+          "kindness"
+        ],
+        [
+          "trust"
+        ],
+        [
+          "politeness"
+        ],
+        [
+          "friendship"
+        ]
+      ],
+      "why": "Den som kontrollerar någon så är svartsjuk, vad han än kallar det."
+    },
+    {
+      "id": "relat-wf-18",
+      "i": 14,
+      "w": "a crush",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "I have a crush on my dentist, and my teeth are ___. So I have no reason to ___. Should I start eating toffee?",
+      "en": "Jag är kär i min tandläkare, och mina tänder är perfekta. Så jag har ingen anledning att gå dit. Borde jag börja äta kola?",
+      "options": [
+        [
+          "perfect",
+          "visit her"
+        ],
+        [
+          "terrible",
+          "visit her"
+        ],
+        [
+          "perfect",
+          "stay away"
+        ],
+        [
+          "painful",
+          "call her"
+        ],
+        [
+          "broken",
+          "visit her"
+        ],
+        [
+          "terrible",
+          "stay away"
+        ]
+      ],
+      "why": "Kolan ska ge honom ett hål, så att han får träffa henne."
+    },
+    {
+      "id": "relat-wf-19",
+      "i": 27,
+      "w": "a divorce",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "After the divorce she got the ___ and I got the tent. In July we're both happy. In January I'm very ___.",
+      "en": "Efter skilsmässan fick hon huset och jag fick tältet. I juli är vi båda lyckliga. I januari är jag väldigt frusen.",
+      "options": [
+        [
+          "house",
+          "cold"
+        ],
+        [
+          "house",
+          "warm"
+        ],
+        [
+          "house",
+          "relaxed"
+        ],
+        [
+          "beach",
+          "warm"
+        ],
+        [
+          "house",
+          "sunburnt"
+        ],
+        [
+          "car",
+          "comfortable"
+        ]
+      ],
+      "why": "Ett tält är skönt i juli men inte i januari."
+    },
+    {
+      "id": "relat-wf-20",
+      "i": 22,
+      "w": "heartbreak",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Took his phone. Hid the sad songs. Walked him around the lake, twice. It helps against ___.",
+      "en": "Tog hans telefon. Gömde de sorgliga låtarna. Gick runt sjön med honom, två gånger. Det hjälper mot hjärtesorg.",
+      "options": [
+        [
+          "heartbreak"
+        ],
+        [
+          "mosquitoes"
+        ],
+        [
+          "sunburn"
+        ],
+        [
+          "hiccups"
+        ],
+        [
+          "snoring"
+        ],
+        [
+          "sore feet"
+        ]
+      ],
+      "why": "Inga sms till exet, inga sorgliga låtar och lite luft: så hjälper man den som är lämnad."
+    },
+    {
+      "id": "relat-wf-21",
+      "i": 8,
+      "w": "a stranger",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "A stranger fell ___ in my seat. He looked so ___ that I stood all the way to Oslo.",
+      "en": "En främling somnade på min plats. Han såg så fridfull ut att jag stod hela vägen till Oslo.",
+      "options": [
+        [
+          "asleep",
+          "peaceful"
+        ],
+        [
+          "asleep",
+          "awake"
+        ],
+        [
+          "asleep",
+          "busy"
+        ],
+        [
+          "silent",
+          "noisy"
+        ],
+        [
+          "ill",
+          "healthy"
+        ],
+        [
+          "asleep",
+          "impatient"
+        ]
+      ],
+      "why": "Han ville inte väcka mannen, så han stod upp hela resan."
+    },
+    {
+      "id": "relat-wf-22",
+      "i": 21,
+      "w": "a love letter",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "My love letters are ___. Sadly, the world isn't ready. They all come back ___.",
+      "en": "Mina kärleksbrev är mästerverk. Tyvärr är världen inte redo. Alla kommer tillbaka oöppnade.",
+      "options": [
+        [
+          "masterpieces",
+          "unopened"
+        ],
+        [
+          "masterpieces",
+          "with kisses"
+        ],
+        [
+          "masterpieces",
+          "with a long answer"
+        ],
+        [
+          "rubbish",
+          "unopened"
+        ],
+        [
+          "rubbish",
+          "with kisses"
+        ],
+        [
+          "too short",
+          "with a long answer"
+        ]
+      ],
+      "why": "\"Sadly\" lovar dåliga nyheter: ingen har ens öppnat breven."
+    },
+    {
+      "id": "relat-wf-23",
+      "i": 19,
+      "w": "a fiancé",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "She's wearing the ring, and the church is booked for June. But her ___ puts wet spoons in the sugar. Is it too late to say something?",
+      "en": "Hon har ringen på sig, och kyrkan är bokad till juni. Men hennes fästman stoppar blöta skedar i sockret. Är det för sent att säga något?",
+      "options": [
+        [
+          "fiancé"
+        ],
+        [
+          "ex-husband"
+        ],
+        [
+          "grandfather"
+        ],
+        [
+          "dentist"
+        ],
+        [
+          "landlord"
+        ],
+        [
+          "baby"
+        ]
+      ],
+      "why": "Ring och bokad kyrka: snart är det för sent att varna henne."
+    },
+    {
+      "id": "relat-wf-24",
+      "i": 16,
+      "w": "a groom",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "The groom ___ the last bus, so he came to the church on a cow. He was only ten minutes ___!",
+      "en": "Brudgummen missade sista bussen, så han kom till kyrkan på en ko. Han var bara tio minuter sen!",
+      "options": [
+        [
+          "missed",
+          "late"
+        ],
+        [
+          "caught",
+          "late"
+        ],
+        [
+          "missed",
+          "early"
+        ],
+        [
+          "drove",
+          "late"
+        ],
+        [
+          "caught",
+          "early"
+        ],
+        [
+          "took",
+          "early"
+        ]
+      ],
+      "why": "Utan buss fick det bli en ko, och en ko tar lite längre tid."
+    },
+    {
+      "id": "relat-wf-25",
+      "i": 2,
+      "w": "a girlfriend",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "My girlfriend likes ___ weekends and I like lazy ones. So we climb a mountain together, and I ___ at the top.",
+      "en": "Min flickvän gillar aktiva helger och jag gillar lata. Så vi bestiger ett berg tillsammans, och jag sover på toppen.",
+      "options": [
+        [
+          "active",
+          "sleep"
+        ],
+        [
+          "quiet",
+          "sleep"
+        ],
+        [
+          "active",
+          "run"
+        ],
+        [
+          "active",
+          "train"
+        ],
+        [
+          "boring",
+          "work out"
+        ],
+        [
+          "quiet",
+          "dance"
+        ]
+      ],
+      "why": "En kompromiss: hon får berget, han får tuppluren."
+    },
+    {
+      "id": "relat-wf-26",
+      "i": 24,
+      "w": "a blind date",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "We had never met. I described myself exactly: grey coat, grey hat, grey bag. It was foggy. The ___ lasted two hours, and I never found her.",
+      "en": "Vi hade aldrig träffats. Jag beskrev mig själv exakt: grå rock, grå hatt, grå väska. Det var dimma. Blinddejten varade i två timmar, och jag hittade henne aldrig.",
+      "options": [
+        [
+          "blind date"
+        ],
+        [
+          "marriage"
+        ],
+        [
+          "honeymoon"
+        ],
+        [
+          "phone call"
+        ],
+        [
+          "exam"
+        ],
+        [
+          "haircut"
+        ]
+      ],
+      "why": "Två som aldrig har träffats ska hitta varandra: en blinddejt, i dimma."
+    },
+    {
+      "id": "relat-wf-27",
+      "i": 29,
+      "w": "an acquaintance",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He calls everybody a close friend. I'm an ___ at best. We share a ___ twice a day and talk about the weather.",
+      "en": "Han kallar alla för en nära vän. Jag är på sin höjd en bekant. Vi delar hiss två gånger om dagen och pratar om vädret.",
+      "options": [
+        [
+          "acquaintance",
+          "lift"
+        ],
+        [
+          "old friend",
+          "lift"
+        ],
+        [
+          "acquaintance",
+          "secret"
+        ],
+        [
+          "uncle",
+          "flat"
+        ],
+        [
+          "old friend",
+          "secret"
+        ],
+        [
+          "uncle",
+          "lift"
+        ]
+      ],
+      "why": "Två minuter i hissen och lite väder: det räcker till bekant, inte till vän."
+    },
+    {
+      "id": "relat-wf-28",
+      "i": 25,
+      "w": "a hug",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Was that a handshake or a ___? I held out my hand, he opened his ___, and now my nose is in his scarf.",
+      "en": "Var det där ett handslag eller en kram? Jag sträckte fram handen, han öppnade armarna, och nu är min näsa i hans halsduk.",
+      "options": [
+        [
+          "hug",
+          "arms"
+        ],
+        [
+          "hug",
+          "umbrella"
+        ],
+        [
+          "wave",
+          "arms"
+        ],
+        [
+          "hug",
+          "wallet"
+        ],
+        [
+          "wave",
+          "window"
+        ],
+        [
+          "dance",
+          "suitcase"
+        ]
+      ],
+      "why": "Öppna armar och en näsa i halsduken: det blev en kram."
+    },
+    {
+      "id": "relat-wf-29",
+      "i": 1,
+      "w": "a boyfriend",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "He met her parents, two cats and six aunts in one evening. If he still calls tomorrow, he's real ___ material.",
+      "en": "Han träffade hennes föräldrar, två katter och sex mostrar på en kväll. Om han fortfarande ringer i morgon är han pojkvänsmaterial.",
+      "options": [
+        [
+          "boyfriend"
+        ],
+        [
+          "curtain"
+        ],
+        [
+          "building"
+        ],
+        [
+          "teaching"
+        ],
+        [
+          "reading"
+        ],
+        [
+          "advertising"
+        ]
+      ],
+      "why": "Den som klarar sex mostrar och ändå ringer duger som pojkvän."
+    },
+    {
+      "id": "relat-wf-30",
+      "i": 0,
+      "w": "a partner",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "My partner says I never talk about ___. I told her I was hungry. She said it was a ___ start.",
+      "en": "Min partner säger att jag aldrig pratar om mina känslor. Jag sa till henne att jag var hungrig. Hon sa att det var en bra början.",
+      "options": [
+        [
+          "my feelings",
+          "good"
+        ],
+        [
+          "the weather",
+          "good"
+        ],
+        [
+          "money",
+          "good"
+        ],
+        [
+          "my feelings",
+          "silent"
+        ],
+        [
+          "politics",
+          "brave"
+        ],
+        [
+          "my neighbours",
+          "silent"
+        ]
+      ],
+      "why": "Hunger är också en känsla, om man är snäll."
+    },
+    {
+      "id": "relat-wf-31",
+      "i": 3,
+      "w": "a couple",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "They've been a couple for fifty years. He talks and she nods. Yesterday he learned that her hearing aid has been ___ since ___.",
+      "en": "De har varit ett par i femtio år. Han pratar och hon nickar. I går fick han veta att hennes hörapparat har varit avstängd sedan 1998.",
+      "options": [
+        [
+          "off",
+          "1998"
+        ],
+        [
+          "on",
+          "1998"
+        ],
+        [
+          "off",
+          "tomorrow"
+        ],
+        [
+          "on",
+          "next week"
+        ],
+        [
+          "loud",
+          "tomorrow"
+        ],
+        [
+          "broken",
+          "next year"
+        ]
+      ],
+      "why": "Hon har nickat i åratal utan att höra ett ord. Det kanske är hemligheten."
+    },
+    {
+      "id": "relat-wf-32",
+      "i": 4,
+      "w": "a wedding",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Two people said yes, everybody cried, and then there was cake. I'm told that a ___ is a happy event.",
+      "en": "Två personer sa ja, alla grät, och sedan blev det tårta. Jag har fått höra att ett bröllop är en glad händelse.",
+      "options": [
+        [
+          "wedding"
+        ],
+        [
+          "funeral"
+        ],
+        [
+          "birthday"
+        ],
+        [
+          "concert"
+        ],
+        [
+          "sale"
+        ],
+        [
+          "football match"
+        ]
+      ],
+      "why": "Två som säger ja och sedan tårta: det är ett bröllop, trots tårarna."
+    },
+    {
+      "id": "relat-wf-33",
+      "i": 7,
+      "w": "a promise",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "He makes the same promise every ___. I've stopped listening to them and started ___ them. Forty-one so far.",
+      "en": "Han ger samma löfte varje januari. Jag har slutat lyssna på dem och börjat räkna dem. Fyrtioen hittills.",
+      "options": [
+        [
+          "January",
+          "counting"
+        ],
+        [
+          "January",
+          "believing"
+        ],
+        [
+          "century",
+          "counting"
+        ],
+        [
+          "January",
+          "forgetting"
+        ],
+        [
+          "century",
+          "believing"
+        ],
+        [
+          "decade",
+          "forgetting"
+        ]
+      ],
+      "why": "Ett nyårslöfte om året, och siffran visar vad han gör med dem."
+    },
+    {
+      "id": "relat-wf-34",
+      "i": 28,
+      "w": "a compliment",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "He called my painting \"interesting\". Was that a ___? He looked at the frame for a long time and ___ that instead.",
+      "en": "Han kallade min tavla \"intressant\". Var det en komplimang? Han tittade länge på ramen och berömde den i stället.",
+      "options": [
+        [
+          "compliment",
+          "praised"
+        ],
+        [
+          "compliment",
+          "hated"
+        ],
+        [
+          "compliment",
+          "ignored"
+        ],
+        [
+          "joke",
+          "hated"
+        ],
+        [
+          "question",
+          "ignored"
+        ],
+        [
+          "compliment",
+          "forgot"
+        ]
+      ],
+      "why": "\"Interesting\" är inget riktigt beröm. Det fick ramen."
+    },
+    {
+      "id": "relat-wf-35",
+      "i": 8,
+      "w": "a stranger",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "I told a complete ___ on the bus my whole life story. She got off at the next stop. It wasn't her ___.",
+      "en": "Jag berättade hela min livshistoria för en vilt främmande människa på bussen. Hon gick av vid nästa hållplats. Det var inte hennes hållplats.",
+      "options": [
+        [
+          "stranger",
+          "stop"
+        ],
+        [
+          "stranger",
+          "umbrella"
+        ],
+        [
+          "family",
+          "stop"
+        ],
+        [
+          "meal",
+          "umbrella"
+        ],
+        [
+          "stranger",
+          "sofa"
+        ],
+        [
+          "meal",
+          "stop"
+        ]
+      ],
+      "why": "Hon gick av för tidigt, för att slippa höra resten."
+    }
+  ]
+}
