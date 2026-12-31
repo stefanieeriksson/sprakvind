@@ -193,7 +193,7 @@ SUI.sgn = cfg => {
       $('#dsum').textContent =
         `${c.n} ${c.v === 'door' ? 'times at the door' : c.v}, about ${minsRange(c.n, ...sec)} minutes`;
       $('#sinfo').textContent = l
-        ? `Last time: ${l.right} of ${l.n} right${l.avg ? `, ${sgSecs(l.avg)} s each` : ''}`
+        ? `Last time: ${l.right} of ${l.n} correct${l.avg ? `, ${sgSecs(l.avg)} s each` : ''}`
         : 'No chips and no bets here, just the words.';
     },
     bind: () => {
@@ -395,7 +395,7 @@ function sgPick(b) {
   });
   sgScore(ok, ms, { id });
   const w = d.words[id],
-    title = ok ? (ms < 2500 ? 'Right, and fast' : 'Right') : 'Not that one';
+    title = ok ? (ms < 2500 ? 'Correct, and fast' : 'Correct') : 'Not that one';
   // words: the word in a sentence. Questions: the answer they got. The sign they picked by mistake says what it means.
   const wrong = ok
     ? ''
@@ -536,7 +536,7 @@ function sgOpen() {
   const list = xs => xs.map(g => `<b${sgLangAttr()}>${esc(d.guests[g].w)}</b>`).join(', ');
   $('#sgres').innerHTML = sgCard(
     ok,
-    ok ? (c.in.length ? 'Right, in they go' : 'Right, nobody gets in') : 'Not quite',
+    ok ? (c.in.length ? 'Correct, in they go' : 'Correct, nobody gets in') : 'Not quite',
     `<p class="sgl2"><small>${esc(sgPlain(c.en))}</small></p>${ok ? '' : `<p class="sgwhy"><span>${c.in.length ? 'In: ' + list(c.in) : 'Nobody gets in'}.</span></p>`}`
   );
   sgNextBtn();
@@ -562,7 +562,7 @@ function sgEnd() {
     doors = s.miss.filter(x => x.t);
   $('#stage').innerHTML =
     `<div class="sg sgend"><div class="sgboard big fin"><span>${all ? 'All right!' : 'You’re there'}</span></div>` +
-    `<div class="sgstats">${stat(`${s.right} of ${s.n}`, 'right')}${stat(s.best, 'most in a row')}${avg ? stat(sgSecs(avg) + ' s', 'for a right answer') : ''}</div>` +
+    `<div class="sgstats">${stat(`${s.right} of ${s.n}`, 'correct')}${stat(s.best, 'most in a row')}${avg ? stat(sgSecs(avg) + ' s', 'for a correct answer') : ''}</div>` +
     (faster ? `<p class="sgfast">${sgSecs(faster)} s faster than last time.</p>` : '') +
     (ids.length
       ? `<h4>Signs to look at again</h4><div class="sgwall">${ids.map(id => `<button type="button" class="sgw" data-say="${esc(d.words[id].w)}">${sgSign(id)}<b${sgLangAttr()}>${esc(d.words[id].w)}</b><small>${esc(d.words[id].en)}</small></button>`).join('')}</div>`

@@ -26,14 +26,14 @@ window.SV_STRINGS = {
   'Top level': 'Högsta nivån',
   '+{n} chips': '+{n} marker',
   You: 'Du',
-  '{n} right': '{n} rätt',
+  '{n} correct': '{n} rätt',
   'Word {i} of {n}': 'Ord {i} av {n}',
   'The gull answered: {x}': 'Måsen svarade: {x}',
-  'Right!': 'Rätt!',
+  'Correct!': 'Rätt!',
   'Not quite: {x}': 'Inte riktigt: {x}',
   'Next word': 'Nästa ord',
   'See the result': 'Se resultatet',
-  '{n} of {m} right': '{n} av {m} rätt',
+  '{n} of {m} correct': '{n} av {m} rätt',
   'The gull steals your words. Win them back.': 'Måsen snor dina ord. Ta tillbaka dem.',
   'The gull steals your words. Win them back.': 'Måsen snor dina ord. Ta tillbaka dem.',
   'Test mode: every pet item and room colour is free to try':
@@ -134,13 +134,13 @@ window.SV_STRINGS = {
   'What fits?': 'Vad passar?',
   Mix: 'Blandat',
   'What kind of questions?': 'Vilken sorts frågor?',
-  '1 question in your packs. A right answer counts for its word.':
+  '1 question in your packs. A correct answer counts for its word.':
     '1 fråga i dina paket. Ett rätt svar räknas för sitt ord.',
-  '# questions in your packs. A right answer counts for its word.':
+  '# questions in your packs. A correct answer counts for its word.':
     '# frågor i dina paket. Ett rätt svar räknas för sitt ord.',
-  '1 word in your packs. Only right Subtext and What fits? answers count for word progress.':
+  '1 word in your packs. Only correct Subtext and What fits? answers count for word progress.':
     '1 ord i dina paket. Bara rätta svar på Subtext och Vad passar? räknas för ordens framsteg.',
-  '# words in your packs. Only right Subtext and What fits? answers count for word progress.':
+  '# words in your packs. Only correct Subtext and What fits? answers count for word progress.':
     '# ord i dina paket. Bara rätta svar på Subtext och Vad passar? räknas för ordens framsteg.',
   'Some questions come back to fill the round.': 'Vissa frågor kommer tillbaka för att fylla rundan.',
   'Listen (Q)': 'Lyssna (Q)',
@@ -210,7 +210,7 @@ window.SV_STRINGS = {
   'Your replay list · *': 'Din repetitionslista · *',
   'Practice only: no chips, scores or word levels change. The list is gone as soon as you start something new.':
     'Bara träning: inga marker, poäng eller ordnivåer ändras. Listan försvinner så fort du börjar med något nytt.',
-  'Replay done: * of * right': 'Repetitionen klar: * av * rätt',
+  'Replay done: * of * correct': 'Repetitionen klar: * av * rätt',
   'No chips, scores or word levels changed. *': 'Inga marker, poäng eller ordnivåer ändrades. *',
   '* still on your list.': '* finns kvar på din lista.',
   'Your list is empty now.': 'Din lista är tom nu.',
@@ -310,7 +310,7 @@ window.SV_STRINGS = {
   Confident: 'Helt säker',
   'Practice: bet for fun, no chips move.': 'Träning: satsa för skojs skull, inga marker rör sig.',
   'Out of chips: the house spots you one.': 'Slut på marker: huset bjuder på en.',
-  'Hot table: * right in a row.': 'Hett bord: * rätt i rad.',
+  'Hot table: * correct in a row.': 'Hett bord: * rätt i rad.',
   'Already in flower: no doubling on this one. Win it and the table stays hot.':
     'Redan i blom: ingen dubbling på den här. Vinn den så förblir bordet hett.',
   Double: 'Dubbla',
@@ -351,7 +351,6 @@ window.SV_STRINGS = {
   'Payout slip': 'Utbetalningskvitto',
   'Back room, mesa 3 · *': 'Bakrummet, bord 3 · *',
   Round: 'Runda',
-  Right: 'Rätt',
   '* of * · *%': '* av * · *%',
   'Chips in': 'Marker in',
   'Chips out': 'Marker ut',
@@ -364,7 +363,8 @@ window.SV_STRINGS = {
   Net: 'Netto',
   'Bet big and missed. Words to revisit:': 'Satsade stort och missade. Ord att titta på igen:',
   'None. Every big bet you made, you could back up.': 'Inga. Varje stor insats kunde du stå för.',
-  'Bet 1 and got it right. You know more than you think:': 'Satsade 1 och fick rätt. Du kan mer än du tror:',
+  'Bet 1 and got it correct. You know more than you think:':
+    'Satsade 1 och fick rätt. Du kan mer än du tror:',
   'None this round. Your small bets were small for a reason.':
     'Inga den här rundan. Dina små insatser var små av en anledning.',
   'Playing for * until midnight. *': 'Spelar för * till midnatt. *',
@@ -373,9 +373,9 @@ window.SV_STRINGS = {
   Questions: 'Frågor',
   'Spinning for your surprise…': 'Snurrar fram din överraskning…',
   'Show only: *': 'Visa bara: *',
-  'Every word is a creature. It hatches when you first get it right and grows as you keep getting it right. When a word is due for review, its creature falls asleep: practise it to wake it up.':
+  'Every word is a creature. It hatches when you first get it correct and grows as you keep getting it correct. When a word is due for review, its creature falls asleep: practise it to wake it up.':
     'Varje ord är en varelse. Den kläcks när du får rätt första gången och växer när du fortsätter att få rätt. När det är dags att öva ett ord somnar dess varelse: öva det för att väcka den.',
-  'Every word is a plant. It sprouts when you first get it right and grows as you keep getting it right. When a word is due for review, its plant wilts: practise it to water it.':
+  'Every word is a plant. It sprouts when you first get it correct and grows as you keep getting it correct. When a word is due for review, its plant wilts: practise it to water it.':
     'Varje ord är en växt. Den gror när du får rätt första gången och växer när du fortsätter att få rätt. När det är dags att öva ett ord vissnar dess växt: öva det för att vattna den.',
   'Filter the *: pick one or more stages, and/or due for review':
     'Filtrera *: välj ett eller flera stadier och/eller dags att öva',
@@ -400,7 +400,7 @@ window.SV_STRINGS = {
   'Your pick in the Library:': 'Ditt val i Biblioteket:',
   'Show all my plants': 'Visa alla mina växter',
   'Nothing is growing here yet.': 'Här växer inget än.',
-  'Every word you get right gets a plant.': 'Varje ord du får rätt på får en växt.',
+  'Every word you get correct gets a plant.': 'Varje ord du får rätt på får en växt.',
   'Go to the Study Hall': 'Gå till Läsesalen',
   'Nothing is growing in the packs you picked yet.': 'I paketen du har valt växer inget än.',
   '· # of # words': '· # av # ord',
@@ -642,7 +642,7 @@ window.SV_STRINGS = {
   'Answer options': 'Svarsalternativ',
   '*, your answer, correct': '*, ditt svar, rätt',
   '*, your answer, wrong': '*, ditt svar, fel',
-  '*, the right answer': '*, rätt svar',
+  '*, the correct answer': '*, rätt svar',
   'Listen to * again': 'Lyssna på * igen',
   Food: 'Mat',
   Energy: 'Energi',
@@ -786,21 +786,21 @@ window.SV_STRINGS = {
     'Säg hej. Ta hand om den varje dag så växer den: bebis dag 3, liten dag 7, halvvuxen dag 14 och vuxen dag 30.',
   'Every day you visit counts.': 'Varje dag du hälsar på räknas.',
   '* grew!': '* växte!',
-  'Yes, that’s right': 'Ja, det stämmer',
+  'Yes, that’s correct': 'Ja, det stämmer',
   'No, that’s not it': 'Nej, det stämmer inte',
   'what your pet says': 'vad ditt djur säger',
-  '* tells you about its day. Is this right?': '* berättar om sin dag. Stämmer det här?',
+  '* tells you about its day. Is this correct?': '* berättar om sin dag. Stämmer det här?',
   'What should * do?': 'Vad ska * göra?',
   '(No voice here, so the words are shown.)': '(Ingen röst här, så orden visas.)',
   'Not quite': 'Inte riktigt',
   'really did': 'gjorde verkligen',
   'didn’t do': 'gjorde inte',
-  'Right · *: *': 'Rätt · *: *',
+  'Correct · *: *': 'Rätt · *: *',
   'Not quite · * wanted to *': 'Inte riktigt · * ville *',
   '* is very happy': '* är jätteglad',
   '* still needs a little care': '* behöver fortfarande lite omtanke',
   '* is doing fine': '* mår bra',
-  'right · *%': 'rätt · *%',
+  'correct · *%': 'rätt · *%',
   'The meters drift down slowly between visits. Come back tomorrow and * will be a day older*.':
     'Mätarna sjunker sakta mellan besöken. Kom tillbaka i morgon så är * en dag äldre*.',
   he: 'han',
@@ -825,7 +825,7 @@ window.SV_STRINGS = {
   Mystery: 'Mysterium',
   '* of 3 lives': '* av 3 liv',
   '2nd chance ready': 'Andra chans redo',
-  'Your runner faces the next crate. Answer right to jump it.':
+  'Your runner faces the next crate. Answer correctly to jump it.':
     'Din löpare står framför nästa låda. Svara rätt för att hoppa över den.',
   Skip: 'Hoppa över',
   'Power-up:': 'Power-up:',
@@ -899,10 +899,10 @@ window.SV_STRINGS = {
   'Type the special letters when you can:': 'Skriv specialtecknen när du kan:',
   'Watch the *:': 'Se upp med *:',
   'Before a vowel sound, * becomes *:': 'Före ett vokalljud blir * till *:',
-  'Right word, wrong gender:': 'Rätt ord, fel genus:',
+  'Correct word, wrong gender:': 'Rätt ord, fel genus:',
   'Remember the article': 'Kom ihåg artikeln',
   'Remember the article and the accent': 'Kom ihåg artikeln och accenten',
-  'Right word, wrong article: it’s': 'Rätt ord, fel artikel: det heter',
+  'Correct word, wrong article: it’s': 'Rätt ord, fel artikel: det heter',
   'Front · * → English': 'Framsida · * → svenska',
   'Front · English → *': 'Framsida · svenska → *',
   'Not yet': 'Inte än',
@@ -1150,7 +1150,7 @@ window.SV_STRINGS = {
     'Varje språk har sina egna framsteg. Du kan byta när du vill med språkknappen högst upp.',
   'How it works': 'Så funkar det',
   'Your words grow in a garden.': 'Dina ord växer i en trädgård.',
-  'Every new word is a seed. Get it right a few times and it sprouts, grows and flowers.':
+  'Every new word is a seed. Get it correct a few times and it sprouts, grows and flowers.':
     'Varje nytt ord är ett frö. Får du rätt några gånger gror det, växer och blommar.',
   'Earn chips as you play.': 'Tjäna marker medan du spelar.',
   'Spend them on helpers, and on hats, scarves and more to dress up your pet.':
@@ -1211,7 +1211,7 @@ window.SV_STRINGS = {
   'flowers grown': 'blommor har slagit ut',
   '# more word growing': '# ord till växer',
   '# more words growing': '# ord till växer',
-  'A word flowers when you get it right three times.':
+  'A word flowers when you get it correct three times.':
     'Ett ord blommar när du har haft rätt på det tre gånger.',
   'Closest to Solid': 'Närmast Säker',
   '# word to go': '# ord kvar',
@@ -1443,11 +1443,11 @@ window.SV_STRINGS = {
   '* * that: the sentence says “*”': '* * det: meningen säger ”*”',
   'Listen only: you hear what your pet says; the words show after you answer.':
     'Bara lyssna: du hör vad ditt djur säger, och orden visas när du har svarat.',
-  'Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.':
+  'Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A correct answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.':
     'Ditt extraknäck: ett bakrum bakom språkskolan där eleverna satsar på orden de kan. Satsa stort när du är säker och smått när du inte är det. Ett rätt svar ger +1, +1 eller +2 för en insats på 1, 2 eller 3. Ett fel svar kostar det du satsade.',
-  'Chips have no cash value. Right answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to':
+  'Chips have no cash value. Correct answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to':
     'Markerna har inget penningvärde. Rätta svar ger +1, +1 eller +2 för insatser på 1, 2 eller 3. Kasinot betalar ut upp till',
-  'Work a shift behind the counter. Customers order in *; read (or listen), put the right things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.':
+  'Work a shift behind the counter. Customers order in *; read (or listen), put the correct things on the counter and serve before their patience runs out. Happy customers sometimes leave a tip in chips.':
     'Jobba ett pass bakom disken. Kunderna beställer på *. Läs (eller lyssna), lägg rätt saker på disken och servera innan tålamodet tar slut. Nöjda kunder lämnar ibland dricks i marker.',
   'Customers say what’s wrong; you pick what helps from the shelf.':
     'Kunderna berättar vad som är fel, och du väljer det som hjälper från hyllan.',
@@ -1490,7 +1490,7 @@ window.SV_STRINGS = {
   'Not quite · the house takes #': 'Inte riktigt · huset tar #',
   'Visit · *': 'Besök · *',
   '* is * (* → *)': '* är * (* → *)',
-  'La casa le da las gracias. Chips have no cash value. Right answers pay +#, +# or +# for bets of #, # or #; the Casino pays out up to # chips a day.':
+  'La casa le da las gracias. Chips have no cash value. Correct answers pay +#, +# or +# for bets of #, # or #; the Casino pays out up to # chips a day.':
     'Huset tackar. Markerna har inget penningvärde. Rätta svar ger +#, +# eller +# för insatser på #, # eller #. Kasinot betalar ut upp till # marker om dagen.',
   'not {x}': 'inte {x}',
   socks: 'strumpor',
@@ -1672,7 +1672,7 @@ window.SV_STRINGS = {
   missing: 'saknas',
   'not asked for': 'inte beställt',
   'should be': 'ska vara',
-  'Partly right': 'Delvis rätt',
+  'Partly correct': 'Delvis rätt',
   Wrong: 'Fel',
   Missing: 'Saknas',
   'no colour': 'ingen färg',
@@ -1854,7 +1854,7 @@ window.SV_STRINGS = {
   'Test mode': 'Testläge',
   'Games still being tried out (switch them on under Games in the header), the Colour lab, and every pet item and room colour free. Switch it off and only what you bought stays.':
     'Spel som fortfarande testas (slå på dem under Spel i menyraden), färglabbet och alla saker och rumsfärger till djuret gratis. Stäng av, så finns bara det du har köpt kvar.',
-  'Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.':
+  'Three lives, combos and a power-up every 5 correct in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.':
     'Tre liv, kombinationer och en power-up var femte rätt i rad: en sköld, dubbla poäng eller ett extra liv. En ny värld var tionde fråga. Var 50:e poäng ger en marker. Varje lopp räknas till topplistan, vilken nivå du än väljer.',
   'Shield on': 'Sköld på',
   '×2 points · # left': '×2 poäng · # kvar',
@@ -1883,11 +1883,11 @@ window.SV_STRINGS = {
     'Båda i början av varje mening. Högtalarknappen läser upp den när du vill; med översättningen av visas den när du har svarat.',
   'Start · # sentences': 'Starta · # meningar',
   '# sentences, about * minutes': '# meningar, ungefär * minuter',
-  'A chip for every 3 sentences right.': 'En marker för var tredje rätt mening.',
+  'A chip for every 3 sentences correct.': 'En marker för var tredje rätt mening.',
   'No sentences in your packs yet': 'Inga meningar i dina paket än',
   'Listen, then build the sentence.': 'Lyssna och bygg sedan meningen.',
   'See results': 'Se resultatet',
-  'right first time · #%': 'rätt på första försöket · #%',
+  'correct the first time · #%': 'rätt på första försöket · #%',
   'To look at again': 'Att titta på igen',
   'Your sentence': 'Din mening',
   'Words to place': 'Ord att placera',
@@ -1895,7 +1895,7 @@ window.SV_STRINGS = {
     'Testläget på: nya spel att slå på under Spel i menyraden, och alla saker och rumsfärger till djuret gratis',
   'check, then next': 'kontrollera, sedan nästa',
   'How many?': 'Hur många?',
-  'Well done! # of # right first time.': 'Bra jobbat! # av # rätt på första försöket.',
+  'Well done! # of # correct the first time.': 'Bra jobbat! # av # rätt på första försöket.',
   'Hear it again': 'Hör det igen',
   Colours: 'Färger',
   Thing: 'Sak',
@@ -2016,12 +2016,12 @@ window.SV_STRINGS = {
   'Everyone’s at school on time!': 'Alla kom till skolan i tid!',
   'At the hospital in time! The patient is in good hands.':
     'Framme vid sjukhuset i tid! Patienten är i goda händer.',
-  'Too slow, and not quite right.': 'För långsamt, och inte helt rätt.',
-  'Not quite right.': 'Inte helt rätt.',
+  'Too slow, and not quite correct.': 'För långsamt, och inte helt rätt.',
+  'Not quite correct.': 'Inte helt rätt.',
   nobody: 'ingen',
   'Shift done': 'Passet är slut',
-  'of # orders right': 'av # beställningar rätt',
-  'of # orders right: a perfect shift!': 'av # beställningar rätt: ett perfekt pass!',
+  'of # orders correct': 'av # beställningar rätt',
+  'of # orders correct: a perfect shift!': 'av # beställningar rätt: ett perfekt pass!',
   'New job!': 'Nytt jobb!',
   'You can now play * on every map.': 'Nu kan du jobba med * på alla kartor.',
   'New map!': 'Ny karta!',
@@ -2074,7 +2074,7 @@ window.SV_STRINGS = {
   Trains: 'Tåg',
   'All aboard': 'Alla ombord',
   'All trains have left': 'Alla tåg har gått',
-  'Every word is a carriage. Put them in the right order to make a sentence in *, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.':
+  'Every word is a carriage. Put them in the correct order to make a sentence in *, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.':
     'Varje ord är en vagn. Sätt dem i rätt ordning så att de blir en mening på *, så drar loket ut ditt tåg från stationen. Lyssna, läs översättningen och tryck sedan på lådorna i rätt ordning.',
   'Today’s cargo: sentences from your Library pick, *.':
     'Dagens last: meningar från ditt val i Biblioteket, *.',
@@ -2086,8 +2086,6 @@ window.SV_STRINGS = {
   Endless: 'Oändlig',
   '*: # sentences': '*: # meningar',
   'All aboard · Survival': 'Alla ombord · Överlevnad',
-  'Three lives: a wrong order costs one. The day goes by as you play. A chip for every 3 right.':
-    'Tre liv: en fel ordning kostar ett. Dagen går medan du spelar. En marker för var tredje rätt.',
   'Trains · Survival ·': 'Tåg · Överlevnad ·',
   Sunrise: 'Soluppgång',
   Noon: 'Mitt på dagen',
@@ -2106,10 +2104,9 @@ window.SV_STRINGS = {
   'Open all difficulties': 'Öppna alla svårighetsgrader',
   '# questions': '# frågor',
   '# questions, about * minutes': '# frågor, ungefär * minuter',
-  'A chip for every 3 right.': 'En marker för var tredje rätt.',
   'Perfect run!': 'Perfekt runda!',
-  'right first time': 'rätt på första försöket',
-  'trains right': 'tåg rätt',
+  'correct the first time': 'rätt på första försöket',
+  'trains correct': 'tåg rätt',
   'New level unlocked': 'Ny nivå upplåst',
   'Open all difficulties is on, so this game didn’t count toward unlocking.':
     'Öppna alla svårighetsgrader är på, så det här spelet räknades inte mot nästa nivå.',
@@ -2345,7 +2342,7 @@ window.SV_STRINGS = {
     'Ord, plus meningar med ett tydligt nej eller ett dolt nej',
   'Mostly the fun, twisty ones': 'Mest de roliga och kluriga',
   'Small words to train': 'Små ord att träna på',
-  'None: every answer was right.': 'Inga: alla svar var rätt.',
+  'None: every answer was correct.': 'Inga: alla svar var rätt.',
   'Play as a new player': 'Spela som ny spelare',
   'New pictures': 'Nya bilder',
   Old: 'Gammal',
@@ -2475,7 +2472,7 @@ window.SV_STRINGS = {
   'words left': 'ord kvar',
   'words found': 'hittade ord',
   'Words found': 'Hittade ord',
-  'Right first time': 'Rätt på första försöket',
+  'Correct the first time': 'Rätt på första försöket',
   'Five!': 'Fem!',
   'Boom!': 'Pang!',
   'Match!': 'Tre i rad!',
@@ -2605,8 +2602,8 @@ window.SV_STRINGS = {
   Only: 'Bara',
   Sound: 'Ljud',
   'What you get': 'Du får',
-  'Three lives: a second miss on the same train costs one. The day goes by as you play. A chip for every 3 right.':
-    'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar. En mark för var tredje rätt.',
+  'Three lives: a second miss on the same train costs one. The day goes by as you play.':
+    'Tre liv: ett andra fel på samma tåg kostar ett. Dagen går medan du spelar.',
   'Correct on the second try': 'Rätt på andra försöket',
   'No words here start with *. Pick more packs.': 'Inga ord här börjar på *. Välj fler paket.',
   '# word start with *: # short, so some come back. Pick more packs for new ones.':

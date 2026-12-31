@@ -97,9 +97,9 @@ function wkSync(cfg) {
       : none || now === 'orig'
         ? ''
         : wkSn(now)
-          ? `${pl(wkPool(cfg.t, now).length, 'question')} in your packs. A right answer counts for its word.`
+          ? `${pl(wkPool(cfg.t, now).length, 'question')} in your packs. A correct answer counts for its word.`
           : now === 'mix' && snIn
-            ? `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only right Subtext and What fits? answers count for word progress.`
+            ? `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only correct Subtext and What fits? answers count for word progress.`
             : `${pl(wkCards(cfg.t, now).length, 'word')} in your packs. Only chips count here, not word progress.`;
 }
 

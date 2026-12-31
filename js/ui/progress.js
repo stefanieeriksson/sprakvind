@@ -96,7 +96,7 @@ function prgHTML() {
   <p class="pnote">${today ? 'Today is done. Anything more is a bonus.' : st ? 'One round today keeps it going.' : 'One round starts a new streak.'}</p></section>
  <section class="ps pflow"><p class="pbig"><b>${fl.length}</b><span>${fl.length === 1 ? 'flower grown' : 'flowers grown'}</span></p>
   ${show.length ? `<div class="pbed" aria-hidden="true">${show.map(c => `<svg viewBox="0 0 60 70">${plantArt(c, wordLv(c), false)}</svg>`).join('')}</div>` : ''}
-  <p class="pnote">${gr.length ? `${pl(gr.length, 'more word')} growing` : fl.length ? '' : 'A word flowers when you get it right three times.'}</p></section>
+  <p class="pnote">${gr.length ? `${pl(gr.length, 'more word')} growing` : fl.length ? '' : 'A word flowers when you get it correct three times.'}</p></section>
  ${idea ? idea() : ''}
  ${!idea && cl ? `<section class="ps pclose"><h3>Closest to Solid</h3><p class="pnm">${esc(cl.n)}</p>${bar(cl.k, Math.round(cl.k * 100) + '%')}<p class="pnote">${pl(cl.left, 'word')} to go</p></section>` : ''}
  ${!idea && nx ? `<section class="ps pnext"><h3>Next up</h3><p class="pnm">${esc(nx.t)}</p>${bar(nx.k, Math.round(nx.k * 100) + '%')}<p class="pnote">${esc(nx.d)}</p></section>` : ''}

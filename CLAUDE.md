@@ -151,6 +151,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
   features still go on a `try/<name>` branch with a PR.
 - Keep token use low: open only the files the change needs (use ARCHITECTURE.md
   to find them), and don't view screenshots unless a visual bug needs it.
+- Player-facing text says "correct", never "right", for an answer (her rule, 31 Dec 2026).
 - Player-facing text around the game (welcome, tooltips, settings) is in English,
   except for the Svenska → English pack (`languages/en.json`, `meta.base: "sv"`):
   with that pack active the whole game is in Swedish via js/core/i18n.js and

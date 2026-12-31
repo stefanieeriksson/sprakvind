@@ -48,7 +48,7 @@ SUI.run = (cfg, D) => {
       ? `<span class="trk inf" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i % 2 ? 'mb' : 'on'}"></i>`).join('')}</span>`
       : `<span class="trk" aria-hidden="true">${Array.from({ length: 20 }, (_, i) => `<i class="${i < (v || 7) ? 'on' : v ? '' : 'mb'}"></i>`).join('')}</span>`;
   return {
-    html: `<div class="ah"><div><h3>Arcade</h3><p>Three lives, combos and a power-up every 5 right in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
+    html: `<div class="ah"><div><h3>Arcade</h3><p>Three lives, combos and a power-up every 5 correct in a row: a shield, double points or an extra life. A new world every 10 questions. Every 50 points earns a chip. Every run counts for the high-score table, whatever level you pick.</p></div><span class="rorn" aria-hidden="true">${pxSvg(SPR.coin, 'rcoin', 3)}${pxSvg(SPR.j, '', 4)}</span></div>
  <h4 id="la">Choose a level</h4><div class="lvgrid" role="group" aria-labelledby="la" data-k="t">${tiles.join('')}</div>
  <h4 id="lb">Run length</h4><div class="steps" role="group" aria-labelledby="lb" data-k="n">${[
    [-1, 'Survival']
@@ -438,7 +438,7 @@ function sceneHTML() {
       i % 10 === 0 && i < RWORLDS.length * 10
         ? `<i class="wsign"><b>${esc(WORLD[LANG.code] || 'WORLD')} ${wi + 1}</b>${esc(W.n)}</i>`
         : '';
-  return `<div class="scene" id="scene" data-w="${W.id}" role="img" aria-label="${esc(W.n)}. Your runner faces the next crate. Answer right to jump it.">${
+  return `<div class="scene" id="scene" data-w="${W.id}" role="img" aria-label="${esc(W.n)}. Your runner faces the next crate. Answer correctly to jump it.">${
     W.stars
       ? `<i class="stars" style="box-shadow:${STARS.split(',')
           .map(s => s + ' #FFF1E8')
@@ -776,7 +776,7 @@ function runEnd() {
   paint();
   save();
   const done = !s.endless && s.i >= s.n;
-  const stats = `<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.ans}${s.ans ? ` · ${pct(s)}%` : ''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus ? ' (incl. bonus)' : ''}</dd></div><div><dt>Best</dt><dd>${S.bests.all || 0}</dd></div></dl>`;
+  const stats = `<dl class="rstats"><div><dt>Points</dt><dd>${run.score}</dd></div><div><dt>Correct</dt><dd>${s.right} of ${s.ans}${s.ans ? ` · ${pct(s)}%` : ''}</dd></div><div><dt>Chips earned</dt><dd>+${earned}${bonus ? ' (incl. bonus)' : ''}</dd></div><div><dt>Best</dt><dd>${S.bests.all || 0}</dd></div></dl>`;
   const best = rec ? '<p class="rnote"><b>New record!</b></p>' : '';
   const L = S.hs.all || [],
     p5 = n => String(n).padStart(5, '0');

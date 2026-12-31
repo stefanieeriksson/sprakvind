@@ -20,6 +20,7 @@ const shWay = () => {
   const w = hideOf('cards', 'way');
   return w === 'px' && !trwHas() ? 'p' : w;
 };
+const SH_WAIT = 900; // ms
 const shDir = () => ({ r: 'r', p: 'p', px: 'p' })[shWay()];
 
 // Study Hall: the quiet planner list on a lamp-lit desk
@@ -193,7 +194,7 @@ function judge(q, val) {
           };
         return {
           ok: false,
-          note: `Right word, wrong gender: <b>${es1(q.es)}</b> is ${esc(gn)} (${esc(el[q.g] || '')} → ${esc(m[1])})`
+          note: `Correct word, wrong gender: <b>${es1(q.es)}</b> is ${esc(gn)} (${esc(el[q.g] || '')} → ${esc(m[1])})`
         };
       }
     }
@@ -208,7 +209,7 @@ function judge(q, val) {
       };
     if (cv === cw && !Object.keys(LANG.genders || {}).length)
       return { ok: true, note: `Remember the article: <b>${es1(q.es)}</b>` }; // no genders (English): the other article is a slip, not a wrong word
-    if (cv === cw) return { ok: false, note: `Right word, wrong article: it’s <b>${es1(q.es)}</b>` };
+    if (cv === cw) return { ok: false, note: `Correct word, wrong article: it’s <b>${es1(q.es)}</b>` };
   }
   return { ok: false, note: `You wrote <b>${es1(val)}</b>` };
 }
@@ -262,16 +263,26 @@ function cardNext() {
   fbSlot('', B('show', 'Check', 1), yn);
   if (bldCan(q)) {
     // built from pieces; with none picked, Check shows the answer and you judge yourself, as with an empty box
-    let n = 0;
+    let n = 0,
+      over = false;
     const b = bldOpen(st.querySelector('.shbuild'), q, shWay() === 'px' ? 'x' : 'e', (_, k) => {
       n = k;
     });
     $('#show').onclick = () => {
       if (!n && !b.tried()) return selfGrade();
+      if (over) return;
       const x = b.check(); // on the second try with a gap still open: it gives the answer
       if (!x) return;
+      over = true;
       if (x.ok && x.second) beep(true);
-      judged({ ok: x.ok, late: x.ok && x.second, note: '', fix: x.fix });
+      const go = () =>
+        fs === s &&
+        s.q[s.i] === card &&
+        $('#icard') &&
+        judged({ ok: x.ok, late: x.ok && x.second, note: '', fix: x.fix });
+      // correct: a moment to see the word in green before the card turns (her wish, 31 Dec 2026)
+      if (x.ok) setTimeout(go, SH_WAIT);
+      else go();
     };
     return;
   }

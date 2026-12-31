@@ -251,7 +251,7 @@ function glQ(p) {
   const head =
     r.act === 'duel'
       ? `<span class="glsc"><b>${tr('You')} ${r.me}</b> – <b>${r.gull} ${tr('The gull')}</b></span>`
-      : `<span class="glsc">${tr('{n} right', { n: r.ok })}</span>`;
+      : `<span class="glsc">${tr('{n} correct', { n: r.ok })}</span>`;
   const dots = r.cs.map((_, i) => `<i class="${i < r.i ? 'd' : i === r.i ? 'on' : ''}"></i>`).join('');
   if (r.act === 'tutor')
     glSpeak(glLine('tutorGuess', { ord: c.es, fel: c.wo[Math.floor(Math.random() * c.wo.length)] }), 'smug');
@@ -319,7 +319,7 @@ function glAnswer(p, c, ok) {
   }
   save();
   const last = r.i >= r.cs.length - 1;
-  fb.innerHTML = `<p class="glres ${ok ? 'y' : 'n'}">${ok ? tr('Right!') : tr('Not quite: {x}', { x: `<b>${esc(c.en)}</b>` })}</p>${extra}
+  fb.innerHTML = `<p class="glres ${ok ? 'y' : 'n'}">${ok ? tr('Correct!') : tr('Not quite: {x}', { x: `<b>${esc(c.en)}</b>` })}</p>${extra}
   <p class="glex" lang="${LANG.code}">${esc(c.x[0])}</p>${c.nt ? `<p class="glnt">${esc(c.nt)}</p>` : ''}
   <button type="button" class="launch glnext">${last ? tr('See the result') : tr('Next word')} <kbd class="kb">Enter</kbd></button>`;
   fb.querySelector('.glnext').onclick = () => {
@@ -364,7 +364,7 @@ function glEnd(p) {
   const big =
     r.act === 'duel'
       ? `${tr('You')} ${r.me} – ${r.gull} ${tr('The gull')}`
-      : tr('{n} of {m} right', { n: r.ok, m: r.cs.length });
+      : tr('{n} of {m} correct', { n: r.ok, m: r.cs.length });
   p.innerHTML = `<div class="glend"><p class="glbig">${esc(big)}</p><p class="glchips">${r.chips ? esc(tr('+{n} chips', { n: r.chips })) : ''}</p>
   <div class="glendb"><button type="button" class="launch glagain">${tr('Play again')}</button><button type="button" class="glexit">${tr('Exit')}</button></div></div>`;
   const again = p.querySelector('.glagain');

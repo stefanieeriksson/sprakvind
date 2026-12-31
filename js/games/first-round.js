@@ -52,7 +52,7 @@ const FR_CATS = [
 ];
 const FR_STEPS = ['Opener', 'First word', 'Everyday word', 'Clear no', 'Hidden no', 'Meant, not said'];
 const FR_READ = {
-  right: 'Right',
+  right: 'Correct',
   trap: 'Knew part of it',
   refused: 'Took a refused thing',
   added: 'Fishing: added a refused thing',
@@ -343,6 +343,6 @@ function frWhy(s, c) {
    )
    .join('')}</tbody></table>
  <h4>What the game would set</h4><dl class="srw"><div><dt>Market</dt><dd>${c.mkt}</dd></div><div><dt>Casino and Arcade</dt><dd>${c.cas}</dd></div></dl>
- <h4>Small words to train</h4>${keys.length ? `<ul>${keys.map(k => `<li>${es1(k)}</li>`).join('')}</ul>` : '<p>None: every answer was right.</p>'}
+ <h4>Small words to train</h4>${keys.length ? `<ul>${keys.map(k => `<li>${es1(k)}</li>`).join('')}</ul>` : '<p>None: every answer was correct.</p>'}
  <button type="button" id="fragain">Play as a new player</button></details>`;
 }

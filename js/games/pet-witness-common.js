@@ -40,7 +40,7 @@ function tiles4(list, A, onDone, cls, lang) {
       const r = [...bx.children].find(x => x.dataset.a === A);
       if (r) {
         r.classList.add('ok');
-        r.setAttribute('aria-label', r.getAttribute('aria-label') + ', the right answer');
+        r.setAttribute('aria-label', r.getAttribute('aria-label') + ', the correct answer');
       }
     }
     [...bx.children].forEach(x => (x.disabled = true));

@@ -185,7 +185,7 @@ function sntSetup(cfg) {
   if (trLv(cfg.d) > open) cfg.d = TRLV[open][0];
   const sample = (sntPool(cfg.t)[0] || { x: [''] }).x[0];
   return {
-    html: `<h3 class="snttl">Trains</h3><div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><p id="snlede">Every word is a carriage. Put them in the right order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${sntFrom(pk)}</p></div></div>
+    html: `<h3 class="snttl">Trains</h3><div class="snh">${sntHero(sntToks(sample))}<div class="snhb"><p id="snlede">Every word is a carriage. Put them in the correct order to make a sentence in ${esc(LANG.name)}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.</p><p class="snfrom">${sntFrom(pk)}</p></div></div>
  <div class="sntrow"><div id="snlen"><h4 id="snl">How long a train?</h4><div class="seg sntix" role="group" aria-labelledby="snl" data-k="t">${Object.entries(
    SNTLEN
  )
@@ -218,9 +218,7 @@ function sntSetup(cfg) {
           ? `${n} questions, about ${cfg.md === 'w' ? minsRange(n, 12, 25) : minsRange(n, 20, 35)} minutes`
           : 'Survival, as long as your lives last';
       $('#sinfo').textContent =
-        n > 0
-          ? 'A chip for every 3 right.'
-          : 'Three lives: a second miss on the same train costs one. The day goes by as you play. A chip for every 3 right.';
+        n > 0 ? '' : 'Three lives: a second miss on the same train costs one. The day goes by as you play.';
     }
   };
 }
@@ -245,8 +243,8 @@ function sntModeUpd(cfg) {
   $('#snlen').hidden = w;
   $('#trlvn').textContent = w ? TRW_LV[cfg.d] + '.' : '';
   $('#snlede').textContent = w
-    ? `Every carriage is a piece of a word. Put them in the right order to spell the word in ${LANG.name}, and the engine pulls your train out of the station.`
-    : `Every word is a carriage. Put them in the right order to make a sentence in ${LANG.name}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.`;
+    ? `Every carriage is a piece of a word. Put them in the correct order to spell the word in ${LANG.name}, and the engine pulls your train out of the station.`
+    : `Every word is a carriage. Put them in the correct order to make a sentence in ${LANG.name}, and the engine pulls your train out of the station. Hear it, read the translation, then tap the crates in order.`;
   const from = $('#stage .snfrom');
   if (from) from.innerHTML = sntFrom(pk, w);
   // the options: What you get belongs to Word mode, the other two to the sentences
@@ -591,11 +589,11 @@ function sntEndHTML(s) {
     kicker = `${s.wm ? 'Word' : s.qm ? 'Question' : 'Translate'} · ${lv[1]}`,
     digits = t => [...String(t)].map(ch => `<i>${esc(ch)}</i>`).join(''),
     score = s.endless
-      ? `<b class="sesn">${digits(s.right)}</b><span>trains right</span>`
+      ? `<b class="sesn">${digits(s.right)}</b><span>trains correct</span>`
       : `<b class="sesn">${digits(s.right)}<em>/</em>${digits(s.n)}</b><span>correct the first time</span>`,
     stats = [
       ['Chips', `+${earned}`, 'chips'],
-      ['Right', `${p}%`, 'pct'],
+      ['Correct', `${p}%`, 'pct'],
       ...(s.endless
         ? [
             ['Best', best ? 'New best!' : String(S.bests.trn || 0), 'best'],

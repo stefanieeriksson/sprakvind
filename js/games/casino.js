@@ -44,7 +44,7 @@ SUI.bet = (cfg, D) => {
     )
   );
   return {
-    html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A right answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
+    html: `<div class="th"><div><h3>Casino</h3><p>Your side hustle: a back room behind the language school where students bet on the words they know. Stake big when you’re sure, small when you’re not. A correct answer pays +1, +1 or +2 for a bet of 1, 2 or 3; a wrong one costs what you bet.</p></div><div class="stack"><span class="mini" aria-hidden="true"></span><span><span><b>${S.chips}</b> chips</span><small class="capm">${esc(capTxt())}</small></span></div></div>
  <h4 id="ta">Pick a family of words</h4><div class="tgrid" role="group" aria-labelledby="ta" data-k="t">${tiles.join('')}</div>
  ${wkRow()}<h4 id="tb">How many questions?</h4><div class="pchips" role="group" aria-labelledby="tb" data-k="n">${SIZES.map(([v, l], i) => `<button class="pchip" data-v="${v}" aria-pressed="${v === cfg.n}" aria-label="${l}: ${v || '7 to 20'} questions"><span class="disc c${i}" aria-hidden="true"><b>${v || '?'}</b></span><span class="pl">${l}</span></button>`).join('')}</div>
  ${swHas() ? `<div class="cassw" id="cassw"><h4 id="tsw">Starts with</h4>${swRow(cfg.sw, 'tsw')}<p class="swnote" id="swnote" role="status"></p></div>` : ''}
@@ -343,7 +343,7 @@ function betNext() {
     casHead(s) +
     (s.wk ? wkHead(c) : head(c)) +
     (s.hot
-      ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} right in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
+      ? `<div class="dbl${canDbl ? '' : ' no'}${flw ? ' flw' : ''}">${FLAME}<p><b>Hot table: ${s.streak} correct in a row.</b> ${flw ? 'Already in flower: no doubling on this one. Win it and the table stays hot.' : canDbl ? 'Double or nothing? Your stake and your win both count twice. Only if you’re really sure.' : 'Double or nothing needs 2 chips. Win this one and the table stays hot.'}</p>${canDbl ? '<button class="dbtn" id="dbl" aria-pressed="false">Double it</button>' : ''}</div>`
       : '') +
     betRow(note || (can ? 'Bet 4 to build the word yourself, with no answers to pick from.' : ''), lim, can);
   let bet = null, // null = not picked yet, 0 = no bet
@@ -521,12 +521,12 @@ function betEnd() {
   st.innerHTML =
     `<div class="slipw"><div class="slip" role="group" aria-label="Payout slip">
  <div class="sh"><b>Payout slip</b><span>Back room, mesa 3 · ${when}</span></div>
- <dl class="srw"><div><dt>Round</dt><dd>${setLabel(s)}</dd></div><div><dt>Right</dt><dd>${s.right} of ${s.n} · ${pct(s)}%</dd></div><div><dt>Chips in</dt><dd>${s.bstart}</dd></div><div><dt>Chips out</dt><dd>${S.chips}</dd></div><div><dt>Biggest win</dt><dd>${big ? '+' + big : '–'}</dd></div>${bonus ? '<div><dt>People bonus</dt><dd>+1</dd></div>' : ''}<div><dt>Today’s winnings</dt><dd>${cc.won} / ${CAP}</dd></div></dl>
+ <dl class="srw"><div><dt>Round</dt><dd>${setLabel(s)}</dd></div><div><dt>Correct</dt><dd>${s.right} of ${s.n} · ${pct(s)}%</dd></div><div><dt>Chips in</dt><dd>${s.bstart}</dd></div><div><dt>Chips out</dt><dd>${S.chips}</dd></div><div><dt>Biggest win</dt><dd>${big ? '+' + big : '–'}</dd></div>${bonus ? '<div><dt>People bonus</dt><dd>+1</dd></div>' : ''}<div><dt>Today’s winnings</dt><dd>${cc.won} / ${CAP}</dd></div></dl>
  ${charBlock}
  <div class="snet ${net >= 0 ? 'up' : 'down'}"><span>${charBlock ? 'Your own chips' : 'Net'}</span><b>${net > 0 ? '+' : net < 0 ? '−' : ''}${Math.abs(net)}</b></div>
  <div class="sx"><h4>Bad beats</h4>${bad.length ? `<p>Bet big and missed. Words to revisit:</p><ul>${tally(bad)}</ul>` : '<p>None. Every big bet you made, you could back up.</p>'}</div>
- <div class="sx"><h4>Sleepers</h4>${slp.length ? `<p>Bet 1 and got it right. You know more than you think:</p><ul>${tally(slp)}</ul>` : '<p>None this round. Your small bets were small for a reason.</p>'}</div>
- <p class="sfoot">${chn ? `Playing for ${esc(chn.n)} until midnight. ${NOREAL}` : 'La casa le da las gracias. Chips have no cash value. Right answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to ' + CAP + ' chips a day.'}</p></div></div>` +
+ <div class="sx"><h4>Sleepers</h4>${slp.length ? `<p>Bet 1 and got it correct. You know more than you think:</p><ul>${tally(slp)}</ul>` : '<p>None this round. Your small bets were small for a reason.</p>'}</div>
+ <p class="sfoot">${chn ? `Playing for ${esc(chn.n)} until midnight. ${NOREAL}` : 'La casa le da las gracias. Chips have no cash value. Correct answers pay +1, +1 or +2 for bets of 1, 2 or 3; the Casino pays out up to ' + CAP + ' chips a day.'}</p></div></div>` +
     rlListHTML() +
     endBtns(s, rlOffer());
   bindEnd(s);

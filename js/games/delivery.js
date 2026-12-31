@@ -485,7 +485,7 @@ function dvDone(r, timeout) {
   dvShowRes(
     res(
       r.ok ? 'good' : 'bad',
-      r.ok ? r.happy : timeout ? 'Too slow, and not quite right.' : 'Not quite right.',
+      r.ok ? r.happy : timeout ? 'Too slow, and not quite correct.' : 'Not quite correct.',
       (r.ok ? '' : r.rows.map(([lab, xs]) => vChips(xs, lab)).join('')) + `<p class="dven">${esc(o.en)}</p>`
     ),
     s.k + 1 >= s.n ? 'End shift' : 'Next order'
@@ -532,7 +532,7 @@ function dvEnd() {
       `<div class="mkpromo" role="status"><span class="mkpst" aria-hidden="true">★</span><div><b>${t}</b><span>${x}</span></div></div>`;
   look('dlv');
   $('#stage').innerHTML =
-    `<div class="dvend"><h3>Shift done</h3><div class="big"><b>${s.right}</b><span>of ${s.n} orders right${perfect ? ': a perfect shift!' : ''}</span></div>` +
+    `<div class="dvend"><h3>Shift done</h3><div class="big"><b>${s.right}</b><span>of ${s.n} orders correct${perfect ? ': a perfect shift!' : ''}</span></div>` +
     (njob ? promo('New job!', `You can now play ${esc(njob.en)} on every map.`) : '') +
     (nm ? promo('New map!', `${esc(nm.en)} is open now.`) : '') +
     `<div class="mkprog"><h5><span>${esc(s.job.en)}</span> · <span>${esc(s.map.en)}</span></h5><p>Perfect shifts here:</p>${dvTicks(dvS().done[key] || {})}${free ? `<p class="hh">${S.dvj ? 'Unlock all jobs' : 'Unlock all maps'} is on, so this shift didn’t count toward unlocking.</p>` : ''}</div>` +
