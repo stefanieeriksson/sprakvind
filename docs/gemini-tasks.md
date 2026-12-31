@@ -23,19 +23,25 @@ Do the "Order levels" task in docs/gemini-tasks.md. Language: sv.
 ```
 ```
 Languages: en, es, de, fr, sv
+Slots: .45/.40/.15
+Local: 4
+Short: 30
+Extended: 0
+Sense: yes
 
-Do the "New pack" task in docs/gemini-tasks.md. Code: P01. Use the Languages above.
+Do the "New pack" task in docs/gemini-tasks.md. Code: P40. Use the settings above.
 ```
 ```
-Pack: feel
+Pack: verb2
 Languages: en, es, de, fr, sv
 Questions: yes
 Verbs data: yes
 Slots: .45/.40/.15
 Local: 4
-Per word: 3
+Per word: 4
 Short: 30
 Extended: 0
+Sense: yes
 
 Do the "Pack backfill" task in docs/gemini-tasks.md. Use the settings above.
 ```
@@ -122,7 +128,7 @@ Do the "Extended field" task in docs/gemini-tasks.md. Language: de.
 Do the "Extended field" task in docs/gemini-tasks.md. Language: fr.
 ```
 
-Subtext and What fits? for one pack (docs/sense.md; Swedish first, one pack at a time):
+Subtext and What fits? for one pack on its own (docs/sense.md; "New pack" and "Pack backfill" already include it):
 
 ```
 Pack: feel
@@ -337,10 +343,12 @@ a starting list of English words). The same pack exists in every language with t
 **Input:** a Code from the backlog (P01…, or X01 for additions to an existing pack), and optionally `Slots: <static>/<global>/<local>`
 (default `.45/.40/.15`; docs/slots.md), `Local: <n>` (alternatives per local slot, default 4, up to 8), `Extended: <n>` (how many
 of the pack's words get the extended field (`extended`), "Extended field" recipe; default 0, `all` = every word; not ja) and `Short: <n>`
-(short voiced lines, "Voiced short lines" recipe; default 30; not ja) and `Languages: <list>` (default `en, es, de, fr, sv`:
+(short voiced lines, "Voiced short lines" recipe; default 30; not ja), `Sense: yes / no` (Subtext and What fits?, the
+"Subtext and What fits?" recipe, as a second PR per language; default yes; not ja) and `Languages: <list>` (default `en, es, de, fr, sv`:
 every language but Japanese, which only runs when listed; her call, 18 Dec 2026). Do **the Languages one after the other, in
 this order: en, es, de, fr, sv, ja**, each on its own branch (made from `main`) with its own PR; en always first when listed.
 Skip a language that already has the pack (say so in the last PR). English comes first because the others follow it.
+One AI chat makes one pack, in all its Languages, one after another; the next pack gets a new chat (her call, 31 Dec 2026).
 
 **Do (English, `en`):**
 - Read `docs/adding-word-packs.md` (the files, every field, the steps) and the code's entry in `docs/pack-backlog.md`.
@@ -350,6 +358,10 @@ Skip a language that already has the pack (say so in the last PR). English comes
 - Make `languages/en/packs/<id>.json` from the backlog words: keep the ones that are natural and useful at the level,
   drop any already in another `en` pack (search first), and **add the 5 best extra words** you can think of that fit
   the concept and aren't in any pack. List the 5 in the PR.
+- **Adjectives and adverbs spelled the same** (German above all: *geduldig* is patient and patiently): the word may be in
+  both an adjective pack and an adverb pack (her call, 31 Dec 2026). Never bend the other languages' word lists around it.
+  Its meaning (`en`) says which one the card is ("patiently"; add "(adverb)" or "(adjective)" only if the meaning
+  itself doesn't show it), and its `x` uses it that way. List these words in the PR under "Needs app work".
 - `en` is the pack for Swedish speakers: the meanings, the pack's name and the example translations are in Swedish.
 - Copy the pack fields from a similar pack (`lv` from the backlog, `ic` = the backlog's icon, a `hue` that differs from
   its neighbours). Add the id to `"packs"` in `languages/en/language.json`, after the last pack of the same level.
@@ -387,6 +399,11 @@ pack itself is done and checked, on the same branch,
 3. when Extended isn't 0: the extended field (`extended`) on Extended words, by the "Extended field" recipe.
 Each step runs its own checks. The PR description lists each step's counts too.
 
+**Right after it, a second PR for the same language** (Sense: yes; not ja; her call, 31 Dec 2026): Subtext and What
+fits? for the pack, by the "Subtext and What fits?" recipe with its defaults. If the pack's PR isn't merged yet, make
+this branch from the pack's branch, open the PR to `main`, and write "Merge after #<the pack's PR>" at the top of its
+description. Then go on to the next language.
+
 ## Recipe: Pack backfill
 
 **Why:** bring an existing pack up to what a new pack gets, in every language, with one prompt (her plan, 18 Dec 2026).
@@ -403,6 +420,8 @@ when listed; her call, 18 Dec 2026) and the same settings as "New pack", each wi
 - `Short:` 30. Short voiced lines until the pack has Short in all ("Voiced short lines"; not ja).
 - `Extended:` 0. The extended field on words without one until Extended words have it, `all` = every word
   ("Extended field"; not ja).
+- `Sense:` yes. Subtext and What fits? until the pack has the recipe's Count of each type ("Subtext and What fits?"; not
+  ja). In its own PR, after the language's fill PR; a language that already has them is skipped.
 
 Do **the Languages that have the pack, one after the other, in this order: en, es, de, fr, sv, ja**, each on its own
 branch (made from `main`) with its own PR, the steps in the order above, each by its own recipe's rules and checks.
@@ -583,19 +602,20 @@ the pack file (leave `languages/meta.json` out, as always).
 
 **Why:** extra example sentences for a word, each written in one of a dozen character voices, because they are more
 fun and memorable than a language course's sentences (her plan, 18 Dec 2026; the tests are in
-`docs/ideas-personalities.md`). A pilot: one pack at a time, she reviews each before the next. The game doesn't use
-them yet.
+`docs/ideas-personalities.md`). No longer a pilot: Trains' Translate shows them to every player, about half the time
+for a word that has them (31 Dec 2026), so every sentence must be good enough to publish. Other games come later.
 
 **Input:** a language, one pack, and optionally `Per word: <n>` (how many voiced sentences each word gets, 1–4; default
 3; 4 for verbs, the DNA packs and adjectives; never fewer for B1–B2 packs, her call, 18 Dec 2026). Write the model you are running as in the file (`model`), e.g. `claude-opus`.
 
 **Read first:** `docs/voices.md` (the voices: ids, versions, the description of each). Use each description exactly
-as written there; never look up or name where a voice came from. Also read every file already in
-`languages/<code>/voiced/`: don't repeat their jokes or situations. If the same pack already exists in other
+as written there; never look up or name where a voice came from. Also read the **related** packs' files in
+`languages/<code>/voiced/`, at most 4 (not all of them, it costs too much; her OK, 31 Dec 2026): the packs of the same series (Verbs, Verbs 2…), of the
+same kind of word and level, or of the same life area. Don't repeat their jokes or situations. If the same pack already exists in other
 languages (`languages/*/voiced/<pack>.json`), prefer new jokes, but a repeat across languages is fine (her call), and
 languages may run side by side.
 
-**Which voices, how many:** Per word sentences for every word (default 3; the pilot packs had 3 and 4 in turn). Take
+**Which voices, how many:** Per word sentences for every word (default 3; 4 for verbs, the DNA packs and adjectives). Take
 the voices from this list of 16 slots, in order, carrying on from word to word and starting again at the top when it
 runs out:
 
@@ -704,8 +724,8 @@ meaning). Format, rules and examples: `docs/sense.md` (her design, 20 Dec 2026).
 - `Variety: <n>`: the fewest words a plug must have for each gender it is used with (default 4).
 
 **Read first:** `docs/sense.md` (all of it), `docs/voices.md`, the pack (`languages/<code>/packs/<pack>.json`), the
-packs your plugs will draw from, `languages/<code>/slots.json`, and the language's voiced files
-(`languages/<code>/voiced/`) so the jokes don't repeat theirs.
+packs your plugs will draw from, `languages/<code>/slots.json`, and the voiced files of this pack and its related packs
+(`languages/<code>/voiced/`, chosen as in "Voiced sentences") so the jokes don't repeat theirs.
 
 **Write** `languages/<code>/sense/<pack>.json` and `languages/<code>/sense/<pack>.notes.json` (append to them if
 they exist; never change or renumber what's there):
@@ -767,7 +787,7 @@ DNA activities.
 
 **Input:** a language and one pack, optionally `Count: <n>` (default 30). Not Japanese.
 
-**Read first:** as in "Voiced sentences" (docs/voices.md, every file in `languages/<code>/voiced/`, the same pack in
+**Read first:** as in "Voiced sentences" (docs/voices.md, the related packs' files in `languages/<code>/voiced/`, the same pack in
 other languages), and the language's DNA packs (`languages/<code>/packs/dwho.json`, `dact.json`, `dptm.json`,
 `dplot.json`).
 

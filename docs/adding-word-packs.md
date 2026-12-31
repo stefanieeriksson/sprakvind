@@ -172,7 +172,9 @@ Accuracy matters more than quantity. Example sentences should not be textbook-bo
 details are welcome ("The cat reads the newspaper every Tuesday."), as long as they stay natural and at the learner's level. Write the words, then do a separate review pass: spelling, articles and
 gender, plural, the example sentence's grammar, and that the translation matches. Replace anything doubtful. Don't
 reuse a word that already exists in another pack of the same language (search the language's packs for it first).
-The only exception is the small-words packs (the DNA packs), which overlap with other packs on purpose.
+Two exceptions: the small-words packs (the DNA packs), which overlap with other packs on purpose, and a word spelled the
+same as an adjective and as an adverb (mostly German: *geduldig*, patient / patiently), which may be in both an
+adjective pack and an adverb pack; its meaning says which one the card is (31 Dec 2026).
 
 ## 6. Checks
 

@@ -4,6 +4,12 @@ The voices that write extra example sentences (her plan, 18 Dec 2026). Where the
 `docs/ideas-personalities.md`. They don't need to be recognisable as the originals; the show's name never goes into a
 prompt.
 
+## Now (31 Dec 2026)
+
+No longer a pilot (her call): voiced sentences are live in Trains' Translate, and every new pack gets them from the start,
+short lines too, in en, es, de, fr and sv (recipe "New pack"). Older packs get them with "Pack backfill". Using them in
+more games comes after the content. The pilot's notes below are history.
+
 ## The pilot (18 Dec 2026)
 
 - **Packs, in this order, one at a time:** feel, then verb, adj, dplot, time, cafe, home, gente, travel, nature. After
