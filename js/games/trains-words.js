@@ -13,7 +13,8 @@
 // The second try (all modes, and where a word is built in the Casino and the Study Hall; her rules, 31 Dec 2026): what was
 // correct turns green and stays, everything else goes back to the crates, and there is one slot for every piece that is
 // missing. Correct means the longest run in the correct order (bldAlign); of
-// two that swapped places the one you put first stays. After a second miss the answer shows, in one row (fixHTML). Only a first
+// two that swapped places the one you put first stays. When an extra piece was the only mistake, the correct one before it goes
+// back too (the one after it, if the extra came first), so there is always a slot to fill. After a second miss the answer shows, in one row (fixHTML). Only a first
 // try counts for the score, chips, levels and word progress; in Survival a life goes after the second miss.
 // Spanish, German and Swedish: splitting words into syllables needs rules per language (games/trains-syllables.js).
 
@@ -312,8 +313,12 @@ function bldRetry(m, toks, all, word) {
   m.was = at.map(k => all[k]).join('\u0001');
   const segs = [],
     used = new Set();
+  let extra = -1; // where the first piece that doesn't belong stood
   row.forEach((x, n) => {
-    if (!x.ok) return x.miss.forEach(() => segs.push({ ks: [] }));
+    if (!x.ok) {
+      if (extra < 0) extra = segs.length;
+      return x.miss.forEach(() => segs.push({ ks: [] }));
+    }
     const next = row[n + 1],
       to = next
         ? next.ok
@@ -337,6 +342,7 @@ function bldRetry(m, toks, all, word) {
     x.k = all.findIndex((t, k) => low(t) === low(x.t) && !used.has(k));
     used.add(x.k);
   });
+  if (!segs.some(x => x.ks)) segs[extra < 0 ? segs.length - 1 : Math.max(0, extra - 1)] = { ks: [] };
   m.segs = segs;
   m.on = segs.findIndex(x => x.ks);
   m.tried = true;
@@ -362,11 +368,7 @@ const bldHTML = (m, text) => {
 };
 const bldSay = m =>
   `<b>Not quite. One more try.</b> <span>${
-    !m.segs.some(x => !x.ks)
-      ? 'None of it is correct yet.'
-      : m.segs.some(x => x.ks)
-        ? 'Green is correct and stays. Fill the gaps.'
-        : 'Green is correct, and the rest didn’t belong. Check it again.'
+    !m.segs.some(x => !x.ks) ? 'None of it is correct yet.' : 'Green is correct and stays. Fill the gaps.'
   }</span>`;
 
 // ---------- a word to build outside Trains: the Casino's 4 chip, the Study Hall's Write it ----------

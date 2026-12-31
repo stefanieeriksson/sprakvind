@@ -2644,8 +2644,6 @@ window.SV_STRINGS = {
   'Not quite. One more try.': 'Inte riktigt. Ett försök till.',
   'None of it is correct yet.': 'Inget är rätt än.',
   'Green is correct and stays. Fill the gaps.': 'Grönt är rätt och ligger kvar. Fyll luckorna.',
-  'Green is correct, and the rest didn’t belong. Check it again.':
-    'Grönt är rätt och resten hörde inte hit. Rätta igen.',
   'The gap you fill now': 'Luckan du fyller nu',
   'A gap: click to fill it': 'En lucka: klicka för att fylla den',
   'first time': 'direkt',
