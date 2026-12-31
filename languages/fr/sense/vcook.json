@@ -1,0 +1,4064 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "fr",
+  "pack": "vcook",
+  "subtext": [
+    {
+      "id": "vcook-st-1",
+      "i": 23,
+      "w": "mâcher",
+      "v": "deadpan@3",
+      "say": "Le gâteau de ma sœur est très bon. Je le mâche depuis lundi. Je suis une fille patiente.",
+      "en": "My sister's cake is very good. I've been chewing it since Monday. I'm a patient girl.",
+      "ask": "How is the cake really?",
+      "answers": [
+        {
+          "t": "Hard as a rock",
+          "r": "right"
+        },
+        {
+          "t": "Very good",
+          "r": "literal"
+        },
+        {
+          "t": "Far too sweet",
+          "r": "lost"
+        },
+        {
+          "t": "Still raw inside",
+          "r": "lost"
+        },
+        {
+          "t": "A little dry",
+          "r": "part"
+        },
+        {
+          "t": "Soft and light",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody chews a good cake for days. \"Very good\" is kindness, \"since Monday\" is the truth."
+    },
+    {
+      "id": "vcook-st-2",
+      "i": 11,
+      "w": "fouetter",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un soufflé",
+              "g": "m",
+              "en": "a soufflé"
+            },
+            {
+              "w": "un macaron",
+              "g": "m",
+              "en": "a macaroon"
+            },
+            {
+              "w": "un vacherin",
+              "g": "m",
+              "en": "a meringue cake"
+            },
+            {
+              "w": "un biscuit roulé",
+              "g": "m",
+              "en": "a Swiss roll"
+            },
+            {
+              "w": "une mousse au chocolat",
+              "g": "f",
+              "en": "a chocolate mousse"
+            },
+            {
+              "w": "une meringue",
+              "g": "f",
+              "en": "a meringue"
+            },
+            {
+              "w": "une charlotte aux fraises",
+              "g": "f",
+              "en": "a strawberry charlotte"
+            },
+            {
+              "w": "une omelette norvégienne",
+              "g": "f",
+              "en": "a baked Alaska"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un paquet de biscuits",
+              "g": "m",
+              "en": "a packet of biscuits"
+            },
+            {
+              "w": "un pot de confiture",
+              "g": "m",
+              "en": "a jar of jam"
+            },
+            {
+              "w": "un pain d’épices",
+              "g": "m",
+              "en": "a gingerbread loaf"
+            },
+            {
+              "w": "un paquet de bonbons",
+              "g": "m",
+              "en": "a packet of sweets"
+            },
+            {
+              "w": "une tablette de chocolat",
+              "g": "f",
+              "en": "a bar of chocolate"
+            },
+            {
+              "w": "une boîte de madeleines",
+              "g": "f",
+              "en": "a box of madeleines"
+            },
+            {
+              "w": "une boîte de caramels",
+              "g": "f",
+              "en": "a box of caramels"
+            },
+            {
+              "w": "une barre de céréales",
+              "g": "f",
+              "en": "a cereal bar"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Pour un {A}, il faut fouetter des blancs d’œufs. Pour un {B}, il faut ouvrir un placard. J’ouvre très bien les placards.",
+        "f": "Pour une {A}, il faut fouetter des blancs d’œufs. Pour une {B}, il faut ouvrir un placard. J’ouvre très bien les placards."
+      },
+      "en": "For {A+} you have to whisk egg whites. For {B+} you have to open a cupboard. I'm very good at opening cupboards.",
+      "ask": "What's for dessert?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "A cupboard",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Raw egg whites",
+          "r": "lost"
+        }
+      ],
+      "why": "He'd rather open a cupboard than whisk, so it's the {B}."
+    },
+    {
+      "id": "vcook-st-3",
+      "i": 0,
+      "w": "faire bouillir",
+      "v": "literal@5",
+      "say": "« Tu me fais bouillir », a dit ma femme. J’ai vérifié avec un thermomètre. 36,8 degrés. Elle a quitté la pièce.",
+      "en": "'You make me boil,' said my wife. I checked with a thermometer. 36.8 degrees. She left the room.",
+      "ask": "What did his wife mean?",
+      "answers": [
+        {
+          "t": "That he was making her angry",
+          "r": "right"
+        },
+        {
+          "t": "That she was getting too hot",
+          "r": "literal"
+        },
+        {
+          "t": "That the water was ready",
+          "r": "lost"
+        },
+        {
+          "t": "That she had caught a cold",
+          "r": "lost"
+        },
+        {
+          "t": "That she needed some fresh air",
+          "r": "part"
+        },
+        {
+          "t": "That dinner was late",
+          "r": "lost"
+        }
+      ],
+      "why": "*Faire bouillir* somebody means to drive them mad. He took it literally and measured her."
+    },
+    {
+      "id": "vcook-st-4",
+      "i": 7,
+      "w": "faire rôtir",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un poulet",
+              "g": "m",
+              "en": "a chicken"
+            },
+            {
+              "w": "un canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "un gigot",
+              "g": "m",
+              "en": "a leg of lamb"
+            },
+            {
+              "w": "un chapon",
+              "g": "m",
+              "en": "a capon"
+            },
+            {
+              "w": "une dinde",
+              "g": "f",
+              "en": "a turkey"
+            },
+            {
+              "w": "une pintade",
+              "g": "f",
+              "en": "a guinea fowl"
+            },
+            {
+              "w": "une oie",
+              "g": "f",
+              "en": "a goose"
+            },
+            {
+              "w": "une épaule d’agneau",
+              "g": "f",
+              "en": "a shoulder of lamb"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un sandwich",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "un croque-monsieur",
+              "g": "m",
+              "en": "a toasted ham and cheese sandwich"
+            },
+            {
+              "w": "un kebab",
+              "g": "m",
+              "en": "a kebab"
+            },
+            {
+              "w": "un yaourt",
+              "g": "m",
+              "en": "a yoghurt"
+            },
+            {
+              "w": "une tartine",
+              "g": "f",
+              "en": "a slice of bread and butter"
+            },
+            {
+              "w": "une omelette",
+              "g": "f",
+              "en": "an omelette"
+            },
+            {
+              "w": "une pizza surgelée",
+              "g": "f",
+              "en": "a frozen pizza"
+            },
+            {
+              "w": "une salade",
+              "g": "f",
+              "en": "a salad"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il devait faire rôtir un {A}. Il a oublié d’allumer le four. Vers minuit, on a mangé un {B}.",
+        "f": "Il devait faire rôtir une {A}. Il a oublié d’allumer le four. Vers minuit, on a mangé une {B}."
+      },
+      "en": "He was supposed to roast {A+}. He forgot to turn on the oven. Around midnight we ate {B+}.",
+      "ask": "Which dish did they get?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, but raw",
+          "r": "part"
+        },
+        {
+          "t": "None, they went to bed",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever the neighbours had",
+          "r": "lost"
+        }
+      ],
+      "why": "The oven was never on, so there was no {A}. The {B} saved the evening."
+    },
+    {
+      "id": "vcook-st-5",
+      "i": 22,
+      "w": "saupoudrer",
+      "v": "undecided@3",
+      "say": "J’ai saupoudré le gâteau de sucre glace. Ou de farine ? Les deux sont blancs. Mes invités toussent un peu.",
+      "en": "I sprinkled the cake with icing sugar. Or with flour? They're both white. My guests are coughing a bit.",
+      "ask": "Why are the guests coughing?",
+      "answers": [
+        {
+          "t": "It was flour, not sugar",
+          "r": "right"
+        },
+        {
+          "t": "They have all caught a cold",
+          "r": "literal"
+        },
+        {
+          "t": "The cake is too hot",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody opened a window",
+          "r": "lost"
+        },
+        {
+          "t": "There is a bit too much sugar",
+          "r": "part"
+        },
+        {
+          "t": "They want more cake",
+          "r": "lost"
+        }
+      ],
+      "why": "His doubt comes too late: the coughing shows which of the two bags it was."
+    },
+    {
+      "id": "vcook-st-6",
+      "i": 19,
+      "w": "brûler",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un gratin",
+              "g": "m",
+              "en": "a gratin"
+            },
+            {
+              "w": "un soufflé",
+              "g": "m",
+              "en": "a soufflé"
+            },
+            {
+              "w": "un clafoutis",
+              "g": "m",
+              "en": "a cherry flan"
+            },
+            {
+              "w": "un flan",
+              "g": "m",
+              "en": "a custard tart"
+            },
+            {
+              "w": "une quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "une tarte aux poireaux",
+              "g": "f",
+              "en": "a leek tart"
+            },
+            {
+              "w": "une tourte",
+              "g": "f",
+              "en": "a pie"
+            },
+            {
+              "w": "une ratatouille",
+              "g": "f",
+              "en": "a ratatouille"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un couscous",
+              "g": "m",
+              "en": "a couscous"
+            },
+            {
+              "w": "un cassoulet",
+              "g": "m",
+              "en": "a bean stew"
+            },
+            {
+              "w": "un tajine",
+              "g": "m",
+              "en": "a tagine"
+            },
+            {
+              "w": "un pot-au-feu",
+              "g": "m",
+              "en": "a beef stew"
+            },
+            {
+              "w": "une paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "une choucroute",
+              "g": "f",
+              "en": "a dish of sauerkraut"
+            },
+            {
+              "w": "une blanquette",
+              "g": "f",
+              "en": "a veal stew"
+            },
+            {
+              "w": "une salade niçoise",
+              "g": "f",
+              "en": "a niçoise salad"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’avais fait un {A}. Il a brûlé. Moi aussi, un peu, de honte. Le voisin arrive avec un {B}. Merci, le voisin.",
+        "f": "J’avais fait une {A}. Elle a brûlé. Moi aussi, un peu, de honte. Le voisin arrive avec une {B}. Merci, le voisin."
+      },
+      "en": "I had made {A+}. It burnt. So did I, a little, with shame. The neighbour's on his way with {B+}. Thank you, neighbour.",
+      "ask": "What are they going to eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The good half of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Nothing, out of shame",
+          "r": "lost"
+        },
+        {
+          "t": "Something at the neighbour's",
+          "r": "literal"
+        }
+      ],
+      "why": "The {A} is burnt, so everyone is glad about the neighbour's {B}."
+    },
+    {
+      "id": "vcook-st-7",
+      "i": 25,
+      "w": "verser",
+      "v": "fewwords@4",
+      "say": "Paul a fait tout le repas, oui. Moi, j’ai versé l’eau. Et coupé, cuit, servi. Bravo, Paul.",
+      "en": "Paul made the whole meal, yes. I poured the water. And cut, cooked, served. Well done, Paul.",
+      "ask": "Who did most of the work?",
+      "answers": [
+        {
+          "t": "He did it himself",
+          "r": "right"
+        },
+        {
+          "t": "Paul did",
+          "r": "literal"
+        },
+        {
+          "t": "A restaurant",
+          "r": "lost"
+        },
+        {
+          "t": "The guests",
+          "r": "lost"
+        },
+        {
+          "t": "They did half each",
+          "r": "part"
+        },
+        {
+          "t": "Paul's wife",
+          "r": "lost"
+        }
+      ],
+      "why": "Cut, cooked, served: that's the whole meal. He just doesn't want the applause, so Paul gets it."
+    },
+    {
+      "id": "vcook-st-8",
+      "i": 10,
+      "w": "assaisonner",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un piment entier",
+              "g": "m",
+              "en": "a whole chilli"
+            },
+            {
+              "w": "un filet de vinaigre",
+              "g": "m",
+              "en": "a dash of vinegar"
+            },
+            {
+              "w": "un trait de tabasco",
+              "g": "m",
+              "en": "a dash of hot sauce"
+            },
+            {
+              "w": "un oignon cru",
+              "g": "m",
+              "en": "a raw onion"
+            },
+            {
+              "w": "une gousse d’ail",
+              "g": "f",
+              "en": "a clove of garlic"
+            },
+            {
+              "w": "une cuillère de moutarde",
+              "g": "f",
+              "en": "a spoonful of mustard"
+            },
+            {
+              "w": "une pincée de piment",
+              "g": "f",
+              "en": "a pinch of chilli"
+            },
+            {
+              "w": "une poignée de câpres",
+              "g": "f",
+              "en": "a handful of capers"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un filet d’huile",
+              "g": "m",
+              "en": "a dash of oil"
+            },
+            {
+              "w": "un filet de citron",
+              "g": "m",
+              "en": "a dash of lemon"
+            },
+            {
+              "w": "un brin de persil",
+              "g": "m",
+              "en": "a sprig of parsley"
+            },
+            {
+              "w": "un morceau de beurre",
+              "g": "m",
+              "en": "a piece of butter"
+            },
+            {
+              "w": "une pincée de sel",
+              "g": "f",
+              "en": "a pinch of salt"
+            },
+            {
+              "w": "une noix de beurre",
+              "g": "f",
+              "en": "a knob of butter"
+            },
+            {
+              "w": "une feuille de basilic",
+              "g": "f",
+              "en": "a basil leaf"
+            },
+            {
+              "w": "une cuillère de crème",
+              "g": "f",
+              "en": "a spoonful of cream"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Puis-je assaisonner avec un {A} ? Ah, votre fils a fait la grimace. Avec un {B}, alors, si tout le monde est d’accord.",
+        "f": "Puis-je assaisonner avec une {A} ? Ah, votre fils a fait la grimace. Avec une {B}, alors, si tout le monde est d’accord."
+      },
+      "en": "May I season it with {A+}? Ah, your son made a face. With {B+}, then, if everyone agrees.",
+      "ask": "How does he season the food?",
+      "answers": [
+        {
+          "t": "With the {B}",
+          "r": "right"
+        },
+        {
+          "t": "With the {A}",
+          "r": "refused"
+        },
+        {
+          "t": "With the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "With half of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "Not at all",
+          "r": "lost"
+        },
+        {
+          "t": "Any way he likes",
+          "r": "literal"
+        }
+      ],
+      "why": "One child's face is enough for him: no {A}, just the {B}."
+    },
+    {
+      "id": "vcook-st-9",
+      "i": 2,
+      "w": "hacher",
+      "v": "bigtalk@3",
+      "say": "J’ai haché l’oignon en trois secondes. Enfin, le premier morceau. Ma mère a fait le reste pendant que je racontais.",
+      "en": "I chopped the onion in three seconds. Well, the first piece. My mother did the rest while I was telling everyone.",
+      "ask": "Who chopped most of the onion?",
+      "answers": [
+        {
+          "t": "His mother",
+          "r": "right"
+        },
+        {
+          "t": "He did, in three seconds",
+          "r": "literal"
+        },
+        {
+          "t": "They did half each",
+          "r": "part"
+        },
+        {
+          "t": "One of the guests",
+          "r": "lost"
+        },
+        {
+          "t": "A machine",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody, it's still whole",
+          "r": "lost"
+        }
+      ],
+      "why": "He managed one piece and a speech. The rest was his mother's work."
+    },
+    {
+      "id": "vcook-st-10",
+      "i": 26,
+      "w": "mélanger",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un concombre",
+              "g": "m",
+              "en": "a cucumber"
+            },
+            {
+              "w": "un radis",
+              "g": "m",
+              "en": "a radish"
+            },
+            {
+              "w": "un poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "un navet",
+              "g": "m",
+              "en": "a turnip"
+            },
+            {
+              "w": "une tomate",
+              "g": "f",
+              "en": "a tomato"
+            },
+            {
+              "w": "une carotte",
+              "g": "f",
+              "en": "a carrot"
+            },
+            {
+              "w": "une betterave",
+              "g": "f",
+              "en": "a beetroot"
+            },
+            {
+              "w": "une courgette",
+              "g": "f",
+              "en": "a courgette"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un kiwi",
+              "g": "m",
+              "en": "a kiwi"
+            },
+            {
+              "w": "un melon",
+              "g": "m",
+              "en": "a melon"
+            },
+            {
+              "w": "un brugnon",
+              "g": "m",
+              "en": "a nectarine"
+            },
+            {
+              "w": "un fruit de la passion",
+              "g": "m",
+              "en": "a passion fruit"
+            },
+            {
+              "w": "une pêche",
+              "g": "f",
+              "en": "a peach"
+            },
+            {
+              "w": "une poire",
+              "g": "f",
+              "en": "a pear"
+            },
+            {
+              "w": "une mangue",
+              "g": "f",
+              "en": "a mango"
+            },
+            {
+              "w": "une banane",
+              "g": "f",
+              "en": "a banana"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "On ne mélange pas un {A} avec des fraises. Jamais. Un {B}, oui, c’est doux, c’est poli. Qui a mis le {A} dans ma salade de fruits ?",
+        "f": "On ne mélange pas une {A} avec des fraises. Jamais. Une {B}, oui, c’est doux, c’est poli. Qui a mis la {A} dans ma salade de fruits ?"
+      },
+      "en": "You don't mix {A+} with strawberries. Never. {B+}, yes, that's gentle, that's polite. Who put the {A} in my fruit salad?",
+      "ask": "Which one may stay in the fruit salad?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Whichever is more polite",
+          "r": "literal"
+        },
+        {
+          "t": "A little of the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "\"Never\" is for the {A}. The {B} goes with strawberries, so it may stay."
+    },
+    {
+      "id": "vcook-st-11",
+      "i": 28,
+      "w": "mettre la table",
+      "v": "whirlwind@4",
+      "say": "J’ai mis la table sur le toit ! La vue est superbe. Le pain s’est envolé, la nappe aussi. Quelqu’un a vu la salade ?",
+      "en": "I set the table on the roof! The view is superb. The bread flew away, and so did the tablecloth. Has anyone seen the salad?",
+      "ask": "Why wasn't the roof a good idea?",
+      "answers": [
+        {
+          "t": "It's very windy up there",
+          "r": "right"
+        },
+        {
+          "t": "The view is too beautiful",
+          "r": "literal"
+        },
+        {
+          "t": "It started to rain",
+          "r": "lost"
+        },
+        {
+          "t": "There are no chairs",
+          "r": "lost"
+        },
+        {
+          "t": "It's a bit cold",
+          "r": "part"
+        },
+        {
+          "t": "The neighbours complained",
+          "r": "lost"
+        }
+      ],
+      "why": "Bread, tablecloth and salad have all blown away, and he's still talking about the view."
+    },
+    {
+      "id": "vcook-st-12",
+      "i": 18,
+      "w": "faire cuire au four",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un gâteau aux noix",
+              "g": "m",
+              "en": "a walnut cake"
+            },
+            {
+              "w": "un far breton",
+              "g": "m",
+              "en": "a Breton prune flan"
+            },
+            {
+              "w": "un pain au levain",
+              "g": "m",
+              "en": "a sourdough loaf"
+            },
+            {
+              "w": "un clafoutis",
+              "g": "m",
+              "en": "a cherry flan"
+            },
+            {
+              "w": "une brioche",
+              "g": "f",
+              "en": "a brioche"
+            },
+            {
+              "w": "une tarte Tatin",
+              "g": "f",
+              "en": "an upside-down apple tart"
+            },
+            {
+              "w": "une galette des rois",
+              "g": "f",
+              "en": "a Twelfth Night cake"
+            },
+            {
+              "w": "une tourte",
+              "g": "f",
+              "en": "a pie"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un éclair",
+              "g": "m",
+              "en": "an éclair"
+            },
+            {
+              "w": "un millefeuille",
+              "g": "m",
+              "en": "a custard slice"
+            },
+            {
+              "w": "un chou à la crème",
+              "g": "m",
+              "en": "a cream puff"
+            },
+            {
+              "w": "un pain au chocolat",
+              "g": "m",
+              "en": "a chocolate croissant"
+            },
+            {
+              "w": "une religieuse",
+              "g": "f",
+              "en": "a cream bun"
+            },
+            {
+              "w": "une tarte au citron",
+              "g": "f",
+              "en": "a lemon tart"
+            },
+            {
+              "w": "une madeleine",
+              "g": "f",
+              "en": "a madeleine"
+            },
+            {
+              "w": "une viennoiserie",
+              "g": "f",
+              "en": "a pastry"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "J’ai promis un {A} cuit au four à la maison. Ma boulangère vend un {B}. Elle aussi, elle a une maison.",
+        "f": "J’ai promis une {A} cuite au four à la maison. Ma boulangère vend une {B}. Elle aussi, elle a une maison."
+      },
+      "en": "I promised {A+} baked at home. My baker sells {B+}. She has a home too.",
+      "ask": "What does he turn up with?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The key to the baker's house",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing but an excuse",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, half baked",
+          "r": "part"
+        }
+      ],
+      "why": "\"She has a home too\" is his excuse for buying the {B} instead of baking."
+    },
+    {
+      "id": "vcook-st-13",
+      "i": 27,
+      "w": "ajouter",
+      "v": "literal@5",
+      "say": "« Ajoute un soupçon de sel. » Un soupçon ? Je soupçonne le sel depuis dix minutes. Que dois-je faire maintenant ?",
+      "en": "'Add a suspicion of salt' (a tiny bit). A suspicion? I have been suspecting the salt for ten minutes. What must I do now?",
+      "ask": "How much salt is in the food?",
+      "answers": [
+        {
+          "t": "None at all so far",
+          "r": "right"
+        },
+        {
+          "t": "A suspicious amount",
+          "r": "literal"
+        },
+        {
+          "t": "Far too much",
+          "r": "lost"
+        },
+        {
+          "t": "Exactly ten grams",
+          "r": "lost"
+        },
+        {
+          "t": "A tiny pinch",
+          "r": "part"
+        },
+        {
+          "t": "A whole spoonful",
+          "r": "lost"
+        }
+      ],
+      "why": "*Un soupçon* means both a suspicion and a tiny amount. He's been staring at the salt and hasn't added any."
+    },
+    {
+      "id": "vcook-st-14",
+      "i": 15,
+      "w": "tartiner",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un petit pain",
+              "g": "m",
+              "en": "a bread roll"
+            },
+            {
+              "w": "un toast",
+              "g": "m",
+              "en": "a slice of toast"
+            },
+            {
+              "w": "un bagel",
+              "g": "m",
+              "en": "a bagel"
+            },
+            {
+              "w": "un muffin anglais",
+              "g": "m",
+              "en": "an English muffin"
+            },
+            {
+              "w": "une biscotte",
+              "g": "f",
+              "en": "a rusk"
+            },
+            {
+              "w": "une galette de riz",
+              "g": "f",
+              "en": "a rice cake"
+            },
+            {
+              "w": "une tranche de pain",
+              "g": "f",
+              "en": "a slice of bread"
+            },
+            {
+              "w": "une tranche de brioche",
+              "g": "f",
+              "en": "a slice of brioche"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un croissant",
+              "g": "m",
+              "en": "a croissant"
+            },
+            {
+              "w": "un pain au chocolat",
+              "g": "m",
+              "en": "a chocolate croissant"
+            },
+            {
+              "w": "un chausson aux pommes",
+              "g": "m",
+              "en": "an apple turnover"
+            },
+            {
+              "w": "un beignet",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "une crêpe",
+              "g": "f",
+              "en": "a pancake"
+            },
+            {
+              "w": "une gaufre",
+              "g": "f",
+              "en": "a waffle"
+            },
+            {
+              "w": "une madeleine",
+              "g": "f",
+              "en": "a madeleine"
+            },
+            {
+              "w": "une part de tarte",
+              "g": "f",
+              "en": "a slice of tart"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Il a tartiné un {A}, l’a goûté et l’a donné au chien. Ensuite, il a mangé un {B}, sans partager.",
+        "f": "Il a tartiné une {A}, l’a goûtée et l’a donnée au chien. Ensuite, il a mangé une {B}, sans partager."
+      },
+      "en": "He put something on {A+}, tasted it and gave it to the dog. Then he ate {B+}, without sharing.",
+      "ask": "What did he like?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Feeding the dog",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, but only the crust",
+          "r": "part"
+        }
+      ],
+      "why": "The dog got the {A}. What he didn't share, the {B}, is what he liked."
+    },
+    {
+      "id": "vcook-st-15",
+      "i": 14,
+      "w": "servir",
+      "v": "undecided@3",
+      "say": "Je sers le dessert maintenant ? Ils ont remis leurs manteaux. C’est peut-être pour aller sur le balcon. Avec leurs valises.",
+      "en": "Do I serve dessert now? They've put their coats back on. Maybe it's to go out on the balcony. With their suitcases.",
+      "ask": "Where are the guests going?",
+      "answers": [
+        {
+          "t": "Home",
+          "r": "right"
+        },
+        {
+          "t": "Out onto the balcony",
+          "r": "literal"
+        },
+        {
+          "t": "Into the kitchen",
+          "r": "lost"
+        },
+        {
+          "t": "To the cellar",
+          "r": "lost"
+        },
+        {
+          "t": "For a short walk",
+          "r": "part"
+        },
+        {
+          "t": "To bed",
+          "r": "lost"
+        }
+      ],
+      "why": "Coats and suitcases mean goodbye. He can see it, but he doesn't want to decide that it's true."
+    },
+    {
+      "id": "vcook-st-16",
+      "i": 17,
+      "w": "réchauffer",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un bœuf bourguignon",
+              "g": "m",
+              "en": "a beef bourguignon"
+            },
+            {
+              "w": "un coq au vin",
+              "g": "m",
+              "en": "a coq au vin"
+            },
+            {
+              "w": "un gratin de saumon",
+              "g": "m",
+              "en": "a salmon gratin"
+            },
+            {
+              "w": "un canard à l’orange",
+              "g": "m",
+              "en": "a duck in orange sauce"
+            },
+            {
+              "w": "une bouillabaisse",
+              "g": "f",
+              "en": "a fish stew"
+            },
+            {
+              "w": "une blanquette",
+              "g": "f",
+              "en": "a veal stew"
+            },
+            {
+              "w": "une truite aux amandes",
+              "g": "f",
+              "en": "a trout with almonds"
+            },
+            {
+              "w": "une fondue",
+              "g": "f",
+              "en": "a fondue"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un burrito",
+              "g": "m",
+              "en": "a burrito"
+            },
+            {
+              "w": "un plat surgelé",
+              "g": "m",
+              "en": "a frozen meal"
+            },
+            {
+              "w": "un hamburger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "un croque-monsieur",
+              "g": "m",
+              "en": "a toasted ham and cheese sandwich"
+            },
+            {
+              "w": "une pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "une quiche surgelée",
+              "g": "f",
+              "en": "a frozen quiche"
+            },
+            {
+              "w": "une boîte de raviolis",
+              "g": "f",
+              "en": "a tin of ravioli"
+            },
+            {
+              "w": "une barquette de frites",
+              "g": "f",
+              "en": "a tray of chips"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Au menu : un {A}. C’était avant que j’entre dans la cuisine. Maintenant, on réchauffe un {B}. Je m’excuse auprès du menu.",
+        "f": "Au menu : une {A}. C’était avant que j’entre dans la cuisine. Maintenant, on réchauffe une {B}. Je m’excuse auprès du menu."
+      },
+      "en": "On the menu: {A+}. That was before I walked into the kitchen. Now we're heating up {B+}. I apologise to the menu.",
+      "ask": "What do they actually eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The menu",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing, the kitchen is closed",
+          "r": "lost"
+        },
+        {
+          "t": "The {A}, heated up",
+          "r": "part"
+        }
+      ],
+      "why": "The {A} was only a plan. After his visit to the kitchen it's the {B} from the microwave."
+    },
+    {
+      "id": "vcook-st-17",
+      "i": 20,
+      "w": "rincer",
+      "v": "deadpan@3",
+      "say": "J’ai rincé mon pull dans l’évier, avec les épinards. L’un des deux est bien plus vert qu’avant. Ce ne sont pas les épinards.",
+      "en": "I rinsed my jumper in the sink, with the spinach. One of them is much greener than before. It isn't the spinach.",
+      "ask": "Why does the jumper look different?",
+      "answers": [
+        {
+          "t": "The spinach has coloured it",
+          "r": "right"
+        },
+        {
+          "t": "It's finally clean",
+          "r": "literal"
+        },
+        {
+          "t": "It has shrunk",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody ate a piece of it",
+          "r": "lost"
+        },
+        {
+          "t": "It's still wet",
+          "r": "part"
+        },
+        {
+          "t": "It's a new jumper",
+          "r": "lost"
+        }
+      ],
+      "why": "If it isn't the spinach that got greener, it's the jumper."
+    },
+    {
+      "id": "vcook-st-18",
+      "i": 4,
+      "w": "éplucher",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un pamplemousse",
+              "g": "m",
+              "en": "a grapefruit"
+            },
+            {
+              "w": "un kiwi",
+              "g": "m",
+              "en": "a kiwi"
+            },
+            {
+              "w": "un litchi",
+              "g": "m",
+              "en": "a lychee"
+            },
+            {
+              "w": "un ananas",
+              "g": "m",
+              "en": "a pineapple"
+            },
+            {
+              "w": "une orange",
+              "g": "f",
+              "en": "an orange"
+            },
+            {
+              "w": "une mangue",
+              "g": "f",
+              "en": "a mango"
+            },
+            {
+              "w": "une clémentine",
+              "g": "f",
+              "en": "a clementine"
+            },
+            {
+              "w": "une grenade",
+              "g": "f",
+              "en": "a pomegranate"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un abricot",
+              "g": "m",
+              "en": "an apricot"
+            },
+            {
+              "w": "un bol de cerises",
+              "g": "m",
+              "en": "a bowl of cherries"
+            },
+            {
+              "w": "un bol de framboises",
+              "g": "m",
+              "en": "a bowl of raspberries"
+            },
+            {
+              "w": "un bol de raisins",
+              "g": "m",
+              "en": "a bowl of grapes"
+            },
+            {
+              "w": "une pomme",
+              "g": "f",
+              "en": "an apple"
+            },
+            {
+              "w": "une prune",
+              "g": "f",
+              "en": "a plum"
+            },
+            {
+              "w": "une fraise",
+              "g": "f",
+              "en": "a strawberry"
+            },
+            {
+              "w": "une figue",
+              "g": "f",
+              "en": "a fig"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Un {A}, ça s’épluche et ça coule. Un {B}, ça se mange tout seul. J’ai mis mon beau pull.",
+        "f": "Une {A}, ça s’épluche et ça coule. Une {B}, ça se mange tout seul. J’ai mis mon beau pull."
+      },
+      "en": "{A+} has to be peeled, and it drips. {B+} is easy to eat. I'm wearing my good jumper.",
+      "ask": "Which fruit does he want?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one that matches his jumper",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, without a jumper on",
+          "r": "part"
+        },
+        {
+          "t": "No fruit at all",
+          "r": "lost"
+        }
+      ],
+      "why": "The good jumper mustn't get dirty, so he picks the fruit without peel and juice, the {B}."
+    },
+    {
+      "id": "vcook-st-19",
+      "i": 29,
+      "w": "faire la vaisselle",
+      "v": "literal@5",
+      "say": "Elle a dit : « Laisse, je ferai la vaisselle. » J’ai laissé. Elle soupire dans la cuisine depuis une heure.",
+      "en": "She said: 'Leave it, I'll wash up.' I left it. She has been sighing in the kitchen for an hour.",
+      "ask": "What did she really want?",
+      "answers": [
+        {
+          "t": "Help with the dishes",
+          "r": "right"
+        },
+        {
+          "t": "To wash up on her own",
+          "r": "literal"
+        },
+        {
+          "t": "To go to bed early",
+          "r": "lost"
+        },
+        {
+          "t": "A new kitchen",
+          "r": "lost"
+        },
+        {
+          "t": "A thank-you",
+          "r": "part"
+        },
+        {
+          "t": "To talk on the phone",
+          "r": "lost"
+        }
+      ],
+      "why": "The offer was only polite. An hour of sighs says that she hoped he would help anyway."
+    },
+    {
+      "id": "vcook-st-20",
+      "i": 24,
+      "w": "siroter",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un jus de céleri",
+              "g": "m",
+              "en": "a celery juice"
+            },
+            {
+              "w": "un thé vert",
+              "g": "m",
+              "en": "a green tea"
+            },
+            {
+              "w": "un café froid",
+              "g": "m",
+              "en": "a cold coffee"
+            },
+            {
+              "w": "un jus de carotte",
+              "g": "m",
+              "en": "a carrot juice"
+            },
+            {
+              "w": "une tisane",
+              "g": "f",
+              "en": "a herbal tea"
+            },
+            {
+              "w": "une verveine",
+              "g": "f",
+              "en": "a verbena tea"
+            },
+            {
+              "w": "une infusion de thym",
+              "g": "f",
+              "en": "a thyme tea"
+            },
+            {
+              "w": "une bière sans alcool",
+              "g": "f",
+              "en": "an alcohol-free beer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un chocolat chaud",
+              "g": "m",
+              "en": "a hot chocolate"
+            },
+            {
+              "w": "un cidre",
+              "g": "m",
+              "en": "a cider"
+            },
+            {
+              "w": "un sirop de menthe",
+              "g": "m",
+              "en": "a mint cordial"
+            },
+            {
+              "w": "un diabolo fraise",
+              "g": "m",
+              "en": "a strawberry soda"
+            },
+            {
+              "w": "une limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "une grenadine",
+              "g": "f",
+              "en": "a grenadine"
+            },
+            {
+              "w": "une menthe à l’eau",
+              "g": "f",
+              "en": "a mint cordial with water"
+            },
+            {
+              "w": "une citronnade",
+              "g": "f",
+              "en": "a lemon drink"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Elle sirote un {A} depuis une heure, avec courage. Son mari cherche son {B}. Le verre est vide. Elle regarde le plafond.",
+        "f": "Elle sirote une {A} depuis une heure, avec courage. Son mari cherche sa {B}. Le verre est vide. Elle regarde le plafond."
+      },
+      "en": "She's been sipping {A+} for an hour, bravely. Her husband is looking for his {B}. The glass is empty. She looks at the ceiling.",
+      "ask": "Which drink does she prefer?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one she drinks with courage",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "A glass of water",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} needs courage; the {B} disappeared fast, and somebody at the table looks very innocent."
+    },
+    {
+      "id": "vcook-st-21",
+      "i": 3,
+      "w": "remuer",
+      "v": "undecided@3",
+      "say": "Si j’arrête de remuer, la sauce attache. On sonne à la porte. Est-ce qu’une sauce peut dire « entrez » ?",
+      "en": "If I stop stirring, the sauce sticks. Somebody's at the door. Can a sauce say 'come in'?",
+      "ask": "Why doesn't he open the door?",
+      "answers": [
+        {
+          "t": "He can't leave the sauce",
+          "r": "right"
+        },
+        {
+          "t": "He's waiting for the sauce to answer",
+          "r": "literal"
+        },
+        {
+          "t": "He is afraid of visitors",
+          "r": "lost"
+        },
+        {
+          "t": "He didn't hear the bell",
+          "r": "lost"
+        },
+        {
+          "t": "He's too tired to get up",
+          "r": "part"
+        },
+        {
+          "t": "He has lost his key",
+          "r": "lost"
+        }
+      ],
+      "why": "He's stuck between two things that both need him now, and the sauce would burn."
+    },
+    {
+      "id": "vcook-st-22",
+      "i": 1,
+      "w": "faire frire",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un poisson",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "un camembert",
+              "g": "m",
+              "en": "a Camembert"
+            },
+            {
+              "w": "un calamar",
+              "g": "m",
+              "en": "a squid"
+            },
+            {
+              "w": "un beignet",
+              "g": "m",
+              "en": "a doughnut"
+            },
+            {
+              "w": "une banane",
+              "g": "f",
+              "en": "a banana"
+            },
+            {
+              "w": "une escalope",
+              "g": "f",
+              "en": "an escalope"
+            },
+            {
+              "w": "une courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "une croquette",
+              "g": "f",
+              "en": "a croquette"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un taboulé",
+              "g": "m",
+              "en": "a tabbouleh"
+            },
+            {
+              "w": "un melon",
+              "g": "m",
+              "en": "a melon"
+            },
+            {
+              "w": "un sandwich au fromage",
+              "g": "m",
+              "en": "a cheese sandwich"
+            },
+            {
+              "w": "un bol de céréales",
+              "g": "m",
+              "en": "a bowl of cereal"
+            },
+            {
+              "w": "une salade de tomates",
+              "g": "f",
+              "en": "a tomato salad"
+            },
+            {
+              "w": "une soupe froide",
+              "g": "f",
+              "en": "a cold soup"
+            },
+            {
+              "w": "une assiette de jambon",
+              "g": "f",
+              "en": "a plate of ham"
+            },
+            {
+              "w": "une salade de riz",
+              "g": "f",
+              "en": "a rice salad"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je voulais faire frire un {A}. L’huile a crié, j’ai crié, on a tout arrêté. Voici un {B}. Silencieux.",
+        "f": "Je voulais faire frire une {A}. L’huile a crié, j’ai crié, on a tout arrêté. Voici une {B}. Silencieuse."
+      },
+      "en": "I wanted to fry {A+}. The oil screamed, I screamed, we called the whole thing off. Here's {B+}. A quiet one.",
+      "ask": "What do the guests get?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, half fried",
+          "r": "part"
+        },
+        {
+          "t": "Only some oil",
+          "r": "lost"
+        },
+        {
+          "t": "Nothing, but plenty of noise",
+          "r": "lost"
+        }
+      ],
+      "why": "They \"called it off\", so the {A} never got fried. The {B} needs no hot oil."
+    },
+    {
+      "id": "vcook-st-23",
+      "i": 21,
+      "w": "peser",
+      "v": "fewwords@4",
+      "say": "J’ai pesé le gâteau hier. Je l’ai pesé ce matin. Tu as des miettes sur le pull.",
+      "en": "I weighed the cake yesterday. I weighed it this morning. You've got crumbs on your jumper.",
+      "ask": "Who ate from the cake?",
+      "answers": [
+        {
+          "t": "The person he's talking to",
+          "r": "right"
+        },
+        {
+          "t": "Nobody, he only weighed it",
+          "r": "literal"
+        },
+        {
+          "t": "He did it himself",
+          "r": "lost"
+        },
+        {
+          "t": "The dog",
+          "r": "lost"
+        },
+        {
+          "t": "They shared it last night",
+          "r": "part"
+        },
+        {
+          "t": "The neighbours",
+          "r": "lost"
+        }
+      ],
+      "why": "The cake got lighter overnight, and the crumbs show who was there."
+    },
+    {
+      "id": "vcook-st-24",
+      "i": 5,
+      "w": "râper",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un radis noir",
+              "g": "m",
+              "en": "a black radish"
+            },
+            {
+              "w": "un navet",
+              "g": "m",
+              "en": "a turnip"
+            },
+            {
+              "w": "un panais",
+              "g": "m",
+              "en": "a parsnip"
+            },
+            {
+              "w": "un céleri-rave",
+              "g": "m",
+              "en": "a celeriac"
+            },
+            {
+              "w": "une betterave",
+              "g": "f",
+              "en": "a beetroot"
+            },
+            {
+              "w": "une courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "une gousse d’ail",
+              "g": "f",
+              "en": "a clove of garlic"
+            },
+            {
+              "w": "une échalote",
+              "g": "f",
+              "en": "a shallot"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un concombre",
+              "g": "m",
+              "en": "a cucumber"
+            },
+            {
+              "w": "un morceau de gruyère",
+              "g": "m",
+              "en": "a piece of Gruyère"
+            },
+            {
+              "w": "un citron",
+              "g": "m",
+              "en": "a lemon"
+            },
+            {
+              "w": "un carré de chocolat",
+              "g": "m",
+              "en": "a square of chocolate"
+            },
+            {
+              "w": "une carotte",
+              "g": "f",
+              "en": "a carrot"
+            },
+            {
+              "w": "une pomme",
+              "g": "f",
+              "en": "an apple"
+            },
+            {
+              "w": "une poire",
+              "g": "f",
+              "en": "a pear"
+            },
+            {
+              "w": "une pomme de terre",
+              "g": "f",
+              "en": "a potato"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Cela vous ennuie si je râpe un {A} ? Je vois que oui. Un {B}, alors ? Vous souriez, c’est merveilleux.",
+        "f": "Cela vous ennuie si je râpe une {A} ? Je vois que oui. Une {B}, alors ? Vous souriez, c’est merveilleux."
+      },
+      "en": "Would you mind if I grated {A+}? I see that you would. {B+}, then? You're smiling, how wonderful.",
+      "ask": "What does he grate?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's too polite",
+          "r": "lost"
+        },
+        {
+          "t": "Whatever bothers people most",
+          "r": "literal"
+        },
+        {
+          "t": "A small piece of the {A}",
+          "r": "part"
+        }
+      ],
+      "why": "He reads the other person's face: no to the {A}, yes to the {B}."
+    },
+    {
+      "id": "vcook-st-25",
+      "i": 12,
+      "w": "pétrir",
+      "v": "bigtalk@3",
+      "say": "J’ai pétri ce pain de mes propres mains. Sur le sac, il est écrit « Boulangerie Martin », mais c’est un détail.",
+      "en": "I kneaded this bread with my own hands. It says 'Martin's Bakery' on the bag, but that's a detail.",
+      "ask": "Where does the bread come from?",
+      "answers": [
+        {
+          "t": "From a bakery",
+          "r": "right"
+        },
+        {
+          "t": "From his own kitchen",
+          "r": "literal"
+        },
+        {
+          "t": "From his mother",
+          "r": "lost"
+        },
+        {
+          "t": "From the neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "He baked it with Mr Martin",
+          "r": "part"
+        },
+        {
+          "t": "From a bread machine",
+          "r": "lost"
+        }
+      ],
+      "why": "The \"detail\" on the bag is the whole truth: he bought it."
+    },
+    {
+      "id": "vcook-st-26",
+      "i": 6,
+      "w": "couper en tranches",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un concombre",
+              "g": "m",
+              "en": "a cucumber"
+            },
+            {
+              "w": "un citron",
+              "g": "m",
+              "en": "a lemon"
+            },
+            {
+              "w": "un radis",
+              "g": "m",
+              "en": "a radish"
+            },
+            {
+              "w": "un navet",
+              "g": "m",
+              "en": "a turnip"
+            },
+            {
+              "w": "un poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "une tomate",
+              "g": "f",
+              "en": "a tomato"
+            },
+            {
+              "w": "une carotte",
+              "g": "f",
+              "en": "a carrot"
+            },
+            {
+              "w": "une betterave",
+              "g": "f",
+              "en": "a beetroot"
+            },
+            {
+              "w": "une courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "une banane",
+              "g": "f",
+              "en": "a banana"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un concombre",
+              "g": "m",
+              "en": "a cucumber"
+            },
+            {
+              "w": "un citron",
+              "g": "m",
+              "en": "a lemon"
+            },
+            {
+              "w": "un radis",
+              "g": "m",
+              "en": "a radish"
+            },
+            {
+              "w": "un navet",
+              "g": "m",
+              "en": "a turnip"
+            },
+            {
+              "w": "un poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "une tomate",
+              "g": "f",
+              "en": "a tomato"
+            },
+            {
+              "w": "une carotte",
+              "g": "f",
+              "en": "a carrot"
+            },
+            {
+              "w": "une betterave",
+              "g": "f",
+              "en": "a beetroot"
+            },
+            {
+              "w": "une courgette",
+              "g": "f",
+              "en": "a courgette"
+            },
+            {
+              "w": "une banane",
+              "g": "f",
+              "en": "a banana"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Un {A} en tranches, c’est beau. Un {B} en tranches, c’est un accident. Enlevez-moi ce {B} de la planche. Doucement.",
+        "f": "Une {A} en tranches, c’est beau. Une {B} en tranches, c’est un accident. Enlevez-moi cette {B} de la planche. Doucement."
+      },
+      "en": "{A+} in slices is beautiful. {B+} in slices is an accident. Take that {B} off the board. Gently.",
+      "ask": "Which one may stay on the board?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "Whichever has had an accident",
+          "r": "literal"
+        },
+        {
+          "t": "The {B}, cut into cubes",
+          "r": "part"
+        }
+      ],
+      "why": "He only accepts slices of the {A}. The {B} has to go, at once and gently."
+    },
+    {
+      "id": "vcook-st-27",
+      "i": 9,
+      "w": "mijoter",
+      "v": "whirlwind@4",
+      "say": "Ça mijotait gentiment, alors je suis parti nourrir les canards. Ils étaient quarante ! À mon retour, la casserole avait changé de couleur.",
+      "en": "It was simmering gently, so I went off to feed the ducks. There were forty of them! When I got back, the saucepan had changed colour.",
+      "ask": "How did the food turn out?",
+      "answers": [
+        {
+          "t": "Completely burnt",
+          "r": "right"
+        },
+        {
+          "t": "Gently simmered",
+          "r": "literal"
+        },
+        {
+          "t": "Eaten by ducks",
+          "r": "lost"
+        },
+        {
+          "t": "Stone cold",
+          "r": "lost"
+        },
+        {
+          "t": "A little dry",
+          "r": "part"
+        },
+        {
+          "t": "Far too salty",
+          "r": "lost"
+        }
+      ],
+      "why": "Forty ducks take a long time. A saucepan that changes colour has been on the heat for far too long."
+    },
+    {
+      "id": "vcook-st-28",
+      "i": 8,
+      "w": "faire griller",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un homard",
+              "g": "m",
+              "en": "a lobster"
+            },
+            {
+              "w": "un steak",
+              "g": "m",
+              "en": "a steak"
+            },
+            {
+              "w": "un maquereau",
+              "g": "m",
+              "en": "a mackerel"
+            },
+            {
+              "w": "un poivron",
+              "g": "m",
+              "en": "a pepper"
+            },
+            {
+              "w": "une sardine",
+              "g": "f",
+              "en": "a sardine"
+            },
+            {
+              "w": "une côtelette",
+              "g": "f",
+              "en": "a chop"
+            },
+            {
+              "w": "une saucisse",
+              "g": "f",
+              "en": "a sausage"
+            },
+            {
+              "w": "une brochette",
+              "g": "f",
+              "en": "a skewer"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un kebab",
+              "g": "m",
+              "en": "a kebab"
+            },
+            {
+              "w": "un hamburger",
+              "g": "m",
+              "en": "a burger"
+            },
+            {
+              "w": "un couscous",
+              "g": "m",
+              "en": "a couscous"
+            },
+            {
+              "w": "un curry",
+              "g": "m",
+              "en": "a curry"
+            },
+            {
+              "w": "une pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "une paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "une salade",
+              "g": "f",
+              "en": "a salad"
+            },
+            {
+              "w": "une crêpe",
+              "g": "f",
+              "en": "a pancake"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Faire griller un {A} sous la pluie, c’est héroïque. Commander un {B}, c’est intelligent. Je n’ai jamais voulu être un héros.",
+        "f": "Faire griller une {A} sous la pluie, c’est héroïque. Commander une {B}, c’est intelligent. Je n’ai jamais voulu être un héros."
+      },
+      "en": "Grilling {A+} in the rain is heroic. Ordering {B+} is clever. I never wanted to be a hero.",
+      "ask": "What's for dinner?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Something for heroes",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, but indoors",
+          "r": "part"
+        },
+        {
+          "t": "Nothing, it's raining",
+          "r": "lost"
+        }
+      ],
+      "why": "He doesn't want to be a hero, so he orders the {B}."
+    },
+    {
+      "id": "vcook-st-29",
+      "i": 16,
+      "w": "congeler",
+      "v": "literal@5",
+      "say": "Ma sœur dit que je suis froid comme un congélateur. C’est exact. Mes mains sont à seize degrés. Je ne peux rien congeler, par contre.",
+      "en": "My sister says I'm as cold as a freezer. That is correct. My hands are at sixteen degrees. I can't freeze anything, though.",
+      "ask": "How did he take the insult?",
+      "answers": [
+        {
+          "t": "As a correct observation",
+          "r": "right"
+        },
+        {
+          "t": "As a job offer",
+          "r": "literal"
+        },
+        {
+          "t": "He was deeply hurt",
+          "r": "lost"
+        },
+        {
+          "t": "He insulted her back",
+          "r": "lost"
+        },
+        {
+          "t": "He pretended not to hear it",
+          "r": "part"
+        },
+        {
+          "t": "He started to cry",
+          "r": "lost"
+        }
+      ],
+      "why": "She meant that he shows no feelings. He just checks the facts and agrees."
+    },
+    {
+      "id": "vcook-st-30",
+      "i": 13,
+      "w": "égoutter",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un poisson",
+              "g": "m",
+              "en": "a fish"
+            },
+            {
+              "w": "un camembert",
+              "g": "m",
+              "en": "a Camembert"
+            },
+            {
+              "w": "un poulet froid",
+              "g": "m",
+              "en": "a cold chicken"
+            },
+            {
+              "w": "un pâté",
+              "g": "m",
+              "en": "a pâté"
+            },
+            {
+              "w": "une terrine",
+              "g": "f",
+              "en": "a terrine"
+            },
+            {
+              "w": "une quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "une salade de pommes de terre",
+              "g": "f",
+              "en": "a potato salad"
+            },
+            {
+              "w": "une saucisse",
+              "g": "f",
+              "en": "a sausage"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un melon",
+              "g": "m",
+              "en": "a melon"
+            },
+            {
+              "w": "un pain",
+              "g": "m",
+              "en": "a loaf of bread"
+            },
+            {
+              "w": "un gâteau",
+              "g": "m",
+              "en": "a cake"
+            },
+            {
+              "w": "un saucisson",
+              "g": "m",
+              "en": "a cured sausage"
+            },
+            {
+              "w": "une baguette",
+              "g": "f",
+              "en": "a baguette"
+            },
+            {
+              "w": "une tarte",
+              "g": "f",
+              "en": "a tart"
+            },
+            {
+              "w": "une tomate",
+              "g": "f",
+              "en": "a tomato"
+            },
+            {
+              "w": "une banane",
+              "g": "f",
+              "en": "a banana"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "En égouttant le riz, il a tout renversé. Il restait un {A} et un {B}. Le {A} sentait bizarre. On n’a pas discuté longtemps.",
+        "f": "En égouttant le riz, il a tout renversé. Il restait une {A} et une {B}. La {A} sentait bizarre. On n’a pas discuté longtemps."
+      },
+      "en": "He spilt all the rice while draining it. That left {A+} and {B+}. The {A} smelt strange. We didn't discuss it for long.",
+      "ask": "What did they eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The rice from the floor",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Something they ordered",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} smelt strange, so nobody wanted it. The choice was quick: the {B}."
+    },
+    {
+      "id": "vcook-st-31",
+      "i": 21,
+      "w": "peser",
+      "v": "undecided@3",
+      "say": "La recette dit 250 grammes. J’ai pesé : 249. Est-ce que je sonne chez la voisine ? À minuit ? Pour un gramme ?",
+      "en": "The recipe says 250 grams. I weighed it: 249. Do I ring the neighbour's bell? At midnight? For one gram?",
+      "ask": "Why can't he get started?",
+      "answers": [
+        {
+          "t": "He is one gram short",
+          "r": "right"
+        },
+        {
+          "t": "He needs the neighbour's help",
+          "r": "literal"
+        },
+        {
+          "t": "The scales are broken",
+          "r": "lost"
+        },
+        {
+          "t": "He has lost the recipe",
+          "r": "lost"
+        },
+        {
+          "t": "He has a gram too much",
+          "r": "part"
+        },
+        {
+          "t": "He is too tired",
+          "r": "lost"
+        }
+      ],
+      "why": "One gram doesn't matter to anybody, except to someone who's afraid of doing it wrong."
+    },
+    {
+      "id": "vcook-st-32",
+      "i": 14,
+      "w": "servir",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un gratin",
+              "g": "m",
+              "en": "a gratin"
+            },
+            {
+              "w": "un ragoût",
+              "g": "m",
+              "en": "a stew"
+            },
+            {
+              "w": "un risotto",
+              "g": "m",
+              "en": "a risotto"
+            },
+            {
+              "w": "un pâté",
+              "g": "m",
+              "en": "a pâté"
+            },
+            {
+              "w": "une quiche",
+              "g": "f",
+              "en": "a quiche"
+            },
+            {
+              "w": "une soupe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "une ratatouille",
+              "g": "f",
+              "en": "a ratatouille"
+            },
+            {
+              "w": "une purée",
+              "g": "f",
+              "en": "a mash"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un cassoulet",
+              "g": "m",
+              "en": "a bean stew"
+            },
+            {
+              "w": "un tajine",
+              "g": "m",
+              "en": "a tagine"
+            },
+            {
+              "w": "un couscous",
+              "g": "m",
+              "en": "a couscous"
+            },
+            {
+              "w": "un croque-monsieur",
+              "g": "m",
+              "en": "a toasted ham and cheese sandwich"
+            },
+            {
+              "w": "une pizza",
+              "g": "f",
+              "en": "a pizza"
+            },
+            {
+              "w": "une paella",
+              "g": "f",
+              "en": "a paella"
+            },
+            {
+              "w": "une choucroute",
+              "g": "f",
+              "en": "a dish of sauerkraut"
+            },
+            {
+              "w": "une galette bretonne",
+              "g": "f",
+              "en": "a buckwheat pancake"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je vous sers un {A} de ma création ? Non ? Personne ? Bon, il y a aussi un {B}, fait par un professionnel. Ah, là, vous levez la main.",
+        "f": "Je vous sers une {A} de ma création ? Non ? Personne ? Bon, il y a aussi une {B}, faite par un professionnel. Ah, là, vous levez la main."
+      },
+      "en": "Shall I serve you {A+} of my own creation? No? Nobody? Well, there's also {B+}, made by a professional. Ah, now you put your hands up.",
+      "ask": "What do the guests choose?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "A small taste of the {A}",
+          "r": "part"
+        },
+        {
+          "t": "To leave with their hands up",
+          "r": "literal"
+        }
+      ],
+      "why": "No hands for his own {A}, but plenty for the {B} made by somebody who can cook."
+    },
+    {
+      "id": "vcook-st-33",
+      "i": 8,
+      "w": "faire griller",
+      "v": "deadpan@3",
+      "say": "Mon oncle fait griller des saucisses sur son balcon. Les voisins ont laissé un mot. Il y a un dessin de pompier dessus. Il est bien fait.",
+      "en": "My uncle grills sausages on his balcony. The neighbours left a note. There's a drawing of a fireman on it. It's well done.",
+      "ask": "Why did the neighbours leave a note?",
+      "answers": [
+        {
+          "t": "They want him to stop",
+          "r": "right"
+        },
+        {
+          "t": "They like drawing",
+          "r": "literal"
+        },
+        {
+          "t": "They want a sausage",
+          "r": "lost"
+        },
+        {
+          "t": "They found his keys",
+          "r": "lost"
+        },
+        {
+          "t": "They want him to shut his window",
+          "r": "part"
+        },
+        {
+          "t": "They're moving out",
+          "r": "lost"
+        }
+      ],
+      "why": "A drawing of a fireman isn't art, it's a complaint about smoke and fire."
+    },
+    {
+      "id": "vcook-st-34",
+      "i": 0,
+      "w": "faire bouillir",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "un œuf dur",
+              "g": "m",
+              "en": "a hard-boiled egg"
+            },
+            {
+              "w": "un risotto",
+              "g": "m",
+              "en": "a risotto"
+            },
+            {
+              "w": "un pot-au-feu",
+              "g": "m",
+              "en": "a beef stew"
+            },
+            {
+              "w": "un crabe",
+              "g": "m",
+              "en": "a crab"
+            },
+            {
+              "w": "une soupe",
+              "g": "f",
+              "en": "a soup"
+            },
+            {
+              "w": "une polenta",
+              "g": "f",
+              "en": "a polenta"
+            },
+            {
+              "w": "une purée",
+              "g": "f",
+              "en": "a mash"
+            },
+            {
+              "w": "une langouste",
+              "g": "f",
+              "en": "a crayfish"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "un yaourt",
+              "g": "m",
+              "en": "a yoghurt"
+            },
+            {
+              "w": "un fromage",
+              "g": "m",
+              "en": "a cheese"
+            },
+            {
+              "w": "un taboulé",
+              "g": "m",
+              "en": "a tabbouleh"
+            },
+            {
+              "w": "un flan",
+              "g": "m",
+              "en": "a custard tart"
+            },
+            {
+              "w": "une mousse au chocolat",
+              "g": "f",
+              "en": "a chocolate mousse"
+            },
+            {
+              "w": "une salade de riz",
+              "g": "f",
+              "en": "a rice salad"
+            },
+            {
+              "w": "une terrine",
+              "g": "f",
+              "en": "a terrine"
+            },
+            {
+              "w": "une crème caramel",
+              "g": "f",
+              "en": "a crème caramel"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Pour un {A}, il faut faire bouillir de l’eau, attendre, goûter, attendre. Un {B} m’attend déjà dans le frigo. Je ne fais jamais attendre personne.",
+        "f": "Pour une {A}, il faut faire bouillir de l’eau, attendre, goûter, attendre. Une {B} m’attend déjà dans le frigo. Je ne fais jamais attendre personne."
+      },
+      "en": "For {A+} you have to boil water, wait, taste, wait. {B+} is already waiting for me in the fridge. I never keep anyone waiting.",
+      "ask": "What does he eat?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Nothing, he's still waiting",
+          "r": "literal"
+        },
+        {
+          "t": "The {A}, but uncooked",
+          "r": "part"
+        },
+        {
+          "t": "Something from the bakery",
+          "r": "lost"
+        }
+      ],
+      "why": "He turns laziness into good manners: the {B} is ready, so he takes that."
+    },
+    {
+      "id": "vcook-st-35",
+      "i": 4,
+      "w": "éplucher",
+      "v": "literal@5",
+      "say": "« J’arrive, j’épluche juste une pomme de terre. » Une heure a passé. Je suis toujours debout dans l’entrée, en manteau.",
+      "en": "'I'm coming, I'm just peeling a potato.' An hour has passed. I am still standing in the hall in my coat.",
+      "ask": "Why is he still in the hall?",
+      "answers": [
+        {
+          "t": "He's waiting, because she said she was coming",
+          "r": "right"
+        },
+        {
+          "t": "The potato is very big",
+          "r": "literal"
+        },
+        {
+          "t": "He doesn't want to come in",
+          "r": "lost"
+        },
+        {
+          "t": "He has lost his key",
+          "r": "lost"
+        },
+        {
+          "t": "He's about to go home",
+          "r": "part"
+        },
+        {
+          "t": "He is hiding from somebody",
+          "r": "lost"
+        }
+      ],
+      "why": "She said \"I'm coming\" and forgot him. He believes her and keeps waiting."
+    }
+  ],
+  "fits": [
+    {
+      "id": "vcook-wf-1",
+      "i": 23,
+      "w": "mâcher",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il ___ si fort que le chat a changé de ___.",
+      "en": "He chews so loudly that the cat has moved to another room.",
+      "options": [
+        [
+          "mâche",
+          "pièce"
+        ],
+        [
+          "mâche",
+          "prénom"
+        ],
+        [
+          "attend",
+          "pièce"
+        ],
+        [
+          "mâche",
+          "recette"
+        ],
+        [
+          "attend",
+          "prénom"
+        ],
+        [
+          "hésite",
+          "recette"
+        ]
+      ],
+      "why": "The cat left the room because of the noise."
+    },
+    {
+      "id": "vcook-wf-2",
+      "i": 16,
+      "w": "congeler",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Je ne sais pas si je veux la dernière part de tarte aujourd’hui. Je vais la ___ et décider en juin.",
+      "en": "I don't know if I want the last slice of tart today. I'll freeze it and decide in June.",
+      "options": [
+        [
+          "congeler"
+        ],
+        [
+          "manger"
+        ],
+        [
+          "réchauffer"
+        ],
+        [
+          "jeter"
+        ],
+        [
+          "offrir"
+        ],
+        [
+          "couper"
+        ]
+      ],
+      "why": "Only in the freezer is there still a slice in June."
+    },
+    {
+      "id": "vcook-wf-3",
+      "i": 19,
+      "w": "brûler",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai ___ les tartines. Le côté positif : le détecteur de fumée ___.",
+      "en": "I've burnt the toast. On the bright side: the smoke alarm works.",
+      "options": [
+        [
+          "brûlé",
+          "marche"
+        ],
+        [
+          "brûlé",
+          "explose"
+        ],
+        [
+          "congelé",
+          "marche"
+        ],
+        [
+          "compté",
+          "marche"
+        ],
+        [
+          "beurré",
+          "marche"
+        ],
+        [
+          "brûlé",
+          "fond"
+        ]
+      ],
+      "why": "The smoke set the alarm off, so at least they know it works."
+    },
+    {
+      "id": "vcook-wf-4",
+      "i": 29,
+      "w": "faire la vaisselle",
+      "v": "fewwords@4",
+      "gaps": 1,
+      "say": "Tu as cuisiné. L’évier déborde d’assiettes. Je ___. Assieds-toi.",
+      "en": "You cooked. The sink is overflowing with plates. I'll wash up. Sit down.",
+      "options": [
+        [
+          "fais la vaisselle"
+        ],
+        [
+          "mets la table"
+        ],
+        [
+          "pars au marché"
+        ],
+        [
+          "allume le four"
+        ],
+        [
+          "goûte la sauce"
+        ],
+        [
+          "coupe les oignons"
+        ]
+      ],
+      "why": "A full sink, and you did the cooking: the rest is his job."
+    },
+    {
+      "id": "vcook-wf-5",
+      "i": 28,
+      "w": "mettre la table",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "J’ai mis la ___ pour sept, et nous sommes huit. Je mange très volontiers ___.",
+      "en": "I've set the table for seven, and there are eight of us. I'm very happy to eat standing up.",
+      "options": [
+        [
+          "table",
+          "debout"
+        ],
+        [
+          "table",
+          "vite"
+        ],
+        [
+          "lumière",
+          "vite"
+        ],
+        [
+          "table",
+          "trop"
+        ],
+        [
+          "musique",
+          "trop"
+        ],
+        [
+          "table",
+          "salé"
+        ]
+      ],
+      "why": "There's one place too few, so he gives up his chair."
+    },
+    {
+      "id": "vcook-wf-6",
+      "i": 14,
+      "w": "servir",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "J’ai ___ mon fameux ragoût à vingt personnes. Dix-neuf ont ___. Ma mère, elle, m’a consolé.",
+      "en": "I served my famous stew to twenty people. Nineteen pulled a face. My mother comforted me.",
+      "options": [
+        [
+          "servi",
+          "grimacé"
+        ],
+        [
+          "servi",
+          "applaudi"
+        ],
+        [
+          "décrit",
+          "applaudi"
+        ],
+        [
+          "servi",
+          "redemandé"
+        ],
+        [
+          "caché",
+          "applaudi"
+        ],
+        [
+          "caché",
+          "redemandé"
+        ]
+      ],
+      "why": "His mother had to comfort him, so the famous stew was a failure."
+    },
+    {
+      "id": "vcook-wf-7",
+      "i": 2,
+      "w": "hacher",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Tu devais ___ l’ail. Je viens de croquer une gousse entière. Entière !",
+      "en": "You were supposed to chop the garlic. I've just bitten into a whole clove. A whole one!",
+      "options": [
+        [
+          "hacher"
+        ],
+        [
+          "acheter"
+        ],
+        [
+          "laver"
+        ],
+        [
+          "trouver"
+        ],
+        [
+          "peser"
+        ],
+        [
+          "choisir"
+        ]
+      ],
+      "why": "A whole clove in his mouth means that nobody chopped it."
+    },
+    {
+      "id": "vcook-wf-8",
+      "i": 22,
+      "w": "saupoudrer",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "J’ai ___ de la farine partout pour suivre le fantôme. Ce matin, il y avait des ___ ! De chat.",
+      "en": "I sprinkled flour everywhere to track the ghost. This morning there were footprints! A cat's.",
+      "options": [
+        [
+          "saupoudré",
+          "traces"
+        ],
+        [
+          "saupoudré",
+          "vagues"
+        ],
+        [
+          "balayé",
+          "traces"
+        ],
+        [
+          "saupoudré",
+          "fenêtres"
+        ],
+        [
+          "caché",
+          "vagues"
+        ],
+        [
+          "balayé",
+          "vagues"
+        ]
+      ],
+      "why": "Flour on the floor shows who walked there. The ghost has paws."
+    },
+    {
+      "id": "vcook-wf-9",
+      "i": 9,
+      "w": "mijoter",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "J’aime les plats qui doivent ___ quatre heures. Le feu travaille, et moi, je surveille depuis le hamac.",
+      "en": "I like dishes that have to simmer for four hours. The heat does the work, and I keep watch from the hammock.",
+      "options": [
+        [
+          "mijoter"
+        ],
+        [
+          "refroidir"
+        ],
+        [
+          "congeler"
+        ],
+        [
+          "sécher au soleil"
+        ],
+        [
+          "attendre au frigo"
+        ],
+        [
+          "pousser"
+        ]
+      ],
+      "why": "The heat works for four hours and he does nothing: that's simmering."
+    },
+    {
+      "id": "vcook-wf-10",
+      "i": 21,
+      "w": "peser",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Ton gratin : 900 grammes à midi, zéro à midi vingt. Je l’ai ___ deux fois. C’est un ___.",
+      "en": "Your gratin: 900 grams at noon, zero at twenty past. I weighed it twice. It is a compliment.",
+      "options": [
+        [
+          "pesé",
+          "compliment"
+        ],
+        [
+          "salé",
+          "compliment"
+        ],
+        [
+          "pesé",
+          "légume"
+        ],
+        [
+          "congelé",
+          "compliment"
+        ],
+        [
+          "pesé",
+          "déménagement"
+        ],
+        [
+          "salé",
+          "légume"
+        ]
+      ],
+      "why": "900 grams gone in twenty minutes: that's how he says it was delicious."
+    },
+    {
+      "id": "vcook-wf-11",
+      "i": 1,
+      "w": "faire frire",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il voulait juste ___ une pomme de terre. Maintenant, il y a de l’huile jusque sur le ___. Il accuse la poêle.",
+      "en": "He only wanted to fry a potato. Now there's oil all the way up to the ceiling. He blames the frying pan.",
+      "options": [
+        [
+          "faire frire",
+          "plafond"
+        ],
+        [
+          "faire frire",
+          "fond de la poêle"
+        ],
+        [
+          "peser",
+          "plafond"
+        ],
+        [
+          "acheter",
+          "plafond"
+        ],
+        [
+          "faire frire",
+          "dimanche"
+        ],
+        [
+          "peser",
+          "fond de la poêle"
+        ]
+      ],
+      "why": "\"Jusque\" needs a surprising place: the hot oil splashed up to the ceiling."
+    },
+    {
+      "id": "vcook-wf-12",
+      "i": 10,
+      "w": "assaisonner",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Ce plat n’a aucun goût. Est-ce que je l’___, ou est-ce que c’est une recette secrète ?",
+      "en": "This dish has no taste. Should I season it, or is it a secret recipe?",
+      "options": [
+        [
+          "assaisonne"
+        ],
+        [
+          "observe"
+        ],
+        [
+          "accroche"
+        ],
+        [
+          "arrose de pluie"
+        ],
+        [
+          "essuie"
+        ],
+        [
+          "agrandis"
+        ]
+      ],
+      "why": "No taste means it needs salt and spices."
+    },
+    {
+      "id": "vcook-wf-13",
+      "i": 18,
+      "w": "faire cuire au four",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai ___ des biscuits moi-même, bien trop longtemps. Mon dentiste m’a envoyé des ___ pour me remercier.",
+      "en": "I baked biscuits myself, for far too long. My dentist sent me flowers to thank me.",
+      "options": [
+        [
+          "fait cuire au four",
+          "fleurs"
+        ],
+        [
+          "fait cuire au four",
+          "menaces"
+        ],
+        [
+          "compté",
+          "fleurs"
+        ],
+        [
+          "fait cuire au four",
+          "factures"
+        ],
+        [
+          "rangé",
+          "fleurs"
+        ],
+        [
+          "compté",
+          "menaces"
+        ]
+      ],
+      "why": "His biscuits are so hard that they bring the dentist new customers."
+    },
+    {
+      "id": "vcook-wf-14",
+      "i": 3,
+      "w": "remuer",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Au repas de famille, je ___ mon thé sans arrêt. Il n’y a pas de sucre dedans. On croit que je suis ___.",
+      "en": "At family meals I stir my tea non-stop. There's no sugar in it. People think I'm busy.",
+      "options": [
+        [
+          "remue",
+          "occupée"
+        ],
+        [
+          "remue",
+          "bronzée"
+        ],
+        [
+          "cache",
+          "occupée"
+        ],
+        [
+          "remue",
+          "majeure"
+        ],
+        [
+          "cache",
+          "bronzée"
+        ],
+        [
+          "remue",
+          "mouillée"
+        ]
+      ],
+      "why": "There's no sugar to stir, but it looks like work, and nobody disturbs her."
+    },
+    {
+      "id": "vcook-wf-15",
+      "i": 5,
+      "w": "râper",
+      "v": "wit@3",
+      "gaps": 1,
+      "say": "On ne me laisse plus ___ le comté. Il paraît qu’une partie disparaît entre la planche et le plat.",
+      "en": "They don't let me grate the Comté any more. Apparently some of it disappears between the board and the dish.",
+      "options": [
+        [
+          "râper"
+        ],
+        [
+          "payer"
+        ],
+        [
+          "choisir"
+        ],
+        [
+          "photographier"
+        ],
+        [
+          "décorer"
+        ],
+        [
+          "commander"
+        ]
+      ],
+      "why": "Whoever grates the cheese can taste it on the way."
+    },
+    {
+      "id": "vcook-wf-16",
+      "i": 17,
+      "w": "réchauffer",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Tu as ___ le gratin dix secondes. Le bord est tiède. Au milieu, il y a encore de la ___.",
+      "en": "You heated up the gratin for ten seconds. The edge is lukewarm. There is still ice in the middle.",
+      "options": [
+        [
+          "réchauffé",
+          "glace"
+        ],
+        [
+          "réchauffé",
+          "crème"
+        ],
+        [
+          "regardé",
+          "glace"
+        ],
+        [
+          "réchauffé",
+          "sauce"
+        ],
+        [
+          "salé",
+          "glace"
+        ],
+        [
+          "regardé",
+          "vapeur"
+        ]
+      ],
+      "why": "Ten seconds only warmed the edge. The middle is still frozen."
+    },
+    {
+      "id": "vcook-wf-17",
+      "i": 11,
+      "w": "fouetter",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Pour un seul œuf, il sort le robot. L’œuf est ___ en dix secondes, le robot est ___ en dix minutes.",
+      "en": "For a single egg he gets the food processor out. The egg is whisked in ten seconds, the machine is washed in ten minutes.",
+      "options": [
+        [
+          "fouetté",
+          "lavé"
+        ],
+        [
+          "fouetté",
+          "cuit"
+        ],
+        [
+          "pondu",
+          "lavé"
+        ],
+        [
+          "fouetté",
+          "mangé"
+        ],
+        [
+          "pondu",
+          "cuit"
+        ],
+        [
+          "trouvé",
+          "mangé"
+        ]
+      ],
+      "why": "Ten seconds saved, ten minutes of washing: a fork would have been quicker."
+    },
+    {
+      "id": "vcook-wf-18",
+      "i": 27,
+      "w": "ajouter",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "C’est déjà très sucré, non ? Et la recette dit d’___ encore du miel. Elle a été écrite par un ours ?",
+      "en": "This is already very sweet, isn't it? And the recipe says to add even more honey. Was it written by a bear?",
+      "options": [
+        [
+          "ajouter"
+        ],
+        [
+          "enlever"
+        ],
+        [
+          "éviter"
+        ],
+        [
+          "interdire"
+        ],
+        [
+          "oublier"
+        ],
+        [
+          "économiser"
+        ]
+      ],
+      "why": "More honey in something very sweet: only a bear would think of that."
+    },
+    {
+      "id": "vcook-wf-19",
+      "i": 12,
+      "w": "pétrir",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Je ___ depuis une heure. La pâte est toute molle, et mes bras ___.",
+      "en": "I've been kneading for an hour. The dough is all soft, and so are my arms.",
+      "options": [
+        [
+          "pétris",
+          "aussi"
+        ],
+        [
+          "pétris",
+          "jamais"
+        ],
+        [
+          "lis",
+          "aussi"
+        ],
+        [
+          "dors",
+          "aussi"
+        ],
+        [
+          "pétris",
+          "rarement"
+        ],
+        [
+          "lis",
+          "jamais"
+        ]
+      ],
+      "why": "The work made the dough soft, and his arms feel the same."
+    },
+    {
+      "id": "vcook-wf-20",
+      "i": 4,
+      "w": "éplucher",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "Je t’ai ___ l’orange. Tes mains restent ___. Mange.",
+      "en": "I've peeled the orange for you. Your hands stay clean. Eat.",
+      "options": [
+        [
+          "épluché",
+          "propres"
+        ],
+        [
+          "épluché",
+          "collantes"
+        ],
+        [
+          "caché",
+          "propres"
+        ],
+        [
+          "mangé",
+          "propres"
+        ],
+        [
+          "compté",
+          "sèches"
+        ],
+        [
+          "épluché",
+          "vides"
+        ]
+      ],
+      "why": "He did the messy part, so you only have to eat."
+    },
+    {
+      "id": "vcook-wf-21",
+      "i": 25,
+      "w": "verser",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Je ___ le thé ? Prenez la jolie tasse. La mienne a perdu son anse, mais nous nous aimons bien.",
+      "en": "Shall I pour the tea? Take the pretty cup. Mine has lost its handle, but we're fond of each other.",
+      "options": [
+        [
+          "verse"
+        ],
+        [
+          "jette"
+        ],
+        [
+          "cache"
+        ],
+        [
+          "refuse"
+        ],
+        [
+          "renverse"
+        ],
+        [
+          "range"
+        ]
+      ],
+      "why": "The cups are being shared out, so the tea is about to be poured."
+    },
+    {
+      "id": "vcook-wf-22",
+      "i": 24,
+      "w": "siroter",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Les autres ___ leur café. Moi, je le bois d’un seul ___. Depuis, ma langue ne sent plus rien. C’est ça, la grandeur.",
+      "en": "The others sip their coffee. I drink mine in one gulp. My tongue hasn't felt anything since. That's greatness.",
+      "options": [
+        [
+          "sirotent",
+          "coup"
+        ],
+        [
+          "sirotent",
+          "pied"
+        ],
+        [
+          "comptent",
+          "pied"
+        ],
+        [
+          "sirotent",
+          "étage"
+        ],
+        [
+          "comptent",
+          "étage"
+        ],
+        [
+          "sirotent",
+          "village"
+        ]
+      ],
+      "why": "They sip, he swallows it all at once, and burns his tongue."
+    },
+    {
+      "id": "vcook-wf-23",
+      "i": 6,
+      "w": "couper en tranches",
+      "v": "fussy@4",
+      "gaps": 1,
+      "say": "Prends un couteau, pas une cuillère, si tu veux ___ ce pain. Je t’en supplie.",
+      "en": "Take a knife, not a spoon, if you want to slice this bread. I beg you.",
+      "options": [
+        [
+          "couper en tranches"
+        ],
+        [
+          "acheter"
+        ],
+        [
+          "congeler"
+        ],
+        [
+          "peser"
+        ],
+        [
+          "offrir"
+        ],
+        [
+          "chercher"
+        ]
+      ],
+      "why": "Knife, not spoon: the bread is going to be cut."
+    },
+    {
+      "id": "vcook-wf-24",
+      "i": 8,
+      "w": "faire griller",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "On voulait faire ___ du maïs à la plage, mais une mouette s’est assise sur le ___ ! On a mangé froid.",
+      "en": "We wanted to grill corn on the beach, but a seagull sat down on the barbecue! We ate our food cold.",
+      "options": [
+        [
+          "griller",
+          "barbecue"
+        ],
+        [
+          "griller",
+          "phare"
+        ],
+        [
+          "pousser",
+          "barbecue"
+        ],
+        [
+          "griller",
+          "bateau"
+        ],
+        [
+          "pousser",
+          "phare"
+        ],
+        [
+          "pousser",
+          "bateau"
+        ]
+      ],
+      "why": "The seagull took over the barbecue, so nothing got hot."
+    },
+    {
+      "id": "vcook-wf-25",
+      "i": 13,
+      "w": "égoutter",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "J’ai ___ les pâtes sans passoire, avec confiance. La sauce est très bonne ___.",
+      "en": "I drained the pasta without a colander, with confidence. The sauce is very good without pasta.",
+      "options": [
+        [
+          "égoutté",
+          "sans pâtes"
+        ],
+        [
+          "égoutté",
+          "avec les pâtes"
+        ],
+        [
+          "acheté",
+          "sans pâtes"
+        ],
+        [
+          "égoutté",
+          "sans sel"
+        ],
+        [
+          "pesé",
+          "sans pâtes"
+        ],
+        [
+          "acheté",
+          "sans sel"
+        ]
+      ],
+      "why": "Without a colander the pasta ended up in the sink. Only the sauce was left."
+    },
+    {
+      "id": "vcook-wf-26",
+      "i": 20,
+      "w": "rincer",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Tu n’as pas ___ la salade. Il y a une limace dans mon assiette. Elle va bien.",
+      "en": "You didn't rinse the salad. There is a slug on my plate. It is doing well.",
+      "options": [
+        [
+          "rincé"
+        ],
+        [
+          "salé"
+        ],
+        [
+          "payé"
+        ],
+        [
+          "goûté"
+        ],
+        [
+          "photographié"
+        ],
+        [
+          "commandé"
+        ]
+      ],
+      "why": "Water would have carried the slug away."
+    },
+    {
+      "id": "vcook-wf-27",
+      "i": 15,
+      "w": "tartiner",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il ___ son pain d’un beurre invisible et demande si ce n’est pas trop ___.",
+      "en": "He spreads invisible butter on his bread and asks if that isn't too generous.",
+      "options": [
+        [
+          "tartine",
+          "généreux"
+        ],
+        [
+          "tartine",
+          "bruyant"
+        ],
+        [
+          "tartine",
+          "tard"
+        ],
+        [
+          "prive",
+          "généreux"
+        ],
+        [
+          "tartine",
+          "loin"
+        ],
+        [
+          "prive",
+          "bruyant"
+        ]
+      ],
+      "why": "You can't even see the butter, and he worries that it's too much."
+    },
+    {
+      "id": "vcook-wf-28",
+      "i": 0,
+      "w": "faire bouillir",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "L’eau ne veut pas ___. Ça fait vingt minutes. Est-ce que j’ai allumé la mauvaise ___ ?",
+      "en": "The water won't boil. It's been twenty minutes. Did I turn on the wrong hotplate?",
+      "options": [
+        [
+          "bouillir",
+          "plaque"
+        ],
+        [
+          "bouillir",
+          "radio"
+        ],
+        [
+          "geler",
+          "plaque"
+        ],
+        [
+          "bouillir",
+          "imprimante"
+        ],
+        [
+          "geler",
+          "radio"
+        ],
+        [
+          "disparaître",
+          "imprimante"
+        ]
+      ],
+      "why": "The pot stays cold, so the heat is probably on under nothing."
+    },
+    {
+      "id": "vcook-wf-29",
+      "i": 7,
+      "w": "faire rôtir",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "J’ai voulu faire ___ un poulet. Maintenant, je connais le prénom de tous les pompiers.",
+      "en": "I wanted to roast a chicken. Now I know the first names of all the firefighters.",
+      "options": [
+        [
+          "rôtir"
+        ],
+        [
+          "peser"
+        ],
+        [
+          "livrer"
+        ],
+        [
+          "goûter"
+        ],
+        [
+          "décongeler"
+        ],
+        [
+          "emballer"
+        ]
+      ],
+      "why": "If the fire brigade came, there was heat and smoke."
+    },
+    {
+      "id": "vcook-wf-30",
+      "i": 26,
+      "w": "mélanger",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Je ne ___ plus le vin rouge et le sirop de menthe. Mon tapis est devenu ___.",
+      "en": "I don't mix red wine and mint cordial any more. My carpet has turned brown.",
+      "options": [
+        [
+          "mélange",
+          "marron"
+        ],
+        [
+          "mélange",
+          "blanc"
+        ],
+        [
+          "compte",
+          "marron"
+        ],
+        [
+          "mélange",
+          "intelligent"
+        ],
+        [
+          "compte",
+          "blanc"
+        ],
+        [
+          "additionne",
+          "intelligent"
+        ]
+      ],
+      "why": "Red and green make brown, and some of it landed on the carpet."
+    },
+    {
+      "id": "vcook-wf-31",
+      "i": 14,
+      "w": "servir",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Ici, on ___ le petit-déjeuner jusqu’à seize heures. Enfin un café pour les gens qui se lèvent ___.",
+      "en": "They serve breakfast until four in the afternoon here. At last a café for people who get up late.",
+      "options": [
+        [
+          "sert",
+          "tard"
+        ],
+        [
+          "sert",
+          "tôt"
+        ],
+        [
+          "interdit",
+          "tard"
+        ],
+        [
+          "sert",
+          "à l’aube"
+        ],
+        [
+          "cache",
+          "tard"
+        ],
+        [
+          "interdit",
+          "tôt"
+        ]
+      ],
+      "why": "Breakfast at four in the afternoon is for those who sleep in."
+    },
+    {
+      "id": "vcook-wf-32",
+      "i": 16,
+      "w": "congeler",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "Presque tout devient plus petit quand il fait froid. Pas l’eau. Tu as ___ une bouteille pleine, et maintenant elle est en ___.",
+      "en": "Almost everything gets smaller in the cold. Not water. You froze a full bottle, and now it is in pieces.",
+      "options": [
+        [
+          "congelé",
+          "morceaux"
+        ],
+        [
+          "congelé",
+          "vacances"
+        ],
+        [
+          "ouvert",
+          "morceaux"
+        ],
+        [
+          "congelé",
+          "retard"
+        ],
+        [
+          "vendu",
+          "morceaux"
+        ],
+        [
+          "ouvert",
+          "vacances"
+        ]
+      ],
+      "why": "Water grows when it freezes, and the bottle was full: it burst."
+    },
+    {
+      "id": "vcook-wf-33",
+      "i": 19,
+      "w": "brûler",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il a ___ le dîner trois fois cette semaine. Samedi, il ouvre quand même un ___.",
+      "en": "He has burnt dinner three times this week. On Saturday he's opening a restaurant all the same.",
+      "options": [
+        [
+          "brûlé",
+          "restaurant"
+        ],
+        [
+          "brûlé",
+          "parapluie"
+        ],
+        [
+          "réussi",
+          "restaurant"
+        ],
+        [
+          "brûlé",
+          "garage à vélos"
+        ],
+        [
+          "réussi",
+          "parapluie"
+        ],
+        [
+          "réussi",
+          "garage à vélos"
+        ]
+      ],
+      "why": "\"Quand même\" needs a contradiction: he can't cook and opens a restaurant."
+    },
+    {
+      "id": "vcook-wf-34",
+      "i": 28,
+      "w": "mettre la table",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "J’ai ___ la table dehors, puis dedans, puis dehors. Maintenant il pleut, et les assiettes sont ___.",
+      "en": "I set the table outside, then inside, then outside. Now it's raining, and the plates are full of water.",
+      "options": [
+        [
+          "mis",
+          "pleines d’eau"
+        ],
+        [
+          "mis",
+          "bien sèches"
+        ],
+        [
+          "dessiné",
+          "pleines d’eau"
+        ],
+        [
+          "mis",
+          "en colère"
+        ],
+        [
+          "dessiné",
+          "bien sèches"
+        ],
+        [
+          "oublié",
+          "bien sèches"
+        ]
+      ],
+      "why": "He ended up choosing outside, just before the rain."
+    },
+    {
+      "id": "vcook-wf-35",
+      "i": 1,
+      "w": "faire frire",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "J’ai ___ un œuf. Je voulais un cœur. J’ai obtenu la carte de ___.",
+      "en": "I fried an egg. I wanted a heart. I got a map of Italy.",
+      "options": [
+        [
+          "fait frire",
+          "l’Italie"
+        ],
+        [
+          "fait frire",
+          "fidélité"
+        ],
+        [
+          "pesé",
+          "l’Italie"
+        ],
+        [
+          "fait frire",
+          "visite"
+        ],
+        [
+          "compté",
+          "l’Italie"
+        ],
+        [
+          "pesé",
+          "visite"
+        ]
+      ],
+      "why": "The egg spread out in the pan, but not into a heart."
+    }
+  ]
+}
