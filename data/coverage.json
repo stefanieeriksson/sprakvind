@@ -637,6 +637,18 @@
       ]
     },
     {
+      "n": "Review packs",
+      "what": "Reads the packs and voiced lines in open PRs of one language as an editor, fixes what is wrong or unnatural on their branches, and reports. Never merges.",
+      "prompt": "Do the \"Review packs\" task in docs/gemini-tasks.md. Language: en. PRs: 510, 511, 514.",
+      "kind": "tool",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-review-packs"
+        ]
+      ]
+    },
+    {
       "n": "Merge lang PRs",
       "what": "Merges the open lang/ PRs whose checks are green.",
       "prompt": "Do the \"Merge lang PRs\" task in docs/gemini-tasks.md.",
