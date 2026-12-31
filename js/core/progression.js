@@ -13,7 +13,7 @@
 //   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–8, Adjectives 1–7 and
 //   Adverbs 1–7, each pack needs the one before it). The topic verb packs need Verbs 1 Solid once, never a later one
 //   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors), her rule, 20 Dec 2026; (Kitchen),
-//   (Daily routine), (Relationships), (Media & tech), (Free time), 31 Dec 2026).
+//   (Daily routine), (Relationships), (Media & tech), (Free time), (Work), 31 Dec 2026).
 //   The Study Hall never opens anything, not on its end screen and not when it is left (her rule, 17 Dec 2026): its words
 //   count, so a group or pack that got Solid there opens the next one at the end of the next other activity.
 //   Losing Solid takes nothing away; getting it back earns nothing.
@@ -62,7 +62,8 @@ const PSOL = {
   vroutine: 'verb',
   vrelat: 'verb',
   vtech: 'verb',
-  vfree: 'verb'
+  vfree: 'verb',
+  vwork: 'verb'
 };
 const psolOk = id => !PSOL[id] || !FAM.some(x => x.id === PSOL[id]) || !!pg().sol[PSOL[id]];
 const progOn = () => FAM.some(f => PSTART.includes(f.id));

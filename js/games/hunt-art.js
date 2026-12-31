@@ -1,7 +1,7 @@
 // games/hunt-art.js: Word Hunt's start pages with a picture (games/three.js): the four ways to play are places in it.
 //
 // Haunted house is the Verbs theme's picture (VB_THEMES in games/verbs-art.js); the three labs and Alien are drawn here, with the same helpers. HP_WORLDS: {page: {line, world(): the picture, 1200 x 620, spots(): where the
-// four are in it, [x, y, w, h], in the order of HU_MODES}}. HP_ROOMS: the picture behind a game, per theme (Test mode); Lab v4 without it.
+// four are in it, [x, y, w, h], in the order of HU_MODES}}. HP_ROOMS: the picture behind a game, per theme.
 
 const hpBubbles = (n, seed, w, h, col) =>
   vaMany(
@@ -292,7 +292,7 @@ const HP_V4INK = {
   '#3a4690': '#4d5678'
 };
 const hpInV4 = s => Object.entries(HP_V4INK).reduce((t, [a, b]) => t.split(a).join(b), s);
-// the picture behind a game, 1400 x 820, kept faint by css/34-three.css. Without Test mode always Lab v4 (her choice, 18 Dec 2026)
+// the picture behind a game, 1400 x 820, kept faint by css/34-three.css. The Haunted house, unless themes can be picked (thSel)
 const HP_ROOMS = {
   haunted: () => VB_THEMES.haunted.room(),
   alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),

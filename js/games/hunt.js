@@ -334,7 +334,7 @@ function huGo(cfg) {
     `<div class="th hub${s.sent ? ' sent' : ''}"><div class="thmain"><div class="thtop huask" id="thtop" aria-live="polite"></div>` +
     `<div class="thboard" role="application"><div class="thtiles"></div><div class="thsay" id="thsay" aria-live="polite"></div></div></div>` +
     `<aside class="thside"><div class="thscore"><div><b id="hua"></b><span id="hual"></span></div>${surv ? '' : '<div class="hurnd"><b id="hur"></b><span>round</span></div><div class="hurnd"><b id="hus"></b><span id="husl"></span></div>'}<div><b id="hub"></b><span id="hubl"></span></div></div>${surv ? '' : '<div class="thbar"><i id="thbari"></i></div>'}` +
-    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>' + huTools()}</aside></div>${thLooks()}`;
+    `${thLegend(s.G)}${surv ? '' : '<div class="hustack"><div id="hustack" aria-label="The stack: the words you missed"></div></div>' + huTools()}</aside></div>`;
   huDims(s);
   thDress();
   huPlace(s, Array(W).fill(H + 1));

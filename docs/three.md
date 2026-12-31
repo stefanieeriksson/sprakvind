@@ -34,13 +34,14 @@ choice of how many tile groups, the Flood look) is in the commit before: `f495a2
 
 ## Themes and colours
 
-- One theme in all four games since 18 Dec 2026 (her choice): Lab v4, with no buttons under the game. Its faint, still picture is behind
-  the game (`HP_ROOMS`; the words come first), with its frame and letters. The start page is Lab v4 too.
-- Test mode keeps the rest: the start page's other looks (Blocks, Haunted house, Alien, Lab v1–v3), the themes under a game (Blocks,
-  Haunted house, Alien, Lab v3, Lab v4; `TH_THEMES`).
-- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass; the start). The old wood (Haunted house) went on 18 Dec 2026.
+- One theme in all four games: the Haunted house since 31 Dec 2026 (her choice; Lab v4 before that), with no buttons under the game: how it
+  looks is picked before the start only, in More options. Its faint, still picture is behind the game (`HP_ROOMS`; the words come first),
+  with its frame and letters. The start page is the Haunted house too.
+- The other themes (Blocks, Alien, Lab v1–v4; `TH_PAGES`, `TH_THEMES`) come back as buttons at the top of the start page with Settings →
+  "Select themes in Word Hunt" (`S.thsel`, off at first; only there, and only works, with Test mode on).
+- Block styles (`TH_MADE`): Plain, Alien (screens), Lab (glass). The old wood (Haunted house) went on 18 Dec 2026.
 - Themes that were tried and put away: docs/theme-ideas.md.
-- Palettes (`TH_PALS`): Berry, Original, Alien (the start, her pick), Lab and Confetti (31 Dec 2026, her colours in her
+- Palettes (`TH_PALS`): Berry, Original, Alien (her pick), Lab and Confetti (31 Dec 2026, her colours in her
   order; the Haunted house starts with it). Balanced, Reef and Retro went on 17 Dec 2026, Haunted house
   on 18 Dec 2026.
 - The order of the colours matters: groups get them from the left. They are sorted so that the first 3, 4, 5… differ most, also for
