@@ -292,38 +292,38 @@
     {
       "id": "vroutine-st-5",
       "i": 24,
-      "w": "stänga av",
+      "w": "väcka",
       "v": "undecided@3",
-      "say": "Ska jag stänga av musiken? Folk dansar. Men grannen där nere bankar i taket. Är det takten?",
-      "en": "Should I turn off the music? People are dancing. But the man downstairs is banging on the ceiling. Is it the beat?",
-      "ask": "Why is the neighbour banging?",
+      "say": "Ska jag väcka honom? Han bad mig om det. Men i går kastade han en kudde på mig. Var det ett tack?",
+      "en": "Should I wake him up? He asked me to. But yesterday he threw a pillow at me. Was that a thank-you?",
+      "ask": "Why did he throw the pillow?",
       "answers": [
         {
-          "t": "He thinks it’s too loud",
+          "t": "He wanted to go on sleeping",
           "r": "right"
         },
         {
-          "t": "He’s playing along",
+          "t": "He was saying thank you",
           "r": "literal"
         },
         {
-          "t": "He’s repairing the ceiling",
+          "t": "He was making the bed",
           "r": "lost"
         },
         {
-          "t": "He wants to come up and dance",
+          "t": "He wanted to give the pillow away",
+          "r": "literal"
+        },
+        {
+          "t": "He was tidying the room",
           "r": "lost"
         },
         {
-          "t": "He has lost his keys",
-          "r": "lost"
-        },
-        {
-          "t": "He wants another song",
+          "t": "He was looking for his phone",
           "r": "lost"
         }
       ],
-      "why": "When a neighbour bangs on the ceiling, he wants some quiet."
+      "why": "A pillow thrown first thing in the morning means: let me sleep."
     },
     {
       "id": "vroutine-st-6",
@@ -1880,104 +1880,104 @@
     {
       "id": "vroutine-st-28",
       "i": 24,
-      "w": "stänga av",
+      "w": "väcka",
       "v": "wit@3",
       "plugs": {
         "A": {
           "list": [
             {
-              "w": "datorn",
+              "w": "kaninen",
               "g": "c",
-              "en": "the computer"
+              "en": "the rabbit"
             },
             {
-              "w": "skrivaren",
+              "w": "ponnyn",
               "g": "c",
-              "en": "the printer"
+              "en": "the pony"
             },
             {
-              "w": "ugnen",
+              "w": "sköldpaddan",
               "g": "c",
-              "en": "the oven"
+              "en": "the tortoise"
             },
             {
-              "w": "dörrklockan",
+              "w": "hamstern",
               "g": "c",
-              "en": "the doorbell"
+              "en": "the hamster"
             },
             {
-              "w": "larmet",
+              "w": "marsvinet",
               "g": "n",
-              "en": "the alarm"
+              "en": "the guinea pig"
             },
             {
-              "w": "strykjärnet",
+              "w": "lammet",
               "g": "n",
-              "en": "the iron"
+              "en": "the lamb"
             },
             {
-              "w": "modemet",
+              "w": "fölet",
               "g": "n",
-              "en": "the modem"
+              "en": "the foal"
             },
             {
-              "w": "köksljuset",
+              "w": "rådjuret",
               "g": "n",
-              "en": "the kitchen light"
+              "en": "the roe deer"
             }
           ]
         },
         "B": {
           "list": [
             {
-              "w": "tv:n",
+              "w": "tigern",
               "g": "c",
-              "en": "the TV"
+              "en": "the tiger"
             },
             {
-              "w": "fläkten",
+              "w": "björnen",
               "g": "c",
-              "en": "the fan"
+              "en": "the bear"
             },
             {
-              "w": "radion",
+              "w": "krokodilen",
               "g": "c",
-              "en": "the radio"
+              "en": "the crocodile"
             },
             {
-              "w": "värmefilten",
+              "w": "gorillan",
               "g": "c",
-              "en": "the electric blanket"
+              "en": "the gorilla"
             },
             {
-              "w": "elementet",
+              "w": "lejonet",
               "g": "n",
-              "en": "the radiator"
+              "en": "the lion"
             },
             {
-              "w": "tv-spelet",
+              "w": "vildsvinet",
               "g": "n",
-              "en": "the video game"
+              "en": "the wild boar"
             },
             {
-              "w": "akvarieljuset",
+              "w": "lodjuret",
               "g": "n",
-              "en": "the aquarium light"
+              "en": "the lynx"
             },
             {
-              "w": "ljudet",
+              "w": "stinkdjuret",
               "g": "n",
-              "en": "the sound"
+              "en": "the skunk"
             }
           ]
         }
       },
       "say": {
-        "c": "Stäng gärna av {A}. Om någon rör {B} måste jag resa mig, och det vill ingen.",
-        "n": "Stäng gärna av {A}. Om någon rör {B} måste jag resa mig, och det vill ingen."
+        "c": "Väck gärna {A}. Om någon väcker {B} tar jag tidig lunch, och jag springer hela vägen.",
+        "n": "Väck gärna {A}. Om någon väcker {B} tar jag tidig lunch, och jag springer hela vägen."
       },
-      "en": "Do turn off the {A}. If anyone touches the {B}, I’ll have to get up, and nobody wants that.",
-      "ask": "What has to stay on?",
+      "en": "Do wake the {A}. If anyone wakes the {B}, I’m taking an early lunch, and I’ll run all the way.",
+      "ask": "Who should be left asleep?",
       "answers": [
         {
           "t": "The {B}",
@@ -1992,19 +1992,19 @@
           "r": "added"
         },
         {
-          "t": "Nothing",
-          "r": "lost"
-        },
-        {
-          "t": "Only the alarm clock",
+          "t": "The zookeeper",
           "r": "literal"
         },
         {
-          "t": "The hairdryer",
+          "t": "The visitors",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody",
           "r": "lost"
         }
       ],
-      "why": "The mild threat is about the {B}: it stays on."
+      "why": "Running all the way to lunch is an escape: nobody should wake the {B}."
     },
     {
       "id": "vroutine-st-29",
@@ -2559,38 +2559,38 @@
     {
       "id": "vroutine-wf-4",
       "i": 24,
-      "w": "stänga av",
+      "w": "väcka",
       "v": "fewwords@4",
       "gaps": 2,
-      "say": "Stäng inte av värmen. Hon ___, och det är ___ ute.",
-      "en": "Don’t turn off the heating. She’s coming home tonight, and it’s ten below zero out.",
+      "say": "Väck honom inte. Han ___, och han ___.",
+      "en": "Don’t wake him up. He’s been working all night, and he’s off today.",
       "options": [
         [
-          "kommer hem i kväll",
-          "tio minusgrader"
+          "har jobbat hela natten",
+          "är ledig i dag"
         ],
         [
-          "är bortrest till maj",
-          "tio minusgrader"
+          "har jobbat hela natten",
+          "gifter sig om en timme"
         ],
         [
-          "kommer hem i kväll",
-          "trettio grader"
+          "är ute och springer",
+          "är ledig i dag"
         ],
         [
-          "är bortrest till maj",
-          "trettio grader"
+          "är ute och springer",
+          "gifter sig om en timme"
         ],
         [
-          "har flyttat till Spanien",
-          "tio minusgrader"
+          "står redan i köket",
+          "är ledig i dag"
         ],
         [
-          "har flyttat till Spanien",
-          "trettio grader"
+          "står redan i köket",
+          "gifter sig om en timme"
         ]
       ],
-      "why": "The heating is for somebody who will be home in the cold."
+      "why": "After a night at work, and with the day off, he can sleep on."
     },
     {
       "id": "vroutine-wf-5",
@@ -3315,32 +3315,32 @@
     {
       "id": "vroutine-wf-26",
       "i": 24,
-      "w": "stänga av",
+      "w": "väcka",
       "v": "literal@5",
       "gaps": 1,
-      "say": "Jag trodde att jag stängde av klockan, men den ringde igen efter nio minuter. Jag hade tryckt på ___.",
-      "en": "I thought I turned off the alarm, but it rang again after nine minutes. I had pressed snooze.",
+      "say": "Jag väckte honom i tid till jobbet. Kontoret var stängt, för det var ___. Men han kom i tid.",
+      "en": "I woke him up in time for work. The office was closed, because it was Sunday. But he was on time.",
       "options": [
         [
-          "snooze"
+          "söndag"
         ],
         [
-          "avknappen"
+          "måndag"
         ],
         [
-          "stopp"
+          "tisdag"
         ],
         [
-          "hissknappen"
+          "onsdag"
         ],
         [
-          "ringklockan"
+          "torsdag"
         ],
         [
-          "ljusknappen"
+          "fredag"
         ]
       ],
-      "why": "An alarm that comes back after nine minutes was only snoozed."
+      "why": "An office is closed on a Sunday, so he could have slept on."
     },
     {
       "id": "vroutine-wf-27",
