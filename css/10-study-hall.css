@@ -797,3 +797,31 @@
   list-style: none;
   font-size: 13.5px;
 }
+/* the back of the card: the marks stand inside the pieces, not over their corners (parts that float over a turned card can end
+   up in the wrong place in some browsers), and the key has room of its own */
+.ibk .bldw.fixed {
+  margin: 10px 0 0;
+  padding-top: 0;
+}
+.ibk .bldw span.stile {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ibk .snm {
+  position: static;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-width: 1.5px;
+  font-size: 12px;
+}
+.ibk .fxc {
+  gap: 6px;
+}
+.ibk .fxkey {
+  margin: 14px 0 18px;
+}
+.ibk .fxkey span {
+  border: 1px solid #d8ccb2;
+}
