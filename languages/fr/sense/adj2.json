@@ -1,0 +1,4056 @@
+{
+  "format": "sprakvind-sense/1",
+  "lang": "fr",
+  "pack": "adj2",
+  "subtext": [
+    {
+      "id": "adj2-st-1",
+      "i": 4,
+      "w": "vide",
+      "v": "deadpan@3",
+      "say": "Le restaurant était presque vide. Vingt tables. Le serveur m’a installée à côté du seul autre client. Merci, vraiment.",
+      "en": "The restaurant was almost empty. Twenty tables. The waiter seated me next to the only other customer. Thank you, really.",
+      "ask": "What did she think of her table?",
+      "answers": [
+        {
+          "t": "She would rather have sat alone",
+          "r": "right"
+        },
+        {
+          "t": "She was grateful to the waiter",
+          "r": "literal"
+        },
+        {
+          "t": "She found it too small",
+          "r": "part"
+        },
+        {
+          "t": "She knew the other customer",
+          "r": "lost"
+        },
+        {
+          "t": "She wanted to sit by the window",
+          "r": "lost"
+        },
+        {
+          "t": "She thought the food was bad",
+          "r": "lost"
+        }
+      ],
+      "why": "\"Merci, vraiment\" is irony: with twenty tables, he still put her next to somebody."
+    },
+    {
+      "id": "adj2-st-2",
+      "i": 31,
+      "w": "confortable",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "le banc",
+              "g": "m",
+              "en": "a bench"
+            },
+            {
+              "w": "le tabouret",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "la chaise longue",
+              "g": "f",
+              "en": "a deckchair"
+            },
+            {
+              "w": "la banquette",
+              "g": "f",
+              "en": "a banquette"
+            },
+            {
+              "w": "la chaise",
+              "g": "f",
+              "en": "a chair"
+            },
+            {
+              "w": "la balancelle",
+              "g": "f",
+              "en": "a porch swing"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "le banc",
+              "g": "m",
+              "en": "a bench"
+            },
+            {
+              "w": "le tabouret",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "la chaise longue",
+              "g": "f",
+              "en": "a deckchair"
+            },
+            {
+              "w": "la banquette",
+              "g": "f",
+              "en": "a banquette"
+            },
+            {
+              "w": "la chaise",
+              "g": "f",
+              "en": "a chair"
+            },
+            {
+              "w": "la balancelle",
+              "g": "f",
+              "en": "a porch swing"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} est magnifique. Tout le monde le dit, en général depuis le {B}, qui est plus confortable.",
+        "f": "La {A} est magnifique. Tout le monde le dit, en général depuis la {B}, qui est plus confortable."
+      },
+      "en": "The {A} is beautiful. Everybody says so, usually from the {B}, which is more comfortable.",
+      "ask": "Which one do people actually sit in?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both, equally often",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, because everybody praises it",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "They’d rather stand",
+          "r": "lost"
+        }
+      ],
+      "why": "They praise the {A}, but they do it sitting in the {B}."
+    },
+    {
+      "id": "adj2-st-3",
+      "i": 5,
+      "w": "ouvert/e",
+      "v": "literal@5",
+      "say": "Le panneau dit « ouvert ». J’ai poussé la porte onze fois. En dessous, en tout petit, il est écrit « tirez ».",
+      "en": "The sign says 'open'. I’ve pushed the door eleven times. Below that, very small, it says 'pull'.",
+      "ask": "Why couldn’t he get in?",
+      "answers": [
+        {
+          "t": "He pushed when he had to pull",
+          "r": "right"
+        },
+        {
+          "t": "The sign was wrong",
+          "r": "literal"
+        },
+        {
+          "t": "He couldn’t see any sign",
+          "r": "part"
+        },
+        {
+          "t": "The shop was closed for lunch",
+          "r": "lost"
+        },
+        {
+          "t": "The door was too heavy",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody had locked it",
+          "r": "lost"
+        }
+      ],
+      "why": "It was open all the time. He only read the small word after eleven tries."
+    },
+    {
+      "id": "adj2-st-4",
+      "i": 27,
+      "w": "frais/fraîche",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le saumon",
+              "g": "m",
+              "en": "a salmon"
+            },
+            {
+              "w": "le thon",
+              "g": "m",
+              "en": "a tuna"
+            },
+            {
+              "w": "le cabillaud",
+              "g": "m",
+              "en": "a cod"
+            },
+            {
+              "w": "le maquereau",
+              "g": "m",
+              "en": "a mackerel"
+            },
+            {
+              "w": "la truite",
+              "g": "f",
+              "en": "a trout"
+            },
+            {
+              "w": "la sardine",
+              "g": "f",
+              "en": "a sardine"
+            },
+            {
+              "w": "la sole",
+              "g": "f",
+              "en": "a sole"
+            },
+            {
+              "w": "la dorade",
+              "g": "f",
+              "en": "a sea bream"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le saumon",
+              "g": "m",
+              "en": "a salmon"
+            },
+            {
+              "w": "le thon",
+              "g": "m",
+              "en": "a tuna"
+            },
+            {
+              "w": "le cabillaud",
+              "g": "m",
+              "en": "a cod"
+            },
+            {
+              "w": "le maquereau",
+              "g": "m",
+              "en": "a mackerel"
+            },
+            {
+              "w": "la truite",
+              "g": "f",
+              "en": "a trout"
+            },
+            {
+              "w": "la sardine",
+              "g": "f",
+              "en": "a sardine"
+            },
+            {
+              "w": "la sole",
+              "g": "f",
+              "en": "a sole"
+            },
+            {
+              "w": "la dorade",
+              "g": "f",
+              "en": "a sea bream"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "« Très frais », dit l’étiquette du {A}. Les mouches sont ravies. Je prends le {B}.",
+        "f": "« Très fraîche », dit l’étiquette de la {A}. Les mouches sont ravies. Je prends la {B}."
+      },
+      "en": "'Very fresh', says the label on the {A}. The flies are delighted. I’ll take the {B}.",
+      "ask": "Why doesn’t he want the {A}?",
+      "answers": [
+        {
+          "t": "He doesn’t believe it’s fresh",
+          "r": "right"
+        },
+        {
+          "t": "The flies got there first",
+          "r": "literal"
+        },
+        {
+          "t": "He likes the taste of the {B} better",
+          "r": "part"
+        },
+        {
+          "t": "It’s too expensive",
+          "r": "lost"
+        },
+        {
+          "t": "He never eats fish",
+          "r": "lost"
+        },
+        {
+          "t": "It’s already sold",
+          "r": "lost"
+        }
+      ],
+      "why": "The label says fresh, but the flies say something else."
+    },
+    {
+      "id": "adj2-st-5",
+      "i": 16,
+      "w": "libre",
+      "v": "undecided@3",
+      "say": "Cette chaise est libre, non ? Je suis debout à côté depuis dix minutes. La dame m’a regardé deux fois. Je lui demande ? Ou j’attends encore dix minutes ?",
+      "en": "This chair is free, isn’t it? I’ve been standing next to it for ten minutes. The lady has looked at me twice. Do I ask her? Or do I wait another ten minutes?",
+      "ask": "Why is he still standing?",
+      "answers": [
+        {
+          "t": "He doesn’t dare to ask",
+          "r": "right"
+        },
+        {
+          "t": "Somebody is sitting there",
+          "r": "literal"
+        },
+        {
+          "t": "He’s waiting for the lady to leave",
+          "r": "part"
+        },
+        {
+          "t": "He prefers to stand",
+          "r": "lost"
+        },
+        {
+          "t": "The chair is broken",
+          "r": "lost"
+        },
+        {
+          "t": "His train leaves in ten minutes",
+          "r": "lost"
+        }
+      ],
+      "why": "The chair is free. One question would do, and that’s the hard part for him."
+    },
+    {
+      "id": "adj2-st-6",
+      "i": 22,
+      "w": "sûr/e",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le tracteur",
+              "g": "m",
+              "en": "a tractor"
+            },
+            {
+              "w": "le camion",
+              "g": "m",
+              "en": "a lorry"
+            },
+            {
+              "w": "le taxi",
+              "g": "m",
+              "en": "a taxi"
+            },
+            {
+              "w": "le minibus",
+              "g": "m",
+              "en": "a minibus"
+            },
+            {
+              "w": "la voiture",
+              "g": "f",
+              "en": "a car"
+            },
+            {
+              "w": "la camionnette",
+              "g": "f",
+              "en": "a van"
+            },
+            {
+              "w": "la limousine",
+              "g": "f",
+              "en": "a limousine"
+            },
+            {
+              "w": "la jeep",
+              "g": "f",
+              "en": "a jeep"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le tracteur",
+              "g": "m",
+              "en": "a tractor"
+            },
+            {
+              "w": "le camion",
+              "g": "m",
+              "en": "a lorry"
+            },
+            {
+              "w": "le taxi",
+              "g": "m",
+              "en": "a taxi"
+            },
+            {
+              "w": "le minibus",
+              "g": "m",
+              "en": "a minibus"
+            },
+            {
+              "w": "la voiture",
+              "g": "f",
+              "en": "a car"
+            },
+            {
+              "w": "la camionnette",
+              "g": "f",
+              "en": "a van"
+            },
+            {
+              "w": "la limousine",
+              "g": "f",
+              "en": "a limousine"
+            },
+            {
+              "w": "la jeep",
+              "g": "f",
+              "en": "a jeep"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Avec moi, la route est sûre. Mon dernier {A} est au fond d’un lac, mais le {B} a seulement une rayure.",
+        "f": "Avec moi, la route est sûre. Ma dernière {A} est au fond d’un lac, mais la {B} a seulement une rayure."
+      },
+      "en": "The road is safe with me. My last {A} is at the bottom of a lake, but the {B} only has a scratch.",
+      "ask": "Which one came off best?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both, about the same",
+          "r": "added"
+        },
+        {
+          "t": "Neither has a scratch",
+          "r": "literal"
+        },
+        {
+          "t": "The one you’re sitting in now",
+          "r": "lost"
+        },
+        {
+          "t": "One he had borrowed",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is in a lake and the {B} has one scratch. So much for being safe."
+    },
+    {
+      "id": "adj2-st-7",
+      "i": 17,
+      "w": "prêt/e",
+      "v": "fewwords@4",
+      "say": "Ton vélo est prêt. Aucune idée qui a fait ça. Les freins marchent.",
+      "en": "Your bike’s ready. No idea who did it. The brakes work.",
+      "ask": "Who mended the bike?",
+      "answers": [
+        {
+          "t": "He did it himself",
+          "r": "right"
+        },
+        {
+          "t": "Somebody nobody knows",
+          "r": "literal"
+        },
+        {
+          "t": "A friend of his",
+          "r": "part"
+        },
+        {
+          "t": "The bike shop",
+          "r": "lost"
+        },
+        {
+          "t": "Your neighbour",
+          "r": "lost"
+        },
+        {
+          "t": "Nobody, it was never broken",
+          "r": "lost"
+        }
+      ],
+      "why": "He knows exactly what was mended. He just doesn’t want to be thanked."
+    },
+    {
+      "id": "adj2-st-8",
+      "i": 9,
+      "w": "léger/légère",
+      "v": "polite@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le sac",
+              "g": "m",
+              "en": "a bag"
+            },
+            {
+              "w": "le carton",
+              "g": "m",
+              "en": "a cardboard box"
+            },
+            {
+              "w": "le panier",
+              "g": "m",
+              "en": "a basket"
+            },
+            {
+              "w": "le coffre",
+              "g": "m",
+              "en": "a chest"
+            },
+            {
+              "w": "la valise",
+              "g": "f",
+              "en": "a suitcase"
+            },
+            {
+              "w": "la caisse",
+              "g": "f",
+              "en": "a crate"
+            },
+            {
+              "w": "la malle",
+              "g": "f",
+              "en": "a trunk"
+            },
+            {
+              "w": "la boîte à outils",
+              "g": "f",
+              "en": "a toolbox"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le sac",
+              "g": "m",
+              "en": "a bag"
+            },
+            {
+              "w": "le carton",
+              "g": "m",
+              "en": "a cardboard box"
+            },
+            {
+              "w": "le panier",
+              "g": "m",
+              "en": "a basket"
+            },
+            {
+              "w": "le coffre",
+              "g": "m",
+              "en": "a chest"
+            },
+            {
+              "w": "la valise",
+              "g": "f",
+              "en": "a suitcase"
+            },
+            {
+              "w": "la caisse",
+              "g": "f",
+              "en": "a crate"
+            },
+            {
+              "w": "la malle",
+              "g": "f",
+              "en": "a trunk"
+            },
+            {
+              "w": "la boîte à outils",
+              "g": "f",
+              "en": "a toolbox"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} est léger, prenez-le donc. Le {B} ne me dérange pas du tout. J’ai porté des pianos pendant trois étés.",
+        "f": "La {A} est légère, prenez-la donc. La {B} ne me dérange pas du tout. J’ai porté des pianos pendant trois étés."
+      },
+      "en": "The {A} is light, so please take that one. The {B} doesn’t bother me at all. I carried pianos for three summers.",
+      "ask": "Why does he carry the {B} himself?",
+      "answers": [
+        {
+          "t": "It’s heavier",
+          "r": "right"
+        },
+        {
+          "t": "He misses the pianos",
+          "r": "literal"
+        },
+        {
+          "t": "It belongs to him",
+          "r": "part"
+        },
+        {
+          "t": "It’s fragile",
+          "r": "lost"
+        },
+        {
+          "t": "You asked him to",
+          "r": "lost"
+        },
+        {
+          "t": "It’s the smallest",
+          "r": "lost"
+        }
+      ],
+      "why": "He gives you the light one and says, politely, that the heavy one is no bother."
+    },
+    {
+      "id": "adj2-st-9",
+      "i": 24,
+      "w": "célèbre",
+      "v": "bigtalk@3",
+      "say": "Je suis si célèbre que plus personne ne me demande d’autographe. Les gens sont timides. Ils ne me regardent même pas.",
+      "en": "I’m so famous that nobody asks me for an autograph any more. People are shy. They don’t even look at me.",
+      "ask": "Why does nobody ask for his autograph?",
+      "answers": [
+        {
+          "t": "Nobody knows who he is",
+          "r": "right"
+        },
+        {
+          "t": "People are too shy",
+          "r": "literal"
+        },
+        {
+          "t": "He was famous a long time ago",
+          "r": "part"
+        },
+        {
+          "t": "He always says no",
+          "r": "lost"
+        },
+        {
+          "t": "He never leaves the house",
+          "r": "lost"
+        },
+        {
+          "t": "His handwriting is terrible",
+          "r": "lost"
+        }
+      ],
+      "why": "He has an explanation for it, but the truth is that nobody recognises him."
+    },
+    {
+      "id": "adj2-st-10",
+      "i": 28,
+      "w": "rond/e",
+      "v": "fussy@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le plat",
+              "g": "m",
+              "en": "a dish"
+            },
+            {
+              "w": "le plateau",
+              "g": "m",
+              "en": "a tray"
+            },
+            {
+              "w": "le vase",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "le bougeoir",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "la corbeille",
+              "g": "f",
+              "en": "a bread basket"
+            },
+            {
+              "w": "la coupe",
+              "g": "f",
+              "en": "a fruit bowl"
+            },
+            {
+              "w": "la soucoupe",
+              "g": "f",
+              "en": "a saucer"
+            },
+            {
+              "w": "la lanterne",
+              "g": "f",
+              "en": "a lantern"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le plat",
+              "g": "m",
+              "en": "a dish"
+            },
+            {
+              "w": "le plateau",
+              "g": "m",
+              "en": "a tray"
+            },
+            {
+              "w": "le vase",
+              "g": "m",
+              "en": "a vase"
+            },
+            {
+              "w": "le bougeoir",
+              "g": "m",
+              "en": "a candlestick"
+            },
+            {
+              "w": "la corbeille",
+              "g": "f",
+              "en": "a bread basket"
+            },
+            {
+              "w": "la coupe",
+              "g": "f",
+              "en": "a fruit bowl"
+            },
+            {
+              "w": "la soucoupe",
+              "g": "f",
+              "en": "a saucer"
+            },
+            {
+              "w": "la lanterne",
+              "g": "f",
+              "en": "a lantern"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} rond est ravissant sur cette table. Le {B} a des coins. Des coins ! À un dîner ! Enlève-le.",
+        "f": "La {A} ronde est ravissante sur cette table. La {B} a des coins. Des coins ! À un dîner ! Enlève-la."
+      },
+      "en": "The round {A} is lovely on this table. The {B} has corners. Corners! At a dinner! Take it away.",
+      "ask": "What may stay on the table?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Everything except the food",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "Only square things",
+          "r": "lost"
+        }
+      ],
+      "why": "Only round things are good enough for him, and the {B} has corners."
+    },
+    {
+      "id": "adj2-st-11",
+      "i": 6,
+      "w": "fermé/e",
+      "v": "whirlwind@4",
+      "say": "Le zoo était fermé, mais pas la porte des pingouins. On peut vous emprunter la baignoire ? Juste cette nuit !",
+      "en": "The zoo was closed, but the penguins’ door wasn’t. Can we borrow your bath? Just for tonight!",
+      "ask": "Who needs the bath?",
+      "answers": [
+        {
+          "t": "The penguins",
+          "r": "right"
+        },
+        {
+          "t": "Only he does",
+          "r": "literal"
+        },
+        {
+          "t": "He and the zookeeper",
+          "r": "part"
+        },
+        {
+          "t": "Friends from out of town",
+          "r": "lost"
+        },
+        {
+          "t": "The neighbour’s dog",
+          "r": "lost"
+        },
+        {
+          "t": "A polar bear",
+          "r": "lost"
+        }
+      ],
+      "why": "\"On\" gives it away: he didn’t come home alone, and penguins like cold water."
+    },
+    {
+      "id": "adj2-st-12",
+      "i": 32,
+      "w": "utile",
+      "v": "wit@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le grille-pain",
+              "g": "m",
+              "en": "a toaster"
+            },
+            {
+              "w": "le presse-agrumes",
+              "g": "m",
+              "en": "a juicer"
+            },
+            {
+              "w": "le moulin à café",
+              "g": "m",
+              "en": "a coffee grinder"
+            },
+            {
+              "w": "le robot de cuisine",
+              "g": "m",
+              "en": "a food processor"
+            },
+            {
+              "w": "la bouilloire",
+              "g": "f",
+              "en": "a kettle"
+            },
+            {
+              "w": "la sorbetière",
+              "g": "f",
+              "en": "an ice cream maker"
+            },
+            {
+              "w": "la yaourtière",
+              "g": "f",
+              "en": "a yoghurt maker"
+            },
+            {
+              "w": "la machine à pâtes",
+              "g": "f",
+              "en": "a pasta machine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le grille-pain",
+              "g": "m",
+              "en": "a toaster"
+            },
+            {
+              "w": "le presse-agrumes",
+              "g": "m",
+              "en": "a juicer"
+            },
+            {
+              "w": "le moulin à café",
+              "g": "m",
+              "en": "a coffee grinder"
+            },
+            {
+              "w": "le robot de cuisine",
+              "g": "m",
+              "en": "a food processor"
+            },
+            {
+              "w": "la bouilloire",
+              "g": "f",
+              "en": "a kettle"
+            },
+            {
+              "w": "la sorbetière",
+              "g": "f",
+              "en": "an ice cream maker"
+            },
+            {
+              "w": "la yaourtière",
+              "g": "f",
+              "en": "a yoghurt maker"
+            },
+            {
+              "w": "la machine à pâtes",
+              "g": "f",
+              "en": "a pasta machine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mon oncle m’a offert un {A} et un {B}. Le {A} est très utile : il tient la porte de la cuisine. Le {B}, je l’allume, même.",
+        "f": "Mon oncle m’a offert une {A} et une {B}. La {A} est très utile : elle tient la porte de la cuisine. La {B}, je l’allume, même."
+      },
+      "en": "My uncle gave me {A+} and {B+}. The {A} is very useful: it holds the kitchen door open. The {B} I even switch on.",
+      "ask": "Which present does he use in the normal way?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both of them",
+          "r": "added"
+        },
+        {
+          "t": "The one he calls very useful",
+          "r": "literal"
+        },
+        {
+          "t": "Neither of them",
+          "r": "lost"
+        },
+        {
+          "t": "One he bought himself",
+          "r": "lost"
+        }
+      ],
+      "why": "The {A} is only \"useful\" as a doorstop. The {B} is the one he switches on."
+    },
+    {
+      "id": "adj2-st-13",
+      "i": 15,
+      "w": "occupé/e",
+      "v": "literal@5",
+      "say": "Vous étiez occupé jusqu’à six heures, disiez-vous. Je vous ai vu au parc à quatre heures. Le canard venait quand vous l’appeliez.",
+      "en": "You were busy until six, you said. I saw you in the park at four. The duck came when you called it.",
+      "ask": "What has he worked out?",
+      "answers": [
+        {
+          "t": "You go to the park instead of working",
+          "r": "right"
+        },
+        {
+          "t": "You finished your work early",
+          "r": "literal"
+        },
+        {
+          "t": "You only fed the duck that once",
+          "r": "part"
+        },
+        {
+          "t": "You want to buy a duck",
+          "r": "lost"
+        },
+        {
+          "t": "You were looking for him",
+          "r": "lost"
+        },
+        {
+          "t": "You were ill that day",
+          "r": "lost"
+        }
+      ],
+      "why": "The time says you weren’t busy, and a duck that knows you says it wasn’t the first visit."
+    },
+    {
+      "id": "adj2-st-14",
+      "i": 33,
+      "w": "moderne",
+      "v": "cynic@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le théâtre",
+              "g": "m",
+              "en": "a theatre"
+            },
+            {
+              "w": "le musée",
+              "g": "m",
+              "en": "a museum"
+            },
+            {
+              "w": "le marché",
+              "g": "m",
+              "en": "a market"
+            },
+            {
+              "w": "le cinéma",
+              "g": "m",
+              "en": "a cinema"
+            },
+            {
+              "w": "la gare",
+              "g": "f",
+              "en": "a station"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a library"
+            },
+            {
+              "w": "la piscine",
+              "g": "f",
+              "en": "a swimming pool"
+            },
+            {
+              "w": "la mairie",
+              "g": "f",
+              "en": "a town hall"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le théâtre",
+              "g": "m",
+              "en": "a theatre"
+            },
+            {
+              "w": "le musée",
+              "g": "m",
+              "en": "a museum"
+            },
+            {
+              "w": "le marché",
+              "g": "m",
+              "en": "a market"
+            },
+            {
+              "w": "le cinéma",
+              "g": "m",
+              "en": "a cinema"
+            },
+            {
+              "w": "la gare",
+              "g": "f",
+              "en": "a station"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a library"
+            },
+            {
+              "w": "la piscine",
+              "g": "f",
+              "en": "a swimming pool"
+            },
+            {
+              "w": "la mairie",
+              "g": "f",
+              "en": "a town hall"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Tout est moderne dans le nouveau {A}. Les portes, les lampes, les chaises. Personne ne trouve l’interrupteur. Le vieux {B} me manque.",
+        "f": "Tout est moderne dans la nouvelle {A}. Les portes, les lampes, les chaises. Personne ne trouve l’interrupteur. La vieille {B} me manque."
+      },
+      "en": "Everything is modern in the new {A}. The doors, the lamps, the chairs. Nobody can find the light switch. I miss the old {B}.",
+      "ask": "Where did he feel most at home?",
+      "answers": [
+        {
+          "t": "In the old {B}",
+          "r": "right"
+        },
+        {
+          "t": "In the new {A}",
+          "r": "refused"
+        },
+        {
+          "t": "In both, just as much",
+          "r": "added"
+        },
+        {
+          "t": "Where the lamps are most modern",
+          "r": "literal"
+        },
+        {
+          "t": "In the dark at home",
+          "r": "lost"
+        },
+        {
+          "t": "Where there are most chairs",
+          "r": "lost"
+        }
+      ],
+      "why": "He lists everything modern, but the only thing he misses is the old {B}."
+    },
+    {
+      "id": "adj2-st-15",
+      "i": 11,
+      "w": "sombre",
+      "v": "undecided@3",
+      "say": "L’escalier est sombre. J’allume ? Je réveille tout le monde. Je n’allume pas ? Je réveille tout le monde en tombant.",
+      "en": "The stairs are dark. Do I turn on the light? I’ll wake everyone. Don’t I? I’ll wake everyone when I fall.",
+      "ask": "Why can’t he decide?",
+      "answers": [
+        {
+          "t": "Both choices wake the family",
+          "r": "right"
+        },
+        {
+          "t": "He can’t find the switch",
+          "r": "literal"
+        },
+        {
+          "t": "The light hurts his eyes",
+          "r": "part"
+        },
+        {
+          "t": "He’s afraid of the dark",
+          "r": "lost"
+        },
+        {
+          "t": "The lamp is broken",
+          "r": "lost"
+        },
+        {
+          "t": "Everyone is awake already",
+          "r": "lost"
+        }
+      ],
+      "why": "With the light or with the fall, the result is the same."
+    },
+    {
+      "id": "adj2-st-16",
+      "i": 21,
+      "w": "dangereux/euse",
+      "v": "joker@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le perroquet",
+              "g": "m",
+              "en": "a parrot"
+            },
+            {
+              "w": "le lapin",
+              "g": "m",
+              "en": "a rabbit"
+            },
+            {
+              "w": "le chat",
+              "g": "m",
+              "en": "a cat"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la perruche",
+              "g": "f",
+              "en": "a parakeet"
+            },
+            {
+              "w": "la dinde",
+              "g": "f",
+              "en": "a turkey"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le perroquet",
+              "g": "m",
+              "en": "a parrot"
+            },
+            {
+              "w": "le lapin",
+              "g": "m",
+              "en": "a rabbit"
+            },
+            {
+              "w": "le chat",
+              "g": "m",
+              "en": "a cat"
+            },
+            {
+              "w": "le canard",
+              "g": "m",
+              "en": "a duck"
+            },
+            {
+              "w": "la poule",
+              "g": "f",
+              "en": "a hen"
+            },
+            {
+              "w": "la tortue",
+              "g": "f",
+              "en": "a tortoise"
+            },
+            {
+              "w": "la perruche",
+              "g": "f",
+              "en": "a parakeet"
+            },
+            {
+              "w": "la dinde",
+              "g": "f",
+              "en": "a turkey"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Mon {A} n’est pas dangereux, il aime juste les chevilles. Mais ne tournez jamais le dos à mon {B}.",
+        "f": "Ma {A} n’est pas dangereuse, elle aime juste les chevilles. Mais ne tournez jamais le dos à ma {B}."
+      },
+      "en": "My {A} isn’t dangerous, it just likes ankles. But never turn your back on my {B}.",
+      "ask": "Which animal should you watch out for most?",
+      "answers": [
+        {
+          "t": "His {B}",
+          "r": "right"
+        },
+        {
+          "t": "His {A}",
+          "r": "refused"
+        },
+        {
+          "t": "Both, equally",
+          "r": "added"
+        },
+        {
+          "t": "Neither, they’re harmless",
+          "r": "literal"
+        },
+        {
+          "t": "The neighbour’s dog",
+          "r": "lost"
+        },
+        {
+          "t": "The one you have at home",
+          "r": "lost"
+        }
+      ],
+      "why": "The ankles are bad enough, but the {B} is the one you never turn your back on."
+    },
+    {
+      "id": "adj2-st-17",
+      "i": 12,
+      "w": "clair/e",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le salon",
+              "g": "m",
+              "en": "a living room"
+            },
+            {
+              "w": "le bureau",
+              "g": "m",
+              "en": "a study"
+            },
+            {
+              "w": "le studio",
+              "g": "m",
+              "en": "a studio"
+            },
+            {
+              "w": "le séjour",
+              "g": "m",
+              "en": "a sitting room"
+            },
+            {
+              "w": "la chambre",
+              "g": "f",
+              "en": "a bedroom"
+            },
+            {
+              "w": "la véranda",
+              "g": "f",
+              "en": "a glass porch"
+            },
+            {
+              "w": "la mansarde",
+              "g": "f",
+              "en": "an attic room"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a library"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le salon",
+              "g": "m",
+              "en": "a living room"
+            },
+            {
+              "w": "le bureau",
+              "g": "m",
+              "en": "a study"
+            },
+            {
+              "w": "le studio",
+              "g": "m",
+              "en": "a studio"
+            },
+            {
+              "w": "le séjour",
+              "g": "m",
+              "en": "a sitting room"
+            },
+            {
+              "w": "la chambre",
+              "g": "f",
+              "en": "a bedroom"
+            },
+            {
+              "w": "la véranda",
+              "g": "f",
+              "en": "a glass porch"
+            },
+            {
+              "w": "la mansarde",
+              "g": "f",
+              "en": "an attic room"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a library"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} est très clair. Du soleil partout. Toute la journée. Mets mes affaires dans le {B}.",
+        "f": "La {A} est très claire. Du soleil partout. Toute la journée. Mets mes affaires dans la {B}."
+      },
+      "en": "The {A} is very bright. Sun everywhere. All day. Put my things in the {B}.",
+      "ask": "Why doesn’t she want the {A}?",
+      "answers": [
+        {
+          "t": "It’s too sunny for her",
+          "r": "right"
+        },
+        {
+          "t": "It hasn’t got enough light",
+          "r": "literal"
+        },
+        {
+          "t": "It gets too cold in winter",
+          "r": "part"
+        },
+        {
+          "t": "It’s too small for her things",
+          "r": "lost"
+        },
+        {
+          "t": "It costs too much",
+          "r": "lost"
+        },
+        {
+          "t": "Somebody else has taken it",
+          "r": "lost"
+        }
+      ],
+      "why": "For others, sun all day is a good thing. She lists it as a complaint."
+    },
+    {
+      "id": "adj2-st-18",
+      "i": 18,
+      "w": "important/e",
+      "v": "wit@3",
+      "say": "J’adorerais t’aider à déménager, mais ce jour-là, j’ai quelque chose de très important. C’était quel jour, déjà ?",
+      "en": "I’d love to help you move, but I’ve got something very important on that day. Which day was it again?",
+      "ask": "Why isn’t he going to help?",
+      "answers": [
+        {
+          "t": "He doesn’t feel like it",
+          "r": "right"
+        },
+        {
+          "t": "He has an important appointment",
+          "r": "literal"
+        },
+        {
+          "t": "He can only come in the evening",
+          "r": "part"
+        },
+        {
+          "t": "He’s moving house that day too",
+          "r": "lost"
+        },
+        {
+          "t": "He has hurt his back",
+          "r": "lost"
+        },
+        {
+          "t": "He’ll be abroad",
+          "r": "lost"
+        }
+      ],
+      "why": "He’s busy that day before he even knows which day it is."
+    },
+    {
+      "id": "adj2-st-19",
+      "i": 29,
+      "w": "épais/se",
+      "v": "literal@5",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le catalogue",
+              "g": "m",
+              "en": "a catalogue"
+            },
+            {
+              "w": "le livre de cuisine",
+              "g": "m",
+              "en": "a cookbook"
+            },
+            {
+              "w": "le guide de voyage",
+              "g": "m",
+              "en": "a travel guide"
+            },
+            {
+              "w": "le magazine",
+              "g": "m",
+              "en": "a magazine"
+            },
+            {
+              "w": "la biographie",
+              "g": "f",
+              "en": "a biography"
+            },
+            {
+              "w": "la revue",
+              "g": "f",
+              "en": "a journal"
+            },
+            {
+              "w": "la bande dessinée",
+              "g": "f",
+              "en": "a comic book"
+            },
+            {
+              "w": "la brochure",
+              "g": "f",
+              "en": "a brochure"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le catalogue",
+              "g": "m",
+              "en": "a catalogue"
+            },
+            {
+              "w": "le livre de cuisine",
+              "g": "m",
+              "en": "a cookbook"
+            },
+            {
+              "w": "le guide de voyage",
+              "g": "m",
+              "en": "a travel guide"
+            },
+            {
+              "w": "le magazine",
+              "g": "m",
+              "en": "a magazine"
+            },
+            {
+              "w": "la biographie",
+              "g": "f",
+              "en": "a biography"
+            },
+            {
+              "w": "la revue",
+              "g": "f",
+              "en": "a journal"
+            },
+            {
+              "w": "la bande dessinée",
+              "g": "f",
+              "en": "a comic book"
+            },
+            {
+              "w": "la brochure",
+              "g": "f",
+              "en": "a brochure"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Vous vouliez une lecture rapide. Le {A} est épais, mais ce sont surtout des photos. Le {B} est fin et contient une seule phrase, très longue. J’ai apporté le {A}.",
+        "f": "Vous vouliez une lecture rapide. La {A} est épaisse, mais ce sont surtout des images. La {B} est fine et contient une seule phrase, très longue. J’ai apporté la {A}."
+      },
+      "en": "You wanted a quick read. The {A} is thick, but it’s mostly pictures. The {B} is thin and contains one single, very long sentence. I’ve brought the {A}.",
+      "ask": "Which is quicker to read, according to him?",
+      "answers": [
+        {
+          "t": "The {A}",
+          "r": "right"
+        },
+        {
+          "t": "The {B}",
+          "r": "refused"
+        },
+        {
+          "t": "They take exactly as long",
+          "r": "added"
+        },
+        {
+          "t": "The thinner one, of course",
+          "r": "literal"
+        },
+        {
+          "t": "A third one he left at home",
+          "r": "lost"
+        },
+        {
+          "t": "Neither, they’re both boring",
+          "r": "lost"
+        }
+      ],
+      "why": "Thick doesn’t mean slow: the {A} is mostly pictures."
+    },
+    {
+      "id": "adj2-st-20",
+      "i": 20,
+      "w": "vrai/e",
+      "v": "cynic@4",
+      "say": "C’est un vrai Picasso, dit-il. Il l’a acheté dans une station-service. Avec un café.",
+      "en": "It’s a real Picasso, he says. He bought it at a petrol station. With a coffee.",
+      "ask": "What does the speaker think of the painting?",
+      "answers": [
+        {
+          "t": "It’s a fake",
+          "r": "right"
+        },
+        {
+          "t": "It’s a real Picasso",
+          "r": "literal"
+        },
+        {
+          "t": "It’s real, but damaged",
+          "r": "part"
+        },
+        {
+          "t": "It was too expensive",
+          "r": "lost"
+        },
+        {
+          "t": "It would look good in a kitchen",
+          "r": "lost"
+        },
+        {
+          "t": "It was stolen",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody sells real Picassos next to the coffee machine."
+    },
+    {
+      "id": "adj2-st-21",
+      "i": 1,
+      "w": "étroit/e",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chemin",
+              "g": "m",
+              "en": "a path"
+            },
+            {
+              "w": "le pont",
+              "g": "m",
+              "en": "a bridge"
+            },
+            {
+              "w": "le tunnel",
+              "g": "m",
+              "en": "a tunnel"
+            },
+            {
+              "w": "le sentier",
+              "g": "m",
+              "en": "a trail"
+            },
+            {
+              "w": "la rue",
+              "g": "f",
+              "en": "a street"
+            },
+            {
+              "w": "la route",
+              "g": "f",
+              "en": "a road"
+            },
+            {
+              "w": "la ruelle",
+              "g": "f",
+              "en": "an alley"
+            },
+            {
+              "w": "la passerelle",
+              "g": "f",
+              "en": "a footbridge"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chemin",
+              "g": "m",
+              "en": "a path"
+            },
+            {
+              "w": "le pont",
+              "g": "m",
+              "en": "a bridge"
+            },
+            {
+              "w": "le tunnel",
+              "g": "m",
+              "en": "a tunnel"
+            },
+            {
+              "w": "le sentier",
+              "g": "m",
+              "en": "a trail"
+            },
+            {
+              "w": "la rue",
+              "g": "f",
+              "en": "a street"
+            },
+            {
+              "w": "la route",
+              "g": "f",
+              "en": "a road"
+            },
+            {
+              "w": "la ruelle",
+              "g": "f",
+              "en": "an alley"
+            },
+            {
+              "w": "la passerelle",
+              "g": "f",
+              "en": "a footbridge"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} étroit ou le grand {B} ? Le {A} est plus joli. Mais si une vache arrive ? Quelqu’un doit reculer. Moi ? La vache ? Bon, le {B}.",
+        "f": "La {A} étroite ou la grande {B} ? La {A} est plus jolie. Mais si une vache arrive ? Quelqu’un doit reculer. Moi ? La vache ? Bon, la {B}."
+      },
+      "en": "The narrow {A} or the big {B}? The {A} is prettier. But what if a cow comes? Someone will have to back up. Me? The cow? All right, the {B}.",
+      "ask": "Which way does he go in the end?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "First the {A}, then the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The way the cow chooses",
+          "r": "literal"
+        },
+        {
+          "t": "He turns round and goes home",
+          "r": "lost"
+        },
+        {
+          "t": "The prettier way",
+          "r": "lost"
+        }
+      ],
+      "why": "The thought of a cow on the narrow {A} makes him choose the {B}."
+    },
+    {
+      "id": "adj2-st-22",
+      "i": 2,
+      "w": "profond/e",
+      "v": "joker@3",
+      "say": "Je voulais savoir si la rivière était profonde. Maintenant, mes chaussures le savent, ma chemise aussi, et mon téléphone.",
+      "en": "I wanted to know if the river was deep. Now my shoes know, my shirt too, and my phone.",
+      "ask": "What happened to him?",
+      "answers": [
+        {
+          "t": "He went under",
+          "r": "right"
+        },
+        {
+          "t": "He looked it up on his phone",
+          "r": "literal"
+        },
+        {
+          "t": "Only his feet got wet",
+          "r": "part"
+        },
+        {
+          "t": "He left his clothes on the shore",
+          "r": "lost"
+        },
+        {
+          "t": "He crossed by the bridge",
+          "r": "lost"
+        },
+        {
+          "t": "He lost his shoes in the mud",
+          "r": "lost"
+        }
+      ],
+      "why": "The list goes from the shoes up: the river was deeper than he thought."
+    },
+    {
+      "id": "adj2-st-23",
+      "i": 30,
+      "w": "faible",
+      "v": "fewwords@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le tabouret",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "le fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "le banc",
+              "g": "m",
+              "en": "a bench"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "la chaise",
+              "g": "f",
+              "en": "a chair"
+            },
+            {
+              "w": "la banquette",
+              "g": "f",
+              "en": "a banquette"
+            },
+            {
+              "w": "la chaise longue",
+              "g": "f",
+              "en": "a deckchair"
+            },
+            {
+              "w": "la chaise de jardin",
+              "g": "f",
+              "en": "a garden chair"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le tabouret",
+              "g": "m",
+              "en": "a stool"
+            },
+            {
+              "w": "le fauteuil",
+              "g": "m",
+              "en": "an armchair"
+            },
+            {
+              "w": "le banc",
+              "g": "m",
+              "en": "a bench"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "la chaise",
+              "g": "f",
+              "en": "a chair"
+            },
+            {
+              "w": "la banquette",
+              "g": "f",
+              "en": "a banquette"
+            },
+            {
+              "w": "la chaise longue",
+              "g": "f",
+              "en": "a deckchair"
+            },
+            {
+              "w": "la chaise de jardin",
+              "g": "f",
+              "en": "a garden chair"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} a un pied trop faible. Prends le {B}. Je suis au garage avec l’autre.",
+        "f": "La {A} a un pied trop faible. Prends la {B}. Je suis au garage avec l’autre."
+      },
+      "en": "The {A} has a leg that’s too weak. Take the {B}. I’m in the garage with the other one.",
+      "ask": "What is he going to do in the garage?",
+      "answers": [
+        {
+          "t": "Mend the {A}",
+          "r": "right"
+        },
+        {
+          "t": "Mend the {B}",
+          "r": "refused"
+        },
+        {
+          "t": "Mend the {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "Sit there in peace",
+          "r": "literal"
+        },
+        {
+          "t": "Throw the {A} away",
+          "r": "part"
+        },
+        {
+          "t": "Look for a third seat",
+          "r": "lost"
+        }
+      ],
+      "why": "He doesn’t say so, but he takes the one with the weak leg to fix it."
+    },
+    {
+      "id": "adj2-st-24",
+      "i": 10,
+      "w": "dur/e",
+      "v": "polite@4",
+      "say": "Votre nougat est délicieux. Dur ? Non, non, pas du tout. Auriez-vous un marteau ? C’est pour autre chose.",
+      "en": "Your nougat is delicious. Hard? No, no, not at all. Would you have a hammer? It’s for something else.",
+      "ask": "What does he need the hammer for?",
+      "answers": [
+        {
+          "t": "To break the nougat",
+          "r": "right"
+        },
+        {
+          "t": "For something else entirely",
+          "r": "literal"
+        },
+        {
+          "t": "To crack some nuts",
+          "r": "part"
+        },
+        {
+          "t": "To hang up a picture",
+          "r": "lost"
+        },
+        {
+          "t": "To mend your chair",
+          "r": "lost"
+        },
+        {
+          "t": "To scare off a dog",
+          "r": "lost"
+        }
+      ],
+      "why": "He’s too polite to say that it’s as hard as stone."
+    },
+    {
+      "id": "adj2-st-25",
+      "i": 13,
+      "w": "riche",
+      "v": "bigtalk@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le château",
+              "g": "m",
+              "en": "a castle"
+            },
+            {
+              "w": "le yacht",
+              "g": "m",
+              "en": "a yacht"
+            },
+            {
+              "w": "le palais",
+              "g": "m",
+              "en": "a palace"
+            },
+            {
+              "w": "le jet privé",
+              "g": "m",
+              "en": "a private jet"
+            },
+            {
+              "w": "la villa",
+              "g": "f",
+              "en": "a villa"
+            },
+            {
+              "w": "la montagne",
+              "g": "f",
+              "en": "a mountain"
+            },
+            {
+              "w": "la limousine",
+              "g": "f",
+              "en": "a limousine"
+            },
+            {
+              "w": "la fusée",
+              "g": "f",
+              "en": "a rocket"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le café",
+              "g": "m",
+              "en": "a coffee"
+            },
+            {
+              "w": "le sandwich",
+              "g": "m",
+              "en": "a sandwich"
+            },
+            {
+              "w": "le croissant",
+              "g": "m",
+              "en": "a croissant"
+            },
+            {
+              "w": "le ticket de métro",
+              "g": "m",
+              "en": "a metro ticket"
+            },
+            {
+              "w": "la crêpe",
+              "g": "f",
+              "en": "a pancake"
+            },
+            {
+              "w": "la limonade",
+              "g": "f",
+              "en": "a lemonade"
+            },
+            {
+              "w": "la pomme",
+              "g": "f",
+              "en": "an apple"
+            },
+            {
+              "w": "la carte postale",
+              "g": "f",
+              "en": "a postcard"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Quand je serai riche, j’achèterai un {A}. C’est une question de temps. Tu me prêtes de l’argent pour un {B} ?",
+        "f": "Quand je serai riche, j’achèterai une {A}. C’est une question de temps. Tu me prêtes de l’argent pour une {B} ?"
+      },
+      "en": "When I’m rich, I’ll buy {A+}. It’s a question of time. Will you lend me the money for {B+}?",
+      "ask": "What does he want help with now?",
+      "answers": [
+        {
+          "t": "Paying for {B+}",
+          "r": "right"
+        },
+        {
+          "t": "Paying for {A+}",
+          "r": "refused"
+        },
+        {
+          "t": "Paying for {A+} and {B+}",
+          "r": "added"
+        },
+        {
+          "t": "Counting his millions",
+          "r": "literal"
+        },
+        {
+          "t": "Finding a job",
+          "r": "lost"
+        },
+        {
+          "t": "Saving some money",
+          "r": "lost"
+        }
+      ],
+      "why": "The dreams are big, but today he can’t even afford {B+}."
+    },
+    {
+      "id": "adj2-st-26",
+      "i": 7,
+      "w": "mouillé/e",
+      "v": "fussy@4",
+      "say": "Entrez, entrez. Vos bottes sont mouillées, le tapis est blanc et je suis parfaitement calme. Ça ne se voit pas ?",
+      "en": "Come in, come in. Your boots are wet, the rug is white and I’m perfectly calm. Can’t you tell?",
+      "ask": "How does he feel?",
+      "answers": [
+        {
+          "t": "He’s suffering for his rug",
+          "r": "right"
+        },
+        {
+          "t": "He’s perfectly calm",
+          "r": "literal"
+        },
+        {
+          "t": "He’s worried your feet are cold",
+          "r": "part"
+        },
+        {
+          "t": "He’s sleepy",
+          "r": "lost"
+        },
+        {
+          "t": "He’s bored",
+          "r": "lost"
+        },
+        {
+          "t": "He’s jealous of your boots",
+          "r": "lost"
+        }
+      ],
+      "why": "Someone who is calm doesn’t list the boots and the rug first."
+    },
+    {
+      "id": "adj2-st-27",
+      "i": 25,
+      "w": "bizarre",
+      "v": "whirlwind@4",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chapeau",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "le bonnet",
+              "g": "m",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "le parapluie",
+              "g": "m",
+              "en": "an umbrella"
+            },
+            {
+              "w": "le foulard",
+              "g": "m",
+              "en": "a scarf"
+            },
+            {
+              "w": "la montre",
+              "g": "f",
+              "en": "a watch"
+            },
+            {
+              "w": "la veste",
+              "g": "f",
+              "en": "a jacket"
+            },
+            {
+              "w": "la casquette",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "la ceinture",
+              "g": "f",
+              "en": "a belt"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le tambour",
+              "g": "m",
+              "en": "a drum"
+            },
+            {
+              "w": "le kayak",
+              "g": "m",
+              "en": "a kayak"
+            },
+            {
+              "w": "le cerf-volant",
+              "g": "m",
+              "en": "a kite"
+            },
+            {
+              "w": "le trombone",
+              "g": "m",
+              "en": "a trombone"
+            },
+            {
+              "w": "la trompette",
+              "g": "f",
+              "en": "a trumpet"
+            },
+            {
+              "w": "la guitare",
+              "g": "f",
+              "en": "a guitar"
+            },
+            {
+              "w": "la harpe",
+              "g": "f",
+              "en": "a harp"
+            },
+            {
+              "w": "la barque",
+              "g": "f",
+              "en": "a rowing boat"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Un homme bizarre sur le ferry voulait mon {A}, et maintenant j’ai un {B} ! Je ne sais pas quoi en faire. Quelle journée !",
+        "f": "Un homme bizarre sur le ferry voulait ma {A}, et maintenant j’ai une {B} ! Je ne sais pas quoi en faire. Quelle journée !"
+      },
+      "en": "A strange man on the ferry wanted my {A}, and now I have {B+}! I don’t know what to do with it. What a day!",
+      "ask": "What did he bring home?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The strange man",
+          "r": "literal"
+        },
+        {
+          "t": "Nothing at all",
+          "r": "lost"
+        },
+        {
+          "t": "A lot of money",
+          "r": "lost"
+        }
+      ],
+      "why": "They swapped: the man got the {A}, and he got the {B}."
+    },
+    {
+      "id": "adj2-st-28",
+      "i": 14,
+      "w": "pauvre",
+      "v": "wit@3",
+      "say": "Mon cousin est trop pauvre pour me rendre mes vingt euros. C’était écrit sur sa carte postale de Guadeloupe.",
+      "en": "My cousin is too poor to give me back my twenty euros. It said so on his postcard from Guadeloupe.",
+      "ask": "Why isn’t he getting his money back?",
+      "answers": [
+        {
+          "t": "His cousin prefers to spend it",
+          "r": "right"
+        },
+        {
+          "t": "His cousin has no money",
+          "r": "literal"
+        },
+        {
+          "t": "His cousin has lost his wallet",
+          "r": "part"
+        },
+        {
+          "t": "His cousin has forgotten the loan",
+          "r": "lost"
+        },
+        {
+          "t": "He has told his cousin to keep it",
+          "r": "lost"
+        },
+        {
+          "t": "The post is slow",
+          "r": "lost"
+        }
+      ],
+      "why": "Someone who sends postcards from Guadeloupe isn’t that poor."
+    },
+    {
+      "id": "adj2-st-29",
+      "i": 0,
+      "w": "large",
+      "v": "literal@5",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le bureau",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le buffet",
+              "g": "m",
+              "en": "a sideboard"
+            },
+            {
+              "w": "la commode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a bookcase"
+            },
+            {
+              "w": "la table",
+              "g": "f",
+              "en": "a table"
+            },
+            {
+              "w": "la vitrine",
+              "g": "f",
+              "en": "a glass cabinet"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le bureau",
+              "g": "m",
+              "en": "a desk"
+            },
+            {
+              "w": "le canapé",
+              "g": "m",
+              "en": "a sofa"
+            },
+            {
+              "w": "le piano",
+              "g": "m",
+              "en": "a piano"
+            },
+            {
+              "w": "le buffet",
+              "g": "m",
+              "en": "a sideboard"
+            },
+            {
+              "w": "la commode",
+              "g": "f",
+              "en": "a chest of drawers"
+            },
+            {
+              "w": "la bibliothèque",
+              "g": "f",
+              "en": "a bookcase"
+            },
+            {
+              "w": "la table",
+              "g": "f",
+              "en": "a table"
+            },
+            {
+              "w": "la vitrine",
+              "g": "f",
+              "en": "a glass cabinet"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} est plus large que votre porte. Le {B}, non. Moi aussi, je préfère le {A}, mais il devrait vivre au jardin.",
+        "f": "La {A} est plus large que votre porte. La {B}, non. Moi aussi, je préfère la {A}, mais elle devrait vivre au jardin."
+      },
+      "en": "The {A} is wider than your door. The {B} isn’t. I prefer the {A} too, but it would have to live in the garden.",
+      "ask": "Which one should you buy?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The {A}, for the garden",
+          "r": "literal"
+        },
+        {
+          "t": "Neither, they’re both too wide",
+          "r": "lost"
+        },
+        {
+          "t": "A wider door",
+          "r": "lost"
+        }
+      ],
+      "why": "The nicer one is no use if it doesn’t go through the door."
+    },
+    {
+      "id": "adj2-st-30",
+      "i": 19,
+      "w": "possible",
+      "v": "cynic@4",
+      "say": "Est-il possible qu’il arrive à l’heure aujourd’hui ? Oui. Il est aussi possible qu’il neige en août.",
+      "en": "Is it possible that he’ll be on time today? Yes. It’s also possible that it’ll snow in August.",
+      "ask": "When does he think his friend will come?",
+      "answers": [
+        {
+          "t": "Late, as always",
+          "r": "right"
+        },
+        {
+          "t": "Exactly on time",
+          "r": "literal"
+        },
+        {
+          "t": "Only a minute late",
+          "r": "part"
+        },
+        {
+          "t": "Some time in August",
+          "r": "lost"
+        },
+        {
+          "t": "As soon as it snows",
+          "r": "lost"
+        },
+        {
+          "t": "A little early",
+          "r": "lost"
+        }
+      ],
+      "why": "He compares it with something that never happens."
+    },
+    {
+      "id": "adj2-st-31",
+      "i": 26,
+      "w": "différent/e",
+      "v": "undecided@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le chapeau",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "le béret",
+              "g": "m",
+              "en": "a beret"
+            },
+            {
+              "w": "le bonnet",
+              "g": "m",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "le casque",
+              "g": "m",
+              "en": "a helmet"
+            },
+            {
+              "w": "la casquette",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "la toque",
+              "g": "f",
+              "en": "a fur hat"
+            },
+            {
+              "w": "la capeline",
+              "g": "f",
+              "en": "a sun hat"
+            },
+            {
+              "w": "la visière",
+              "g": "f",
+              "en": "a visor"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le chapeau",
+              "g": "m",
+              "en": "a hat"
+            },
+            {
+              "w": "le béret",
+              "g": "m",
+              "en": "a beret"
+            },
+            {
+              "w": "le bonnet",
+              "g": "m",
+              "en": "a woolly hat"
+            },
+            {
+              "w": "le casque",
+              "g": "m",
+              "en": "a helmet"
+            },
+            {
+              "w": "la casquette",
+              "g": "f",
+              "en": "a cap"
+            },
+            {
+              "w": "la toque",
+              "g": "f",
+              "en": "a fur hat"
+            },
+            {
+              "w": "la capeline",
+              "g": "f",
+              "en": "a sun hat"
+            },
+            {
+              "w": "la visière",
+              "g": "f",
+              "en": "a visor"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Le {A} et le {B} sont si différents. Le {A} est bon pour mon visage. Le {B} est bon pour mon portefeuille. Je peux demander de l’argent à mon visage ? Non. D’accord, portefeuille, tu gagnes.",
+        "f": "La {A} et la {B} sont si différentes. La {A} est bonne pour mon visage. La {B} est bonne pour mon portefeuille. Je peux demander de l’argent à mon visage ? Non. D’accord, portefeuille, tu gagnes."
+      },
+      "en": "The {A} and the {B} are so different. The {A} is good for my face. The {B} is good for my wallet. Can I ask my face for money? No. All right, wallet, you win.",
+      "ask": "Which one does he buy?",
+      "answers": [
+        {
+          "t": "The {B}",
+          "r": "right"
+        },
+        {
+          "t": "The {A}",
+          "r": "refused"
+        },
+        {
+          "t": "The {A} and the {B}",
+          "r": "added"
+        },
+        {
+          "t": "The one that suits him best",
+          "r": "literal"
+        },
+        {
+          "t": "Neither, he goes home",
+          "r": "lost"
+        },
+        {
+          "t": "A new wallet",
+          "r": "lost"
+        }
+      ],
+      "why": "The wallet wins, and the wallet wants the {B}."
+    },
+    {
+      "id": "adj2-st-32",
+      "i": 23,
+      "w": "sain/e",
+      "v": "joker@3",
+      "say": "J’ai une vie très saine. Je prends l’escalier tous les jours. Roulant, mais c’est un escalier.",
+      "en": "I have a very healthy life. I take the stairs every day. Moving ones, but they’re stairs.",
+      "ask": "How much exercise does he get?",
+      "answers": [
+        {
+          "t": "Hardly any",
+          "r": "right"
+        },
+        {
+          "t": "He climbs stairs every day",
+          "r": "literal"
+        },
+        {
+          "t": "A little, but only at weekends",
+          "r": "part"
+        },
+        {
+          "t": "He runs before breakfast",
+          "r": "lost"
+        },
+        {
+          "t": "More than his doctor wants",
+          "r": "lost"
+        },
+        {
+          "t": "Two hours at the gym",
+          "r": "lost"
+        }
+      ],
+      "why": "An \"escalier roulant\" is an escalator: he just stands there."
+    },
+    {
+      "id": "adj2-st-33",
+      "i": 8,
+      "w": "sec/sèche",
+      "v": "deadpan@3",
+      "plugs": {
+        "A": {
+          "list": [
+            {
+              "w": "le livre",
+              "g": "m",
+              "en": "a book"
+            },
+            {
+              "w": "le journal",
+              "g": "m",
+              "en": "a newspaper"
+            },
+            {
+              "w": "le dessin",
+              "g": "m",
+              "en": "a drawing"
+            },
+            {
+              "w": "le cahier",
+              "g": "m",
+              "en": "a notebook"
+            },
+            {
+              "w": "la lettre",
+              "g": "f",
+              "en": "a letter"
+            },
+            {
+              "w": "la carte postale",
+              "g": "f",
+              "en": "a postcard"
+            },
+            {
+              "w": "la photo",
+              "g": "f",
+              "en": "a photo"
+            },
+            {
+              "w": "la revue",
+              "g": "f",
+              "en": "a magazine"
+            }
+          ]
+        },
+        "B": {
+          "list": [
+            {
+              "w": "le livre",
+              "g": "m",
+              "en": "a book"
+            },
+            {
+              "w": "le journal",
+              "g": "m",
+              "en": "a newspaper"
+            },
+            {
+              "w": "le dessin",
+              "g": "m",
+              "en": "a drawing"
+            },
+            {
+              "w": "le cahier",
+              "g": "m",
+              "en": "a notebook"
+            },
+            {
+              "w": "la lettre",
+              "g": "f",
+              "en": "a letter"
+            },
+            {
+              "w": "la carte postale",
+              "g": "f",
+              "en": "a postcard"
+            },
+            {
+              "w": "la photo",
+              "g": "f",
+              "en": "a photo"
+            },
+            {
+              "w": "la revue",
+              "g": "f",
+              "en": "a magazine"
+            }
+          ]
+        }
+      },
+      "say": {
+        "m": "Je suis trempée. Ton {A} est trempé. Ton {B} est sec. Il était sous ma veste. On n’est pas obligés d’en parler.",
+        "f": "Je suis trempée. Ta {A} est trempée. Ta {B} est sèche. Elle était sous ma veste. On n’est pas obligés d’en parler."
+      },
+      "en": "I’m soaked. Your {A} is soaked. Your {B} is dry. It was under my jacket. We don’t have to talk about it.",
+      "ask": "Why was your {B} under her jacket?",
+      "answers": [
+        {
+          "t": "She wanted to protect it for you",
+          "r": "right"
+        },
+        {
+          "t": "She didn’t want to talk about it",
+          "r": "literal"
+        },
+        {
+          "t": "She didn’t have a bag",
+          "r": "part"
+        },
+        {
+          "t": "She was going to keep it",
+          "r": "lost"
+        },
+        {
+          "t": "It was the heaviest",
+          "r": "lost"
+        },
+        {
+          "t": "She had forgotten it was there",
+          "r": "lost"
+        }
+      ],
+      "why": "She’d rather get wet herself, but she doesn’t want any thanks."
+    },
+    {
+      "id": "adj2-st-34",
+      "i": 3,
+      "w": "plein/e",
+      "v": "wit@3",
+      "say": "Ma semaine est pleine. Lundi : canapé. Mardi : canapé. Mercredi : encore le canapé, par sécurité.",
+      "en": "My week is full. Monday: sofa. Tuesday: sofa. Wednesday: the sofa again, to be on the safe side.",
+      "ask": "How busy is he this week?",
+      "answers": [
+        {
+          "t": "Not busy at all",
+          "r": "right"
+        },
+        {
+          "t": "He hasn’t got a free minute",
+          "r": "literal"
+        },
+        {
+          "t": "He’s only busy on Wednesday",
+          "r": "part"
+        },
+        {
+          "t": "He has to move three sofas",
+          "r": "lost"
+        },
+        {
+          "t": "He works in a furniture shop",
+          "r": "lost"
+        },
+        {
+          "t": "He’s helping a friend every day",
+          "r": "lost"
+        }
+      ],
+      "why": "The week is full of lying on the sofa."
+    },
+    {
+      "id": "adj2-st-35",
+      "i": 17,
+      "w": "prêt/e",
+      "v": "literal@5",
+      "say": "Vous seriez prêt dans cinq minutes, disiez-vous. Entre-temps, j’ai lu tout le journal. Celui du dimanche.",
+      "en": "You would be ready in five minutes, you said. In the meantime I’ve read the whole newspaper. The Sunday one.",
+      "ask": "How long has it taken?",
+      "answers": [
+        {
+          "t": "Much longer than five minutes",
+          "r": "right"
+        },
+        {
+          "t": "Exactly five minutes",
+          "r": "literal"
+        },
+        {
+          "t": "One minute too long",
+          "r": "part"
+        },
+        {
+          "t": "You were ready at once",
+          "r": "lost"
+        },
+        {
+          "t": "Less than five minutes",
+          "r": "lost"
+        },
+        {
+          "t": "A whole weekend",
+          "r": "lost"
+        }
+      ],
+      "why": "Nobody reads a whole Sunday paper in five minutes."
+    }
+  ],
+  "fits": [
+    {
+      "id": "adj2-wf-1",
+      "i": 24,
+      "w": "célèbre",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il est si ___ qu’il doit dire à tout le monde comment il ___.",
+      "en": "He’s so famous that he has to tell everybody what he’s called.",
+      "options": [
+        [
+          "célèbre",
+          "s’appelle"
+        ],
+        [
+          "grand",
+          "s’appelle"
+        ],
+        [
+          "célèbre",
+          "dort"
+        ],
+        [
+          "riche",
+          "s’appelle"
+        ],
+        [
+          "ponctuel",
+          "s’appelle"
+        ],
+        [
+          "riche",
+          "dort"
+        ]
+      ],
+      "why": "Irony: truly famous people don’t have to say their name."
+    },
+    {
+      "id": "adj2-wf-2",
+      "i": 0,
+      "w": "large",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Le ruisseau n’est pas très ___. Je saute ? Ou je cherche un pont ? Je m’assois et je réfléchis.",
+      "en": "The stream isn’t very wide. Do I jump? Or do I look for a bridge? I’ll sit down and think.",
+      "options": [
+        [
+          "large"
+        ],
+        [
+          "long"
+        ],
+        [
+          "propre"
+        ],
+        [
+          "célèbre"
+        ],
+        [
+          "bruyant"
+        ],
+        [
+          "ancien"
+        ]
+      ],
+      "why": "You can jump over a stream if it isn’t too wide."
+    },
+    {
+      "id": "adj2-wf-3",
+      "i": 32,
+      "w": "utile",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Mon parapluie est très ___, tant qu’il ne ___ pas.",
+      "en": "My umbrella is very useful, as long as it isn’t raining.",
+      "options": [
+        [
+          "utile",
+          "pleut"
+        ],
+        [
+          "mouillé",
+          "pleut"
+        ],
+        [
+          "cassé",
+          "pleut"
+        ],
+        [
+          "utile",
+          "existe"
+        ],
+        [
+          "mouillé",
+          "goutte"
+        ],
+        [
+          "neuf",
+          "existe"
+        ]
+      ],
+      "why": "The joke: an umbrella that only works when nobody needs it."
+    },
+    {
+      "id": "adj2-wf-4",
+      "i": 8,
+      "w": "sec/sèche",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "La peinture n’est pas encore ___. Tu ne peux pas ___ là.",
+      "en": "The paint isn’t dry yet. You can’t sit there.",
+      "options": [
+        [
+          "sèche",
+          "t’asseoir"
+        ],
+        [
+          "mouillée",
+          "t’asseoir"
+        ],
+        [
+          "chère",
+          "t’asseoir"
+        ],
+        [
+          "sèche",
+          "parler"
+        ],
+        [
+          "mouillée",
+          "dormir"
+        ],
+        [
+          "ancienne",
+          "parler"
+        ]
+      ],
+      "why": "Wet paint and your trousers: that’s the warning."
+    },
+    {
+      "id": "adj2-wf-5",
+      "i": 31,
+      "w": "confortable",
+      "v": "polite@4",
+      "gaps": 1,
+      "say": "Restez assis, je vous en prie. Je trouve ce seau très ___. J’ai vécu un an sur un tout petit bateau.",
+      "en": "Please stay in your seat. I find this bucket very comfortable. I lived on a tiny boat for a year.",
+      "options": [
+        [
+          "confortable"
+        ],
+        [
+          "inconfortable"
+        ],
+        [
+          "dangereux"
+        ],
+        [
+          "froid"
+        ],
+        [
+          "mouillé"
+        ],
+        [
+          "petit"
+        ]
+      ],
+      "why": "He wants you to keep your seat, so he says the bucket is comfortable."
+    },
+    {
+      "id": "adj2-wf-6",
+      "i": 13,
+      "w": "riche",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Vendredi, je serai ___. Tu ___ mon déjeuner aujourd’hui ?",
+      "en": "On Friday I’ll be rich. Will you pay for my lunch today?",
+      "options": [
+        [
+          "riche",
+          "paies"
+        ],
+        [
+          "riche",
+          "oublies"
+        ],
+        [
+          "ponctuel",
+          "paies"
+        ],
+        [
+          "bronzé",
+          "paies"
+        ],
+        [
+          "riche",
+          "vends"
+        ],
+        [
+          "ponctuel",
+          "oublies"
+        ]
+      ],
+      "why": "He promises money for Friday because he has none today."
+    },
+    {
+      "id": "adj2-wf-7",
+      "i": 28,
+      "w": "rond/e",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Les assiettes sont ___ et la table est ___. Rien ne va ensemble ! Je ne peux pas manger comme ça.",
+      "en": "The plates are round and the table is square. Nothing goes together! I can’t eat like this.",
+      "options": [
+        [
+          "rondes",
+          "carrée"
+        ],
+        [
+          "carrées",
+          "carrée"
+        ],
+        [
+          "rondes",
+          "ronde"
+        ],
+        [
+          "blanches",
+          "blanche"
+        ],
+        [
+          "vertes",
+          "verte"
+        ],
+        [
+          "anciennes",
+          "ancienne"
+        ]
+      ],
+      "why": "\"Rien ne va ensemble\": the two shapes have to be different."
+    },
+    {
+      "id": "adj2-wf-8",
+      "i": 6,
+      "w": "fermé/e",
+      "v": "whirlwind@4",
+      "gaps": 1,
+      "say": "La porte était ___, alors je suis passé par la fenêtre de la salle de bains. Bonjour !",
+      "en": "The door was closed, so I came in through the bathroom window. Hello!",
+      "options": [
+        [
+          "fermée"
+        ],
+        [
+          "ouverte"
+        ],
+        [
+          "propre"
+        ],
+        [
+          "jolie"
+        ],
+        [
+          "large"
+        ],
+        [
+          "éclairée"
+        ]
+      ],
+      "why": "You climb in through a window when you can’t use the door."
+    },
+    {
+      "id": "adj2-wf-9",
+      "i": 30,
+      "w": "faible",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Je suis trop ___ pour porter les sacs, mais assez ___ pour râler toute la soirée.",
+      "en": "I’m too weak to carry the bags, but strong enough to moan all evening.",
+      "options": [
+        [
+          "faible",
+          "fort"
+        ],
+        [
+          "fort",
+          "faible"
+        ],
+        [
+          "faible",
+          "silencieux"
+        ],
+        [
+          "fort",
+          "fatigué"
+        ],
+        [
+          "faible",
+          "endormi"
+        ],
+        [
+          "heureux",
+          "silencieux"
+        ]
+      ],
+      "why": "\"Mais\" turns it round: no strength for the bags, plenty for the moaning."
+    },
+    {
+      "id": "adj2-wf-10",
+      "i": 20,
+      "w": "vrai/e",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "C’est ___, j’ai dit « à sept heures ». Je n’ai pas dit quel ___.",
+      "en": "It’s true, I said 'at seven'. I didn’t say which day.",
+      "options": [
+        [
+          "vrai",
+          "jour"
+        ],
+        [
+          "faux",
+          "jour"
+        ],
+        [
+          "vrai",
+          "horaire"
+        ],
+        [
+          "faux",
+          "horaire"
+        ],
+        [
+          "nouveau",
+          "horaire"
+        ],
+        [
+          "faux",
+          "soir"
+        ]
+      ],
+      "why": "He admits the time and points out what was missing: the day."
+    },
+    {
+      "id": "adj2-wf-11",
+      "i": 33,
+      "w": "moderne",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "L’hôtel est si ___ qu’il faut ___ pour éteindre la lumière.",
+      "en": "The hotel is so modern that you need an app to turn off the light.",
+      "options": [
+        [
+          "moderne",
+          "une application"
+        ],
+        [
+          "vieux",
+          "une application"
+        ],
+        [
+          "moderne",
+          "une bougie"
+        ],
+        [
+          "modeste",
+          "une application"
+        ],
+        [
+          "vieux",
+          "un mot de passe"
+        ],
+        [
+          "petit",
+          "une application"
+        ]
+      ],
+      "why": "So modern that something simple has become difficult."
+    },
+    {
+      "id": "adj2-wf-12",
+      "i": 26,
+      "w": "différent/e",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "Le vendeur dit que les deux blancs sont très ___, mais pour moi, ils sont pareils. Ce sont mes yeux ?",
+      "en": "The salesman says the two whites are very different, but to me they’re the same. Is it my eyes?",
+      "options": [
+        [
+          "différents"
+        ],
+        [
+          "naturels"
+        ],
+        [
+          "chers"
+        ],
+        [
+          "nouveaux"
+        ],
+        [
+          "modernes"
+        ],
+        [
+          "propres"
+        ]
+      ],
+      "why": "\"Mais… pareils\": the salesman must have said the opposite."
+    },
+    {
+      "id": "adj2-wf-13",
+      "i": 10,
+      "w": "dur/e",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Mon premier pain est devenu si ___ qu’il tient maintenant la ___ ouverte.",
+      "en": "My first loaf turned out so hard that it now holds the door open.",
+      "options": [
+        [
+          "dur",
+          "porte"
+        ],
+        [
+          "mou",
+          "porte"
+        ],
+        [
+          "léger",
+          "porte"
+        ],
+        [
+          "dur",
+          "soupe"
+        ],
+        [
+          "sucré",
+          "porte"
+        ],
+        [
+          "mou",
+          "soupe"
+        ]
+      ],
+      "why": "Bread that works as a doorstop has to be hard."
+    },
+    {
+      "id": "adj2-wf-14",
+      "i": 11,
+      "w": "sombre",
+      "v": "deadpan@3",
+      "gaps": 1,
+      "say": "Laisse les rideaux fermés. J’aime les matins ___.",
+      "en": "Leave the curtains closed. I like dark mornings.",
+      "options": [
+        [
+          "sombres"
+        ],
+        [
+          "ensoleillés"
+        ],
+        [
+          "lumineux"
+        ],
+        [
+          "bruyants"
+        ],
+        [
+          "colorés"
+        ],
+        [
+          "animés"
+        ]
+      ],
+      "why": "If you want the curtains closed, you don’t want light."
+    },
+    {
+      "id": "adj2-wf-15",
+      "i": 16,
+      "w": "libre",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Demain, j’ai une journée ___, alors je vais ___ jusqu’à midi.",
+      "en": "I have a free day tomorrow, so I’m going to sleep until noon.",
+      "options": [
+        [
+          "libre",
+          "dormir"
+        ],
+        [
+          "chargée",
+          "dormir"
+        ],
+        [
+          "libre",
+          "travailler"
+        ],
+        [
+          "pleine",
+          "dormir"
+        ],
+        [
+          "libre",
+          "me lever"
+        ],
+        [
+          "chargée",
+          "rêver"
+        ]
+      ],
+      "why": "\"Alors\": only a free day leads to sleeping until noon."
+    },
+    {
+      "id": "adj2-wf-16",
+      "i": 22,
+      "w": "sûr/e",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "D’après le panneau, le pont est ___ pour cinq personnes. Nous sommes six. Je ___ ici.",
+      "en": "According to the sign, the bridge is safe for five people. There are six of us. I’ll stay here.",
+      "options": [
+        [
+          "sûr",
+          "reste"
+        ],
+        [
+          "sûr",
+          "danse"
+        ],
+        [
+          "dangereux",
+          "danse"
+        ],
+        [
+          "sûr",
+          "saute"
+        ],
+        [
+          "étroit",
+          "saute"
+        ],
+        [
+          "fermé",
+          "danse"
+        ]
+      ],
+      "why": "Five are fine, six are one too many, so he stays behind."
+    },
+    {
+      "id": "adj2-wf-17",
+      "i": 18,
+      "w": "important/e",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Il le dit comme si c’était très ___, mais il commande seulement ___.",
+      "en": "He says it as if it were very important, but he’s only ordering a sandwich.",
+      "options": [
+        [
+          "important",
+          "un sandwich"
+        ],
+        [
+          "normal",
+          "un sandwich"
+        ],
+        [
+          "simple",
+          "un café"
+        ],
+        [
+          "ennuyeux",
+          "un sandwich"
+        ],
+        [
+          "facile",
+          "un café"
+        ],
+        [
+          "banal",
+          "un café"
+        ]
+      ],
+      "why": "The tone is big, the thing is small: \"mais… seulement\"."
+    },
+    {
+      "id": "adj2-wf-18",
+      "i": 23,
+      "w": "sain/e",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Le médecin dit que mon cœur est ___. Alors pourquoi je me sens si ___ ? J’en demande un autre ?",
+      "en": "The doctor says my heart is healthy. Then why do I feel so bad? Shall I ask another one?",
+      "options": [
+        [
+          "sain",
+          "mal"
+        ],
+        [
+          "malade",
+          "mal"
+        ],
+        [
+          "sain",
+          "bien"
+        ],
+        [
+          "malade",
+          "faible"
+        ],
+        [
+          "sain",
+          "fort"
+        ],
+        [
+          "fatigué",
+          "fatigué"
+        ]
+      ],
+      "why": "The doctor and the feeling say different things. That’s why he hesitates."
+    },
+    {
+      "id": "adj2-wf-19",
+      "i": 5,
+      "w": "ouvert/e",
+      "v": "joker@3",
+      "gaps": 1,
+      "say": "Sur Internet, le bar était ___ toute la nuit. Je suis donc venu à trois heures, en pyjama. La porte n’était pas d’accord.",
+      "en": "Online, the bar was open all night. So I came at three, in my pyjamas. The door didn’t agree.",
+      "options": [
+        [
+          "ouvert"
+        ],
+        [
+          "fermé"
+        ],
+        [
+          "plein"
+        ],
+        [
+          "froid"
+        ],
+        [
+          "propre"
+        ],
+        [
+          "sombre"
+        ]
+      ],
+      "why": "The door \"didn’t agree\": it was closed."
+    },
+    {
+      "id": "adj2-wf-20",
+      "i": 4,
+      "w": "vide",
+      "v": "fewwords@4",
+      "gaps": 2,
+      "say": "La plage est ___ en novembre. J’y vais donc en ___.",
+      "en": "The beach is empty in November. So I go in November.",
+      "options": [
+        [
+          "vide",
+          "novembre"
+        ],
+        [
+          "vide",
+          "juillet"
+        ],
+        [
+          "pleine",
+          "novembre"
+        ],
+        [
+          "sale",
+          "novembre"
+        ],
+        [
+          "vide",
+          "été"
+        ],
+        [
+          "sale",
+          "automne"
+        ]
+      ],
+      "why": "He likes peace, so he goes when nobody else does."
+    },
+    {
+      "id": "adj2-wf-21",
+      "i": 27,
+      "w": "frais/fraîche",
+      "v": "polite@4",
+      "gaps": 2,
+      "say": "Je suis vraiment désolé, mais je crois que ce poisson n’est pas ___. Il était déjà au menu ___.",
+      "en": "I’m really sorry, but I don’t think this fish is fresh. It was already on the menu last week.",
+      "options": [
+        [
+          "frais",
+          "la semaine dernière"
+        ],
+        [
+          "frais",
+          "ce matin"
+        ],
+        [
+          "cher",
+          "la semaine dernière"
+        ],
+        [
+          "vieux",
+          "la semaine dernière"
+        ],
+        [
+          "frais",
+          "il y a une heure"
+        ],
+        [
+          "cher",
+          "ce matin"
+        ]
+      ],
+      "why": "Last week’s fish isn’t fresh today."
+    },
+    {
+      "id": "adj2-wf-22",
+      "i": 2,
+      "w": "profond/e",
+      "v": "bigtalk@3",
+      "gaps": 2,
+      "say": "Mes pensées sont si ___ que même moi, je n’arrive pas ___.",
+      "en": "My thoughts are so deep that even I can’t get to the bottom.",
+      "options": [
+        [
+          "profondes",
+          "au fond"
+        ],
+        [
+          "claires",
+          "au fond"
+        ],
+        [
+          "simples",
+          "au fond"
+        ],
+        [
+          "courtes",
+          "au fond"
+        ],
+        [
+          "claires",
+          "au cinéma"
+        ],
+        [
+          "simples",
+          "au cinéma"
+        ]
+      ],
+      "why": "Something that even he can’t get to the bottom of has to be deep."
+    },
+    {
+      "id": "adj2-wf-23",
+      "i": 3,
+      "w": "plein/e",
+      "v": "fussy@4",
+      "gaps": 2,
+      "say": "Le verre est trop ___ et le tapis est trop ___. Pourquoi personne n’est nerveux ?",
+      "en": "The glass is too full and the rug is too white. Why is nobody nervous?",
+      "options": [
+        [
+          "plein",
+          "blanc"
+        ],
+        [
+          "vide",
+          "blanc"
+        ],
+        [
+          "plein",
+          "sombre"
+        ],
+        [
+          "propre",
+          "blanc"
+        ],
+        [
+          "vide",
+          "sombre"
+        ],
+        [
+          "propre",
+          "vieux"
+        ]
+      ],
+      "why": "He can already see the stain: full glass, white rug."
+    },
+    {
+      "id": "adj2-wf-24",
+      "i": 15,
+      "w": "occupé/e",
+      "v": "whirlwind@4",
+      "gaps": 2,
+      "say": "Trop ___ pour venir ? Ça fait une heure que tu ___ ce canard !",
+      "en": "Too busy to come? You’ve been watching that duck for an hour!",
+      "options": [
+        [
+          "occupé",
+          "regardes"
+        ],
+        [
+          "reposé",
+          "regardes"
+        ],
+        [
+          "gentil",
+          "regardes"
+        ],
+        [
+          "joyeux",
+          "regardes"
+        ],
+        [
+          "reposé",
+          "nourris"
+        ],
+        [
+          "gentil",
+          "nourris"
+        ]
+      ],
+      "why": "If you can watch a duck for an hour, you have time."
+    },
+    {
+      "id": "adj2-wf-25",
+      "i": 14,
+      "w": "pauvre",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Mon oncle dit qu’il est ___, mais il a ___ pour chaque jour de la semaine.",
+      "en": "My uncle says he’s poor, but he has a car for every day of the week.",
+      "options": [
+        [
+          "pauvre",
+          "une voiture"
+        ],
+        [
+          "riche",
+          "une voiture"
+        ],
+        [
+          "pauvre",
+          "un problème"
+        ],
+        [
+          "pauvre",
+          "un souci"
+        ],
+        [
+          "riche",
+          "un bateau"
+        ],
+        [
+          "riche",
+          "une montre"
+        ]
+      ],
+      "why": "Seven cars isn’t what a poor man usually has."
+    },
+    {
+      "id": "adj2-wf-26",
+      "i": 25,
+      "w": "bizarre",
+      "v": "literal@5",
+      "gaps": 1,
+      "say": "Vous avez dit « faites comme chez vous ». Maintenant, vous trouvez ___ que je sois dans la baignoire.",
+      "en": "You said 'make yourself at home'. Now you find it strange that I’m in the bath.",
+      "options": [
+        [
+          "bizarre"
+        ],
+        [
+          "normal"
+        ],
+        [
+          "logique"
+        ],
+        [
+          "poli"
+        ],
+        [
+          "juste"
+        ],
+        [
+          "pratique"
+        ]
+      ],
+      "why": "He took the phrase at its word, and the host is surprised."
+    },
+    {
+      "id": "adj2-wf-27",
+      "i": 19,
+      "w": "possible",
+      "v": "cynic@4",
+      "gaps": 1,
+      "say": "Il dit que c’est ___ de se garer ici du premier coup. C’est son septième essai.",
+      "en": "He says it’s possible to park here on the first try. This is his seventh.",
+      "options": [
+        [
+          "possible"
+        ],
+        [
+          "cher"
+        ],
+        [
+          "ennuyeux"
+        ],
+        [
+          "interdit"
+        ],
+        [
+          "gratuit"
+        ],
+        [
+          "romantique"
+        ]
+      ],
+      "why": "Seven tries speak against his \"du premier coup\"."
+    },
+    {
+      "id": "adj2-wf-28",
+      "i": 21,
+      "w": "dangereux/euse",
+      "v": "undecided@3",
+      "gaps": 1,
+      "say": "C’est ___ de le caresser ? Le panneau dit qu’il mord. Mais le panneau est peut-être vieux ?",
+      "en": "Is it dangerous to stroke him? The sign says that he bites. But maybe the sign is old?",
+      "options": [
+        [
+          "dangereux"
+        ],
+        [
+          "ennuyeux"
+        ],
+        [
+          "cher"
+        ],
+        [
+          "nécessaire"
+        ],
+        [
+          "gratuit"
+        ],
+        [
+          "obligatoire"
+        ]
+      ],
+      "why": "A sign that says \"he bites\" makes you think of danger."
+    },
+    {
+      "id": "adj2-wf-29",
+      "i": 7,
+      "w": "mouillé/e",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Aujourd’hui, j’avais ___, mais je suis ___. Il a continué tout seul en bus.",
+      "en": "I had my umbrella today, but I’m wet. It went on alone on the bus.",
+      "options": [
+        [
+          "mon parapluie",
+          "mouillé"
+        ],
+        [
+          "mon parapluie",
+          "sec"
+        ],
+        [
+          "mon stylo",
+          "mouillé"
+        ],
+        [
+          "mon parapluie",
+          "content"
+        ],
+        [
+          "mon stylo",
+          "sec"
+        ],
+        [
+          "mon peigne",
+          "sec"
+        ]
+      ],
+      "why": "He took an umbrella and still got wet, because he left it on the bus."
+    },
+    {
+      "id": "adj2-wf-30",
+      "i": 29,
+      "w": "épais/se",
+      "v": "deadpan@3",
+      "gaps": 2,
+      "say": "Cette couverture est si ___ que je ne l’ai ___ qu’une fois depuis samedi. Il fait froid dehors.",
+      "en": "This blanket is so thick that I’ve only left it once since Saturday. It’s cold outside.",
+      "options": [
+        [
+          "épaisse",
+          "quittée"
+        ],
+        [
+          "fine",
+          "quittée"
+        ],
+        [
+          "épaisse",
+          "utilisée"
+        ],
+        [
+          "mouillée",
+          "quittée"
+        ],
+        [
+          "épaisse",
+          "voulue"
+        ],
+        [
+          "fine",
+          "aimée"
+        ]
+      ],
+      "why": "She has hardly left the blanket, but she doesn’t put it like that."
+    },
+    {
+      "id": "adj2-wf-31",
+      "i": 1,
+      "w": "étroit/e",
+      "v": "wit@3",
+      "gaps": 2,
+      "say": "Le couloir est si ___ qu’on doit ___ l’un après l’autre. Enfin une bonne raison d’être le dernier.",
+      "en": "The corridor is so narrow that we have to go through one after the other. At last, a good reason to be last.",
+      "options": [
+        [
+          "étroit",
+          "passer"
+        ],
+        [
+          "large",
+          "passer"
+        ],
+        [
+          "étroit",
+          "parler"
+        ],
+        [
+          "court",
+          "passer"
+        ],
+        [
+          "large",
+          "entrer"
+        ],
+        [
+          "propre",
+          "passer"
+        ]
+      ],
+      "why": "There’s only room for one at a time, so the corridor is narrow."
+    },
+    {
+      "id": "adj2-wf-32",
+      "i": 12,
+      "w": "clair/e",
+      "v": "literal@5",
+      "gaps": 2,
+      "say": "La chambre est si ___ que je peux lire sans ___. Par contre, je ne comprends pas le livre.",
+      "en": "The bedroom is so bright that I can read without a lamp. However, I don’t understand the book.",
+      "options": [
+        [
+          "claire",
+          "lampe"
+        ],
+        [
+          "sombre",
+          "lampe"
+        ],
+        [
+          "claire",
+          "livre"
+        ],
+        [
+          "petite",
+          "lampe"
+        ],
+        [
+          "sombre",
+          "livre"
+        ],
+        [
+          "bruyante",
+          "lampe"
+        ]
+      ],
+      "why": "Reading without a lamp takes a bright room."
+    },
+    {
+      "id": "adj2-wf-33",
+      "i": 9,
+      "w": "léger/légère",
+      "v": "cynic@4",
+      "gaps": 2,
+      "say": "Sa valise est toujours ___, parce qu’il ___ mon dentifrice, mon pull et mon parapluie.",
+      "en": "His suitcase is always light, because he borrows my toothpaste, my jumper and my umbrella.",
+      "options": [
+        [
+          "légère",
+          "emprunte"
+        ],
+        [
+          "lourde",
+          "emprunte"
+        ],
+        [
+          "légère",
+          "porte"
+        ],
+        [
+          "légère",
+          "achète"
+        ],
+        [
+          "sale",
+          "emprunte"
+        ],
+        [
+          "bleue",
+          "achète"
+        ]
+      ],
+      "why": "He brings nothing of his own, so his suitcase weighs nothing."
+    },
+    {
+      "id": "adj2-wf-34",
+      "i": 17,
+      "w": "prêt/e",
+      "v": "undecided@3",
+      "gaps": 2,
+      "say": "Le gâteau est ___ quand on y plante une aiguille et qu’elle ressort ___. Mais quelle aiguille ? Et où ?",
+      "en": "The cake is ready when you stick a needle in and it comes out clean. But which needle? And where?",
+      "options": [
+        [
+          "prêt",
+          "propre"
+        ],
+        [
+          "cru",
+          "propre"
+        ],
+        [
+          "prêt",
+          "collante"
+        ],
+        [
+          "froid",
+          "propre"
+        ],
+        [
+          "cru",
+          "sèche"
+        ],
+        [
+          "froid",
+          "collante"
+        ]
+      ],
+      "why": "A clean needle means the dough is baked through."
+    },
+    {
+      "id": "adj2-wf-35",
+      "i": 33,
+      "w": "moderne",
+      "v": "joker@3",
+      "gaps": 2,
+      "say": "Ma façon de danser est si ___ que personne ne la ___ encore.",
+      "en": "My way of dancing is so modern that nobody understands it yet.",
+      "options": [
+        [
+          "moderne",
+          "comprend"
+        ],
+        [
+          "ancienne",
+          "comprend"
+        ],
+        [
+          "simple",
+          "comprend"
+        ],
+        [
+          "connue",
+          "comprend"
+        ],
+        [
+          "facile",
+          "saisit"
+        ],
+        [
+          "connue",
+          "saisit"
+        ]
+      ],
+      "why": "\"Encore\": it’s ahead of its time. At least he says so."
+    }
+  ]
+}
