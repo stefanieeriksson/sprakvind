@@ -1,21 +1,15 @@
-// core/voiced.js: her review of the voiced sentences and orders (Test mode; docs/voices.md), shared by Trains and the Market.
+// core/voiced.js: her review of the voiced sentences and orders (Test mode; docs/voices.md), for the Market (Trains until 31 Dec 2026).
 //
 // Her design (18 Dec 2026): every voiced item has a code, its language and its id ("sv:cafe-37", "sv:feel-12-2";
 // tools/voiced-ids.js). On each one she can Approve, or Drop with a reason, and Undo. The marks are kept in their own
 // browser key (VR_KEY), not in the saved game, so they never sync. Export all (approved and dropped) or Export drops,
 // as sprakvind-voiced-review/1; Claude then writes "ok": 1 / "drop": "<why>" into the files. An item with "ok" or "drop"
-// in its file counts as marked already. Trains has Voiced only: Off / On / All / Unapproved (vrSeg; setup cfg.vo); the
-// Market has Order review instead (games/order-review.js, 22 Dec 2026):
+// in its file counts as marked already. The Market has Order review
+// (games/order-review.js, 22 Dec 2026). A round's cfg.vo:
 // On = voiced items only, as many as the size picked; All = one round with every one; Unapproved = one round with every
 // one not marked yet (here or in the file).
 const VR_KEY = 'sprakvind-voiced-review',
-  VR_WHY = ['Weak', 'Wrong language', 'Unclear', 'Repeat', 'Too long'],
-  VR_MODES = [
-    ['off', 'Off'],
-    ['on', 'On'],
-    ['all', 'All'],
-    ['new', 'Unapproved']
-  ];
+  VR_WHY = ['Weak', 'Wrong language', 'Unclear', 'Repeat', 'Too long'];
 function vrAll() {
   try {
     return JSON.parse(localStorage.getItem(VR_KEY) || '{}') || {};
@@ -42,17 +36,6 @@ const vrNew = it => !vrMark(it);
 const vrMode = cfg => (S.petTest && cfg && ['on', 'all', 'new'].includes(cfg.vo) ? cfg.vo : 'off');
 // the items a round may use: never dropped ones; Unapproved: only the ones not marked yet
 const vrPick = (items, mode) => items.filter(it => !vrDropped(it) && (mode !== 'new' || vrNew(it)));
-// the start-screen switch (Test mode only)
-const vrSeg = cfg =>
-  S.petTest
-    ? `<span class="hl" id="h-vo">Voiced only</span><span class="hseg" role="group" aria-labelledby="h-vo" data-k="vo">${VR_MODES.map(
-        ([v, t]) =>
-          `<button type="button" data-v="${v}" aria-pressed="${(cfg.vo || 'off') === v}">${t}</button>`
-      ).join(
-        ''
-      )}</span><p class="hh">Test mode: On, voiced ones only; All, every one in one round; Unapproved, every one you haven’t marked yet.</p>`
-    : '';
-const vrSetup = d => (['on', 'all', 'new'].includes(d.vo) ? d.vo : 'off');
 // who is talking, with Approve / Drop / Undo (Test mode); file and t say where it is, for the export
 function vrTag(it, f) {
   if (!S.petTest || !it || !it.v) return '';
@@ -64,7 +47,7 @@ function vrBtns(it) {
     return `<i${m.s === 'ok' ? '' : ' class="vrdrop"'}>${m.s === 'ok' ? 'Approved' : 'Dropped · ' + esc(m.why || '')}</i>${m.file ? '' : ' <button type="button" data-vu>Undo</button>'}`;
   return '<button type="button" data-va>Approve</button><button type="button" data-vd>Drop</button>';
 }
-// wire the tags inside el for these items (by code); done: called after Approve or a Drop (Trains goes on to the next)
+// wire the tags inside el for these items (by code); done: called after Approve or a Drop
 function vrBind(el, items, done) {
   if (!el) return;
   const by = {};

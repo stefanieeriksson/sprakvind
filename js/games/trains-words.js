@@ -16,7 +16,8 @@
 // two that swapped places the one you put first stays. When an extra piece was the only mistake, the correct one before it goes
 // back too (the one after it, if the extra came first), so there is always a slot to fill. After a second miss the answer shows, in one row (fixHTML). Only a first
 // try counts for the score, chips, levels and word progress; in Survival a life goes after the second miss.
-// Spanish, German and Swedish: splitting words into syllables needs rules per language (games/trains-syllables.js).
+// Every language has it since 31 Dec 2026 (French, Japanese and English came last); splitting a word needs rules per language
+// (games/trains-syllables.js). English is cut into word chunks, Japanese into kana. A language without rules doesn't show it.
 
 const trwHas = () => !!TRW_SYL[LANG.code];
 const TRW_LV = {
@@ -33,18 +34,22 @@ const TRW_MAX = 18; // letters at most: a longer one doesn't fit the screen in l
 function trwParts(c) {
   const t = String(c.es)
       .replace(/o\/a(?=\s|$)/g, 'o')
-      .replace(/\/a(?=\s|$)/g, ''),
+      .replace(/\/a(?=\s|$)/g, '')
+      .replace(LANG.code === 'fr' ? /\/\p{L}+/gu : /(?!)/, ''), // "grand/e", "beau/belle", "le/la collègue": the first one
     m = c.t === 'n' && t.match(ARTRE),
     art = m ? m[1] : '',
     ws = (m ? m[2] : t).split(' '),
     n = ws.join('').length;
-  return ws.every(w => /^\p{L}+$/u.test(w)) && n > 1 && n <= TRW_MAX ? { art, ws } : null;
+  const word = TRW_SIGNS.includes(LANG.code) ? /^\p{L}+(?:[-’']\p{L}+)*[’']?$/u : /^\p{L}+$/u;
+  return ws.every(w => word.test(w)) && n > 1 && n <= TRW_MAX ? { art, ws } : null;
 }
 const trwText = c => {
   const p = trwParts(c);
   return (p.art ? [p.art] : []).concat(p.ws).join(' ');
 };
 const trwFlat = t => t.toLocaleLowerCase(LANG.code).replace(/\s+/g, '');
+// in letters: a hyphen or an apostrophe stays with the letter before it
+const trwLetters = t => t.match(/.[-’']?/gu) || [];
 function trwPool() {
   const pk = sntPicked();
   return orderCards((pk.length ? openIn(pk) : openC()).filter(trwParts));
@@ -62,13 +67,13 @@ function trwTiles(c, d, more) {
     }),
     one = syl.length === 1;
   let body = syl;
-  if (one) body = [...syl.join('')];
+  if (one) body = trwLetters(syl.join(''));
   else if (d === 'h' || d === 'x') {
     // some syllables whole, some in letters: at least one of each
     const whole = mix(syl.map((s, i) => i)),
       k = 1 + Math.floor(Math.random() * (syl.length - 1)),
       keep = new Set(whole.slice(0, k));
-    body = syl.flatMap((s, i) => (keep.has(i) ? [s] : [...s]));
+    body = syl.flatMap((s, i) => (keep.has(i) ? [s] : trwLetters(s)));
   }
   const toks = (art ? [art] : []).concat(body);
   return { toks, extra: trwExtra(c, toks, d, one, art, more) };
@@ -97,7 +102,63 @@ const TRW_LIKE = [
   'oö',
   'uü',
   'sß',
-  'eä'
+  'eä',
+  'eéèê',
+  'aàâ',
+  'uùû',
+  'cç',
+  'iîy',
+  'かが',
+  'きぎ',
+  'くぐ',
+  'けげ',
+  'こご',
+  'さざ',
+  'しじち',
+  'すずつ',
+  'せぜ',
+  'そぞ',
+  'ただ',
+  'てで',
+  'とど',
+  'はばぱほ',
+  'ひびぴ',
+  'ふぶぷ',
+  'へべぺ',
+  'ほぼぽ',
+  'つっ',
+  'やゃ',
+  'ゆゅ',
+  'よょ',
+  'ぬめ',
+  'ねれわ',
+  'るろ',
+  'あお',
+  'いり',
+  'きさ',
+  'カガ',
+  'キギ',
+  'クグ',
+  'ケゲ',
+  'コゴ',
+  'シジツ',
+  'スズ',
+  'セゼ',
+  'ソゾン',
+  'タダ',
+  'テデ',
+  'トド',
+  'ハバパ',
+  'ヒビピ',
+  'フブプ',
+  'ヘベペ',
+  'ホボポ',
+  'ツッ',
+  'ヤャ',
+  'ユュ',
+  'ヨョ',
+  'ウワ',
+  'アマ'
 ];
 // the other articles ("la" for "el"; "der" and "das" for "die")
 const trwArts = art => (!art ? [] : (ARTSG.includes(art) ? ARTSG : ARTPL).filter(a => a !== art));
@@ -122,13 +183,19 @@ function trwExtra(c, toks, d, one, art, more) {
       if (t && out.length < k && !has.has(t) && !out.includes(t)) out.push(t);
     };
   const hard = d === 'h' || d === 'x';
-  if (hard) trwArts(art).forEach(take);
+  // "le/la collègue": la isn't wrong there
+  if (hard && !/^\p{L}+\/\p{L}+ /u.test(c.es)) trwArts(art).forEach(take);
   const arts = out.length;
   const text = trwFlat(trwText(c)),
+    kana = LANG.script === 'kana',
+    // Japanese: the wrong ones are written with the same kana as the word
+    kat = t => /[ァ-ヺ]/.test(t),
+    same = t => !kana || kat(t) === kat(text),
+    short = kana || LANG.code === 'en' ? 0 : 1, // here a piece can be one letter
     like = mix(TRW_LIKE.filter(g => [...g].some(l => text.includes(l))).flatMap(g => [...g])),
     abc = trwAbc(),
     letters = uniq(like.concat(abc)).filter(
-      l => !has.has(l) && (abc.includes(l) || (LANG.letters || []).includes(l))
+      l => !has.has(l) && same(l) && (abc.includes(l) || (LANG.letters || []).includes(l))
     ),
     // syllables of other words: first the ones that start as one of this word's do
     first = new Set(toks.filter(t => t !== art).map(t => t[0].toLowerCase())),
@@ -136,7 +203,7 @@ function trwExtra(c, toks, d, one, art, more) {
       mix(C.filter(x => x.id !== c.id && x.t !== 'x' && trwParts(x)))
         .slice(0, 60)
         .flatMap(x => trwParts(x).ws.flatMap(TRW_SYL[LANG.code]))
-        .filter(s => s.length > 1 && s.length < 5)
+        .filter(s => s.length > short && s.length < 5 && same(s))
     ),
     syls = all.filter(s => first.has(s[0])).concat(all.filter(s => !first.has(s[0])));
   if (!hard) (one ? letters : syls).forEach(take);
@@ -149,7 +216,14 @@ function trwExtra(c, toks, d, one, art, more) {
 }
 // what counts as right: this word, or another word with exactly the same meaning
 const trwOk = c =>
-  new Set([c].concat(C.filter(x => x.en === c.en && trwParts(x))).map(x => trwFlat(trwText(x))));
+  new Set(
+    [c]
+      .concat(C.filter(x => x.en === c.en && trwParts(x)))
+      .flatMap(x =>
+        [trwText(x), x.es.replace(/^\p{L}+\/(?=\p{L}+ )/u, '')].filter((t, i) => !i || t !== x.es)
+      )
+      .map(trwFlat)
+  );
 
 // ---------- a game ----------
 // what you get: 'en' the English, 'ear' the sound, 'both' (without a voice always the English)

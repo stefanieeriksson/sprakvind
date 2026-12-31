@@ -3,13 +3,10 @@
 // For everyone since 31 Dec 2026 (her call), in Translate: a word that has voiced sentences of the length picked uses one about
 // half the time, else its own example (tvoMix). Dropped ones never come. The files (languages/<code>/voiced/<pack>.json;
 // languages/meta.json says which packs have one) are fetched with the start screen, once per language and pack.
-// Test mode adds, on her plan (18 Dec 2026): who said it above the train and on the answer, with Approve / Drop (either goes
-// on to the next train); Skip, which shows the sentence without answering; and Voiced only on the start screen (Off / On / All /
-// Unapproved, setup cfg.vo; core/voiced.js). On: only voiced sentences, as many as the size picked, every length (the ones that
-// fit come first); All: one game with every one of them; Unapproved: one game with every one not marked yet.
+// Voiced and unvoiced are simply mixed, for her too: no Voiced only, Skip or Approve / Drop in Trains any more (31 Dec 2026, her
+// call: she reviews the voiced sentences later, in other ways).
 const TVO = {}; // 'sv:feel' -> [{i, w, x, v, lv, id, ok, drop}]
 const tvoKey = id => LANG.code + ':' + id;
-const tvoOn = cfg => vrMode(cfg) !== 'off';
 const tvoPacks = cards => [...new Set(cards.map(c => c.o))];
 // a pack without a file is known from meta.json
 const tvoHas = id => {
@@ -45,13 +42,13 @@ function tvoLoad(cards) {
   );
 }
 // the trains: one per voiced sentence, as a copy of its word's card with the voiced sentence as its example; vr is
-// the sentence itself (for the label and the review)
-function tvoPool(cards, mode) {
+// the sentence itself
+function tvoPool(cards) {
   const open = new Set(cards.map(c => c.id)),
     out = [];
   for (const id of tvoPacks(cards)) {
     const own = C.filter(c => c.o === id); // the pack's words in order: a voiced sentence's "i" is its place here
-    for (const s of vrPick(TVO[tvoKey(id)] || [], mode)) {
+    for (const s of vrPick(TVO[tvoKey(id)] || [], 'off')) {
       const c = own[s.i];
       if (!c || c.es !== s.w || !open.has(c.id)) continue;
       out.push(Object.assign({}, c, { x: s.x, xa: [], q: null, vr: s, vf: id }));
@@ -62,16 +59,9 @@ function tvoPool(cards, mode) {
 // Translate for everyone: each word's own sentence or, about half the time, a voiced one that fits the length (fits: a test)
 function tvoMix(own, fits) {
   const by = new Map();
-  for (const c of tvoPool(own, 'mix')) if (fits(c)) by.set(c.id, (by.get(c.id) || []).concat(c));
+  for (const c of tvoPool(own)) if (fits(c)) by.set(c.id, (by.get(c.id) || []).concat(c));
   return own.map(c => {
     const vs = by.get(c.id);
     return vs && (Math.random() < 0.5 || !fits(c)) ? vs[Math.floor(Math.random() * vs.length)] : c;
   });
 }
-const tvoRev = c => !!(c && c.vr && S.petTest); // her review of a voiced sentence: Test mode only
-// who said it (above the train), with Approve / Drop on the result card; the end screen's list
-const tvoTag = c => (c && c.vr ? vrTag(c.vr, c.vf) : '');
-const tvoWho = c =>
-  tvoRev(c)
-    ? ` <small class="sntvoice">${esc(String(c.vr.v).split('@')[0])}${c.vr.lv === 'P' ? ' · harder' : ''}</small>`
-    : '';
