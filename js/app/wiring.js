@@ -203,6 +203,13 @@ for (const [id, k] of [
     prefSync();
     if (mode === 'trn' && !inProg) start();
   };
+// Word Hunt's themes (games/three.js: thSel; Test mode only)
+$('#thsb').onclick = () => {
+  S.thsel = !S.thsel;
+  save();
+  prefSync();
+  if (mode === 'thr' && !inProg) start();
+};
 $('#ptmb').onclick = () => {
   S.petTest = !S.petTest;
   if (!S.petTest) petTidy();
@@ -217,7 +224,7 @@ $('#ptmb').onclick = () => {
       ? 'Test mode on: new games to switch on under Games in the header, and every pet item and room colour free'
       : 'Test mode off: only what you bought stays'
   );
-  if ((mode === 'pet' || phoneOff(mode) || !modeOn(mode)) && !inProg) start();
+  if ((mode === 'pet' || mode === 'thr' || phoneOff(mode) || !modeOn(mode)) && !inProg) start();
   else tabs();
 };
 $('#rmjb').onclick = () => {
