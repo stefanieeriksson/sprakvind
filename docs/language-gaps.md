@@ -10,7 +10,7 @@ remove it.
 - Market voiced orders (Test mode, 18 Dec 2026; games/market-voiced.js): every goods shop and the mixed market have
   them in en, sv, es, de and fr. The services (pharmacy, booking desk, ticket office, fix-it service, restaurant) have
   none in any language: the code only uses voiced orders in goods shops, and there is no recipe for services yet.
-- Voiced sentences: none in Japanese. Voiced orders: only the Café there (a trial, 32 orders, 1 Jan 2027; their numbers stay as written).
+- Voiced sentences: none in Japanese. Voiced orders: only the Café there (67 orders, 1 Jan 2027; their numbers stay as written).
 - Short voiced lines (recipe "Voiced short lines", 18 Dec 2026): pack by pack, not ja.
 
 ## French
@@ -55,7 +55,8 @@ remove it.
   P09) are made without slots.
 - Topic verb packs, Adjectives 4 and Adverbs 4 (20 Dec 2026): no voiced sentences in Japanese (it has no voiced files at all
   yet); the other five languages have them for every word.
-- The 31 Dec 2026 batch of packs (P04, P07, P25, P26, P28 and P29–P40 in docs/pack-backlog.md): made in en, es, de, fr and
-  sv only; Japanese is skipped for now (her call), except `vroutine` (P04), made in Japanese on 1 Jan 2027.
+- The 31 Dec 2026 batch of packs (P04, P07, P25, P26, P28 and P29–P40 in docs/pack-backlog.md): made in every
+  language; Japanese got them on 1 Jan 2027 (no voiced sentences, verb endings, Subtext or What fits? there). A few have
+  one to three words fewer in Japanese, where the word is no separate thing there.
 - Subtext and What fits? (docs/sense.md, 20 Dec 2026): never in Japanese (the Casino's row doesn't offer them there).
 - Starts with (Word Hunt and the Casino, 30 Dec 2026): not in Japanese.
