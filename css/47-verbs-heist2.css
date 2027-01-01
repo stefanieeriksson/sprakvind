@@ -1,0 +1,178 @@
+/* css/47-verbs-heist2.css: Heist 2 (games/verbs-heist2.js): only what is different from Heist (css/45-verbs-heist.css). */
+
+/* ---------- the door: a window with a shutter for every person, then the verb ---------- */
+#stage.stage[data-vb2] .vb .vbsafe {
+  padding: 16px 20px 16px;
+}
+#stage.stage[data-vb2] .vbsafe .vbhead {
+  display: grid;
+  min-height: 0;
+  padding: 0 0 9px;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  align-items: center;
+  gap: 5px 12px;
+}
+#stage.stage[data-vb2] .vbsafe .vbfx {
+  position: static;
+  overflow: hidden;
+  width: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 5px #1b1338;
+  grid-column: 1 / -1;
+}
+.hs2sh {
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.hs2sh.up {
+  transform: translateY(-101px);
+}
+#stage.stage[data-vb2] .vbsafe .vbhead p {
+  display: contents;
+}
+#stage.stage[data-vb2] .vbsafe .vbhead p b {
+  grid-row: 2 / 4;
+  font-size: clamp(25px, 2.5vw, 38px);
+  line-height: 1.15;
+}
+#stage.stage[data-vb2] #vbfirst {
+  min-height: 0;
+  font-size: 14px;
+  grid-column: 2;
+  text-align: right;
+}
+#stage.stage[data-vb2] .vbsafe h4 {
+  justify-content: flex-end;
+  font-size: 14px;
+  gap: 6px;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* ---------- the set's vaults, over the boxes ---------- */
+.stage[data-vb2]:has(.vbplay) .prog .pbar {
+  display: none;
+}
+.hs2set {
+  display: flex;
+  gap: 8px;
+}
+.hs2set svg {
+  width: 27px;
+  height: 27px;
+  --d1: #5f568a;
+  --d2: #7d73a8;
+  --d3: #2a1f50;
+}
+.hs2set svg.on {
+  --d1: #ffc04d;
+  --d2: #ffe2a0;
+  --d3: #7a3a14;
+}
+.hs2set svg.now {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ff9ec0;
+}
+
+/* ---------- the lasers: faint, and lit for a moment by a mistake ---------- */
+/* (the room keeps its layers to itself: nothing of it lies over the game) */
+.vbscene[data-th='heist2'] {
+  isolation: isolate;
+  pointer-events: none;
+}
+.vbscene[data-th='heist2']::after {
+  background: color-mix(in srgb, var(--vf) 78%, transparent);
+}
+.hs2las {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  opacity: 0.22;
+  stroke: #ff4a5e;
+  stroke-width: 3;
+}
+.stage:has(.vb.miss) .hs2las {
+  animation: hs2alarm 1s ease-out;
+}
+@keyframes hs2alarm {
+  15% {
+    filter: drop-shadow(0 0 9px #ff4a5e);
+    opacity: 1;
+    stroke-width: 6;
+  }
+}
+
+/* ---------- inside the vault ---------- */
+.hs2in {
+  background: radial-gradient(circle at 50% 50%, #8b5aa8, #2a1c55 75%);
+}
+.vb:has(> .hs2all) {
+  position: relative;
+}
+.hs2all {
+  position: absolute;
+  z-index: 8;
+  inset: -52px -46px -14px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: radial-gradient(ellipse at 50% 46%, #8b5aa8, #4c2f7c 42%, #1b1036 85%);
+  cursor: pointer;
+  gap: 16px;
+}
+.hs2all svg {
+  width: min(92%, 1080px);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 8px #1b1036,
+    0 0 0 12px #ffc04d,
+    0 26px 60px rgb(0 0 0 / 0.5);
+}
+#stage .hs2all p {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}
+#stage .hs2v b {
+  color: #ffc04d;
+  font-family: var(--vfont);
+  font-size: clamp(44px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+#stage .hs2all .hs2c {
+  margin-top: 10px;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 700;
+}
+#stage .hs2all button {
+  margin: 4px 0 0;
+  padding: 8px 30px;
+  border-radius: 999px;
+}
+
+/* ---------- the end: the haul ---------- */
+.hs2fin {
+  margin-top: 26px;
+}
+.hs2fin svg {
+  display: block;
+  border-radius: 12px;
+}
+#stage .hs2fin p {
+  margin: 8px 0 0;
+  color: #ffd27a;
+  font-size: 17px;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs2sh {
+    transition: none;
+  }
+  .stage:has(.vb.miss) .hs2las {
+    animation: none;
+  }
+}

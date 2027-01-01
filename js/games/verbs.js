@@ -336,7 +336,9 @@ function vbDress() {
     id = vbTheme(),
     th = VB_THEMES[id],
     was = stageEl.querySelector('.vbscene');
-  stageEl.dataset.vbth = id;
+  stageEl.dataset.vbth = th.look || id; // look: the theme whose colours and boxes it shares (Heist 2)
+  if (th.look) stageEl.dataset.vb2 = id;
+  else delete stageEl.dataset.vb2;
   stageEl.dataset.vbends = vbEnds();
   if (box) box.dataset.side = vbSide();
   // the theme's room, behind the round

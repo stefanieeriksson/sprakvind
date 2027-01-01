@@ -43,6 +43,24 @@
   font-size: 15px;
   font-weight: 700;
 }
+/* laptops: everything in the start bar stays on one row, whatever the example */
+@media (min-width: 1200px) {
+  .stage .vbmx + .vbgo {
+    flex-wrap: nowrap;
+  }
+  .stage .vbmx + .vbgo .pinfo {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  #stage .vbmx + .vbgo .vbdemo .vbp {
+    --ph: 40px;
+    font-size: 16px;
+  }
+  #stage .vbmx + .vbgo #sgo {
+    flex: none;
+    white-space: nowrap;
+  }
+}
 /* the ending on the example's verb keeps the piece's letters */
 .stage .vbmx + .vbgo .vbdemo .vbp em {
   font: inherit;

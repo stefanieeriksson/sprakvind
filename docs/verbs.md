@@ -44,6 +44,10 @@ picture are the sizes of a set (4, 7, 12), with Who is in under it. Same rules a
 - **Heist** (`js/games/verbs-heist.js`, `css/45-verbs-heist.css`): the city before dawn, cut open; a jeweller, a museum and a bank
   with 4, 7 and 12 vaults under them. A verb is a vault: the safe place is its door, a correct sentence is a bolt and turns the
   wheel, and the whole verb opens the door (a diamond, a vase or gold, by the place).
+- **Heist 2** (`js/games/verbs-heist2.js`, `css/47-verbs-heist2.css`; the same start page and looks, her ask for a second go): every vault
+  hides something else (twelve things, `HS2_LOOT`), behind a shutter for each person. A correct sentence is a key that opens its person's
+  shutter; the whole verb opens the door and you go in to see what it is (on by itself after 4 s, or a click). A mistake lights the
+  lasers once. The set's vaults stand on top instead of a bar; the end screen shows the haul.
 - **Mosaic** (`js/games/verbs-mosaic.js`, `css/46-verbs-mosaic.css`): one wall of small stones with three round pictures. A verb is a
   broken picture over the safe place: a correct sentence brings a piece back, and the whole verb shows the whole picture, large, and
   again on the end screen. Twelve pictures, so none comes twice in a set. The stones are laid by the game (`moLay`).
