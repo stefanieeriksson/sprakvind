@@ -3,6 +3,8 @@
 // A word's flower is small at first and bigger with every box (her idea, 16 Dec 2026). Drawn in a 100 x 116 box, scaled to
 // the 60 x 70 one that every plant picture uses; seeded by the word, so a word always has the same flower, in every pack.
 // Stages: shaky = bud, getting = opening, solid = in flower; w = wilting (paler, hanging).
+// Every pack is a bed with 3 kinds and a scheme of 3 colours, both found from its id and its hue (packBed), so a new pack needs
+// nothing here; the word picks one of the 3 kinds.
 // A kind is either rings of petals (p, l, m) or a drawing of its own (d); u is its kind of bud, and a succulent (s) has none:
 // its own drawing does every stage.
 
@@ -36,6 +38,7 @@ const PETAL = [
   (L, B) =>
     `M0 0C${f1(-B * 1.1)} ${f1(-L * 0.4)} ${f1(-B * 1.1)} ${f1(-L * 1.05)} ${f1(-B * 0.35)} ${f1(-L)}Q0 ${f1(-L * 0.84)} ${f1(B * 0.35)} ${f1(-L)}C${f1(B * 1.1)} ${f1(-L * 1.05)} ${f1(B * 1.1)} ${f1(-L * 0.4)} 0 0Z` // with a notch
 ];
+// f: 0 full, 1 open, 2 special, 3 a succulent rosette, 4 another succulent
 // each: [petal, [how many, length, width, turn], …], its middle
 const BLOOMS = [
   {
@@ -47,7 +50,8 @@ const BLOOMS = [
       [10, 20, 7, 15]
     ],
     m: 'bud',
-    u: 'scaly'
+    u: 'scaly',
+    f: 0
   }, // dahlia
   {
     p: 0,
@@ -56,7 +60,8 @@ const BLOOMS = [
       [13, 42, 7.5, 14]
     ],
     m: 'disc',
-    u: 'flat'
+    u: 'flat',
+    f: 0
   }, // gerbera
   {
     p: 1,
@@ -65,9 +70,10 @@ const BLOOMS = [
       [3, 48, 23, 0]
     ],
     m: 'star',
-    u: 'long'
+    u: 'long',
+    f: 1
   }, // lily
-  { p: 2, l: [[5, 47, 25, 0]], m: 'deep' }, // hibiscus
+  { p: 2, l: [[5, 47, 25, 0]], m: 'deep', f: 1 }, // hibiscus
   {
     p: 0,
     l: [
@@ -76,7 +82,8 @@ const BLOOMS = [
       [5, 27, 16, 8],
       [4, 17, 11, 40]
     ],
-    m: 'curl'
+    m: 'curl',
+    f: 0
   }, // camellia
   {
     p: 0,
@@ -85,7 +92,8 @@ const BLOOMS = [
       [5, 36, 17, 20]
     ],
     m: 'dark',
-    u: 'nod'
+    u: 'nod',
+    f: 1
   }, // anemone
   {
     p: 1,
@@ -94,7 +102,8 @@ const BLOOMS = [
       [24, 31, 1.8, 0]
     ],
     m: 'crown',
-    u: 'twist'
+    u: 'twist',
+    f: 2
   }, // passion flower
   {
     p: 2,
@@ -104,32 +113,33 @@ const BLOOMS = [
       [6, 23, 9, 0]
     ],
     m: 'disc',
-    u: 'flat'
+    u: 'flat',
+    f: 0
   }, // zinnia
   // the kinds with a drawing of their own
-  { p: 0, d: poppy, u: 'nod' },
-  { p: 2, d: primrose, u: 'round' },
-  { p: 0, d: pinwheel, u: 'twist' },
-  { p: 2, d: pink, u: 'long' },
-  { p: 1, d: starFlower, u: 'nod', g: [5, 42, 7, 36] },
-  { p: 0, d: pansy, u: 'round' },
-  { p: 0, d: orchid, u: 'long', g: [3, 42, 9, 36] },
-  { p: 0, d: iris, u: 'twist', g: [3, 46, 10, 0] },
-  { p: 0, d: petunia, u: 'twist' },
-  { p: 1, d: daffodil, u: 'long' },
-  { p: 0, d: spoonDaisy, u: 'flat', g: [6, 32, 9, 15] },
-  { p: 1, d: sunflower, u: 'scaly' },
-  { p: 1, d: spider, u: 'flat', g: [6, 36, 10, 0] },
-  { p: 0, d: pompom, u: 'scaly' },
-  { p: 0, d: hydrangea, u: 'bunch', g: [5, 53, 17, 20] },
-  { p: 1, d: allium, u: 'bunch', g: [0, 0, 0, 0] },
+  { p: 0, d: poppy, f: 1, u: 'nod' },
+  { p: 2, d: primrose, f: 1, u: 'round' },
+  { p: 0, d: pinwheel, f: 1, u: 'twist' },
+  { p: 2, d: pink, f: 1, u: 'long' },
+  { p: 1, d: starFlower, f: 1, u: 'nod', g: [5, 42, 7, 36] },
+  { p: 0, d: pansy, f: 2, u: 'round' },
+  { p: 0, d: orchid, f: 2, u: 'long', g: [3, 42, 9, 36] },
+  { p: 0, d: iris, f: 2, u: 'twist', g: [3, 46, 10, 0] },
+  { p: 0, d: petunia, f: 2, u: 'twist' },
+  { p: 1, d: daffodil, f: 2, u: 'long' },
+  { p: 0, d: spoonDaisy, f: 1, u: 'flat', g: [6, 32, 9, 15] },
+  { p: 1, d: sunflower, f: 0, u: 'scaly' },
+  { p: 1, d: spider, f: 0, u: 'flat', g: [6, 36, 10, 0] },
+  { p: 0, d: pompom, f: 0, u: 'scaly' },
+  { p: 0, d: hydrangea, f: 0, u: 'bunch', g: [5, 53, 17, 20] },
+  { p: 1, d: allium, f: 2, u: 'bunch', g: [0, 0, 0, 0] },
   // succulents
-  { d: echeveria, s: 1 },
-  { d: houseleek, s: 1 },
-  { p: 1, d: cactus, s: 1 },
-  { d: zebra, s: 1 },
-  { p: 0, d: livingStone, s: 1 },
-  { d: spiralAloe, s: 1 }
+  { d: echeveria, f: 3, s: 1 },
+  { d: houseleek, f: 3, s: 1 },
+  { p: 1, d: cactus, f: 4, s: 1 },
+  { d: zebra, f: 4, s: 1 },
+  { p: 0, d: livingStone, f: 4, s: 1 },
+  { d: spiralAloe, f: 3, s: 1 }
 ];
 function bloomMid(m, c, h, k) {
   const y = c(46, 96, 56);
@@ -583,11 +593,10 @@ const SUCCU = [
   [338, 56, 72, 322],
   [14, 66, 72, 346]
 ];
-const succuOf = (r, n = SUCCU.length) => SUCCU[Math.floor(r() * n)];
 // few thick, spoon-like leaves with a small sharp tip and a light edge
 function echeveria(T) {
   const { c, n, j, w } = T,
-    [a, s, l, tip] = succuOf(T.r),
+    [a, s, l, tip] = T.body,
     leaf = (L, B) =>
       `M0 0C${f1(-B * 0.5)} ${f1(-L * 0.3)} ${f1(-B * 1.25)} ${f1(-L * 0.8)} ${f1(-B * 0.4)} ${f1(-L * 0.93)}Q${f1(-B * 0.12)} ${f1(-L * 0.95)} 0 ${f1(-L * 1.05)}Q${f1(B * 0.12)} ${f1(-L * 0.95)} ${f1(B * 0.4)} ${f1(-L * 0.93)}C${f1(B * 1.25)} ${f1(-L * 0.8)} ${f1(B * 0.5)} ${f1(-L * 0.3)} 0 0Z`,
     rings = [
@@ -621,7 +630,7 @@ const pStar = (n, R, q) => {
 };
 function houseleek(T) {
   const { c, n, j } = T,
-    [a, s, l, tip] = succuOf(T.r),
+    [a, s, l, tip] = T.body,
     dark = pEdge(c(a, s, l - 26)),
     baby =
       pP(pStar(9, 14, 9), c(tip, 66, 60), dark) +
@@ -656,7 +665,7 @@ function houseleek(T) {
 // narrow, stiff leaves with light stripes across
 function zebra(T) {
   const { c, n, j } = T,
-    [a, s, l, tip] = succuOf(T.r),
+    [a, s, l, tip] = T.body,
     rings = [
       [9, 50, 9, 0],
       [8, 40, 8.5, 20],
@@ -685,8 +694,8 @@ function zebra(T) {
     .join('');
 }
 // two fat half-moons with a patterned top, a daisy out of the slit
-function livingStone({ c, h, n, j, r }) {
-  const [a, s, l, tip] = succuOf(r, 4),
+function livingStone({ c, h, body, n, j, r }) {
+  const [a, s, l, tip] = body,
     half = z => {
       const at = Array.from({ length: 11 }, (_, i) => {
         const t = -1.15 + i * 0.23;
@@ -717,7 +726,7 @@ function livingStone({ c, h, n, j, r }) {
 // pointed leaves that wind outwards in six arms, light and dark in turn, with coloured tips
 function spiralAloe(T) {
   const { c, n, j } = T,
-    [a, s, l, tip] = succuOf(T.r),
+    [a, s, l, tip] = T.body,
     m = [5, 6, 8][n],
     L0 = [30, 39, 50][n];
   return Array.from({ length: m }, (_, i) => {
@@ -743,10 +752,10 @@ function spiralAloe(T) {
 }
 
 // a round ball with ribs and light spines, a flower on top
-function cactus({ c, h, n, j, r, w }) {
+function cactus({ c, h, body, n, j, w }) {
   const R = [27, 38, 47][n],
     m = [8, 10, 12][n],
-    [a, s, l] = succuOf(r),
+    [a, s, l] = body,
     spine = y =>
       `M-2.800 ${f1(y - 1.6)}l5.600 3.200M-2.800 ${f1(y + 1.6)}l5.600-3.200M0 ${f1(y - 3.2)}v6.400`,
     rows = n ? [0.66, 0.9] : [0.5, 0.85];
@@ -894,19 +903,68 @@ function petalRings(B, { c, h, n, k, r, w, j }) {
         pRing(5, pP('M0 3C-9-1-9-11 0-14C7-11 7-3 0 3Z', c(h + 12, 85, 60), pEdge(c(h, 76, 42), 1))))
   );
 }
+// a pack's bed: one full, one open and one special kind, or (1 pack in 5) a rosette and two other succulents; its colours are the
+// pack's own, one next to it and an accent
+const hueGap = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+const packBeds = {};
+function packBed(id, hue) {
+  const key = id + '/' + hue;
+  if (packBeds[key]) return packBeds[key];
+  const r = rng(id + 'soil'),
+    of = f => BLOOMS.filter(b => b.f === f),
+    pick = (list, not) => {
+      const l = list.filter(b => b !== not);
+      return l[Math.floor(r() * l.length)];
+    },
+    dry = r() < 0.2,
+    one = pick(of(dry ? 3 : 0)),
+    two = pick(of(dry ? 4 : 1)),
+    three = pick(of(dry ? 4 : 2), two),
+    h = petalHue(hue),
+    // the colour next to it stays clear of the greens; the accent is well away from both
+    step = (r() < 0.5 ? -1 : 1) * (28 + r() * 14),
+    near = petalHue(h + step) === (h + step + 360) % 360 ? h + step : h - step,
+    a = 100 + r() * 70,
+    far = [a, -a, 180, 75, -75]
+      .map(x => petalHue(h + x))
+      .find(x => hueGap(x, h) > 65 && hueGap(x, near) > 50),
+    hues = [h, petalHue(near), far === undefined ? petalHue(h + 180) : far],
+    bodies = [];
+  for (const x of hues)
+    bodies.push(SUCCU.filter(b => !bodies.includes(b)).sort((a, b) => hueGap(a[0], x) - hueGap(b[0], x))[0]);
+  return (packBeds[key] = { kinds: [one, two, three], hues, bodies });
+}
 function plantOfBlooms(c0, lv, w) {
   const r = rng(seedId(c0) + 'bl'),
-    c = pCol(w),
-    B = BLOOMS[Math.floor(r() * BLOOMS.length)],
-    h = petalHue(fam(c0.o).hue + r() * 110 - 55),
+    bed = packBed(c0.o, fam(c0.o).hue),
+    B = bed.kinds[Math.floor(r() * 3)],
+    q = [0, 0, 0, 0, 0, 1, 1, 1, 2, 2][Math.floor(r() * 10)],
+    // a little lighter, darker or warmer than the next word's
+    dh = r() * 16 - 8,
+    dl = r() * 12 - 5,
+    c1 = pCol(w),
+    c = (x, s, l) => c1(x, s, l > 92 || l < 25 ? l : Math.min(94, l + dl)),
+    h = petalHue(bed.hues[q] + dh),
+    h2 = petalHue(bed.hues[q === 2 ? 0 : 2] + dh),
+    // a pink living stone looks like a mouth, so it takes another of the bed's colours
+    body = [bed.bodies[q], ...bed.bodies, SUCCU[3]].find(b => B.d !== livingStone || SUCCU.indexOf(b) < 4),
     turn = r() * 40 - 20,
-    h2 = petalHue(h + (r() < 0.5 ? -1 : 1) * (45 + r() * 50)),
     n = { shaky: 0, getting: 1, solid: 2 }[lv],
-    T = { c, h, h2, r, w, n, k: n > 1 ? 1 : 0.7, j: x => (w ? r() * 2 * x - x : 0) },
+    T = {
+      c,
+      h: B.s && hueGap(h, body[0]) < 40 ? h2 : h,
+      h2,
+      body,
+      r,
+      w,
+      n,
+      k: n > 1 ? 1 : 0.7,
+      j: x => (w ? r() * 2 * x - x : 0)
+    },
     sepals = (m, L, b, off) =>
       pRing(
         m,
-        pP(PETAL[1](L, b), c(128, 44, 30)) + pL(`M0 ${f1(-L * 0.3)}V${f1(-L * 0.82)}`, c(116, 46, 42), 1.8),
+        pP(PETAL[1](L, b), c1(128, 44, 30)) + pL(`M0 ${f1(-L * 0.3)}V${f1(-L * 0.82)}`, c1(116, 46, 42), 1.8),
         off
       );
   let d;
