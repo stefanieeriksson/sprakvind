@@ -211,13 +211,9 @@ async function hsOpen(s) {
     }).finished;
   if (!vbLive(s)) return;
   loot.classList.add('on');
-  const left = vbSide() === 'left';
-  safe.style.transformOrigin = left ? '0 50%' : '100% 50%';
+  safe.style.transformOrigin = '100% 50%';
   await safe.animate(
-    [
-      { transform: 'perspective(1500px) rotateY(0)' },
-      { transform: `perspective(1500px) rotateY(${left ? -84 : 84}deg)` }
-    ],
+    [{ transform: 'perspective(1500px) rotateY(0)' }, { transform: 'perspective(1500px) rotateY(84deg)' }],
     { duration: 720, easing: 'cubic-bezier(0.6, 0, 0.3, 1)', fill: 'forwards' }
   ).finished;
   await vbWait(900);

@@ -212,21 +212,6 @@
 #stage[data-vbth='heist'] .vb li .vbp.k0::before {
   background: radial-gradient(circle at 17px 50%, var(--vd) 0 4.5px, transparent 5px) var(--pc);
 }
-.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb:not(.last) li .vbstrip {
-  grid-template-columns: 3.1fr 3.1fr 4.1fr;
-}
-/* Japanese words are long: smaller letters, so that they are not cut off */
-#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb.last .vbp {
-  padding-right: 4px;
-  font-size: clamp(12px, 1.25vw, 19px);
-}
-#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb.last li .vbp {
-  padding-left: calc(var(--ph) * 0.26 + 5px);
-  font-size: clamp(10.5px, 1.05vw, 17px);
-}
-#stage.stage[data-vbth='heist'] .vb.last li .vbp.k0 {
-  padding-left: 27px;
-}
 /* metal: the light falls from above */
 #stage[data-vbth='heist'] .vbp:not(.k0)::before {
   background: linear-gradient(rgb(255 255 255 / 0.35), transparent 46%, rgb(27 19 56 / 0.1)) var(--pc);
@@ -308,10 +293,6 @@
     linear-gradient(#8f86b8, #574a8c) 0 16% / 100% 52px no-repeat,
     linear-gradient(#8f86b8, #574a8c) 0 84% / 100% 52px no-repeat;
 }
-.vb[data-side='left'] .vbsafe::after {
-  right: auto;
-  left: -9px;
-}
 /* the whole verb stands there: everything else steps back */
 .vb.whole .vbplay {
   opacity: 0.25;
@@ -325,9 +306,6 @@
   grid-column: 2;
   border-radius: 30px;
   visibility: hidden;
-}
-.vb[data-side='left'] .hsloot {
-  grid-column: 1;
 }
 .hsloot.on {
   visibility: visible;
