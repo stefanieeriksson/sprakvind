@@ -63,6 +63,7 @@ Backgrounds already taken:
 | Garden | moss `#4a6640` |
 | Word Hunt | deep plum `#2e2238` (the grid in Lagoon colours, Dec 2026) |
 | Verbs | near black `#1d1e24` |
+| Pairs (Test mode) | cornflower blue `#5b84dc` with a yellow meadow |
 | Delivery (Test mode) | pale town green `#cfe8b0` (Delivery's own map) |
 | Preview (Admin) | lavender `#6d5a8c` |
 | Coverage (Admin) | ochre `#d99a2b` |

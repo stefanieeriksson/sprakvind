@@ -1,0 +1,776 @@
+/* css/45-pairs.css: Pairs (games/pairs.js): the start screen, the board of five and five, the end. */
+.stage[data-look='prs'] {
+  /* Laundry day (games/pairs-socks.js): --pra accent, --prs soft, --prl lines, --prm quiet text, --prg the start bar */
+  --pra: #1b63a5;
+  --prs: #d9edf9;
+  --prl: #bcd9ea;
+  --prm: #47606f;
+  --prg: #14395a;
+  background: #f0f8fd;
+  border-color: transparent;
+}
+.su-prs h4 {
+  margin: 18px 0 6px;
+}
+.prlede {
+  max-width: 60ch;
+  margin: 0 0 12px;
+}
+.prfrom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--prs);
+  font-size: 14px;
+  font-weight: 600;
+}
+.prfrom .pkpills {
+  margin: 0;
+}
+.prseg {
+  display: grid;
+  max-width: 560px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+}
+.prseg button {
+  display: flex;
+  min-height: 52px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--prl);
+  border-radius: 14px;
+  background: #fff;
+  color: #2b1d16;
+  line-height: 1.2;
+}
+.prseg button span {
+  color: var(--prm);
+  font-size: 13px;
+}
+.prseg button[aria-pressed='true'] {
+  border-color: var(--pra);
+  background: var(--prs);
+  box-shadow: inset 0 0 0 1px var(--pra);
+}
+.prlen {
+  display: grid;
+}
+.prlen > * {
+  grid-area: 1 / 1;
+}
+.prhave {
+  min-height: 1.5em;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.prhave.few {
+  color: #c02f20;
+}
+.prgo #sgo:disabled {
+  border-color: #6b7080;
+  background: #6b7080;
+  color: #dfe3ec;
+  cursor: not-allowed;
+}
+.prgo {
+  background: var(--prg);
+}
+.prgo .pinfo b {
+  color: #fff;
+}
+.prgo .pinfo span {
+  color: #dfe3ec;
+}
+
+/* ---------- a round ---------- */
+.prt {
+  display: grid;
+  max-width: 720px;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: baseline;
+  margin: 0 auto 8px;
+  color: var(--prm);
+  font-size: 15px;
+}
+.prt b {
+  color: #2b1d16;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.prt.last .prclock b {
+  color: #c02f20;
+}
+.prb {
+  display: grid;
+  max-width: 720px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(10px, 3vw, 28px);
+  margin: 0 auto;
+}
+.prc {
+  display: grid;
+  grid-auto-rows: clamp(62px, calc((100svh - 306px) / 5 - 10px), 92px);
+  gap: 10px;
+}
+.prk {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  margin: 0;
+  padding: 4px 10px;
+  border: 2px solid var(--prl);
+  border-bottom-width: 5px;
+  border-radius: 16px;
+  background: #fff;
+  color: #2b1d16;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+.prk.l {
+  font-size: 17px;
+}
+.prk.xl {
+  font-size: 14px;
+}
+.prk.gap {
+  border-color: transparent;
+  background: none;
+}
+.prk svg {
+  display: block;
+  width: auto;
+  height: clamp(44px, calc((100svh - 306px) / 5 - 30px), 70px);
+}
+.prk[aria-pressed='true'] {
+  border-color: var(--pra);
+  background: var(--prs);
+}
+.prk.new {
+  animation: prnew 0.22s ease-out;
+}
+.prk.ok {
+  z-index: 2;
+  border-color: #1b7f3b;
+  background: #dcf5e2;
+  animation: prok 0.42s ease-in forwards;
+}
+/* a pair that counts: the two snap together, then fly to their place in the strip */
+.prk.fly {
+  animation-name: prfly;
+}
+.prc[data-side='L'] {
+  --snap: 1;
+}
+.prc[data-side='R'] {
+  --snap: -1;
+}
+.prk.no {
+  border-color: #c02f20;
+  background: #fde6e2;
+  animation: prno 0.4s;
+}
+.prk kbd.kt {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+}
+@media (max-width: 760px) {
+  .prk {
+    padding: 4px 6px;
+    font-size: 18px;
+  }
+  .prk.l {
+    font-size: 15.5px;
+  }
+  .prk.xl {
+    font-size: 13px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .prk:not(.gap, .ok, .no, [aria-pressed='true']):hover {
+    background: color-mix(in srgb, var(--prs) 40%, #fff);
+  }
+}
+@keyframes prnew {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes prok {
+  60% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes prfly {
+  35%,
+  50% {
+    opacity: 1;
+    transform: translateX(calc(var(--snap) * clamp(5px, 1.5vw, 14px)));
+  }
+  to {
+    opacity: 0.1;
+    transform: translate(var(--fx), var(--fy)) scale(0.15);
+  }
+}
+@keyframes prno {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prk.new,
+  .prk.ok,
+  .prk.no,
+  .prit.new,
+  .prit.odd,
+  .prsc.last .prit {
+    animation: none;
+  }
+  .prsc .prrow {
+    transition: none;
+  }
+}
+
+/* ---------- the scene: on the start page, the strip above the board, the end ---------- */
+.prsc {
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: #cfeafa;
+}
+.prsc > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.prrow {
+  position: absolute;
+  inset: 8px auto 8px 0;
+  display: flex;
+  min-width: 100%;
+  padding-left: 12px;
+  transition: transform 0.35s ease-out;
+}
+/* the clothesline */
+.prsc::before {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6d5a4f;
+  content: '';
+}
+.prit {
+  flex: none;
+  height: 100%;
+  transform-origin: 50% 10%;
+}
+.prit svg {
+  display: block;
+  overflow: visible;
+  height: 100%;
+}
+.prit.new {
+  animation: prin 0.6s 0.3s ease-out backwards;
+}
+.prit.odd {
+  animation: prodd 0.9s ease-in forwards;
+}
+@keyframes prin {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg);
+  }
+  35% {
+    opacity: 1;
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes prodd {
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(40px) rotate(14deg);
+  }
+}
+/* Tempo's last 10 seconds: the wind picks up */
+.prsc.last .prit {
+  animation: prwind 0.5s ease-in-out infinite alternate;
+}
+.prsc.last .prit:nth-child(3n) {
+  animation-duration: 0.4s;
+}
+.prsc.last .prit:nth-child(3n + 1) {
+  animation-duration: 0.6s;
+}
+@keyframes prwind {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+.prsc.hero {
+  max-width: none;
+  height: clamp(118px, 17vw, 168px);
+  margin: 4px 0 14px;
+}
+.prsc.hero .prrow {
+  inset-block: 14px;
+}
+.prsc.hero::before {
+  top: 24px;
+}
+/* the end: as many lines as it takes */
+.prsc.all {
+  --h: 74px;
+  max-width: none;
+  height: auto;
+  margin-bottom: 16px;
+  padding: 10px 12px 6px;
+}
+.prsc.all.many {
+  --h: 54px;
+}
+.prsc.all.most {
+  --h: 40px;
+}
+.prsc.all::before {
+  display: none;
+}
+.prsc.all .prrow {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--h) * 0.08),
+    #6d5a4f calc(var(--h) * 0.08) calc(var(--h) * 0.08 + 2px),
+    transparent calc(var(--h) * 0.08 + 2px) calc(var(--h) + 6px)
+  );
+}
+.prsc.all .prit {
+  height: var(--h);
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .prsc:not(.hero, .all) {
+    height: 80px;
+  }
+  .prsc:not(.hero, .all)::before {
+    top: 14px;
+  }
+}
+
+/* ---------- the end ---------- */
+.prend {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--prs);
+  text-align: center;
+}
+.prend h3 {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 400;
+}
+.prbig {
+  margin: 10px 0;
+}
+.prbig b {
+  display: block;
+  color: var(--pra);
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+  font-size: clamp(48px, 9vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+}
+.prlines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prmiss {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 18px;
+  margin: 6px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.prmiss small {
+  display: block;
+  color: var(--prm);
+  font-size: 14px;
+}
+
+/* ---------- a round: the garden (prlYard, prlStrip in games/pairs-socks.js) ---------- */
+.stage:has(> .pryd) {
+  position: relative;
+  min-height: calc(100svh - 96px);
+}
+.pryd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #dff1fb;
+}
+.pryd > *,
+.prpole,
+.prbask {
+  position: absolute;
+}
+.stage > .prt,
+.stage > .prline,
+.stage > .prb {
+  position: relative;
+}
+.stage > .prb {
+  z-index: 1;
+}
+/* the sun and the clouds: in the middle of the gaps between the poles and the board */
+.prsun,
+.prcl {
+  --gap: calc((100% - 720px) * 0.335);
+}
+.prsun {
+  top: 25%;
+  right: var(--gap);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #ffe08a;
+  transform: translateX(50%);
+}
+.prcl.a {
+  top: 36%;
+  left: var(--gap);
+  width: clamp(76px, 8.5vw, 124px);
+  transform: translateX(-50%);
+}
+.prcl.b {
+  top: 50%;
+  right: var(--gap);
+  width: clamp(64px, 6.5vw, 96px);
+  transform: translateX(50%);
+}
+.prmead {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(110px, 24%, 190px);
+}
+.prfl {
+  right: 2%;
+  bottom: 18px;
+  width: 168px;
+}
+/* the line goes from pole to pole; the poles stand between the board and the edge of the page */
+.prline {
+  --in: calc((100% + 2 * var(--sp) - 720px) * 0.17 - var(--sp));
+  margin: 0 var(--in) 12px;
+}
+.prline .prsc {
+  overflow: visible;
+  overflow-x: clip;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+}
+.prline .prrow {
+  padding-left: 20px;
+}
+.prpole {
+  top: 4px;
+  left: -5px;
+  width: 10px;
+  height: calc(100svh - 236px);
+  border-radius: 5px;
+  background: #a87248;
+}
+.prpole::before {
+  position: absolute;
+  top: 8px;
+  left: -16px;
+  width: 42px;
+  height: 7px;
+  border-radius: 4px;
+  background: #a87248;
+  content: '';
+}
+.prpole.r {
+  right: -5px;
+  left: auto;
+}
+/* on the grass, well to the right of the left pole */
+.prbask {
+  top: calc(100svh - 268px);
+  left: 42px;
+  width: 92px;
+}
+@media (max-width: 1180px) {
+  .prbask {
+    display: none;
+  }
+}
+/* no room beside the board: the line crosses the whole page */
+@media (max-width: 920px) {
+  .prline {
+    --in: calc(-1 * var(--sp));
+  }
+  .prpole,
+  .prsun,
+  .prcl.a {
+    display: none;
+  }
+  .prcl.b {
+    top: 10px;
+    right: 34%;
+    width: 64px;
+    transform: none;
+  }
+}
+
+/* ---------- Letters (Japanese; games/pairs-letters.js) ---------- */
+.su-prs .prseg[data-k='wt'] {
+  margin: 0 0 12px;
+}
+.su-prs [hidden] {
+  display: none;
+}
+.prseg button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+/* romaji under Japanese text would give the answer away */
+#stage .prb.let .ro,
+#stage .ltpick .ro,
+#stage .prmiss .let .ro,
+#stage .prseg .ro {
+  display: none;
+}
+.prb.let .prk {
+  font-size: 30px;
+}
+.prb.let .prc[data-side='R'] .prk {
+  font-size: 24px;
+}
+.prb.let .prc[data-side='R'] .prk [lang='ja'] {
+  font-size: 30px;
+}
+.lttop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  max-width: 900px;
+}
+.ltn {
+  color: var(--pra);
+}
+.ltgrid {
+  display: grid;
+  max-width: 900px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.ltst {
+  padding: 4px 10px 9px;
+  border: 2px solid var(--prl);
+  border-radius: 14px;
+  background: #fff;
+}
+.ltst.on {
+  border-color: var(--pra);
+}
+.lthd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lthd button,
+.ltr {
+  margin: 0;
+  border: 0;
+  background: none;
+  color: #2b1d16;
+  text-align: left;
+}
+.lthd .ltop {
+  display: flex;
+  flex: 1;
+  min-height: 46px;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 0;
+  line-height: 1.2;
+}
+.ltop small {
+  display: block;
+  color: var(--prm);
+  font-size: 13px;
+}
+.ltop > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border: solid var(--prm);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.ltop[aria-expanded='true'] > i {
+  transform: rotate(45deg);
+}
+.lthd .ltall {
+  flex: none;
+  min-width: 58px;
+  min-height: 36px;
+  padding: 2px 12px;
+  border: 1.5px solid var(--prl);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.lthd .ltall[aria-pressed='true'] {
+  border-color: var(--pra);
+  background: var(--prs);
+}
+/* closed: a dot per letter, open: a cell per letter; both fill from the bottom (--f) */
+.ltdots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.ltdots i,
+.ltc {
+  background: linear-gradient(to top, #ffd34d var(--f, 0%), #eef4f8 var(--f, 0%));
+}
+.ltdots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.ltrows {
+  display: grid;
+  gap: 5px;
+  margin-top: 4px;
+}
+.ltr {
+  display: grid;
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 11px;
+}
+.ltr[aria-pressed='true'] {
+  background: var(--prs);
+}
+.ltr > i {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid var(--prl);
+  border-radius: 6px;
+  background: #fff;
+}
+.ltr[aria-pressed='true'] > i {
+  border-color: var(--pra);
+  background: var(--pra);
+}
+.ltr[aria-pressed='true'] > i::after {
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  content: '';
+}
+.ltcs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.ltc {
+  display: grid;
+  padding: 3px 0 4px;
+  border-radius: 8px;
+  line-height: 1.15;
+  text-align: center;
+}
+.ltc b {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.ltc small {
+  color: #4b4038;
+  font-size: 12px;
+}
+.ltkey {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0 0;
+  color: var(--prm);
+  font-size: 13px;
+}
+.ltkey .ltc {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 5px;
+}
+@media (max-width: 760px) {
+  .ltgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

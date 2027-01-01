@@ -48,7 +48,7 @@ ARCHITECTURE.md → Analytics) and are not part of the list below.
 
 | Parameter | What |
 |---|---|
-| `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness`, `trains`, `letter_drop` (Test mode), `delivery` (Test mode), `signs` (Test mode; `sub_game` = `words`, `questions` or `door`), `three` (Word Hunt, Test mode; `sub_game` = `hunt_survival`, `hunt_tempo`, `hunt_casual`, or for Match 3 `dna` or `pair`), `verbs` (Test mode; `sub_game` = the verb, e.g. `estoy`) |
+| `game` | `study_hall`, `casino`, `run`, `market`, `pet`, `witness`, `trains`, `letter_drop` (Test mode), `delivery` (Test mode), `signs` (Test mode; `sub_game` = `words`, `questions` or `door`), `three` (Word Hunt, Test mode; `sub_game` = `hunt_survival`, `hunt_tempo`, `hunt_casual`, or for Match 3 `dna` or `pair`), `verbs` (Test mode; `sub_game` = the verb, e.g. `estoy`), `pairs` (Test mode; `sub_game` = `casual` or `tempo`; `game_parameters`: `board=fill/five;pictures=on/off;seconds=…`, for Japanese letters `letters=on` instead of `pictures`) |
 | `difficulty` | Witness: `easy` / `medium` / `hard`. Pet: `level_1` … `level_4`. Other games: not set |
 | `word_packs` | Study Hall, Casino, Run: pack ids joined with `+` (e.g. `verb+verb2`), `smart_mix`, `surprise`, or `market_practice` |
 | `sub_game` | Market: the shop or service id (e.g. `fruta`, `billetes`). Delivery: the job (`food`, `courier`). Casino and Arcade: `first_round` for the first round. Casino: `subtext` / `what_fits` for a round of Subtext / What fits? (Test mode, 20 Dec 2026); not set for a normal round |

@@ -75,8 +75,8 @@ const miniPlayOf = () =>
   (S.miniPlayM && S.miniPlayM[mode]) || (MINI_PLAY.includes(mode) ? 'play' : S.miniPlay || 'all');
 function inPlay() {
   if (mode === 'col') return 'off';
-  if (mode === 'trn') {
-    const pk = sntPicked(); // Trains uses the Library pick, or every unlocked pack without one
+  if (mode === 'trn' || mode === 'prs') {
+    const pk = sntPicked(); // Trains and Pairs use the Library pick, or every unlocked pack without one
     return pk.length ? new Set(pk.map(tPack)) : null;
   }
   const out = new Set();

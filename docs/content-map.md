@@ -39,6 +39,7 @@ build, not on `main`. **Planned** = agreed or in a doc, not built.
 | Word Hunt · Survival / Tempo / Casual | Find the word for the meaning | pack words, DNA groups | all six | Test |
 | **Verbs** · one verb | Build who + verb + rest | `languages/<code>/verbs.json` | all six have a file | Test |
 | Verbs · Mix | Sentences built from a verb's `takes` and the words' `vb` | verbs.json + `vb` (games/verbs-mix.js) | rules for es, de, sv, ja | Test |
+| **Pairs** · Casual / Tempo | Match words with meanings or Market drawings | pack words, the Market's drawings (shops, restaurant, fix-it service) | all six | Test |
 | **Signs** · words / questions / door | Small words and questions, answered with pictures | `signs.json` | es, de, sv | Test (WIP) |
 | **Letter drop** | Words to make | `data/letterdrop/<code>.txt` | all six | Test (WIP) |
 | **Delivery** · food, courier | Orders generated from the job's frames | `delivery` in language.json + games/delivery-maps.js | not ja | Test |
@@ -79,4 +80,4 @@ Engines that build sentences themselves:
 ## Test mode now (to plan what leaves it)
 
 Casino's other kinds, Trains Voiced only, voiced Market orders, Word Hunt's Survival / Tempo / Casual,
-Verbs, Signs, Letter drop, Delivery, Preview. On phones also: the Witness and the Market's services.
+Verbs, Pairs, Signs, Letter drop, Delivery, Preview. On phones also: the Witness and the Market's services.
