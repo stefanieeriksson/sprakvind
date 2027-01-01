@@ -11,7 +11,7 @@
 // - A miss: both tiles shake. That word comes back later in the round, until it is matched without a miss.
 // - Word progress: only a word's first try in a round. Pairs lifts a word to Getting there at most (PR_TOP), and a word that
 //   is Solid stays as it is; a miss lowers a word one step. No chips.
-// - How it looks: games/pairs-looks.js (three to try out, 1 2 3 on the start page). Every match adds a pair to the strip.
+// - How it looks: games/pairs-socks.js (Laundry day). Every match hangs a pair of socks on the line.
 // The words: the Library's picked packs, or Smart mix without a pick. Best scores (Tempo): S.bests.prs, per language.
 
 const PR_TOP = 3; // the highest box a match here can give (Getting there; core/state.js, wordLv)
@@ -108,7 +108,7 @@ const prSeg = (k, list, on, lab) =>
     .join('')}</div>`;
 SUI.prs = cfg => ({
   html:
-    `<div class="prhd"><h3 class="snttl">Pairs</h3><span class="prdots">${altDots('prs')}</span></div>${prlHero()}<p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
+    `<h3 class="snttl">Pairs</h3>${prlHero()}<p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
     `<div class="prfrom">${sntFrom(sntPicked(), true)}</div>` +
     `<h4>How do you want to play?</h4>${prSeg('md', PR_MODES, cfg.md, 'How do you want to play?')}` +
     `<h4>The board</h4>${prSeg('fl', PR_FLOW, cfg.fl, 'The board')}` +
@@ -156,10 +156,7 @@ SUI.prs = cfg => ({
         : 'Missed pairs come back';
   },
   // the Pictures switch changes how many words there are
-  bind: () => {
-    prlSkin();
-    stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain());
-  }
+  bind: () => stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain())
 });
 
 // the start screen again, after another pick or switch
@@ -204,7 +201,6 @@ function prsGo(cfg) {
   });
   inProg = 'prs';
   look('prs');
-  prlSkin();
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
     `<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div></div>${prlStrip()}` +
@@ -430,8 +426,8 @@ game('prs', {
   test: true, // being tried out: only with Test mode on, switched on in Settings → Games in the header
   name: 'Pairs',
   short: 'Pairs',
-  // the header tile (docs/tile-art.md): two cards with the same apple, on orange
-  art: '<rect width="64" height="64" fill="#ee8434"/><circle cx="52" cy="10" r="15" fill="#fff" opacity=".22"/><g stroke="#1c1830" stroke-width="2" stroke-linejoin="round"><g transform="rotate(-10 21 34)"><rect x="8" y="15" width="25" height="36" rx="5" fill="#fff3dd"/><circle cx="20.500" cy="35" r="7.500" fill="#d9452f"/><path d="M20.500 27.500q0-5 5-5.500q0 5-5 5.500z" fill="#7cc47a"/></g><g transform="rotate(9 43 36)"><rect x="31" y="16" width="25" height="36" rx="5" fill="#ffd34d"/><circle cx="43.500" cy="36" r="7.500" fill="#d9452f"/><path d="M43.500 28.500q0-5 5-5.500q0 5-5 5.500z" fill="#7cc47a"/></g></g>',
+  // the header tile (docs/tile-art.md): a pair of striped socks on a line, on rose
+  art: '<rect width="64" height="64" fill="#b8436b"/><circle cx="53" cy="10" r="15" fill="#fff" opacity=".2"/><path d="M0 12q32 5 64 0" fill="none" stroke="#1c1830" stroke-width="2"/><g stroke="#1c1830" stroke-linejoin="round"><path d="M9 14h14v20q0 4 4 7c6 6 1 15-7 14-8-1-13-8-13-15z" fill="#fff3dd" stroke-width="2"/><path d="M8.600 23H23M8 32h15" stroke="#ffd34d" stroke-width="4.500"/><path d="M9 14h14v20q0 4 4 7c6 6 1 15-7 14-8-1-13-8-13-15z" fill="none" stroke-width="2"/><rect x="13" y="7" width="6" height="12" rx="1.500" fill="#d9a35b" stroke-width="1.600"/></g><g stroke="#1c1830" stroke-linejoin="round" transform="translate(27 0)"><path d="M9 14h14v20q0 4 4 7c6 6 1 15-7 14-8-1-13-8-13-15z" fill="#fff3dd" stroke-width="2"/><path d="M8.600 23H23M8 32h15" stroke="#ffd34d" stroke-width="4.500"/><path d="M9 14h14v20q0 4 4 7c6 6 1 15-7 14-8-1-13-8-13-15z" fill="none" stroke-width="2"/><rect x="13" y="7" width="6" height="12" rx="1.500" fill="#d9a35b" stroke-width="1.600"/></g>',
   icon: '<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/>',
   tip: 'Match words with their meanings and pictures',
   look: 'prs',
