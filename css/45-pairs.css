@@ -1,6 +1,6 @@
 /* css/45-pairs.css: Pairs (games/pairs.js): the start screen, the board of five and five, the end. */
 .stage[data-look='prs'] {
-  /* the looks (games/pairs-looks.js): --pra accent, --prs soft, --prl lines, --prm quiet text, --prg the start bar */
+  /* Laundry day (games/pairs-socks.js): --pra accent, --prs soft, --prl lines, --prm quiet text, --prg the start bar */
   --pra: #1b63a5;
   --prs: #d9edf9;
   --prl: #bcd9ea;
@@ -8,22 +8,6 @@
   --prg: #14395a;
   background: #f0f8fd;
   border-color: transparent;
-}
-.stage[data-look='prs'][data-prl='2'] {
-  --pra: #a82f63;
-  --prs: #fbdfe9;
-  --prl: #efc6d5;
-  --prm: #6d4c59;
-  --prg: #4a1e33;
-  background: #fef5f8;
-}
-.stage[data-look='prs'][data-prl='3'] {
-  --pra: #4a3fb0;
-  --prs: #e2e1fb;
-  --prl: #c9c7f1;
-  --prm: #55527a;
-  --prg: #221d52;
-  background: #f5f5ff;
 }
 .su-prs h4 {
   margin: 18px 0 6px;
@@ -274,15 +258,6 @@
 }
 
 /* ---------- the scene: on the start page, the strip above the board, the end ---------- */
-.prhd {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.prhd .altd {
-  margin: 0;
-}
 .prsc {
   position: relative;
   overflow: hidden;
@@ -291,12 +266,6 @@
   margin: 0 auto 12px;
   border-radius: 16px;
   background: #cfeafa;
-}
-[data-prl='2'] .prsc {
-  background: #fbe3ea;
-}
-[data-prl='3'] .prsc {
-  background: #eceafd;
 }
 .prsc > svg {
   position: absolute;
@@ -312,13 +281,7 @@
   padding-left: 12px;
   transition: transform 0.35s ease-out;
 }
-[data-prl='2'] .prrow {
-  inset-block: 8px 10px;
-}
-[data-prl='3'] .prrow {
-  padding-left: 0;
-}
-/* the clothesline and the shelf */
+/* the clothesline */
 .prsc::before {
   position: absolute;
   top: 15px;
@@ -328,24 +291,10 @@
   background: #6d5a4f;
   content: '';
 }
-[data-prl='2'] .prsc::before {
-  top: auto;
-  bottom: 0;
-  z-index: 1;
-  height: 12px;
-  border-top: 2px solid #4a3b35;
-  background: #fffaf2;
-}
-[data-prl='3'] .prsc::before {
-  display: none;
-}
 .prit {
   flex: none;
   height: 100%;
   transform-origin: 50% 10%;
-}
-[data-prl='2'] .prit {
-  transform-origin: 50% 100%;
 }
 .prit svg {
   display: block;
@@ -357,12 +306,6 @@
 }
 .prit.odd {
   animation: prodd 0.9s ease-in forwards;
-}
-[data-prl='3'] .prit {
-  transform-origin: 50% 50%;
-}
-[data-prl='3'] .prit.new {
-  animation-name: prinb;
 }
 @keyframes prin {
   0% {
@@ -377,16 +320,6 @@
     transform: rotate(-5deg);
   }
 }
-@keyframes prinb {
-  0% {
-    opacity: 0.3;
-    transform: scaleY(0.4);
-  }
-  50% {
-    opacity: 1;
-    transform: scaleY(1.12);
-  }
-}
 @keyframes prodd {
   60% {
     opacity: 1;
@@ -397,20 +330,7 @@
     transform: translateY(40px) rotate(14deg);
   }
 }
-[data-prl='3'] .prit.odd {
-  animation-name: proddb;
-}
-@keyframes proddb {
-  20%,
-  60% {
-    transform: translateY(-3px);
-  }
-  40%,
-  80% {
-    transform: translateY(3px);
-  }
-}
-/* Tempo's last 10 seconds: the wind picks up (the helix beats) */
+/* Tempo's last 10 seconds: the wind picks up */
 .prsc.last .prit {
   animation: prwind 0.5s ease-in-out infinite alternate;
 }
@@ -420,24 +340,12 @@
 .prsc.last .prit:nth-child(3n + 1) {
   animation-duration: 0.6s;
 }
-[data-prl='3'] .prsc.last .prit:not(.ahead) {
-  animation-name: prbeat;
-  animation-duration: 0.5s;
-}
-[data-prl='3'] .prsc.last .ahead {
-  animation: none;
-}
 @keyframes prwind {
   from {
     transform: rotate(-4deg);
   }
   to {
     transform: rotate(13deg);
-  }
-}
-@keyframes prbeat {
-  to {
-    transform: scaleY(0.88);
   }
 }
 .prsc.hero {
@@ -451,14 +359,7 @@
 .prsc.hero::before {
   top: 24px;
 }
-[data-prl='2'] .prsc.hero .prrow {
-  inset-block: 14px 16px;
-}
-[data-prl='2'] .prsc.hero::before {
-  top: auto;
-  height: 18px;
-}
-/* the end: as many lines (or shelves) as it takes */
+/* the end: as many lines as it takes */
 .prsc.all {
   --h: 74px;
   max-width: none;
@@ -492,26 +393,12 @@
   height: var(--h);
   margin-bottom: 6px;
 }
-[data-prl='2'] .prsc.all .prrow {
-  background: repeating-linear-gradient(
-    transparent 0 calc(var(--h) - 2px),
-    #4a3b35 calc(var(--h) - 2px) var(--h),
-    #fffaf2 var(--h) calc(var(--h) + 6px)
-  );
-}
-[data-prl='3'] .prsc.all .prrow {
-  justify-content: flex-start;
-  background: none;
-}
 @media (max-width: 760px) {
   .prsc:not(.hero, .all) {
     height: 80px;
   }
   .prsc:not(.hero, .all)::before {
     top: 14px;
-  }
-  [data-prl='2'] .prsc:not(.hero, .all)::before {
-    top: auto;
   }
 }
 

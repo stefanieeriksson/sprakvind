@@ -63,12 +63,12 @@ Backgrounds already taken:
 | Garden | moss `#4a6640` |
 | Word Hunt | deep plum `#2e2238` (the grid in Lagoon colours, Dec 2026) |
 | Verbs | near black `#1d1e24` |
-| Pairs (Test mode) | orange `#ee8434` |
+| Pairs (Test mode) | rose `#b8436b` |
 | Delivery (Test mode) | pale town green `#cfe8b0` (Delivery's own map) |
 | Preview (Admin) | lavender `#6d5a8c` |
 | Coverage (Admin) | ochre `#d99a2b` |
 
-Still free: rose, slate. A very dark background blends into the black bar: the tile's edge disappears and
+Still free: orange, slate. A very dark background blends into the black bar: the tile's edge disappears and
 the drawing seems to float (Verbs, Word Hunt). That works only when the drawing itself is bright.
 
 ## Checking a new tile
