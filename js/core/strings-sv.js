@@ -2363,8 +2363,23 @@ window.SV_STRINGS = {
   // Pairs (1 Jan 2027)
   Pairs: 'Par',
   'Match words with their meanings and pictures': 'Para ihop ord med betydelser och bilder',
-  'Tap a word, then tap what it means. Words from the Market’s shops show their picture.':
-    'Tryck på ett ord och sedan på vad det betyder. Ord från marknadens butiker visas med bild.',
+  'Tap a word, then tap its picture or what it means.':
+    'Tryck på ett ord och sedan på bilden eller vad det betyder.',
+  'On: only words with a picture. Off: all words, with what they mean.':
+    'På: bara ord med bild. Av: alla ord, med vad de betyder.',
+  '# words with a picture in your packs.': '# ord med bild i dina paket.',
+  'Too few pictures: pick more packs, or turn Pictures off':
+    'För få bilder: välj fler paket, eller stäng av Bilder',
+  'Too few words: pick more packs': 'För få ord: välj fler paket',
+  '# words in your packs.': '# ord i dina paket.',
+  '# words with a picture in your packs. Pick more packs, or turn Pictures off.':
+    '# ord med bild i dina paket. Välj fler paket, eller stäng av Bilder.',
+  '# word with a picture in your packs. Pick more packs, or turn Pictures off.':
+    '# ord med bild i dina paket. Välj fler paket, eller stäng av Bilder.',
+  '# words in your packs. Pick more packs in the Library.':
+    '# ord i dina paket. Välj fler paket i Biblioteket.',
+  '# word in your packs. Pick more packs in the Library.':
+    '# ord i dina paket. Välj fler paket i Biblioteket.',
   'How do you want to play?': 'Hur vill du spela?',
   'As many pairs as you can': 'Så många par du hinner',
   'The board': 'Planen',
