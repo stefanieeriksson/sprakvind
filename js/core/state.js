@@ -14,6 +14,7 @@ const fresh = () => ({
   setup: {}, // last set-up choice per mode: {t: topic/shop/level, n: size}
   bests: {}, // best Run score (bests.all)
   hs: {}, // Run high-score table (hs.all, top 5)
+  kn: {}, // letters known in Pairs (Japanese)
   colv: 'garden', // the garden view: 'garden' (plants) or 'creatures'
   mk: {}, // Market progress
   lang: LANG0(), // the active language code
@@ -54,6 +55,7 @@ const PERL = [
   'gl',
   'cl',
   'fr', // the first round: {c: level, t: when, via: bet / run, need: {situation: 1}} (games/first-round.js, after-round.js)
+  'kn', // Pairs' Letters (Japanese): how well each letter is known, 0–4 (games/pairs-letters.js)
   'dy', // the days played, {today(): 1}, the last two weeks (ui/progress.js)
   'at'
 ];
