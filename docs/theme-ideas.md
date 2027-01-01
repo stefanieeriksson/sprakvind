@@ -1,17 +1,17 @@
 # Theme ideas, filed away
 
 Themes that were drawn and tried out (17 Dec 2026), to pick up again later, for any game. What Stefanie said about each, and where
-it is. A removed one can be read with `git show <commit>:<file>`.
+it is. A removed one can be read with `git show <commit>:<file>`. New on 1 Jan 2027, in Verbs: Heist and Mosaic (docs/verbs.md).
 
 | Theme | What she said | Where it is |
 | --- | --- | --- |
 | **Alien**: a strange planet, a crashed ship, a glowing lake, plants with teeth, three stones | "I kind of like the alien theme" | Word Hunt, start page and game: `hpWorld` in js/games/hunt-art.js |
-| **Haunted house**: lit windows with a ghost, a cat, a skeleton with tea; the parlour as a room | "I like the haunted house theme as well" | Word Hunt and Verbs: `vaManor`, `vaParlour` in js/games/verbs-art.js |
+| **Haunted house**: lit windows with a ghost, a cat, a skeleton with tea; the parlour as a room | "I like the haunted house theme as well" | Word Hunt (left Verbs on 1 Jan 2027): `vaManor`, `vaParlour` in js/games/verbs-art.js |
 | **Lab v3**: stone wall, window with the moon, flowing glass pipes, a squid in a jar | Her order: v2's room without coils and water heater, v1's flowing liquids, not too many flasks, no buildings outside | Word Hunt, start page; in a game as "Lab v3" in v4's colours (`hpInV4`): `hpNight` in js/games/hunt-art.js |
 | **Lab v4**: Lab v2 without the coils and their lightning | Her next step for the lab theme (18 Dec 2026); no tagline (v2 neither) | Word Hunt, start page and game ("Lab v4"): `hpCellar(false)` in js/games/hunt-art.js |
 | **Lab v2**: a cellar with electric arcs | A little too dark, "too creepy in a way"; the thing in the jar is cool; not the coils, unsure about the water heater | Word Hunt, start page: `hpCellar` in js/games/hunt-art.js |
 | **Lab v1**: things with faces, a rat in goggles | "A little too cute"; liked how the liquids flow | Word Hunt, start page: `hpLab` in js/games/hunt-art.js |
-| **Undercover alien**: planets, a doughnut, an alien with a false moustache | Too cute; replaced by Alien in Word Hunt | Verbs: `vaGalaxy`, `vaBridge` in js/games/verbs-art.js |
+| **Undercover alien**: planets, a doughnut, an alien with a false moustache | Too cute; replaced by Alien in Word Hunt | Removed from Verbs on 1 Jan 2027: `git show 0b5bab0:js/games/verbs-art.js` (`vaGalaxy`, `vaBridge`) |
 | **Fantasy**: a treasure map; an inn with a sleeping dragon; blocks of carved stone | Off the short list | Verbs: `vaMap`, `vaInn` in js/games/verbs-art.js. Word Hunt's version with the stone blocks: commit `ac76a4a` |
 | **Time travel**: an agency with posters of other centuries; a machine with a clock that runs backwards | Off the list for Word Hunt | Verbs: `vaAgency`, `vaMachine` in js/games/verbs-art.js. Word Hunt's version: commit `caa4fdd` |
 

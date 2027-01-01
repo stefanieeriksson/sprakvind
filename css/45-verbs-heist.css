@@ -1,0 +1,365 @@
+/* css/45-verbs-heist.css: Heist, a theme of Verbs (games/verbs-heist.js): the city before dawn, and a vault's door as the safe place.
+   Pink is the crew, steel the verb, amber what is in the vault; red is only for the lasers and a mistake. */
+.stage[data-vbth='heist'] {
+  --vfont: 'Shrikhand', 'Lilita One', serif;
+  --vline: #ff9ec0;
+  --vd: #120c29;
+}
+
+/* ---------- the start page, and what Mosaic's shares with it (.vbmx) ---------- */
+#stage .vbmx .vbspots button {
+  justify-content: flex-end;
+}
+#stage .vbmx .vbtag b {
+  font-size: 2.3cqw;
+}
+.vbwhos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+#stage .vbwhos button {
+  min-height: 34px;
+  margin: 0;
+  padding: 3px 13px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vd), #fff 14%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+#stage .vbwhos button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--vd);
+}
+.stage .vbmx + .vbgo .vbdemo {
+  display: grid;
+  gap: 7px;
+}
+.stage .vbmx + .vbgo .vbdemo > em {
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* the ending on the example's verb keeps the piece's letters */
+.stage .vbmx + .vbgo .vbdemo .vbp em {
+  font: inherit;
+}
+
+#stage.stage[data-vbth='heist'] .vbtitle {
+  top: 4%;
+  left: 3.2%;
+  width: 31%;
+}
+#stage.stage[data-vbth='heist'] .vbworld .vbttl {
+  color: #ffc04d;
+  font-size: 9.2cqw;
+  line-height: 0.95;
+}
+#stage.stage[data-vbth='heist'] .vbtitle p {
+  margin-top: 0.2cqw;
+  white-space: nowrap;
+  font-size: max(13.5px, 1.4cqw);
+}
+/* a building and its vaults: dark until it is the one you picked */
+.hs-b {
+  --lit: #7a4a78;
+  --wall: #33245f;
+  --d1: #6a5f98;
+  --d2: #8a80b8;
+  --d3: #2a1f50;
+}
+.vbmx[data-n='4'] .hs-b4,
+.vbmx[data-n='7'] .hs-b7,
+.vbmx[data-n='12'] .hs-b12 {
+  --lit: #ffd27a;
+  --wall: #c9632f;
+  --d1: #ffc04d;
+  --d2: #ffe2a0;
+  --d3: #7a3a14;
+}
+.hs-b path,
+.hs-b circle,
+.hs-b g {
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+/* the tag of a key, on its ring */
+[data-vbth='heist'] .vbtag {
+  padding: 0.5cqw 1.6cqw 0.6cqw 3.2cqw;
+  border-radius: 1.8cqw 0.7cqw 0.7cqw 1.8cqw;
+  background: #f2effb;
+  color: #1b1338;
+}
+[data-vbth='heist'] .vbtag::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1.1cqw;
+  width: 1.1cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1a1138;
+  transform: translateY(-50%);
+}
+[data-vbth='heist'] .vbspots [aria-pressed='true'] .vbtag {
+  background: #ff9ec0;
+  transform: scale(1.08);
+}
+
+/* ---------- a round ---------- */
+/* the set's progress on one line, over both boxes (Heist and Mosaic) */
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']):has(.vbplay) .prog {
+  display: grid;
+  margin: 0 0 12px;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 18px;
+}
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']):has(.vbplay) .ptop {
+  display: contents;
+}
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .ptop .pt {
+  display: none;
+}
+#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .ptop :is(.pq, .pc, .pq b, .pc b) {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']):has(.vbplay) .ptop .pc {
+  order: 3;
+}
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .pbar {
+  height: 10px;
+  margin: 0;
+  background: color-mix(in srgb, var(--vf), #fff 24%);
+}
+.vbscene[data-th='heist']::after {
+  background: color-mix(in srgb, var(--vf) 78%, transparent);
+}
+/* the lock: a steel plate with a screw in each corner */
+#stage.stage[data-vbth='heist'] .vbplay .vbhead {
+  position: relative;
+  border: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 12px 12px, #8f86b8 0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #8f86b8 0 3.5px, transparent 4px),
+    radial-gradient(circle at 12px calc(100% - 12px), #8f86b8 0 3.5px, transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #8f86b8 0 3.5px, transparent 4px), #33265f;
+  box-shadow:
+    inset 0 2px 0 #6a5a9e,
+    0 4px 0 #0d0922;
+}
+#stage.stage[data-vbth='heist'] .vbplay .vbhead,
+#stage.stage[data-vbth='heist'] .vbplay .vbcols {
+  padding-inline: 26px;
+}
+#stage.stage[data-vbth='heist'] .vbq {
+  color: #fff;
+  font-size: clamp(21px, 2.05vw, 32px);
+}
+#stage.stage[data-vbth='heist'] .vb .vbturn {
+  background: #1b1338;
+}
+#stage.stage[data-vbth='heist'] .vbsock {
+  background: #150e2f;
+  box-shadow: inset 0 3px 0 #0a0719;
+}
+#stage.stage[data-vbth='heist'] .vbsock::before {
+  border: 0;
+}
+#stage.stage[data-vbth='heist'] .vbsock:not(:has(.vbp))::after {
+  color: #b9b2dd;
+}
+/* the crew's pieces are keys: a hole in the bow, and the teeth are the person's own shape */
+#stage[data-vbth='heist'] .vbp.k0 {
+  padding-left: 40px;
+}
+#stage[data-vbth='heist'] .vbp.k0::before {
+  border-radius: calc(var(--ph) / 2) 0 0 calc(var(--ph) / 2);
+  background: radial-gradient(circle at 21px 50%, var(--vd) 0 5.5px, transparent 6px) var(--pc);
+}
+#stage[data-vbth='heist'] .vb li .vbp.k0 {
+  padding-left: 31px;
+}
+#stage[data-vbth='heist'] .vb li .vbp.k0::before {
+  background: radial-gradient(circle at 17px 50%, var(--vd) 0 4.5px, transparent 5px) var(--pc);
+}
+.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb:not(.last) li .vbstrip {
+  grid-template-columns: 3.1fr 3.1fr 4.1fr;
+}
+/* Japanese words are long: smaller letters, so that they are not cut off */
+#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb.last .vbp {
+  padding-right: 4px;
+  font-size: clamp(12px, 1.25vw, 19px);
+}
+#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vb.last li .vbp {
+  padding-left: calc(var(--ph) * 0.26 + 5px);
+  font-size: clamp(10.5px, 1.05vw, 17px);
+}
+#stage.stage[data-vbth='heist'] .vb.last li .vbp.k0 {
+  padding-left: 27px;
+}
+/* metal: the light falls from above */
+#stage[data-vbth='heist'] .vbp:not(.k0)::before {
+  background: linear-gradient(rgb(255 255 255 / 0.35), transparent 46%, rgb(27 19 56 / 0.1)) var(--pc);
+}
+/* the vault's door */
+#stage.stage[data-vbth='heist'] .vb .vbsafe {
+  border: 0;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 24px 24px, #a79dd2 0 4px, transparent 4.6px),
+    radial-gradient(circle at calc(100% - 24px) calc(100% - 24px), #a79dd2 0 4px, transparent 4.6px),
+    radial-gradient(circle at 24px calc(100% - 24px), #a79dd2 0 4px, transparent 4.6px),
+    linear-gradient(115deg, #574a8c, #3d3170 34%, #4d4082 52%, #352a64);
+  box-shadow:
+    inset 0 0 0 7px #2a2054,
+    inset 0 0 0 9px #7668ac,
+    0 6px 0 #0d0922;
+  padding: 8px 22px 18px;
+  position: relative;
+}
+#stage.stage[data-vbth='heist'] .vbsafe .vbhead {
+  position: relative;
+  padding-right: 128px;
+  justify-content: flex-end;
+  gap: 3px;
+}
+#stage.stage[data-vbth='heist'] .vbsafe .vbhead p {
+  display: grid;
+  justify-content: start;
+  gap: 2px;
+  font-size: clamp(28px, 3vw, 42px);
+}
+#stage.stage[data-vbth='heist'] #vbfirst {
+  min-height: 1.4em;
+  color: #ffd27a;
+}
+#stage.stage[data-vbth='heist'] .vbsafe h4 {
+  justify-content: flex-start;
+  gap: 8px;
+}
+#stage.stage[data-vbth='heist'] .vbsafe .vbfx {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: 118px;
+}
+.vbfx svg {
+  display: block;
+}
+.hsmarks path {
+  stroke: #4d4082;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke 0.3s;
+}
+.hsmarks path.on {
+  stroke: #ffc04d;
+}
+.hswheel {
+  transition: transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+[data-vbth='heist'] .vbsafe .vbhole {
+  background: #1b1338;
+  box-shadow: inset 0 3px 0 #0d0922;
+  color: #c4bce4;
+}
+[data-vbth='heist'] .vbsafe li {
+  --gc: #1b1338;
+}
+/* its hinges, on the side it opens from */
+[data-vbth='heist'] .vbsafe::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -9px;
+  bottom: 0;
+  width: 13px;
+  background:
+    linear-gradient(#8f86b8, #574a8c) 0 16% / 100% 52px no-repeat,
+    linear-gradient(#8f86b8, #574a8c) 0 84% / 100% 52px no-repeat;
+}
+.vb[data-side='left'] .vbsafe::after {
+  right: auto;
+  left: -9px;
+}
+/* the whole verb stands there: everything else steps back */
+.vb.whole .vbplay {
+  opacity: 0.25;
+  transition: opacity 0.4s;
+}
+/* behind the door */
+.hsloot {
+  position: relative;
+  overflow: hidden;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  border-radius: 30px;
+  visibility: hidden;
+}
+.vb[data-side='left'] .hsloot {
+  grid-column: 1;
+}
+.hsloot.on {
+  visibility: visible;
+}
+.hsloot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#stage .hsloot p {
+  position: absolute;
+  inset: 13% 0 auto;
+  display: grid;
+  margin: 0;
+  justify-items: center;
+  color: #4a1c0a;
+  font-size: 18px;
+  font-weight: 800;
+}
+.hsloot b {
+  font-family: var(--vfont);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+@media (max-width: 860px) {
+  #stage.stage[data-vbth='heist'] .vbsafe .vbhead {
+    min-height: 130px;
+  }
+}
+/* the end */
+.vbmixs {
+  position: relative;
+}
+#stage.stage:is([data-vbth='heist'], [data-vbth='mosaic']) .vbmixv {
+  font-family: var(--vfont);
+  font-size: 30px;
+}
+[data-vbth='heist'] .vbmixs {
+  --d1: #ffc04d;
+  --d2: #ffe2a0;
+  --d3: #7a3a14;
+}
+.hsfin {
+  float: left;
+  width: 42px;
+  margin: 14px 12px 0 0;
+}
+#stage [data-vbth='heist'] .vbmixv,
+#stage[data-vbth='heist'] .vbmixv {
+  padding-top: 2px;
+}
+[data-vbth='heist'] .vbmixs .vball {
+  clear: both;
+  padding-top: 6px;
+}

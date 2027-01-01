@@ -343,6 +343,10 @@
 .vbsafe .vbhead {
   padding: 10px 0 14px;
 }
+/* a theme's own piece at the top of the safe place (games/verbs-heist.js, games/verbs-mosaic.js) */
+.vbfx:empty {
+  display: none;
+}
 /* which verb it is */
 #stage .vbsafe .vbhead p {
   display: flex;

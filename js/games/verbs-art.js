@@ -3,6 +3,11 @@
 // VB_THEMES: {id: {name, font, cols: [who, verb, ?, background], title, line, world(), spots, shut, room()}}. places: what
 // the four verbs' places are called; safe, go: the theme's words for the safe place and Start. world() is a picture of 1200 x 620 for the start page; spots: where the four verbs are in it, [x, y, w, h] in its units; shut: places that are drawn as not
 // open yet (only the look: nothing unlocks). room() is a picture of 1400 x 820 behind a round, cut to fit. Colours of the boxes: css/38-verbs-themes.css.
+//
+// Two themes play Mix only (mix: true; 1 Jan 2027): Heist (games/verbs-heist.js) and Mosaic (games/verbs-mosaic.js) add themselves to
+// VB_THEMES. In them places and spots are the sizes of a set (VB_MIX), and they can have: unit ("Vault 2 of 4"), done ("4 vaults opened"),
+// dress(stage) after every dressing, fx(s, el) to fill the top of the safe place, step(s, el, i) for a correct sentence, open(s), a
+// promise, when the whole verb stands there, and fin(s, i), what stands over a verb on the end screen.
 
 // the same scattered places every time (no Math.random, so a picture doesn't change when it is drawn again)
 const vaRnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -153,7 +158,7 @@ const vaInn = () =>
   `<path d="M0 700h1400v120H0z" fill="#33231a"/>${[0, 1, 2].map(i => `<path d="M0 ${700 + i * 42}h1400" stroke="#1f140e" stroke-width="5"/>`).join('')}<g transform="translate(470 706)"><path d="M-190 24q30-46 90-44 40-40 110-30 60-14 100 22 60 4 74 52z" fill="#e0a52e"/><g fill="#f6cf5e">${vaMany(34, 9, r => `<ellipse cx="${(-160 + r() * 320).toFixed(0)}" cy="${(-18 + r() * 34).toFixed(0)}" rx="11" ry="6"/>`)}</g><g class="va-br"><path d="M-110-18q-12-60 50-76 70-24 120 10 46 30 34 66-16 22-60 20H-70q-30 0-40-20z" fill="#5b8a6a"/><path d="M-20-86q10-60 66-62-14 16-4 32-16-2-14 18-16-2-14 18z" fill="#3f6a52"/><path d="M-60-24q60 16 130 0-10 18-60 18t-70-18z" fill="#d9cf9a"/><path d="M-96 2q-60 8-74-16-8-22 14-30 26-10 54 8 22 14 6 38z" fill="#5b8a6a"/><path d="M-132-44l-4-18 14 14zM-110-42l4-18 8 18z" fill="#e8dcae"/><path d="M-140-20q8 6 16 0M-114-18q8 6 16 0" stroke="#24160f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M92 0q60 14 92-18-4-10 10-16 6 14 4 24-30 40-106 26z" fill="#5b8a6a"/></g><g class="va-zz" fill="#f6ead0" font-family="Georgia,serif" font-weight="700"><text x="-190" y="-60" font-size="30">z</text><text x="-212" y="-92" font-size="40">z</text></g></g><g transform="translate(760 760)"><path d="M-80 30v-60h160v60z" fill="#7c4a2a"/><path d="M-80-30q0-50 80-50t80 50z" fill="#95592f"/><path d="M-80-30h160M-50-72V30M50-72V30" stroke="#b98a3a" stroke-width="9"/><path d="M-13-40h26v26h-26z" fill="#e6c576"/></g>` +
   `<path d="M0 0h1400v34H0z" fill="#33231a"/><path d="M0 34h1400v8H0z" fill="#1f140e"/>`;
 
-// ---------- the haunted house ----------
+// ---------- the haunted house (Word Hunt only: games/hunt-art.js; it left Verbs on 1 Jan 2027, her call) ----------
 const vaBat = (x, y, s, d = 0) =>
   `<g transform="translate(${x} ${y}) scale(${s})"><path class="va-bob" style="animation-delay:-${d}s" d="M0 4q-6-10-12-6l-2-8-5 7q-18-12-38 2 14-2 18 8 10-6 16 4 10-6 23 12 13-18 23-12 6-10 16-4 4-10 18-8-20-14-38-2l-5-7-2 8q-6-4-12 6z" fill="#0d0b1e"/></g>`;
 const vaGhost = (x, y, s, mood = 'o', cls = 'va-bob') =>
@@ -228,68 +233,6 @@ const vaParlour = () =>
   vaGhost(560, 470, 1.7, 'u') +
   `<g stroke="#b9bce8" stroke-width="2.500" fill="none" opacity=".6"><path d="M1400 0q-120 40-160 130M1400 0q-60 80-60 190M1400 0q-150 10-250 60M1300 40q10 40 50 60M1240 74q30 50 102 78M1190 50q40 10 50 24"/></g>`;
 
-// ---------- undercover alien ----------
-// our man, in disguise: a hat and a false moustache
-const vaAlien = (x, y, s) =>
-  `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 46q2-32 30-32t30 32z" fill="#c9a06a"/><path d="M-10 18 0 34l10-16z" fill="#f4ead2"/><path d="M-3 22h6l2 18-5 6-5-6z" fill="#b3413a"/><path d="M0-52q34 0 34 32 0 24-34 42-34-18-34-42 0-32 34-32z" fill="#8fdc6a"/><path d="M0-52q34 0 34 32 0 24-34 42 24-38 0-74z" fill="#6fbf52"/><ellipse cx="-14" cy="-16" rx="11" ry="14" fill="#17182e" transform="rotate(18 -14 -16)"/><ellipse cx="14" cy="-16" rx="11" ry="14" fill="#17182e" transform="rotate(-18 14 -16)"/><circle cx="-17" cy="-21" r="3.500" fill="#fff"/><circle cx="11" cy="-21" r="3.500" fill="#fff"/><path d="M0 2q-6-6-13-2-8 4-13-1 2 11 13 10 9 0 13-4 4 4 13 4 11 1 13-10-5 5-13 1-7-4-13 2z" fill="#3a2418"/><path d="M-40-44h80v8h-80z" fill="#3a3142"/><path d="M-26-44v-20q0-10 26-10t26 10v20z" fill="#4a4056"/><path d="M-26-52h52v8h-52z" fill="#b3413a"/></g>`;
-const vaUfo = (x, y, s, beam) =>
-  `<g transform="translate(${x} ${y}) scale(${s})"><g class="va-bob">${beam ? '<path d="M-34 30-84 190H84L34 30z" fill="#c9f6ff" opacity=".22"/>' : ''}${vaAlien(0, -34, 0.95)}<path d="M-58-8q0-84 58-84t58 84z" fill="#bfe6ff" opacity=".28"/><path d="M-40-40q4-30 26-38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cy="10" rx="120" ry="30" fill="#8d94b8"/><path d="M-120 10a120 30 0 0 1 240 0q-40-16-120-16T-120 10z" fill="#c3c9e4"/><ellipse cy="26" rx="58" ry="14" fill="#5f668c"/>${[-86, -50, 0, 50, 86].map((a, i) => `<circle cx="${a}" cy="${i % 4 ? 16 : 10}" r="7" fill="${['#ffd65c', '#ff7a9a', '#8ff0ff', '#ff7a9a', '#ffd65c'][i]}" class="va-tw" style="animation-delay:-${i * 0.5}s"/>`).join('')}</g></g>`;
-const VA_PLANETS = [
-  // a small world with one house on it
-  `<circle r="92" fill="#5a8fd6"/><path d="M-88-28q40-40 70-10t60-16 38 22q16 30-10 40t-50-6-50 12-60-16z" fill="#8fc46a"/><path d="M-50 50q30-20 60 0t60 0q-30 44-64 42t-56-42z" fill="#8fc46a"/><path d="M40-83a92 92 0 0 1 0 166q40-80 0-166z" fill="#1c2a5a" opacity=".35"/><g transform="translate(-26 -92) rotate(-14)"><path d="M-16 6v-22h32V6z" fill="#f6ead0"/><path d="M-22-14 0-34l22 20z" fill="#b3413a"/><path d="M-5 6V-8H5V6z" fill="#5a3a22"/><path d="M22 4v-20M22-16q-12-2-10-14t12-10 10 12-12 12" stroke="#5a3a22" stroke-width="4" fill="#5fa04e"/></g>`,
-  // an old, dried-up one with a flag ("before")
-  `<circle r="80" fill="#b9a48c"/><g fill="#9a8368"><circle cx="-32" cy="-20" r="18"/><circle cx="20" cy="26" r="24"/><circle cx="30" cy="-38" r="11"/><circle cx="-28" cy="38" r="9"/></g><g fill="#7f6a52"><path d="M-50-20a18 18 0 0 1 36 0 20 20 0 0 0-36 0zM-4 26a24 24 0 0 1 48 0 26 26 0 0 0-48 0z"/></g><path d="M36-71a80 80 0 0 1 0 142q34-70 0-142z" fill="#2a2030" opacity=".35"/><g transform="translate(-8 -78) rotate(-6)"><path d="M0 6v-52" stroke="#dfe4f6" stroke-width="4"/><path d="M0-46h34l-8 11 8 11H0z" fill="#ff7a9a"/></g><g transform="translate(34 -70) rotate(26)"><path d="M-12 0h24l-3-9H-9z" fill="#6f7794"/><circle cx="-7" r="5" fill="#3a4060"/><circle cx="7" r="5" fill="#3a4060"/><path d="M0-9v-12" stroke="#6f7794" stroke-width="3"/><circle cy="-23" r="4" fill="#8ff0ff"/></g>`,
-  // a doughnut, because why not
-  `<path fill-rule="evenodd" d="M0-92a92 92 0 1 1 0 184A92 92 0 0 1 0-92zm0 64a28 28 0 1 0 0 56 28 28 0 0 0 0-56z" fill="#d9a05a"/><path fill-rule="evenodd" d="M0-82q40-4 60 20 26 24 20 58 2 40-30 56-24 26-54 16-40 4-58-24-26-24-18-56 0-42 30-54 18-20 50-16zm0 50a32 32 0 1 0 0 64 32 32 0 0 0 0-64z" fill="#ef6fa8"/><g stroke-width="7" stroke-linecap="round">${[
-    ['#fff', -50, -40, 30],
-    ['#ffd65c', -10, -62, 80],
-    ['#8ff0ff', 44, -42, -40],
-    ['#fff', 62, 8, 10],
-    ['#ffd65c', 36, 50, 60],
-    ['#8ff0ff', -14, 60, -20],
-    ['#fff', -54, 34, 70],
-    ['#ffd65c', -62, -6, -30],
-    ['#fff', 18, -56, -70],
-    ['#8ff0ff', -36, -58, 10]
-  ]
-    .map(([c, x, y, a]) => `<path d="M-6 0H6" stroke="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`)
-    .join('')}</g><path d="M42-82a92 92 0 0 1 0 164q30-80 0-164z" fill="#3a1040" opacity=".3"/>`,
-  // the one with rings, and a satellite
-  `<path d="M-146 26a146 34 0 0 1 60-44l10 14q-40 12-38 26z" fill="#e9c98a"/><circle r="84" fill="#8a5ad0"/><path d="M-80-26q80 24 160 0 4 12 4 22-84 24-168 0 0-12 4-22zM-76 36q76 24 152 0-6 14-14 22-62 18-124 0-8-8-14-22z" fill="#a97ce4"/><path d="M38-75a84 84 0 0 1 0 150q34-74 0-150z" fill="#1c1040" opacity=".35"/><path d="M-146 22q4 26 146 26T146 22q0-22-60-40 26 14 20 24-12 18-106 18T-106 6q-4-8 12-18-52 16-52 34z" fill="#f2d79c"/>`
-];
-const vaSpace = (id, a, b) =>
-  `<defs><radialGradient id="${id}" cx="60%" cy="40%" r="80%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><radialGradient id="${id}n"><stop offset="0" stop-color="#c04fd0" stop-opacity=".45"/><stop offset="1" stop-color="#c04fd0" stop-opacity="0"/></radialGradient><radialGradient id="${id}b"><stop offset="0" stop-color="#3f8fe0" stop-opacity=".4"/><stop offset="1" stop-color="#3f8fe0" stop-opacity="0"/></radialGradient></defs>`;
-const vaGalaxy = () =>
-  `${vaSpace('va-spa', '#232a66', '#0a0c24')}<path fill="url(#va-spa)" d="M0 0h1200v620H0z"/><ellipse cx="860" cy="150" rx="420" ry="210" fill="url(#va-span)"/><ellipse cx="260" cy="500" rx="460" ry="220" fill="url(#va-spab)"/>${vaStars(170, 61, 1200, 620)}<path d="M170 430q130 90 250-20t190-170 160 90 120 60 120-150 190-40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" opacity=".7"/>` +
-  [
-    [176, 388, 1],
-    [452, 262, 1],
-    [724, 408, 1],
-    [962, 236, 1]
-  ]
-    .map(([x, y, s], i) => `<g transform="translate(${x} ${y}) scale(${s})">${VA_PLANETS[i]}</g>`)
-    .join('') +
-  `<g opacity=".45"><g transform="translate(1120 452)"><circle r="46" fill="#4a5080"/><path d="M20-41a46 46 0 0 1 0 82q18-40 0-82z" fill="#2a2f58"/><circle cx="-14" cy="-10" r="9" fill="#3c4270"/><circle cx="4" cy="18" r="6" fill="#3c4270"/></g><g transform="translate(930 500)"><circle r="34" fill="#4a5080"/><path d="M15-30a34 34 0 0 1 0 60q14-30 0-60z" fill="#2a2f58"/><ellipse rx="56" ry="11" fill="none" stroke="#5c639a" stroke-width="5" transform="rotate(-16)"/></g></g>` +
-  vaUfo(690, 128, 0.95, 1) +
-  `<g transform="translate(560 540) rotate(-24)" opacity=".9"><path d="M0 0h80" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle r="5" fill="#fff"/></g>`;
-const vaBridge = () =>
-  `${vaSpace('va-spc', '#232a66', '#090b20')}<path fill="url(#va-spc)" d="M0 0h1400v820H0z"/><ellipse cx="300" cy="260" rx="520" ry="260" fill="url(#va-spcn)"/><ellipse cx="900" cy="560" rx="520" ry="260" fill="url(#va-spcb)"/>${vaStars(200, 19, 1400, 820)}` +
-  // Earth, where he is going
-  `<g transform="translate(470 430)"><circle r="214" fill="#8fd0ff" opacity=".18"/><circle r="194" fill="#3f86d6"/><path d="M-176-60q40-70 110-90 40 10 30 50 40 10 20 50-40 10-50 50-50 20-70-10-30 0-40-50zM20-30q50-40 110-20 50 30 40 90-30 60-80 70-20-40-40-50-50-20-30-90zM-90 80q50-20 80 20 10 50-30 70-60-20-50-90z" fill="#78b866"/><path d="M-150-90q60-20 120-4M30 90q60-24 120 0M-170 30q60-16 100 4" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".75"/><path d="M80-177a194 194 0 0 1 0 354q84-170 0-354z" fill="#0c1440" opacity=".45"/></g><g transform="translate(180 190)"><circle r="46" fill="#d9dcea"/><circle cx="-12" cy="-10" r="10" fill="#b4b9d0"/><circle cx="14" cy="14" r="13" fill="#b4b9d0"/></g>` +
-  vaUfo(760, 250, 0.72) +
-  // the frame of the window and the desk
-  `<g fill="none" stroke="#3a4168" stroke-width="34"><path d="M-10 0h1420M300-10 190 830M890-10 1000 830"/></g><g fill="none" stroke="#59618f" stroke-width="5"><path d="M0 18h1400M318 0 208 820M872 0l110 820"/></g><path d="M0 690q700-70 1400 0v130H0z" fill="#2a3058"/><path d="M0 690q700-70 1400 0v14q-700-70-1400 0z" fill="#59618f"/>${vaMany(
-    46,
-    3,
-    (r, i) => {
-      const x = 30 + i * 30,
-        y = 700 - 34 * Math.sin((x / 1400) * Math.PI) + 40 + (i % 2) * 34;
-      return `<rect x="${x}" y="${y.toFixed(0)}" width="18" height="16" rx="5" fill="${['#ff7a9a', '#ffd65c', '#8ff0ff', '#8fdc6a', '#c9cde6'][Math.floor(r() * 5)]}" opacity=".9"${i % 5 === 0 ? ' class="va-tw"' : ''}/>`;
-    }
-  )}` +
-  // how to be a human: a hat stand
-  `<g transform="translate(90 700)"><path d="M0 0v-210M-34 0h68M0-190l-38-20M0-190l38-20M0-150l34-16" stroke="#8a6040" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M-76-212h70v8h-70z" fill="#4a4056"/><path d="M-62-212v-18q0-9 21-9t21 9v18z" fill="#5a4f6a"/><path d="M12-216q30-26 56 0v8H12z" fill="#b3413a"/><path d="M40-160q24 0 20 40 4 50-8 84-14-30-12-70z" fill="#c9a06a"/></g>`;
-
 const VB_THEMES = {
   original: { name: 'Original' },
   time: {
@@ -335,46 +278,5 @@ const VB_THEMES = {
       [770, 420, 150, 120]
     ],
     room: () => vaSvg(1400, 820, vaInn(), 'vbart')
-  },
-  haunted: {
-    name: 'Haunted house',
-    font: 'Griffy',
-    cols: ['#e0862e', '#f2ecdf', '#a68cf2', '#17142f'],
-    title: 'Verb Manor',
-    line: 'Dead for 200 years, bored for 199. Do come in.',
-    places: ['The bored ghost', 'The cat who saw it all', 'Tea with a skeleton', 'The candle room'],
-    safe: 'Secret room',
-    go: 'Knock',
-    world: () => vaSvg(1200, 620, vaManor(), 'vbart'),
-    spots: [
-      [474, 282, 144, 200],
-      [684, 282, 144, 200],
-      [904, 282, 144, 200],
-      [324, 382, 144, 200]
-    ],
-    shut: [[324, 192, 144, 170]],
-    room: () => vaSvg(1400, 820, vaParlour(), 'vbart')
-  },
-  alien: {
-    name: 'Undercover alien',
-    font: 'Audiowide',
-    cols: ['#8fdc6a', '#f2f7ff', '#b94fd0', '#0f1232'],
-    title: 'Undercover',
-    line: 'Mission: pass for a human. So far, nobody suspects a thing.',
-    places: ['Planet Home', 'Planet Before', 'Planet Doughnut', 'Planet Show-off'],
-    safe: 'Human manual',
-    go: 'Beam down',
-    world: () => vaSvg(1200, 620, vaGalaxy(), 'vbart'),
-    spots: [
-      [76, 270, 200, 260],
-      [362, 160, 180, 240],
-      [624, 310, 200, 240],
-      [820, 140, 286, 230]
-    ],
-    shut: [
-      [1060, 396, 120, 130],
-      [860, 440, 140, 120]
-    ],
-    room: () => vaSvg(1400, 820, vaBridge(), 'vbart')
   }
 };

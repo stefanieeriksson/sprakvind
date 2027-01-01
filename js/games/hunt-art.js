@@ -225,14 +225,17 @@ const hpNight = () => {
   );
 };
 
-// the four places of a Verbs picture from left to right: Tempo, Casual, Survival, Match 3 (the order of HU_MODES)
-const hpBorrow = (id, order, line) => ({
-  line,
-  world: () => VB_THEMES[id].world(),
-  spots: () => order.map(i => VB_THEMES[id].spots[i])
-});
 const HP_WORLDS = {
-  haunted: hpBorrow('haunted', [3, 0, 1, 2], 'Some words are very hard to kill.'),
+  haunted: {
+    line: 'Some words are very hard to kill.',
+    world: () => vaSvg(1200, 620, vaManor(), 'vbart'), // drawn in games/verbs-art.js
+    spots: () => [
+      [324, 382, 144, 200],
+      [474, 282, 144, 200],
+      [684, 282, 144, 200],
+      [904, 282, 144, 200]
+    ]
+  },
   alien: {
     line: 'You crashed. Learn the language before dark.',
     world: () => vaSvg(1200, 620, hpWorld(), 'vbart'),
@@ -294,7 +297,7 @@ const HP_V4INK = {
 const hpInV4 = s => Object.entries(HP_V4INK).reduce((t, [a, b]) => t.split(a).join(b), s);
 // the picture behind a game, 1400 x 820, kept faint by css/34-three.css. The Haunted house, unless themes can be picked (thSel)
 const HP_ROOMS = {
-  haunted: () => VB_THEMES.haunted.room(),
+  haunted: () => vaSvg(1400, 820, vaParlour(), 'vbart'),
   alien: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpWorld()}</g>`, 'vbart'),
   lab3: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpInV4(hpNight())}</g>`, 'vbart'),
   lab4: () => vaSvg(1400, 820, `<g transform="scale(1.325)">${hpCellar(false)}</g>`, 'vbart')
