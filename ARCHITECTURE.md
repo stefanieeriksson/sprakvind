@@ -175,8 +175,8 @@ js/
                         fbHold/fbRelease (the result waits for Run's and the Casino's animations) and fbOverlay
                         (laptops/tablets: Run's and the Casino's result card + Replay list + Next over the scene/table).
     art.js              Drawn creatures and people (seeded by the word).
-    plants.js           The garden's plants, in two looks (Growing blooms, Growing plants), picked with the
-                        switch at the top right of the Garden; kept on the device.
+    plants.js           The garden's plants: every word is a flower seen from above (Growing blooms), seeded by
+                        the word, so a new pack needs nothing here.
     sidebar.js          The overview beside the game (the Library): View by on top, then the folders: DNA first (the same
                         in every view), then the word packs by View by (Life area · Kind of word · Level; packFolders in core/sets.js). It is the pack picker (One · Many) on every screen:
                         on the Study Hall, Casino and Run set-up screens it picks this set; elsewhere

@@ -30,18 +30,18 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | Code | Pack id | Name | Level | Words | Merged | Known gaps |
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
-| P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
+| P02 | `hobby` | Free time & hobbies | A2 | 35 | 2027-01-01 |  |
 | P03 | `money` | Shopping (was Shopping & money) | A2 | 32 | 2026-12-13 | No own pack icon yet (uses `ciudad`). Split 20 Dec 2026: cash, card, coin, purse, budget moved to `bank`. |
 | P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 | 2026-12-31 |  |
-| P05 | `enviro` | Climate & environment | B1 | 37 |  |  |
-| P06 | `tech` | Technology & internet | B1 | 40 |  |  |
+| P05 | `enviro` | Climate & environment | B1 | 37 | 2027-01-01 |  |
+| P06 | `tech` | Technology & internet | B1 | 40 | 2027-01-01 |  |
 | P07 | `relat` | Relationships | B1 | 25 | 2026-12-31 |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
-| P11 | `career` | Work & career | B2 | 30 |  |  |
+| P11 | `career` | Work & career | B2 | 30 | 2027-01-01 |  |
 | P12 | `housing` | Renting & housing (was Money & housing) | B1 | 41 | 2026-12-18 | Split 20 Dec 2026: the banking words moved to the new pack `bank` (Money & banking, B1, icon `bank`); 24 renting words added. |
-| P13 | `culture` | Culture & media | B2 | 39 |  |  |
+| P13 | `culture` | Culture & media | B2 | 39 | 2027-01-01 |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 | 2026-12-18 |  |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 |  |
@@ -71,14 +71,14 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P40 | `person` | Personality | B1 | 31 | 2026-12-31 |  |
 | P41 | `verb7` | Verbs 7 | B2 | 40 | 2026-12-31 |  |
 | P42 | `verb8` | Verbs 8 | B2 | 40 | 2026-12-31 |  |
-| P43 | `verb9` | Verbs 9 | B2 | 30 |  |  |
-| P44 | `adj8` | Adjectives 8 | B2 | 30 |  |  |
-| P45 | `expr` | Everyday expressions | B2 | 30 |  |  |
-| P46 | `adv8` | Adverbs 8 | B2 | 30 |  |  |
-| P47 | `mind` | Mind & behaviour | B2 | 30 |  |  |
-| P48 | `news` | News & current affairs | B2 | 30 |  |  |
-| P49 | `business` | Business & economy | B2 | 30 |  |  |
-| P50 | `science` | Science & discovery | B2 | 30 |  |  |
+| P43 | `verb9` | Verbs 9 | B2 | 30 | 2027-01-01 |  |
+| P44 | `adj8` | Adjectives 8 | B2 | 30 | 2027-01-01 |  |
+| P45 | `expr` | Everyday expressions | B2 | 30 | 2027-01-01 |  |
+| P46 | `adv8` | Adverbs 8 | B2 | 30 | 2027-01-01 |  |
+| P47 | `mind` | Mind & behaviour | B2 | 30 | 2027-01-01 |  |
+| P48 | `news` | News & current affairs | B2 | 30 | 2027-01-01 |  |
+| P49 | `business` | Business & economy | B2 | 30 | 2027-01-01 |  |
+| P50 | `science` | Science & discovery | B2 | 30 | 2027-01-01 |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 | X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 3 |  |  |
 | X03 | (`adj4`) | Additions to Adjectives 4 | B1 | 10 |  |  |
@@ -99,9 +99,11 @@ Life areas (`area`) for the batch: `core` for the numbered packs, `home` P04, `p
 **App work for the batch.** Done on 31 Dec 2026: the unlock rules (js/core/progression.js: the numbered packs in order, PREQ; the
 topic verb packs need only Verbs, the first one, Solid once, PSOL; every other new pack is free to pick) and eight icons in
 js/core/sets.js, named after their packs (`vcook`, `vroutine`, `relat`, `vrelat`, `person`, `emotion`, `vtech`, `vfree`), set as `ic`
-in all five languages (the numbered packs keep `verb`, `adj` and `adv`). Still to do, needs her OK: Garden plants (js/ui/plants.js); Verbs 4–8 in the Verbs game (`VB_PACKS`); and for a word that is
-both an adjective and an adverb with the same spelling (only those words, mostly German): never both as options in one
-question, and (adj) or (adv) after it when it stands alone.
+in all five languages (the numbered packs keep `verb`, `adj` and `adv`). Done on 1 Jan 2027: 12 more icons
+(`hobby`, `school`, `enviro`, `tech`, `crime`, `career`, `culture`, `expr`, `mind`, `news`, `business`, `science`); (adj) or (adv) after a
+word that is both with the same spelling, mostly German, where it stands alone (`twTag`, js/core/questions.js; the quizzes never offer
+both, because options are of one kind); Garden plants need nothing per pack (Growing blooms is the only look). Still to do, needs
+her OK: Verbs 4–8 in the Verbs game (`VB_PACKS`).
 
 **More verbs** (her call, 31 Dec 2026): X07–X09 bring Verbs 4, 5 and 6 up to about 50 words, close to Verbs, 2 and 3, each with a
 second concept, and P41 and P42 are Verbs 7 and 8. One AI chat does X07, X08 and X09 together, one PR per language; P41 and P42 get
@@ -110,8 +112,8 @@ a chat each. The lists are full: no 5 extra words. Life area `core`. Verbs 7 ope
 **The B2 batch** (her call, 31 Dec 2026): P43–P50. One AI chat per language, all languages side by side, each chat doing the packs one after
 another with one PR per pack, not Japanese. Nobody waits for the English pack: the lists below are the lists for every language, in that order, and
 they are full: no 5 extra words. A word that is already in another pack of the language, or turns out the same as another word on the
-lists, is left out and listed in the PR. Per word 4 for P43–P46, 3 for P47–P50. Sense: no for now; the questions come later. App work when they are in:
-Verbs 9 after Verbs 8, Adjectives 8 after 7 and Adverbs 8 after 7 (PREQ), and icons.
+lists, is left out and listed in the PR. Per word 4 for P43–P46, 3 for P47–P50. Sense: no for now; the questions come later. All five
+languages merged on 1 Jan 2027, with School & learning (`school`) and Crime & mystery (`crime`), and their app work (PREQ, icons).
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
 

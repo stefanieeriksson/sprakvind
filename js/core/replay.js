@@ -62,7 +62,7 @@ function rlBind(s, base, dir) {
 const rlOffer = () => (rlN() ? `<button class="pri" id="rlgo">Play replay list (${rlN()})</button>` : '');
 const rlListHTML = () =>
   rlN()
-    ? `<div class="rlbox"><h4>Your replay list · ${rlN()}</h4><ul>${RL.items.map(x => `<li lang="${LANG.code}">${esc(x.c.es)}</li>`).join('')}</ul><p>Practice only: no chips, scores or word levels change. The list is gone as soon as you start something new.</p></div>`
+    ? `<div class="rlbox"><h4>Your replay list · ${rlN()}</h4><ul>${RL.items.map(x => `<li lang="${LANG.code}">${esc(x.c.es)}${twTag(x.c)}</li>`).join('')}</ul><p>Practice only: no chips, scores or word levels change. The list is gone as soon as you start something new.</p></div>`
     : '';
 function rlBindGo() {
   const b = $('#rlgo');
@@ -106,7 +106,7 @@ function rlEnd(s) {
   const n = rlN();
   st.innerHTML =
     `<div class="rlend"><div class="rlh"><span class="rltag">${RPLAB}</span><h3>Replay done: ${s.right} of ${s.n} right</h3><p>No chips, scores or word levels changed. ${n ? `${pl(n, 'word')} still on your list.` : 'Your list is empty now.'}</p></div>` +
-    `<ul class="rlwl">${(s.rr || []).map(x => `<li class="${x.ok ? 'ok' : 'no'}"><span class="rlm" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><b lang="${LANG.code}">${esc(x.c.es)}</b><small>${esc(x.c.en)}</small>${rlHas(x.c) ? '' : '<em>off the list</em>'}</li>`).join('')}</ul></div>` +
+    `<ul class="rlwl">${(s.rr || []).map(x => `<li class="${x.ok ? 'ok' : 'no'}"><span class="rlm" aria-hidden="true">${x.ok ? '✓' : '✗'}</span><b lang="${LANG.code}">${esc(x.c.es)}</b>${twTag(x.c)}<small>${esc(x.c.en)}</small>${rlHas(x.c) ? '' : '<em>off the list</em>'}</li>`).join('')}</ul></div>` +
     `<div class="btns endb">${n ? `<button class="pri" id="rlgo">Replay again (${n})</button>` : ''}<button${n ? '' : ' class="pri"'} id="endx">Exit</button></div>`;
   rlBindGo();
   $('#endx').onclick = () => {

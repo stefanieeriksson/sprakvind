@@ -112,10 +112,7 @@ function colStart() {
         `<button type="button" class="lg" data-gf="${l}" aria-pressed="${GF.st.has(l)}" title="Show only: ${STAGE[K][l]}"><svg viewBox="0 0 60 70" aria-hidden="true">${cr ? critArt(ex, l, false, false) : plantArt(ex, l, false)}</svg><b>${cnt[l]}</b><small>${STAGE[K][l]}</small></button>`
     )
     .join('');
-  const styles = cr
-      ? ''
-      : `<div class="gart" role="group" aria-label="The look of the plants">${PLANT_STYLES.map(([v, n]) => `<button type="button" data-gart="${v}" aria-pressed="${v === plantStyle()}">${n}</button>`).join('')}</div>`,
-    all = gdFams(true),
+  const all = gdFams(true),
     packs = PHONE.matches
       ? `<div class="gpk" role="group" aria-label="Show packs by level"><span>Packs</span>${['need', 'shaky', 'getting', 'solid'].map(l => `<button type="button" data-gpk="${l}" aria-pressed="${GF.pk.has(l)}">${gdLvName(l)} <b>${all.filter(f => status(f.id) === l).length}</b></button>`).join('')}</div>`
       : '',
@@ -136,7 +133,7 @@ function colStart() {
         : `<p class="gfnone">${ids.length && !all.length ? 'Nothing is growing in the packs you picked yet.' : 'No packs match. Pick another status or show all.'}${ids.length ? '' : ' <button type="button" class="linkb" data-gall>Show all my plants</button>'}</p>`) +
       `<div class="beds">${gdBeds(fs)}</div>`;
   st.innerHTML =
-    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it correct and grows as you keep getting it correct. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it correct and grows as you keep getting it correct. When a word is due for review, its plant wilts: practise it to water it.'}</p></div>${styles}</div>` +
+    `<div class="colw">${unlockRowHTML()}<div class="colh"><div><h3 lang="${LANG.code}">${esc(cr ? UIX.creatures : UIX.garden)}</h3><p>${cr ? 'Every word is a creature. It hatches when you first get it correct and grows as you keep getting it correct. When a word is due for review, its creature falls asleep: practise it to wake it up.' : 'Every word is a plant. It sprouts when you first get it correct and grows as you keep getting it correct. When a word is due for review, its plant wilts: practise it to water it.'}</p></div></div>` +
     `${body}</div>`;
   st.querySelector('.colw').onclick = gdClick;
 }
@@ -150,10 +147,6 @@ function gdClick(e) {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset;
-  if (d.gart) {
-    setPlantStyle(d.gart);
-    return gdAgain(`[data-gart="${d.gart}"]`);
-  }
   if (d.gsort) {
     gdSortPick = d.gsort;
     try {

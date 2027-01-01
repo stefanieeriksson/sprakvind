@@ -10,8 +10,8 @@
 //   that open together must all be Solid before the next one opens. What comes next is not shown.
 //   Every DNA group Solid once: ONE pick. DNA gives no other picks, and neither picks nor the Market open DNA groups.
 // - The first time an unlocked pack is Solid (checked after an activity: its end screen, or leaving a round) earns ONE
-//   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–8, Adjectives 1–7 and
-//   Adverbs 1–7, each pack needs the one before it). The topic verb packs need Verbs 1 Solid once, never a later one
+//   pick: any locked pack whose prerequisite is unlocked (PREQ: in a numbered series, Verbs 1–9, Adjectives 1–8 and
+//   Adverbs 1–8, each pack needs the one before it). The topic verb packs need Verbs 1 Solid once, never a later one
 //   (PSOL: Verbs (Health), (Money), (Discussion), (Society), (Travel & outdoors), her rule, 20 Dec 2026; (Kitchen),
 //   (Daily routine), (Relationships), (Media & tech), (Free time), (Work), 31 Dec 2026).
 //   The Study Hall never opens anything, not on its end screen and not when it is left (her rule, 17 Dec 2026): its words
@@ -38,6 +38,7 @@ const PREQ = {
   verb6: 'verb5',
   verb7: 'verb6',
   verb8: 'verb7',
+  verb9: 'verb8',
   adj2: 'adj',
   adv2: 'adv',
   adj3: 'adj2',
@@ -46,10 +47,12 @@ const PREQ = {
   adj5: 'adj4',
   adj6: 'adj5',
   adj7: 'adj6',
+  adj8: 'adj7',
   adv4: 'adv3',
   adv5: 'adv4',
   adv6: 'adv5',
-  adv7: 'adv6'
+  adv7: 'adv6',
+  adv8: 'adv7'
 };
 // packs that can only be picked once another pack has been Solid (its first Solid counts; losing it takes nothing)
 const PSOL = {
