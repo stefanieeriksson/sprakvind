@@ -54,6 +54,7 @@ function keySpace() {
   return false;
 }
 function keyDigit(k) {
+  if (mode === 'prs') return prDigit(k); // Pairs: 1–5 the words, 6–0 the meanings
   if (!k && !(mode === 'bet' && stageEl.querySelector('.bchips:not([data-bet])'))) return false; // 0 is only a bet
   if (mode === 'sgn') return sgKey(k); // Signs: the sign or the guest with that number
   if (mode === 'drop') {
@@ -296,7 +297,7 @@ function deco() {
     ts.forEach((b, i) => badge(b, String(tileKey(ts.length, i)), 'kt'));
   });
   stageEl.querySelectorAll('.bchip').forEach(b => badge(b, b.dataset.b, 'kc'));
-  stageEl.querySelectorAll('.sgp, .sgguest').forEach(b => badge(b, b.dataset.n, 'kt'));
+  stageEl.querySelectorAll('.sgp, .sgguest, button.prk').forEach(b => badge(b, b.dataset.n, 'kt'));
   badge(stageEl.querySelector('#dbl'), 'D');
   badge(stageEl.querySelector('#rlb'), 'L');
   badge(stageEl.querySelector('#sgo'), '↵');
