@@ -31,6 +31,7 @@ addEventListener('error', e => {
     'core/navigation.js',
     'core/japanese.js',
     'core/voiced.js',
+    'core/kept.js',
     'games/study-hall.js',
     'core/economy.js',
     'games/casino.js',
@@ -207,9 +208,45 @@ addEventListener('error', e => {
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
   window.palLoadSlots = c => get(ROOT + c + '/slots.json'); // the slot lists (games/trains-slots.js)
-  window.palLoadVoiced = (c, f) => get(ROOT + c + '/voiced/' + f + '.json'); // voiced sentences (Trains) and orders (Market)
-  // a pack's Subtext / What fits? questions and the language's slot lists (games/casino-subtext.js)
-  window.palLoadSense = (c, f) => get(ROOT + c + '/sense/' + f + '.json');
+  // The voiced files stay on the device, also after a deploy (her call, 1 Jan 2027; core/kept.js has the Settings button):
+  // kept in a cache of their own, by language and file, without the deploy's version. Only on the built web copy.
+  const KEPT = 'sprakvind-kept',
+    keptKey = (c, f) => location.origin + '/kept/' + c + '/' + f,
+    keepFile = (c, f) =>
+      fetch(BASE + ROOT + c + '/' + f).then(async r => {
+        if (!r.ok) throw new Error(f + ': ' + r.status);
+        const t = await r.text(),
+          d = JSON.parse(t); // a page instead of the file (a wrong address) is never kept
+        await caches
+          .open(KEPT)
+          .then(k =>
+            k.put(keptKey(c, f), new Response(t, { headers: { 'Content-Type': 'application/json' } }))
+          )
+          .catch(() => {});
+        return d;
+      }),
+    keptMatch = (c, f) =>
+      caches
+        .open(KEPT)
+        .then(k => k.match(keptKey(c, f)))
+        .catch(() => null);
+  if (COMBINED && 'caches' in window && window.crypto && crypto.subtle)
+    window.palKept = {
+      list: c => get(ROOT + c + '/kept.json'),
+      fetch: keepFile,
+      // a kept file's fingerprint, as in kept.json ('' when it isn't kept)
+      print: async (c, f) => {
+        const r = await keptMatch(c, f);
+        if (!r) return '';
+        const h = new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()));
+        return [...h.slice(0, 6)].map(x => x.toString(16).padStart(2, '0')).join('');
+      }
+    };
+  const kept = (c, f) =>
+    window.palKept ? keptMatch(c, f).then(r => (r ? r.json() : keepFile(c, f))) : get(ROOT + c + '/' + f);
+  window.palLoadVoiced = (c, f) => kept(c, 'voiced/' + f + '.json'); // voiced sentences (Trains) and orders (Market)
+  // a pack's Subtext / What fits? questions (games/casino-subtext.js)
+  window.palLoadSense = (c, f) => kept(c, 'sense/' + f + '.json');
   const loading = {};
   // Offline play (docs/pwa.md): the service worker is asked to keep every language used on this visit: its words and
   // its small extra files (Three in a row, the first round, Signs, Verbs; product.json's "small" says which it has)

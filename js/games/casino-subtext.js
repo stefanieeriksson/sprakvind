@@ -138,7 +138,10 @@ function snLoad() {
       packs.map(p =>
         window.palLoadSense(k, p).then(
           d => [p, d],
-          () => [p, null]
+          () => {
+            keptMiss(() => (delete SN[k], delete SNLOAD[k]));
+            return [p, null];
+          }
         )
       )
     ).then(async got => {

@@ -313,6 +313,9 @@ and points instead of betting. The little runner and the side-scrolling are styl
   products/<id>.json). Sync saves at an activity's end (at most every 5 min) and once when hidden, only with news.
 - Installable app (PWA, docs/pwa.md): manifest + sw.js + icons at the root, opens without an address bar; works
   offline after the first visit. Only the built web copy registers the service worker.
+- Voiced content (orders, Trains sentences, Casino questions) is never fetched again just because of a deploy (her rule, 1 Jan
+  2027): what a device has stays until she presses Refresh in Settings → Language (core/kept.js). So corrected sentences only
+  reach a device then: say so when you tell her that voiced fixes are on `main`.
 - Start screens end in a sticky start bar (`.gofoot`, or `.pfoot` in Study Hall) with a small picture, a one-line
   summary (rough minutes) and the button: Study Hall, Run, Casino, Market (with the customer count), Pet. The bars are solid,
   square and flush with the page's edges (she dislikes see-through bars and corners showing under them); the page's

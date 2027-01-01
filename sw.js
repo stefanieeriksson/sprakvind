@@ -75,6 +75,8 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
+  // the voiced files: js/boot.js keeps them itself, across deploys (docs/pwa.md)
+  if (/\/languages\/\w+\/(voiced|sense)\//.test(url.pathname)) return;
   // versioned files and icons: from the cache when there, else the network (and keep it)
   const versioned = url.href.startsWith(ROOT + 'v/' + VER + '/');
   const fixed = url.href.startsWith(ROOT + 'icons/');

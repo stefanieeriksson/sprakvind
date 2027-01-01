@@ -25,10 +25,15 @@ The installed app opens **without an address bar** (full screen, standalone), on
   - Pages (/, /run …): network first; offline, the saved copy of the page.
   - `/v/<version>/…` files (never change at their address) and icons: from the cache, else the network.
   - Installed with this deploy's js, css and language list; the page then asks it to keep the language in use:
-    its words and its small extra files (Three in a row, the first round, Signs, Verbs). Other languages are kept the
+    its words and its small extra files (Three in a row, the first round, Signs, Verbs, the slot lists). Other languages are kept the
     same way the first time they are picked.
-  - Voiced sentences and Market orders are big (2–3 MB a language), so they are not fetched ahead: a pack's or shop's
-    file is kept once it has been used online, until the next deploy. Without it the ordinary ones are used.
+  - Voiced content (voiced Market orders and Trains sentences, the Casino's Subtext / What fits? questions) is not fetched
+    ahead: a file is kept once it has been used online. Settings → Language has a button (js/core/kept.js, her design,
+    1 Jan 2027) that fetches all of it for the language in use, about 1.3 MB. It sits in a cache of its own
+    (`sprakvind-kept`, filled by js/boot.js, not by the service worker) and **stays after a deploy**: only Refresh fetches
+    again, and only the files that changed (`languages/<code>/kept.json` in the build has their fingerprints). Until then
+    the button's line says "There is newer voiced content." A file that can't be fetched is tried again the next time a
+    start screen opens; without it the ordinary sentences and orders are used.
   - Analytics, GTM, Google Fonts and anything from another site: always the network, never cached
     (offline, the fonts fall back to the system font).
 

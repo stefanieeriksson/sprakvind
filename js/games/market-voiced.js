@@ -69,7 +69,10 @@ function mkvLoad(id) {
                 .map(o => ({ ...o, vt: o.t, vf: 'market-' + s.id }));
               mkvMove(MKV[k]);
             },
-            () => (MKV[k] = [])
+            () => {
+              MKV[k] = [];
+              keptMiss(() => delete MKV[k]);
+            }
           );
         })
     )
