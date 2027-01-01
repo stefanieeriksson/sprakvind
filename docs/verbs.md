@@ -51,6 +51,12 @@ picture are the sizes of a set (4, 7, 12); Who is in is under More options. Same
   hides something else (twelve things, `HS2_LOOT`), behind a shutter for each person. A correct sentence is a key that opens its person's
   shutter; the whole verb opens the door and you go in to see what it is (on by itself after 4 s, or a click). A mistake lights the
   lasers once. The set's vaults stand on top instead of a bar; the end screen shows the haul.
+- **Heist 3** (`js/games/verbs-heist3.js`, `css/48-verbs-heist3.css`; her ask for another **layout**, the game itself unchanged): no table
+  and no side panel. The persons hang on the wall, one person left and several right of a glass case; under them one line with the
+  question and the three places; the loose pieces at their own size at the bottom. Everything shares one left and one right edge. Plain
+  wall, lasers only after a mistake, sentences no bigger than the pieces (her notes). Each correct sentence turns up the lamp on one of
+  Heist 2's things; the whole verb brings the case forward (on by itself after 3.4 s, or a click). A theme with `fit(box)` sizes its own
+  board.
 - **Mosaic** (`js/games/verbs-mosaic.js`, `css/46-verbs-mosaic.css`): one wall of small stones with three round pictures. A verb is a
   broken picture over the safe place: a correct sentence brings a piece back, and the whole verb shows the whole picture, large, and
   again on the end screen. Twelve pictures, so none comes twice in a set. The stones are laid by the game (`moLay`).
