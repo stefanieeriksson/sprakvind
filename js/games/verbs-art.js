@@ -7,7 +7,7 @@
 // Two themes play Mix only (mix: true; 1 Jan 2027): Heist (games/verbs-heist.js) and Mosaic (games/verbs-mosaic.js) add themselves to
 // VB_THEMES. In them places and spots are the sizes of a set (VB_MIX), and they can have: unit ("Vault 2 of 4"), done ("4 vaults opened"),
 // dress(stage) after every dressing, fx(s, el) to fill the top of the safe place, step(s, el, i) for a correct sentence, open(s), a
-// promise, when the whole verb stands there, fit(box) to size a layout of its own (Heist 3), and fin(s, i), what stands over a verb on the end screen.
+// promise, when the whole verb stands there, and fin(s, i), what stands over a verb on the end screen.
 
 // the same scattered places every time (no Math.random, so a picture doesn't change when it is drawn again)
 const vaRnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
