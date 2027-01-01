@@ -133,6 +133,7 @@ js/
     verbs-heist.js      Heist, a theme of Verbs that plays Mix only: the city cut open, a vault's door as the safe place. css/45-verbs-heist.css.
     verbs-heist2.js     Heist 2: Heist with something hidden in every vault, behind shutters. css/47-verbs-heist2.css.
     verbs-mosaic.js     Mosaic, a theme of Verbs that plays Mix only: lays its pictures stone by stone (moLay). css/46-verbs-mosaic.css.
+    pairs.js            Pairs ("prs", Test mode, docs/pairs.md): five words and five meanings or pictures; Casual and Tempo.
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
     hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: the Haunted house; the others when themes can be picked).
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
@@ -219,7 +220,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  45-verbs-heist  46-verbs-mosaic  47-verbs-heist2  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  45-pairs  45-verbs-heist  46-verbs-mosaic  47-verbs-heist2  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.
@@ -237,6 +238,7 @@ docs/language-gaps.md   What some languages still lack (Japanese most often, e.g
 docs/dna.md             The DNA packs (small words): the four packs, their groups, the file format, what's decided.
 docs/verbs.md           Verbs (Test mode): the rules, the word file, what's decided.
 docs/theme-ideas.md     Themes that were drawn and tried out, what she said about them, and where the drawings are.
+docs/pairs.md           Pairs (Test mode): the rules and what's decided.
 docs/three.md           Word Hunt, with Match 3: the rules, the word file, what the numbers are based on.
 docs/signs.md           Signs (Test mode): the rules, the content format, how to add a language, ideas.
 tools/

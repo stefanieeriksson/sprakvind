@@ -215,10 +215,11 @@ function dayNote(t) {
   old.forEach(k => delete d[k]);
   S.dy = d;
 }
-function record(c, ok) {
+// top: the highest box this answer can give (Pairs: Getting there); a word that is higher already stays as it is
+function record(c, ok, top = 5) {
   const x = box(c.id);
-  const b = ok ? Math.min(5, x.b + 1) : Math.max(1, x.b - 1);
-  S.b[c.id] = { b, d: Date.now() + (ok ? IV[b] : 0), t: Date.now() };
+  const b = ok ? Math.min(top, x.b + 1) : Math.max(1, x.b - 1);
+  if (!ok || x.b <= top) S.b[c.id] = { b, d: Date.now() + (ok ? IV[b] : 0), t: Date.now() };
   S.at = Date.now();
   const st = S.stats[c.o] || (S.stats[c.o] = { r: 0, w: 0 });
   ok ? st.r++ : st.w++;

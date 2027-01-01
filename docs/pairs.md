@@ -1,0 +1,20 @@
+# Pairs
+
+Tap a word, then tap what it means: five words on the left, five meanings or pictures on the right. An activity of its own, on
+phones, tablets and laptops, in Test mode since 1 Jan 2027. Stefanie's design. Code: `js/games/pairs.js`, `css/45-pairs.css`.
+
+- **Casual:** 15, 30 or 60 pairs, no clock. Fewer when the picked packs have fewer words.
+- **Tempo:** 1, 2 or 3 minutes. The score is how many pairs you match in that time, not how fast you clear them (her call).
+  Best score per length and board, per language (`S.bests.prs`).
+- **The board:** "New pairs fill in" or "Five at a time". New pairs come two at a time, into four mixed gaps: one at a time
+  would show which two tiles belong together.
+- **Words:** the Library's picked packs, or Smart mix. Words matched at once lately come last.
+- **Pictures:** words sold in the goods shops show their Market drawing instead of the meaning. The switch Pictures turns it off.
+- **Never together on the board:** words with the same meaning or a part of it in common, near-synonyms (`exclude`, `HU_SAME`),
+  or the same drawing.
+- **A miss:** both tiles shake and the word comes back later in the round, until it is matched without a miss.
+- **Progress:** a word's first try in a round counts. Pairs lifts a word to Getting there at most; a Solid word stays as it is;
+  a miss lowers it one step. No chips.
+- **Keys:** 1–5 the words, 6–0 the meanings.
+
+Ideas for later: Listen (hear the word instead of reading it).

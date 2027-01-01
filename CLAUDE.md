@@ -188,7 +188,7 @@ and points instead of betting. The little runner and the side-scrolling are styl
 - Test mode (Settings, S.petTest; was the pet's dress-up test switch): games still being tried out can be
   switched on under Settings → Games in the header (with a pill: test = being worked on; WIP = on hold, no plan to take it up now:
   Signs, Letter drop; Admin = her own tool: Preview), only with it on (S.tg; off by default, her choice, 16 Dec 2026):
-  Signs (docs/signs.md), Word Hunt (docs/three.md: Survival, Tempo, Casual and Match 3, which was Three in a row), Verbs (docs/verbs.md), Letter drop (games/letterdrop.js,
+  Signs (docs/signs.md), Word Hunt (docs/three.md: Survival, Tempo, Casual and Match 3, which was Three in a row), Verbs (docs/verbs.md), Pairs (docs/pairs.md), Letter drop (games/letterdrop.js,
   the daily puzzle; word lists in data/letterdrop/, copied by tools/build-dist.js) and Delivery (games/delivery*.js;
   plan, decisions and backlog in docs/delivery.md; each language's material in its language file, "delivery").
   Smoke: testmode_suite.
