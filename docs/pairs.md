@@ -22,9 +22,11 @@ phones, tablets and laptops, in Test mode since 1 Jan 2027. Stefanie's design. C
 
 ## Laundry day (her pick, 1 Jan 2027)
 
-Every match hangs a pair of socks on a clothesline (`js/games/pairs-socks.js`): on the start page, in a strip above the board, and every
+Every match hangs a pair of socks on a clothesline (`js/games/pairs-socks.js`): on the start page, above the board, and every
 pair of the round on the end screen. The tiles stay plain and light; the two of a match snap together and fly to the line, a miss shows two
-odd socks that fall off. In Tempo's last 10 seconds the wind picks up. Tried and dropped: Flowers and DNA (commit `b40d3eb0`). Turned
+odd socks that fall off. In Tempo's last 10 seconds the wind picks up.
+During a round the line hangs between two poles in a garden around the board (her pick, 1 Jan 2027): sky, sun, clouds, a yellow meadow, a
+laundry basket beside the left pole. It stands still, and the tiles stay solid white. Phones: sky, line and meadow only. Tried and dropped: Flowers and DNA (commit `b40d3eb0`). Turned
 down: a ski lift, a dance hall, a market stall, a card table.
 
 Ideas for later: Listen (hear the word instead of reading it).
