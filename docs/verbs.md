@@ -153,6 +153,16 @@ the game doesn't read it yet. Written by the recipe "Verb endings" in `docs/gemi
 **For the game (not built yet):** pick verb packs like in the other games; read these files for the picked packs; mix the three kinds of
 ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, one per person. Whoever redesigns Verbs: this format stays.
 
+## DNA's Action, the past and polite forms (her OK, 1 Jan 2027)
+
+Action's present forms (*soy, tengo, quiero*) are played with the verb packs' files. Its other half (*era, tenía, quería, podría*) has a file of its own,
+`languages/<code>/verbs/dact.json` (`sprakvind-verbs-dna/1`): one board per form, every person, ten short endings, about half of them with DNA's small
+words. Written by the recipe "Verb endings: DNA Action" in `docs/gemini-tasks.md`; Spanish is the example. The game doesn't read it yet.
+Like a verb pack's file, with these differences:
+- `i`: a list, the places in `dact` of the words on this board (*fue* and *fui*); `of`: the first of them; `verb`: the infinitive.
+- `en`, and the third item of an ending: one form for everybody, two (base, he / she) or three by the person's `k` (I, you / we / they, he / she:
+  *was, were, was*).
+
 ## Mix, the fifth card (her design, 18 Dec 2026)
 
 On the start page in the Original theme, beside the four verbs (which stay as they are). A set of **4, 7 or 12 verbs** (4 at
