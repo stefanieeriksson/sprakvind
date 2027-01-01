@@ -60,6 +60,21 @@
 .prlen > * {
   grid-area: 1 / 1;
 }
+.prhave {
+  min-height: 1.5em;
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.prhave.few {
+  color: #c02f20;
+}
+.prgo #sgo:disabled {
+  border-color: #6b5646;
+  background: #6b5646;
+  color: #e6d3c5;
+  cursor: not-allowed;
+}
 .prgo {
   background: #3a2114;
 }
@@ -143,7 +158,7 @@
   border-color: transparent;
   background: none;
 }
-.prk .gdsvg {
+.prk svg {
   display: block;
   width: auto;
   height: clamp(44px, calc((100svh - 210px) / 5 - 30px), 70px);

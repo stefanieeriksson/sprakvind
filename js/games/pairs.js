@@ -5,7 +5,8 @@
 //   in that time (not how fast you clear them).
 // - The board: "New pairs fill in" (two pairs gone: two new ones take the four gaps, mixed, so a gap never tells which two
 //   belong together) or "Five at a time" (clear the five, then five new ones).
-// - Words sold in the goods shops show their Market drawing instead of the meaning (a switch turns it off).
+// - Pictures (a switch, on at first): only words with a drawing somewhere in the Market, shown instead of the meaning. Off: every
+//   word, with its meaning (her call, 1 Jan 2027).
 // - Two words with the same meaning, a near-synonym or the same picture are never on the board together (prClash).
 // - A miss: both tiles shake. That word comes back later in the round, until it is matched without a miss.
 // - Word progress: only a word's first try in a round. Pairs lifts a word to Getting there at most (PR_TOP), and a word that
@@ -28,8 +29,49 @@ const prKey = c => `${c.tm}-${c.fl}`;
 const prBest = c => ((bests().prs || {})[prKey(c)] || 0) + 0;
 
 // ---------- which words ----------
+const prPics = () => hideOf('prs', 'pic') !== 'off';
+// words that aren't sold, whose emoji belongs to the drawing of something else (pack/drawing; "ja:" only there): no picture
+const PR_NOT = new Set(
+  (
+    'body/spoon nature/ice_pack nature/flower time/flower money/label money/box cosas/picture ' +
+    'casa/coffee casa/milk casa/basket casa/soup ja:ropa/dress ja:ropa/trousers ja:ropa/shirt'
+  ).split(' ')
+);
+// the Market's other drawings, by card id: the restaurant's dishes and extras, the fix-it service's rooms, things and tools ("@…")
+let prMore = { of: null, art: {} };
+function prOther(c) {
+  if (prMore.of !== C) {
+    const art = {},
+      add = (w, k) => {
+        const x = w && wcard(w);
+        if (x && !art[x.id]) art[x.id] = k;
+      };
+    for (const s of SHOPS) {
+      if (s.resto)
+        for (const d of RCOURSE.flatMap(k => s.resto.menu[k] || []).concat(s.resto.mods || []))
+          if (restoArt(d.k)) add(d.w, RESTO_ART[d.k] || d.k);
+      if (s.fix) for (const [w, v] of Object.entries(s.fix.e || {})) if (FIX_ART[v.slice(1)]) add(w, v);
+    }
+    prMore = { of: C, art };
+  }
+  return prMore.art[c.id] || '';
+}
+// the name of a word's drawing, or ''
+function prArt(c) {
+  const more = prOther(c),
+    k = goodsKey(c, LANG.code),
+    at = `${c.o}/${k.replace(/ /g, '_')}`;
+  if (c.o === 'cafe' && more === 'fish dish') return more; // the shelf's fish is a goldfish
+  return k && (c.s || !(PR_NOT.has(at) || PR_NOT.has(`${LANG.code}:${at}`))) ? k : more;
+}
 // the drawing a word shows instead of its meaning, or ''
-const prPic = c => (c.s && hideOf('prs', 'pic') !== 'off' && goodsKey(c, LANG.code) ? goodsPic(c) : '');
+function prPic(c) {
+  const k = prPics() && prArt(c);
+  if (!k) return '';
+  return k[0] === '@'
+    ? fixPic(k)
+    : `<svg viewBox="0 0 64 64" class="gdsvg" aria-hidden="true">${GOODS_ART[k]}</svg>`;
+}
 // a meaning in its parts, to compare: "to go, to walk" and "walk" have one in common
 const prParts = c =>
   c.en
@@ -41,8 +83,8 @@ const prParts = c =>
 function prClash(a, b) {
   if (a.id === b.id || a.es === b.es || EXS.has(a.es + '|' + b.es)) return true;
   if ((HU_SAME[sgBase()] || []).some(p => p.includes(a.es) && p.includes(b.es))) return true;
-  const ka = goodsKey(a, LANG.code);
-  if (ka && ka === goodsKey(b, LANG.code)) return true;
+  const ka = prArt(a);
+  if (ka && ka === prArt(b)) return true;
   const pa = prParts(a);
   return prParts(b).some(x => pa.includes(x));
 }
@@ -50,7 +92,7 @@ function prClash(a, b) {
 let prLately = [];
 function prPool() {
   const pk = sntPicked(), // the Library's pick, as in Trains
-    cs = orderCards(pk.length ? openIn(pk) : openC()).filter(c => c.en),
+    cs = orderCards(pk.length ? openIn(pk) : openC()).filter(c => c.en && (!prPics() || prArt(c))),
     late = new Set(prLately);
   return cs.filter(c => !late.has(c.id)).concat(cs.filter(c => late.has(c.id)));
 }
@@ -65,7 +107,7 @@ const prSeg = (k, list, on, lab) =>
     .join('')}</div>`;
 SUI.prs = cfg => ({
   html:
-    `<h3 class="snttl">Pairs</h3><p class="prlede">Tap a word, then tap what it means. Words from the Market’s shops show their picture.</p>` +
+    `<h3 class="snttl">Pairs</h3><p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
     `<div class="prfrom">${sntFrom(sntPicked(), true)}</div>` +
     `<h4>How do you want to play?</h4>${prSeg('md', PR_MODES, cfg.md, 'How do you want to play?')}` +
     `<h4>The board</h4>${prSeg('fl', PR_FLOW, cfg.fl, 'The board')}` +
@@ -82,21 +124,47 @@ SUI.prs = cfg => ({
       'How many minutes?'
     )}</div></div>` +
     hideCtl('prs') +
+    `<p class="prhave" id="prhave" role="status"></p>` +
     `<div class="gofoot prgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
   upd: c => {
     const tempo = c.md === 'tempo',
-      best = prBest(c);
+      best = prBest(c),
+      have = prPool().length,
+      few = have < 5;
+    $('#prhave').textContent = few
+      ? prPics()
+        ? `${pl(have, 'word')} with a picture in your packs. Pick more packs, or turn Pictures off.`
+        : `${pl(have, 'word')} in your packs. Pick more packs in the Library.`
+      : prPics()
+        ? `${have} words with a picture in your packs.`
+        : `${have} words in your packs.`;
+    $('#prhave').classList.toggle('few', few);
+    $('#sgo').disabled = few;
     stageEl.querySelectorAll('[data-pm]').forEach(e => {
       e.style.visibility = (e.dataset.pm === 'tempo') === tempo ? '' : 'hidden';
     });
-    $('#dsum').textContent = tempo ? pl(c.tm / 60, 'minute') : `${c.n} pairs`;
-    $('#sinfo').textContent = tempo
-      ? best
-        ? `Your best is ${pl(best, 'pair')}.`
-        : 'No best score yet'
-      : 'Missed pairs come back';
-  }
+    $('#dsum').textContent = tempo ? pl(c.tm / 60, 'minute') : pl(Math.min(c.n, have), 'pair');
+    $('#sinfo').textContent = few
+      ? prPics()
+        ? 'Too few pictures: pick more packs, or turn Pictures off'
+        : 'Too few words: pick more packs'
+      : tempo
+        ? best
+          ? `Your best is ${pl(best, 'pair')}.`
+          : 'No best score yet'
+        : 'Missed pairs come back';
+  },
+  // the Pictures switch changes how many words there are
+  bind: () => stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain())
 });
+
+// the start screen again, after another pick or switch
+const prAgain = () => {
+  const e = $('#stage .prfrom');
+  if (!e) return;
+  e.innerHTML = sntFrom(sntPicked(), true);
+  if (setCfg && setCfg.m === 'prs') setCfg.upd(setCfg.cfg);
+};
 
 // ---------- a round ----------
 let pr = null;
@@ -361,10 +429,7 @@ game('prs', {
   tip: 'Match words with their meanings and pictures',
   look: 'prs',
   go: 'prsGo',
-  onPick: () => {
-    const e = $('#stage .prfrom');
-    if (e) e.innerHTML = sntFrom(sntPicked(), true);
-  },
+  onPick: () => prAgain(),
   withNew: (s, ids) =>
     playWith(ids, () => prPool().length >= 5) ? () => playWith(ids, () => prsGo(s.cfg)) : null,
   sizes: [PR_SIZES, 15],
@@ -385,6 +450,7 @@ game('prs', {
       'Pictures'
     ]
   ],
+  optsNote: 'On: only words with a picture. Off: all words, with what they mean.',
   keys: [
     ['1–5', 'the words'],
     ['6–0', 'the meanings']

@@ -9,7 +9,10 @@ phones, tablets and laptops, in Test mode since 1 Jan 2027. Stefanie's design. C
 - **The board:** "New pairs fill in" or "Five at a time". New pairs come two at a time, into four mixed gaps: one at a time
   would show which two tiles belong together.
 - **Words:** the Library's picked packs, or Smart mix. Words matched at once lately come last.
-- **Pictures:** words sold in the goods shops show their Market drawing instead of the meaning. The switch Pictures turns it off.
+- **Pictures** (on at first): only words with a drawing somewhere in the Market (shops, restaurant, fix-it service), shown instead of
+  the meaning. Off: every word, with its meaning as text (her call, 1 Jan 2027). The start screen says how many words there are; with
+  fewer than 5 Start stays off, and a round is shorter when there are fewer words than pairs. A word whose emoji belongs to another
+  drawing (cough syrup: a spoon) gets no picture: `PR_NOT`.
 - **Never together on the board:** words with the same meaning or a part of it in common, near-synonyms (`exclude`, `HU_SAME`),
   or the same drawing.
 - **A miss:** both tiles shake and the word comes back later in the round, until it is matched without a miss.
