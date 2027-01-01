@@ -151,8 +151,8 @@ game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 ## Content per verb pack (her OK, 1 Jan 2027; trial: Spanish Verbs 2)
 
 So that any verb pack can be played in Mix, with three kinds of third word: **pack words** by meaning tag (`takes`, as above), **general
-endings** that many verbs share (times, how often, how, where, with whom), and the verb's **own endings**. The data is there first;
-the game doesn't read it yet. Written by the recipe "Verb endings" in `docs/gemini-tasks.md`.
+endings** that many verbs share (times, how often, how, where, with whom), and the verb's **own endings**. Mix reads it since
+1 Jan 2027 (`vbOfPack` and `vbMixRows` in games/verbs-mix.js). Written by the recipe "Verb endings" in `docs/gemini-tasks.md`.
 
 - `languages/<code>/verbs/general.json` (`sprakvind-verbs-general/1`): `ends`: {`when`, `often`, `how`, `where`, `with`: [[ending, translation] …]}.
   An ending that is a word in an adverb or time pack is written exactly as there, so the game can find its card.
@@ -167,7 +167,7 @@ the game doesn't read it yet. Written by the recipe "Verb endings" in `docs/gemi
   that don't fit, and why.
 - **Every ending is short: 1 to 3 words, at most 16 characters** (German 18): it is one piece on one line (her OK, 1 Jan 2027).
 
-**For the game (not built yet):** pick verb packs like in the other games; read these files for the picked packs; mix the three kinds of
+**In the game (built 1 Jan 2027; `tail` and the Swedish reflexives not played yet, no files have them in the game so far):** pick verb packs like in the other games; read these files for the picked packs; mix the three kinds of
 ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, one per person. Whoever redesigns Verbs: this format stays.
 
 ## Mix, the fifth card (her design, 18 Dec 2026)
