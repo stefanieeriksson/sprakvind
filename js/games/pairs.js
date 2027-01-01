@@ -203,7 +203,7 @@ function prsGo(cfg) {
   look('prs');
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
-    `<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div></div>${prlStrip()}` +
+    `${prlYard()}<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div></div>${prlStrip()}` +
     `<div class="prb"><div class="prc" data-side="L" role="group" aria-label="Words"></div><div class="prc" data-side="R" role="group" aria-label="Meanings"></div></div>` +
     `<p class="sr" id="prsay" aria-live="polite"></p>`;
   stageEl.querySelector('.prb').onclick = e => {

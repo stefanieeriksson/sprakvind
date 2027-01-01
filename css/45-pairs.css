@@ -443,3 +443,132 @@
   color: var(--prm);
   font-size: 14px;
 }
+
+/* ---------- a round: the garden (prlYard, prlStrip in games/pairs-socks.js) ---------- */
+.stage:has(> .pryd) {
+  position: relative;
+  min-height: calc(100svh - 96px);
+}
+.pryd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #dff1fb;
+}
+.pryd > *,
+.prpole,
+.prbask {
+  position: absolute;
+}
+.stage > .prt,
+.stage > .prline,
+.stage > .prb {
+  position: relative;
+}
+.stage > .prb {
+  z-index: 1;
+}
+/* the sun and the clouds: in the middle of the gaps between the poles and the board */
+.prsun,
+.prcl {
+  --gap: calc((100% - 720px) * 0.335);
+}
+.prsun {
+  top: 25%;
+  right: var(--gap);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #ffe08a;
+  transform: translateX(50%);
+}
+.prcl.a {
+  top: 36%;
+  left: var(--gap);
+  width: clamp(76px, 8.5vw, 124px);
+  transform: translateX(-50%);
+}
+.prcl.b {
+  top: 50%;
+  right: var(--gap);
+  width: clamp(64px, 6.5vw, 96px);
+  transform: translateX(50%);
+}
+.prmead {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(110px, 24%, 190px);
+}
+.prfl {
+  right: 2%;
+  bottom: 18px;
+  width: 168px;
+}
+/* the line goes from pole to pole; the poles stand between the board and the edge of the page */
+.prline {
+  --in: calc((100% + 2 * var(--sp) - 720px) * 0.17 - var(--sp));
+  margin: 0 var(--in) 12px;
+}
+.prline .prsc {
+  overflow: visible;
+  overflow-x: clip;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+}
+.prline .prrow {
+  padding-left: 20px;
+}
+.prpole {
+  top: 4px;
+  left: -5px;
+  width: 10px;
+  height: calc(100svh - 236px);
+  border-radius: 5px;
+  background: #a87248;
+}
+.prpole::before {
+  position: absolute;
+  top: 8px;
+  left: -16px;
+  width: 42px;
+  height: 7px;
+  border-radius: 4px;
+  background: #a87248;
+  content: '';
+}
+.prpole.r {
+  right: -5px;
+  left: auto;
+}
+/* on the grass, well to the right of the left pole */
+.prbask {
+  top: calc(100svh - 268px);
+  left: 42px;
+  width: 92px;
+}
+@media (max-width: 1180px) {
+  .prbask {
+    display: none;
+  }
+}
+/* no room beside the board: the line crosses the whole page */
+@media (max-width: 920px) {
+  .prline {
+    --in: calc(-1 * var(--sp));
+  }
+  .prpole,
+  .prsun,
+  .prcl.a {
+    display: none;
+  }
+  .prcl.b {
+    top: 10px;
+    right: 34%;
+    width: 64px;
+    transform: none;
+  }
+}
