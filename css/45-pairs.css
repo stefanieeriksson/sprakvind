@@ -1,7 +1,29 @@
 /* css/45-pairs.css: Pairs (games/pairs.js): the start screen, the board of five and five, the end. */
 .stage[data-look='prs'] {
-  background: #fff;
+  /* the looks (games/pairs-looks.js): --pra accent, --prs soft, --prl lines, --prm quiet text, --prg the start bar */
+  --pra: #1b63a5;
+  --prs: #d9edf9;
+  --prl: #bcd9ea;
+  --prm: #47606f;
+  --prg: #14395a;
+  background: #f0f8fd;
   border-color: transparent;
+}
+.stage[data-look='prs'][data-prl='2'] {
+  --pra: #a82f63;
+  --prs: #fbdfe9;
+  --prl: #efc6d5;
+  --prm: #6d4c59;
+  --prg: #4a1e33;
+  background: #fef5f8;
+}
+.stage[data-look='prs'][data-prl='3'] {
+  --pra: #4a3fb0;
+  --prs: #e2e1fb;
+  --prl: #c9c7f1;
+  --prm: #55527a;
+  --prg: #221d52;
+  background: #f5f5ff;
 }
 .su-prs h4 {
   margin: 18px 0 6px;
@@ -17,7 +39,7 @@
   gap: 6px 10px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: #fdf0e3;
+  background: var(--prs);
   font-size: 14px;
   font-weight: 600;
 }
@@ -39,20 +61,20 @@
   justify-content: center;
   margin: 0;
   padding: 6px 8px;
-  border: 2px solid #ecd9c6;
+  border: 2px solid var(--prl);
   border-radius: 14px;
   background: #fff;
   color: #2b1d16;
   line-height: 1.2;
 }
 .prseg button span {
-  color: #6b5646;
+  color: var(--prm);
   font-size: 13px;
 }
 .prseg button[aria-pressed='true'] {
-  border-color: #b9500f;
-  background: #fdf0e3;
-  box-shadow: inset 0 0 0 1px #b9500f;
+  border-color: var(--pra);
+  background: var(--prs);
+  box-shadow: inset 0 0 0 1px var(--pra);
 }
 .prlen {
   display: grid;
@@ -70,19 +92,19 @@
   color: #c02f20;
 }
 .prgo #sgo:disabled {
-  border-color: #6b5646;
-  background: #6b5646;
-  color: #e6d3c5;
+  border-color: #6b7080;
+  background: #6b7080;
+  color: #dfe3ec;
   cursor: not-allowed;
 }
 .prgo {
-  background: #3a2114;
+  background: var(--prg);
 }
 .prgo .pinfo b {
   color: #fff;
 }
 .prgo .pinfo span {
-  color: #e6d3c5;
+  color: #dfe3ec;
 }
 
 /* ---------- a round ---------- */
@@ -92,8 +114,8 @@
   grid-template-columns: 1fr auto;
   gap: 6px 12px;
   align-items: baseline;
-  margin: 0 auto 14px;
-  color: #6b5646;
+  margin: 0 auto 8px;
+  color: var(--prm);
   font-size: 15px;
 }
 .prt b {
@@ -104,19 +126,6 @@
 .prt.last .prclock b {
   color: #c02f20;
 }
-.prbar {
-  grid-column: 1 / -1;
-  overflow: hidden;
-  height: 8px;
-  border-radius: 4px;
-  background: #f5e5d5;
-}
-.prbar i {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: #ee8434;
-}
 .prb {
   display: grid;
   max-width: 720px;
@@ -126,7 +135,7 @@
 }
 .prc {
   display: grid;
-  grid-auto-rows: clamp(62px, calc((100svh - 210px) / 5 - 10px), 92px);
+  grid-auto-rows: clamp(62px, calc((100svh - 306px) / 5 - 10px), 92px);
   gap: 10px;
 }
 .prk {
@@ -136,7 +145,7 @@
   place-items: center;
   margin: 0;
   padding: 4px 10px;
-  border: 2px solid #e6d5c5;
+  border: 2px solid var(--prl);
   border-bottom-width: 5px;
   border-radius: 16px;
   background: #fff;
@@ -161,19 +170,30 @@
 .prk svg {
   display: block;
   width: auto;
-  height: clamp(44px, calc((100svh - 210px) / 5 - 30px), 70px);
+  height: clamp(44px, calc((100svh - 306px) / 5 - 30px), 70px);
 }
 .prk[aria-pressed='true'] {
-  border-color: #2f6fb5;
-  background: #e6f1fd;
+  border-color: var(--pra);
+  background: var(--prs);
 }
 .prk.new {
   animation: prnew 0.22s ease-out;
 }
 .prk.ok {
+  z-index: 2;
   border-color: #1b7f3b;
   background: #dcf5e2;
-  animation: prok 0.32s ease-in forwards;
+  animation: prok 0.42s ease-in forwards;
+}
+/* a pair that counts: the two snap together, then fly to their place in the strip */
+.prk.fly {
+  animation-name: prfly;
+}
+.prc[data-side='L'] {
+  --snap: 1;
+}
+.prc[data-side='R'] {
+  --snap: -1;
 }
 .prk.no {
   border-color: #c02f20;
@@ -199,7 +219,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .prk:not(.gap, .ok, .no, [aria-pressed='true']):hover {
-    background: #fdf6ef;
+    background: color-mix(in srgb, var(--prs) 40%, #fff);
   }
 }
 @keyframes prnew {
@@ -218,6 +238,17 @@
     transform: scale(0.9);
   }
 }
+@keyframes prfly {
+  35%,
+  50% {
+    opacity: 1;
+    transform: translateX(calc(var(--snap) * clamp(5px, 1.5vw, 14px)));
+  }
+  to {
+    opacity: 0.1;
+    transform: translate(var(--fx), var(--fy)) scale(0.15);
+  }
+}
 @keyframes prno {
   20%,
   60% {
@@ -231,8 +262,256 @@
 @media (prefers-reduced-motion: reduce) {
   .prk.new,
   .prk.ok,
-  .prk.no {
+  .prk.no,
+  .prit.new,
+  .prit.odd,
+  .prsc.last .prit {
     animation: none;
+  }
+  .prsc .prrow {
+    transition: none;
+  }
+}
+
+/* ---------- the scene: on the start page, the strip above the board, the end ---------- */
+.prhd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.prhd .altd {
+  margin: 0;
+}
+.prsc {
+  position: relative;
+  overflow: hidden;
+  max-width: 720px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  background: #cfeafa;
+}
+[data-prl='2'] .prsc {
+  background: #fbe3ea;
+}
+[data-prl='3'] .prsc {
+  background: #eceafd;
+}
+.prsc > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.prrow {
+  position: absolute;
+  inset: 8px auto 8px 0;
+  display: flex;
+  min-width: 100%;
+  padding-left: 12px;
+  transition: transform 0.35s ease-out;
+}
+[data-prl='2'] .prrow {
+  inset-block: 8px 10px;
+}
+[data-prl='3'] .prrow {
+  padding-left: 0;
+}
+/* the clothesline and the shelf */
+.prsc::before {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6d5a4f;
+  content: '';
+}
+[data-prl='2'] .prsc::before {
+  top: auto;
+  bottom: 0;
+  z-index: 1;
+  height: 12px;
+  border-top: 2px solid #4a3b35;
+  background: #fffaf2;
+}
+[data-prl='3'] .prsc::before {
+  display: none;
+}
+.prit {
+  flex: none;
+  height: 100%;
+  transform-origin: 50% 10%;
+}
+[data-prl='2'] .prit {
+  transform-origin: 50% 100%;
+}
+.prit svg {
+  display: block;
+  overflow: visible;
+  height: 100%;
+}
+.prit.new {
+  animation: prin 0.6s 0.3s ease-out backwards;
+}
+.prit.odd {
+  animation: prodd 0.9s ease-in forwards;
+}
+[data-prl='3'] .prit {
+  transform-origin: 50% 50%;
+}
+[data-prl='3'] .prit.new {
+  animation-name: prinb;
+}
+@keyframes prin {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg);
+  }
+  35% {
+    opacity: 1;
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes prinb {
+  0% {
+    opacity: 0.3;
+    transform: scaleY(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
+}
+@keyframes prodd {
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(40px) rotate(14deg);
+  }
+}
+[data-prl='3'] .prit.odd {
+  animation-name: proddb;
+}
+@keyframes proddb {
+  20%,
+  60% {
+    transform: translateY(-3px);
+  }
+  40%,
+  80% {
+    transform: translateY(3px);
+  }
+}
+/* Tempo's last 10 seconds: the wind picks up (the helix beats) */
+.prsc.last .prit {
+  animation: prwind 0.5s ease-in-out infinite alternate;
+}
+.prsc.last .prit:nth-child(3n) {
+  animation-duration: 0.4s;
+}
+.prsc.last .prit:nth-child(3n + 1) {
+  animation-duration: 0.6s;
+}
+[data-prl='3'] .prsc.last .prit:not(.ahead) {
+  animation-name: prbeat;
+  animation-duration: 0.5s;
+}
+[data-prl='3'] .prsc.last .ahead {
+  animation: none;
+}
+@keyframes prwind {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes prbeat {
+  to {
+    transform: scaleY(0.88);
+  }
+}
+.prsc.hero {
+  max-width: none;
+  height: clamp(118px, 17vw, 168px);
+  margin: 4px 0 14px;
+}
+.prsc.hero .prrow {
+  inset-block: 14px;
+}
+.prsc.hero::before {
+  top: 24px;
+}
+[data-prl='2'] .prsc.hero .prrow {
+  inset-block: 14px 16px;
+}
+[data-prl='2'] .prsc.hero::before {
+  top: auto;
+  height: 18px;
+}
+/* the end: as many lines (or shelves) as it takes */
+.prsc.all {
+  --h: 74px;
+  max-width: none;
+  height: auto;
+  margin-bottom: 16px;
+  padding: 10px 12px 6px;
+}
+.prsc.all.many {
+  --h: 54px;
+}
+.prsc.all.most {
+  --h: 40px;
+}
+.prsc.all::before {
+  display: none;
+}
+.prsc.all .prrow {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--h) * 0.08),
+    #6d5a4f calc(var(--h) * 0.08) calc(var(--h) * 0.08 + 2px),
+    transparent calc(var(--h) * 0.08 + 2px) calc(var(--h) + 6px)
+  );
+}
+.prsc.all .prit {
+  height: var(--h);
+  margin-bottom: 6px;
+}
+[data-prl='2'] .prsc.all .prrow {
+  background: repeating-linear-gradient(
+    transparent 0 calc(var(--h) - 2px),
+    #4a3b35 calc(var(--h) - 2px) var(--h),
+    #fffaf2 var(--h) calc(var(--h) + 6px)
+  );
+}
+[data-prl='3'] .prsc.all .prrow {
+  justify-content: flex-start;
+  background: none;
+}
+@media (max-width: 760px) {
+  .prsc:not(.hero, .all) {
+    height: 80px;
+  }
+  .prsc:not(.hero, .all)::before {
+    top: 14px;
+  }
+  [data-prl='2'] .prsc:not(.hero, .all)::before {
+    top: auto;
   }
 }
 
@@ -240,7 +519,7 @@
 .prend {
   padding: 20px;
   border-radius: 18px;
-  background: #fdf0e3;
+  background: var(--prs);
   text-align: center;
 }
 .prend h3 {
@@ -253,7 +532,7 @@
 }
 .prbig b {
   display: block;
-  color: #b9500f;
+  color: var(--pra);
   font-family: 'Lilita One', Manrope, system-ui, sans-serif;
   font-size: clamp(48px, 9vw, 76px);
   font-weight: 400;
@@ -274,6 +553,6 @@
 }
 .prmiss small {
   display: block;
-  color: #6b5646;
+  color: var(--prm);
   font-size: 14px;
 }

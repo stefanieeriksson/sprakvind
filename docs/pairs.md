@@ -20,4 +20,12 @@ phones, tablets and laptops, in Test mode since 1 Jan 2027. Stefanie's design. C
   a miss lowers it one step. No chips.
 - **Keys:** 1–5 the words, 6–0 the meanings.
 
+## Looks being tried out (1 Jan 2027)
+
+Three, with the round 1 2 3 buttons on the start page (`js/games/pairs-looks.js`, `ui/alts.js`): **Laundry day** (every match hangs a
+pair of socks on the line), **Flowers** (two of a kind in a vase on a shelf, seen from the side, unlike the Garden's) and **DNA** (every
+match is a base pair in the helix). The tiles stay plain, light and in the same place; the two tiles of a match snap together and fly to
+the strip, a miss shows two that don't belong together. In Tempo's last 10 seconds the wind picks up. When she has picked one, the other
+two go, and the header tile follows the look. Turned down: a ski lift, a dance hall, a market stall, a card table.
+
 Ideas for later: Listen (hear the word instead of reading it).

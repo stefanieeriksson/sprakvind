@@ -7,7 +7,8 @@
 const ALTS = {
   wel: ['0', '1', '2', '3', '6', '6a', '6b', '6c', '6d', '6e', '9'], // the welcome screen (ui/welcome.js); 0 = the original (ui/welcome-original.js), 6 and 9 the town (ui/welcome-town.js)
   aft: ['1', '2', '3'], // the screen after the first round (games/after-round.js)
-  prg: ['1', '2', '3', '4', '5', '6', '7'] // the progress panel (ui/progress.js); 4–7 other content (ui/progress-ideas.js)
+  prg: ['1', '2', '3', '4', '5', '6', '7'], // the progress panel (ui/progress.js); 4–7 other content (ui/progress-ideas.js)
+  prs: ['1', '2', '3'] // Pairs (games/pairs-looks.js): Laundry day, Flowers, DNA
 };
 const ALT_KEY = 'sprakvind-designs';
 let altS = {};
@@ -28,7 +29,12 @@ const altDots = k =>
     ? `<div class="altd" role="group" aria-label="Design">${ALTS[k].map(v => `<button type="button" data-alt="${k}:${v}" aria-pressed="${v === altOf(k)}" title="Design ${v}">${v}</button>`).join('')}</div>`
     : '';
 // what draws each screen again after a click
-const ALT_DRAW = { wel: () => welRender(), aft: () => afterDraw(), prg: () => prgRender() };
+const ALT_DRAW = {
+  wel: () => welRender(),
+  aft: () => afterDraw(),
+  prg: () => prgRender(),
+  prs: () => prlSkin()
+};
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-alt]');
   if (!b) return;
