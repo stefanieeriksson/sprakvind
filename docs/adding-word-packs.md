@@ -83,7 +83,7 @@ Use one of these names; anything else shows a plain card icon:
 `vhealth` pulse · `vmoney` banknote · `bank` bank card · `vtalk` megaphone · `vsoc` ballot box · `vtravel` signpost · `adj4` tag ·
 `adv4` gauge · `vcook` frying pan · `vroutine` alarm clock · `relat` two people and a heart · `vrelat` envelope with a heart ·
 `person` theatre mask · `emotion` smiling face · `vtech` phone · `vfree` kite · `vwork` chart on a stand · `hobby` music notes ·
-`school` school building · `enviro` recycling arrows · `tech` laptop · `crime` magnifying glass · `career` steps with an arrow ·
+`school` school building · `enviro` recycling arrows · `tech` laptop · `crime` hat and turned-up collar (solid) · `career` steps with an arrow ·
 `culture` clapperboard · `expr` speech bubble with quotation marks · `mind` head · `news` front page · `business` factory ·
 `science` flask.
 
