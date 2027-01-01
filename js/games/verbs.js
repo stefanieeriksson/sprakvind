@@ -254,6 +254,23 @@ const VB_WHO = [
   ['we', 'Up to we']
 ];
 const vbWho = () => (VB_WHO.find(x => x[0] === vbStore().who) || VB_WHO[0])[0];
+// the start page's measures, for its start bar at the bottom of the window (css/37-verbs.css)
+let vbHeld = null;
+function vbHold() {
+  const set = stageEl.querySelector('.vbset'),
+    bar = stageEl.querySelector('.vbgo');
+  if (!set || !bar || !window.ResizeObserver || (vbHeld && vbHeld.set === set)) return;
+  if (vbHeld) vbHeld.eye.disconnect();
+  const put = (k, v) => stageEl.style.setProperty(k, Math.round(v) + 'px'),
+    eye = new ResizeObserver(() => {
+      put('--vbtop', stageEl.getBoundingClientRect().top + scrollY);
+      put('--vbsh', set.offsetHeight);
+      put('--vbbh', bar.offsetHeight);
+    });
+  vbHeld = { set, eye };
+  eye.observe(set);
+  eye.observe(bar);
+}
 function vbDress() {
   vbShapes();
   VB_COLOURS.forEach(([, p], i) => {
@@ -277,9 +294,7 @@ function vbDress() {
     if (box && th.room)
       stageEl.insertAdjacentHTML('afterbegin', `<div class="vbscene" data-th="${id}">${th.room()}</div>`);
   }
-  if (!box)
-    // the start bar stands at the bottom of the window (css/37-verbs.css)
-    stageEl.style.setProperty('--vbtop', Math.round(stageEl.getBoundingClientRect().top + scrollY) + 'px');
+  if (!box) vbHold();
   if ($('#vbsh')) $('#vbsh').textContent = th.safe || 'Safe place';
   // what the theme puts at the top of the safe place
   const fx = $('#vbfx');

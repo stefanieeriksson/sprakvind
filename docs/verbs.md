@@ -20,7 +20,8 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   persons' shapes around, and the safe place on the left. The safe place's rows stand level with the rows of the who column.
 - No word is cut off (`vbFit`): the columns share the width by what is in them, a word that still doesn't fit gets smaller letters, and a
   phrase two lines before its letters get smaller than 13 px.
-- The start bar always stands at the bottom of the window, however many packs there are.
+- The start bar stands at the bottom of the window all the way, like the Arcade's, also while you scroll through a long Library; the
+  picture and the packs stay in view over it (`vbHold`).
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
   finished when it isn't.

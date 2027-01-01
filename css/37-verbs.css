@@ -952,17 +952,30 @@
   font-size: 14px;
   font-weight: 700;
 }
-/* the start page fills the window, so that the start bar always stands at the bottom of it, however many packs there are (--vbtop: where
-   the page starts, vbDress) */
+/* the start page is as long as the window and the Library beside it, so that the start bar stands at the bottom of the window all the
+   way, like the Arcade's and the Casino's (her wish, 1 Jan 2027). What is over the bar stays in view too while you scroll through the
+   Library: it stops when its end is over the bar. --vbtop, --vbsh and --vbbh (where the page starts, how high the two are): vbHold
+   in games/verbs.js */
+:has(> .stage[data-look='vrb'] .vbset) {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
 .stage[data-look='vrb']:has(.vbset) {
   display: flex;
   min-height: calc(100vh - var(--vbtop, 84px)) !important;
+  flex: 1;
+  align-self: stretch;
   flex-direction: column;
 }
 .stage[data-look='vrb'] > :has(> .vbgo) {
   display: flex;
   flex: 1;
   flex-direction: column;
+}
+.stage[data-look='vrb'] .vbset:has(+ .vbgo) {
+  position: sticky;
+  top: min(var(--vbtop, 84px), calc(100vh - var(--vbsh, 0px) - var(--vbbh, 0px)));
 }
 .stage[data-look='vrb'] .vbgo {
   margin-top: auto;
