@@ -32,7 +32,7 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 
 ## Themes, to try out (17 Dec 2026)
 
-Buttons on the start page and under a round: Original, Time travel, Fantasy, Heist, Mosaic (Haunted house and Undercover alien were
+Buttons on the start page and under a round: Original, Time travel, Fantasy, Heist, Heist 2, Mosaic, Plain (Haunted house and Undercover alien were
 taken out on 1 Jan 2027, her call; the haunted house lives on in Word Hunt). They are there to find
 out what works, not a choice that has to stay. Same game in all of them: only the pictures, letters, colours and a few names change
 (`VB_THEMES` in `js/games/verbs-art.js`, boxes in `css/38-verbs-themes.css`). The verbs are places in a drawn picture; a round has the
@@ -54,6 +54,19 @@ picture are the sizes of a set (4, 7, 12); Who is in is under More options. Same
 - **Mosaic** (`js/games/verbs-mosaic.js`, `css/46-verbs-mosaic.css`): one wall of small stones with three round pictures. A verb is a
   broken picture over the safe place: a correct sentence brings a piece back, and the whole verb shows the whole picture, large, and
   again on the end screen. Twelve pictures, so none comes twice in a set. The stones are laid by the game (`moLay`).
+
+### Plain: another layout, no world (1 Jan 2027, to try out)
+
+`js/games/verbs-plain.js`, `css/48-verbs-plain.css`. Made after a third Heist she didn't like ("all of the gameplay at the bottom was lame";
+smaller letters were a step up, dark maybe). First the layout, then a world for it. Same rules, Original's start page and colours.
+
+- The question and its three places run across the middle, from edge to edge; the loose pieces stand over and under, each group by its
+  own place, two beside each other (one on a tablet held upright).
+- No safe place: a correct sentence snaps together and is gone (her choice; the pieces needn't stay intact after a match), and the pieces
+  further out move a step in. The board closes around the middle.
+- When the verb is done all its sentences come up as plain text, the endings marked and under each other, until Go on. The last verb's
+  are on the end screen, which is text too.
+- On top only which verb it is and how many sentences are done.
 
 ## The words: `languages/<code>/verbs.json`
 
