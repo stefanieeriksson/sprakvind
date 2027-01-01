@@ -151,7 +151,7 @@ game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 ## Mix, the fifth card (her design, 18 Dec 2026)
 
 On the start page in the Original theme, beside the four verbs (which stay as they are). A set of **4, 7 or 12 verbs** (4 at
-first), at random from the Verbs packs you have open in the Library (all of `more` when fewer than three are). Each verb is
+first), at random from your verb packs (see below). Each verb is
 played on **the same board as a verb's round**: every person in order, every sentence about that verb, each with its own third
 word built from the word packs' `vb` data (mostly from open packs, now and then a locked one). When a verb is done, the
 progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb comes. **More options** under "How many
@@ -160,6 +160,13 @@ sentences. Code: `js/games/verbs-mix.js` (also the rules for the article, "my", 
 Japanese particles).
 *Be* with an adjective (*estoy cansada*, *jag är trött*) takes the person's form from the adjective's `fm` (I, you, we: either
 gender at random, as in a verb's round). A verb with no third word at all is never picked: no empty boards (her rule).
+
+**Which verbs** (her design, 1 Jan 2027): one or more verb packs picked in the Library, the same pick as in the other games. Nothing
+picked = every open verb pack that has content in the language; locked packs never. Other packs in the pick (Café, Adjectives) are
+skipped here; a pick without any verb pack, or only ones without content, plays everything, and a line says so. The start page shows
+the packs as pills (× takes one out; "Use everything"). The endings can still come from any pack. A pack's verbs come from
+`languages/<code>/verbs/<pack>.json`; without that file from `more` in verbs.json, and a pack with fewer than 4 verbs isn't listed.
+Half of the endings are the verb's own, the rest general ones and pack words. DNA's Action is not a verb pack here.
 
 **The ending lit**, on every card: a verb's form is shown with its ending in a small pill in the colour of who (*com**o***), from `parts`;
 Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.

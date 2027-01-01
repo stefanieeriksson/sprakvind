@@ -39,7 +39,14 @@ const VBD = {};
 const vbD = () => VBD[sgBase()];
 async function vbLoad() {
   const c = sgBase();
-  if (!VBD[c]) VBD[c] = await window.palLoadVerbs(c);
+  if (!VBD[c]) {
+    // the verbs of the verb packs come with it (games/verbs-mix.js)
+    const [d, more] = await Promise.all([
+      window.palLoadVerbs(c),
+      window.palLoadVerbPacks(c, vbPackIds()).catch(() => ({}))
+    ]);
+    VBD[c] = Object.assign(d, { general: more.general, packs: more.packs || {} });
+  }
   return VBD[c];
 }
 const vbVerb = t => vbD().verbs[Number(t) - 1] || vbD().verbs[0];
@@ -88,10 +95,10 @@ function vbRows(v) {
 // a word as a piece that fits the next one: k = 0 who, 1 the verb, 2 the rest; who = the person's number, done = it is in its
 // sentence. The shape itself is set by vbShapes()
 const vbRole = k => (k && k !== vbAt() ? ' re' : ''); // the rest has its own colour, wherever it stands
-// a word on a piece: the verb with its ending lit, when the file splits it (com|o)
+// a word on a piece: the verb with its ending lit, when the file splits it (com|o; me cepill|o| los dientes)
 const vbWord = (w, part) => {
-  const [a, b] = String(part || '').split('|');
-  return part && b !== undefined && a + b === w ? `${esc(a)}<em>${esc(b)}</em>` : esc(w);
+  const [a, b, c = ''] = String(part || '').split('|');
+  return part && b !== undefined && a + b + c === w ? `${esc(a)}<em>${esc(b)}</em>${esc(c)}` : esc(w);
 };
 const vbPiece = (w, k, who, p = who, part = '') =>
   `<span class="vbp k${k}${vbRole(k)}${w.length * (/[\u3040-\u30ff]/.test(w) ? 1.6 : 1) > 12 ? ' long' : ''}" data-k="${k}" data-who="${who}" data-p="${p}" data-done${vbLa()}><b>${vbWord(w, k === vbAt() ? part : '')}</b></span>`;
@@ -485,9 +492,6 @@ SUI.vrb = cfg => {
           Math.floor(Math.random() * 4)
         ]
     ),
-    exMix = vbHasMix()
-      ? vbMixRows(vbMixVerbs(1)[0]).sort((a, b) => a.w.join('').length - b.w.join('').length)[0]
-      : null,
     mins = n => Math.max(1, Math.round((n * vbWhoIdx().length * 13) / 60)); // about 13 seconds a sentence
   const th = VB_THEMES[vbTheme()],
     at = ([x, y, w, h]) =>
@@ -495,11 +499,11 @@ SUI.vrb = cfg => {
   // a theme that plays Mix only: the places in the picture are the sizes of a set
   if (th.mix)
     return {
-      html: `<div class="vbset vbthemed vbmx" data-n="${cfg.n}">${vbThemes()}${vbGap()}<div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
+      html: `<div class="vbset vbthemed vbmx" data-n="${cfg.n}">${vbThemes()}${vbGap()}<div class="vbwall"><div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
  <div class="vbspots" role="group" aria-label="How many verbs?" data-k="n">${VB_MIX.map(
    (n, i) =>
      `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}" style="${at(th.spots[i])}"><span class="vbtag"><b>${pl(n, 'verb')}</b><span>${th.places[i]}</span></span></button>`
- ).join('')}</div></div></div>
+ ).join('')}</div></div></div>${vbFromBox()}</div>
  <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span><div class="vbwhos" role="group" aria-label="Who is in">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div><div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`,
       upd: c => {
         const box = stageEl.querySelector('.vbset'),
@@ -507,8 +511,10 @@ SUI.vrb = cfg => {
         if (!box || !$('#vbdemo')) return;
         box.dataset.n = n;
         vbDress();
-        $('#vbden').textContent = exMix ? exMix.en : '';
-        if (!$('#vbdemo').firstChild && exMix) $('#vbdemo').innerHTML = vbStrip(exMix);
+        const x = vbMixEx();
+        $('#vbden').textContent = x ? x.en : '';
+        $('#vbdemo').innerHTML = x ? vbStrip(x) : '';
+        vbFromUpd();
         vbShapes();
         $('#dsum').textContent = th.places[VB_MIX.indexOf(n)];
         $('#sinfo').textContent =
@@ -537,18 +543,19 @@ SUI.vrb = cfg => {
    )
    .join(
      ''
-   )}${vbHasMix() ? `<button type="button" data-v="mix" aria-pressed="${cfg.t === 'mix'}"><b>Mix</b><span class="vbwhen">now</span><strong>Many verbs</strong><span>Verbs from your Library at random, one after another</span></button>` : ''}</div>
+   )}${vbHasMix() ? `<button type="button" data-v="mix" aria-pressed="${cfg.t === 'mix'}"><b>Mix</b><span class="vbwhen">now</span><strong>Many verbs</strong><span>Verbs from your packs at random, one after another</span></button>` : ''}</div>
  <div class="vbsize" id="vbsize" hidden><h4 id="vbnh">How many verbs?</h4><div class="vbsz" role="group" aria-labelledby="vbnh" data-k="n">${VB_MIX.map(n => `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}">${n}</button>`).join('')}</div>
- <details class="vbmore"><summary>More options</summary><div><h4 id="vbwh">Who</h4><div class="vbsz" role="group" aria-labelledby="vbwh">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div></details></div></div>
+ <details class="vbmore"><summary>More options</summary><div><h4 id="vbwh">Who</h4><div class="vbsz" role="group" aria-labelledby="vbwh">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div></details></div>${vbFromBox()}</div>
  <div class="gofoot vbgo"><span class="gico" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46">${VB_V}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       const box = stageEl.querySelector('.vbset'),
         mix = vbIsMix(c.t),
         v = mix ? null : vbVerb(c.t),
-        x = mix ? exMix : ex[Number(c.t) - 1] || ex[0],
+        x = mix ? vbMixEx() : ex[Number(c.t) - 1] || ex[0],
         n = Number(c.n) || 7;
       if (!box || !$('#vbdemo')) return;
       if ($('#vbsize')) $('#vbsize').hidden = !mix;
+      vbFromUpd(mix);
       box.dataset.v = c.t;
       vbDress();
       $('#vbden').textContent = x ? x.en : '';
@@ -558,7 +565,7 @@ SUI.vrb = cfg => {
         ? `Mix, ${pl(n, 'verb')}, about ${pl(mins(n), 'minute')}`
         : `${th.places ? th.places[Number(c.t) - 1] + ': ' : ''}<i${vbLa()}>${esc(v.name)}</i>${th.world ? '' : `, ${v.forms.length} sentences, about 2 minutes`}`;
       $('#sinfo').textContent = mix
-        ? 'Random verbs from your Library. ' +
+        ? 'Random verbs from your packs. ' +
           (vbD().given
             ? 'Just for practice: no chips, no word progress.'
             : 'Counts for your word progress. No chips.')
@@ -588,7 +595,7 @@ function vrbGo(cfg) {
       m: 'vrb',
       cfg: Object.assign({}, cfg, mix ? { t: 'mix' } : {}),
       mix,
-      given: !!vbD().given,
+      given: false, // set for every board (vbBoard)
       last: ''
     });
   if (mix) {
@@ -599,6 +606,11 @@ function vrbGo(cfg) {
   }
   vbBoard(s, mix ? s.q.verbs[0] : vbVerb(cfg.t));
 }
+// long verbs get more room (nos desvestimos), and smaller letters when they are very long (nos cepillamos los dientes)
+const vbWide = s => {
+  const n = s.mix && vbAt() === 1 ? Math.max(...s.rows.map(r => r.w[1].length)) : 0;
+  return n > 17 ? ' wide wider' : n > 11 ? ' wide' : '';
+};
 // one verb's board: a sentence for every person (in Mix the persons picked in More options), in their order
 function vbBoard(s, v) {
   let rows = s.mix ? vbMixRows(v) : vbRows(v);
@@ -610,6 +622,7 @@ function vbBoard(s, v) {
   const ids = rows.map((_, i) => i);
   Object.assign(s, {
     v,
+    given: !!vbD().given && (!s.mix || v.forms.length === 1), // one form for everybody (not for jag tvättar mig)
     rows,
     n: rows.length,
     i: 0, // sentences in the safe place
@@ -632,7 +645,7 @@ function vbBoard(s, v) {
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
     (s.mix ? progHTML(Object.assign({ m: 'vrb' }, s.q), 'Mix', 'Verb') : '') + // the verbs done, on top (her wish)
-    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
+    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}${vbWide(s)}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
     `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
     `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${vbCols()
       .map((n, k) => `<span class="vbsock k${k}" data-n="${n}"></span>`)
@@ -954,6 +967,7 @@ game('vrb', {
   track: 'verbs',
   view: 'verbs',
   play: 'verbs',
+  onPick: () => vbFromPick(), // a pick in the Library
   params: (p, a) => {
     p.sub_game = a.t === 'mix' || vbOnlyMix() ? 'mix' : vbD() ? vbVerb(a.t).name : a.t;
   }

@@ -1,5 +1,7 @@
-// games/verbs-mix.js: Verbs' fifth card, Mix (her design, 18 Dec 2026): a set of 4, 7 or 12 verbs, at random from the Verbs packs
-// you have open (from the Library), one after another. Each verb gets a board like a verb's round (games/verbs.js): every person
+// games/verbs-mix.js: Verbs' fifth card, Mix (her design, 18 Dec 2026): a set of 4, 7 or 12 verbs, one after another.
+// Which verbs (her design, 1 Jan 2027): from the verb packs you picked in the Library, one or more; nothing picked = every open
+// verb pack that has content in the language. Locked packs never; other packs in the pick (Café, Adjectives) don't count here. The
+// start page shows them as pills (vbFromUpd). Each verb gets a board like a verb's round (games/verbs.js): every person
 // (or the ones picked in More options), in order, each sentence with a fresh third word, built from the word packs' Verbs data
 // (`vb` on a word, docs/verbs.md, "Growing the content").
 //
@@ -7,7 +9,8 @@
 // now and then a locked one, so the same words don't come back all the time (her call). The rules that put the article (or
 // the particle) round a word are here, one language at a time: Spanish, German, Swedish and Japanese (VB_LANGS).
 
-const VB_PACKS = ['verb', 'verb2', 'verb3']; // where a verb has to be open
+const VB_PACKS = ['verb', 'verb2', 'verb3']; // the verbs that can follow "can", "want"…
+const VB_LEAST = 4; // a pack with fewer verbs than the smallest set is not ready yet
 const VB_NOUN = ['food', 'drink', 'thing', 'wear', 'read', 'open', 'animal', 'vehicle'];
 // German nouns that take -n or -en after den / einen / dem (the -e ones get it by rule)
 const VB_WEAK = {
@@ -24,7 +27,92 @@ const VB_WEAK = {
 };
 
 const vbMore = () => (vbD() && Array.isArray(vbD().more) ? vbD().more : []);
-const vbHasMix = () => vbMore().length > 0;
+const vbHasMix = () => vbMore().length > 0 || Object.keys((vbD() && vbD().packs) || {}).length > 0;
+
+// ---------- which packs ----------
+// a pack's verbs: from its own file (languages/<code>/verbs/<pack>.json), else the ones of verbs.json (`more`) that are in it
+function vbOfPack(id) {
+  const d = vbD(),
+    kept = (d.byPack = d.byPack || {});
+  if (!kept[id]) {
+    const f = (d.packs || {})[id],
+      has = f ? null : new Set(C.filter(c => c.o === id).map(c => c.es));
+    kept[id] = f ? f.verbs : vbMore().filter(v => has.has(v.of));
+  }
+  return kept[id];
+}
+// the verb packs of the language (DNA's Action is not one: its words are single forms), with content or not
+const vbPackIds = () => FAM.filter(f => f.t === 'v' && !f.dna).map(f => f.id);
+// what you play with: {open: the packs there are, mine: the picked ones, use: the ones that count, bare: picked, but no content
+// yet, picked: something is picked}
+function vbFrom() {
+  const all = vbPackIds(),
+    ready = id => vbOfPack(id).length >= VB_LEAST,
+    open = all.filter(id => packOpen(id) && ready(id)),
+    picked = [...new Set(tIds(sharedT()).map(tPack))],
+    mine = open.filter(id => picked.includes(id));
+  return {
+    open,
+    mine,
+    use: mine.length ? mine : open,
+    bare: picked.filter(id => all.includes(id) && !ready(id)),
+    picked: picked.length > 0
+  };
+}
+// the pills on the start page (the same as in the other games: packPills, core/sets.js), and whether you can start
+const vbFromBox = () => `<section class="vbfrom" id="vbfrom" aria-label="Verb packs"></section>`;
+function vbFromUpd(mix = true) {
+  const el = $('#vbfrom');
+  if (!el) return;
+  const f = vbFrom(),
+    on = f.mine.length > 0,
+    n = f.use.reduce((a, id) => a + vbOfPack(id).length, 0);
+  el.hidden = !mix;
+  el.innerHTML = !f.open.length
+    ? '<h4>No verb packs yet</h4><p>You need an open verb pack for this. They open as you learn other packs.</p>'
+    : `<div><h4>${on ? pl(f.mine.length, 'verb pack') : 'All your verb packs'}, ${pl(n, 'verb')}</h4><p>${
+        on
+          ? 'Your pick in the Library. Click one to take it out.'
+          : f.bare.length
+            ? `Nothing to play yet in ${esc(f.bare.map(oName).join(', '))}, so you play with all of these.`
+            : f.picked
+              ? 'Your pick in the Library has no verb packs, so you play with all of these.'
+              : 'Pick one or more in the Library to play with just those.'
+      }</p>${on ? '<button type="button" id="vball">Use everything</button>' : ''}</div><ul class="pkpills">${
+        on
+          ? packPills(f.mine)
+          : f.open.map(id => `<li><span class="pkall ${status(id)}">${esc(oName(id))}</span></li>`).join('')
+      }</ul>`;
+  const all = $('#vball');
+  if (all)
+    all.onclick = () => {
+      shareT('');
+      paintMini();
+      vbFromPick();
+    };
+  if ($('#sgo')) $('#sgo').disabled = mix && !f.open.length;
+}
+// another pick, in the Library or on a pill: the start page follows
+function vbFromPick() {
+  if (mode === 'vrb' && !inProg && setCfg && setCfg.m === 'vrb' && $('#vbfrom')) {
+    vbExample = null;
+    setCfg.upd(setCfg.cfg);
+  }
+}
+// the sentence on the start page: a short one from a verb you can get, kept until the pick changes
+let vbExample = null;
+function vbMixEx() {
+  if (!vbExample || vbExample.l !== sgBase()) {
+    const len = r => r.w.join('').length;
+    vbExample = {
+      l: sgBase(),
+      x: vbMixVerbs(5).flatMap(vbMixRows).sort((a, b) => len(a) - len(b))[0] || null
+    };
+  }
+  return vbExample.x;
+}
+
+// ---------- the third word ----------
 // a word without its article, and the article
 const vbArt = es => {
   const m = String(es).match(/^(el|la|los|las|der|die|das|en|ett)\s+(.+)$/i);
@@ -112,6 +200,20 @@ function vbAdj(c, tag, per) {
 // the English verb for a person: am / are / is for "be", the he/she form, or the base
 const vbEnVerb = (v, per) =>
   v.en[0] === 'be' ? ['am', 'are', 'is'][per.k] || v.en[0] : v.en[per.k === 2 ? 1 : 0];
+// {my} and {self} in a translation, for a person
+const VB_MY = [
+  [/^I\b/i, 'my', 'myself'],
+  [/^you all/i, 'your', 'yourselves'],
+  [/^you/i, 'your', 'yourself'],
+  [/^he\b/i, 'his', 'himself'],
+  [/^she\b/i, 'her', 'herself'],
+  [/^we\b/i, 'our', 'ourselves'],
+  [/^they/i, 'their', 'themselves']
+];
+const vbMine = (en, per) => {
+  const m = VB_MY.find(x => x[0].test(per.en)) || VB_MY[2];
+  return en.replace(/\{my\}/g, m[1]).replace(/\{self\}/g, m[2]);
+};
 // the third word for a verb from one word: [word, English], or null when the word doesn't fit it
 function vbThird(c, tag, v, per) {
   const vb = c.vb || {},
@@ -148,13 +250,18 @@ function vbFits(v, open) {
   }
   return { all, mine };
 }
-// the verbs you can get: the ones whose card in the Verbs packs is open; all of them when too few are
+// the verbs you can get: every verb of the packs that count, once
 function vbPool() {
-  const open = cardOpen(),
-    ok = new Set(C.filter(c => VB_PACKS.includes(c.o) && open(c)).map(c => c.es)),
-    mine = vbMore().filter(v => ok.has(v.of));
-  return mine.length >= 3 ? mine : vbMore();
+  const seen = new Set();
+  return vbFrom()
+    .use.flatMap(vbOfPack)
+    .filter(v => !seen.has(v.of) && seen.add(v.of));
 }
+// the endings that go with a verb besides the packs' words: its own, and the general ones it takes (times, how often, where…)
+const vbEnds2 = v => ({
+  own: v.own || [],
+  ends: (v.ends || []).flatMap(k => ((vbD().general || {}).ends || {})[k] || [])
+});
 
 // Who is in a Mix board (More options on the start page; her design): all the persons, only one, several, or from I up to we.
 // They always stand in their order.
@@ -173,7 +280,9 @@ function vbWhoIdx() {
 // the verbs of a set: n different ones at random from your Library (some again when there are fewer)
 function vbMixVerbs(n) {
   // only verbs that have third words: no empty boards (her rule)
-  const pool = frShuffle(vbPool().filter(v => vbFits(v, () => true).all.length > 0));
+  const pool = frShuffle(
+    vbPool().filter(v => (v.own || []).length > 0 || vbFits(v, () => true).all.length > 0)
+  );
   if (!pool.length) return [];
   return Array.from({ length: n }, (_, i) => pool[i % pool.length]);
 }
@@ -183,22 +292,44 @@ function vbMixRows(v) {
   const d = vbD(),
     open = cardOpen(),
     f = vbFits(v, open),
-    used = new Set(),
+    more = vbEnds2(v),
+    used = new Set(), // no ending twice on a board, and no translation twice
+    free = t => !used.has(t[0]) && !used.has('=' + t[1]),
     rows = [];
+  // the three kinds of endings, mixed: half the time the verb's own, else a general one or a word from the packs
+  const from = {
+    own: () => frShuffle(more.own).find(free),
+    ends: () => frShuffle(more.ends).find(free)
+  };
   for (const p of vbWhoIdx()) {
     let third = null;
+    const r = Math.random(),
+      kinds = !more.own.length
+        ? []
+        : r < 0.5
+          ? ['own', 'pack', 'ends']
+          : r < 0.75
+            ? ['ends', 'pack', 'own']
+            : ['pack', 'ends', 'own'];
+    for (const k of kinds) {
+      if (k === 'pack' && f.all.length) break; // from the packs, below
+      third = from[k] && from[k]();
+      if (third) break;
+    }
     for (let tries = 0; tries < 40 && !third; tries++) {
       // mostly words from open packs; a locked one now and then, or when the open ones run out (her call)
       const from = f.mine.length && Math.random() < 0.85 ? f.mine : f.all;
       if (!from.length) break;
       const [tag, c] = from[Math.floor(Math.random() * from.length)],
         t = vbThird(c, tag, v, d.persons[p]);
-      if (t && !used.has(t[0])) third = t;
+      if (t && free(t)) third = t;
     }
+    if (!third && more.own.length) third = from.own() || from.ends(); // the packs had nothing new
     if (!third) continue;
-    used.add(third[0]);
+    used.add(third[0]).add('=' + third[1]);
     const per = d.persons[p],
-      one = d.given || v.forms.length === 1, // Swedish and Japanese: one form for everybody
+      one = v.forms.length === 1, // Swedish and Japanese: one form for everybody (not for jag tvättar mig)
+      last = v.tail ? `${third[0]} ${v.tail}` : third[0], // German: ich rufe meine Mutter an
       form = one ? v.forms[0] : v.forms[p],
       part = (v.parts || [])[one ? 0 : p] || '';
     if (!form) continue;
@@ -208,8 +339,8 @@ function vbMixRows(v) {
       v,
       part: part.includes('|') ? part : '',
       snap: VB_SNAP[Math.floor(Math.random() * VB_SNAP.length)],
-      w: vbAt() === 2 ? [per.w, third[0], form] : [per.w, form, third[0]],
-      en: `${per.en} ${vbEnVerb(v, per)} ${third[1]}`
+      w: vbAt() === 2 ? [per.w, last, form] : [per.w, form, last],
+      en: vbMine(`${per.en} ${vbEnVerb(third[2] ? { en: third[2] } : v, per)} ${third[1]}`, per)
     });
   }
   return rows;

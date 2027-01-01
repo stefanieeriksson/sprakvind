@@ -859,3 +859,75 @@
 .tabs .g-vrb {
   --acc: #5b6cff;
 }
+
+/* which verb packs you play with (vbFromUpd in games/verbs-mix.js): the pills of the Library, above the start bar */
+.vbfrom[hidden] {
+  display: none;
+}
+.vbset:not(.vbmx) .vbfrom {
+  margin-top: 22px;
+}
+.vbmx .vbfrom {
+  padding: 14px var(--sp) 12px;
+  background: var(--vf);
+}
+.vbfrom > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  margin-bottom: 9px;
+}
+#stage .vbfrom h4 {
+  margin: 0;
+  color: var(--vt);
+  font-size: 16px;
+  font-weight: 800;
+}
+#stage .vbfrom p {
+  margin: 0;
+  color: color-mix(in srgb, var(--vf), var(--vt) 84%);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+#stage .vbfrom .pkpills {
+  margin: 0;
+}
+#stage #vball {
+  min-height: 34px;
+  margin: 0;
+  padding: 3px 14px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 20%);
+  color: var(--vt);
+  font-size: 14px;
+  font-weight: 700;
+}
+/* a start page whose picture leaves room for the packs under it, also on a low screen */
+.vbmx .vbworld {
+  width: min(100%, max(640px, (100vh - 412px) * 1.935));
+  margin: 0 auto;
+}
+#stage .vbgo button.pri:disabled {
+  opacity: 0.4;
+}
+/* long verbs (vbWide in games/verbs.js) */
+#stage.stage .vb.wider .vbsafe .vbhead p b {
+  font-size: clamp(19px, 1.7vw, 27px);
+}
+.vb.wide :is(.vbtray, .vbcols) {
+  grid-template-columns: 1fr 1.4fr 1.4fr;
+}
+.vb.wider :is(.vbtray, .vbcols) {
+  grid-template-columns: 1fr 1.85fr 1.3fr;
+}
+#stage .vb.wide.wide:not(.last) li .vbstrip {
+  grid-template-columns: 2.9fr 3.8fr 3.6fr;
+}
+#stage .vb.wider .vbp.k1 {
+  font-size: min(calc(var(--ph) * 0.34), 17px);
+}
+#stage .vb.wider li .vbp.k1 {
+  font-size: min(calc(var(--ph) * 0.27), 13.5px);
+}

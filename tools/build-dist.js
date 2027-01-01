@@ -84,6 +84,18 @@ for (const c of codes) {
     fs.copyFileSync(fr, path.join(vdir, 'languages', c, f));
     (CFGOUT.small[c] = CFGOUT.small[c] || []).push(f);
   }
+  // the verbs of the verb packs (games/verbs-mix.js) in one file, put together as palLoadVerbPacks in js/boot.js does
+  const vbd = path.join(root, LROOT, c, 'verbs'),
+    vbs = { general: null, packs: {} };
+  if (fs.existsSync(vbd))
+    for (const f of fs.readdirSync(vbd).filter(f => f.endsWith('.json'))) {
+      const d = JSON.parse(fs.readFileSync(path.join(vbd, f), 'utf8'));
+      if (f === 'general.json') vbs.general = d;
+      else vbs.packs[f.slice(0, -5)] = d;
+    }
+  fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
+  fs.writeFileSync(path.join(vdir, 'languages', c, 'verbs-packs.json'), JSON.stringify(vbs));
+  (CFGOUT.small[c] = CFGOUT.small[c] || []).push('verbs-packs.json');
   // Subtext / What fits? (Test mode, docs/sense.md), fetched when the Casino needs them (palLoadSense in boot.js);
   // the notes files are for review only and never go to the web copy
   const sd = path.join(root, LROOT, c, 'sense');

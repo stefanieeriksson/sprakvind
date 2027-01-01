@@ -210,6 +210,17 @@ addEventListener('error', e => {
   window.palLoadThree = c => get(ROOT + c + '/three.json'); // Three in a row (games/three.js), the same way
   window.palLoadSigns = c => get(ROOT + c + '/signs.json'); // Signs (games/signs.js), fetched when its screen opens
   window.palLoadVerbs = c => get(ROOT + c + '/verbs.json'); // Verbs (games/verbs.js), the same way
+  // the verbs of every verb pack (languages/<code>/verbs/<pack>.json and general.json; docs/verbs.md), together:
+  // {general, packs: {id: the file}}. One file on the built web copy; in the repo a pack without a file is left out
+  window.palLoadVerbPacks = (c, ids) =>
+    COMBINED
+      ? get(ROOT + c + '/verbs-packs.json')
+      : Promise.all(
+          ['general', ...ids].map(id => get(ROOT + c + '/verbs/' + id + '.json').catch(() => null))
+        ).then(([general, ...fs]) => ({
+          general,
+          packs: Object.fromEntries(ids.map((id, i) => [id, fs[i]]).filter(x => x[1]))
+        }));
   window.palLoadSlots = c => get(ROOT + c + '/slots.json'); // the slot lists (games/trains-slots.js)
   // The voiced files stay on the device, also after a deploy (her call, 1 Jan 2027; core/kept.js has the Settings button):
   // kept in a cache of their own, by language and file, without the deploy's version. Only on the built web copy.
