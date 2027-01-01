@@ -124,6 +124,10 @@ function buildLang(p) {
       }
       C.push(c);
     });
+  // a word that is both an adjective and an adverb, spelled the same (mostly German: "gut"): tw = which one this card is
+  const adjs = new Set(C.filter(c => c.t === 'a').map(c => c.es)),
+    advs = new Set(C.filter(c => c.t === 'd').map(c => c.es));
+  for (const c of C) if (adjs.has(c.es) && advs.has(c.es)) c.tw = c.t === 'a' ? 'adj' : 'adv';
   EXCL = p.exclude || [];
   EXS = new Set(EXCL.flatMap(([a, b]) => [a + '|' + b, b + '|' + a]));
   COLS = {};

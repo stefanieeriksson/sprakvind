@@ -563,7 +563,7 @@ function sntEndHTML(s) {
         : '',
     lvl = `<div class="selv"><h5><span>How tricky?</span> ${lv[1]}</h5><p>${esc(trEndMsg(s, r))}</p>${S.tdo ? '' : trTickList(s.pk, r.up === null ? r.tick : 0, s.wm)}</div>`,
     miss = s.miss.length
-      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => (s.wm ? `<li><span lang="${LANG.code}">${esc(c.es)}</span> ${spk(c.es)}<small>${esc(c.en)}</small></li>` : `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`)).join('')}</ul>`
+      ? `<h4>To look at again</h4><ul class="sntmiss">${s.miss.map(c => (s.wm ? `<li><span lang="${LANG.code}">${esc(c.es)}</span>${twTag(c)} ${spk(c.es)}<small>${esc(c.en)}</small></li>` : `<li><span lang="${LANG.code}">${esc(c.x[0])}</span> ${spk(c.x[0])}<small>${esc(c.x[1])}</small></li>`)).join('')}</ul>`
       : '';
   return (
     up + // what opened goes first, as on every end screen

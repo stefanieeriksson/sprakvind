@@ -30,18 +30,18 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | Code | Pack id | Name | Level | Words | Merged | Known gaps |
 |---|---|---|---|---|---|---|
 | P01 | `outdoors` | Landscapes & outdoors | A2 | 38 | 2026-12-18 |  |
-| P02 | `hobby` | Free time & hobbies | A2 | 35 |  |  |
+| P02 | `hobby` | Free time & hobbies | A2 | 35 | 2027-01-01 |  |
 | P03 | `money` | Shopping (was Shopping & money) | A2 | 32 | 2026-12-13 | No own pack icon yet (uses `ciudad`). Split 20 Dec 2026: cash, card, coin, purse, budget moved to `bank`. |
 | P04 | `vroutine` | Verbs (Daily routine) | A2 | 25 | 2026-12-31 |  |
-| P05 | `enviro` | Climate & environment | B1 | 37 |  |  |
-| P06 | `tech` | Technology & internet | B1 | 40 |  |  |
+| P05 | `enviro` | Climate & environment | B1 | 37 | 2027-01-01 |  |
+| P06 | `tech` | Technology & internet | B1 | 40 | 2027-01-01 |  |
 | P07 | `relat` | Relationships | B1 | 25 | 2026-12-31 |  |
 | P08 | `care` | Health & care | B1 | 40 | 2026-12-18 |  |
 | P09 | `society` | Society & community | B2 | 38 | 2026-12-18 |  |
 | P10 | `opinion` | Opinions & arguments | B2 | 38 | 2026-12-18 |  |
-| P11 | `career` | Work & career | B2 | 30 |  |  |
+| P11 | `career` | Work & career | B2 | 30 | 2027-01-01 |  |
 | P12 | `housing` | Renting & housing (was Money & housing) | B1 | 41 | 2026-12-18 | Split 20 Dec 2026: the banking words moved to the new pack `bank` (Money & banking, B1, icon `bank`); 24 renting words added. |
-| P13 | `culture` | Culture & media | B2 | 39 |  |  |
+| P13 | `culture` | Culture & media | B2 | 39 | 2027-01-01 |  |
 | P14 | `prep` | Prepositions | A2 | 40 | 2026-12-13 | No own pack icon yet (uses `link`). |
 | P15 | `adj3` | Adjectives 3 | B1 | 47 | 2026-12-18 |  |
 | P16 | `adv3` | Adverbs 3 | B1 | 43 | 2026-12-18 |  |
@@ -71,6 +71,14 @@ what's missing (blank = nothing known to be missing). Clear it when it's finishe
 | P40 | `person` | Personality | B1 | 31 | 2026-12-31 |  |
 | P41 | `verb7` | Verbs 7 | B2 | 40 | 2026-12-31 |  |
 | P42 | `verb8` | Verbs 8 | B2 | 40 | 2026-12-31 |  |
+| P43 | `verb9` | Verbs 9 | B2 | 30 | 2027-01-01 |  |
+| P44 | `adj8` | Adjectives 8 | B2 | 30 | 2027-01-01 |  |
+| P45 | `expr` | Everyday expressions | B2 | 30 | 2027-01-01 |  |
+| P46 | `adv8` | Adverbs 8 | B2 | 30 | 2027-01-01 |  |
+| P47 | `mind` | Mind & behaviour | B2 | 30 | 2027-01-01 |  |
+| P48 | `news` | News & current affairs | B2 | 30 | 2027-01-01 |  |
+| P49 | `business` | Business & economy | B2 | 30 | 2027-01-01 |  |
+| P50 | `science` | Science & discovery | B2 | 30 | 2027-01-01 |  |
 | X01 | (`nature`) | Additions to Nature & weather | A2 | 10 |  |  |
 | X02 | (`vsoc`) | Additions to Verbs (Society) | B1 | 3 |  |  |
 | X03 | (`adj4`) | Additions to Adjectives 4 | B1 | 10 |  |  |
@@ -91,13 +99,21 @@ Life areas (`area`) for the batch: `core` for the numbered packs, `home` P04, `p
 **App work for the batch.** Done on 31 Dec 2026: the unlock rules (js/core/progression.js: the numbered packs in order, PREQ; the
 topic verb packs need only Verbs, the first one, Solid once, PSOL; every other new pack is free to pick) and eight icons in
 js/core/sets.js, named after their packs (`vcook`, `vroutine`, `relat`, `vrelat`, `person`, `emotion`, `vtech`, `vfree`), set as `ic`
-in all five languages (the numbered packs keep `verb`, `adj` and `adv`). Still to do, needs her OK: Garden plants (js/ui/plants.js); Verbs 4–8 in the Verbs game (`VB_PACKS`); and for a word that is
-both an adjective and an adverb with the same spelling (only those words, mostly German): never both as options in one
-question, and (adj) or (adv) after it when it stands alone.
+in all five languages (the numbered packs keep `verb`, `adj` and `adv`). Done on 1 Jan 2027: 12 more icons
+(`hobby`, `school`, `enviro`, `tech`, `crime`, `career`, `culture`, `expr`, `mind`, `news`, `business`, `science`); (adj) or (adv) after a
+word that is both with the same spelling, mostly German, where it stands alone (`twTag`, js/core/questions.js; the quizzes never offer
+both, because options are of one kind); Garden plants need nothing per pack (Growing blooms is the only look). Still to do, needs
+her OK: Verbs 4–8 in the Verbs game (`VB_PACKS`).
 
 **More verbs** (her call, 31 Dec 2026): X07–X09 bring Verbs 4, 5 and 6 up to about 50 words, close to Verbs, 2 and 3, each with a
 second concept, and P41 and P42 are Verbs 7 and 8. One AI chat does X07, X08 and X09 together, one PR per language; P41 and P42 get
 a chat each. The lists are full: no 5 extra words. Life area `core`. Verbs 7 opens after Verbs 6 and Verbs 8 after Verbs 7 (PREQ).
+
+**The B2 batch** (her call, 31 Dec 2026): P43–P50. One AI chat per language, all languages side by side, each chat doing the packs one after
+another with one PR per pack, not Japanese. Nobody waits for the English pack: the lists below are the lists for every language, in that order, and
+they are full: no 5 extra words. A word that is already in another pack of the language, or turns out the same as another word on the
+lists, is left out and listed in the PR. Per word 4 for P43–P46, 3 for P47–P50. Sense: no for now; the questions come later. All five
+languages merged on 1 Jan 2027, with School & learning (`school`) and Crime & mystery (`crime`), and their app work (PREQ, icons).
 
 C1 and C2 have no packs yet. Ideas for later: past-tense verbs, idioms and fixed expressions.
 
@@ -231,6 +247,54 @@ to analyse, to assess, to clarify, to summarise, to distinguish, to consider, to
 Pack id `verb8`, icon for now `verb`. Sounds, light and small movements: what faces, bodies, animals and things do, very picturable. Comes after Verbs 7 in order. The list is full: no extra words. Where one word covers two of these in a language (to blink and to wink, to growl and to roar), keep one.
 
 to stare, to glance, to blink, to wink, to frown, to yawn, to sigh, to snore, to giggle, to mumble, to hum, to hiccup, to cough, to tremble, to crawl, to sneak, to kneel, to stagger, to lean, to float, to sink, to spin, to sway, to bounce, to shine, to sparkle, to fade, to creak, to crackle, to buzz, to bark, to purr, to howl, to roar, to growl, to drip, to splash, to rattle, to overflow, to collapse.
+
+## P43: Verbs 9 (B2)
+
+Pack id `verb9`, icon for now `verb`, life area `core`. How people behave, and what they do when they think nobody notices. Comes after Verbs 8 in order. The list is full: no extra words.
+
+to boast, to sulk, to procrastinate, to nag, to bluff, to back down, to get away with, to improvise, to grumble, to rush, to dread, to cling to, to figure out, to show off, to gloat, to eavesdrop, to snoop, to daydream, to overreact, to hold a grudge, to take sides, to make excuses, to cut corners, to speak up, to patronise, to flatter, to overdo it, to chicken out, to own up, to take revenge.
+
+## P44: Adjectives 8 (B2)
+
+Pack id `adj8`, icon for now `adj`, life area `core`. Sharper descriptions: the exact word for a person, a mood, a job or an idea. Comes after Adjectives 7 in order. The list is full: no extra words.
+
+reluctant, tedious, petty, blunt, cunning, absurd, vivid, overwhelming, vulnerable, sceptical, ruthless, relentless, bleak, obscure, tempting, harsh, stunning, cheeky, eager, inconvenient, thoughtful, witty, smug, gullible, far-fetched, priceless, eerie, clueless, hilarious, notorious.
+
+## P45: Everyday expressions (B2)
+
+Pack id `expr`, icon for now `verb`, life area `core`. Fixed expressions with a verb that people really use every week. They rarely match word for word: use what people say in the language for the same situation, never a word-for-word copy, and leave one out when there is nothing natural. The meaning says what it means, not the literal words (a `nt` may give those). A verb pack (`t` `v`). The list is full: no extra words.
+
+to lose track of time, to make a fuss, to take for granted, to jump the queue, to run errands, to change the subject, to keep an eye on, to get the point, to make up your mind, to take turns, to keep a straight face, to get on someone's nerves, to put your foot in it, to make ends meet, to break the ice, to give someone a hand, to keep your word, to waste your breath, to look on the bright side, to go out of your way, to be fed up, to be on the safe side, to keep your fingers crossed, to lose your temper, to kill time, to hit the nail on the head, to keep a secret, to make a good impression, to be in the way, to catch someone red-handed.
+
+## P46: Adverbs 8 (B2)
+
+Pack id `adv8`, icon for now `adv`, life area `core`. Attitude and manner: how somebody really feels about what they do, plus good fixed phrases. Comes after Adverbs 7 in order. The list is full: no extra words.
+
+reluctantly, allegedly, thoroughly, inevitably, merely, seemingly, eagerly, half-heartedly, wholeheartedly, on the spot, out of the blue, on second thoughts, behind the scenes, under pressure, for no reason, at length, in the nick of time, at random, in good faith, against all odds, just in case, once and for all, in the meantime, on the off chance, off the top of my head, for a change, to make matters worse, as a last resort, in broad daylight, by word of mouth.
+
+## P47: Mind & behaviour (B2)
+
+Pack id `mind`, icon for now `idea`, life area `people`. What goes on in our heads and why we do what we do. Everyday words, not a psychology course. The list is full: no extra words.
+
+instinct, willpower, coincidence, self-esteem, intuition, impulse, awareness, attention span, burnout, imagination, temptation, conscience, weakness, motivation, obsession, illusion, first impression, comfort zone, inner voice, white lie, mindset, reflex, subconscious, distraction, superstition, blind spot, déjà vu, phobia, midlife crisis, role model.
+
+## P48: News & current affairs (B2)
+
+Pack id `news`, icon for now `idea`, life area `work`. The words you need to follow the news. Neutral: no real people, parties, countries at war or opinions, and jokes only about the news itself (the length of a press conference, the front page on a quiet day). The list is full: no extra words.
+
+scandal, crisis, poll, spokesperson, breaking news, press conference, treaty, opposition, ambassador, minister, coalition, fake news, correspondent, front page, columnist, editor, press, summit, ceasefire, state visit, press release, reform, referendum, live broadcast, veto, candidate, ballot box, turnout, corruption, resignation.
+
+## P49: Business & economy (B2)
+
+Pack id `business`, icon for now `work`, life area `work`. How companies and the economy work, as in the news or at a meeting. The office is in Workplace, jobs in Work & career, personal money in Money & banking. The list is full: no extra words.
+
+competitor, profit, loss, supply, investor, bankruptcy, warranty, merger, shareholder, target group, turnover, inflation, stock exchange, share, import, export, manufacturer, supplier, warehouse, factory, consumer, franchise, patent, logo, slogan, advertising, growth, recession, deal, monopoly.
+
+## P50: Science & discovery (B2)
+
+Pack id `science`, icon for now `idea`, life area `nature`. Experiments, space and the small and large things around us: words from a good documentary, not a textbook. The list is full: no extra words.
+
+experiment, gravity, research, invention, laboratory, orbit, discovery, hypothesis, gene, data, scientist, microscope, telescope, molecule, atom, bacteria, fossil, solar system, planet, galaxy, satellite, comet, astronaut, eclipse, black hole, chemical reaction, formula, sample, breakthrough, evolution.
 
 ## X01: Additions to Nature & weather (A2)
 

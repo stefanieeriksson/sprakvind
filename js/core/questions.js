@@ -124,6 +124,8 @@ const SPK =
 const spk = (t, big, k) =>
   `<button class="spk${big ? ' big' : ''}" type="button" data-say="${esc(t)}"${k ? ` data-k="${k}" aria-keyshortcuts="${k}"` : ''} aria-label="Listen: ${esc(sayText(t))}" title="Listen${k ? ' (' + k + ')' : ''}">${SPK}</button>`;
 const es1 = t => `<span lang="${LANG.code}">${esc(t)}</span>`;
+// (adj) or (adv) after a word that is both with the same spelling, where it stands alone (tw: core/languages.js)
+const twTag = c => (c.tw ? ` <span class="twt">(${c.tw})</span>` : '');
 // "Hear only": an in-game switch in the Casino and Run (same setting as the set-up's "Show the word")
 const EARI =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5a5 5 0 0 1 10 0c0 3-2.6 3.6-3.1 6.2-.4 2-1.7 3.3-3.6 3.3A2.8 2.8 0 0 1 7.5 16"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1-.7 1.6-1.4 2"/></svg>';
@@ -163,9 +165,9 @@ const head = q => {
     gl = q.t === 'n' && q.g && LANG.genders[q.g],
     g = gl ? ` (${gl}${q.plOnly && q.g !== 'pl' ? ', plural' : ''})` : '';
   if (q.dir === 'r' && q.ear)
-    return `<div class="term">${esc(f.en)} · ${tr(TYPN[q.t])}${g}${hearBtn(q)}</div><div class="q qes qear"><button type="button" class="earc" data-say="${esc(q.es)}" data-k="Q" aria-keyshortcuts="Q" aria-label="Listen to the word again">${SPK}<span><b>Listen</b><small>Play it again (Q)</small></span></button><span class="qw">${es1(q.es)}${spk(q.es, 1)}</span></div><div class="qsub">What does it mean? <span class="muted">Listen only: the word shows after you answer.</span></div>`;
+    return `<div class="term">${esc(f.en)} · ${tr(TYPN[q.t])}${g}${hearBtn(q)}</div><div class="q qes qear"><button type="button" class="earc" data-say="${esc(q.es)}" data-k="Q" aria-keyshortcuts="Q" aria-label="Listen to the word again">${SPK}<span><b>Listen</b><small>Play it again (Q)</small></span></button><span class="qw">${es1(q.es)}${twTag(q)}${spk(q.es, 1)}</span></div><div class="qsub">What does it mean? <span class="muted">Listen only: the word shows after you answer.</span></div>`;
   if (q.dir === 'r')
-    return `<div class="term">${esc(f.en)} · ${tr(TYPN[q.t])}${q.dir === 'r' ? g : ''}${hearBtn(q)}</div><div class="q qes">${es1(q.es)}${spk(q.es, 1, 'Q')}</div><div class="qsub">What does it mean?${q.earNo ? ' <span class="muted">(No voice here, so the word is shown.)</span>' : ''}</div>`;
+    return `<div class="term">${esc(f.en)} · ${tr(TYPN[q.t])}${q.dir === 'r' ? g : ''}${hearBtn(q)}</div><div class="q qes">${es1(q.es)}${twTag(q)}${spk(q.es, 1, 'Q')}</div><div class="qsub">What does it mean?${q.earNo ? ' <span class="muted">(No voice here, so the word is shown.)</span>' : ''}</div>`;
   return `<div class="term">${esc(f.en)} · ${tr(TYPN[q.t])}${hearBtn(q)}</div><div class="q">${esc(q.en)}</div><div class="qsub">How do you say it in ${esc(LANG.name)}?</div>`;
 };
 const ansName = q =>
