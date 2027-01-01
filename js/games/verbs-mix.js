@@ -106,7 +106,10 @@ function vbMixEx() {
     const len = r => r.w.join('').length;
     vbExample = {
       l: sgBase(),
-      x: vbMixVerbs(5).flatMap(vbMixRows).sort((a, b) => len(a) - len(b))[0] || null
+      x:
+        vbMixVerbs(5)
+          .flatMap(vbMixRows)
+          .sort((a, b) => len(a) - len(b))[0] || null
     };
   }
   return vbExample.x;
