@@ -46,7 +46,8 @@ const BLOOMS = [
       [12, 29, 8, 4],
       [10, 20, 7, 15]
     ],
-    m: 'bud'
+    m: 'bud',
+    u: 'scaly'
   }, // dahlia
   {
     p: 0,
@@ -63,7 +64,8 @@ const BLOOMS = [
       [3, 49, 23, 60],
       [3, 48, 23, 0]
     ],
-    m: 'star'
+    m: 'star',
+    u: 'long'
   }, // lily
   { p: 2, l: [[5, 47, 25, 0]], m: 'deep' }, // hibiscus
   {
@@ -82,7 +84,8 @@ const BLOOMS = [
       [8, 46, 18, 0],
       [5, 36, 17, 20]
     ],
-    m: 'dark'
+    m: 'dark',
+    u: 'nod'
   }, // anemone
   {
     p: 1,
@@ -90,7 +93,8 @@ const BLOOMS = [
       [10, 47, 11, 0],
       [24, 31, 1.8, 0]
     ],
-    m: 'crown'
+    m: 'crown',
+    u: 'twist'
   }, // passion flower
   {
     p: 2,
@@ -99,13 +103,33 @@ const BLOOMS = [
       [8, 35, 12, 22],
       [6, 23, 9, 0]
     ],
-    m: 'disc'
+    m: 'disc',
+    u: 'flat'
   }, // zinnia
+  // the kinds with a drawing of their own
+  { p: 0, d: poppy, u: 'nod' },
+  { p: 2, d: primrose, u: 'round' },
+  { p: 0, d: pinwheel, u: 'twist' },
+  { p: 2, d: pink, u: 'long' },
+  { p: 1, d: starFlower, u: 'nod', g: [5, 42, 7, 36] },
+  { p: 0, d: pansy, u: 'round' },
+  { p: 0, d: orchid, u: 'long', g: [3, 42, 9, 36] },
+  { p: 0, d: iris, u: 'twist', g: [3, 46, 10, 0] },
   { p: 0, d: petunia, u: 'twist' },
-  { p: 0, d: orchid, u: 'long', g: [3, 40, 9, 60] },
+  { p: 1, d: daffodil, u: 'long' },
+  { p: 0, d: spoonDaisy, u: 'flat', g: [6, 32, 9, 15] },
+  { p: 1, d: sunflower, u: 'scaly' },
+  { p: 1, d: spider, u: 'flat', g: [6, 36, 10, 0] },
   { p: 0, d: pompom, u: 'scaly' },
   { p: 0, d: hydrangea, u: 'bunch', g: [5, 53, 17, 20] },
-  { p: 1, d: cactus, s: 1 }
+  { p: 1, d: allium, u: 'bunch', g: [0, 0, 0, 0] },
+  // succulents
+  { d: echeveria, s: 1 },
+  { d: houseleek, s: 1 },
+  { p: 1, d: cactus, s: 1 },
+  { d: zebra, s: 1 },
+  { p: 0, d: livingStone, s: 1 },
+  { d: spiralAloe, s: 1 }
 ];
 function bloomMid(m, c, h, k) {
   const y = c(46, 96, 56);
@@ -184,6 +208,260 @@ const pLoop = (n, rad) => {
 };
 const pEdge = (col, wd = 1.1) => ` stroke="${col}" stroke-width="${wd}" stroke-linejoin="round"`;
 
+// many small dots in one path: cheap to draw
+const pDots = (at, col, wd) => pL(at.map(([x, y]) => `M${f1(x)} ${f1(y)}h0`).join(''), col, wd);
+// a ring of petals that can shake when wilting: f(i) draws one
+const pTurn = (n, j, off, f) =>
+  Array.from(
+    { length: n },
+    (_, i) => `<g transform="rotate(${f1((360 * i) / n + off + j(10))})">${f(i)}</g>`
+  ).join('');
+const pBig = (k, d) => `<g transform="scale(${k})">${d}</g>`;
+
+// four big crinkled petals, a dark blotch on each, a round seed pod
+function poppy({ c, h, k, j }) {
+  const one = l =>
+      pP(
+        'M0 0C-20-4-37-20-34-35C-30-44-22-41-17-46C-10-50-5-45 0-48C6-50 11-45 17-46C24-46 31-43 34-35C37-20 20-4 0 0Z',
+        c(h, 86, l),
+        pEdge(c(h, 80, l - 17))
+      ) +
+      pL('M-12-24L-19-37M0-26V-41M12-24L19-37', c(h, 86, l - 9), 1.6) +
+      pP('M0 0C-12-4-15-14-9-21C-5-17 5-17 9-21C15-14 12-4 0 0Z', c(h - 20, 50, 15)),
+    pair = (l, off) => pTurn(2, j, off, () => one(l));
+  return pBig(
+    k,
+    pair(50, 0) +
+      pair(58, 90) +
+      pDots(
+        Array.from({ length: 18 }, (_, i) => [Math.sin(i * 0.349) * 13, Math.cos(i * 0.349) * 13]),
+        c(h - 20, 40, 12),
+        3.2
+      ) +
+      pC(0, 0, 8, c(76, 36, 62), pEdge(c(80, 36, 34))) +
+      pRing(8, pL('M0-1.500V-6', c(80, 40, 32), 1.3))
+  );
+}
+// five hearts with a light edge, a star-shaped eye
+const HEART_PETAL = 'M0 0C-9-12-28-26-22-41C-17-50-5-49 0-39C5-49 17-50 22-41C28-26 9-12 0 0Z';
+function primrose({ c, h, k, j }) {
+  return pBig(
+    k,
+    pTurn(
+      5,
+      j,
+      0,
+      () =>
+        pP(HEART_PETAL, c(h, 84, 86), pEdge(c(h, 62, 48))) +
+        `<g transform="translate(0 -3) scale(.8)">${pP(HEART_PETAL, c(h, 82, 58))}</g>`
+    ) +
+      pRing(5, pP(PETAL[1](23, 8), c(48, 96, 62), pEdge(c(36, 90, 48)))) +
+      pC(0, 0, 4.6, c(32, 92, 48)) +
+      pC(0, 0, 2, c(70, 60, 74))
+  );
+}
+// five petals all leaning the same way, light outside, dark at the heart
+function pinwheel({ c, h, h2, k, j }) {
+  const leaf = 'M0 0C-9-10-17-28-8-41C0-52 23-49 29-34C33-22 17-8 0 0Z';
+  return pBig(
+    k,
+    pTurn(
+      5,
+      j,
+      0,
+      () =>
+        pP(leaf, c(h, 82, 82), pEdge(c(h, 60, 50))) +
+        pL('M0-20C-1-30 4-38 12-42', c(h, 76, 68), 1.8) +
+        `<g transform="scale(.6)">${pP(leaf, c(h2, 86, 54))}</g><g transform="scale(.33)">${pP(leaf, c(h2, 84, 32))}</g>`
+    ) + pC(0, 0, 2.4, c(48, 96, 66))
+  );
+}
+// five wide petals with a fringe, a dark ring
+const FRINGE =
+  'M0 0C-7-12-23-24-26-37L-20-39L-20-46L-13.500-43L-10-50L-4.500-45L0-51L4.500-45L10-50L13.500-43L20-46L20-39L26-37C23-24 7-12 0 0Z';
+function pink({ c, h, k, j }) {
+  return pBig(
+    k,
+    pTurn(
+      5,
+      j,
+      0,
+      () =>
+        pP(FRINGE, c(h, 80, 74), pEdge(c(h, 66, 48))) +
+        pL('M-8-29L-12-37M0-30V-40M8-29L12-37', c(h, 76, 62), 1.5)
+    ) +
+      pRing(5, `<g transform="scale(.53)">${pP(FRINGE, c(h - 8, 82, 34))}</g>`) +
+      pC(0, 0, 8, c(h, 70, 88)) +
+      pL('M0 0C-2-5-7-6-8-11M0 0C4-4 4-8 9-9', c(0, 0, 100), 1.8) +
+      pC(0, 0, 2.2, c(h, 76, 50))
+  );
+}
+// five sharp, narrow petals with gaps, a dark stripe, a small cone
+function starFlower({ c, h, h2, k, j }) {
+  return pBig(
+    k,
+    pTurn(
+      5,
+      j,
+      0,
+      () =>
+        pP('M0 0C-15-12-13-28 0-51C13-28 15-12 0 0Z', c(h, 82, 64), pEdge(c(h, 72, 40))) +
+        pP(PETAL[1](44, 4.5), c(h, 82, 38))
+    ) +
+      pRing(5, pP('M0 0L-6-10Q0-15 6-10Z', c(h, 40, 97), pEdge(c(h, 40, 66), 1))) +
+      pRing(5, pP('M0-1L-3.500-5L0-13L3.500-5Z', c(h2, 60, 24)), 36) +
+      pC(0, 0, 3.6, c(h2, 60, 36))
+  );
+}
+// five round, overlapping petals, two of them in the second colour; a light heart with fine dark lines
+function pansy({ c, h, h2, k, j }) {
+  const one = (a, L, B, hh, l, lines) =>
+    `<g transform="rotate(${f1(a + j(9))})">${pP(PETAL[0](L, B), c(hh, 78, l), pEdge(c(hh, 72, l - 20)))}<g transform="translate(0 -1) scale(.84)">${pP(PETAL[0](L, B), c(hh, 82, l + 13))}</g>${lines ? pP(PETAL[0](L * 0.5, B * 0.6), c(50, 92, 80)) + pL(`M0-7V${f1(-L * 0.62)}M-2.500-7L${f1(-B * 0.24)} ${f1(-L * 0.54)}M2.500-7L${f1(B * 0.24)} ${f1(-L * 0.54)}`, c(h2, 70, 26), 1.5) : ''}</g>`;
+  return pBig(
+    k,
+    one(-36, 48, 33, h2, 44) +
+      one(36, 48, 33, h2, 44) +
+      one(-106, 46, 32, h, 52, 1) +
+      one(106, 46, 32, h, 52, 1) +
+      one(180, 46, 37, h, 56, 1) +
+      pC(0, 0, 5, c(40, 96, 54), pEdge(c(32, 86, 38))) +
+      pC(0, 0, 1.8, c(70, 60, 76))
+  );
+}
+// three big hanging petals with a striped tongue, three small upright ones between them
+function iris({ c, h, h2, k, j }) {
+  return pBig(
+    k,
+    pTurn(
+      3,
+      j,
+      60,
+      () =>
+        pP(
+          'M0 0C-7-10-9-16-17-24C-28-35-19-50 0-50C19-50 28-35 17-24C9-16 7-10 0 0Z',
+          c(h, 78, 48),
+          pEdge(c(h, 74, 29))
+        ) +
+        pP(PETAL[0](38, 12), c(h, 60, 93)) +
+        pL('M0-20V-42M-3-20L-10-40M3-20L10-40M-4-18L-15-34M4-18L15-34', c(h, 74, 32), 1.3) +
+        pP(PETAL[0](25, 5), c(44, 96, 56))
+    ) +
+      pTurn(
+        3,
+        j,
+        0,
+        () => pP(PETAL[2](38, 15), c(h2, 74, 72), pEdge(c(h2, 62, 46))) + pL('M0-12V-26', c(h2, 70, 56), 1.5)
+      ) +
+      pRing(3, pP(PETAL[2](17, 7), c(h, 74, 74), pEdge(c(h, 62, 44))), 60) +
+      pC(0, 0, 3, c(h, 74, 40))
+  );
+}
+// six pointed petals behind a big frilled cup in the second colour
+function daffodil({ c, h, h2, n, k, j }) {
+  const cup = f => pLoop(28, i => f * (i % 2 ? 0.9 : 1.1));
+  return pBig(
+    k,
+    pTurn(
+      6,
+      j,
+      0,
+      i =>
+        pP(PETAL[1](50, i % 2 ? 21 : 19), c(h, 80, i % 2 ? 82 : 76), pEdge(c(h, 62, 52))) +
+        pL('M0-24V-42', c(h, 70, 64), 1.5)
+    ) +
+      pP(cup(23), c(h2, 92, 58), pEdge(c(h2, 84, 36), 1.3)) +
+      pRing(14, pL('M0-14V-20', c(h2, 86, 44), 1.4)) +
+      pP(cup(14.5), c(h2, 86, 34)) +
+      (n > 1 ? pRing(6, pC(0, -5, 2.1, c(50, 96, 66))) + pC(0, 0, 2.4, c(70, 60, 74)) : '')
+  );
+}
+// thin petals with a round spoon at the end, air between them
+function spoonDaisy({ c, h, h2, k, j }) {
+  return pBig(
+    k,
+    pTurn(
+      12,
+      j,
+      0,
+      () =>
+        pP('M-2 0L-2.200-28C-9-34-8-49 0-49C8-49 9-34 2.200-28L2 0Z', c(h, 82, 64), pEdge(c(h, 72, 40))) +
+        pE(0, -39.5, 3.4, 5.5, c(h, 88, 84))
+    ) +
+      pC(0, 0, 12, c(h2, 74, 32)) +
+      pDots(
+        Array.from({ length: 12 }, (_, i) => [Math.sin(i * 0.5236) * 9, Math.cos(i * 0.5236) * 9]),
+        c(46, 96, 60),
+        3.6
+      ) +
+      pC(0, 0, 5, c(36, 92, 52))
+  );
+}
+// a huge dark middle full of seeds, a short fringe of pointed petals
+function sunflower({ c, h, k, j }) {
+  const seeds = (a, b) =>
+    Array.from({ length: b - a }, (_, i) => [
+      Math.sin((i + a) * 2.4) * 4.1 * Math.sqrt(i + a),
+      Math.cos((i + a) * 2.4) * 4.1 * Math.sqrt(i + a)
+    ]);
+  return pBig(
+    k,
+    pTurn(15, j, 12, () => pP(PETAL[1](50, 9), c(h, 84, 46), pEdge(c(h, 78, 30)))) +
+      pTurn(15, j, 0, () => pP(PETAL[1](47, 8.5), c(h + 8, 90, 62), pEdge(c(h, 78, 40)))) +
+      pC(0, 0, 30, c(22, 52, 17)) +
+      pDots(seeds(16, 46), c(26, 56, 38), 3.6) +
+      pDots(seeds(0, 16), c(40, 70, 56), 3.4)
+  );
+}
+// very many thin, curling petals
+function spider({ c, h, k, j, r, w }) {
+  const ring = (m, L, off, l, wd) => {
+    const d = Array.from({ length: m }, (_, i) => {
+      const a = ((360 * i) / m + off + r() * 9 + j(12)) * (Math.PI / 180),
+        R = L * (0.88 + r() * 0.2) * (w ? 0.9 : 1),
+        pt = (t, f) => `${f1(Math.sin(a + t) * R * f)} ${f1(-Math.cos(a + t) * R * f)}`;
+      return `M0 0C${pt(-0.16, 0.4)} ${pt(-0.2, 0.8)} ${pt(0.06, 1)}Q${pt(0.24, 1.08)} ${pt(0.27, 0.9)}`;
+    }).join('');
+    return pL(d, c(h, 78, l - 24), wd + 2.2) + pL(d, c(h + (60 - l) / 3, 84, l), wd);
+  };
+  return pBig(
+    k,
+    ring(20, 46, 0, 54, 3.2) + ring(17, 36, 9, 64, 3.1) + ring(12, 25, 4, 74, 3) + ring(7, 13, 0, 84, 2.8)
+  );
+}
+// an airy globe of tiny stars on thin spokes
+function allium({ c, h, n, k, j, r, w }) {
+  const star =
+      'M0-9L2.200-3.200L8.600-2.800L3.600 1.200L5.300 7.300L0 3.900L-5.300 7.300L-3.600 1.200L-8.600-2.800L-2.200-3.200Z',
+    at = [
+      [13, 41, 0],
+      [9, 27, 16],
+      [5, 13, 0]
+    ].flatMap(([m, R, off]) =>
+      Array.from({ length: m }, (_, q) => {
+        const a = ((360 * q) / m + off + r() * 8 + j(14)) * (Math.PI / 180);
+        return [Math.sin(a) * R, -Math.cos(a) * R];
+      })
+    );
+  return pBig(
+    k,
+    pL(at.map(([x, y]) => `M0 0L${f1(x)} ${f1(y)}`).join(''), c(104, 32, 46), 1.5) +
+      at
+        .map(([x, y], i) =>
+          w && r() < 0.15
+            ? ''
+            : pAt(
+                x,
+                y,
+                r() * 72,
+                n > 1 ? 1 : 0.85,
+                pP(star, c(h + (i % 3) * 9, 74, 60 - y * 0.2 + (i % 2) * 6), pEdge(c(h, 66, 36), 1)) +
+                  pC(0, 0, 1.8, c(50, 90, 82))
+              )
+        )
+        .join('') +
+      pC(0, 0, 3.4, c(104, 36, 40))
+  );
+}
 // one joined, wavy funnel: light stripes, a deep throat
 function petunia({ c, h, n, k, j }) {
   const R = 47 * k,
@@ -201,42 +479,32 @@ function petunia({ c, h, n, k, j }) {
     (n > 1 ? pRing(3, pC(0, -3.6, 2.5, c(48, 95, 62))) : '')
   );
 }
-// three narrow petals, two wide wings, a lip in the second colour; spots
-function orchid({ c, h, h2, n, k, j }) {
-  const side = (a, L, B, l) => {
-      const f = 1 - Math.abs(j(0.18));
-      return `<g transform="rotate(${f1(a + j(12))})">${pP(PETAL[0](L * k * f, B * k), c(h, 74, l), pEdge(c(h, 66, l - 24)))}${pL(`M0 ${f1(-L * k * 0.3)}V${f1(-L * k * f * 0.82)}`, c(h, 80, l - 12), 1.3)}</g>`;
-    },
-    spots = [
-      [17, -14, 2.3],
-      [25, -10, 2.1],
-      [25, -19, 2],
-      [33, -14, 1.7],
-      [18, -5, 1.8]
-    ],
-    dots = spots
-      .flatMap(([x, y, q]) => [pC(x * k, y * k, q * k, c(h, 78, 40)), pC(-x * k, y * k, q * k, c(h, 78, 40))])
-      .join('');
-  return (
-    side(0, 47, 14, 78) +
-    side(n > 1 ? 134 : 124, 46, 14, 78) +
-    side(n > 1 ? -134 : -124, 46, 14, 78) +
-    side(n > 1 ? 72 : 52, n > 1 ? 47 : 42, n > 1 ? 30 : 24, 84) +
-    side(n > 1 ? -72 : -52, n > 1 ? 47 : 42, n > 1 ? 30 : 24, 84) +
-    (n > 1 ? dots : '') +
-    // the lip: two small side lobes and a tongue
-    pP(
-      `M0 2C-16-4-18 12-7 13C-15 20-11 31 0 33C11 31 15 20 7 13C18 12 16-4 0 2Z`,
-      c(h2, 84, 46),
-      `${pEdge(c(h2, 80, 30))} transform="scale(${k})"`
-    ) +
-    pL(
-      `M0 ${16 * k}V${27 * k}M${-4 * k} ${18 * k}L${-5 * k} ${24 * k}M${4 * k} ${18 * k}L${5 * k} ${24 * k}`,
-      c(h2, 84, 28),
-      1.5
-    ) +
-    pE(0, 7 * k, 5 * k, 3.4 * k, c(46, 96, 58)) +
-    pP(`M-5 2C-6-7 6-7 5 2C3 5-3 5-5 2Z`, c(h, 50, 96), `${pEdge(c(h, 50, 62))} transform="scale(${k})"`)
+// five long petals with a light edge and spots, a small frilled lip where the sixth would be
+function orchid({ c, h, h2, k, j }) {
+  const one = (a, B, l) =>
+      `<g transform="rotate(${f1(a + j(10))})">${pP(PETAL[1](50, B), c(h, 76, 88), pEdge(c(h, 60, 52)))}<g transform="translate(0 -1) scale(.82)">${pP(PETAL[1](50, B), c(h, 78, l))}</g>${pDots(
+        [
+          [0, -12],
+          [-4, -18],
+          [4, -18],
+          [0, -24],
+          [-5, -27],
+          [5, -27],
+          [0, -33]
+        ],
+        c(h, 76, 36),
+        3
+      )}</g>`,
+    lip = (f, x) => pLoop(20, i => f * (i % 2 ? 0.88 : 1.1) * (i > 5 && i < 15 ? x : 0.85));
+  return pBig(
+    k,
+    one(0, 20, 66) +
+      one(142, 20, 66) +
+      one(-142, 20, 66) +
+      one(72, 24, 72) +
+      one(-72, 24, 72) +
+      `<g transform="translate(0 11)">${pP(lip(16, 1.15), c(h2, 84, 78), pEdge(c(h2, 72, 40)))}${pP(lip(11, 1.2), c(h2, 84, 50))}${pP('M-5-7C-6 2-4 8 0 10C4 8 6 2 5-7Z', c(48, 96, 62))}</g>` +
+      pP('M-5.500 3C-7-8 7-8 5.500 3C3 6-3 6-5.500 3Z', c(h, 50, 97), pEdge(c(h, 50, 60)))
   );
 }
 // a tight ball of tiny petals, lighter on the side of the light
@@ -306,19 +574,179 @@ function hydrangea({ c, h, h2, n, k, j, r, w }) {
       .join('')
   );
 }
-// the colours a succulent can have: [hue, saturation, lightness]
+// the colours a succulent can have: [hue, saturation, lightness, hue of its edges and tips]; a flower on it takes the pack's colour
 const SUCCU = [
-  [158, 40, 46],
-  [184, 42, 52],
-  [214, 46, 62],
-  [276, 42, 62],
-  [338, 58, 68]
+  [158, 38, 48, 338],
+  [184, 42, 54, 326],
+  [214, 48, 64, 335],
+  [266, 40, 66, 318],
+  [338, 56, 72, 322],
+  [14, 66, 72, 346]
 ];
+const succuOf = (r, n = SUCCU.length) => SUCCU[Math.floor(r() * n)];
+// few thick, spoon-like leaves with a small sharp tip and a light edge
+function echeveria(T) {
+  const { c, n, j, w } = T,
+    [a, s, l, tip] = succuOf(T.r),
+    leaf = (L, B) =>
+      `M0 0C${f1(-B * 0.5)} ${f1(-L * 0.3)} ${f1(-B * 1.25)} ${f1(-L * 0.8)} ${f1(-B * 0.4)} ${f1(-L * 0.93)}Q${f1(-B * 0.12)} ${f1(-L * 0.95)} 0 ${f1(-L * 1.05)}Q${f1(B * 0.12)} ${f1(-L * 0.95)} ${f1(B * 0.4)} ${f1(-L * 0.93)}C${f1(B * 1.25)} ${f1(-L * 0.8)} ${f1(B * 0.5)} ${f1(-L * 0.3)} 0 0Z`,
+    rings = [
+      [7, 46, 17, 0],
+      [6, 36, 15, 24],
+      [5, 26, 12, 0],
+      [4, 17, 8.5, 30],
+      [3, 9, 5, 0]
+    ].slice([2, 1, 0][n]);
+  return rings
+    .map(([m, L, B, off], i) =>
+      pTurn(m, j, off, () => {
+        const li = l - 8 + (i + 2 - n) * 5;
+        return (
+          pP(leaf(L, w ? B * 0.84 : B), c(tip, 78, 80), pEdge(c(a, s, l - 24))) +
+          `<g transform="translate(0 ${f1(-L * 0.03)}) scale(.86)">${pP(leaf(L, w ? B * 0.84 : B), c(a, s + 6, li))}</g>` +
+          (L > 20 ? pP(PETAL[0](L * 0.78, B * 0.34), c(a, s + 8, Math.min(90, li + 11))) : '')
+        );
+      })
+    )
+    .join('');
+}
+// a tight, pointed rosette with small ones around it
+const pStar = (n, R, q) => {
+  const at = Array.from({ length: n * 2 }, (_, i) => {
+    const a = (Math.PI * i) / n,
+      x = i % 2 ? q : R;
+    return `${f1(Math.sin(a) * x)} ${f1(-Math.cos(a) * x)}`;
+  });
+  return `M${at.join('L')}Z`;
+};
+function houseleek(T) {
+  const { c, n, j } = T,
+    [a, s, l, tip] = succuOf(T.r),
+    dark = pEdge(c(a, s, l - 26)),
+    baby =
+      pP(pStar(9, 14, 9), c(tip, 66, 60), dark) +
+      pP(pStar(8, 10.5, 7), c(a, s + 6, l), pEdge(c(a, s, l - 20), 0.9)) +
+      pP(pStar(6, 6, 3.6), c(a, s + 8, l + 12)),
+    rings = [
+      [13, 34, 7.5, 0],
+      [11, 26, 7, 14],
+      [8, 18, 6, 0],
+      [5, 10, 4.5, 20]
+    ];
+  return (
+    pRing([0, 3, 6][n], `<g transform="translate(0 ${[0, -31, -37][n]})">${baby}</g>`, 10) +
+    pBig(
+      [0.72, 0.84, 1][n],
+      pC(0, 0, 22, c(a, s, l - 24)) +
+        rings
+          .map(([m, L, B, off], i) =>
+            pTurn(
+              m,
+              j,
+              off,
+              () =>
+                pP(PETAL[1](L, B), c(tip, 66, 56 + i * 4), dark) +
+                (i < 3 ? pP(PETAL[1](L * 0.8, B * 0.84), c(a, s + 6, l - 2 + i * 5)) : '')
+            )
+          )
+          .join('')
+    )
+  );
+}
+// narrow, stiff leaves with light stripes across
+function zebra(T) {
+  const { c, n, j } = T,
+    [a, s, l, tip] = succuOf(T.r),
+    rings = [
+      [9, 50, 9, 0],
+      [8, 40, 8.5, 20],
+      [6, 29, 8, 0],
+      [4, 17, 6, 20]
+    ].slice([2, 1, 0][n]);
+  return rings
+    .map(([m, L, B, off], i) => {
+      const li = l - 16 + (i + 2 - n) * 5,
+        bars = [0.34, 0.46, 0.58, 0.7, 0.8]
+          .map(
+            (t, q) =>
+              `M${f1(-B * [0.58, 0.54, 0.46, 0.34, 0.2][q])} ${f1(-L * t)}h${f1(B * [1.16, 1.08, 0.92, 0.68, 0.4][q])}`
+          )
+          .join('');
+      return pTurn(
+        m,
+        j,
+        off,
+        () =>
+          pP(PETAL[1](L, B), c(a, s + 6, li), pEdge(c(a, s, l - 32))) +
+          pL(bars, c(a, 50, 93), 1.9) +
+          pP(`M0 ${f1(-L)}L${f1(-B * 0.24)} ${f1(-L * 0.85)}h${f1(B * 0.48)}Z`, c(tip, 82, 54))
+      );
+    })
+    .join('');
+}
+// two fat half-moons with a patterned top, a daisy out of the slit
+function livingStone({ c, h, n, j, r }) {
+  const [a, s, l, tip] = succuOf(r, 4),
+    half = z => {
+      const at = Array.from({ length: 11 }, (_, i) => {
+        const t = -1.15 + i * 0.23;
+        return [Math.sin(t) * (i % 2 ? 33 : 24) + r() * 3, -7 - Math.cos(t) * (i % 2 ? 27 : 16) + r() * 3];
+      });
+      return `<g transform="rotate(${z})">${pP('M-46-4C-47-34-24-47 0-47C24-47 47-34 46-4C40 1-40 1-46-4Z', c(a, s, l + 6), pEdge(c(a, s, l - 26), 1.4))}${pP('M-37-9C-42-16-34-25-28-31C-22-40-10-35 0-40C10-35 22-40 28-31C34-25 42-16 37-9C30-4 24-11 16-7C8-3 5-10-3-7C-10-4-16-11-22-7C-28-4-33-5-37-9Z', c(a, s + 4, l - 12))}${pDots(at, c(a, s + 20, l + 22), 4.4)}${pDots(
+        at.filter((_, i) => i % 3 === 1),
+        c(tip, 74, 58),
+        2.8
+      )}</g>`;
+    };
+  return (
+    `<g transform="rotate(38) scale(${[0.62, 0.82, 1][n]})">` +
+    half(0) +
+    half(180) +
+    pP('M-46 0C-25-5 25-5 46 0C25 5-25 5-46 0Z', c(a, s, l - 32)) +
+    '</g>' +
+    (n > 1
+      ? pTurn(20, j, 0, () => pP(PETAL[0](31, 5), c(h, 86, 72), pEdge(c(h, 70, 46), 0.9))) +
+        pRing(13, pP(PETAL[0](20, 4), c(h, 88, 90)), 10) +
+        pC(0, 0, 7.5, c(44, 96, 56)) +
+        pC(0, 0, 3, c(32, 92, 44))
+      : n
+        ? pRing(7, pP(PETAL[1](14, 5), c(h, 84, 64), pEdge(c(h, 72, 40)))) + pC(0, 0, 3, c(h, 88, 84))
+        : '')
+  );
+}
+// pointed leaves that wind outwards in six arms, light and dark in turn, with coloured tips
+function spiralAloe(T) {
+  const { c, n, j } = T,
+    [a, s, l, tip] = succuOf(T.r),
+    m = [5, 6, 8][n],
+    L0 = [30, 39, 50][n];
+  return Array.from({ length: m }, (_, i) => {
+    const t = i / m,
+      L = L0 * (1 - t * 0.9),
+      B = L * 0.27;
+    return pTurn(
+      6,
+      j,
+      i * 15,
+      q =>
+        pP(
+          `M0 0L${f1(-B)} ${f1(-L * 0.45)}Q${f1(-B * 0.7)} ${f1(-L * 0.76)} 0 ${f1(-L)}Q${f1(B * 0.7)} ${f1(-L * 0.76)} ${f1(B)} ${f1(-L * 0.45)}Z`,
+          c(a, s + 4, l + (q % 2 ? 12 : -12)),
+          pEdge(c(a, s, l - 30))
+        ) +
+        pP(
+          `M0 ${f1(-L)}L${f1(-B * 0.4)} ${f1(-L * 0.83)}Q0 ${f1(-L * 0.77)} ${f1(B * 0.4)} ${f1(-L * 0.83)}Z`,
+          c(tip, 78, 54)
+        )
+    );
+  }).join('');
+}
+
 // a round ball with ribs and light spines, a flower on top
 function cactus({ c, h, n, j, r, w }) {
   const R = [27, 38, 47][n],
     m = [8, 10, 12][n],
-    [a, s, l] = SUCCU[Math.floor(r() * SUCCU.length)],
+    [a, s, l] = succuOf(r),
     spine = y =>
       `M-2.800 ${f1(y - 1.6)}l5.600 3.200M-2.800 ${f1(y + 1.6)}l5.600-3.200M0 ${f1(y - 3.2)}v6.400`,
     rows = n ? [0.66, 0.9] : [0.5, 0.85];
@@ -425,6 +853,14 @@ function bloomBud(u, c, h, sepals) {
         )
         .join('')
     );
+  // nodding: a hairy bud hanging from a bent stalk, colour where it splits
+  if (u === 'nod')
+    return (
+      pL('M-15 38C-22 4-18-28 3-27', g0, 4.2) +
+      pL('M-10-14l-7-3M-11-2l-8 0M-7 10l-7 4M22-14l7-3M24-2l7 0M20 10l7 4M0 22l-3 7M12 22l3 7', g1, 1.6) +
+      pP('M6-28C-12-25-16 4 6 27C28 4 24-25 6-28Z', g1, pEdge(g0, 1.6)) +
+      pP('M6-16C0-6 0 12 6 27C12 12 12-6 6-16Z', c(h, 84, 56), pEdge(c(h, 76, 36), 1))
+    );
   // round: green all round, a little colour in the middle
   return (
     sepals(5, 33, 13, 36) +
@@ -483,7 +919,7 @@ function plantOfBlooms(c0, lv, w) {
   const k1 = [0.66, 0.76, box(c0.id).b >= 5 ? 1.18 : 0.98][n] * (w ? 0.94 : 1);
   return (
     pAt(50, w ? 55 : 56, turn, `${k1.toFixed(2)} ${(w ? k1 * 0.9 : k1).toFixed(2)}`, d) +
-    (w && n
+    (w && n && B.p !== undefined
       ? pAt(27, 107, 72, 0.5, pP(PETAL[B.p](28, 12), c(h, 80, 50))) +
         pAt(70, 110, -62, 0.42, pP(PETAL[B.p](28, 12), c(h, 80, 56)))
       : '')
