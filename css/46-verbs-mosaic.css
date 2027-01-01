@@ -1,0 +1,254 @@
+/* css/46-verbs-mosaic.css: Mosaic, a theme of Verbs (games/verbs-mosaic.js): one old wall of small stones, and a broken picture for
+   every verb. Ultramarine, gold, marble and sky. --motex and --moedge are pictures of stones made in the script.
+   What it shares with Heist (.vbmx, .vbwhos, the progress on one line, .vb.whole) is in css/45-verbs-heist.css. */
+.stage[data-vbth='mosaic'] {
+  --vfont: 'Marcellus', Georgia, serif;
+  --vline: #efb93f;
+  --vd: #0b1440;
+}
+
+/* ---------- the start page ---------- */
+.vbworld .mowall {
+  display: block;
+}
+/* the name is laid in gold on the wall itself; here it is for who can't see it */
+#stage.stage[data-vbth='mosaic'] .vbworld .vbttl {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+#stage.stage[data-vbth='mosaic'] .vbtitle {
+  z-index: 2;
+  top: 25.5%;
+  left: 3.6%;
+  width: auto;
+}
+#stage.stage[data-vbth='mosaic'] .vbtitle p {
+  margin: 0;
+  padding: 0.35cqw 1cqw 0.45cqw;
+  background: #0b1440;
+  font-size: max(13.5px, 1.45cqw);
+}
+/* a lamp on the picture you picked: it moves to the next one */
+.molight {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5cqw 120cqw rgb(7 12 44 / 0.24),
+    0 0 3cqw 0.8cqw rgb(255 226 150 / 0.75);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    top 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    left 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.vbmx[data-n='4'] .molight {
+  top: 64.2%;
+  left: 17.2%;
+  width: 24.5%;
+}
+.vbmx[data-n='7'] .molight {
+  top: 58.1%;
+  left: 47.2%;
+  width: 30%;
+}
+.vbmx[data-n='12'] .molight {
+  top: 47.1%;
+  left: 80%;
+  width: 39%;
+}
+/* a marble plate under each picture */
+#stage.stage[data-vbth='mosaic'] .vbspots button {
+  border-radius: 12cqw 12cqw 1cqw 1cqw;
+}
+[data-vbth='mosaic'] .vbtag {
+  padding: 0.55cqw 1.8cqw 0.6cqw;
+  border-radius: 0.3cqw;
+  background: #f5f0e1;
+  box-shadow: 0 0 0 0.3cqw #0b1440;
+  color: #141633;
+}
+[data-vbth='mosaic'] .vbspots [aria-pressed='true'] .vbtag {
+  background: #efb93f;
+  transform: scale(1.08);
+}
+#stage.stage[data-vbth='mosaic'] .vbgo #dsum {
+  font-size: 25px;
+}
+
+/* ---------- a round ---------- */
+.vbscene[data-th='mosaic']::after {
+  background: color-mix(in srgb, var(--vf) 85%, transparent);
+}
+.vbscene canvas.vbart {
+  object-fit: cover;
+}
+/* both boxes have a row of stones round them */
+#stage.stage[data-vbth='mosaic'] .vb :is(.vbsafe, .vbplay .vbhead) {
+  border: 10px solid #efb93f;
+  border-radius: 0;
+  background: #0b1440;
+  border-image: var(--moedge) 10 / 10px round;
+}
+#stage.stage[data-vbth='mosaic'] .vbplay .vbhead {
+  padding: 6px 14px 12px;
+}
+#stage.stage[data-vbth='mosaic'] .vbplay .vbcols {
+  padding-inline: 24px;
+}
+#stage.stage[data-vbth='mosaic'] .vbq {
+  font-size: clamp(25px, 2.5vw, 38px);
+}
+#stage.stage[data-vbth='mosaic'] .vb .vbturn {
+  border-radius: 4px;
+  background: #24378f;
+}
+/* the places are mortar, still without stones */
+#stage.stage[data-vbth='mosaic'] .vbsock,
+[data-vbth='mosaic'] .vbsafe .vbhole {
+  border-radius: 4px;
+  background: #2a3677;
+  color: #d3d9f5;
+}
+#stage.stage[data-vbth='mosaic'] .vbsock:has(.vbp) {
+  background: none;
+}
+#stage.stage[data-vbth='mosaic'] .vbsock::before {
+  border: 0;
+}
+#stage.stage[data-vbth='mosaic'] .vbsock:not(:has(.vbp))::after {
+  color: #d3d9f5;
+}
+/* the pieces are made of stones of their own colour */
+#stage[data-vbth='mosaic'] .vbp::before {
+  background:
+    var(--motex) 0 0 / auto 100%,
+    var(--pc);
+}
+#stage[data-vbth='mosaic'] .vbp.k0::before {
+  border-radius: 4px 0 0 4px;
+}
+#stage[data-vbth='mosaic'] .vbp.k2::before {
+  border-radius: 0 4px 4px 0;
+}
+/* the broken picture, then the verb and how far it is */
+#stage.stage[data-vbth='mosaic'] .vb .vbsafe {
+  padding: 0 12px 10px;
+}
+#stage.stage[data-vbth='mosaic'] .vbsafe .vbhead {
+  display: grid;
+  padding: 0 0 8px;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+#stage.stage[data-vbth='mosaic'] .vbsafe .vbfx {
+  margin: 0 -12px;
+  grid-column: 1 / -1;
+}
+.vbfx .mofr,
+.mofin canvas {
+  display: block;
+  width: 100%;
+}
+#stage.stage[data-vbth='mosaic'] .vbsafe .vbhead p {
+  display: contents;
+}
+#stage.stage[data-vbth='mosaic'] .vbsafe .vbhead p b {
+  font-size: clamp(25px, 2.5vw, 38px);
+  grid-row: 2 / 4;
+  line-height: 1.1;
+}
+#stage.stage[data-vbth='mosaic'] #vbfirst {
+  order: 2;
+  color: #f6cf6a;
+  font-size: 14px;
+  grid-column: 2;
+  text-align: right;
+}
+#stage.stage[data-vbth='mosaic'] .vbsafe h4 {
+  justify-content: flex-end;
+  font-size: 14px;
+  gap: 6px;
+  grid-column: 2;
+  grid-row: 2;
+}
+/* the whole picture, large */
+.vb:has(> .mowhole) {
+  position: relative;
+}
+.mowhole {
+  position: absolute;
+  z-index: 6;
+  inset: -50px -40px -20px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+}
+.mowhole::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: rgb(8 14 50 / 0.86);
+  inset: 0;
+  animation: mofade 0.4s;
+}
+.mowhole canvas {
+  width: min(94%, 1120px);
+  box-shadow:
+    0 0 0 6px #0b1440,
+    0 0 0 12px #efb93f,
+    0 24px 60px rgb(0 0 0 / 0.5);
+}
+#stage .mowhole p {
+  display: grid;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  justify-items: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#stage .mowhole.lit p {
+  opacity: 1;
+}
+.mowhole b {
+  color: #f6cf6a;
+  font-family: var(--vfont);
+  font-size: clamp(44px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+@keyframes mofade {
+  from {
+    opacity: 0;
+  }
+}
+/* the end: every picture over its verb */
+#stage.stage[data-vbth='mosaic'] .vbscene ~ .vbdone {
+  border: 10px solid #efb93f;
+  border-radius: 0;
+  border-image: var(--moedge) 10 / 10px round;
+}
+.mofin {
+  margin-top: 26px;
+}
+#stage.stage[data-vbth='mosaic'] .mofin + .vbmixv {
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .molight,
+  .hswheel {
+    transition: none;
+  }
+  .mowhole::before {
+    animation: none;
+  }
+}

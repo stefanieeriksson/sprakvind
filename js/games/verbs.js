@@ -16,6 +16,7 @@
 // - Mix, the fifth card (her design, 18 Dec 2026; Original theme): random verbs from the Library, 4, 7 or 12 questions, with the
 //   set's progress on top: games/verbs-mix.js.
 // - The ending of the verb is lit (com|o: the stem and the ending, "parts" in the file), on every card; Adjust display can turn it off.
+// - Two themes, Heist and Mosaic, play Mix only (1 Jan 2027): games/verbs-heist.js, games/verbs-mosaic.js.
 // The words: languages/<code>/verbs.json, fetched when the screen opens. Styles: css/37-verbs.css.
 
 const VB_LANGS = ['es', 'de', 'sv', 'ja']; // the languages with a verbs.json
@@ -288,7 +289,12 @@ const vbPut = x => {
   } catch (e) {}
 };
 // the theme (games/verbs-art.js), to try out; each has its own colours, and keeps the changes made to them
-const vbTheme = () => (VB_THEMES[vbStore().theme] ? vbStore().theme : 'original');
+const vbTheme = () => {
+  const t = VB_THEMES[vbStore().theme];
+  return t && (!t.mix || !vbD() || vbHasMix()) ? vbStore().theme : 'original';
+};
+// a theme that plays Mix only (Heist, Mosaic: games/verbs-art.js says what such a theme can have)
+const vbOnlyMix = () => !!VB_THEMES[vbTheme()].mix;
 const vbColKey = () => (vbTheme() === 'original' ? 'col' : 'col-' + vbTheme());
 const vbCol = i => {
   const c = (vbStore()[vbColKey()] || [])[i];
@@ -340,6 +346,19 @@ function vbDress() {
       stageEl.insertAdjacentHTML('afterbegin', `<div class="vbscene" data-th="${id}">${th.room()}</div>`);
   }
   if ($('#vbsh')) $('#vbsh').textContent = th.safe || 'Safe place';
+  // what the theme puts at the top of the safe place
+  const fx = $('#vbfx');
+  if (fx && fx.dataset.th !== id) {
+    fx.dataset.th = id;
+    fx.innerHTML = '';
+    if (th.fx && vb) th.fx(vb, fx);
+  }
+  const unit = stageEl.querySelector('.prog .pq');
+  if (unit && vb && vb.mix) {
+    unit.firstChild.data = `${th.unit || 'Verb'} `;
+    stageEl.querySelector('.prog .pt').textContent = th.title && th.mix ? th.title : 'Mix';
+  }
+  if (th.dress) th.dress(stageEl);
   stageEl
     .querySelectorAll('[data-vbset]')
     .forEach(b =>
@@ -422,7 +441,7 @@ function vbSwitch(e) {
   else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { own: {} } : { [vbColKey()]: [] });
   if (d.vbset === 'who') {
     // the start bar's minutes change with who is in: the picked size, clicked again, updates it
-    const now = stageEl.querySelector('.vbsize [data-k="n"] [aria-pressed="true"]');
+    const now = stageEl.querySelector('.vbset [data-k="n"] [aria-pressed="true"]');
     if (now) now.click();
   }
   if (d.vbset === 'theme' && stageEl.querySelector('.vbset')) {
@@ -471,6 +490,29 @@ SUI.vrb = cfg => {
   const th = VB_THEMES[vbTheme()],
     at = ([x, y, w, h]) =>
       `left:${(x / 12).toFixed(2)}%;top:${(y / 6.2).toFixed(2)}%;width:${(w / 12).toFixed(2)}%;height:${(h / 6.2).toFixed(2)}%`;
+  // a theme that plays Mix only: the places in the picture are the sizes of a set
+  if (th.mix)
+    return {
+      html: `<div class="vbset vbthemed vbmx" data-n="${cfg.n}">${vbThemes()}${vbGap()}<div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
+ <div class="vbspots" role="group" aria-label="How many verbs?" data-k="n">${VB_MIX.map(
+   (n, i) =>
+     `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}" style="${at(th.spots[i])}"><span class="vbtag"><b>${pl(n, 'verb')}</b><span>${th.places[i]}</span></span></button>`
+ ).join('')}</div></div></div>
+ <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span><div class="vbwhos" role="group" aria-label="Who is in">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div><div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`,
+      upd: c => {
+        const box = stageEl.querySelector('.vbset'),
+          n = Number(c.n) || VB_MIX[0];
+        if (!box || !$('#vbdemo')) return;
+        box.dataset.n = n;
+        vbDress();
+        $('#vbden').textContent = exMix ? exMix.en : '';
+        if (!$('#vbdemo').firstChild && exMix) $('#vbdemo').innerHTML = vbStrip(exMix);
+        vbShapes();
+        $('#dsum').textContent = th.places[VB_MIX.indexOf(n)];
+        $('#sinfo').textContent =
+          `${pl(n, 'verb')}, ${pl(n * vbWhoIdx().length, 'sentence')}, about ${pl(mins(n), 'minute')}`;
+      }
+    };
   return {
     html: th.world
       ? // a theme: the verbs are places in a picture (games/verbs-art.js)
@@ -539,10 +581,10 @@ function vrbGo(cfg) {
     );
     return;
   }
-  const mix = vbIsMix(cfg.t),
+  const mix = vbIsMix(cfg.t) || vbOnlyMix(),
     s = (vb = {
       m: 'vrb',
-      cfg: Object.assign({}, cfg),
+      cfg: Object.assign({}, cfg, mix ? { t: 'mix' } : {}),
       mix,
       given: !!vbD().given,
       last: ''
@@ -588,7 +630,7 @@ function vbBoard(s, v) {
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
     (s.mix ? progHTML(Object.assign({ m: 'vrb' }, s.q), 'Mix', 'Verb') : '') + // the verbs done, on top (her wish)
-    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
+    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
     `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
     `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${vbCols()
       .map((n, k) => `<span class="vbsock k${k}" data-n="${n}"></span>`)
@@ -719,6 +761,10 @@ async function vbCheck(s) {
   else {
     await vbWait(500);
     if (!vbLive(s)) return;
+    // the whole verb stands there: a theme can celebrate it (the vault opens, the mosaic is shown whole)
+    const th = VB_THEMES[vbTheme()];
+    if (th.open) await th.open(s);
+    if (!vbLive(s)) return;
     if (!s.mix) return vbEnd(s);
     // Mix: this verb is done; the bar ticks, and the next verb comes on a new board
     s.q.done.push({ v: s.v, rows: s.rows });
@@ -817,6 +863,8 @@ async function vbHome(s, at) {
   li.classList.add('in');
   if (s.rows[at].star) li.classList.add('star');
   vbCount(s);
+  const th = VB_THEMES[vbTheme()];
+  if (th.step && $('#vbfx')) th.step(s, $('#vbfx'), s.i);
 }
 // how many are in the safe place, and how many of them were right on the first try
 function vbCount(s) {
@@ -860,12 +908,18 @@ function vbEnd(s) {
     right = s.mix ? s.q.right : s.right,
     n = sets.reduce((a, x) => a + x.rows.length, 0),
     all = right === n,
+    th = VB_THEMES[vbTheme()],
     list = rows =>
       `<ol class="vball">${rows.map(r => `<li class="in${r.star ? ' star' : ''}">${vbRow(r)}<span>${esc(r.en)}</span></li>`).join('')}</ol>`;
   $('#stage').innerHTML =
-    `<div class="vb vbdone${vbAt() === 2 ? ' last' : ''}" data-v="${s.cfg.t}">${vbGap()}<div class="vbfin"><h3>${s.mix ? `Mix, ${pl(sets.length, 'verb')}` : `<span${vbLa()}>${esc(s.v.name)}</span>, the whole verb`}</h3><p>${all ? 'Every sentence correct first time!' : `<b>${right} of ${n}</b> correct first time`}</p></div>` +
+    `<div class="vb vbdone${vbAt() === 2 ? ' last' : ''}" data-v="${s.cfg.t}">${vbGap()}<div class="vbfin"><h3>${s.mix ? (th.done ? th.done(sets.length) : `Mix, ${pl(sets.length, 'verb')}`) : `<span${vbLa()}>${esc(s.v.name)}</span>, the whole verb`}</h3><p>${all ? 'Every sentence correct first time!' : `<b>${right} of ${n}</b> correct first time`}</p></div>` +
     (s.mix
-      ? sets.map(x => `<h4 class="vbmixv"${vbLa()}>${esc(x.v.of || x.v.name)}</h4>${list(x.rows)}`).join('')
+      ? sets
+          .map(
+            (x, i) =>
+              `<section class="vbmixs">${th.fin ? th.fin(s, i) : ''}<h4 class="vbmixv"${vbLa()}>${esc(x.v.of || x.v.name)}</h4>${list(x.rows)}</section>`
+          )
+          .join('')
       : list(s.rows)) +
     `</div><div class="btns endb"><button class="pri" id="same">Play again</button><button id="endx">Exit</button></div>`;
   vbDress();
@@ -899,6 +953,6 @@ game('vrb', {
   view: 'verbs',
   play: 'verbs',
   params: (p, a) => {
-    p.sub_game = a.t === 'mix' ? 'mix' : vbD() ? vbVerb(a.t).name : a.t;
+    p.sub_game = a.t === 'mix' || vbOnlyMix() ? 'mix' : vbD() ? vbVerb(a.t).name : a.t;
   }
 });

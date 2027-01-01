@@ -29,11 +29,24 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 
 ## Themes, to try out (17 Dec 2026)
 
-Buttons on the start page and under a round: Original, Time travel, Fantasy, Haunted house, Undercover alien. They are there to find
+Buttons on the start page and under a round: Original, Time travel, Fantasy, Heist, Mosaic (Haunted house and Undercover alien were
+taken out on 1 Jan 2027, her call; the haunted house lives on in Word Hunt). They are there to find
 out what works, not a choice that has to stay. Same game in all of them: only the pictures, letters, colours and a few names change
 (`VB_THEMES` in `js/games/verbs-art.js`, boxes in `css/38-verbs-themes.css`). The verbs are places in a drawn picture; a round has the
 theme's room behind it. Places with a padlock or boards are only drawn: nothing unlocks yet. Colours picked in "Adjust display" are
 kept for each theme.
+
+### Heist and Mosaic: Mix only (1 Jan 2027, to try out)
+
+Her idea: work only in Mix, without the four fixed verbs. In these two themes the start page has no verbs to pick: the places in the
+picture are the sizes of a set (4, 7, 12), with Who is in under it. Same rules and same boards as Mix.
+
+- **Heist** (`js/games/verbs-heist.js`, `css/45-verbs-heist.css`): the city before dawn, cut open; a jeweller, a museum and a bank
+  with 4, 7 and 12 vaults under them. A verb is a vault: the safe place is its door, a correct sentence is a bolt and turns the
+  wheel, and the whole verb opens the door (a diamond, a vase or gold, by the place).
+- **Mosaic** (`js/games/verbs-mosaic.js`, `css/46-verbs-mosaic.css`): one wall of small stones with three round pictures. A verb is a
+  broken picture over the safe place: a correct sentence brings a piece back, and the whole verb shows the whole picture, large, and
+  again on the end screen. Twelve pictures, so none comes twice in a set. The stones are laid by the game (`moLay`).
 
 ## The words: `languages/<code>/verbs.json`
 

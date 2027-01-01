@@ -1,6 +1,7 @@
 /* css/38-verbs-themes.css: the themes of Verbs, to try out (games/verbs-art.js has the drawings); Word Hunt's start pages with a
    picture use the same labels (games/hunt-art.js). Everything hangs on
-   .stage[data-vbth='…']; the theme Original has nothing here but the buttons that switch. */
+   .stage[data-vbth='…']; the theme Original has nothing here but the buttons that switch. Haunted house and alien are Word Hunt's
+   alone since 1 Jan 2027. Heist and Mosaic have files of their own: 45-verbs-heist.css, 46-verbs-mosaic.css. */
 
 /* ---------- the buttons that switch, on the start page and under a round ---------- */
 .vbthemes > div {
@@ -568,28 +569,7 @@
     inset 0 0 0 2px var(--vline),
     0 10px 30px rgb(0 0 0 / 0.5);
 }
-/* a gilded picture frame */
-#stage.stage[data-vbth='haunted'] .vb :is(.vbsafe, .vbplay .vbhead) {
-  border: 9px ridge #c99a48;
-  border-radius: 6px;
-  box-shadow: 0 10px 34px rgb(0 0 0 / 0.55);
-}
-#stage.stage[data-vbth='haunted'] .vbq {
-  color: #ffe6b0;
-  font-size: clamp(30px, 3.3vw, 46px);
-}
-/* the ship's screens */
-#stage.stage[data-vbth='alien'] .vb :is(.vbsafe, .vbplay .vbhead) {
-  border-width: 2px;
-  border-radius: 26px 8px 26px 8px;
-  box-shadow: 0 0 26px rgb(143 240 255 / 0.35);
-}
-#stage.stage[data-vbth='alien'] .vbq {
-  color: #c9f6ff;
-  font-size: clamp(22px, 2.3vw, 32px);
-}
-#stage.stage[data-vbth='fantasy'] .vbsafe .vbhead p,
-#stage.stage[data-vbth='alien'] .vbsafe .vbhead p {
+#stage.stage[data-vbth='fantasy'] .vbsafe .vbhead p {
   font-size: clamp(26px, 2.8vw, 40px);
 }
 /* the end: on a panel, so that it can be read */
