@@ -49,8 +49,8 @@
     {
       "v": "cynic@4",
       "lv": "decoy",
-      "t": "えんぴつで かいた やくそくは、よく きえます。くろい ペンを いっぽん ください。おおやさんに わたします。",
-      "en": "Promises written in pencil tend to disappear. A black pen, please. It’s for my landlord.",
+      "t": "メモちょうは、さいごまで つかった ことが ありません。がんばるのは いちがつだけです。くろい ペンを いっぽん ください。",
+      "en": "I’ve never got to the end of a notepad. I only make an effort in January. A black pen, please.",
       "items": [
         {
           "w": "ペン",
@@ -361,8 +361,8 @@
     {
       "v": "polite@4",
       "lv": "chatty",
-      "t": "しろい ふうとうを ごまい ください。バスの うんてんしゅさんが やめるので、みんなで てがみを かきます。わたしは きってを はる かかりです。",
-      "en": "Five white envelopes, please. Our bus driver is leaving, so we’re all writing letters. I’m in charge of the stamps.",
+      "t": "しろい ふうとうを ごまい ください。となりの おじいさんが、おまごさんたちに てがみを かきました。わたしは きってを はる かかりです。",
+      "en": "Five white envelopes, please. The old man next door has written to his grandchildren. I’m in charge of the stamps.",
       "items": [
         {
           "w": "ふうとう",
@@ -541,9 +541,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the pen is only in the word penguin; black pencils 2, paper 1",
-      "t": "めいに ペンギンの えを たのまれました。ペンギンに ペンは ひつよう ありません。くろい えんぴつ にほんと、コピーようし ひとつで かけます。",
-      "en": "My niece asked me for a picture of a penguin. A penguin doesn’t need a pen. I can draw it with two black pencils and a pack of copy paper.",
+      "why": "the three pens are only in the picture; black pencils 2, paper 1",
+      "t": "めいに「ペンを さんぼん もった ペンギン」の えを たのまれました。ペンは えの なかだけです。くろい えんぴつ にほんと、コピーようし ひとつで かけます。",
+      "en": "My niece asked me for a picture of a penguin holding three pens. The pens are only in the picture. I can draw it with two black pencils and a pack of copy paper.",
       "items": [
         {
           "w": "えんぴつ",
@@ -583,17 +583,17 @@
       "lv": "chatty",
       "hard": 1,
       "dna": [
-        "ずつ"
+        "も",
+        "ぜんぶ"
       ],
       "keep": 1,
-      "why": "two teachers, one white envelope each: 2",
-      "t": "ふたりの せんせいに、おれいの てがみを かきました。ひとつの ふうとうに いっしょに いれたら、しつれいですよね。しろいのを、ひとりに いちまいずつで いいでしょうか。",
-      "en": "I’ve written thank-you letters to two teachers. It would be rude to put them in the same envelope, wouldn’t it? Is one white one each all right?",
+      "why": "two for the calculator and two spare: 4",
+      "t": "でんたくに でんちが にほん いります。でも、しけんの とちゅうで きれたら こまりますよね。よびにも にほん あったら、あんしんでしょうか。じゃあ、ぜんぶ いっしょに おねがいします。",
+      "en": "My calculator needs two batteries. But it would be bad if they ran out in the middle of the exam, wouldn’t it? Would I feel safer with two spare ones as well? All of them together, then, please.",
       "items": [
         {
-          "w": "ふうとう",
-          "q": 2,
-          "col": "shiro"
+          "w": "でんち",
+          "q": 4
         }
       ],
       "id": "oficina-36"
@@ -603,9 +603,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the scissors are only in the game; red pens 4, notepad 1",
-      "t": "じゃんけんで まけた ひとが、かいに いく きまりです。ぼくは はさみを だしました。みんなの あかい ペンを よんほんと、メモちょうを いっさつ もって かえります。",
-      "en": "We play rock, paper, scissors, and the loser does the shopping. I played scissors. I’m taking back four red pens and a notepad for everyone.",
+      "why": "the scissors are only in the game; four people, one red pen each: 4, and one notepad to share: 1",
+      "t": "じゃんけんで まけた ひとが、みんなの あかい ペンを かいに いく きまりです。ぼくは はさみを だしました。ぼくも いれて よにん、ペンは ひとり いっぽんです。メモちょうは いっさつを みんなで つかいます。",
+      "en": "We play rock, paper, scissors, and the loser goes to buy red pens for everyone. I played scissors. There are four of us, me included, and it’s one pen each. We all share one notepad.",
       "items": [
         {
           "w": "ペン",
@@ -617,7 +617,8 @@
           "q": 1
         }
       ],
-      "id": "oficina-37"
+      "id": "oficina-37",
+      "keep": 1
     },
     {
       "v": "fewwords@4",
@@ -647,14 +648,14 @@
         "いがい"
       ],
       "keep": 1,
-      "why": "six people, all except the captain, in blue: 5",
-      "t": "バレーボールの チームは ろくにんです。キャプテン いがいは、まだ じぶんの ファイルが ありません。キャプテンと おなじ あおいのを、おねがいできますか。",
-      "en": "There are six of us on the volleyball team. Everyone except the captain is still without a folder. Could I ask for blue ones, the same as the captain’s?",
+      "why": "four people, all except the baby: 3",
+      "t": "となりの ごかぞくは よにんです。あかちゃん いがいの みなさんに、あかい えんぴつを いっぽんずつ おくりたいです。あかちゃんは、たぶん たべて しまいますから。",
+      "en": "There are four in the family next door. I’d like to give everyone except the baby a red pencil. The baby would probably eat it.",
       "items": [
         {
-          "w": "ファイル",
-          "q": 5,
-          "col": "ao"
+          "w": "えんぴつ",
+          "q": 3,
+          "col": "aka"
         }
       ],
       "id": "oficina-39"
@@ -682,9 +683,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the stapler is the neighbour’s noise; clips are silent: 1 box",
-      "t": "となりの ひとは、よなかに ホッチキスを つかいます。かべが うすくて、いっかいずつ かぞえて しまいます。おとの しない クリップを ひとはこ、ドアの まえに おいて きます。",
-      "en": "My neighbour uses a stapler in the middle of the night. The wall is thin, and I end up counting every one. I’m going to leave a box of paper clips outside that door. They make no sound.",
+      "why": "the two staplers are the neighbours’ noise; clips are silent: 1 box",
+      "t": "となりの ごふうふは、よなかに ホッチキスを ふたつ つかいます。かべが うすくて、いっかいずつ かぞえて しまいます。おとの しない クリップを ひとはこ、ドアの まえに おいて きます。",
+      "en": "The couple next door use two staplers in the middle of the night. The wall is thin, and I end up counting every click. I’m going to leave a box of paper clips outside their door. They make no sound.",
       "items": [
         {
           "w": "クリップ",
@@ -702,8 +703,8 @@
       ],
       "keep": 1,
       "why": "the pencil still writes, the notepad is ruined: 1",
-      "t": "カヌーが ひっくりかえって、えんぴつも メモちょうも かわに おちました！ えんぴつは まだ かけます。もう かけない ほうを、あたらしく いっさつ！",
-      "en": "My canoe tipped over, and my pencil and my notepad fell in the river! The pencil still writes. A new one of the other, which doesn’t work any more!",
+      "t": "カヌーが ひっくりかえって、えんぴつも メモちょうも かわに おちました！ えんぴつは まだ かけます。もう つかえない ほうを、あたらしく ください！",
+      "en": "My canoe tipped over, and my pencil and my notepad fell in the river! The pencil still writes. A new one of the other, which is no good any more, please!",
       "items": [
         {
           "w": "メモちょう",
@@ -739,9 +740,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the clip is only the dog’s name; red marker pens to write it: 2",
-      "t": "となりの いぬは「クリップ」という なまえです。よぶと きますが、はこには はいって いません。いぬごやに なまえを かくので、あかい マーカーを にほん もらいます。",
-      "en": "The dog next door is called Paper Clip. It comes when you call, but it doesn’t come in a box. I’m writing its name on its house, so I’ll take two red marker pens.",
+      "why": "the three clips were videos and are already looked at; red marker pens to underline words: 2",
+      "t": "せんせいに「クリップを みっつ みて きて ください」と いわれました。いえの クリップを みっつ みましたが、どうがの ことでした。つぎは だいじな ことばに あかい マーカーで せんを ひきます。にほん おねがいします。",
+      "en": "My teacher told me to look at three clips. I looked at three paper clips at home, but it was about videos. Next time I’ll underline the important words with a red marker pen. Two, please.",
       "items": [
         {
           "w": "マーカー",
@@ -749,7 +750,8 @@
           "col": "aka"
         }
       ],
-      "id": "oficina-44"
+      "id": "oficina-44",
+      "keep": 1
     },
     {
       "v": "cynic@4",
@@ -801,8 +803,8 @@
       "hard": 1,
       "keep": 1,
       "why": "three people, one brown envelope per person: 3",
-      "t": "ははと あにと おおやさんに、てがみで あやまります。ことばは ぜんぶ おなじです。ちゃいろい ふうとうを ひとりに いちまい つかえば、きっと ばれません。",
-      "en": "I’m writing to my mother, my brother and my landlord to apologise. The words are all the same. If I use one brown envelope per person, I bet they’ll never know.",
+      "t": "けっこんいわいの おれいを、ははと あにと おおやさんに かきます。だれに なにを もらったか わすれたので、ことばは ぜんぶ おなじです。ちゃいろい ふうとうを ひとりに いちまい つかえば、きっと ばれません。",
+      "en": "I’m writing to thank my mother, my brother and my landlord for their wedding presents. I’ve forgotten who gave me what, so the words are all the same. If I use one brown envelope per person, I bet they’ll never know.",
       "items": [
         {
           "w": "ふうとう",
@@ -822,8 +824,8 @@
       ],
       "keep": 1,
       "why": "the computer is advice she ignores; a black pen for the friend and one for her: 2",
-      "t": "「パソコンを かうと、ともだちが ふえるよ」と ともだちが いいます。もう ひとり いるので、じゅうぶんです。その ひとと わたしに、くろい ペンを いっぽんずつ かいます。",
-      "en": "“Buy a computer and you’ll make more friends,” says my friend. I already have one, and that’s enough. I’m buying a black pen each for that friend and me.",
+      "t": "「パソコンを いちだい かうと、ともだちが ふえるよ」と ともだちが いいます。もう ひとり いるので、じゅうぶんです。その ひとと わたしに、くろい ペンを いっぽんずつ かいます。",
+      "en": "“Buy a computer and you’ll make more friends,” says my friend. I already have one friend, and that’s enough. I’m buying a black pen each for that friend and me.",
       "items": [
         {
           "w": "ペン",
@@ -883,9 +885,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the printer’s ink costs too much; by hand: black pens 3, paper 1",
-      "t": "プリンターの インクは、プリンターより たかいです。ことしの あいさつは、てで かく ことに しました。くろい ペン さんぼんと、コピーようし ひとつで たります。",
-      "en": "The ink for a printer costs more than the printer. I’ve decided to write this year’s greetings by hand. Three black pens and a pack of copy paper will do.",
+      "why": "the two printers only say how dear the ink is; by hand: black pens 3, paper 1",
+      "t": "プリンターの インクは、プリンター にだいより たかいです。ことしの あいさつは、てで かく ことに しました。くろい ペン さんぼんと、コピーようし ひとつで たります。",
+      "en": "The ink for a printer costs more than two printers. I’ve decided to write this year’s greetings by hand. Three black pens and a pack of copy paper will do.",
       "items": [
         {
           "w": "ペン",
@@ -1026,9 +1028,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the scissors are the crab’s claws; he draws: pencils 2, notepad 1",
-      "t": "けさ、かにが はさみで ぼくの ゆびを つかみました！ もう なかよく なったので、かにの えを かきます。えんぴつ にほんと、メモちょう いっさつを、ぬれない ふくろに いれて ください。",
-      "en": "This morning a crab grabbed my finger with its scissors! We’re friends now, so I’m going to draw it. Put two pencils and a notepad in a waterproof bag, please.",
+      "why": "the two scissors are the crab’s claws; he draws: pencils 2, notepad 1",
+      "t": "けさ、かにが ふたつの はさみで ぼくの ゆびを つかみました！ もう なかよく なったので、かにの えを かきます。えんぴつ にほんと、メモちょう いっさつを、ぬれない ふくろに いれて ください。",
+      "en": "This morning a crab grabbed my finger with both of its scissors! We’re friends now, so I’m going to draw it. Put two pencils and a notepad in a waterproof bag, please.",
       "items": [
         {
           "w": "えんぴつ",
@@ -1046,13 +1048,12 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "も",
-        "おなじ"
+        "も"
       ],
       "keep": 1,
-      "why": "notepads 2, the same number of blue pens too: 2",
-      "t": "メモちょうだけ かうと、つぎの ひに かならず ペンを かいに きます。あるくのは いちどで いいです。メモちょうを にさつと、あおい ペンも おなじ かずだけ つつんで ください。",
-      "en": "If I only buy a notepad, I’m always back for a pen the next day. Walking here once is enough. Wrap up two notepads for me, and the same number of blue pens too.",
+      "why": "he and his wife, a notepad and a blue pen each: 2 and 2",
+      "t": "メモちょうだけ かうと、つぎの ひに かならず ペンを かいに きます。つまも そうです。あるくのは いちどで いいので、メモちょうも あおい ペンも、ふたりぶん つつんで ください。",
+      "en": "If I only buy a notepad, I’m always back for a pen the next day. My wife is the same. Walking here once is enough, so wrap up notepads and blue pens for both of us.",
       "items": [
         {
           "w": "メモちょう",
@@ -1121,9 +1122,9 @@
       "src": "bar1",
       "lv": "decoy",
       "hard": 1,
-      "why": "the printer is only a question, pencils are quiet: 3",
-      "t": "この プリンターは しずかですか。ねこが びっくりしたら、かわいそうですよね。えんぴつを さんぼんに したら、ねこも ぼくも あんしんでしょうか。",
-      "en": "Is this printer quiet? It would be awful if it startled the cat, wouldn’t it? If I went for three pencils, would the cat and I both feel safe?",
+      "why": "the printer might startle the cat, pencils are quiet: 3",
+      "t": "プリンターを いちだい かいたいのですが、しずかですか。ねこが びっくりしたら、かわいそうですよね。えんぴつを さんぼんに したら、ねこも ぼくも あんしんでしょうか。",
+      "en": "I’d like to buy a printer, but is it quiet? It would be awful if it startled the cat, wouldn’t it? If I went for three pencils instead, would the cat and I both feel safe?",
       "items": [
         {
           "w": "えんぴつ",
