@@ -293,6 +293,7 @@ function vbDress() {
   if (th.look) stageEl.dataset.vb2 = id;
   else delete stageEl.dataset.vb2;
   stageEl.dataset.vbends = vbEnds();
+  vbSafe();
   // the theme's room, behind the round
   if ((was ? was.dataset.th : '') !== (box && th.room ? id : '')) {
     if (was) was.remove();
@@ -628,7 +629,7 @@ function vbFit() {
       )
     );
   }
-  vbShrink(stageEl.querySelectorAll('.vbp b'));
+  vbShrink(stageEl.querySelectorAll('.vbp b, .vbtx span'));
 }
 // again when the page gets another width (the window, or the Library folding away)
 let vbWidth = 0,
@@ -911,9 +912,10 @@ async function vbHome(s, at) {
     if (!vbLive(s)) return;
     tray.classList.remove('fly', 'joined');
   }
-  li.innerHTML = vbRow(s.rows[at]);
+  li.dataset.done = '';
+  vbSafe(li);
   vbShapes();
-  vbShrink(li.querySelectorAll('.vbp b'));
+  vbShrink(li.querySelectorAll('.vbp b, .vbtx span'));
   li.classList.add('in');
   if (s.rows[at].star) li.classList.add('star');
   vbCount(s);
@@ -934,6 +936,21 @@ function vbCount(s) {
 // a finished sentence; a click says it
 const vbRow = r =>
   `<button type="button" data-say="${esc(vbTalk(r))}" title="Listen" aria-label="Listen: ${esc(vbJoin(r.w))}${r.star ? ' (correct first time)' : ''}">${vbStrip(r)}</button>`;
+// in the safe place of Original: small text instead of the pieces, the ending marked (her wish, 1 Jan 2027: it took too much space)
+const vbText = r =>
+  `<button type="button" class="vbtx" data-say="${esc(vbTalk(r))}" title="Listen" aria-label="Listen: ${esc(vbJoin(r.w))}${r.star ? ' (correct first time)' : ''}"${vbLa()}>${r.w
+    .map((w, k) => `<span class="k${k}${vbRole(k)}">${vbWord(w, k === vbAt() ? r.part : '')}</span>`)
+    .join('')}</button>`;
+// the finished sentences, the way the theme writes them: one (li), or all of them after a switch of theme
+function vbSafe(li) {
+  const box = stageEl.querySelector('.vbsafe'),
+    how = vbTheme() === 'original' ? vbText : vbRow;
+  if (!box || !vb || (!li && box.dataset.how === how.name)) return;
+  box.dataset.how = how.name;
+  (li ? [li] : box.querySelectorAll('li[data-done]')).forEach(
+    x => (x.innerHTML = how(vb.rows[Number(x.dataset.r)]))
+  );
+}
 // Q: whatever was heard last in this game, a word or a sentence (on the end screen too)
 function vbKeyQ() {
   if (!vb || !vb.last || !stageEl.querySelector('.vb')) return false;

@@ -30,6 +30,11 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
   sentences are left; down one for a wrong verb on the first try; each form once a round. The word file may have forms the
   DNA packs don't. No chips for now.
 
+- **A round in Original** (her notes, 1 Jan 2027, after two hours of playing; `css/38-verbs-themes.css`, at the end): as wide as the bar on
+  top instead of centred under it; smaller letters; and a slim safe place, where a finished sentence is one line of small text with its
+  ending marked (`vbText`), each person still in a fixed spot. She likes this layout: build on it. Two others made the same day
+  (Heist 3, Plain) she didn't like: they moved the pieces to the bottom, and the question into the middle.
+
 ## Themes, to try out (17 Dec 2026)
 
 Buttons on the start page and under a round: Original, Time travel, Fantasy, Heist, Mosaic (Haunted house and Undercover alien were

@@ -728,3 +728,128 @@
     justify-self: start;
   }
 }
+
+/* ---------- a round in Original (her notes, 1 Jan 2027): as wide as the bar on top, smaller letters, a slim safe place ---------- */
+#stage.stage[data-vbth='original'] .vb:not(.vbdone) {
+  --ph: clamp(var(--pmin) - 4px, calc((100vh - 302px) / var(--rows, 9) - 8px), 46px);
+  max-width: none;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 430px);
+}
+#stage.stage[data-vbth='original'] .vbplay .vbp {
+  font-size: min(calc(var(--ph) * 0.4), 17px);
+}
+#stage.stage[data-vbth='original'] .vbplay .vbq {
+  font-size: clamp(21px, 1.7vw, 26px);
+}
+#stage.stage[data-vbth='original'] .vbplay .vbhead {
+  gap: 8px;
+  padding-block: 8px 14px;
+}
+#stage.stage[data-vbth='original'] .vbask {
+  min-height: 40px;
+}
+#stage.stage[data-vbth='original'] .vbplay .vbturn {
+  width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  font-size: 26px;
+}
+#stage.stage[data-vbth='original'] .vb:not(.vbdone) .vbsafe {
+  display: block;
+  padding: 6px 0 0;
+  border-radius: 0;
+  background: none;
+}
+/* a wide window: more air between the columns, rather than longer pieces */
+@media (min-width: 1500px) {
+  #stage.stage[data-vbth='original'] .vbplay :is(.vbtray, .vbcols) {
+    column-gap: 4.4vw;
+  }
+}
+/* the verb and how many are done, on one line */
+#stage.stage[data-vbth='original'] .vbsafe .vbhead {
+  display: grid;
+  padding: 0 0 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+#stage.stage[data-vbth='original'] .vbsafe .vbhead p {
+  display: contents;
+}
+#stage.stage[data-vbth='original'] .vbsafe .vbhead p b {
+  color: var(--vt);
+  font-size: 25px;
+  line-height: 1.2;
+}
+#stage.stage[data-vbth='original'] .vbsafe h4 {
+  color: color-mix(in srgb, var(--vf), var(--vt) 76%);
+  font-size: 15px;
+  grid-area: 1 / 2;
+}
+#stage.stage[data-vbth='original'] #vbsh {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+#stage.stage[data-vbth='original'] #vbfirst {
+  min-height: 21px;
+  font-size: 14px;
+  grid-column: 1 / -1;
+}
+#stage.stage[data-vbth='original'] .vbsafe ol {
+  padding: 0;
+  gap: 0;
+}
+#stage.stage[data-vbth='original'] .vbsafe li {
+  height: 34px;
+  border-top: 1px solid color-mix(in srgb, var(--vf), var(--vt) 15%);
+}
+#stage.stage[data-vbth='original'] .vbsafe li::before {
+  right: 0;
+  left: auto;
+  width: 18px;
+  font-size: 15px;
+}
+#stage.stage[data-vbth='original'] .vbsafe .vbhole {
+  height: 100%;
+  padding: 0;
+  background: none;
+  color: color-mix(in srgb, var(--vf), var(--vt) 58%);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+#stage.stage[data-vbth='original'] .vbsafe .vbtx {
+  display: grid;
+  height: 100%;
+  padding-right: 22px;
+  align-items: center;
+  column-gap: 12px;
+  color: var(--vt);
+  font-size: 15.5px;
+  font-weight: 600;
+  grid-template-columns: var(--l3, 3fr 3.1fr 4fr);
+  white-space: nowrap;
+}
+.vbtx span {
+  overflow: hidden;
+  min-width: 0;
+}
+.vbtx em {
+  font-style: normal;
+}
+#stage[data-vbends='on'] .vbtx em {
+  margin-left: 0.06em;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.4em;
+  background: var(--vc0);
+  color: var(--vc0t, #fff);
+}
+@media (max-width: 860px) {
+  #stage.stage[data-vbth='original'] .vb:not(.vbdone) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
