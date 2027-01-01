@@ -1,6 +1,6 @@
 // games/verbs-mix.js: Verbs' fifth card, Mix (her design, 18 Dec 2026): a set of 4, 7 or 12 verbs, one after another.
 // Which verbs (her design, 1 Jan 2027): from the verb packs you picked in the Library, one or more; nothing picked = every open
-// verb pack that has content in the language. Locked packs never; other packs in the pick (Café, Adjectives) don't count here. The
+// verb pack that has content in the language, and DNA's Action. Locked packs never; other packs in the pick (Café, Adjectives) don't count here. The
 // start page shows them as pills (vbFromUpd). Each verb gets a board like a verb's round (games/verbs.js): every person
 // (or the ones picked in More options), in order, each sentence with a fresh third word, built from the word packs' Verbs data
 // (`vb` on a word, docs/verbs.md, "Growing the content").
@@ -41,21 +41,49 @@ function vbOfPack(id) {
   }
   return kept[id];
 }
-// the verb packs of the language (DNA's Action is not one: its words are single forms), with content or not
+// the verb packs of the language, with content or not
 const vbPackIds = () => FAM.filter(f => f.t === 'v' && !f.dna).map(f => f.id);
-// what you play with: {open: the packs there are, mine: the picked ones, use: the ones that count, bare: picked, but no content
-// yet, picked: something is picked}
+// DNA's Action counts too (her wish, 1 Jan 2027), as a whole or one group of it (dact:ser): its words are single forms (soy, tengo),
+// so its verbs are the ones behind its present-tense words, in the groups that are open. A new player has nothing else
+const vbDnaId = id => FAM.some(f => f.id === tPack(id) && f.t === 'v' && f.dna);
+function vbOfDna(id) {
+  const d = vbD(),
+    cards = C.filter(c => c.o === tPack(id)),
+    words = new Set(cards.map(c => c.es));
+  // form → its verb. Two verbs can share a form (creo: creer, crear): the one with more of its forms in Action is meant
+  if (!d.byForm) {
+    d.byForm = {};
+    const n = v => new Set(v.forms.filter(w => words.has(w))).size;
+    for (const v of [...vbPackIds().flatMap(vbOfPack), ...vbMore()])
+      for (const w of new Set(v.forms))
+        if (words.has(w) && (!d.byForm[w] || n(v) > n(d.byForm[w]))) d.byForm[w] = v;
+  }
+  const open = cardOpen(),
+    part = partOf(id);
+  return [
+    ...new Set(
+      cards
+        .filter(c => open(c) && (!part || c.grp === part.id))
+        .map(c => d.byForm[c.es])
+        .filter(Boolean)
+    )
+  ];
+}
+const vbOfPick = id => (vbDnaId(id) ? vbOfDna(id) : vbOfPack(id));
+// what you play with: {open: the packs there are, mine: the picked ones, use: the ones that count, bare: picked, but there is
+// nothing to play in them, picked: something is picked}
 function vbFrom() {
-  const all = vbPackIds(),
-    ready = id => vbOfPack(id).length >= VB_LEAST,
-    open = all.filter(id => packOpen(id) && ready(id)),
-    picked = [...new Set(tIds(sharedT()).map(tPack))],
-    mine = open.filter(id => picked.includes(id));
+  const dna = FAM.filter(f => vbDnaId(f.id)).map(f => f.id),
+    ready = id => vbOfPick(id).length >= (vbDnaId(id) ? 1 : VB_LEAST),
+    open = [...dna, ...vbPackIds()].filter(id => packOpen(id) && ready(id)),
+    picked = tIds(sharedT()),
+    kinds = picked.filter(id => vbDnaId(id) || vbPackIds().includes(id)),
+    mine = kinds.filter(id => packOpen(id) && ready(id));
   return {
     open,
     mine,
     use: mine.length ? mine : open,
-    bare: picked.filter(id => all.includes(id) && !ready(id)),
+    bare: kinds.filter(id => !ready(id)),
     picked: picked.length > 0
   };
 }
@@ -66,15 +94,15 @@ function vbFromUpd(mix = true) {
   if (!el) return;
   const f = vbFrom(),
     on = f.mine.length > 0,
-    n = f.use.reduce((a, id) => a + vbOfPack(id).length, 0);
+    n = vbPool().length;
   el.hidden = !mix;
   el.innerHTML = !f.open.length
     ? '<h4>No verb packs yet</h4><p>You need an open verb pack for this. They open as you learn other packs.</p>'
-    : `<div><h4>${on ? pl(f.mine.length, 'verb pack') : 'All your verb packs'}, ${pl(n, 'verb')}</h4><p>${
+    : `<div><h4>${on ? pl(f.mine.length, f.mine.some(partOf) ? 'pick' : 'verb pack') : 'All your verb packs'}, ${pl(n, 'verb')}</h4><p>${
         on
           ? 'Your pick in the Library. Click one to take it out.'
           : f.bare.length
-            ? `Nothing to play yet in ${esc(f.bare.map(oName).join(', '))}, so you play with all of these.`
+            ? `Nothing to play in ${esc(f.bare.map(oName).join(', '))}, so you play with all of these.`
             : f.picked
               ? 'Your pick in the Library has no verb packs, so you play with all of these.'
               : 'Pick one or more in the Library to play with just those.'
@@ -257,8 +285,8 @@ function vbFits(v, open) {
 function vbPool() {
   const seen = new Set();
   return vbFrom()
-    .use.flatMap(vbOfPack)
-    .filter(v => !seen.has(v.of) && seen.add(v.of));
+    .use.flatMap(vbOfPick)
+    .filter(v => !seen.has(v.of + v.forms[0]) && seen.add(v.of + v.forms[0]));
 }
 // the endings that go with a verb besides the packs' words: its own, and the general ones it takes (times, how often, where…)
 const vbEnds2 = v => ({
