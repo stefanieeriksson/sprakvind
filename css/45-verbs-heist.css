@@ -81,6 +81,10 @@
   white-space: nowrap;
   font-size: max(13.5px, 1.4cqw);
 }
+/* on a low screen the city goes on beside the picture */
+[data-vbth='heist'] .vbwall {
+  background: linear-gradient(#1c1240 53.5%, #0a0719 53.5% 56.4%, #211547 56.4% 86%, #1a1138 86%);
+}
 /* a building and its vaults: dark until it is the one you picked */
 .hs-b {
   --lit: #7a4a78;
