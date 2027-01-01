@@ -132,7 +132,6 @@ js/
                         Also Word Hunt's haunted house.
     verbs-heist.js      Heist, a theme of Verbs that plays Mix only: the city cut open, a vault's door as the safe place. css/45-verbs-heist.css.
     verbs-heist2.js     Heist 2: Heist with something hidden in every vault, behind shutters. css/47-verbs-heist2.css.
-    verbs-plain.js      Plain: a round in another layout, without a picture: the sentence across the middle, the pieces over and under it. css/48-verbs-plain.css.
     verbs-mosaic.js     Mosaic, a theme of Verbs that plays Mix only: lays its pictures stone by stone (moLay). css/46-verbs-mosaic.css.
     pairs.js            Pairs ("prs", Test mode, docs/pairs.md): five words and five meanings or pictures; Casual and Tempo.
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
@@ -221,7 +220,7 @@ css/                    26 files, loaded in this order (the order matters: later
   01-base  02-replay-list  03-header  04-settings  05-game-common  06-casino  07-run
   08-pet  09-witness  10-study-hall  12-sets-dialogs  13-layout  14-market
   15-garden  17-settings-footer  26-sentences  28-letterdrop  29-gull  30-delivery  31-preview  18-header-black  19-keyboard
-  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  45-pairs  45-verbs-heist  46-verbs-mosaic  47-verbs-heist2  48-verbs-plain  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
+  20-pet-room (the night room)  21-witness-sketch  22-romaji  23-welcome  32-first-round  40-after-round  41-progress  42-welcome-original  43-welcome-town  44-order-review  33-signs  34-three  35-hunt  36-three-start  37-verbs  38-verbs-themes  45-pairs  45-verbs-heist  46-verbs-mosaic  47-verbs-heist2  39-coverage  24-palette (the Colour lab)  25-focus (focus mode)
 docs/delivery.md        Delivery: the design so far, what the draft has, and the ideas backlog.
 docs/ideas-personalities.md  Ideas: 40 personality embryos (tone for sentences), to shortlist for the cast.
 docs/voices.md           The voices for voiced example sentences: the pilot plan, weights, descriptions, changelog.

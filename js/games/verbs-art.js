@@ -8,8 +8,6 @@
 // VB_THEMES. In them places and spots are the sizes of a set (VB_MIX), and they can have: unit ("Vault 2 of 4"), done ("4 vaults opened"),
 // dress(stage) after every dressing, fx(s, el) to fill the top of the safe place, step(s, el, i) for a correct sentence, open(s), a
 // promise, when the whole verb stands there, and fin(s, i), what stands over a verb on the end screen.
-// A theme with a layout of its own (Plain, games/verbs-plain.js) has: fit(box), the places and sizes of a board; home(s, tray), a promise,
-// what happens to a correct sentence instead of the trip to the safe place; list(rows), how a finished verb is written.
 
 // the same scattered places every time (no Math.random, so a picture doesn't change when it is drawn again)
 const vaRnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
