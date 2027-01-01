@@ -3,49 +3,6 @@
    .stage[data-vbth='…']; the theme Original has nothing here but the buttons that switch. Haunted house and alien are Word Hunt's
    alone since 1 Jan 2027. Heist and Mosaic have files of their own: 45-verbs-heist.css, 46-verbs-mosaic.css. */
 
-/* ---------- the buttons that switch, on the start page and under a round ---------- */
-.vbthemes > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  color: var(--vt);
-  font-size: 14px;
-}
-.vbthemes > div > span {
-  margin-right: 6px;
-  font-weight: 700;
-}
-.vbset .vbthemes {
-  margin-bottom: 18px;
-}
-#stage .vbthemes button {
-  min-height: 36px;
-  margin: 0;
-  padding: 4px 14px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vf), var(--vt) 16%);
-  color: var(--vt);
-  font-size: 14px;
-  font-weight: 700;
-}
-#stage .vbthemes button[aria-pressed='true'] {
-  background: var(--vt);
-  color: var(--vf);
-}
-.vb > .vbthemes {
-  z-index: 2;
-  grid-row: 3;
-  grid-column: 1 / -1;
-  align-self: start;
-  justify-self: end;
-  margin-top: 14px;
-}
-.vb > .vbadj summary {
-  min-height: 36px;
-}
-
 /* ---------- each theme's letters and materials ---------- */
 .stage[data-vbth='time'] {
   --vfont: 'Limelight', 'Lilita One', serif;
@@ -83,10 +40,6 @@
 #stage .vbthemed {
   margin: calc(-1 * var(--sp));
   margin-bottom: 0;
-}
-#stage .vbthemed .vbthemes {
-  margin: 0;
-  padding: 12px var(--sp);
 }
 .vbworld {
   position: relative;
@@ -488,18 +441,13 @@
 #stage .vbscene ~ .vb .vbturn {
   background: color-mix(in srgb, var(--vd), var(--vline) 34%);
 }
-.vbscene ~ .vb .vbadj,
-.vbscene ~ .vb .vbthemes {
+.vbscene ~ .vb .vbadj {
   color: #fff;
 }
 .vbscene ~ .vb .vbadj {
   padding: 4px 14px;
   border-radius: 16px;
   background: color-mix(in srgb, var(--vd) 86%, transparent);
-}
-.vbscene ~ .vb .vbthemes {
-  margin-top: 18px;
-  margin-right: 14px;
 }
 #stage .vbscene ~ .vb .vbcols .vbp.up,
 #stage .vbscene ~ .vb .vbcols .given .vbp {
@@ -790,7 +738,6 @@
   }
 }
 @media (max-width: 860px) {
-  .vb > .vbthemes,
   .vb > .vbadj {
     grid-row: auto;
     justify-self: start;

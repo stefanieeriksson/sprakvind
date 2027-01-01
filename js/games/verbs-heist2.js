@@ -124,19 +124,15 @@ async function hs2Open(s) {
     safe = stageEl.querySelector('.vbsafe');
   if (!box || !safe) return;
   const i = hs2Which(s),
-    left = vbSide() === 'left',
     calm = vbCalm.matches || !safe.animate;
   box.classList.add('whole');
   safe.insertAdjacentHTML('beforebegin', '<div class="hsloot hs2in on" aria-hidden="true"></div>');
   if (!calm) {
     await vbWait(320); // the last shutter goes up first
     if (!vbLive(s)) return;
-    safe.style.transformOrigin = left ? '0 50%' : '100% 50%';
+    safe.style.transformOrigin = '100% 50%';
     await safe.animate(
-      [
-        { transform: 'perspective(1500px) rotateY(0)' },
-        { transform: `perspective(1500px) rotateY(${left ? -84 : 84}deg)` }
-      ],
+      [{ transform: 'perspective(1500px) rotateY(0)' }, { transform: 'perspective(1500px) rotateY(84deg)' }],
       { duration: 560, easing: 'cubic-bezier(0.6, 0, 0.3, 1)', fill: 'forwards' }
     ).finished;
     if (!vbLive(s)) return;
@@ -165,6 +161,7 @@ async function hs2Open(s) {
 
 VB_THEMES.heist2 = Object.assign({}, VB_THEMES.heist, {
   name: 'Heist 2',
+  cols: ['#5e568a', '#f2effb', '#ffc04d', '#1b1338'], // her colours (1 Jan 2027)
   look: 'heist', // the colours and boxes of Heist; what is its own hangs on data-vb2
   line: 'Every vault hides something else.',
   safe: 'Locks open',
