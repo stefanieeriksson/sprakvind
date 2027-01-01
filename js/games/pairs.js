@@ -11,6 +11,7 @@
 // - A miss: both tiles shake. That word comes back later in the round, until it is matched without a miss.
 // - Word progress: only a word's first try in a round. Pairs lifts a word to Getting there at most (PR_TOP), and a word that
 //   is Solid stays as it is; a miss lowers a word one step. No chips.
+// - How it looks: games/pairs-looks.js (three to try out, 1 2 3 on the start page). Every match adds a pair to the strip.
 // The words: the Library's picked packs, or Smart mix without a pick. Best scores (Tempo): S.bests.prs, per language.
 
 const PR_TOP = 3; // the highest box a match here can give (Getting there; core/state.js, wordLv)
@@ -107,7 +108,7 @@ const prSeg = (k, list, on, lab) =>
     .join('')}</div>`;
 SUI.prs = cfg => ({
   html:
-    `<h3 class="snttl">Pairs</h3><p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
+    `<div class="prhd"><h3 class="snttl">Pairs</h3><span class="prdots">${altDots('prs')}</span></div>${prlHero()}<p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
     `<div class="prfrom">${sntFrom(sntPicked(), true)}</div>` +
     `<h4>How do you want to play?</h4>${prSeg('md', PR_MODES, cfg.md, 'How do you want to play?')}` +
     `<h4>The board</h4>${prSeg('fl', PR_FLOW, cfg.fl, 'The board')}` +
@@ -155,7 +156,10 @@ SUI.prs = cfg => ({
         : 'Missed pairs come back';
   },
   // the Pictures switch changes how many words there are
-  bind: () => stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain())
+  bind: () => {
+    prlSkin();
+    stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain());
+  }
 });
 
 // the start screen again, after another pick or switch
@@ -189,6 +193,7 @@ function prsGo(cfg) {
     bad: new Set(), // words on the board that were missed: they come back
     miss: [],
     done: 0, // pairs matched without a miss
+    got: 0, // pairs in the strip
     hits: 0, // pairs matched, all of them (Tempo's score)
     ans: 0,
     right: 0,
@@ -199,10 +204,10 @@ function prsGo(cfg) {
   });
   inProg = 'prs';
   look('prs');
+  prlSkin();
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
-    `<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div>` +
-    `<div class="prbar" aria-hidden="true"><i id="prbar"></i></div></div>` +
+    `<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div></div>${prlStrip()}` +
     `<div class="prb"><div class="prc" data-side="L" role="group" aria-label="Words"></div><div class="prc" data-side="R" role="group" aria-label="Meanings"></div></div>` +
     `<p class="sr" id="prsay" aria-live="polite"></p>`;
   stageEl.querySelector('.prb').onclick = e => {
@@ -310,6 +315,9 @@ function prHit(s, li, ri) {
     s.q.splice(s.tempo ? Math.min(4, s.q.length) : s.q.length, 0, c);
   else s.done++;
   els.forEach(e => e.classList.add('ok'));
+  // Casual: a pair that was missed before only counts when it comes back
+  const got = s.tempo ? s.hits : s.done;
+  if (got > s.got) prlAdd(s.got++, els);
   $('#prsay').textContent = `${c.es}: ${c.en}`;
   setTimeout(() => {
     if (!prLive(s)) return;
@@ -318,7 +326,7 @@ function prHit(s, li, ri) {
     const left = s.L.filter(Boolean).length;
     if (!left || (s.cfg.fl === 'fill' && left <= 3)) prDeal(s);
     if (!s.L.some(Boolean)) prOver(s);
-  }, 320);
+  }, 420);
 }
 function prMiss(s, li, ri) {
   const c = s.L[li];
@@ -329,6 +337,7 @@ function prMiss(s, li, ri) {
   s.busy = true; // a short stop, so that guessing at random doesn't pay
   const els = [prEl('L', li), prEl('R', ri)];
   els.forEach(e => e.classList.add('no'));
+  prlOdd(s.got);
   setTimeout(() => {
     s.busy = false;
     els.forEach(e => e.classList.remove('no'));
@@ -342,7 +351,6 @@ function prHud(s) {
     set('#pral', s.hits === 1 ? 'pair' : 'pairs');
     set('#prc', prTime(s.ms));
     set('#prcl', 'left');
-    $('#prbar').style.width = (100 * s.ms) / (s.cfg.tm * 1000) + '%';
     return;
   }
   set('#pra', `${s.done} of ${s.n}`);
@@ -350,7 +358,6 @@ function prHud(s) {
   const back = s.miss.length && s.n - s.done ? s.q.filter(c => s.miss.includes(c)).length + s.bad.size : 0;
   set('#prc', back || '');
   set('#prcl', back ? 'coming back' : '');
-  $('#prbar').style.width = (100 * s.done) / s.n + '%';
 }
 // Tempo's clock: stands still while a question box is open or the window is hidden; written once a second (battery)
 function prClock(s) {
@@ -370,7 +377,7 @@ function prClock(s) {
     const n = Math.ceil(s.ms / 1000);
     if (n === sec) return;
     sec = n;
-    stageEl.querySelector('.prt').classList.toggle('last', n <= 10);
+    stageEl.querySelectorAll('.prt, .prsc').forEach(e => e.classList.toggle('last', n <= 10));
     prHud(s);
   }, 100);
 }
@@ -404,7 +411,7 @@ function prOver(s) {
           : ''
     ].filter(Boolean);
   $('#stage').innerHTML =
-    `<div class="prend"><h3>${s.tempo ? 'Time’s up!' : perfect ? 'Every pair, first time!' : 'All pairs matched!'}</h3>` +
+    `<div class="prend">${prlAll(s.got)}<h3>${s.tempo ? 'Time’s up!' : perfect ? 'Every pair, first time!' : 'All pairs matched!'}</h3>` +
     `<p class="prbig"><b>${s.tempo ? s.hits : `${s.right} of ${s.n}`}</b><span>${s.tempo ? (s.hits === 1 ? 'pair matched' : 'pairs matched') : 'first time'}</span></p>` +
     `<ul class="prlines">${lines
       .slice(s.tempo ? 0 : 1)

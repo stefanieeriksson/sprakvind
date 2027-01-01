@@ -129,6 +129,7 @@ js/
                         word built from the packs' Verbs data (`vb`); the article / particle rules per language.
     verbs-art.js        The themes of Verbs (VB_THEMES): drawn start pages and rooms for a round. Their boxes: css/38-verbs-themes.css.
     pairs.js            Pairs ("prs", Test mode, docs/pairs.md): five words and five meanings or pictures; Casual and Tempo.
+    pairs-looks.js      The looks of Pairs being tried out (1 2 3, ui/alts.js): Laundry day, Flowers, DNA; the start page's scene, the strip, the end.
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
     hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: the Haunted house; the others when themes can be picked).
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).
