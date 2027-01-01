@@ -13,59 +13,6 @@
 #stage .vbmx .vbtag b {
   font-size: 2.3cqw;
 }
-.vbwhos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
-}
-#stage .vbwhos button {
-  min-height: 34px;
-  margin: 0;
-  padding: 3px 13px 4px;
-  border: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vd), #fff 14%);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-#stage .vbwhos button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--vd);
-}
-.stage .vbmx + .vbgo .vbdemo {
-  display: grid;
-  gap: 7px;
-}
-.stage .vbmx + .vbgo .vbdemo > em {
-  font-family: Manrope, system-ui, sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-}
-/* laptops: everything in the start bar stays on one row, whatever the example */
-@media (min-width: 1200px) {
-  .stage .vbmx + .vbgo {
-    flex-wrap: nowrap;
-  }
-  .stage .vbmx + .vbgo .pinfo {
-    min-width: 0;
-    flex: 1 1 0;
-  }
-  #stage .vbmx + .vbgo .vbdemo .vbp {
-    --ph: 40px;
-    font-size: 16px;
-  }
-  #stage .vbmx + .vbgo #sgo {
-    flex: none;
-    white-space: nowrap;
-  }
-}
-/* the ending on the example's verb keeps the piece's letters */
-.stage .vbmx + .vbgo .vbdemo .vbp em {
-  font: inherit;
-}
-
 #stage.stage[data-vbth='heist'] .vbtitle {
   top: 4%;
   left: 3.2%;

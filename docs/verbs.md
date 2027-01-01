@@ -15,9 +15,10 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - Player texts say "correct", not "right" (her word). A gives the answer away; that's fine, it counts all the same (her call).
 - The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
-- "Adjust display", on the start page and under the game: the theme, the colours (a swatch with a picker, and the hex code to type;
-  `js/games/verbs-picker.js`) and the lit endings. Kept on the device. Gone on 1 Jan 2027 (her call): the other shapes, moving the
-  persons' shapes around, and the safe place on the left. The safe place's rows stand level with the rows of the who column.
+- "More options" on the start page: Gameplay (who is in, for Mix) and Display; under the game only the display, as "Adjust display". Display:
+  the theme, the colours (a swatch with a picker, and the hex code to type; `js/games/verbs-picker.js`) and the lit endings. Kept on the
+  device. Gone on 1 Jan 2027 (her call): the other shapes, moving the persons' shapes around, and the safe place on the left. The safe
+  place's rows stand level with the rows of the who column. The start bar is as plain as Word Hunt's: three pieces, one line, the button.
 - No word is cut off (`vbFit`): the columns share the width by what is in them, a word that still doesn't fit gets smaller letters, and a
   phrase two lines before its letters get smaller than 13 px.
 - The start bar stands at the bottom of the window all the way, like the Arcade's, also while you scroll through a long Library; the
@@ -41,7 +42,7 @@ kept for each theme.
 ### Heist and Mosaic: Mix only (1 Jan 2027, to try out)
 
 Her idea: work only in Mix, without the four fixed verbs. In these two themes the start page has no verbs to pick: the places in the
-picture are the sizes of a set (4, 7, 12), with Who is in under it. Same rules and same boards as Mix.
+picture are the sizes of a set (4, 7, 12); Who is in is under More options. Same rules and same boards as Mix.
 
 - **Heist** (`js/games/verbs-heist.js`, `css/45-verbs-heist.css`): the city before dawn, cut open; a jeweller, a museum and a bank
   with 4, 7 and 12 vaults under them. A verb is a vault: the safe place is its door, a correct sentence is a bolt and turns the
@@ -191,8 +192,7 @@ On the start page in the Original theme, beside the four verbs (which stay as th
 first), at random from your verb packs (see below). Each verb is
 played on **the same board as a verb's round**: every person in order, every sentence about that verb, each with its own third
 word built from the word packs' `vb` data (mostly from open packs, now and then a locked one). When a verb is done, the
-progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb comes. **More options** under "How many
-verbs?": Who is in: All (default), Singular, Plural, Up to we; always in their order. The end lists every verb with its
+progress on top ticks ("Verb 2 of 4", % correct so far, a bar) and the next verb comes. **More options**, Gameplay: Who is in: All (default), Singular, Plural, Up to we; always in their order. The end lists every verb with its
 sentences. Code: `js/games/verbs-mix.js` (also the rules for the article, "my", the personal *a*, German case and weak nouns,
 Japanese particles).
 *Be* with an adjective (*estoy cansada*, *jag är trött*) takes the person's form from the adjective's `fm` (I, you, we: either
