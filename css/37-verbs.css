@@ -653,9 +653,35 @@
   align-items: center;
   gap: 8px;
 }
+/* More options on the start page: how you play, and how it looks */
+.vbadj section {
+  padding: 10px 0 6px;
+}
+.vbadj section + section {
+  border-top: 1px solid color-mix(in srgb, var(--vf), var(--vt) 16%);
+}
+.vbadj section[hidden] {
+  display: none;
+}
+#stage .vbadj h4 {
+  margin: 0 0 8px;
+  color: var(--vt);
+  font-size: 15px;
+  font-weight: 800;
+}
+.vbadj section > div {
+  display: grid;
+  gap: 12px;
+}
+.vbadj section > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 /* what the row is about; the rows' buttons start level with each other */
-.vbadj > div > div > span {
-  width: 68px;
+:is(.vbadj, .vbadj section) > div > div > span {
+  width: 76px;
   font-weight: 700;
 }
 #stage .vbadj button {
@@ -874,26 +900,8 @@
   background: var(--vc2);
 }
 
-/* Mix: More options under How many verbs (who is in) */
 .vbsize {
   flex-wrap: wrap;
-}
-.vbmore {
-  flex-basis: 100%;
-}
-.vbmore summary {
-  color: #fff;
-  cursor: pointer;
-  font-weight: 700;
-}
-.vbmore > div {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 10px;
-}
-#stage .vbmore h4 {
-  margin: 0;
 }
 /* the end of a Mix: each verb's name over its sentences */
 #stage .vbmixv {
@@ -982,13 +990,31 @@
 }
 /* its picture leaves room for the packs under it, also on a low screen */
 .vbmx .vbworld {
-  width: min(100%, max(640px, (100vh - 372px) * 1.935));
+  width: min(100%, max(640px, (100vh - 326px) * 1.935));
   margin: 0 auto;
 }
 .vbmx .vbadj,
 .vbthemed:not(.vbmx) .vbadj {
   margin: 0;
   padding: 4px var(--sp) 12px;
+}
+.vbbits {
+  display: flex;
+  width: auto;
+  height: auto;
+  gap: 4px;
+}
+.vbbits i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--vc0);
+}
+.vbbits i:nth-child(2) {
+  background: var(--vc1);
+}
+.vbbits i:nth-child(3) {
+  background: var(--vc2);
 }
 #stage .vbgo button.pri:disabled {
   opacity: 0.4;

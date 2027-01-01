@@ -2701,6 +2701,8 @@ window.SV_STRINGS = {
   Plural: 'Plural',
   'Up to we': 'Till och med vi',
   'Adjust display': 'Anpassa utseendet',
+  Gameplay: 'Spelet',
+  Display: 'Utseende',
   'Reset colours': 'Återställ färgerna',
   Pieces: 'Bitar',
   'Safe place': 'Tryggt ställe',

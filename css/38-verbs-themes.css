@@ -25,7 +25,7 @@
   --vd: #0b0e2a;
 }
 .stage[data-vbth]:not([data-vbth='original'])
-  :is(.vbttl, .vbq, .vbsafe .vbhead p, .vbfin h3, .vbtag b, .vbgo #dsum, .vbgo #sgo) {
+  :is(.vbttl, .vbq, .vbsafe .vbhead p, .vbfin h3, .vbtag b, .vbgo #sgo) {
   font-family: var(--vfont);
   font-weight: 400;
 }
@@ -383,21 +383,6 @@
 /* the start bar: where you are going, and the verb as pieces */
 .vbthemed + .vbgo {
   border-top: 3px solid var(--vline);
-}
-.vbthemed + .vbgo #dsum {
-  font-size: 21px;
-}
-.vbthemed + .vbgo .pinfo {
-  flex: 1 1 300px;
-}
-.vbthemed + .vbgo .vbdemo {
-  display: block;
-  min-height: 0;
-  padding: 0;
-  background: none;
-}
-#stage .vbthemed + .vbgo .vbdemo .vbp {
-  --ph: 44px;
 }
 #stage .vbthemed + .vbgo #sgo {
   padding-inline: 34px;

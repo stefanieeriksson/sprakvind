@@ -1,6 +1,6 @@
 /* css/46-verbs-mosaic.css: Mosaic, a theme of Verbs (games/verbs-mosaic.js): one old wall of small stones, and a broken picture for
    every verb. Ultramarine, gold, marble and sky. --motex and --moedge are pictures of stones made in the script.
-   What it shares with Heist (.vbmx, .vbwhos, the progress on one line, .vb.whole) is in css/45-verbs-heist.css. */
+   What it shares with Heist (.vbmx, the progress on one line, .vb.whole) is in css/45-verbs-heist.css. */
 .stage[data-vbth='mosaic'] {
   --vfont: 'Marcellus', Georgia, serif;
   --vline: #efb93f;
@@ -78,9 +78,6 @@
 [data-vbth='mosaic'] .vbspots [aria-pressed='true'] .vbtag {
   background: #efb93f;
   transform: scale(1.08);
-}
-#stage.stage[data-vbth='mosaic'] .vbgo #dsum {
-  font-size: 25px;
 }
 
 /* ---------- a round ---------- */
