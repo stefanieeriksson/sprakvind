@@ -166,7 +166,9 @@ picked = every open verb pack that has content in the language; locked packs nev
 skipped here; a pick without any verb pack, or only ones without content, plays everything, and a line says so. The start page shows
 the packs as pills (× takes one out; "Use everything"). The endings can still come from any pack. A pack's verbs come from
 `languages/<code>/verbs/<pack>.json`; without that file from `more` in verbs.json, and a pack with fewer than 4 verbs isn't listed.
-Half of the endings are the verb's own, the rest general ones and pack words. DNA's Action is not a verb pack here.
+Half of the endings are the verb's own, the rest general ones and pack words. DNA's Action
+counts too, whole or by group (her wish): the verbs behind its present-tense words in the open groups (*soy, es* → *ser*), so a new
+player can start with *ser, estar, tener*. With fewer verbs than the set, they come again.
 
 **The ending lit**, on every card: a verb's form is shown with its ending in a small pill in the colour of who (*com**o***), from `parts`;
 Adjust display → Endings can turn it off (on by default). The four verbs show it once their `parts` are in the file.
