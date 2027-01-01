@@ -2697,33 +2697,15 @@ window.SV_STRINGS = {
   'About # minutes': 'Ungefär # minuter',
   // Verbs (games/verbs*.js)
   Verb: 'Verb',
-  Wave: 'Våg',
-  Bolt: 'Blixt',
-  Pebble: 'Kiselsten',
-  Moon: 'Måne',
-  Castle: 'Slott',
-  Steps: 'Trappsteg',
-  Stairs: 'Trappa',
-  'Cat ears': 'Kattöron',
-  Cloud: 'Moln',
-  'Two-way': 'Dubbelriktad',
-  Mushroom: 'Svamp',
-  Fin: 'Fena',
-  Zigzag: 'Sicksack',
-  Changing: 'Växlande',
-  'Fun :)': 'Kul :)',
   Singular: 'Singular',
   Plural: 'Plural',
   'Up to we': 'Till och med vi',
   'Adjust display': 'Anpassa utseendet',
   'Reset colours': 'Återställ färgerna',
-  'Reset shapes': 'Återställ formerna',
   Pieces: 'Bitar',
   'Safe place': 'Tryggt ställe',
   Endings: 'Ändelser',
-  Left: 'Vänster',
   Fantasy: 'Fantasy',
-  Shape: 'Form',
   'Who is in': 'Vilka är med',
   'Which verb?': 'Vilket verb?',
   'How many verbs?': 'Hur många verb?',
@@ -2749,8 +2731,6 @@ window.SV_STRINGS = {
   'One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.':
     'Ett verb och alla som kan använda det. Sätt ihop de tre delarna i varje mening, tills du har hela verbet.',
   'One verb, everyone who can use it': 'Ett verb och alla som kan använda det',
-  'Click a person, then a shape. If somebody else has it, they swap.':
-    'Klicka på en person och sedan på en form. Om någon annan har den byter de.',
   'No verb packs yet': 'Inga verbpaket än',
   'You need an open verb pack for this. They open as you learn other packs.':
     'Du behöver ett öppet verbpaket för det här. De öppnas när du lär dig andra paket.',
@@ -2761,14 +2741,10 @@ window.SV_STRINGS = {
   '# picks, # verb': '# val, # verb',
   '# pick, # verb': '# val, # verb',
   'All your verb packs, # verbs': 'Alla dina verbpaket, # verb',
-  'Your pick in the Library. Click one to take it out.':
-    'Ditt val i biblioteket. Klicka på ett paket för att ta bort det.',
   'Nothing to play in *, so you play with all of these.':
     'Det finns inget att spela i *, så du spelar med alla de här.',
   'Your pick in the Library has no verb packs, so you play with all of these.':
     'Ditt val i biblioteket har inga verbpaket, så du spelar med alla de här.',
-  'Pick one or more in the Library to play with just those.':
-    'Välj ett eller flera i biblioteket för att spela med bara dem.',
   '★ # correct first time': '★ # rätt på första försöket',
   'Every sentence correct first time!': 'Alla meningar rätt på första försöket!',
   'correct first time': 'rätt på första försöket',
@@ -2815,5 +2791,9 @@ window.SV_STRINGS = {
   'One mosaic restored': 'En mosaik lagad',
   '# mosaics restored': '# mosaiker lagade',
   'Whole again': 'Hel igen',
-  'Whole again, without a mistake': 'Hel igen, utan ett enda fel'
+  'Whole again, without a mistake': 'Hel igen, utan ett enda fel',
+  'More packs open as you learn.': 'Fler paket öppnas när du lär dig.',
+  '*: pick a colour': '*: välj en färg',
+  'Hex code': 'Hexkod',
+  'Shade: arrow keys': 'Nyans: piltangenterna'
 };

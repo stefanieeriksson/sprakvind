@@ -78,6 +78,10 @@
   font-weight: inherit;
   text-overflow: ellipsis;
 }
+.vbp b.two {
+  line-height: 1.08;
+  white-space: normal;
+}
 .vbstrip {
   display: inline-flex;
   max-width: 100%;
@@ -294,13 +298,10 @@
   --ph: clamp(var(--pmin), calc((100vh - 226px) / (var(--rows, 9) + 1) - 8px), 64px);
   display: grid;
   max-width: 1320px;
-  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
   grid-template-rows: auto auto auto;
   column-gap: clamp(20px, 3vw, 44px);
   margin: 0 auto;
-}
-.vb[data-side='right'] {
-  grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
 }
 @media (pointer: coarse) {
   .vb {
@@ -318,19 +319,13 @@
   grid-template-rows: subgrid;
 }
 .vbsafe {
-  grid-column: 1;
+  grid-column: 2;
   padding: 0 18px 16px;
   border-radius: 22px;
   background: var(--vd);
   color: #fff;
 }
 .vbplay {
-  grid-column: 2;
-}
-.vb[data-side='right'] .vbsafe {
-  grid-column: 2;
-}
-.vb[data-side='right'] .vbplay {
   grid-column: 1;
 }
 .vbhead {
@@ -467,23 +462,16 @@
 .vb li .vbstrip {
   display: grid;
   width: 100%;
-  grid-template-columns: 2.7fr 3.1fr 4.2fr;
+  grid-template-columns: var(--l3, 3fr 3.1fr 4fr); /* vbFit in games/verbs.js */
   gap: 4px;
 }
 /* Japanese: the verb comes last */
 .vb.last li .vbstrip {
-  grid-template-columns: 3.6fr 3.6fr 2.8fr;
-}
-.vb.last :is(.vbtray, .vbcols) {
-  grid-template-columns: 1.35fr 1.35fr 1fr;
+  grid-template-columns: var(--l3, 3.6fr 3.6fr 2.8fr);
 }
 #stage .vb li .vbp {
   padding-right: 6px;
   font-size: min(calc(var(--ph) * 0.38), 21px);
-}
-/* a long one gets smaller letters there */
-#stage .vb li .vbp.long {
-  font-size: min(calc(var(--ph) * 0.32), 17px);
 }
 .vbsafe li.in {
   animation: vbland 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -539,7 +527,7 @@
 .vbtray,
 .vbcols {
   display: grid;
-  grid-template-columns: 1fr 1.05fr 1.5fr;
+  grid-template-columns: var(--c3, 1fr 1.05fr 1.5fr); /* vbFit in games/verbs.js: by what is in them */
   gap: 8px clamp(22px, 2.6vw, 34px);
 }
 .vbtray.fly {
@@ -641,12 +629,12 @@
   filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 9px rgba(255, 255, 255, 0.95));
 }
 
-/* ---------- "Adjust display", under the game ---------- */
+/* ---------- "Adjust display", on the start page and under the game ---------- */
 .vbadj {
   grid-row: 3;
   grid-column: 1 / -1;
   margin-top: 14px;
-  color: color-mix(in srgb, var(--vf), var(--vt) 72%);
+  color: color-mix(in srgb, var(--vf), var(--vt) 80%);
   font-size: 14px;
 }
 .vbadj summary {
@@ -655,40 +643,28 @@
   cursor: pointer;
 }
 .vbadj > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 44px;
+  display: grid;
+  gap: 12px;
   padding: 6px 0 10px;
 }
 .vbadj > div > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
-}
-.vbadj label {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  cursor: pointer;
 }
-.vbadj input {
-  width: 44px;
-  height: 36px;
-  padding: 2px;
-  border: 0;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--vf), var(--vt) 25%);
-  cursor: pointer;
+/* what the row is about; the rows' buttons start level with each other */
+.vbadj > div > div > span {
+  width: 68px;
+  font-weight: 700;
 }
 #stage .vbadj button {
-  min-height: 40px;
+  min-height: 38px;
   margin: 0;
-  padding: 6px 16px;
+  padding: 5px 15px;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--vf), var(--vt) 12%);
+  background: color-mix(in srgb, var(--vf), var(--vt) 16%);
   color: var(--vt);
   font-size: 14px;
   font-weight: 700;
@@ -697,34 +673,106 @@
   background: var(--vt);
   color: var(--vf);
 }
-
-/* Fun: who has which shape */
-.vbed p {
-  margin: 4px 0 10px;
-}
-.vbed > div {
+/* a colour: its swatch opens the picker, the code can be typed */
+.vbcl {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  padding-bottom: 14px;
+  gap: 8px;
+  margin-right: 14px;
 }
-#stage .vbed button:not([data-vbreset]) {
-  --ph: 38px;
-  min-height: 0;
-  padding: 6px 18px 8px 6px;
-  border-radius: 12px;
-  background: none;
+#stage .vbadj .vbsw {
+  width: 44px;
+  padding: 0;
+  border: 3px solid color-mix(in srgb, var(--vf), var(--vt) 32%);
+  border-radius: 9px;
+  background: var(--sw);
 }
-#stage .vbed button[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--vf), var(--vt) 30%);
+.vbcl label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-#stage .vbed .vbp {
-  --ph: 38px;
+#stage .vbcl input[type='text'],
+#stage .pkhex {
+  box-sizing: border-box;
+  width: 92px;
+  min-height: 38px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--vf), var(--vt) 16%);
+  color: var(--vt);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
 }
-#stage .vbed [data-vbform] .vbp {
-  --pc: var(--vc2, #3e51e5);
-  --pt: var(--vc2t, #fff);
+/* the picker (games/verbs-picker.js) */
+.pk {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  width: 236px;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 0.45);
+}
+.pksv {
+  position: relative;
+  height: 150px;
+  border-radius: 8px;
+  background:
+    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), var(--hue);
+  cursor: crosshair;
+  touch-action: none;
+}
+.pksv i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  margin: -11px;
+  box-shadow: 0 0 0 1.5px #17181d;
+  pointer-events: none;
+}
+#stage .pkhue {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+.pkhue::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  appearance: none;
+  background: var(--hue);
+  box-shadow: 0 0 0 1.5px #17181d;
+}
+.pk > div:last-child {
+  display: flex;
+  gap: 10px;
+}
+.pknow {
+  width: 38px;
+  border-radius: 9px;
+  background: var(--now);
+}
+#stage .pkhex {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  background: #eceef3;
+  color: #17181d;
 }
 
 /* ---------- the end ---------- */
@@ -792,7 +840,7 @@
     grid-column: 1;
     grid-template-rows: auto auto;
   }
-  .vbplay {
+  #stage .vb .vbplay {
     order: -1;
   }
   .vbhero {
@@ -904,30 +952,31 @@
   font-size: 14px;
   font-weight: 700;
 }
-/* a start page whose picture leaves room for the packs under it, also on a low screen */
+/* the start page fills the window, so that the start bar always stands at the bottom of it, however many packs there are (--vbtop: where
+   the page starts, vbDress) */
+.stage[data-look='vrb']:has(.vbset) {
+  display: flex;
+  min-height: calc(100vh - var(--vbtop, 84px)) !important;
+  flex-direction: column;
+}
+.stage[data-look='vrb'] > :has(> .vbgo) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.stage[data-look='vrb'] .vbgo {
+  margin-top: auto;
+}
+/* its picture leaves room for the packs under it, also on a low screen */
 .vbmx .vbworld {
-  width: min(100%, max(640px, (100vh - 412px) * 1.935));
+  width: min(100%, max(640px, (100vh - 372px) * 1.935));
   margin: 0 auto;
+}
+.vbmx .vbadj,
+.vbthemed:not(.vbmx) .vbadj {
+  margin: 0;
+  padding: 4px var(--sp) 12px;
 }
 #stage .vbgo button.pri:disabled {
   opacity: 0.4;
-}
-/* long verbs (vbWide in games/verbs.js) */
-#stage.stage .vb.wider .vbsafe .vbhead p b {
-  font-size: clamp(19px, 1.7vw, 27px);
-}
-.vb.wide :is(.vbtray, .vbcols) {
-  grid-template-columns: 1fr 1.4fr 1.4fr;
-}
-.vb.wider :is(.vbtray, .vbcols) {
-  grid-template-columns: 1fr 1.85fr 1.3fr;
-}
-#stage .vb.wide.wide:not(.last) li .vbstrip {
-  grid-template-columns: 2.9fr 3.8fr 3.6fr;
-}
-#stage .vb.wider .vbp.k1 {
-  font-size: min(calc(var(--ph) * 0.34), 17px);
-}
-#stage .vb.wider li .vbp.k1 {
-  font-size: min(calc(var(--ph) * 0.27), 13.5px);
 }

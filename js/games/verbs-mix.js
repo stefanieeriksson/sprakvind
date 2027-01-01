@@ -106,17 +106,17 @@ function vbFromUpd(mix = true) {
   el.innerHTML = !f.open.length
     ? '<h4>No verb packs yet</h4><p>You need an open verb pack for this. They open as you learn other packs.</p>'
     : `<div><h4>${on ? pl(f.mine.length, f.mine.some(partOf) ? 'pick' : 'verb pack') : 'All your verb packs'}, ${pl(n, 'verb')}</h4><p>${
-        on
-          ? 'Your pick in the Library. Click one to take it out.'
-          : f.bare.length
-            ? `Nothing to play in ${esc(f.bare.map(oName).join(', '))}, so you play with all of these.`
-            : f.picked
-              ? 'Your pick in the Library has no verb packs, so you play with all of these.'
-              : 'Pick one or more in the Library to play with just those.'
+        !on && f.bare.length
+          ? `Nothing to play in ${esc(f.bare.map(oName).join(', '))}, so you play with all of these.`
+          : !on && f.picked
+            ? 'Your pick in the Library has no verb packs, so you play with all of these.'
+            : f.use.length > 1 || on
+              ? 'You play with all of these. Click one to take it out.'
+              : 'More packs open as you learn.'
       }</p>${on ? '<button type="button" id="vball">Use everything</button>' : ''}</div><ul class="pkpills">${
-        on
-          ? packPills(f.mine)
-          : f.open.map(id => `<li><span class="pkall ${status(id)}">${esc(oName(id))}</span></li>`).join('')
+        on || f.open.length > 1
+          ? f.use.map(id => packPill(id, oName(id), 'vbout')).join('')
+          : `<li><span class="pkall ${status(f.open[0])}">${esc(oName(f.open[0]))}</span></li>`
       }</ul>`;
   const all = $('#vball');
   if (all)
@@ -127,6 +127,16 @@ function vbFromUpd(mix = true) {
     };
   if ($('#sgo')) $('#sgo').disabled = mix && !f.open.length;
 }
+// × on a pill. With everything in play, the pick becomes all the others (her wish, 1 Jan 2027: every pill can be taken out)
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-vbout]');
+  if (!b) return;
+  const f = vbFrom(),
+    other = tIds(sharedT()).filter(id => !f.mine.includes(id) && !f.bare.includes(id)); // what the other games have in the pick
+  shareT([...other, ...f.use.filter(id => id !== b.dataset.vbout)].join('+'));
+  paintMini();
+  vbFromPick();
+});
 // another pick, in the Library or on a pill: the start page follows
 function vbFromPick() {
   if (mode === 'vrb' && !inProg && setCfg && setCfg.m === 'vrb' && $('#vbfrom')) {
@@ -426,7 +436,6 @@ function vbMixRows(v) {
       p,
       v,
       part: part.includes('|') ? part : '',
-      snap: VB_SNAP[Math.floor(Math.random() * VB_SNAP.length)],
       w: vbAt() === 2 ? [per.w, last, form] : [vbElide(per.w, form), form, last],
       en: vbMine(`${per.en} ${vbEnVerb(third[2] ? { en: third[2] } : v, per)} ${third[1]}`, per)
     });

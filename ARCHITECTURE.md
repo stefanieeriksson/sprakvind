@@ -127,6 +127,7 @@ js/
                         columns. Content in languages/<code>/verbs.json (es, de, sv, ja), fetched when its screen opens.
     verbs-mix.js        Verbs' fifth card, Mix: random verbs from the Library (verbs.json, list `more`), a random person and a third
                         word built from the packs' Verbs data (`vb`); the article / particle rules per language.
+    verbs-picker.js     A small colour picker in hex, for Verbs' Adjust display.
     verbs-art.js        The themes of Verbs (VB_THEMES): drawn start pages and rooms for a round. Their boxes: css/38-verbs-themes.css.
                         Also Word Hunt's haunted house.
     verbs-heist.js      Heist, a theme of Verbs that plays Mix only: the city cut open, a vault's door as the safe place. css/45-verbs-heist.css.

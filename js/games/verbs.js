@@ -6,7 +6,9 @@
 //   the end. A star beside it: right on the first try. Their words leave the columns; the others stay where they are.
 // - Wrong: it shows the right three, the words stay, and the question goes to the back.
 // - The arrows (and the keys ← →) go to another sentence, as often as you like, without a sound. A selected word is read aloud.
-// - "Adjust display" under the game: the colours, the shape of the pieces, and the safe place on the left or the right (kept on the device).
+// - "Adjust display", on the start page and under the game: the theme, the colours (hex; games/verbs-picker.js) and the lit endings (kept on
+//   the device). Every person has a shape of their own ("s" in verbs.json). The other shapes, moving them around, and the safe place
+//   on the left went on 1 Jan 2027 (her call; to read them: git show 6cf6209e:js/games/verbs.js).
 // - Word progress: only the verb counts, and only where its form has a card in the DNA packs (pack "dact"). One box up for
 //   right on the first try while VB_EARLY or more sentences are left (after that you can work it out), one down for a wrong
 //   verb on the first try; each form moves once a round at most. No chips.
@@ -87,7 +89,6 @@ function vbRows(v) {
       who: i,
       p: i,
       part: part.includes('|') ? part : '',
-      snap: VB_SNAP[Math.floor(Math.random() * VB_SNAP.length)],
       w: vbAt() === 2 ? [p.w, last, v.forms[i]] : [p.w, v.forms[i], last],
       en: `${p.en} ${say} ${en}`
     };
@@ -104,7 +105,7 @@ const vbWord = (w, part) => {
   return part && b !== undefined && a + b + c === w ? `${esc(a)}<em>${esc(b)}</em>${esc(c)}` : esc(w);
 };
 const vbPiece = (w, k, who, p = who, part = '') =>
-  `<span class="vbp k${k}${vbRole(k)}${w.length * (/[\u3040-\u30ff]/.test(w) ? 1.6 : 1) > 12 ? ' long' : ''}" data-k="${k}" data-who="${who}" data-p="${p}" data-done${vbLa()}><b>${vbWord(w, k === vbAt() ? part : '')}</b></span>`;
+  `<span class="vbp k${k}${vbRole(k)}" data-k="${k}" data-who="${who}" data-p="${p}" data-done${vbLa()}><b>${vbWord(w, k === vbAt() ? part : '')}</b></span>`;
 const vbStrip = r =>
   `<span class="vbstrip">${r.w.map((w, k) => vbPiece(w, k, r.who, r.p == null ? r.who : r.p, r.part)).join('')}</span>`;
 
@@ -119,11 +120,6 @@ const vbCurve = (p, a, b, e) =>
     const t = i / 10,
       u = 1 - t;
     return [0, 1].map(j => u ** 3 * p[j] + 3 * u * u * t * a[j] + 3 * u * t * t * b[j] + t ** 3 * e[j]);
-  });
-const vbArc = (cx, cy, rx, ry, a, b, n) =>
-  Array.from({ length: n }, (_, i) => {
-    const t = ((a + ((b - a) * i) / (n - 1)) * Math.PI) / 180;
-    return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
   });
 const VB_TOP = [
     [0, 0, 9],
@@ -158,21 +154,6 @@ const VB_LINES = {
     [0, 38],
     [0, 46]
   ],
-  cat: [
-    [0, 0],
-    [0, 5],
-    [15, 7],
-    [10, 17],
-    [11.2, 20],
-    [11.6, 23],
-    [11.2, 26],
-    [10, 29],
-    [15, 39],
-    [0, 41],
-    [0, 46]
-  ],
-  cloud: [7.67, 23, 38.33].flatMap(y => vbArc(0, y, 9, 7.67, -90, 90, 11)),
-  twoway: [[0, 0], ...vbArc(3.6, 13, 7, 7, -121, 121, 13), ...vbArc(-3.6, 33, 7, 7, -59, -301, 13), [0, 46]],
   mushroom: [
     ...VB_TOP,
     [0, 18],
@@ -182,15 +163,7 @@ const VB_LINES = {
     [0, 28],
     ...VB_END
   ],
-  fin: [...vbCurve([0, 0], [3, 14], [9, 22], [16, 26]), ...vbCurve([16, 26], [9, 25], [4, 30], [0, 46])],
   zigzag: [0, 1, 2, 3, 4, 5, 6].map(i => [i % 2 ? 11 : 0, (46 * i) / 6]),
-  bolt: [
-    [0, 0],
-    [14, 14],
-    [4, 18],
-    [18, 32],
-    [0, 46]
-  ],
   steps: [
     [14, 0],
     [14, 15],
@@ -208,23 +181,6 @@ const VB_LINES = {
     [14, 46]
   ]
 };
-// the shapes that can be picked for a person in Fun, and that a sentence can turn into in Changing: [id, name]
-const VB_FORMS = [
-  ['wave', 'Wave'],
-  ['bolt', 'Bolt'],
-  ['pebble', 'Pebble'],
-  ['moon', 'Moon'],
-  ['castle', 'Castle'],
-  ['steps', 'Steps'],
-  ['round', 'Round'],
-  ['stairs', 'Stairs'],
-  ['cat', 'Cat ears'],
-  ['cloud', 'Cloud'],
-  ['twoway', 'Two-way'],
-  ['mushroom', 'Mushroom'],
-  ['fin', 'Fin'],
-  ['zigzag', 'Zigzag']
-];
 // more points on the longest parts, until there are enough
 for (const l of Object.values(VB_LINES))
   while (l.length < VB_PTS) {
@@ -243,41 +199,22 @@ const vbClip = (shape, k) => {
     left = l.map(([x, y, c = 0]) => at('0%', (x + c) / 46 + VB_LO, y)).reverse();
   return `polygon(${(k === 0 ? ['0 0', ...right, '0 100%'] : k === 1 ? [...right, ...left] : ['100% 0', '100% 100%', ...left]).join(', ')})`;
 };
-// which shape a piece has now:
-// - Changing: round on the board, and every sentence turns into one of the others when it is correct, another one each time
-// - Fun: every person has a shape of their own ("s" in verbs.json, the same one for the same person in every language; the
-//   player can move them around, vbEditor), the verb and
-//   the rest have none yet, and take that person's shape when the sentence is correct
-const VB_SNAP = VB_FORMS.map(x => x[0]).filter(x => x !== 'round');
-const vbFun = s => (vbStore().own || {})[s] || s; // the player's own choice goes by the shape that person had
-// who: the sentence; p: its person (the same in a verb's round; in Mix one person can come more than once)
-function vbShapeOf(k, who, done, p = who) {
-  const m = vbShape();
-  if (m === 'changing') return done ? ((vb && vb.rows[who]) || {}).snap || 'wave' : 'round';
-  if (m === 'fun') return done || k === 0 ? vbFun((vbD().persons[p] || vbD().persons[0]).s) : 'plain';
-  return m;
-}
+// which shape a piece has now: every person has a shape of their own ("s" in verbs.json, the same one for the same person in every
+// language; her setup), the verb and the rest have none yet, and take that person's shape when the sentence is correct
+// p: the person
+const vbShapeOf = (k, done, p) => (done || k === 0 ? (vbD().persons[p] || vbD().persons[0]).s : 'plain');
 function vbShapes() {
   if (!vbD()) return;
   stageEl.querySelectorAll('.vbp').forEach(e => {
     const k = Number(e.dataset.k);
     e.style.setProperty(
       '--cp',
-      vbClip(
-        e.dataset.shape ||
-          vbShapeOf(
-            k,
-            Number(e.dataset.who),
-            'done' in e.dataset,
-            Number(e.dataset.p == null ? e.dataset.who : e.dataset.p)
-          ),
-        k
-      )
+      vbClip(vbShapeOf(k, 'done' in e.dataset, Number(e.dataset.p == null ? e.dataset.who : e.dataset.p)), k)
     );
   });
 }
 
-// ---------- the display: colours and the side of the safe place ----------
+// ---------- the display: the theme, the colours and the endings ----------
 // [what it is called, the custom property, its colour (hers, 17 Dec 2026)]; the words on a piece turn light or dark by themselves
 const VB_COLOURS = [
   ['Who', '--vc0', '#af4b8f'],
@@ -312,18 +249,6 @@ const vbCol = i => {
   const c = (vbStore()[vbColKey()] || [])[i];
   return /^#[0-9a-f]{6}$/i.test(c) ? c : (VB_THEMES[vbTheme()].cols || VB_COLOURS.map(x => x[2]))[i];
 };
-const vbSide = () => (vbStore().side === 'left' ? 'left' : 'right');
-// how the pieces look (css/37-verbs.css), to choose from; Fun is the default (her choice)
-const VB_SHAPES = [
-  ['round', 'Round'],
-  ['wave', 'Wave'],
-  ['pebble', 'Pebble'],
-  ['bolt', 'Bolt'],
-  ['steps', 'Steps'],
-  ['changing', 'Changing'],
-  ['fun', 'Fun :)']
-];
-const vbShape = () => (VB_SHAPES.find(x => x[0] === vbStore().shape) || ['fun'])[0];
 // the verb's ending lit: on unless switched off (her wish, 18 Dec 2026)
 const vbEnds = () => (vbStore().ends === 'off' ? 'off' : 'on');
 // Mix: who is in a board (More options; games/verbs-mix.js)
@@ -335,14 +260,13 @@ const VB_WHO = [
 ];
 const vbWho = () => (VB_WHO.find(x => x[0] === vbStore().who) || VB_WHO[0])[0];
 function vbDress() {
-  vbEditor();
   vbShapes();
   VB_COLOURS.forEach(([, p], i) => {
     const c = vbCol(i);
     stageEl.style.setProperty(p, c);
     stageEl.style.setProperty(p + 't', thInk(c)[0]); // dark words on a light colour (games/three.js)
     const x = stageEl.querySelector(`[data-vbcol="${i}"]`);
-    if (x && x.value !== c) x.value = c;
+    if (x && x !== document.activeElement) x.value = c; // (not while a code is being typed)
   });
   const box = stageEl.querySelector('.vb'),
     id = vbTheme(),
@@ -352,13 +276,15 @@ function vbDress() {
   if (th.look) stageEl.dataset.vb2 = id;
   else delete stageEl.dataset.vb2;
   stageEl.dataset.vbends = vbEnds();
-  if (box) box.dataset.side = vbSide();
   // the theme's room, behind the round
   if ((was ? was.dataset.th : '') !== (box && th.room ? id : '')) {
     if (was) was.remove();
     if (box && th.room)
       stageEl.insertAdjacentHTML('afterbegin', `<div class="vbscene" data-th="${id}">${th.room()}</div>`);
   }
+  if (!box)
+    // the start bar stands at the bottom of the window (css/37-verbs.css)
+    stageEl.style.setProperty('--vbtop', Math.round(stageEl.getBoundingClientRect().top + scrollY) + 'px');
   if ($('#vbsh')) $('#vbsh').textContent = th.safe || 'Safe place';
   // what the theme puts at the top of the safe place
   const fx = $('#vbfx');
@@ -378,35 +304,9 @@ function vbDress() {
     .forEach(b =>
       b.setAttribute(
         'aria-pressed',
-        b.dataset.v ===
-          { side: vbSide, shape: vbShape, theme: vbTheme, ends: vbEnds, who: vbWho }[b.dataset.vbset]()
+        b.dataset.v === { theme: vbTheme, ends: vbEnds, who: vbWho }[b.dataset.vbset]()
       )
     );
-}
-// Fun: give a person another shape. Whoever had it gets this person's old one, so every shape is there once
-let vbSel = 0;
-function vbEditor() {
-  const el = $('#vbed');
-  if (!el) return;
-  el.hidden = vbShape() !== 'fun';
-  if (el.hidden) return;
-  const ps = vbD().persons,
-    i = Math.min(vbSel, ps.length - 1),
-    now = vbFun(ps[i].s),
-    piece = (w, shape, la) =>
-      `<span class="vbp k0" data-k="0" data-shape="${shape}"${la ? vbLa() : ''}><b>${esc(w)}</b></span>`;
-  el.innerHTML =
-    `<p>Click a person, then a shape. If somebody else has it, they swap.</p><div role="group" aria-label="Who">${ps.map((p, k) => `<button type="button" data-vbwho="${k}" aria-pressed="${k === i}">${piece(p.w, vbFun(p.s), 1)}</button>`).join('')}</div>` +
-    `<div role="group" aria-label="Shape">${VB_FORMS.map(([id, n]) => `<button type="button" data-vbform="${id}" aria-pressed="${id === now}">${piece(n, id)}</button>`).join('')}<button type="button" data-vbreset="fun">Reset shapes</button></div>`;
-}
-function vbGive(shape) {
-  const all = [...new Set(VB_FORMS.map(x => x[0]))],
-    s = vbD().persons[Math.min(vbSel, vbD().persons.length - 1)].s,
-    old = vbFun(s),
-    other = all.find(x => x !== s && vbFun(x) === shape),
-    fun = Object.assign({}, vbStore().own, { [s]: shape });
-  if (other) fun[other] = old;
-  vbPut({ own: fun });
 }
 const vbPick = (name, k, list) =>
   `<div role="group" aria-label="${name}"><span>${name}</span>${list.map(([v, n]) => `<button type="button" data-vbset="${k}" data-v="${v}">${n}</button>`).join('')}</div>`;
@@ -418,43 +318,45 @@ const VB_GAP = ['vd', 'vf']
   )
   .join('');
 const vbGap = () => `<svg class="vbgap" width="0" height="0" aria-hidden="true">${VB_GAP}</svg>`;
-const vbThemes = () =>
-  `<div class="vbthemes">${vbPick(
+// on the start page and under a round; open or closed, it stays that way
+const vbAdjust = () =>
+  `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div>${vbPick(
     'Theme',
     'theme',
     Object.entries(VB_THEMES)
       .filter(([, t]) => vbPlays(t))
       .map(([k, t]) => [k, t.name])
-  )}</div>`;
-const vbAdjust = () =>
-  vbThemes() +
-  `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div><div role="group" aria-label="Colours">${VB_COLOURS.map(([n], i) => `<label><input type="color" data-vbcol="${i}" value="${vbCol(i)}"><span>${n}</span></label>`).join('')}<button type="button" data-vbreset>Reset colours</button></div>` +
-  vbPick('Pieces', 'shape', VB_SHAPES) +
-  vbPick('Safe place', 'side', [
-    ['left', 'Left'],
-    ['right', 'Correct']
-  ]) +
-  vbPick('Endings', 'ends', [
+  )}<div role="group" aria-label="Colours"><span>Colours</span>${VB_COLOURS.map(
+    ([n, p], i) =>
+      `<div class="vbcl"><button type="button" class="vbsw" data-vbsw="${i}" style="--sw:var(${p})" aria-expanded="false" aria-label="${n}: pick a colour"></button><label><span>${n}</span><input type="text" data-vbcol="${i}" value="${vbCol(i)}" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${n}: hex code"></label></div>`
+  ).join('')}<button type="button" data-vbreset>Reset colours</button></div>${vbPick('Endings', 'ends', [
     ['on', 'On'],
     ['off', 'Off']
-  ]) +
-  '</div><div id="vbed" class="vbed" hidden></div></details>';
+  ])}</div></details>`;
+function vbPaint(i, hex) {
+  const col = VB_COLOURS.map((_, k) => vbCol(k));
+  col[i] = hex;
+  vbPut({ [vbColKey()]: col });
+  vbDress();
+}
 document.addEventListener('input', e => {
   const x = e.target;
   if (!x.dataset || x.dataset.vbcol == null) return;
-  const col = VB_COLOURS.map((_, i) => vbCol(i));
-  col[x.dataset.vbcol] = x.value;
-  vbPut({ [vbColKey()]: col });
-  vbDress();
+  const hex = pkCode(x.value);
+  if (hex) vbPaint(Number(x.dataset.vbcol), hex);
+});
+document.addEventListener('focusout', e => {
+  // half a code goes back to the colour it was
+  const x = e.target;
+  if (x.dataset && x.dataset.vbcol != null) x.value = vbCol(Number(x.dataset.vbcol));
 });
 // (a named function: the start-up order check reads into the ones written inside addEventListener)
 function vbSwitch(e) {
-  const b = e.target.closest && e.target.closest('[data-vbset], [data-vbreset], [data-vbwho], [data-vbform]');
+  const b = e.target.closest && e.target.closest('[data-vbset], [data-vbreset], [data-vbsw]');
   if (!b) return;
   const d = b.dataset;
-  if (d.vbwho) vbSel = Number(d.vbwho);
-  else if (d.vbform) vbGive(d.vbform);
-  else vbPut(d.vbset ? { [d.vbset]: d.v } : d.vbreset === 'fun' ? { own: {} } : { [vbColKey()]: [] });
+  if (d.vbsw) return pkOpen(b, vbCol(Number(d.vbsw)), hex => vbPaint(Number(d.vbsw), hex));
+  vbPut(d.vbset ? { [d.vbset]: d.v } : { [vbColKey()]: [] });
   if (d.vbset === 'who') {
     // the start bar's minutes change with who is in: the picked size, clicked again, updates it
     const now = stageEl.querySelector('.vbset [data-k="n"] [aria-pressed="true"]');
@@ -467,6 +369,7 @@ function vbSwitch(e) {
     return;
   }
   vbDress();
+  vbFit();
 }
 document.addEventListener('click', vbSwitch);
 document.addEventListener(
@@ -506,11 +409,11 @@ SUI.vrb = cfg => {
   // a theme that plays Mix only: the places in the picture are the sizes of a set
   if (th.mix)
     return {
-      html: `<div class="vbset vbthemed vbmx" data-n="${cfg.n}">${vbThemes()}${vbGap()}<div class="vbwall"><div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
+      html: `<div class="vbset vbthemed vbmx" data-n="${cfg.n}">${vbGap()}<div class="vbwall"><div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
  <div class="vbspots" role="group" aria-label="How many verbs?" data-k="n">${VB_MIX.map(
    (n, i) =>
      `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}" style="${at(th.spots[i])}"><span class="vbtag"><b>${pl(n, 'verb')}</b><span>${th.places[i]}</span></span></button>`
- ).join('')}</div></div></div>${vbFromBox()}</div>
+ ).join('')}</div></div></div>${vbFromBox()}${vbAdjust()}</div>
  <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span><div class="vbwhos" role="group" aria-label="Who is in">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div><div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`,
       upd: c => {
         const box = stageEl.querySelector('.vbset'),
@@ -523,6 +426,7 @@ SUI.vrb = cfg => {
         $('#vbdemo').innerHTML = x ? vbStrip(x) : '';
         vbFromUpd();
         vbShapes();
+        vbFit();
         $('#dsum').textContent = th.places[VB_MIX.indexOf(n)];
         $('#sinfo').textContent =
           `${pl(n, 'verb')}, ${pl(n * vbWhoIdx().length, 'sentence')}, about ${pl(mins(n), 'minute')}`;
@@ -531,7 +435,7 @@ SUI.vrb = cfg => {
   return {
     html: th.world
       ? // a theme: the verbs are places in a picture (games/verbs-art.js)
-        `<div class="vbset vbthemed" data-v="${cfg.t}">${vbThemes()}${vbGap()}<div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
+        `<div class="vbset vbthemed" data-v="${cfg.t}">${vbGap()}<div class="vbworld">${th.world()}<div class="vbtitle"><h3 class="vbttl">${th.title}</h3><p>${th.line}</p></div>
  <div class="vbspots" role="group" aria-label="Which verb?" data-k="t">${vbD()
    .verbs.map(
      (v, i) =>
@@ -539,9 +443,9 @@ SUI.vrb = cfg => {
    )
    .join(
      ''
-   )}</div>${th.shut.map(p => `<span class="vbshut" style="${at(p)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="4.500" y="10.500" width="15" height="11" rx="2.500" fill="currentColor"/></svg></span>`).join('')}</div></div>
+   )}</div>${th.shut.map(p => `<span class="vbshut" style="${at(p)}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.500 11V7.500a4.500 4.500 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="4.500" y="10.500" width="15" height="11" rx="2.500" fill="currentColor"/></svg></span>`).join('')}</div>${vbAdjust()}</div>
  <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="vbdemo" aria-hidden="true"><em id="vbden" hidden></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`
-      : `<div class="vbset" data-v="${cfg.t}">${vbThemes()}<div class="vbhero"><div><h3 class="vbttl">Verbs <small class="dvtest">test mode</small></h3><p>One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.</p></div>
+      : `<div class="vbset" data-v="${cfg.t}"><div class="vbhero"><div><h3 class="vbttl">Verbs <small class="dvtest">test mode</small></h3><p>One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.</p></div>
  ${vbGap()}<div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div></div>
  ${
    vbFour()
@@ -556,7 +460,7 @@ SUI.vrb = cfg => {
      : ''
  }
  <div class="vbsize" id="vbsize" hidden><h4 id="vbnh">How many verbs?</h4><div class="vbsz" role="group" aria-labelledby="vbnh" data-k="n">${VB_MIX.map(n => `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}">${n}</button>`).join('')}</div>
- <details class="vbmore"><summary>More options</summary><div><h4 id="vbwh">Who</h4><div class="vbsz" role="group" aria-labelledby="vbwh">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div></details></div>${vbFromBox()}</div>
+ <details class="vbmore"><summary>More options</summary><div><h4 id="vbwh">Who</h4><div class="vbsz" role="group" aria-labelledby="vbwh">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div></details></div>${vbFromBox()}${vbAdjust()}</div>
  <div class="gofoot vbgo"><span class="gico" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46">${VB_V}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       const box = stageEl.querySelector('.vbset'),
@@ -572,6 +476,7 @@ SUI.vrb = cfg => {
       $('#vbden').textContent = x ? x.en : '';
       $('#vbdemo').innerHTML = x ? vbStrip(x) : '';
       vbShapes();
+      vbFit();
       $('#dsum').innerHTML = mix
         ? `Mix, ${pl(n, 'verb')}, about ${pl(mins(n), 'minute')}`
         : `${th.places ? th.places[Number(c.t) - 1] + ': ' : ''}<i${vbLa()}>${esc(v.name)}</i>${th.world ? '' : `, ${v.forms.length} sentences, about 2 minutes`}`;
@@ -617,11 +522,110 @@ function vrbGo(cfg) {
   }
   vbBoard(s, mix ? s.q.verbs[0] : vbVerb(cfg.t));
 }
-// long verbs get more room (nos desvestimos), and smaller letters when they are very long (nos cepillamos los dientes)
-const vbWide = s => {
-  const n = s.mix && vbAt() === 1 ? Math.max(...s.rows.map(r => r.w[1].length)) : 0;
-  return n > 17 ? ' wide wider' : n > 11 ? ' wide' : '';
-};
+// ---------- every word fits its piece (1 Jan 2027: nothing is cut off any more) ----------
+// The columns share the width by what is in them: a column whose words need more gets it from the ones that have room. A word that
+// still doesn't fit gets smaller letters, it alone.
+// need: what the words need on one line; least: with the phrases on two lines
+function vbShare(width, need, least, like) {
+  const sum = l => l.reduce((a, b) => a + b, 0),
+    all = sum(need),
+    low = sum(least);
+  if (low >= width) return least.map(n => (n * width) / low);
+  if (all >= width) return least.map((n, i) => n + ((need[i] - n) * (width - low)) / (all - low));
+  const fix = need.map(() => false);
+  let w = [];
+  for (let go = true; go;) {
+    go = false;
+    const left = width - need.reduce((a, n, i) => a + (fix[i] ? n : 0), 0),
+      rest = like.reduce((a, l, i) => a + (fix[i] ? 0 : l), 0);
+    w = need.map((n, i) => (fix[i] ? n : (left * like[i]) / rest));
+    for (let i = 0; i < need.length; i++) if (!fix[i] && need[i] > w[i]) fix[i] = go = true;
+  }
+  return w;
+}
+const VB_SMALL = 13; // smaller than this: on two lines instead
+function vbShrink(bs) {
+  bs = [...bs];
+  const tight = () =>
+    bs
+      .map(b => [b, b.clientWidth, b.scrollWidth, parseFloat(getComputedStyle(b).fontSize)])
+      .filter(([, has, needs]) => has > 0 && needs > has);
+  bs.forEach(b => {
+    b.style.fontSize = '';
+    b.classList.remove('two');
+  });
+  tight().forEach(([b, has, needs, f]) => {
+    const z = (f * (has - 1)) / needs,
+      two = z < VB_SMALL && b.textContent.includes(' ');
+    b.classList.toggle('two', two);
+    b.style.fontSize = (two ? VB_SMALL : z).toFixed(1) + 'px';
+  });
+  // a long word on one of the two lines
+  tight().forEach(([b, has, needs, f]) => (b.style.fontSize = ((f * (has - 1)) / needs).toFixed(1) + 'px'));
+}
+function vbFit() {
+  vbWatch();
+  const box = stageEl.querySelector('.vb'),
+    cols = box && box.querySelector('.vbcols');
+  if (cols) {
+    const css = getComputedStyle(cols),
+      px = v => parseFloat(v) || 0,
+      wide = cols.clientWidth - px(css.paddingLeft) - px(css.paddingRight) - 2 * px(css.columnGap),
+      last = vbAt() === 2,
+      text = [0, 1, 2].map(k => {
+        const ps = [...cols.querySelectorAll(`[data-c="${k}"]`)],
+          c = getComputedStyle(ps[0]);
+        ps.forEach(p => (p.firstChild.style.fontSize = ''));
+        const full = ps.map(p => p.firstChild.scrollWidth + 3),
+          two = ps.map((p, n) => {
+            const t = p.textContent,
+              long = Math.max(...t.split(' ').map(x => x.length)) / t.length;
+            return full[n] * (t.includes(' ') ? Math.max(0.6, long) * 0.95 : 1); // (0.95: and a little smaller)
+          });
+        return [Math.max(...full), px(c.paddingLeft) + px(c.paddingRight), Math.max(...two)];
+      }),
+      fr = w => w.map(x => `minmax(0, ${x.toFixed(1)}fr)`).join(' '),
+      row = box.querySelector('.vbsafe ol');
+    box.style.setProperty(
+      '--c3',
+      fr(
+        vbShare(
+          wide,
+          text.map(t => t[0] + t[1]),
+          text.map(t => t[2] + t[1]),
+          last ? [1.35, 1.35, 1] : [1, 1.05, 1.5]
+        )
+      )
+    );
+    // the rows of the safe place have smaller letters (0.38 to 0.42) and less room round them
+    box.style.setProperty(
+      '--l3',
+      fr(
+        vbShare(
+          row.clientWidth - px(getComputedStyle(row).paddingLeft) - 8,
+          text.map(t => t[0] * 0.91 + t[1] - 9),
+          text.map(t => t[2] * 0.91 + t[1] - 9),
+          last ? [3.6, 3.6, 2.8] : [3, 3.1, 4]
+        )
+      )
+    );
+  }
+  vbShrink(stageEl.querySelectorAll('.vbp b'));
+}
+// again when the page gets another width (the window, or the Library folding away)
+let vbWidth = 0,
+  vbEye = null;
+function vbWatch() {
+  if (vbEye || !window.ResizeObserver) return;
+  vbEye = new ResizeObserver(() => {
+    if (stageEl.clientWidth === vbWidth || mode !== 'vrb') return;
+    vbWidth = stageEl.clientWidth;
+    if (stageEl.querySelector('.vbp')) vbFit();
+  });
+  vbEye.observe(stageEl);
+}
+if (document.fonts)
+  document.fonts.ready.then(() => mode === 'vrb' && stageEl.querySelector('.vbp') && vbFit());
 // one verb's board: a sentence for every person (in Mix the persons picked in More options), in their order
 function vbBoard(s, v) {
   let rows = s.mix ? vbMixRows(v) : vbRows(v);
@@ -656,13 +660,14 @@ function vbBoard(s, v) {
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
     (s.mix ? progHTML(Object.assign({ m: 'vrb' }, s.q), 'Mix', 'Verb') : '') + // the verbs done, on top (her wish)
-    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}${vbWide(s)}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
+    `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
     `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
     `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${vbCols()
       .map((n, k) => `<span class="vbsock k${k}" data-n="${tr(n)}"></span>`)
       .join('')}</div></div>` +
     `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${vbCols()[k]}"${k === vbAt() && s.given ? ' class="given" inert' : ''}>${c.map((x, i) => `<button type="button" class="vbp k${k}${vbRole(k)}" data-k="${k}" data-who="${i}" data-p="${k === 0 ? x.p : i}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${vbWord(x.w, x.part)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}${vbGap()}</div>`;
   vbDress();
+  vbFit();
   stageEl.querySelector('.vbplay').onclick = e => vbClick(s, e);
   vbAsk(s);
 }
@@ -700,6 +705,7 @@ function vbTray(s) {
       : '';
   });
   vbShapes();
+  vbShrink(stageEl.querySelectorAll('.vbtray .vbp b'));
 }
 function vbClick(s, e) {
   if (!vbLive(s) || s.busy) return;
@@ -862,7 +868,7 @@ async function vbHome(s, at) {
           easing: ease,
           fill: 'forwards'
         });
-    if (['changing', 'fun'].includes(vbShape())) await vbWait(380); // time to see them change
+    await vbWait(380); // time to see them change
     if (!vbLive(s)) return;
     tray.classList.add('joined');
     slide(ps[0], b.left - a.right - gap);
@@ -889,6 +895,7 @@ async function vbHome(s, at) {
   }
   li.innerHTML = vbRow(s.rows[at]);
   vbShapes();
+  vbShrink(li.querySelectorAll('.vbp b'));
   li.classList.add('in');
   if (s.rows[at].star) li.classList.add('star');
   vbCount(s);

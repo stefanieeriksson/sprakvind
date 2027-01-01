@@ -15,11 +15,12 @@ Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes 
 - Player texts say "correct", not "right" (her word). A gives the answer away; that's fine, it counts all the same (her call).
 - The arrows ‹ › (keys ← →) go to another sentence, without a sound (her call). A selected word is read aloud, and the whole sentence after the third one; Q repeats whatever was heard last, A reads the sentence of the question that is up.
 - The third column is called "?" until it has a good name.
-- "Adjust display" (a fold under the game): the colours of each piece and the background (the defaults are hers), the
-  shape of the pieces (Round, Wave, Pebble, Bolt, Steps; Changing: round on the board, and a correct
-  sentence turns into a random other shape; Fun :): every person has a shape of their own, the verb and the rest get it when the
-  sentence is correct; Fun is the default), and
-  the safe place on the right (default) or the left. Kept on the device. The safe place's rows stand level with the rows of the who column.
+- "Adjust display", on the start page and under the game: the theme, the colours (a swatch with a picker, and the hex code to type;
+  `js/games/verbs-picker.js`) and the lit endings. Kept on the device. Gone on 1 Jan 2027 (her call): the other shapes, moving the
+  persons' shapes around, and the safe place on the left. The safe place's rows stand level with the rows of the who column.
+- No word is cut off (`vbFit`): the columns share the width by what is in them, a word that still doesn't fit gets smaller letters, and a
+  phrase two lines before its letters get smaller than 13 px.
+- The start bar always stands at the bottom of the window, however many packs there are.
 - A star left of a person's spot: that sentence was right on the first try. The number of them stands in the safe place.
 - The whole set of persons, formal ones and *ihr* / *vosotros* included ("You (formal) are tired"): a verb with a hole in it looks
   finished when it isn't.
@@ -58,7 +59,7 @@ picture are the sizes of a set (4, 7, 12), with Who is in under it. Same rules a
   picked. One adjective comes twice a round, for one person and for several (*trött, trötta*). No word progress (her call).
 - `persons`: `w`, `en`, `k` (the English form: 0 I, 1 you / we / they, 2 he / she), `g` (m, f, p = several, `*` = m or f at random).
 - A person's `s` is its shape in Fun: every person its own, and the same one for the same person in every language (*yo, ich, jag,
-  わたしは* = wave). Under "Adjust display" the shapes can be moved around (kept on the device). The setup in the files is hers (17 Dec 2026).
+  わたしは* = wave). The setup in the files is hers (17 Dec 2026).
 - `verbLast` (Japanese): the given verb stands last. `(わたしは)` in brackets = people leave it out; the sentence is read without it.
 - `verbs`: four, each with its `forms` in the order of the persons, `say` (the English around it, `VB_EN` in verbs.js) and
   `rest` (its list).
@@ -199,7 +200,7 @@ gender at random, as in a verb's round). A verb with no third word at all is nev
 **Which verbs** (her design, 1 Jan 2027): one or more verb packs picked in the Library, the same pick as in the other games. Nothing
 picked = every open verb pack that has content in the language; locked packs never. Other packs in the pick (Café, Adjectives) are
 skipped here; a pick without any verb pack, or only ones without content, plays everything, and a line says so. The start page shows
-the packs as pills (× takes one out; "Use everything"). The endings can still come from any pack. A pack's verbs come from
+the packs as pills (× takes one out, also when everything plays: then the others become the pick; "Use everything"). The endings can still come from any pack. A pack's verbs come from
 `languages/<code>/verbs/<pack>.json`; without that file from `more` in verbs.json, and a pack with fewer than 4 verbs isn't listed.
 Half of the endings are the verb's own, the rest general ones and pack words. DNA's Action
 counts too, whole or by group (her wish): the verbs behind its present-tense words in the open groups (*soy, es* → *ser*), so a new
