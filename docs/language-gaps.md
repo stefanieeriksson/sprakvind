@@ -10,7 +10,7 @@ remove it.
 - Market voiced orders (Test mode, 18 Dec 2026; games/market-voiced.js): every goods shop and the mixed market have
   them in en, sv, es, de and fr. The services (pharmacy, booking desk, ticket office, fix-it service, restaurant) have
   none in any language: the code only uses voiced orders in goods shops, and there is no recipe for services yet.
-- Voiced sentences and orders: none in Japanese.
+- Voiced sentences: none in Japanese. Voiced orders: only the Café there (a trial, 32 orders, 1 Jan 2027; their numbers stay as written).
 - Short voiced lines (recipe "Voiced short lines", 18 Dec 2026): pack by pack, not ja.
 
 ## French
