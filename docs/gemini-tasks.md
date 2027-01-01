@@ -591,6 +591,37 @@ equals `forms`, every ending has at most 3 words and 16 characters, no doubles w
 `general.json`). In the description: the number of verbs and endings, what was skipped and why, ten endings you like, and anything the format can't
 express. Don't wait for an answer: go on with the next pack.
 
+## Recipe: Verb endings: DNA Action
+
+**Why:** the game Verbs plays DNA's Action pack (`dact`) through the verb packs, which only have the present tense. The other half of Action, the past
+and the polite forms (*era, tenía, quería, podría*; *was, had, would, should*), is where the forms look alike, and nothing plays it. This gives each
+of them a board with every person (Stefanie's OK, 1 Jan 2027). The finished example is `languages/es/verbs/dact.json`; read it first, then "DNA's
+Action" in `docs/verbs.md` (the format) and the recipe "Verb endings" above: its rules hold here too, except where this one says otherwise.
+
+**Input:** a Language (`en`, `es`, `de`, `fr`, `sv`; not ja). Optionally Own (endings per board, default 10).
+
+**Do:** `languages/<code>/verbs/dact.json`, one board for each verb form in `languages/<code>/packs/dact.json` that isn't a plain present tense in the verb
+packs' files (`languages/<code>/verbs/*.json`), in the pack's order.
+- **One board can hold several words** of the pack (*fui* and *fue*; *was* and *were*): all their places go in `i`. Two words with different verbs or tenses never share one.
+- **Leave out:** the present forms that a verb pack's file has; and, in `skip` with the reason, the words with no person (*hay*, *il y a*, *es gibt*, *det finns*, *there is*).
+- **English pack:** also *don't / doesn't* and *didn't* (the endings are verbs: "like tea", "know why"), *will, may, might, used to, have to / has to, want to*.
+- **German:** the perfect is a board per word: `forms` = *habe, hast, hat* … or *bin, bist, ist* …, `tail` = *gemacht, gegangen* (it stands last: "ich bin gestern nach Hause gegangen").
+- **French:** the perfect whole in the form (*ai fait, as fait*), no `tail`. With *être* the form agrees: masculine for *je* and *tu*, *elle est allée*,
+  plural for *nous, vous, ils*.
+- **Swedish:** one form for everybody, `["hade"]`.
+- `en`: one form when it is the same for everybody (`["wanted"]`), two for base and he / she (`["have to", "has to"]`), three for I, you / we / they, he / she
+  (`["was", "were", "was"]`). The same in the third item of an ending (`["miedo", "scared", ["was", "were", "was"]]`). In the English pack: Swedish, one form.
+- `takes` only as in the present tense of the same verb (*tenía*: thing, animal), never `act`. No `ends`.
+
+**The endings** (10 per board): short as always (1 to 3 words, at most 16 characters, German 18), and every one works for every person.
+- **About half have one of DNA's own small words** from `dwho`, `dptm` or `dplot` (*algo, otro, todo, aquí, ayer, también, demasiado*): *quería* **algo más**, *tenía* **otro plan**.
+  Spread them: no small word in more than about a third of the boards, and never words that change with the person (*conmigo, mi*).
+- The tense fits: *ayer* with a past form is fine, *mañana* with *podría* too. Not all ten with a time word.
+- Two boards with the same English (*podía* and *podría*, both "could") get endings that show the difference: what somebody was able to, and what somebody could do now.
+
+**Check, PR:** as in "Verb endings", and every word of `dact` is on a board, in `skip` or a present form in a verb pack's file (list the last ones in the PR). Branch
+`lang/<code>-verbs-dact-<date>`. In the description: the boards, the words left out and why, ten endings you like.
+
 ## Recipe: Slot lists
 
 **Why:** the shared lists of swappable phrases for slots (docs/slots.md, her design 18 Dec 2026): one file per
