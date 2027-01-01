@@ -158,8 +158,8 @@
     {
       "v": "whirlwind@4",
       "lv": "decoy",
-      "t": "さっき、ハンモックを もらいました！ もう ベッドは いりません。はちうえを みっつと、ろうそくを にほんと、えを いちまい ください。へやを しまに します。",
-      "en": "Somebody’s just given me a hammock! I don’t need a bed any more. Three pot plants, two candles and a picture, please. I’m turning my room into an island.",
+      "t": "さっき、ハンモックを もらいました！ もう ベッドは いりません。はちうえを みっつと、ろうそくを にほんと、えを いちまい ください。こんやから、へやで キャンプです。",
+      "en": "Somebody’s just given me a hammock! I don’t need a bed any more. Three pot plants, two candles and a picture, please. From tonight I’m camping in my room.",
       "items": [
         {
           "w": "はちうえ",
@@ -414,23 +414,23 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "かわりに",
-        "もう"
+        "もう",
+        "まだ",
+        "だけ"
       ],
       "keep": 1,
-      "why": "the sofa belongs to the dog now, an armchair instead: 1 and 1",
-      "t": "うちの ソファは もう いぬの ものです。とりかえすのは めんどうです。かわりに、グレーの アームチェアを ひとつと、ちいさい ランプを ひとつ、となりに おきます。",
-      "en": "Our sofa belongs to the dog now. Getting it back is too much trouble. Instead, I’ll put a grey armchair and a small lamp next to it.",
+      "why": "the dog has one already, the cat and he don’t yet: 2 grey sofas; only he needs a lamp: 1",
+      "t": "うちの ソファは、もう いぬの ものです。ねこと ぼくのは、まだ ありません。グレーの ソファを、たりない ぶんだけ おねがいします。ランプは、ほんを よむ ぼくにだけ いります。",
+      "en": "The sofa we’ve got belongs to the dog now. The cat and I haven’t got ours yet. Grey sofas, please, just the ones that are missing. Only I need a lamp, because I read.",
       "items": [
         {
-          "w": "アームチェア",
-          "q": 1,
+          "w": "ソファ",
+          "q": 2,
           "col": "gure"
         },
         {
           "w": "ランプ",
-          "q": 1,
-          "size": "small"
+          "q": 1
         }
       ],
       "id": "muebles-25"
@@ -441,9 +441,9 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "chairs are only in the name of the game, the losers get a sofa: 1",
-      "t": "かいしゃの パーティーで、いすとりゲームを します。まけた ひとは どこに すわるのか、だれも せつめい しませんでした。まけた ひとの ために、おおきい ソファを ひとつ よういします。",
-      "en": "We’re playing musical chairs at the office party. Nobody explained where the losers are supposed to sit. I’ll arrange one big sofa for them.",
+      "why": "the four chairs are already at the office, the losers get a sofa: 1",
+      "t": "かいしゃの パーティーで、いすとりゲームを します。いすは かいしゃに よんきゃく あります。まけた ひとは どこに すわるのか、だれも せつめい しませんでした。まけた ひとの ために、おおきい ソファを ひとつ よういします。",
+      "en": "We’re playing musical chairs at the office party. The office has four chairs. Nobody explained where the losers are supposed to sit. I’ll arrange one big sofa for them.",
       "items": [
         {
           "w": "ソファ",
@@ -520,8 +520,8 @@
       "hard": 1,
       "keep": 1,
       "why": "she says bed, but it’s the dark that is the problem: 2 yellow lamps",
-      "t": "ははは「ベッドが かたくて ねむれない」と いいます。ほんとうは、くらいのが こわいんです。きいろい ランプを ふたつ、だまって おいて きます。",
-      "en": "Mum says her bed is too hard to sleep in. Really she’s afraid of the dark. I’ll leave two yellow lamps there and say nothing.",
+      "t": "ははは「やわらかい ベッドが ひとつ ほしい」と いいます。いまのは かたくて ねむれないそうです。ほんとうは、くらいのが こわいんです。きいろい ランプを ふたつ、だまって おいて きます。",
+      "en": "Mum says she wants a soft bed. She says hers is too hard to sleep in. Really she’s afraid of the dark. I’ll leave two yellow lamps there and say nothing.",
       "items": [
         {
           "w": "ランプ",
@@ -536,16 +536,17 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "でも"
+        "でも",
+        "ずつ"
       ],
       "keep": 1,
-      "why": "he says he needs nothing, but he gets something anyway: 1 and 1",
-      "t": "となりの おじいさんは「ほしい ものは ありません」と おっしゃいます。でも、おへやが くらくて さびしいです。しろい ランプと はちうえを ひとつずつ、ドアの まえに おきます。",
-      "en": "The old man next door says there’s nothing he wants. But his room is dark and lonely. I’ll leave a white lamp and a pot plant outside his door, one of each.",
+      "why": "he says one, but he has two dark rooms, one lamp in each: 2, and 1 plant",
+      "t": "となりの おじいさんは「しろい ランプは ひとつで いいです」と おっしゃいます。でも、おへやは ふたつとも くらいので、ひとつずつ そっと おいて きます。ドアの まえには、はちうえも ひとつ おきます。",
+      "en": "The old man next door says one white lamp is fine. But both his rooms are dark, so I’ll quietly leave one in each. And I’ll put a pot plant outside his door too.",
       "items": [
         {
           "w": "ランプ",
-          "q": 1,
+          "q": 2,
           "col": "shiro"
         },
         {
@@ -561,9 +562,9 @@
       "lv": "chatty",
       "hard": 1,
       "keep": 1,
-      "why": "one on the right of the door, one on the left: 2 big",
-      "t": "きんじょの ひとは、ぼくの いえを「おしろ」と よびます。ぼくが たのんだからです。おしろなので、ドアの みぎにも ひだりにも、おおきい はちうえが ひつようです。",
-      "en": "The neighbours call my house “the castle”, because I asked them to. Since it’s a castle, there has to be a big pot plant on the right of the door and one on the left.",
+      "why": "two guards are needed, a big plant instead of each: 2 big",
+      "t": "きんじょの ひとは、ぼくの いえを「おしろ」と よびます。ぼくが たのんだからです。おしろの ドアには、もんばんが ふたり ひつようです。だれも きて くれないので、かわりに おおきい はちうえを たたせます。",
+      "en": "The neighbours call my house “the castle”, because I asked them to. A castle door needs two guards. Nobody wants the job, so I’ll stand big pot plants there instead.",
       "items": [
         {
           "w": "はちうえ",
@@ -571,7 +572,10 @@
           "size": "big"
         }
       ],
-      "id": "muebles-32"
+      "id": "muebles-32",
+      "dna": [
+        "かわりに"
+      ]
     },
     {
       "v": "fussy@4",
@@ -579,9 +583,9 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "the mirror is not straight, he takes pictures: 3 small",
-      "t": "この かがみは、みぎが すこし ひくく ありませんか。きいても「まっすぐです」と いわれそうです。ちいさい えを さんまい かって、じぶんで まっすぐ かけます。",
-      "en": "Isn’t this mirror a little lower on the right? If I ask, they’ll only tell me it’s straight. I’ll buy three small pictures and hang them straight myself.",
+      "why": "the two mirrors already hang at home, crooked; now he hangs pictures: 3 small",
+      "t": "うちの おおきい かがみは、ふたつとも みぎが すこし ひくいです。かけた ひとは「まっすぐです」と いいます。ちいさい えを さんまい、こんどは じぶんで まっすぐ かけます。",
+      "en": "Both of the big mirrors in my home are a little lower on the right. The person who hung them says they’re straight. I’ll hang three small pictures straight, and this time I’ll do it myself.",
       "items": [
         {
           "w": "え",
@@ -616,22 +620,25 @@
       "lv": "chatty",
       "hard": 1,
       "keep": 1,
-      "why": "the bed is for the daughter, the lamp for him: 1 and 1",
-      "t": "むすめが、きょうから ひとりで ねます。ちいさい しろい ベッドは むすめの へやに おきます。さびしいのは ぼくなので、ランプは ぼくの へやに ひとつ つけて おきます。",
-      "en": "My daughter is sleeping on her own from today. The small white bed goes in her room. I’m the one who’ll be lonely, so I’ll leave one lamp on in mine.",
+      "why": "the bed is only for the daughter, a lamp in her room and one in his too: 1 and 2",
+      "t": "むすめが、きょうから ひとりで ねます。ちいさい しろい ベッドは むすめの へやに おきます。くらいのが こわいのは むすめで、さびしいのは ぼくです。ランプは、むすめの へやにも ぼくの へやにも つけて おきます。",
+      "en": "My daughter is sleeping on her own from today. The small white bed goes in her room. She’s the one who’s afraid of the dark, and I’m the one who’s lonely. I’ll leave a lamp on in her room and in mine.",
       "items": [
         {
           "w": "ベッド",
           "q": 1,
-          "size": "small",
-          "col": "shiro"
+          "col": "shiro",
+          "size": "small"
         },
         {
           "w": "ランプ",
-          "q": 1
+          "q": 2
         }
       ],
-      "id": "muebles-35"
+      "id": "muebles-35",
+      "dna": [
+        "も"
+      ]
     },
     {
       "v": "literal@5",
@@ -661,8 +668,8 @@
       "hard": 1,
       "keep": 1,
       "why": "Sofa is the dog’s name, bookcases keep the noise out: 2 brown",
-      "t": "となりの いぬは「ソファ」と いう なまえです。「ソファ、おりて」と、まいばん きこえます。ちゃいろい ほんだなを ふたつ かべの まえに ならべれば、すこし しずかに なるでしょう。",
-      "en": "The dog next door is called Sofa. Every night I hear “Sofa, get down”. If I put two brown bookcases against the wall, it should get a little quieter.",
+      "t": "となりの いぬは「ソファ」と いう なまえです。「ソファ、おりて」と、まいばん きこえます。ちゃいろい ほんだなを かべの まえに おけば、すこし しずかに なるでしょう。かべが ながいので、ふたつ おねがいします。",
+      "en": "The dog next door is called Sofa. Every night I hear “Sofa, get down”. If I put brown bookcases against the wall, it should get a little quieter. It’s a long wall, so two, please.",
       "items": [
         {
           "w": "ほんだな",
@@ -724,12 +731,13 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "じゃない"
+        "じゃない",
+        "だけ"
       ],
       "keep": 1,
-      "why": "not the red sofa but a black one, and two black vases: 1 and 2",
-      "t": "わたしが ほしいのは、あかい ソファじゃないです。みるだけで みみが いたく なります。くろい ソファを ひとつと、くろい かびんを ふたつ おきます。",
-      "en": "What I want isn’t a red sofa. Just looking at it makes my ears hurt. I’ll have one black sofa and two black vases.",
+      "why": "the sofa is not red but black, only the two vases are red: 1 and 2",
+      "t": "わたしが ほしい ソファは、あかいのじゃないです。みるだけで みみが いたく なります。くろいのです。あかいのは かびんだけで いいです。かびんは ふたつ おきます。",
+      "en": "The sofa I want isn’t the red one. Just looking at it makes my ears hurt. It’s the black one. The vases are the only red thing I need. I’ll have two of them.",
       "items": [
         {
           "w": "ソファ",
@@ -739,7 +747,7 @@
         {
           "w": "かびん",
           "q": 2,
-          "col": "kuro"
+          "col": "aka"
         }
       ],
       "id": "muebles-40"
@@ -796,16 +804,16 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "なければなりません"
+        "だけ"
       ],
       "keep": 1,
-      "why": "he has to give back both, broken by him or not: 2 white",
-      "t": "おおやさんに、しろい かびんを ふたつ かえさなければなりません。ひとつは わたしが わりました。もう ひとつは、はじめから われて いました。",
-      "en": "I have to give my landlord back two white vases. I broke one of them. The other was broken from the start.",
+      "why": "two are broken, but he only replaces the one he broke: 1 white",
+      "t": "おおやさんの しろい かびんが、ふたつとも われました。ひとつは はじめから われて いました。わたしが わった ぶんだけ、あたらしいのを かえします。",
+      "en": "Both of my landlord’s white vases are broken. One of them was broken from the start. I’ll replace only the one I broke.",
       "items": [
         {
           "w": "かびん",
-          "q": 2,
+          "q": 1,
           "col": "shiro"
         }
       ],
@@ -817,12 +825,12 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "a mirror can break, so plants and candles: 2 and 2 red",
-      "t": "ともだちの けっこんいわいに かがみを かんがえましたが、「われる ものは だめ」と ははに いわれました。はちうえ ふたつと あかい ろうそく にほんなら、われませんよね。",
-      "en": "I thought of a mirror as a wedding present for my friend, but Mum said nothing that can break. Two pot plants and two red candles won’t break, will they?",
+      "why": "a mirror can break, chairs and candles can’t: 2 and 2 red",
+      "t": "ともだちの けっこんいわいに、おおきい かがみを ひとつ かんがえましたが、「われる ものは だめ」と ははに いわれました。いす にきゃくと あかい ろうそく にほんなら、われませんよね。",
+      "en": "I thought of a big mirror as a wedding present for my friend, but Mum said nothing that can break. Two chairs and two red candles won’t break, will they?",
       "items": [
         {
-          "w": "はちうえ",
+          "w": "いす",
           "q": 2
         },
         {
@@ -879,8 +887,8 @@
       "hard": 1,
       "keep": 1,
       "why": "candles worry him, the small lamps are safe: 3",
-      "t": "かんりにんさんが、ロビーに ろうそくを ならべたいと おっしゃいました。とても すてきですが、ひが すこし しんぱいです。ちいさい ランプを みっつ、プレゼントしても いいでしょうか。",
-      "en": "The caretaker said he’d like to put candles in the lobby. It’s a lovely idea, but the flames worry me a little. Would it be all right if I gave him three small lamps?",
+      "t": "かんりにんさんが、ロビーに ろうそくを ごほん ならべたいと おっしゃいました。とても すてきですが、ひが すこし しんぱいです。ちいさい ランプを みっつ、プレゼントしても いいでしょうか。",
+      "en": "The caretaker said he’d like to put five candles in the lobby. It’s a lovely idea, but the flames worry me a little. Would it be all right if I gave him three small lamps?",
       "items": [
         {
           "w": "ランプ",
@@ -898,13 +906,13 @@
         "しか"
       ],
       "keep": 1,
-      "why": "only things he likes, and that’s these two: 1 and 1",
-      "t": "この へやには、ぼくの すきな ものしか おきません。ぼくが うつる おおきい かがみと、ぼくが すわる くろい アームチェアです。ほかの ものは、ろうかで まちます。",
-      "en": "I only keep things I like in this room. A big mirror with me in it, and a black armchair with me on it. Everything else can wait in the hallway.",
+      "why": "only he is allowed in: 1 armchair; a mirror in front and one behind: 2",
+      "t": "かぞくは さんにんですが、ぼくの へやには ぼくしか はいれません。くろい アームチェアは、はいれる ひとの ぶんを おねがいします。おおきい かがみは、ぼくの まえにも うしろにも おきます。",
+      "en": "There are three of us in the family, but I’m the only one allowed in my room. Black armchairs for everyone who’s allowed in, please. I’ll have a big mirror in front of me and one behind me.",
       "items": [
         {
           "w": "かがみ",
-          "q": 1,
+          "q": 2,
           "size": "big"
         },
         {
@@ -925,8 +933,8 @@
       ],
       "keep": 1,
       "why": "a candle on the left means one on the right too, one vase: 2 and 1",
-      "t": "たなの ひだりに ろうそくを いっぽん おいたら、みぎにも いっぽん ないと、おちついて ねむれません。まんなかは、しろい かびんを ひとつだけに します。",
-      "en": "If I put a candle on the left of the shelf, there has to be one on the right too, or I can’t sleep in peace. In the middle I’ll have just one white vase.",
+      "t": "たなには まだ なにも ありません。ひだりに ろうそくを いっぽん おくなら、みぎにも いっぽん おきます。そうしないと ねむれません。まんなかは、しろい かびんを ひとつだけに します。",
+      "en": "There’s nothing on the shelf yet. If I put a candle on the left, I’ll put one on the right too. Otherwise I can’t sleep. In the middle I’ll have just one white vase.",
       "items": [
         {
           "w": "ろうそく",
@@ -946,9 +954,9 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "the bed only says how big the turtle was: 1 big picture, 3 small plants",
-      "t": "きのう、ベッドくらい おおきい かめに のりました！ しゃしんが ないので、うみの おおきい えを いちまい かけます。まえに ちいさい はちうえを みっつ ならべると、しまに みえます。",
-      "en": "Yesterday I rode on a turtle as big as a bed! I haven’t got a photo, so I’ll hang up one big picture of the sea. Three small pot plants in front of it will look like islands.",
+      "why": "the two beds only say how big the turtle was: 1 big picture, 3 small plants",
+      "t": "きのう、ベッドを ふたつ ならべたくらい おおきい かめに のりました！ しゃしんが ないので、うみの おおきい えを いちまい かけます。まえに ちいさい はちうえを みっつ ならべると、しまに みえます。",
+      "en": "Yesterday I rode on a turtle as big as two beds side by side! I haven’t got a photo, so I’ll hang up one big picture of the sea. Three small pot plants in front of it will look like islands.",
       "items": [
         {
           "w": "え",
@@ -1051,8 +1059,8 @@
       "hard": 1,
       "keep": 1,
       "why": "the chair is only what he is compared with, he practises in front of a mirror: 1",
-      "t": "ダンスの せんせいに「いすの ほうが よく うごきます」と いわれました。いすに まけるのは くやしいです。おおきい かがみを ひとつ かって、いえで こっそり れんしゅうします。",
-      "en": "My dance teacher told me a chair moves better than I do. I hate losing to a chair. I’ll buy one big mirror and practise in secret at home.",
+      "t": "ダンスの せんせいに「いすの ほうが よく うごきます」と いわれました。いすに まけるのは くやしいです。いえで、おおきい かがみの まえで こっそり れんしゅうしたいです。",
+      "en": "My dance teacher told me a chair moves better than I do. I hate losing to a chair. I’d like to practise in secret at home, in front of a big mirror.",
       "items": [
         {
           "w": "かがみ",
@@ -1068,9 +1076,9 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "the yellow lamp is the sister’s choice: 4 white candles, 1 grey sofa",
-      "t": "あねは「げんきが でるよ」と いって、きいろい ランプを えらびました。げんきは いま いりません。しろい ろうそく よんほんと、グレーの ソファ ひとつで くらします。",
-      "en": "My sister chose a yellow lamp and said it would cheer me up. I don’t need cheering up right now. I’ll live with four white candles and one grey sofa.",
+      "why": "the yellow lamps are the sister’s choice: 4 white candles, 1 grey sofa",
+      "t": "あねは「げんきが でるよ」と いって、きいろい ランプを ふたつ えらびました。げんきは いま いりません。しろい ろうそく よんほんと、グレーの ソファ ひとつで くらします。",
+      "en": "My sister chose two yellow lamps and said they would cheer me up. I don’t need cheering up right now. I’ll live with four white candles and one grey sofa.",
       "items": [
         {
           "w": "ろうそく",
