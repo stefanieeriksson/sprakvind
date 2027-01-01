@@ -584,8 +584,10 @@ function vbShrink(bs) {
 function vbFit() {
   vbWatch();
   const box = stageEl.querySelector('.vb'),
-    cols = box && box.querySelector('.vbcols');
-  if (cols) {
+    cols = box && box.querySelector('.vbcols'),
+    th = VB_THEMES[vbTheme()];
+  if (cols && th.fit) th.fit(box);
+  else if (cols) {
     const css = getComputedStyle(cols),
       px = v => parseFloat(v) || 0,
       wide = cols.clientWidth - px(css.paddingLeft) - px(css.paddingRight) - 2 * px(css.columnGap),
@@ -893,6 +895,11 @@ async function vbHome(s, at) {
     await slide(ps[2], b.right - c.left + gap).finished;
     await vbWait(170);
     if (!vbLive(s)) return;
+  }
+  const th = VB_THEMES[vbTheme()];
+  // (a theme without a safe place on the screen does something else with the sentence)
+  if (th.home) await th.home(s, tray);
+  else if (!fast && tray.animate) {
     const x0 = ps[0].getBoundingClientRect(),
       x1 = ps[2].getBoundingClientRect(),
       t = tray.getBoundingClientRect(),
@@ -917,7 +924,6 @@ async function vbHome(s, at) {
   li.classList.add('in');
   if (s.rows[at].star) li.classList.add('star');
   vbCount(s);
-  const th = VB_THEMES[vbTheme()];
   if (th.step && $('#vbfx')) th.step(s, $('#vbfx'), s.i);
 }
 // how many are in the safe place, and how many of them were right on the first try
@@ -964,7 +970,9 @@ function vbEnd(s) {
     all = right === n,
     th = VB_THEMES[vbTheme()],
     list = rows =>
-      `<ol class="vball">${rows.map(r => `<li class="in${r.star ? ' star' : ''}">${vbRow(r)}<span>${esc(r.en)}</span></li>`).join('')}</ol>`;
+      th.list
+        ? th.list(rows)
+        : `<ol class="vball">${rows.map(r => `<li class="in${r.star ? ' star' : ''}">${vbRow(r)}<span>${esc(r.en)}</span></li>`).join('')}</ol>`;
   $('#stage').innerHTML =
     `<div class="vb vbdone${vbAt() === 2 ? ' last' : ''}" data-v="${s.cfg.t}">${vbGap()}<div class="vbfin"><h3>${s.mix ? (th.done ? th.done(sets.length) : `Mix, ${pl(sets.length, 'verb')}`) : `<span${vbLa()}>${esc(s.v.name)}</span>, the whole verb`}</h3><p>${all ? 'Every sentence correct first time!' : `<b>${right} of ${n}</b> correct first time`}</p></div>` +
     (s.mix

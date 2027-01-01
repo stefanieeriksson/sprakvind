@@ -1,0 +1,286 @@
+/* css/48-verbs-plain.css: Plain (games/verbs-plain.js): the sentence across the middle, the loose pieces over and under it.
+   No boxes and no picture: only the line in the middle has a colour of its own. */
+.stage[data-vbth='plain'] {
+  --vfont: Manrope, system-ui, sans-serif;
+  --pq: color-mix(in srgb, var(--vf), var(--vt) 62%); /* quiet text */
+}
+/* (the start page is Original's) */
+#stage.stage[data-vbth='plain'] .vbset .vbhero .vbttl {
+  font-family: 'Lilita One', Manrope, system-ui, sans-serif;
+}
+#stage.stage[data-vbth='plain'] :is(.vbq, .vbfin h3, .vbgo #sgo) {
+  font-weight: 800;
+}
+
+/* ---------- on top: which verb, and how many sentences are done ---------- */
+#stage.stage[data-vbth='plain']:has(.vbplay) {
+  overflow: hidden;
+  padding-block: 12px 6px;
+  min-height: 0 !important;
+}
+#stage.stage[data-vbth='plain']:has(.vbplay) .prog {
+  height: 22px;
+  margin: 0;
+}
+#stage.stage[data-vbth='plain'] .prog :is(.pbar, .pt, .pc, .hs2set) {
+  display: none;
+}
+#stage.stage[data-vbth='plain'] .prog :is(.pq, .pq b),
+#stage.stage[data-vbth='plain'] .vbsafe h4 {
+  color: var(--pq);
+  font-size: 14px;
+  font-weight: 600;
+}
+#stage.stage[data-vbth='plain'] .vb:not(.vbdone) {
+  --vd: color-mix(in srgb, var(--vf), var(--vt) 9%); /* the thin gap round a joint: the line's colour */
+  position: relative;
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+#stage.stage[data-vbth='plain'] .vb:not(.vbdone) .vbsafe {
+  position: absolute;
+  z-index: 1;
+  top: -22px;
+  right: 0;
+  display: block;
+  padding: 0;
+  background: none;
+}
+#stage.stage[data-vbth='plain'] .vbsafe .vbhead {
+  display: block;
+  padding: 0;
+}
+#stage.stage[data-vbth='plain'] .vbsafe :is(ol, p, #vbsh, .vbfx) {
+  display: none;
+}
+
+/* ---------- the board ---------- */
+#stage.stage[data-vbth='plain'] .vb:not(.vbdone) .vbplay {
+  position: relative;
+  display: block;
+  height: var(--high);
+}
+/* the line: from edge to edge */
+#stage.stage[data-vbth='plain'] .vbplay .vbhead {
+  position: absolute;
+  top: var(--top);
+  right: calc(-1 * var(--sp));
+  left: calc(-1 * var(--sp));
+  display: flex;
+  height: var(--line);
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 var(--sp) 4px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--vf), var(--vt) 9%);
+}
+#stage.stage[data-vbth='plain'] .vbask {
+  display: flex;
+  width: min(100%, 660px);
+  min-height: 40px;
+  gap: 6px;
+}
+#stage.stage[data-vbth='plain'] .vbq {
+  margin: 0;
+  order: 1;
+  font-size: clamp(21px, 1.9vw, 27px);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+#stage.stage[data-vbth='plain'] .vb .vbturn {
+  width: 40px;
+  min-height: 40px;
+  background: none;
+  color: var(--pq);
+  font-size: 30px;
+}
+#stage.stage[data-vbth='plain'] .vbturn + .vbturn {
+  order: 2;
+}
+#stage.stage[data-vbth='plain'] #vbmsg {
+  position: absolute;
+  right: var(--sp);
+}
+#stage.stage[data-vbth='plain'] .vbtray {
+  --gc: color-mix(in srgb, var(--vf), var(--vt) 9%);
+  grid-template-columns: var(--pc3);
+  column-gap: var(--between);
+}
+#stage.stage[data-vbth='plain'] .vbsock {
+  width: var(--w0);
+  justify-self: center;
+}
+#stage.stage[data-vbth='plain'] .vbsock.k1 {
+  width: var(--w1);
+}
+#stage.stage[data-vbth='plain'] .vbsock.k2 {
+  width: var(--w2);
+}
+#stage.stage[data-vbth='plain'] .vbsock:not(:has(.vbp))::after {
+  color: var(--pq);
+  font-size: 14px;
+}
+#stage.stage[data-vbth='plain'] .vbsock::before {
+  border-width: 1.5px;
+  border-color: color-mix(in srgb, var(--vf), var(--vt) 42%);
+}
+#stage.stage[data-vbth='plain'] .vbsock:has(.vbp)::before {
+  border-color: transparent;
+}
+
+/* the loose pieces: games/verbs-plain.js says where */
+#stage.stage[data-vbth='plain'] .vbplay .vbcols {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+#stage.stage[data-vbth='plain'] .vbcols > div {
+  display: contents;
+}
+#stage.stage[data-vbth='plain'] .vb:not(.vbdone) .vbp {
+  font-size: var(--pf);
+}
+#stage.stage[data-vbth='plain'] .vbcols .vbp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  pointer-events: auto;
+  translate: var(--x) var(--y);
+}
+#stage.stage[data-vbth='plain'] .vb.size .vbcols .vbp {
+  width: auto;
+}
+#stage.stage[data-vbth='plain'] .vb.laid .vbcols .vbp {
+  transition:
+    translate 0.5s cubic-bezier(0.2, 0.9, 0.25, 1),
+    transform 0.14s ease-out,
+    opacity 0.2s;
+}
+#stage.stage[data-vbth='plain'] .vbcols .vbp.up {
+  opacity: 0.18;
+}
+/* a verb that is the same for everybody stands on the line already */
+#stage.stage[data-vbth='plain'] .vbcols .given .vbp {
+  visibility: hidden;
+}
+#stage.stage[data-vbth='plain'] .vb .vbadj {
+  margin-top: 10px;
+  color: var(--pq);
+}
+
+/* ---------- the verb is done: everything as text ---------- */
+#stage.stage[data-vbth='plain'] .vb.whole :is(.vbplay, .vbsafe) {
+  visibility: hidden;
+}
+.plall {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  height: var(--high);
+  align-content: center;
+  justify-content: center;
+  animation: plin 0.3s ease-out;
+}
+@keyframes plin {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+#stage .plall h3 {
+  margin: 0 0 10px;
+  color: var(--vt);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+#stage .plall #plgo {
+  margin: 18px 0 0;
+  padding-inline: 28px;
+  justify-self: start;
+}
+/* the columns go through the whole list, so the endings stand under each other */
+.pllist {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, auto) 26px auto;
+  justify-content: start;
+  column-gap: 0;
+  list-style: none;
+}
+.pllist li,
+#stage .vb .pllist li button {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+.pllist li {
+  align-items: center;
+}
+#stage .vb .pllist li::before {
+  display: none;
+}
+#stage .vb .pllist li button {
+  height: auto;
+  min-height: clamp(28px, 4.6vh, 38px);
+  align-items: center;
+  border-radius: 8px;
+  color: var(--vt);
+  font-size: 18px;
+  font-weight: 600;
+  grid-column: 1 / 4;
+}
+.pllist button span {
+  padding-right: 22px;
+}
+.pllist button .k0 {
+  color: color-mix(in srgb, var(--vc0), #fff 48%);
+}
+.pllist button .verb {
+  font-weight: 800;
+}
+.pllist em {
+  font-style: normal;
+}
+#stage[data-vbends='on'] .pllist em {
+  margin-left: 0.06em;
+  padding: 0 0.22em 0.04em;
+  border-radius: 0.4em;
+  background: var(--vc0);
+  color: var(--vc0t, #fff);
+}
+.pllist i {
+  color: #ffc35c;
+  font-size: 15px;
+  font-style: normal;
+}
+.pllist small {
+  color: var(--pq);
+  font-size: 15px;
+}
+#stage.stage[data-vbth='plain'] .vbmixv {
+  font-family: var(--vfont);
+  font-weight: 800;
+}
+@media (hover: hover) and (pointer: fine) {
+  #stage .vb .pllist li button:hover {
+    background: color-mix(in srgb, var(--vf), var(--vt) 10%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage.stage[data-vbth='plain'] .vb.laid .vbcols .vbp {
+    transition: none;
+  }
+  .plall {
+    animation: none;
+  }
+}
