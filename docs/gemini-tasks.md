@@ -537,6 +537,60 @@ go, come, live, work, sleep, can, want, must.** Skip a verb that doesn't fit *wh
   list. German: `case: "dat"` for a dative verb. Japanese: `p`, the particle (を, に, で).
 - Check every form twice, against a grammar you trust: these tables are what players learn.
 
+## Recipe: Verb endings
+
+**Why:** in the game Verbs the player joins who + the verb's form + an ending ("yo" + "me ducho" + "con agua fría"). Mix can play
+only about 50 verbs per language. This gives every verb in the verb packs its forms and endings, so any verb pack can be played.
+The finished example is Spanish Verbs 2: `languages/es/verbs/verb2.json` and `languages/es/verbs/general.json`. Read both first, and
+"Content per verb pack" in `docs/verbs.md` (the format).
+
+**Inputs:** a Language (`en`, `es`, `de`, `fr`, `sv`; not ja) and Packs, done in that order. Optionally Own (own endings per verb, default 10: a board needs up to nine).
+
+**Do, for the language once** (in the PR of the first pack): `languages/<code>/verbs/general.json`, if it isn't there. The same five groups
+as Spanish (`when`, `often`, `how`, `where`, `with`), 8–12 endings each. Written for the language, not translated word for word. Where the language's
+adverb packs (`adv`, `adv2` …) or the time pack have a fitting word, use it exactly as it is written there: the game can then
+count it as a word being learned.
+
+**Do, for each pack:** `languages/<code>/verbs/<pack>.json`, every verb of the pack in the pack's order:
+- `i` and `of`: the word's place in the pack (from 0) and the word exactly as in the pack.
+- `en`: the translation as it goes after the person, `["have a shower", "has a shower"]`. In the English pack it is Swedish, one form: `["duschar"]`.
+- `forms`: the present tense, one for each of the `persons` in `languages/<code>/verbs.json`, in that order. Everything that changes with the person
+  or belongs to the verb goes in here: reflexive pronouns and fixed parts ("me cepillo los dientes", "brush my teeth", "putze mir die Zähne",
+  "sätter mig"). Swedish: one form when it is the same for everybody, otherwise one per person.
+- `parts`: the same forms with `|` before and, if something follows, after the ending ("me cepill|o| los dientes"). No `|` in a form with
+  no ending or a fully irregular one ("voy", "bin"). Not for Swedish.
+- `tail` (German separable verbs): the part that stands last, `"tail": "auf"` for "ich stehe … auf". Not in the forms, not in the endings.
+- `takes`: only when the verb really takes things from the word packs: the meaning tags in `docs/verbs.md` (food, drink, thing, wear …). German
+  `"case": "dat"` for a verb with a dative object. A verb that is already in `verbs.json` under `more`: start from its forms and `takes`.
+- `ends`: the general groups whose endings **all** work with this verb. Leave a group out if even two of its endings are wrong or nonsense ("drive on
+  tiptoe"). A verb that needs an object ("water", "choose") usually gets none.
+- `own`: 10 endings (or the number in Own) made for this verb, `[ending, translation]`. A third item when the English needs another verb:
+  `["la cuenta", "the bill", ["ask for", "asks for"]]`.
+- `skip` at the top: verbs that don't fit who + verb + ending, with the reason (Spanish *gustar*: the person isn't the subject; verbs about
+  the weather).
+
+**Rules for every ending** (own and general):
+- **Short: 1 to 3 words and at most 16 characters, spaces included** (her OK, 1 Jan 2027). An ending is one puzzle piece on one line, not half a sentence.
+  Articles and prepositions count as words. At least half have 1 or 2 words. Nothing that fits? Write another ending, don't shorten a long one until it
+  is dull. Longer in German, where one compound word can be long: up to 18. The translation has no limit, but keep it short too.
+- It works with **every person** of that language, he, we and the formal ones too. So nothing that changes with the person: no "my / your / his", no adjective that
+  agrees (Spanish *cansado*, *descalzo*), no "like a cat" after "we". In the translation, `{my}` and `{self}` stand for the word that fits the person
+  ("with {my} fingers").
+- It follows the verb form directly, so that who + form + ending is a whole, natural sentence. Present tense: nothing that needs another tense ("yesterday").
+- Different kinds per verb, not ten places. About half plain ones that people really say, and the rest small, odd and concrete: one unexpected word does it
+  ("with a fork", "the cactus", "on the throne"). Cosy humour. No jokes about weight or diets, nothing about death, injury, drunkenness or dangerous driving.
+- Within one verb no two endings have the same text or the same translation, the general ones of its `ends` included.
+- Translations are natural English (Swedish for `en`), not word for word.
+
+**Check before you commit, in a second pass:** read every form aloud in your head for every person (stem changes, accents, irregular forms); read every ending with "I", "we" and
+"they"; then check by a small script of your own, not committed: the number of `forms` and `parts` equals the number of persons, `parts` without `|`
+equals `forms`, every ending has at most 3 words and 16 characters, no doubles within a verb, every verb of the pack is in `verbs` or `skip`, valid JSON. Then `node tools/check.js` and
+`git checkout languages/meta.json`.
+
+**PR:** one per pack, branch `lang/<code>-verbs-<pack>-<date>`, all from `main` (each pack has its own file, so they never clash; the first one also brings
+`general.json`). In the description: the number of verbs and endings, what was skipped and why, ten endings you like, and anything the format can't
+express. Don't wait for an answer: go on with the next pack.
+
 ## Recipe: Slot lists
 
 **Why:** the shared lists of swappable phrases for slots (docs/slots.md, her design 18 Dec 2026): one file per

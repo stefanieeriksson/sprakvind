@@ -158,6 +158,18 @@
       }
     },
     {
+      "n": "Verb endings",
+      "what": "Forms, general endings and short own endings (1 to 3 words) for every verb in a verb pack (languages/<code>/verbs/), so Verbs' Mix can play any verb pack. Spanish Verbs 2 is the finished example. Not ja.",
+      "prompt": "Language: es\nPacks: verb, verb3, verb4\nOwn: 10\n\nDo the \"Verb endings\" task in docs/gemini-tasks.md. Use the settings above. One PR per pack, one after another, without waiting for an answer.",
+      "kind": "word",
+      "links": [
+        [
+          "Recipe",
+          "https://github.com/stefanieeriksson/sprakvind/blob/main/docs/gemini-tasks.md#recipe-verb-endings"
+        ]
+      ]
+    },
+    {
       "id": "vb",
       "n": "Verbs data",
       "kind": "word",
@@ -347,7 +359,7 @@
       "n": "Verbs file",
       "kind": "activity",
       "count": "vrbf",
-      "about": "verbs.json: verbs, and words for Mix (more)",
+      "about": "verbs.json: verbs, and words for Mix (more); verbs/<pack>.json: forms and endings per verb pack (not in the game yet)",
       "where": {
         "vrb": "Test"
       }
