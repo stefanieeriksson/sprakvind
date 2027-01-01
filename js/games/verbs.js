@@ -21,7 +21,7 @@
 // - Two themes, Heist and Mosaic, play Mix only (1 Jan 2027): games/verbs-heist.js, games/verbs-mosaic.js.
 // The words: languages/<code>/verbs.json, fetched when the screen opens. Styles: css/37-verbs.css.
 
-const VB_LANGS = ['es', 'de', 'sv', 'ja']; // the languages with a verbs.json
+const VB_LANGS = ['es', 'en', 'de', 'fr', 'sv', 'ja']; // the languages with a verbs.json
 let vb = null; // the round that is being played
 const VB_EARLY = 4;
 const VB_MIX = [4, 7, 12]; // Mix: how many verbs in a set (her choice), games/verbs-mix.js
@@ -45,19 +45,22 @@ async function vbLoad() {
     // the verbs of the verb packs come with it (games/verbs-mix.js)
     const [d, more] = await Promise.all([
       window.palLoadVerbs(c),
-      window.palLoadVerbPacks(c, vbPackIds()).catch(() => ({}))
+      window.palLoadVerbPacks(c, [...vbPackIds(), ...vbDnaIds()]).catch(() => ({}))
     ]);
     VBD[c] = Object.assign(d, { general: more.general, packs: more.packs || {} });
   }
   return VBD[c];
 }
+// English and French have no four verbs of their own: they play Mix only
+const vbFour = () => !vbD() || vbD().verbs.length > 0;
 const vbVerb = t => vbD().verbs[Number(t) - 1] || vbD().verbs[0];
 const vbIsMix = t => t === 'mix' && vbHasMix();
 // where the verb stands: in the middle, or last ("verbLast": Japanese)
 const vbAt = () => (vbD().verbLast ? 2 : 1);
 const vbCols = () => (vbAt() === 2 ? [VB_COLS[0], VB_COLS[2], VB_COLS[1]] : VB_COLS);
 // a word in brackets is one people leave out, (わたしは): read on its own when you click it, but not in the sentence
-const vbTalk = r => r.w.filter(w => w[0] !== '(').join(' ');
+const vbJoin = w => w.join(' ').replace(/^j’ /, 'j’'); // French: j’habite, in one
+const vbTalk = r => vbJoin(r.w.filter(w => w[0] !== '('));
 const vbLa = () => ` lang="${LANG.code}"`;
 
 // ---------- the sentences ----------
@@ -232,13 +235,15 @@ const vbPut = x => {
     localStorage.setItem(VB_KEY, JSON.stringify(Object.assign(vbStore(), x)));
   } catch (e) {}
 };
+// a theme whose places are the four verbs can't be played without them
+const vbPlays = t => vbFour() || !t.world || !!t.mix;
 // the theme (games/verbs-art.js), to try out; each has its own colours, and keeps the changes made to them
 const vbTheme = () => {
   const t = VB_THEMES[vbStore().theme];
-  return t && (!t.mix || !vbD() || vbHasMix()) ? vbStore().theme : 'original';
+  return t && vbPlays(t) && (!t.mix || !vbD() || vbHasMix()) ? vbStore().theme : 'original';
 };
 // a theme that plays Mix only (Heist, Mosaic: games/verbs-art.js says what such a theme can have)
-const vbOnlyMix = () => !!VB_THEMES[vbTheme()].mix;
+const vbOnlyMix = () => !vbFour() || !!VB_THEMES[vbTheme()].mix;
 const vbColKey = () => (vbTheme() === 'original' ? 'col' : 'col-' + vbTheme());
 const vbCol = i => {
   const c = (vbStore()[vbColKey()] || [])[i];
@@ -318,7 +323,9 @@ const vbAdjust = () =>
   `<details class="vbadj"${vbStore().fold ? ' open' : ''}><summary>Adjust display</summary><div>${vbPick(
     'Theme',
     'theme',
-    Object.entries(VB_THEMES).map(([k, t]) => [k, t.name])
+    Object.entries(VB_THEMES)
+      .filter(([, t]) => vbPlays(t))
+      .map(([k, t]) => [k, t.name])
   )}<div role="group" aria-label="Colours"><span>Colours</span>${VB_COLOURS.map(
     ([n, p], i) =>
       `<div class="vbcl"><button type="button" class="vbsw" data-vbsw="${i}" style="--sw:var(${p})" aria-expanded="false" aria-label="${n}: pick a colour"></button><label><span>${n}</span><input type="text" data-vbcol="${i}" value="${vbCol(i)}" maxlength="7" spellcheck="false" autocomplete="off" aria-label="${n}: hex code"></label></div>`
@@ -440,20 +447,24 @@ SUI.vrb = cfg => {
  <div class="gofoot vbgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><div class="vbdemo" aria-hidden="true"><em id="vbden" hidden></em><div id="vbdemo"></div></div><button class="pri go" id="sgo">${th.go}</button></div>`
       : `<div class="vbset" data-v="${cfg.t}"><div class="vbhero"><div><h3 class="vbttl">Verbs <small class="dvtest">test mode</small></h3><p>One verb, everyone who can use it. Put the three parts of each sentence together, until you have the whole verb.</p></div>
  ${vbGap()}<div class="vbdemo" aria-hidden="true"><em id="vbden"></em><div id="vbdemo"></div></div></div>
- <h4 id="vbh">Which verb?</h4><div class="vbcards" role="group" aria-labelledby="vbh" data-k="t">${vbD()
-   .verbs.map(
-     (v, i) =>
-       `<button type="button" data-v="${i + 1}" aria-pressed="${String(i + 1) === cfg.t}"><b${vbLa()}>${esc(v.name)}</b><span class="vbwhen">${v.when}</span><strong>${esc(v.en)}${v.of ? ` <i${vbLa()}>${esc(v.of)}</i>` : ''}</strong><span>${esc(v.what)}</span></button>`
-   )
-   .join(
-     ''
-   )}${vbHasMix() ? `<button type="button" data-v="mix" aria-pressed="${cfg.t === 'mix'}"><b>Mix</b><span class="vbwhen">now</span><strong>Many verbs</strong><span>Verbs from your packs at random, one after another</span></button>` : ''}</div>
+ ${
+   vbFour()
+     ? `<h4 id="vbh">Which verb?</h4><div class="vbcards" role="group" aria-labelledby="vbh" data-k="t">${vbD()
+         .verbs.map(
+           (v, i) =>
+             `<button type="button" data-v="${i + 1}" aria-pressed="${String(i + 1) === cfg.t}"><b${vbLa()}>${esc(v.name)}</b><span class="vbwhen">${v.when}</span><strong>${esc(v.en)}${v.of ? ` <i${vbLa()}>${esc(v.of)}</i>` : ''}</strong><span>${esc(v.what)}</span></button>`
+         )
+         .join(
+           ''
+         )}${vbHasMix() ? `<button type="button" data-v="mix" aria-pressed="${cfg.t === 'mix'}"><b>Mix</b><span class="vbwhen">now</span><strong>Many verbs</strong><span>Verbs from your packs at random, one after another</span></button>` : ''}</div>`
+     : ''
+ }
  <div class="vbsize" id="vbsize" hidden><h4 id="vbnh">How many verbs?</h4><div class="vbsz" role="group" aria-labelledby="vbnh" data-k="n">${VB_MIX.map(n => `<button type="button" data-v="${n}" aria-pressed="${n === Number(cfg.n)}">${n}</button>`).join('')}</div>
  <details class="vbmore"><summary>More options</summary><div><h4 id="vbwh">Who</h4><div class="vbsz" role="group" aria-labelledby="vbwh">${VB_WHO.map(([v, t]) => `<button type="button" data-vbset="who" data-v="${v}">${t}</button>`).join('')}</div></div></details></div>${vbFromBox()}${vbAdjust()}</div>
  <div class="gofoot vbgo"><span class="gico" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46">${VB_V}</svg></span><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
     upd: c => {
       const box = stageEl.querySelector('.vbset'),
-        mix = vbIsMix(c.t),
+        mix = vbIsMix(c.t) || vbOnlyMix(),
         v = mix ? null : vbVerb(c.t),
         x = mix ? vbMixEx() : ex[Number(c.t) - 1] || ex[0],
         n = Number(c.n) || 7;
@@ -652,7 +663,7 @@ function vbBoard(s, v) {
     `<div class="vb${vbAt() === 2 ? ' last' : ''}${s.mix ? ' mix' : ''}" data-v="${s.cfg.t}" style="--rows:${s.n}"><section class="vbsafe" aria-labelledby="vbsh"><div class="vbhead"><div class="vbfx" id="vbfx" aria-hidden="true"></div><p><b${vbLa()}>${esc(v.name || v.of)}</b><span id="vbfirst"></span></p><h4><b id="vbsh">Safe place</b> <span id="vbn"></span></h4></div><ol>${rows.map((r, i) => `<li data-r="${i}"><span class="vbhole"${vbLa()}>${esc(r.w[0])}</span></li>`).join('')}</ol></section>` +
     `<section class="vbplay"><div class="vbhead"><div class="vbask"><button type="button" class="vbturn" data-turn="-1" aria-label="The sentence before">‹</button><button type="button" class="vbturn" data-turn="1" aria-label="The next sentence">›</button><p class="vbq" id="vbq" aria-live="polite"></p><span id="vbmsg"></span></div>` +
     `<div class="vbtray" id="vbtray" role="group" aria-label="Your sentence">${vbCols()
-      .map((n, k) => `<span class="vbsock k${k}" data-n="${n}"></span>`)
+      .map((n, k) => `<span class="vbsock k${k}" data-n="${tr(n)}"></span>`)
       .join('')}</div></div>` +
     `<div class="vbcols">${s.cols.map((c, k) => `<div role="group" aria-label="${vbCols()[k]}"${k === vbAt() && s.given ? ' class="given" inert' : ''}>${c.map((x, i) => `<button type="button" class="vbp k${k}${vbRole(k)}" data-k="${k}" data-who="${i}" data-p="${k === 0 ? x.p : i}" data-c="${k}" data-i="${i}" aria-pressed="false"${vbLa()}><b>${vbWord(x.w, x.part)}</b></button>`).join('')}</div>`).join('')}</div></section>${vbAdjust()}${vbGap()}</div>`;
   vbDress();
@@ -767,7 +778,10 @@ async function vbCheck(s) {
     if (s.mix) s.q.right++;
     r.star = true; // right on the first try: a star beside this person's spot
   }
-  const told = first && ((ok && left >= VB_EARLY) || !good[vbAt()]) ? vbRecord(s, r.w[vbAt()], ok) : false;
+  const told =
+    first && ((ok && left >= VB_EARLY) || !good[vbAt()])
+      ? vbRecord(s, r.w[vbAt()] + (r.v && r.v.tail ? ' ' + r.v.tail : ''), ok)
+      : false;
   if (!told) beep(ok);
   s.last = vbTalk(r);
   await vbWait(vbCalm.matches ? 60 : 160); // the third word lands first
@@ -806,7 +820,7 @@ function vbMiss(s, r, good) {
     vbBtn(k, i).classList.add('yes');
   });
   $('#vbmsg').innerHTML =
-    `<button type="button" class="pri" id="vbon" aria-label="It’s ${esc(r.w.join(' '))}. Go on">Go on</button>`;
+    `<button type="button" class="pri" id="vbon" aria-label="It’s ${esc(vbJoin(r.w))}. Go on">Go on</button>`;
   vbSay(s);
   s.deck.push(s.deck.shift());
   s.wait = true;
@@ -901,7 +915,7 @@ function vbCount(s) {
 }
 // a finished sentence; a click says it
 const vbRow = r =>
-  `<button type="button" data-say="${esc(vbTalk(r))}" title="Listen" aria-label="Listen: ${esc(r.w.join(' '))}${r.star ? ' (correct first time)' : ''}">${vbStrip(r)}</button>`;
+  `<button type="button" data-say="${esc(vbTalk(r))}" title="Listen" aria-label="Listen: ${esc(vbJoin(r.w))}${r.star ? ' (correct first time)' : ''}">${vbStrip(r)}</button>`;
 // Q: whatever was heard last in this game, a word or a sentence (on the end screen too)
 function vbKeyQ() {
   if (!vb || !vb.last || !stageEl.querySelector('.vb')) return false;

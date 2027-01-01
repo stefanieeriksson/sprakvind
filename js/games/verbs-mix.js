@@ -7,7 +7,7 @@
 //
 // Where the third word comes from: the verb's `takes` (verbs.json, list `more`) names what fits; mostly words from open packs,
 // now and then a locked one, so the same words don't come back all the time (her call). The rules that put the article (or
-// the particle) round a word are here, one language at a time: Spanish, German, Swedish and Japanese (VB_LANGS).
+// the particle) round a word are here, one language at a time (VB_LANGS).
 
 const VB_PACKS = ['verb', 'verb2', 'verb3']; // the verbs that can follow "can", "want"…
 const VB_LEAST = 4; // a pack with fewer verbs than the smallest set is not ready yet
@@ -44,19 +44,26 @@ function vbOfPack(id) {
 // the verb packs of the language, with content or not
 const vbPackIds = () => FAM.filter(f => f.t === 'v' && !f.dna).map(f => f.id);
 // DNA's Action counts too (her wish, 1 Jan 2027), as a whole or one group of it (dact:ser): its words are single forms (soy, tengo),
-// so its verbs are the ones behind its present-tense words, in the groups that are open. A new player has nothing else
+// so its verbs are the ones behind its present-tense words, in the groups
+// that are open. A new player has nothing else. Its past and polite forms (era, quería, podría) have boards of their own, in the file
+// verbs/dact.json (docs/verbs.md, "DNA's Action, the past and polite forms")
 const vbDnaId = id => FAM.some(f => f.id === tPack(id) && f.t === 'v' && f.dna);
+const vbDnaIds = () => FAM.filter(f => vbDnaId(f.id)).map(f => f.id);
 function vbOfDna(id) {
   const d = vbD(),
     cards = C.filter(c => c.o === tPack(id)),
-    words = new Set(cards.map(c => c.es));
+    words = new Set(cards.map(c => c.es)),
+    own = ((d.packs || {})[tPack(id)] || {}).verbs || [];
   // form → its verb. Two verbs can share a form (creo: creer, crear): the one with more of its forms in Action is meant
   if (!d.byForm) {
     d.byForm = {};
     const n = v => new Set(v.forms.filter(w => words.has(w))).size;
-    for (const v of [...vbPackIds().flatMap(vbOfPack), ...vbMore()])
+    // (not the ones with a loose part: steht is stehen, not stehe … auf)
+    for (const v of [...vbPackIds().flatMap(vbOfPack), ...vbMore()].filter(v => !v.tail))
       for (const w of new Set(v.forms))
         if (words.has(w) && (!d.byForm[w] || n(v) > n(d.byForm[w]))) d.byForm[w] = v;
+    // the words with a board of their own: the past, the polite ones, hat gemacht (the form and its loose part)
+    for (const v of own) for (const w of v.forms) d.byForm[w + (v.tail ? ' ' + v.tail : '')] = v;
   }
   const open = cardOpen(),
     part = partOf(id);
@@ -73,7 +80,7 @@ const vbOfPick = id => (vbDnaId(id) ? vbOfDna(id) : vbOfPack(id));
 // what you play with: {open: the packs there are, mine: the picked ones, use: the ones that count, bare: picked, but there is
 // nothing to play in them, picked: something is picked}
 function vbFrom() {
-  const dna = FAM.filter(f => vbDnaId(f.id)).map(f => f.id),
+  const dna = vbDnaIds(),
     ready = id => vbOfPick(id).length >= (vbDnaId(id) ? 1 : VB_LEAST),
     open = [...dna, ...vbPackIds()].filter(id => packOpen(id) && ready(id)),
     picked = tIds(sharedT()),
@@ -165,6 +172,7 @@ const vbEnOf = en =>
     .replace(/\s*\([^)]*\)/g, '')
     .split(/[,;/]/)[0]
     .trim();
+const vbBare = w => String(w).replace(/^(an?|ett|en)\s+/i, ''); // the English pack writes its nouns with a / en
 const vbA = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 const vbWeak = (w, g) => (g !== 'm' ? w : VB_WEAK[w] || (/[^e]e$/.test(w) ? w + 'n' : w));
 
@@ -179,6 +187,19 @@ function vbNoun(c, v, def) {
   const english = vb.mass || plural ? en : def ? 'the ' + en : vbA(en);
   if (L === 'ja') return [c.es + (v.p || ''), english];
   if (L === 'sv') return [vb.mass ? bare : def ? c.def || c.es : c.es, english];
+  if (L === 'en') {
+    // the English pack: a cup, en kopp; a coffee without its article: coffee, kaffe
+    const w = vb.mass ? vbBare(c.es) : c.es;
+    return [w, w === c.es ? en : vbBare(en)];
+  }
+  if (L === 'fr') {
+    if (def) return [c.es, english];
+    const el = /^l’/.test(c.es), // l’eau
+      w = bare.replace(/^l’/, '');
+    if (plural) return ['des ' + w, english];
+    if (vb.mass) return [el ? 'de ' + c.es : (c.g === 'f' ? 'de la ' : 'du ') + w, english]; // je bois du café
+    return [(c.g === 'f' ? 'une ' : 'un ') + w, english];
+  }
   if (L === 'es') {
     if (vb.mass || plural) return [bare, english];
     if (def) return [c.es, english];
@@ -202,12 +223,21 @@ function vbNoun(c, v, def) {
 // a person as the third word: family words with "my" (vb.my), the others with "the"
 function vbPerson(c, v) {
   const L = sgBase(),
-    my = !!(c.vb || {}).my,
-    [art, bare] = vbArt(c.es),
+    my = !!(c.vb || {}).my;
+  if (L === 'en') {
+    const sv = vbEnOf(c.en);
+    return my ? ['my ' + vbBare(c.es), (/^ett\s/.test(sv) ? 'mitt ' : 'min ') + vbBare(sv)] : [c.es, sv];
+  }
+  const [art, bare] = vbArt(c.es),
     en = (my ? 'my ' : 'the ') + vbEnOf(c.en),
     dat = v.case === 'dat';
   if (L === 'ja') return [c.es + (v.p || ''), en];
   if (L === 'sv') return [my ? (c.g === 'n' ? 'mitt ' : 'min ') + bare : c.def || c.es, en];
+  if (L === 'fr') {
+    if (!my) return [c.es.replace(/^le\/la /, 'le '), en];
+    const mon = c.g !== 'f' || /^[aeiouhéèê]/i.test(bare); // mon amie, for the sound
+    return [(/^les$/.test(art) ? 'mes ' : mon ? 'mon ' : 'ma ') + bare.replace(/^l’/, ''), en];
+  }
   if (L === 'es') {
     // a person after the verb takes "a" (llamo a mi madre); a + el = al
     if (my) return [`a ${/^l[ao]s$/.test(art) ? 'mis' : 'mi'} ${bare}`, en];
@@ -234,13 +264,21 @@ function vbAdj(c, tag, per) {
     many = per.g === 'p',
     fem = per.g === 'f' || (per.g !== 'm' && Math.random() < 0.5), // I, you, we…: either, at random (as a verb's round does)
     en = ((c.vb || {}).en2 || {})[tag] || vbEnOf(c.en);
+  if (L === 'en') return null; // Swedish needs trött or trötta, and the English pack doesn't have those forms
   if (!fm) return [c.es, en];
   if (L === 'sv') return [(many ? fm[2] : fm[0]) || c.es, en];
   return [fm[(many ? 2 : 0) + (fem ? 1 : 0)] || c.es, en];
 }
 // the English verb for a person: am / are / is for "be", the he/she form, or the base
-const vbEnVerb = (v, per) =>
-  v.en[0] === 'be' ? ['am', 'are', 'is'][per.k] || v.en[0] : v.en[per.k === 2 ? 1 : 0];
+// (one form: the same for everybody; three: I, you / we / they, he / she, as in was, were, was). "be quiet" is "am quiet" too.
+// The English pack has Swedish here: the last one is the present tense, for everybody
+const vbEnVerb = (v, per) => {
+  const e = v.en;
+  if (uiSv()) return e[e.length - 1].replace(/^(är skyldig)\b/, per.g === 'p' ? '$1a' : '$1');
+  if (e.length === 3) return e[per.k];
+  if (e.length === 1) return e[0];
+  return /^be\b/.test(e[0]) ? e[0].replace(/^be/, ['am', 'are', 'is'][per.k]) : e[per.k === 2 ? 1 : 0];
+};
 // {my} and {self} in a translation, for a person
 const VB_MY = [
   [/^I\b/i, 'my', 'myself'],
@@ -249,7 +287,12 @@ const VB_MY = [
   [/^he\b/i, 'his', 'himself'],
   [/^she\b/i, 'her', 'herself'],
   [/^we\b/i, 'our', 'ourselves'],
-  [/^they/i, 'their', 'themselves']
+  [/^they/i, 'their', 'themselves'],
+  // the English pack: {self} in Swedish
+  [/^jag\b/i, 'min', 'mig'],
+  [/^du\b/i, 'din', 'dig'],
+  [/^(han|hon|de)\b/i, 'sin', 'sig'],
+  [/^vi\b/i, 'vår', 'oss']
 ];
 const vbMine = (en, per) => {
   const m = VB_MY.find(x => x[0].test(per.en)) || VB_MY[2];
@@ -263,6 +306,13 @@ function vbThird(c, tag, v, per) {
     return Array.isArray(vb[tag]) ? [vb[tag][0], vb[tag][1]] : null;
   if (tag === 'play' || tag === 'inst') return Array.isArray(vb[tag]) ? [vb[tag][0], vb[tag][1]] : null;
   if (tag === 'act') {
+    if (L === 'en')
+      return [
+        c.es.replace(/^to /, v.of === 'to want' ? 'to ' : ''),
+        vbEnOf(c.en)
+          .replace(/^att\s+/i, '')
+          .replace(/\bsig\b/, '{self}')
+      ];
     const en = vbEnOf(c.en).replace(/^to\s+/i, '');
     return [L === 'ja' ? c.es + 'こと' + (v.p || '') : c.es, (v.en[0] === 'want' ? 'to ' : '') + en];
   }
@@ -310,7 +360,7 @@ const vbEnds2 = v => ({
 function vbWhoIdx() {
   const ps = vbD().persons,
     all = ps.map((_, i) => i),
-    we = ps.findIndex(p => /^we\b/i.test(p.en)),
+    we = ps.findIndex(p => /^(we|vi)\b/i.test(p.en)),
     pick = {
       sg: all.filter(i => ps[i].g !== 'p'),
       pl: all.filter(i => ps[i].g === 'p'),
@@ -327,6 +377,13 @@ function vbMixVerbs(n) {
   if (!pool.length) return [];
   return Array.from({ length: n }, (_, i) => pool[i % pool.length]);
 }
+// French: je is j’ before a vowel and a silent h (j’habite, but je hurle)
+const vbElide = (w, form) =>
+  w === 'je' &&
+  /^[aeiouhœæ]/i.test(form.normalize('NFD')) &&
+  !/^(hach|hoch|hurl|hauss|heurt|harc|hai|haï|hant|hiss)/i.test(form)
+    ? 'j’'
+    : w;
 // one verb's board: a sentence for every person picked, in their order, each with its own third word:
 // {who: the row, p: the person, w: the three words, en, part: the verb with | between stem and ending, v}
 function vbMixRows(v) {
@@ -379,7 +436,7 @@ function vbMixRows(v) {
       p,
       v,
       part: part.includes('|') ? part : '',
-      w: vbAt() === 2 ? [per.w, last, form] : [per.w, form, last],
+      w: vbAt() === 2 ? [per.w, last, form] : [vbElide(per.w, form), form, last],
       en: vbMine(`${per.en} ${vbEnVerb(third[2] ? { en: third[2] } : v, per)} ${third[1]}`, per)
     });
   }
