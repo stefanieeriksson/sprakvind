@@ -135,6 +135,7 @@ js/
     verbs-mosaic.js     Mosaic, a theme of Verbs that plays Mix only: lays its pictures stone by stone (moLay). css/46-verbs-mosaic.css.
     pairs.js            Pairs ("prs", Test mode, docs/pairs.md): five words and five meanings or pictures; Casual and Tempo.
     pairs-socks.js      Laundry day, how Pairs looks: the socks, the line on the start page, above the board and at the end.
+    pairs-letters.js    Letters in Pairs (Japanese only): the steps and rows, the picker that is also the chart, the record per letter (S.kn).
     hunt.js             Word Hunt's Survival, Tempo and Casual: find the word that fits the meaning, on the same board.
     hunt-art.js         Word Hunt's pictures: start pages (HP_WORLDS) and behind a game (HP_ROOMS: the Haunted house; the others when themes can be picked).
     signs-art.js        Its drawings, two tones each: 30 signs (SG_ART) and the 7 guests at the door (SG_GUEST).

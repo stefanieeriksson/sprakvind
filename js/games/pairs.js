@@ -12,6 +12,7 @@
 // - Word progress: only a word's first try in a round. Pairs lifts a word to Getting there at most (PR_TOP), and a word that
 //   is Solid stays as it is; a miss lowers a word one step. No chips.
 // - How it looks: games/pairs-socks.js (Laundry day). Every match hangs a pair of socks on the line.
+// - Japanese can also be played with its letters instead of words: games/pairs-letters.js.
 // The words: the Library's picked packs, or Smart mix without a pick. Best scores (Tempo): S.bests.prs, per language.
 
 const PR_TOP = 3; // the highest box a match here can give (Getting there; core/state.js, wordLv)
@@ -26,7 +27,9 @@ const PR_FLOW = [
 const PR_SIZES = [15, 30, 60];
 const PR_TIMES = [60, 120, 180]; // seconds
 const prIn = (list, v) => (list.find(x => x[0] === v) || list[0])[0];
-const prKey = c => `${c.tm}-${c.fl}`;
+// the board of a round: a small pick of letters is always cleared each time
+const prFlow = c => (ltOn(c) && ltSmall(ltPool(c)) ? 'five' : c.fl);
+const prKey = c => `${ltOn(c) ? 'let-' : ''}${c.tm}-${prFlow(c)}`;
 const prBest = c => ((bests().prs || {})[prKey(c)] || 0) + 0;
 
 // ---------- which words ----------
@@ -82,6 +85,7 @@ const prParts = c =>
     .map(x => x.trim().replace(/^(to|the|a|an|att|en|ett) /, ''))
     .filter(Boolean);
 function prClash(a, b) {
+  if (a.snd) return a.snd === b.snd; // letters: the same sound
   if (a.id === b.id || a.es === b.es || EXS.has(a.es + '|' + b.es)) return true;
   if ((HU_SAME[sgBase()] || []).some(p => p.includes(a.es) && p.includes(b.es))) return true;
   const ka = prArt(a);
@@ -99,6 +103,10 @@ function prPool() {
 }
 
 // ---------- the start screen ----------
+const PR_WHAT = [
+  ['words', 'Words'],
+  ['letters', 'Letters', 'か = ka']
+];
 const prSeg = (k, list, on, lab) =>
   `<div class="prseg" role="group" aria-label="${lab}" data-k="${k}">${list
     .map(
@@ -108,8 +116,9 @@ const prSeg = (k, list, on, lab) =>
     .join('')}</div>`;
 SUI.prs = cfg => ({
   html:
-    `<h3 class="snttl">Pairs</h3>${prlHero()}<p class="prlede">Tap a word, then tap its picture or what it means.</p>` +
-    `<div class="prfrom">${sntFrom(sntPicked(), true)}</div>` +
+    `<h3 class="snttl">Pairs</h3>${prlHero()}<p class="prlede"></p>` +
+    (ltHas() ? prSeg('wt', PR_WHAT, cfg.wt, 'Words or letters') : '') +
+    `<div class="prfrom">${sntFrom(sntPicked(), true)}</div><div class="ltpick" hidden></div>` +
     `<h4>How do you want to play?</h4>${prSeg('md', PR_MODES, cfg.md, 'How do you want to play?')}` +
     `<h4>The board</h4>${prSeg('fl', PR_FLOW, cfg.fl, 'The board')}` +
     // both rows keep their place, so the page doesn't move with the way to play
@@ -129,34 +138,59 @@ SUI.prs = cfg => ({
     `<div class="gofoot prgo"><div class="pinfo"><b id="dsum"></b><span id="sinfo"></span></div><button class="pri go" id="sgo">Start</button></div>`,
   upd: c => {
     const tempo = c.md === 'tempo',
+      let_ = ltOn(c),
       best = prBest(c),
-      have = prPool().length,
-      few = have < 5;
-    $('#prhave').textContent = few
-      ? prPics()
-        ? `${pl(have, 'word')} with a picture in your packs. Pick more packs, or turn Pictures off.`
-        : `${pl(have, 'word')} in your packs. Pick more packs in the Library.`
-      : prPics()
-        ? `${have} words with a picture in your packs.`
-        : `${have} words in your packs.`;
+      have = (let_ ? ltPool(c) : prPool()).length,
+      few = have < (let_ ? 2 : 5);
+    $('#stage .prlede').textContent = let_
+      ? 'Tap a letter, then tap its sound.'
+      : 'Tap a word, then tap its picture or what it means.';
+    if (ltHas()) {
+      const box = $('#stage .ltpick');
+      box.hidden = !let_;
+      $('#stage .prfrom').hidden = $('#stage .hctl').hidden = let_;
+      if (let_) box.innerHTML = ltPicker(c);
+      ltKeep(c);
+    }
+    // a small pick of letters: the board is always cleared each time; what was picked comes back with more letters
+    stageEl.querySelectorAll('[data-k="fl"] button').forEach(b => {
+      b.disabled = let_ && ltSmall(ltPool(c));
+      b.setAttribute('aria-pressed', b.dataset.v === prFlow(c));
+    });
+    $('#prhave').textContent = let_
+      ? ''
+      : few
+        ? prPics()
+          ? `${pl(have, 'word')} with a picture in your packs. Pick more packs, or turn Pictures off.`
+          : `${pl(have, 'word')} in your packs. Pick more packs in the Library.`
+        : prPics()
+          ? `${have} words with a picture in your packs.`
+          : `${have} words in your packs.`;
     $('#prhave').classList.toggle('few', few);
     $('#sgo').disabled = few;
     stageEl.querySelectorAll('[data-pm]').forEach(e => {
       e.style.visibility = (e.dataset.pm === 'tempo') === tempo ? '' : 'hidden';
     });
-    $('#dsum').textContent = tempo ? pl(c.tm / 60, 'minute') : pl(Math.min(c.n, have), 'pair');
+    $('#dsum').textContent = tempo ? pl(c.tm / 60, 'minute') : pl(let_ ? +c.n : Math.min(c.n, have), 'pair');
     $('#sinfo').textContent = few
-      ? prPics()
-        ? 'Too few pictures: pick more packs, or turn Pictures off'
-        : 'Too few words: pick more packs'
+      ? let_
+        ? 'Pick at least one row of letters'
+        : prPics()
+          ? 'Too few pictures: pick more packs, or turn Pictures off'
+          : 'Too few words: pick more packs'
       : tempo
         ? best
           ? `Your best is ${pl(best, 'pair')}.`
           : 'No best score yet'
-        : 'Missed pairs come back';
+        : let_
+          ? `${pl(have, 'letter')} picked`
+          : 'Missed pairs come back';
   },
   // the Pictures switch changes how many words there are
-  bind: () => stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain())
+  bind: () => {
+    $('#stage .ltpick').onclick = e => ltTap(cfg, e);
+    stageEl.querySelector('[data-hk="pic"]').addEventListener('click', () => prAgain());
+  }
 });
 
 // the start screen again, after another pick or switch
@@ -172,19 +206,27 @@ let pr = null;
 const prLive = s => pr === s && inProg === 'prs' && !!stageEl.querySelector('.prb');
 function prsGo(cfg) {
   const c = Object.assign({}, cfg, { tm: +cfg.tm, n: +cfg.n }),
-    pool = prPool();
-  if (pool.length < 5) return toast('Too few words: pick more packs in the Library');
+    letters = ltOn(c),
+    pool = letters ? ltPool(c) : prPool(),
+    mates = letters ? ltMates(c) : {};
+  if (letters && pool.length < 2) return toast('Pick at least one row of letters');
+  if (!letters && pool.length < 5) return toast('Too few words: pick more packs in the Library');
   const tempo = c.md === 'tempo',
-    q = mix(pool.slice(0, tempo ? 60 : c.n));
+    q = letters ? ltQueue(pool, tempo ? 60 : c.n, mates) : mix(pool.slice(0, tempo ? 60 : c.n)),
+    places = Array(letters ? Math.min(5, ltSounds(pool)) : 5).fill(null);
   const s = (pr = {
     m: 'prs',
     cfg: c,
     tempo,
+    letters,
+    flow: prFlow(c),
+    mates,
+    last: '', // letters: the sound that came last
     pool,
     q, // the words still to come
     n: q.length, // Casual: how many pairs there are
-    L: [null, null, null, null, null], // the words on the left
-    R: [null, null, null, null, null], // … and whose meaning is on the right
+    L: places.slice(), // the words on the left
+    R: places.slice(), // … and whose meaning is on the right
     sel: null, // the tile that is picked: {side, i}
     tried: new Set(), // words that have had their first try
     bad: new Set(), // words on the board that were missed: they come back
@@ -204,7 +246,7 @@ function prsGo(cfg) {
   stageEl.style.minHeight = '';
   $('#stage').innerHTML =
     `${prlYard()}<div class="prt"><div><b id="pra"></b> <span id="pral"></span></div><div class="prclock"><b id="prc"></b> <span id="prcl"></span></div></div>${prlStrip()}` +
-    `<div class="prb"><div class="prc" data-side="L" role="group" aria-label="Words"></div><div class="prc" data-side="R" role="group" aria-label="Meanings"></div></div>` +
+    `<div class="prb${letters ? ' let' : ''}"><div class="prc" data-side="L" role="group" aria-label="${letters ? 'Letters' : 'Words'}"></div><div class="prc" data-side="R" role="group" aria-label="${letters ? 'Sounds' : 'Meanings'}"></div></div>` +
     `<p class="sr" id="prsay" aria-live="polite"></p>`;
   stageEl.querySelector('.prb').onclick = e => {
     const b = e.target.closest('.prk');
@@ -217,14 +259,23 @@ function prsGo(cfg) {
 // the next word that can be on the board now, taken out of the queue (or null)
 function prNext(s) {
   const on = s.L.filter(Boolean),
-    fits = c => !on.some(x => prClash(x, c));
-  let k = s.q.findIndex(fits);
+    fits = c => !on.some(x => prClash(x, c)),
+    find = () => (s.letters ? prLetNext(s, fits) : s.q.findIndex(fits));
+  // letters in Tempo: there is always a whole new order of them waiting
+  if (s.letters && s.tempo && s.q.length < 10) s.q.push(...ltQueue(s.pool, 60, s.mates));
+  let k = find();
   if (k < 0 && s.tempo) {
     // the words are used up: all of them again
     s.q.push(...mix(s.pool.slice(0, 60)));
-    k = s.q.findIndex(fits);
+    k = find();
   }
-  return k < 0 ? null : s.q.splice(k, 1)[0];
+  if (k < 0) return null;
+  const c = s.q.splice(k, 1)[0];
+  if (s.letters) {
+    s.last = c.snd;
+    if (!c.again) s.tried.delete(c.id); // a letter that comes up again is a new question, except after a miss
+  }
+  return c;
 }
 // put new pairs in the gaps
 function prDeal(s) {
@@ -254,9 +305,9 @@ function prDraw(s) {
 }
 function prTile(c, side, i) {
   if (!c) return '<span class="prk gap" data-id="" aria-hidden="true"></span>';
-  const pic = side === 'R' && prPic(c),
+  const pic = side === 'R' && !c.snd && prPic(c),
     t = side === 'L' ? c.es : c.en,
-    lang = side === 'L' ? LANG.code : uiSv() ? 'sv' : 'en',
+    lang = side === 'L' || c.both ? LANG.code : uiSv() ? 'sv' : 'en',
     long = t.length > 26 ? ' xl' : t.length > 14 ? ' l' : '';
   return (
     `<button type="button" class="prk new${pic ? ' pic' : long}" data-id="${esc(c.id)}" data-n="${side === 'L' ? i + 1 : (i + 6) % 10}" aria-pressed="false"` +
@@ -277,7 +328,8 @@ function prTap(s, side, i) {
   const e = prEl(side, i),
     c = s[side][i];
   if (s.busy || !prLive(s) || !c || e.classList.contains('ok')) return;
-  if (side === 'L' && autoSay !== 'none') say(c.es.replace(/\s*…\s*/g, ' '));
+  // a letter is its sound: that is heard once the pair is matched
+  if (side === 'L' && !s.letters && autoSay !== 'none') say(c.es.replace(/\s*…\s*/g, ' '));
   if (!s.sel) return prPick(s, side, i);
   if (s.sel.side === side) return s.sel.i === i ? prPick(s) : prPick(s, side, i); // the same one again lets go of it
   const li = side === 'L' ? i : s.sel.i,
@@ -293,11 +345,13 @@ function prTry(s, c, ok) {
   s.ans++;
   if (ok) {
     s.right++;
+  }
+  if (s.letters) return ltRecord(c, ok);
+  if (ok)
     prLately = prLately
       .filter(x => x !== c.id)
       .concat(c.id)
       .slice(-120);
-  }
   record(c, ok, PR_TOP);
 }
 function prHit(s, li, ri) {
@@ -306,9 +360,10 @@ function prHit(s, li, ri) {
   s.hits++;
   s.streak = Math.max(s.streak, ++s.run);
   prTry(s, c, true);
+  if (s.letters) ltSay(c);
   if (s.bad.delete(c.id))
     // missed before: it comes back, a few pairs later in Tempo, last in Casual
-    s.q.splice(s.tempo ? Math.min(4, s.q.length) : s.q.length, 0, c);
+    s.q.splice(s.tempo ? Math.min(4, s.q.length) : s.q.length, 0, Object.assign({}, c, { again: true }));
   else s.done++;
   els.forEach(e => e.classList.add('ok'));
   // Casual: a pair that was missed before only counts when it comes back
@@ -320,7 +375,7 @@ function prHit(s, li, ri) {
     s.L[li] = s.R[ri] = null;
     prDraw(s); // the gap first: the same word can come back in the same place
     const left = s.L.filter(Boolean).length;
-    if (!left || (s.cfg.fl === 'fill' && left <= 3)) prDeal(s);
+    if (!left || (s.flow === 'fill' && left <= 3)) prDeal(s);
     if (!s.L.some(Boolean)) prOver(s);
   }, 420);
 }
@@ -329,7 +384,7 @@ function prMiss(s, li, ri) {
   s.run = 0;
   prTry(s, c, false);
   s.bad.add(c.id);
-  if (!s.miss.includes(c)) s.miss.push(c);
+  if (!s.miss.some(x => x.id === c.id)) s.miss.push(c);
   s.busy = true; // a short stop, so that guessing at random doesn't pay
   const els = [prEl('L', li), prEl('R', ri)];
   els.forEach(e => e.classList.add('no'));
@@ -351,7 +406,7 @@ function prHud(s) {
   }
   set('#pra', `${s.done} of ${s.n}`);
   set('#pral', 'pairs');
-  const back = s.miss.length && s.n - s.done ? s.q.filter(c => s.miss.includes(c)).length + s.bad.size : 0;
+  const back = s.miss.length && s.n - s.done ? s.q.filter(c => c.again).length + s.bad.size : 0;
   set('#prc', back || '');
   set('#prcl', back ? 'coming back' : '');
 }
@@ -414,7 +469,7 @@ function prOver(s) {
       .map(x => `<li>${x}</li>`)
       .join('')}</ul></div>` +
     (s.miss.length
-      ? `<h4>To look at again</h4><ul class="prmiss">${s.miss.map(c => `<li>${es1(c.es)}${spk(c.es)}<small lang="${uiSv() ? 'sv' : 'en'}">${esc(c.en)}</small></li>`).join('')}</ul>`
+      ? `<h4>To look at again</h4><ul class="prmiss">${s.miss.map(c => `<li${s.letters ? ' class="let"' : ''}>${es1(c.es)}${spk(s.letters ? hira2kata(c.es) : c.es)}<small lang="${uiSv() ? 'sv' : 'en'}">${esc(c.both ? `${c.en} (${c.snd})` : c.en)}</small></li>`).join('')}</ul>`
       : '') +
     endBtns(s);
   bindEnd(s);
@@ -434,12 +489,14 @@ game('prs', {
   go: 'prsGo',
   onPick: () => prAgain(),
   withNew: (s, ids) =>
-    playWith(ids, () => prPool().length >= 5) ? () => playWith(ids, () => prsGo(s.cfg)) : null,
+    !s.letters && playWith(ids, () => prPool().length >= 5) ? () => playWith(ids, () => prsGo(s.cfg)) : null,
   sizes: [PR_SIZES, 15],
   topic: () => '',
   extra: d => ({
     md: prIn(PR_MODES, d.md),
     fl: prIn(PR_FLOW, d.fl),
+    wt: prIn(PR_WHAT, d.wt),
+    lr: typeof d.lr === 'string' ? d.lr : undefined,
     tm: PR_TIMES.includes(+d.tm) ? +d.tm : 60
   }),
   opts: [
@@ -454,10 +511,16 @@ game('prs', {
     ]
   ],
   optsNote: 'On: only words with a picture. Off: all words, with what they mean.',
-  keys: [
-    ['1–5', 'the words'],
-    ['6–0', 'the meanings']
-  ],
+  keys: () =>
+    pr && pr.letters
+      ? [
+          ['1–5', 'the letters'],
+          ['6–0', 'the sounds']
+        ]
+      : [
+          ['1–5', 'the words'],
+          ['6–0', 'the meanings']
+        ],
   leave: 'Leave this round?',
   state: () => pr,
   track: 'pairs',
@@ -466,6 +529,6 @@ game('prs', {
   params: (p, a) => {
     p.sub_game = a.md;
     p.question_count = a.md === 'tempo' ? undefined : a.n;
-    p.game_parameters = `board=${a.fl};pictures=${trkHide('prs', 'pic') || 'on'}${a.md === 'tempo' ? `;seconds=${a.tm}` : ''}`;
+    p.game_parameters = `board=${prFlow(a)};${ltOn(a) ? 'letters=on' : `pictures=${trkHide('prs', 'pic') || 'on'}`}${a.md === 'tempo' ? `;seconds=${a.tm}` : ''}`;
   }
 });

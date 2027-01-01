@@ -20,6 +20,22 @@ phones, tablets and laptops, in Test mode since 1 Jan 2027. Stefanie's design. C
   a miss lowers it one step. No chips.
 - **Keys:** 1–5 the words, 6–0 the meanings.
 
+## Letters (Japanese only, 1 Jan 2027)
+
+Words or Letters on the start page; Letters matches a letter with its sound in romaji (`js/games/pairs-letters.js`). Her design.
+
+- **The pick**, freely combined and remembered: Base letters (46), With marks (25), Combined (33), Katakana (46), Katakana with marks and
+  combined (58), Katakana for foreign words (20), and the extra sets Look-alikes and Hiragana with katakana (か = カ). Every step and set
+  opens to its rows; "All" picks the whole step. A new player has the row a i u e o.
+- **Small picks:** the letters come back in a new order until the round is full, never the same one twice in a row. With five sounds or
+  fewer the board is "Five at a time", with as many places as there are sounds (や ゆ よ: three).
+- **Same sound, never together:** じ ぢ, ず づ, お を, か カ. を is "o". The sounds come from `toRomaji`, from the katakana, because は and へ
+  alone are read as particles there.
+- **Look-alikes** picked: letters that look alike are often on the board together.
+- **Progress:** never the words'. Each letter has a record of 0 to 4 (`S.kn`, per language, synced), which fills it in in the chart.
+- The letter is read aloud only once it is matched, and romaji under Japanese text stays hidden: both would give the answer away.
+- Casual, Tempo and the board work as for words; no pictures. Tempo's best has its own keys in `S.bests.prs` (`let-…`).
+
 ## Laundry day (her pick, 1 Jan 2027)
 
 Every match hangs a pair of socks on a clothesline (`js/games/pairs-socks.js`): on the start page, above the board, and every
