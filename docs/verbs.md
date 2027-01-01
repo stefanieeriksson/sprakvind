@@ -131,6 +131,27 @@ beim Arzt*). Swedish: the verb is given; the last word teaches *en/ett* and adje
 last; the third word is a noun plus the verb's particle; places have `go` (に), `at` (に) and `in` (で). French (not in the
 game yet): like Spanish, plus *j'* before a vowel in the Who piece.
 
+## Content per verb pack (her OK, 1 Jan 2027; trial: Spanish Verbs 2)
+
+So that any verb pack can be played in Mix, with three kinds of third word: **pack words** by meaning tag (`takes`, as above), **general
+endings** that many verbs share (times, how often, how, where, with whom), and the verb's **own endings**. The data is there first;
+the game doesn't read it yet. Written by the recipe "Verb endings" in `docs/gemini-tasks.md`.
+
+- `languages/<code>/verbs/general.json` (`sprakvind-verbs-general/1`): `ends`: {`when`, `often`, `how`, `where`, `with`: [[ending, translation] …]}.
+  An ending that is a word in an adverb or time pack is written exactly as there, so the game can find its card.
+- `languages/<code>/verbs/<pack>.json` (`sprakvind-verbs-pack/1`): `verbs`: one per word of the pack:
+  ```json
+  {"i": 11, "of": "tomar", "en": ["have", "has"], "forms": ["tomo", …], "parts": ["tom|o", …], "takes": ["drink"], "ends": [],
+   "own": [["algo caliente", "something hot"], ["el autobús de las ocho", "the eight o'clock bus", ["take", "takes"]]]}
+  ```
+  `i` = the word's place in the pack, `of` = the word. `forms` holds all that changes with the person (*me ducho*); `parts` may have a second
+  `|` after the ending (*me cepill|o| los dientes*); `tail` = a German separable part, last in the sentence; a third item in an
+  own ending = another English verb for it; `{my}` and `{self}` in a translation = the word for the person (my, your, his …). `skip` = verbs
+  that don't fit, and why.
+
+**For the game (not built yet):** pick verb packs like in the other games; read these files for the picked packs; mix the three kinds of
+ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, one per person. Whoever redesigns Verbs: this format stays.
+
 ## Mix, the fifth card (her design, 18 Dec 2026)
 
 On the start page in the Original theme, beside the four verbs (which stay as they are). A set of **4, 7 or 12 verbs** (4 at
