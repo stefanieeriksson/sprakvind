@@ -157,7 +157,8 @@ ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, o
 
 Action's present forms (*soy, tengo, quiero*) are played with the verb packs' files. Its other half (*era, tenía, quería, podría*) has a file of its own,
 `languages/<code>/verbs/dact.json` (`sprakvind-verbs-dna/1`): one board per form, every person, ten short endings, about half of them with DNA's small
-words. Written by the recipe "Verb endings: DNA Action" in `docs/gemini-tasks.md`; Spanish is the example. The game doesn't read it yet.
+words. Written by the recipe "Verb endings: DNA Action" in `docs/gemini-tasks.md`; all five languages have it (1 Jan 2027; not ja).
+The game doesn't read it yet. German perfect forms have the participle in `tail`.
 Like a verb pack's file, with these differences:
 - `i`: a list, the places in `dact` of the words on this board (*fue* and *fui*); `of`: the first of them; `verb`: the infinitive.
 - `en`, and the third item of an ending: one form for everybody, two (base, he / she) or three by the person's `k` (I, you / we / they, he / she:

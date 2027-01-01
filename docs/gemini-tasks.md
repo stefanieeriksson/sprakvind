@@ -615,7 +615,7 @@ packs' files (`languages/<code>/verbs/*.json`), in the pack's order.
 
 **The endings** (10 per board): short as always (1 to 3 words, at most 16 characters, German 18), and every one works for every person.
 - **About half have one of DNA's own small words** from `dwho`, `dptm` or `dplot` (*algo, otro, todo, aquí, ayer, también, demasiado*): *quería* **algo más**, *tenía* **otro plan**.
-  Spread them: no small word in more than four boards if you can help it, and never words that change with the person (*conmigo, mi*).
+  Spread them: no small word in more than about a third of the boards, and never words that change with the person (*conmigo, mi*).
 - The tense fits: *ayer* with a past form is fine, *mañana* with *podría* too. Not all ten with a time word.
 - Two boards with the same English (*podía* and *podría*, both "could") get endings that show the difference: what somebody was able to, and what somebody could do now.
 
