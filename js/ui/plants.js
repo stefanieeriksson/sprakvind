@@ -932,7 +932,13 @@ function packBed(id, hue) {
     bodies = [];
   for (const x of hues)
     bodies.push(SUCCU.filter(b => !bodies.includes(b)).sort((a, b) => hueGap(a[0], x) - hueGap(b[0], x))[0]);
-  return (packBeds[key] = { kinds: [one, two, three], hues, bodies });
+  const kinds = [one, two, three];
+  // these three go rusty in coral, so such a bed is pink, with some purple and green (her pick, 1 Jan 2027)
+  if (bodies[0] === SUCCU[5] && [houseleek, cactus, zebra].every(d => kinds.some(b => b.d === d))) {
+    bodies.splice(0, 3, SUCCU[4], SUCCU[3], SUCCU[0]);
+    hues.splice(0, 3, 345, 45, 262);
+  }
+  return (packBeds[key] = { kinds, hues, bodies });
 }
 function plantOfBlooms(c0, lv, w) {
   const r = rng(seedId(c0) + 'bl'),
