@@ -2757,8 +2757,6 @@ window.SV_STRINGS = {
   'hear the last one again': 'hör det senaste igen',
   Heist: 'Kuppen',
   'Heist 2': 'Kuppen 2',
-  'Heist 3': 'Kuppen 3',
-  'In and out before sunrise.': 'In och ut före soluppgången.',
   'Every verb is a vault to crack.': 'Varje verb är ett valv att knäcka.',
   'Every vault hides something else.': 'Varje valv gömmer något annat.',
   'The corner jeweller': 'Juveleraren på hörnet',

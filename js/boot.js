@@ -74,7 +74,6 @@ addEventListener('error', e => {
     'games/verbs-art.js',
     'games/verbs-heist.js',
     'games/verbs-heist2.js',
-    'games/verbs-heist3.js',
     'games/verbs-mosaic.js',
     'games/hunt-art.js',
     'games/verbs.js',
