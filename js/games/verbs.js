@@ -584,8 +584,11 @@ function vbShrink(bs) {
 function vbFit() {
   vbWatch();
   const box = stageEl.querySelector('.vb'),
-    cols = box && box.querySelector('.vbcols');
-  if (cols) {
+    cols = box && box.querySelector('.vbcols'),
+    th = VB_THEMES[vbTheme()];
+  if (cols && th.fit)
+    th.fit(box); // a theme with a layout of its own (Heist 3)
+  else if (cols) {
     const css = getComputedStyle(cols),
       px = v => parseFloat(v) || 0,
       wide = cols.clientWidth - px(css.paddingLeft) - px(css.paddingRight) - 2 * px(css.columnGap),
