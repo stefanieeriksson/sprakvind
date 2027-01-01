@@ -73,8 +73,8 @@
     {
       "v": "joker@3",
       "lv": "chatty",
-      "t": "クッキーを さんまい ください。りょうりは とくいです。おゆも じょうずに わかせます。",
-      "en": "Three biscuits, please. I’m a good cook. I can even boil water.",
+      "t": "クッキーを さんまい ください。めんせつの かえりです。じぶんの なまえは、まちがえずに いえました。",
+      "en": "Three biscuits, please. I’m on my way home from a job interview. I got my own name right.",
       "items": [
         {
           "w": "クッキー",
@@ -522,17 +522,17 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "bread is only in the word for bakery, he orders tea and eggs while he waits",
-      "t": "ともだちと パンやの まえで あう やくそくです。パンやは にけん あって、この みせは ちょうど まんなかです。こうちゃを いっぱいと たまごを にこ たのんで、ここで まちます。",
-      "en": "I’m meeting a friend in front of the bakery. There are two bakeries, and this café is exactly halfway. I’ll order a black tea and two eggs and wait here.",
+      "why": "the eggs are on tomorrow’s note, today’s says bread and cheese: 2 and 1",
+      "t": "つまの メモが にまい あります。「たまごを むっつ」は あしたの メモで、「パンを ふたつと、チーズを ひとつ」は きょうの メモです。きょうの ほうを おねがいします。",
+      "en": "I have two notes from my wife. “Six eggs” is tomorrow’s note, and “two pieces of bread and a cheese” is today’s. Today’s one, please.",
       "items": [
         {
-          "w": "こうちゃ",
-          "q": 1
+          "w": "パン",
+          "q": 2
         },
         {
-          "w": "たまご",
-          "q": 2
+          "w": "チーズ",
+          "q": 1
         }
       ],
       "id": "cafe-34"
@@ -542,12 +542,12 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "だけ"
+        "まだ"
       ],
       "keep": 1,
-      "why": "the pizza is too big for one, only the salad: 1",
-      "t": "ともだちは「もう いえを でました」と いいますが、きっと まだ ねて います。ピザは ひとりには おおきすぎるので、サラダだけに します。",
-      "en": "My friend says he’s already left home, but I bet he’s still asleep. A pizza is too big for one person, so I’ll just have a salad.",
+      "why": "two were planned, the friend’s isn’t needed yet, only his own: 1",
+      "t": "ともだちと サラダを ふたつ たのむ やくそくです。でも、ともだちの ぶんは まだ いりません。「もう いえを でました」と いいましたから。きっと まだ ねて います。",
+      "en": "My friend and I agreed to order two salads. But I don’t need his yet. He told me he’s already left home, so I’m sure he’s still asleep.",
       "items": [
         {
           "w": "サラダ",
@@ -579,13 +579,13 @@
       "lv": "decoy",
       "hard": 1,
       "keep": 1,
-      "why": "the bread is only what his drawing looks like, he buys chocolate: 2",
-      "t": "チョコレートを ふたつ かって、ひとつは むすめに あげます。ぼくが かいた ねこの えを、「おいしそうな パン」と ほめて くれましたから。",
-      "en": "I’ll buy two chocolates and give one to my daughter. She praised the cat I drew. “What tasty-looking bread,” she said.",
+      "why": "the bread is only what his drawing looks like, the thank-you is chocolate, two for her and one for him: 3",
+      "t": "ねこの えを かいたら、むすめが「おいしそうな パンが ふたつ」と ほめて くれました。おれいは チョコレートに します。むすめに ふたつ、ぼくに ひとつ おねがいします。",
+      "en": "I drew some cats, and my daughter praised the picture: “Two tasty-looking pieces of bread.” I’ll thank her with chocolate. Two for her and one for me, please.",
       "items": [
         {
           "w": "チョコレート",
-          "q": 2
+          "q": 3
         }
       ],
       "id": "cafe-37"
@@ -637,8 +637,8 @@
       "hard": 1,
       "keep": 1,
       "why": "the cake is only his dream, now he has pizza and coffee",
-      "t": "いつか、この みせは ぼくの なまえの ケーキを うります。いちにちに ごひゃくこ うれるでしょう。その ひまでは、ピザ いちまいと コーヒー にはいで がまんします。",
-      "en": "One day this café will sell a cake with my name. It’ll probably sell five hundred a day. Until then, I’ll make do with one pizza and two coffees.",
+      "t": "この みせは、いつか ぼくの なまえの ケーキを うります。ひとり ふたつまでに しないと、すぐに なくなるでしょう。その ひまでは、ピザ いちまいと コーヒー にはいで がまんします。",
+      "en": "One day this café will sell a cake with my name. You’ll have to limit it to two per person, or it’ll be gone in no time. Until that day, I’ll make do with one pizza and two coffees.",
       "items": [
         {
           "w": "ピザ",
@@ -743,20 +743,20 @@
       "hard": 1,
       "dna": [
         "だけ",
-        "なにも"
+        "ずつ"
       ],
       "keep": 1,
-      "why": "only the one who works gets something: 1 and 1",
-      "t": "エレベーターが また こわれました。はたらいて いるのは ひとりだけなので、その ひとに おべんとうと こうちゃを だして ください。みて いる ひとには、なにも いりません。わたしも いりません。",
-      "en": "The lift has broken again. Only one person is working, so give that person a packed lunch and a black tea. Nothing for the people watching, me included.",
+      "why": "only the two who work get something, one of each per person: 2 and 2",
+      "t": "エレベーターが また こわれました。みて いる ひとが ごにん、はたらいて いる ひとが ふたりです。はたらいて いる ひとにだけ、ひとりに ひとつずつ、おべんとうと こうちゃを だして ください。",
+      "en": "The lift has broken again. Five people are watching and two are working. Only for the ones working, please: a packed lunch and a black tea each.",
       "items": [
         {
           "w": "おべんとう",
-          "q": 1
+          "q": 2
         },
         {
           "w": "こうちゃ",
-          "q": 1
+          "q": 2
         }
       ],
       "id": "cafe-45"
@@ -893,12 +893,12 @@
       "lv": "dna",
       "dna": [
         "もう",
-        "じゃあ"
+        "だけ"
       ],
       "keep": 1,
-      "why": "the sister has already eaten, only his: 1",
-      "t": "あねの ぶんも おべんとうを かうか、まよって います。でんわを したら、もう たべたと いって いました。じゃあ、ぼくの ぶんを おねがいします。",
-      "en": "I can’t decide whether to get a packed lunch for my sister too. I rang her, and she said she’s already eaten. Mine, then, please.",
+      "why": "two were the idea, the sister has already eaten, only his: 1",
+      "t": "あねの ぶんも いれて、おべんとうを ふたつ かうか、まよって いました。でんわを したら、もう たべたと いって いました。じゃあ、ぼくの ぶんだけ おねがいします。",
+      "en": "I was wondering whether to buy two packed lunches, with one for my sister. I rang her, and she said she’s already eaten. Just mine, then, please.",
       "items": [
         {
           "w": "おべんとう",
@@ -978,9 +978,9 @@
         "ずつ"
       ],
       "keep": 1,
-      "why": "two employees and him, one each: 3",
-      "t": "ぼくの かいしゃは、もうすぐ せかいで いちばんに なります。しゃいんは まだ ふたりですが、ぼくも いれて、みんなに ドーナツを ひとつずつ ごちそうします。",
-      "en": "My company will soon be number one in the world. There are still only two employees, but I’m treating everyone, me included, to a doughnut each.",
+      "why": "two employees and the boss, one each: 3",
+      "t": "ぼくの かいしゃは、もうすぐ せかいで いちばんに なります。しゃいんは まだ ふたりですが、しゃちょうの ぼくも いれて、みんなに ドーナツを ひとつずつ ごちそうします。",
+      "en": "My company will soon be number one in the world. It still has only two employees, but I’m treating everyone to a doughnut each, including me, the boss.",
       "items": [
         {
           "w": "ドーナツ",
@@ -1075,15 +1075,18 @@
       "src": "bar1",
       "lv": "dna",
       "dna": [
-        "もう",
-        "じゅうぶん",
-        "かわりに"
+        "りょうほう",
+        "ずつ"
       ],
       "keep": 1,
-      "why": "three coffees are already drunk and enough, rice balls instead: 2",
-      "t": "バスが こないので、コーヒーを もう さんばい のみました。コーヒーは じゅうぶんです。かわりに、おにぎりを ふたつ おねがいします。",
-      "en": "The bus isn’t coming, so I’ve already drunk three coffees. That’s enough coffee. Two rice balls instead, please.",
+      "why": "he doesn’t trust the bus, so both, two of each: 2 and 2",
+      "t": "バスが くるまでなら コーヒー、こないなら おにぎりです。この まちの バスですから、りょうほう ふたつずつ ください。",
+      "en": "If I’m only waiting until the bus comes, coffee. If it isn’t coming, rice balls. Knowing the buses in this town, two of each, please.",
       "items": [
+        {
+          "w": "コーヒー",
+          "q": 2
+        },
         {
           "w": "おにぎり",
           "q": 2
