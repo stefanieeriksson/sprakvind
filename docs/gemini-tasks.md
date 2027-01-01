@@ -544,7 +544,7 @@ only about 50 verbs per language. This gives every verb in the verb packs its fo
 The finished example is Spanish Verbs 2: `languages/es/verbs/verb2.json` and `languages/es/verbs/general.json`. Read both first, and
 "Content per verb pack" in `docs/verbs.md` (the format).
 
-**Inputs:** a Language (`en`, `es`, `de`, `fr`, `sv`; not ja) and Packs, done in that order. Optionally Own (own endings per verb, default 6).
+**Inputs:** a Language (`en`, `es`, `de`, `fr`, `sv`; not ja) and Packs, done in that order. Optionally Own (own endings per verb, default 10: a board needs up to nine).
 
 **Do, for the language once** (in the PR of the first pack): `languages/<code>/verbs/general.json`, if it isn't there. The same five groups
 as Spanish (`when`, `often`, `how`, `where`, `with`), 8–12 endings each. Written for the language, not translated word for word. Where the language's
@@ -564,23 +564,27 @@ count it as a word being learned.
   `"case": "dat"` for a verb with a dative object. A verb that is already in `verbs.json` under `more`: start from its forms and `takes`.
 - `ends`: the general groups whose endings **all** work with this verb. Leave a group out if even two of its endings are wrong or nonsense ("drive on
   tiptoe"). A verb that needs an object ("water", "choose") usually gets none.
-- `own`: 6 endings made for this verb, `[ending, translation]`. A third item when the English needs another verb: `["la cuenta", "the bill", ["ask for", "asks for"]]`.
+- `own`: 10 endings (or the number in Own) made for this verb, `[ending, translation]`. A third item when the English needs another verb:
+  `["la cuenta", "the bill", ["ask for", "asks for"]]`.
 - `skip` at the top: verbs that don't fit who + verb + ending, with the reason (Spanish *gustar*: the person isn't the subject; verbs about
   the weather).
 
 **Rules for every ending** (own and general):
+- **Short: 1 to 3 words and at most 16 characters, spaces included** (her OK, 1 Jan 2027). An ending is one puzzle piece on one line, not half a sentence.
+  Articles and prepositions count as words. At least half have 1 or 2 words. Nothing that fits? Write another ending, don't shorten a long one until it
+  is dull. Longer in German, where one compound word can be long: up to 18. The translation has no limit, but keep it short too.
 - It works with **every person** of that language, he, we and the formal ones too. So nothing that changes with the person: no "my / your / his", no adjective that
   agrees (Spanish *cansado*, *descalzo*), no "like a cat" after "we". In the translation, `{my}` and `{self}` stand for the word that fits the person
   ("with {my} fingers").
 - It follows the verb form directly, so that who + form + ending is a whole, natural sentence. Present tense: nothing that needs another tense ("yesterday").
-- Six different kinds per verb, not six places. Two or three plain ones that people really say, and the rest small, odd and concrete ("with a fork", "the
-  plastic flowers"). Cosy humour. No jokes about weight or diets, nothing about death, injury, drunkenness or dangerous driving.
+- Different kinds per verb, not ten places. About half plain ones that people really say, and the rest small, odd and concrete: one unexpected word does it
+  ("with a fork", "the cactus", "on the throne"). Cosy humour. No jokes about weight or diets, nothing about death, injury, drunkenness or dangerous driving.
 - Within one verb no two endings have the same text or the same translation, the general ones of its `ends` included.
 - Translations are natural English (Swedish for `en`), not word for word.
 
 **Check before you commit, in a second pass:** read every form aloud in your head for every person (stem changes, accents, irregular forms); read every ending with "I", "we" and
 "they"; then check by a small script of your own, not committed: the number of `forms` and `parts` equals the number of persons, `parts` without `|`
-equals `forms`, no doubles within a verb, every verb of the pack is in `verbs` or `skip`, valid JSON. Then `node tools/check.js` and
+equals `forms`, every ending has at most 3 words and 16 characters, no doubles within a verb, every verb of the pack is in `verbs` or `skip`, valid JSON. Then `node tools/check.js` and
 `git checkout languages/meta.json`.
 
 **PR:** one per pack, branch `lang/<code>-verbs-<pack>-<date>`, all from `main` (each pack has its own file, so they never clash; the first one also brings

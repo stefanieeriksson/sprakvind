@@ -141,13 +141,14 @@ the game doesn't read it yet. Written by the recipe "Verb endings" in `docs/gemi
   An ending that is a word in an adverb or time pack is written exactly as there, so the game can find its card.
 - `languages/<code>/verbs/<pack>.json` (`sprakvind-verbs-pack/1`): `verbs`: one per word of the pack:
   ```json
-  {"i": 11, "of": "tomar", "en": ["have", "has"], "forms": ["tomo", …], "parts": ["tom|o", …], "takes": ["drink"], "ends": [],
-   "own": [["algo caliente", "something hot"], ["el autobús de las ocho", "the eight o'clock bus", ["take", "takes"]]]}
+  {"i": 11, "of": "tomar", "en": ["have", "has"], "forms": ["tomo", …], "parts": ["tom|o", …], "takes": ["drink"],
+   "own": [["algo caliente", "something hot"], ["el autobús", "the bus", ["take", "takes"]], …]}
   ```
   `i` = the word's place in the pack, `of` = the word. `forms` holds all that changes with the person (*me ducho*); `parts` may have a second
   `|` after the ending (*me cepill|o| los dientes*); `tail` = a German separable part, last in the sentence; a third item in an
   own ending = another English verb for it; `{my}` and `{self}` in a translation = the word for the person (my, your, his …). `skip` = verbs
   that don't fit, and why.
+- **Every ending is short: 1 to 3 words, at most 16 characters** (German 18): it is one piece on one line (her OK, 1 Jan 2027).
 
 **For the game (not built yet):** pick verb packs like in the other games; read these files for the picked packs; mix the three kinds of
 ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, one per person. Whoever redesigns Verbs: this format stays.
