@@ -1,6 +1,6 @@
 # Verbs
 
-One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; Spanish, German, Swedish and Japanese). Stefanie's
+One verb at a time, to sort out who goes with which form (Test mode; tablets and laptops; every language, English and French with Mix only). Stefanie's
 design, 17 Dec 2026. Code: `js/games/verbs.js`, `css/37-verbs.css`. Switch it on: Settings → Test mode, then Games in the header.
 
 Why: the first Spanish DNA groups (*ser*, *estar*, having) bring 17 look-alikes that are hard to keep apart one by one.
@@ -67,7 +67,8 @@ picture are the sizes of a set (4, 7, 12), with Who is in under it. Same rules a
 - `rest`: `[word, English]`; the word can be `[m, f, plural]`; a third item names another English
   verb from `VB_EN` ("be": *tengo hambre* = I am hungry; "take": *ich mache Pause* = I take a break).
   Every entry must fit every person of every verb that uses the list, and no two may have the same English.
-- A new language: add the file and put its code in `VB_LANGS`.
+- A new language: add the file and put its code in `VB_LANGS`. A file without the four verbs (`verbs` empty: English and French) plays Mix only,
+  in the themes that can (`vbFour`, `vbPlays`). The English pack is played from Swedish: `en` is Swedish there, and the texts are in strings-sv.js.
 
 ## Growing the content (plan, her OK, 18 Dec 2026)
 
@@ -177,7 +178,8 @@ ending in a round; fill `{my}` / `{self}`; `tail`; reflexive forms in Swedish, o
 Action's present forms (*soy, tengo, quiero*) are played with the verb packs' files. Its other half (*era, tenía, quería, podría*) has a file of its own,
 `languages/<code>/verbs/dact.json` (`sprakvind-verbs-dna/1`): one board per form, every person, ten short endings, about half of them with DNA's small
 words. Written by the recipe "Verb endings: DNA Action" in `docs/gemini-tasks.md`; all five languages have it (1 Jan 2027; not ja).
-The game doesn't read it yet. German perfect forms have the participle in `tail`.
+The game plays them when Action, or one of its groups, is (1 Jan 2027, `vbOfDna`): a word with a board of its own gets that one, the others the verb
+behind them. German perfect forms have the participle in `tail`, and count for the word with it (*hat gemacht*).
 Like a verb pack's file, with these differences:
 - `i`: a list, the places in `dact` of the words on this board (*fue* and *fui*); `of`: the first of them; `verb`: the infinitive.
 - `en`, and the third item of an ending: one form for everybody, two (base, he / she) or three by the person's `k` (I, you / we / they, he / she:

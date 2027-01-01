@@ -40,7 +40,7 @@ remove it.
 - Toys & sports shop: no kite (たこ is the octopus in Wild animals) and no video game; only one simple order per
   item ("〜を ひとつ ください。"), no real hand-written orders.
 - Pet & farm / exotic animal shops: the new animals only have one simple order each ("〜の ぬいぐるみを ひとつ ください。").
-- Verbs (Test mode, 17 Dec 2026): es, de, sv and ja have a `verbs.json` (sv and ja pick only who and one more word); none yet for fr and en.
+- Verbs (Test mode, 17 Dec 2026): every language has it (sv and ja pick only who and one more word); en and fr have Mix only, without the four fixed verbs (1 Jan 2027). Japanese has no files per verb pack. English after *be*: no adjectives from the packs, because the Swedish needs its plural (*trötta*), which the English pack doesn't have.
 - Signs (Test mode, 15 Dec 2026): es, de, sv and ja have a `signs.json`; none yet for fr, ja and en (docs/signs.md says how to add one).
 - DNA packs: all six languages since 17 Dec 2026 (docs/dna.md). Their words have no extended field (`extended`), questions (`q`) or Trains
   sentences of their own outside sv and es yet.
