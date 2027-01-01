@@ -73,6 +73,7 @@ let langWant = null; // the language last asked for while it is being fetched (a
 function langUI() {
   const cur = S.lang;
   i18nSync();
+  keptUI();
   $('#lpick').innerHTML = langKeys()
     .map(k => {
       const p = packOf(k),
@@ -206,6 +207,7 @@ $('#hglist').addEventListener('click', e => {
   tabs();
   if (!modeOn(mode) && !inProg) switchTo(MODES()[0][0]); // the open game was hidden: go to the first one left
 });
+$('#kpb').onclick = keptGet;
 function openSettings(sec, opener) {
   const d = $('#setp');
   setOpener = opener || $('#gear');

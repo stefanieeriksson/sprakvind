@@ -13,6 +13,7 @@
 // 3. manifest.webmanifest, icons/ and sw.js (stamped with this version) for the installable app.
 // An un-built copy (tools/serve.sh, the tests) still works: boot.js then loads the per-pack files (and no service worker).
 const fs = require('fs'),
+  zlib = require('zlib'),
   path = require('path'),
   crypto = require('crypto');
 const root = path.join(__dirname, '..');
@@ -81,7 +82,7 @@ for (const c of codes) {
     if (!fs.existsSync(fr)) continue;
     fs.mkdirSync(path.join(vdir, 'languages', c), { recursive: true });
     fs.copyFileSync(fr, path.join(vdir, 'languages', c, f));
-    if (f !== 'slots.json') (CFGOUT.small[c] = CFGOUT.small[c] || []).push(f);
+    (CFGOUT.small[c] = CFGOUT.small[c] || []).push(f);
   }
   // Subtext / What fits? (Test mode, docs/sense.md), fetched when the Casino needs them (palLoadSense in boot.js);
   // the notes files are for review only and never go to the web copy
@@ -98,6 +99,20 @@ for (const c of codes) {
     for (const f of fs.readdirSync(vd).filter(f => f.endsWith('.json')))
       fs.copyFileSync(path.join(vd, f), path.join(vdir, 'languages', c, 'voiced', f));
   }
+  // what the Settings button for voiced content compares with (js/core/kept.js): each file's fingerprint, and the size of
+  // the whole download in kB (gzipped, as it travels)
+  const kept = { files: {}, kb: 0 };
+  for (const d of ['voiced', 'sense']) {
+    const dir = path.join(vdir, 'languages', c, d);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir).sort()) {
+      const buf = fs.readFileSync(path.join(dir, f));
+      kept.files[d + '/' + f] = crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
+      kept.kb += zlib.gzipSync(buf).length / 1000;
+    }
+  }
+  kept.kb = Math.round(kept.kb);
+  if (kept.kb) fs.writeFileSync(path.join(vdir, 'languages', c, 'kept.json'), JSON.stringify(kept));
 }
 fs.writeFileSync(path.join(vdir, 'product.json'), JSON.stringify(CFGOUT));
 

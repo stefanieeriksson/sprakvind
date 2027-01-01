@@ -21,7 +21,10 @@ function mkdLoad() {
       (MKD[code] = ((d && d.orders) || [])
         .filter(o => o && o.t && o.en && o.ask)
         .map(o => ({ ...o, lv: 'dna', keep: 1, vt: o.t, vf: 'market-dna' }))),
-    () => (MKD[code] = [])
+    () => {
+      MKD[code] = [];
+      keptMiss(() => delete MKD[code]);
+    }
   );
 }
 // a gap's words: in the language being learnt, and in the translation

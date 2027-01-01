@@ -132,6 +132,7 @@ function practise(oid) {
   toGame();
 }
 function start() {
+  keptRetry(); // voiced files that couldn't be fetched: try again (core/kept.js)
   rPrev = null;
   dPrev = null;
   RL = null;

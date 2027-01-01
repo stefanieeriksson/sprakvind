@@ -36,7 +36,10 @@ function tvoLoad(cards) {
                   drop: s.drop
                 }))
             )),
-          () => (TVO[k] = [])
+          () => {
+            TVO[k] = [];
+            keptMiss(() => delete TVO[k]);
+          }
         );
       })
   );

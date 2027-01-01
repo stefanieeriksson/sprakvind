@@ -1238,6 +1238,18 @@ window.SV_STRINGS = {
   One: 'Ett',
   Many: 'Flera',
   Language: 'Språk',
+  'Voiced content': 'Röstinnehåll',
+  'Voiced content: {l}': 'Röstinnehåll: {l}',
+  Refresh: 'Uppdatera',
+  Download: 'Ladda ner',
+  'Saved {d}. Works offline.': 'Sparat {d}. Fungerar utan internet.',
+  'There is newer voiced content.': 'Det finns nyare röstinnehåll.',
+  'The voiced orders, sentences and questions, so they work offline. About {n} MB.':
+    'Beställningar, meningar och frågor med röster, så att de fungerar utan internet. Ungefär {n} MB.',
+  'Downloading… {i} of {n}': 'Laddar ner … {i} av {n}',
+  'Nothing new: you have the latest.': 'Inget nytt: du har det senaste.',
+  'Not everything could be downloaded. Check the internet and try again.':
+    'Allt kunde inte laddas ner. Kontrollera internet och försök igen.',
   'Each language keeps its own progress and streak. Chips and your pet are shared.':
     'Varje språk har sina egna framsteg och sin egen svit. Marker och ditt husdjur är gemensamma.',
   Advanced: 'Avancerat',

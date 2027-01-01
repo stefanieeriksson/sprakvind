@@ -58,6 +58,8 @@ js/
     navigation.js       Moving between games: switchTo, "Leave this set?", start().
     japanese.js         Kana <-> romaji, romaji under Japanese text, romaji typing.
     voiced.js           Her review of the voiced sentences and orders (Test mode): codes, Approve / Drop, Voiced only, export.
+    kept.js             Voiced content kept on the device, also after a deploy: the button in Settings → Language (Download /
+                        Refresh), the "newer" line, and trying again after a failed fetch (docs/pwa.md).
     economy.js          Chips: Casino payouts, the daily cap (CAP), playing for charity.
     audio.js            Speech: the browser's voice, else Claude's voice; beeps (the sound engine sleeps 5 s after a sound: battery).
     save.js             Saving: per-person database + this browser (localStorage "palabritas").
